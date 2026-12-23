@@ -19,6 +19,10 @@ reads the in-game half from its source and defs:
   7 player only     the beat's C# writes no faction, goodwill, trader or codex state; its defs are none of the
                     faction-visible def types; string_surface.py sees a planted FactionDef string (so its UNCHANGED
                     verdict on the item's diff means something)
+  8 site stays      a party that leaves the descent before the address finds the site still on the world map: vanilla
+                    Site.ShouldRemoveMapNow destroys the site with its map, and the descent opens once, so the reveal
+                    would be lost; planted faults in the patch are each caught
+  9 escort setting  the Mod Settings text says what EscortApplies does: the escort does not read the pass setting
 """
 import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_cathedral_reveal_beat_")
@@ -309,6 +313,55 @@ def criterion_7():
     check("string_surface.py sees a Keyed string", SURF.surface_of("src/X/Languages/English/Keyed/k.xml", keyed) != [])
 
 
+SITE_STAYS = [
+    ("the patch is on Site.ShouldRemoveMapNow",
+     r"\[HarmonyPatch\(typeof\(Site\), nameof\(Site\.ShouldRemoveMapNow\)\)\]\s*public static class Patch_CathedralDescentSiteStays"),
+    ("a patch that fails to apply switches the descent off, so no opening is spent on a site that would vanish",
+     r'PatchFeature\("Patch_CathedralDescentSiteStays", typeof\(CathedralPassSettings\), "cathedralDescentEnabled"\)'),
+    ("the postfix writes vanilla's own out value back",
+     r"static void Postfix\(Site __instance, ref bool alsoRemoveWorldObject\)"),
+    ("only the world object is kept; the map still goes",
+     r"if \(alsoRemoveWorldObject && CathedralDescent\.SiteStillAwaits\(__instance\)\)\s*\{?\s*alsoRemoveWorldObject = false;"),
+    ("only a descent site, only before the address, only while its quest runs",
+     r"SiteStillAwaits\(MapParent parent\)\s*\{\s*if \(!IsDescentSite\(parent\)\) return false;\s*"
+     r"GameComponent_CathedralDescent st = GameComponent_CathedralDescent\.Get\(\);\s*"
+     r"if \(st == null \|\| st\.revealed\) return false;\s*"
+     r"return QuestOfSite\(parent\)\?\.State == QuestState\.Ongoing;"),
+]
+
+
+def site_stays_missing(cs):
+    return [label for label, rx in SITE_STAYS if not re.search(rx, cs)]
+
+
+def criterion_8():
+    print("\n[8] the site stays until the party has walked it")
+    cs = open(CS, encoding="utf-8").read()
+    missing = site_stays_missing(cs)
+    check("source lint: a party that leaves before the address leaves the site on the world map", not missing, missing)
+    faults = {
+        "patch on another method": ("nameof(Site.ShouldRemoveMapNow)", "nameof(Site.PostMapGenerate)"),
+        "the kept value inverted": ("alsoRemoveWorldObject = false;", "alsoRemoveWorldObject = true;"),
+        "kept after the address too": ("if (st == null || st.revealed) return false;\n            return QuestOfSite",
+                                       "if (st == null) return false;\n            return QuestOfSite"),
+        "every site kept": ("if (!IsDescentSite(parent)) return false;", ""),
+    }
+    for label, (old, new) in faults.items():
+        mutant = cs.replace(old, new)
+        check("planted fault is caught: %s" % label, mutant != cs and site_stays_missing(mutant))
+
+
+def criterion_9():
+    print("\n[9] the Mod Settings text agrees with the escort")
+    cs = open(CS, encoding="utf-8").read()
+    mod = open(os.path.join(HERE, "Source", "CathedralPassMod.cs"), encoding="utf-8").read()
+    body = re.search(r"public static bool EscortApplies\(.*?\n        \}", cs, re.S).group(0)
+    text = "".join(re.findall(r'"([^"]*)"', mod[mod.index('CheckboxLabeled("Cathedral descent"'):].split(");")[0]))
+    reads = "cathedralPassEnabled" in body
+    check("the descent's setting text claims a tie to the mechanoid pass only if the escort reads that setting",
+          ("rides the mechanoid pass" in text) == reads, (reads, text))
+
+
 def main():
     criterion_1()
     recs, reveal_poll = criterion_2_and_4()
@@ -316,6 +369,8 @@ def main():
     criterion_5()
     criterion_6()
     criterion_7()
+    criterion_8()
+    criterion_9()
     print("\n%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0
 

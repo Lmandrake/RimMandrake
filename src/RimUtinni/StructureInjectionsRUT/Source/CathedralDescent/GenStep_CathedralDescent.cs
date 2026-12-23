@@ -20,7 +20,8 @@ namespace RimMandrake.Utinni.StructureInjectionsRUT
     //   1. Find the terminus (exactly one) and from it the layout's rect, trying both row orders: KCSG's row order
     //      is not read from its source here, so the one that puts the arrival cells on open floor wins.
     //   2. Map bigger than the layout: carry the open cells and the line on the rect's border out to the map edge.
-    //   3. Everything else outside the rect becomes the kit's rock. 4. Thick rock roof over the whole map.
+    //   3. Everything else outside the rect becomes the kit's rock; the map's start spot is the arrival mouth.
+    //   4. Thick rock roof over the whole map.
     //   5. Mechanoid sentinels on slow patrol loops (LordJob_CathedralDescentPatrol); no assault, no raid.
     public class GenStep_CathedralDescent : GenStep
     {
@@ -69,7 +70,8 @@ namespace RimMandrake.Utinni.StructureInjectionsRUT
                     open.Add(t);
                 }
             }
-            if (!ChooseOrientation(map, found[0].Position, open))
+            bool oriented = ChooseOrientation(map, found[0].Position, open);
+            if (!oriented)
             {
                 Log.Error("[DESCENT] neither row order puts the arrival cells on open floor; using row 0 = north");
             }
@@ -77,6 +79,11 @@ namespace RimMandrake.Utinni.StructureInjectionsRUT
             HashSet<ThingDef> line = new HashSet<ThingDef>(lineDefs.Where(d => d != null));
             ExtendToEdges(map, rect, open, line);
             FillRock(map, rect, open);
+            if (oriented)
+            {
+                // vanilla's FindPlayerStartSpot (order 850) takes unroofed cells only and logs a red error on this map
+                MapGenerator.PlayerStartSpot = ToMap((arrivalCols.x + arrivalCols.z) / 2, arrivalRow);
+            }
             foreach (IntVec3 c in map.AllCells)
             {
                 map.roofGrid.SetRoof(c, RoofDefOf.RoofRockThick);

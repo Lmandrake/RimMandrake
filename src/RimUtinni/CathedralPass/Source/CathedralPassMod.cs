@@ -124,9 +124,9 @@ namespace RimMandrake.Utinni.CathedralPass
             if (Group(list, "Cathedral descent", RimMandrake.Shared.SettingScope.NextPulse, new[] { "cathedralDescentEnabled" }))
             {
                 list.CheckboxLabeled("Cathedral descent", ref cathedralDescentEnabled,
-                    "The late-game way down under the Rust Cathedral's plates, offered once and walked once, with the "
-                  + "machines down there walking past the party (that rides the mechanoid pass above: with the pass "
-                  + "off, they treat the party as vanilla does). Off: the way down never opens.");
+                    "The late-game way down under the Rust Cathedral's plates, offered once. The site stays on the "
+                  + "world map until the clan has reached the bottom. The machines down there walk past the party, "
+                  + "whether the mechanoid pass above is on or off. Off: the way down never opens.");
                 list.GapLine();
             }
 

@@ -5,6 +5,9 @@
   2. The generator is deterministic and the committed files are its output (regenerated into a temp dir).
   3. Every label/description in Defs/CathedralDescent passes cathedral_arc_lint at stage 3 (and the linter read some).
   4. The audit can fail: a second terminus, an unknown symbol, and a hole in the line are each caught.
+  5. The descent's gen step gives the map its start spot in the arrival mouth. The whole map is roofed at order 401 and
+     vanilla's FindPlayerStartSpot (order 850) takes unroofed cells only, so without it each descent map logs a red
+     "Found no good central spot" and starts from a random cell.
 
     python3 src/RimMandrake/Utils/run_selftests.py --only selftest_cathedral_descent_site
 """
@@ -12,6 +15,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -36,6 +40,14 @@ def quiet(fn, *args):
     with contextlib.redirect_stdout(buf):
         rc = fn(*args)
     return rc, buf.getvalue()
+
+
+def start_spot_set(cs):
+    """True when Generate sets the start spot to the middle of the arrival mouth, after every step that moves rock."""
+    m = re.search(r"if \(oriented\)\s*\{\s*(?://[^\n]*\s*)*MapGenerator\.PlayerStartSpot = "
+                  r"ToMap\(\(arrivalCols\.x \+ arrivalCols\.z\) / 2, arrivalRow\);", cs)
+    return bool(m) and m.start() > cs.index("FillRock(map, rect, open);") and \
+        re.search(r"bool oriented = ChooseOrientation\(map, found\[0\]\.Position, open\);", cs) is not None
 
 
 def main():
@@ -88,7 +100,17 @@ def main():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    print("FAIL: %s" % fails if fails else "PASS: selftest_cathedral_descent_site (audit, determinism, lint, 3 planted faults caught)")
+    cs = open(os.path.join(SRC, "GenStep_CathedralDescent.cs"), encoding="utf-8").read()
+    ok = start_spot_set(cs)
+    print("  %s the gen step sets the start spot in the arrival mouth" % ("ok  " if ok else "FAIL"))
+    if not ok:
+        fails.append("the descent map has no start spot: vanilla logs a red error on a roofed map")
+    planted = cs.replace("MapGenerator.PlayerStartSpot =", "IntVec3 unused =")
+    if planted == cs or start_spot_set(planted):
+        print("  FAIL planted missing start spot is caught")
+        fails.append("the start spot check is blind")
+
+    print("FAIL: %s" % fails if fails else "PASS: selftest_cathedral_descent_site (audit, determinism, lint, start spot, 4 planted faults caught)")
     return 1 if fails else 0
 
 

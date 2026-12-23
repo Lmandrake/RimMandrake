@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -19,6 +20,8 @@ namespace RimMandrake.Utinni.CathedralPass
     //   - the escort: on the descent map every clan pawn is walked past by faction 13's machines, the pass's own
     //     exception scoped to this one map (Patch_CathedralPassHostility asks EscortApplies) and lost by any pawn that
     //     strikes one of them;
+    //   - the site itself, which stays on the world map until the address is heard (Patch_CathedralDescentSiteStays): a
+    //     party that turns back, or dies down there, does not lose the one descent;
     //   - the beat at the bottom: the first clan pawn within reach of RUT_CathedralDescent_Terminus hears the address
     //     through its own speaker or comms set. The text is the prescribed fallback (the def's RUT_CathedralDescentText,
     //     linted by cathedral_arc_lint.py at stage 3); it is the whole beat with the Oracle absent. Then the reveal flag
@@ -137,12 +140,27 @@ namespace RimMandrake.Utinni.CathedralPass
 
         public static bool IsDescentMap(Map map)
         {
-            if (!(map?.Parent is Site site) || site.parts == null) return false;
+            return IsDescentSite(map?.Parent);
+        }
+
+        public static bool IsDescentSite(MapParent parent)
+        {
+            if (!(parent is Site site) || site.parts == null) return false;
             SitePartDef def = SitePartDef;
             if (def == null) return false;
             for (int i = 0; i < site.parts.Count; i++)
                 if (site.parts[i].def == def) return true;
             return false;
+        }
+
+        /// <summary>A descent site whose address nobody has heard yet, with its quest still running: the party may come
+        /// back to it. Once the address is heard the site goes with its map, as any vanilla site does.</summary>
+        public static bool SiteStillAwaits(MapParent parent)
+        {
+            if (!IsDescentSite(parent)) return false;
+            GameComponent_CathedralDescent st = GameComponent_CathedralDescent.Get();
+            if (st == null || st.revealed) return false;
+            return QuestOfSite(parent)?.State == QuestState.Ongoing;
         }
 
         /// <summary>The escort (item 6's pass exception, scoped to this map and to the party): a clan pawn on the
@@ -262,6 +280,22 @@ namespace RimMandrake.Utinni.CathedralPass
         public static string Fill(string s, string speaker, Pawn p)
         {
             return (s ?? "").Replace("[SPEAKER]", speaker).Replace("[NAME]", p.LabelShort).Replace("\\n", "\n");
+        }
+    }
+
+    /// <summary>Vanilla destroys a site together with its map as soon as the last colonist leaves. The descent opens once in
+    /// a save, so that would lose the reveal for good to a party that turned back. The map still goes; the site stays, and
+    /// the next visit generates its map again.</summary>
+    [RimMandrake.Shared.PatchFeature("Patch_CathedralDescentSiteStays", typeof(CathedralPassSettings), "cathedralDescentEnabled")]
+    [HarmonyPatch(typeof(Site), nameof(Site.ShouldRemoveMapNow))]
+    public static class Patch_CathedralDescentSiteStays
+    {
+        public static void Postfix(Site __instance, ref bool alsoRemoveWorldObject)
+        {
+            if (alsoRemoveWorldObject && CathedralDescent.SiteStillAwaits(__instance))
+            {
+                alsoRemoveWorldObject = false;
+            }
         }
     }
 
