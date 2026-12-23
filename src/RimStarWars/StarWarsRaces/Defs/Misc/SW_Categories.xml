@@ -19,7 +19,7 @@
   </GeneCategoryDef>
   <StyleItemCategoryDef>
     <defName>RSW_Cerean</defName>
-    <label>RSW_Cerean</label>
+    <label>Cerean</label>
   </StyleItemCategoryDef>
   <FurDef>
     <defName>RSW_FurDef_gaunt</defName>
