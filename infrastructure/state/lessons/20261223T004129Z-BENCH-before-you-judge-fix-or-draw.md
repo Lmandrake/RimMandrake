@@ -1,0 +1,2 @@
+Before you judge, fix or draw for a mod, look for a HanSolo run of it in ~/hansolo/runs/<Mod>-<stamp>/mod: that copy can be weeks newer than src/RimMandrake/<Mod>, and the user walks that copy. On 2026-12-22 the FlowWorks art ticket asked for redraws of 14 faults read on 0.2.0 in src/RimMandrake/FlowWorks; HanSolo FlowWorks 0.3.11 had already answered them and the user had praised its monitor. A judge that read only src would have ordered redraws of art that the user never sees.
+item: RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX
