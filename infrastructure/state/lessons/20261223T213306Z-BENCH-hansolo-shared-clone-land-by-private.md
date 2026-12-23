@@ -1,0 +1,3 @@
+In the shared clone /home/mandrake/hansolo, 'git pull --rebase' always refuses, because running mods keep unstaged files there; waiting a minute and trying again never helps. When only your own named paths changed, land them without touching the working tree: commit the paths, fetch, check that origin/main still holds the version of each path that you edited, then build the commit on origin/main with a private index (GIT_INDEX_FILE, git read-tree origin/main, git update-index --cacheinfo, git write-tree, git commit-tree -p origin/main) and push that sha to main. No stash, no force, no merge in the shared clone.
+item: RIMMANDRAKE_JUDGE_THE_FIVE_SECOND_WAVE_QUESTION_PAGES_BEFORE
+home: clone-landing-commits
