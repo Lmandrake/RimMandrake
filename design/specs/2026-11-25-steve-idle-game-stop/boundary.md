@@ -41,7 +41,7 @@ first tick that finds it not in use.
   game, as it does after every reboot.
 
 - **a-swollen-game-is-looked-at-every-five-minutes-and-named.** The tick asks Guardian for each game's private memory and
-  writes `QHOME/steve_game_sizes.json`: each game's size, or the cause when the look failed. A failed look is never a size.
+  writes `QHOME/steve_game_sizes.json` (in `~/rm/dispatch`, the clone that a timer keeps on verified code): each game's size, or the cause when the look failed. A failed look is never a size.
 - **a-held-swollen-game-is-reported-never-ended.** A game that anybody holds is only reported; the alarm
   `OPS_STEVE_GAME_SWOLLEN_RESTART` names it, and the holder restarts it between two jobs.
 - **a-free-swollen-game-is-ended.** A game over the size that nobody holds, and that is the same process the look

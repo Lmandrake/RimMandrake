@@ -17,6 +17,13 @@ Three games up, each held by a run, each with a map loaded and paused [measured 
 | 9:55:12 PM | 70.6 GB | 4.0 GB, 813 MiB | 3.5 GB, 686 MiB | 2.8 GB, 622 MiB | 3,308 / 7,720 |
 | 9:55:33 PM | 70.6 GB | 4.0 GB, 813 MiB | 3.5 GB, 686 MiB | 2.8 GB, 622 MiB | 3,307 / 7,720 |
 
+With Steve4 up on the 28-mod minimal list, its map running at top speed, Steve1 starting, and Steve3 between two starts:
+
+| time (PST, Dec 22) | Windows free | Steve1 | Steve2 | Steve4 | card used / free |
+|---|---|---|---|---|---|
+| 10:07:05 PM | 72.4 GB | 0.4 GB, starting | 3.8 GB, 688 MiB | 3.0 GB, 843 MiB | 2,810 / 8,218 |
+| 10:07:28 PM | 72.1 GB | 0.6 GB, starting | 3.8 GB, 688 MiB | 3.0 GB, 843 MiB | 2,824 / 8,204 |
+
 - Windows memory: the rule needs 47.8 GB free (a fourth game of 23.9 GB, then one more). Windows has 70.6 GB. **Room, by 22.8 GB.**
 - Graphics memory: a fourth game of 2,050 MiB leaves 5,670 MiB. **Room.**
 - Processor: 34% to 50% busy in six 5-second samples, queue 0 to 1. At 9:15 PM the Conductor read 70% to 78%. Part of the

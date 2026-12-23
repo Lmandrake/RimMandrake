@@ -177,6 +177,8 @@ def t_a_swollen_game_is_looked_at_every_five_minutes_and_named():
         asked.append(cmd)
         return 0, "a warning line\n" + json.dumps(answer)
     rec = I.size_step(T, now=T0, run=run)
+    check(asked[0].startswith("cd ~/rm/dispatch && "), "the look runs in the clone a timer keeps current, never in a lane "
+          "runner, which stands still while no job runs (7 days, runner_c, 2026-12-22): %s" % asked)
     check(len(asked) == 1 and "game_instance.py sizes --over 16 --stop-free" in asked[0] and rec["games"] == answer["games"]
           and T.read_json(T.q("steve_game_sizes.json"))["games"] == answer["games"],
           "a-swollen-game-is-looked-at: one ask over ssh, its answer kept %s" % asked)

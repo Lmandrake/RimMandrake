@@ -26,6 +26,7 @@ RETRY_S = 30 * 60
 # budget: evidence=a normal game holds 3.3 to 3.8 GB (2026-12-13, 2026-12-22); four games at 16 GB, the 28 GB WSL and 15 GB for
 # budget: the rest fill 107 of 128 GB, three at 23.9 GB would not fit beside a fourth; ends no work: only a game nobody holds is stopped
 SWOLLEN_GB = 16.0
+SIZE_CLONE = "~/rm/dispatch"  # rm-verified-pointer keeps it current; a lane runner stands still while no job runs
 SIZE_EVERY_S = 5 * 60       # the 2026-12-14 session grew about 0.4 GB a minute: 2 GB between two looks
 
 
@@ -67,7 +68,7 @@ def size_step(T, now=None, run=None):
     rec = {"at": stamp(now), "limit_gb": SWOLLEN_GB}
     try:
         rc, text = (run or ssh_run)(T, "cd %s && python3 src/RimMandrake/Utils/game_instance.py sizes --over %g --stop-free "
-                                       "--seat RUNNER" % (T.REMOTE_RUNNER, SWOLLEN_GB))
+                                       "--seat RUNNER" % (SIZE_CLONE, SWOLLEN_GB))
         try:
             rec["games"] = json.loads((text or "").strip().splitlines()[-1])["games"]
         except (ValueError, IndexError, KeyError, TypeError):
