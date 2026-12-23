@@ -32,7 +32,8 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - `off --why "..."` stops every start; `on` starts them again. Switch it on only on Archmagi.
 - Its line is first under `solo` on the wake screen, and in `fleet.py --text`. Act on these words:
   - NOT TAKEN: the step needs a person; the cause is beside it (a run ended with no DONE, a walk save on the other machine, a walk verdict).
-  - REFUSED: a gate or an account said no; the next tick tries again. Act when the same cause stands for an hour.
+  - REFUSED: a gate or an account said no; the line says when it tries again. Act when the same cause stands for an hour.
+  - CLAIMED FOR OVER A DAY: ask the holder, then `release <Mod> --by <you> --anyway`.
   - FAILED, COULD NOT LOOK, NO TICK: repair the cause. None of them means "nothing due".
 - It never starts a new concept or a run of kind helper (WholeGame, FirstLanding, Arms, Balance, DroidVoices, GeminiAudio).
 

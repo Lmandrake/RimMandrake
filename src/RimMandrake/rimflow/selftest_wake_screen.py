@@ -271,15 +271,13 @@ def t_solo_reads_the_runs_needs():
     def tick(text=None, **rec):
         os.makedirs(os.path.join(root, "state"), exist_ok=True)
         with open(os.path.join(root, "state", "next_step.json"), "w") as fh:
-            fh.write(json.dumps(dict({"at": now - 60, "stale_s": 1800, "off": None}, **rec)) if text is None else text)
+            fh.write(json.dumps(dict({"at": now - 60, "stale_s": 1800, "stale_line": "next step: NO TICK since 5:00 AM"}, **rec)) if text is None else text)
         return WS._solo(root, now).splitlines()[0]
     check(WS._solo(root, now).splitlines()[0].startswith("next step: NO TICK on this machine"),
           "solo: no tick of the next-step program ever is said, never silence")
     check(tick(line="next step (6:52 AM PST): FAILED Pyrelands: x") == "next step (6:52 AM PST): FAILED Pyrelands: x",
           "solo: the line of the last tick stands first, as the program wrote it")
     check("NO TICK since" in tick(line="next step: nothing due", at=now - 7200), "solo: an old tick is never read as nothing due")
-    check(tick(line="next step: OFF since x", at=now - 7200, off={"why": "x"}) == "next step: OFF since x",
-          "solo: a program that is switched off reads OFF at any age")
     check("COULD NOT LOOK" in tick(text="{half"), "solo: a tick file that does not read is COULD NOT LOOK")
     check("COULD NOT LOOK" in tick(text="{}"), "solo: a tick record without its line is COULD NOT LOOK")
     tick(line="next step: nothing due in 3 mods")

@@ -94,14 +94,12 @@ SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
 def _next_step(root, now):
     """-> the one line of the last tick of ~/hansolo/harness/next_step.py (the program that starts each due review and
     fix pass): what it could not do, or could not look at, with the cause. The program writes the line; this only shows
-    it, and says when the tick is old or absent, so silence never reads as "nothing due"."""
+    it or, when the tick is old, the program's "NO TICK since" line; an absent tick is said, so silence never reads as "nothing due"."""
     path = os.path.join(root, "state", "next_step.json")
     try:
         with open(path, encoding="utf-8") as fh:
             rec = json.load(fh)
-        if not rec.get("off") and now - rec["at"] > rec["stale_s"]:
-            return "next step: NO TICK since %s (systemctl --user status hansolo-next-step.service)" % W._pacific(rec["at"])
-        return rec["line"]
+        return rec["stale_line" if now - rec["at"] > rec["stale_s"] else "line"]
     except FileNotFoundError:
         return "next step: NO TICK on this machine yet (python3 ~/hansolo/harness/next_step.py look)"
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
