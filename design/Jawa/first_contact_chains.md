@@ -5,10 +5,11 @@ _Rulings F4 + F15 (`salvation_engine_review.md`): all nine meters start VEILED.
 A god unveils through an authored first-manifestation arc, manufactured from his
 real mechanics — **dramatic, not subtle** (owner's register). Five beats per god:
 **SHOCK** (the trigger + the uncanny physical response) · **CURIOSITY** (the
-Narrator's line — Into-the-Woods second person, free to reference unrevealed
-lore) · **DELIGHT** (a small unearned gift — the god introduces himself BEFORE he
-ever bills you) · **REALIZATION** (the sentence the player should think,
-verbatim) · **STRATEGY** (the play-pattern change; the meter unveils here)._
+Narrator's line — Into-the-Woods third person, never "you", free to reference
+unrevealed lore) · **DELIGHT** (a small unearned gift — the god introduces
+himself BEFORE he ever bills you) · **REALIZATION** (the sentence the player
+should think, verbatim) · **STRATEGY** (the play-pattern change; the meter
+unveils here)._
 
 **Three laws these chains obey:**
 1. **First contact is never a curse.** Even when the trigger is an offense
@@ -41,15 +42,16 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   apart, every interior light dips to rust-red for three seconds, and from
   beneath the deckplates comes a slow **scrape-then-clang**, like a hand closing
   on metal. Work stops. The colonists look at the floor.
-- **CURIOSITY.** *"You threw away a thing that could still have been woken. It
-  had a past, and now it has only pieces. Below the heaps of this old vessel —
-  once a maker of worlds, though none aboard remember it — a scarred hand
-  closes. Rekko of the Second Hand has taken notice of you."*
+- **CURIOSITY.** *"The strange little creatures threw away a thing that could
+  still have been woken. It had a past, and now it has only pieces. Below the
+  heaps of this old vessel — once a maker of worlds, though none aboard
+  remember it — a scarred hand closes. Rekko of the Second Hand has taken
+  notice of them."*
 - **DELIGHT.** The first offense is written, not charged. Instead: the next
   repair the colony completes comes back **better than it went in** (one-off
   quality step, his matrix M-boon as a gift), and the Narrator points at a
-  gleam in the wastes — a salvage spot marked on the map. *"He shows you what
-  the discarded are worth. He will not show you twice for free."*
+  gleam in the wastes — a salvage spot marked on the map. *"He shows the little
+  ones what the discarded are worth. He will not show them twice for free."*
 - **REALIZATION.** *"The scrap is watching what I throw away."*
 - **STRATEGY.** The player starts checking condition before scrapping, keeps a
   repair bench manned, mourns what truly must be melted. **Rekko's meter
@@ -64,10 +66,10 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   seconds** — a full-throated cough that lights the dunes and wakes every
   sleeper — then die. Frost of the night sizzles off the nozzles. No fault is
   found in the morning.
-- **CURIOSITY.** *"You have been here five days. The ship counted every one of
-  them. Somewhere in its long life it learned that a thing which stops moving
-  is already being buried — and tonight, dreaming, it tried to leave without
-  you."*
+- **CURIOSITY.** *"The strange little creatures have been here five days. The
+  ship counted every one of them. Somewhere in its long life it learned that a
+  thing which stops moving is already being buried — and tonight, dreaming, it
+  tried to leave without them."*
 - **DELIGHT.** For one full day, every colonist walks with the wind at their
   back — a one-off Tailwind, movement quickened, wanderlust singing. On the
   horizon, half-glimpsed, the Narrator notes *somewhere better*: a distant
@@ -86,11 +88,11 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   recycler aboard begins to **thrum in time** — a deep slow pulse like a heart
   underwater — and condensation beads on the temple walls until the sacred
   chamber glistens. The ship sweats. It lasts until dawn.
-- **CURIOSITY.** *"Waters passed between two of you tonight, and not one drop
-  of it was lost. The vessel has carried ten thousand cradles in its time — ask
-  it, someday, what it once seeded — and it remembers what a colony is FOR.
-  Oomo the Unspilled counts every mouthful, every egg, every shared bed. He has
-  begun counting yours."*
+- **CURIOSITY.** *"Waters passed between two of the little creatures tonight,
+  and not one drop of it was lost. The vessel has carried ten thousand cradles
+  in its time — someone might ask it, someday, what it once seeded — and it
+  remembers what a colony is FOR. Oomo the Unspilled counts every mouthful,
+  every egg, every shared bed. He has begun counting theirs."*
 - **DELIGHT.** Overnight, every wound aboard knits visibly — a one-off Body's
   Tide; the sick sleep easy; the next meal cooked tastes like a feast (mood,
   not material). The household is being *tended*.
@@ -109,10 +111,11 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   on the map edge, **every exterior light dies at once** — unbidden — and all
   ambient sound aboard drops to a two-second hush, as if the ship itself held
   its breath. In the darkness of the viewports: two points of orange.
-- **CURIOSITY.** *"They walked within a stone's throw of your walls and saw a
-  dune, a rock, a nothing. Understand what you are inside: a thing built to be
-  unseen between the stars. A pair of orange eyes has watched you from the dark
-  since the day you landed. Tonight they are pleased."*
+- **CURIOSITY.** *"They walked within a stone's throw of the walls and saw a
+  dune, a rock, a nothing. The strange little creatures do not yet know what
+  they are living inside: a thing built to be unseen between the stars. A pair
+  of orange eyes has watched them from the dark since the day they landed.
+  Tonight the eyes are pleased."*
 - **DELIGHT.** His blessing is an absence, pointed at: days later the Narrator
   reports **the raid that did not come** — a threat passed by without ever
   rolling against you. Dread and gratitude in one letter.
@@ -127,7 +130,7 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
 
 - **SHOCK.** A pawn goes berserk and wrecks the fabricator. Before anyone is
   drafted, the ship's lights **pulse — warmly.** Approvingly. Somewhere in the
-  walls, a rattle you cannot locate sounds three times, delighted.
+  walls, a rattle no one can locate sounds three times, delighted.
 - **CURIOSITY.** *"Somewhere below the deckplates, something is delighted."*
 - **DELIGHT.** A day later, an inspiration fires on a colonist — Creative
   Sparks, his S-boon as a thank-you note for the ruin.
@@ -146,10 +149,10 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   of the handshake every screen aboard flickers with **scrolling tally-glyphs**
   in a dead script, and the comms click twice, dry, like a counter advancing.
   The trader glances at the ship and hurries the pack animals.
-- **CURIOSITY.** *"Profit: noted. Understand that nothing aboard this vessel is
-  ever lost — only owed. Two unblinking eyes have opened a page with your name
-  on it, and they will keep it past your death. Mob'Unloo the Ever-Owed asks
-  only one question of you, ever: how much?"*
+- **CURIOSITY.** *"Profit: noted. Nothing aboard this vessel is ever lost —
+  only owed. Two unblinking eyes have opened a page with the little creatures'
+  name on it, and they will keep it past the last of them. Mob'Unloo the
+  Ever-Owed asks only one question of them, ever: how much?"*
 - **DELIGHT.** Mid-deal on the next trade, the prices visibly **recalculate in
   your favor** — a one-off Thumb on the Scale, the tilt shown on screen so the
   player sees the thumb itself.
@@ -169,11 +172,11 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   one word in old Jawaese, and goes dark again until properly powered. Every
   speaker aboard carries a rising three-note chord, then a hum that never
   quite stops.
-- **CURIOSITY.** *"Did you feel it reach? Current has run in these walls since
-  before your clan had a name for lightning, and it is LONELY. Once, ten
-  thousand hands moved at its word. Ohm the All-Current has counted what you
-  woke tonight: one. He would like to discuss the other nine thousand nine
-  hundred and ninety-nine."*
+- **CURIOSITY.** *"Perhaps one of the strange little creatures felt it reach.
+  Current has run in these walls since before their clan had a name for
+  lightning, and it is LONELY. Once, ten thousand hands moved at its word. Ohm
+  the All-Current has counted what they woke tonight: one. He would like to
+  discuss the other nine thousand nine hundred and ninety-nine."*
 - **DELIGHT.** The rewoken machine runs a flawless day — and next morning, one
   *other* broken machine aboard is found quietly repaired in the night (his
   matrix M-boon as a one-off calling card).
@@ -193,11 +196,11 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   viewport the unsetting sun looks — brighter. The hull ticks and pings like
   metal expanding at noon, three slow tolls of a struck bell, and the victors'
   shadows on the sand seem faintly burned in.
-- **CURIOSITY.** *"Three times now you have made the sand drink. You should
-  know that on this world the sun does not set — it WAITS — and everything
-  that fights beneath it is feeding something that cannot lose, only be
-  postponed. Sh'kaar the All-Searing has begun to warm to you. This is not
-  good news."*
+- **CURIOSITY.** *"Three times now the strange little creatures have made the
+  sand drink. No one has told them that on this world the sun does not set — it
+  WAITS — and everything that fights beneath it is feeding something that
+  cannot lose, only be postponed. Sh'kaar the All-Searing has begun to warm to
+  them. This is not good news."*
 - **DELIGHT.** The dark gift: a one-off Keen Edge — grim battle-fervour, pain
   shrugged off, shock resisted; the clan feels *harder*, and it feels good.
   The Narrator does not congratulate you. *(Design note: his gift is real and
@@ -222,11 +225,11 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   temple speakers, unbidden, a recording plays: old Jawa voices, many,
   singing something proud. It cuts off mid-phrase. A single cracked bell,
   grand but flat, tolls once.
-- **CURIOSITY.** *"Magnificent. You should be proud. They were proud too — the
-  ones singing; you heard how the song ends. There is a god aboard who loves
-  what you just did more than any of the others love anything, and he is the
-  only one whose love you should fear. Ozzik the Shamed has seen your work.
-  So, soon, will everyone else."*
+- **CURIOSITY.** *"Magnificent. The strange little creatures should be proud.
+  The singers were proud too; everyone aboard heard how their song ends. There
+  is a god here who loves what the little ones just did more than any of the
+  others love anything, and he is the only one whose love they should fear.
+  Ozzik the Shamed has seen their work. So, soon, will everyone else."*
 - **DELIGHT.** A one-off Craftsman's Pride — an inspiration fires on your best
   maker; the next work gleams. It is a genuine gift. It is also bait, and the
   letter's last line says so: *"He gives freely. What he gives is APPETITE."*

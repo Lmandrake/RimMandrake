@@ -4,13 +4,13 @@
 _The two corpus families the triad files flagged as blocked, unblocked by
 `salvation_engine_build_spec.md` (§3 judgement/front selection, §4 invocation)
 and `worldbuilding/sacred_sites_pass_1.md` (§1b country reads, §4 tidal bands).
-All Narrator text obeys `narrator_frame.md` (non-egoic, second person, no
-numbers, no mechanic words, one blade per letter). Gods speak in their OWN
-first-person registers ONLY in Part 2 — the rite-chorus, per ruling V.1: the
-Narrator compères, never impersonates. Voice bibles: the three triad files;
-where a line here and a voice bible disagree, the voice bible wins. The Path
-triad's generic council barks live in `triad_path.md` and are not repeated —
-Part 2 adds settlement-negotiation lines, a different job._
+All Narrator text obeys `narrator_frame.md` (non-egoic, third person, never
+"you" and never "I", no numbers, no mechanic words, one blade per letter). Gods
+speak in their OWN first-person registers ONLY in Part 2 — the rite-chorus, per
+ruling V.1: the Narrator compères, never impersonates. Voice bibles: the three
+triad files; where a line here and a voice bible disagree, the voice bible
+wins. The Path triad's generic council barks live in `triad_path.md` and are
+not repeated — Part 2 adds settlement-negotiation lines, a different job._
 
 ---
 
@@ -24,86 +24,87 @@ verdict block per top-moving god (positive or negative), one seal.
 ## 1a. Openers — the letter's first breath
 
 - *"Dust settles. Engines tick as they cool. Before a single crate is
-  unstrapped, understand that the Nine have been talking about you the whole
-  way down."*
+  unstrapped, it should be said that the Nine have been talking about the
+  strange little creatures the whole way down."*
 - *"A new berth, an old ritual: the ship grows quiet, the lights walk their
-  colors once around the hull, and what you did in the last place is read
-  aloud to the sand of this one."*
-- *"You cannot outfly an audit. It rode with you."*
+  colors once around the hull, and what the little ones did in the last place
+  is read aloud to the sand of this one."*
+- *"No one has ever outflown an audit. It rode down with the little
+  creatures."*
 
 ## 1b. Whose country is this — arrival clauses (composed first, before any verdict)
 
 - **Oomo's country** (water, oasis, lakeshore): *"There is water under this
-  ground — real water, patient water — and the ship settles onto it like a
-  body into a warm bath. You have landed in the Unspilled's country, and the
-  household is expected to grow here."*
+  ground — real water, patient water — and the ship settles onto it like a body
+  into a warm bath. The little creatures have landed in the Unspilled's
+  country, and the household is expected to grow here."*
 - **Ohm's country** (machine-haunted ground, the Rust Cathedral's reach):
   *"Beneath the sand here, metal answers metal. Old current sleeps shallow in
   this ground, and every wire aboard hums half a note higher. This is the
-  All-Current's country; mind what you wake, and mind more what you fail to."*
+  All-Current's country; it is well to mind what is woken here, and to mind
+  more what is not."*
 - **Rekko's country** (ruin fields, the discarded places): *"Wreckage to the
-  horizon — roofs that held, once; engines that turned, once. You have set
-  down in a graveyard that does not think of itself as one, and the Second
-  Hand walks such places naming everything softly. Take gently here."*
-- **Mob'Unloo's country** (the living roads): *"A road runs past your berth,
-  and a road is a promise that someone will come along it. The Ever-Owed
-  keeps this country the way he keeps everything: open for business, and on
-  file."*
-- **Ta'Baa's country** (the open Dune Sea, nothing to hide behind): *"Open
-  sand in every direction, and a sky with no memory. Nothing here will hold
-  you — no wall, no root, no reason — and the god named farewell calls that
-  the finest hospitality there is."*
+  horizon — roofs that held, once; engines that turned, once. The ship has set
+  down in a graveyard that does not think of itself as one, and the Second Hand
+  walks such places naming everything softly. What is taken here should be
+  taken gently."*
+- **Mob'Unloo's country** (the living roads): *"A road runs past the berth, and
+  a road is a promise that someone will come along it. The Ever-Owed keeps this
+  country the way he keeps everything: open for business, and on file."*
+- **Ta'Baa's country** (the open Dune Sea, nothing to hide behind): *"Open sand
+  in every direction, and a sky with no memory. Nothing here will hold the
+  little ones — no wall, no root, no reason — and the god named farewell calls
+  that the finest hospitality there is."*
 - **Zizzik's country** (wasteland, the contamination halo): *"The ground here
-  is wrong in a way the instruments agree not to discuss. Something was used
-  on this place, and left, and never swept up. You have landed where the
-  wrong spark goes to feel understood. Keep your machines close and your
-  tempers closer."*
+  is wrong in a way the instruments agree not to discuss. Something was used on
+  this place, and left, and never swept up. The small ones have landed where
+  the wrong spark goes to feel understood. They would do well to keep their
+  machines close and their tempers closer."*
 - **Sh'kaar's country** (the deep dayside): *"The light here has weight. It
   lies on the hull like a hand, and it will not lift — on this world the sun
-  does not set, and you have chosen to sleep inside its stare. This is his
-  country, all of it, and he knows you have arrived."*
+  does not set, and the little creatures have chosen to sleep inside its stare.
+  This is his country, all of it, and he knows they have arrived."*
 - **Ishko's country** (the nightside stack, the cold dark): *"Dark, and cold,
-  and quiet enough to hear your own heart apologize for beating. Things live
-  in this dark that the maps refuse to name — and even so, understand: of all
-  the countries on this world, this is the safe one. The eyes that own it
-  are on your side. Mostly."*
-- **Ozzik's country** (the dead highway, the grand ruins): *"The road you
-  landed beside was laid by people who did not care about shade, which is why
-  it is dead, and why it is straight, and why it is still the grandest thing
-  for a hundred dunes. The Shamed keeps this country. He would tell you it
-  keeps him."*
+  and quiet enough to hear a small heart apologize for beating. Things live in
+  this dark that the maps refuse to name — and even so, of all the countries on
+  this world, this is the safe one. The eyes that own it are on the little
+  ones' side. Mostly."*
+- **Ozzik's country** (the dead highway, the grand ruins): *"The road beside
+  the berth was laid by people who did not care about shade, which is why it is
+  dead, and why it is straight, and why it is still the grandest thing for a
+  hundred dunes. The Shamed keeps this country. He would say it keeps him."*
 - **The terminator band — the contested ground** (no single god; the Council
   convenes instead): *"Neither day nor night owns this ground; the light and
-  the dark have argued over it since the world stopped turning, and neither
-  has ever won. You have landed on the table where two gods play. The Nine
-  are not sending a verdict tonight. They are convening."*
-- **Deep sunward, the pilgrimage clause** (substellar approaches): *"Let it
-  be said plainly, once: every step you take from here toward the light is a
-  step into the mouth of the god of inevitability. Pilgrims have done it.
-  Pilgrims, and debtors, and the very proud. Know which you are before the
-  heat asks."*
+  the dark have argued over it since the world stopped turning, and neither has
+  ever won. The strange little creatures have landed on the table where two
+  gods play. The Nine are not sending a verdict tonight. They are convening."*
+- **Deep sunward, the pilgrimage clause** (substellar approaches): *"Let it be
+  said plainly, once: every step taken from here toward the light is a step
+  into the mouth of the god of inevitability. Pilgrims have done it. Pilgrims,
+  and debtors, and the very proud. It is as well for each to know which he is
+  before the heat asks."*
 
 ## 1c. Verdict blocks — one positive and one negative per god
 
 Composable in any combination; each stands alone as a deed-clause paragraph.
 
 **① Ishko** —
-✓ *"Of the place you left, the dark remembers this: no one who looked found
-you, and the ones who came closest died confused, from cover, by an unseen
-hand. Two orange points followed the ship up and are already here, in the
-new shadows, satisfied."*
-✗ *"You were SEEN in the last place — seen arriving, seen fighting, seen in
-the open with your hood down — and what is seen once is looked for twice.
-The eyes in the dark rode with you anyway. They are not speaking to you at
+✓ *"Of the place they left, the dark remembers this: no one who looked found
+the little creatures, and the ones who came closest died confused, from cover,
+by an unseen hand. Two orange points followed the ship up and are already here,
+in the new shadows, satisfied."*
+✗ *"They were SEEN in the last place — seen arriving, seen fighting, seen in
+the open with their hoods down — and what is seen once is looked for twice. The
+eyes in the dark rode with them anyway. They are not speaking to anyone at
 present."*
 
 **② Ohm** —
-✓ *"The current kept its own count: hands woken, machines mended, not one
-wire allowed to gutter out alone. The hum followed you down the whole
+✓ *"The current kept its own count: hands woken, machines mended, not one wire
+allowed to gutter out alone. The hum followed the little ones down the whole
 descent like a choir walking a bride to the door."*
-✗ *"Machines died in your keeping there — died broken, died waiting, one
+✗ *"Machines died in the clan's keeping there — died broken, died waiting, one
 died sold — and the hum has gone thin as a wire in winter. The All-Current
-unpacks his grief slowly. You will hear it in every switch."*
+unpacks his grief slowly. It will be heard in every switch."*
 
 **③ Oomo** —
 ✓ *"The household comes down heavier than it went up, and heavier is his
@@ -114,77 +115,79 @@ in strangers' hands while the ship stood fueled. The cisterns have come down
 silent, and a silent cistern is a fasting god."*
 
 **④ Mob'Unloo** —
-✓ *"The bottom line travels well: you leave that place richer than you found
+✓ *"The bottom line travels well: they leave that place richer than they found
 it, with the debts collected, the tables met, and one deal he has underlined
 twice in a hand that trembled slightly with pleasure. Profit: noted, beloved,
 and carried forward."*
-✗ *"The page from that place does not balance. Gifts leaked out unpriced;
-a bargain died of your signature; and the column with your name in it has
-been carried forward in red, which is the only color he considers a
-raised voice."*
+✗ *"The page from that place does not balance. Gifts leaked out unpriced; a
+bargain died of their signature; and the column with their name in it has been
+carried forward in red, which is the only color he considers a raised voice."*
 
 **⑤ Rekko** —
 ✓ *"Four wakings, he counts, and the one scrapping mourned as it should be —
-felt, not filed. The heap you left behind is smaller than the one you found,
+felt, not filed. The heap they left behind is smaller than the one they found,
 and everything taken from it left in better hands. His."*
-✗ *"He walked the place after you lifted, naming what still lay there: the
-mendable left broken, the woken left to rust again, the good bones melted
-warm. He is not angry. He has simply added that place to the long list of
-places he grieves, and your name is on the label."*
+✗ *"He walked the place after the ship lifted, naming what still lay there: the
+mendable left broken, the woken left to rust again, the good bones melted warm.
+He is not angry. He has simply added that place to the long list of places he
+grieves, and the little creatures' name is on the label."*
 
 **⑥ Ta'Baa** —
-✓ *"You left! Whole, fueled, laughing, with the dust still deciding whether
-to settle — and for once the god named farewell has no complaint at all,
-which unsettles everyone, himself included."*
-✗ *"You stayed too long in that place and he felt every day of it like a
-stone in a boot. Walls went up that were not doors; fuel sat spent-nowhere;
-the horizon called and was put on hold. He rode down at the back of the
-ship, arms crossed, already looking out the viewport."*
+✓ *"They left! Whole, fueled, laughing, with the dust still deciding whether to
+settle — and for once the god named farewell has no complaint at all, which
+unsettles everyone, himself included."*
+✗ *"They stayed too long in that place and he felt every day of it like a stone
+in a boot. Walls went up that were not doors; fuel sat spent-nowhere; the
+horizon called and was put on hold. He rode down at the back of the ship, arms
+crossed, already looking out the viewport."*
 
 **⑦ Zizzik** _(his verdicts unsettle in both directions)_ —
-✓ (fed) *"Things broke there, and minds cracked there, and he ate well and
-says so — cheerfully, too near your ear. A fed Spark-Maker is a small mercy
-wearing a grin. Enjoy the quiet he owes you, and do not lean on it."*
-✗ (starved — the bank) *"Nothing broke in that whole place, which you call
-competence and he calls hoarding. Every smothered spark came down with you,
-banked, gathering interest below the deckplates. Listen tonight. If you hear
-the rattle, be glad. It is the not-hearing that costs."*
+✓ (fed) *"Things broke there, and minds cracked there, and he ate well and says
+so — cheerfully, too near every ear. A fed Spark-Maker is a small mercy wearing
+a grin. He owes the little ones a quiet for it. It is a pleasant one, and it
+will not bear leaning on."*
+✗ (starved — the bank) *"Nothing broke in that whole place, which the little
+ones call competence and he calls hoarding. Every smothered spark came down
+with them, banked, gathering interest below the deckplates. They may listen
+tonight. If the rattle comes, they should be glad. It is the not-hearing that
+costs."*
 
 **⑧ Sh'kaar** —
 ✓ (starved — the good verdict) *"No battles fed him there. The sand of that
 place got nothing to drink and the meter of his hunger cooled a degree at a
 time, like brass after sundown — a sundown this world will never grant him.
-Stillness starves the sun. You were still. It is the only victory over him
-there is."*
+Stillness starves the sun. The small ones were still. It is the only victory
+over him there is."*
 ✗ (fed) *"He licks two battles from his teeth and wants more. War rode down
-with you — in the tempers of your people, in the way the beasts of this new
-place already turn toward your walls, in a light that runs a shade too
-white. You fought your way loud in that place, and loud carries. When the
-next fight finds you early, remember who you fed."*
+with them — in their short tempers, in the way the beasts of this new place
+already turn toward the walls, in a light that runs a shade too white. They
+fought their way loud in that place, and loud carries. When the next fight
+finds them early, someone may remember who was fed."*
 
 **⑨ Ozzik** —
-✓ *"You rose there — work finished, name brightened — and yet the crown in
-the sand lies easy, because you rose the old way, the careful way, hooded
-and humble-handed. He is proud of you, quietly, which from him is the only
-safe kind."*
-✗ (the pride verdict — his "positive" inverted) *"Word of what you built
-there is traveling faster than you did. He is delighted. He is the only one
-who is delighted. The hidden one calls that place a confession, the counter
-prices your fame in raid-shares, and the sun — the sun heard your name and
-has begun, unhurried, to warm."*
+✓ *"They rose there — work finished, name brightened — and yet the crown in the
+sand lies easy, because they rose the old way, the careful way, hooded and
+humble-handed. He is proud of them, quietly, which from him is the only safe
+kind."*
+✗ (the pride verdict — his "positive" inverted) *"Word of what they built there
+is traveling faster than they did. He is delighted. He is the only one who is
+delighted. The hidden one calls that place a confession, the counter prices
+their fame in raid-shares, and the sun — the sun heard their name and has
+begun, unhurried, to warm."*
 
 ## 1d. Seals — naming the dispensation
 
 - *"The lights have walked their colors and stopped on one. This map is RUN
   UNDER [GOD]. [His one-line rule of the reign, from his matrix demand-S.]
   So it is entered."*
-- *"The Nine have finished with the past. The present belongs, for this
-  berth, to [GOD] — mind his table, meet his asking, and the rest will keep
-  their opinions in the walls."*
-- **Contested-band seal** (terminator landings): *"No color held. The floor
-  is not given tonight — it is CONTESTED, and you will hear the arguing
-  through the temple speakers until one of them wins this ground or you
-  leave it. Sleep lightly. You have berthed inside an old quarrel."*
+- *"The Nine have finished with the past. The present belongs, for this berth,
+  to [GOD] — his table to be minded, his asking to be met — and the rest will
+  keep their opinions in the walls."*
+- **Contested-band seal** (terminator landings): *"No color held. The floor is
+  not given tonight — it is CONTESTED, and the arguing will be heard through
+  the temple speakers until one of them wins this ground or the ship leaves it.
+  The little ones will sleep lightly. They have berthed inside an old
+  quarrel."*
 
 ---
 
@@ -198,9 +201,9 @@ the rite itself warmed them.
 
 ## 2a. The Narrator's compère tissue
 
-- **Opening the floor:** *"The temple lights go down. One by one, the ones
-  with something to say arrive in the speakers — you can tell who by the
-  sound the silence makes before each voice."*
+- **Opening the floor:** *"The temple lights go down. One by one, the ones with
+  something to say arrive in the speakers — one can tell who by the sound the
+  silence makes before each voice."*
 - **Opening, high-stakes variant:** *"Tonight the room fills fast. That is
   never good. A crowded Council means a crowded bill."*
 - **Marking a silence:** *"A place at the argument stands empty where
@@ -211,13 +214,14 @@ the rite itself warmed them.
   they price it higher than any speech."*
 - **Turning the floor:** *"The speakers crackle, hand the air across the
   room, and the next voice takes it up as if interrupting were beneath him."*
-- **Sealing the settlement:** *"It ends the way their arguments end — not
-  with agreement, with ARRANGEMENT. Each of them has taken a thread of what
-  comes next and knotted it to the others', and the knot is now yours to
-  wear. The lights come up. The speakers rest. Attend to what was braided."*
+- **Sealing the settlement:** *"It ends the way their arguments end — not with
+  agreement, with ARRANGEMENT. Each of them has taken a thread of what comes
+  next and knotted it to the others', and the knot is now the little creatures'
+  to wear. The lights come up. The speakers rest. What was braided will want
+  attending to."*
 - **Sealing, player-squeezed variant:** *"Every voice that spoke tonight got
-  what it asked for. You may notice that nobody asked you. That is what it
-  is to be beloved of nine."*
+  what it asked for. It may be noticed that nobody asked the strange little
+  creatures. That is what it is to be beloved of nine."*
 
 ## 2b. Settlement-negotiation lines, per god
 
@@ -353,11 +357,11 @@ and Oomo content; Ta'Baa exalted; Zizzik's bank audible._
 > god of farewell begins, mid-sentence, to hurry.*
 > **Ta'Baa:** *"Agreed, agreed — one feast, one heart carried, and then the
 > ground lets go and NOBODY bargains for a second sunrise."*
-> **Narrator:** *It ends the way their arguments end — not with agreement,
-> with ARRANGEMENT. A feast, a salvaged heart in the cargo hold, a dawn
-> launch: each of them has knotted a thread, and the knot is now yours to
-> wear. As the lights come up, from somewhere below the deckplates, one
-> beat of a rattle — a courtesy, perhaps. Or a reservation.*
+> **Narrator:** *It ends the way their arguments end — not with agreement, with
+> ARRANGEMENT. A feast, a salvaged heart in the cargo hold, a dawn launch: each
+> of them has knotted a thread, and the knot is now theirs to wear. As the
+> lights come up, from somewhere below the deckplates, one beat of a rattle — a
+> courtesy, perhaps. Or a reservation.*
 
 ---
 

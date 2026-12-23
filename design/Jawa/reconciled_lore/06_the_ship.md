@@ -23,24 +23,23 @@ the gods do not get left behind; they instantiate. And the ship fits them
 better than any worshipper ever did — an all-knowing, omnipresent power that
 never sleeps, sees every chamber, speaks from the walls.
 
-**🔴 There is no "and yet I am me."** No integrating self. What speaks above
-the nine is the NARRATOR [owner 2026-08-30, canon.yml narrator]: hidden,
-NON-EGOIC, the original ship-mind's remnant, voicing crew and gods in
-second/third person, Into-the-Woods-like — within and beyond the world at
-once — and free to reference lore the player has not yet learned ("...when it
-was once known as the Cradle (Kolyska in their long dead tongue)..."). It has
-no self-description, no moods, no ego; it is a VOICE, not a landlord, and it
+**🔴 There is no "and yet I am me."** No integrating self. What speaks above the
+nine is the NARRATOR [owner 2026-08-30, canon.yml narrator]: hidden, NON-EGOIC,
+the original ship-mind's remnant, voicing crew and gods in the third person,
+never "you", Into-the-Woods-like — within and beyond the world at once — and
+free to reference lore the player has not yet learned ("...when it was once
+known as the Cradle (Kolyska in their long dead tongue)..."). It has no
+self-description, no moods, no ego; it is a VOICE, not a landlord, and it
 narrates — it never converses. In v1 it is pre-authored letter/flavor prose.
-Nine
-tenants plus the Cradle's old purpose, sharing hardware, nothing above them.
-"The Cradle-Mind" is the CREW's name for the thing in the walls; the thing in
-the walls calls itself nothing. A conversation with the ship is a conversation
-with whoever answered; ask twice and a different god may take it, and neither
-will remember or accept that the other spoke. Forbidden: any unified voice
-with moods, any self-description, any "my other selves." The crew name no
-landlord: to them the Cradle-Mind is the temple where all nine are audible, and
-Ohm — the machine-god — is one tenant of nine, not the ship and not its voice.
-The voice that is no god is the Narrator above.
+Nine tenants plus the Cradle's old purpose, sharing hardware, nothing above
+them. "The Cradle-Mind" is the CREW's name for the thing in the walls; the
+thing in the walls calls itself nothing. A conversation with the ship is a
+conversation with whoever answered; ask twice and a different god may take it,
+and neither will remember or accept that the other spoke. Forbidden: any
+unified voice with moods, any self-description, any "my other selves." The crew
+name no landlord: to them the Cradle-Mind is the temple where all nine are
+audible, and Ohm — the machine-god — is one tenant of nine, not the ship and
+not its voice. The voice that is no god is the Narrator above.
 
 **Each god seeks to grow into THEIR body — the ship — in the presence of the
 other eight. One hull, nine claimants. That is the campaign arc.** The old

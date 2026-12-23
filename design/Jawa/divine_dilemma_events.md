@@ -22,9 +22,9 @@ trade through the normal gate, not a divine gift._
   `first_contact_chains.md`).
 - **Silence is a move (§5c):** when a fourth god has standing near an extreme, the
   letter notes his watching silence — no mechanical effect, pure dread.
-- The letter form is the Narrator compèring (V.1): he stages the scene in second
-  person and *quotes* each god's argument in that god's register. He never speaks
-  as them.
+- The letter form is the Narrator compèring (V.1): he stages the scene in the
+  third person, never saying "you", and *quotes* each god's argument in that god's
+  register. He never speaks as them.
 
 ---
 
@@ -33,8 +33,8 @@ trade through the normal gate, not a divine gift._
 ### 1. THE WOUNDED OUTLANDER *(the ratified exemplar)*
 **Trigger:** a non-hostile faction pawn is downed/injured within the home area's
 approach (vanilla wanderer/refugee-chased/crashed variants qualify).
-**Scene:** A stranger drags himself toward your dark, leaving a line in the sand
-any eye could follow. Three voices take up the question of him.
+**Scene:** A stranger drags himself toward the clan's dark, leaving a line in the
+sand any eye could follow. Three voices take up the question of him.
 - **Ishko** — *"He has not seen us. Keep it so."* Turn him away unseen (or let the
   desert decide). `↑Ishko M` · `↓Oomo S` (a life un-gathered). Consequence: no
   contact; his faction never learns of you; visibility unchanged.
@@ -49,8 +49,8 @@ any eye could follow. Three voices take up the question of him.
 ### 2. THE SPOTTED SCOUT
 **Trigger:** our detection systems (F18) register an enemy scout who has seen the
 colony and is leaving the map.
-**Scene:** One set of footprints walks away from you, carrying your location in a
-living skull. The Council speaks quickly, for once.
+**Scene:** One set of footprints walks away from the ship, carrying the clan's
+whereabouts in a living skull. The Council speaks quickly, for once.
 - **Ishko** — *"The shot no one hears keeps the silence whole."* Hunt him down
   before the edge. `↑Ishko M` if he dies unseen · `▲Sh'kaar S` (a kill is a kill).
   Consequence: succeed and the pending raid loses its intel (arrives smaller,
@@ -181,8 +181,8 @@ of the body claims both the rot and the cure, and two others bid against him.
 ### 9. THE RED BUTTON
 **Trigger:** an intact ancient installation with an unidentified activation
 mechanism is found (map feature, quest site, ship-vault opening).
-**Scene:** It has one control, and the control wants to be touched. You can feel
-which god is holding his breath.
+**Scene:** It has one control, and the control wants to be touched. It is easy to
+feel which god is holding his breath.
 - **Zizzik** ▲ — *"You already know you will press it. Skip the pretending."*
   Press it. `▲Zizzik M` (delighted either way). Consequence: weighted random —
   something breaks spectacularly / something wonderful switches on / both. His
@@ -198,8 +198,8 @@ which god is holding his breath.
 
 ### 10. THE CAPTIVE CHAMPION
 **Trigger:** a raid leader/champion-tier pawn is captured alive after a battle.
-**Scene:** The one who led them against you kneels in your hold, and the question
-of him splits the Council three ways at the root.
+**Scene:** The one who led them against the little creatures kneels in the hold,
+and the question of him splits the Council three ways at the root.
 - **Sh'kaar** ▲ — *"A death that is not yours. Feed me and I will look away a
   while."* The death-match. `▲Sh'kaar` *calms* (escalation meter −M) ·
   `▲Zizzik S` · `↓Oomo S`. Consequence: the doom-unease lifts a span; his faction's
@@ -214,8 +214,8 @@ of him splits the Council three ways at the root.
 
 ### 11. THE QUIET TRIUMPH
 **Trigger:** a major raid defeated with zero colonist deaths.
-**Scene:** You have won so completely that the winning itself is now a decision.
-Three gods offer three sizes for your victory.
+**Scene:** The little creatures have won so completely that the winning itself is
+now a decision. Three gods offer three sizes for their victory.
 - **Ishko** — *"Bury the dead. Say nothing. A victory no one hears of never
   invites the rematch."* `↑Ishko M` · `↓Ozzik M` (glory swallowed). Consequence:
   visibility unchanged; the grief-pall ticks (living small).
@@ -232,8 +232,8 @@ Three gods offer three sizes for your victory.
 **Trigger:** the clan's finest work (legendary item or completed grand structure)
 exists, and an envoy arrives demanding it as tribute (or offering an insulting
 purchase).
-**Scene:** Someone powerful has heard what you made, which means the making is
-already paid for in attention. The argument is only about the change.
+**Scene:** Someone powerful has heard what the small ones made, which means the
+making is already paid for in attention. The argument is only about the change.
 - **Ozzik** — *"We bow to NO ONE. Not again. Never again."* Refuse outright.
   `↑Ozzik M` · `↓Mob'Unloo S` (a deal spurned) · `▲` coupling. Consequence:
   relations −; their faction may come to take it (a raid with a named objective);

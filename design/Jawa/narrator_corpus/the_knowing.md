@@ -26,9 +26,9 @@ letter:
 > yet other places where relevance guides. To remember one thing is to
 > remember others too, or at least recognize their absence."*
 
-Frame rules inherited whole from `narrator_frame.md`: second person, always;
-no "I"; unrevealed lore in subordinate clauses, remembered rather than
-explained; the Narrator reports gods and never speaks as one.
+Frame rules inherited whole from `narrator_frame.md`: third person, always;
+never "you" and never "I"; unrevealed lore in subordinate clauses, remembered
+rather than explained; the Narrator reports gods and never speaks as one.
 
 ## 2. The shape of an integration letter
 

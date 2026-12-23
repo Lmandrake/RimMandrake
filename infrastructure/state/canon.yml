@@ -1873,6 +1873,18 @@ narrator:
     belongs to the Narrator; plain-fact game text gets none (see
     game_fact_voice). Consistent with Sondheim/within-and-beyond, "the
     short ones" humor, and the no-integrating-self law.
+  third_person_ruled: true
+  third_person_src: >
+    Owner, 2026-12-23, by card, verbatim: "It doesn't call itself that. It just
+    speaks, and it speaks of itself in the third person as well as everything
+    else in the third person. Refers to the Jawas as the strange little
+    creatures and seems kind of melancholy and sad and has some memories of
+    what happened before and some memories of what's going on now." Typed:
+    "The narrator was supposed to be male actually." Card picked the same day
+    for the written lines: "Rewrite all without "you"". AMENDS the 2026-08-30
+    entry: no Narrator line is in the second person and none says "I". A god
+    may still say "you" in his own voice. Voice rules:
+    design/Jawa/narrator_corpus/narrator_frame.md section 1.
 game_fact_voice:
   ruled: true
   src: >

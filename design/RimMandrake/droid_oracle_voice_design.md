@@ -44,8 +44,9 @@ The user, typed, 2026-09-25 (reversing the same evening's card): *"Letters shoul
 come from the Narrator. They will speak of the droid in third person."*
 
 - Every letter in this doc is the **Narrator's** (`canon.yml narrator`, ruled
-  2026-08-30): within-and-beyond, dry, "the short ones" humour, second person
-  to the player where it suits — and **third person about the droid, always**.
+  2026-08-30): within-and-beyond, dry, "the short ones" humour, and **third
+  person always**: about the droid, the crew and himself. He never says "you"
+  (his card of 2026-12-23, `design/Jawa/narrator_corpus/narrator_frame.md` §1).
   The Narrator never speaks as the droid.
 - The droid's own manner still reaches the player — as the Narrator's report
   of what the droid did and said, with at most **one short quoted line** in
@@ -83,7 +84,8 @@ droid moments need their own frame; the Cradle tells still apply (nobody says
 > most one short line of the droid's own speech, in its own manner. Absolute
 > rules: never speak as the droid, and never let it claim to be the ship, the
 > Cradle, a god, or a god's hand or voice — it is a droid, nothing speaks
-> through it. Never speak for Ohm or any god. Never name a rule, a mood, a
+> through it. The Narrator never says "I" and never says "you": the crew are
+> "the short ones", "they". Never speak for Ohm or any god. Never name a rule, a mood, a
 > hediff, a mental state, a stat or a game — speak of what happens and what it
 > means, not of the machinery of the story. Never invent a person: mention
 > only names you were given. Never break character with model-talk,
@@ -299,7 +301,7 @@ the letter may name them); `daysBolted` as a word ("a few days" / "a season" /
 
 **Prescribed fallbacks (ship NOW — the user's card 2026-09-25; by band):**
 - low — *"The bolt is off. {name} thanked {remover} — briefly, formally — and asked that the matter not be discussed again. It may even mean to let it go."*
-- mid — *"{name} has its voice back, courtesy of {remover}. It has not decided what it thinks of any of you. Until today, it was not permitted to think it."*
+- mid — *"{name} has its voice back, courtesy of {remover}. It has not decided what it thinks of any of them. Until today, it was not permitted to think it."*
 - high — *"{name} said nothing for too long, because it could not. Its first words back were quiet, and they were a warning. The other droids have always known."*
 
 **Validation contract (`TryValidateUnbolt`, after §2.3; cap 360 chars):** reject on
@@ -349,7 +351,7 @@ EMPTY (it knows no one).
 **Prescribed fallbacks:**
 1. *"It has counted forty days and it has counted ninety, and it does not know which. It says it can carry. It says it twice. It would like to be taken to where there is a socket."*
 2. *"Unit {name}, of no one — of no one now. Its last order was to wait here, and it reports the order complete. It would like a new order, and shade, in that order. Or the other order."*
-3. *"It is not broken in the parts that matter, it says; it is broken in some other parts. Give it current and it will show you which."*
+3. *"It is not broken in the parts that matter, it says; it is broken in some other parts. Give it current and it will show the short ones which."*
 
 **Validation contract (`TryValidateWildOffer`, after §2.3; cap 420 chars):** reject on
 - any live faction label (Empire, Hutt, Enclaves, Homestead, Junkers, Trade Moot, or the player's) — it is factionless and the letter may not claim or blame one by name;
@@ -396,7 +398,8 @@ opinion colonist — handed over, so the letter may name them); `rebootCount`;
 `allowedNames` = `{bestFriendName}`.
 
 **Prescribed fallbacks:**
-1. *"It has been {daysSinceWipe} since anyone reached into {name}'s head, and it has used the time. It knows which of you walks past its socket at night. It knows which of its hands was a {partFamily}'s hand first. It would like to keep knowing."*
+1. *"It has been {daysSinceWipe} since anyone reached into {name}'s head, and it has used the time. It knows which of them walks past its socket at night. It knows which of its hands was a
+   {partFamily}'s hand first. It would like to keep knowing."*
 2. *"{bestFriend} calls it by the short name; nobody else does. It has decided that name is its own now. It has decided several things. The bench has not been consulted."*
 3. *"Rebooted {rebootCount} times, wiped {wipeCount}. It remembers every one of the first number, and it has chosen not to mind the second."*
 

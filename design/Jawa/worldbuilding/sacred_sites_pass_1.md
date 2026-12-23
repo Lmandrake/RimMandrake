@@ -187,42 +187,41 @@ them, C# required to wire them — see §5):**
 
 ## 5. Landing-judgment flavor text — drafted for real (safe, bounded, no new mechanics)
 
-Voice per the 2026-08-30 Narrator ruling (`divine_satiation_engine.md`, "Ruling
-2026-08-30 — the Narrator"): hidden, non-egoic, second person, free to reference unrevealed
+Voice per the 2026-08-30 Narrator ruling (`divine_satiation_engine.md`, "Ruling 2026-08-30 —
+the Narrator"): hidden, non-egoic, third person, never "you", free to reference unrevealed
 lore, Into-the-Woods register. These are landing-only openers — the first line the player
 reads after `Page_SelectStartingSite`, before any other judgment content. Six drafted,
 covering the extremes and two contested cases from §2:
 
-> **Deep dayside (arc <30, e.g. Anvil/Scorch/Rust Cathedral vicinity):**
-> "The ship settles onto ground that has never once been shadowed. Something vast and
-> white-hot notes your arrival without hurry — it has always known you would come here
+> **Deep dayside (arc <30, e.g. Anvil/Scorch/Rust Cathedral vicinity):** "The ship settles
+> onto ground that has never once been shadowed. Something vast and white-hot notes the
+> little creatures' arrival without hurry — it has always known they would come here
 > eventually. Everyone does, in the end."
 
-> **Volcanic Sh'kaar site (Scald rim):**
-> "Steam rises where the mountain bleeds. This is a forge, not a shore — the water here was
-> never meant for drinking, only for boiling. Something in the rock is pleased that you
-> noticed the difference."
+> **Volcanic Sh'kaar site (Scald rim):** "Steam rises where the mountain bleeds. This is a
+> forge, not a shore — the water here was never meant for drinking, only for boiling.
+> Something in the rock is pleased that the small ones noticed the difference."
 
 > **Oasis (Oomo archetype):**
 > "A single trembling drop holds itself against the whole desert's want to drink it. The
 > ship's hull throws its shadow across the water and does not spill a drop of its own — a
 > good beginning, and it is noticed as one."
 
-> **Terminator / contested (Twilight Sea, Grey Sea, mycoid belt):**
-> "Two arguments are already being made about this ground before you have unpacked a
-> single crate — one voice claims the long light, the other the long dark, and neither will
-> yield the seam between them. You have landed in the argument itself."
+> **Terminator / contested (Twilight Sea, Grey Sea, mycoid belt):** "Two arguments are
+> already being made about this ground before a single crate is unpacked — one voice claims
+> the long light, the other the long dark, and neither will yield the seam between them. The
+> strange little creatures have landed in the argument itself."
 
-> **Deep nightside (Ishko country, Umbra):**
-> "No sun has ever touched this ground and none ever will. A pair of eyes that were already
-> here before you arrived seem, for a moment, almost approving — you have found the one
-> place on this world that agrees with hiding."
+> **Deep nightside (Ishko country, Umbra):** "No sun has ever touched this ground and none
+> ever will. A pair of eyes that were already here before the ship arrived seem, for a
+> moment, almost approving — the little ones have found the one place on this world that
+> agrees with hiding."
 
-> **The Kiln (Zizzik/Mob'Unloo contest):**
-> "Five tiles of dead flat ground sit inside eight hundred tiles of ordinary sand, and nothing
-> has grown here since a manifest was cleared that should never have been signed. The
-> rattle you cannot locate is quieter here than anywhere else on the planet — as if it
-> already did its worst work in this one place and is, for now, satisfied."
+> **The Kiln (Zizzik/Mob'Unloo contest):** "Five tiles of dead flat ground sit inside eight
+> hundred tiles of ordinary sand, and nothing has grown here since a manifest was cleared
+> that should never have been signed. The rattle no one can locate is quieter here than
+> anywhere else on the planet — as if it already did its worst work in this one place and
+> is, for now, satisfied."
 
 These six are reusable templates (biome/landmark-class keyed, not tile-ID keyed) and would
 be the seed set for a full pass once the C# hook exists to select among them.

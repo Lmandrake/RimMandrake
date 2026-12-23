@@ -192,9 +192,9 @@ the ship-mind's remnant, within and beyond the world, humour, "the short ones";
 > the current.
 >
 > The Utinni has remembered how. Holding platforms, inhibitors, the harvesters
-> and the bioferrite generator can now be built. The beast-metal you take from
-> it burns, and the plate you lay from it holds. Chain it well: the more you
-> draw, the harder it pulls.
+> and the bioferrite generator can now be built. The beast-metal taken from it
+> burns, and the plate laid from it holds. It wants chaining well: the more the
+> little ones draw, the harder it pulls.
 
 **Text (Assailant-core signal), swap the first paragraph:**
 

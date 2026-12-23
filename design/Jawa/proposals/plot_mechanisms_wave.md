@@ -96,8 +96,8 @@ fast, water is the object, offworld tech is destroyed not looted, fire is a
 tool; Junkers: arrive second and kill whoever arrived first, a casket is a
 biography, corpses are stock; Blackstar: hostile only because someone paid,
 professionals under the Code) + the Narrator's register (`narrator_corpus`),
-because the letter is HIS voice describing THEM, in the second person, free to
-reference unrevealed lore.
+because the letter is HIS voice describing THEM, in the third person, never
+"you", free to reference unrevealed lore.
 
 **User turn — a single JSON `DATA` block, every free-text field fenced as
 inert (the wiring spec's injection rule):**
