@@ -6,9 +6,9 @@ Tribes 0.2.3, passed on 2026-12-21. The Tusken cast's pictures are by guy762 (Ko
 sand is the same file as Stillsand's.
 Run: python3 src/RimUtinni/PyrelandsMechanics/copy_walked_art.py [path of the hansolo clone]
 """
+import argparse
 import os
 import subprocess
-import sys
 
 COMMIT = "f4e5dd15b"
 MOD = "runs/Pyrelands-20261218T222406Z/mod/"
@@ -18,7 +18,9 @@ TREES = {"PyrelandsMechanics/CastTusken/Textures": "RimUtinni/PyrelandsMechanics
 
 
 def main():
-    clone = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/hansolo")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("clone", nargs="?", default="~/hansolo", help="the hansolo clone to read (default: %(default)s)")
+    clone = os.path.expanduser(ap.parse_args().clone)
 
     def git(*a):
         return subprocess.run(["git", "-C", clone, *a], check=True, stdout=subprocess.PIPE).stdout
