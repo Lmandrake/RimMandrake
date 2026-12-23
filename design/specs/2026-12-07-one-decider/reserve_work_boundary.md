@@ -39,6 +39,8 @@ adds no trial runner, art workflow or second account policy.
   is not ready work. Existing reserve offers park when Burn Mode ends, the switch goes
   off, the router stops binding, or normal work can use the same pool. Routing
   checks the account again, including step-3 starts and bundled members.
+  The Workshop lane starts a Claude reserve job only on the machine that the plan named, else the job waits
+  (`selftest_router_binds.t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account`).
 - **stalled_reserve_work_rings_operations.** After stalled_s without admission or recorded job progress, eligible sources
   with positive measured risk signal Operations. The signal names the pool, reset and actual blocker. Repeated
   signals share one incident; recovery stops the signal and the normal incident

@@ -2832,10 +2832,20 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         from work_router import workshop_host
+        import reserve_work as RW
 
+        # A reserve job spends one expiring account, so it starts only on the machine the plan gave it (that account
+        # is live there). Host-first moved two to another account (2026-12-23, incident reserve-work:steven).
+        pool_host = (row.get("router_route") or {}).get("machine") if RW.is_reserve(iid) else None
+        if pool_host == "Archmagi":
+            gated = dict(gated, needs="archmagi (its expiring account is live there)")
         exclude_host = recovery.get("exclude_host") if recovery else None
         host, hwhy = workshop_host("claude", cfg, facts, gated, placed,
                                    **({"exclude": exclude_host} if exclude_host else {}))
+        if pool_host and (host or "Archmagi") != pool_host:
+            put("router_waits", "reserve work waits for %s, where its expiring account is live: %s" % (
+                _shown(pool_host), hwhy or "the lane placed it on %s" % _shown(host or "Archmagi")))
+            continue
         if not host and exclude_host == "Archmagi":
             put("handoff_wait", "the work router found no alternate host: %s" % (hwhy or "none configured"))
             continue

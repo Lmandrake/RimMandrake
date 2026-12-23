@@ -1315,6 +1315,8 @@ def _load_wait_text(name, host):
 
 def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     """-> why Claude host `name` cannot take `offer` now, naming the account or load line, else None when open."""
+    if not host:    # reserve_work.pool_snapshot leaves out a machine on another account; its load was not misread
+        return f"{_shown(name)}: not in this reading's machines (another account is live there, or it was not read)"
     if host.get("claude_pause"):
         return f"{_shown(name)}: {host['claude_pause']}"
     if cmark:

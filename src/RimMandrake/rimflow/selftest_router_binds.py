@@ -562,6 +562,28 @@ def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
     assert "COULD NOT LOOK" in ((st_unb.get("codex_lane") or {}).get("gemini_takes_why") or ""), st_unb.get("codex_lane")
 
 
+def t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account():
+    """Danger (2026-12-23, incident reserve-work:steven): the plan gave two reserve jobs to Archmagi, whose live account
+    was expiring, and the lane's host-first rule started both on SteveDesktop, so they spent another account."""
+    steve, iid = "SteveDesktop", "RIMMANDRAKE_RESERVE_OLD_TICKETS_0123456789ABCDEF"
+    room = {steve: {"live": 0, "left": 50, "gate": True, "pool_more": 5}}
+    full = {steve: dict(room[steve], gate=False, gate_why="the plan refused it")}
+    # (item, the plan's machine, the host readings) -> (decision, started on SteveDesktop); the reading names the host in its reason
+    for item, machine, hosts, want in ((iid, ARCH, room, ("would_launch", False)),
+                                       (iid, steve, room, ("would_launch", True)),
+                                       (iid, steve, full, ("router_waits", False)),
+                                       ("NORMAL", ARCH, room, ("would_launch", True))):   # host-first stands for the rest
+        t = _Tick(plan={"rows": [_row(item, "Claude", "room", machine=machine)]})
+        fx = t.fx({item: _item()})
+        base = fx["facts"]
+        fx["facts"] = lambda st: dict(base(st), hosts=hosts)
+        _fresh()
+        rd = LD.tick(dict(_cfg(), hosts={steve: {"max_live": 3}}), False, fx=fx, now=NOW)
+        row = rd["items"][item]
+        on_steve = "; on %s: the host goes first" % LD._shown(steve) in row["why"]
+        assert (row["decision"], on_steve) == want, (item, machine, want, row)
+
+
 def main():
     tests = [t_a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch,
              t_a_gemini_route_uses_the_plans_work_desktop,
@@ -578,7 +600,8 @@ def main():
              t_a_work_bundle_is_asked_once_not_member_by_member,
              t_a_kind_bundle_is_asked_member_by_member,
              t_a_gemini_order_with_a_check_gets_a_route,
-             t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason]
+             t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason,
+             t_a_reserve_job_starts_only_on_the_machine_of_its_expiring_account]
     failed = 0
     try:
         for test in tests:
