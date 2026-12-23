@@ -191,6 +191,43 @@ def t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings():
               "the shared timer text is installed and only that timer starts", sc.calls)
 
 
+def _gb(v):
+    return float(v[:-1]) if v.endswith("G") else None
+
+
+def t_every_tmux_run_is_bounded():
+    """2026-12-22 15:03 PST: one HanSolo run's validation.py started itself without end; 1036 dotnet lines took 58 GB and
+    Guardian's Linux was dead for 40 min. Every tmux run gets a memory and a process bound, on both machines."""
+    name = "tmux-spawn-.scope.d/50-run-bound.conf"
+    for host in ("SteveDesktop", "Archmagi"):
+        with tempfile.TemporaryDirectory() as tmp:
+            old_host, socket.gethostname = socket.gethostname, lambda: host
+            try:
+                rc = OC.install([], apply=True, dest=Path(tmp), sc=FakeSC(), out=lambda _: None)
+                lost = OC.installed_units(tmp)
+            finally:
+                socket.gethostname = old_host
+            text = lost.get(name) or ""
+            eff = OC.effective(text)
+            mem, swap = _gb(eff.get("MemoryMax", ["0"])[-1]), _gb(eff.get("MemorySwapMax", ["0"])[-1])
+            check(rc == 0 and mem and swap and mem + swap <= 14 and int(eff.get("TasksMax", ["0"])[-1]) >= 3480,
+                  "a tmux run on %s may take at most half of the 28 GB machine, and 10 times its measured tasks" % host, eff)
+            check(eff.get("OOMPolicy", [])[-1:] == ["continue"], "a run past its bound loses a process, not the run", eff)
+
+
+def t_guardian_keeps_memory_for_its_system():
+    f = OC.UNIT_DIR.parents[3] / "infrastructure/stevedesktop/user_bound/50-rm-user-bound.conf"
+    eff = OC.effective(f.read_text()) if f.is_file() else {}
+    mem = _gb(eff.get("MemoryMax", ["0"])[-1])
+    check(mem and mem <= 25, "all runs of Guardian together leave 3 GB of its 28 GB to ssh and the system", eff)
+
+
+def t_guardian_refresh_runs_blind_tests_rarely():
+    f = OC.UNIT_DIR / "stevedesktop/rm-door-reads-refresh.service.d/90-stevedesktop.conf"
+    env = OC.effective(f.read_text()).get("Environment", []) if f.is_file() else []
+    check("RM_REFRESH_BLIND_EVERY_S=21600" in env, "Guardian's refresh runs the blind tests at most every 6 h", env)
+
+
 def t_refresh_survives_a_test_oom_kill():
     name = "rm-door-reads-refresh.service"
     folder = OC.folder_units()
@@ -317,6 +354,9 @@ def main():
     t_install_writes_only_what_differs_and_never_over_a_mask()
     t_every_folder_clock_runs_from_the_deploy()
     t_stevedesktop_installs_the_shared_timer_and_its_own_service_settings()
+    t_every_tmux_run_is_bounded()
+    t_guardian_keeps_memory_for_its_system()
+    t_guardian_refresh_runs_blind_tests_rarely()
     t_refresh_survives_a_test_oom_kill()
     t_a_sync_at_start_outlasts_its_git_guard()
     t_test_throwaway_units_are_not_judged()

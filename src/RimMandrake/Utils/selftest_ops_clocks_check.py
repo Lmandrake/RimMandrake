@@ -210,6 +210,9 @@ with tempfile.TemporaryDirectory() as tmp:
     lock = Path(tmp) / "locked"
     lock.mkdir()
     units = shutil.copytree(OC.UNIT_DIR, Path(tmp) / "installed")
+    for n, text in OC.host_folder_units().items():      # on Guardian its own unit texts are installed over the shared ones
+        (units / n).parent.mkdir(parents=True, exist_ok=True)
+        (units / n).write_text(text, encoding="utf-8")
     env = {"RM_OPS_DEPLOY": str(lock), "RM_OPS_SNAPSHOT": str(Path(tmp) / "missing.json"),
            "RM_UNIT_INSTALL_DIR": str(units)}
     with patch.dict(os.environ, env), patch.object(OC, "readable", return_value=False), \

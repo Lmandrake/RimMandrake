@@ -67,6 +67,10 @@ TIP_WAIT_S = 610
 # budget: while 18-55% of CPU was idle (design/specs/2026-12-06-archmagi-load/measurement.md); evidence=each selftest spawns
 # budget: ~1-1.5 runnable tasks, so 3 concurrent checks fill 4 cores without CFS throttling or 8 GiB memory thrash
 VERIFIER_MAX_WORKERS = 3
+# Seconds between two runs of the blind tests on this machine; absent or 0: after every landing on the pipeline. A blind
+# test makes no record that the door can use; the machine whose refresh runs them each time is Archmagi, and Guardian's
+# unit sets 21600 (systemd/stevedesktop/rm-door-reads-refresh.service.d).
+BLIND_EVERY_ENV = "RM_REFRESH_BLIND_EVERY_S"
 BOUNDED_ENV = "RM_REFRESH_BOUNDED"   # "1": the unit's slice bounds this run; the load line does not stop it
 # a peer's fetch or push in the same clone won the ref update (the ops deploy is shared by many timers; rm-door-reads-
 # refresh exit 3 on 2026-12-03 14:13 PST). As land.sh: three losses in a row are a real fetch fault.
@@ -121,6 +125,12 @@ def take_bounded():
     b = bounded()
     os.environ.pop(BOUNDED_ENV, None)
     return b
+
+
+def take_blind_every():
+    """-> BLIND_EVERY_ENV in seconds, and the variable taken out of the environment of the tests, as take_bounded does."""
+    v = os.environ.pop(BLIND_EVERY_ENV, "").strip()
+    return float(v) if v else 0.0
 
 
 def _load_stop(bounded_run=None):
@@ -220,9 +230,11 @@ def _run(tree, checks, timeout_s, max_workers=6):
         return {t: e.outputs.get(t, str(e)) for t in e.reds}, unmeasured
 
 
-def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=print, bounded_run=None):
+def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=print, bounded_run=None,
+            blind_every_s=0.0):
     """One refresh of the read records of `top`'s origin/main. -> the reading (also written to reading.json).
-    bounded_run: the run's flag from take_bounded (main); None reads the environment."""
+    bounded_run: the run's flag from take_bounded (main); None reads the environment.
+    blind_every_s: the least time between two runs of the blind tests (take_blind_every)."""
     if bounded_run is None:
         bounded_run = bounded()
     state_dir = state_dir or os.path.join(P.RM_ROOT, STATE)
@@ -230,7 +242,7 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
     alarm = alarm or P.tree_red_alarm
     t0 = time.monotonic()
     reading = {"at": _now(), "sha": None, "prev_sha": None, "tests": 0, "fresh_before": 0, "stale_before": 0,
-               "none_before": 0, "blind": 0, "ran": [], "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
+               "none_before": 0, "blind": 0, "ran": [], "blind_waits": False, "made_fresh": 0, "red": [], "flaky": [], "stopped": None,
                "unmeasured": [], "unrecorded": [], "could_not_look": None, "bounded": bounded_run, "newest": None, "last_pass": None,
                "oldest_uncovered_s": None, "oldest_uncovered": None, "gave_way": 0, "gave_way_s": 0.0}
     lock = os.open(os.path.join(state_dir, "refresh.lock"), os.O_CREAT | os.O_RDWR, 0o644)
@@ -268,7 +280,8 @@ def refresh(top, *, state_dir=None, alarm=None, fetch=True, batch=BATCH, say=pri
                 say("door_reads_refresh: a tip check waits: the verifier lock goes to it, and this run goes on after it")
                 reading["gave_way"] += 1
                 reading["gave_way_s"] = round(reading["gave_way_s"] + give_way(vlock, root), 1)
-            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run, between=gives_way)
+            _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run, between=gives_way,
+                          blind_every_s=blind_every_s)
         if reading["sha"] and not reading["stopped"] and not reading["could_not_look"]:
             state.update(sha=reading["sha"], at=reading["at"], finished=True,
                          last_pass={"sha": reading["sha"], "at": reading["at"]})
@@ -336,7 +349,8 @@ def _pass_tip(top, state, newest, legacy):
     return newest
 
 
-def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None, between=None):
+def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bounded_run=None, between=None,
+                  blind_every_s=0.0):
     if fetch:
         r = _fetch(top)
         if r.returncode:
@@ -377,13 +391,19 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
         # ledger-only or journal-only commits), do not re-run permanently blind tests (50-87 tests, 17-25 min every 5 min).
         run_blind = True
         last_pass = state.get("last_pass")
-        prev_pass = last_pass.get("sha") if isinstance(last_pass, dict) else None
+        # blind_sha: the tip the blind tests last ran at. A pass that let them wait is a last_pass that did not cover them.
+        prev_pass = state.get("blind_sha") or (last_pass.get("sha") if isinstance(last_pass, dict) else None)
         if prev_pass and prev_pass != sha and \
                 P.run(top, "merge-base", "--is-ancestor", prev_pass, sha, check=False).returncode == 0:
             idiff = P.run(top, "diff", "--name-only", "--no-renames", "-z", prev_pass, sha, check=False)
             if idiff.returncode == 0:
                 inc_changed = [x for x in (idiff.stdout or "").split("\0") if x]
                 run_blind = P.pipeline_scope(inc_changed, cfg)
+        if run_blind and not legacy and state.get("tip_blind") != sha and \
+                0 <= time.time() - state.get("blind_at", 0) < blind_every_s:
+            run_blind, reading["blind_waits"] = False, True
+        if run_blind:
+            state["tip_blind"] = sha        # a pass that a stop cut goes on with its blind tests
         todo = [c for c in tests if c["test"] not in done and (
             before[c["test"]] in ("stale", "none") or
             (not legacy and ((run_blind and before[c["test"]] == "blind") or c["test"] in reds)))]
@@ -436,6 +456,8 @@ def _refresh_tree(top, reading, alarm, fetch, batch, say, state, state_path, bou
             state["done"] = sorted(done)
             _write_json(state_path, state)
             _beat(state_path)
+        if run_blind and not reading["stopped"]:
+            state.update(blind_sha=sha, blind_at=time.time())
         after = _states(store, todo, blobs)
         reading["made_fresh"] = sum(after[c["test"]] == "fresh" for c in todo)
 
@@ -457,7 +479,7 @@ def main(argv=None):
         os.environ.pop(k, None)
     top = a.top or P.toplevel(os.path.dirname(os.path.abspath(__file__)))
     try:
-        reading = refresh(top, bounded_run=take_bounded())
+        reading = refresh(top, bounded_run=take_bounded(), blind_every_s=take_blind_every())
     except (P.Refuse, OSError) as e:
         print("door_reads_refresh: COULD NOT LOOK: %s" % e)
         return 3

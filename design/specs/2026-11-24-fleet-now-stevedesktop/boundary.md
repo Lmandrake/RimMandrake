@@ -57,12 +57,18 @@ of its name in `src/RimMandrake/Utils/selftest_steve_reading.py`.
 - **steve-one-ssh-per-probe.** No second ssh inside `PROBE_EVERY`; the machine, game, lock and service readings share it.
 - **steve-view-for-augur.** Each probe writes the decoded `view` block (schema `augur.remote_host/1`). A view that cannot
   be decoded is written as unknown with the cause, and the probe still writes its file.
+- **steve-silent-linux-rings-once.** Two failed probes in a row and more than `SILENT_S` since the last answer make one
+  `GUARDIAN` line in the Conductor log. The line says how long, the cause of the last failure, and whether Windows answers. The next answer writes one more line. A line that could not be written stays owed. Evidence: on
+  2026-12-22 Guardian's Linux was dead from 15:06 to 15:45 PST; the log got one line about a publish reading at 15:11.
 - **steve-check-tells-old-unread-and-decoded-apart.** `--check` prints the file's age and its verdict: 0 for fresh and
   decoded, 1 for absent, unreadable, old, or a machine that is unknown, each with its own words.
 
 ## LIMITS
 
 - **STEVE_STALE, 1800 s.** Danger: an old figure reads as current. Measured need: the probe writes each 180 s; ten missed probes.
+
+- **SILENT_S, 300 s, and two failed probes.** Danger: Guardian's Linux is dead and nobody is told. The limit ends no work. One failed
+  probe is common under load, so one alone never rings.
 
 ## LIFE CYCLES (a move not listed here is a defect)
 

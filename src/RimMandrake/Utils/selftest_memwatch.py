@@ -85,7 +85,13 @@ def fleet_tests():
             win.kill()
 
 
+def run_tests():
+    """The tmux runs (HanSolo) are watched beside the seats: on 2026-12-22 one took 58 GB and no reading named it."""
+    ok(any(str(r).endswith("/app.slice/app-tmux.slice") for r in memwatch.DEFAULT_ROOTS), "the tmux runs' slice is a default root")
+
+
 def main():
+    run_tests()
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         seats = t / "claude-seats.slice"

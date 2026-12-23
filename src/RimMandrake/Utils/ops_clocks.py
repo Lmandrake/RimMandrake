@@ -63,8 +63,8 @@ def deploy(conf=None):
 # (design/specs/2026-11-22-units-one-folder/boundary.md).
 UNIT_DIR = HERE / "systemd"
 HOST_UNIT_DIRS = {"stevedesktop": UNIT_DIR / "stevedesktop"}
-UNIT_SUFFIXES = (".service", ".timer", ".path", ".slice", ".socket", ".target")
-INSTALL_GLOBS = UNIT_GLOBS + ("claude-seats*",)
+UNIT_SUFFIXES = (".service", ".timer", ".path", ".slice", ".socket", ".target", ".scope")
+INSTALL_GLOBS = UNIT_GLOBS + ("claude-seats*", "tmux-spawn-*")
 THROWAWAY = ("testq-selftestthrow-*", "rm-probe-*")   # selftests make and remove these in the real install dir
 MASK = object()                                       # an installed name that is a symlink to /dev/null
 SECTION = re.compile(r"^\[(Service|Timer|Path|Slice|Socket)\]\s*$", re.M)

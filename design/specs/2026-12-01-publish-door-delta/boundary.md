@@ -118,6 +118,12 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **refresh_skips_blind_tests_on_non_pipeline_changes.** When `last_pass` already ran blind tests and `last_pass..sha`
   touches no `pipeline_scope` path (e.g., ledger-only or journal-only commits), the refresh skips re-running permanently
   blind records (`stale`, `none`, and `reds` still run). Any `pipeline_scope` change re-runs blind records as before.
+- **refresh_runs_blind_tests_no_oftener_than_its_setting.** With `RM_REFRESH_BLIND_EVERY_S` set, the refresh lets the blind
+  tests wait until that many seconds after their last run; the reading says `blind_waits`. A pipeline change that they waited
+  out stays owed: the comparison starts at the tip they last ran at (`blind_sha`). Stale, missing and red tests never wait.
+  Guardian's unit sets 21600 s: a blind test makes no record that the door can use, and Archmagi's refresh runs each one
+  after every pipeline landing. Evidence: Guardian's pass of 2026-12-22 14:24 PST ran 121 tests, 112 of them blind, in 46
+  processor-minutes and made 5 records.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path
   named by its failure, even when the hook missed that path. A comparable red refuses when the change touches
   the check or a reported input. An unrelated change can pass, and a green repair can land. An unreadable

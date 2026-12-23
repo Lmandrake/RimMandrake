@@ -13,7 +13,7 @@ What it reads, per cgroup: memory.events (high/max/oom/oom_kill/oom_group_kill â
 HIERARCHICAL in cgroup v2, so a seat's count includes its tool cgroup's), memory.current,
 memory.peak, memory.max, memory.swap.current, memory.stat (anon, file, shmem, file_dirty,
 file_writeback) and memory.pressure (some/full avg10). Which cgroups: each watched root
-(claude-seats.slice, rm.slice/rm-harness.slice), every *.scope under it, and each
+(claude-seats.slice, rm.slice/rm-harness.slice, app.slice/app-tmux.slice), every *.scope under it, and each
 scope's direct children (claude-code-bash = the tool cgroup, seat = Claude itself).
 
 What it writes (outside git â€” a timer must not dirty a seat clone, see DEVIATION below):
@@ -62,7 +62,8 @@ from pathlib import Path
 
 UID = os.getuid()
 USER_CG = Path(f"/sys/fs/cgroup/user.slice/user-{UID}.slice/user@{UID}.service")
-DEFAULT_ROOTS = (USER_CG / "claude.slice/claude-seats.slice", USER_CG / "rm.slice/rm-harness.slice")
+DEFAULT_ROOTS = (USER_CG / "claude.slice/claude-seats.slice", USER_CG / "rm.slice/rm-harness.slice",
+                 USER_CG / "app.slice/app-tmux.slice")      # the HanSolo runs, one scope each
 TOAST_ROOT_NAME = "claude-seats.slice"
 DEFAULT_TMPFS = ("/tmp", "/dev/shm", f"/run/user/{UID}")
 EVENT_KEYS = ("high", "max", "oom", "oom_kill", "oom_group_kill")
@@ -379,7 +380,7 @@ def main(argv=None) -> int:
         print("memwatch host sampling is retired (design 08 P5); use `telemetry health` / `telemetry at`")
         return 0
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", action="append", help="cgroup root to watch (repeatable); default: the two slices")
+    ap.add_argument("--root", action="append", help="cgroup root to watch (repeatable); default: the three slices")
     ap.add_argument("--tmpfs", action="append", help="tmpfs mount to scan on alert (repeatable)")
     ap.add_argument("--state-dir", type=Path, default=None)
     ap.add_argument("--shmem-gb", type=float, default=2.0)

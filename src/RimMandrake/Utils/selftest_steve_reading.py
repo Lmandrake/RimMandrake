@@ -53,6 +53,7 @@ class Fake(R.Env):
 
     def __init__(self):
         self.clock, self.calls, self.fail, self.reading = NOW, [], False, good()
+        self.told, self.log_broken, self.lan = [], False, None
         self.files = {R.TESTQ + "/running/r0.json": {"job": job("J-run0"), "sent": iso(NOW - 60), "attempt": "J-run0.a1", "host": "stevedesktop"},
                       R.TESTQ + "/running/r9.json": {"job": job("J-arch"), "sent": iso(NOW - 60), "attempt": "J-arch.a1", "host": "archmagi"},
                       R.TESTQ + "/pending/p0.json": job("J-wait0", lane="stevedesktop")}
@@ -68,7 +69,12 @@ class Fake(R.Env):
         raise R.Unmeasured("no tailscale in a selftest")
 
     def port_open(self, host, port=22):
-        return not self.fail
+        return not self.fail if self.lan is None else self.lan
+
+    def tell(self, text, now):
+        if self.log_broken:
+            raise OSError("the log is not there")
+        self.told.append(text)
 
     def read_json(self, path):
         if path not in self.files:
@@ -468,13 +474,54 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
         assert r.returncode == 1 and "UNMEASURED" in r.stdout and "ZeroDivisionError" in r.stdout and "decoded" not in r.stdout, r
 
 
+def t_steve_silent_linux_rings_once():
+    """2026-12-22 15:06 to 15:45 PST Guardian's Linux was dead with Windows up; the Conductor log got one line about a publish
+    reading. Two failed probes in a row, more than SILENT_S after the last answer, write one line; the answer after it one more."""
+    e = Fake()
+    R.probe_steve(e)
+    assert e.told == [], e.told
+    e.fail, e.lan = True, True
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    assert e.told == [], "one failed probe is not a dead machine: %s" % e.told
+    e.clock += R.PROBE_EVERY
+    e.log_broken = True
+    R.probe_steve(e)
+    assert e.told == [], e.told
+    e.log_broken = False
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)         # the log could not be written the first time: the line is still owed
+    assert len(e.told) == 1 and "Windows answers" in e.told[0] and "9 min" in e.told[0] and "no route" in e.told[0], e.told
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    assert len(e.told) == 1, "one silence is one line: %s" % e.told
+    e.fail = False
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    assert len(e.told) == 2 and "answers again" in e.told[1], e.told
+    e.clock += R.PROBE_EVERY
+    R.probe_steve(e)
+    assert len(e.told) == 2, e.told
+    e.fail, e.lan = True, False
+    for _ in range(2):
+        e.clock += R.PROBE_EVERY
+        R.probe_steve(e)
+    assert len(e.told) == 3 and "Windows does not answer" in e.told[2], e.told
+    e = Fake()                # the timer was off for an hour: its first failed probe is one failed probe
+    R.probe_steve(e)
+    e.fail = True
+    e.clock += 3600
+    R.probe_steve(e)
+    assert e.told == [], e.told
+
+
 def main():
     bad = 0
     tests = [t_steve_games_up_and_driver, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
              t_steve_claude_runs_carry_activity_and_context, t_steve_agents_for_augur,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,
-             t_steve_check_tells_old_unread_and_decoded_apart]
+             t_steve_check_tells_old_unread_and_decoded_apart, t_steve_silent_linux_rings_once]
     for t in tests:
         try:
             t()

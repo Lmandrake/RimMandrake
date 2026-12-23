@@ -620,6 +620,22 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 - **Back out:** `sudo systemctl disable --now rm-ssd-mount.service`, `sudo umount ~/rm`, `sudo chattr -i ~/rm`,
   `rmdir ~/rm`, then put a copy of `~/rm` back on the WSL volume, and disable `\RM SSD Attach`.
 
+## Guardian's Linux is silent, and Windows answers (2026-12-22)
+
+The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi after about 6 minutes of silence.
+
+- **What it was on 2026-12-22.** The run TheRot rewrote its `mod/TheRot/validation.py` at 15:03:38 PST. The file ran every
+  selftest when it was imported, and two of those selftests import it. By 15:07 there were 1036 `dotnet run` lines and a load of
+  2280. The kernel log shows the memory of the processes: 5 GB at 13:32, 24 GB at 15:05:15, 57 GB at 15:10. At 15:21 no swap was
+  left. The kernel never ended a process to free memory. Only `wsl --shutdown` brought Linux back.
+- **What stops a repeat.** Each tmux run may take 10 GB and 4000 tasks (`src/RimMandrake/Utils/systemd/tmux-spawn-.scope.d`, both
+  machines). All units of `mandrake` together may take 24 GB (`infrastructure/stevedesktop/user_bound/install.sh`), so an ssh
+  login still has memory. A run past its bound loses one process and goes on.
+- **Read first.** `ssh stevedesktop 'Get-Process vmmem*'` for the memory and processors that Linux holds. When ssh to Linux
+  still answers: `systemd-cgtop --user -m`. The memory of each run, minute by minute: `~/.local/state/rm-memwatch/samples.jsonl`.
+- **After a restart.** `sudo journalctl -k -b -1` is the kernel log of the dead boot. Without `sudo` the journal
+  hides the kernel's lines and looks clean.
+
 ## The ASUS Sonic Studio audio driver is OFF for good (2026-11-21)
 
 - **What was turned off:** the kernel audio driver `AVoluteSS3Vad` (`AVoluteSS3Vad.sys`, PnP "Sonic Studio Virtual Mixer", part of

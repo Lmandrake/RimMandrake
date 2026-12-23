@@ -564,6 +564,36 @@ def t_refresh_skips_blind_tests_on_non_pipeline_changes():
         assert sorted(pipe["ran"]) == ["t_b.py", "t_red.py"] and len(alarms) == 1, (pipe, alarms)
 
 
+def t_refresh_runs_blind_tests_no_oftener_than_its_setting():
+    """Guardian, 2026-12-22 14:24 PST: a pass ran 121 tests in 46 processor-minutes, 112 of them blind, and made 5 records.
+    With blind_every_s a blind green test waits; the change it waited out is not forgotten, and stale and red tests run."""
+    import selftest_publish_small_lane as SL
+    import shared_lists
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _bare, seed, work = SL.refresh_origin(tmp)
+        os.makedirs(os.path.join(seed, "notes"), exist_ok=True)
+        fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"base"}\n')
+        fixtures.script(seed, "t_b.py", "import subprocess\nsubprocess.run(['cat','lib_b.py'], check=True)\n")
+        shared_lists.write_pipeline_tests(seed, {"timeout_s": 120, "pipeline_files": ["*.py"], "tests": [
+            {"test": "t_b.py", "seconds": 1}]})
+        fixtures.g("add", "--", "notes/ledger.jsonl", "t_b.py", P.PIPELINE_TESTS, cwd=seed)
+        fixtures.g("commit", "-q", "-m", "one blind test", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        first, _ = SL.run_refresh(tmp, work, blind_every_s=3600)
+        assert first["ran"] == ["t_b.py"], first
+        SL.push_change(seed, "lib_b.py", "B = 2\n", "pipeline file change")
+        waits, _ = SL.run_refresh(tmp, work, blind_every_s=3600)
+        assert waits["ran"] == [] and waits["blind_waits"] is True and waits["last_pass"]["sha"] == fixtures.head_of(seed), waits
+        fixtures.script(seed, "notes/ledger.jsonl", '{"ev":"note"}\n')
+        fixtures.g("add", "--", "notes/ledger.jsonl", cwd=seed)
+        fixtures.g("commit", "-q", "-m", "ledger-only change", cwd=seed)
+        fixtures.g("push", "-q", "origin", "HEAD:main", cwd=seed)
+        due, _ = SL.run_refresh(tmp, work, blind_every_s=0.001)
+        assert due["ran"] == ["t_b.py"] and due["blind_waits"] is False, (
+            "the pipeline change that the blind test waited out is still owed after a ledger-only landing", due)
+
+
 def t_publish_refuses_a_known_red_on_its_cause():
     import selftest_publish_small_lane as SL
 
@@ -782,6 +812,7 @@ def main():
         t_refresh_red_raises_the_door_alarm, t_refresh_retries_a_lost_fetch_race, t_footer_lands_pipeline_code_once,
         t_publish_charges_its_own_delta, t_a_background_row_leaves_the_door, t_legacy_pipeline_selection_can_be_restored,
         t_refresh_resumes_each_tip_once, t_refresh_skips_blind_tests_on_non_pipeline_changes,
+        t_refresh_runs_blind_tests_no_oftener_than_its_setting,
         t_publish_refuses_a_known_red_on_its_cause,
         t_refresh_finishes_a_pass_on_one_tip, t_refresh_yields_to_a_waiting_tip_check,
         t_refresh_reads_its_oldest_uncovered_landing, t_a_bounded_refresh_runs_past_the_load_line,

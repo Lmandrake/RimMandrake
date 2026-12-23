@@ -31,6 +31,9 @@ TESTQ = str(rmpaths.rm_path("testq"))
 PROBE_EVERY = 180           # ssh to SteveDesktop at most this often
 # budget: danger=an old figure reads as current; evidence=ten missed 180 s probes; ends no work: withholds old machine, game and service readings
 STEVE_STALE = 1800
+# budget: danger=Guardian's Linux is dead and nobody is told: 2026-12-22 15:06 to 15:45 PST the Conductor learned it from a
+# budget: hand ssh; evidence=one failed probe is common under load, so two in a row and this time since the last answer; ends no work
+SILENT_S = 300
 STEVE_SSH = "stevedesktop-wsl"
 STEVE_TS_PEER = "stevedesktop"
 STEVE_LAN = "192.168.86.62"
@@ -107,6 +110,11 @@ class Env:
         with socket.create_connection((host, port), timeout=1.5):
             return True
 
+    def tell(self, text, now):
+        """One line in the Conductor log."""
+        import detached_helper
+        detached_helper.conductor_line(text, now, head="GUARDIAN")
+
     def write_atomic(self, path, text):
         tmp = "%s.tmp.%d" % (path, os.getpid())
         with open(tmp, "w") as f:
@@ -150,6 +158,32 @@ def parse_probe(text):
     return out
 
 
+def ring_if_silent(env, cache, now):
+    """Guardian's Linux silent past SILENT_S: one line in the Conductor log, and one when it answers again. A line that could
+    not be written stays owed to the next probe."""
+    quiet = cache.setdefault("silent", {"fails": 0, "since": None, "told": False})
+    if cache["routes"]["wsl"]:
+        if quiet["told"]:
+            _, why = guarded(env.tell, "Guardian's Linux answers again after %s of silence" % ago(now - quiet["since"]), now)
+            if why:
+                print("steve_reading: the Conductor log could not be written: %s" % why, file=sys.stderr)
+                return
+        del cache["silent"]
+        return
+    quiet["fails"] += 1
+    quiet["since"] = quiet["since"] or cache.get("good_t") or now
+    if quiet["told"] or quiet["fails"] < 2 or now - quiet["since"] <= SILENT_S:
+        return
+    windows = ("Windows answers, so the machine is up and its Linux is dead or starved: read vmmem on `ssh stevedesktop`, then "
+               "RUNBOOK.md 'Guardian's Linux is silent'" if cache["routes"].get("lan") or cache["routes"].get("tailscale")
+               else "Windows does not answer either: the machine or its network is down")
+    _, why = guarded(env.tell, "Guardian's Linux has not answered for %s (%s). %s." % (ago(now - quiet["since"]), cache.get("why"), windows), now)
+    if why:
+        print("steve_reading: the Conductor log could not be written: %s" % why, file=sys.stderr)
+    else:
+        quiet["told"] = True
+
+
 def probe_steve(env):
     """Refreshes the cache file; a failed ssh keeps the last good numbers with their age."""
     now = env.now()
@@ -187,6 +221,7 @@ def probe_steve(env):
         cache["stat"] = st
         cache["good"] = d
         cache["good_t"] = now
+    ring_if_silent(env, cache, now)
     view, why = guarded(steve_view_block, env, cache, now)
     cache["view"] = view if view is not None else {"schema": VIEW_SCHEMA, "host": "SteveDesktop", "written_at": now, "unknown": "view not decoded: " + why}
     env.write_atomic(STEVE_CACHE, json.dumps(cache))
