@@ -443,12 +443,18 @@ def remote_live(target: str) -> tuple[str | None, str | None]:
     return AL.status_of(a).get("machine"), NOBODY if a.kind == "empty" else AL.name_of(a)
 
 
+# Danger guarded: a hung ssh or claude holding the poll, a oneshot, so no later poll starts. /usage reads the week's
+# transcripts before it answers: 266 s on stevedesktop (load 12, 27 GB of transcripts, 2026-12-23), so 120 s left the
+# login live there unread. Every caller's limit on a whole poll is longer than this one.
+REMOTE_USAGE_S = 420
+
+
 def probe_remote(target: str, want_email: str, now: float) -> tuple[dict | None, str]:
     """The remote's live login, read with that machine's own environment (its sessions' config dir)."""
     script = (f'cd "$(mktemp -d)" && claude auth status; echo {SEP}; '
               f'claude {" ".join(USAGE_ARGS)} --name {shlex.quote(JT.title("Account usage reading", "the login of " + target))}; '
               f'echo {SEP}; claude auth status; cd / ')
-    rc, out = _ssh(target, script)
+    rc, out = _ssh(target, script, timeout=REMOTE_USAGE_S)
     if out.count(SEP) != 2:
         return None, f"remote probe failed ({rc})"
     auth, use, after = out.split(SEP)

@@ -296,7 +296,7 @@ def next_refill(meter: dict, plan: dict, now: float) -> dict:
 
 
 def meter_poll() -> None:
-    rc, out = run([sys.executable, str(HERE / "account_usage.py"), "poll"], timeout=420)
+    rc, out = run([sys.executable, str(HERE / "account_usage.py"), "poll"], timeout=600)  # outlasts account_usage.REMOTE_USAGE_S plus the local reads
     log({"do": "meter_poll", "rc": rc, "out": out})
 
 

@@ -264,6 +264,21 @@ outs[:] = [json.dumps({"loggedIn": True, "email": "a@x.test"}) + "\n" + SEP + "\
 fig, why = real_probe_remote("r1", "a@x.test", NOW)
 check("switch(c) control: a remote on the same login before and after reads", fig is not None, why)
 
+# /usage reads the week's transcripts before it answers: 266 s on stevedesktop, 2026-12-23. A shorter limit leaves
+# the login that is live there unread every poll.
+given = []
+au._ssh = lambda target, script, timeout=120: (given.append(timeout), (124, "TimeoutExpired"))[1]
+real_probe_remote("r1", "a@x.test", NOW)
+check("slow /usage: the remote probe waits longer than the measured 266 s", given and given[0] > 266, given)
+import account_actuator as ACT  # noqa: E402
+limits, real_act_run, real_act_log = [], ACT.run, ACT.log
+ACT.run = lambda argv, timeout=None, **k: (limits.append(timeout), (0, ""))[1]
+ACT.log = lambda *a, **k: None
+ACT.meter_poll()
+ACT.run, ACT.log = real_act_run, real_act_log
+check("slow /usage: a caller's limit on a whole poll outlasts the remote probe",
+      limits and given and limits[0] > given[0] + 120, (limits, given))
+
 # Complete two overlapping polls in reverse start order.
 (au.DATA_DIR / "latest.json").unlink(missing_ok=True)
 older = au.record("one", NOW, "MEASURED", "older poll", "here", FIG, au.iso(NOW))
