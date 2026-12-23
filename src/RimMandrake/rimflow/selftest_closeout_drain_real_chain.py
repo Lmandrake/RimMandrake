@@ -83,7 +83,9 @@ def git(*a):
 PUBLISH = """#!/bin/sh
 # the sandbox ./publish: commit the named paths by explicit path, push to origin main
 set -e
+[ "$1" = "--ledger" ] && shift
 [ "$1" = "-m" ] && { msg="$2"; shift 2; }
+[ "$1" = "--ledger" ] && shift
 git -c user.name=t -c user.email=t@t add -- "$@"
 git -c user.name=t -c user.email=t@t commit -q -m "${msg:-publish}" -- "$@"
 git push -q origin HEAD:main

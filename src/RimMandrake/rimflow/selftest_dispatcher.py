@@ -29,6 +29,12 @@ FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_dispatcher_")
+# the sandbox clone holds the wrapper: control starts no unit whose executable is absent (since e16cd7b6a0)
+_WRAPPER = os.path.join(TMP, "clone", "src", "RimMandrake", "Utils", "claude_bounded.sh")
+os.makedirs(os.path.dirname(_WRAPPER))
+with open(_WRAPPER, "w") as _f:
+    _f.write("#!/bin/sh\n")
+os.chmod(_WRAPPER, 0o755)
 atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["TESTQ_QUEUE"] = os.path.join(TMP, "testq")      # git_lock's ingest.lock: never the real queue
