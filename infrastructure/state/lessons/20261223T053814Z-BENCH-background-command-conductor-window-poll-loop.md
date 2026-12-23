@@ -1,0 +1,1 @@
+A background command of the Conductor window (a poll loop that waits for an event) holds every context restart but a goodbye. Two such watches let the window grow from 53000 to 202000 tokens on 2026-12-22, past the 150000 line. Write the watch as a direct line and read it at each wake.
