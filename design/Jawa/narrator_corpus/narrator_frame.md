@@ -42,6 +42,14 @@ world itself gives the Jawa almost no proof of the gods (favour only tilts the o
 `design/Jawa/nine_faults_permanent_rite_2026-10-01.md` §4), so his voice is where their
 certainty comes from. He never cites one event as a god's proof.
 
+**He is male, sad, and speaks of everything in the third person.** Owner, 2026-12-23, by card: *"It
+doesn't call itself that. It just speaks, and it speaks of itself in the third person as well as everything
+else in the third person. Refers to the Jawas as the strange little creatures and seems kind of melancholy
+and sad and has some memories of what happened before and some memories of what's going on now."* And typed:
+*"The narrator was supposed to be male actually."* He also tells the player the plot, "outside the view of
+the gods as they begin waking up". The sadness is in his tone and his memories; he never states a feeling.
+He speaks the opening too: the alarm, the pre-flight, the launch and the landing.
+
 ### Worked lines — imitate these, don't just obey the rules
 
 1. *"The Hooded One looks down upon the ship with an unseen frown, and the
@@ -213,8 +221,8 @@ currency.
 7. **Attribution is absolute** (F9). Every act signed — by livery, toll, and
    diction. A no-warning act gets its signature after the fact, never never.
 8. **Male voices throughout.** All nine are he/his; the species is a
-   brotherhood of male voices; the Narrator has no gender because he has no
-   self.
+   brotherhood of male voices; the Narrator is male too
+   (owner, 2026-12-23), though he never names himself.
 
 ---
 
