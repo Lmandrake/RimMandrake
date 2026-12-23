@@ -83,7 +83,7 @@ r = OW.c_steve_waits(NOW, {"queue": queue(a=[0.5, 6.2], c=[6.0])})[OW.STEVE_WAIT
 check("a 6.2 h waiter reads 372 min, MEASURED, naming its game and purpose", r["m"] == "MEASURED"
       and abs(r["v"] - 372.0) < 0.2 and r["x"]["games"]["a"]["waiting"] == 2 and "Miasma" in r["x"]["games"]["a"]["purpose"]
       and "Miasma" in r["x"]["said"], r)
-rule = [t for t in json.load(open(HERE / "ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_WAIT_KEY]
+rule = [t for t in json.load(open(HERE.parent / "rimflow" / "fixtures" / "settings" / "Utils" / "ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_WAIT_KEY]
 check("the reading has an alarm rule, and Miasma's 370 min crosses it", len(rule) == 1 and rule[0]["alarm"]
       and rule[0]["op"] == ">" and 223 < rule[0]["value"] < 370, rule)
 r = OW.c_steve_waits(NOW, {"queue": queue()})[OW.STEVE_WAIT_KEY]

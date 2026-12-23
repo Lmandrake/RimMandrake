@@ -1436,8 +1436,8 @@ def c_steve_waits(now, probed):
     except (ValueError, AttributeError):
         games = None
     if not isinstance(games, list):
-        return {STEVE_WAIT_KEY: U("game_lock.py query all on SteveDesktop: %s" % ((raw or "no answer").strip()[:200]),
-                                  STEVE_WAIT_UNIT)}
+        return {STEVE_WAIT_KEY: U("game_lock.py query all on SteveDesktop: %s" % (  # cut-ok: a reading's cause line
+            (raw or "no answer").strip()[:200]), STEVE_WAIT_UNIT)}
     seen = {g.get("game") for g in games if isinstance(g, dict)}
     if not {"a", "b", "c"} <= seen:
         return {STEVE_WAIT_KEY: U("the queue answer lacks game(s) %s" % ", ".join(sorted({"a", "b", "c"} - seen)),
