@@ -266,10 +266,64 @@ def t_no_merge_under_a_live_process():
     res = AR.share("lukas", users_fn=lambda a: [4242])
     v = ACC / "lukas"
     check(n + ": share says not ok, and why", not res["ok"] and "4242" in res["why"], res)
-    check(n + ": the vault's own folders stay real", (v / "projects").is_dir() and not (v / "projects").is_symlink()
-          and (v / "projects" / "slugA" / "lukas-session.jsonl").exists())
+    check(n + ": the vault's other own folders stay real", (v / "rm-guard").is_dir()
+          and not (v / "rm-guard").is_symlink() and (v / "rm-guard" / "state").read_text() == "vault guard")
     check(n + ": the missing user files are still linked", (v / "settings.json").is_symlink() and
           (v / "CLAUDE.md").is_symlink())
+
+
+def t_a_vault_in_use_shares_sessions_and_transcripts():
+    # 2026-12-23 Archmagi [measured]: the plan routed to steven while HanSolo runs used that vault, so its sessions/ and
+    # projects/ stayed its own. The restarted Conductor window started there, the Dispatcher (which reads ~/.claude)
+    # never saw it and failed the restart (incident seats-20261223143654).
+    n = "a-vault-in-use-shares-sessions-and-transcripts"
+    world()
+    v = ACC / "lukas"
+    mine = v / "projects" / "slugA" / "lukas-session.jsonl"
+    held = open(mine, "a")                                   # a live process holds its transcript open
+    (HOME / "projects" / "slugA" / "both.jsonl").write_text("home copy\n")
+    (v / "projects" / "slugA" / "both.jsonl").write_text("vault copy, newer\n")
+    os.utime(HOME / "projects" / "slugA" / "both.jsonl", (time.time() - 3600, time.time() - 3600))
+    real_rename = os.rename
+
+    def late_writer(src, dst, *a, **k):                      # writes that land between the first pass and the swap
+        if Path(src) == v / "sessions":
+            (v / "sessions" / "9999.json").write_text('{"pid": 9999}')
+            (v / "sessions" / "tmp").write_text('{"pid": 4242, "status": "idle"}')
+            os.replace(v / "sessions" / "tmp", v / "sessions" / "4242.json")
+            os.utime(v / "sessions" / "4242.json", (time.time() + 60, time.time() + 60))
+        return real_rename(src, dst, *a, **k)
+
+    os.rename = late_writer
+    try:
+        res = AR.share("lukas", users_fn=lambda a: [4242])
+    finally:
+        os.rename = real_rename
+    for name in ("sessions", "projects"):
+        p = v / name
+        check(n + ": %s is a link to ~/.claude's while the vault is in use" % name,
+              p.is_symlink() and os.path.realpath(p) == os.path.realpath(HOME / name), res)
+    held.write("after\n")
+    held.close()
+    with open(mine, "a") as f:                                # and one that appends by the old path
+        f.write("by path\n")
+    check(n + ": the transcript a process holds stays one file",
+          (HOME / "projects" / "slugA" / "lukas-session.jsonl").read_text() == "lukas a\nafter\nby path\n",
+          (HOME / "projects" / "slugA" / "lukas-session.jsonl").read_text())
+    check(n + ": every transcript and session is in ~/.claude",
+          (HOME / "projects" / "slugB" / "other.jsonl").read_text() == "lukas b\n"
+          and (HOME / "projects" / "slugA" / "home-session.jsonl").read_text() == "home\n")
+    check(n + ": a session written between the pass and the swap is not lost",
+          (HOME / "sessions" / "9999.json").exists()
+          and "idle" in (HOME / "sessions" / "4242.json").read_text()
+          and not list((HOME / "sessions").glob("4242.json.from-*")), sorted(os.listdir(HOME / "sessions")))
+    asides = sorted((HOME / "projects" / "slugA").glob("both.jsonl.from-lukas*"))
+    check(n + ": a clash keeps both, the newer under the name, once",
+          (HOME / "projects" / "slugA" / "both.jsonl").read_text() == "vault copy, newer\n"
+          and [a.read_text() for a in asides] == ["home copy\n"], asides)
+    check(n + ": no working folder is left", not list(ACC.glob(".shared-*")), list(ACC.glob(".shared-*")))
+    res = AR.share("lukas", users_fn=lambda a: [])
+    check(n + ": the idle share then merges the rest", res["ok"] and (v / "rm-guard").is_symlink(), res)
 
 
 def fake_switcher(live):
@@ -708,6 +762,7 @@ def main():
     t_the_user_mcp_servers_follow()
     t_a_vault_keeps_the_onboarding_state()
     t_no_merge_under_a_live_process()
+    t_a_vault_in_use_shares_sessions_and_transcripts()
     t_the_plan_switch_writes_the_route_not_use()
     t_the_old_switch_stays_the_fallback()
     t_a_route_switch_from_a_stopped_fleet_starts_it()

@@ -25,12 +25,16 @@ import argparse
 import fcntl
 import json
 import os
+import shutil
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 KEEP = (".credentials.json", ".claude.json", "backups", "capture.json")   # the account's own; never shared
+# What a reader of ~/.claude needs to see a window: its session file and its transcript. Shared even while the vault is
+# in use (share_live): 2026-12-23 a routed Conductor window in an unshared vault was invisible to the Dispatcher.
+LIVE_SHARED = ("sessions", "projects")
 LIVE_PLAN_DIR = "/mnt/d/ClaudeWork/rimmandrake/switching_plan"           # account_actuator.LIVE_OUT
 
 
@@ -286,6 +290,69 @@ def _merge(src: Path, dst: Path, account: str, moved: list, top: bool = True) ->
     moved.append(str(to))
 
 
+def _key(path: Path):
+    st = path.lstat()
+    return st.st_dev, st.st_ino
+
+
+def _link_tree(src: Path, dst: Path, account: str, named: set, moved: list) -> None:
+    """Give every file of src a name in dst by a hard link: one file under two names, so a process that holds it open
+    or appends by either path writes the same file. Takes nothing from src. named: the files this share has already
+    named in dst, so a second pass skips them, and a later rewrite of one (by rename) reads as that file's newer state."""
+    dst.mkdir(parents=True, exist_ok=True)
+    for p in sorted(src.iterdir()):
+        to = dst / p.name
+        try:
+            if p.is_dir() and not p.is_symlink():
+                if (to.exists() or to.is_symlink()) and not to.is_dir():
+                    to = _aside(to, account)
+                _link_tree(p, to, account, named, moved)
+                continue
+            key = _key(p)
+            if key in named:
+                continue
+            if not (to.exists() or to.is_symlink()):
+                os.link(p, to, follow_symlinks=False)
+            elif key != _key(to):
+                newer = p.lstat().st_mtime > to.lstat().st_mtime
+                if _key(to) in named:                   # a rewrite of a file this share had named: the newer wins
+                    if newer:
+                        to.unlink()
+                        os.link(p, to, follow_symlinks=False)
+                elif not _same_file(p, to):             # two files of one name: keep both, the newer under the name
+                    aside = _aside(to, account)
+                    if newer:
+                        os.rename(to, aside)
+                        os.link(p, to, follow_symlinks=False)
+                    else:
+                        os.link(p, aside, follow_symlinks=False)
+                    moved.append(str(aside))
+            named.add(key)
+        except FileNotFoundError:                       # its process removed it while this pass ran
+            continue
+
+
+def _share_live(src: Path, dst: Path, account: str, moved: list) -> None:
+    """Turn the vault's own folder src into a link to dst while processes use it: name every file in dst, swap the
+    folder for the link, then name what was written between the two. Raises OSError with src's files all still kept."""
+    named, olds = set(), []
+    _link_tree(src, dst, account, named, moved)
+    for i in range(3):                                  # a writer may make the folder again between the two calls
+        old = accounts_dir() / (".shared-%s-%s-%d-%d" % (account, src.name, os.getpid(), i))
+        os.rename(src, old)
+        olds.append(old)
+        try:
+            os.symlink(dst, src)
+            break
+        except FileExistsError:
+            continue
+    for old in olds:
+        _link_tree(old, dst, account, named, moved)
+        shutil.rmtree(old)                              # every file in it has its name in dst now
+    if not src.is_symlink():
+        raise OSError("%s was made again at every try" % src)
+
+
 # The first-run state of Claude Code, kept in each config dir's .claude.json: a vault without it opens every window on
 # the "Welcome to Claude Code" screen (2026-12-21 09:13 PST Fleet launch on Archmagi [measured]). The login's values
 # are copied in where the vault holds none.
@@ -339,8 +406,8 @@ def _sync_mcp(v: Path, idle) -> bool:
 
 def share(account: str, users_fn=None) -> dict:
     """Link every entry of ~/.claude but KEEP into <account>'s vault, merging the vault's own entries into ~/.claude
-    first. -> {"ok": bool, "linked": [...], "merged": [...], "why": text}. Merges nothing while a Claude process uses
-    the vault (then ok is False and the missing links are still made)."""
+    first. -> {"ok": bool, "linked": [...], "merged": [...], "why": text}. While a Claude process uses the vault only
+    LIVE_SHARED is shared; every other own entry waits (then ok is False and the missing links are still made)."""
     v, home = vault(account), claude_home()
     out = {"ok": True, "linked": [], "merged": [], "why": ""}
     if not v.is_dir() or not home.is_dir():
@@ -358,6 +425,14 @@ def share(account: str, users_fn=None) -> dict:
                 continue
             if busy is None:
                 busy = (users_fn or (lambda a: census().get(a, [])))(account)
+            if busy and name in LIVE_SHARED and p.is_dir():
+                try:
+                    _share_live(p, target, account, out["merged"])
+                    out["linked"].append(name)
+                except OSError as e:                    # a launch never fails for the share
+                    out["ok"] = False
+                    out["why"] = "%s is not shared: %s: %s" % (name, type(e).__name__, e)
+                continue
             if busy:
                 out["ok"] = False
                 out["why"] = "%d Claude process(es) use the vault now (%s); its own state is merged later" % (

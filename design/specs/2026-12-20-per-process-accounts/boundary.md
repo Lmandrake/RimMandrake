@@ -98,8 +98,14 @@ as before."
   (COULD NOT LOOK, FAILED) leaves the config as it was, is one NEEDS CONDUCTOR line in the Conductor log, and never
   stops the window. 2026-12-22 8:59 PM PST on Archmagi [measured]: the Conductor's restart from lukas to system waited at
   "Do you trust this folder?", because the system vault had no entry for `/home/mandrake/rm/bench`.
-- **no-merge-under-a-live-process.** `share(A)` merges nothing while a Claude process runs with A's vault; the route
-  then still points new processes at the vault (HanSolo's old shape) and says so.
+- **no-merge-under-a-live-process.** While a Claude process runs with A's vault, `share(A)` merges none of the vault's
+  own entries but `sessions` and `projects`; the route then still points new processes at the vault and says so.
+- **a-vault-in-use-shares-sessions-and-transcripts.** While a process runs with A's vault, `share(A)` still turns the
+  vault's `sessions` and `projects` into links to `~/.claude`: it hard-links every file there, swaps the folder for the
+  link, then takes what was written between the two. A transcript a process holds or appends by path stays one file;
+  a clash keeps both. Readers of `~/.claude` then see the window (2026-12-23 on Archmagi [measured]: the plan routed
+  to steven while HanSolo runs used that vault, the restarted Conductor window started in the vault's own `sessions`,
+  and the Dispatcher failed the restart, incident seats-20261223143654).
 - **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no
   `claude-account use` and no `fleet-stop` when the target vault is usable; the selftest goes red on the old
   machine-wide `use`.
