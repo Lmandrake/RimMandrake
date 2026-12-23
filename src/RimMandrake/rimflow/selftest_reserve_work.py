@@ -246,11 +246,19 @@ def t_applied_tick_and_normal_lane_use_the_generated_job():
     import contextlib
     import list_dispatch as LD
     import tick_scope as TS
-    with patch.object(LD,'lane_off',return_value=None), patch.object(RW,'pass_once',return_value={}) as run, \
-         patch.object(TS,'scope',return_value=contextlib.nullcontext()), patch.object(LD,'_tick',return_value='tick'):
+    order=[]
+    @contextlib.contextmanager
+    def scope(*a,**k):
+        order.append('scope')
+        yield
+    with patch.object(LD,'lane_off',return_value=None), \
+         patch.object(RW,'pass_once',side_effect=lambda *a,**k:(order.append('pass_once'),{})[1]) as run, \
+         patch.object(TS,'scope',side_effect=scope), \
+         patch.object(LD,'_tick',side_effect=lambda *a,**k:(order.append('_tick'),'tick')[1]):
         assert LD.tick({},True)=='tick'
         run.assert_called_once_with(apply=True)
-        run.reset_mock(); LD.tick({},False); assert not run.called
+        assert order==['pass_once','scope','_tick'], order
+        order.clear(); run.reset_mock(); LD.tick({},False); assert not run.called and order==['scope','_tick'], order
     from selftest_router_binds import _Tick, _tick, _item, _row, _decision
     iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
     lane=_Tick(plan={'rows':[_row(iid,'Codex','reserve account has room')]})
