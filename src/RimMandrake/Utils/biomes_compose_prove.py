@@ -117,10 +117,11 @@ def expected(e, holds, active, version=None, fmap=None, tid=""):
 
 
 def source_generates(e, dn):
-    """The BiomeDef's own shipped generatesNaturally (default true)."""
-    d = os.path.join(BC.entry_dir(SRC, e), "Defs")
-    for dp, _, fns in os.walk(d):
-        for fn in fns:
+    """The generatesNaturally the game loads for BiomeDef `dn` of this part: its own, else its nearest ParentName's
+    (any file of the part), else the game's default, true."""
+    by_name, start = {}, None
+    for dp, _, fns in os.walk(os.path.join(BC.entry_dir(SRC, e), "Defs")):
+        for fn in sorted(fns):
             if not fn.lower().endswith(".xml"):
                 continue
             try:
@@ -128,8 +129,18 @@ def source_generates(e, dn):
             except ET.ParseError:
                 continue
             for el in r.findall("BiomeDef"):
+                if el.get("Name"):
+                    by_name[el.get("Name")] = el
                 if (el.findtext("defName") or "").strip() == dn:
-                    return (el.findtext("generatesNaturally") or "true").strip().lower() != "false"
+                    start = el
+    seen = set()
+    while start is not None:
+        v = start.findtext("generatesNaturally")
+        if v is not None:
+            return v.strip().lower() != "false"
+        parent = start.get("ParentName")
+        start = None if parent in seen else by_name.get(parent)
+        seen.add(parent)
     return True
 
 

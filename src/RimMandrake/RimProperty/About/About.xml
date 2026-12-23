@@ -18,7 +18,8 @@ RIMPROPERTY_ANIMAL_THEFT_1 (2026-09-08): more MayRequire-gated Droidworks loader
   <modDependencies>
     <li>
       <packageId>mandrake.rm.biomes</packageId>
-      <displayName>Environmental Hazards</displayName>
+      <displayName>RimMandrake: Baroque Biomes</displayName>
+      <downloadUrl>https://github.com/Lmandrake/RimMandrake</downloadUrl>
     </li>
     <li>
       <packageId>Ludeon.RimWorld</packageId>
