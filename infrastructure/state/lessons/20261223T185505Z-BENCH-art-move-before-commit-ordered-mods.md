@@ -1,0 +1,3 @@
+A rename or a move of a mod's texture files goes through src/RimMandrake/Utils/art/move_mod_textures.py from the start: a git mv of the PNGs is refused at push by the art guard, and move_mod_textures.py then refuses every file as 'tracked by git but absent on disk' until the local commit that already tracks the new paths is undone (git reset origin/main, files kept). A detached run that edits a mod under a pipe-off cannot get its fresh read or close its line unless the launch order names each mod folder it will edit: fresh_reader.py took only Pyrelands from the brief of Dec 23 2026, so ten changed files stayed unread and the line stayed open.
+item: RIMMANDRAKE_RENAME_TWO_WRONG_TIER_MODS_BEFORE_THE_WORLD_SAVE
+home: skills/clone-landing-commits
