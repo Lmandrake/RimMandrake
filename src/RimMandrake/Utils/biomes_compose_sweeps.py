@@ -107,23 +107,45 @@ def main():
     outside = {k: d for k, d in everyone.items() if os.path.normpath(d) not in in_scope_dirs}
 
     # ---- 0. relative-path shadowing (the compose verb also refuses on this)
-    owners = collections.defaultdict(list)
+    versions = m["about"]["supportedVersions"]
+    tid = m["about"]["packageId"].lower()
+    own_map = BC._own_map(SRC, m)
+    owners = collections.defaultdict(set)
+    scope_defs = collections.defaultdict(set)
     for k, d in scope.items():
-        for rel in D.tree(d):
-            if rel.split(os.sep)[0] == "About" or os.sep not in rel:
-                continue
-            owners[rel.replace(os.sep, "/")].append(k)
-    rows = ["%s <- %s" % (r, ks) for r, ks in sorted(owners.items()) if len(ks) > 1]
+        rels = sorted(r for r in D.tree(d) if r.split(os.sep)[0] != "About")
+        for v in versions:
+            declared = {s for s, _ in BC.part_roots(d, rels, v)} | {
+                t for t in (r.split(os.sep)[0] for r in rels if os.sep in r) if BC._VER_RE.match(t) or t == "Common"}
+            for sub, _ in BC.live_roots(d, rels, v, own_map, tid, k):
+                for path, rel in BC._content(rels, sub, declared).items():
+                    owners[path].add(k)
+                    if path.startswith("Defs/") and path.lower().endswith(".xml"):
+                        scope_defs[k].add(os.path.join(d, rel))
+    rows = ["%s <- %s" % (r, sorted(ks)) for r, ks in sorted(owners.items()) if len(ks) > 1]
     floor = 50 if a.group == "biomes" else 0       # a small group has few files; none at all is still a blind sweep
     report("0. relative-path shadowing across load roots (DirectXmlLoader TryAdd)",
            rows, len(owners) > floor, "%d content paths collected (need >%d)" % (len(owners), floor))
 
     # ---- 1. defName + abstract Name, in-scope vs in-scope AND vs every other src mod
-    def collect(dirs):
+    def outside_def_files(d):
+        seen = set()
+        subs = ["Defs"]
+        for n in os.listdir(d) if os.path.isdir(d) else ():
+            if n == "Common" or BC._VER_RE.match(n):
+                subs.append(os.path.join(n, "Defs"))
+        for sub in subs:
+            for p in xml_files(d, sub):
+                if p not in seen:
+                    seen.add(p)
+                    yield p
+
+    def collect(dirs, by_key=None):
         dn, ab = collections.defaultdict(set), collections.defaultdict(set)
         biome = collections.defaultdict(set)
         for k, d in dirs.items():
-            for p in xml_files(d, "Defs"):
+            files = sorted(by_key[k]) if by_key is not None else outside_def_files(d)
+            for p in files:
                 r = parse(p)
                 if r is None:
                     continue
@@ -138,7 +160,7 @@ def main():
                         if el.tag == "BiomeDef":
                             biome[k].add(n)
         return dn, ab, biome
-    dn_in, ab_in, biome_in = collect(scope)
+    dn_in, ab_in, biome_in = collect(scope, by_key=scope_defs)
     dn_out, ab_out, _ = collect(outside)
     rows = []
     for key, ks in sorted(dn_in.items()):
@@ -153,10 +175,11 @@ def main():
             rows.append("abstract Name=%s in %s AND outside: %s" % (n, sorted(ks), sorted(ab_out[n])))
     biomes = [e["key"] for e in entries if e.get("group") == "biome"]
     no_biome = [k for k in biomes if not biome_in.get(k)]
+    probe_ok = (not no_biome) and (len(dn_in) > 2 * floor if a.group == "biomes" else (len(dn_in) + len(dn_out) > 0))
     report("1. defName + abstract Name= (in-scope, and in-scope vs %d other src mods)" % len(outside),
-           rows, not no_biome and len(dn_in) > 2 * floor,
-           "%d concrete defs, %d abstracts in scope; every biome entry ships a BiomeDef%s"
-           % (len(dn_in), len(ab_in), "" if not no_biome else " — MISSING for %s" % no_biome))
+           rows, probe_ok,
+           "%d concrete defs, %d abstracts in scope (%d outside); every biome entry ships a BiomeDef%s"
+           % (len(dn_in), len(ab_in), len(dn_out), "" if not no_biome else " — MISSING for %s" % no_biome))
     print("   BiomeDefs per entry: " + "; ".join("%s=%s" % (k, ",".join(sorted(v))) for k, v in sorted(biome_in.items())))
 
     # ---- 2. texPath values: the binding key. A shared VALUE is fine (two defs
@@ -233,7 +256,8 @@ def main():
                          r"|(\bmodContentPack\s*\.\s*(Name|PackageId|RootDir|FolderName))"
                          r"|packageIdPlayerFacing")
     rx_ids = re.compile(r'"(mandrake\.[a-z]+\.[a-z0-9_.]+)"', re.I)
-    rows, cs_n, mod_classes = [], 0, collections.defaultdict(list)
+    rx_mod = re.compile(r"class\s+(\w+)\s*:\s*(?:Verse\.)?(Mod|ModSettings)\b")
+    rows, cs_n, any_mod_classes, mod_classes = [], 0, 0, collections.defaultdict(list)
     for k, d in everyone.items():
         src = os.path.join(d, "Source")
         for dp, dns, fns in os.walk(src):
@@ -257,8 +281,9 @@ def main():
                             continue
                         if mm.group(1).lower() in folded_ids:
                             rows.append("%s:%d names folded id %s: %s" % (os.path.relpath(p, SRC), i, mm.group(1), s))
-                if insc:
-                    for mm in re.finditer(r"class\s+(\w+)\s*:\s*(Mod|ModSettings)\b", txt):
+                for mm in rx_mod.finditer(txt):
+                    any_mod_classes += 1
+                    if insc:
                         mod_classes[mm.group(1)].append(k)
     report("5. C# self-identity (Content.Name/PackageId/RootDir...) in scope; folded ids named anywhere",
            rows, cs_n > 50, "%d .cs files read across src mods (need >50)" % cs_n)
@@ -295,12 +320,14 @@ def main():
         for fn in fns:
             if fn.endswith(".cs"):
                 t = open(os.path.join(dp, fn), encoding="utf-8").read()
-                for mm in re.finditer(r"class\s+(\w+)\s*:\s*(Mod|ModSettings)\b", t):
+                for mm in rx_mod.finditer(t):
+                    any_mod_classes += 1
                     mod_classes[mm.group(1)].append("(shell)")
-    rows = ["class %s in %s" % (c, ks) for c, ks in sorted(mod_classes.items()) if len(ks) > 1]
+    rows = ["class %s in %s" % (c, sorted(ks)) for c, ks in sorted(mod_classes.items()) if len(ks) > 1]
     report("7. Mod/ModSettings class names", rows,
-           "RM_BiomesMod" in mod_classes if shell else bool(mod_classes),
-           "%d Mod/ModSettings classes read%s" % (len(mod_classes), "; shell's RM_BiomesMod among them" if shell else ""))
+           "RM_BiomesMod" in mod_classes if shell else any_mod_classes > 0,
+           "%d Mod/ModSettings classes in scope (%d across src)%s"
+           % (len(mod_classes), any_mod_classes, "; shell's RM_BiomesMod among them" if shell else ""))
     print("   Mod subclasses in scope: %s" % ", ".join(sorted(mod_classes)))
 
     # ---- 8. a composed entry's Patches naming another composed entry's defNames

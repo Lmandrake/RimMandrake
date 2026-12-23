@@ -51,44 +51,68 @@ def active_ids():
     return {(li.text or "").strip().lower() for li in r.find("activeMods").findall("li")}
 
 
-def mr_ok(el, active):
+def mr_ok(el, active, fmap=None):
+    fmap = fmap or {}
+
+    def resolved(x):
+        k = x.strip().lower()
+        return fmap.get(k, k)
     one = el.get("MayRequire")
-    if one and any(x.strip().lower() not in active for x in one.split(",")):
+    if one and any(resolved(x) not in active for x in one.split(",")):
         return False
     anyof = el.get("MayRequireAnyOf")
-    if anyof and not any(x.strip().lower() in active for x in anyof.split(",")):
+    if anyof and not any(resolved(x) in active for x in anyof.split(",")):
         return False
     return True
 
 
-def expected(e, holds, active):
+def _cond_ok(cond, active):
+    if "IfModActive" in cond:
+        if not any(x.strip().lower() in active for x in cond["IfModActive"].split(",") if x.strip()):
+            return False
+    if "IfModActiveAll" in cond:
+        if any(x.strip().lower() not in active for x in cond["IfModActiveAll"].split(",") if x.strip()):
+            return False
+    if "IfModNotActive" in cond:
+        if any(x.strip().lower() in active for x in cond["IfModNotActive"].split(",") if x.strip()):
+            return False
+    return True
+
+
+def expected(e, holds, active, version=None, fmap=None, tid=""):
     d = BC.entry_dir(SRC, e)
     out, skipped_held, skipped_mr = [], 0, 0
-    defs_dir = os.path.join(d, "Defs")
-    for dp, _, fns in os.walk(defs_dir):
-        for fn in sorted(fns):
-            if not fn.lower().endswith(".xml"):
-                continue
-            p = os.path.join(dp, fn)
-            key = "%s/%s" % (e["source"], os.path.relpath(p, d).replace(os.sep, "/"))
-            try:
-                root = ET.parse(p).getroot()
-            except ET.ParseError:
-                continue
-            held = any(fnmatch.fnmatch(key, h["pattern"]) for h in holds)
-            for el in root:
-                if not isinstance(el.tag, str):
+    if version:
+        rels = sorted(r for r in D.tree(d) if r.split(os.sep)[0] != "About")
+        roots = [sub for sub, cond in BC.live_roots(d, rels, version, fmap or {}, tid, e["key"]) if _cond_ok(cond, active)]
+    else:
+        roots = [""]
+    for sub in roots:
+        defs_dir = os.path.join(d, sub, "Defs") if sub else os.path.join(d, "Defs")
+        for dp, _, fns in os.walk(defs_dir):
+            for fn in sorted(fns):
+                if not fn.lower().endswith(".xml"):
                     continue
-                dn = (el.findtext("defName") or "").strip()
-                if not dn or (el.get("Abstract") or "").lower() == "true":
+                p = os.path.join(dp, fn)
+                key = "%s/%s" % (e["source"], os.path.relpath(p, d).replace(os.sep, "/"))
+                try:
+                    root = ET.parse(p).getroot()
+                except ET.ParseError:
                     continue
-                if held:
-                    skipped_held += 1
-                    continue
-                if not mr_ok(el, active):
-                    skipped_mr += 1
-                    continue
-                out.append((el.tag, dn))     # full tag: a namespaced custom def type resolves only by its full name
+                held = any(fnmatch.fnmatch(key, h["pattern"]) for h in holds)
+                for el in root:
+                    if not isinstance(el.tag, str):
+                        continue
+                    dn = (el.findtext("defName") or "").strip()
+                    if not dn or (el.get("Abstract") or "").lower() == "true":
+                        continue
+                    if held:
+                        skipped_held += 1
+                        continue
+                    if not mr_ok(el, active, fmap):
+                        skipped_mr += 1
+                        continue
+                    out.append((el.tag, dn))     # full tag: a namespaced custom def type resolves only by its full name
     return sorted(set(out)), skipped_held, skipped_mr
 
 
@@ -141,9 +165,12 @@ def main():
     entries = BC.composed_entries(m)
     holds = D.load_holds()
     active = active_ids()
+    version = m["about"]["supportedVersions"][-1]
+    fmap = BC.folded_ids(SRC, also=a.group)
+    tid = m["about"]["packageId"].lower()
     print("live ModsConfig: %d active; %s %s" % (
         len(active), m["about"]["packageId"],
-        "ACTIVE" if m["about"]["packageId"] in active else "NOT ACTIVE"))
+        "ACTIVE" if tid in active else "NOT ACTIVE"))
     host, port, token = resolve_endpoint()
     if not token:
         print("UNMEASURED: no bridge token in Player.log")
@@ -153,7 +180,7 @@ def main():
         with RimBridge(host, port, token) as rb:
             print("\n%-16s %8s %8s %6s %6s  %s" % ("entry", "expected", "found", "held", "MayReq", "missing"))
             for e in entries:
-                pairs, sh, smr = expected(e, holds, active)
+                pairs, sh, smr = expected(e, holds, active, version=version, fmap=fmap, tid=tid)
                 found = ask(rb, pairs)
                 miss = [p for p in pairs if p not in found]
                 gaps += bool(miss)

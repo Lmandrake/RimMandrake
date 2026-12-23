@@ -259,14 +259,19 @@ def problems(src_root):
 
 def exceptions(src_root):
     """The parts whose tier is wrong today and known -> [text]."""
+    data = load(src_root)
+    if data is None:
+        return []
     return ["%s: %s Read now: %s" % (p["folder"], p["tier_exception"],
                                      "; ".join(tier_faults(src_root, p["folder"], g["tier"] if g else p["folder"].split("/")[0])))
-            for _, g, p in _places(load(src_root)) if p.get("tier_exception") and about(src_root, p["folder"]) is not None]
+            for _, g, p in _places(data) if p.get("tier_exception") and about(src_root, p["folder"]) is not None]
 
 
 # --------------------------------------------------------------- the commands
 def show(src_root, only=None):
     data = load(src_root) if only is None else group(src_root, only)[0]
+    if data is None:
+        raise ListError("COULD NOT LOOK: src/%s is absent" % LIST)
     for name, g in data["groups"].items():
         if only not in (None, name):
             continue
@@ -305,13 +310,15 @@ def main():
             for b in bad:
                 print("  ! " + b)
             return 1 if bad else 0
+        data = load(SRC)
+        if data is None:
+            raise ListError("COULD NOT LOOK: src/%s is absent" % LIST)
         bad = problems(SRC)
         for b in bad:
             print("FAULT  " + b)
         known = exceptions(SRC)
         for x in known:
             print("KNOWN  " + x)
-        data = load(SRC)
         print("%d folder(s) in %d big mod(s), %d alone, %d never shipped; %d fault(s), %d known tier exception(s)"
               % (sum(len(g["parts"]) for g in data["groups"].values()), len(data["groups"]), len(data["alone"]),
                  len(data["never_shipped"]), len(bad), len(known)))

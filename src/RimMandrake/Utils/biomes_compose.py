@@ -389,8 +389,8 @@ def part_roots(sdir, rels, version):
                                  {a: li.attrib[a] for a in _IF if a in li.attrib}))
         except ET.ParseError as ex:
             raise ComposeError("%s: LoadFolders.xml does not parse: %s" % (os.path.basename(sdir), ex))
-        older = sorted((k for k in lists if _VER_RE.match(k) and _num(k) <= _num(version)), key=_num)
-        pick = version if lists.get(version) else older[-1] if older else "default" if "default" in lists else None
+        older = sorted((k for k in lists if lists[k] and _VER_RE.match(k) and _num(k) <= _num(version)), key=_num)
+        pick = version if lists.get(version) else older[-1] if older else "default" if lists.get("default") else None
         if pick:
             return lists[pick]
     tops = {r.split(os.sep)[0] for r in rels if os.sep in r}

@@ -5,7 +5,9 @@ src/big_mods.json. No game, no network, no deploy.
 
     python3 src/RimMandrake/Utils/selftest_big_mods.py
 """
+import contextlib
 import copy
+import io
 import json
 import os
 import shutil
@@ -142,6 +144,10 @@ def t_a_part_has_the_tier_of_its_big_mod():
     data["groups"]["sky"]["parts"].append(data["groups"]["sw"]["parts"].pop())
     save(src, data)
     check("a folder of another tier is a fault", "RimStarWars/Gamma" in faults(src), faults(src))
+    src, _ = world("tier_pid")
+    write(os.path.join(src, "RimStarWars", "Gamma", "About", "About.xml"), about("mandrake.rm.gamma", "Gamma"))
+    f = faults(src)
+    check("a package id alone of another tier is a fault", "RimStarWars/Gamma" in f and "mandrake.rm.gamma" in f, f)
 
 
 def t_a_passed_walk_agrees_with_his_verdicts():
@@ -248,6 +254,16 @@ def t_a_part_keeps_its_own_load_folders():
         check("a stand-in for a joined part is left out (%s)" % v, not any("WithoutBeta" in t for t, _ in r), r)
         check("a version folder without a list is kept (%s)" % v, ("Parts/Beta/1.6", {}) in r, r)
     check("the parts keep their order", [t for t, _ in roots(out, "1.7")][:2] == ["/", "Parts/Alpha"], roots(out, "1.7"))
+    write(os.path.join(a, "LoadFolders.xml"),
+          '<loadFolders><v1.6><li>/</li><li>WithOther</li></v1.6><v1.7/></loadFolders>')
+    out2, why2 = build(src)
+    check("an empty target version in LoadFolders.xml falls back to the latest non-empty older version",
+          why2 is None and ("Parts/Alpha", {}) in roots(out2, "1.7") and ("Parts/Alpha/WithOther", {}) in roots(out2, "1.7"),
+          why2 or roots(out2, "1.7"))
+    write(os.path.join(a, "LoadFolders.xml"), '<loadFolders><v1.7/><default/></loadFolders>')
+    out3, why3 = build(src)
+    check("empty version and default tags fall back to implicit roots",
+          why3 is None and ("Parts/Alpha", {}) in roots(out3, "1.7"), why3 or roots(out3, "1.7"))
     write(os.path.join(a, "LoadFolders.xml"), '<loadFolders><v1.6><li>/</li><li IfNewRule="x">WithOther</li></v1.6></loadFolders>')
     why = build(src)[1] or ""
     check("a rule the tool does not know is refused by name", "Alpha" in why and "IfNewRule" in why, why)
@@ -299,14 +315,21 @@ def t_the_joined_mod_states_one_seven():
 def t_guards_in_other_mods_follow_a_joined_group():
     src, data = world("guards")
     check("before it is joined, no guard changes", "mandrake.rsw.alpha" not in BC.folded_ids(src), BC.folded_ids(src))
+    check("before it is joined, no FindMod name changes", "alpha" not in BC.folded_names(src), BC.folded_names(src))
     check("in a run that joins it, its passed parts count as joined",
           BC.folded_ids(src, also="sw").get("mandrake.rsw.alpha") == "mandrake.rsw.wars"
           and "mandrake.rsw.gamma" not in BC.folded_ids(src, also="sw"), BC.folded_ids(src, also="sw"))
+    check("in a run that joins it, its passed part names map to the big mod",
+          BC.folded_names(src, also="sw").get("alpha") == "Fake Wars"
+          and "gamma" not in BC.folded_names(src, also="sw"), BC.folded_names(src, also="sw"))
     data["groups"]["sw"]["joined"] = True
     save(src, data)
     ids = BC.folded_ids(src)
     check("joined: its parts and the biomes both count", (ids.get("mandrake.rsw.alpha"), ids.get("mandrake.rm.marsh"))
           == ("mandrake.rsw.wars", "mandrake.rm.biomes"), ids)
+    nms = BC.folded_names(src)
+    check("joined: FindMod names for its parts and the biomes both count",
+          (nms.get("alpha"), nms.get("marsh")) == ("Fake Wars", "Fake Biomes"), nms)
     saved, D.SRC_ROOT = D.SRC_ROOT, src
     try:
         dirs = D.mod_dirs()
@@ -322,6 +345,10 @@ def t_guards_in_other_mods_follow_a_joined_group():
               D.composed_repo_deleted([gone], B.manifest(src, "sw")) == set())
     finally:
         D.SRC_ROOT = saved
+    guard_xml = ('<Patch><Operation Class="PatchOperationFindMod"><mods><li>Alpha</li></mods>'
+                 '<match MayRequire="mandrake.rsw.alpha"/></Operation></Patch>')
+    write(os.path.join(src, "RimMandrake", "Marsh", "Patches", "p.xml"), guard_xml)
+    write(os.path.join(src, "RimMandrake", "Solo", "Patches", "p.xml"), guard_xml)
     write(os.path.join(src, "RimMandrake", "Marsh", "About", "About.xml"), about("mandrake.rm.marsh", "Marsh", extra=(
         "<modDependencies><li><packageId>mandrake.rsw.alpha</packageId><displayName>Alpha</displayName></li></modDependencies>"
         "<loadAfter><li>mandrake.rsw.beta</li></loadAfter>")))
@@ -331,6 +358,125 @@ def t_guards_in_other_mods_follow_a_joined_group():
           [(x.findtext("packageId"), x.findtext("displayName")) for x in ab.findall("modDependencies/li")]
           == [("mandrake.rsw.wars", "Fake Wars")] and [x.text for x in ab.findall("loadAfter/li")] == ["mandrake.rsw.wars"],
           why or ET.tostring(ab))
+    marsh_p = open(os.path.join(out, "Biomes", "Marsh", "Patches", "p.xml"), encoding="utf-8").read()
+    check("composed mod XML rewrites MayRequire and FindMod for another joined group",
+          'MayRequire="mandrake.rsw.wars"' in marsh_p and "<li>Fake Wars</li>" in marsh_p, marsh_p)
+    st = BC.stage_rewritten(os.path.join(src, "RimMandrake", "Solo"), BC.folded_ids(src), log=QUIET, names=BC.folded_names(src))
+    solo_p = open(os.path.join(st, "Patches", "p.xml"), encoding="utf-8").read() if st else ""
+    check("staged standalone mod XML rewrites MayRequire and FindMod for a joined group",
+          'MayRequire="mandrake.rsw.wars"' in solo_p and "<li>Fake Wars</li>" in solo_p, solo_p)
+    if st:
+        shutil.rmtree(os.path.dirname(st), ignore_errors=True)
+
+
+def t_absent_list_exits_two():
+    empty = os.path.join(PRIV, "no_list", "src")
+    os.makedirs(empty, exist_ok=True)
+    check("exceptions() on an absent list returns []", B.exceptions(empty) == [], B.exceptions(empty))
+    try:
+        B.show(empty)
+        check("show() on an absent list raises ListError", False, "returned")
+    except B.ListError as e:
+        check("show() on an absent list raises ListError", "COULD NOT LOOK" in str(e), e)
+    saved_src, saved_argv = B.SRC, sys.argv
+    B.SRC = empty
+    try:
+        for cmd in ("check", "show"):
+            sys.argv = ["big_mods.py", cmd]
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = B.main()
+            check("big_mods.py %s exits 2 when src/big_mods.json is absent" % cmd,
+                  rc == 2 and "COULD NOT LOOK" in buf.getvalue(), (rc, buf.getvalue()))
+    finally:
+        B.SRC, sys.argv = saved_src, saved_argv
+
+
+def t_prove_reads_load_roots_and_folded_mayrequire():
+    import biomes_compose_prove as P
+    src, _ = world("prove")
+    a = os.path.join(src, "RimStarWars", "Alpha")
+    write(os.path.join(a, "LoadFolders.xml"),
+          '<loadFolders><v1.6><li>/</li><li>Common</li><li>1.6</li>'
+          '<li IfModActive="mandrake.rsw.beta">WithBeta</li>'
+          '<li IfModNotActive="mandrake.rsw.beta">WithoutBeta</li>'
+          '<li IfModActive="other.absent">WithAbsent</li></v1.6></loadFolders>')
+    write(os.path.join(a, "Common", "Defs", "c.xml"), "<Defs><ThingDef><defName>RSW_Common</defName></ThingDef></Defs>")
+    write(os.path.join(a, "1.6", "Defs", "v.xml"), "<Defs><ThingDef><defName>RSW_V16</defName></ThingDef></Defs>")
+    write(os.path.join(a, "WithBeta", "Defs", "wb.xml"), "<Defs><ThingDef><defName>RSW_WithBeta</defName></ThingDef></Defs>")
+    write(os.path.join(a, "WithoutBeta", "Defs", "wob.xml"), "<Defs><ThingDef><defName>RSW_WithoutBeta</defName></ThingDef></Defs>")
+    write(os.path.join(a, "WithAbsent", "Defs", "wa.xml"), "<Defs><ThingDef><defName>RSW_WithAbsent</defName></ThingDef></Defs>")
+    write(os.path.join(a, "Defs", "mr.xml"),
+          '<Defs><ThingDef MayRequire="mandrake.rsw.beta"><defName>RSW_NeedsBeta</defName></ThingDef>'
+          '<ThingDef MayRequire="other.absent"><defName>RSW_NeedsAbsent</defName></ThingDef></Defs>')
+    m = B.manifest(src, "sw")
+    fmap = BC.folded_ids(src, also="sw")
+    tid = m["about"]["packageId"].lower()
+    active = {tid}
+    saved = P.SRC
+    P.SRC = src
+    try:
+        pairs, _, skipped_mr = P.expected(m["entries"][0], [], active, version="1.7", fmap=fmap, tid=tid)
+    finally:
+        P.SRC = saved
+    names = {dn for _, dn in pairs}
+    check("prove finds defs in root, Common, 1.6, active conditional root, and folded-id MayRequire",
+          {"RSW_Alpha", "RSW_Common", "RSW_V16", "RSW_WithBeta", "RSW_NeedsBeta"} <= names, names)
+    check("prove excludes inactive conditional roots and unsatisfied MayRequire",
+          not ({"RSW_WithoutBeta", "RSW_WithAbsent", "RSW_NeedsAbsent"} & names) and skipped_mr == 1, (names, skipped_mr))
+
+
+def t_sweeps_load_roots_and_mod_class_probe():
+    import biomes_compose_sweeps as SW
+    src, _ = world("sweeps")
+    # populate outside probes (>50 .cs, FindMod, MayRequire, Verse.Mod) while sw has NO Mod/ModSettings classes
+    solo = os.path.join(src, "RimMandrake", "Solo")
+    write(os.path.join(solo, "Patches", "p.xml"),
+          '<Patch><Operation Class="PatchOperationFindMod"><mods><li>Core</li></mods></Operation>'
+          '<Operation MayRequire="ludeon.rimworld.royalty"/></Patch>')
+    write(os.path.join(solo, "Languages", "English", "Keyed", "k.xml"), "<LanguageData><RM_K>v</RM_K></LanguageData>")
+    for i in range(51):
+        write(os.path.join(solo, "Source", "S%d.cs" % i),
+              "public class SoloMod : Verse.Mod { }" if i == 0 else "class Stub%d { }" % i)
+    # Alpha puts defs ONLY under 1.6/Defs/Shared.xml; Beta has Defs/Shared.xml with same defName RSW_Dup
+    os.remove(os.path.join(src, "RimStarWars", "Alpha", "Defs", "RSW_Alpha.xml"))
+    write(os.path.join(src, "RimStarWars", "Alpha", "1.6", "Defs", "Shared.xml"),
+          "<Defs><ThingDef><defName>RSW_Dup</defName></ThingDef></Defs>")
+    write(os.path.join(src, "RimStarWars", "Beta", "Defs", "Shared.xml"),
+          "<Defs><ThingDef><defName>RSW_Dup</defName></ThingDef></Defs>")
+
+    def run_sweep(group):
+        saved_sw, saved_tier, saved_d, saved_argv = SW.SRC, SW.TIER, D.SRC_ROOT, sys.argv
+        SW.SRC, SW.TIER, D.SRC_ROOT = src, os.path.join(src, "RimMandrake"), src
+        SW.findings, SW.probe_fail = 0, 0
+        sys.argv = ["biomes_compose_sweeps.py", "--group", group]
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = SW.main()
+            return rc, buf.getvalue()
+        finally:
+            SW.SRC, SW.TIER, D.SRC_ROOT, sys.argv = saved_sw, saved_tier, saved_d, saved_argv
+
+    rc, out = run_sweep("sw")
+    check("sweeps: no probe fails when group has no Mod/ModSettings classes (outside Verse.Mod satisfies probe)",
+          rc == 1 and "FAILED (sweep is blind)" not in out, (rc, out))
+    check("sweeps: Sweep 0 catches 1.6/Defs/Shared.xml vs Defs/Shared.xml path shadowing",
+          "Defs/Shared.xml <- ['Alpha', 'Beta']" in out, out)
+    check("sweeps: Sweep 1 catches defName collision across 1.6/Defs and Defs",
+          "defName ThingDef/RSW_Dup in ['Alpha', 'Beta']" in out, out)
+    # Verse.Mod duplicate inside sw is caught by Sweep 7
+    for p in ("Alpha", "Beta"):
+        write(os.path.join(src, "RimStarWars", p, "Source", "M.cs"), "public class DupMod : Verse.Mod { }")
+    rc2, out2 = run_sweep("sw")
+    check("sweeps: Sweep 7 catches duplicate Verse.Mod class",
+          "class DupMod in ['RimStarWars/Alpha', 'RimStarWars/Beta']" in out2, (rc2, out2))
+    # non-biome group with zero concrete defs still passes Sweep 1 probe (via outside defs)
+    os.remove(os.path.join(src, "RimMandrake", "Wind", "Defs", "RM_Wind.xml"))
+    write(os.path.join(src, "RimMandrake", "Wind", "Patches", "p.xml"), "<Patch><Operation><xpath>Defs</xpath></Operation></Patch>")
+    rc3, out3 = run_sweep("sky")
+    check("sweeps: non-biome group with no concrete defs passes Sweep 1 and Sweep 7 probes",
+          rc3 == 0 and "FAILED (sweep is blind)" not in out3, (rc3, out3))
 
 
 def main():
@@ -338,7 +484,8 @@ def main():
              t_the_biomes_join_list_agrees, t_the_list_order_follows_the_load_order, t_any_group_joins, t_only_a_passed_part_joins,
              t_the_biomes_join_as_before, t_a_part_keeps_its_own_load_folders, t_a_def_that_exists_twice_is_refused,
              t_a_settings_class_that_exists_twice_is_refused, t_the_joined_mod_states_one_seven,
-             t_guards_in_other_mods_follow_a_joined_group]
+             t_guards_in_other_mods_follow_a_joined_group, t_absent_list_exits_two,
+             t_prove_reads_load_roots_and_folded_mayrequire, t_sweeps_load_roots_and_mod_class_probe]
     try:
         for t in tests:
             print("-- " + t.__name__)
