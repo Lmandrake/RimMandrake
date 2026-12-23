@@ -671,6 +671,14 @@ The Conductor log gets a `GUARDIAN` line from `steve_reading.py` on Archmagi aft
   `reg add HKLM\SYSTEM\CurrentControlSet\Services\AVoluteSS3Vad /v Start /t REG_DWORD /d 3 /f`.
   The register fault then returns. Also add `export TESTQ_PREFLIGHT_AUDIO_DRIVER=0` to `testcentre_env.sh`, or the lane refuses every job.
 
+## The RimWorld source search (rimsage16, rimsage17)
+
+`.mcp.json` starts both with `~/.bun/bin/bun` from `~/checkout/RimSage16` and `~/checkout/RimSage17`; a server also needs
+`rg`. On Guardian the files are on the NVMe (`~/rmbig/bun/bin`, `~/rmbig/checkout/RimSage1{6,7}`), with links at the two
+home paths. To refresh, copy from Archmagi with rsync (no build on Guardian):
+`rsync -rltz mandrake@archmagi-wsl:/mnt/d/Luke/checkout/RimSage17/ ~/rmbig/checkout/RimSage17/`.
+Check both machines: `python3 src/RimMandrake/Utils/mcp_start_check.py` (rm-deadman arm `mcp_servers`).
+
 ## Lockout safety (what the bootstrap never does)
 
 - It never edits `sshd_config`, so password logins on the LAN stay as Windows ships them.

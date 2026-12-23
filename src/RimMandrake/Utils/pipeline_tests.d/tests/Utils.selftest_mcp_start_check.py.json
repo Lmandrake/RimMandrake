@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_mcp_start_check.py",
+  "seconds": 5,
+  "_why": "the rm-deadman arm that says a machine where runs start cannot start a .mcp.json server"
+}

@@ -7,7 +7,9 @@ pass rechecks (1) every `live` line on the ledger, (2) rimflow/live_baseline.txt
 (4) that the retired Relentless/Artisan/Whittle loops stay off (retired_loops_check.py; arm `retired_loops`, item
 LIVE_RESTORE_RETIRED_LOOPS; Archmagi only), (5) that every unit text of ours has its one home and is what systemd has
 installed (ops_clocks.units_problems; arm `units`, item LIVE_RESTORE_UNITS; reading ops_watch/units.json; a text
-that landed within two rm-deploy-update periods waits for that installer, listed under `waiting`).
+that landed within two rm-deploy-update periods waits for that installer, listed under `waiting`), (6) that every
+stdio server of .mcp.json starts on Archmagi and Guardian (mcp_start_check.py; arm `mcp_servers`, reading
+ops_watch/mcp_servers.json).
 
 On failure it reopens the SAME item (`rimflow live --result broken`), filing LIVE_RESTORE_<NAME> first if the promise
 has no item. One outage files one ticket (hosts_of; page design/specs/2026-11-19-one-fault-one-ticket/boundary.md): one
@@ -639,7 +641,7 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     rows = [dict(p, why=checker(p["line"])) for p in promises(items, baseline, retired)]
     excused_n = sum(r["why"] == EXCUSED for r in rows)
     rows = [r for r in rows if r["why"] != EXCUSED]
-    rows += [{"item": arm_id(arm, items), "line": None, "why": why} for arm, why in sorted(arms.items())]
+    rows += [{"item": arm_id(arm, items), "line": None, "why": why, "arm": arm} for arm, why in sorted(arms.items())]
     observed = rows
     rows, streaks, pending = _confirmed_failures(observed, items, prior.get("failure_streaks") or {})
     todo = []
@@ -713,9 +715,14 @@ def sweep(now, filer, items, baseline, arms, checker=real_check, sees=True, push
     return report
 
 
+QUIET_ARMS = ("mcp_servers",)      # a ticket, not a critical phone alert: runs go on without the source search
+
+
 def phone_worthy(row):
     """A dead arm (Dispatcher, ops_watch) or a broken timer promise (`unit=`): what must reach the owner's phone with
     no AI in the path (DEADMAN_WIRE_PHONE_WITHOUT_AI). Pure."""
+    if row.get("arm") in QUIET_ARMS:
+        return False
     return row["line"] is None or "unit=" in (row["line"] or "")
 
 
@@ -889,6 +896,8 @@ def main(argv=None):
     arms = arm_faults(stamps(), time.time())
     arms.update(retired_loops_arm())
     arms.update(units_arm())
+    import mcp_start_check
+    arms.update(mcp_start_check.arm())
     report = sweep(time.time(), live_filer if a.file_alarms else None, read_items(), load_baseline(),
                    arms, sees=live_line.can_see(),
                    pusher=real_pusher() if a.file_alarms else None, retired=load_retired())
