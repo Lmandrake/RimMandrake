@@ -1,0 +1,11 @@
+1 heat unit = 720 J; a pile's -12/s draw = 100 W
+melting one block (latent only) = 1001 kJ = 1390 units
+coldest   -58.0 C: warming a block to -5.0 C absorbs   326 kJ =  453 units  (game: 500, ratio 1.10)
+p10       -55.1 C: warming a block to -5.0 C absorbs   308 kJ =  428 units  (game: 500, ratio 1.17)
+median    -42.6 C: warming a block to -5.0 C absorbs   231 kJ =  321 units  (game: 500, ratio 1.56)
+p90       -30.2 C: warming a block to -5.0 C absorbs   155 kJ =  215 units  (game: 500, ratio 2.32)
+warmest   -19.4 C: warming a block to -5.0 C absorbs    89 kJ =  123 units  (game: 500, ratio 4.07)
+median: 5x5 hold, one wall on a 21 C room, no ice: settles at -31.0 C
+median: 5x5 hold walled in by 21 C rooms, thin roof: settles at 3.9 C; holding -5.0 C costs 2.48 units/s -> a 500-unit block lasts 4.8 h, a real (321-unit) block 3.1 h
+warmest: 5x5 hold, one wall on a 21 C room, no ice: settles at -12.0 C
+warmest: 5x5 hold walled in by 21 C rooms, thin roof: settles at 10.1 C; holding -5.0 C costs 4.22 units/s -> a 500-unit block lasts 2.8 h, a real (123-unit) block 0.7 h
