@@ -1,0 +1,1 @@
+biomes_compose.build on a read-only export (~/hansolo_tools/biomes-*) fails with PermissionError, because the composer's copies keep the read-only mode: compose from a copy made with cp -R --no-preserve=mode.
