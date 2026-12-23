@@ -58,7 +58,7 @@ On 2026-12-22 the `Default` profile was signed in to system on claude.ai and to 
 - **an-early-codex-refill-is-told.**
 - **24-hours-before-the-deadline-one-line.**
 - **a-used-reset-gets-no-warning.** Used means: its account's meter refilled early with no direct reset announced near
-  that time, the server or the account page counted 0, or `account_resets.py used <account> --why`.
+  that time, the server or the account page counted 0, or `account_resets.py used <account> --why`. One use spends one offer, the one that ends first.
 - **a-notice-still-shown-after-a-refill-stands-open-again.**
 - **a-log-that-cannot-be-written-keeps-the-line-owed.**
 - **an-unreadable-state-changes-nothing.**

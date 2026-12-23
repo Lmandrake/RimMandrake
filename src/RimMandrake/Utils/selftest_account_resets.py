@@ -371,6 +371,14 @@ def t_a_used_reset_gets_no_warning():
     finally:
         R.time.time = orig_time
     assert w3.pass_(HOLIDAY - 3600, cl=only(BARE)) == []
+    # One use spends one reset: the offer that ends first. An older offer with a later end is still warned of
+    w5, late = World(), at(3, 8, 23, 59, 2027)
+    f = {"claude-resets": rss(H_CR, cr("Banked reset", at(11, 9), "Fable resets, expiring March 8, 2027 at 11:59 p.m. PT."))}
+    w5.pass_(feeds=f, cl=only(BARE), us=usage(("steven", NOW - 60, 90, due)))
+    w5.pass_(NOW + 900, f, cl=only(BARE), us=usage(("steven", NOW + 840, 0, due)))
+    assert w5.pass_(HOLIDAY - 3600, f, cl=only(BARE)) == []
+    said = w5.pass_(late - 3600, f, cl=only(BARE))
+    assert len(said) == 1 and "Claude RESET EXPIRES Mon Mar 8" in said[0], said
     # Held reset with no deadline on /usage marked used suppresses the feed deadline warning
     w4 = World()
     no_dl = "Current week 5% used\n You have a free limit reset\n"

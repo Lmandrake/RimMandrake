@@ -709,9 +709,10 @@ def _used_one(st, account, d):
     u = (st.get("used_at") or {}).get(account)
     if not u or any(h["account"] == account and not h.get("used") and h["deadline"] is None for h in st["held"].values()):
         return False
-    evs = [e for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
-           and any(abs(ed - d) < SAME_DEADLINE_S for ed in e["deadlines"])]
-    return bool(evs) and all(e["at"] <= u["at"] <= d for e in evs)
+    # one use spends one reset, taken to be the offer that ended first; a later end is still warned of
+    ends = [x for e in st["events"].values() if e["provider"] == provider_of(account) and e["kind"] == "banked"
+            and e["at"] <= u["at"] for x in e["deadlines"] if x >= u["at"]]
+    return bool(ends) and abs(min(ends) - d) < SAME_DEADLINE_S
 
 
 def can_see(st) -> list:
