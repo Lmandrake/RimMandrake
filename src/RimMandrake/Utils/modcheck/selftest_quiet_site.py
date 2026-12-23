@@ -84,7 +84,13 @@ class SiteFake(ToxFake, FakeWorld):
             self.pawns[pawnId]["drafted"] = drafted
         return {"success": pawnId in self.pawns, "drafted": drafted}
 
-    def _t_jawa_window_list_close(self, action="list", **_):
+    def _t_jawa_window_list_close(self, action="list", typeName=None, closeAll=False, **_):
+        if action == "close":
+            hit = [w for w in self.wins if typeName.lower() in w.lower()]
+            if not hit or (len(hit) > 1 and not closeAll):       # the tool refuses to guess between two windows
+                return {"success": False, "message": "%d windows match %r" % (len(hit), typeName)}
+            self.wins = [w for w in self.wins if w not in hit]
+            return {"success": True, "closedCount": len(hit)}
         return {"success": True, "windows": [{"type": w, "forcePause": True, "ID": self.wid0 + i}
                                              for i, w in enumerate(self.wins)]}
 
@@ -209,6 +215,14 @@ def main():
     check("a window that ignores its handler escalates after ONE click",
           len(clicks) == 1 and sq.problems and "still open after its handler" in sq.problems[0],
           "%d clicks, %s" % (len(clicks), sq.problems))
+    # The full list's first map (ArchSmall 2026-12-23) opens both "mod features" windows together; the calm refused NOT_CALM.
+    mf = world()
+    mq = Q.QuietSite(mf, suite="isolated", controls=["modal_broker"])
+    mq.sleep = lambda t: None
+    mf.wins = ["VEF.Dialog_ModFeatures", "VEF.Dialog_ModFeaturesDismissHelp"]
+    mm = mq.modals()
+    check("the two mod-features windows are closed, with no click", not mf.wins and mm["handled"] and not mm["unknown"]
+          and not mq.problems and not [c for c in mf.calls if c[0] == "rimworld/click_ui_target"], "%s %s" % (mm, mq.problems))
     w.wins = ["Dialog_SomethingUnknown"]
     qs.problems = []
     m = qs.modals()

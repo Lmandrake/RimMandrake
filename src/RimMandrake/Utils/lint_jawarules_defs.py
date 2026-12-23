@@ -4,7 +4,7 @@ compiles, plus the cross-file facts the hood rule leans on. The shared generic l
 so this tool carries its own checks:
 
   jr-hood      the patch names classes that exist in this assembly, targets a GeneDef and a hood ThingDef that exist, the fallback node draws
-               below ordinary headgear (baseLayer 65 under 71 / 90) and its texture exists on disk; the kept-hood marker is a DefModExtension
+               below ordinary headgear (baseLayer 65 under 71 / 90), has the robe's colour, and its texture exists on disk; the kept-hood marker is a DefModExtension
   jr-flags     the kernel's flag constants are the measured engine bits (Headgear 0x20, Clothes 0x40; the source comment cites them) and the C#
                ApparelFlags is exactly Clothes | Headgear
   jr-xenotype  the Jawa xenotype name the mod compares against is defined
@@ -86,6 +86,8 @@ def main(argv):
     layer = re.search(r"<baseLayer>(\d+)</baseLayer>", ptxt)
     if not layer or int(layer.group(1)) >= 71:
         E("jr-hood", f"the fallback hood's baseLayer {layer.group(1) if layer else '(none)'} must stay under ordinary headgear (71)")
+    if not root.findtext(".//renderNodeProperties/li/color"):
+        E("jr-hood", "the fallback hood names no color: the game draws the grey picture white on a Jawa with no hood on")
     tex = re.search(r"<texPath>([^<]+)</texPath>", ptxt).group(1)
     found = glob.glob(os.path.join(src_root, "RimStarWars", "*", "Textures", *tex.split("/")) + "*.png")
     if not found:

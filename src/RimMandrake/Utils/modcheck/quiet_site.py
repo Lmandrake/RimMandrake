@@ -111,7 +111,8 @@ GUARD_REFUSED_TOPICS = frozenset(["health", "needs", "damage", "death"])
 # storyteller_off + this drain cover it (TESTENV_FLOODS_HARDEN_SEASON_CRASHES_PARTY). A row ABOUT flooding declares its own.
 DRAIN_DEFS = ("StrangerInBlackJoin", "SeasonalFlooding")
 
-# Known windows and their ONE approved handler. Value: ("click", label) clicks that button via the UI layout.
+# Known windows and their ONE approved handler. Value: ("click", label) clicks that button via the UI layout;
+# ("close", type text) closes each window whose type holds the text (Window.Close: for a notice that asks nothing).
 MODAL_HANDLERS = {
     # VEF on loading a save that lacks a mod's factions (RimUtinni Patches on NS_FlowWorks_TrialSite_v1: five knocks,
     # 2026-10-13). "Don't ask for this faction again" (VEF Ignore) keeps the save's world as it is AND records the answer
@@ -119,6 +120,9 @@ MODAL_HANDLERS = {
     # nothing' (VEF Skip) recorded nothing: every LeaningScrub keeper built on a 10-mod prior-save world opened 17
     # dialogs at each load (Steve3, 2026-12-14).
     "Dialog_NewFactionSpawning": ("click", "Don't ask for this faction again"),
+    # A mod's "what is new" notice and its help bubble: the full list's first map opens both and they pause the game
+    # (ArchSmall 2026-12-23; scene.open then refused NOT_CALM).
+    "Dialog_ModFeatures": ("close", "Dialog_ModFeatures"),
 }
 MODAL_MAX_ROUNDS = 64       # distinct windows answered per call (RimUtinni adds many factions)
 
@@ -439,7 +443,11 @@ class QuietSite(object):
                 break
             key = [k for k in MODAL_HANDLERS if k in _wtype(w)][0]
             verb, arg = MODAL_HANDLERS[key]
-            tid, err = self._click_label(arg, key)
+            if verb == "close":
+                r = self.s.call("jawa/window_list_close", action="close", typeName=arg, closeAll=True, doCloseSound=False) or {}
+                tid, err = None, (None if _ok(r) else str(r)[:200])
+            else:
+                tid, err = self._click_label(arg, key)
             gone = None
             for _ in range(20):
                 if err:

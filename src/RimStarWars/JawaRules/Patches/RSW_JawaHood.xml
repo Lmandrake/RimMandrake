@@ -13,6 +13,9 @@
         <debugLabel>Jawa hood (always-on fallback, minimal)</debugLabel>
         <workerClass>RimMandrake.StarWars.JawaRules.PawnRenderNodeWorker_JawaHoodFallback</workerClass>
         <texPath>SWApparel/Robes/jawa/hood</texPath>
+        <!-- The brown of the worn Jawa robe. The picture is grey and white: with no colour a Jawa without the worn hood
+             had a white one (seen in portraits, 2026-12-23). -->
+        <color>(77, 58, 42)</color>
         <parentTagDef>Head</parentTagDef>
         <rotDrawMode>Fresh, Rotting, Dessicated</rotDrawMode>
         <!-- Smaller than the real item (1.0) and layered BELOW normal
