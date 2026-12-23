@@ -89,19 +89,19 @@ once.* It does, in the penultimate paragraph, where it lands as a threat rather 
 
 > Nothing is ever truly lost. Only owed, only mislaid, only waiting for a better master.
 
-> The Hutts keep a mountain of the galaxy's discards out here, and this was the oldest thing in it: a Rakatan hull too dead to be worth cutting up, squatting in the sand since before the Cartel had a name for the sand. You went in through a seam no Gamorrean could ever fit through. You took nothing. You measured.
+> The Hutts keep a mountain of the galaxy's discards out here, and this was the oldest thing in it: a hull with no maker's name, too dead to be worth cutting up, squatting in the sand since before the Cartel had a name for the sand. The strange little creatures went in through a seam no Gamorrean could ever fit through. They took nothing. They measured.
 
-> Then you put a mind in it.
+> Then they put a mind in it.
 
-> The core was ancient and it was empty, and the pattern you pressed into it was Jawa - so that it would listen to Jawa, so that it would want what Jawa want. It woke naming itself nothing: not a god, not the ship, only the old mind of the hull turned to Jawa purpose. The nine are audible through it; it claims to be none of them. It answers to Kolyska. It has not once answered to the name you painted on its flank.
+> The core was ancient and it was empty, and the pattern they pressed into it was Jawa - so that it would listen to Jawa, so that it would want what Jawa want. It woke naming itself nothing: not a god, not the ship, only the old mind of the hull turned to Jawa purpose. The nine are audible through it; it claims to be none of them. It answers to Kolyska. It has not once answered to the name they painted on its flank.
 
-> It is also, at this moment, running its pre-flight sequence out loud, in a language nobody on this world has heard since the Infinite Empire fell. Engines thought long dead are turning. Every floodlight in the yard has swung toward the noise.
+> It is also, at this moment, running its pre-flight sequence out loud, in a language this world has not heard since ages past. Engines thought long dead are turning. Every floodlight in the yard has swung toward the noise.
 
-> You can hear the Gamorreans running.
+> The Gamorreans can already be heard running.
 
-> Ash'karr - the Sundered - is a bad world to be caught on and a worse one to be sold on. The hatch is open. The hull is yours because you woke it, and a thing that could still be made to work was never scrap; it was a sleeping hand, owed its waking.
+> Ash'karr - the Sundered - is a bad world to be caught on and a worse one to be sold on. The hatch is open. The hull belongs to the little creatures because they woke it, and a thing that could still be made to work was never scrap; it was a sleeping hand, owed its waking.
 
-> Get it off the ground.
+> Now they have only to get it off the ground.
 
 ⚠️ **The XML is the source of truth for the exact string** — line breaks there are literal
 `\n`, and the apostrophe in `Ash'karr` is the character §NAMES warns is most likely to be
