@@ -3440,6 +3440,18 @@ def test_planned_fleet_stop_quiets_dead_seat():
     check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_switched),
           "after successful switch follows fleet-stop, dead:BENCH alarms again (%r)" % acts_switched)
 
+    # 4b. Since 2026-12-20 the plan switches by `route`, not `use`: a landed route switch ends the stop too
+    #     (2026-12-23 [measured]: the 2026-12-21 08:00:48 stop still read active through three route switches)
+    route_row = dict(switch_row, result={"route": [0, "new processes start on system; no process stopped"]})
+    acts_routed, _ = run_dead_bench([stop_row, route_row])
+    check(any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_routed),
+          "after a landed route switch follows fleet-stop, dead:BENCH alarms again (%r)" % acts_routed)
+    for label, result in (("failed route", {"route": [1, "not written"]}),
+                          ("route whose fleet-start failed", {"route": [0, "routed"], "fleet-start": [1, "err"]})):
+        acts_still, _ = run_dead_bench([stop_row, dict(switch_row, result=result)])
+        check(not any(a.get("do") == "alarm" and a.get("kind") == "dead:BENCH" for a in acts_still),
+              "%s leaves planned stop active (%r)" % (label, acts_still))
+
     # 5. Failed fleet-stop or dry fleet-stop does NOT suppress dead:BENCH
     for label, row in (("failed fleet-stop", dict(stop_row, result={"fleet-stop": [1, "err"]})),
                        ("dry fleet-stop", dict(stop_row, dry=True))):

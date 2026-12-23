@@ -4474,7 +4474,8 @@ def _act_ok(mapping, key):
 
 
 def fleet_stop_windows(plan_dir=None):
-    """Parse switching_plan/log.jsonl acted fleet-stop / fleet-start (or switch) records into stop windows
+    """Parse switching_plan/log.jsonl acted fleet-stop / fleet-start (or switch: `use`, or a landed `route` with no
+    fleet-start of its own to answer for) records into stop windows
     [{stop: {at, ts, why, account}, start_ts, end_ts}]. end_ts is None while the fleet-stop is still active.
     Missing or unreadable log returns [] (never suppresses a real alarm)."""
     d = _plan_dir(plan_dir)
@@ -4486,7 +4487,7 @@ def fleet_stop_windows(plan_dir=None):
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             for ln in f:
-                if '"fleet-stop"' not in ln and '"fleet-start"' not in ln and '"use"' not in ln:
+                if not any(k in ln for k in ('"fleet-stop"', '"fleet-start"', '"use"', '"route"')):
                     continue
                 try:
                     r = json.loads(ln)
@@ -4500,7 +4501,8 @@ def fleet_stop_windows(plan_dir=None):
                 res = r.get("result") if isinstance(r.get("result"), dict) else {}
                 brk = r.get("brake") if isinstance(r.get("brake"), dict) else {}
                 is_stop = _act_ok(res, "fleet-stop") or _act_ok(brk, "fleet-stop")
-                is_start = _act_ok(res, "fleet-start") or (_act_ok(res, "use") and not is_stop)
+                routed = r.get("do") == "switch" and _act_ok(res, "route") and "fleet-start" not in res
+                is_start = _act_ok(res, "fleet-start") or ((routed or _act_ok(res, "use")) and not is_stop)
                 if is_stop:
                     info = {"at": r.get("at"), "ts": ts, "why": r.get("why") or "", "account": r.get("live")}
                     if cur is None:
