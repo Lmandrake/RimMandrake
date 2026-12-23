@@ -9,7 +9,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ["TESTQ_QUEUE"] = tempfile.mkdtemp(prefix="idle_stop_")
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import schema as S  # noqa: E402
 import testq as T  # noqa: E402
 
@@ -189,8 +189,36 @@ def t_a_swollen_game_is_looked_at_every_five_minutes_and_named():
     check("games" not in rec and "BLIND" in rec["error"], "a-failed-look-is-written-with-its-cause, never as no game %s" % rec)
 
 
+def sizes_look(holder, **k):
+    """game_instance.sizes over two games of 23.9 GB and 3.5 GB private, with the process list, the sizes, the holder and
+    the stop replaced. -> ([act of each], [the stops that were sent])."""
+    import game_instance as G
+    import idle_stop
+    keep, stops = G.games, []
+    G.games = lambda: [{"instance": "a", "pid": 11, "start": 1.0}, {"instance": "c", "pid": 13, "start": 3.0}]
+    try:
+        rows = G.sizes(over=idle_stop.SWOLLEN_GB, sizer=lambda pids: {11: 23.9, 13: 3.5}, holder=holder,
+                       stopper=lambda pid, **kw: stops.append((pid, kw.get("expected_start"))) or (0, "stopped"), **k)
+    finally:
+        G.games = keep
+    return [r["act"] for r in rows], stops
+
+
+def t_a_held_swollen_game_is_reported_never_ended():
+    got = sizes_look(lambda g: "a run holds it", stop_free=True)
+    check(got == (["held", None], []), "a held game of 23.9 GB is reported as held and no stop is sent: %s" % (got,))
+
+
+def t_a_free_swollen_game_is_ended():
+    got = sizes_look(lambda g: None, stop_free=True)
+    check(got == (["stopped", None], [(11, 1.0)]), "a free game of 23.9 GB is stopped, pinned to the measured process: %s" % (got,))
+    got = sizes_look(lambda g: None)
+    check(got == (["free", None], []), "without --stop-free nothing is stopped: %s" % (got,))
+
+
 def main():
-    for t in (t_a_swollen_game_is_looked_at_every_five_minutes_and_named, t_a_game_in_use_is_never_stopped, t_an_idle_game_is_stopped_after_the_idle_time,
+    for t in (t_a_held_swollen_game_is_reported_never_ended, t_a_free_swollen_game_is_ended,
+              t_a_swollen_game_is_looked_at_every_five_minutes_and_named, t_a_game_in_use_is_never_stopped, t_an_idle_game_is_stopped_after_the_idle_time,
               t_a_refused_stop_waits_and_is_named, t_the_next_job_starts_the_game,
               t_the_lanes_own_guard_does_not_refuse_its_stop):
         t()

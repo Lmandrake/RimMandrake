@@ -641,10 +641,17 @@ def t_site_saves_reach_steve3(r):
     r.reset()
 
 
+def t_every_reader_takes_the_games_from_the_one_list(r):
+    """The check of each reader is its own test file (it needs no rig); this name ties it to the page's promise."""
+    p = subprocess.run([sys.executable, os.path.join(HERE, "..", "..", "rimflow", "selftest_one_game_list.py")],
+                       capture_output=True, text=True, timeout=300)
+    check(p.returncode == 0, "each reader holds every Guardian game of game_names.GAMES: %s" % (p.stdout + p.stderr)[-600:])
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="testq_steve2_")
     r = Rig(tmp)
-    for t in (t_a_test_worker_never_writes_this_machines_real_list, t_steve2_reads_its_own_install, t_site_saves_reach_steve2,
+    for t in (t_every_reader_takes_the_games_from_the_one_list, t_a_test_worker_never_writes_this_machines_real_list, t_steve2_reads_its_own_install, t_site_saves_reach_steve2,
               t_steve_games_load_archbigs_def_set, t_steve2_command_carries_its_game, t_steve2_worker_is_a_steve_lane, t_steve2_results_are_steve_results,
               t_fault_drain_waits_for_both_workers, t_filler_fills_an_idle_game, t_visit_feed_one_mod_per_game,
               t_steve2_off_by_default, t_two_jobs_run_at_once_one_per_game, t_steve2_driven_on_one_seven,

@@ -1578,15 +1578,15 @@ def brief(name, full_list=None, mach=None):
                  % (me, first, ", ".join(full_list), me, first, me, first, first, first)]
     return "\n".join([
         "## Your game: %s" % me, "",
-        "This machine runs two RimWorld games, %s and %s. This run drives **%s**: `RM_GAME_INSTANCE=%s` is set in "
+        "This machine runs these RimWorld games: %s. This run drives **%s**: `RM_GAME_INSTANCE=%s` is set in "
         "your environment, so game_paths, the bridge client (port %d), `rimflow bridge take` and the driver lock all "
-        "follow it. The other game is another run's: never stop, restart or deploy over it, and never take its bridge."
-        % (first, second, me, name, port(name)),
+        "follow it. Every other game is another run's: never stop, restart or deploy over it, and never take its bridge."
+        % (", ".join(game_names.names_on(mach or game_names.machine())), me, name, port(name)),
         "- Start yours, if it is down: `python3 src/RimMandrake/Utils/game_instance.py launch %s --wait` (%s goes "
-        "through Steam, or directly with Steam's flags when Steam refuses beside the other game; %s always directly)."
-        % (me, first, second),
+        "through Steam, or directly with Steam's flags when Steam refuses beside another game; every other game directly)."
+        % (me, first),
         "- Stop only yours, by pid: `python3 src/RimMandrake/Utils/game_instance.py stop --instance %s`. "
-        "`game_instance.py status` shows both." % me,
+        "`game_instance.py status` shows every game." % me,
         ("- %s has its own install, Mods and BridgeTools (`%s`): with `RM_GAME_INSTANCE=%s` set, "
          "`deploy_custom_mods.py` and `bridgetools/build.py` write only there. Never deploy with another game named."
          % (me, win_path(game_dir(name)), name)) if name != DEFAULT else

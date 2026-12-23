@@ -115,7 +115,7 @@ with tempfile.TemporaryDirectory() as d:
     small = {"game": "Steve3", "private_gb": 3.5, "act": None}
     r = size({"at": at, "limit_gb": 16, "games": [small, {"game": "Steve1", "private_gb": 23.9, "act": "held", "holder": "BENCH"}]})
     check("a held game at 23.9 GB reads 23.9, MEASURED, named", r["m"] == "MEASURED" and r["v"] == 23.9 and "Steve1" in r["x"]["said"], r)
-    rule = [t for t in json.load(open(HERE / "ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_SIZE_KEY]
+    rule = [t for t in json.load(open(HERE.parent / "rimflow/fixtures/settings/Utils/ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_SIZE_KEY]
     check("one alarm rule: 23.9 GB crosses it, a normal game (3.8 GB) does not", len(rule) == 1 and rule[0]["alarm"]
           and rule[0]["op"] == ">" and 3.8 < rule[0]["value"] < 23.9, rule)
     r = size({"at": at, "games": [small, {"game": "Steve1", "private_gb": 23.9, "act": "stopped"}]})

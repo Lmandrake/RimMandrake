@@ -130,6 +130,13 @@ def t_the_units_and_env_name_every_game():
             os.environ["TESTQ_CLONE"] = had
 
 
+def t_a_run_brief_names_every_game_of_its_machine():
+    import game_instance
+    text = game_instance.brief("d", mach="stevedesktop")
+    check(all(n in text for n, _k, _l in GAMES) and "drives **Steve4**" in text,
+          "game_instance.brief names each Guardian game, and Steve4 as the run's own: %s" % text[:300])
+
+
 def main():
     for name, t in sorted(globals().items()):
         if name.startswith("t_"):
