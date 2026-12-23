@@ -58,42 +58,61 @@ def config(**servers):
     return {"mcpServers": dict(servers, web={"type": "http", "url": "https://example.invalid/mcp"})}
 
 
-def main():
-    os.environ["FAKE_DIR"] = str(TMP)
-    got = M.probe(config(good=spec("good")))
-    check(got == {"good": None}, "a-working-server-is-no-fault (the http server is not started): %r" % got)
-    got = M.probe(config(a=spec("good", "${FAKE_DIR}/no/bun"), b=spec("dies"), c=spec("no-rg"), d=spec("no-source")))
-    check(sorted(got) == ["a", "b", "c", "d"] and all(got.values()) and "no/bun" in got["a"] and "no index.db" in got["b"]
-          and "rg" in got["c"] and "No results" in got["d"], "a-server-that-cannot-start-is-named: %r" % got)
+def far(answer, rc=0):
+    def run(argv, **kw):
+        check(argv[0] == "ssh" and "def probe" in kw.get("input", ""), "the far machine is sent this program over ssh")
+        return subprocess.CompletedProcess(argv, rc, answer, "unreachable" if rc else "")
+    return run
 
+
+def arm(runner, path=None):
     cfg = TMP / ".mcp.json"
     cfg.write_text(json.dumps(config(good=spec("good"))))
+    return M.arm(runner=runner, path=path or cfg, here="archmagi", now=1.0)
 
-    def far(answer, rc=0):
-        def run(argv, **kw):
-            check(argv[0] == "ssh" and "def probe" in kw.get("input", ""), "the far machine is sent this program over ssh")
-            return subprocess.CompletedProcess(argv, rc, answer, "unreachable" if rc else "")
-        return run
 
-    here = dict(path=cfg, here="archmagi", now=1.0)
-    ok = M.arm(runner=far('{"good": null}\n'), **here)
-    check(ok == {"mcp_servers": None}, "a-working-server-is-no-fault on both machines: %r" % ok)
-    bad = M.arm(runner=far('{"rimsage17": "cannot start: no bun"}\n'), **here)
+def t_a_server_that_cannot_start_is_named():
+    got = M.probe(config(a=spec("good", "${FAKE_DIR}/no/bun"), b=spec("dies"), c=spec("no-rg"), d=spec("no-source")))
+    check(sorted(got) == ["a", "b", "c", "d"] and all(got.values()) and "no/bun" in got["a"] and "no index.db" in got["b"]
+          and "rg" in got["c"] and "No results" in got["d"], "a server that cannot start is named: %r" % got)
+    bad = arm(far('{"rimsage17": "cannot start: no bun"}\n'))
     check("stevedesktop rimsage17: cannot start: no bun" in (bad.get("mcp_servers") or ""),
-          "a-server-that-cannot-start-is-named with its machine: %r" % bad)
-    check(M.arm(runner=far("", 255), **here) == {}, "an-unread-machine-is-neither: the arm is left out")
-    check(M.arm(runner=far("Traceback\n", 1), **here) == {}, "an-unread-machine-is-neither: a far probe that printed no answer")
+          "it is named with its machine: %r" % bad)
+    gone = arm(far("{}"), path=TMP / "absent.json")
+    check("cannot read" in (gone.get("mcp_servers") or ""), "a config that cannot be read is a fault: %r" % gone)
+
+
+def t_a_working_server_is_no_fault():
+    got = M.probe(config(good=spec("good")))
+    check(got == {"good": None}, "a working server is no fault (the http server is not started): %r" % got)
+    ok = arm(far('{"good": null}\n'))
+    check(ok == {"mcp_servers": None}, "working on both machines reads kept: %r" % ok)
+
+
+def t_an_unread_machine_is_neither():
+    check(arm(far("", 255)) == {}, "an unreachable machine: the arm is left out")
+    check(arm(far("Traceback\n", 1)) == {}, "a far probe that printed no answer: the arm is left out")
+
+
+def t_the_reading_is_written():
+    arm(far("", 255))
     reading = json.loads((TMP / "ops/mcp_servers.json").read_text())
     check(reading["status"] == "unread" and reading["machines"]["archmagi"] == {"good": None}
-          and "UNREAD" in str(reading["machines"]["stevedesktop"]), "the-reading-is-written: %r" % reading)
-    cfg.unlink()
-    gone = M.arm(runner=far("{}"), **here)
-    check("cannot read" in (gone.get("mcp_servers") or ""), "a config that cannot be read is a fault, never kept: %r" % gone)
+          and "UNREAD" in str(reading["machines"]["stevedesktop"]), "one answer for each machine: %r" % reading)
 
+
+def t_a_down_source_search_rings_no_phone():
     import deadman_check as DM
     check(not DM.phone_worthy({"item": "LIVE_RESTORE_MCP_SERVERS", "line": None, "arm": "mcp_servers", "why": "x"})
           and DM.phone_worthy({"item": "LIVE_RESTORE_DISPATCHER", "line": None, "arm": "dispatcher", "why": "x"}),
           "a source search that is down does not ring the phone; a dead arm still does")
+
+
+def main():
+    os.environ["FAKE_DIR"] = str(TMP)
+    for t in (t_a_server_that_cannot_start_is_named, t_a_working_server_is_no_fault, t_an_unread_machine_is_neither,
+              t_the_reading_is_written, t_a_down_source_search_rings_no_phone):
+        t()
     print("FAIL %d" % len(FAILS) if FAILS else "PASS")
     return 1 if FAILS else 0
 
