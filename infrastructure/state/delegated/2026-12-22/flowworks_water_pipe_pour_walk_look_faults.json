@@ -1,0 +1,204 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "judge_run": "rm-detached-bench-rimmandrake-redraw-flowworks-walk-look-a-1797985927",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_WALK_LOOK_ART_FAULTS_WITH_CODEX",
+ "part": "water_pipe_and_pour_art",
+ "subject": "FlowWorks water, pipe and pour art (note 1, stations 83, 88-94, 98)",
+ "result": "STALE ASK: no fault stands, no redraw owed.",
+ "why_stale": "The faults were read on FlowWorks 0.2.0 on 2026-12-14. The FlowWorks that the user walks is the HanSolo build (github Lmandrake/HanSolo, run FlowWorks-20261218T055626Z, version 0.3.11 at 429468a0a). The user walked its 0.3.8 on 2026-12-21/22. The copy in src/RimMandrake/FlowWorks of this repo is the older 0.2.0 code and art.",
+ "scope": "Only the faults that note 1 names for these stations. Not a judgement of the whole brief: no human-scale panel and no 32 px/cell copy was given or needed.",
+ "captures": [
+  "SteveDesktop /mnt/d/RimTest/data/showings/walk_look_FlowWorks_20261214_095934_rm_walk_look_flowworks_1797271145/look (before)",
+  "~/hansolo/runs/FlowWorks-20261218T055626Z/captures (now; relative capture paths below start there)",
+  "SteveDesktop ~/hansolo/runs/FlowWorksReview034-20261219T095133Z/captures (0.3.4)"
+ ],
+ "not_seen": "No game was claimed: in-game captures of 0.3.x exist for each fault. The reel, buried-pipe and damp captures are of 0.3.4; the fountain captures are of 2026-12-18.",
+ "faults": [
+  {
+   "fault": "St 93, 94 triangular pour spikes; cairn straight jet",
+   "ruling": "ANSWERED",
+   "evidence": "Round-two fountain water is in the mod (the user, 2026-12-18: \"yes include the rest of the second-round fountain\"): see-through sheets fill the carved notches. captures/s23_fountain_r2_water_1.png, s23_fountain_r2_liquids.png."
+  },
+  {
+   "fault": "St 93 RM_PoolIntake thin cross icon",
+   "ruling": "ANSWERED",
+   "evidence": "New picture, see verdicts."
+  },
+  {
+   "fault": "St 93 open pump flanges, junction stubs, tank entry",
+   "ruling": "NOT A FAULT",
+   "evidence": "Unused pump ports carry end caps in the 2026-12-14 capture and today; the four-way open junction was the old intake picture. The tank pipe meets the tank port."
+  },
+  {
+   "fault": "St 92 buried pipe: no descent art, brown cut collars",
+   "ruling": "ANSWERED",
+   "evidence": "Collar and elbow at each end of the buried run; in the cut the pipe runs wall to wall with no brown sleeve. FlowWorksReview034 captures/rev_pp_zoom.png, captures/s41/walk/p17.png."
+  },
+  {
+   "fault": "St 88 monitor",
+   "ruling": "ANSWERED",
+   "evidence": "See verdicts."
+  },
+  {
+   "fault": "St 88 sprinkler two-rail tube",
+   "ruling": "NOT A FAULT",
+   "evidence": "See verdicts."
+  },
+  {
+   "fault": "St 91, 93 grey repair clamps on copper pipe",
+   "ruling": "NOT A FAULT",
+   "evidence": "The kept Scrapper look; walk_stage.json states them as intended."
+  },
+  {
+   "fault": "St 91 pipe loses its patina in the pit",
+   "ruling": "ANSWERED",
+   "evidence": "0.3.9 redrew the crossing (W3: down the wall, along the floor, up). The pipe keeps its copper drawing under the pit shade. The user's look at the north-south near lip is asked at his next walk."
+  },
+  {
+   "fault": "St 83 brown cloth bar between pump and reel",
+   "ruling": "ANSWERED",
+   "evidence": "The feed is ordinary pipe that goes under the base at its centre line, in all four looks, as the user's card of 2026-12-12 asked. FlowWorksReview034 captures/rev_reelc_sheet.png; bar 20 _reel_deployed 18/18."
+  },
+  {
+   "fault": "St 89 flat square pour tints",
+   "ruling": "ANSWERED",
+   "evidence": "The pour is one feathered sheet with an uneven edge since 0.3.9 (walk finding W1). captures/s35/pour_c.png, pour_d.png. It is drawn by code; no picture is owed. Polish line written: it still grows as a four-pointed star."
+  },
+  {
+   "fault": "St 98 patchwork damp ring",
+   "ruling": "NOT A FAULT",
+   "evidence": "9e1f95e899 made the damp squares whole on purpose; the station text says the edge is stepped. FlowWorksReview034 captures/rev_s_film.png shows it round water and slime only."
+  },
+  {
+   "fault": "St 98 blurry green slime",
+   "ruling": "NOT A FAULT",
+   "evidence": "The slime reads as thick green liquid clearly apart from water and chemfuel (B2); no constraint of the brief is broken."
+  },
+  {
+   "fault": "St 90 still sign",
+   "ruling": "NOT A FAULT",
+   "evidence": "See verdicts (E3)."
+  },
+  {
+   "fault": "St 83, 91-94 power cord ends",
+   "ruling": "NOT FLOWWORKS ART",
+   "evidence": "The cords are drawn by Gimme Some Slack. Its wire-look defects were fixed at d49ad1a582 (2026-12-15), and 9e1f95e899 removed the loose cords from stations 93 and 94. The user: \"Angled cords in pumps: PASS!\" (2026-12-01)."
+  }
+ ],
+ "verdicts": [
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Monitor/Scrapper/RM_CentralMonitor.png",
+   "sha": "c9596a7e0b2c",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Replaces the small-pipes cross of the 2026-12-14 capture. The user, 2026-12-22 12:00 AM PST: \"The graphics for the pipe network monitor are AWESOME!\" (E3). In game it joins its pipe by a flange (captures/s37/w6_states_close.png)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Monitor/Industrial/RM_CentralMonitor.png",
+   "sha": "950971e9f278",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Replaces the small-pipes cross of the 2026-12-14 capture. The user, 2026-12-22 12:00 AM PST: \"The graphics for the pipe network monitor are AWESOME!\" (E3). In game it joins its pipe by a flange (captures/s37/w6_states_close.png)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Monitor/Modern/RM_CentralMonitor.png",
+   "sha": "028467152a21",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Replaces the small-pipes cross of the 2026-12-14 capture. The user, 2026-12-22 12:00 AM PST: \"The graphics for the pipe network monitor are AWESOME!\" (E3). In game it joins its pipe by a flange (captures/s37/w6_states_close.png)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Monitor/Futuristic/RM_CentralMonitor.png",
+   "sha": "6c74998079d7",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Replaces the small-pipes cross of the 2026-12-14 capture. The user, 2026-12-22 12:00 AM PST: \"The graphics for the pipe network monitor are AWESOME!\" (E3). In game it joins its pipe by a flange (captures/s37/w6_states_close.png)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Pipe/Scrapper/BuriedPipe_Collar.png",
+   "sha": "4a35073ad59c",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "The pipe-descending drawing that station 92 lacked; the user said yes to this collar (card of 2026-12-12 7:49 AM PST). His look at it in game is still owed (bar 2 of the run)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Pipe/Industrial/BuriedPipe_Collar.png",
+   "sha": "0a415b70cdf6",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "The pipe-descending drawing that station 92 lacked; the user said yes to this collar (card of 2026-12-12 7:49 AM PST). His look at it in game is still owed (bar 2 of the run)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Pipe/Modern/BuriedPipe_Collar.png",
+   "sha": "c74b64ce97c4",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "The pipe-descending drawing that station 92 lacked; the user said yes to this collar (card of 2026-12-12 7:49 AM PST). His look at it in game is still owed (bar 2 of the run)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Pipe/Futuristic/BuriedPipe_Collar.png",
+   "sha": "0571003b545d",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "The pipe-descending drawing that station 92 lacked; the user said yes to this collar (card of 2026-12-12 7:49 AM PST). His look at it in game is still owed (bar 2 of the run)."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Sprinkler/Scrapper/RM_SprinklerHead.png",
+   "sha": "679f85fcd5f9",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Unchanged. The user: \"Sprinklers look good\" (2026-10-23), and the picked sprinkler (2026-11-23). The \"thinner two-rail tube\" in the capture was the old monitor picture, not the sprinkler."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Sprinkler/Industrial/RM_SprinklerHead.png",
+   "sha": "121d70d3e8d9",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Unchanged. The user: \"Sprinklers look good\" (2026-10-23), and the picked sprinkler (2026-11-23). The \"thinner two-rail tube\" in the capture was the old monitor picture, not the sprinkler."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Sprinkler/Modern/RM_SprinklerHead.png",
+   "sha": "b029a3e16594",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Unchanged. The user: \"Sprinklers look good\" (2026-10-23), and the picked sprinkler (2026-11-23). The \"thinner two-rail tube\" in the capture was the old monitor picture, not the sprinkler."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Sprinkler/Futuristic/RM_SprinklerHead.png",
+   "sha": "0ff4c7f23cda",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Unchanged. The user: \"Sprinklers look good\" (2026-10-23), and the picked sprinkler (2026-11-23). The \"thinner two-rail tube\" in the capture was the old monitor picture, not the sprinkler."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/Machinery/RM_PoolIntake.png",
+   "sha": "02488ef3a428",
+   "facing": "single",
+   "user_kept": false,
+   "verdict": "KEEP",
+   "notes": "Replaces the thin placeholder cross: a grated intake body with four flanged ports. It meets the pump flange in captures/s36/w8_fountain.png and captures/s41/walk/p17.png."
+  },
+  {
+   "picture": "~/hansolo/runs/FlowWorks-20261218T055626Z/mod/FlowWorks/Textures/RimMandrake/FlowWorks/UnderLiquid/RM_HiddenBodySign.png",
+   "sha": "f6631227340f",
+   "facing": "single",
+   "user_kept": true,
+   "verdict": "KEEP",
+   "notes": "Unchanged. The user picked it (\"Tar body, pick A (short rounded)\", 2026-11-30) and passed it in game (\"Station 90: Bodies under tar pass\", 2026-12-12). E3."
+  }
+ ],
+ "proposals": []
+}
