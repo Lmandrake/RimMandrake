@@ -42,7 +42,6 @@
   <ItemGroup>
     <Compile Include="..\..\..\RimMandrake\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="RSW_StarWarsRacesMod.cs" />
-    <Compile Include="RSW_FacialAnimationOptOut.cs" />
     <Compile Include="RSW_SpeciesConditions.cs" />
     <Compile Include="RSW_TuskenLook.cs" />
   </ItemGroup>

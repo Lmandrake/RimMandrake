@@ -23,7 +23,7 @@ The RSW_MandrakeJawa xenotype and its four genes - skittish, hooded face, and th
 
 Nothing generic was copied. Genes that belong to Biotech, Core, Outland Genetics, Integrated Genes, LFS Genes Expanded - Eyes and Big and Small remain theirs; those mods are dependencies and must stay installed.
 
-One small assembly: it keeps the Facial Animation mod from drawing its animated face over our painted heads (a Mod Settings switch; it does nothing when Facial Animation is not installed).</description>
+One small assembly: it runs three species traits (the Geonosian hive mind, the Bothan fur that shows its mood, the tunnel-born Abednedo; each has a switch in Mod Settings) and the masked look of the Tuskens.</description>
   <modDependencies>
     <li>
       <packageId>Ludeon.RimWorld.Biotech</packageId>

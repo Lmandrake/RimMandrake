@@ -20,9 +20,9 @@
   Outer Rim Galactic Diversity 40, Outland Genetics 16. So a pawn with no head
   gene rolls from a pool two thirds of which is modded alien skulls.
 
-  Every FA-drawn pawn in the colony has been rolling those heads all along.
-  Facial Animation simply paints over the head node, so nobody ever saw it.
-  Excluding the Jawa from FA is what made the underlying pollution visible.
+  Every pawn in the colony has been rolling those heads all along. The Facial
+  Animation mod painted over the head node, so nobody saw it until the Jawa were
+  excluded from that mod. That mod left our lists on 2026-12-23.
 
   THE FIX
   =======
@@ -34,8 +34,7 @@
   Outland_AllMale, so this still behaves if that decision is ever reversed.
 
   Deliberately NOT fixing the 206 ungated head types globally. That would be a
-  large behavioural change to every pawn in a 562-mod stack, and for everyone
-  except the FA-excluded xenotypes it is invisible. Scoped to the Jawa on
+  large behavioural change to every pawn in a 562-mod stack. Scoped to the Jawa on
   purpose; the global issue is recorded in benign_log_errors.md instead.
 
   ALTERNATIVES if a plain head reads as too plain: swap this gene on the

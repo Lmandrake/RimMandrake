@@ -231,7 +231,7 @@ DEPENDENCIES = [
      "https://steamcommunity.com/sharedfiles/filedetails/?id=2922457045"),
 ]
 # dd394d076b (FACE_OPTOUT_REPAIR_ONLY_AT_HOME): the mod now ships an assembly
-# (Assemblies/RimMandrakeStarWarsRaces.dll, the Facial Animation opt-out postfix), so
+# (Assemblies/RimMandrakeStarWarsRaces.dll, the species traits and the Tusken look), so
 # Harmony is a hard dependency: listed LAST in modDependencies, FIRST in loadAfter.
 HARMONY_DEP = ("brrainz.harmony", "Harmony", "steam://url/CommunityFilePage/2009463077")
 # loadAfter opens with these four (the original hard dependencies), then SOFT_AFTER.
@@ -1182,7 +1182,7 @@ The RSW_MandrakeJawa xenotype and its four genes - skittish, hooded face, and th
 
 Nothing generic was copied. Genes that belong to Biotech, Core, Outland Genetics, Integrated Genes, LFS Genes Expanded - Eyes and Big and Small remain theirs; those mods are dependencies and must stay installed.
 
-One small assembly: it keeps the Facial Animation mod from drawing its animated face over our painted heads (a Mod Settings switch; it does nothing when Facial Animation is not installed)."""
+One small assembly: it runs three species traits (the Geonosian hive mind, the Bothan fur that shows its mood, the tunnel-born Abednedo; each has a switch in Mod Settings) and the masked look of the Tuskens."""
 
 
 def write_about(n_species, n_swx, n_or):

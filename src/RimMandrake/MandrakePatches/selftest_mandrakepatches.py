@@ -675,9 +675,6 @@ def main():
     metal_nonflammable_check()
     ghosts =ghost_target_ops(os.path.join(HERE, "Patches"))
     check("shipped Patches/: no op on a mod-namespaced def sits outside a FindMod", ghosts == [], ghosts)
-    fa = open(os.path.join(HERE, "Patches", "HeadSetForFA_Revive.xml"), encoding="utf-8").read()
-    check("FA revive is wrapped in FindMod on the Facial Animation Compatability Project",
-          'PatchOperationFindMod' in fa and '<li>Facial Animation Compatability Project</li>' in fa)
     tmp0 = tempfile.mkdtemp()
     try:
         open(os.path.join(tmp0, "Ghost.xml"), "w").write(

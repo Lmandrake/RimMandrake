@@ -93,8 +93,6 @@ conclude that anything is missing.
 | **body/fur** | `bodyType` → `BodyTypeDef` · `fur` → `FurDef` | silhouette and pelt |
 
 **Half the species identity is in head types, not in the genes.** The first 69 species needed **104 HeadTypeDefs**.
-Facial Animation also has a def type named `HeadShapeDef`, and its own `FacialAnimation.HeadTypeDef`. Both differ from
-the game's `HeadTypeDef`. Do not conflate them.
 
 **The pawn is a stack of layers.** Each render node carries `drawData.defaultData.layer`. The paint order is that
 number. A real node from `RSW_Jawa_Eyes_HugeOrange`, cut short:
@@ -199,62 +197,18 @@ Consequences:
 
 **A second way to vary a pawn** is `texPaths` on a render node, the list of variants that `texSeed` picks from (§3).
 
-## 3b. 🔴 Facial Animation overdraws your face — exclude the xenotype or it looks human
+## 3b. The Facial Animation mod is out of our lists; a head shows what our defs draw
 
-Facial Animation is workshop mod 1635901197, called FA here. **FA replaces the pawn's face at render time.** A
-xenotype can have a perfect gene list, a head type that resolves and shipped textures. The pawn can still render as a
-plain human, because FA draws over it. The symptom, verbatim from the owner: *"It has the ears, but no snoot... the face is a normal
-human."* Ears are a head ATTACHMENT outside the face rect, so ears survive. The snoot is inside the rect, so FA
-overdraws it.
+The user's card of 2026-12-23 took the ten old face mods out of every list ("Now"). `retired_mods.json` names them, the launch
+step `every_list_mods.py ensure` keeps them out, and `retired_in_lists.py check` finds a list that still names one. Our skip
+list for them (`RSW_FacialAnimationOptOut`) and its setting are deleted.
 
-**FA itself has one switch, per xenotype, in the player's FA settings. No def can set it.**
-
-```
-Config/Mod_1635901197_FacialAnimationMod.xml
-  <IgnoreEnableAnimationForRaceXenoTypeListAA>
-    <li>Human-BTD_Hutt</li>        <- "Human-" + the XenotypeDef defName
-```
-
-- **FA takes its skip list ONLY from the player's ModSettings.** FA reads that file once, at startup. So an edit of the
-  file needs a restart. No def, extension or XML hook exists.
-- Each entry is a plain on/off. FA's settings UI shows the same entries as checkboxes.
-- There is **no partial mode** in the file: one list, plus the global `DrawEyesParts` / `DrawEarsParts` booleans.
-- An "intermediate" look (brows animating, eyes static, no mouth) is NOT a setting. The cause: FA still draws the
-  xenotype, and the xenotype's own big-eye and jaw art masks FA's eyes and mouth.
-
-**Our mod ships the opt-out, so a player needs no setting.** StarWarsRaces holds the list as data in
-`src/RimStarWars/StarWarsRaces/Defs/Misc/RSW_FacialAnimationOptOut.xml`. Its C# postfixes
-`FacialAnimationModSettings.ShouldDrawRaceXenoType(Pawn)`, resolved by name. The mod setting `hideFacialAnimationFace`
-turns the opt-out on (the default) or off. Any other mod that ships an opt-out must do it in C# too. The user's own
-config is not evidence that players get the same. `python3 src/RimStarWars/StarWarsRaces/selftest_fa_optout.py` fails
-when a xenotype with an `RSW_` head is not on the list. The live check of the opt-out is still owed (item
-`FACE_OPTOUT_REPAIR_ONLY_AT_HOME`).
-
-🔴 **The entries are defNames, so RENAMING A XENOTYPE SILENTLY UNPROTECTS IT.** Each entry is `Human-<XenotypeDefName>`. A stale key matches nothing, and the
-species draws FA faces. `reload_mod_settings`, dirty graphics and a respawn change nothing. After any rename (a tier
-prefix change, for example), re-key the opt-out def in the same commit. For a xenotype that only the player's file
-protects, re-key `IgnoreEnableAnimationForRaceXenoTypeListAA` and restart. A rename did this once: every old entry was a
-dead reference, and **all 70 new species rendered with human faces at once.**
-
-`RSW_MandrakeJawa`, the clan's own xenotype, is not on the shipped list. Its head gene `RSW_Jawa_Head_Plain` forces
-vanilla heads. Its key in the user's FA file is the old name `Human-MandrakeJawa`, so nothing excludes it now. Whether
-FA then hides the Jawa's glow eyes is UNMEASURED.
-
-**Which species need the opt-out? Decide by what the genes DRAW, not by how alien the species looks:**
-
-| tier | what it does | FA verdict |
-|---|---|---|
-| draws ON the face — eyes, brows, tusks, jowls, facial ridges (`HeadAttachments/`) | FA overdraws it directly | **must exclude** |
-| replaces the head SHAPE, or adds horns/ears/tails (`forcedHeadTypes`, render nodes) | FA paints a human face onto a non-human skull | **exclude** |
-| no head or face genes at all | nothing to conflict with | leave FA on |
-
-Survey the mod; do not guess. A gene whose body mentions `HeadAttachments` is tier 1. A gene with `forcedHeadTypes` is
-tier 2. In our 70, that split was 29 / 35 / 5.
-
-⚠️ **This fix was hard to get and is easy to lose.** The repo holds backups of FA's settings file:
-`deployed/config/Mod_1635901197_FacialAnimationMod.BEFORE-{hutt,gand,gamorrean,bulk}-exclude-*.xml`. Back up that file
-before you edit it, and commit the backup
-and the edited file.
+- **Do not build a guard, a patch or a skip list for Facial Animation.** Our own Faces mod replaces it.
+- **A face fault now is a fault of our genes, head types or pictures.** Nothing paints over the head node any more. Read the
+  pawn's head type, its active genes and the texture paths.
+- **Another mod can still behave as if it were there.** A mod that drops its own eye nodes for Facial Animation (LFS Genes
+  Expanded - Eyes) keeps them without it. A patch of ours that put such nodes back then does nothing, and a tuned value in it
+  is lost with no red line. The Hutt eye size was the case (`StarWarsPatches/Patches/HuttEyes_DrawSize.xml`).
 
 ## 4. 🔴 A xenotype cannot be spawned — PawnKindDef is the handle
 

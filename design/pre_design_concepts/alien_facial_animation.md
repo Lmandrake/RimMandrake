@@ -5,7 +5,7 @@
 - **Gets:** the player sees the painted alien heads blink, look and speak in a way that fits each species, the inhuman faces most of all.
 - **Added:** 2026-12-02
 - **From ticket:** none. His words are on `SPECIES_HEADS_REDRAW_GREY_FOR_TINT` (ledger event of 2026-12-03 05:48Z).
-- **Code:** none for animation. Measured 2026-12-02 with `grep -rIl -i 'FacialAnimation' src --include=*.xml --include=*.cs`: the only code is the opposite of this concept. `src/RimStarWars/StarWarsRaces/Defs/Misc/RSW_FacialAnimationOptOut.xml` and `src/RimStarWars/StarWarsRaces/Source/RSW_FacialAnimationOptOut.cs` switch the Facial Animation mod off for our species heads. `src/RimStarWars/StarWarsPatches/Patches/HuttEyes_RestoreRenderNodes.xml` and `src/RimMandrake/MandrakePatches/Patches/HeadSetForFA_Revive.xml` also name the Facial Animation mod.
+- **Code:** none for animation. The old Facial Animation mod left every mod list on 2026-12-23 by his card ("Now"), and our skip list and patches for it left with it. HanSolo's Faces mod (`~/hansolo/concepts/Faces/`) is the work that replaces it.
 - **Last offered:** never
 - **His answer:** none yet
 

@@ -740,7 +740,7 @@ def standin_rows() -> list:
                               "bottom centre.")
                 elif "/Eyes/" in t:
                     kind, bg, style = "icon", "transparent", HOUSE
-                    # HuttEyes_RestoreRenderNodes.xml: the donor's wide flat oval makes two Hutt eyes read as one
+                    # HuttEyes_DrawSize.xml: the donor's wide flat oval makes two Hutt eyes read as one
                     # mass at any drawSize; "THE REAL FIX IS ART": a NARROWER, TALLER eye opens the gap
                     prompt = (f"A single stylised eye overlay for a RimWorld pawn head, front view: {name} — a "
                               f"{'vertical slit-pupil feline' if 'Feline' in t else 'reptilian slit-pupil'} iris in a "

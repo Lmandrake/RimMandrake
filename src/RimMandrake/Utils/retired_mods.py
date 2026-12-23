@@ -66,6 +66,12 @@ def is_retired(value):
     return v in names or v in pids
 
 
+def out_of_every_list(value):
+    """True if `value` (a packageId) is a retired mod that no list may hold, a savegame's own list included."""
+    v = str(value or "").strip().lower()
+    return any((e.get("packageId") or "").strip().lower() == v and e.get("outOf") == "every list" for e in _load()[0])
+
+
 def filter_rows(rows, name_key="modName", pid_key="packageId"):
     """Drop dump rows contributed by a retired mod.
 

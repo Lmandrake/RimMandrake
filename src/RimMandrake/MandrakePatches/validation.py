@@ -72,8 +72,8 @@ MINIMAL + the mod(s) under test (`modcheck.runner.swap_to_test_list`), never
 the full list, so on the environment this suite actually runs in, none of
 Biomes! Caverns / Star Wars Animal Collection / Insectoids 2 / [BTD] Gravship
 Blueprints / Primordial Geysers / Det's Xenotypes - Buzzers / MiningCo.
-DrillTurret / GRiNDTerra Biomes / Nals.FacialAnimation+companion / Dark.Signs
-is present, so all eight of those patches' own `FindMod`/`Conditional`/
+DrillTurret / GRiNDTerra Biomes / Dark.Signs
+is present, so none of those patches' own `FindMod`/`Conditional`/
 `MayRequire` guards take the no-op branch by design (CLAUDE.md: "a patch that
 matches nothing logs nothing" / "PatchOperationConditional ... return[s] true
 on no match") and there is nothing live to read back.
@@ -90,8 +90,7 @@ ResearchRetag's "out of this validator's floor" note:
   1. The other eight patches' actual EFFECT (dessicated texPath corrections,
      the BTD grammar fix, the dangling-biome-animal removals, the Buzzer
      apostrophe rule fix, the drill turret WorkGiver retype, the nine Sign
-     `disableImpassableShotOverConfigError` adds, the FacialAnimation
-     `AgeBasedParams` revival) has NO live read-back in this suite at all --
+     `disableImpassableShotOverConfigError` adds) has NO live read-back in this suite at all --
      each needs its own specific Workshop mod added to the test list, which
      `modcheck run` does not do. A full-modlist pass, not this minimal-list
      smoke suite, is the only way to prove any of them; that is out of this

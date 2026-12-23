@@ -32,11 +32,8 @@ a hood.
 so a live dump omits it. Do not conclude from a dump that gene render nodes
 cannot take a shader — that nearly cost this feature.
 
-**All of this only works because Jawa are excluded from Facial Animation.** FA
-deletes the vanilla head draw call and paints its own face. The LFS eyes mod
-proves the consequence: its FA-compat patch does `PatchOperationRemove` on
-`renderNodeProperties` for every one of its own eye genes. A gene can only draw
-its own eyes on a pawn FA is not drawing.
+**All of this only works without the [NL] Facial Animation mod.** That mod deletes the vanilla head draw call and paints its
+own face, so a gene cannot draw its own eyes on a pawn that it draws. It is in no mod list of ours (user card 2026-12-23).
 
 ---
 

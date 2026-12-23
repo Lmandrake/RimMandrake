@@ -90,6 +90,17 @@ def main():
         ok, said = E.ensure(os.path.join(d, "none.xml"), game)
         check("an unreadable list is COULD NOT LOOK, never a crash", not ok and "COULD NOT LOOK" in said, said)
 
+        # the old face mods (user card 2026-12-23: "Now"): a list copied from a savegame still names them
+        face = ["brrainz.harmony", "ludeon.rimworld", "Nals.FacialAnimation_steam", "lazyfridaystudio.genesexpandedeyes",
+                "sd.fa.geneticheadsbiotech", "mlie.advancedbiomes", south]
+        for tail in ("\n  ", ""):
+            listing(cfg, face, tail)
+            ok, said = E.ensure(cfg, game)
+            check("the launch takes the old face mods out of a list and names them; every other mod keeps its place (tail %r)" % tail,
+                  ok and active(cfg) == [face[0], face[1], face[3], face[5], south] and "nals.facialanimation" in said, (said, active(cfg)))
+        listing(cfg, ["ludeon.rimworld", "nals.facialanimation"])
+        check("...also out of a list without Harmony", E.ensure(cfg, game)[0] and active(cfg) == ["ludeon.rimworld"])
+
         # a tier swap (its list written by a tool that did not know the mod) still goes back after the launch added the line
         books = os.path.join(d, "books")
         listing(cfg, ["brrainz.harmony", "ludeon.rimworld"])

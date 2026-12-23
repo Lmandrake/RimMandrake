@@ -66,16 +66,10 @@ Notes that cost time to learn:
 - **`rotDrawMode`** names the corpse states in which the node draws. Unset, the node
   draws in all three. `Fresh, Rotting` stops it on a dessicated corpse.
 
-### 🔴 Facial Animation deletes the vanilla head draw
+### A gene draws its own eyes only when no mod removes the head draw
 
-Measured 2026-08-10: Facial Animation paints its own face and removes the vanilla
-head render, so **a gene can only draw its own eyes on a pawn FA is not
-drawing.** The LFS eyes mod demonstrates the consequence — its FA compat patch
-*strips `renderNodeProperties` off every one of its own eye genes.*
-
-⇒ **If a species relies on eye or face render nodes, exclude it from Facial
-Animation** (SKILL.md §3b). The Jawa glow eyes worked because Jawa were excluded.
-`RSW_MandrakeJawa` is on neither list now (2026-11-23); whether its eyes still show is UNMEASURED.
+The Facial Animation mod removed the game's head draw and painted its own face, so eye and face nodes of a gene did not
+show. That mod is in no list of ours since 2026-12-23 (SKILL.md §3b): the game's head draw and every gene node show.
 
 ⚠️ **Do not edit a non-human pawn's HEAD in Character Editor.** Confirmed
 2026-08-10: it destroys the head on Mon Calamari and Bith. Eye and gene edits are
@@ -94,9 +88,6 @@ mods ship them, and copying them forward carries the behaviour.
 
 **Decide deliberately: either write `requiredGenes` on every head type you copy,
 or accept a wider pool and say so.** There is no error either way.
-
-`HeadShapeDef` is a separate def type of Facial Animation and is not `HeadTypeDef`. Do not
-cross-reference them.
 
 `TabulaRasa.DefModExt_HeadTypeStuff` appears as a modExtension on 36 head-type
 defs in this stack — a head type can therefore carry a hard C# dependency. See

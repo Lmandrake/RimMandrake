@@ -1,0 +1,2 @@
+A patch that puts back a def node which another mod removed can also carry a tuned value. HuttEyes_RestoreRenderNodes.xml put back the eye nodes that LFS Genes Expanded Eyes drops while Facial Animation is active, and it also set the owner's settled Hutt eye drawSize 0.30. With Facial Animation gone the guard [not(renderNodeProperties)] makes the patch do nothing, and the eyes fall back to the donor's 0.21 with no red line. Before you delete or retire such a patch, compare each value it writes with the donor's own value.
+home: skills/rimworld-modding/SKILL.md

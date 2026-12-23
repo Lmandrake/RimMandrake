@@ -1,9 +1,9 @@
 # RimMandrake Patches — validation walk
 subject: src/RimMandrake/MandrakePatches  (packageId `mandrake.rm.patches`)
 feature: patch-collection
-deps: 9 third-party mods, each patch MayRequire/Conditional-guarded to that one patch only — `biomesteam.biomescaverns`, `mlie.starwarsanimalcollection`, `Who.VFEE.IsopodaGeneline` (AnimalDessicatedTexPaths_Fix); `btd.remix.gravshipblueprints` (BTDGravshipQuest_GrammarFix); `det.buzzers` (BuzzerApostrophe_Fix); `mlie.miningcodrillturret` (DrillTurret_ShootingJob); `GRimTerra.Biomesmod` (GrimTerraTexPaths_Fix); `Nals.FacialAnimation` + `DanZinagri.FacialAnimationCompatabilityProject` + `ab.hoffa` (HeadSetForFA_Revive — `ab.hoffa` is not currently in the active list, patch is a designed no-op until it is); `Dark.Signs` (ThirdPartySignConfigErrors_Fix)
-list: full     # 9 patches each target a different third-party mod; only WorldMapReadability_Ashkarr (targets vanilla Settlement) runs on minimal
-status-hint: game-generic fixes and compatibility patches, MayRequire/Conditional-guarded so a missing target is a silent no-op — 9 patch files, each fixing one third-party defect (dessicated tex paths, a grammar-breaking credit line, dangling biome animal refs, an apostrophe rule, a drill turret's work type, sign impassability config errors, a facial-animation revival, world-map icon size)
+deps: 6 third-party mods, each patch MayRequire/Conditional-guarded to that one patch only — `biomesteam.biomescaverns`, `mlie.starwarsanimalcollection`, `Who.VFEE.IsopodaGeneline` (AnimalDessicatedTexPaths_Fix); `btd.remix.gravshipblueprints` (BTDGravshipQuest_GrammarFix); `det.buzzers` (BuzzerApostrophe_Fix); `mlie.miningcodrillturret` (DrillTurret_ShootingJob); `GRimTerra.Biomesmod` (GrimTerraTexPaths_Fix); `Dark.Signs` (ThirdPartySignConfigErrors_Fix)
+list: full     # the patches each target a different third-party mod; only WorldMapReadability_Ashkarr (targets vanilla Settlement) runs on minimal
+status-hint: game-generic fixes and compatibility patches, MayRequire/Conditional-guarded so a missing target is a silent no-op — patch files, each fixing one third-party defect (dessicated tex paths, a grammar-breaking credit line, dangling biome animal refs, an apostrophe rule, a drill turret's work type, sign impassability config errors, world-map icon size)
 
 ## must be true
 - Every one of the 9 patch files is guarded by `PatchOperationFindMod`/`MayRequire`/`PatchOperationConditional` on its own third-party target — with that mod absent, the patch must produce ZERO log lines (a patch that matches nothing logs nothing; this must be verified as an ABSENCE of error, not confused with silent no-op success).
@@ -55,7 +55,6 @@ least certain. `### the experience` is his to dictate.
 
 ## anti-guessing notes
 - `AnimalDessicatedTexPaths_Fix.xml` and `GrimTerraTexPaths_Fix.xml` retarget `dessicatedBodyGraphicData`/`bodyGraphicData` `texPath` values on several third-party PawnKindDefs (`BMT_BeardedYak`, `BMT_FreezerFrog`, `Bursa`, `GreaterKraytDragon`, `SW_Electrictick`, `GRimTortoise`, `GRimPinkbird`, `GRimBullfrog`, etc.) — checking these requires the exact NEW texPath value each patch writes, which was not transcribed here; read the patch's own `<value>` node before writing the concrete [D] check, never guess the corrected path.
-- `HeadSetForFA_Revive.xml` targets `FacialAnimation.FaceAdjustmentDef` `BS_InsectoidHumanoid_FourArmed_FaceAdjustment` and is a designed no-op today (`ab.hoffa`, the mod it revives, is not in the current active list per the mod's own loadAfter comment) — do not report this patch as "broken" if it produces no visible effect; that is correct until `ab.hoffa` is added.
 
 ## [S]
 The 60px world-map settlement icon size and its thicker black ring are worth a human glance at the world map, but the numeric check (step 2) already proves the mechanism; no separate human pass is required beyond the mod's own worldview.py render already in use for Ash'karr authoring.

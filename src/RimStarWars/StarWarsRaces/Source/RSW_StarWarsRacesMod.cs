@@ -8,7 +8,6 @@ namespace RimMandrake.StarWars.Races
 {
     public class RSW_StarWarsRacesSettings : ModSettings
     {
-        public static bool hideFacialAnimationFace = true;
         public static bool geonosianHiveEnabled = true;
         public static bool bothanWrenduiFurEnabled = true;
         public static bool abednedoTunnelBornEnabled = true;
@@ -30,7 +29,6 @@ namespace RimMandrake.StarWars.Races
         public override void ExposeData()
         {
             base.ExposeData();
-            Scribe_Values.Look(ref hideFacialAnimationFace, "hideFacialAnimationFace", true);
             Scribe_Values.Look(ref geonosianHiveEnabled, "geonosianHiveEnabled", true);
             Scribe_Values.Look(ref bothanWrenduiFurEnabled, "bothanWrenduiFurEnabled", true);
             Scribe_Values.Look(ref abednedoTunnelBornEnabled, "abednedoTunnelBornEnabled", true);
@@ -43,17 +41,6 @@ namespace RimMandrake.StarWars.Races
             Listing_Standard list = new Listing_Standard { ColumnWidth = view.width, maxOneColumn = true };
             list.Begin(view);
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
-
-            if (Group(list, "Facial Animation", RimMandrake.Shared.SettingScope.Now, new[] { "hideFacialAnimationFace" }))
-            {
-                list.CheckboxLabeled("Keep Facial Animation's face off our species", ref hideFacialAnimationFace,
-                    "Shipped default: ON. Our Star Wars species wear painted heads; with the Facial Animation mod installed, "
-                  + "its animated eyes and mouth would draw over the painting. On: Facial Animation skips every xenotype "
-                  + "listed in RSW_FacialAnimationOptOut, whatever its own settings say. Off: Facial Animation's own "
-                  + "settings decide. Does nothing without Facial Animation. A pawn already on the map picks up the change "
-                  + "when its graphics next refresh (for example on reload).");
-                list.GapLine();
-            }
 
             if (Group(list, "Species character", RimMandrake.Shared.SettingScope.Now,
                     new[] { "geonosianHiveEnabled", "bothanWrenduiFurEnabled", "abednedoTunnelBornEnabled" }))

@@ -43,6 +43,15 @@ included) — a count cannot.
 
 ---
 
+## The old face mods are out of every list, 2026-12-23
+
+User card, about 10:35 AM PST, on when the ten old face mods leave: "Now". Of the ten, only `nals.facialanimation` was in a kept
+list: `FULL.LATEST`, `SHIP.RULED_2026-10-20`, `manifest.FULL.json` and HanSolo's FirstLanding and Arms lists. `MINIMAL` lost
+`sarg.alphabiomes` in the same edit (retired 2026-10-18, still named there). The mods stay installed on disk. Dated and backup
+lists in this folder are history and still name them: the launch step (`every_list_mods.py ensure`) takes them out of any list
+that a game is about to load. Check: `python3 src/RimMandrake/Utils/retired_in_lists.py check --machine`. To undo: `git revert`
+the commit of this entry (item `RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW`).
+
 ## Rings back on FULL.LATEST, 2026-10-20
 
 `rwnodetree.rwplanetatmosphere` (RW - Planet Atmosphere, Workshop 3272330410) added right after

@@ -12,8 +12,8 @@
   your kitchen, to eat almost anything."
 
   No MayRequire: Raccoon ships in Core, which is always active. Wrapped in
-  PatchOperationConditional anyway (validate_patch.py's own suggested idiom,
-  same shape MandrakePatches/HeadSetForFA_Revive.xml uses) purely against a
+  PatchOperationConditional anyway (validate_patch.py's own suggested idiom)
+  purely against a
   future RimWorld version renaming or dropping the def upstream — not a
   cross-mod presence guard, since Core cannot be absent.
 -->

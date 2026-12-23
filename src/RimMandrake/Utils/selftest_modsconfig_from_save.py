@@ -51,6 +51,15 @@ def main():
     check(r.returncode == 0 and v == "1.7.5028 rev893",
           "a 1.6 save's list for a 1.7 game carries the game's 1.7 stamp (got %r; %s)" % (v, r.stderr.strip()[-200:]))
 
+    old = os.path.join(tmp, "old.rws")
+    with open(old, "w", encoding="utf-8") as f:
+        f.write("<savegame><meta><gameVersion>1.7.5028 rev893</gameVersion><modIds><li>ludeon.rimworld</li>"
+                "<li>nals.facialanimation</li><li>mlie.advancedbiomes</li></modIds></meta></savegame>\n")
+    r, _ = run(old, os.path.join(tmp, "old.xml"), steam)
+    text = open(os.path.join(tmp, "old.xml"), encoding="utf-8").read()
+    check("nals.facialanimation" not in text and "mlie.advancedbiomes" in text and "left out" in r.stdout,
+          "a save with an old face mod gives a list without it, and the tool names it; a biome donor of the save stays")
+
     with open(os.path.join(game, "Version.txt"), "w") as f:
         f.write("1.6.4871 rev591\n")
     r, v = run(save, os.path.join(tmp, "b.xml"), steam)

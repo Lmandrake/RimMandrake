@@ -55,6 +55,7 @@ The tier rename put `RSW_` on the names. Old: `RimMandrakeAbednedo`, `RimMandrak
 - 2026-10-21: the mod ships the opt-out (item `FACE_OPTOUT_REPAIR_ONLY_AT_HOME`). The list holds 69 names.
 - 2026-11-23: the owner's FA file held 68 `Human-RSW_` entries, `Human-MandrakeJawa` (dead) and no
   `Human-RSW_MandrakeJawa`.
+- 2026-12-23: the ten old face mods left every list by the user's card ("Now"), and the opt-out was deleted.
 
 ## The survey tools
 

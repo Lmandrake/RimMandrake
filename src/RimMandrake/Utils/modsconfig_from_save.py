@@ -115,6 +115,15 @@ def main():
     if is_live_config(a.out):
         sys.exit("REFUSING: --out points to the live ModsConfig.xml. Choose a separate output file.")
 
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import retired_mods
+    gone = [i for i in ids if retired_mods.out_of_every_list(i)]
+    if gone:
+        ids = [i for i in ids if i not in gone]
+        print("  left out    : %s (retired_mods.json: out of every list; the save only warns at load)" % ", ".join(gone))
+
     version, note = list_version(d["gameVersion"])
     if note:
         print("  version     : %s" % note)

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A Hutt's eyes are drawn at size 0.30.
+
+  The Hutt xenotype (RSW_RimMandrakeHutt) takes its eyes from six reptile eye genes of [LFS] Genes Expanded - Eyes, which
+  draws them at 0.21, a size for a human head. The user on the Hutt eyes: "they're supposed to be pretty huge" (2026-08-11).
+  Two Hutts were seen on screen at 0.37 and the user called another 20% down: 0.30, settled 2026-08-13. Do not change the
+  size without a new picture and the user's word. Larger values were seen and failed: from 0.42 up, the two eyes read as one
+  mass, because the head sets the distance between them.
+
+  The six feline genes are the family that Hutts had until 2026-08-12. An older save still holds pawns with them.
+
+  Until 2026-12-23 this file (HuttEyes_RestoreRenderNodes.xml) also put back the eye nodes, which LFS drops while the
+  Facial Animation mod is loaded. That mod is in no list of ours any more, so LFS keeps its own nodes and only the size is
+  left to set. Test: selftest_hutt_eye_size.py.
+-->
+<Patch>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>[LFS] Genes Expanded - Eyes</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>/Defs/GeneDef[defName="Eyes_FireRed_Reptile" or defName="Eyes_MarsRed_Reptile" or defName="Eyes_BurntOrange_Reptile" or defName="Eyes_Tangerine_Reptile" or defName="Eyes_TaxiCab_Reptile" or defName="Eyes_MidasGold_Reptile" or defName="Eyes_FireRed_Feline" or defName="Eyes_MarsRed_Feline" or defName="Eyes_BurntOrange_Feline" or defName="Eyes_Tangerine_Feline" or defName="Eyes_TaxiCab_Feline" or defName="Eyes_MidasGold_Feline"]/renderNodeProperties/li/drawSize</xpath>
+      <match Class="PatchOperationReplace">
+        <xpath>/Defs/GeneDef[defName="Eyes_FireRed_Reptile" or defName="Eyes_MarsRed_Reptile" or defName="Eyes_BurntOrange_Reptile" or defName="Eyes_Tangerine_Reptile" or defName="Eyes_TaxiCab_Reptile" or defName="Eyes_MidasGold_Reptile" or defName="Eyes_FireRed_Feline" or defName="Eyes_MarsRed_Feline" or defName="Eyes_BurntOrange_Feline" or defName="Eyes_Tangerine_Feline" or defName="Eyes_TaxiCab_Feline" or defName="Eyes_MidasGold_Feline"]/renderNodeProperties/li/drawSize</xpath>
+        <value>
+          <drawSize>0.30</drawSize>
+        </value>
+      </match>
+    </match>
+  </Operation>
+
+</Patch>

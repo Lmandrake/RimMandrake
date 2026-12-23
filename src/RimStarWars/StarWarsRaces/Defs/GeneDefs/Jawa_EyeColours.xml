@@ -68,11 +68,9 @@
      What IS still open is drawSize 0.16 and whether two adjacent eyes read as
      two lights rather than one orange bar. See NEXT_RELOAD.md item V4.
 
-  ⚠️ Only works because Jawa are EXCLUDED from Facial Animation. FA deletes the
-  vanilla head draw and paints its own face, and the LFS eyes mod demonstrates
-  the consequence: its FA compat patch strips renderNodeProperties off every one
-  of its own eye genes. A gene can only draw its own eyes on a pawn FA is not
-  drawing.
+  ⚠️ Only works without the [NL] Facial Animation mod, which deletes the vanilla
+  head draw and paints its own face. It is in no mod list of ours (user card
+  2026-12-23).
 
   USAGE
   =====

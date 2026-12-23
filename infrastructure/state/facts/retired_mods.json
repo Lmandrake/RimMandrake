@@ -3,6 +3,7 @@
   "_authority": "design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md and design/Jawa/worldbuilding/mod_retirement_audit.md",
   "_reader": "src/RimMandrake/Utils/retired_mods.py  (is_retired / filter_rows)",
   "_rule": "Match on packageId when the artifact carries one, else on any string in modNames. Retirement is by the owner's ruling only; never add an entry because a mod is merely absent from a dump.",
+  "_outOf": "A row with outOf 'every list' is a fault in any list, a savegame's list included (retired_in_lists.py, modsconfig_from_save.py). A row without it is a fault only in a list that this repo keeps.",
   "retired": [
     {
       "packageId": "veterano.mythicages.megafaunabestiary",
@@ -133,6 +134,86 @@
     {"packageId": "ironscruff.primordialgeysers", "modNames": ["Primordial Geysers"], "retiredOn": "2026-11-01", "commit": "DONOR_BIOME_MODS_RETIRE_ZERO_TILES_LEFT", "why": "owner 2026-10-21 (\"No more tech debt. No more donor debt.\"), item DONOR_BIOME_MODS_RETIRE_ZERO_TILES_LEFT: biome donor on 0 dev-world tiles; nothing ported"},
     {"packageId": "sihv.rombonesPort", "modNames": ["Rim of Madness - Bones Unofficial Fix"], "retiredOn": "2026-11-03", "commit": "BONES_LEAN_PORT_BUILD_TREELESS_WORLD", "why": "owner card (item BONES_LEAN_PORT_BUILD_TREELESS_WORLD: lean port of Bones to our own tier, then retire sihv.rombonesPort): absorbed as src/RimMandrake/Bones (RM_Bones Woody stuff, RM_BoneAmount, butcher postfix, RM_BoneFloor) composed into mandrake.rm.biomes; its BoneItem/BoneChina/Bonecrete/BonePlastic and five floors load as ours through RM_BonesRetireAliases; fuel, polymer and plasteel routes not ported"},
     {"packageId": "cain.mineshaft", "modNames": ["Mines 2.0"], "retiredOn": "2026-11-03", "commit": "MINES_SWAP_RETIRE_SHAFT_ALREADY_DUG", "why": "owner by card 2026-10-11 (CANON_MATERIALS_BUILD_1): \"If it is trivial to reproduce this for out own purposes then retire the mod and make our own.\" Trivial (design/RimMandrake/mines_mod_assessment_20261011.md); replaced by mandrake.rm.mineshaft; off the FULL list since Wave 4 (2026-10-20)"},
-    {"packageId": "leutiankane.mines2patchouterrim", "modNames": ["LK Mines 2.0 Compatability[Outer Rim Core]"], "retiredOn": "2026-11-03", "commit": "MINES_SWAP_RETIRE_SHAFT_ALREADY_DUG", "why": "Mines 2.0 compat patch, cannot outlive it; owner by card 2026-10-11 (CANON_MATERIALS_BUILD_1): \"If it is trivial to reproduce this for out own purposes then retire the mod and make our own.\" Trivial (design/RimMandrake/mines_mod_assessment_20261011.md); replaced by mandrake.rm.mineshaft; off the FULL list since Wave 4 (2026-10-20)"}
+    {"packageId": "leutiankane.mines2patchouterrim", "modNames": ["LK Mines 2.0 Compatability[Outer Rim Core]"], "retiredOn": "2026-11-03", "commit": "MINES_SWAP_RETIRE_SHAFT_ALREADY_DUG", "why": "Mines 2.0 compat patch, cannot outlive it; owner by card 2026-10-11 (CANON_MATERIALS_BUILD_1): \"If it is trivial to reproduce this for out own purposes then retire the mod and make our own.\" Trivial (design/RimMandrake/mines_mod_assessment_20261011.md); replaced by mandrake.rm.mineshaft; off the FULL list since Wave 4 (2026-10-20)"},
+    {
+      "packageId": "nals.facialanimation",
+      "modNames": ["[NL] Facial Animation - WIP"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "nals.facialanimationexperimentals",
+      "modNames": ["[NL] Facial Animation - Experimentals"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "danzinagri.facialanimationcompatabilityproject",
+      "modNames": ["Facial Animation Compatability Project"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "vanillaexpanded.vtexe.facialanims",
+      "modNames": ["Vanilla Textures Expanded - [NL] Facial Animation"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "reel.facialanims",
+      "modNames": ["Reel's Facial Animation Textures"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "sd.fa.geneticheadsframework",
+      "modNames": ["Genetic Heads Framework for [NL] Facial Animation"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "sd.fa.geneticheadsbiotech",
+      "modNames": ["Genetic Biotech for Facial Animation"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "sd.fa.geneticheadsmods",
+      "modNames": ["Genetic Mods for Facial Animation"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "sd.fa.reelsadjustments",
+      "modNames": ["Adjustments for Reel's Facial Animation Textures"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "sd.fa.vteadjustments",
+      "modNames": ["Adjustments for Vanilla Textures Expanded - [NL] Facial Animation"],
+      "retiredOn": "2026-12-23",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
+      "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    }
   ]
 }

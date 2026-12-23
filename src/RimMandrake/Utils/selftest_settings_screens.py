@@ -556,7 +556,6 @@ MODS = {
         "Landing reveal (WORLDGEN-AFFECTING)": "NewMapsOnly",
     }, ()),
     "StarWarsRaces": ("RSW_StarWarsRacesMod.cs", "RSW_StarWarsRaces.csproj", {
-        "Facial Animation": "Now",
         "Species character": "Now",
     }, ()),
     "LoreStages": ("RM_LoreStagesMod.cs", "RM_LoreStages.csproj", {

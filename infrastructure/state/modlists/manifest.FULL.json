@@ -1,6 +1,6 @@
 {
  "name": "FULL",
- "captured": "2026-12-05T18:11:00",
+ "captured": "2026-12-23T10:58:13",
  "source": "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
  "count": 312,
  "ids": [
@@ -29,7 +29,6 @@
   "zal.calltradeships",
   "lc.tammybee.selectablesculpturegraphic",
   "mingtuwuxiang.spacebasedecorative",
-  "nals.facialanimation",
   "rh2.cpers.arrest.here",
   "cp.uncle.boris.used.furniture",
   "sr.modrimworld.factionalwarcontinued",
@@ -279,6 +278,7 @@
   "mandrake.rut.shipmemory",
   "mandrake.rut.antiquities",
   "mandrake.rm.patches",
+  "mandrake.rm.southdrawsfront",
   "mandrake.rm.wreckedmachines",
   "mandrake.rm.gimmesomeslack",
   "mandrake.rm.flowworks",
@@ -292,7 +292,6 @@
   "mandrake.rm.explosiveknockback",
   "mandrake.rm.kineticarms",
   "mandrake.rm.oracle",
-  "mandrake.rm.property",
   "mandrake.rm.rimdefdump",
   "mandrake.rut.birthhatchdemo",
   "arandomkiwi.rimthemes",
@@ -301,6 +300,7 @@
   "kutte.stairs",
   "mandrake.rm.hugethings",
   "mandrake.rm.biomes",
+  "mandrake.rm.property",
   "mandrake.rut.injections",
   "mandrake.rsw.cuisine",
   "mandrake.rsw.armoury",
@@ -317,5 +317,5 @@
   "mandrake.rut.pawnflavor",
   "mandrake.rut.pyrelandsmechanics"
  ],
- "modsconfig_sha256": "d4606be8e6ee2fa50a4c318fd697316c35b35952c950e08cd955bc865917cde3"
+ "modsconfig_sha256": "5ab50287da48a22271ca7869e7ebe1dcd66d71d6b1b17de4ee66d83c3e8e5fae"
 }
