@@ -20,7 +20,7 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 ## DOES NOT SURVIVE (not promised)
 
-- **his-messages-typed-in-the-old-window.** They stay in `seat_restart.py wake`, which the wake prompt runs first. The
+- **his-messages-typed-in-the-old-window.** The typed messages stay in `seat_restart.py wake`, which the wake prompt runs first. The
   screen does not copy them.
 - **a-program-note-that-looks-like-a-decision.** A program that writes on the Conductor's shard with no role_unit is
   told apart only by its reason (`MACHINE_WHY`: detached_helper.py's clone return and launch notes, the findings
@@ -30,36 +30,34 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 ## PROMISES (each one is owed a check of the same name)
 
-- **record-takes-the-clock-time.** A record holds the four parts and the time of the command's clock, in Pacific.
+- **record-takes-the-clock-time.** A record holds the decision, the reason, the not-read part, the next act and the time of the command's clock, in Pacific.
 - **record-refuses-without-decision-or-reason.** A record with no decision or no reason is refused and writes nothing.
 - **long-field-is-kept-whole-and-cut-where-shown.** The store keeps a field whole. The list shows the first `FIELD_N`
   characters of a longer field and names the command that prints it whole (`conductor_record.py list -n <N> --full`).
 - **ledger-decisions-are-records.** Part 5 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET
-  (on 2026-12-05 the window wrote no record: the command lived in the restart card, which a window reads only at a
-  restart). Each decision of the Conductor window that reaches the ledger is a record with no hand step: an event with
-  no role_unit on the BENCH shard, or on the OWNER shard with ranBy BENCH, that carries a reason or his words. It is
-  shown with its reason and his words, marked `[ledger]`, merged with the hand records newest first. A launched run's
+  (on 2026-12-05 the window wrote no record: the record command was written only in the instructions that a window reads at a restart). Each decision of the Conductor window that reaches the ledger is a record with no hand step: an event with
+  no role_unit on the BENCH shard, or on the OWNER shard with ranBy BENCH, that carries a reason or his words. The `[ledger]` record is shown with its reason and his words, marked `[ledger]`, merged with the hand records newest first. A launched run's
   event, a lease, claim, start, seat or release event, a program's note and a bad line are not records. A ledger
   folder that cannot be read says COULD NOT LOOK beside the hand records. A call that names its own records file
   reads no ledger unless asked.
 - **newest-first-counts-older-and-torn.** The screen shows the five newest records, newest first, counts the older
   ones with the command that lists them, and names a torn line.
-- **screen-size-holds-however-much-a-source-says.** The state block is at most `SCREEN_LINES` lines of at most `LINE_N`
+- **screen-size-holds-however-much-a-source-says.** The block of source lines below the owner-door words is at most `SCREEN_LINES` lines of at most `LINE_N`
   characters. Each cut source names the command that prints it whole.
 - **four-answers.** A source that raises reads `COULD NOT LOOK (<cause>)`; None reads `COULD NOT LOOK (it returned no
   reading)`; an empty source reads `none (looked)`; an answer is shown.
-- **compact-wake-carries-the-newest-records.** The compact wake (`seat_restart.py wake --seat CONDUCTOR`, which the
-  prompt of every fresh window runs) shows the five newest records after his words and before the owed counts, each
-  cut at `WAKE_RECORD_N` with the command that prints it whole, and the command of the whole wake screen, inside
-  `WAKE_BYTES`. The full wake prints the same block. No record reads `none (looked)`.
-- **solo-reads-the-runs-needs.** The solo lines name, from the run folders alone, the next-step program's line, the
-  runs that write now, the DONE and STOP of the last day, the walk requests and the questions for him. No runs folder
-  reads `COULD NOT LOOK`.
+- **compact-wake-carries-the-newest-records.** The compact wake is `seat_restart.py wake --seat CONDUCTOR`. The prompt of every
+  fresh window runs the compact wake. The compact wake shows the five newest records after his words and before the owed counts. Each record is cut at `WAKE_RECORD_N` with the command that prints it whole, and the command of the whole wake screen, inside
+  `WAKE_BYTES`. `seat_restart.py wake --full` prints the same block of records. No record reads `none (looked)`.
+- **solo-reads-the-runs-needs.** The screen lines marked `solo` report the runs of HanSolo, the builder of the mods. The `solo` source reads only
+  the run folders under `~/hansolo/runs`. The `solo` lines show the line of `~/hansolo/harness/next_step.py`. The
+  `solo` lines name the runs that write now, and the DONE and STOP files of the last day. The `solo` lines also name
+  the walk requests and the questions for the user. No runs folder reads `COULD NOT LOOK`.
 - **solo-unreadable-entry-never-hides-the-other-runs.** The time of a run folder's entry is the entry's own time, so a
   link with no target reads like any entry. A run folder that cannot be read has its own `run <name>: COULD NOT LOOK`
-  line after the other solo lines, and every other run is still shown.
-- **door-words-are-whole.** His unread door words are shown byte for byte, never cut. None unread says so. A door that
-  cannot be read says `COULD NOT LOOK`.
+  line. That line follows the other `solo` lines. Every other run is still shown.
+- **door-words-are-whole.** The screen shows the unread words of the user from the owner door (`owner_door.py`)
+  byte for byte, never cut. No unread word says so. An owner door that cannot be read says `COULD NOT LOOK`.
 
 ## LIMITS
 
@@ -76,5 +74,5 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 - **during the work:** a ledger act of the window (a filing, a close, a note, his words) is a record already; a
   decision that no ledger act holds → `conductor_record.py add ...` (about a second) → one line in the records file.
-- **a wake:** `seat_restart.py wake --seat CONDUCTOR` (his window messages) → `wake_screen.py` → door words, then the
-  state block.
+- **a wake:** `seat_restart.py wake --seat CONDUCTOR` (his window messages) → `wake_screen.py` → the unread words from the owner door, then one line or more
+  for each source.
