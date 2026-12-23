@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for RM_FoundTechStudy.cs and RM_ShadeLessonsProof.cs.
+"""Regression checks for RM_FoundTechStudy.cs.
 
 Guards against:
   1. RM_CompFoundTechStudy relying solely on periodic CompTick* Refresh() calls
@@ -8,12 +8,8 @@ Guards against:
   2. RM_CompFoundTechStudy / RM_FoundTechKnowledge ignoring Props.project.IsFinished
      (a project finished while the gate was off becoming studiable again when the
      gate is turned back on and firing a bogus reveal letter).
-  3. RM_ShadeLessonsProof.Stage() reusing an immature, fogged, unreachable, or
-     on-cooldown wild RM_Dewfringe instead of spawning a fresh grown one, or
-     generating a colonist incapable of WorkTags.Intellectual.
 """
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,36 +46,10 @@ def foundtech_findings(src):
     return bad
 
 
-def proof_findings(src):
-    bad = []
-    stage = src.split("public static string Stage(", 1)[1].split("public static string Read(", 1)[0]
-    if not re.search(r"ClosestThing_Global\([^\n]*,\s*40f\s*,", stage):
-        bad.append("Stage() calls ClosestThing_Global without a validator for wild RM_Dewfringe")
-    for token, desc in (
-        ("minGrowth", "wild plant maturity (minGrowth)"),
-        ("TicksTilNextStudy", "wild plant study cooldown (TicksTilNextStudy)"),
-        ("Fogged", "wild plant visibility (Fogged)"),
-        ("CanReach", "wild plant reachability (CanReach)"),
-    ):
-        if token not in src:
-            bad.append("RM_ShadeLessonsProof does not check %s" % desc)
-    if "WorkTags.Intellectual" not in src:
-        bad.append("RM_ShadeLessonsProof.Colonist() does not require WorkTags.Intellectual")
-    if "ResearchSpeed" not in src:
-        bad.append("RM_ShadeLessonsProof.Colonist() does not verify positive ResearchSpeed")
-    if not re.search(r"if\s*\(\s*!Open\(\s*pc\s*,", stage):
-        bad.append("Stage() does not verify fallback spawn cell pc is Open before spawning")
-    return bad
-
-
 FT_SRC = open(os.path.join(HERE, "Source", "RM_FoundTechStudy.cs"), encoding="utf-8").read().replace("\r\n", "\n")
-PR_SRC = open(os.path.join(HERE, "Source", "RM_ShadeLessonsProof.cs"), encoding="utf-8").read().replace("\r\n", "\n")
 
 ft_bad = foundtech_findings(FT_SRC)
 check("RM_FoundTechStudy.cs passes live-sync and IsFinished guards", ft_bad == [], repr(ft_bad))
-
-pr_bad = proof_findings(PR_SRC)
-check("RM_ShadeLessonsProof.cs passes wild-plant validator and intellectual-studier guards", pr_bad == [], repr(pr_bad))
 
 # Planted-fault sanity probes on the checkers themselves (only meaningful once shipped passes).
 if not ft_bad:
@@ -89,13 +59,6 @@ if not ft_bad:
         ("drop IsFinished guard", FT_SRC.replace("IsFinished", "IsHidden")),
     ):
         check("sanity: planted fault detected (" + label + ")", bool(foundtech_findings(broken)))
-
-if not pr_bad:
-    for label, broken in (
-        ("drop TicksTilNextStudy check", PR_SRC.replace("TicksTilNextStudy", "RemovedProp")),
-        ("drop WorkTags.Intellectual check", PR_SRC.replace("WorkTags.Intellectual", "WorkTags.None")),
-    ):
-        check("sanity: planted fault detected (" + label + ")", bool(proof_findings(broken)))
 
 print("%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

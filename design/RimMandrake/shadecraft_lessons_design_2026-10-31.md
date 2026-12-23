@@ -1,7 +1,9 @@
 # Shade gear learned by study: the design (2026-10-31)
 
-**Watching animals (section 3, the herd crossing) is OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).
-Portable shade is ordinary visible research; studying a biome's plant or hide for the other two ideas stays.**
+**OFF, and gone from the source since 2026-12-23.** The user switched off learning shade gear by watching animals on 2026-12-22
+(`design/RimMandrake/biome_switch_off_2026-12-22.md`; the card: "Off: normal research"). The Conductor then decided that what was left, the
+three idea projects and the study of a biome's plant or hide, goes too. Parasols and shade tents stay, as two ordinary research projects
+(`EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeGear_Research.xml`). One revert of the removal commit brings the lessons back.
 
 Item `SHADECRAFT_LESSONS_DESIGN_1`. Build item: `SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS`.
 Every question was answered by the owner on the ledger; this page joins those answers and fills in

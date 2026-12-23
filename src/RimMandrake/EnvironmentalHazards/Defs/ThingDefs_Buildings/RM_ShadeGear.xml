@@ -26,9 +26,7 @@
   Neolithic, tailoring benches or a crafting spot for the parasol; the tent
   is built from the Temperature tab. The parasol and the tent
   each need one plain research project (RM_Research_Parasol,
-  RM_Research_ShadeTent; SHADE_LESSONS_BUILD_WATCH_THE_HERD_CROSS, file
-  ResearchProjectDefs/RM_ShadeLessons_Research.xml), which shade lessons
-  discount.
+  RM_Research_ShadeTent; file ResearchProjectDefs/RM_ShadeGear_Research.xml).
 
   ART: the pieces wired from the artpipe (LONGSHADE_BEDAZZLE_SITTING_1 jobs):
   RM_Parasol (item), RM_ParasolWorn_{south,east,north} (worn; Belt is a utility

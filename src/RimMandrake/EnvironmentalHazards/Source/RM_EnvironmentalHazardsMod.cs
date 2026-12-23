@@ -321,11 +321,9 @@ namespace RimMandrake.EnvironmentalHazards
     //      gates whether the axis ever gets SHOVED again.
     //  56. grazingSuppressionHookEnabled — RM_GrazingSuppressionHookPatch
     //      (GREENTIDE_MECHANICS_2 M10). Off: a plant-eating pawn's bite is
-    //      never recorded as suppression at all. On (default) is currently
-    //      STILL a no-op in play — the hook is armed and proven, but the
-    //      grid it writes into (EXPLOSIVE_PLANT_GROWTH_1) doesn't exist yet,
-    //      so this toggle has nothing visible to gate today; it ships now so
-    //      no later pass has to retrofit MOD_OPTIONS_RETROFIT_1 onto it.
+    //      never recorded as suppression at all. On (default): the bite
+    //      holds the Explosive Growth engine's encroachment back there for
+    //      three days (RM_GrowthSoft; nothing where that engine is absent).
     //  57. hazardApparelAIAwarenessEnabled — RM_Patch_HazardApparelScoring
     //      (HAZARD_PROTECTION_STATS_UNSEEN_BY_AI_1). Off: JobGiver_
     //      OptimizeApparel scores heat-armor/heat-insulation/Sheen garments exactly
@@ -335,11 +333,6 @@ namespace RimMandrake.EnvironmentalHazards
     //      ArmorRating, so it starts choosing hazard gear on its own. Never
     //      changes what the gear actually does once worn — only whether the
     //      AI notices it is worth wearing.
-    //  59. shadeLessonsEnabled — RM_ShadeLessons.cs, gate
-    //      EnvironmentalHazards.ShadeLessons. Off: shade
-    //      sources are not studiable, and all three
-    //      RM_ShadeIdea_* projects show as ordinary research (their 75% credit
-    //      to a gear project still works). The gear projects never change.
     //  58. launchHeldColonistWarningEnabled — RM_Patch_LaunchHeldColonistWarning
     //      (LAUNCH_HELD_COLONIST_WARNING_1). On: the gravship launch
     //      confirmation names every colonist or colony prisoner held inside
@@ -443,8 +436,6 @@ namespace RimMandrake.EnvironmentalHazards
         public static bool gradientSurgeEnabled = true;
         public static bool grazingSuppressionHookEnabled = true;
         public static bool hazardApparelAIAwarenessEnabled = true;
-        // RM_ShadeLessons.cs: gate EnvironmentalHazards.ShadeLessons.
-        public static bool shadeLessonsEnabled = true;
         // SUMP_TAR_LIVING_SYSTEMS_1 part 1: living-map responders after a tar rewrite. Pace is PROVISIONAL (1.0 = the
         // first-guess delays in RM_MapComponent_SumpLivingMap; owner ruling 2026-10-03, tuned live later).
         public static bool sumpLivingMapEnabled = true;
@@ -604,7 +595,6 @@ namespace RimMandrake.EnvironmentalHazards
             Scribe_Values.Look(ref gradientSurgeEnabled, "gradientSurgeEnabled", true);
             Scribe_Values.Look(ref grazingSuppressionHookEnabled, "grazingSuppressionHookEnabled", true);
             Scribe_Values.Look(ref hazardApparelAIAwarenessEnabled, "hazardApparelAIAwarenessEnabled", true);
-            Scribe_Values.Look(ref shadeLessonsEnabled, "shadeLessonsEnabled", true);
             Scribe_Values.Look(ref sumpLivingMapEnabled, "sumpLivingMapEnabled", true);
             Scribe_Values.Look(ref sumpLivingMapPace, "sumpLivingMapPace", 1f);
             Scribe_Values.Look(ref waterLockedRecoveryWalk, "waterLockedRecoveryWalk", true);
@@ -951,7 +941,7 @@ namespace RimMandrake.EnvironmentalHazards
                   + "stops felling them, and a creature built to gnaw one down stops seeking a trunk to chew.");
                 list.GapLine();
             }
-            if (Group(list, "Gear, letters and notices", RimMandrake.Shared.SettingScope.Now, new[] { "launchHeldColonistWarningEnabled", "livePrepStrictViability", "treasureConscienceEnabled", "hazardApparelAIAwarenessEnabled", "biomeArrivalLettersEnabled", "grazingSuppressionHookEnabled", "shadeLessonsEnabled" }))
+            if (Group(list, "Gear, letters and notices", RimMandrake.Shared.SettingScope.Now, new[] { "launchHeldColonistWarningEnabled", "livePrepStrictViability", "treasureConscienceEnabled", "hazardApparelAIAwarenessEnabled", "biomeArrivalLettersEnabled", "grazingSuppressionHookEnabled" }))
             {
                 list.CheckboxLabeled("Warn at gravship launch about held colonists", ref launchHeldColonistWarningEnabled,
                     "The launch confirmation names any colonist or prisoner held inside something (a brine jacket, "
@@ -973,15 +963,9 @@ namespace RimMandrake.EnvironmentalHazards
                   + "is marked as seen while this is off, so turning it back on still introduces every "
                   + "biome not yet landed in.");
                 list.CheckboxLabeled("Grazing suppression hook", ref grazingSuppressionHookEnabled,
-                    "A plant-eating pawn's bite stops being recorded as encroachment suppression. Has no "
-                  + "visible effect yet on any install — the hook is armed but the suppression system it "
-                  + "feeds hasn't shipped.");
-                list.CheckboxLabeled("Shade gear is learned by study", ref shadeLessonsEnabled,
-                    "On: a biome's own plants and hides can be studied for two shade ideas (keeping dew off and deeper "
-                  + "shade cloth), and those two projects stay hidden until studied. Portable shade is ordinary "
-                  + "research, and with one of them it takes a parasol or shade tent project to 75%. Off: nothing is "
-                  + "studiable for them and all three ideas are ordinary research from the start, "
-                  + "still with their discount. The parasol and tent projects are the same either way.");
+                    "On: where an animal or a colonist eats a plant, explosive growth holds back for three "
+                  + "days, on that cell and the cells around it. Off: grazing does not slow it. Does nothing "
+                  + "where the plant growth engine is absent or switched off.");
                 list.GapLine();
             }
             list.End();
@@ -997,7 +981,6 @@ namespace RimMandrake.EnvironmentalHazards
         public RM_EnvironmentalHazardsMod(ModContentPack content) : base(content)
         {
             settings = GetSettings<RM_EnvironmentalHazardsSettings>();
-            RM_MechanicGates.Register(RM_ShadeLessons.GateKey, () => RM_EnvironmentalHazardsSettings.shadeLessonsEnabled);
         }
 
         public override string SettingsCategory()

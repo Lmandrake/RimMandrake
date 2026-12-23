@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shade gear is ordinary research: these two projects, always visible, and nothing discounts them. Learning shade gear
+  from nature is off (the user's card of 2026-12-22, "Learning shade tricks from animals ... Off: normal research").
+  Costs are PROVISIONAL.
+-->
+<Defs>
+
+  <ResearchProjectDef>
+    <defName>RM_Research_Parasol</defName>
+    <label>parasols</label>
+    <description>A canopy of stretched cloth or hide on thin ribs, carried open overhead: shade that walks with you. Tailored at a tailoring bench or a crafting spot.</description>
+    <baseCost>400</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>12.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>RM_Research_ShadeTent</defName>
+    <label>shade tents</label>
+    <description>A low, open-sided awning on four poles that packs up and travels to wherever the work is. Any roof gives the same shade; this one is a roof you can carry.</description>
+    <baseCost>400</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>13.00</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

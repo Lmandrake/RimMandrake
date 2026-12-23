@@ -423,7 +423,8 @@ see); each line goes back by one move:*
 - The young sarlacc's road. (built at the campaign tier)
 
 **Later (a crew that stays, a colony, or the campaign)**
-- Lessons from study (learning shade gear by watching animals is OFF: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`)), and the overlay showing how far a person can go and return.
+- OFF: lessons for shade gear (switched off by the owner on 2026-12-22, `design/RimMandrake/biome_switch_off_2026-12-22.md`; shade gear is ordinary research).
+- The overlay showing how far a person can go and return.
 - The harbour ladder for a built base; thin buildings farming the dew line; living off the rim.
 - Named wide gaps (*"named at the repaint window, with the owner — not before"*); known routes as something to
   map; settlements, herder camps and tribe holdings as places.
