@@ -1,0 +1,3 @@
+On Archmagi an ssh command runs in zsh, so the steward step source harness/archmagi_env.sh && fleet.py start ... fails with _hs_env:35: bad substitution, and the && means no run starts. Nothing else says so, and fleet.py --text still shows the run as DONE. Wrap the step in bash: ssh archmagi 'bash -c "cd ~/hansolo && source harness/archmagi_env.sh && python3 harness/fleet.py start archmagi <run>"', then read RUNNING in fleet.py --text. Seen 2026-12-23 04:47Z, starting the LanternDeeps 0.3.5 fix pass from the Nomad seat.
+item: NONE
+home: src/RimMandrake/rimflow/roles/conductor_cards/hansolo_steward.md
