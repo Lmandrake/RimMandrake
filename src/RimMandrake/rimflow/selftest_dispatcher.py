@@ -3552,6 +3552,17 @@ def test_planned_fleet_stop_voids_role_exit_143():
           and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts4),
           "exit 143 after fleet-start still fails and alarms (%r)" % (run4["state"],))
 
+    # 4b. A landed route switch (no fleet-start of its own) closes the window too: exit 143 after it fails and alarms
+    route_row = {"acted": True, "at": start_iso, "do": "switch", "live": "steven", "to": "system",
+                 "result": {"route": [0, "new processes start on system; no process stopped"]},
+                 "why": "switched to system"}
+    run4b, acts4b = run_supervise([stop_row, route_row],
+                                  {"code": 143, "at": start_ts + 300, "result": "exit-code/exited/143"},
+                                  now_ts=start_ts + 360)
+    check(run4b["state"] == "failed"
+          and any(a.get("do") == "alarm" and a.get("kind") == "role:Operations:failed" for a in acts4b),
+          "exit 143 after a landed route switch still fails and alarms (%r)" % (run4b["state"],))
+
     # 5. Stays green: non-143 exit (exit 1) INSIDE planned fleet-stop -> failed + role:Operations:failed
     run5, acts5 = run_supervise([stop_row], {"code": 1, "at": stop_ts + 10, "result": "exit-code/exited/1"},
                                 now_ts=stop_ts + 45)
