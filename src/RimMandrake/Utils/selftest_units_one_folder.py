@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
 os.environ.pop("RM_OPS_DEPLOY", None)
 import ops_clocks as OC  # noqa: E402
+import selftest_own_dirs  # noqa: E402
 
 FAILS = []
 TIMER = "[Unit]\nDescription=x every 15 min\n\n[Timer]\nOnCalendar=*:03/15\nPersistent=true\n"
@@ -361,6 +362,7 @@ def t_a_just_landed_unit_text_waits_one_deployer_cycle():
 
 
 def main():
+    selftest_own_dirs.own_dir_for_run("units_one_folder")     # every temp folder below goes with it
     t_a_unit_installed_only_here_is_named()
     t_an_installed_text_that_differs_is_named()
     t_a_folder_unit_not_installed_is_named()

@@ -364,6 +364,17 @@ def t_force_rm_removes_chmodded_root():
        "force_rm removes a 0o500 root holding only its marker and clears its registry entry")
 
 
+def t_a_suite_leaves_nothing_in_its_tmpdir():
+    """Each run left 31 units_* folders and a live_kinds_world_* in the seat's TMPDIR (Guardian, 2026-12-23)."""
+    for rel in ("Utils/selftest_units_one_folder.py", "rimflow/selftest_live_kinds.py"):
+        d = Path(tempfile.mkdtemp(prefix="leaves_nothing_", dir=str(PUB_TMP)))
+        r = subprocess.run([sys.executable, str(HERE.parent / rel)], env=dict(os.environ, TMPDIR=str(d)),
+                           capture_output=True, text=True)
+        left = sorted(os.listdir(d))
+        ck(r.returncode == 0 and not left, "%s leaves nothing in its TMPDIR (rc %d, %d left, first %s)"
+           % (rel, r.returncode, len(left), left[:1]))
+
+
 def main() -> int:
     try:
         for t in (t_a_terminated_publish_leaves_no_tree, t_a_hangup_publish_leaves_no_tree,
@@ -372,7 +383,7 @@ def main() -> int:
                   t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree,
                   t_a_tree_whose_removal_was_cut_goes_at_the_next_run,
                   t_registry_failure_removes_the_tree, t_a_partial_startup_line_times_out,
-                  t_force_rm_removes_chmodded_root):
+                  t_force_rm_removes_chmodded_root, t_a_suite_leaves_nothing_in_its_tmpdir):
             try:
                 t()
             except Exception as e:                        # one broken case is a red, never a crash of the rest
