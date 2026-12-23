@@ -236,24 +236,225 @@ def read_cause_words(mod: Path) -> tuple[list[tuple[str, str]], list[str]]:
     return table, faults
 
 
-def check_upwind_wiring(mod: Path) -> list[str]:
+def _extract_balanced(text: str, open_idx: int, open_ch: str, close_ch: str) -> tuple[str, int] | None:
+    """Return (inner_text, close_idx) for the balanced delimiter starting at open_idx, skipping quoted strings."""
+    if open_idx < 0 or open_idx >= len(text) or text[open_idx] != open_ch:
+        return None
+    depth = 0
+    i = open_idx
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "@" and i + 1 < n and text[i + 1] == '"':
+            i += 2
+            while i < n:
+                if text[i] == '"':
+                    if i + 1 < n and text[i + 1] == '"':
+                        i += 2
+                        continue
+                    break
+                i += 1
+        elif ch in ('"', "'"):
+            quote = ch
+            i += 1
+            while i < n:
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == quote:
+                    break
+                i += 1
+        elif ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return text[open_idx + 1 : i], i
+        i += 1
+    return None
+
+
+def _method_body(code: str, sig_re: str) -> tuple[re.Match, str] | None:
+    m = re.search(sig_re, code)
+    if not m:
+        return None
+    brace = code.find("{", m.end() - 1)
+    if brace < 0:
+        return None
+    got = _extract_balanced(code, brace, "{", "}")
+    return (m, got[0]) if got is not None else None
+
+
+def _top_level_has_or(expr: str) -> bool:
+    depth = 0
+    i = 0
+    n = len(expr)
+    while i < n:
+        ch = expr[i]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and ch == "|" and i + 1 < n and expr[i + 1] == "|":
+            return True
+        i += 1
+    return False
+
+
+def check_upwind_wiring_source(code: str) -> list[str]:
+    """Verify PyrelandsFireFront.cs calls RM_IgnitionIncomingFire.TryStart, gates Burn letters on Lit, and targets litCell."""
     faults: list[str] = []
-    ff = mod / "Source" / "PyrelandsFireFront.cs"
-    if not ff.is_file():
-        return ["missing Source/PyrelandsFireFront.cs"]
-    code = strip_cs_comments(ff.read_text(encoding="utf-8-sig", errors="replace"))
     if "RM_IgnitionIncomingFire.TryStart(" not in code:
         faults.append("PyrelandsFireFront.cs does not call RM_IgnitionIncomingFire.TryStart")
-    if "IncomingFireStatus.Lit" not in code and "IncomingFireStatus" not in code:
-        faults.append("PyrelandsFireFront.cs does not inspect IncomingFireStatus")
     if "SetWindFromScar" in code:
         faults.append("PyrelandsFireFront.cs still writes private wind via SetWindFromScar")
     if "burn.WindCarries" in code or "burn.WindBearing" in code:
         faults.append("PyrelandsFireFront.cs still reads private MapComponent_BurnLine wind")
-    if "Find.LetterStack.ReceiveLetter" in code and "lastOrigin" in code:
-        # Ensure lastOrigin is set from the litCell returned by RM_IgnitionIncomingFire.TryStart
-        if not re.search(r"lastOrigin\s*=\s*litCell\b", code):
-            faults.append("PyrelandsFireFront.cs does not set lastOrigin = litCell from RM_IgnitionIncomingFire.TryStart")
+
+    # 1. TryStartFront must gate true-return and lastOrigin = litCell on TryStart(...) && status == IncomingFireStatus.Lit
+    tsf = _method_body(code, r"\bbool\s+TryStartFront\s*\([^)]*\)\s*\{")
+    if tsf is None:
+        faults.append("PyrelandsFireFront.cs has no TryStartFront method")
+    else:
+        tsf_body = tsf[1]
+        lit_guard_found = False
+        for im in re.finditer(r"\bif\s*\(", tsf_body):
+            cond_res = _extract_balanced(tsf_body, im.end() - 1, "(", ")")
+            if cond_res is None:
+                continue
+            cond, cond_end = cond_res
+            if "RM_IgnitionIncomingFire.TryStart(" not in cond:
+                continue
+            lit_guard_found = True
+            if _top_level_has_or(cond):
+                faults.append("TryStartFront's if-condition bypasses RM_IgnitionIncomingFire.TryStart with top-level '||'")
+            if not re.search(r"\bIncomingFireStatus\.Lit\b", cond):
+                faults.append("TryStartFront does not require IncomingFireStatus.Lit in its TryStart guard")
+            rest = tsf_body[cond_end + 1 :].lstrip()
+            if not rest.startswith("{"):
+                faults.append("TryStartFront's Lit guard has no braced body")
+            else:
+                body_res = _extract_balanced(rest, 0, "{", "}")
+                if body_res is None:
+                    faults.append("TryStartFront's Lit guard body is malformed")
+                else:
+                    then_body, then_end = body_res
+                    if not re.search(r"\blastOrigin\s*=\s*litCell\b", then_body):
+                        faults.append("TryStartFront does not set lastOrigin = litCell inside its Lit guard")
+                    if not re.search(r"\breturn\s+true\s*;", then_body):
+                        faults.append("TryStartFront does not return true inside its Lit guard")
+                    tail = rest[then_end + 1 :]
+                    if not re.search(r"\breturn\s+false\s*;", tail) or re.search(r"\breturn\s+true\s*;", tail):
+                        faults.append("TryStartFront does not return false when TryStart is not Lit")
+            break
+        if not lit_guard_found:
+            faults.append("TryStartFront does not branch on RM_IgnitionIncomingFire.TryStart(...) inside an if-guard")
+
+    # 2. Tick() must bind TryStartFront's bool result and only call SendFrontLetter(litCell) inside `if (<lit>)`
+    tick = _method_body(code, r"\bvoid\s+Tick\s*\(\s*\)\s*\{")
+    if tick is None:
+        faults.append("PyrelandsFireFront.cs has no Tick() method")
+    else:
+        tick_body = tick[1]
+        m_lit = re.search(r"\bbool\s+(\w+)\s*=\s*TryStartFront\s*\(\s*out\s+IntVec3\s+(\w+)\s*,", tick_body)
+        if not m_lit:
+            faults.append("Tick() does not capture the bool return and litCell from TryStartFront")
+        else:
+            lit_var, cell_var = m_lit.group(1), m_lit.group(2)
+            guarded_letter = False
+            unguarded_view = tick_body
+            for im in re.finditer(r"\bif\s*\(", tick_body):
+                cond_res = _extract_balanced(tick_body, im.end() - 1, "(", ")")
+                if cond_res is None:
+                    continue
+                cond, cond_end = cond_res
+                if cond.strip() != lit_var:
+                    continue
+                after = tick_body[cond_end + 1 :]
+                ws = len(after) - len(after.lstrip())
+                brace_pos = cond_end + 1 + ws
+                if brace_pos < len(tick_body) and tick_body[brace_pos] == "{":
+                    blk = _extract_balanced(tick_body, brace_pos, "{", "}")
+                    if blk is not None:
+                        then_body, blk_end = blk
+                        if re.search(r"\bSendFrontLetter\s*\(\s*%s\s*\)" % re.escape(cell_var), then_body):
+                            guarded_letter = True
+                        unguarded_view = unguarded_view[:im.start()] + " " * (blk_end + 1 - im.start()) + unguarded_view[blk_end + 1 :]
+            if not guarded_letter:
+                faults.append(f"Tick() does not call SendFrontLetter({cell_var}) inside `if ({lit_var})`")
+            if re.search(r"\bSendFrontLetter\s*\(|\bReceiveLetter\s*\(", unguarded_view):
+                faults.append("Tick() sends a Burn letter outside the `if (lit)` guard")
+
+    # 3. TryStartBackstopFront() must also early-return false on !TryStartFront before SendFrontLetter(litCell)
+    backstop = _method_body(code, r"\bbool\s+TryStartBackstopFront\s*\(\s*\)\s*\{")
+    if backstop is not None:
+        bs_body = backstop[1]
+        m_guard = re.search(
+            r"\bif\s*\(\s*!\s*TryStartFront\s*\(\s*out\s+IntVec3\s+(\w+)\s*,[^)]*\)\s*\)\s*return\s+false\s*;",
+            bs_body,
+        )
+        if not m_guard:
+            faults.append("TryStartBackstopFront() does not early-return false when TryStartFront fails")
+        else:
+            cell_var = m_guard.group(1)
+            before = bs_body[:m_guard.start()]
+            after = bs_body[m_guard.end():]
+            if re.search(r"\bSendFrontLetter\s*\(|\bReceiveLetter\s*\(", before):
+                faults.append("TryStartBackstopFront() sends a letter before checking TryStartFront")
+            if not re.search(r"\bSendFrontLetter\s*\(\s*%s\s*\)" % re.escape(cell_var), after):
+                faults.append(f"TryStartBackstopFront() does not call SendFrontLetter({cell_var}) after TryStartFront succeeds")
+
+    # 4. SendFrontLetter(IntVec3 litCell) must pass TargetInfo(litCell, map) to ReceiveLetter, and be the sole sender
+    sfl = _method_body(code, r"\bvoid\s+SendFrontLetter\s*\(\s*IntVec3\s+(\w+)\s*\)\s*\{")
+    if sfl is None:
+        faults.append("PyrelandsFireFront.cs has no SendFrontLetter(IntVec3) method")
+    else:
+        param, sfl_body = sfl[0].group(1), sfl[1]
+        if "Find.LetterStack.ReceiveLetter(" not in sfl_body:
+            faults.append("SendFrontLetter does not call Find.LetterStack.ReceiveLetter")
+        if not re.search(r"\bnew\s+TargetInfo\s*\(\s*%s\s*,\s*map\s*\)" % re.escape(param), sfl_body):
+            faults.append(f"SendFrontLetter does not point ReceiveLetter at new TargetInfo({param}, map)")
+        if code.count("Find.LetterStack.ReceiveLetter") != sfl_body.count("Find.LetterStack.ReceiveLetter"):
+            faults.append("PyrelandsFireFront.cs calls Find.LetterStack.ReceiveLetter outside SendFrontLetter")
+
+    return faults
+
+
+UPWIND_WIRING_MUTANTS = (
+    ("drop IncomingFireStatus.Lit check", "&& status == IncomingFireStatus.Lit", ""),
+    ("bypass TryStart guard with true ||", "if (RM_IgnitionIncomingFire.TryStart(", "if (true || RM_IgnitionIncomingFire.TryStart("),
+    ("unguarded SendFrontLetter in Tick", "if (lit)", "if (true)"),
+    (
+        "unguarded SendFrontLetter in TryStartBackstopFront",
+        "if (!TryStartFront(out IntVec3 litCell, out IncomingFireStatus _)) return false;",
+        "TryStartFront(out IntVec3 litCell, out IncomingFireStatus _);",
+    ),
+    ("Burn letter targets map.Center instead of litCell", "new TargetInfo(litCell, map)", "new TargetInfo(map.Center, map)"),
+    ("lastOrigin not updated from litCell", "lastOrigin = litCell;", "lastOrigin = map.Center;"),
+)
+
+
+def check_upwind_wiring(mod: Path) -> list[str]:
+    ff = mod / "Source" / "PyrelandsFireFront.cs"
+    if not ff.is_file():
+        return ["missing Source/PyrelandsFireFront.cs"]
+    code = strip_cs_comments(ff.read_text(encoding="utf-8-sig", errors="replace"))
+    return check_upwind_wiring_source(code)
+
+
+def check_upwind_wiring_mutants(mod: Path) -> list[str]:
+    """Confirm in-memory planted faults in PyrelandsFireFront.cs each fail check_upwind_wiring_source."""
+    ff = mod / "Source" / "PyrelandsFireFront.cs"
+    if not ff.is_file():
+        return ["missing Source/PyrelandsFireFront.cs"]
+    code = strip_cs_comments(ff.read_text(encoding="utf-8-sig", errors="replace"))
+    faults: list[str] = []
+    for label, old, new in UPWIND_WIRING_MUTANTS:
+        if old not in code:
+            faults.append(f"upwind wiring mutant {label!r}: anchor {old!r} missing from PyrelandsFireFront.cs")
+            continue
+        if not check_upwind_wiring_source(code.replace(old, new, 1)):
+            faults.append(f"upwind wiring mutant {label!r} stayed green (test gap)")
     return faults
 
 
@@ -716,7 +917,10 @@ def main(argv=None) -> int:
     if args.only in ("all", "upwind"):
         upwind_decl_faults = [f for f in decl_faults if "RM_IgnitionBiomeWind" in f or "Pyrelands.xml" in f]
         faults.extend(upwind_decl_faults)
-        faults.extend(check_upwind_wiring(mod))
+        upwind_wiring_faults = check_upwind_wiring(mod)
+        faults.extend(upwind_wiring_faults)
+        if not upwind_wiring_faults:
+            faults.extend(check_upwind_wiring_mutants(mod))
 
     cause_words: list = []
     if args.only in ("all", "census"):
