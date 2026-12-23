@@ -30,7 +30,6 @@ import json
 import os
 import re
 import shlex
-import shutil
 import subprocess
 import sys
 
@@ -41,6 +40,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ME = os.path.abspath(__file__)
 ROLE = os.path.join(HERE, "roles", "messenger.md")
 import owner_door as OD  # noqa: E402
+from folder_trust import claude_json, trust_home  # noqa: E402
 
 REFUSED = 3
 PY = sys.executable
@@ -430,41 +430,6 @@ def install_home(home=None):
         json.dump(settings, f, indent=2)
     trust_home(home)
     return home
-
-
-def claude_json():
-    """Claude Code's user config (MESSENGER_CLAUDE_JSON for a test, else <CLAUDE_CONFIG_DIR or ~>/.claude.json)."""
-    return os.environ.get("MESSENGER_CLAUDE_JSON") or os.path.join(
-        os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~"), ".claude.json")
-
-
-def trust_home(home, path=None):
-    """Mark the home trusted in Claude Code's config, so the first window of a new home does not wait at the folder trust
-    dialog and never register with Remote Control (seen live 2026-12-03). -> True written, False already trusted, or a
-    probe_result could-not-look answer (the config is missing or unreadable) or failed answer (its shape is not Claude
-    Code's); nothing is written then: Claude Code makes the file, never this tool. It writes only when the entry is
-    missing, so a running window's own write is rarely raced."""
-    import probe_result
-    path = path or claude_json()
-    try:
-        with open(path, encoding="utf-8") as f:
-            cfg = json.load(f)
-    except (OSError, ValueError) as e:
-        return probe_result.could_not_look("%s: %s: %s" % (path, type(e).__name__, e))
-    entry = cfg.get("projects", {}).get(os.path.abspath(home), {}) \
-        if isinstance(cfg, dict) and isinstance(cfg.get("projects", {}), dict) else None
-    if not isinstance(entry, dict):
-        return probe_result.failed("%s: not the shape of Claude Code's config (projects.<home> is not an object)" % path)
-    cfg.setdefault("projects", {})[os.path.abspath(home)] = entry
-    if entry.get("hasTrustDialogAccepted") is True:
-        return False
-    entry["hasTrustDialogAccepted"] = True
-    tmp = "%s.messenger-%d.tmp" % (path, os.getpid())
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, indent=2)
-    shutil.copymode(path, tmp)
-    os.replace(tmp, path)
-    return True
 
 
 def _flag(argv, name):

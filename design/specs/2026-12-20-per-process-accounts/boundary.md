@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/Utils/account_route.py` (the route), `src/RimMandrake/Utils/claude_routed.sh` (the launch
 glue: claude_bounded.sh sources it, every direct `claude` launcher runs it), `src/RimMandrake/Utils/claude_bounded.sh`
-(every seat and detached launch reads it), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
+(every seat and detached launch reads it), `src/RimMandrake/rimflow/folder_trust.py` (the window's
+folder is trusted on that account), `src/RimMandrake/Utils/account_actuator.py` (the plan's switch writes the route instead of
 `claude-account use`), `src/RimMandrake/Utils/account_live.py` (local readers see the route account as `live`),
 `src/RimMandrake/Utils/account_plan_machines.py` and `account_plan.push_machines` (another machine: its switch
 writes its route, its account reads as its route, its guard runs there).
@@ -90,6 +91,13 @@ as before."
   (`hasCompletedOnboarding`, `lastOnboardingVersion`, `theme`, `bypassPermissionsModeAccepted`) that the vault's
   `.claude.json` lacks, keeping the vault's own values; `account_route.py check` exits 1 naming a vault that lacks one
   (2026-12-21 09:13 PST on Archmagi [measured]: every routed window opened on the "Welcome to Claude Code" screen).
+- **a-seat-window-starts-in-a-trusted-folder.** Each vault keeps its own `projects.<folder>.hasTrustDialogAccepted`.
+  Before `claude_bounded.sh` starts a window (`--remote-control`), and after the account is chosen,
+  `src/RimMandrake/rimflow/folder_trust.py window` marks the window's working folder trusted in the config that the
+  window starts on. It marks only the folder of a seat's clone or the Messenger's home. An answer that is not a mark
+  (COULD NOT LOOK, FAILED) leaves the config as it was, is one NEEDS CONDUCTOR line in the Conductor log, and never
+  stops the window. 2026-12-22 8:59 PM PST on Archmagi [measured]: the Conductor's restart from lukas to system waited at
+  "Do you trust this folder?", because the system vault had no entry for `/home/mandrake/rm/bench`.
 - **no-merge-under-a-live-process.** `share(A)` merges nothing while a Claude process runs with A's vault; the route
   then still points new processes at the vault (HanSolo's old shape) and says so.
 - **the-plan-switch-writes-the-route-not-use.** The actuator's switch writes the route and calls no

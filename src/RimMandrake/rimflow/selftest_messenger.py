@@ -504,7 +504,7 @@ def mutants():
         ("messenger.py", 'if target.startswith("-"):', 'if False:', "a target that starts with a dash reaches the opener"),
         ("messenger.py", "    trust_home(home)\n", "\n", "install-home leaves its home untrusted"),
         ("messenger.py", "    if not test_process.under_test():", "    if True:", "a test reaches the real opener"),
-        ("messenger.py", 'entry["hasTrustDialogAccepted"] = True', 'cfg = {"projects": {os.path.abspath(home): '
+        ("folder_trust.py", 'entry["hasTrustDialogAccepted"] = True', 'cfg = {"projects": {os.path.abspath(home): '
          '{"hasTrustDialogAccepted": True}}}', "the trust write drops every other key"),
     ]
     bad = 0

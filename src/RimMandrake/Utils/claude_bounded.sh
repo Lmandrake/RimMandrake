@@ -174,6 +174,18 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 if [ -f "$HERE/claude_routed.sh" ]; then
   . "$HERE/claude_routed.sh"
 fi
+# A window that starts on an account whose config has no entry for its folder stops at "Do you trust this folder?" and
+# waits for a key (the Conductor's restart onto another vault, 2026-12-22). So the folder of one of our own windows is
+# marked here, after the account is chosen; folder_trust.py knows the folders, logs a failure and never stops the window.
+for _a in "$@"; do
+  case "$_a" in
+    --) break ;;
+    remote-control|--remote-control|--remote-control=*)
+      python3 "$HERE/../rimflow/folder_trust.py" window </dev/null ||
+        red "!!! claude_bounded: folder_trust.py did not run: this window may wait at the folder trust dialog."
+      break ;;
+  esac
+done
 # The Conductor window alone starts with fewer tools, a short skill list and a cap on one command's output (owner 2026-12-22:
 # "how can we reduce the starting context size of Conductor?"; design/specs/2026-12-22-conductor-window-small/boundary.md).
 # Every door to that window ends here: the tile, the in-tile relaunch and the fleet launcher. After the account is chosen,

@@ -3,6 +3,7 @@
   "seconds": 3,
   "inputs": [
     "src/RimMandrake/rimflow/messenger.py",
+    "src/RimMandrake/rimflow/folder_trust.py",
     "src/RimMandrake/rimflow/owner_door.py",
     "src/RimMandrake/rimflow/roles/messenger.md",
     "src/RimMandrake/Utils/messenger_loop.sh",

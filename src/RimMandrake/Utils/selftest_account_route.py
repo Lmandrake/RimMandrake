@@ -599,21 +599,96 @@ def t_another_machine_switches_per_process():
               (out, r.stderr[-300:]))
 
 
-def bounded(extra):
-    """Run claude_bounded.sh with a fake claude that prints its environment; no scope (a fake systemd-run fails)."""
+def t_a_seat_window_starts_in_a_trusted_folder():
+    """2026-12-22 8:59 PM PST on Archmagi: the Conductor's restart from lukas to system stopped at "Do you trust this
+    folder?", because the vault it moved to had no entry for its folder."""
+    n = "a-seat-window-starts-in-a-trusted-folder"
+    seat, other, log = TMP / "seat_folder", TMP / "other_folder", TMP / "conductor_log.md"
+    for d in (seat, other):
+        d.mkdir(exist_ok=True)
+    window = ["--name", "CONDUCTOR", "--model", "opus", "--effort", "high", "--remote-control", "CONDUCTOR", "wake"]
+    env = {"RM_SEAT_WINDOW_FOLDERS": str(seat), "RM_CONDUCTOR_LOG": str(log)}
+    vault, login = ACC / "lukas" / ".claude.json", HOME.parent / ".claude.json"
+
+    def trusted(path):
+        return sorted(k for k, v in json.loads(path.read_text()).get("projects", {}).items()
+                      if v.get("hasTrustDialogAccepted") is True)
+
+    def fresh(route):
+        world()
+        log.write_text("")
+        AR.write_route(route, "test")
+
+    fresh("lukas")
+    login_before = login.read_text()
+    rc, got = bounded(env, window, seat)
+    cfg = json.loads(vault.read_text())
+    check(n + ": the vault the window starts on trusts its folder", rc == 0 and trusted(vault) == [str(seat)]
+          and got.get("CLAUDE_CONFIG_DIR") == str(ACC / "lukas"), (rc, cfg))
+    check(n + ": the vault keeps its login record, the login's config is not touched, nothing is logged",
+          cfg.get("oauthAccount") == {"emailAddress": EMAIL["lukas"]} and login.read_text() == login_before
+          and log.read_text() == "", (cfg, log.read_text()))
+    m0 = vault.stat().st_mtime_ns
+    bounded(env, window, seat)
+    check(n + ": a trusted folder is not written again", vault.stat().st_mtime_ns == m0)
+
+    fresh("system")
+    rc, got = bounded(env, window, seat)
+    check(n + ": a window on the machine login is marked in the login's config", rc == 0
+          and trusted(login) == [str(seat)] and trusted(vault) == [], (rc, trusted(login), trusted(vault)))
+
+    fresh("lukas")
+    rc, got = bounded(env, window, other)
+    rc2, got2 = bounded(env, ["-p", "x"], seat)
+    check(n + ": a folder that is no seat window's, or a run that opens no window, marks nothing",
+          rc == 0 == rc2 and got.get("AGENT_SEAT") == got2.get("AGENT_SEAT") == "selftest" and trusted(vault) == [],
+          (rc, rc2, trusted(vault)))
+
+    for label, text, said in (("no config", None, "COULD NOT LOOK"), ("another shape", '{"projects": []}', "FAILED"),
+                              ("a folder that takes no write", "{}", "FAILED")):
+        fresh("lukas")
+        own = TMP / "own_config"
+        own.mkdir(exist_ok=True)
+        (own / ".claude.json").unlink(missing_ok=True)
+        if text is not None:
+            (own / ".claude.json").write_text(text)
+        own.chmod(0o555 if text == "{}" else 0o755)
+        rc, got = bounded(dict(env, CLAUDE_CONFIG_DIR=str(own)), window, seat)
+        own.chmod(0o755)
+        now = (own / ".claude.json").read_text() if (own / ".claude.json").exists() else None
+        check(n + ": %s: the window starts, the log says %s, the config is left as it was" % (label, said),
+              rc == 0 and got.get("AGENT_SEAT") == "selftest" and now == text
+              and " NEEDS CONDUCTOR: " in log.read_text() and said in log.read_text() and str(seat) in log.read_text(),
+              (rc, now, log.read_text()))
+
+    import folder_trust as FT
+    import install_wt_seat_profiles as W
+    import test_process
+    real = test_process.under_test
+    test_process.under_test = lambda: False
+    try:
+        folders = FT.window_folders()
+    finally:
+        test_process.under_test = real
+    check(n + ": outside a test the folders are the seats' clones and the Messenger's home, and no other tile's",
+          folders == [W.SEAT_CLONES["BENCH"][0], W.SEATS["MESSENGER"][3][0]], folders)
+
+
+def bounded(extra, args=("-p", "x"), cwd=None):
+    """Run claude_bounded.sh with a fake claude that prints its environment, in a fake scope."""
     b = TMP / "bin"
     b.mkdir(exist_ok=True)
     (b / "claude").write_text("#!/bin/sh\nenv\n")
-    (b / "systemd-run").write_text("#!/bin/sh\nexit 1\n")
+    (b / "systemd-run").write_text('#!/bin/bash\nwhile [ $# -gt 0 ] && [ "$1" != -- ]; do shift; done\nshift; exec "$@"\n')
     (b / "systemctl").write_text("#!/bin/sh\nexit 0\n")
     for f in b.iterdir():
         f.chmod(0o755)
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CONFIG_DIR", "RM_CLAUDE_ACCOUNT_ROUTED")}
     env.update(PATH="%s:%s" % (b, os.environ.get("PATH", "/usr/bin:/bin")), HOME=str(TMP / "home"),
-               AGENT_SEAT="selftest", **extra)
+               AGENT_SEAT="selftest", CLAUDE_CODE_TOOL_MEMORY_LIMIT="none", **extra)
     env.pop("RM_UNDER_SELFTEST", None)   # the launch reads the route of this test's plan dir (RM_SWITCH_PLAN_DIR)
-    r = subprocess.run(["bash", str(HERE / "claude_bounded.sh"), "-p", "x"], env=env, capture_output=True, text=True,
-                       timeout=120, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["bash", str(HERE / "claude_bounded.sh"), *args], env=env, capture_output=True, text=True,
+                       cwd=cwd, timeout=120, stdin=subprocess.DEVNULL)
     out = {}
     for ln in r.stdout.splitlines():
         if "=" in ln:
@@ -628,6 +703,7 @@ def main():
     t_the_login_account_gets_no_config_dir()
     t_a_caller_config_dir_is_kept()
     t_an_unusable_vault_falls_back_to_the_login()
+    t_a_seat_window_starts_in_a_trusted_folder()
     t_a_vault_shares_the_state()
     t_the_user_mcp_servers_follow()
     t_a_vault_keeps_the_onboarding_state()
