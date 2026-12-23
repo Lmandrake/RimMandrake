@@ -1386,6 +1386,9 @@ def steve_hold_probe(run=None, deadline="beat"):
     for g in STEVE_HOLD_GAMES:
         argv = host_guard.remote_argv(g, ["status", "--json"])
         parts.append("echo hold-start %s; ( %s ) 2>&1; echo hold-end" % (g, argv[-1]))
+    q = host_guard.remote_argv(STEVE_HOLD_GAMES[0], ["status", "--json"])[-1].replace(
+        "src/RimMandrake/rimflow/host_guard.py status --json", "src/RimMandrake/rimflow/game_lock.py query all --json")
+    parts.append("echo hold-start %s; ( %s ) 2>/dev/null; echo hold-end" % (STEVE_WAIT_FRAME, q))   # steve.game_wait_max_min
     budget = STEVE_HOLD_MAX_S
     dl = beat_deadline() if deadline == "beat" else deadline
     if dl is not None:
@@ -1409,6 +1412,59 @@ def steve_hold_probe(run=None, deadline="beat"):
     if not got:
         return "ssh to %s gave no framed output (rc %s): %s" % (argv[-2], r.returncode, ((r.stderr or "") + out).strip())
     return got
+
+
+# steve.game_wait_max_min: the minutes the longest live waiter in a Steve game's queue has waited, from its ticket's
+# `since` (game_lock.py query all --json on SteveDesktop, in the hold probe's one ssh). A job's kept place keeps its
+# `since`, so a run that re-arms its wait keeps its age. Danger it guards: on 2026-12-22 the Miasma run waited for a
+# Steve game from 10:00 to 16:10 PST with no turn (each re-arm after 10 min went to the back) and no reading saw it.
+STEVE_WAIT_KEY = "steve.game_wait_max_min"
+STEVE_WAIT_UNIT = "min the longest live waiter has waited for a Steve game"
+STEVE_WAIT_FRAME = "queue"
+
+
+def c_steve_waits(now, probed):
+    """steve.game_wait_max_min from steve_hold_probe's result. A queue answer that is no JSON, a game missing from it or a
+    waiter with no `since` reads UNMEASURED, never 0; no waiter anywhere reads 0."""
+    if probed is None:
+        return {}
+    if isinstance(probed, str):
+        return {STEVE_WAIT_KEY: U(probed, STEVE_WAIT_UNIT)}
+    raw = probed.get(STEVE_WAIT_FRAME)
+    try:
+        games = json.loads(raw).get("games") if raw else None
+    except (ValueError, AttributeError):
+        games = None
+    if not isinstance(games, list):
+        return {STEVE_WAIT_KEY: U("game_lock.py query all on SteveDesktop: %s" % ((raw or "no answer").strip()[:200]),
+                                  STEVE_WAIT_UNIT)}
+    seen = {g.get("game") for g in games if isinstance(g, dict)}
+    if not {"a", "b", "c"} <= seen:
+        return {STEVE_WAIT_KEY: U("the queue answer lacks game(s) %s" % ", ".join(sorted({"a", "b", "c"} - seen)),
+                                  STEVE_WAIT_UNIT)}
+    worst, per, blind = 0.0, {}, []
+    for g in games:
+        if not isinstance(g, dict) or g.get("game") not in ("a", "b", "c"):
+            continue
+        ws = g.get("waiting") or []
+        oldest = None
+        for w in ws:
+            t = epoch((w or {}).get("since"))
+            if t is None:
+                blind.append("%s: a waiter (%s) has no since" % (g["game"], (w or {}).get("purpose")))
+                continue
+            m = round(max(0.0, now - t) / 60.0, 1)
+            if oldest is None or m > oldest[0]:
+                oldest = (m, (w or {}).get("purpose") or "")
+        per[g["game"]] = {"waiting": len(ws), "oldest_min": oldest[0] if oldest else 0, "purpose": oldest[1] if oldest else ""}
+        if oldest:
+            worst = max(worst, oldest[0])
+    if blind:
+        return {STEVE_WAIT_KEY: U("; ".join(blind), STEVE_WAIT_UNIT)}
+    return {STEVE_WAIT_KEY: M(worst, STEVE_WAIT_UNIT, games=per,
+                              said="a Steve waiter has waited %d min (%s)" % (worst, "; ".join(
+                                  "%s: %d waiting, oldest %s min %s" % (k, v["waiting"], v["oldest_min"], v["purpose"])
+                                  for k, v in sorted(per.items()))))}
 
 
 def c_steve_holds(now, probed):
@@ -1489,6 +1545,7 @@ def c_steve_all(now, rules, ctx):
         th.join(STEVE_HOLD_MAX_S + 1)   # bounded: the probe's ssh has its own timeout inside the beat
         if not th.is_alive():
             out.update(c_steve_holds(now, hold.get("r")))
+            out.update(c_steve_waits(now, hold.get("r")))
     return out
 
 

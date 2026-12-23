@@ -43,7 +43,10 @@ waiter's ticket is skipped. A queue directory with no ticket and no kept place i
 (`~/hansolo/harness/wait_lock.sh`) ends after 50 minutes, to guard the one-hour prompt cache, and a queue of 4 to 6 runs at
 40 minutes a turn is longer than that: each new arm stood last, and Miasma had no game in 4.3 hours. So a waiter that ends
 without a game, however it ends, leaves its place behind as `<ticket>.kept` (the ticket's record; the file's mtime is when
-the waiter left). The next wait of the same job inside `PLACE_GRACE_S` (10 min) takes that ticket's id, and with it the place.
+the waiter left). The next wait of the same job inside `PLACE_GRACE_S` (60 min) takes that ticket's id, and with it the place. (It was 10 min
+until 2026-12-22 16:40 PST: HanSolo's lock history on both machines held 57 waits armed again after a 124 or 143 end, 13 of
+them after more than 10 min, the longest 3047 s; each of those 13 went to the back.) A job that gets a game drops every
+place kept for it in this machine's queues: it has had its turn. A ticket of an earlier boot is kept like any other.
 A kept place is no ticket: nobody waits for it, and a free game goes to the first live waiter. The job is `RM_GAME_JOB`
 (HanSolo's door passes the run's label), else the launched run's unit, else the claude or codex window; a bare shell has none.
 `query` prints the kept places after the live waiters.
@@ -113,6 +116,11 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 - **a-waiter-that-ends-keeps-its-place-for-the-same-job.** Its last line says `NOT YOURS` and until when the place is kept.
 - **an-absent-waiter-never-blocks-the-next-in-line.** Back inside its grace, it is first again.
 - **a-place-is-dropped-after-its-grace.**
+- **a-place-outlives-the-longest-measured-re-arm-gap.** A job that arms again 52 min after its waiter ended (3047 s, the
+  longest gap measured, plus a minute) stands in its old place; one 61 min late joins at the back.
+- **a-job-that-gets-a-game-keeps-no-old-place.** After its claim, no place is kept for it in this machine's other queues.
+- **a-ticket-of-an-earlier-boot-becomes-a-kept-place.** Guardian rebooted at 15:45 PST on 2026-12-22 with every queue live:
+  a ticket whose boot is gone is the job's kept place, and its first wait after the boot stands where it stood.
 - **a-kept-place-is-only-its-own-jobs.** Of two new waits of the job, one takes it.
 - **a-killed-waiter-keeps-its-place-too.**
 - **a-kept-place-that-cannot-be-read-is-not-dropped.** A failed read (Guardian's drive answered `Cannot allocate memory` on

@@ -600,6 +600,86 @@ def t_a_place_is_dropped_after_its_grace():
         kill(x)
 
 
+def _age_kept(path, secs):
+    """Make every kept place of the game whose lock is `path` look as if its waiter left `secs` ago."""
+    d = path + ".queue"
+    for n in tickets(path, ".kept"):
+        t = time.time() - secs
+        os.utime(os.path.join(d, n), (t, t))
+
+
+def t_a_place_outlives_the_longest_measured_re_arm_gap():
+    """HanSolo's lock history to 2026-12-22 16:00 PST, both machines: 57 waits armed again after a 124 or 143 end, 13 of them
+    after more than 10 min (Miasma 1599 s and 1292 s, Contagion 3047 s). Each of those stood last again under a 10-min grace."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    one = as_job(bx, "SOLO: One review")
+    p1 = spawn(one, sleeper(), "wait", "b", "--for", "long gap", "--poll", "0.3")
+    place = until(lambda: tickets(bx.b))
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "came later", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    stop(p1)
+    _age_kept(bx.b, 3047 + 60)           # the longest measured re-arm gap, and a minute more
+    p1b = spawn(one, sleeper(), "wait", "b", "--for", "long gap", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(tickets(bx.b)[:1] == place and not tickets(bx.b, ".kept"),
+          "a job that re-arms 52 min after its waiter ended stands in its old place", (place, tickets(bx.b), tickets(bx.b, ".kept")))
+    stop(p1b)
+    _age_kept(bx.b, 3600 + 60)
+    r = bx.gl("query", "b")
+    check(not tickets(bx.b, ".kept") and "place kept" not in r.stdout, "a place an hour and a minute old is gone",
+          (tickets(bx.b, ".kept"), r.stdout))
+    for x in (holder, p2):
+        kill(x)
+
+
+def t_a_job_that_gets_a_game_keeps_no_old_place():
+    """With an hour's grace a job's place on a game it no longer waits for would outlive its whole turn on another game: back
+    within the hour, it would stand first again, before every run that waited through that turn."""
+    bx, _far = world()
+    ha, hb = hold(bx, "a"), hold(bx, "b")
+    one = as_job(bx, "SOLO: One review")
+    w1 = sleeper()
+    pb = spawn(one, w1, "wait", "b", "--for", "b first", "--poll", "0.3")
+    until(lambda: tickets(bx.b))
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "waits through", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    stop(pb)
+    check(len(tickets(bx.b, ".kept")) == 1, "the place on b is kept", tickets(bx.b, ".kept"))
+    pa = spawn(one, w1, "wait", "a", "--for", "then a", "--poll", "0.3")
+    until(lambda: tickets(bx.a))
+    kill(ha)
+    rc, out, err = finish(pa, 20)
+    check(rc == 0 and not tickets(bx.b, ".kept"), "the job that got a game has no place left in this machine's other queues",
+          (rc, out, err, tickets(bx.b, ".kept")))
+    for x in (hb, w1, p2):
+        kill(x)
+
+
+def t_a_ticket_of_an_earlier_boot_becomes_a_kept_place():
+    """Guardian hung at 15:07 PST on 2026-12-22 and booted again at 15:45: every waiter was gone with no clean-up, and its
+    ticket names a boot that is over. The run's next wait after the boot must find its place."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    d = bx.b + ".queue"
+    os.makedirs(d, exist_ok=True)
+    tid = "%020d-%d" % (time.time_ns() - 3000 * 10 ** 9, 4242)
+    old = {"identity": dict(ident_of(os.getpid()), boot_id="0-earlier-boot"), "seat": "HANSOLO", "purpose": "before the hang",
+           "job": "SOLO: One review", "since": "2026-12-22T22:30:00Z", "games": ["ArchSmall"]}
+    with open(os.path.join(d, tid + ".json"), "w", encoding="utf-8") as f:
+        json.dump(old, f)
+    p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "after the boot", "--poll", "0.3")
+    until(lambda: tickets(bx.b) and tickets(bx.b, ".kept"))
+    check(tickets(bx.b, ".kept") == [tid + ".kept"], "the first reader after the boot turns the old ticket into a kept place",
+          (tickets(bx.b), tickets(bx.b, ".kept")))
+    p1 = spawn(as_job(bx, "SOLO: One review"), sleeper(), "wait", "b", "--for", "after the boot", "--poll", "0.3")
+    until(lambda: len(tickets(bx.b)) == 2)
+    check(tickets(bx.b)[:1] == [tid + ".json"], "the job's first wait after the boot stands where it stood before",
+          tickets(bx.b))
+    for x in (holder, p1, p2):
+        kill(x)
+
+
 def t_a_kept_place_is_only_its_own_jobs():
     bx, _far = world()
     holder = hold(bx, "b")
@@ -744,7 +824,8 @@ def t_a_waiter_that_can_claim_nothing_gives_the_front_of_the_line_up():
     w2 = sleeper()
     p2 = spawn(as_job(bx, "SOLO: Two review"), w2, "wait", "b", "--for", "next", "--poll", "3")
     until(lambda: len(tickets(bx.b)) == 2)
-    until(lambda: select.select([p1.stderr], [], [], 0)[0])      # p1 completed its first pass (HELD)
+    until(lambda: select.select([p1.stderr], [], [], 0)[0] and select.select([p2.stderr], [], [], 0)[0])
+    # both completed a first pass (QUEUED): a waiter whose first look met the broken lock would end at it too
     with open(bx.b, encoding="utf-8") as f:
         good_lock = f.read()
     with open(bx.b, "w", encoding="utf-8") as f:
@@ -902,6 +983,9 @@ def main():
         t_a_waiter_that_ends_keeps_its_place_for_the_same_job,
         t_an_absent_waiter_never_blocks_the_next_in_line,
         t_a_place_is_dropped_after_its_grace,
+        t_a_place_outlives_the_longest_measured_re_arm_gap,
+        t_a_job_that_gets_a_game_keeps_no_old_place,
+        t_a_ticket_of_an_earlier_boot_becomes_a_kept_place,
         t_a_kept_place_is_only_its_own_jobs,
         t_a_killed_waiter_keeps_its_place_too,
         t_a_kept_place_that_cannot_be_read_is_not_dropped,

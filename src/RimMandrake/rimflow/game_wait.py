@@ -10,7 +10,8 @@ first served, and returns the moment a game is free and claimed for the caller. 
 writes no loop. The queue is a directory of ticket files beside each game's lock (`<lock>.queue/`), one ticket per
 local game that the waiter wants, written by the wait process and live while that process lives; a waiter that is gone is
 skipped, never waited for. Its place is kept PLACE_GRACE_S for the next wait of the same job (job_key) as `<ticket>.kept`:
-that wait takes the old ticket's id, so it stands where the old one stood. A wait that ends with no game says NOT YOURS on
+that wait takes the old ticket's id, so it stands where the old one stood. A wait that claims a game drops every
+place still kept for its job in this machine's queues (drop_places). A wait that ends with no game says NOT YOURS on
 its last line. `game_lock.claim` refuses a fresh take of a game that a live ticket waits for (exit 75, "QUEUED"), unless the
 claim is the waiter's own, or `--force`, or a `take-back` of a given-back game.
 
@@ -53,8 +54,10 @@ KEPT = ".kept"
 BEAT_S = 600.0                      # a line on stderr that the wait still goes on (a caller's output stays alive)
 # budget: danger=a place kept for ever would put a job that went away hours ago in front of every waiter when it came back
 # budget: ends no work: an absent waiter blocks nobody, and past it the job joins at the back. Evidence: HanSolo's lock
-# history to 2026-12-22, 47 waits armed again after a stop: 38 within 10 min (34 of them within 1 min), 9 after 16 to 34 min
-PLACE_GRACE_S = 600.0
+# history to 2026-12-22 16:00 PST, both machines: 57 waits armed again after a 124 or 143 end, 13 after more than 10 min,
+# the longest 3047 s (Contagion, Steve2); 10 min sent each of those 13 to the back. A job that gets a game drops its other
+# kept places on this machine (drop_places), so an hour never puts a run that has had its turn first again.
+PLACE_GRACE_S = 3600.0
 # budget: danger=a waiter at the front whose claim reads COULD NOT LOOK or OLD COMPANION holds up all behind it on a free game;
 # budget: evidence=100 min on Steve3, 2026-12-22; its place is kept; longest=1s (a lock caught mid-write, WRITING_WAIT_S)
 BLIND_END_S = 60.0
@@ -198,6 +201,24 @@ def take_place(lock_path, job):
                 continue
             return tid, rec
     return None
+
+
+def drop_places(job):
+    """A job that got a game gives up every place kept for it in this machine's queues: it has had its turn."""
+    if not job:
+        return
+    gl = _gl()
+    for _name, _k, m, letter in game_names.GAMES:
+        if m != game_names.machine():
+            continue
+        try:
+            path = gl.lock_path(letter)
+        except Exception:       # noqa: BLE001  (a game with no lock path has no queue)
+            continue
+        while path and take_place(path, job):
+            pass
+        if path:
+            _drop_if_empty(queue_dir(path))
 
 
 def ahead(lock_path, mine=None):
@@ -546,6 +567,10 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, despite=
                     got["line"] += "\nThis wait was stopped as it claimed, and the game could not be given back (%s): it is " \
                                    "YOURS; release it" % kept_claim
                 state["granted"] = True
+                try:
+                    drop_places(job)
+                except Exception:   # noqa: BLE001  a place left behind lapses at its grace; the claim stands
+                    pass
                 got["waited_s"] = round(time.time() - started)
                 got["tried"] = [dict(t) for t in tried if t is not got]   # never the answer itself (--json)
                 return got

@@ -69,6 +69,38 @@ r = OW.c_steve_holds(NOW, "ssh to mandrake@stevedesktop-wsl timed out")[OW.STEVE
 check("an unreachable machine is UNMEASURED with the cause", r["m"] == "UNMEASURED" and "timed out" in r["why"], r)
 check("a beat with no room for the probe gives no reading", OW.c_steve_holds(NOW, None) == {})
 
+# ---- steve.game_wait_max_min: the longest live waiter of a Steve game's queue (Miasma, 2026-12-22: 10:00-16:10 PST no turn)
+def queue(**waits):
+    """game letter -> list of hours each live waiter has waited."""
+    def since(h):
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - h * 3600))
+    return json.dumps({"games": [{"game": g, "state": "HELD", "waiting": [
+        {"seat": "BENCH", "purpose": "SOLO: Miasma review" if h >= 6 else "SOLO: Other review", "since": since(h)}
+        for h in waits.get(g, [])]} for g in "abc"]})
+
+
+r = OW.c_steve_waits(NOW, {"queue": queue(a=[0.5, 6.2], c=[6.0])})[OW.STEVE_WAIT_KEY]
+check("a 6.2 h waiter reads 372 min, MEASURED, naming its game and purpose", r["m"] == "MEASURED"
+      and abs(r["v"] - 372.0) < 0.2 and r["x"]["games"]["a"]["waiting"] == 2 and "Miasma" in r["x"]["games"]["a"]["purpose"]
+      and "Miasma" in r["x"]["said"], r)
+rule = [t for t in json.load(open(HERE / "ops_watch_rules.json"))["targets"] if t["key"] == OW.STEVE_WAIT_KEY]
+check("the reading has an alarm rule, and Miasma's 370 min crosses it", len(rule) == 1 and rule[0]["alarm"]
+      and rule[0]["op"] == ">" and 223 < rule[0]["value"] < 370, rule)
+r = OW.c_steve_waits(NOW, {"queue": queue()})[OW.STEVE_WAIT_KEY]
+check("no waiter anywhere reads 0, MEASURED", r["m"] == "MEASURED" and r["v"] == 0, r)
+r = OW.c_steve_waits(NOW, {"queue": json.dumps({"games": [{"game": "a"}, {"game": "b", "waiting": [{"since": None}]},
+                                                          {"game": "c"}]})})[OW.STEVE_WAIT_KEY]
+check("a waiter with no since is UNMEASURED, never 0", r["m"] == "UNMEASURED" and "since" in r["why"], r)
+r = OW.c_steve_waits(NOW, {"queue": json.dumps({"games": [{"game": "a"}, {"game": "b"}]})})[OW.STEVE_WAIT_KEY]
+check("a game missing from the queue answer is UNMEASURED, naming it", r["m"] == "UNMEASURED" and "c" in r["why"], r)
+r = OW.c_steve_waits(NOW, {"queue": "Traceback: no game_lock here"})[OW.STEVE_WAIT_KEY]
+check("a queue answer that is no JSON is UNMEASURED with its text", r["m"] == "UNMEASURED" and "Traceback" in r["why"], r)
+r = OW.c_steve_waits(NOW, {A: FREE})[OW.STEVE_WAIT_KEY]
+check("no queue frame is UNMEASURED", r["m"] == "UNMEASURED", r)
+check("an unreachable machine is UNMEASURED for the waits too",
+      OW.c_steve_waits(NOW, "ssh timed out")[OW.STEVE_WAIT_KEY]["m"] == "UNMEASURED")
+check("a beat with no room gives no waiter reading", OW.c_steve_waits(NOW, None) == {})
+
 # ---- the probe: one ssh, both games, framed output parsed back per game
 calls = []
 
@@ -81,7 +113,7 @@ class Done:
 def fake_run(argv, **kw):
     calls.append((argv, kw))
     return Done("hold-start %s\n%s\nhold-end\nhold-start %s\n%s\nhold-end\nhold-start %s\n%s\nhold-end\n" % (
-        A, held(9.0), B, FREE, C, FREE))
+        A, held(9.0), B, FREE, C, FREE) + "hold-start queue\n%s\nhold-end\n" % queue(b=[1.0]))
 
 
 got = OW.steve_hold_probe(run=fake_run, deadline=None)
@@ -90,6 +122,9 @@ check("probe: one ssh reads both games' locks through host_guard status --json",
       and "RM_GAME_INSTANCE=b" in calls[0][0][-1] and "RM_GAME_INSTANCE=c" in calls[0][0][-1], calls)
 check("probe: each game's output comes back under its own name", json.loads(got[A])["state"] == "HELD"
       and json.loads(got[B])["state"] == "FREE" and json.loads(got[C])["state"] == "FREE", got)
+check("probe: the same ssh reads the Steve queues through game_lock.py query all --json, framed as queue",
+      "game_lock.py query all --json" in calls[0][0][-1] and abs(OW.c_steve_waits(NOW, got)[OW.STEVE_WAIT_KEY]["v"] - 60) < 0.2,
+      (calls, got.get("queue")))
 check("probe: its ssh is bounded", 0 < calls[0][1]["timeout"] <= OW.STEVE_HOLD_MAX_S, calls[0][1])
 calls.clear()
 check("probe: a beat with less room than STEVE_HOLD_MIN_S runs no ssh and gives None",
