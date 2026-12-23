@@ -1399,6 +1399,9 @@ def _cost_faults(cs):
         bad.append("a restore that Windows refuses is tried and logged at every 10 ms poll (17 MB of log, MEASURED)")
     if "SinkMayWait(" not in _cs_body(cs, "ZCheck"):
         bad.append("two guards that each lift the other's game sink without end (8765 sinks in 5 min, MEASURED)")
+    missing_end = [k for k in ("life_ms", "cpu_ms", "first_5s_cpu_ms") if '\\"%s\\":' % k not in guard]
+    if missing_end:
+        bad.append("the end line drops %s" % ", ".join(missing_end))
     return bad
 
 
@@ -1408,7 +1411,11 @@ def t_a_guard_costs_almost_nothing():
     cs = launch_behind.CS
     bad = _cost_faults(cs)
     check("a_guard_costs_almost_nothing", not bad, "; ".join(bad) or "no listing per tick, no whole log, no endless act")
-    check("the_end_line_carries_the_cost", '\\"cpu_ms\\":' in _cs_body(cs, "Guard"), "cpu_ms on the end line")
+    guard_body = _cs_body(cs, "Guard")
+    missing_end = [k for k in ("life_ms", "cpu_ms", "first_5s_cpu_ms") if '\\"%s\\":' % k not in guard_body]
+    check("the_end_line_carries_the_cost", not missing_end,
+          ("missing %s on the end line" % ", ".join(missing_end)) if missing_end
+          else "life_ms, cpu_ms and first_5s_cpu_ms on the end line")
     for what, old, new in (
             ("listing_every_tick", "if (now >= nextList) {", "{"),
             ("listing_ten_times_a_second", "(ownProcs.Count > 0 ? 10000 : 2000)", "(ownProcs.Count > 0 ? 100 : 100)"),
@@ -1416,7 +1423,10 @@ def t_a_guard_costs_almost_nothing():
             ("log_read_whole", "fs.Seek(markerAt, SeekOrigin.Begin);", "new StreamReader(fs).ReadToEnd();"),
             ("restore_without_pause", "failUntil", "neverRead"),
             ("hide_spins", "Thread.Sleep(1);", "Thread.Yield();"),
-            ("sink_fight", "SinkMayWait(z[i])", "false")):
+            ("sink_fight", "SinkMayWait(z[i])", "false"),
+            ("end_drops_life_ms", '\\"life_ms\\":', '\\"x\\":'),
+            ("end_drops_cpu_ms", '\\"cpu_ms\\":', '\\"x\\":'),
+            ("end_drops_first_5s_cpu_ms", '\\"first_5s_cpu_ms\\":', '\\"x\\":')):
         planted = cs.replace(old, new) if what == "restore_without_pause" else cs.replace(old, new, 1)
         red = _cost_faults(planted) if planted != cs else []
         check("cost_planted_red:" + what, bool(red), "; ".join(red) or "the plant did not apply or went undetected")
