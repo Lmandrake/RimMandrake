@@ -1,0 +1,40 @@
+P kPa 85.3 gamma 0.0567
+wet-bulb (C) for outdoor air T and RH:
+ T=19 RH10%:6.2 RH30%:9.6 RH60%:14.0 RH90%:17.8 RH100%:19.0
+ T=45 RH10%:20.2 RH30%:28.2 RH60%:36.8 RH90%:43.2 RH100%:45.0
+ T=57 RH10%:26.5 RH30%:37.1 RH60%:47.6 RH90%:54.9 RH100%:57.0
+ T=64 RH10%:30.2 RH30%:42.5 RH60%:53.9 RH90%:61.8 RH100%:64.0
+ T=71 RH10%:34.1 RH30%:47.9 RH60%:60.3 RH90%:68.7 RH100%:71.0
+ T=90 RH10%:45.0 RH30%:62.8 RH60%:77.6 RH90%:87.3 RH100%:90.0
+Penman open-water E mm/day, Rn MJ/m2/day x U2 m/s, RH
+ T=57 RH=20% Rn10 U2:9 Rn10 U5:12 Rn20 U2:13 Rn20 U5:16
+ T=57 RH=50% Rn10 U2:7 Rn10 U5:9 Rn20 U2:11 Rn20 U5:13
+ T=57 RH=90% Rn10 U2:4 Rn10 U5:5 Rn20 U2:8 Rn20 U5:9
+ T=64 RH=20% Rn10 U2:9 Rn10 U5:13 Rn20 U2:13 Rn20 U5:17
+ T=64 RH=50% Rn10 U2:7 Rn10 U5:10 Rn20 U2:11 Rn20 U5:14
+ T=64 RH=90% Rn10 U2:5 Rn10 U5:5 Rn20 U2:8 Rn20 U5:9
+ T=71 RH=20% Rn10 U2:9 Rn10 U5:14 Rn20 U2:13 Rn20 U5:18
+ T=71 RH=50% Rn10 U2:7 Rn10 U5:10 Rn20 U2:11 Rn20 U5:14
+ T=71 RH=90% Rn10 U2:5 Rn10 U5:5 Rn20 U2:9 Rn20 U5:9
+15 mm/day = 36.8 MJ/m2/day = 426 W/m2 mean
+drop d=2mm Re=684 Nu=15.9 h=231 W/m2K sensible tau=6.0 s (fall 39 m); evaporation shortens it
+scald 4/60 ticks: 167 severity/game-hour; human downed(pain0.8,0.01875/sev)~43 sev = 11 hits = 640 ticks; lethal 150 = 2250 ticks
+scald 2/90 ticks: 56 severity/game-hour; human downed(pain0.8,0.01875/sev)~43 sev = 21 hits = 1920 ticks; lethal 150 = 6750 ticks
+short burst 20 min = 833 ticks -> 19 sev at 2/90
+short burst 40 min = 1667 ticks -> 37 sev at 2/90
+rain 6-9 h at 2/90: 333-500 sev if never sheltered
+release 45000 L; bar13 wet 44 kL on 711 cells = 1422 m2 -> mean depth 30.9 mm
+ fresh tephra 1980 2-5 mm/h: soak 30.9 mm in 6.2-15.5 h; = 4.8-12.0 cm/day; per 600-tick step 0.48-1.20 mm
+ 1981 4-7 mm/h: soak 30.9 mm in 4.4-7.7 h; = 9.6-16.8 cm/day; per 600-tick step 0.96-1.68 mm
+ 20 yr 9-25 mm/h: soak 30.9 mm in 1.2-3.4 h; = 21.6-60.0 cm/day; per 600-tick step 2.16-6.00 mm
+ FlowWorks gravel 1cm/day 0.42-0.42 mm/h: soak 30.9 mm in 74.3-74.3 h; = 1.0-1.0 cm/day; per 600-tick step 0.10-0.10 mm
+surface 1100 C radiates 202 kW/m2
+surface 800 C radiates 75 kW/m2
+surface 400 C radiates 12 kW/m2
+surface 193 C radiates 3 kW/m2
+rain 10 mm/h needs 6.7 kW/m2 to boil off
+rain 50 mm/h needs 33.7 kW/m2 to boil off
+rain 100 mm/h needs 67.3 kW/m2 to boil off
+saturated 71->57 C drops 0.091 kg/m3; a 2 m deep front leaves 0.18 mm, 10 m leaves 0.9 mm
+saturated 90->64 C drops 0.267 kg/m3; a 2 m deep front leaves 0.53 mm, 10 m leaves 2.7 mm
+saturated 64->45 C drops 0.088 kg/m3; a 2 m deep front leaves 0.18 mm, 10 m leaves 0.9 mm
