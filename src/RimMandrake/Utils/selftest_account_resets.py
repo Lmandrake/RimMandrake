@@ -183,6 +183,22 @@ def t_the_four_answers_of_a_feed_stay_apart():
     assert got == [R.BLIND, R.FAILED, R.FAILED, R.FAILED, R.EMPTY, R.OK], got
 
 
+def t_a_hung_feed_ends_long_before_the_unit():
+    unit = (Path(R.__file__).parent / "systemd" / "rm-account-resets.service").read_text()
+    whole = int(next(x for x in unit.splitlines() if x.startswith("TimeoutStartSec=")).split("=")[1])
+    seen, real = {}, R.urllib.request.urlopen
+
+    def hung(req, timeout):
+        seen["limit"] = timeout
+        raise TimeoutError("timed out")
+    R.urllib.request.urlopen = hung
+    try:
+        assert R.read_feed("whenaireset")["answer"] == R.BLIND
+    finally:
+        R.urllib.request.urlopen = real
+    assert seen["limit"] * 5 <= whole, (seen, whole)
+
+
 def t_a_feed_that_is_down_is_silent_and_named():
     w = World()
     w.pass_()
@@ -433,6 +449,7 @@ def main():
             t_a_feed_that_edits_an_item_tells_nothing_new,
             t_feed_text_never_reaches_the_conductor,
             t_the_four_answers_of_a_feed_stay_apart,
+            t_a_hung_feed_ends_long_before_the_unit,
             t_a_feed_that_is_down_is_silent_and_named,
             t_a_blind_pass_writes_no_ok_reading,
             t_codex_null_is_unknown_and_zero_is_zero,

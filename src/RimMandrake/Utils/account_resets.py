@@ -69,6 +69,9 @@ FEEDS = {"whenaireset": "https://whenaireset.com/feed.xml", "claude-resets": "ht
          "codexresets": "https://codexresets.com/api/resets"}
 FEED_PROVIDERS = {"whenaireset": ("claude", "codex"), "claude-resets": ("claude",), "codexresets": ("codex",)}
 LINK_RX = re.compile(r"^https://(?:whenaireset\.com|claude-resets\.com|codexresets\.com|x\.com)/[\w./#:-]{0,120}$")
+# budget: danger=one hung feed outlasts the unit's TimeoutStartSec, so the pass dies and every source goes unread; ends
+# budget: no work: that feed reads `could not look` and is asked again in 15 min; longest=1s (three feeds, 2026-12-22)
+FEED_S = 30
 WARN_S = 24 * 3600          # the second line: this long before a deadline
 SAME_EVENT_S = 6 * 3600     # two feeds that name one reset are at most this far apart (75 min on 2026-12-21)
 # budget: danger=one deadline told twice (a feed writes 07:59 UTC, the notice only the day); ends no work: it only pairs
@@ -152,7 +155,7 @@ def deadlines(text, ref) -> list:
 # ------------------------------------------------------------------ the feeds
 def fetch(url) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "reset-tracker/1.0"})
-    with urllib.request.urlopen(req, timeout=time_budget.CALL_S) as r:
+    with urllib.request.urlopen(req, timeout=FEED_S) as r:
         return r.read(8_000_000)
 
 
