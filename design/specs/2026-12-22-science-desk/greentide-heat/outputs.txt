@@ -1,0 +1,97 @@
+check tw(20,50)=13.85 (psychrometric chart ~13.7) tw(35,75)=30.98
+Vecellio humid crit Tw 30.55: RH needed at 36/38/40/42 C: [68, 59, 51, 44]
+
+T  RH  Tw  HI  dryEq@30%  dryEq@40%
+28 70 23.7 30.7 37.9 34.6
+28 85 25.9 32.9 41.0 37.5
+28 95 27.3 35.2 42.9 39.2
+31 70 26.4 37.6 41.7 38.1
+31 85 28.8 42.7 45.0 41.1
+31 95 30.3 46.8 47.0 43.0
+34 70 29.2 46.8 45.5 41.6
+34 85 31.7 55.2 49.0 44.8
+34 95 33.3 61.9 51.1 46.8
+36 70 31.0 54.2 48.0 43.9
+36 85 33.6 65.1 51.6 47.2
+36 95 35.2 73.6 53.8 49.2
+40 70 34.7 71.9 53.0 48.5
+40 85 37.5 88.3 56.8 52.0
+40 95 39.2 101.0 59.1 54.2
+45.5 70 39.7 - 59.8 54.8
+45.5 85 42.8 - 63.8 58.6
+45.5 95 44.6 - 66.2 60.9
+50 70 43.9 - 65.3 60.0
+50 85 47.1 - 69.5 63.9
+50 95 49.1 - 72.1 66.3
+57.5 70 50.8 - 74.3 68.5
+57.5 85 54.4 - 78.9 72.7
+57.5 95 56.5 - 81.6 75.3
+64.4 70 57.3 - 82.6 76.2
+64.4 85 61.1 - 87.4 80.8
+64.4 95 63.3 - 90.3 83.5
+
+game hours to downed(0.62)/dead(1.0); safe max 36 naked, 46 [guess] clothed
+36.5 safe36: 39.7/64.0 | safe46: -/-
+40 safe36: 39.7/64.0 | safe46: -/-
+46 safe36: 23.1/37.2 | safe46: -/-
+50 safe36: 16.5/26.6 | safe46: 39.7/64.0
+57.5 safe36: 10.7/17.3 | safe46: 20.1/32.4
+64.4 safe36: 8.5/13.8 | safe46: 12.5/20.2
+76.4 safe36: 6.7/10.9 | safe46: 8.2/13.2
+87 safe36: 5.7/9.2 | safe46: 6.7/10.8
+offset = dry T at reference RH with the same wet-bulb, minus T (fog RH 85)
+28 Tw 25.9  off@RHref30 13.0 @35 11.1 @40 9.5
+34 Tw 31.7  off@RHref30 15.0 @35 12.7 @40 10.8
+35.5 Tw 33.1  off@RHref30 15.4 @35 13.1 @40 11.1
+40 Tw 37.5  off@RHref30 16.8 @35 14.2 @40 12.0
+45.5 Tw 42.8  off@RHref30 18.3 @35 15.5 @40 13.1
+50 Tw 47.1  off@RHref30 19.5 @35 16.5 @40 13.9
+57.5 Tw 54.4  off@RHref30 21.4 @35 18.1 @40 15.2
+64.4 Tw 61.1  off@RHref30 23.0 @35 19.4 @40 16.4
+
+canopy: air -4.1 (De Frenne max) or -1.7 (mean), same vapour pressure (RH capped at 100): Tw change
+34 open Tw 31.7  canopy same-e Tw 29.9 (RH 100)  canopy saturated Tw 29.9
+45.5 open Tw 42.8  canopy same-e Tw 41.4 (RH 100)  canopy saturated Tw 41.4
+57.5 open Tw 54.4  canopy same-e Tw 53.4 (RH 100)  canopy saturated Tw 53.4
+
+Greentide tiles >60C: 11 of 235
+
+physics canopyRelief r = (felt open - felt canopy)/felt offset; felt = dry T at 40% RH with the same Tw
+34 cool 4.1: felt open 44.8 canopy 42.5 relief 2.3 C share 0.21
+34 cool 1.7: felt open 44.8 canopy 44.4 relief 0.4 C share 0.04
+45.5 cool 4.1: felt open 58.6 canopy 56.9 relief 1.7 C share 0.13
+45.5 cool 1.7: felt open 58.6 canopy 58.3 relief 0.3 C share 0.02
+57.5 cool 4.1: felt open 72.7 canopy 71.6 relief 1.2 C share 0.08
+57.5 cool 1.7: felt open 72.7 canopy 72.6 relief 0.2 C share 0.01
+tile | crowns(air=tile) down/dead | no-sun open(air=tile+12) down/dead | real Tw at RH85 (tile air)
+min 35.5 | - - | 20.1 32.4 | 33.1
+p10 38.9 | 39.7 64.0 | 15.5 25.0 | 36.4
+median 45.5 | 24.3 39.2 | 10.7 17.3 | 42.8
+p90 57.5 | 10.7 17.3 | 7.7 12.4 | 54.4
+max 64.4 | 8.5 13.8 | 6.7 10.9 | 61.1
+run test 34 | - - | 23.1 37.2 | 31.7
+staging 18 | - - | - - | 16.4
+observed check: down at 20-25k ticks = 8.0-10.0 h -> needed air: [59, 60, 61, 62, 63, 64, 65, 66, 67]
+tiles 21872
+dayside(arc<90) n 10828 temp q0/10/50/90/100 [9.3, 18.0, 35.9, 57.3, 66.1]
+arc 0 30 n 1442 temp q [49.2, 54.8, 58.7, 64.1, 66.1]
+arc 30 60 n 4036 temp q [29.0, 37.2, 44.4, 54.2, 59.2]
+arc 60 90 n 5350 temp q [9.3, 15.8, 24.8, 33.3, 39.5]
+arc 90 120 n 5562 temp q [-31.3, -21.6, -4.3, 10.4, 15.0]
+arc 120 180 n 5482 temp q [-82.0, -70.4, -48.4, -30.2, -10.7]
+tiles >=28C 7380
+tiles in Greentide ranges 0
+tiles rain>=2200 0 their temp q -
+biomes on rain>=2200 []
+biomes on >=28C [('RUT_ExtremeDesert', 3899), ('RUT_Desert', 889), ('RUT_CrackedLands', 476), ('RUT_TheScald', 312), ('RUT_RustCathedral', 236), ('RUT_Greentide', 235), ('ZBiome_Grasslands', 222), ('RUT_AridShrubland', 191), ('RUT_Webwork', 161), ('RUT_WeepingStones', 143)]
+max temp 66.1
+temp_c [35.5, 38.9, 45.5, 57.5, 64.4]
+rain_mm [0.0, 0.0, 0.0, 1112.0, 1529.0]
+elev_m [1.0, 5.0, 295.0, 797.0, 1128.0]
+arc [11.3, 23.4, 44.7, 54.1, 58.3]
+water [0.0, 0.0, 0.0, 0.0, 0.0]
+river_flow [0.0, 0.0, 48.0, 11193.0, 28936.0]
+swampiness [0.0, 0.4, 0.4, 0.6, 0.8]
+rain max all tiles 1529.0
+[('Dune Sea', 83), ('Cratercrown', 60), ('Dew Belt', 43), ('Anvil', 15), ('Hollow Verge', 13), ('Dew Horn', 11)]
+tiles <=36C 3 <=40C 38 of 235
