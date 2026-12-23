@@ -1,0 +1,1 @@
+detached_helper.py launch on Archmagi with no --host can route the run to Guardian (stage_host: Archmagi load over its line). There a HELD launch is refused with 'not queued: no dispatcher drains the hand queue on this machine', and it waits nowhere. A HanSolo job whose run folders and games are on Archmagi needs --host Archmagi. Measured 2026-12-22 23:25 PST.
