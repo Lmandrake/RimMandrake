@@ -36,7 +36,8 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
   3. Write `inbox/<ts>_steward_fix_pass_<ver>.md`. List the faults a player would mind first, then the polish: the
      builder fixes all of them in this one batch and keeps each in `FINDINGS.md`. Leave the user's questions alone. Name the version for About.xml AND the csproj, and add "never touch
      his Graffiti walk saves on ArchBig".
-  4. Run `fleet.py start <machine> <builder run>` (HANSOLO_MODEL_VAR picks the model; none means the default).
+  4. Run `fleet.py start <machine> <builder run>` (HANSOLO_MODEL_VAR picks the model; with none, a run goes on with the model it had:
+     `~/hansolo/harness/run_model.py`).
 - Watch with `fleetwatch.sh` (set W to the run names) or `fleet.py --text`.
 
 Enforced by: `~/hansolo/harness/land_fix.py` (`--check-run`) and `~/hansolo/harness/fix_batch.py` (`check-review`).
