@@ -72,6 +72,13 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
   alarms file holds the alarm for it.
 - **a-burst-that-has-not-stayed-rings-nothing.** With the 5 minute load over the line and the 15 minute load under it,
   the pass writes 0 and holds no alarm.
+- **one-sample-after-a-gap-rings-nothing.** A host's Windows-side reading is one sample. When the averages restart (the
+  first sample, or a gap over 15 minutes), the pass rings only if the sample before the gap, at most 45 minutes old
+  (`ops_watch.HELD_GAP_MAX_S`), was over the alarm line too. The next pass's sample decides. Test:
+  `selftest_ops_watch_machine_load.py`, the `gap:` checks.
+- **a-jammed-disk-holds-launches-when-windows-cannot-be-read.** With no Windows reading, the 1 minute load is WSL's own
+  or WSL's weighted CPU and disk stall, whichever is larger (`machine_line.stand_in_load1`), here and on a host. Test:
+  `selftest_machine_load_whole.py`.
 - **a-machine-that-cannot-be-read-is-unmeasured-never-zero.** A machine with no reading reads UNMEASURED and is named
   under `unread`; with no machine read, `disk.load_over_line` is UNMEASURED and holds no alarm.
 - **each-host-is-read-at-its-own-line.** A host of `list_dispatch.json` `hosts` is read too, against its own cores: a

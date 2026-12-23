@@ -283,8 +283,23 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
             k = at(t, 100.0, 22.0)
         check("spike: the same load held over several passes rings", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
         k = at(9000.0, 100.0, 22.0)
-        check("spike: after a gap over 15 minutes the averages restart at the sample (a bare sample still rings only once held)",
-              (k.get(KEY) or {}).get("m") == "MEASURED", k.get(KEY))
+        check("gap: one sample over the line after a gap over HELD_GAP_MAX_S rings nothing (no sample beside it says it held)",
+              (k.get(KEY) or {}).get("m") == "MEASURED" and (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+        k = at(9600.0, 100.0, 22.0)
+        check("gap: the next sample over the line rings: the load held", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
+        # Guardian 2026-12-23: 34.2 at 10:17:58Z, Windows unread at 10:27Z, 45.1 at 10:39:31Z rang on that one sample
+        at(20000.0, 100.0, 16.2)
+        k = at(21293.0, 100.0, 27.1)
+        pt = k.get("disk.load5_%s" % h) or {}
+        check("gap: 34.2, a pass with no Windows reading, then 45.1 rings nothing", (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+        check("gap: the machine's point says over False too, and keeps the sample", (pt.get("x") or {}).get("over") is False
+              and round((pt.get("x") or {}).get("load1", 0), 1) == 45.1, pt)
+        # a jam that takes every other Windows reading still rings: the samples on both sides of the gap are over the line
+        k = at(22600.0, 100.0, 27.1)
+        check("gap: samples over the line on both sides of a 22 minute gap ring", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
+        os.remove(TMP / "spike_ops" / "load_smooth.json")
+        k = at(30000.0, 100.0, 27.1)
+        check("gap: the first sample ever, over the line, rings nothing", (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
     finally:
         if old_dir is None:
             os.environ.pop("RM_OPS_WATCH_DIR", None)

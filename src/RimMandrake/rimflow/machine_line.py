@@ -174,6 +174,16 @@ def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, ws
     return b / 100.0 * n + q + extra
 
 
+def stand_in_load1(load1, wsl_wait_pct, wsl_cpus, wsl_io_full_pct):
+    """-> the 1 minute load that stands in when Windows cannot be read: WSL's own, or the part of machine_load that WSL
+    reads itself (its CPU pressure and its weighted disk stall, with nothing counted for Windows) when that is larger.
+    The machine's load is at least that part. A jammed disk is also what makes the Windows read fail: Guardian,
+    2026-12-23 11:28Z, read io full avg60=71.90 and no Windows line, and WSL's 21.31 alone was under the launch line of
+    22.5, so work could start onto the jam. Pure."""
+    part = machine_load(0.0, 0.0, 1, wsl_wait_pct, wsl_cpus, wsl_io_full_pct)
+    return max(load1, part)
+
+
 def _pressure_pct(line, kind="some", avg="avg10"):
     """-> the percent of one line of a /proc/pressure file (default: the avg10 of the "some" line, the CPU reading;
     the disk reading is the avg60 of the "full" line), or None when the line is not that line. Pure."""
@@ -205,7 +215,8 @@ def _win_line(line):
 def parse(text):
     """-> a reading from REMOTE_CMD's output, or {"could_not_look": why}. With Windows' line the three loads are the
     whole machine's load (machine_load) and "source" is "machine". Without it (an older host, or Windows could not be
-    read) they are WSL's load averages and "source" is "wsl": a known under-reading, said, never taken for the machine."""
+    read) they are WSL's load averages, the 1 minute one no lower than WSL's own disk and CPU stall (stand_in_load1), and
+    "source" is "wsl": a known under-reading, said, never taken for the machine."""
     lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
     win = None
     if lines and lines[0] == WIN_MARK:
@@ -224,10 +235,14 @@ def parse(text):
         return {"could_not_look": "the load reading %r does not parse" % "\n".join(lines[:2])}
     if any(x != x or x < 0 for x in (l1, l5, l15)) or cores <= 0:
         return {"could_not_look": "the load reading %r is out of range" % "\n".join(lines[:2])}
-    if win is None:
-        return {"load1": l1, "load5": l5, "load15": l15, "cores": cores, "source": "wsl"}
+    wait = _pressure_pct(lines[2]) if len(lines) > 2 else None
     io_full = _pressure_pct(lines[3], "full", "avg60") if len(lines) > 3 else None
-    total = machine_load(win[0], win[1], win[2], _pressure_pct(lines[2]) if len(lines) > 2 else None, cores, io_full)
+    if win is None:
+        out = {"load1": stand_in_load1(l1, wait, cores, io_full), "load5": l5, "load15": l15, "cores": cores, "source": "wsl"}
+        if io_full is not None:
+            out["io_full_pct"] = io_full
+        return out
+    total = machine_load(win[0], win[1], win[2], wait, cores, io_full)
     out = {"load1": total, "load5": total, "load15": total, "cores": win[2], "source": "machine",
            "busy_pct": win[0], "queue": win[1], "wsl_load1": l1}
     if io_full is not None:
@@ -310,8 +325,9 @@ def _wsl_io_full_pct():
 
 def machine_loadavg(now=None, read_windows=_read_windows, path=None):
     """-> (1 min, 5 min, 15 min) of the WHOLE machine's load (machine_load), read at most every CACHE_S seconds and
-    smoothed over the readings in machine_load.json. When Windows cannot be read: WSL's os.getloadavg() (an
-    under-reading of the machine, better than no brake), and the cache records source "wsl"."""
+    smoothed over the readings in machine_load.json. When Windows cannot be read: WSL's os.getloadavg() with the 1
+    minute load no lower than WSL's own stall (stand_in_load1; an under-reading of the machine, better than no brake),
+    and the cache keeps why."""
     import time
     now = time.time() if now is None else now
     path = path or _cache_path()
@@ -326,13 +342,14 @@ def machine_loadavg(now=None, read_windows=_read_windows, path=None):
     if ok and rec.get("source") == "machine" and 0 <= now - rec["at"] < CACHE_S:
         return tuple(float(v) for v in rec["avg"])
     got = read_windows()
+    wait = _wsl_wait_pct()
+    io = _wsl_io_full_pct()
     if not got.ok:
         # Windows could not be read: WSL's averages stand in, and the cache keeps why (the next caller reads again)
         _note_stand_in(path, rec if ok else None, now, got.cause)
-        return tuple(float(v) for v in os.getloadavg())
+        l1, l5, l15 = (float(v) for v in os.getloadavg())
+        return (stand_in_load1(l1, wait.value if wait.ok else None, os.cpu_count(), io.value if io.ok else None), l5, l15)
     win = got.value
-    wait = _wsl_wait_pct()
-    io = _wsl_io_full_pct()
     x = machine_load(win[0], win[1], win[2], wait.value if wait.ok else None, os.cpu_count(),
                      io.value if io.ok else None)
     prev = tuple(float(v) for v in rec["avg"]) if ok and rec.get("source") == "machine" else None

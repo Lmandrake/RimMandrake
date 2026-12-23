@@ -87,6 +87,16 @@ check(r_split.get("cores") == 18 and near(r_split["load1"], 46.1 / 100 * 18 + 0.
 r2 = M.parse("%s\n%s\n18\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE))
 check(r2 == {"load1": 6.31, "load5": 6.24, "load15": 7.12, "cores": 18, "source": "wsl"},
       "with no Windows line the reading is WSL's, marked source wsl")
+# Windows could not be read on a host whose disk is jammed: the stall that WSL reads itself is a floor under the 1 minute
+# load. Guardian 2026-12-23 11:28Z: io full avg60=71.90, WSL load 21.31, Windows' line empty; it read under its launch line.
+JAM = "21.31 21.36 23.66 4/998 3434043\n18\nsome avg10=0.00 avg60=0.00 avg300=0.27 total=1\nfull avg10=71.65 avg60=71.90 avg300=68.65 total=1\n"
+r_jam = M.parse("%s\n%s" % (M.WIN_MARK, JAM))
+check(near(r_jam["load1"], 0.7190 * 18 * W) and r_jam["load1"] > 22.5 and r_jam.get("source") == "wsl",
+      "a jammed disk reads over the launch line of 22.5 when Windows cannot be read")
+check((r_jam["load5"], r_jam["load15"]) == (21.36, 23.66) and r_jam.get("io_full_pct") == 71.90,
+      "the stand-in keeps WSL's 5 and 15 minute averages and names the stall")
+r_calm = M.parse("%s\n%s\n18\n%s\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE, IO_FULL.replace("68.12", "2.00")))
+check(r_calm["load1"] == 6.31, "a working disk leaves WSL's own load as the stand-in")
 # an older host that prints the two old lines still parses
 r3 = M.parse("%s\n18\n" % LOADAVG)
 check(r3.get("source") == "wsl" and r3["load5"] == 6.24, "the old two-line answer still parses")
@@ -134,6 +144,14 @@ try:
     finally:
         os.getloadavg = real_get
     check(fall == (1.0, 2.0, 3.0), "when Windows cannot be read, WSL's averages stand in")
+    os.getloadavg = lambda: (1.0, 2.0, 3.0)
+    try:
+        with patch.object(M, "_wsl_io_full_pct", return_value=PR.value(50.0)), patch.object(M.os, "cpu_count", return_value=14):
+            fall_jam = M.machine_loadavg(now=5000.0, read_windows=lambda: PR.could_not_look("no powershell"), path=path)
+    finally:
+        os.getloadavg = real_get
+    check(near(fall_jam[0], 7.0 * W) and fall_jam[1:] == (2.0, 3.0),
+          "the local stand-in has the disk stall as a floor under its 1 minute load (got %r)" % (fall_jam,))
     kept = json.load(open(path))
     check(kept.get("source") == "machine" and kept.get("stand_in_why") == "no powershell" and kept.get("at") != 5000.0,
           "a stand-in reading is not written as the machine's, and the cache keeps why Windows was not read")
