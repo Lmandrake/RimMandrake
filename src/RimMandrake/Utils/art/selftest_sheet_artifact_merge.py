@@ -319,6 +319,44 @@ console.log(JSON.stringify([laneState(mk('D', 'D'), ln).state, laneState(mk('E',
             check(False, "a no-change option for art the game does not show is refused")
         except SA.Refused as e:
             check("not what the game shows" in str(e), "a no-change option for art the game does not show is refused")
+
+        # build_rows carries scale.zoomCropped and scale.refs (both with a source path and panel-only without path)
+        Image.new("RGBA", (12, 12), (40, 120, 80, 255)).save(td / "ref_whole.png")
+        Image.new("RGBA", (8, 8), (80, 40, 120, 255)).save(td / "img" / "ref_panel.png")
+        ref_item = dict(ITEMS[1], id="RM_RefRow", scale={"zoomCropped": True, "refs": [
+            {"label": "from path", "path": str(td / "ref_whole.png"), "img": "img/ref_panel.png"},
+            {"label": "panel only", "img": "img/ref_panel.png"},
+        ]})
+        ref_out = td / "out_refs"
+        ref_imgs = SA.Images(td, ref_out)
+        ref_rows = SA.build_rows([ref_item], {}, {}, ref_imgs)
+        check(ref_rows[0]["cropped"] is True and [x["label"] for x in ref_rows[0]["looks"]] == ["from path", "panel only"]
+              and all((ref_out / x["panel"]).is_file() for x in ref_rows[0]["looks"]),
+              "build_rows carries zoomCropped and refs with or without path")
+
+        # a row whose in-game art was banned (purgedLive) cannot offer 'no change': replacement + redraw is accepted
+        purged_row = {"id": "RM_Purged", "looks": [], "lanes": [
+            {"key": "T/purged", "pickable": True, "primary": True, "cols": [
+                {"L": "A", "kind": "live", "winner": True, "noSelect": False, "purgedLive": True, "panel": "img/p.webp",
+                 "panelFace": "south", "srcPx": [64, 64], "faces": [face("south")]},
+                {"L": "B", "kind": "artpipe", "winner": False, "noSelect": False, "purgedLive": False, "panel": "img/p.webp",
+                 "panelFace": "south", "srcPx": [64, 64], "faces": [face("south")]}]}]}
+        pq = lambda *opts: {"questions": [{"id": "purged", "title": "Purged item", "deciding": "Pick a replacement.",     # noqa: E731
+                                           "rows": ["RM_Purged"], "options": list(opts)}]}
+        p_rep = {"label": "New painted look", "members": {"RM_Purged": "B"}}
+        p_redo = {"label": "Redraw it", "members": {"RM_Purged": "redo"}}
+        p_live = {"label": "Old banned look", "noChange": True, "members": {"RM_Purged": "A"}}
+        try:
+            pgot = SA.load_questions(pq(p_rep, p_redo), [], [purged_row])
+            check(len(pgot) == 1 and not any(o["noChange"] for o in pgot[0]["options"]),
+                  "a purged-live row can be asked without a no-change option")
+        except SA.Refused as e:
+            check(False, f"a purged-live row can be asked without a no-change option: {e}")
+        try:
+            SA.load_questions(pq(p_live, p_rep), [], [purged_row])
+            check(False, "a purged-live column is still refused as a pick")
+        except SA.Refused as e:
+            check("not a usable picture" in str(e), "a purged-live column is still refused as a pick")
     print(f"{'FAILED' if FAILS else 'ALL PASS'} ({len(FAILS)} failing)")
     return 1 if FAILS else 0
 

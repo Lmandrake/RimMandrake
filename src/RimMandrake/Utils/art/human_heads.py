@@ -387,10 +387,10 @@ ROUNDS = {"man_elder": 2, "hair_loose": 2, "hair_loose_east": 1, "hair_topknot_e
 
 def cmd_build(a) -> int:
     from PIL import Image
-    rounds = {**ROUNDS, **dict(r.split("=") for r in a.rounds)}       # KEY=N, or KEY_VIEW=N for one view
+    cli = dict(r.split("=", 1) for r in a.rounds)       # KEY=N, or KEY_VIEW=N for one view; overrides ROUNDS
     rend, out = data() / "renders", data() / "parts"
     out.mkdir(exist_ok=True)
-    raw = lambda key, v: rend / f"{job_id(key, int(rounds.get(f"{key}_{v}", rounds.get(key, 1))), v)}.png"      # noqa: E731
+    raw = lambda key, v: rend / f"{job_id(key, int(cli.get(f'{key}_{v}', cli.get(key, ROUNDS.get(f'{key}_{v}', ROUNDS.get(key, 1))))), v)}.png"      # noqa: E731
     bad, moves, facts = 0, {}, {}
     for kind, key in parts("all"):
         files = {v: raw(key, v) for v in VIEWS[kind]}

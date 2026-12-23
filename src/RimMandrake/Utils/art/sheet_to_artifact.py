@@ -237,7 +237,7 @@ def build_rows(items: list, cfg: dict, decisions: dict, imgs: Images, banned=Non
             "letters": sorted({c["L"] for ln in lanes for c in ln["cols"] if c["L"] in letters_ok}),
             "withheld": withheld,
             # the pictures themselves, whole: a true-scale panel crops one that is wider than its window
-            "looks": [{"label": x["label"], "panel": imgs.panel(str(REPO / x["path"]))}
+            "looks": [{"label": x["label"], "panel": imgs.panel(str(REPO / x["path"]) if x.get("path") else x["img"])}
                       for x in scale.get("refs") or [] if x.get("label") and x.get("img")],
             "cropped": bool(scale.get("zoomCropped")),
         })
@@ -323,7 +323,8 @@ def load_questions(spec: dict, items: list, rows: list) -> list[dict]:
                          "noChange": bool(o.get("noChange")), "members": out})
         if len(opts) < 2:
             raise Refused(f"question {qid}: a question needs at least two options")
-        in_game = any(c["winner"] for ln in lanes.values() for c in ln["cols"])       # new art has no "no change" to offer
+        in_game = any(c["winner"] and not c["noSelect"] and not c["purgedLive"]
+                      for ln in lanes.values() for c in ln["cols"])       # new art or purged live has no "no change" to offer
         if in_game and sum(o["noChange"] for o in opts) != 1:
             raise Refused(f"question {qid}: exactly one option must be the explicit 'no change' (what the game shows now)")
         qs.append({"id": qid, "title": str(q["title"]), "deciding": str(q["deciding"]),

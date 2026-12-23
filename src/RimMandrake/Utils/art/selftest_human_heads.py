@@ -82,8 +82,62 @@ f = np.asarray(H.feather(Image.fromarray(sq, "RGBA"), 5))[..., 3]
 check(f[64, 64] == 255 and f[64, 34] < 100 and f[64, :32].max() == 0, "feather fades inward only")
 # a view can be filed, and taken from its own round, alone
 import argparse  # noqa: E402
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import tempfile  # noqa: E402
 check(H.ids(argparse.Namespace(kind="hair", keys=["hair_bob"], round=2, views=["south"])) == ["human_hair_bob_v2_south"],
       "one view of a layer can be named")
 known = {k for _, k in H.parts("all")} | {f"{k}_{v}" for kind, k in H.parts("all") for v in H.VIEWS[kind]}
 check(set(H.ROUNDS) <= known, "every recorded round names a part or a view of one")
+
+# --- move: both f < 1 (shrink-then-affine) and f > 1 land at the expected coordinates without double-scaling
+src = Image.new("RGBA", (200, 200))
+ImageDraw.Draw(src).rectangle((40, 60, 120, 140), fill=(220, 220, 220, 255))
+for label, m in (("shrink f < 1", (0.5, 20.0, 30.0)), ("grow f > 1", (1.5, -10.0, 15.0))):
+    moved = H.move(src, m)
+    bb = moved.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+    want = (round(m[0] * 40 + m[1]), round(m[0] * 60 + m[2]), round(m[0] * 120 + m[1]), round(m[0] * 140 + m[2]))
+    check(bb is not None and all(abs(a - b) <= 2 for a, b in zip(bb, want)), f"move ({label}): {bb} near {want}")
+
+# --- head_stack: makeup is masked to skin alpha; north view ignores beard and makeup
+with tempfile.TemporaryDirectory() as td:
+    tp = Path(td)
+    h_south = Image.new("RGBA", (H.CANVAS, H.CANVAS))
+    ImageDraw.Draw(h_south).ellipse((180, 180, 330, 330), fill=(255, 255, 255, 255))
+    h_south.save(tp / "man_drifter_south.png")
+    mk = Image.new("RGBA", (H.CANVAS, H.CANVAS))
+    ImageDraw.Draw(mk).rectangle((80, 80, 430, 430), fill=(255, 255, 255, 255))
+    mk.save(tp / "makeup_kohl_south.png")
+    st_s = H.head_stack("south", "man_drifter", makeup=[("makeup_kohl", (200, 40, 40), 1.0)], at=tp)
+    check(st_s.getpixel((100, 100))[3] == 0 and st_s.getpixel((255, 255)) == (200, 40, 40, 255),
+          "head_stack masks makeup to skin alpha")
+    h_south.save(tp / "man_drifter_north.png")
+    hair_n = Image.new("RGBA", (H.CANVAS, H.CANVAS))
+    ImageDraw.Draw(hair_n).rectangle((220, 140, 290, 210), fill=(255, 255, 255, 255))
+    hair_n.save(tp / "hair_cropped_north.png")
+    st_n = H.head_stack("north", "man_drifter", hair="hair_cropped", beard="beard_full",
+                        makeup=[("makeup_kohl", (200, 40, 40), 1.0)], hair_rgb=(60, 80, 100), at=tp)
+    check(st_n.getpixel((255, 160)) == (60, 80, 100, 255), "head_stack north skips beard/makeup and draws hair")
+
+# --- cmd_build --rounds: a CLI part-level override takes precedence over per-view entries in ROUNDS
+orig_data = H.data
+try:
+    for case, files_made, cli_rounds in (
+        ("KEY=N overrides ROUNDS KEY_VIEW", ("v3_south", "v3_east", "v3_north"), ["hair_topknot=3"]),
+        ("CLI KEY_VIEW overrides CLI KEY", ("v3_south", "v2_east", "v3_north"), ["hair_topknot=3", "hair_topknot_east=2"]),
+        ("CLI KEY_VIEW keeps ROUNDS for other views", ("v3_south", "v2_east", "v1_north"), ["hair_topknot_south=3"]),
+    ):
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            (tp / "renders").mkdir()
+            for suf in files_made:
+                (tp / "renders" / f"human_hair_topknot_{suf}.png").write_bytes(b"")
+            H.data = lambda tp=tp: tp
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                H.cmd_build(argparse.Namespace(rounds=cli_rounds))
+            line = next((ln for ln in buf.getvalue().splitlines() if "hair_topknot:" in ln), "")
+            check("its base head man_drifter is not built" in line, f"--rounds ({case}): {line}")
+finally:
+    H.data = orig_data
 sys.exit(1 if fails else 0)
