@@ -17823,3 +17823,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T11:03:53Z","tsn":1798023833386038201}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"broken","detail":"Ops alarm TIMER_FAILED: timers.failed_units = 1 failed user units (MEASURED), line > 0","ts":"2026-12-23T11:04:36Z","tsn":1798023876768805034}
 {"seat":"RUNNER","event":"raise","id":"OPS_TIMER_REPAIR_PRXC_XKGA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-23T11:04:48Z","tsn":1798023888676232641}
+{"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-23T11:18:34Z","tsn":1798024714470450662}
