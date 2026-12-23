@@ -491,9 +491,12 @@ def collisions(src_root, m, read=None):
     for e in composed_entries(m):
         sdir = entry_dir(src_root, e)
         rels = set(D.tree(sdir))
-        ls = subprocess.run(["git", "-C", sdir, "ls-files", "-z", "--", "."], capture_output=True, text=True, encoding="utf-8")
+        ls = subprocess.run(["git", "-C", sdir, "ls-files", "-z", "--", "."], capture_output=True, text=True, encoding="utf-8",
+                            timeout=600)    # danger: git waiting for ever on a dead mount; a normal read is under 1 s
         if ls.returncode == 0:
             rels |= {r for r in (x.replace("/", os.sep) for x in ls.stdout.split("\0") if x) if D.shippable(r)}
+        elif "not a git repository" not in ls.stderr:
+            out.append("%s: COULD NOT LOOK at git's list of its files, so a media file may be missed: %s" % (e["key"], ls.stderr.strip()))
         rels = sorted(r for r in rels if r.split(os.sep)[0] != "About")
         try:
             part_roots(sdir, rels, versions[-1])
