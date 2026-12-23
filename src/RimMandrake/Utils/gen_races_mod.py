@@ -938,6 +938,8 @@ def rewrite(el, defmap, absmap, texidx, home, texhits,
             continue
         if sub.tag in defmap:
             sub.tag = defmap[sub.tag]
+        if sub.tag == "label":
+            continue                    # the player reads it: a label that is also a def's name ("Cerean") stays a word
         t = (sub.text or "").strip()
         if t in defmap:
             sub.text = defmap[t]
@@ -1138,7 +1140,9 @@ def copy_textures(texhits, texidx, dry=False):
                 if not os.path.exists(dst):
                     n_absent += 1
                 continue
-            tw.copy(s, dst)        # through the art ledger: archived, owner keeps never replaced
+            if os.path.exists(dst):
+                continue           # what the mod has is ours, redrawn or not: a donor picture only fills a gap
+            tw.copy(s, dst)        # through the art ledger
     if not dry:
         tw.report()
     else:

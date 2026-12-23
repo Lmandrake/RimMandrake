@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -122,6 +123,48 @@ def main():
         fails.append("gen_races_mod.verify() failed on committed mod:\n    %s" % "\n    ".join(tail))
     else:
         print("PASS gen_races_mod.verify() passed on committed mod")
+
+    # 4. a picture that the mod already has is never replaced: our own redrawn eyes and Tusken heads lay under donor names,
+    # and a full run put the donor's pictures back over 20 of them (seen 2026-12-23, undone from git)
+    tmp = tempfile.mkdtemp(prefix="selftest_gen_races_")
+    kept = {k: getattr(gen_races_mod, k) for k in ("OUT", "DONORS")}
+    was = sys.modules.get("artwrite")
+    try:
+        copied = []
+
+        class Writer:
+            def __init__(self, *_):
+                pass
+
+            def copy(self, src, dst):
+                copied.append(os.path.basename(dst))
+
+            def report(self):
+                pass
+        sys.modules["artwrite"] = types.SimpleNamespace(TextureWriter=Writer)
+        donor = os.path.join(tmp, "donor")
+        os.makedirs(os.path.join(donor, "Eyes"))
+        gen_races_mod.OUT, gen_races_mod.DONORS = os.path.join(tmp, "mod"), {"T": {"tex": [donor]}}
+        ours = os.path.join(tmp, "mod", "Textures", gen_races_mod.TEXNS, "T", "Eyes")
+        os.makedirs(ours)
+        idx = {}
+        for n in ("ours", "new"):
+            idx["eyes/%s.png" % n] = os.path.join(donor, "Eyes", n + ".png")
+            open(idx["eyes/%s.png" % n], "wb").write(b"donor")
+        open(os.path.join(ours, "ours.png"), "wb").write(b"redrawn")
+        with contextlib.redirect_stdout(io.StringIO()):
+            gen_races_mod.copy_textures({("T", "Eyes")}, {"T": idx})
+        if copied != ["new.png"]:
+            fails.append("copy_textures must copy the missing picture alone, and it copied %s" % copied)
+        else:
+            print("PASS a picture that the mod already has is never replaced; a missing one is copied")
+    finally:
+        for k, v in kept.items():
+            setattr(gen_races_mod, k, v)
+        sys.modules.pop("artwrite", None)
+        if was is not None:
+            sys.modules["artwrite"] = was
+        shutil.rmtree(tmp, ignore_errors=True)
 
     for f in fails:
         print("FAIL " + f)

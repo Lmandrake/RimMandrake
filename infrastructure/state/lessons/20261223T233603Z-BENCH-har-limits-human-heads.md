@@ -1,0 +1,3 @@
+While Humanoid Alien Races is loaded, a random human gets only the twelve vanilla heads: HumansAreAliensToo.xml lists them as the headTypes of Human, so an ungated HeadTypeDef of ours or of a donor (no randomChosen=false) does not reach a human. Read live on ArchSmall 2026-12-23: 48 random Colonist pawns on the full list without Facial Animation had only those twelve heads. Do not set randomChosen=false on a droid head to protect humans: HAR also filters its own head list by randomChosen, and the droid would then have no head.
+item: RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW
+home: skills/rimworld-xenotypes
