@@ -1,0 +1,3 @@
+A walk save made from start_debug_game plus a new site keeps the debug start map: its three colonists starve during a long walk, send death letters and stand crossed out in the colonist bar. Before the save, drop that map (jawa/map_drop mapIndex 0, after you read which map is which), name the colony (jawa/name_colony; the naming dialog otherwise pauses an unattended run after some days), and give the crew a stockpile with free cells for what the walk asks them to harvest. TheForge_walk_3 had all three faults; without a stockpile the melt took the harvest and the crew stood idle.
+item: RIMMANDRAKE_HANSOLO_LANDER_THEFORGE_0_5_1_FROM_NOMAD_SOURCE
+home: rimworld-live-review

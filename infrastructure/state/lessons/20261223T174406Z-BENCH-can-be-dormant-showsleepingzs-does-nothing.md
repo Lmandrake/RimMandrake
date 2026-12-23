@@ -1,0 +1,3 @@
+CompProperties_CanBeDormant.showSleepingZs=false does nothing for a pawn: the floating Z of a dormant or sleeping pawn comes from Toils_LayDown.ApplyBedRelatedEffects (the asleep argument), and the comp field is read for buildings only. A fix written from the field name alone passed review of the source and still showed the Z in the game (TheForge 0.5.1, 2026-12-23). Hide the Z with a Harmony prefix that sets asleep to false for the wanted pawns (TheForge RM_Patch_SealedSleeperShowsNoZ), and look at the sleeper live.
+item: RIMMANDRAKE_HANSOLO_LANDER_THEFORGE_0_5_1_FROM_NOMAD_SOURCE
+home: rimworld-modding
