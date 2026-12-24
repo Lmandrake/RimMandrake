@@ -265,7 +265,7 @@ function note(key,ph){const t=el('textarea',{rows:1,placeholder:ph});t.dataset.k
 function wire(t){let h;const go=()=>{clearTimeout(h);if((val(t.dataset.key)||'')!==t.value)save(t.dataset.key,t.value)};t.oninput=()=>{clearTimeout(h);h=setTimeout(go,500)};t.onblur=go}
 function paint(){document.querySelectorAll('.btns').forEach(b=>{const v=val(b.dataset.key);b.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x.dataset.v===v);x.classList.toggle('soft',v===null)})});
   document.querySelectorAll('textarea').forEach(t=>{if(document.activeElement!==t)t.value=val(t.dataset.key)||''});
-  D.designs.forEach(d=>{const v=val(d.id+'.verdict');$('#n-'+d.id).classList.toggle('done',!!v)});
+  D.designs.forEach(d=>{const v=val(d.id+'.verdict');document.getElementById('n-'+d.id).classList.toggle('done',!!v)});
   $('#count').textContent=D.designs.filter(d=>val(d.id+'.verdict')).length+' of '+D.designs.length+' rated'}
 function zoom(src){$('#big img').src=src;$('#big').className='open'}
 $('#big').onclick=e=>{if(e.target.tagName==='IMG')$('#big').classList.toggle('real');else $('#big').className=''};

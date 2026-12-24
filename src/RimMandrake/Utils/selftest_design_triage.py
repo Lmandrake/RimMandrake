@@ -7,7 +7,11 @@ import contextlib
 import http.server
 import io
 import json
+import os
 import pathlib
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -57,13 +61,18 @@ class Triage(unittest.TestCase):
         f.write_text(json.dumps(e))
         return self.run_tool("add", str(f))
 
-    def http(self, path, body=None, **headers):
+    def http_full(self, path, body=None, **headers):
         r = urllib.request.Request(self.url + path, None if body is None else json.dumps(body).encode(), headers)
         try:
-            with urllib.request.urlopen(r) as x:
-                return x.status, x.read()
+            with urllib.request.urlopen(r, timeout=30) as x:
+                return x.status, x.read(), dict(x.headers.items())
         except urllib.error.HTTPError as e:
-            return e.code, e.read()
+            with e:
+                return e.code, e.read(), dict(e.headers.items())
+
+    def http(self, path, body=None, **headers):
+        code, data, _ = self.http_full(path, body, **headers)
+        return code, data
 
     def test_a_click_is_on_disk_after_a_reload_and_a_build(self):
         self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"})[0], 200)
@@ -103,6 +112,135 @@ class Triage(unittest.TestCase):
         for p in ("/art/private/look.html", "/art/plan-a/../private/look.html", "/art/plan-a/%2e%2e/designs.json", "/answers.json"):
             self.assertEqual(self.http(p)[0], 404, p)
         self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"}, Origin="http://evil.example")[0], 403)
+        self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"}, Origin=self.url)[0], 200)
+        self.assertEqual(json.loads(self.http("/answers")[1])["a.q"]["value"], "No")
+
+    def test_img_and_byte_ranges_are_served(self):
+        code, body, _ = self.http_full("/img/a.jpg")
+        self.assertEqual(code, 200)
+        self.assertTrue(body.startswith(b"\xff\xd8"))
+        code, body, hdrs = self.http_full("/art/plan-a/look.html", Range="bytes=0-3")
+        self.assertEqual((code, body, hdrs.get("Content-Range")), (206, b"<p>f", "bytes 0-3/11"))
+        code, body, hdrs = self.http_full("/art/plan-a/look.html", Range="bytes=3-")
+        self.assertEqual((code, body, hdrs.get("Content-Range")), (206, b"full</p>", "bytes 3-10/11"))
+
+    def test_dotted_design_id_paints_loads_and_saves(self):
+        node = shutil.which("node") or os.path.expanduser("~/.local/bin/node")
+        self.assertTrue(os.path.isfile(node), "node is required to run the page script test")
+        self.add(entry("plan.1"))
+        self.add(entry("plan.a"))
+        html_text = self.http("/")[1].decode("utf-8")
+        data_m = re.search(r'<script type="application/json" id="DATA">(.*?)</script>', html_text, re.S)
+        script_m = re.search(r'</script>\s*<script>(.*?)</script>', html_text, re.S)
+        self.assertIsNotNone(data_m)
+        self.assertIsNotNone(script_m)
+        harness = r"""
+const DATA_TEXT = %s;
+function makeEl(tag, id) {
+  const cls = new Set();
+  const el = {
+    tagName: tag.toUpperCase(), id: id || '', className: '', textContent: '', value: '',
+    dataset: {}, children: [], style: '',
+    classList: {
+      add(c) { cls.add(c); },
+      toggle(c, v) { if (v === undefined ? !cls.has(c) : v) cls.add(c); else cls.delete(c); },
+      contains(c) { return cls.has(c); }
+    },
+    append(...kids) {
+      for (const k of kids) if (k && typeof k === 'object') this.children.push(k);
+    },
+    querySelectorAll(sel) {
+      const out = [];
+      const walk = n => {
+        for (const c of n.children) {
+          if (matches(c, sel)) out.push(c);
+          walk(c);
+        }
+      };
+      walk(this);
+      return out;
+    }
+  };
+  return el;
+}
+function hasClass(el, c) {
+  return el.classList.contains(c) || el.className.split(/\s+/).includes(c);
+}
+function matches(el, sel) {
+  if (sel.startsWith('#')) {
+    const parts = sel.slice(1).split('.');
+    for (let i = 1; i < parts.length; i++) {
+      if (/^[0-9]/.test(parts[i])) throw new SyntaxError("'" + sel + "' is not a valid selector");
+    }
+    return el.id === parts[0] && parts.slice(1).every(c => hasClass(el, c));
+  }
+  if (sel.startsWith('.')) return hasClass(el, sel.slice(1));
+  return el.tagName === sel.toUpperCase();
+}
+const root = makeEl('body');
+const staticIds = ['bar', 'start', 'cards', 'sd', 'srows', 'coll', 'big'];
+for (const id of staticIds) root.append(makeEl('div', id));
+root.children.find(c => c.id === 'big').append(makeEl('img'));
+root.children.find(c => c.id === 'sd').append(makeEl('summary'));
+const dataEl = makeEl('script', 'DATA');
+dataEl.textContent = DATA_TEXT;
+root.append(dataEl);
+const pageNote = makeEl('textarea');
+pageNote.dataset.key = 'page.note';
+root.append(pageNote);
+function walkAll(n, out = []) {
+  for (const c of n.children) { out.push(c); walkAll(c, out); }
+  return out;
+}
+global.document = {
+  activeElement: null,
+  createElement: tag => makeEl(tag),
+  getElementById: id => walkAll(root).find(e => e.id === id) || null,
+  querySelector(sel) {
+    const parts = sel.trim().split(/\s+/);
+    let nodes = walkAll(root);
+    for (let i = 0; i < parts.length; i++) {
+      const m = nodes.filter(e => matches(e, parts[i]));
+      if (i === parts.length - 1) return m[0] || null;
+      nodes = m.flatMap(e => walkAll(e));
+    }
+    return null;
+  },
+  querySelectorAll: sel => walkAll(root).filter(e => matches(e, sel))
+};
+global.localStorage = {};
+global.addEventListener = () => {};
+global.navigator = { sendBeacon: () => true };
+const fetches = [];
+global.fetch = async (url, opts) => {
+  fetches.push({ url, body: opts && opts.body ? JSON.parse(opts.body) : null });
+  if (url === '/answers') {
+    return { ok: true, json: async () => ({ 'plan.1.verdict': { value: 'Love it' }, 'plan.a.verdict': { value: 'Love it' } }) };
+  }
+  return { ok: true, json: async () => ({ at: 'now' }) };
+};
+%s
+setTimeout(() => {
+  const n1 = document.getElementById('n-plan.1');
+  const na = document.getElementById('n-plan.a');
+  const btn = document.querySelectorAll('.btns').find(b => b.dataset.key === 'plan.1.q').children[1];
+  btn.onclick();
+  setTimeout(() => {
+    console.log(JSON.stringify({
+      done1: n1 && n1.classList.contains('done'),
+      donea: na && na.classList.contains('done'),
+      fetches
+    }));
+  }, 20);
+}, 20);
+""" % (json.dumps(data_m.group(1)), script_m.group(1))
+        r = subprocess.run([node, "-e", harness], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertTrue(out["done1"])
+        self.assertTrue(out["donea"])
+        self.assertIn("/answers", [f["url"] for f in out["fetches"]])
+        self.assertIn({"key": "plan.1.q", "value": "No"}, [f["body"] for f in out["fetches"] if f["url"] == "/answer"])
 
 
 if __name__ == "__main__":
