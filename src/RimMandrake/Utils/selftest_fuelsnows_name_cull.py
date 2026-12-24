@@ -54,6 +54,8 @@ HISTORIC = {
     "infrastructure/state/items/AURORAL_UMBRA_RENAME_BACK_TO_DARK.md": "the rename-back item",
     "infrastructure/state/items/CUT_FALLOUT_GENERATED_DATA_1.md": "dated run narrative",
 }
+# A canon page's lock file keeps his rulings word for word, so it may quote the retired name; the page itself may not.
+QUOTES = re.compile(r"design/canon_pages/[^/]+\.lock\.json$")
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "bin", "obj"}
 TEXT = {".md", ".py", ".xml", ".json", ".jsonl", ".csv", ".html", ".txt", ".cs", ".yaml", ".yml", ".sh"}
 
@@ -71,7 +73,7 @@ def live_mentions():
             if p.suffix.lower() not in TEXT:
                 continue
             rel = p.relative_to(ROOT).as_posix()
-            if rel.startswith(HISTORIC_TREES) or rel in HISTORIC:
+            if rel.startswith(HISTORIC_TREES) or rel in HISTORIC or QUOTES.match(rel):
                 continue
             try:
                 if NAME in settings_path(p).read_text(encoding="utf-8", errors="replace"):
