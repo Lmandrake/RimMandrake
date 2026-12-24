@@ -1,0 +1,1 @@
+On Monolith, a headless claude -p started from inside a Monitor script dies when that Monitor expires (30 min): the blind readers of Webwork, Abyss and GelatinousSlime (2026-12-24 2:13-2:23 AM) left 0-byte logs and no process. Start detached runs in their own session (perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' claude ...); monolith-fix/bin/blind.sh and fixer.sh now do.
