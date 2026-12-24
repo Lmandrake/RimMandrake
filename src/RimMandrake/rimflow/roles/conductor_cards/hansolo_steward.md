@@ -7,7 +7,9 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 
 - The order is builder run, fresh review run, fix pass in the SAME builder folder, fresh review again. After
   the first review in which every bar passes, at most two more reviews run; then the mod waits for the user's walk with
-  its open findings in `outbox/PARKED.md`. Never chain a review straight after a review. Enforced by:
+  its open findings in `outbox/PARKED.md`. When the last review has a failing bar, or says that the walk cannot be
+  walked, its fix pass comes before the walk, and `PARKED.md` says that no review has seen the fix
+  (`ANYWAY="<reason>"` of `mk_review.sh` orders one). Never chain a review straight after a review. Enforced by:
   `~/hansolo/harness/lean.py` (`start` in `start_run.sh`; a reason in `concept/REVIEW_ANYWAY` lifts it).
 - A fix pass is one batch. It takes EVERY open finding: every review's findings in the builder's `inbox/` (polish
   too) and everything the builder's own checks show. The builder fixes them all in one session, checks each itself,
