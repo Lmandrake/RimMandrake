@@ -1,0 +1,71 @@
+# The Rust Cathedral: the place and the mind in it
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+
+## The place
+
+- The user's line for it: "A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper." [DESIGN:41-42]
+- Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:137-140]
+- It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
+- It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
+- Its main form is standing buildings with open plazas between them: strange housing made for machines, with ancient ruined machines inside. Mazes may stay as one mystery among others. [WALK:7] [WALK:10-11]
+- Its whole surface is like the surface of the Death Star: old roads, landing pads, living places, factories, weapons installations. A landing pad is there because of what the place was, and the ship can land on one. [WALK:17] [WALK:22]
+- Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship, which the same people made. [WALK:7] [WALK:12-13]
+- Rust flakes blow, drift and pile up. [WALK:17] [WALK:21]
+- The still sump looks like liquid and acts like liquid; its crust is crusty, not slimy. [WALK:17] [WALK:23]
+- No wall carries a mark that says "break here". A marking is a practical sign of the builders that something is inside. [WALK:25]
+- One landing never shows one of every idea. The place holds enough that a crew must land many times to see it all. [THIRD:3-5]
+- A cut through a divider as a shortcut angers the Hum and can open trapped chambers with guardians. [WORDS:13-14]
+- Damage to what is sacred must be repaid, at a real cost, before easy access returns. No rite is needed for it. [WORDS:15-16]
+- It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:143-148]
+- PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
+
+## Its machines
+
+- The Keeper has no explanation: only rules and strange behaviour that can be learned and bargained with, more hostile as the hum grows worse. The user praised it. [WALK:17] [WALK:20]
+- The living bolts dance on the ground in strange patterns. On the ship they are almost like pets of the outer hull, each the size of a little button. [WALK:17] [WORDS:19-20]
+- The giant is a massive mining droid, the Borehulk: more a digging tank with drill and scoop. It is not very intelligent, absurdly armoured and strong, and peaceful. [WORDS:17-18] [WALK:17]
+- Interlock doors are a puzzle element. [WALK:24]
+
+## The mind
+
+- The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:150-151] [HISTORY:201-203]
+- It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:203-206]
+- It is a free agent now. It refuses even the woken Rakata: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [HISTORY:151-154]
+- It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:154-158]
+- It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:162-163] [HISTORY:177-183]
+- Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:183-188]
+- It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:160-163] [HISTORY:188-190]
+- It never told anyone the secret of the urns. [HISTORY:158-160]
+- It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that it is there: she hears it on Rakatan frequencies that nobody else listens to. It mistrusts her too. [HISTORY:164-171]
+- Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]
+- The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
+
+## What a crew takes away
+
+- Only here: live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]
+- PROPOSED (the design): salvage from the wrecks; eels to sell; roach shell; hull bolts, which come unchosen and do not leave; and a standing with the Free Droid Enclaves that goes with the ship to every other stop. [DESIGN:286-291]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: the trait of reading the hum and its primer book; bolts that drop trinkets; the Mending Weld and Stranger's Overhaul rites. [OFF:18]
+- Stays: drains at the worst mood; silver paid for sacrilege; coolant in the blood of the eel eater; shock from the canal; interlock doors; the politics of keeping or freeing the giant; the Junker yard step; servicing the giant; the giant's freeze at the worst hum; the mood bonus for hull bolts; bolts that spy on sales; prying them off; cold blue marks on the hull. [OFF:19-20]
+
+## Proposed: a city on a wheel
+
+- PROPOSED (the second design pass of 2026-12-23): from the air the place is a wheel. Great ring avenues bend round one far point and straight ways run to it like spokes; between them stand buildings with open ground round them, the red-brown of iron that has rusted for thousands of years, veined with the green of old bronze. It is a city that was never for people: its houses are stalls, cradles and turntables sized for machines. The player is given rules to learn and never a reason. [SECOND:16-20] [SECOND:23-25] [SECOND:36-37]
+- PROPOSED (the third design pass of 2026-12-23): a deep pool of places is dealt across tiles, so that no two landings show the same things. [THIRD:7-10]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/RustCathedral/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md` |
+| WALK | `/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md` |
+| SECOND | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md` |
+| THIRD | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md` |
+| HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |

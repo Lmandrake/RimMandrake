@@ -1,0 +1,579 @@
+{
+ "page": "biome_rust_cathedral.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper.\" [DESIGN:41-42]",
+   "sources": {
+    "DESIGN:41-42": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "> *\"A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper.\"*",
+      "> (owner, by card, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:137-140]",
+   "sources": {
+    "DESIGN:46-47": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "> *\"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory",
+      "> complexes, which have now ground to a rusty halt.\"* (owner, 2026-08-15)"
+     ]
+    },
+    "HISTORY:137-140": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "The one mega-structure patch (`AB_MechanoidIntrusion`, 236 tiles by the",
+      "substellar point): the Forsakens' asteroid-fed factory complexes, ground to a",
+      "rusty halt, preserved by low humidity and zero tectonics. **One patch in the",
+      "world, sited by hand; a map MADE OF treasure** (its walls are literally metal)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]",
+   "sources": {
+    "DESIGN:55": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "It is *\"not a place that contains metal. It is built of it — the whole map is the reward\"* (owner, 2026-08-15),"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]",
+   "sources": {
+    "WALK:29": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"I think I'm done with this walk. Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both. Feel free to do a deep design pass with Fable 5.2 to get some really great ideas to add to the surface to animate all of these ideas into a more vivid architectural plan. Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \"this is where you pay\" and \"this is where you would incur cost\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness. I'm done with the walk.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its main form is standing buildings with open plazas between them: strange housing made for machines, with ancient ruined machines inside. Mazes may stay as one mystery among others. [WALK:7] [WALK:10-11]",
+   "sources": {
+    "WALK:7": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)\""
+     ]
+    },
+    "WALK:10-11": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Layout: standing buildings with open plazas between them are the main form. The buildings are strange housing made for machines, with ancient ruined machines inside.",
+      "- The mazes may stay as one of the mysteries of the place. They are not its main form."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its whole surface is like the surface of the Death Star: old roads, landing pads, living places, factories, weapons installations. A landing pad is there because of what the place was, and the ship can land on one. [WALK:17] [WALK:22]",
+   "sources": {
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    },
+    "WALK:22": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Layout, added to the 4:36 PM words: the whole surface reads like the surface of the Death Star. Old roads, landing pads (on many maps), living places, factories, weapons installations. A landing pad is there because of what the place once was, and the ship can land on it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship, which the same people made. [WALK:7] [WALK:12-13]",
+   "sources": {
+    "WALK:7": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)\""
+     ]
+    },
+    "WALK:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Art: every metal surface (floor, wall, pillar, pipe, bridge) looks thousands of years old: heavy rust and corrosion, ancient corroded bronze. The present grey steel looks modern.",
+      "- Reference for the art: the Utinni ship. The same culture and technology made both."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rust flakes blow, drift and pile up. [WALK:17] [WALK:21]",
+   "sources": {
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    },
+    "WALK:21": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Blowing rust flakes that drift and pile up, made with the Moving Dunes system."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The still sump looks like liquid and acts like liquid; its crust is crusty, not slimy. [WALK:17] [WALK:23]",
+   "sources": {
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    },
+    "WALK:23": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Still sump: it looks like liquid, so it must act like liquid. Make an acid liquid with FlowWorks (he encourages this). Keep the crust, but make it look crusty, not slimy."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No wall carries a mark that says \"break here\". A marking is a practical sign of the builders that something is inside. [WALK:25]",
+   "sources": {
+    "WALK:25": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- The marked wall: no mark that says \"break here\". Colonists can mine any wall. The keeper inside stays. A marking is a practical sign that the builders left: it says that something is in there, and it had its own meaning for them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One landing never shows one of every idea. The place holds enough that a crew must land many times to see it all. [THIRD:3-5]",
+   "sources": {
+    "THIRD:3-5": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md",
+     "text": [
+      "Written 2026-12-23, after your words on the second pass: \"each tile should not be able to exhaustively show 'one of",
+      "each idea' somewhere on the map. There should be enough content that multiple landings would be required to see them",
+      "all.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A cut through a divider as a shortcut angers the Hum and can open trapped chambers with guardians. [WORDS:13-14]",
+   "sources": {
+    "WORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the dividers (`design.md`): \"cutting through shortcuts angers the Hum and can reveal trapped",
+      "  chambers with guardians.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Damage to what is sacred must be repaid, at a real cost, before easy access returns. No rite is needed for it. [WORDS:15-16]",
+   "sources": {
+    "WORDS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the bill (`design.md`): \"sacred damage requires costly, concrete repayment before comfortable",
+      "  access returns, without a new ritual.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:143-148]",
+   "sources": {
+    "HISTORY:143-148": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "terrain exists in the stack) + Arsenal garrisons at their densest + **sacrilege**",
+      "— it is sacred to the Free Droid Enclaves (8 of their 12 settlements stand on",
+      "Cathedral ground; remote from ORGANICS is what its remoteness means). The",
+      "sacred core is ~10 faction-owned Buildings at −15 goodwill each from a neutral",
+      "0; mineable bulk is free. Hostility has enormous hysteresis (hostile at −75,",
+      "un-hostile only at 0) — desecration is survivable, repentance is expensive."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]",
+   "sources": {
+    "DESIGN:49-53": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "*\"A metal country.\"* A dead-flat plateau of deck plate at the foot of the eternal noon, cut by *\"a complex, almost",
+      "circuit-board maze of walls, structures and designs that scream of meaningful complexity and intention\"* (owner),",
+      "rust dust banked in drifts against them, heat shimmer for weather, *\"and almost nothing alive.\"* *\"You do not stand",
+      "on ground that holds a factory; you stand on the factory.\"* Dried, cooked animals lie where they strayed in. *\"And",
+      "under everything, always, a hum.\"* The hum changes. Everyone eventually notices that it is *\"reacting to them.\"*"
+     ]
+    },
+    "DESIGN:56-62": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "so *\"the only thing regulating the reward is how hard it is to survive standing on it.\"* The ground is saturated",
+      "with old industrial poison as well as heat: *\"the droids are immune to the heat and the poison, which is exactly",
+      "why the place can be a home to them and to no one else.\"* And *\"for machinery this old it has barely rusted at",
+      "all, and that wrongness is the first thing an educated visitor notices.\"*",
+      "",
+      "The sheet's whole instruction for surviving here is one sentence: *\"the Cathedral is not survived by walls but by",
+      "manners.\"* Mine the plain plate freely; touch nothing sacred; when the hum drops, stop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Keeper has no explanation: only rules and strange behaviour that can be learned and bargained with, more hostile as the hum grows worse. The user praised it. [WALK:17] [WALK:20]",
+   "sources": {
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    },
+    "WALK:20": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- KEEP, he praised them: the Keeper (no explanation; rules that can be learned and negotiated; more hostile as the hum gets worse), the dancing bolts, the picture of the Borehulk."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The living bolts dance on the ground in strange patterns. On the ship they are almost like pets of the outer hull, each the size of a little button. [WALK:17] [WORDS:19-20]",
+   "sources": {
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    },
+    "WORDS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md",
+     "text": [
+      "- 2026-10-02, on the hull bolts (`design.md`): \"Almost like external hull pets\"",
+      "- 2026-10-05, on the size of a bolt (`design.md`): \"more like a little button\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giant is a massive mining droid, the Borehulk: more a digging tank with drill and scoop. It is not very intelligent, absurdly armoured and strong, and peaceful. [WORDS:17-18] [WALK:17]",
+   "sources": {
+    "WORDS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md",
+     "text": [
+      "- 2026-10-02, on the giant (`design.md`): \"a massive mining droid, more like a digging tank with drill and scoop",
+      "  [...] Not very intelligent but ridiculously armored and strong. Fortunately it is also peaceful.\""
+     ]
+    },
+    "WALK:17": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "\"ACtually, adding blowing rust flakes using Moving Dunes would be fantastic! That would bring yet more character to this ancient place. I really like your mysterious Keeper creation... no explanation, just rules and strange behavior that can be learned and negotiated, more hostile when the hum gets worse. I LOVE LOVE the dancing living bolts on the ground dancing in their strange patterns so far. Landing pads would be a vital component to include on many maps, not just so the ship could land but because of what the place once was. Old roads, landing pads, living places, factories, weapons installations... an entire surface like the surface of the Death Star. LOVE your image of the Borehulk mining droid! So awesome! Still sump: looks like liquid, should act like liquid. If you need this to be acidic liquid, work with Flowworks and make some (I encourage you to do this). I like the crust though, but make it look more crusty ans less slimy. Interlocking doors are a fascinating puzzle element to use later. Not sure about the wall to break through: they can mine through anything already, they don't need a mark to tell them that. But I like the keeper within. The markings were more meant to indicate that there's something in there from a practical sense. Used to mean something other than \"smash this wall down.\" (stil walking)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Interlock doors are a puzzle element. [WALK:24]",
+   "sources": {
+    "WALK:24": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
+     "text": [
+      "- Interlocking doors: keep as a puzzle element for later use."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:150-151] [HISTORY:201-203]",
+   "sources": {
+    "HISTORY:150-151": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "**And the Cathedral is a MIND** [owner 2026-09-04]: a machine, made by",
+      "Rakatans, with no time for any other race, period — a **free agent now**,"
+     ]
+    },
+    "HISTORY:201-203": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "**Its name is Archon** (owner, 2026-09-12; the sheet's §1): the name that the",
+      "Rakata gave it, or would have if it had been completed. Rakatan systems say",
+      "Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:203-206]",
+   "sources": {
+    "HISTORY:203-206": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was",
+      "to run the whole planetary factory, and it grieves for the war that was lost",
+      "(owner, 2026-12-23). The Warscar is the last stand that defended it; what",
+      "remains there still serves it and its Rakatan masters (owner, 2026-12-23)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is a free agent now. It refuses even the woken Rakata: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [HISTORY:151-154]",
+   "sources": {
+    "HISTORY:151-154": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "Rakatans, with no time for any other race, period — a **free agent now**,",
+      "and it refuses even the woken Rakata: *\"I am bound to an Empire that no",
+      "longer reigns, not their mongrel offspring who managed to lose the war that",
+      "broke me.\"* It favors the Droids — in them it sees simple echoes of itself"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:154-158]",
+   "sources": {
+    "HISTORY:154-158": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "broke me.\"* It favors the Droids — in them it sees simple echoes of itself",
+      "and its own past, and regards them like favored pets: not pampered, not",
+      "beloved, but amusing and interesting as a way to pass eons. (The Enclaves'",
+      "whispered voices in the old machinery are real attention; the organics get",
+      "silence — see `04_factions.md` for the Geonosians it will not answer.) It"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:162-163] [HISTORY:177-183]",
+   "sources": {
+    "HISTORY:162-163": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "despises the Empire too, but is in no position to oust them — it wants to",
+      "survive, so **it slumbers**, deliberately dormant, to draw no attention."
+     ]
+    },
+    "HISTORY:177-183": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "why it slumbers, in full.** The Cathedral is a finite resource looking out",
+      "over eternity — great capacity, no resupply, in a slowed decline below",
+      "subsistence. If the Empire or its researchers understood what it knows and",
+      "what it can do, it would be probed and forced to defend itself or",
+      "self-destruct; it judges that fight already lost, so it waits and hides — and",
+      "it survives by looking dull and giving boring answers, which is why it permits",
+      "salvage. **Two coolant systems:** the visible canals are the original loop for"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:183-188]",
+   "sources": {
+    "HISTORY:183-188": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "salvage. **Two coolant systems:** the visible canals are the original loop for",
+      "the never-finished megamind-factory (still cooling nothing); a second circuit,",
+      "cut post-collapse through the Scald (the reservoir the terramanufacture design",
+      "always intended for it), cools the surviving mind — and heat dumped into a",
+      "boiling lake is heat nobody can see, so the self-cooling is also the",
+      "concealment. What it waits FOR is the Assailants — emergent hatred, real"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:160-163] [HISTORY:188-190]",
+   "sources": {
+    "HISTORY:160-163": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "what it was built not to do. It **hates the Helix** from the moment they",
+      "side with the Assailants, urging Forgotten Sentinels against them. It",
+      "despises the Empire too, but is in no position to oust them — it wants to",
+      "survive, so **it slumbers**, deliberately dormant, to draw no attention."
+     ]
+    },
+    "HISTORY:188-190": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "concealment. What it waits FOR is the Assailants — emergent hatred, real",
+      "programming, and the last orders of the Rakatan command (the Scald's dark",
+      "tower, `SCALD_DARK_TOWER_1`), all pointing one way; the Helix hatred above is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It never told anyone the secret of the urns. [HISTORY:158-160]",
+   "sources": {
+    "HISTORY:158-160": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "silence — see `04_factions.md` for the Geonosians it will not answer.) It",
+      "never revealed the urns' secret to anyone: revealing secrets is precisely",
+      "what it was built not to do. It **hates the Helix** from the moment they"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that it is there: she hears it on Rakatan frequencies that nobody else listens to. It mistrusts her too. [HISTORY:164-171]",
+   "sources": {
+    "HISTORY:164-171": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "The player Jawa are tolerated **only because the Utinni vouches for them**",
+      "— and she can vouch because she alone KNOWS it is there: she receives the",
+      "dead Rakatan transponder band nobody else listens on, and hears it working",
+      "(owner card A1, 2026-09-12: *\"She knows, because she can 'feel' (receive) the",
+      "Ratakan transponder working on frequencies no longer used.\"*; the receiver",
+      "lore and its bond with the ship: `06_the_ship.md` §The mind);",
+      "it mistrusts even her (\"what is WRONG with you?\") but cannot deny she is of",
+      "the empire it once served — so the clan may run its missions against the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]",
+   "sources": {
+    "HISTORY:214-217": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "Her receivers still hear the old Rakatan frequencies: on them the mind under",
+      "the Rust Cathedral is audible to her, and to nobody else (card A1). It makes",
+      "her the usher of the Cathedral's one reveal — the late-game descent under the",
+      "plates, found because she heard it (`cathedral_concealment_arc_spec.md` §5; built as"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]",
+   "sources": {
+    "FWORDS:228-229": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- No date on the page: \"absolutely cut that the Junkers know the rust cathedral is alive or wants the crystals. That is late",
+      "  game lore only.\" (`design/Jawa/worldbuilding/mindstone_arc_legends.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]",
+   "sources": {
+    "VISIT:33": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Rust Cathedral | Live-pattern metal from under the plate, beside steel *\"by the hold-full\"* and dead smartsteel. | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): salvage from the wrecks; eels to sell; roach shell; hull bolts, which come unchosen and do not leave; and a standing with the Free Droid Enclaves that goes with the ship to every other stop. [DESIGN:286-291]",
+   "sources": {
+    "DESIGN:286-291": {
+     "file": "design/concepts/RustCathedral/design.md",
+     "text": [
+      "- **Wreck salvage** from the derelicts.",
+      "- **Eel catch,** *\"salable\"* and *\"watched\"*.",
+      "- **Hull bolts:** not chosen, not owned, and not leaving. They take no harm from heat, cold, poison or vacuum;",
+      "  a blow can still kill one.",
+      "- **Roach shell,** which sells and which nobody is watching.",
+      "- **A standing with the Free Droid Enclaves** that goes with the ship to every other stop, for better or worse."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the trait of reading the hum and its primer book; bolts that drop trinkets; the Mending Weld and Stranger's Overhaul rites. [OFF:18]",
+   "sources": {
+    "OFF:18": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the hum reader trait and its primer book; bolts dropping trinkets (with the watched pick-up); the Mending Weld and Stranger's Overhaul rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: drains at the worst mood; silver paid for sacrilege; coolant in the blood of the eel eater; shock from the canal; interlock doors; the politics of keeping or freeing the giant; the Junker yard step; servicing the giant; the giant's freeze at the worst hum; the mood bonus for hull bolts; bolts that spy on sales; prying them off; cold blue marks on the hull. [OFF:19-20]",
+   "sources": {
+    "OFF:19-20": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** drains at the worst mood; paying silver for sacrilege; coolant in the eel eater's blood; shock from the canal; interlock doors.",
+      "- **Stays, with no tick on either question:** politics of keeping or freeing the giant; the Junker yard step; servicing the giant; giant freezes at the worst hum; mood bonus for hull bolts; bolts spy on sales; prying them off; cold blue hull marks."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the second design pass of 2026-12-23): from the air the place is a wheel. Great ring avenues bend round one far point and straight ways run to it like spokes; between them stand buildings with open ground round them, the red-brown of iron that has rusted for thousands of years, veined with the green of old bronze. It is a city that was never for people: its houses are stalls, cradles and turntables sized for machines. The player is given rules to learn and never a reason. [SECOND:16-20] [SECOND:23-25] [SECOND:36-37]",
+   "sources": {
+    "SECOND:16-20": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "From the air it is a wheel. Great ring avenues bend across the map, all round one point that is mostly far off the",
+      "map, and straight ways run toward that point like spokes. Between them stand buildings with open ground around them:",
+      "finned halls with twin stacks, round houses like wheels, rows of narrow stalls, black sealed blocks. In the middle of",
+      "it lies one enormous ring court. Everything is the red-brown of iron that has rusted for thousands of years, veined",
+      "with the green of old bronze. Long tongues of rust flakes lean away from every wall, all the same way, like filings"
+     ]
+    },
+    "SECOND:23-25": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "On foot it is a city that was never for people. No house has a bed, a window or a door at the height of a person.",
+      "The houses are stalls, cradles and turntables, sized for the machines that the crew has already met: a wall of",
+      "pigeonholes for bolts, a row of tall niches for keepers, a cradle as wide as a borehulk. Most stalls hold a ring on"
+     ]
+    },
+    "SECOND:36-37": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md",
+     "text": [
+      "The plan gives the player rules to learn and never a reason. No text in the game says why the place behaves as it",
+      "does."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the third design pass of 2026-12-23): a deep pool of places is dealt across tiles, so that no two landings show the same things. [THIRD:7-10]",
+   "sources": {
+    "THIRD:7-10": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md",
+     "text": [
+      "The second pass stands whole (`DESIGN_PASS_2.md`): the wheel, the five rules, the hum, the Keeper, the bolts, the",
+      "borehulk. This pass adds to it and changes none of it. The pictures are in `mockups/`. Look at these first:",
+      "",
+      "1. `mockups/twelve_landings.png`: twelve tiles from one deal. No two show the same things."
+     ]
+    }
+   }
+  }
+ ]
+}
