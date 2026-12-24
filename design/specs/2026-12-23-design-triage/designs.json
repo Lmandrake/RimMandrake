@@ -200,6 +200,131 @@
    ]
   },
   {
+   "id": "canon",
+   "name": "Star Wars droids: four questions of taste",
+   "folder": "droid-canon-2026-12-24",
+   "picture": "three_first_droids.png",
+   "crop": [
+    0,
+    0,
+    1,
+    0.85
+   ],
+   "new": "For your order to look at the canon of droids and get their feel. Your lore answers none of these four.",
+   "idea": "In every good droid scene of the films, a droid is someone whom everybody treats as something.",
+   "play": "The game calls a droid stock and gives it a price; then you catch it waiting at a door for one Jawa.",
+   "risk": "The film scenes are told from memory, not watched again.",
+   "links": [
+    {
+     "folder": "droid-canon-2026-12-24",
+     "file": "QUESTIONS_CANON.md",
+     "text": "The four questions as the designer wrote them"
+    }
+   ],
+   "questions": [
+    {
+     "id": "canon.first",
+     "group": "yours",
+     "pick": 0,
+     "text": "Near the start the clan gets its first droid. You chose \"a labour droid nobody wants\": plain, scorched, stubborn, a love that is earned. Today you asked for real Star Wars droids in place of our invented ones. Which one is it? All three are in the picture of this card.",
+     "why": "\nThe ASP-7: a tall, thin labourer with a blank face, the cheap first droid of many owners. It has no famous scene, so it becomes your own, and nobody will say \"I know that one!\"\nThe red R5: the droid with the bad motivator that the Jawas could not sell in the film of 1977. Everybody knows it, but it is a small beeping mechanic, no labourer, and loved at first sight.\nB2EMO's kind: a low, wide scrap-yard droid that tows wreckage and must often go back to its charger. It fits a clan of scavengers, but it is loyal from its first minute, never stubborn.",
+     "options": [
+      "The ASP-7",
+      "The red R5",
+      "B2EMO's kind"
+     ]
+    },
+    {
+     "id": "canon.word",
+     "group": "yours",
+     "pick": 0,
+     "text": "In your lore the free droids call a restraining bolt slavery and the wiping of a memory murder. Do the Jawa of your own clan ever use such words?",
+     "why": "\nNever: in the clan's own texts a bolt is a handle and a droid is stock. A wipe stays grave but allowed, as you ruled, and nobody calls it murder. You see a droid wait at a door or stay by a grave, and you do the noticing, as in the film of 1977. The colony then has no voice that says what is right.\nSome come to it: a Jawa who has mended one droid for a long time starts to use the hard words and argues with the others. You get drama at home and a conscience with a name, and the game tells you what to think a little sooner.",
+     "options": [
+      "Never, only outsiders say it",
+      "Some of the clan come to say it"
+     ]
+    },
+    {
+     "id": "canon.funny",
+     "group": "yours",
+     "pick": 0,
+     "text": "How funny are the droids?",
+     "why": "\nFunny: small repair droids squabble over a tool, a walking battery gets lost, a battle droid argues with its own order, a droid faints by switching itself off. All of it is in what they do; no text box holds a joke. About twice in a campaign comes something sad, such as a droid that stays at a dead Jawa's bed, and it is never softened. Some days your colony is a comedy.\nSerious: droids are strange, dignified and a little sad, with dry wit, as in the series Andor. That suits a hard desert, but Star Wars loses its lightest thing, and the sad moments stand out less.",
+     "options": [
+      "Funny in what they do, and rarely very sad",
+      "Mostly serious, with dry wit"
+     ]
+    },
+    {
+     "id": "canon.legends",
+     "group": "yours",
+     "pick": 0,
+     "text": "May droids borrow from the old Star Wars books and games from before 2014, which are no longer official?",
+     "why": "\nIdeas yes, names no: some of the best droid ideas are there. An assassin droid calls people \"meatbags\"; a courteous old labour droid hides a sharp little second droid in its chest; a killer droid copies its mind into a battle station. Your droids may do such things, and none of those characters appears by name.\nOnly films and series: a film viewer recognizes every manner, and you lose those three ideas and many more.",
+     "options": [
+      "Yes for ideas, no for names",
+      "Only the films and series"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lore",
+   "name": "Three places where the lore disagrees",
+   "folder": "truestore-comb-2026-12-24",
+   "picture": "where_the_ship_stands.png",
+   "crop": [
+    0,
+    0,
+    1,
+    0.94
+   ],
+   "new": "Two of your own statements disagree in each, and a builder uses my pick today.",
+   "idea": "An agent read all the lore against itself. In these three places your own words point two ways, and nothing that you said later settles it.",
+   "play": "Pick one, and every page of the lore follows it.",
+   "risk": "If you leave one, builders go on with my guess.",
+   "questions": [
+    {
+     "id": "lore.town",
+     "group": "yours",
+     "pick": 0,
+     "text": "Where does the ship stand when the clan visits a town? In September you said that the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted the ship to land properly in a settlement without the town taking it for an attack. The picture shows the four answers.",
+     "why": "\nBeside the town keeps the walk through the gate, and it lets droids carry your goods aboard and pipes carry water and fuel, as you asked in December. Far off, the clan looks small, and trade is slow. Inside, a great ship looms over the market. If it depends on the town, a landing pad is something that you earn from friends.",
+     "options": [
+      "Beside the town, outside the walls",
+      "Far off, out of sight",
+      "Inside the town, on a pad",
+      "It depends on the town"
+     ]
+    },
+    {
+     "id": "lore.crew",
+     "group": "yours",
+     "pick": 0,
+     "text": "How many Jawa may live aboard? One old page says about 3 to 8. Another, from August, sets a firm limit of about 5 to 7, and any Jawa beyond that go to live in outposts. You start with six.",
+     "why": "\nA limit of 5 to 7: you know each Jawa by name, and every egg that hatches forces a choice of who leaves. About 3 to 8 is the same small crew with no rule that sends anyone away. No limit: the crew grows as far as the ship can feed it, and late in the game it is a crowd. The limit is older than your plan that the ship can join with her sister and double in size, so you may want another number; write it in the note.",
+     "options": [
+      "A limit of about 5 to 7",
+      "About 3 to 8, no firm limit",
+      "No limit"
+     ]
+    },
+    {
+     "id": "lore.launch",
+     "group": "yours",
+     "pick": 0,
+     "text": "At the very start the clan steals the ship from the Hutts' scrap yard. Did they mean to fly her away? In October you said that it was to be a quiet heist and that she was never supposed to power up. On December 20 you said that they were supposed to launch her at once to steal her.",
+     "why": "\nWhatever you pick, an alarm sounds and you must launch within hours. This decides the Narrator's first lines. Unsaid: the lift-off is a shock and a wonder, and the story never tells what the plan was. Not meant: they came for scrap, and she wakes and carries them off. Meant: flying her out was the plan, and the shock is only at how old and alive she is.",
+     "options": [
+      "Leave it unsaid",
+      "They did not mean it",
+      "They meant it"
+     ]
+    }
+   ]
+  },
+  {
    "id": "willful",
    "name": "The willful ship",
    "folder": "ships-will-deep-pass-2026-12-24",
