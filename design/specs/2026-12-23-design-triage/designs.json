@@ -600,7 +600,7 @@
    "name": "The ancient dangers",
    "folder": "ancient-dangers-deep-pass-2026-12-24",
    "picture": "mockups/one_place_three_times.png",
-   "new": "Your question of this morning: repaint the game's own ancient ruins, or shut them off and make ours?",
+   "new": "Two new questions at the end of the card: does tending a place count for your ship, and may a place be stopped half way?",
    "idea": "Every small ruin of the old builders still holds one thing in place, in a circle: cold, a dune, water, a herd. Take its heart, the machine part in the middle, for your ship, and it lets go.",
    "play": "Live beside it, or rob it.",
    "risk": "Work: about as much as two biome mods, by my guess.",
@@ -637,6 +637,22 @@
       0.985
      ],
      "text": "Your ship on the ground with four hearts aboard. Each does round her, in small, what its old place did: still sand, shade, frost, a line of guard posts. It ends when she lifts off."
+    },
+    {
+     "question": "dangers.tend",
+     "picture": "mockups/second_plans_1_works_of_peace.png",
+     "text": "One of the places, the Herd Ring. The lame beast to cull (green 2) is the tending, the heart is in the middle (pink 6), the locked store is at the side (gold 7).",
+     "crop": [
+      0.667,
+      0.347,
+      0.996,
+      0.657
+     ]
+    },
+    {
+     "question": "dangers.halfway",
+     "picture": "mockups/second_the_cistern_lets_go_in_three_turns.png",
+     "text": "The cistern: holding; first clamp, a sheet of water; second, a flood; heart out, an empty tank and a salt pan."
     }
    ],
    "links": [
@@ -644,6 +660,11 @@
      "folder": "ancient-dangers-deep-pass-2026-12-24",
      "file": "DEEP_PASS.md",
      "text": "The plan in words: near its end, \"Canon I would change\" lists one smaller change to your lore beside these questions"
+    },
+    {
+     "folder": "ancient-dangers-second-pass-2026-12-24",
+     "file": "look.html",
+     "text": "The second pass, with all its pictures (the two newest questions come from it)"
     }
    ],
    "questions": [
@@ -681,8 +702,31 @@
       "Yes, and the planet keeps count",
       "No, the place mends"
      ]
+    },
+    {
+     "id": "dangers.tend",
+     "group": "yours",
+     "pick": 0,
+     "text": "Does tending a place count for your ship, or only taking its heart?",
+     "why": "\n\nThe places: in my plan the small ruins on our lands become places of the Forsaken, the old builders, each still holding one thing still in a circle: cold, water, a dune, a herd. Each has a heart, the machine part in the middle. Take it for the ship and the place lets go of what it held. To tend a place is to do, once, the job its builders did there and nobody has done since (sweep a ring, clear a water spout, cull a lame beast): one to three hours. It opens the place's locked store, whose parts patch small damage on your ship, and the place holds more sharply for a season. A heart is far more than a patch: aboard, it does in small what the place did.\n\nYou said that adding her makers' old tech is \"seen as wonderful and helpful, restoring its 'wounds.'\" Your lore says that nine gods want the ship, the ship wants the planet, and under the nine her first purpose still runs: make a planet habitable.\n\nHere \"count\" means that the ship notices the act itself and is glad of it, not only of what you bring aboard.\n\nYes: tending serves that first purpose, as taking a heart heals her wounds, so the two things she wants pull against each other at every landing. A heart mends her and lets a piece of the world go; tending mends a piece of the world and leaves her wound open. Cost: one more thing of hers to design, since how she shows it is not written yet.\n\nNo: only hearts and ship parts count for her. Tending still opens the store and sharpens the place; it is then a kindness your crew does for the land and for itself. Cost: nothing in her pulls against robbing.\n\nMy pick: yes, because it puts two good things against each other in your own crew's hands.",
+     "options": [
+      "Yes, both count",
+      "No, only hearts and parts"
+     ]
+    },
+    {
+     "id": "dangers.halfway",
+     "group": "yours",
+     "pick": 0,
+     "text": "May a place be stopped half way?",
+     "why": "\n\nThe places: small places of the Forsaken, the old builders, each holding one thing still. The heart, the machine part that you can take for your ship, is held by three clamps, each an hour of work. The first clamp makes the place stir: a small harmless sample on the real ground. At a cistern, which holds water under a great lid, a sheet of water runs down its old channel for ten minutes. The second lets a real part go: a flood for an hour. The third frees the heart and the place lets go (whether for ever is the question about the price, above).\n\nYes: either of the first two clamps can be pushed back, or left open for good. With one open, nothing more happens. With two, what slipped stays slipped even if you push back: a cistern with a wet channel, or a ring of guard posts with every second post asleep. You also come upon places that somebody began to rob and did not finish. Cost: a gentler world, where the first clamp commits you to nothing.\n\nNo: nothing saves a place once its first clamp is open; it lets go in the end, slowly. A harder world: the first clamp is already the decision, and the samples are warnings and not trials.\n\nMy pick: yes, because the first two clamps let you look before you leap (the second already does some lasting harm), and the third still costs what it costs.",
+     "options": [
+      "Yes, it can be left half way",
+      "No, it lets go in the end"
+     ]
     }
-   ]
+   ],
+   "mark": "2 new questions"
   },
   {
    "id": "droids",
@@ -3246,7 +3290,7 @@
    "name": "The six Forsaken vaults",
    "folder": "forsaken-vaults-deep-pass-2026-12-24",
    "picture": "mockups/the_six_under_one_sun.png",
-   "new": "Six strongholds of the old builders with one rule: stay in the light, or the guns fire.",
+   "new": "Two new questions at the end of the card: are the machines blind in the light, and may your crew hold the switch house?",
    "idea": "The guns of a vault fire at whatever stays in the dark and at nothing that stands in the light: the three vaults in the sun held, the two lit by mirrors and lamps fell, and the sixth chose the dark.",
    "play": "Walk in light, or carry light in.",
    "risk": "A shadow must be plain to see at a glance.",
@@ -3261,6 +3305,22 @@
       1
      ],
      "text": "The sixth vault, from the air. The switches light it one part at a time. In the last picture the sleepers you woke (pink) put out the lamps over your crew (blue)."
+    },
+    {
+     "question": "vaults.blind",
+     "picture": "mockups/second_rooms_1_the_yard.png",
+     "text": "The blocked gate, seen from above: sand drifted through it, and five sweepers (purple) carrying it out in the sun.",
+     "crop": [
+      0.669,
+      0.646,
+      0.992,
+      0.944
+     ]
+    },
+    {
+     "question": "vaults.hold",
+     "picture": "mockups/second_plan_the_switch_house.png",
+     "text": "The switch house: eight switches (yellow), four frozen dead in its seats (white), and its own lamp (pale, lower right)."
     }
    ],
    "links": [
@@ -3268,6 +3328,11 @@
      "folder": "forsaken-vaults-deep-pass-2026-12-24",
      "file": "DEEP_PASS.md",
      "text": "The plan in words: near its end, \"Canon I would change\" lists three smaller changes to your lore beside these questions"
+    },
+    {
+     "folder": "forsaken-vaults-second-pass-2026-12-24",
+     "file": "look.html",
+     "text": "The second pass, with all its pictures (the two newest questions come from it)"
     }
    ],
    "questions": [
@@ -3305,8 +3370,31 @@
       "Yes, one jar in the world",
       "No, a fine weapon instead"
      ]
+    },
+    {
+     "id": "vaults.blind",
+     "group": "yours",
+     "pick": 0,
+     "text": "Are the machines of a vault blind in the light?",
+     "why": "\n\nThe place: a vault is a great round stronghold of the Forsaken, the old builders who made this world fit to live on. Six stand on the planet. Its wall guns fire at whatever stays in the dark and never at what stands in the light, so your crew walks in sunlight or carries light in. It also has machines: sweepers that clear out whatever lies in the dark, and guards that sleep on their feet until something wakes them. Until now the plan said only that a machine does not step into the light; this asks whether it can see there.\n\nBlind: a machine sees only what is in the dark. A sweeper's round may take it through the sun, where it notices nobody, so your crew can meet one safely before meeting it in the dark: sweepers carry sand out of a blocked gate right past you. A guard that the sun touches stops dead; a guard in a room whose stone roof lid is held open stands like a statue until the lid creeps shut; a mirror can hold the biggest guard still. Sweepers also lay out what they find in a row outside the walls, so a later visit finds your own dead there. Cost: light then protects you from machines as fully as from guns.\n\nNot blind: machines keep to the dark and see out of it. You keep one fright: your crew crosses a dark room on a narrow bar of sun while machines pace its edge, one cell away. You lose the safe meeting at the gate, the statue guard, the mirror trick, and the row of the dead (unless it is moved to a roofed gate).\n\nMy pick: blind, because one rule then covers guns and machines alike. You have not ruled on the pacing machines, though they are the kind of picture you have praised.",
+     "options": [
+      "Yes, blind in the light",
+      "No, they see out of the dark"
+     ]
+    },
+    {
+     "id": "vaults.hold",
+     "group": "yours",
+     "pick": 0,
+     "text": "May your crew hold the switch house against the woken, and turn the vault's guns on them?",
+     "why": "\n\nThe place: the sixth vault of the Forsaken stands where no sun ever comes, switched off, with builders lying frozen under it. Your crew can power it, light it and wake them: those are the woken. The switch house is a small house in its yard with eight switches, one for the lamps of each eighth of the round vault, and one lamp of its own that no switch puts out. The guns run on separate power, so an eighth that is switched off is dark and its guns are live. If you keep my pick in the sixth-vault question above, the woken climb up, take the switches and put the lamps out over your crew, one eighth at a time. If you pick another answer there, they never go for the switches and this question falls away.\n\nYes: a crew that gets to the house first, or takes it from them, can switch off the eighth where the woken walk, and the guns kill them. That is what they meant to do to you, with their own lock. The game neither praises nor blames; the narrator remembers. Cost: you let the player kill the people it woke.\n\nNo: your crew cannot turn the switches on them; once the woken are up, only their hands move the switches. Your crew can still run for the ship, stand in the light of lamps it brought from another vault, or never wake them.\n\nMy pick: yes. Your lore says victims and tyrants, and that neither cancels the other; this lets the player stand in both places within one hour.",
+     "options": [
+      "Yes, and the narrator remembers it",
+      "No, we cannot use them on the woken"
+     ]
     }
-   ]
+   ],
+   "mark": "2 new questions"
   },
   {
    "id": "spire",
