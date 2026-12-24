@@ -1,0 +1,1 @@
+A fresh clone of HanSolo onto agent storage did not finish in 10 minutes and was stopped by the background limit; the same clone with --sparse --reference /home/mandrake/hansolo was usable in about 2 minutes. Clone HanSolo with --reference, and commit new paths in a sparse clone with git add --sparse.
