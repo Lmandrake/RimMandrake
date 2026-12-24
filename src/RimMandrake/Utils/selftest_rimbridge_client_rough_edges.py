@@ -4,6 +4,7 @@ review, job consult-20261102-223828-1349121), each held by a case. No game, no r
   2 --list-tools beside --call does not skip the --yes-i-know-this-is-live acknowledgment;
   3 a timeout mid-body leaves the frame parseable: the next read gets it whole, and a later request drops it as abandoned;
   4 a marker whose pid is alive but was reused (another process start) reads as orphaned.
+Case 8: a test call that the companion refuses because it has not seen the new game yet is sent again.
 """
 import atexit
 import json
@@ -403,8 +404,32 @@ def defect7():
     return good
 
 
+def a_call_refused_while_a_new_game_is_not_seen_yet_is_sent_again():
+    early = {"success": False, "refused": True, "error": "REFUSED in the CAMPAIGN profile: loaded save unknown (the TPS lifecycle "
+             "has not entered this game (still loading, or the sampler faulted))"}
+    good, real, keep = [], C.time.sleep, C.NEW_GAME_S
+    slept = []
+    C.time.sleep = slept.append
+    try:
+        for replies, want, sent, label in (
+                ([early, early, {"success": True}], True, 3, "the answer of the third try comes back"),
+                ([dict(early, error="REFUSED in the CAMPAIGN profile: a listed canonical save")], False, 1, "another refusal stands at once"),
+                ([dict(early, refused=False)], False, 1, "a failed call that ran is never sent again")):
+            b, n = bridge(None), []
+            b._request = lambda method, params=None: (n.append(1), replies[min(len(n), len(replies)) - 1])[1]
+            out = b.call("jawa/map_info", check=False)
+            good.append(case("8: " + label, out.get("success") is want and len(n) == sent, (out, len(n))))
+        C.NEW_GAME_S = 0
+        b, n = bridge(None), []
+        b._request = lambda method, params=None: (n.append(1), early)[1]
+        good.append(case("8: a companion that never sees the game gives its refusal back", b.call("jawa/map_info", check=False) == early and len(n) == 1))
+    finally:
+        C.time.sleep, C.NEW_GAME_S = real, keep
+    return good
+
+
 def main():
-    good = defect1() + defect2() + defect3() + reviewed_transport_edges() + defect4() + defect5() + defect6() + defect7()
+    good = a_call_refused_while_a_new_game_is_not_seen_yet_is_sent_again() + defect1() + defect2() + defect3() + reviewed_transport_edges() + defect4() + defect5() + defect6() + defect7()
     clear_markers()
     print("%d/%d ok" % (sum(good), len(good)))
     return 0 if all(good) else 1

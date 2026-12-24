@@ -1128,6 +1128,17 @@ def _hold_time_notice(port):
         pass
 
 
+# After a new game is up, the companion needs a moment to see that no save was loaded; until then it refuses test tools as if on a
+# campaign save. Of five sites that HanSolo's scripts made on NomadH4, three failed in that gap (2026-12-24).
+# budget: danger=a companion that never sees the game holds each refused call; longest=5 s (NomadH4, 2026-12-24)
+NEW_GAME_S = 50.0
+
+
+def _too_early(out):
+    d = _reply_dict(out)[0]
+    return isinstance(d, dict) and d.get("refused") is True and "has not entered this game" in str(d.get("error"))
+
+
 def _far_game(port):
     """-> (name, machine) of the game on `port` whose process runs on another machine (NomadH1, Nomad), or None."""
     if _RIMFLOW_DIR not in sys.path:
@@ -1803,7 +1814,12 @@ class RimBridge:
                     return _rewrap(reply, result, _reply_dict(reply)[1])
         if tool == "rimworld/list_debug_action_children" and "offset" not in (params or {}):
             return self._debug_children_all_pages(params, check)
-        return self._call_one(tool, params, check)
+        out = self._call_one(tool, params, check)
+        t0 = time.time()
+        while _too_early(out) and time.time() - t0 < NEW_GAME_S:      # the refused call never ran: it is sent again
+            time.sleep(1)
+            out = self._call_one(tool, params, check)
+        return out
 
     def _debug_children_all_pages(self, params, check):
         """The server pages a debug-tree level (40 of 443 under Actions on 1.7); a caller that gives no offset gets
