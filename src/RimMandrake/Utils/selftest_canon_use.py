@@ -7,6 +7,7 @@ import datetime as dt
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -196,6 +197,47 @@ def t_a_page_that_cannot_be_read_is_told():
         "the daily reading records could not look, never green: %r" % saved)
 
 
+def t_a_source_in_another_repo_is_read_at_its_origin_main():
+    # Archmagi 2026-12-23: ~/hansolo stood behind its origin, and four true pages were told as red ("is gone")
+    base, root = tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
+    seed, stale, bare = (os.path.join(base, x) for x in ("seed", "stale", "bare.git"))
+    os.makedirs(seed)
+    git(seed, "init", "-qb", "main")
+    write(seed, "README", "x\n")
+    git(seed, "add", "README")
+    git(seed, "commit", "-qm", "one")
+    git(base, "clone", "-q", "--bare", seed, bare)
+    git(base, "clone", "-q", bare, stale)
+    cited = os.path.join(stale, "concepts", "Jawa", "DEEP.md")
+    full = write(root, JAWA, "# A page\n\n- The clan has six founders. [DEEP:2]\n\n## Keys\n\n| key | file |\n|---|---|\n"
+                             "| DEEP | `%s` |\n" % cited)
+    write(stale, "concepts/Jawa/DEEP.md", "\n".join(LORE) + "\n")
+    CP.pin(full, root)
+
+    def land(text):
+        write(seed, "concepts/Jawa/DEEP.md", text)
+        git(seed, "add", "concepts")
+        git(seed, "commit", "-qm", "deep")
+        git(seed, "push", "-q", bare, "main")
+        git(stale, "fetch", "-q")
+
+    def day():
+        out = tempfile.mkdtemp(dir=TMP.name)
+        rc, _ = quiet(CU.daily, root, out, os.path.join(out, "log.md"))
+        with open(os.path.join(out, "canon_pages.json"), encoding="utf-8") as fh:
+            return rc, json.load(fh)["pages"][JAWA]
+    chk(day() == (0, "green"), "a source that its repo has not landed yet is read from the disk")
+    land("\n".join(LORE) + "\n")
+    os.remove(cited)
+    chk(day() == (0, "green") and "RED" not in CU.brief_text(IT, "", "", root),
+        "a checkout behind its origin does not make a true page red")
+    write(stale, "concepts/Jawa/DEEP.md", "\n".join(LORE) + "\n")
+    land("# Lore\nFive founders.\n")
+    chk(day() == (0, "red"), "a source changed on origin/main is red, though the old checkout still holds the old text")
+    shutil.rmtree(stale)
+    chk(day() == (2, "could not look"), "a machine without the other repo could not look: neither green nor red")
+
+
 def t_a_landing_that_changes_a_cited_line_warns():
     import publish as P
     root = tree()
@@ -343,6 +385,7 @@ def main():
                t_the_job_s_name_decides_before_the_brief, t_a_fresh_start_role_gets_no_page,
                t_a_red_page_says_so_in_the_brief, t_a_launch_never_fails_on_the_pages,
                t_one_log_line_for_a_changed_source, t_a_page_that_cannot_be_read_is_told,
+               t_a_source_in_another_repo_is_read_at_its_origin_main,
                t_a_landing_that_changes_a_cited_line_warns, t_the_worker_s_answer_is_kept,
                t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts):

@@ -106,10 +106,42 @@ def pages_for(title, brief="", root=REPO):
     return ["%s/%s" % (CP.PAGES, p) for p in got]
 
 
+def _git(top, *args):
+    r = subprocess.run(["git", "-C", top, *args], capture_output=True, timeout=120)     # budget: danger=a hung git holds a launch or the end of a landing; longest=1s
+    return r.returncode, r.stdout.decode("utf-8", "replace")
+
+
+def _lines(text):
+    return [line.rstrip("\r") for line in text.lstrip("\ufeff").split("\n")[:-1 if text.endswith("\n") else None]]
+
+
+def _source(root):
+    """-> the reader of a cited file for CP.findings. A file of this tree is read from the disk. A file of another repo
+    (~/hansolo) is read at that repo's origin/main: its checkout here can stand behind, or hold another writer's draft. A
+    file that its origin/main does not hold yet is read from the disk."""
+    def read(path):
+        full = os.path.join(root, path)
+        if not os.path.isabs(path):
+            return CP.read_lines(full)
+        folder = os.path.dirname(full)
+        while not os.path.isdir(folder):
+            folder = os.path.dirname(folder)
+        rc, top = _git(folder, "rev-parse", "--show-toplevel")
+        if rc == 0:
+            top = top.rstrip("\n")
+            rc, text = _git(top, "show", "origin/main:" + os.path.relpath(os.path.realpath(full), os.path.realpath(top)))
+            if rc == 0:
+                return _lines(text)
+        elif not os.path.isfile(full):
+            raise CP.CouldNotLook("this machine has no repo that holds %s" % path)
+        return CP.read_lines(full)
+    return read
+
+
 def _red_words(root, page):
     """-> "" for a green page, else what the reader of the page must know."""
     try:
-        reds = CP.findings(os.path.join(root, page), root)[0]
+        reds = CP.findings(os.path.join(root, page), root, _source(root))[0]
     except CP.CouldNotLook as e:
         return " (its check could not look: %s)" % e
     if not reds:
@@ -329,7 +361,7 @@ def daily(root, out_dir, log_path, now=None, force=False):
     for full in CP.page_files(root):
         page = "%s/%s" % (CP.PAGES, os.path.basename(full))
         try:
-            reds = CP.findings(full, root)[0]
+            reds = CP.findings(full, root, _source(root))[0]
             pages[page] = "red" if reds else "green"
             if reds:
                 lines.append("CANON PAGE RED: %s: %s. %s." % (page, _changed(reds), _repair(page)))
@@ -352,20 +384,16 @@ def daily(root, out_dir, log_path, now=None, force=False):
 def after_publish(top, base, head, sha):
     """-> the warning of a landing whose own commits base..head changed a line that a page cites, or "". The text is read as
     it landed, at `sha`. A change that another writer landed in between is that writer's warning."""
-    def git(*args):
-        r = subprocess.run(["git", "-C", top, *args], capture_output=True, timeout=120)     # budget: danger=a hung git holds the end of a landing; longest=1s
-        return r.returncode, r.stdout.decode("utf-8", "replace")
-
-    rc, names = git("diff", "--name-only", "--no-renames", "-z", base, head)
+    rc, names = _git(top, "diff", "--name-only", "--no-renames", "-z", base, head)
     if rc:
         raise CP.CouldNotLook("git could not compare %s and %s" % (base[:12], head[:12]))
     changed = set(names.split("\0"))
 
     def landed(path):
-        rc, text = git("show", "%s:%s" % (sha, path))
+        rc, text = _git(top, "show", "%s:%s" % (sha, path))
         if rc:
             raise FileNotFoundError(path)
-        return [line.rstrip("\r") for line in text.lstrip("\ufeff").split("\n")[:-1 if text.endswith("\n") else None]]
+        return _lines(text)
 
     out = []
     for full in CP.page_files(top):
