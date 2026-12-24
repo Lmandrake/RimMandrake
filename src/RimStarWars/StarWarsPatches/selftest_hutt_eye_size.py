@@ -29,7 +29,9 @@ def run(op, defs):
     """RimWorld's FindMod, Sequence, Conditional, Add and Replace, on a tree of Defs."""
     kind = op.get("Class")
     if kind == "PatchOperationFindMod":
-        run(op.find("match"), defs)
+        nxt = op.find("match" if NAME in [li.text for li in op.findall("mods/li")] else "nomatch")
+        if nxt is not None:
+            run(nxt, defs)
     elif kind == "PatchOperationSequence":
         for li in op.find("operations").iterchildren("li"):
             run(li, defs)
@@ -73,6 +75,26 @@ def main():
     for n in ours:
         check("%s draws two eyes at 0.30" % n, got[n] == ["0.30", "0.30"], got[n])
     check("an eye gene that no Hutt has keeps the donor's size", got["Eyes_Clay_Reptile"] == ["0.21", "0.21"], got["Eyes_Clay_Reptile"])
+    nested_fa = etree.fromstring(
+        '<Operation Class="PatchOperationFindMod"><mods><li>%s</li></mods>'
+        '<match Class="PatchOperationFindMod"><mods><li>[NL] Facial Animation - WIP</li></mods>'
+        '<match Class="PatchOperationReplace"><xpath>/Defs/GeneDef[defName="Eyes_FireRed_Reptile"]/renderNodeProperties/li/drawSize</xpath>'
+        '<value><drawSize>0.30</drawSize></value></match></match></Operation>' % NAME)
+    d_fa = donor_form(["Eyes_FireRed_Reptile"])
+    run(nested_fa, d_fa)
+    fa_sizes = [d.text for d in d_fa.getroot().findall("GeneDef/renderNodeProperties/li/drawSize")]
+    check("run() skips a nested FindMod for an inactive mod (e.g. Facial Animation)", fa_sizes == ["0.21", "0.21"], fa_sizes)
+    nomatch_only = etree.fromstring(
+        '<Operation Class="PatchOperationFindMod"><mods><li>[NL] Facial Animation - WIP</li></mods>'
+        '<nomatch Class="PatchOperationReplace"><xpath>/Defs/GeneDef[defName="Eyes_FireRed_Reptile"]/renderNodeProperties/li/drawSize</xpath>'
+        '<value><drawSize>0.30</drawSize></value></nomatch></Operation>')
+    d_nm = donor_form(["Eyes_FireRed_Reptile"])
+    try:
+        run(nomatch_only, d_nm)
+        nm_sizes = [d.text for d in d_nm.getroot().findall("GeneDef/renderNodeProperties/li/drawSize")]
+    except Exception as e:
+        nm_sizes = "%s: %s" % (type(e).__name__, e)
+    check("run() handles a FindMod with only nomatch without crashing", nm_sizes == ["0.30", "0.30"], nm_sizes)
     if os.path.isdir(DONOR):
         real = {}
         for f in glob.glob(os.path.join(DONOR, "Versions", "1.7", "Defs", "**", "*.xml"), recursive=True):

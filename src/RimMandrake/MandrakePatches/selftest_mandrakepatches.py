@@ -70,12 +70,11 @@ def ghost_target_ops(patch_dir):
             if re.match(r"^/?Defs/[A-Za-z_]\w*\.\w+", xp) and not under_findmod:
                 out.append((fn, xp))
             return
-        guard = under_findmod or c == "FindMod"
         for k in ("match", "nomatch"):
             for x in e.findall(k):
-                walk(x, fn, guard)
+                walk(x, fn, under_findmod or (c == "FindMod" and k == "match"))
         for li in e.findall("operations/li"):
-            walk(li, fn, guard)
+            walk(li, fn, under_findmod)
 
     for fn in sorted(os.listdir(patch_dir)):
         if fn.endswith(".xml"):
@@ -360,13 +359,13 @@ def cai_fog_check():
     for name, a, b, c, d in breaks:
         check("break: %s is reported" % name, len(cai_fog_problems(a, b, c, d, cs)) >= 1)
     if not os.path.exists(CAI_DLL):
-        print("skip  CAI members vs installed CombatAI.dll: %s not readable (UNMEASURED)" % CAI_DLL)
+        unread("CAI members vs installed CombatAI.dll: %s not readable" % CAI_DLL)
         return
     try:
         import lint_harmony_targets as lht       # ECMA-335 tables via dnfile, never a string grep
         index = {"types": lht.index_dll(CAI_DLL)}
     except ImportError:
-        print("skip  CAI members vs installed CombatAI.dll: dnfile missing (UNMEASURED)")
+        unread("CAI members vs installed CombatAI.dll: dnfile missing")
         return
     m = CAI_MEMBERS
     want = [(m["FinderType"], "field", m["FinderSettingsField"]), (m["FinderType"], "field", m["FinderModField"]),
@@ -443,15 +442,15 @@ def null_guard_check():
         check("vanilla still derefs thingClass unguarded (the guard is still needed)",
               "item.thingClass.SameOrSubclassOf<Book>()" in dec, RW_DECOMP)
     else:
-        print("skip  vanilla decomp not readable (UNMEASURED): %s" % RW_DECOMP)
+        unread("null guard: vanilla decomp not readable: %s" % RW_DECOMP)
     if not os.path.exists(RW_DLL):
-        print("skip  guard target vs Assembly-CSharp.dll: not readable (UNMEASURED)")
+        unread("guard target vs Assembly-CSharp.dll: not readable")
         return
     try:
         import lint_harmony_targets as lht
         index = {"types": lht.index_dll(RW_DLL)}
     except ImportError:
-        print("skip  guard target vs Assembly-CSharp.dll: dnfile missing (UNMEASURED)")
+        unread("guard target vs Assembly-CSharp.dll: dnfile missing")
         return
     check("guard target exists in the installed Assembly-CSharp.dll", lht.has_member(index, *NTC_TARGET)[0] == "OK",
           lht.has_member(index, *NTC_TARGET))
@@ -518,15 +517,15 @@ def cut_drug_guard_check():
         check("vanilla still prunes only a null drug (the repair is still needed)",
               "x == null || x.drug == null" in dec and "IsDrug)" not in dec.split("PostLoadInit", 1)[-1].split("InitializeIfNeeded", 1)[0], CDG_DECOMP)
     else:
-        print("skip  vanilla decomp not readable (UNMEASURED): %s" % CDG_DECOMP)
+        unread("cut-drug repair: vanilla decomp not readable: %s" % CDG_DECOMP)
     if not os.path.exists(RW_DLL):
-        print("skip  repair target vs Assembly-CSharp.dll: not readable (UNMEASURED)")
+        unread("repair target vs Assembly-CSharp.dll: not readable")
         return
     try:
         import lint_harmony_targets as lht
         index = {"types": lht.index_dll(RW_DLL)}
     except ImportError:
-        print("skip  repair target vs Assembly-CSharp.dll: dnfile missing (UNMEASURED)")
+        unread("repair target vs Assembly-CSharp.dll: dnfile missing")
         return
     check("repair target exists in the installed Assembly-CSharp.dll",
           lht.has_member(index, "RimWorld.DrugPolicy", "method", "ExposeData")[0] == "OK")
@@ -648,6 +647,68 @@ def metal_nonflammable_check():
           {"Steel", "RSW_Durasteel", "RM_Lanternstone"} <= set(hit) and len(hit) >= 40, "%d covered; sample %s" % (len(hit), hit[:5]))
 
 
+def unmeasured_paths_check():
+    """Missing external inputs (DLLs, decomp files, dnfile) in cai_fog_check, null_guard_check, and
+    cut_drug_guard_check must record via unread() so main() exits UE.UNMEASURED_RC rather than 0."""
+    import contextlib
+    import io
+    global CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL
+
+    class _BlockLht:
+        def find_spec(self, fullname, path, target=None):
+            if fullname == "lint_harmony_targets":
+                raise ImportError("blocked for test")
+            return None
+
+    def probe(fn, *, cai=None, rw_decomp=None, cdg_decomp=None, rw_dll=None, block_lht=False):
+        global CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL
+        saved = (list(FAILS), list(UNREAD), CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL,
+                 sys.modules.get("lint_harmony_targets"), list(sys.meta_path))
+        blocker = _BlockLht()
+        try:
+            FAILS[:] = []
+            UNREAD[:] = []
+            if cai is not None:
+                CAI_DLL = cai
+            if rw_decomp is not None:
+                RW_DECOMP = rw_decomp
+            if cdg_decomp is not None:
+                CDG_DECOMP = cdg_decomp
+            if rw_dll is not None:
+                RW_DLL = rw_dll
+            if block_lht:
+                sys.modules.pop("lint_harmony_targets", None)
+                sys.meta_path.insert(0, blocker)
+            with contextlib.redirect_stdout(io.StringIO()):
+                fn()
+            return list(UNREAD)
+        finally:
+            FAILS[:] = saved[0]
+            UNREAD[:] = saved[1]
+            CAI_DLL, RW_DECOMP, CDG_DECOMP, RW_DLL = saved[2:6]
+            if saved[6] is not None:
+                sys.modules["lint_harmony_targets"] = saved[6]
+            else:
+                sys.modules.pop("lint_harmony_targets", None)
+            sys.meta_path[:] = saved[7]
+
+    missing = os.path.join(HERE, "__nonexistent_resource__")
+    u1 = probe(cai_fog_check, cai=missing)
+    check("unmeasured: cai_fog_check records unread when CAI_DLL is absent", len(u1) == 1, u1)
+    u2 = probe(cai_fog_check, cai=__file__, block_lht=True)
+    check("unmeasured: cai_fog_check records unread when dnfile is missing", len(u2) == 1, u2)
+    u3 = probe(null_guard_check, rw_decomp=missing, rw_dll=missing)
+    check("unmeasured: null_guard_check records unread when RW_DECOMP and RW_DLL are absent", len(u3) == 2, u3)
+    u4 = probe(null_guard_check, rw_decomp=missing, rw_dll=__file__, block_lht=True)
+    check("unmeasured: null_guard_check records unread when dnfile is missing",
+          len(u4) == 2 and any("dnfile" in s for s in u4), u4)
+    u5 = probe(cut_drug_guard_check, cdg_decomp=missing, rw_dll=missing)
+    check("unmeasured: cut_drug_guard_check records unread when CDG_DECOMP and RW_DLL are absent", len(u5) == 2, u5)
+    u6 = probe(cut_drug_guard_check, cdg_decomp=missing, rw_dll=__file__, block_lht=True)
+    check("unmeasured: cut_drug_guard_check records unread when dnfile is missing",
+          len(u6) == 2 and any("dnfile" in s for s in u6), u6)
+
+
 def main():
     spec = importlib.util.spec_from_file_location("mp_v", os.path.join(HERE, "validation.py"))
     v = importlib.util.module_from_spec(spec)
@@ -673,6 +734,7 @@ def main():
     cut_drug_guard_check()
     log_spam_check()
     metal_nonflammable_check()
+    unmeasured_paths_check()
     ghosts =ghost_target_ops(os.path.join(HERE, "Patches"))
     check("shipped Patches/: no op on a mod-namespaced def sits outside a FindMod", ghosts == [], ghosts)
     tmp0 = tempfile.mkdtemp()
@@ -682,6 +744,11 @@ def main():
             '<nomatch Class="PatchOperationAdd"><xpath>/Defs/FA.D[defName="X"]</xpath><value><P></P></value></nomatch></Operation></Patch>')
         got = ghost_target_ops(tmp0)
         check("break: an unguarded Conditional/nomatch Add on a mod def is reported", len(got) == 1, got)
+        open(os.path.join(tmp0, "Ghost.xml"), "w").write(
+            '<Patch><Operation Class="PatchOperationFindMod"><mods><li>M</li></mods><nomatch Class="PatchOperationAdd">'
+            '<xpath>/Defs/FA.D[defName="X"]</xpath><value><P></P></value></nomatch></Operation></Patch>')
+        got = ghost_target_ops(tmp0)
+        check("break: a FindMod/nomatch Add on a mod def is reported", len(got) == 1, got)
         open(os.path.join(tmp0, "Ghost.xml"), "w").write(
             '<Patch><Operation Class="PatchOperationFindMod"><mods><li>M</li></mods><match Class="PatchOperationConditional">'
             '<xpath>/Defs/FA.D[defName="X"]/P</xpath><nomatch Class="PatchOperationAdd"><xpath>/Defs/FA.D[defName="X"]</xpath>'
