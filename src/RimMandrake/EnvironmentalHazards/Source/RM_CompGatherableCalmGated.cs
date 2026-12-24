@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -159,18 +160,36 @@ namespace RimMandrake.EnvironmentalHazards
             return false;
         }
 
+        // ONE_CLICK_KEYS: RM_EnvHaz_Pane_*_Frightened, RM_EnvHaz_Pane_*_Filling, RM_EnvHaz_Pane_*_Full
         public override string CompInspectStringExtra()
         {
             if (!base.Active)
             {
                 return null;
             }
-            string calmLine = "RM_ThornbugCalm".Translate() + ": " + calm.ToStringPercent();
-            if (calm < Props.calmFloor)
+            string key = calm < Props.calmFloor ? "RM_EnvHaz_Pane_CalmGated_Frightened"
+                : Fullness >= 1f ? "RM_EnvHaz_Pane_CalmGated_Full"
+                : "RM_EnvHaz_Pane_CalmGated_Filling";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Calm".Translate(), calm.ToStringPercent(),
+                "RM_EnvHaz_Card_CalmReport".Translate(Props.calmFloor.ToStringPercent()), 0);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Fright".Translate(),
+                "RM_EnvHaz_Card_FrightValue".Translate(Props.fearRadius.ToString("0.#")),
+                (RM_EnvironmentalHazardsSettings.thornbugFearLocalOnly ? "RM_EnvHaz_Card_FrightReport" : "RM_EnvHaz_Card_FrightReportMap").Translate(), 1);
+            int givesAgain = Mathf.CeilToInt(Props.calmFloor * Props.calmRecoveryTicks);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Settles".Translate(),
+                "RM_EnvHaz_Card_SettlesValue".Translate(Props.calmRecoveryTicks.ToStringTicksToPeriod()),
+                "RM_EnvHaz_Card_SettlesReport".Translate(givesAgain.ToStringTicksToPeriod()), 2);
+            StatDrawEntry yields = RM_EnvPaneText.Yields(parent, Props.gatherDef, Props.gatherAmount, Props.gatherIntervalDays,
+                "RM_EnvHaz_Card_YieldsCalmReport".Translate(), 3);
+            if (yields != null)
             {
-                calmLine += " (" + "RM_ThornbugDry".Translate() + ")";
+                yield return yields;
             }
-            return calmLine;
         }
 
         public override void PostExposeData()

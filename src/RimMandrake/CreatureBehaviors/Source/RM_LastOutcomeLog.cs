@@ -6,7 +6,7 @@ namespace RimMandrake.CreatureBehaviors
     /// <summary>CREATURE_BEHAVIOR_LAST_OUTCOME_1 (CB-7). What a behaviour comp last decided and why, kept as a short code
     /// the way RM_CompTetherPull keeps tetherLastOutcome, so a test script reads the answer instead of watching for it.
     /// A repeat of the same code only bumps a count (a lure that declines every scan does not rewrite the tick).
-    /// Shown in the inspect string and readable as Code/Count/Tick.</summary>
+    /// Readable as Code/Count/Tick; shown in the inspect string only in developer mode.</summary>
     public class RM_LastOutcomeLog : IExposable
     {
         private string code = "";
@@ -49,14 +49,15 @@ namespace RimMandrake.CreatureBehaviors
             log.Record(newCode);
         }
 
+        /// <summary>The debug line, or null for a player: which rule fired is a fact about the code, not the creature.</summary>
         public static string InspectLine(RM_LastOutcomeLog log)
         {
-            if (!RM_CreatureBehaviorsSettings.lastOutcomeInspectEnabled || log == null || log.code.NullOrEmpty())
+            if (!Prefs.DevMode || !RM_CreatureBehaviorsSettings.lastOutcomeInspectEnabled || log == null || log.code.NullOrEmpty())
             {
                 return null;
             }
             int ago = (Find.TickManager != null ? Find.TickManager.TicksGame : 0) - log.sinceTick;
-            return "Last decision: " + log.code + (log.count > 1 ? " (x" + log.count + ")" : "") + ", since " + ago.ToStringTicksToPeriod() + " ago";
+            return "RM_Dev_LastDecision".Translate(log.code, log.count, ago.ToStringTicksToPeriod());
         }
     }
 }

@@ -914,9 +914,9 @@ namespace RimMandrake.CreatureBehaviors
             }
             if (Group(list, "Drum-lure and heat-burst ambush", new[] { "lastOutcomeInspectEnabled", "drumLureEnabled", "drumLureChanceMultiplier" }, new[] { "DrumLure", "HeatBurstPredator", "AggroSeverity" }))
             {
-                list.CheckboxLabeled("Show each creature's last decision when inspected", ref lastOutcomeInspectEnabled,
+                list.CheckboxLabeled("Record each creature's last decision (developer mode)", ref lastOutcomeInspectEnabled,
                     "Drum-lurers, aquatic ambushers, heat-burst hunters and alarm sources note what they last decided and why "
-                  + "(declined, lunge, cooldown...) and show it in the inspect text. Text only; takes effect now. Off: nothing is recorded.");
+                  + "(declined, lunge, cooldown...) . The inspect text shows it only while developer mode is on. Text only; takes effect now. Off: nothing is recorded.");
                 list.CheckboxLabeled("Drum-lure ambush", ref drumLureEnabled,
                     "A lure predator stops calling victims closer with a false vibration signal; any "
                   + "victim already mid-compulsion is released immediately (they just keep walking "

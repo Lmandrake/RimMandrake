@@ -172,11 +172,15 @@ namespace RimMandrake.EnvironmentalHazards
 
         public override string CompInspectStringExtra()
         {
-            if (!Igniting)
-            {
-                return null;
-            }
-            return "RM_MoatIgniting".Translate() + ": " + pendingIgnition.Count;
+            return Igniting ? RM_EnvPaneText.Line(parent, "RM_EnvHaz_Pane_FloodIgniter_Igniting") : null;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_FireRuns".Translate(),
+                "RM_EnvHaz_Card_FireRunsValue".Translate(Props.cellsPerSecond.ToString("0.#")), "RM_EnvHaz_Card_FireRunsReport".Translate(), 0);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_LongestMoat".Translate(), RM_EnvPaneText.Cells(Props.maxCells),
+                "RM_EnvHaz_Card_LongestMoatReport".Translate(), 1);
         }
     }
 }

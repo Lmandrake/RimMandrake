@@ -145,12 +145,9 @@ namespace RimMandrake.EnvironmentalHazards
                 return null;
             }
 
-            // Literal, not a translation key: this mod ships no Languages/
-            // folder, and a missing key renders as a red error string in the
-            // inspect pane rather than degrading quietly.
             if (Props.requiresPower && !HasPower())
             {
-                return "Gas emitter: no power";
+                return RM_EnvPaneText.Line(parent, "RM_EnvHaz_Pane_GasEmitter_NoPower");
             }
 
             return null;

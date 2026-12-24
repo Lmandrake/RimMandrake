@@ -382,11 +382,29 @@ namespace RimMandrake.CreatureBehaviors
 
         public override string CompInspectStringExtra()
         {
-            string s = !CanWork ? "Idle."
-                : target != null ? "Reeling in " + target.LabelShort + "."
-                : CoolingDown ? "Re-coiling the line: " + CooldownTicksLeft.ToStringTicksToPeriod() + "."
-                : "Ready. Range " + Tuning.range.ToString("0") + " cells.";
-            return s + "\nLines thrown " + pulls + ", snapped " + snaps + ".";
+            if (parent is RM_Building_TractionLance lance && lance.HasOwnPaneLine)
+            {
+                return null; // the lance is off, uncrewed or unrigged, and says so itself
+            }
+            return !CanWork ? "RM_Pane_Tether_Idle".Translate()
+                : target != null ? "RM_Pane_Tether_Reeling".Translate(target.Named("PAWN"))
+                : CoolingDown ? "RM_Pane_Tether_Coiling".Translate(CooldownTicksLeft.ToStringTicksToPeriod())
+                : "RM_Pane_Tether_Ready".Translate();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            RM_TetherTuning tune = Tuning;
+            yield return RM_PaneText.Row(parent, "RM_Card_Tether_Reach".Translate(), RM_PaneText.Cells(tune.range),
+                "RM_Card_Tether_ReachReport".Translate(), 0);
+            yield return RM_PaneText.Row(parent, "RM_Card_Tether_Heaviest".Translate(), tune.maxMass.ToStringMass(),
+                "RM_Card_Tether_HeaviestReport".Translate(tune.maxBodySize.ToString("0.##")), 1);
+            yield return RM_PaneText.Row(parent, "RM_Card_Tether_Winding".Translate(), "RM_Card_Tether_WindingValue".Translate(tune.cooldownSeconds.ToString("0.#")),
+                "RM_Card_Tether_WindingReport".Translate(), 2);
+            yield return RM_PaneText.Row(parent, "RM_Card_Tether_Thrown".Translate(), pulls.ToString(),
+                "RM_Card_Tether_ThrownReport".Translate(), 3);
+            yield return RM_PaneText.Row(parent, "RM_Card_Tether_Snapped".Translate(), snaps.ToString(),
+                "RM_Card_Tether_SnappedReport".Translate(), 4);
         }
 
         public override void PostDrawExtraSelectionOverlays()

@@ -58,7 +58,7 @@ namespace RimMandrake.EnvironmentalHazards
         public DamageDef trapDamageDef;
 
         /// <summary>S6b: this instance is a derrick/pump, not a dig shaft —
-        /// content-facing distinction only (inspect string, disarm gating);
+        /// content-facing distinction only (disarm gating);
         /// the mechanic is identical. Per spec: "same comp, different yield
         /// table, so derricks and dig shafts share one class."</summary>
         public bool isPumpVariant;
@@ -89,6 +89,10 @@ namespace RimMandrake.EnvironmentalHazards
 
     public class RM_CompWorkedLottery : ThingComp
     {
+        // Proposed: how long the fuse sounds to somebody who heard the click. Ticks at normal speed.
+        private const int LongFuseTicks = 10 * GenTicks.TicksPerRealSecond;
+        private const int ShortFuseTicks = 5 * GenTicks.TicksPerRealSecond;
+
         private float portionProgress;
         private int stratumDepth;
         private int trapFuseTicksRemaining = -1;
@@ -222,7 +226,7 @@ namespace RimMandrake.EnvironmentalHazards
             }
             trapFuseTicksRemaining = Props.trapFuseTicks;
             // Telegraph per the sheet ("the click"): CompInspectStringExtra
-            // surfaces the countdown below. A click SoundDef and a pause-
+            // says it below, and the card row counts it down. A click SoundDef and a pause-
             // letter are content/audio authoring, not an engine mechanism —
             // left for the full build.
         }
@@ -276,13 +280,50 @@ namespace RimMandrake.EnvironmentalHazards
 
         public override string CompInspectStringExtra()
         {
-            string label = Props.isPumpVariant ? "RM_LotteryPumpDepth" : "RM_LotteryStratumDepth";
-            string result = label.Translate() + ": " + stratumDepth;
-            if (TrapArmed)
+            string key = TrapArmed && trapFuseTicksRemaining > LongFuseTicks ? "RM_EnvHaz_Pane_Lottery_FuseLong"
+                : TrapArmed && trapFuseTicksRemaining > ShortFuseTicks ? "RM_EnvHaz_Pane_Lottery_FuseMid"
+                : TrapArmed ? "RM_EnvHaz_Pane_Lottery_FuseShort"
+                : stratumDepth == 0 ? "RM_EnvHaz_Pane_Lottery_New"
+                : stratumDepth >= Props.beastWakeStratumThreshold ? "RM_EnvHaz_Pane_Lottery_Deep"
+                : "RM_EnvHaz_Pane_Lottery_Dug";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        private bool TableHoldsTraps
+        {
+            get
             {
-                result += "\n" + "RM_LotteryTrapArmed".Translate() + ": " + trapFuseTicksRemaining;
+                return Props.table?.strata != null && Props.table.strata.Exists(s => s.rows != null && s.rows.Exists(r => r.isTrap));
             }
-            return result;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Depth".Translate(), stratumDepth.ToString(),
+                "RM_EnvHaz_Card_DepthReport".Translate(), 0);
+            if (TableHoldsTraps)
+            {
+                if (Props.trapWeightMultiplierPerStratum > 1f)
+                {
+                    yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Charges".Translate(), "RM_EnvHaz_Card_ChargesValue".Translate(),
+                        "RM_EnvHaz_Card_ChargesReport".Translate(Props.trapWeightMultiplierPerStratum.ToString("0.##")), 1);
+                }
+                string fuse = Seconds(Props.trapFuseTicks);
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Fuse".Translate(),
+                    TrapArmed ? "RM_EnvHaz_Card_FuseValueLit".Translate(Seconds(trapFuseTicksRemaining), fuse) : "RM_EnvHaz_Card_FuseValue".Translate(fuse),
+                    "RM_EnvHaz_Card_FuseReport".Translate(), 2);
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Blast".Translate(), RM_EnvPaneText.Cells(Props.trapExplosionRadius),
+                    "RM_EnvHaz_Card_BlastReport".Translate(), 3);
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Disarm".Translate(),
+                    "RM_EnvHaz_Card_DisarmValue".Translate(Props.disarmSkillThreshold), "RM_EnvHaz_Card_DisarmReport".Translate(), 4);
+            }
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Sleeper".Translate(),
+                "RM_EnvHaz_Card_SleeperValue".Translate(Props.beastWakeStratumThreshold + 1), "RM_EnvHaz_Card_SleeperReport".Translate(), 5);
+        }
+
+        private static string Seconds(int ticks)
+        {
+            return Mathf.CeilToInt((float)ticks / GenTicks.TicksPerRealSecond).ToString();
         }
     }
 }

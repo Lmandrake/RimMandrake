@@ -143,8 +143,15 @@ namespace RimMandrake.CreatureBehaviors
 
         public override string CompInspectStringExtra()
         {
-            if (!Enabled) return "Switched off in Mod Settings.";
-            return (target != null ? "Dragging " + target.LabelShort + "." : "Ready.") + " Hooked " + hooked + " so far.";
+            if (!Enabled) return "RM_Pane_SalvageWinch_Off".Translate();
+            return target != null ? "RM_Pane_SalvageWinch_Dragging".Translate(target.Named("THING"))
+                : "RM_Pane_SalvageWinch_Ready".Translate();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return RM_PaneText.Row(parent, "RM_Card_SalvageWinch_Hooked".Translate(), hooked.ToString(),
+                "RM_Card_SalvageWinch_HookedReport".Translate(), 0);
         }
 
         public override void PostDrawExtraSelectionOverlays()

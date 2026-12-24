@@ -32,7 +32,71 @@ namespace RimMandrake.CreatureBehaviors
 
 		private void Note(string code) { RM_LastOutcomeLog.Record(ref outcome, code); }
 
-		public override string CompInspectStringExtra() { return RM_LastOutcomeLog.InspectLine(outcome); }
+		// Tick this source last roused itself; -1 when it never has.
+		private int lastRousedTick = -1;
+
+		public override string CompInspectStringExtra() { return RM_PaneText.WithDevLine(PaneLine(), outcome); }
+
+		// Only a creature that rouses itself has something to show; a building that opens has its own look.
+		private string PaneLine()
+		{
+			Pawn pawn = RM_PaneText.ActivePawn(parent);
+			if (pawn == null || !(Props.response is RM_ReactionResponseRule_ActivateSelf rule))
+			{
+				return null;
+			}
+			if (IsRoused(pawn, rule))
+			{
+				return "RM_Pane_ReactionSource_Roused".Translate();
+			}
+			if (!RM_CreatureBehaviorsSettings.reactionSourceSpawnEnabled)
+			{
+				return "RM_Pane_ReactionSource_Off".Translate();
+			}
+			bool rootedAgain = lastRousedTick >= 0 && Find.TickManager.TicksGame - lastRousedTick < Props.cooldownTicks;
+			return rootedAgain ? "RM_Pane_ReactionSource_RootedAgain".Translate() : "RM_Pane_ReactionSource_Rooted".Translate();
+		}
+
+		private static bool IsRoused(Pawn pawn, RM_ReactionResponseRule_ActivateSelf rule)
+		{
+			return pawn.MentalStateDef != null && pawn.MentalStateDef == rule.mentalState;
+		}
+
+		private void Respond(RM_ReactionEvent evt)
+		{
+			Props.response?.Respond(evt, parent);
+			if (parent is Pawn pawn && Props.response is RM_ReactionResponseRule_ActivateSelf rule && IsRoused(pawn, rule))
+			{
+				lastRousedTick = Find.TickManager.TicksGame;
+			}
+		}
+
+		public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+		{
+			if (!RM_CreatureBehaviorsSettings.reactionSourceSpawnEnabled)
+			{
+				yield break;
+			}
+			int budget = Mathf.RoundToInt(Props.eventBudget * Mathf.Max(0f, RM_CreatureBehaviorsSettings.reactionSourceBudgetMultiplier));
+			string quiet = Props.cooldownTicks.ToStringTicksToPeriod();
+			if (Props.propagation is RM_ReactionPropagationRule_SameKindWithinRadius near)
+			{
+				yield return RM_PaneText.Row(parent, "RM_Card_ReactionSource_Neighbors".Translate(), RM_PaneText.Cells(near.radius),
+					"RM_Card_ReactionSource_NeighborsReport".Translate(budget), 0);
+			}
+			if (Props.response is RM_ReactionResponseRule_ActivateSelf)
+			{
+				yield return RM_PaneText.Row(parent, "RM_Card_ReactionSource_Settles".Translate(), quiet,
+					"RM_Card_ReactionSource_SettlesReport".Translate(), 1);
+			}
+			if (Props.response is RM_ReactionResponseRule_SpawnPawns spawn && spawn.pawnKind != null)
+			{
+				yield return RM_PaneText.Row(parent, "RM_Card_ReactionSource_Opening".Translate(), "RM_Card_ReactionSource_OpeningValue".Translate(budget, spawn.pawnKind.GetLabelPlural()),
+					"RM_Card_ReactionSource_OpeningReport".Translate(spawn.spawnRadius.ToString("0.#")), 1);
+				yield return RM_PaneText.Row(parent, "RM_Card_ReactionSource_Quiet".Translate(), quiet,
+					"RM_Card_ReactionSource_QuietReport".Translate(), 2);
+			}
+		}
 
 		public RM_CompProperties_ReactionSource Props => (RM_CompProperties_ReactionSource)props;
 
@@ -106,14 +170,14 @@ namespace RimMandrake.CreatureBehaviors
 			// before the origin's own response has taken its share.
 			if (RM_CreatureBehaviorsSettings.alarmOriginRespondsFirst)
 			{
-				Props.response?.Respond(evt, parent);
+				Respond(evt);
 				(Props.propagation ?? RM_ReactionPropagationRule_None.Instance).Propagate(evt, parent);
 				return;
 			}
 
 			(Props.propagation ?? RM_ReactionPropagationRule_None.Instance).Propagate(evt, parent);
 
-			Props.response?.Respond(evt, parent);
+			Respond(evt);
 		}
 
 		/// <summary>
@@ -164,7 +228,7 @@ namespace RimMandrake.CreatureBehaviors
 
 			(Props.propagation ?? RM_ReactionPropagationRule_None.Instance).Propagate(evt, parent);
 
-			Props.response?.Respond(evt, parent);
+			Respond(evt);
 
 			return true;
 		}
@@ -179,6 +243,7 @@ namespace RimMandrake.CreatureBehaviors
 		{
 			base.PostExposeData();
 			Scribe_Values.Look(ref lastTriggerTick, "rmReactionSourceLastTriggerTick", -999999);
+			Scribe_Values.Look(ref lastRousedTick, "rmReactionSourceLastRousedTick", -1);
 			Scribe_Deep.Look(ref outcome, "lastOutcome");
 		}
 	}

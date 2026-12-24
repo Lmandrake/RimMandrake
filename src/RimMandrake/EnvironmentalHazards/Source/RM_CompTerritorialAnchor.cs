@@ -148,13 +148,29 @@ namespace RimMandrake.EnvironmentalHazards
         {
             if (betrayed)
             {
-                return "Remembers the young you sold. She will never tolerate your colony.";
+                return RM_EnvPaneText.Line(parent, "RM_EnvHaz_Pane_Anchor_Betrayed");
             }
             if (colonyTolerated)
             {
-                return "Tolerates your colony: you brought her young back.";
+                return RM_EnvPaneText.Line(parent, "RM_EnvHaz_Pane_Anchor_Tolerant");
             }
             return null;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (betrayed)
+            {
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Colony".Translate(), "RM_EnvHaz_Card_ColonyBetrayed".Translate(),
+                    "RM_EnvHaz_Card_ColonyBetrayedReport".Translate(), 0);
+            }
+            else if (colonyTolerated)
+            {
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Colony".Translate(), "RM_EnvHaz_Card_ColonyTolerated".Translate(),
+                    "RM_EnvHaz_Card_ColonyToleratedReport".Translate(), 0);
+            }
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Guards".Translate(), RM_EnvPaneText.Cells(Props.anchorRadius),
+                "RM_EnvHaz_Card_GuardsReport".Translate(), 1);
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)

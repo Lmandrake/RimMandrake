@@ -47,7 +47,61 @@ namespace RimMandrake.CreatureBehaviors
 
         private void Note(string code) { RM_LastOutcomeLog.Record(ref outcome, code); }
 
-        public override string CompInspectStringExtra() { return RM_LastOutcomeLog.InspectLine(outcome); }
+        public override string CompInspectStringExtra() { return RM_PaneText.WithDevLine(PaneLine(), outcome); }
+
+        // ONE_CLICK_KEYS: RM_Pane_HeatBurst_*
+        // ONE_CLICK_KEYS: RM_Pane_Dakkra_*
+        private string PaneLine()
+        {
+            Pawn pawn = RM_PaneText.ActivePawn(parent);
+            if (pawn == null || !RM_CreatureBehaviorsSettings.heatDrivenBurstEnabled || Props.hediffDef == null)
+            {
+                return null;
+            }
+            return (Props.paneKeys + "_" + PaneState(pawn)).Translate();
+        }
+
+        private string PaneState(Pawn pawn)
+        {
+            RM_MapComponent_ShadeGrid grid = pawn.Map.GetComponent<RM_MapComponent_ShadeGrid>();
+            bool shaded = grid != null && grid.ShadeAt(pawn.Position) >= Props.retreatShadeThreshold;
+            Hediff burst = pawn.health.hediffSet.GetFirstHediffOfDef(Props.hediffDef);
+            if (burst == null)
+            {
+                return shaded ? "IdleShade" : "IdleOpen";
+            }
+            if (burst.Severity > Props.heatFatigueSeverityThreshold)
+            {
+                return pawn.pather != null && pawn.pather.MovingNow ? "Rushing" : "Tensed";
+            }
+            if (shaded || grid == null)
+            {
+                return "Resting";
+            }
+            return RetreatingToShade(pawn, grid) ? "ToShade" : "NoShade";
+        }
+
+        // A Goto into sun is not a retreat.
+        private bool RetreatingToShade(Pawn pawn, RM_MapComponent_ShadeGrid grid)
+        {
+            Job cur = pawn.jobs?.curJob;
+            return cur != null && cur.def == JobDefOf.Goto && cur.targetA.IsValid
+                && cur.targetA.Cell.InBounds(pawn.Map) && grid.ShadeAt(cur.targetA.Cell) >= Props.retreatShadeThreshold;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_CreatureBehaviorsSettings.heatDrivenBurstEnabled || Props.hediffDef == null)
+            {
+                yield break;
+            }
+            yield return RM_PaneText.Row(parent, "RM_Card_HeatBurst_Rush".Translate(), RM_PaneText.Cells(Props.burstTriggerRangeCells),
+                "RM_Card_HeatBurst_RushReport".Translate(), 0);
+            yield return RM_PaneText.Row(parent, "RM_Card_HeatBurst_Overheats".Translate(), "RM_Card_HeatBurst_OverheatsValue".Translate(),
+                "RM_Card_HeatBurst_OverheatsReport".Translate(), 1);
+            yield return RM_PaneText.Row(parent, "RM_Card_HeatBurst_Shade".Translate(), RM_PaneText.Cells(Props.retreatSearchRadiusCells),
+                "RM_Card_HeatBurst_ShadeReport".Translate(), 2);
+        }
 
         public override void PostExposeData()
         {
@@ -155,12 +209,10 @@ namespace RimMandrake.CreatureBehaviors
                 return; // already shaded enough — sit and let the fatigue tail burn off
             }
 
-            Job cur = pawn.jobs?.curJob;
-            if (cur != null && cur.def == JobDefOf.Goto && cur.targetA.IsValid
-                && cur.targetA.Cell.InBounds(pawn.Map) && grid.ShadeAt(cur.targetA.Cell) >= Props.retreatShadeThreshold)
+            if (RetreatingToShade(pawn, grid))
             {
                 Note("retreating");
-                return; // already retreating to shade — don't restart the goto every interval tick (a Goto into sun is not a retreat)
+                return; // already retreating to shade — don't restart the goto every interval tick
             }
 
             bool found = CellFinder.TryFindRandomCellNear(pawn.Position, pawn.Map, (int)Props.retreatSearchRadiusCells,

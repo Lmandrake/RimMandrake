@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -9,6 +10,11 @@ namespace RimMandrake.CreatureBehaviors
     {
         public HediffDef hediff;
         public string inspectLine;
+
+        /// <summary>Optional pair of keyed names: the line with enough kin close by to mend, and the line without.
+        /// Set both to replace inspectLine on a kin-mending creature.</summary>
+        public string kinNearKey;
+        public string kinAwayKey;
 
         public CompProperties_GrantHediff()
         {
@@ -33,9 +39,30 @@ namespace RimMandrake.CreatureBehaviors
             }
         }
 
+        // ONE_CLICK_KEYS: RM_Pane_Mullgoth_*
         public override string CompInspectStringExtra()
         {
-            return Props.inspectLine.NullOrEmpty() ? null : Props.inspectLine;
+            Pawn pawn = RM_PaneText.ActivePawn(parent);
+            if (Props.kinNearKey.NullOrEmpty() || Props.kinAwayKey.NullOrEmpty())
+            {
+                return Props.inspectLine.NullOrEmpty() ? null : Props.inspectLine;
+            }
+            if (pawn == null)
+            {
+                return null;
+            }
+            return RM_HediffComp_KinMending.HasEnoughKinNearby(pawn) ? Props.kinNearKey.Translate() : Props.kinAwayKey.Translate();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            RM_WoundLinkExtension link = parent.def.GetModExtension<RM_WoundLinkExtension>();
+            if (link == null || !RM_CreatureBehaviorsSettings.kinMendingEnabled || Props.hediff?.CompProps<CompProperties_KinMending>() == null)
+            {
+                yield break;
+            }
+            yield return RM_PaneText.Row(parent, "RM_Card_KinMending_Label".Translate(), "RM_Card_KinMending_Value".Translate(),
+                "RM_Card_KinMending_Report".Translate(link.kinMendingMinKin, link.radius.ToString("0.#")), 0);
         }
     }
 }

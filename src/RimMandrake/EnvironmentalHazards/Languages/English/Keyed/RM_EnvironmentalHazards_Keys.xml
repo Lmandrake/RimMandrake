@@ -1,29 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SUMP_MECHANICS_1 S1 build pass. RM_IgniteMoat/RM_IgniteMoatDesc/
-  RM_MoatIgniting were already referenced by RM_CompFloodIgniter.cs (spike
-  pass) via .Translate() with no Keyed file backing them yet — a missing key
-  falls back to showing the raw key text, not a load error, but this is the
-  first content pass to actually wire the comp onto a real building
-  (RM_MoatFusePost), so the fallback would otherwise ship to players.
-  RM_TarBlazeBurnsFor is new this pass (RM_CompTimedTerrainBurn's inspect
-  string).
+  Letters, messages, alerts and buttons. The one-click text (inspect pane and
+  information card) is in RM_EnvironmentalHazards_Pane.xml.
 -->
 <LanguageData>
 
-  <!-- ENVHAZARDS_HAZARD_CLOCK_READOUTS_1: contact-venom clock text and alert. -->
+  <!-- ENVHAZARDS_HAZARD_CLOCK_READOUTS_1: contact-venom clock text (read by the alert) and alert. -->
   <RM_VenomContactClock>{0}: next scratch in {1}</RM_VenomContactClock>
   <RM_VenomContactAlert>Thorn venom: {0} in contact</RM_VenomContactAlert>
 
   <RM_IgniteMoat>Ignite moat</RM_IgniteMoat>
   <RM_IgniteMoatDesc>Light the poured tar moat. Fire spreads along every connected tar cell — poured or natural — at a staggered pace. Burnt tar is spent; re-pour to re-arm.</RM_IgniteMoatDesc>
-  <RM_MoatIgniting>Igniting, cells queued</RM_MoatIgniting>
-  <RM_TarBlazeBurnsFor>Burns for</RM_TarBlazeBurnsFor>
 
-  <!-- GREENTIDE_MECHANICS_2 M6 build. RM_CompCrackFall's own creak warning
-       and inspect string. -->
+  <!-- GREENTIDE_MECHANICS_2 M6 build. RM_CompCrackFall's own creak warning. -->
   <RM_TreeFallCreak>A crack echoes from {0} — it's coming down.</RM_TreeFallCreak>
-  <RM_TreeFallCracking>Cracking, about to fall</RM_TreeFallCracking>
 
   <!-- MIASMA_MECHANICS_1 M5 build pass. RM_HediffComp_ForgeOnSurvival's
        letter for a survived-disease boon (fever-forged tables, miasma_kit_
@@ -42,26 +32,11 @@
   <RM_WaterTruceRetributionLetterLabel>The water answers</RM_WaterTruceRetributionLetterLabel>
   <RM_WaterTruceRetributionLetterText>Blood was spilled at the truce water, and {0} broke it. {1} nearby animals have turned on them.</RM_WaterTruceRetributionLetterText>
 
-  <!-- RM_MechanicGates (SCALD_FLOOR_PASS_1): inspect line on a building
-       whose mechanic its owning mod's settings have switched off. -->
-  <RM_MechanicDisabledInSettings>Dormant: switched off in mod settings.</RM_MechanicDisabledInSettings>
-
-  <RM_DieOffProgress>Dying back</RM_DieOffProgress>
-
-  <!-- BIOME_TIER_CLEANUP_1: the thornbug calm gate (RM_CompGatherableCalmGated) read two keys no file defined. -->
-  <RM_ThornbugCalm>Calm</RM_ThornbugCalm>
-  <RM_ThornbugDry>too frightened to yield</RM_ThornbugDry>
-
   <!-- SCALD_MECHANICS_1 A2 (live 2026-12-09): these keys were in no Keyed file, so the player saw the raw key
        (pseudo-text in dev mode). Guard: src/RimMandrake/Utils/selftest_envhazards_keyed.py. -->
   <!-- RM_PlaceWorker_OnRequiredVentComp: the refusal when a vent-locked condenser is placed off its vent. -->
   <RM_MustPlaceOnRequiredVent>Must be placed on a vent.</RM_MustPlaceOnRequiredVent>
-  <!-- RM_CompResourceCondenser inspect lines. -->
-  <RM_CondenserOffVent>Not on a vent: condensing nothing.</RM_CondenserOffVent>
-  <RM_CondenserProgress>Condensing</RM_CondenserProgress>
   <!-- RM_MapComponent_LivingRegrowth: the Message before a mined-out living-wood cell regrows over whoever stands in it. -->
   <RM_LivingRegrowthCreak>The living wood creaks: a mined-out passage is closing. Anyone still inside will be crushed.</RM_LivingRegrowthCreak>
-  <!-- RM_CompWorkedLottery inspect line; the fuse ticks left follow the colon. -->
-  <RM_LotteryTrapArmed>Trap armed, fuse ticks left</RM_LotteryTrapArmed>
 
 </LanguageData>

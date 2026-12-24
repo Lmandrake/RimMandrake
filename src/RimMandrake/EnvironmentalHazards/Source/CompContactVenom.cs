@@ -85,42 +85,75 @@ namespace RimMandrake.EnvironmentalHazards
             Deregister(map);
         }
 
-        /// <summary>ENVHAZARDS_HAZARD_CLOCK_READOUTS_1: on the stand, say who is in it and when the next scratch lands.</summary>
-        public override string CompInspectStringExtra()
+        /// <summary>The player's people standing in this very stand, first in first. Empty when the readouts or the
+        /// thorns are switched off.</summary>
+        private List<Pawn> CaughtHere(out MapComponent_ContactVenom tracker)
         {
+            tracker = null;
+            List<Pawn> inside = new List<Pawn>();
             if (!RM_EnvironmentalHazardsSettings.hazardClockReadoutsEnabled || !RM_EnvironmentalHazardsSettings.contactVenomEnabled
                 || parent.Map == null)
             {
-                return null;
+                return inside;
             }
-            MapComponent_ContactVenom tracker = parent.Map.GetComponent<MapComponent_ContactVenom>();
+            tracker = parent.Map.GetComponent<MapComponent_ContactVenom>();
             if (tracker == null)
             {
-                return null;
+                return inside;
             }
-            List<Pawn> inside = new List<Pawn>();
             tracker.ColonistsInContact(inside);
-            for (int i = inside.Count - 1; i >= 0; i--)
-            {
-                if (inside[i].Position != parent.Position) // the tracker lists the whole map; keep only this stand's cell
-                {
-                    inside.RemoveAt(i);
-                }
-            }
+            inside.RemoveAll(p => p.Position != parent.Position); // the tracker lists the whole map; keep only this stand's cell
+            return inside;
+        }
+
+        /// <summary>ENVHAZARDS_HAZARD_CLOCK_READOUTS_1: on the stand, say who is caught in it. The clock is on the card.</summary>
+        // ONE_CLICK_KEYS: RM_EnvHaz_Pane_*_One, RM_EnvHaz_Pane_*_Two, RM_EnvHaz_Pane_*_Three, RM_EnvHaz_Pane_*_Many
+        public override string CompInspectStringExtra()
+        {
+            List<Pawn> inside = CaughtHere(out _);
             if (inside.Count == 0)
             {
                 return null;
             }
-            System.Text.StringBuilder sb = new System.Text.StringBuilder();
-            for (int i = 0; i < inside.Count && i < 3; i++)
+            string key = inside.Count == 1 ? "RM_EnvHaz_Pane_ContactVenom_One"
+                : inside.Count == 2 ? "RM_EnvHaz_Pane_ContactVenom_Two"
+                : inside.Count == 3 ? "RM_EnvHaz_Pane_ContactVenom_Three"
+                : "RM_EnvHaz_Pane_ContactVenom_Many";
+            return RM_EnvPaneText.Line(parent, key, inside[0].LabelShortCap);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            // The same product MapComponent_ContactVenom.ApplyScratch deals.
+            float amount = Props.damageAmount * RM_EnvironmentalHazardsSettings.hazardDamageMultiplier
+                * RM_EnvironmentalHazardsSettings.contactVenomScratchMultiplier;
+            if (!RM_EnvironmentalHazardsSettings.contactVenomEnabled || amount <= 0f)
             {
-                if (i > 0)
-                {
-                    sb.Append("\n");
-                }
-                sb.Append("RM_VenomContactClock".Translate(inside[i].LabelShortCap, tracker.TicksToNextScratch(inside[i]).ToStringTicksToPeriod()));
+                yield break;
             }
-            return sb.ToString();
+            string scratchKey = Props.bodyHeight == BodyPartHeight.Bottom ? "RM_EnvHaz_Card_ScratchValueLegs" : "RM_EnvHaz_Card_ScratchValue";
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Scratch".Translate(), scratchKey.Translate(amount.ToString("0.#")),
+                "RM_EnvHaz_Card_ScratchReport".Translate(), 0);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Stays".Translate(),
+                "RM_EnvHaz_Card_StaysValue".Translate(Props.contactIntervalTicks.ToStringTicksToPeriod()),
+                "RM_EnvHaz_Card_StaysReport".Translate(), 1);
+            if (Props.minGrowth > 0f)
+            {
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Unarmed".Translate(),
+                    "RM_EnvHaz_Card_UnarmedValue".Translate(Props.minGrowth.ToStringPercent()), "RM_EnvHaz_Card_UnarmedReport".Translate(), 2);
+            }
+            List<Pawn> inside = CaughtHere(out MapComponent_ContactVenom tracker);
+            for (int i = 0; i < inside.Count; i++)
+            {
+                int ticks = tracker.TicksToNextScratch(inside[i]);
+                if (ticks < 0)
+                {
+                    continue; // no clock running on this one
+                }
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_NextScratch".Translate(),
+                    "RM_EnvHaz_Card_NextScratchValue".Translate(inside[i].LabelShortCap, ticks.ToStringTicksToPeriod()),
+                    "RM_EnvHaz_Card_NextScratchReport".Translate(), 3 + i);
+            }
         }
 
         private void Register(Map map)

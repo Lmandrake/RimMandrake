@@ -71,13 +71,13 @@ namespace RimMandrake.EnvironmentalHazards
         public override void CompTickRare()
         {
             base.CompTickRare();
-            Step(250);
+            Step(GenTicks.TickRareInterval);
         }
 
         public override void CompTickLong()
         {
             base.CompTickLong();
-            Step(2000);
+            Step(GenTicks.TickLongInterval);
         }
 
         private void Step(int elapsedTicks)
@@ -142,9 +142,28 @@ namespace RimMandrake.EnvironmentalHazards
             Scribe_Values.Look(ref warnTicksRemaining, "warnTicksRemaining", -1);
         }
 
+        // ONE_CLICK_KEYS: RM_EnvHaz_Pane_*_Cracking
         public override string CompInspectStringExtra()
         {
-            return warnTicksRemaining >= 0 ? "RM_TreeFallCracking".Translate() : null;
+            return warnTicksRemaining >= 0 && RM_EnvironmentalHazardsSettings.treeFallEnabled
+                ? RM_EnvPaneText.Line(parent, "RM_EnvHaz_Pane_CrackFall_Cracking") : null;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_EnvironmentalHazardsSettings.treeFallEnabled)
+            {
+                yield break;
+            }
+            string from = Props.minGrowthFraction.ToStringPercent();
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_CrackFall".Translate(),
+                "RM_EnvHaz_Card_CrackFallValue".Translate(Props.mtbDaysAtFullGrowth.ToString("0.#")),
+                "RM_EnvHaz_Card_CrackFallReport".Translate(from), 0);
+            // The countdown only moves when the tree ticks, so the real warning is a whole number of those steps.
+            int step = parent.def.tickerType == TickerType.Long ? GenTicks.TickLongInterval : GenTicks.TickRareInterval;
+            int warning = Mathf.Max(1, Mathf.CeilToInt((float)Props.fallDelayTicksRange.max / step)) * step;
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_CrackWarning".Translate(),
+                "RM_EnvHaz_Card_CrackWarningValue".Translate(warning.ToStringTicksToPeriod()), "RM_EnvHaz_Card_CrackWarningReport".Translate(), 1);
         }
 
         /// <summary>Live proof only: the countdown is over, the next step fells.</summary>

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -134,16 +135,24 @@ namespace RimMandrake.EnvironmentalHazards
 
         public override string CompInspectStringExtra()
         {
-            if (!MechanicEnabled)
+            string key = !MechanicEnabled ? "RM_EnvHaz_Pane_Condenser_SwitchedOff"
+                : !OnRequiredVent ? "RM_EnvHaz_Pane_Condenser_OffVent"
+                : "RM_EnvHaz_Pane_Condenser_Filling";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (Props.outputDef == null)
             {
-                return "RM_MechanicDisabledInSettings".Translate();
-            }
-            if (!OnRequiredVent)
-            {
-                return "RM_CondenserOffVent".Translate();
+                yield break;
             }
             float progress = Props.cycleTicks > 0 ? (float)ticksSinceCycleStart / Props.cycleTicks : 0f;
-            return "RM_CondenserProgress".Translate() + ": " + progress.ToStringPercent();
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_NextBatch".Translate(),
+                "RM_EnvHaz_Card_NextBatchValue".Translate(progress.ToStringPercent()), "RM_EnvHaz_Card_NextBatchReport".Translate(), 0);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Makes".Translate(),
+                "RM_EnvHaz_Card_MakesValue".Translate(Props.outputCountPerCycle, Props.outputDef.label, Props.cycleTicks.ToStringTicksToPeriod()),
+                "RM_EnvHaz_Card_MakesReport".Translate(), 1);
         }
 
         public override void PostExposeData()

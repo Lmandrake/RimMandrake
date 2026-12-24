@@ -42,7 +42,41 @@ namespace RimMandrake.CreatureBehaviors
 
         private void Note(string code) { RM_LastOutcomeLog.Record(ref outcome, code); }
 
-        public override string CompInspectStringExtra() { return RM_LastOutcomeLog.InspectLine(outcome); }
+        public override string CompInspectStringExtra() { return RM_PaneText.WithDevLine(PaneLine(), outcome); }
+
+        private string PaneLine()
+        {
+            Pawn pawn = RM_PaneText.ActivePawn(parent);
+            if (pawn == null)
+            {
+                return null;
+            }
+            if (!RM_CreatureBehaviorsSettings.aquaticAmbushEnabled)
+            {
+                return "RM_Pane_AquaticAmbush_Off".Translate();
+            }
+            if (pawn.CurJobDef == RM_JobDefOf.RM_LungeAttack)
+            {
+                return "RM_Pane_AquaticAmbush_Lunging".Translate();
+            }
+            bool hidden = Props.invisibilityHediff != null
+                && pawn.health.hediffSet.GetFirstHediffOfDef(Props.invisibilityHediff) != null;
+            return hidden ? "RM_Pane_AquaticAmbush_Submerged".Translate() : "RM_Pane_AquaticAmbush_Surfaced".Translate();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_CreatureBehaviorsSettings.aquaticAmbushEnabled)
+            {
+                yield break;
+            }
+            yield return RM_PaneText.Row(parent, "RM_Card_AquaticAmbush_Lunge".Translate(), RM_PaneText.Cells(Props.lungeRangeCells),
+                "RM_Card_AquaticAmbush_LungeReport".Translate(), 0);
+            yield return RM_PaneText.Row(parent, "RM_Card_AquaticAmbush_FirstStrike".Translate(), "RM_Card_AquaticAmbush_FirstStrikeValue".Translate(Props.firstStrikeDamageMultiplier.ToString("0.##")),
+                "RM_Card_AquaticAmbush_FirstStrikeReport".Translate(), 1);
+            yield return RM_PaneText.Row(parent, "RM_Card_AquaticAmbush_Wound".Translate(), "RM_Card_AquaticAmbush_WoundValue".Translate(Props.baseLungeDamageRange.min.ToString("0.#"), Props.baseLungeDamageRange.max.ToString("0.#")),
+                "RM_Card_AquaticAmbush_WoundReport".Translate(), 2);
+        }
 
         public override void PostExposeData()
         {

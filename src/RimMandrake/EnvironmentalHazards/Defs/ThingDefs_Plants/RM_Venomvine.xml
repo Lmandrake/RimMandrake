@@ -63,7 +63,7 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Venomvine</defName>
     <label>venomvine</label>
-    <description>A low mat of rust-dark runners rooted in the best shade. Recurved thorns beneath the runners catch ankles and deliver a slow-acting venom. Crossing a stand hurts; lying in one keeps adding to the dose.</description>
+    <description>A low mat of rust-dark runners that roots in the best shade, where tired people would like to sit down. Under the runners are backward-curving thorns that close on an ankle and leave a slow venom in it. It wants the shade for itself. One quick crossing hurts and is soon forgotten; the harm is in staying, because every hour among the runners adds to the dose. A crew learns to look under the leaves before it rests, and to carry a fallen friend out before tending him.</description>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>
       <!-- arid_shrubland.md: "resist fire greatly and burn only grudgingly";
@@ -153,7 +153,7 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_VenomvineThicket</defName>
     <label>venomvine thicket</label>
-    <description>A chest-high mass of venom-bearing thorn canes, runner tangled over runner until the interior is lightless. Small animals thread its gaps; a person can force a way through with patience and some bleeding. Settlements grow it as a living wall.</description>
+    <description>A chest-high mass of venom-bearing thorn canes, runner tangled over runner until the inside is lightless. Small animals thread its gaps; a person can force a way through with patience and some bleeding. It wants open ground. A grown stand puts out a new runner now and then, mostly downwind, and left alone it takes a good part of the plain before it stops. Cut it, burn it or smother it to win ground back, and expect it to answer. Settlements grow it as a living wall.</description>
     <statBases>
       <!-- "Nearly impossible to cut down", and denser than the desert form:
            the fortification reading in §7 ("living venomvine — transplantable

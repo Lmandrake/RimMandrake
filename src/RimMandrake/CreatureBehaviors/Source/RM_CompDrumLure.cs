@@ -56,7 +56,53 @@ namespace RimMandrake.CreatureBehaviors
 
         private void Note(string code) { RM_LastOutcomeLog.Record(ref outcome, code); }
 
-        public override string CompInspectStringExtra() { return RM_LastOutcomeLog.InspectLine(outcome); }
+        // Tick the last prey broke free; -1 when none has, or a new lure or a strike followed it.
+        private int lureLostTick = -1;
+
+        // Proposed: how long the pane still tells of the footfalls stopping. One in-game hour, the lure's own length.
+        private const int PreyLostShownTicks = LureTimeoutTicks;
+
+        public override string CompInspectStringExtra() { return RM_PaneText.WithDevLine(PaneLine(), outcome); }
+
+        private string PaneLine()
+        {
+            Pawn pawn = RM_PaneText.ActivePawn(parent);
+            if (pawn == null)
+            {
+                return null;
+            }
+            if (!RM_CreatureBehaviorsSettings.drumLureEnabled)
+            {
+                return "RM_Pane_DrumLure_Off".Translate();
+            }
+            if (pawn.CurJobDef == JobDefOf.AttackMelee)
+            {
+                return "RM_Pane_DrumLure_Striking".Translate();
+            }
+            if (luredTarget != null)
+            {
+                return "RM_Pane_DrumLure_Drumming".Translate();
+            }
+            bool justLost = lureLostTick >= 0 && Find.TickManager.TicksGame - lureLostTick < PreyLostShownTicks;
+            return justLost ? "RM_Pane_DrumLure_PreyLost".Translate() : "RM_Pane_DrumLure_Quiet".Translate();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_CreatureBehaviorsSettings.drumLureEnabled)
+            {
+                yield break;
+            }
+            float chance = Math.Min(1f, Props.lureChancePerScan * RM_CreatureBehaviorsSettings.drumLureChanceMultiplier);
+            yield return RM_PaneText.Row(parent, "RM_Card_DrumLure_Carries".Translate(), RM_PaneText.Cells(Props.lureRadiusCells),
+                "RM_Card_DrumLure_CarriesReport".Translate(), 0);
+            yield return RM_PaneText.Row(parent, "RM_Card_DrumLure_Chance".Translate(), chance.ToStringPercent(),
+                "RM_Card_DrumLure_ChanceReport".Translate(), 1);
+            yield return RM_PaneText.Row(parent, "RM_Card_DrumLure_Strikes".Translate(), RM_PaneText.Cells(Props.ambushRangeCells),
+                "RM_Card_DrumLure_StrikesReport".Translate(), 2);
+            yield return RM_PaneText.Row(parent, "RM_Card_DrumLure_GivesUp".Translate(), LureTimeoutTicks.ToStringTicksToPeriod(),
+                "RM_Card_DrumLure_GivesUpReport".Translate(), 3);
+        }
 
         public RM_CompProperties_DrumLure Props => (RM_CompProperties_DrumLure)props;
 
@@ -114,6 +160,7 @@ namespace RimMandrake.CreatureBehaviors
             {
                 ClearLure(removeHediff: true);
                 BecomeInvisible(pawn);
+                lureLostTick = Find.TickManager.TicksGame;
                 Note("lure_lost");
                 return;
             }
@@ -121,6 +168,7 @@ namespace RimMandrake.CreatureBehaviors
             float distSq = (luredTarget.Position - pawn.Position).LengthHorizontalSquared;
             if (distSq <= Props.ambushRangeCells * Props.ambushRangeCells)
             {
+                lureLostTick = -1;
                 Note("ambush");
                 Ambush(pawn, luredTarget);
                 return;
@@ -151,6 +199,7 @@ namespace RimMandrake.CreatureBehaviors
             ForceGotoLure(pawn, target);
             luredTarget = target;
             luredSinceTick = Find.TickManager.TicksGame;
+            lureLostTick = -1;
             Note("lure_started");
         }
 
@@ -334,6 +383,7 @@ namespace RimMandrake.CreatureBehaviors
             base.PostExposeData();
             Scribe_References.Look(ref luredTarget, "luredTarget");
             Scribe_Values.Look(ref luredSinceTick, "luredSinceTick", -1);
+            Scribe_Values.Look(ref lureLostTick, "lureLostTick", -1);
             Scribe_Deep.Look(ref outcome, "lastOutcome");
         }
     }

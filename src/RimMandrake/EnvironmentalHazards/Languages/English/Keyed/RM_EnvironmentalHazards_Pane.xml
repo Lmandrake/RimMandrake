@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One-click text. RM_EnvHaz_Pane_* is what a person standing there notices: senses only, no figure, no cause.
+  RM_EnvHaz_Card_* is the information card, where the figures and the rules are.
+
+  A pane key is RM_EnvHaz_Pane_<Kind>_<State>, true of everything that carries the comp. A thing with words of its own has
+  the same key with its defName in place of the kind, and that one wins (Source/RM_EnvPaneText.cs).
+  Guard: src/RimMandrake/Utils/selftest_envhazards_keyed.py.
+-->
+<LanguageData>
+
+  <!-- Shared by the card rows. -->
+  <RM_EnvHaz_Card_Cells>{0} cells</RM_EnvHaz_Card_Cells>
+
+  <!-- CompActiveGasEmitter -->
+  <RM_EnvHaz_Pane_GasEmitter_NoPower>It is silent. It has no power.</RM_EnvHaz_Pane_GasEmitter_NoPower>
+
+  <!-- CompContactVenom. {0} is the first person in the stand. -->
+  <RM_EnvHaz_Pane_ContactVenom_One>{0} is caught in the thorns, and they are drawing blood.</RM_EnvHaz_Pane_ContactVenom_One>
+  <RM_EnvHaz_Pane_ContactVenom_Two>{0} and one other are caught in the thorns.</RM_EnvHaz_Pane_ContactVenom_Two>
+  <RM_EnvHaz_Pane_ContactVenom_Three>{0} and two others are caught in the thorns.</RM_EnvHaz_Pane_ContactVenom_Three>
+  <RM_EnvHaz_Pane_ContactVenom_Many>{0} and several others are caught in the thorns.</RM_EnvHaz_Pane_ContactVenom_Many>
+  <RM_EnvHaz_Pane_RM_Fexxil_One>{0} is in among the glass spines, and they are drawing blood.</RM_EnvHaz_Pane_RM_Fexxil_One>
+  <RM_EnvHaz_Pane_RM_SpherePlant_One>{0} has walked into the needles. The tips have broken off in the skin.</RM_EnvHaz_Pane_RM_SpherePlant_One>
+  <RM_EnvHaz_Pane_RM_BrineCrown_One>{0} is up against the salt spines, and they have gone in.</RM_EnvHaz_Pane_RM_BrineCrown_One>
+  <RM_EnvHaz_Pane_RM_Fexxil_Two>{0} and one other are in among the glass spines.</RM_EnvHaz_Pane_RM_Fexxil_Two>
+  <RM_EnvHaz_Pane_RM_SpherePlant_Two>{0} and one other have walked into the needles.</RM_EnvHaz_Pane_RM_SpherePlant_Two>
+  <RM_EnvHaz_Pane_RM_BrineCrown_Two>{0} and one other are up against the salt spines.</RM_EnvHaz_Pane_RM_BrineCrown_Two>
+  <RM_EnvHaz_Pane_RM_Fexxil_Three>{0} and two others are in among the glass spines.</RM_EnvHaz_Pane_RM_Fexxil_Three>
+  <RM_EnvHaz_Pane_RM_SpherePlant_Three>{0} and two others have walked into the needles.</RM_EnvHaz_Pane_RM_SpherePlant_Three>
+  <RM_EnvHaz_Pane_RM_BrineCrown_Three>{0} and two others are up against the salt spines.</RM_EnvHaz_Pane_RM_BrineCrown_Three>
+  <RM_EnvHaz_Pane_RM_Fexxil_Many>{0} and several others are in among the glass spines.</RM_EnvHaz_Pane_RM_Fexxil_Many>
+  <RM_EnvHaz_Pane_RM_SpherePlant_Many>{0} and several others have walked into the needles.</RM_EnvHaz_Pane_RM_SpherePlant_Many>
+  <RM_EnvHaz_Pane_RM_BrineCrown_Many>{0} and several others are up against the salt spines.</RM_EnvHaz_Pane_RM_BrineCrown_Many>
+  <RM_EnvHaz_Card_Scratch>Scratch</RM_EnvHaz_Card_Scratch>
+  <RM_EnvHaz_Card_ScratchValue>{0} damage</RM_EnvHaz_Card_ScratchValue>
+  <RM_EnvHaz_Card_ScratchValueLegs>{0} damage to the legs</RM_EnvHaz_Card_ScratchValueLegs>
+  <RM_EnvHaz_Card_ScratchReport>It cuts at the first step in. Armor can turn it.</RM_EnvHaz_Card_ScratchReport>
+  <RM_EnvHaz_Card_Stays>Stays in it</RM_EnvHaz_Card_Stays>
+  <RM_EnvHaz_Card_StaysValue>another scratch every {0}</RM_EnvHaz_Card_StaysValue>
+  <RM_EnvHaz_Card_StaysReport>Standing or lying in it goes on adding wounds, and whatever the wounds carry.</RM_EnvHaz_Card_StaysReport>
+  <RM_EnvHaz_Card_Unarmed>Harmless until</RM_EnvHaz_Card_Unarmed>
+  <RM_EnvHaz_Card_UnarmedValue>{0} grown</RM_EnvHaz_Card_UnarmedValue>
+  <RM_EnvHaz_Card_UnarmedReport>A plant younger than this does not scratch.</RM_EnvHaz_Card_UnarmedReport>
+  <RM_EnvHaz_Card_NextScratch>Next scratch</RM_EnvHaz_Card_NextScratch>
+  <RM_EnvHaz_Card_NextScratchValue>{0}, in {1}</RM_EnvHaz_Card_NextScratchValue>
+  <RM_EnvHaz_Card_NextScratchReport>When it will cut the person who is in it now.</RM_EnvHaz_Card_NextScratchReport>
+
+  <!-- RM_CompCrackFall -->
+  <RM_EnvHaz_Pane_CrackFall_Cracking>The trunk groans, and wood is tearing inside it. Get out from under it.</RM_EnvHaz_Pane_CrackFall_Cracking>
+  <RM_EnvHaz_Pane_RM_Mirrelbole_Cracking>The trunk groans, and amber runs out of the split. Get out from under it.</RM_EnvHaz_Pane_RM_Mirrelbole_Cracking>
+  <RM_EnvHaz_Card_CrackFall>Cracks and falls</RM_EnvHaz_Card_CrackFall>
+  <RM_EnvHaz_Card_CrackFallValue>about every {0} days</RM_EnvHaz_Card_CrackFallValue>
+  <RM_EnvHaz_Card_CrackFallReport>From {0} grown, a tree may split and come down under its own weight. The time shown is for a full-grown one; at {0} it is about twice as long.</RM_EnvHaz_Card_CrackFallReport>
+  <RM_EnvHaz_Card_CrackWarning>Warning</RM_EnvHaz_Card_CrackWarning>
+  <RM_EnvHaz_Card_CrackWarningValue>up to {0}</RM_EnvHaz_Card_CrackWarningValue>
+  <RM_EnvHaz_Card_CrackWarningReport>The time from the first crack until it lands. It may fall in any direction.</RM_EnvHaz_Card_CrackWarningReport>
+
+  <!-- RM_CompFloodIgniter -->
+  <RM_EnvHaz_Pane_FloodIgniter_Igniting>Fire is running out along the tar.</RM_EnvHaz_Pane_FloodIgniter_Igniting>
+  <RM_EnvHaz_Card_FireRuns>Fire runs</RM_EnvHaz_Card_FireRuns>
+  <RM_EnvHaz_Card_FireRunsValue>{0} cells a second</RM_EnvHaz_Card_FireRunsValue>
+  <RM_EnvHaz_Card_FireRunsReport>How fast the flame goes down the moat once it is lit.</RM_EnvHaz_Card_FireRunsReport>
+  <RM_EnvHaz_Card_LongestMoat>Longest moat</RM_EnvHaz_Card_LongestMoat>
+  <RM_EnvHaz_Card_LongestMoatReport>It lights no more tar than this at one time.</RM_EnvHaz_Card_LongestMoatReport>
+
+  <!-- RM_CompGatherableCalmGated -->
+  <RM_EnvHaz_Pane_CalmGated_Frightened>It has drawn itself in tight, and it watches you.</RM_EnvHaz_Pane_CalmGated_Frightened>
+  <RM_EnvHaz_Pane_CalmGated_Filling>It is easy in its skin, and it lets you come near.</RM_EnvHaz_Pane_CalmGated_Filling>
+  <RM_EnvHaz_Pane_CalmGated_Full>It is easy in its skin, and it is heavy.\nReady to be gathered.</RM_EnvHaz_Pane_CalmGated_Full>
+  <RM_EnvHaz_Pane_RM_Thornbug_Frightened>It has gone flat against the bark, and the bark is dry.</RM_EnvHaz_Pane_RM_Thornbug_Frightened>
+  <RM_EnvHaz_Pane_RM_Thornbug_Filling>A bead of nectar hangs under it.</RM_EnvHaz_Pane_RM_Thornbug_Filling>
+  <RM_EnvHaz_Pane_RM_Thornbug_Full>Nectar runs down the bark in a slow thread.\nReady to be gathered.</RM_EnvHaz_Pane_RM_Thornbug_Full>
+  <RM_EnvHaz_Pane_RM_Drommath_Frightened>The sac has swollen tight, and it hums when you come near.</RM_EnvHaz_Pane_RM_Drommath_Frightened>
+  <RM_EnvHaz_Pane_RM_Drommath_Filling>The sac is slack. Sap moves behind the skin.</RM_EnvHaz_Pane_RM_Drommath_Filling>
+  <RM_EnvHaz_Pane_RM_Drommath_Full>The sac hangs heavy, and it lets you touch it.\nReady to be milked.</RM_EnvHaz_Pane_RM_Drommath_Full>
+  <RM_EnvHaz_Card_Calm>Calm</RM_EnvHaz_Card_Calm>
+  <RM_EnvHaz_Card_CalmReport>How safe it feels. A frightened one gives nothing until this is back to {0}.</RM_EnvHaz_Card_CalmReport>
+  <RM_EnvHaz_Card_Fright>Takes fright</RM_EnvHaz_Card_Fright>
+  <RM_EnvHaz_Card_FrightValue>at enemies within {0} cells</RM_EnvHaz_Card_FrightValue>
+  <RM_EnvHaz_Card_FrightReport>An enemy this near empties its calm at once.</RM_EnvHaz_Card_FrightReport>
+  <RM_EnvHaz_Card_FrightReportMap>An enemy this near empties its calm at once. So does any great danger to the colony, however far away.</RM_EnvHaz_Card_FrightReportMap>
+  <RM_EnvHaz_Card_Settles>Settles</RM_EnvHaz_Card_Settles>
+  <RM_EnvHaz_Card_SettlesValue>in {0}</RM_EnvHaz_Card_SettlesValue>
+  <RM_EnvHaz_Card_SettlesReport>The time a badly frightened one needs to feel wholly safe again. It begins to give again after {0}.</RM_EnvHaz_Card_SettlesReport>
+  <RM_EnvHaz_Card_Yields>Yields</RM_EnvHaz_Card_Yields>
+  <RM_EnvHaz_Card_YieldsValue>{0} {1} every {2} days</RM_EnvHaz_Card_YieldsValue>
+  <RM_EnvHaz_Card_YieldsValueDay>{0} {1} every day</RM_EnvHaz_Card_YieldsValueDay>
+  <RM_EnvHaz_Card_YieldsCalmReport>What a tame one gives while it is calm.</RM_EnvHaz_Card_YieldsCalmReport>
+  <RM_EnvHaz_Card_YieldsReport>What a tame one gives when it is full.</RM_EnvHaz_Card_YieldsReport>
+
+  <!-- RM_CompGatherableGas. RM_GasPressure is the card label when a def names none (fullnessLabelKey). -->
+  <RM_EnvHaz_Pane_GasAnimal_Gathered>The gas sac hangs soft and low.</RM_EnvHaz_Pane_GasAnimal_Gathered>
+  <RM_EnvHaz_Pane_GasAnimal_Filling>It is rounding out. Gas moves under the skin.</RM_EnvHaz_Pane_GasAnimal_Filling>
+  <RM_EnvHaz_Pane_GasAnimal_Full>It rides high and tight, and the skin creaks.\nReady to be tapped.</RM_EnvHaz_Pane_GasAnimal_Full>
+  <RM_EnvHaz_Pane_RM_Karrobel_Gathered>Its plates are clean, and it has gone back to digging.</RM_EnvHaz_Pane_RM_Karrobel_Gathered>
+  <RM_EnvHaz_Pane_RM_Karrobel_Filling>Dark loam is packing up behind its plates.</RM_EnvHaz_Pane_RM_Karrobel_Filling>
+  <RM_EnvHaz_Pane_RM_Karrobel_Full>It drags a ridge of black loam behind each plate.\nReady to be sheared.</RM_EnvHaz_Pane_RM_Karrobel_Full>
+  <RM_GasPressure>Gas pressure</RM_GasPressure>
+  <RM_EnvHaz_Card_FullnessReport>How full it is since the last time it was gathered.</RM_EnvHaz_Card_FullnessReport>
+
+  <!-- RM_CompResourceCondenser -->
+  <RM_EnvHaz_Pane_Condenser_Filling>Water drips down inside the coils.</RM_EnvHaz_Pane_Condenser_Filling>
+  <RM_EnvHaz_Pane_Condenser_OffVent>It is dry. No steam comes up under it.</RM_EnvHaz_Pane_Condenser_OffVent>
+  <RM_EnvHaz_Pane_Condenser_SwitchedOff>It is switched off in the mod settings.</RM_EnvHaz_Pane_Condenser_SwitchedOff>
+  <RM_EnvHaz_Card_NextBatch>Next batch</RM_EnvHaz_Card_NextBatch>
+  <RM_EnvHaz_Card_NextBatchValue>{0} done</RM_EnvHaz_Card_NextBatchValue>
+  <RM_EnvHaz_Card_NextBatchReport>How far the present batch has come. The whole batch comes out at once, and one that is cut off from the steam starts again from nothing.</RM_EnvHaz_Card_NextBatchReport>
+  <RM_EnvHaz_Card_Makes>Makes</RM_EnvHaz_Card_Makes>
+  <RM_EnvHaz_Card_MakesValue>{0} {1} every {2}</RM_EnvHaz_Card_MakesValue>
+  <RM_EnvHaz_Card_MakesReport>What it gives while it stands on a live vent.</RM_EnvHaz_Card_MakesReport>
+
+  <!-- RM_CompScriptedDieOff -->
+  <RM_EnvHaz_Pane_DieOff_Spreading>It is wet, and it is still moving outward.</RM_EnvHaz_Pane_DieOff_Spreading>
+  <RM_EnvHaz_Pane_DieOff_Dying>It has gone dark at the edges, and it cracks when you step near.</RM_EnvHaz_Pane_DieOff_Dying>
+  <RM_EnvHaz_Card_LifeLeft>Life left</RM_EnvHaz_Card_LifeLeft>
+  <RM_EnvHaz_Card_LifeLeftReport>How long before this patch is dead. The patches it throws out die at the same time as it does.</RM_EnvHaz_Card_LifeLeftReport>
+  <RM_EnvHaz_Card_Spreads>Spreads</RM_EnvHaz_Card_Spreads>
+  <RM_EnvHaz_Card_SpreadsValue>up to {0} cells away</RM_EnvHaz_Card_SpreadsValue>
+  <RM_EnvHaz_Card_SpreadsReport>It tries {0} to {1} times to throw out a new patch, once every little while. After that it only dies.</RM_EnvHaz_Card_SpreadsReport>
+  <RM_EnvHaz_Card_Leaves>Leaves behind</RM_EnvHaz_Card_Leaves>
+  <RM_EnvHaz_Card_LeavesReport>What lies on the ground once the patch is dead.</RM_EnvHaz_Card_LeavesReport>
+
+  <!-- RM_CompTerritorialAnchor. Only the warden mother can reach these two states today. -->
+  <RM_EnvHaz_Pane_Anchor_Betrayed>She has your scent. She does not look away from it.</RM_EnvHaz_Pane_Anchor_Betrayed>
+  <RM_EnvHaz_Pane_Anchor_Tolerant>She knows you. She lets you stand at the edge, and she watches your hands.</RM_EnvHaz_Pane_Anchor_Tolerant>
+  <RM_EnvHaz_Card_Colony>Your colony</RM_EnvHaz_Card_Colony>
+  <RM_EnvHaz_Card_ColonyBetrayed>not forgiven</RM_EnvHaz_Card_ColonyBetrayed>
+  <RM_EnvHaz_Card_ColonyBetrayedReport>You sold her young. Nothing you do will make her accept your people again.</RM_EnvHaz_Card_ColonyBetrayedReport>
+  <RM_EnvHaz_Card_ColonyTolerated>accepted</RM_EnvHaz_Card_ColonyTolerated>
+  <RM_EnvHaz_Card_ColonyToleratedReport>You brought her young back, so she lets your people come near.</RM_EnvHaz_Card_ColonyToleratedReport>
+  <RM_EnvHaz_Card_Guards>Guards</RM_EnvHaz_Card_Guards>
+  <RM_EnvHaz_Card_GuardsReport>It guards everything this close to the place it has chosen, and it does not go far from there.</RM_EnvHaz_Card_GuardsReport>
+
+  <!-- RM_CompTimedTerrainBurn -->
+  <RM_EnvHaz_Pane_TerrainBurn_High>It burns high and black, and there is plenty left to burn.</RM_EnvHaz_Pane_TerrainBurn_High>
+  <RM_EnvHaz_Pane_TerrainBurn_Low>It burns low and black. A few hours of fire are left in it.</RM_EnvHaz_Pane_TerrainBurn_Low>
+  <RM_EnvHaz_Pane_TerrainBurn_Last>It is down to a few flames and a red crust.</RM_EnvHaz_Pane_TerrainBurn_Last>
+  <RM_EnvHaz_Card_FireLeft>Fire left</RM_EnvHaz_Card_FireLeft>
+  <RM_EnvHaz_Card_FireLeftReport>How long this ground will go on burning.</RM_EnvHaz_Card_FireLeftReport>
+
+  <!-- RM_CompWorkedLottery -->
+  <RM_EnvHaz_Pane_Lottery_New>The tar has closed over the last cut. It smells of old smoke.</RM_EnvHaz_Pane_Lottery_New>
+  <RM_EnvHaz_Pane_Lottery_Dug>The air that comes up is cold, and older than the camp.</RM_EnvHaz_Pane_Lottery_Dug>
+  <RM_EnvHaz_Pane_Lottery_Deep>The shaft breathes. The tar rises in it, and sinks again.</RM_EnvHaz_Pane_Lottery_Deep>
+  <RM_EnvHaz_Pane_Lottery_FuseLong>Something clicked at the bottom. Ten seconds, perhaps more.\nRun, or send your best miner.</RM_EnvHaz_Pane_Lottery_FuseLong>
+  <RM_EnvHaz_Pane_Lottery_FuseMid>Something clicked at the bottom. Seven seconds, perhaps.\nRun, or send your best miner.</RM_EnvHaz_Pane_Lottery_FuseMid>
+  <RM_EnvHaz_Pane_Lottery_FuseShort>Something clicked at the bottom, and it is about to go.\nRun.</RM_EnvHaz_Pane_Lottery_FuseShort>
+  <RM_EnvHaz_Card_Depth>Layers dug</RM_EnvHaz_Card_Depth>
+  <RM_EnvHaz_Card_DepthReport>How far down it has been dug. Deeper layers hold other things.</RM_EnvHaz_Card_DepthReport>
+  <RM_EnvHaz_Card_Charges>Buried charges</RM_EnvHaz_Card_Charges>
+  <RM_EnvHaz_Card_ChargesValue>likelier with each layer</RM_EnvHaz_Card_ChargesValue>
+  <RM_EnvHaz_Card_ChargesReport>An old charge weighs {0} times as much in the draw for each layer deeper.</RM_EnvHaz_Card_ChargesReport>
+  <RM_EnvHaz_Card_Fuse>Fuse</RM_EnvHaz_Card_Fuse>
+  <RM_EnvHaz_Card_FuseValue>{0} seconds</RM_EnvHaz_Card_FuseValue>
+  <RM_EnvHaz_Card_FuseValueLit>{0} of {1} seconds left</RM_EnvHaz_Card_FuseValueLit>
+  <RM_EnvHaz_Card_FuseReport>From the click until the charge goes off.</RM_EnvHaz_Card_FuseReport>
+  <RM_EnvHaz_Card_Blast>Blast</RM_EnvHaz_Card_Blast>
+  <RM_EnvHaz_Card_BlastReport>Everyone this near is hurt when the charge goes off.</RM_EnvHaz_Card_BlastReport>
+  <RM_EnvHaz_Card_Disarm>Disarming</RM_EnvHaz_Card_Disarm>
+  <RM_EnvHaz_Card_DisarmValue>mining skill {0}</RM_EnvHaz_Card_DisarmValue>
+  <RM_EnvHaz_Card_DisarmReport>A miner this good stops the fuse. Anyone less sets it off.</RM_EnvHaz_Card_DisarmReport>
+  <RM_EnvHaz_Card_Sleeper>Something sleeps below</RM_EnvHaz_Card_Sleeper>
+  <RM_EnvHaz_Card_SleeperValue>from layer {0}</RM_EnvHaz_Card_SleeperValue>
+  <RM_EnvHaz_Card_SleeperReport>Digging this deep can wake it.</RM_EnvHaz_Card_SleeperReport>
+
+  <!-- RM_CompFoundTechStudy -->
+  <RM_EnvHaz_Pane_FoundTech_Young>It is still green and young. There is nothing to read in it yet.</RM_EnvHaz_Pane_FoundTech_Young>
+  <RM_EnvHaz_Pane_FoundTech_New>Nobody has looked closely at it yet.</RM_EnvHaz_Pane_FoundTech_New>
+  <RM_EnvHaz_Pane_FoundTech_Part>There are notes on it already, and more to see in it.</RM_EnvHaz_Pane_FoundTech_Part>
+  <RM_EnvHaz_Card_Studied>Studied by the colony</RM_EnvHaz_Card_Studied>
+  <RM_EnvHaz_Card_StudiedValue>{0} of {1}</RM_EnvHaz_Card_StudiedValue>
+  <RM_EnvHaz_Card_StudiedReport>How much your people have learned from every one of these together. When it is full they understand the craft.</RM_EnvHaz_Card_StudiedReport>
+
+</LanguageData>

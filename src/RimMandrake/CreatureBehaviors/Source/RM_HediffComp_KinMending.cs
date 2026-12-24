@@ -65,7 +65,7 @@ namespace RimMandrake.CreatureBehaviors
             ApplyMendingBoost(pawn);
         }
 
-        private static bool HasEnoughKinNearby(Pawn pawn)
+        internal static bool HasEnoughKinNearby(Pawn pawn)
         {
             RM_WoundLinkExtension ext = pawn.def.GetModExtension<RM_WoundLinkExtension>();
             if (ext == null || ext.tag.NullOrEmpty())

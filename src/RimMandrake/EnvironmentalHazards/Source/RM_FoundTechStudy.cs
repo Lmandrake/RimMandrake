@@ -50,7 +50,7 @@ namespace RimMandrake.EnvironmentalHazards
         public string letterLabel;
         [MustTranslate]
         public string letterText;
-        // Inspect line prefix, e.g. "Spunstone study (colony)".
+        // Label of the progress row on the information card. Empty = "Studied by the colony".
         public string inspectLabel;
 
         public CompProperties_FoundTechStudy()
@@ -156,13 +156,33 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 return null;
             }
-            string label = Props.inspectLabel.NullOrEmpty() ? Props.project.LabelCap + " study (colony)" : Props.inspectLabel;
-            string line = label + ": " + k.Points(Props.project).ToString("0.#") + " / " + Props.knowledgeToReveal.ToString("0.#");
-            if (!Mature)
+            string key = !Mature ? "RM_EnvHaz_Pane_FoundTech_Young"
+                : k.Points(Props.project) > 0f ? "RM_EnvHaz_Pane_FoundTech_Part"
+                : "RM_EnvHaz_Pane_FoundTech_New";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            IEnumerable<StatDrawEntry> baseRows = base.SpecialDisplayStats();
+            if (baseRows != null)
             {
-                line += ". Too young to study.";
+                foreach (StatDrawEntry e in baseRows)
+                {
+                    yield return e;
+                }
             }
-            return line;
+            RM_FoundTechKnowledge k = RM_FoundTechKnowledge.Get();
+            // A subclass (Greentide's stellock branch) writes its own study row, so this one is the plain comp's alone.
+            if (GetType() != typeof(RM_CompFoundTechStudy) || !GateOn || Props.project == null || Props.project.IsFinished
+                || k == null || k.Revealed(Props.project))
+            {
+                yield break;
+            }
+            yield return RM_EnvPaneText.Row(parent,
+                Props.inspectLabel.NullOrEmpty() ? (string)"RM_EnvHaz_Card_Studied".Translate() : Props.inspectLabel,
+                "RM_EnvHaz_Card_StudiedValue".Translate(k.Points(Props.project).ToString("0.#"), Props.knowledgeToReveal.ToString("0.#")),
+                "RM_EnvHaz_Card_StudiedReport".Translate(), 0);
         }
     }
 

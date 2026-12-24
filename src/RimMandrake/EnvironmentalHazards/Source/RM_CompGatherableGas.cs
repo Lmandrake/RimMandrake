@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -37,10 +38,8 @@ namespace RimMandrake.EnvironmentalHazards
         /// RUT_TibannaGas wiring is the full build's XML, not this spike.</summary>
         public ThingDef gatherDef;
 
-        /// <summary>Translate key for the CompInspectStringExtra line
-        /// ("tibanna pressure" in the concrete build). Falls back to the
-        /// literal key text if untranslated, same as this mod's other RM_
-        /// comps (RM_CompResourceCondenser, RM_CompGatherableCalmGated).</summary>
+        /// <summary>Translate key for the label of the fullness row on the
+        /// information card ("tibanna pressure" in the concrete build).</summary>
         public string fullnessLabelKey = "RM_GasPressure";
 
         public CompProperties_GatherableGas()
@@ -51,6 +50,9 @@ namespace RimMandrake.EnvironmentalHazards
 
     public class RM_CompGatherableGas : CompHasGatherableBodyResource
     {
+        // Proposed: up to this fullness the animal still looks freshly gathered (about half a day of a three-day fill).
+        private const float JustGatheredFullness = 0.15f;
+
         protected override int GatherResourcesIntervalDays => Props.gatherIntervalDays;
         protected override int ResourceAmount => Props.gatherAmount;
         protected override ThingDef ResourceDef => Props.gatherDef;
@@ -77,13 +79,32 @@ namespace RimMandrake.EnvironmentalHazards
             }
         }
 
+        // ONE_CLICK_KEYS: RM_EnvHaz_Pane_*_Gathered, RM_EnvHaz_Pane_*_Filling, RM_EnvHaz_Pane_*_Full
         public override string CompInspectStringExtra()
         {
             if (!Active)
             {
                 return null;
             }
-            return Props.fullnessLabelKey.Translate() + ": " + base.Fullness.ToStringPercent();
+            string key = Fullness >= 1f ? "RM_EnvHaz_Pane_GasAnimal_Full"
+                : Fullness > JustGatheredFullness ? "RM_EnvHaz_Pane_GasAnimal_Filling"
+                : "RM_EnvHaz_Pane_GasAnimal_Gathered";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (Active) // a wild one never fills
+            {
+                yield return RM_EnvPaneText.Row(parent, Props.fullnessLabelKey.Translate().CapitalizeFirst(), Fullness.ToStringPercent(),
+                    "RM_EnvHaz_Card_FullnessReport".Translate(), 0);
+            }
+            StatDrawEntry yields = RM_EnvPaneText.Yields(parent, Props.gatherDef, Props.gatherAmount, Props.gatherIntervalDays,
+                "RM_EnvHaz_Card_YieldsReport".Translate(), 1);
+            if (yields != null)
+            {
+                yield return yields;
+            }
         }
     }
 }

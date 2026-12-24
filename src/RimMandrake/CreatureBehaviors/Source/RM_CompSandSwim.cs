@@ -424,7 +424,20 @@ namespace RimMandrake.CreatureBehaviors
 
         public override string CompInspectStringExtra()
         {
-            return Submerged ? "Under the " + (Ext?.mediumLabel ?? "sand") + "." : null;
+            return Submerged ? "RM_Pane_SandSwim_Submerged".Translate(Medium) : null;
+        }
+
+        private string Medium => Ext?.mediumLabel ?? "sand";
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            string report = "RM_Card_SandSwim_TravelsReport".Translate();
+            if (Ext != null && !Ext.swimTerrains.NullOrEmpty())
+            {
+                report += "\n\n" + "RM_Card_SandSwim_Terrains".Translate(Ext.swimTerrains.ConvertAll(t => t.label).ToCommaList());
+            }
+            yield return RM_PaneText.Row(parent, "RM_Card_SandSwim_Travels".Translate(), Medium,
+                report, 0);
         }
 
         public override void PostExposeData()

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- One-click texts. RM_Pane_*: what a person standing there notices, one key per state, no figure and no rule.
+     RM_Card_*: the information card's rows (label, value form, report); every figure and rule lives here. -->
+<LanguageData>
+  <!-- RM_CompAquaticAmbusher -->
+  <RM_Pane_AquaticAmbush_Submerged>The water lies flat here, and nothing shows.</RM_Pane_AquaticAmbush_Submerged>
+  <RM_Pane_AquaticAmbush_Lunging>The water stands up, and most of it is mouth.</RM_Pane_AquaticAmbush_Lunging>
+  <RM_Pane_AquaticAmbush_Surfaced>Its whole long back is out of the water, and its eyes do not move.</RM_Pane_AquaticAmbush_Surfaced>
+  <RM_Pane_AquaticAmbush_Off>It lies in the open, with nothing of it hidden.</RM_Pane_AquaticAmbush_Off>
+  <RM_Card_AquaticAmbush_Lunge>Lunge</RM_Card_AquaticAmbush_Lunge>
+  <RM_Card_AquaticAmbush_LungeReport>It strikes from under deep water at anything it hunts that comes this close.</RM_Card_AquaticAmbush_LungeReport>
+  <RM_Card_AquaticAmbush_FirstStrike>First strike</RM_Card_AquaticAmbush_FirstStrike>
+  <RM_Card_AquaticAmbush_FirstStrikeValue>x{0} damage</RM_Card_AquaticAmbush_FirstStrikeValue>
+  <RM_Card_AquaticAmbush_FirstStrikeReport>The blow that breaks the surface is this much harder than the lunge wound listed here.</RM_Card_AquaticAmbush_FirstStrikeReport>
+  <RM_Card_AquaticAmbush_Wound>Lunge wound</RM_Card_AquaticAmbush_Wound>
+  <RM_Card_AquaticAmbush_WoundValue>{0} to {1} damage</RM_Card_AquaticAmbush_WoundValue>
+  <RM_Card_AquaticAmbush_WoundReport>What the lunge does to an unarmored body, before the first strike is counted.</RM_Card_AquaticAmbush_WoundReport>
+
+  <!-- RM_CompDrumLure -->
+  <RM_Pane_DrumLure_Drumming>You feel footfalls through the sand, slow and uneven. Something fat, and hurt, and close.</RM_Pane_DrumLure_Drumming>
+  <RM_Pane_DrumLure_Quiet>The sand lies smooth here, as if nothing had ever crossed it.</RM_Pane_DrumLure_Quiet>
+  <RM_Pane_DrumLure_Striking>The sand opens. There was never anything hurt here.</RM_Pane_DrumLure_Striking>
+  <RM_Pane_DrumLure_PreyLost>The footfalls have stopped.</RM_Pane_DrumLure_PreyLost>
+  <RM_Pane_DrumLure_Off>It is up on top of the sand, and the ground is quiet.</RM_Pane_DrumLure_Off>
+  <RM_Card_DrumLure_Carries>Drumming carries</RM_Card_DrumLure_Carries>
+  <RM_Card_DrumLure_CarriesReport>A creature that feels it from within this distance may turn aside and walk toward it.</RM_Card_DrumLure_CarriesReport>
+  <RM_Card_DrumLure_Chance>Falls for the drum</RM_Card_DrumLure_Chance>
+  <RM_Card_DrumLure_ChanceReport>Each time it tries, this is the chance that a creature in hearing believes the drum.</RM_Card_DrumLure_ChanceReport>
+  <RM_Card_DrumLure_Strikes>Strikes at</RM_Card_DrumLure_Strikes>
+  <RM_Card_DrumLure_StrikesReport>It stays hidden until the prey is this close.</RM_Card_DrumLure_StrikesReport>
+  <RM_Card_DrumLure_GivesUp>Gives up after</RM_Card_DrumLure_GivesUp>
+  <RM_Card_DrumLure_GivesUpReport>If the prey has not arrived by then, the spell breaks.</RM_Card_DrumLure_GivesUpReport>
+
+  <!-- RM_CompGrantHediff: a def names its own pair in kinNearKey and kinAwayKey, in its CompProperties_GrantHediff. -->
+  <RM_Pane_Mullgoth_KinNear>It stands near the others, dripping.</RM_Pane_Mullgoth_KinNear>
+  <RM_Pane_Mullgoth_Alone>It stands by itself, dripping.</RM_Pane_Mullgoth_Alone>
+  <RM_Card_KinMending_Label>Among its kin</RM_Card_KinMending_Label>
+  <RM_Card_KinMending_Value>heals faster</RM_Card_KinMending_Value>
+  <RM_Card_KinMending_Report>Wounds close sooner while others of its kind are close by. It needs {0} of them within {1} cells.</RM_Card_KinMending_Report>
+
+  <!-- RM_CompHeatBurstPredator: the plain set, and the dakkra's own (paneKeys on the comp). -->
+  <RM_Pane_HeatBurst_IdleShade>It keeps to the shade, low to the ground.</RM_Pane_HeatBurst_IdleShade>
+  <RM_Pane_HeatBurst_IdleOpen>It keeps low, and it watches.</RM_Pane_HeatBurst_IdleOpen>
+  <RM_Pane_HeatBurst_Rushing>Belly low, it is already running.</RM_Pane_HeatBurst_Rushing>
+  <RM_Pane_HeatBurst_Tensed>It is crouched, and breathing fast.</RM_Pane_HeatBurst_Tensed>
+  <RM_Pane_HeatBurst_Resting>Its sides heave, in short fast breaths.</RM_Pane_HeatBurst_Resting>
+  <RM_Pane_HeatBurst_ToShade>It has broken off. It staggers toward the nearest shadow.</RM_Pane_HeatBurst_ToShade>
+  <RM_Pane_HeatBurst_NoShade>Its sides heave, and there is no shadow over it.</RM_Pane_HeatBurst_NoShade>
+  <RM_Pane_Dakkra_IdleShade>It keeps to the shade with its fins half open.</RM_Pane_Dakkra_IdleShade>
+  <RM_Pane_Dakkra_IdleOpen>It keeps low, with its fins half open.</RM_Pane_Dakkra_IdleOpen>
+  <RM_Pane_Dakkra_Rushing>Fins flat, belly low, it is already running.</RM_Pane_Dakkra_Rushing>
+  <RM_Pane_Dakkra_Tensed>Its fins are folded flat, and it is crouched.</RM_Pane_Dakkra_Tensed>
+  <RM_Pane_Dakkra_Resting>Its fins are spread wide, and its sides heave.</RM_Pane_Dakkra_Resting>
+  <RM_Pane_Dakkra_ToShade>It has broken off. It staggers toward the nearest shadow.</RM_Pane_Dakkra_ToShade>
+  <RM_Pane_Dakkra_NoShade>Its fins are spread wide, and there is no shadow over it.</RM_Pane_Dakkra_NoShade>
+  <RM_Card_HeatBurst_Rush>Rushes prey within</RM_Card_HeatBurst_Rush>
+  <RM_Card_HeatBurst_RushReport>It breaks into a very fast run when something it hunts comes this close.</RM_Card_HeatBurst_RushReport>
+  <RM_Card_HeatBurst_Overheats>Overheats</RM_Card_HeatBurst_Overheats>
+  <RM_Card_HeatBurst_OverheatsValue>after each rush</RM_Card_HeatBurst_OverheatsValue>
+  <RM_Card_HeatBurst_OverheatsReport>The heat of the rush slows it afterward. It wears off faster in shade.</RM_Card_HeatBurst_OverheatsReport>
+  <RM_Card_HeatBurst_Shade>Looks for shade within</RM_Card_HeatBurst_Shade>
+  <RM_Card_HeatBurst_ShadeReport>Farther than this it will not find any.</RM_Card_HeatBurst_ShadeReport>
+
+  <!-- RM_CompReactionSource, on a creature that rouses itself (gallowroot) -->
+  <RM_Pane_ReactionSource_Rooted>A knot of vine and thorn. One leaf on it turns, and no other does.</RM_Pane_ReactionSource_Rooted>
+  <RM_Pane_ReactionSource_Roused>It has pulled its roots out of the ground, and it is coming.</RM_Pane_ReactionSource_Roused>
+  <RM_Pane_ReactionSource_RootedAgain>The soil around it is freshly broken.</RM_Pane_ReactionSource_RootedAgain>
+  <RM_Pane_ReactionSource_Off>A knot of vine and thorn. Dust lies on every leaf.</RM_Pane_ReactionSource_Off>
+  <RM_Card_ReactionSource_Neighbors>Rouses its neighbors within</RM_Card_ReactionSource_Neighbors>
+  <RM_Card_ReactionSource_NeighborsReport>When one moves, those of its kind rooted this close move with it, and wake others in turn, up to {0} in all.</RM_Card_ReactionSource_NeighborsReport>
+  <RM_Card_ReactionSource_Settles>Settles for</RM_Card_ReactionSource_Settles>
+  <RM_Card_ReactionSource_SettlesReport>After it has been roused, nothing rouses it again until this has passed.</RM_Card_ReactionSource_SettlesReport>
+  <RM_Card_ReactionSource_Quiet>Quiet after it opens</RM_Card_ReactionSource_Quiet>
+  <RM_Card_ReactionSource_QuietReport>It does not release a second swarm until this has passed.</RM_Card_ReactionSource_QuietReport>
+  <RM_Card_ReactionSource_Opening>One opening</RM_Card_ReactionSource_Opening>
+  <RM_Card_ReactionSource_OpeningValue>up to {0} {1}</RM_Card_ReactionSource_OpeningValue>
+  <RM_Card_ReactionSource_OpeningReport>They come out within {0} cells of it.</RM_Card_ReactionSource_OpeningReport>
+
+  <!-- RM_CompSalvageWinch -->
+  <RM_Pane_SalvageWinch_Dragging>The chain creaks, and {THING_definite} is coming in over the ground.</RM_Pane_SalvageWinch_Dragging>
+  <RM_Pane_SalvageWinch_Ready>The hook hangs free.</RM_Pane_SalvageWinch_Ready>
+  <RM_Pane_SalvageWinch_Off>It is switched off in the mod settings.</RM_Pane_SalvageWinch_Off>
+  <RM_Card_SalvageWinch_Hooked>Hooked so far</RM_Card_SalvageWinch_Hooked>
+  <RM_Card_SalvageWinch_HookedReport>How many loads this winch has put its hook into.</RM_Card_SalvageWinch_HookedReport>
+
+  <!-- RM_CompSandSwim: {0} is the extension's mediumLabel -->
+  <RM_Pane_SandSwim_Submerged>The {0} is not lying right here.</RM_Pane_SandSwim_Submerged>
+  <RM_Card_SandSwim_Travels>Travels under</RM_Card_SandSwim_Travels>
+  <RM_Card_SandSwim_TravelsReport>It moves beneath this ground unseen, and comes up to fight, when it is hurt, or where the ground turns hard.</RM_Card_SandSwim_TravelsReport>
+  <RM_Card_SandSwim_Terrains>It can go through {0}.</RM_Card_SandSwim_Terrains>
+
+  <!-- RM_CompTetherPull -->
+  <RM_Pane_Tether_Reeling>The line is taut, and {PAWN_definite} is coming in on it.</RM_Pane_Tether_Reeling>
+  <RM_Pane_Tether_Coiling>The line is being wound back, with {0} to go.</RM_Pane_Tether_Coiling>
+  <RM_Pane_Tether_Ready>The line lies coiled, with nothing on it.</RM_Pane_Tether_Ready>
+  <RM_Pane_Tether_Idle>The drum is still.</RM_Pane_Tether_Idle>
+  <RM_Card_Tether_Reach>Reach</RM_Card_Tether_Reach>
+  <RM_Card_Tether_ReachReport>It can throw its line at a target it sees within this distance.</RM_Card_Tether_ReachReport>
+  <RM_Card_Tether_Thrown>Lines thrown</RM_Card_Tether_Thrown>
+  <RM_Card_Tether_ThrownReport>How many times this one has fired.</RM_Card_Tether_ThrownReport>
+  <RM_Card_Tether_Snapped>Lines snapped</RM_Card_Tether_Snapped>
+  <RM_Card_Tether_SnappedReport>How many of those lines parted under the strain.</RM_Card_Tether_SnappedReport>
+  <RM_Card_Tether_Winding>Winding back</RM_Card_Tether_Winding>
+  <RM_Card_Tether_WindingValue>{0} seconds</RM_Card_Tether_WindingValue>
+  <RM_Card_Tether_WindingReport>The time it needs between two throws.</RM_Card_Tether_WindingReport>
+  <RM_Card_Tether_Heaviest>Heaviest catch</RM_Card_Tether_Heaviest>
+  <RM_Card_Tether_HeaviestReport>Anything heavier than this, or larger than body size {0}, parts the line.</RM_Card_Tether_HeaviestReport>
+
+  <!-- Shared -->
+  <RM_Card_Cells>{0} cells</RM_Card_Cells>
+  <RM_Dev_LastDecision>Last decision: {0} (x{1}), since {2} ago</RM_Dev_LastDecision>
+</LanguageData>

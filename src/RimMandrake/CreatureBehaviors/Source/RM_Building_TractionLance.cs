@@ -186,6 +186,9 @@ namespace RimMandrake.CreatureBehaviors
             Graphics.DrawMesh(MeshPool.plane10, mtx, topGraphic.MatSingle, 0);
         }
 
+        /// <summary>True while GetInspectString adds a line of its own, so the tether comp keeps quiet.</summary>
+        public bool HasOwnPaneLine => !RM_CreatureBehaviorsSettings.lanceEnabled || !Manned || !Rigged;
+
         public override string GetInspectString()
         {
             string s = base.GetInspectString();

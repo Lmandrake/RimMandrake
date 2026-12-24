@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -196,9 +197,23 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 return null;
             }
-            int lifetimeTicks = Mathf.Max(1, Mathf.RoundToInt(Props.lifetimeHours * TicksPerHour));
-            float frac = Mathf.Clamp01((float)ticksSinceSpawn / lifetimeTicks);
-            return "RM_DieOffProgress".Translate() + ": " + frac.ToStringPercent();
+            return RM_EnvPaneText.Line(parent, spreadAttemptsDone < spreadAttemptsTarget ? "RM_EnvHaz_Pane_DieOff_Spreading"
+                : "RM_EnvHaz_Pane_DieOff_Dying");
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            int lifeLeft = Mathf.Max(0, Mathf.RoundToInt(Props.lifetimeHours * TicksPerHour) - ticksSinceSpawn);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_LifeLeft".Translate(), lifeLeft.ToStringTicksToPeriod(),
+                "RM_EnvHaz_Card_LifeLeftReport".Translate(), 0);
+            yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Spreads".Translate(),
+                "RM_EnvHaz_Card_SpreadsValue".Translate(Props.spreadRadius.ToString("0.#")),
+                "RM_EnvHaz_Card_SpreadsReport".Translate(Props.spreadAttemptCountRange.min, Props.spreadAttemptCountRange.max), 1);
+            if (Props.deadThingDef != null)
+            {
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_Leaves".Translate(), Props.deadThingDef.label,
+                    "RM_EnvHaz_Card_LeavesReport".Translate(), 2);
+            }
         }
 
         public override void PostExposeData()

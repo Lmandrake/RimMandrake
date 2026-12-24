@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -71,6 +72,10 @@ namespace RimMandrake.EnvironmentalHazards
 
     public class RM_CompTimedTerrainBurn : ThingComp
     {
+        // Proposed: with eight hours or more left the fire stands high; with less than two it is nearly out.
+        private const int HighFireTicks = 8 * GenDate.TicksPerHour;
+        private const int LowFireTicks = 2 * GenDate.TicksPerHour;
+
         private int ticksRemaining = -1;
 
         public CompProperties_TimedTerrainBurn Props => (CompProperties_TimedTerrainBurn)props;
@@ -141,7 +146,19 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 return null;
             }
-            return "RM_TarBlazeBurnsFor".Translate(ticksRemaining.ToStringTicksToPeriod());
+            string key = ticksRemaining >= HighFireTicks ? "RM_EnvHaz_Pane_TerrainBurn_High"
+                : ticksRemaining >= LowFireTicks ? "RM_EnvHaz_Pane_TerrainBurn_Low"
+                : "RM_EnvHaz_Pane_TerrainBurn_Last";
+            return RM_EnvPaneText.Line(parent, key);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (ticksRemaining >= 0)
+            {
+                yield return RM_EnvPaneText.Row(parent, "RM_EnvHaz_Card_FireLeft".Translate(), ticksRemaining.ToStringTicksToPeriod(),
+                    "RM_EnvHaz_Card_FireLeftReport".Translate(), 0);
+            }
         }
     }
 }

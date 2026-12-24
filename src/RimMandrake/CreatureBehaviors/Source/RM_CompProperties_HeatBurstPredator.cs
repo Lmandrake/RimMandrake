@@ -47,6 +47,10 @@ namespace RimMandrake.CreatureBehaviors
         /// both read as responsive without scanning every tick.</summary>
         public int checkIntervalTicks = 60;
 
+        // The keyed set the inspect pane reads: this name plus _IdleShade, _IdleOpen, _Rushing, _Tensed, _Resting,
+        // _ToShade and _NoShade. A creature with a body part of its own to show names its own set (RM_Pane_Dakkra).
+        public string paneKeys = "RM_Pane_HeatBurst";
+
         public RM_CompProperties_HeatBurstPredator()
         {
             compClass = typeof(RM_CompHeatBurstPredator);
