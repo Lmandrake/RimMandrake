@@ -21,7 +21,7 @@ The game is the native Linux arm64 build. That build needed no change of ours, n
 bridge DLLs that run on Guardian loaded as they are, with the same 478 JawaBench tools and the same build name
 (`c5caad5ea6fa`).
 
-The profile `rimtest` is on Nomad, stopped. The profile uses 3.4 GB of the Mac's disk. The game has no lock name yet, so no run can
+The game's container is in the Colima profile `rimtest`, a virtual machine on Nomad that is now stopped. The profile uses 3.4 GB of the Mac's disk. The game has no lock name yet, so no run can
 claim it (§What NomadH1 still needs).
 
 ## The files
@@ -152,7 +152,8 @@ The game writes its log to the container's output: `docker --context colima-rimt
 The name NomadH1 in the game lock (`src/RimMandrake/rimflow/game_lock.py`, the record of who drives each game) needs:
 
 1. **A machine in the list of games.** `src/RimMandrake/rimflow/game_names.py` knows two machines, `archmagi` and
-   `stevedesktop`. Add `nomad` and the row for NomadH1 in `HEADLESS`. With the letter `j` the port rule of
+   `stevedesktop`. Add `nomad` and the row for NomadH1 in `HEADLESS`. Give NomadH1 the game letter `j` in that
+   row. For that letter the port rule of
    `rimbridge_client.py` gives port 5183, so change 5191 to 5183 in the container.
 2. **A place for the lock file.** Nomad has no clone of this repo. The lock can live on Archmagi, because the orders come from
    there through the tunnel.
