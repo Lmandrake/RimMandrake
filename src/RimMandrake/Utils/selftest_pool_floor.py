@@ -70,6 +70,19 @@ def t_a_near_full_disk_refuses_a_new_clone():
     check(sc.pool_admit(root / "new") is None, "a-near-full-disk-refuses-a-new-clone: 221 GB free less 10 is admitted")
 
 
+def t_the_floor_subtracts_the_largest_clone():
+    root = pool_of(3, 1)
+    sc.clone_bytes = lambda c: {"c1": 16 * GB}.get(c.name, GB)     # the largest is neither the first nor the last
+    free_is(220)
+    why = sc.pool_admit(root / "new") or ""
+    r = sc.pool_reading(risk=False)
+    check("(16.0 GB)" in why and r["margin_gb"] == -6 and r["breach"] == 1,
+          f"a-near-full-disk-refuses-a-new-clone: clones of 1, 16 and 1 GB, 220 GB free -> {r['margin_gb']}, {why!r}")
+    free_is(226)
+    check(sc.pool_admit(root / "new") is None,
+          "a-near-full-disk-refuses-a-new-clone: 226 GB free less the 16 GB clone is admitted")
+
+
 def t_the_clone_count_limit_still_refuses():
     root = pool_of(16, 1)
     free_is(900)
@@ -342,7 +355,7 @@ def t_reuse_ignores_archive_tags():
         real_run = subprocess.run
 
         def counting(argv, *a, **k):
-            if argv[:2] == ["git", "cherry"]:
+            if argv[0] == "git" and "cherry" in argv:
                 cherries.append(argv[-1])
             return real_run(argv, *a, **k)
         with patch.object(sc.subprocess, "run", counting):
@@ -370,8 +383,11 @@ def t_reuse_ignores_archive_tags():
         (dest / "b.txt").write_text("b\n")
         git(dest, "add", "b.txt")
         git(dest, "commit", "-q", "-m", "on the branch")
-        check(sc.clone_unpushed(dest, strict=True) == ["commits"],
+        with patch.object(sc.subprocess, "run", counting):
+            held = sc.clone_unpushed(dest, strict=True)
+        check(held == ["commits"],
               "reuse-ignores-archive-tags: a branch commit no remote holds still blocks a reuse")
+        check(cherries != [], "reuse-ignores-archive-tags: the git cherry counter records the cherry of a branch commit")
         git(dest, "checkout", "-q", "--detach", "HEAD")
         git(dest, "branch", "-q", "-f", "main", "origin/main")
         check(sc.clone_unpushed(dest, strict=True) == ["commits"],
@@ -504,6 +520,7 @@ def t_pool_reuse_records_the_clone_it_renamed():
 
 def main() -> int:
     for t in (t_a_pool_of_normal_clones_with_free_disk_is_admitted, t_a_near_full_disk_refuses_a_new_clone,
+              t_the_floor_subtracts_the_largest_clone,
               t_the_clone_count_limit_still_refuses, t_the_floor_is_the_disk_low_line,
               t_an_unreadable_floor_refuses_by_name, t_an_invalid_floor_override_refuses_by_name,
               t_a_reading_under_the_floor_is_a_breach,
