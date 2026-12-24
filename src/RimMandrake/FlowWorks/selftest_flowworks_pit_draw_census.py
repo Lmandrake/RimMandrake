@@ -92,6 +92,14 @@ for f in ("BlueDesert/Source/RM_AblationSalvage.cs", "Contagion/Source/CompCloud
           "ExplosiveKnockback/Source/RM_ThingFlyer_Knockback.cs", "FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeControl.cs",
           "Ignition/Source/Game/Comps.cs"):
     SITES[f] = GATE
+SITES["Ignition/Source/Game/FireKindDraw.cs"] = (
+    "ROUTED realtime gate: its flames stand in for Graphic_Flicker.DrawWorker inside the thing's DynamicDrawPhase (hidden under "
+    "an opaque liquid; under the line the flame is out, FlowWorks' flame prefix running first; its own Graphics.DrawMesh is NOT "
+    "faded in a clear liquid)")
+# not filed, not worth the touch: needs a large plant in a flooded pit with a large animal just north of it
+SITES["SouthDrawsFront/Source/SouthernPlantsOverAnimals.cs"] = (
+    "LISTED gap: copies of a large plant's printed quads drawn over a large animal north of it; a plant standing under a pit's "
+    "liquid may have that copy drawn uncut over the animal")
 
 VANILLA = {
     "Thing.DynamicDrawPhase (every realtime thing)": "ROUTED: the realtime gate",
@@ -152,6 +160,8 @@ ROUTES = [  # (file, pattern, what)
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"phase != DrawPhase\.Draw", "gate stays off the parallel pre-draw"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPatch\(typeof\(Graphic\), \"DrawMeshInt\"\)\]", "realtime mesh fade"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPatch\(typeof\(Graphic_Flicker\), nameof\(Graphic_Flicker\.DrawWorker\)\)\]", "flame out"),
+    ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPriority\(Priority\.First\)\]\s*private static bool Prefix\(\)\s*\{\s*return RM_SubmergeDraw\.FlameShows;",
+     "flame out runs before a prefix that draws the flame itself (Ignition's fire kinds): Harmony skips bool prefixes after one returns false"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPatch\(typeof\(OverlayDrawer\), nameof\(OverlayDrawer\.DrawOverlay\)\)\]", "overlay hide"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"m\.Name\.StartsWith\(\"Render\"\) && !m\.IsStatic && ps\.Length > 0 && ps\[0\]\.ParameterType == typeof\(Thing\)",
      "every OverlayDrawer.Render*(Thing) sets the depth"),

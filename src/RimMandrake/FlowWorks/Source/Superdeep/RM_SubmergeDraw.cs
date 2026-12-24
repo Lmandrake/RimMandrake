@@ -2430,7 +2430,10 @@ namespace RimMandrake.FlowWorks
 	[RimMandrake.Shared.PatchFeature("Pit contents under liquid (flames)", typeof(RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings), "pitSubmergeCutEnabled")]
 	internal static class Patch_RM_SubmergeFlame
 	{
+		// First: a later prefix may draw the flame itself and return false (Ignition's fire kinds). Harmony skips every later
+		// bool prefix after one returns false, so a flame under the line must be refused before any of them runs.
 		[HarmonyPrefix]
+		[HarmonyPriority(Priority.First)]
 		private static bool Prefix()
 		{
 			return RM_SubmergeDraw.FlameShows;

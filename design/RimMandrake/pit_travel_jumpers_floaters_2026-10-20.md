@@ -49,6 +49,9 @@ entries in `design/RimStarWars/canon_references/` were checked where they exist 
 - Other senses of the word: `RM_Murrek` and `RM_Dhokkur` (snow or ash drifts), `RM_Guzzka` ("a drift of bleached ... stone"),
   `RM_Kethrel` ("bound with tar"), `RM_Surrik` ("root-bound"), `RM_Siidda` (carried aloft by sandstorms, dormant).
 - Borderline: `RM_Tebbra` ("within a few bounds of the nearest shade" measures distance, not gait). Not tagged.
+- `RM_Shoal` ("graze together, drift together and scatter together": how the loose net moves as a crowd; its text and
+  sprite give it no gas sac, bladder or bell, so nothing says it rides air). Not tagged (judged 2026-12-24 by an
+  Operations run that did not make the creature).
 - Walkers whose later text says "drift(ing)": `RM_Rakeshank` (four long legs) and `RM_Corrik`
   (a bladder riding the shore current, so a water drifter). Not tagged.
 - Added since 2026-10-20 and left out: `RM_Pallu` (a floater in the twilight sea's light columns, so a water drifter),
