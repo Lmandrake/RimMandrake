@@ -108,6 +108,7 @@ def start(args, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith(("RM_", "CLAUDE", "AGENT_", "RIMFLOW"))}
     e.update(PATH=b + os.pathsep + e["PATH"], HOME=home, CLAUDE_CONFIG_DIR=os.path.join(TMP, "cfg"), AGENT_SEAT="BENCH",
              RM_DISPATCHER_STATE=os.path.join(TMP, "state"), SEAT_TMP_ROOT=os.path.join(TMP, "seat"),
+             RM_CONDUCTOR_LOG=os.path.join(TMP, "default_conductor_log.md"),
              CLAUDE_CODE_TOOL_MEMORY_LIMIT="none", PYTHONDONTWRITEBYTECODE="1")
     e.update(env)
     r = subprocess.run(["bash", BOUNDED] + args, env=e, capture_output=True, text=True, stdin=subprocess.DEVNULL,
@@ -124,6 +125,8 @@ def t_every_door_to_the_window_passes_the_settings_and_no_other_seat_gets_them()
     args, out = start(WINDOW)
     path = args[args.index("--settings") + 1] if "--settings" in args else None
     check(path and os.path.isfile(path), "the Conductor window starts with its settings file", out)
+    check("refusing to write the REAL conductor log" not in out,
+          "start() routes Conductor log writes to scratch, never the live log", out)
     with open(path, encoding="utf-8") as f:
         s = json.load(f)
     check(s["permissions"]["deny"] == list(CW.DROP_TOOLS) and s["skillOverrides"].get("todoist") == "user-invocable-only",

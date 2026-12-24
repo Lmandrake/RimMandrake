@@ -397,6 +397,15 @@ def t_a_resume_starts_on_its_sessions_account():
     env = said(uid["lukas"], uid["system"])
     check(n + ": a session of the login account starts on the login, never rerouted",
           "CLAUDE_CONFIG_DIR" not in env and env.get("RM_ACCOUNT_ROUTE") == "off", env)
+    AR.write_route("lukas", "test")
+    fake = TMP / "fake_claude_resume"
+    fake.write_text('#!/bin/bash\necho "${CLAUDE_CONFIG_DIR:-}|$*"\n')
+    fake.chmod(0o755)
+    bare = {k: os.environ[k] for k in ("RM_SWITCH_PLAN_DIR", "RM_ACCOUNTS_DIR", "RM_CLAUDE_HOME", "RM_CLAUDE_JSON")}
+    r = subprocess.run([str(HERE / "claude_routed.sh"), "-p", "--resume", "sid"], capture_output=True, text=True,
+                       timeout=60, env=dict(bare, RM_REAL_CLAUDE=str(fake), **env))
+    check(n + ": claude_routed.sh honours RM_ACCOUNT_ROUTE=off and stays on the login despite the route",
+          r.returncode == 0 and r.stdout.strip() == "|-p --resume sid", (r.returncode, r.stdout, r.stderr))
     quoted = json.dumps({"message": {"content": '"accountUuid":"%s"' % uid["lukas"]}}) + "\n"
     for label, got in (("an unknown account", said("33333333-3333-3333-3333-333333333333")),
                        ("a transcript that names no account", said(extra=quoted)),
