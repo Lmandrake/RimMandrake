@@ -21,8 +21,8 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 | `the_world.md` | Ash'karr and its one sun: the lock, heat and cold, water, fire, the day side, the terminator, the night side, the start site | written |
 | `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the quests | written |
 | `deep_history.md` | The Rakata, the Assailant, the war, the sleepers, the vaults, the Forgotten Arsenal, the urns | written |
-| `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written; its history and gods sections move to `the_story.md`, `the_ship.md` and `nine_gods.md` when those are written |
-| `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | owed |
+| `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written |
+| `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | written |
 | `the_ship.md` | The Utinni: its two names, its mind and memory, its features, its factory, its flight, what a landing costs | owed |
 | `factions.md` | The thirteen factions and the peoples in them: who they are, what they hold, how they treat the clan and each other | owed |
 | `droids.md` | Droids: the five states, the shop, the brain, capture, the restraining bolt | owed |

@@ -1,0 +1,69 @@
+# The nine gods and the Narrator
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
+
+## What the nine are
+
+- Nine small, jealous, practical gods for a people who live by hiding, hauling, haggling, repairing and leaving. All nine are male, as all Jawa are. Their names are locked. [GODS:754] [GODS:748-749]
+- None gives a power. Each is a belief that shapes what the clan does. [GODS:754]
+- The gods came into the ship with the Jawa mind that was pressed onto its core, and they run there as persons. None of them is the ship or its voice, and none wants to merge with the others. [SHIP:18-22] [GODS:989-992] [SWORDS:53-55]
+- No god is evil, and none may be written off as evil. [SWORDS:105-107]
+- A god's favour shows only through events, the world and subtle odds, never through a bonus to a skill or a stat. The Jawa get very little proof, and feel certain. [SWORDS:108-111]
+- The player chooses where the ship lands. A god never does. [SWORDS:105-106]
+
+## Each god
+
+- **Ishko the Unmaskable**: hiding, ambush, patience, stillness. A pair of glowing orange eyes in the dark. Death unseen is the deepest hiding. He is pleased by cover, the shot from a distance, the closed door and the covered body. He wants the ship to lurk hidden in the dark for ever, raiding rarely and always returning. [GODS:760] [GODS:762] [GODS:764]
+- **Ohm the All-Current**: the living machine, the spark that wakes a dead engine. He is lonely for his lost hands, the droids. He is pleased by droids brought online, research, and bold handling of machines, and displeased by timid hands. He wants a restored droid crew, and a new power of droids and Jawa together. [GODS:772] [GODS:774] [GODS:776]
+- **Oomo the Unspilled**: all the waters of the body, the family and its increase. A droplet that never falls. He is pleased by lovemaking, eggs, good food and care of the sick; he judges by whether the household grew. He wants the ship to be a safe breeding sanctuary on a watered tile, its chambers full of eggs. [GODS:784] [GODS:786] [GODS:788]
+- **Mob'Unloo the Ever-Owed**: trade, haggling, debt, and every bond as a contract. Two unblinking eyes above an endless tally. A thing is right if it profited and wrong if it cost. He wants the greatest trading fortress ever known, a sandcrawler in the sky, where enemies are sold and not fought. [GODS:796] [GODS:800]
+- **Rekko of the Second Hand**: salvage, repair, and the history that comes with a salvaged thing. A scarred hand rising from a scrap heap. To scrap what could be repaired is a tragedy to mourn; to steal is to give a thing a better master. He wants the ship fully restored as it first was. [GODS:808] [GODS:810] [GODS:812]
+- **Ta'Baa the Unrooted**: flight, the open sky, the refusal to take root. He is hope: the best chance may be round the next corner. The launch is his holiest rite, and explosives are a door held open behind the clan. He wants the fastest thief in the night, and at last another planet. [GODS:820] [GODS:822] [GODS:824]
+- **Zizzik the Spark-Maker**: malfunction, sand in the gears, betrayal, bad luck, minds coming apart. He is Ohm's mirror, the wrong spark. Starved, he sleeps and gives neither good nor ill; he always wakes in the end, and the clan chooses only when. He wants the ship to become the disaster that plagues the planet. [GODS:832] [GODS:840] [GODS:836]
+- **Sh'kaar the All-Searing**: the one sun that never sets, exposure, time and what cannot be escaped. Dangerous and hungry, feared, never a villain. Every violent fight feeds him, melee most of all, and a fed Sh'kaar is hungrier. He wants a war-sun: weapons, and more weapons. [GODS:844] [GODS:846] [GODS:848]
+- **Ozzik the Shamed**: ambition and all its tools, and under the pride, grief for a prouder Jawa age. He is the only god whose pleasure puts the clan in danger: his favour is a meter of pride that draws fire. He loves ion weapons, which disable and take, and despises explosives. He wants the ship built anew, grander than before, not restored. [GODS:856] [GODS:858] [GODS:860]
+
+## How they pull against each other
+
+- No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:914]
+- Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. [GODS:916]
+- How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:918]
+- The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:920]
+- Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:862]
+- Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
+- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest. [GODS:925]
+- The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
+
+## Rites and the Council
+
+- A rite is an open floor, and each god decides alone whether he speaks. Pleased gods speak often, angry gods rarely, neutral gods never. [SWORDS:87-88]
+- Rites are owed after events, never by the calendar. A skipped rite sours every god but Ishko. [SWORDS:88-89]
+- In the Council of Voices the gods speak from the ship's speakers, argue, and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]
+- The gods speak in their own voices only in a rite. The Narrator speaks between them. [SWORDS:92-93]
+- All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
+- Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]
+- A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
+- Leaving a broken thing behind as an offering is allowed, and then it is lost for ever. [SWORDS:107]
+- The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]
+
+## The Narrator
+
+- The Narrator is what is left of the ship's first mind. He is hidden, has no ego, and is no god. [SWORDS:15-18] [GODS:989-992]
+- He is male, somewhat mournful, and has some memory of what happened before and of what happens now: a sad, bemused butler ghost who narrates the odd little aliens that moved into his home. He is not a Jawa. [SWORDS:41] [SWORDS:37-40] [SWORDS:28-29]
+- He speaks of everything in the third person, himself too. He never says "I" or "you". [SWORDS:37-38] [SWORDS:42]
+- He speaks of the gods in full colour and seems closer to them than to the creatures in the vessel. [SWORDS:35-36]
+- He sometimes mentions lore that the player does not know yet, as one who is inside the world and beyond it at once. [SWORDS:18-22]
+- He is a real voice from the ship's speakers and comms, and he is where the commentary goes. Letters come from him. [SWORDS:25-27] [SWORDS:33-34]
+- When the game itself states a fact to the player, it is direct and plain, with no atmosphere. [SWORDS:30-32]
+- He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
+- His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]
+- The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
+
+## Keys
+
+| key | file |
+|---|---|
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| GODS | `design/Jawa/divine_satiation_engine.md` |
+| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
