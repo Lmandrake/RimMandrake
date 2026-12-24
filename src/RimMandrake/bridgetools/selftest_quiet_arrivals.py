@@ -46,7 +46,8 @@ class LeaseVerdict(unittest.TestCase):
         lost = (1, "", "WSL (1 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110")
         with patch.object(proof, "LOST_WAIT_S", 0, create=True):
             for replies, unused, want in (((lost, (0, '{"success": true}', "")), 0, {"success": True}),
-                                          (((1, '{"success": false}', lost[2]), (0, '{"success": true}', "")), 1, {"success": False})):
+                                          (((1, '{"success": false}', lost[2]), (0, '{"success": true}', "")), 1, {"success": False}),
+                                          (((1, "", "bridge error"), (0, '{"success": true}', "")), 1, {"_error": "jawa/x rc 1: bridge error"})):
                 left, run = run_of(*replies)
                 with self.subTest(want=want), patch.object(proof.subprocess, "run", run):
                     self.assertEqual(proof.call("Steve1", "jawa/x"), want)
