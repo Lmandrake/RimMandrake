@@ -1524,6 +1524,25 @@
    }
   },
   {
+   "statement": "The Celestial Rogues are banned too, by his card of 2026-10-20, and their people are cut from the orbital quests and wreck sites of the base game. [UNWANTED:230-231] [UNWANTED:243-244]",
+   "sources": {
+    "UNWANTED:230-231": {
+     "file": "design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
+     "text": [
+      "Banned by the owner's card, 2026-10-20: *\"Celestial Rogues is another faction you may not want. Ban it too?\"* ->",
+      "**\"Ban Celestial Rogues\"**. Same recipe as the Space Exchange, because the same engine path keeps it alive:"
+     ]
+    },
+    "UNWANTED:243-244": {
+     "file": "design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md",
+     "text": [
+      "- **Its pawns are cut from Odyssey content too** — owner by card, 2026-10-20: *\"Odyssey orbital fugitive quest and",
+      "  salvager wreck sites still spawn Celestial Rogues pawns; keep?\"* -> **\"Cut them\"**. Hidden and defeated do not gate"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Free Droid Enclaves hold the building of droids; the Junkers warcaskets, and flame and sump gas technology; the Hive sonic and hive technology; the Helix genetics. The Homestead holds the technology to repair and make vaporators. The Deepwater hold rebreathers. The Empire holds true vacuum suits, drop pods, smaller shuttles and true hyperspace. [TECH:10-17]",
    "sources": {
     "TECH:10-17": {

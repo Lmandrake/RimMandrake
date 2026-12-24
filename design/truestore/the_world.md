@@ -42,6 +42,11 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]
 - Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
 - Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]
+- Growth follows water and light, by his rulings of 2026-10-16. A plant of the dry biomes grows at a tenth of the ordinary rate on dry ground and at ten times while water is there. It grows quickly, may fruit, makes many sprouts, and may rupture, about one time in three. [EGROW:11] [EGROW:13] [EGROW:22] [EGROW:30]
+- A plant of the wet biomes grows at four times at home, always: less swiftly, with much fruit, and then it withers with a few sprouts. [EGROW:13] [EGROW:20]
+- Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
+- Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
+- The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
 
 ## Fire
 
@@ -98,3 +103,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | SAID | `infrastructure/state/said/said.jsonl` |
 | FALL | `design/Jawa/worldbuilding/biomes/fall_line.md` |
 | FALLLABEL | `design/Jawa/worldbuilding/fall_line_major_region_label.md` |
+| EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
+| ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |

@@ -145,6 +145,18 @@
    }
   },
   {
+   "statement": "\"The scald is a crater ocean\": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]",
+   "sources": {
+    "ONEMAP:83-84": {
+     "file": "design/Jawa/worldbuilding/the_one_map.md",
+     "text": [
+      "   ⭐ **EXCEPT THE SCALD — owner, 2026-08-25:** *\"The scald is a crater ocean, leave the",
+      "   scald itself as a circle.\"* ⇒ Its disc is the IMPACT, and it is correct. Measured that"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The signature is the herd. [VISIT:45]",
    "sources": {
     "VISIT:45": {

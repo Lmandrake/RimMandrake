@@ -16,6 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathedral.md`.
 
 - PROPOSED (the design of 2026-11-18): the floor is a pasture where the boil gentles to mere heat: mats coat it, walkers mow it, dung feeds it, silver things dart and sails ride, one economy wholly under water. The beach is the kettle's lid, cyan glow under white steam; every few days the steam lifts and the wrecks in the shallows show. [DESIGN:55-57] [DESIGN:61-63]
+- "The scald is a crater ocean": on the world map it is a circle, the mark of an impact, and it stays one. [ONEMAP:83-84]
 
 ## What a crew takes away
 
@@ -45,3 +46,4 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |

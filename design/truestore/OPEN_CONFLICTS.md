@@ -2,17 +2,18 @@
 
 Each case gives both sides with their sources, and the pick that the Truestore pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
 
-The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks. The user may overrule every pick. Five of the cases are put to him as question cards in `TRUESTORE_CARDS.md`.
+The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks, and its second run added one (rank 4). The user may overrule every pick. Five of the cases are put to him as question cards in `TRUESTORE_CARDS.md`. The case of rank 4 is a sixth question for him; it is asked in its section below and is on no card.
 
 | rank | case | what a player sees | state |
 |---|---|---|---|
 | 1 | Does the ship land at a town | every visit to a settlement | picked by the comb, 2026-12-24; card |
 | 2 | Is a droid's skill in a module or in a hand | what droid loot is and what a wipe leaves | picked by the comb, 2026-12-24; card |
 | 3 | How many live aboard | the size of the crew | picked by the Conductor, 2026-12-23; card |
-| 4 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
-| 5 | How fast the burnt grass grows back | the look of the Pyrelands after a burn | picked by the comb, 2026-12-24; card |
-| 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
-| 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| 4 | Is every Jawa male | the people of the Trade Moot's Still House | picked by the second comb, 2026-12-24; a question for him, asked below |
+| 5 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
+| 6 | How fast the burnt grass grows back | the look of the Pyrelands after a burn | picked by the comb, 2026-12-24; card |
+| 7 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
+| 8 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -67,7 +68,8 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **One side.** "Reproduction: all-male, homosexual, egg-laying" (`design/Jawa/reconciled_lore/05_the_clan.md`, lines 5 to 10, the audited lore of 2026-11-26), and "the clan is all-male by lore" (`design/Jawa/worldbuilding/SCENARIO_SPEC.md`, line 150). `jawa_clan.md` says that every Jawa is male.
 - **The other side.** The written cast of the Trade Moot has a place called "The Still House of Karr: the rock the women hold", with female Jawa: a shaman, a keeper of the rite for dead machines, a girl who is "marked for the House at birth, like every girl born here", and a cook (`design/Jawa/bridge/INHABITED_CAST_JAWA.md`, 2026-08-20). The cast that ships holds them as female (`src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_JAWA.xml`).
 - **Why they conflict.** No word of the user's on the sex of the Jawa was found by the comb; both sides are agents' text. A player who visits the Moot meets Jawa women, and the player's own clan has none and lays eggs between males.
-- **Pick** (picked by the comb, 2026-12-24). All Jawa are male, since the whole design of the clan rests on it: eggs, free mating, and the love-gate. The Still House stays as a place, and its keepers are Jawa who do not travel: the cast's five are read as male until he rules. The pages say only that every Jawa is male. The cast file is not altered, since the change is his to make.
+- **The question for him.** Are there Jawa women? A: no, every Jawa is male, and the Still House is kept by males who do not travel. B: yes, among the Moot's clans the women hold the rock and the men ride the crawlers, and the player's clan is all male only because it is a crawler crew. C: the cast is rewritten so that the Still House is kept by the old. He decides this better than an agent because both texts are agents' work, and the answer changes who the player's own people are.
+- **Pick** (picked by the second comb, 2026-12-24). All Jawa are male, since the whole design of the clan rests on it: eggs, free mating, and the love-gate. The Still House stays as a place, and its keepers are Jawa who do not travel: the cast's five are read as male until he rules. The pages say only that every Jawa is male. The cast file is not altered, since the change is his to make.
 
 ## Corrected where they stood (settled by a later ruling; not open)
 
@@ -92,3 +94,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - `droids.md` said that a wipe makes traits random and clears quirks. His cards of 2026-12-23 say that no wipe is factory clean: learned skills go, and leanings and oddities stay and pile up. The page now says so.
 - `creatures.md` said that more watchers appear each day. His card of 2026-12-22: "There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground". The page now says so.
 - `biomes_overview.md` and `biome_twilight_sea.md` said that only the Twilight Sea has a bottom river in the game. All four seas get one (`/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md`, line 8). The pages now say so.
+- `design/Jawa/worldbuilding/explosive_plant_growth_design.md` gave his growth rates of 2026-09-21: four times for the planet and ten times, always, in the wet biomes. His rulings of 2026-10-16 replaced them: a plant of the wet biomes grows at four times at home, and a plant of the dry biomes at a tenth on dry ground and at ten times while water is there (`design/RimMandrake/explosive_growth_rulings_2026-10-16.md`). A line at the old paragraph says so, and `the_world.md` states the later rates.
+- `the_story.md` held "the cask holds the guts of the dead sarlacc" as PROPOSED, with the note that his words were not found. They are his words of 2026-09-27 (`design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md`, lines 16 to 18). The line is now stated as ruled.
+- His Twilight Sea drop of 2026-09-26 says that fishing there is "prolific and unlimited"; the same day he typed "you don't fish at the bottom of the ocean". Both hold: fishing is done from the shore, and on the floor the fish are hunted. `biome_twilight_sea.md` says so.
+- His Brine Elder paragraph speaks of "the Reshapers". They are no new people: the name is the Elders' own for the Rakata, ruled 2026-09-26 (`design/Jawa/worldbuilding/rakatan_legacy_index.md`, row 7). `deep_history.md` says so.

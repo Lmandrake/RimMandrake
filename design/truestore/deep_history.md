@@ -56,6 +56,20 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Sentinels on the surface are few. They are units that the Cathedral has lost and cannot recall, and nobody replaces them: they repair themselves and slowly devolve. A stray may hide in plain sight as harmless old junk and be fully working. [ORIGIN:278-284]
 - The crystals are among the scarcest things that the Cathedral needs to build more Sentinels, and more of itself. The crystal minds have little sense of time, so what they remember is the voracious hunger of the factory when it ran. [ORIGIN:235-239]
 - Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]
+- How long ago the war was, nobody knows. The usual answer is ten thousand years, "said with the usual shrug". [LEGENDS:112-113]
+- The sealed guardians and the sleeping Rakata are the game's ordinary "ancient danger", given the Rakatan body. Where they may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63]
+- PROPOSED (the draft table of 2026-09-10): on Warscar only opened and ruined ones; in the Forge and the Scald only at the towers; in the Wastes, buried arsenals. [MECH:65-68]
+
+## What the Rakata left (the register of 2026-09-07; found by the second comb of 2026-12-24)
+
+- Whatever the ancients made is named once, in one register. A claim that "the ancients made it" which is not in the register is either new and must be added with its ruling, or is wrong. [LEGACY:3-8] [LEGACY:20-23]
+- Quickgrass: an engineered forage crop gone feral, on which the fire of the Pyrelands is built (`biome_pyrelands.md`). [LEGACY:12]
+- Scaria: a madness that they wrote into the wildlife. Half the animals of the Scarlands carry it, and the Cathedral's strays die mad with it. [LEGACY:13]
+- Smart metal: the substance of the Rust Cathedral, metal that assembles itself and is still working toward something. [LEGACY:14]
+- The dark tower of the Scald: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]
+- Terramanufacture: the planet was to be one factory, with the dynamo at the point under the sun, the Cathedral as what is left of it, and the unplanned war lab at the point farthest from the sun. [LEGACY:17]
+- The spiders of the Webwork are not their work: they are the wyyyschokk of Kashyyyk, somehow on Ash'karr. [LEGACY:16]
+- The Brine Elders of the Grey Sea are the one witness of the making. "The Reshapers" is the Elders' own name for the Rakata, and no new people. [LEGACY:18]
 
 ## Keys
 
@@ -65,3 +79,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
 | MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |
 | ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
+| LEGACY | `design/Jawa/worldbuilding/rakatan_legacy_index.md` |
+| LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |

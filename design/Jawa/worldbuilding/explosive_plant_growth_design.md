@@ -24,6 +24,8 @@ That spec is the **ambient tier** and stands untouched everywhere except the thr
 biomes below. This design adds the **event tier on top**: a plant that gets *soaked*
 enters a temporary charged state whose multiplier stacks on the baseline.
 
+⛔ **The rates of this paragraph were replaced by his rulings of 2026-10-16 (`design/RimMandrake/explosive_growth_rulings_2026-10-16.md`): natives of the wet biomes grow at ×4 at home, always; natives of the dry biomes grow at ×0.1 on dry ground and at ×10 while water is there.**
+
 🔴 **A THIRD TIER, ruled by the owner 2026-09-21: the wet biomes run a higher AMBIENT
 rate.** The Greentide, the Miasma and the Fever Wood grow at **×10 instead of the planetary
 ×4, always, with no soak involved** — verbatim: *"It's the same always-on, but stronger:

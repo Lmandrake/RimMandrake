@@ -152,6 +152,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Wall climbers come from the Wildsteam, the Junkers, the Blackstar, the Jawa and the Deep Desert tribes. Breachers and sappers come from anyone. [FWORDS:39-40]
 - The names Tallmere Combs, Sacrileg Hunters and Space Exchange are not wanted in the game. [FWORDS:44-45]
 - The Deepwater Compact can give the clan an underwater base, guarded by trained creatures of the deep sea. [FWORDS:174-175]
+- The Celestial Rogues are banned too, by his card of 2026-10-20, and their people are cut from the orbital quests and wreck sites of the base game. [UNWANTED:230-231] [UNWANTED:243-244]
 
 ## Who holds which technology (his ruling of 2026-09-26; found by the second comb of 2026-12-24)
 
@@ -177,3 +178,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FVISION | `/home/mandrake/hansolo/concepts/Factions/VISION.md` |
 | PWORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
 | TECH | `design/Jawa/worldbuilding/faction_tech_alignment.md` |
+| UNWANTED | `design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` |
