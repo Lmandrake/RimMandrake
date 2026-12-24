@@ -302,6 +302,32 @@ def t_codex_skips_day_folders_past_the_lookback():
     check("codex-skips-day-folders-past-the-lookback: with no lookback every rollout is read", nfiles == 4, nfiles)
 
 
+def t_codex_reads_the_servers_own_percent():
+    now, reset = time.time(), time.time() + 3 * 86400
+    sessions = _TMP / "codex_idle" / time.strftime("%Y/%m/%d", time.gmtime(now - 8 * 3600))
+    sessions.mkdir(parents=True, exist_ok=True)
+    (sessions / "rollout-a.jsonl").write_text(json.dumps({"timestamp": OW.iso(now - 8 * 3600), "payload": {"rate_limits": {
+        "primary": {"used_percent": 84.0, "window_minutes": 10080, "resets_at": reset}}}}) + "\n")
+    polls = _TMP / "account_resets"
+    polls.mkdir(exist_ok=True)
+
+    def read(*rows):
+        (polls / "series.jsonl").write_text("".join(json.dumps({"ts": OW.iso(t), "codex_meters": m}) + "\n" for t, m in rows))
+        keep = {k: os.environ.get(k) for k in ("RM_CODEX_SESSIONS", "RM_ACCOUNT_RESETS_DIR")}
+        os.environ.update(RM_CODEX_SESSIONS=str(_TMP / "codex_idle"), RM_ACCOUNT_RESETS_DIR=str(polls))
+        try:
+            return OW.c_codex(now, rules, {})["codex.week_used_pct"]
+        finally:
+            for k, v in keep.items():
+                os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
+    got = read((now - 600, {"codex primary": [85, reset]}))
+    check("codex-reads-the-servers-own-percent: Codex idle 8 h here, the server's newer percent is the MEASURED reading",
+          (got["v"], got["m"]) == (85.0, "MEASURED"), got)
+    got = read((now - 600, {}), (now - 500, {"other primary": [3, reset]}), (now + 86400, {"codex primary": [1, reset]}))
+    check("codex-reads-the-servers-own-percent: no answer, another limit's meter and a future row are no reading",
+          (got["v"], got["m"]) == (84.0, "ESTIMATE"), got)
+
+
 def t_the_ledger_and_the_stamps_are_read_once():
     import role_use as RU  # noqa: E402
     import wrapup as WU  # noqa: E402
@@ -524,6 +550,7 @@ def main():
               t_the_week_of_commits_is_read_once,
               t_few_old_progress_names_are_restatted,
               t_codex_skips_day_folders_past_the_lookback,
+              t_codex_reads_the_servers_own_percent,
               t_the_ledger_and_the_stamps_are_read_once,
               t_the_alarm_pass_files_in_its_own_pass,
               t_an_unreadable_series_is_not_blind,
