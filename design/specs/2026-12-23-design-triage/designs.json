@@ -1993,6 +1993,16 @@
      "group": "yours"
     },
     {
+     "id": "dunes.storms",
+     "text": "How often does a storm turn the wind? The wind study puts almost none on more than half of the world's maps.",
+     "options": [
+      "About three times a year on every map",
+      "Only where the study puts storms"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
      "id": "dunes.wind",
      "text": "The wind blows toward the sun on average. Gusts and storms turn it for a while, and then the average comes back.",
      "options": [
@@ -2040,7 +2050,7 @@
    "more": [
     {
      "picture": "mockups/the_average_and_the_storm.png",
-     "text": "The wind you ruled on Dec 24: toward the sun on average. A storm turns it for some hours and bares ground that no ordinary week would."
+     "text": "The wind you ruled on Dec 24. My sketch of a storm: it blows for some hours, pushes the dunes aside, and bares ground that no ordinary week would."
     }
    ]
   },
@@ -2092,7 +2102,7 @@
     },
     {
      "id": "longshade.lean",
-     "text": "On some maps hills may turn even the average wind a little off the sun's line. (Gusts and storms do so for a while on every map, as you ruled.)",
+     "text": "You ruled that high mountains can rule the wind near them. On some maps here, may low hills also turn the average wind a little off the sun's line?",
      "no": "the average never leans.",
      "options": [
       "Yes, change my lore",
