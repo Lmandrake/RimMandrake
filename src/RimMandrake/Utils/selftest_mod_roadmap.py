@@ -418,7 +418,8 @@ console.log(JSON.stringify([go(true,"up"),go(true,"down")]))""" % fn
 
 
 def test_page_script():
-    """mod_roadmap.html: typing a space in the search box keeps the space; bars total marks missing '?' with '≥'."""
+    """mod_roadmap.html: typing a space in the search box keeps the space; bars total marks missing '?' with '≥'; a day-old page says it
+    is old and a fresh one does not; an address that holds only sort or q opens the table."""
     node = shutil.which("node")
     if not node:
         print("UNMEASURED: no node here; the page's script is not run")
@@ -467,7 +468,7 @@ var chips = [mkEl("button", {c:"active"}), mkEl("button", {c:"later"}), mkEl("bu
 global.document = {
   getElementById: function(id){ return els[id]; },
   querySelectorAll: function(q){ return q === ".big" ? [big] : q === ".pt" ? [pt] : q === ".tabs button" ? tabs : chips; },
-  documentElement: { dataset: { gen: "" + Math.floor(Date.now()/1000) } },
+  documentElement: { dataset: { gen: "" + Math.floor(Date.now()/1000 - +(process.argv[2] || 0)) } },
   hidden: false, activeElement: null,
   addEventListener: function(){}, createElement: function(t){ return mkEl(t); }
 };
@@ -484,6 +485,12 @@ global.location.hash = "#show=later&open=1"; winL.hashchange();
 var old = [plan.hidden, box.hidden, location.hash];
 global.location.hash = "#big=one"; winL.hashchange();
 var bigs = [plan.hidden, big.open, location.hash];
+var alone = ["#sort=mod", "#q=other"].map(function(h){
+  global.location.hash = ""; winL.hashchange();
+  global.location.hash = h; winL.hashchange();
+  return [plan.hidden, box.hidden];
+});
+var stale = [els.stamp.classList.contains("old"), els.stamp.textContent.indexOf("not being refreshed") >= 0];
 global.location.hash = ""; winL.hashchange();
 var barsBefore = sum.children[cols.indexOf("bars")].innerHTML;
 q.value = "Graffiti ";
@@ -492,12 +499,19 @@ var afterSpace = q.value;
 q.value = afterSpace + "F";
 listeners["q:input"].forEach(function(fn){ fn.call(q); });
 var shown = body.children.filter(function(r){ return !r.hidden; }).map(function(r){ return r.cells[0].textContent; });
-console.log(JSON.stringify({afterSpace: afterSpace, shown: shown, barsHasFloor: barsBefore.indexOf("≥") >= 0, first: first, second: second, old: old, bigs: bigs, found: plan.hidden}));
+console.log(JSON.stringify({afterSpace: afterSpace, shown: shown, barsHasFloor: barsBefore.indexOf("≥") >= 0, first: first, second: second, old: old, bigs: bigs, found: plan.hidden, alone: alone, stale: stale}));
 """
-    p = subprocess.run([node, "-e", js, script], capture_output=True, text=True, timeout=600)
-    res = json.loads(p.stdout or "null")
-    if p.returncode:
-        print(p.stderr[-600:])
+    def load(age_s):
+        p = subprocess.run([node, "-e", js, script, str(age_s)], capture_output=True, text=True, timeout=600)
+        if p.returncode:
+            print(p.stderr[-600:])
+        return json.loads(p.stdout or "null")
+
+    res, day_old = load(0), load(86400)
+    check(((res or {}).pop("stale", None), (day_old or {}).get("stale")), ([False, False], [True, True]),
+          "a day-old page says that it is not being refreshed, and a fresh one does not")
+    check((res or {}).pop("alone", None), [[True, False], [True, False]],
+          "an address from before that holds only sort, or only q, opens the table")
     view = {k: (res or {}).pop(k, None) for k in ("first", "second", "old", "bigs", "found")}
     check(view, {"first": [False, True, False, ""], "second": [True, False, "#view=table"],
                  "old": [True, False, "#view=table&show=later&open=1"], "bigs": [False, True, "#big=one"], "found": True},
