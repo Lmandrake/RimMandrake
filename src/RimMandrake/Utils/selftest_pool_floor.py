@@ -281,7 +281,8 @@ def t_pool_reuse_sheds_the_clone():
         # Git's clean runs for real. The fixture supplies the idle clone and its fetched state.
         with patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[]), \
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
-                patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "set_identity"):
+                patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "refresh"), \
+                patch.object(sc, "git"), patch.object(sc, "set_identity"):
             reused = sc.pool_reuse(dest)
             check(reused is None and warm.is_dir() and not dest.exists(),
                   "pool-reuse-sheds-the-clone: a cleanup failure restores the warm clone and refuses reuse")
@@ -304,7 +305,7 @@ def t_pool_reuse_respects_an_item_named_by_the_old_path():
                 patch.object(sc, "clone_idle_s", return_value=sc.POOL_IDLE_S), \
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
                 patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
-                patch.object(sc, "set_identity"):
+                patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "set_identity"):
             state.write_text(json.dumps({"status": "running", "check": {"clone": recorded}}))
             check(sc.owned_by_item(clone), "an idle clone is owned by the live item naming it through the old path")
             state.write_text(json.dumps({"status": "held", "check": {"clone": recorded}}))
@@ -354,6 +355,7 @@ def t_reuse_ignores_archive_tags():
         (c / leftover).write_text("ignored output from the previous run\n")
         dest = root / "next"
         with patch.dict(os.environ, {"RM_OBJSTORE": str(origin)}), patch.object(sc, "pool_root", return_value=root), \
+                patch.object(sc, "ORIGIN_URL", str(origin)), \
                 patch.object(sc, "pool_state_files", return_value=[]), \
                 patch.object(sc, "clone_idle_s", return_value=sc.POOL_IDLE_S), \
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "refresh"), \
@@ -400,7 +402,7 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
                 patch.object(sc, "clone_idle_s", return_value=0), \
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
                 patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
-                patch.object(sc, "set_identity"):
+                patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "set_identity"):
             reused = sc.pool_reuse(dest)
             check(reused is None and borrower.is_dir() and not dest.exists(),
                   f"pool-reuse-skips-a-clone-that-borrows-another-clone: not handed out: {reused}")
@@ -430,6 +432,52 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
             check(reused == dest, f"pool-reuse-skips-a-clone-that-borrows-another-clone: one that borrows the store is: {reused}")
 
 
+def t_pool_reuse_skips_a_clone_of_another_repo():
+    """A clone of another repo in the pool folder is never handed out. Guardian, 2026-12-23: two launches each took an
+    idle HanSolo clone with no alternates; it shares no commit with the store, so git copied all 979,910 objects (13 GB)
+    and the clone step took 7 to 12 minutes against 30 s."""
+    with tempfile.TemporaryDirectory(prefix="pool_other_repo_") as tmp:
+        base = Path(tmp)
+        ours, other, store = base / "ours.git", base / "other.git", base / "store.git"
+        for origin in (ours, other):
+            work = base / (origin.stem + "_work")
+            git(base, "init", "-q", "--bare", "-b", "main", str(origin))
+            git(base, "clone", "-q", str(origin), str(work))
+            git(work, "config", "user.email", "t@example.invalid")
+            git(work, "config", "user.name", "t")
+            (work / "who.txt").write_text(origin.stem + "\n")
+            git(work, "add", "who.txt")
+            git(work, "commit", "-q", "-m", origin.stem)
+            git(work, "push", "-q", "origin", "HEAD:main")
+        git(base, "clone", "-q", "--bare", str(ours), str(store))
+        root = base / "pool"
+        root.mkdir()
+        stray, dest = root / "hansolo_answers", root / "next"
+        git(base, "clone", "-q", str(other), str(stray))
+        head = git(stray, "rev-parse", "HEAD")
+        asked = []
+        with patch.dict(os.environ, {"RM_OBJSTORE": str(store)}), patch.object(sc, "ORIGIN_URL", str(ours)), \
+                patch.object(sc, "pool_root", return_value=root), patch.object(sc, "pool_state_files", return_value=[]), \
+                patch.object(sc, "clone_idle_s", return_value=sc.POOL_IDLE_S), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "refresh"), \
+                patch.object(sc, "clone_unpushed", side_effect=lambda c, strict=False: asked.append(c.name) or []), \
+                patch.object(sc, "set_identity"):
+            reused = sc.pool_reuse(dest, fetch=True)
+            check(reused is None and stray.is_dir() and not dest.exists() and git(stray, "rev-parse", "HEAD") == head,
+                  f"pool-reuse-skips-a-clone-of-another-repo: it stays where it was, as it was: {reused}")
+            check(asked == [], f"pool-reuse-skips-a-clone-of-another-repo: its work tree is not read first: {asked}")
+            if dest.exists() and not stray.exists():     # the red case handed it out
+                dest.rename(stray)
+            git(stray, "remote", "remove", "origin")
+            check(sc.pool_reuse(dest, fetch=True) is None and stray.is_dir(),
+                  "pool-reuse-skips-a-clone-of-another-repo: a clone with no origin is not handed out")
+            mine = root / "mine"
+            git(base, "clone", "-q", "--shared", str(store), str(mine))
+            git(mine, "remote", "set-url", "origin", str(ours))
+            check(sc.pool_reuse(dest, fetch=True) == dest and (dest / "who.txt").read_text() == "ours\n" and stray.is_dir(),
+                  "pool-reuse-skips-a-clone-of-another-repo: this repo's idle clone beside it is handed out")
+
+
 def t_pool_reuse_records_the_clone_it_renamed():
     """A reuse names the clone it renamed and that clone's alternates on its uses.jsonl record."""
     with tempfile.TemporaryDirectory(prefix="pool_record_") as tmp:
@@ -447,7 +495,7 @@ def t_pool_reuse_records_the_clone_it_renamed():
                 patch.object(sc, "clone_idle_s", return_value=0), \
                 patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
                 patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
-                patch.object(sc, "set_identity"):
+                patch.object(sc, "clone_of_this_repo", return_value=True), patch.object(sc, "set_identity"):
             reused = sc.pool_reuse(dest, rec=rec)
         check(reused == dest and rec.get("reused_from") == str(source)
               and [os.path.realpath(x) for x in rec.get("reused_alternates", [])] == [os.path.realpath(store / "objects")],
@@ -463,7 +511,7 @@ def main() -> int:
               t_a_reused_clone_keeps_no_pack_of_the_stores_objects, t_pool_reuse_sheds_the_clone,
               t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
               t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone,
-              t_pool_reuse_records_the_clone_it_renamed):
+              t_pool_reuse_skips_a_clone_of_another_repo, t_pool_reuse_records_the_clone_it_renamed):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named

@@ -1539,6 +1539,19 @@ def borrows_only_store(c: Path) -> bool:
     return all(os.path.realpath(ln) == st for ln in lines if ln and not ln.startswith("#"))
 
 
+def clone_of_this_repo(c: Path) -> bool:
+    """True when the clone's origin is ORIGIN_URL, which `clone` sets on every clone it makes. A pool folder also holds
+    clones of other repos (HanSolo's). Such a clone shares no commit with the store, so the reuse's fetch copied the whole
+    history (979,910 objects, 13 GB) and two launches on Guardian took 7 to 12 minutes in it (2026-12-23). A clone with no
+    origin, or one git cannot read, reads False: the caller makes a fresh clone, about 30 s."""
+    try:
+        r = subprocess.run(["git", "config", "--file", str(Path(c) / ".git" / "config"), "--get", "remote.origin.url"],
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0 and r.stdout.strip() == ORIGIN_URL
+
+
 def pool_reuse(dest: Path, fetch: bool = False, rec: dict | None = None) -> Path | None:
     """Reuse before create: an idle, fully pushed, unowned pool clone is renamed to dest and brought level with origin.
     `fetch` asks origin itself, as `clone --fetch` does: the store is seeded from the mirror, which lags origin, and a
@@ -1565,9 +1578,11 @@ def pool_reuse(dest: Path, fetch: bool = False, rec: dict | None = None) -> Path
         if c == dest or not (c / ".git").exists() or str(c) in named or os.path.realpath(c) in named_real:
             continue
         idle_ok = c.name.startswith(POOL_WARM) or clone_idle_s(c) >= POOL_IDLE_S
-        if not idle_ok or clone_in_use(c) or clone_unpushed(c, strict=True):   # reuse resets to main: no commit may be dropped
+        if not idle_ok or not clone_of_this_repo(c):
             continue
         if not borrows_only_store(c):   # its objects live in a clone that is removed when its run returns
+            continue
+        if clone_in_use(c) or clone_unpushed(c, strict=True):   # reuse resets to main: no commit may be dropped
             continue
         try:
             alt = c / ".git" / "objects" / "info" / "alternates"

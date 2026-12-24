@@ -87,6 +87,11 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   the objects of another run's clone (`RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det`); that clone
   was removed four minutes after the launch, and every git command in the run read "bad object HEAD". The writer of that
   alternates line is not known.
+- **pool-reuse-skips-a-clone-of-another-repo.** `pool_reuse` gives only a clone whose origin is `ORIGIN_URL`
+  (`clone_of_this_repo`). A clone of another repo in the pool folder stays where it is, as it is, and its work tree is
+  not read. Measured 2026-12-23 on Guardian: two launches (THE_WARSCAR and THE_SLEEPING) each took an idle HanSolo clone
+  with no alternates. It shared no commit with the store, so the fetch copied all 979,910 objects (13 GB), and the clone
+  step took 7 to 12 minutes against 27 to 32 s for a reused clone of this repo in the same hour.
 - **pool-reuse-records-the-clone-it-renamed.** A reuse writes the old path of the clone it renamed (`reused_from`) and that
   clone's alternates lines (`reused_alternates`) on its `uses.jsonl` record, so a reused clone can be traced to its source.
 
