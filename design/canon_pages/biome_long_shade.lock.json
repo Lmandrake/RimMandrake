@@ -1,0 +1,253 @@
+{
+ "page": "biome_long_shade.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.\" [DESIGN:36-37]",
+   "sources": {
+    "DESIGN:36-37": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "> *\"Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't",
+      "> cast yourself.\"* (owner, by card, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is a perpetual, beautiful sunset: permanent golden hour. [WORDS:23]",
+   "sources": {
+    "WORDS:23": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "  - on the look: \"I like the golden hour concept. A perpetual beautiful sunset.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing about its long shadows and its sun is special to it. Those are the same over the whole planet; this biome shows them off, with life that has adapted to them. [WORDS:30]",
+   "sources": {
+    "WORDS:30": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-11-21 21:11Z (ledger): \"the Stillshade has nothing \"special\" about its long shadows and intense sun exposure effects: those should be planet-wide. But the Stillshade showcases them with a unique biome adaptation to them.\" At 22:36Z he added: \"I accidentally mixed Stillsand and Long Shade. I just meant shade vs. direct sun.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its creatures dash across dangerously hot ground from one patch of shade to the next. The user found the place \"a tad boring\" unless that dashing is kept strict, and said that the shade must be the interesting part: it is where everything gathers. [WORDS:31] [WORDS:7]",
+   "sources": {
+    "WORDS:31": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-11-27 07:21Z (ledger): \"Rest dash comes from baroque biomes. One of the biomes has creatures that dash out to cross dangerously hot areas from shade to shade patch.\""
+     ]
+    },
+    "WORDS:7": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-09-29, his verdict on the place (design): \"It's ok... but a tad boring unless we get really strict about the dashing animal behavior. If we can do that it's quite interesting. But the shade should be more interesting. That's where everything's hanging out.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some of the shady spots are perhaps not natural. [WORDS:8]",
+   "sources": {
+    "WORDS:8": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-09-29 (design): \"Maybe some of those shady spots aren't so natural after all?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The signature is real and false shade. [DESIGN:491-492]",
+   "sources": {
+    "DESIGN:491-492": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "5. **[scope] One signature, or the pieces he picked?** *His card of 2026-11-19 (first version):* one signature a stop",
+      "   is sure to see: real and false shade (Scope, top). The ship's shade filling by stages and its console, the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No animal disappears without some sign of what happened to it. [WORDS:10]",
+   "sources": {
+    "WORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "  > we can't have animals 'disappear spontaneously.' There needs to be SOME kind of indication of what happened to them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Shade gear is parasols and tents only, and a tent is only a quick roof: any roof does the same. [WORDS:29]",
+   "sources": {
+    "WORDS:29": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-10-19 11:42Z, one sun (ledger, DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES): \"This is too ornate. Keep only Parasols and Tents, and Tents are just a quick structure (any roof structure will do the same). Then we just need to think about where \"shade vs not shade\" is for the various maps, and that's a pure function of geometry, NOT biome. So: no biome-specific heat, no biome-specific sun.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some of the ground is deep sand, a whole kind of terrain and not small pools. [WORDS:21]",
+   "sources": {
+    "WORDS:21": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
+     "text": [
+      "- 2026-09-27, on deep sand (item DEEP_SAND_WALKABLE_TERRAIN_1): \"an entire terrain type, not just small pools. Some in the Long Shade, Muchly in the Stillsand\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The landed ship becomes a commons: small animals take the shadow of the ramp, herds press against the hull, pirrik circle, and in time the gloomcast walks over. The launch is never blocked; the crew can drive the occupants away. [DESIGN:68-71]",
+   "sources": {
+    "DESIGN:68-71": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "other biome threatens the ship; this one is hospitable to it, and hospitality is the threat.\"* He picked exactly",
+      "this by card on 2026-09-30 (the Shipfall Commons): *\"small animals take the ramp shadow, herds press the hull,",
+      "pirrik circle, eventually the gloomcast walks over. Launch is never blocked; occupants get a readable dispersal",
+      "job.\"* It is built. Every other biome threatens the ship. This one moves in under it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the sun sits a hand's width above the horizon and never moves, so every rock throws a shadow four times its own height, and the shadows never move. Nothing here pursues: the hunter owns a shadow and waits for something to arrive overheated. Every patch of shade holds hunter and prey together, the strongest in the deep centre. [DESIGN:42-47]",
+   "sources": {
+    "DESIGN:42-47": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "The sun sits a hand's width above the horizon and never moves, so every rock and scarp throws a shadow four times",
+      "its own height, and the shadows never move either. They are *\"patches, not cover\"*: islands of cool dark with hot",
+      "light between. Life here is *\"a sprint between shelters\"*: rest in a shadow, run to the next, rest again. *\"Nothing",
+      "in this biome pursues.\"* The predator owns a shadow and waits *\"for something to arrive overheated and out of",
+      "options.\"* And every patch is a commons, predator and prey together, the strongest in the deep centre and",
+      "everything else on the rim: *\"the biome's waterhole.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): almost nothing drives a crew out but its own mistakes. Nothing hides the ship. [DESIGN:247-249] [DESIGN:256]",
+   "sources": {
+    "DESIGN:247-249": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "**Out, before the Empire:** almost nothing, and that is the point of this stop. A crew is pushed out only by its",
+      "own mistakes: a hunter it let settle under the ramp, a whale parked where the cargo was, people sent across a gap",
+      "too wide for them."
+     ]
+    },
+    "DESIGN:256": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "- Nothing at all that hides the ship. Every day here is bought at the ordinary price."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (a delegated call, which the user can undo): this is the crew's home ground, and no dry thunderstorm strikes here; ash and smoke arrive and never begin here. [DESIGN:474] [DESIGN:479-480]",
+   "sources": {
+    "DESIGN:474": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "2. **[other] Is this the crew's home ground?** Home ground (the design's default). *Delegated call.*"
+     ]
+    },
+    "DESIGN:479-480": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "6. **[other] Should lightning strike here?** Remove the dry thunderstorms. The sheet bans fire that starts here (*\"Ash",
+      "   and smoke ARRIVE; they do not originate\"*). *Delegated call.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: black chitin, and the long-shade mast built from it, a tall vane whose long shadow shades an open deck without a roof. The user picked it: \"Chitin and shade mast\". [DESIGN:501-502] [VISIT:31]",
+   "sources": {
+    "DESIGN:501-502": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "7. **What is the Long Shade's 0.1.0 draw?** The biome had nothing in 0.1.0 that a crew can get only here. *His card,",
+      "   about 2:24 AM PST:* \"Chitin and shade mast\". Black chitin and the long-shade mast are the 0.1.0 draw. The option"
+     ]
+    },
+    "VISIT:31": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Long Shade | Black chitin, and the long-shade mast built from it: a tall vane whose long shadow shades an open deck without a roof (his card of 2026-11-22). The design's other draws (meat and hides *\"from the ship's own shadow\"*, the midden heaps, what the sun graves carried) are in 0.2.0. | his card | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Midden heaps hold only ordinary goods, and a heap is searched once and is spent. [DESIGN:261-262]",
+   "sources": {
+    "DESIGN:261-262": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "- **Midden finds:** scrap, bone, slag, and the occasional component cache or old corpse with its gear. Vanilla",
+      "  items only, by his card of 2026-10-03; a heap is searched once and is spent (his later card, 2026-10-08)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): meat and hides, steadily, from the ship's own shadow; what the sun graves carried; dewfringe and maidenbloom to forage; tame pack animals (the chorn and the gennok); flat paving stone and pale shadespire wood. [DESIGN:260-269]",
+   "sources": {
+    "DESIGN:260-269": {
+     "file": "design/concepts/LongShade/design.md",
+     "text": [
+      "- **Meat and hides,** steadily, from the ship's own shadow.",
+      "- **Midden finds:** scrap, bone, slag, and the occasional component cache or old corpse with its gear. Vanilla",
+      "  items only, by his card of 2026-10-03; a heap is searched once and is spent (his later card, 2026-10-08).",
+      "- **What the sun graves were carrying.**",
+      "- **Forage:** dewfringe sprigs from the shadows' rims and maidenbloom hearts from the dung grounds. (The",
+      "  ultracactus, which he made and named, moved to the Stillsand with his moves of 2026-10-05, as the ultriss pad.",
+      "  It is no longer this biome's.)",
+      "- **Tame stock:** *\"the pack and draught animals the campaign runs on.\"* Of the biome's own animals the chorn and",
+      "  the gennok carry packs.",
+      "- **Flat pavement stone,** and pale shadespire wood."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the smoke haze and the ash that follows it; learning shade gear by watching animals; the Shade Tithe and Shadow Walk rites. [OFF:117]",
+   "sources": {
+    "OFF:117": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** smoke haze and the ash act that follows it (check the tazzok, which rises only from ash); learning shade gear by watching animals; the Shade Tithe and Shadow Walk rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the lure awning; the soundscape; the clan that returns to tow its crawler, and the bargaining over the tow; the mirror field with its vault (an idea); tollok ticks; the harrok; the skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves. [OFF:118-119]",
+   "sources": {
+    "OFF:118-119": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** the lure awning; the soundscape; the clan that returns to tow its crawler, and bargaining over the tow; the mirror field with its vault (an idea).",
+      "- **Stays, with no tick on the other two questions:** tollok ticks; harrok; skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves."
+     ]
+    }
+   }
+  }
+ ]
+}

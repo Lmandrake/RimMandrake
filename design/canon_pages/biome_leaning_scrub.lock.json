@@ -1,0 +1,204 @@
+{
+ "page": "biome_leaning_scrub.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Endless leaning grass, endless motion, endless venomvine. Power is free here, but footing is not.\" [DESIGN:42-43]",
+   "sources": {
+    "DESIGN:42-43": {
+     "file": "design/concepts/LeaningScrub/design.md",
+     "text": [
+      "> *\"Endless leaning grass, endless motion, endless venomvine. Power is free here, but footing is not.\"*",
+      "> (owner, picked by card, `biome_experiences_2026-10-20.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Venomvine is integral to the Leaning Scrub: the one plant that grows abundantly tall and dangerous, in many kinds. It stands in heavy islands over about 15% of the ground, as tall as a tree, and creeps slowly downwind. [WORDS:7-8]",
+   "sources": {
+    "WORDS:7-8": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-10-16 16:14Z (ledger, VENOMVINE_BUILD_SCRUB_GROWS_TEETH): \"Venomvine was supposed to be integral to the Leaning Scrub... the one plant that grows abundantly tall and dangerous. I think we need it in there. And there were many variants to consider too...\"",
+      "- 2026-10-17 05:18Z (cards; same item), he picked: \"Heavy: islands at about 15%\", \"Tree-tall, 1.8 to 2.4 cells\", \"its own slow creep downwind, capped, outside explosive growth\", and \"all stay, as rooms inside islands; install existing renders; Strangler, Weeper, Lure go wild\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cover everywhere is cover only for things smaller than a person. People stand out; only the venomvine is the height of a person or more. [WORDS:31]",
+   "sources": {
+    "WORDS:31": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-09-21: \"'cover everywhere' is interpreted only for smaller things than you. People stand out. Except for the venomvine, that should be man-height or more.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fuzz is of many kinds (grassy, mossy, bushy, like lichen), and the place is full of creatures of all sorts: snake-like things, things like brittlestars, and flutterers that rise and land elsewhere when disturbed. [WORDS:32]",
+   "sources": {
+    "WORDS:32": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-09-28: \"Needs a lot of different kinds of fuzz (grassy, mossy, bushy, lichen-like, etc.). Needs a lot more creatures of all sorts. Good place for snake-like analogs, maybe even some brittlestar-like weirdness. Flapping, gliding creatures (flutterers) that rise up and land elsewhere when disturbed. Good place for bugs too.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The air is full of the sound of bugs, birds and stranger animals in the wind. [WORDS:13]",
+   "sources": {
+    "WORDS:13": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-09-28, on sound (design): \"A rich soundscape of bugs and birds and stranger animals in the wind.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals rub against one wonderfully scratchy tree, because it heals them: it removes parasites and disease over time. [WORDS:12] [WORDS:49]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-11-16 13:24Z, on the tree the animals rub (ledger, RIMMANDRAKE_ADMIT_LEANINGSCRUB_DESIGNER_ON_CODEX_FIRST_PROOF): \"and the animals do it because they receive a health/healing bonus (Hediff) when they scratch their hide against it. Removes parasites and disease over time.\""
+     ]
+    },
+    "WORDS:49": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- \"just a really wonderfully scratchy tree they like\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ruins and living camps are all over it. There are no farming people. [WORDS:52-53]",
+   "sources": {
+    "WORDS:52-53": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-09-28: \"Lots of inhabited injections all over here from ruins to current living denizens.\"",
+      "- 2026-10-20, on the farming people: \"We don't want those\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The landed ship makes no calm lee downwind of itself. [WORDS:14]",
+   "sources": {
+    "WORDS:14": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-09-28 (design): \"No, we dont need a downwind lee around the ship.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On 2026-12-14 the user saw it in the game and said: \"Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down.\" No later word of his on this is in the sources of this page. [WORDS:10]",
+   "sources": {
+    "WORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md",
+     "text": [
+      "- 2026-12-14 15:30Z (ledger, RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE): \"Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the wind never stops and no rain falls; the only water is fog on the ground-wind. The fuzz is a canopy at the knee that splits the place into two floors: giants walk above it, and small things live their whole lives in tunnels below it. A person is exactly the wrong size: too large to hide, too small to be safe. A Jawa can slowly thread a sparse stand of venomvine; no larger people can. [DESIGN:48-58] [DESIGN:61-64]",
+   "sources": {
+    "DESIGN:48-58": {
+     "file": "design/concepts/LeaningScrub/design.md",
+     "text": [
+      "No rain falls. The only water is fog carried on the ground-wind from the stormwall, thinning with every metre",
+      "toward the sun. *\"It is mild here — the first ground on the dayside that is not trying to kill you — and that is",
+      "the trap: the moment the environment stops being the danger, the danger becomes each other, and everything you",
+      "cannot see.\"*",
+      "",
+      "The fuzz is a canopy at the knee, and it splits the place into two floors that cannot see each other. Above it",
+      "walk giants that eat it in mouthfuls and have *\"not noticed your species\"*. Below it, small things live their whole",
+      "lives in worn tunnel-runs *\"without once standing in open light.\"* *\"The floors never meet — except violently.\"*",
+      "",
+      "> *\"An intelligent biped is precisely the wrong size for this place — too large to hide in it, too small to be safe",
+      "> over it.\"*"
+     ]
+    },
+    "DESIGN:61-64": {
+     "file": "design/concepts/LeaningScrub/design.md",
+     "text": [
+      "line of that survives. The one thing here that stands as tall as a person is **venomvine**: near-black islands of",
+      "thorn, *\"nearly impossible to cut down\"*, where *\"a scratch carries venom with serious results.\"* The sheet:",
+      "*\"Small creatures pass through easily; larger ones simply cannot\"*; *\"sparser stands let a Jawa slowly thread them",
+      "— no larger race can\"*; a hedge-fort's wall is something *\"a Jawa can sometimes walk through\"*; and inside the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: free power. A full charge, and whatever the crew builds with a week of power that nobody paid for. It is the power stop. [VISIT:30]",
+   "sources": {
+    "VISIT:30": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Leaning Scrub | Free power: *\"A full charge, and whatever the crew builds with a week of power nobody had to pay for.\"* *\"It is the power stop.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): scrap from the hoard stands and the nests; raw venom from the dripping stands; sweetline felt; cane, the dead venomvine; pelts and meat; the shed arms of the vissler. [DESIGN:306-321]",
+   "sources": {
+    "DESIGN:306-321": {
+     "file": "design/concepts/LeaningScrub/design.md",
+     "text": [
+      "- **A full charge,** and whatever the crew builds with a week of power nobody had to pay for.",
+      "- **Scrap from the hoard stands and the nests:** wire, lens-glass, hull chips, and whatever gear died in there.",
+      "- **Raw venom,** harvested from the dripping stands, three to a harvest, and the stand beads again. A trade good,",
+      "  and the makings of the sap-mark; the content item also names it a *\"weapon coating / medicine precursor\"*",
+      "  (neither is built).",
+      "- **Sweetline felt,** *\"a uniquely comfortable blend\"*: bedding and coats for a cold hold. It is a plain good: its",
+      "  comfort bonus is switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). The older name \"giant-wool\" names a source that is no longer the source;",
+      "  the word for it has never been ruled.",
+      "- **Cane:** dead venomvine, *\"the finest fuel in the region — wood that spent its life refusing to burn and, dry",
+      "  at last, burns long and hot.\"* It burns exactly like wood; burning better is",
+      "  switched off by the user on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`). A grown stand gives",
+      "  about forty.",
+      "- **Pelts and meat** from the interface, *\"reliable protein... for those who learn the crossings.\"* A shokka pelt",
+      "  *\"takes dye badly and light beautifully, and a coat of it is the closest a person gets to being hard to see out",
+      "  here.\"*",
+      "- **Vissler arms,** shed still twitching when the runs flush. *\"Hunters buy them.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: scent carried downwind and hiding by the wind; dead cane that burns better and the comfort of felt (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens and the register of visitors (animals still rub the tree). [OFF:127]",
+   "sources": {
+    "OFF:127": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** scent carried downwind and wind-based hiding (upwind scent, ribbonwhip wind concealment); better-burning dead cane and the felt comfort bonus (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens, and the register of visitors (animals still rub the tree)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: hiding in the ripple with a faint shimmer; fuzzviper and shokka ambushes; the surrik under the crust; the smother-blanket; the wind vaporator; the vissler's shed arm and its regrowth; dead farmsteads; scavenger camps; and the kinds of vine: quench, weeper, shedding, crown, twitcher, rearing, sleeper and lure vines, and the sworn hedge. [OFF:128-129]",
+   "sources": {
+    "OFF:128-129": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** ripple hiding with a faint shimmer; fuzzviper and shokka ambushes; surrik under the crust; smother-blanket; wind vaporator; vissler's shed arm and its regrowth; dead farmsteads; scavenger camps.",
+      "- **Stays, with no tick on the question:** quench, weeper, shedding and crown vines; twitcher, rearing and sleeper vines; lure vine; sworn hedge."
+     ]
+    }
+   }
+  }
+ ]
+}

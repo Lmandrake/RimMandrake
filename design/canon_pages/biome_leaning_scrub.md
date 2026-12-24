@@ -1,0 +1,35 @@
+# The Leaning Scrub
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The place
+
+- The user's line for it: "Endless leaning grass, endless motion, endless venomvine. Power is free here, but footing is not." [DESIGN:42-43]
+- Venomvine is integral to the Leaning Scrub: the one plant that grows abundantly tall and dangerous, in many kinds. It stands in heavy islands over about 15% of the ground, as tall as a tree, and creeps slowly downwind. [WORDS:7-8]
+- Cover everywhere is cover only for things smaller than a person. People stand out; only the venomvine is the height of a person or more. [WORDS:31]
+- The fuzz is of many kinds (grassy, mossy, bushy, like lichen), and the place is full of creatures of all sorts: snake-like things, things like brittlestars, and flutterers that rise and land elsewhere when disturbed. [WORDS:32]
+- The air is full of the sound of bugs, birds and stranger animals in the wind. [WORDS:13]
+- The animals rub against one wonderfully scratchy tree, because it heals them: it removes parasites and disease over time. [WORDS:12] [WORDS:49]
+- Ruins and living camps are all over it. There are no farming people. [WORDS:52-53]
+- The landed ship makes no calm lee downwind of itself. [WORDS:14]
+- On 2026-12-14 the user saw it in the game and said: "Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down." No later word of his on this is in the sources of this page. [WORDS:10]
+- PROPOSED (the design of 2026-11-18): the wind never stops and no rain falls; the only water is fog on the ground-wind. The fuzz is a canopy at the knee that splits the place into two floors: giants walk above it, and small things live their whole lives in tunnels below it. A person is exactly the wrong size: too large to hide, too small to be safe. A Jawa can slowly thread a sparse stand of venomvine; no larger people can. [DESIGN:48-58] [DESIGN:61-64]
+
+## What a crew takes away
+
+- Only here: free power. A full charge, and whatever the crew builds with a week of power that nobody paid for. It is the power stop. [VISIT:30]
+- PROPOSED (the design): scrap from the hoard stands and the nests; raw venom from the dripping stands; sweetline felt; cane, the dead venomvine; pelts and meat; the shed arms of the vissler. [DESIGN:306-321]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: scent carried downwind and hiding by the wind; dead cane that burns better and the comfort of felt (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens and the register of visitors (animals still rub the tree). [OFF:127]
+- Stays: hiding in the ripple with a faint shimmer; fuzzviper and shokka ambushes; the surrik under the crust; the smother-blanket; the wind vaporator; the vissler's shed arm and its regrowth; dead farmsteads; scavenger camps; and the kinds of vine: quench, weeper, shedding, crown, twitcher, rearing, sleeper and lure vines, and the sworn hedge. [OFF:128-129]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/LeaningScrub/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md` |
