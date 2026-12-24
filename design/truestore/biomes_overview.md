@@ -25,12 +25,17 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
 - Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
-- Rivers that run under the sea belong to all four seas; in the game now only the Twilight Sea has them. Each sea also has a special thing of its own. [SEAS:16] [TWILIGHT:588-590]
+- Rivers that run under the sea belong to all four seas: "All four seas get a bottom river. It is no sea's special thing." Each sea also has a special thing of its own. [SEAS:16] [RIVER:8]
 - On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
 
 ## What he switched off
 
 - On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]
+
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- Rivers end where they end. Many branches die in a dead salt plain, or in a tiny pool of brine if the branch was big when it died. Even the Grey Sea has begun to turn into a salt flat. [DEFINITION:294-297]
+- Nothing that a bottom river takes is lost: everything ends at the sink. The edge of the river is a warning that a person can walk out of; the middle takes him. [RIVER:11-12]
 
 ## Keys
 
@@ -44,3 +49,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
 | TWILIGHT | `design/concepts/TerminalBiomes/TwilightSea_design.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| RIVER | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md` |
+| DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |

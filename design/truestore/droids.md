@@ -81,6 +81,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A found droid that still has its memory wakes as a full person, with moods, wishes and relationships. It can refuse, sulk or leave. [DROIDWORKSANSWERS:12]
 - The droid mod has one set of names, the Star Wars ones: "I don't think we should make a "non-star-wars" version of Droidworks. It's Star Wars. Period." "Droidworks sits at the Star Wars layer." This ends his card answer of 2026-12-23 for neutral family names with the familiar words as an optional layer. [WALKA:3-4] [CARDF:1]
 - Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
+- Mindless is never how a droid is made. It is a reduced state that comes from damage, from hacking or from a deeply restrictive restraining bolt: such a droid does only low work and needs no rest, no recreation and no morale. [VERBS:20]
+- A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows "a nasty oscillating blue/red coloration". [WALKB:4]
+- Droids are not "more colonists that look funny". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. A bolted droid simply works, because it is enslaved. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: "a distinctly different kind of intelligence, differently aligned and interested." [WALKC:3]
+- Droid repair is to be as deep as medicine is for people, and more intuitive and fun. A Jawa skilled at droid work offers the few things that plainly should be done (fit a limb to an empty socket, swap in a simply better part), the full controls stay for detail, and the player can silence the offers for a few days. [WALKD:3]
+
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- Droids make pilgrimage to the Rust Cathedral and are spared there, and nobody knows why. Free Droid enclaves stand on Cathedral ground: it is their holy city. [CATHEDRAL:142-144] [CATHEDRAL:181-183]
 
 ## Keys
 
@@ -98,3 +106,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
 | WALKA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| VERBS | `design/Jawa/droid_verbs_decisions.json` |
+| WALKB | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192600Z_owner_walk_words_bolt.md` |
+| WALKC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md` |
+| WALKD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md` |
+| CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |

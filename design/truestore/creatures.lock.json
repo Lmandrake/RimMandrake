@@ -228,7 +228,7 @@
    }
   },
   {
-   "statement": "They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more appear each day, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]",
+   "statement": "They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]",
    "sources": {
     "VWORDS:15-18": {
      "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
@@ -525,6 +525,18 @@
      "file": "/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md",
      "text": [
       "2. How they come closer: \"There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground or other surface\". So no morning count, no night visits, no unseen moves."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wyyyschokk has a blue-grey body, a yellow-orange cross on the abdomen, spiky tufts of bristle, blue-black legs and clustered black eyes. [YWORDS:99-100]",
+   "sources": {
+    "YWORDS:99-100": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-13 (quoted in `design/RimStarWars/canon_references/wyyyschokk/description.md`): \"blue-grey body, yellow-orange",
+      "  abdomen cross, spiky bristle tufts, blue-black legs, clustered black eyes\""
      ]
     }
    }

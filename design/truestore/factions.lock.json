@@ -1374,6 +1374,71 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The Tusken burn their dead on a funeral pyre with their weapons. [TUSKEN:62]",
+   "sources": {
+    "TUSKEN:62": {
+     "file": "design/RimStarWars/canon_references/tusken_raider/description.md",
+     "text": [
+      "adult role. The dead were burned on a funeral pyre with their weapons."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Factions paint their own symbols on things, with Aurebesh scrawl and defaced art, above all in raids. Moisture farmers favour starbirds; the Hutts and bounty hunters do not. [FWORDS:36-37] [FWORDS:117]",
+   "sources": {
+    "FWORDS:36-37": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-07: \"in general, in Utinni, the other factions would likely just paint their faction's symbols on things as well",
+      "  as general Aurebesh scrawl and defacing artwork especially during raids.\" (ledger, `SACRED_GRAFFITI_FINISH_NINE_GODS_WAIT_TURN`)"
+     ]
+    },
+    "FWORDS:117": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-07: \"moisture farmers would favor starbirds and the Hutts and Bounty Hunters would likely not.\" (ledger, as above)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wall climbers come from the Wildsteam, the Junkers, the Blackstar, the Jawa and the Deep Desert tribes. Breachers and sappers come from anyone. [FWORDS:39-40]",
+   "sources": {
+    "FWORDS:39-40": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-19, on climbing walls: \"Wildsteam should have this. Junkers and Blackstar should. Jawa should. Deep Desert tribes",
+      "  yes. Then breachers and sappers from anyone.\" (ledger, `WALL_SCALING_BUILD_ROPE_OVER_RAMPARTS`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The names Tallmere Combs, Sacrileg Hunters and Space Exchange are not wanted in the game. [FWORDS:44-45]",
+   "sources": {
+    "FWORDS:44-45": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-20: \"I notice in factions there are Tallmere Combs and Sacrileg Hunters however. We don't want those... same with the",
+      "  Space Exchange.\" (ledger)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Deepwater Compact can give the clan an underwater base, guarded by trained creatures of the deep sea. [FWORDS:174-175]",
+   "sources": {
+    "FWORDS:174-175": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-04, **recorded**: an underwater base for you, guarded by trained deep-sea creatures",
+      "  (`design/Jawa/faction_semipermanent_bases_seed.md`)."
+     ]
+    }
+   }
   }
  ]
 }

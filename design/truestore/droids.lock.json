@@ -739,6 +739,71 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Mindless is never how a droid is made. It is a reduced state that comes from damage, from hacking or from a deeply restrictive restraining bolt: such a droid does only low work and needs no rest, no recreation and no morale. [VERBS:20]",
+   "sources": {
+    "VERBS:20": {
+     "file": "design/Jawa/droid_verbs_decisions.json",
+     "text": [
+      "   \"n\": \"Worth deep thinking here. Mindless drone should be only capable of low-level activities but also require no rest, recreation, break chance, morale checks... that's NOT the default droid setting, this should be a reduced state due to damage, hacking, or a deeply restrictive restraining bolt. Programmable opens up many more complex skills especially dealing with other droids and machines, and includes self-defense/combat, repair, plant tending, etc. Sapient brings the entire roster of possibilities including mental breaks and morale, but also exceptional skill functions, savants, idiosyncracies (good and bad), friendships & bonding (even with other droids who are not sapient), and rebellion if mistreated (not given enough maintenance/recreation time). I don't understand blank slate here, need to look at the mod source.\","
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows \"a nasty oscillating blue/red coloration\". [WALKB:4]",
+   "sources": {
+    "WALKB:4": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192600Z_owner_walk_words_bolt.md",
+     "text": [
+      "6. \"I see LX-586 is tinted darker/redder than CLL-63 and LX-435. Is that what I'm supposed to read for \"bolted\"? Yes, I think a bolted droid should have a [Image #2] bolt visibly added to its chassy in a conspicuous place, and while functional it should show a nasty oscillating blue/red coloration to show it's operational and constraining them.\" (picture: 20261224T192600Z_owner_restraining_bolt_canon.png: C-3PO, and the canon restraining bolt, a round grey metal stud)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droids are not \"more colonists that look funny\". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. A bolted droid simply works, because it is enslaved. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: \"a distinctly different kind of intelligence, differently aligned and interested.\" [WALKC:3]",
+   "sources": {
+    "WALKC:3": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md",
+     "text": [
+      "10. \"So I didn't want Droids to just be \"more colonists that look funny.\" I wanted them to often NOT be directly commandable by the player. You instead just set what needs to be done in the colony and they do it of their own volition (or lack thereof). If you BOLT a droid, then they will just work for you like that, because you've enslaved them. The highly sentient droids like protocol droids and battle droids work more like colonists. But even still I want them to seem a bit more autonomous and less \"aligned with the clear human imperitive\" than colonists. They are a distinctly different kind of intelligence, differently aligned and interested.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droid repair is to be as deep as medicine is for people, and more intuitive and fun. A Jawa skilled at droid work offers the few things that plainly should be done (fit a limb to an empty socket, swap in a simply better part), the full controls stay for detail, and the player can silence the offers for a few days. [WALKD:3]",
+   "sources": {
+    "WALKD:3": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md",
+     "text": [
+      "11. \"\"repairing\" a human has the entire medical interface, surgery, illness, etc. It's clumsy, painful often, but it works. We need something equivalently complex for the droids, but I'd like to do a much better job of it than vanilla rimworld did for human bodies. It needs to be much more intuitive and fun. I'm wondering if we can follow the Cuisine concept that was offered: a skilled droidworking Jawa can, in the interface, \"offer\" to do a few things that obviously \"should\" or \"likely should\" be done, then the full interface is there for detailed control. That would allow the human to do competent things with just a few clicks rather than focus on micromanagement. Like attaching limbs to a missing socket, upgrading parts with simply superior parts, etc. And those offers can also be silenced for a few days if they're annoying the player.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droids make pilgrimage to the Rust Cathedral and are spared there, and nobody knows why. Free Droid enclaves stand on Cathedral ground: it is their holy city. [CATHEDRAL:142-144] [CATHEDRAL:181-183]",
+   "sources": {
+    "CATHEDRAL:142-144": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "  **the first of many sacred moments.** No text explains it (§6).",
+      "- Eight of the twelve Free Droid enclaves stand on Cathedral ground; it is",
+      "  their holy city, and \"remote from organics\" is what its remoteness means."
+     ]
+    },
+    "CATHEDRAL:181-183": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "everyone — everyone — eventually notices is *reacting to them*. The droids",
+      "make pilgrimage here and are inexplicably spared, and their only counsel is",
+      "the line the sheet keeps verbatim: **\"Why have you angered this place? We"
+     ]
+    }
+   }
   }
  ]
 }

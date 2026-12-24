@@ -162,6 +162,68 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The quickgrass is a forage crop that the Rakatan engineered, gone feral: its roots go down to the water table, it grows back in days, and it crowds out everything else, all by design. The war left a lawn that still works as built. [SHEET:75-78]",
+   "sources": {
+    "SHEET:75-78": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "**The water answer (ruled this sitting): taproot AND feral crop.** The",
+      "quickgrass is a **Rakatan-engineered forage crop gone feral** — roots driven",
+      "to the water table by design, regrowth in days by design, dominance by",
+      "design. The war left a lawn, still working as built. 🔑 **And the theme is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Never true here: a permanent settlement in the path of the burn (only the moving camps of the Tribes stand there); a plant that fire cannot touch (the sealed pod of the scorch-fruit is the one exception); raw scorch-fruit that keeps. [SHEET:138-149]",
+   "sources": {
+    "SHEET:138-149": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "1. 🔴 **No permanent settlement canon in the burn's path but the Tribes'",
+      "   moving camps** — resident factions stay off these tiles; the fire owns",
+      "   the deed (road traffic and camps only).",
+      "2. 🔴 **No ordinary rain in the weather table** — Clear, dry thunderstorms,",
+      "   and BlackRain; the Dew Belt outliers are tile-weather, not biome",
+      "   default.",
+      "3. 🔴 **No fire-immune flora blanket** — the grass burns by design; a",
+      "   fireproof native plant def violates the engine (the scorch-fruit pod's",
+      "   sealed casing is the one sanctioned exception).",
+      "4. 🔴 **No scorch-fruit that keeps** — spoilage stands; a preserved or",
+      "   stockpiled form breaks the harvest's meaning (processed foods at the",
+      "   roster's discretion, never the raw fruit)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Tribes worship no sun; they worship the repayment. The sun poured its theft into the grass, and when the grass burns the debt is paid back to the land. The flame harvest is the collection. [SHEET:202-206]",
+   "sources": {
+    "SHEET:202-206": {
+     "file": "design/Jawa/worldbuilding/biomes/the_pyrelands.md",
+     "text": [
+      "- ⭐ **The Sun-Debt reconciliation** (ruled this sitting, propagates at the",
+      "  canon sitting): **the Tribes worship no sun — they worship the",
+      "  repayment.** Ground-fire is the thief's plunder finally brought within",
+      "  reach: the sun poured its theft into the grass, and when the grass burns",
+      "  the debt is being paid back to the land. **The flame harvest is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The letter \"The burn is coming\" comes only in the Pyrelands. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md",
+     "text": [
+      "Where is the letter \"The burn is coming\" sent? His pick: \"Only in the Pyrelands\". Fires on other maps give only the notice of the base game."
+     ]
+    }
+   }
   }
  ]
 }

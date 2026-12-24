@@ -76,6 +76,17 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:590]",
+   "sources": {
+    "ARC:590": {
+     "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
+     "text": [
+      "| V6 | 20853 | **Umbra** | ③ frozen Rakata (the one) | `AncientWarehouse` | deepest nightside of all six (−70.2 °C, arc 159.7°); farthest from any road/settlement (20.3°) — the rare scene is not a stop on the way to anywhere. Adjacent to the Assailant complex (§2.2) |"
+     ]
+    }
+   }
   }
  ]
 }

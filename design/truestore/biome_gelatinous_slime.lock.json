@@ -206,6 +206,60 @@
      ]
     }
    }
+  },
+  {
+   "statement": "PROPOSED (the design): the body lies flat on the terminator itself, in the mildest and steadiest climate on the planet, with no water and no river. It is not a sea, and the ship lands on it. [DESIGN:33-35]",
+   "sources": {
+    "DESIGN:33-35": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "**What kind of place:** land, of a sort. A flat living body on the terminator (checked against the sheet's own",
+      "header and §0: *\"it straddles the terminator itself\"*, median 13.4 °C, *\"the mildest, most stable climate on",
+      "Ash'karr\"*, *\"zero water and river tiles\"*). It is not a sea and the ship lands on it. What it lands on is alive."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): there are three kinds of ground: crust that can be built on, soft ground that is slow, and liquid channels that move. Nothing here is rock. [DESIGN:111-113]",
+   "sources": {
+    "DESIGN:111-113": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "Before the first hour is out the player should have seen: that there are three kinds of ground (crust that can be",
+      "built on, soft ground that is slow, and liquid channels that move); that nothing here is rock; and that a crew",
+      "member standing on bare slime has started to show a film."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the readerbloom, a pale disc on a stalk, stands where the flow beneath is dense. Animals wander in from the lands next door. [DESIGN:146-149]",
+   "sources": {
+    "DESIGN:146-149": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **The plants.** Slime-grass, bellows, thumbstalk, and the readerbloom, a pale disc on a stalk that stands where",
+      "  the flow beneath is dense: *\"prospectors of a certain kind learned to read them as a sign, which is a polite way",
+      "  of saying they learned where to stand and got read back.\"* Some of the animals that wander in from next door",
+      "  are part-read already and do not seem to have noticed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): what the body holds moves on currents. The seeker points to where and when the current that carries one gene will pass; a crew member sets it down there and stands exposed while it drinks. [DESIGN:155-158]",
+   "sources": {
+    "DESIGN:155-158": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "  sucking up just the right parts of the slime, becoming an injectible. Then it is used up once used to inject.\"*",
+      "  So: pick one gene from the archive of *\"everything that ever touched it\"*. The seeker points to where on the",
+      "  map the current carrying it will pass, and when. One crew member walks out there, onto the open body, sets it",
+      "  down, and stands exposed while it drinks. Then the walk home with the dose, which keeps for days and no longer."
+     ]
+    }
+   }
   }
  ]
 }
