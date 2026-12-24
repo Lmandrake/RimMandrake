@@ -1,0 +1,621 @@
+{
+ "title": "The new designs, in about ten minutes",
+ "designs": [
+  {
+   "id": "droids",
+   "name": "The droids",
+   "folder": "droids-deep-pass-2026-12-23",
+   "picture": "mockups/one_droid_one_year.png",
+   "crop": [
+    0,
+    0,
+    1,
+    0.655
+   ],
+   "idea": "Droids keep everything: each scar, borrowed limb, patch and keepsake on a droid is something that really happened to it.",
+   "play": "Dig them up, mend them, learn their stories, then decide whether to sell one you love.",
+   "risk": "About two hundred linked droid backstories must be written, and the marks may be too small to see in play.",
+   "start_here": "You called them the heart of the game beside the Jawa, and this plan decides how every droid looks and behaves.",
+   "questions": [
+    {
+     "id": "droids.stopping",
+     "text": "Should there be one hidden place where dying droids go, which is both the richest salvage on the planet and holy to every droid?",
+     "options": [
+      "Yes, one, and only a trusting droid leads you there",
+      "No such place"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "droids.turn",
+     "text": "Now and then the loyal droids stop and face one far point, wherever you are. What are they facing?",
+     "options": [
+      "The centre of the Rust Cathedral",
+      "The nearest droid shrine"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "droids.heads",
+     "text": "The free droids' home has walls of waiting droid heads and only a few bodies, used in turns.",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "fever",
+   "name": "The Fever Wood",
+   "folder": "fever-wood-deep-pass-2026-12-23",
+   "picture": "close_the_first_shore.png",
+   "crop": [
+    0,
+    0.075,
+    0.77,
+    1
+   ],
+   "idea": "The water takes people and lays out their clothes on the shore, posed as they were when it caught them.",
+   "play": "Read the pose to learn what that pool strikes at, do anything else, and take the gear.",
+   "risk": "The map must be redrawn, and today's landing place may not hold your ship.",
+   "start_here": "The most original idea of the set, and its first step needs no new pictures.",
+   "mark": "Still being drawn",
+   "questions": [
+    {
+     "id": "fever.chain",
+     "text": "May one rare pool hold a caught person as bait and then grab whoever comes to help? Rescue stays fair at every other pool.",
+     "options": [
+      "Yes, rare, with clues you can see from afar",
+      "No, rescue is always fair"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "fever.memory",
+     "text": "People you lose to the water are still laid out there when you come back.",
+     "options": [
+      "Yes, and once in a game they turn up at a different pool far away",
+      "Yes, but only where they died",
+      "No, every visit starts clean"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "webwork",
+   "name": "The Webwork",
+   "folder": "webwork-deep-pass-2026-12-23",
+   "picture": "mockups/close_1_one_reach.png",
+   "crop": [
+    0,
+    0.08,
+    1,
+    1
+   ],
+   "idea": "Each giant spider is blind and holds eight cables, one under each foot, so its web is a map of everything it can feel.",
+   "play": "Read the lines, plan a theft of the nest's eggs, cut its guards off from each other, and run for the sunlight.",
+   "risk": "The webs are huge, and may not be readable even at the farthest zoom.",
+   "start_here": "It turns a whole map into a robbery you can plan by eye, and it fixes a chase that nobody can win today.",
+   "questions": [
+    {
+     "id": "webwork.roof",
+     "text": "Spiders can hang a silk roof that gives them shade to cross open sun. Cut the roof and they cannot cross.",
+     "options": [
+      "Yes",
+      "No, only trees give shade"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "webwork.quiet",
+     "text": "One huge web in the world stands silent and safe to walk.",
+     "options": [
+      "Yes, and nobody says why",
+      "Yes, and an ancient giant spider ate the others",
+      "No silent web"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "lantern",
+   "name": "The Lantern Deeps",
+   "folder": "lantern-deeps-deep-pass-2026-12-23",
+   "picture": "mockups/close_the_light_leans.png",
+   "crop": [
+    0,
+    0.105,
+    1,
+    1
+   ],
+   "idea": "The caves' blue crystals are the bodies of living minds that feed on light, and they remember how each of your crew treats them.",
+   "play": "Rob them for a fast fortune, or feed them lamplight and be given better stone and company.",
+   "risk": "Caves grow about three times bigger, and walls that light up for each person may slow the game.",
+   "questions": [
+    {
+     "id": "lantern.prize",
+     "text": "What is the treasure down here: the living crystal, so that getting rich means cutting up somebody, or ordinary metal and jade?",
+     "options": [
+      "The living crystal",
+      "Gold, jade and metal"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "lantern.light",
+     "text": "Every lamp here draws a hunter, and you banned light without that price. May someone who fed a mind and stole nothing earn one small light that the hunter ignores, lost again at the first theft?",
+     "options": [
+      "Yes, if it is earned",
+      "No, the ban stays whole"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "lantern.friend",
+     "text": "The friendly crystal mind that greets you, Orun-Ghal, is the same person in every cave.",
+     "options": [
+      "Yes, one person who knows you everywhere",
+      "No, a separate one in each cave"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "cathedral",
+   "name": "The Rust Cathedral",
+   "folder": "rust-cathedral-design-pass-3-2026-12-23",
+   "picture": "mockups/close_stepwell_in_three_moods.png",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "idea": "An ancient machine city that never explains itself: here the water in a great well drops as the place turns against you.",
+   "play": "Learn what is free to take and what is guarded. No single landing shows it all.",
+   "risk": "It is a huge job: more than 120 different places, wrecks and events to make.",
+   "mark": "This adds to the version you agreed to on December 23",
+   "questions": [
+    {
+     "id": "cathedral.debt",
+     "text": "If you carry off one of the city's great machines, does the city already know when you next land in another part of it?",
+     "options": [
+      "Yes: it is one city, and it knows you",
+      "No: each part minds its own"
+     ],
+     "pick": 0,
+     "group": "yours",
+     "why": "A yes hints early in the story that the whole city is one thing."
+    },
+    {
+     "id": "cathedral.map",
+     "text": "Before you land, the world map names what could be seen from the air, such as a great well.",
+     "options": [
+      "Yes",
+      "No, every landing is a surprise"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "cathedral.noon",
+     "text": "The plan wanted a rare eclipse to darken the city. You said on October 1 that this planet has no eclipses, so I dropped it.",
+     "options": [
+      "No eclipse",
+      "Allow this one"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "cathedral.crawler",
+     "text": "On rare maps stands an old crawler of Jawa who came before you, with notes that your crew can read.",
+     "options": [
+      "Yes, rare",
+      "No, you are the first"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "cathedral.centre",
+     "text": "You can land at the very centre of the city from the start.",
+     "options": [
+      "Yes",
+      "Only late in the game"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "agreed": true
+    },
+    {
+     "id": "cathedral.number",
+     "text": "The city never shows a number for what you owe it.",
+     "options": [
+      "No number",
+      "Show: much, little or nothing"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "agreed": true
+    },
+    {
+     "id": "cathedral.shrines",
+     "text": "Droid shrines show what droids believe, and no text says it.",
+     "options": [
+      "Shown only",
+      "Droids say it aloud"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "agreed": true
+    },
+    {
+     "id": "cathedral.piles",
+     "text": "At each wreck, the bones of its crew lie neatly sorted beside their gear.",
+     "options": [
+      "Keep",
+      "Leave the dead out"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "agreed": true
+    }
+   ]
+  },
+  {
+   "id": "abyss",
+   "name": "The Abyss",
+   "folder": "abyss-deep-pass-2026-12-23",
+   "picture": "close_a_hole_in_the_light.png",
+   "crop": [
+    0,
+    0.105,
+    1,
+    0.865
+   ],
+   "idea": "A country too dark to light: you map it by touch, by sound, and by wind gusts that make the ground glow for seconds.",
+   "play": "Keep the ship dark, quiet and cool, and move only in the gusts.",
+   "risk": "Starting on a black map may annoy players, and nobody has tried it in the game.",
+   "questions": [
+    {
+     "id": "abyss.black",
+     "text": "The map starts black and you fill it in, instead of starting dim with everything outlined.",
+     "options": [
+      "Black, with a switch for dim",
+      "Dim, as it is now"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "abyss.sleeper",
+     "text": "The ridge-sized sleeping animal lies across three landing places, so nobody ever sees all of her.",
+     "options": [
+      "Three places",
+      "All on one map"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "abyss.kin",
+     "text": "The black four-eyed beasts stand in rows beside the sleeper, as if they serve her. No text says so.",
+     "options": [
+      "Yes",
+      "No, they are only animals"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "name": "The Forge",
+   "folder": "the-forge-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_the_sow_and_her_bars.png",
+   "crop": [
+    0,
+    0.053,
+    0.755,
+    1
+   ],
+   "idea": "A mountain that the gods used as a foundry, still pouring fire into huge moulds about once a week.",
+   "play": "Learn its clock, harvest on the cooled crust, get off before it melts, and shelter from the burning gas on the great anvil.",
+   "risk": "Far more fire on screen than today, which could slow the game or look ragged.",
+   "questions": [
+    {
+     "id": "forge.yard",
+     "text": "May one place on this mountain show the shapes that the Rust Cathedral's machines and your own ship were cast from, hinting that all of them were made here?",
+     "options": [
+      "Yes, with no word said",
+      "No, the Forge stands alone"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "forge.tools",
+     "text": "The gods' tools: is a giant anvil on every map, with huge tongs or a ladle on some, right or too literal?",
+     "options": [
+      "Anvil always, a tool on one map in three",
+      "No tools, only a plain stone table",
+      "A tool on most maps"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "forge.cast",
+     "text": "The old moulds you mine hold mostly stone, with a little steel.",
+     "options": [
+      "Mostly stone",
+      "Mostly metal"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "wildsteam",
+   "name": "The Wildsteam great trees",
+   "folder": "wildsteam-deep-pass-2026-12-23",
+   "picture": "mockups/close_blade_and_ember.png",
+   "crop": [
+    0,
+    0.085,
+    0.777,
+    1
+   ],
+   "idea": "Trees so big that people live inside them: a room cut with blades closes again, and a room burnt in stays open.",
+   "play": "Take hardwood and anger the forest clan, or earn their trust and their fire.",
+   "risk": "Trunks that size, and a second level up in the branches, could slow the game.",
+   "questions": [
+    {
+     "id": "wildsteam.ember",
+     "text": "Does the forest clan burn its homes into living trees, and hold that cutting one is a sin?",
+     "options": [
+      "Yes, they burn and never cut",
+      "No, they carve like anyone"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "wildsteam.boughs",
+     "text": "The village has a real upper level in the branches that you can walk.",
+     "options": [
+      "Yes, built last",
+      "No, it is only seen from below"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "warscar",
+   "name": "The Warscar",
+   "folder": "warscar-deep-pass-2026-12-23",
+   "picture": "map_1_the_line_at_the_fifth_hour.png",
+   "crop": [
+    0,
+    0.053,
+    0.755,
+    1
+   ],
+   "idea": "The battlefield of one last day: defenders built in a strict pattern, and something never shown tore it apart, blow by blow.",
+   "play": "Spot where the pattern breaks. That is where sealed stores and unexploded shells lie.",
+   "risk": "It is subtle: a player who misses the pattern sees only grey ground and pits.",
+   "questions": [
+    {
+     "id": "warscar.turn",
+     "text": "In the battle's last hours, did the defenders turn their guns round to face the Rust Cathedral behind them? No text would explain it.",
+     "options": [
+      "Yes, turned right round",
+      "Only sideways",
+      "No, they all face out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "warscar.hunter",
+     "text": "The sun never sets here, so the night hunter needs another time to hunt.",
+     "options": [
+      "While fresh dust lies on the ground",
+      "In dark, roofed places",
+      "Both"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "warscar.guns",
+     "text": "The dead guns follow only people who walk in front of them.",
+     "options": [
+      "Yes, only in front",
+      "No, everyone everywhere"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "rot",
+   "name": "The Rot",
+   "folder": "the-rot-deep-pass-2026-12-23",
+   "picture": "mockups/stay_day_1_6_15.png",
+   "crop": [
+    0,
+    0.098,
+    1,
+    1
+   ],
+   "idea": "A glowing mushroom forest that builds where it eats: the dead become graves, then pillars, then walls.",
+   "play": "Choose where you leave meat and bodies, and the forest grows food, light and walls there.",
+   "risk": "The giant that keeps the forest road open may get stuck in its own forest. Nobody has tried it.",
+   "questions": [
+    {
+     "id": "rot.walk",
+     "text": "The new forest layout waits until you have walked the present one.",
+     "options": [
+      "After your walk",
+      "Before your walk"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "rot.cups",
+     "text": "The three special drinks (pleasure, agelessness, healing) grow in different places, so one map never has them all by design.",
+     "options": [
+      "Different places",
+      "All three on every map"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "why": "You said no single map should show one of everything."
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "name": "The Sleeping Ice",
+   "folder": "sleeping-ice-deep-pass-2026-12-23",
+   "picture": "close_shapes_in_the_ice.png",
+   "crop": [
+    0,
+    0.075,
+    1,
+    0.53
+   ],
+   "idea": "An ice plain that keeps everything that ever crossed it. Warmth uncovers it, and your ship is warm.",
+   "play": "Look down through clear ice, cut out what you want cold, and leave before your own heat opens something worse.",
+   "risk": "Ice that sinks around a warm ship is new, large work, and may not read well on screen.",
+   "questions": [
+    {
+     "id": "ice.sink",
+     "text": "Where your crew's warmth spills onto open ice, that ice slowly sinks. The ship and any floor you lay never sink.",
+     "options": [
+      "Yes, with an off switch",
+      "No"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "ice.tracks",
+     "text": "Thousands of old tracks lead from the war into the night, and no text says what made them.",
+     "options": [
+      "Yes",
+      "Leave them out"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "ice.places",
+     "text": "Four places that exist only once in the world, placed when you paint the planet.",
+     "options": [
+      "All four",
+      "None"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "cracked",
+   "name": "The Cracked Lands",
+   "folder": "cracked-lands-deep-pass-2026-12-23",
+   "picture": "before_and_after_one_flood.png",
+   "crop": [
+    0,
+    0.07,
+    1,
+    0.96
+   ],
+   "idea": "Floods build this canyon: narrow parts are scoured bare, and wide parts get fresh mud and goods, sorted the same way every time.",
+   "play": "Read how high the last flood came, gather what it left, and get out before the next.",
+   "risk": "The code that makes every map here must be rewritten, and re-laying the ground after each flood is untested.",
+   "questions": [
+    {
+     "id": "cracked.chimes",
+     "text": "Your crew can take down and sell the chimes that warn of a flood.",
+     "options": [
+      "Yes, and they are worth a lot",
+      "No, they stay"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "cracked.gauge",
+     "text": "Your crew can plant the shrub whose tips turn green hours before a flood.",
+     "options": [
+      "Yes, it is only a plant",
+      "No, read the wild ones"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  },
+  {
+   "id": "stillsand",
+   "name": "The Stillsand",
+   "folder": "stillsand-deep-pass-2026-12-23",
+   "picture": "closeup_the_gap.png",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "idea": "The desert is a sea: pale sand is deep and hunted, darker sand is safe, and things stand only on safe ground.",
+   "play": "Hop from bones to wreck to rock, and choose when to wade the gap between.",
+   "risk": "If camp is always safe, a cautious crew may never be in danger.",
+   "mark": "You approved the swimming hunters on December 23; this is about the map",
+   "questions": [
+    {
+     "id": "stillsand.firm",
+     "text": "Nothing can come up through the darker firm sand, so the middle of your camp is safe from below.",
+     "options": [
+      "Yes, safe",
+      "No, they can breach anywhere"
+     ],
+     "pick": 0,
+     "group": "settled"
+    }
+   ]
+  }
+ ],
+ "collisions": [
+  "All thirteen teach their rules by looking, with no words in the game. One silent place is a mystery; thirteen may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
+  "Same trick: the Abyss and the Sleeping Ice both punish a warm ship that stays. My pick: the Abyss leans on light and noise, the Ice on heat alone.",
+  "Same trick: hunters in the Fever Wood, the Webwork and the Stillsand all notice your steps. They play differently (read the pose, read the lines, read the sand), so I keep all three.",
+  "Five places remember you at a later landing: the Fever Wood, the Lantern Deeps, the Rust Cathedral, the Sleeping Ice and the Wildsteam. My pick: build that memory once and share it.",
+  "Opposite signals: gold means fed and generous in the Rot, but guarded in the Rust Cathedral. My pick: the Rot's gold is a glow and the Cathedral's is polished metal, and a walk must show that nobody mixes them up.",
+  "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, so they are asked above."
+ ]
+}
