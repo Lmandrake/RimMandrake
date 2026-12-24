@@ -91,6 +91,8 @@ internal static class Program
         for (int i = 0; i < 50; i++) HotCaller();
         got = Tool("get");
         Check(Count(got) == 50, "hot_caller_is_counted", "50 null draws of a caller compiled before the install -> " + Count(got));
+        long unsampled = got.GetProperty("unsampledCalls").GetInt64();
+        Check(unsampled > 0, "flood_throttles_stack_walks", "50 tight calls -> unsampledCalls=" + unsampled);
         string caller = got.GetProperty("byCaller").EnumerateArray().Select(c => c.GetProperty("caller").GetString()).FirstOrDefault() ?? "none";
         Check(caller.StartsWith("Program.HotCaller "), "caller_is_named", caller);
 
@@ -125,6 +127,22 @@ internal static class Program
         Current.Game = new Game();
         Current.Game.FinalizeInit();
         Check(Tool("get").GetProperty("worldLoadsSeen").GetInt64() == 1, "world_load_is_seen", "one finalized game");
+
+        Tool("reset");
+        JawaBenchCompanionSafety.CurrentPolicy.DenyCampaignFamilies = true;
+        var campaignGame = new Game();
+        Current.Game = campaignGame;
+        campaignGame.FinalizeInit();
+        Check(Tool("get").GetProperty("worldLoadsSeen").GetInt64() == 0, "pending_load_waits_for_policy", "finalized while policy denies campaign");
+        JawaBenchNullTextureProbe.OnPlaying(campaignGame);
+        Check(Tool("get").GetProperty("worldLoadsSeen").GetInt64() == 0, "campaign_load_not_counted_on_playing", "still campaign at OnPlaying");
+        var testGame = new Game();
+        Current.Game = testGame;
+        testGame.FinalizeInit();
+        JawaBenchCompanionSafety.CurrentPolicy.DenyCampaignFamilies = false;
+        JawaBenchNullTextureProbe.OnPlaying(testGame);
+        JawaBenchNullTextureProbe.OnPlaying(testGame);
+        Check(Tool("get").GetProperty("worldLoadsSeen").GetInt64() == 1, "deferred_test_load_counted_once", "resolved to TEST at OnPlaying");
 
         Tool("reset");
         Event.current = null;       // the bridge thread has no GUI event

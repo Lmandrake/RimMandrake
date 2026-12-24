@@ -50,6 +50,8 @@ class DiagnosticBoundaries(unittest.TestCase):
     def test_a_test_load_is_counted_when_its_identity_becomes_known(self):
         frame = section('TpsSampler', 'var ev = Life.OnFrame(', 'if (ev == JawaBenchTpsLifecycle.Event.Menu)')
         self.assertIn('JawaBenchNullTextureProbe.OnPlaying(game);', frame)
+        self.assertLess(frame.index('JawaBenchCompanionSafety.PolicyNow()'),
+                        frame.index('JawaBenchNullTextureProbe.OnPlaying(game);'))
         probe = source('NullTextureProbe')
         self.assertIn('private static void WorldLoaded(Game __instance)', probe)
         self.assertIn('_pendingLoad.TryGetTarget(out var pending)', probe)
@@ -60,8 +62,10 @@ class DiagnosticBoundaries(unittest.TestCase):
         self.assertIn('CurrentPolicy.DenyCampaignFamilies', source('NullTextureProbe'))
         record = section('NullTextureProbe', 'private static void Record()', 'internal static object Snapshot(')
         self.assertIn('if (now < _nextStackAt)', record)
+        self.assertRegex(record, r'if \(now < _nextStackAt\)[^;]*;\s*return;')
         self.assertLess(record.index('Interlocked.Increment(ref NullCalls)'), record.index('if (now < _nextStackAt)'))
-        self.assertLess(record.index('if (now < _nextStackAt)'), record.index('WalkStack('))
+        self.assertLess(record.index('if (now < _nextStackAt)'), record.index('_nextStackAt = now + StackIntervalS;'))
+        self.assertLess(record.index('_nextStackAt = now + StackIntervalS;'), record.index('WalkStack('))
 
     def test_raid_execution_carries_its_bridge_origin_even_when_it_throws(self):
         raid = source('EventTools').split('public static async Task<object> FireRaid(', 1)[1]
