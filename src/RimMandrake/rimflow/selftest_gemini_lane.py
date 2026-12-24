@@ -856,12 +856,18 @@ def t_graphics_keep_their_route():
 
 def t_the_gemini_cap_is_set_from_the_measurement():
     import codex_lane as CL
+    import control as C
     import list_dispatch as LD
-    lane = CL.lane_cfg(LD.load_cfg())       # capacity comes from the isolated control store
-    assert CL.CS.setting("ticket_lane.gemini_max_live") == 4 and "gemini_max_live" not in lane, (CL.CS.setting("ticket_lane.gemini_max_live"), lane)
+    name = "ticket_lane.gemini_max_live"
+    # a store of its own: earlier tests write the cap into the shared test store (_cfg), which would be read back here
+    with TemporaryDirectory() as tmp:
+        cap = CL.CS.setting(name, C.init(os.path.join(tmp, "control.db")))
+    shipped = json.loads(Path(HERE, "steering_numbers.seed.json").read_text(encoding="utf-8"))[name]
+    lane = CL.lane_cfg(LD.load_cfg())
+    assert cap == shipped == 4 and "gemini_max_live" not in lane, (cap, shipped, lane)
     # the danger: free memory after the peak of the cap's jobs stays over the machine's reserve
     import treecheck_slots as TS
-    assert CL.GEMINI_LOW_AVAILABLE_GIB - CL.CS.setting("ticket_lane.gemini_max_live") * CL.GEMINI_JOB_GIB > TS.MEM_RESERVE_GIB
+    assert CL.GEMINI_LOW_AVAILABLE_GIB - cap * CL.GEMINI_JOB_GIB > TS.MEM_RESERVE_GIB
 
 
 def t_gemini_pacing_is_the_account_plans_leave_line():
