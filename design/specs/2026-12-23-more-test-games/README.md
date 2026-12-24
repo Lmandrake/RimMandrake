@@ -107,5 +107,7 @@ games for a day. No fifth windowed game was started.
 ## 4. What would give more, in order
 
 1. Use the headless games for state bars, so that a windowed game is held for looks only.
-2. Make a hold that runs past its asked time visible to its holder and to the queue. It is the largest loss in section 1.
+2. Give the HanSolo runs a new copy of the RimMandrake tools. Since 2026-12-23, `game_lock.py` shows each hold that runs past
+   its asked time, to its holder and to the runs that wait (`design/specs/2026-12-23-hold-past-its-time/boundary.md`). The
+   frozen copy that the HanSolo runs use is older.
 3. Use NomadH1 for state bars from Archmagi (`NOMAD_TRIAL.md`, "How a run uses NomadH1").
