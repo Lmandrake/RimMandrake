@@ -1,0 +1,1 @@
+A git checkout of a large repository onto /mnt/d (drvfs) on Guardian did not finish in 25 minutes; when a push is refused because origin moved, replay the commit in a bare clone on ext4 with git merge-tree --write-tree and git commit-tree, which needs no checkout and took seconds.
