@@ -4063,6 +4063,7 @@ def claude_settings(p=None, clone=None):
 NOT_PIPELINE = {
     "Utils/timers_guard.py": "re-arms a paused timer (no model)",
     "Utils/clone_mem_probe.py": "a memory-probe scope (no model)",
+    "Utils/design_triage.py": "the web server of one review page (no model)",
     "Utils/door_cgroup.py": "a publish door check's transient cgroup scope (no model)",
     "Utils/run_selftests.py": "the selftest harness scope (no model)",
     "Utils/mutation/run_mutation.py": "mutation-test workers (no model)",
