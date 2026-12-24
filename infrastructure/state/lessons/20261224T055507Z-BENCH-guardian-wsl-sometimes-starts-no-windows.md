@@ -1,0 +1,1 @@
+On Guardian WSL sometimes starts no Windows program at all: 'UtilAcceptVsock ... accept4 failed 110', exit 1, about 10 s. 35 of 240 starts were lost with 8 at once on 2026-12-23, and none of the 35 commands ran, so an empty answer with that text is safe to ask again. Exit 1 of a lost robocopy reads as 'files were copied': check for the text, not the code.

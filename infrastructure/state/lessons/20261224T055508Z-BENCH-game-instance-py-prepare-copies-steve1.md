@@ -1,0 +1,1 @@
+game_instance.py prepare copies Steve1's live Mods folder. Another run can swap a mod under the 5-minute copy (robocopy exit 9, 1 folder of 10,844), so the copy makes a second pass; the new game also gets the mods that Steve1's holder had deployed at that moment.
