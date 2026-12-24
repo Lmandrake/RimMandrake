@@ -19,7 +19,8 @@ Usage:
   facing_set_sheet.py installed <texPath>            print the installed views of a texture as a spec row (JSON)
 
 A spec is JSON: {num, title, def, texPath, mod, drawSize?: [x, y], notes?: [{head?, text, colour?}],
-canon?: {slug?, note?, first?: [file names shown first]},
+canon?: {slug?, note?, first?: [file names shown first], labels?: {file name: words shown under it}},
+header?: [lines in place of the def, texture and size lines],
 rows: [{title, true_size?: bool, tiles: [{view, path, tag, short?, colour?: gold|dim|red|green}]}], out}.
 """
 import argparse
@@ -282,8 +283,10 @@ def canon_band(spec, canon_root=None):
         name = Path(p).name
         era = "legends" if "legends" in name else ("canon" if "canon" in name else "other source")
         cap = max(8, tw // 13)
-        tiles.append(tile(Image.open(p), tw, th, name if len(name) <= cap else name[:cap - 1] + "…", era + (" (he named it)" if name in first else ""),
-                          COLOURS["green"]))
+        said = (c.get("labels") or {}).get(name)
+        name1 = said or name
+        tiles.append(tile(Image.open(p), tw, th, name1 if len(name1) <= cap else name1[:cap - 1] + "…",
+                          "" if said else era + (" (he named it)" if name in first else ""), COLOURS["green"]))
     title = f"Canon: canon_references/{slug}/"
     b = band(title, tiles)
     lines = []
@@ -318,6 +321,8 @@ def build(spec, canon_root=None):
            (f"def {spec.get('def')}  ·  mod {spec.get('mod')}  ·  texture {spec.get('texPath')}", f(20), COLOURS["dim"]),
            ((f"in-game size: {ds[0]:g} × {ds[1]:g} cells ({dsrc})" if ds else
              "in-game size: NOT MEASURED (no lifeStage in the live def dump uses this texture)"), f(20), COLOURS["dim"])]
+    if spec.get("header"):
+        hdr = hdr[:1] + [(t, f(20), COLOURS["dim"]) for t in spec["header"]]
     for t, fo, c in hdr:
         for ln in wrap(hd, t, fo, W - 40):
             hd.text((20, y), ln, font=fo, fill=c)

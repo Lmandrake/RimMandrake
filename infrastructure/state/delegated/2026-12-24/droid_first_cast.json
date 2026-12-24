@@ -1,0 +1,1772 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "date": "2026-12-24",
+ "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+ "subjects": [
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_ASP7",
+   "canon": "design/RimStarWars/canon_references/droid_asp7/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/01_ASP7.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes, for a person who remembers it: the bucket head and the big thighs survive; it is a background droid"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+     "sha1": "299a89b9b1016639fba88291f323db9063f08557",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: bucket head with one dark slit, open yoke with the ground showing through, vented plate, shoulder bolts, thigh shells, forearm sleeves."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+     "sha1": "9ce4e5d00c43b436ee122e2ae8d5374f35c509a5",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: slit at the front edge, thigh shell, bent shin, long wedge foot."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png",
+     "sha1": "9963654710846d2067287e6fb3f3c39aba7ef7d7",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: plain back of the bucket, no slit; the gap in the torso shows."
+    }
+   ],
+   "polish": [
+    "Canon has the sensor stub at one side of the jaw; the front view has one at both sides.",
+    "The metal is clean pale grey-brown; the entry asks for oil stains too."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "299a89b9b1016639fba88291f323db9063f08557",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/ASP7_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_GNK",
+   "canon": "design/RimStarWars/canon_references/droid_gnk/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/02_GNK.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes: box, yellow stripe, two bellows legs"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+     "sha1": "daa1a1402f9deb50ede405570e9bafbdbf7a2d9f",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: stacked box, bellows legs, greeblies, yellow stripe, small panel with a red and a green lamp."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+     "sha1": "e28fc52ad998803fc5733e80beff489c1311ac00",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 yes. It is drawn a little turned to the viewer, so the front panel shows; the size agrees with the front view."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png",
+     "sha1": "2787a8046158400c50c2bc5f124de483664571a1",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: plate and grille, no lamp panel."
+    }
+   ],
+   "polish": [
+    "The feet are only slightly cooler and darker than the body; canon feet are dark grey.",
+    "The body is close in value to brown soil; the stripe, the dark seams and the legs still carry it at play zoom."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "daa1a1402f9deb50ede405570e9bafbdbf7a2d9f",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/GNK_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_R2",
+   "canon": "design/RimStarWars/canon_references/droid_r2/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/04_R2.png",
+   "verdict": "REDO",
+   "named_at_once": {
+    "true_size": "yes as an astromech, but as a rusty sand-coloured relative of R2-D2",
+    "play_zoom": "yes, by the blue and silver dome"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+     "sha1": "9a5df58a1a761b02484f5f100cade8155a16e0fa",
+     "facing": "south",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"FINISH / COLOUR LAYOUT: off-white body, silver dome, cobalt-blue panels, grime at the seams\"",
+     "seen": "The body, legs and feet are sand-tan with orange rust streaks. The median body colour of the front view is RGB 193,166,131; the same region of the canon picture is 192,193,189, a neutral off-white. The front carries two hinged cupboard doors where canon has two long blue vents.",
+     "redo_brief": "Paint the body, legs and feet neutral off-white with thin grey-brown grime in the seams, with two long cobalt-blue vents across the top of the chest, blue round ports low down, and straight legs that hang from round shoulders just under the silver and blue dome."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+     "sha1": "5f09fb1c8b47e3cce4a12e9d53189146ef610148",
+     "facing": "east",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"FINISH / COLOUR LAYOUT: off-white body, silver dome, cobalt-blue panels, grime at the seams\"",
+     "seen": "The body, legs and feet are sand-tan with orange rust streaks. The median body colour of the front view is RGB 193,166,131; the same region of the canon picture is 192,193,189, a neutral off-white. The front carries two hinged cupboard doors where canon has two long blue vents.",
+     "redo_brief": "Paint the body, legs and feet neutral off-white with thin grey-brown grime in the seams, with two long cobalt-blue vents across the top of the chest, blue round ports low down, and straight legs that hang from round shoulders just under the silver and blue dome."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png",
+     "sha1": "c53cd43291b3d83cab23334ca973cbcb947b0af0",
+     "facing": "north",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"FINISH / COLOUR LAYOUT: off-white body, silver dome, cobalt-blue panels, grime at the seams\"",
+     "seen": "The body, legs and feet are sand-tan with orange rust streaks. The median body colour of the front view is RGB 193,166,131; the same region of the canon picture is 192,193,189, a neutral off-white. The front carries two hinged cupboard doors where canon has two long blue vents.",
+     "redo_brief": "Paint the body, legs and feet neutral off-white with thin grey-brown grime in the seams, with two long cobalt-blue vents across the top of the chest, blue round ports low down, and straight legs that hang from round shoulders just under the silver and blue dome."
+    }
+   ],
+   "polish": [
+    "Canon has the eye high on the dome, a small red light beside it and a third foot in front; none of them is a Must show line."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "9a5df58a1a761b02484f5f100cade8155a16e0fa",
+    "passed": [
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "A2",
+      "criterion_hash": "5b27f97d4a260011",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png"
+      ],
+      "observed": "The body, legs and feet are sand-tan with orange rust streaks. The median body colour of the front view is RGB 193,166,131; the same region of the canon picture is 192,193,189, a neutral off-white. The front carries two hinged cupboard doors where canon has two long blue vents.",
+      "would_pass": "Paint the body, legs and feet neutral off-white with thin grey-brown grime in the seams, with two long cobalt-blue vents across the top of the chest, blue round ports low down, and straight legs that hang from round shoulders just under the silver and blue dome.",
+      "smallest_fix": {
+       "what": "Redraw south, east, north. Paint the body, legs and feet neutral off-white with thin grey-brown grime in the seams, with two long cobalt-blue vents across the top of the chest, blue round ports low down, and straight legs that hang from round shoulders just under the silver and blue dome.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The canon picture and the entry agree on an off-white body, and white paint is drawable.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_Treadwell",
+   "canon": "design/RimStarWars/canon_references/droid_wed_treadwell/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/06_Treadwell.png",
+   "verdict": "REDO",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes: the T on a pole and the fan of elbowed arms over the red and white slab"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+     "sha1": "9c5c2b68f3066ea7146b448804b8a704d058cac5",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: slab, pole, T head with two lenses, six elbowed arms with tools, red top, black cables."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+     "sha1": "93a095d99e934443c6724927037e744912f5989e",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: long slab with the full tread, lens at the front end of the crossbar."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png",
+     "sha1": "e66c011922acdd35bde13fdb0fd5c50737211a2b",
+     "facing": "north",
+     "verdict": "REDO",
+     "violated": "C2",
+     "quote": "Facings agree on size, proportions and palette.",
+     "seen": "The base slab is 384 px wide in the back view and 290 px wide in the front view of the same droid (512 px canvas), so the base grows by a third when the droid turns its back. The back view also has five arms where the front view has six.",
+     "redo_brief": "Draw the back view with the base slab 290 px wide on the 512 px canvas, the same as the front view, with the two tread ends under it and the same six arms mirrored."
+    }
+   ],
+   "polish": [],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RSW_DW_Cast_Treadwell",
+    "family": "art_judge_brief",
+    "sha": "e66c011922acdd35bde13fdb0fd5c50737211a2b",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "C2",
+      "criterion_hash": "0c1311ff289aa024",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_south.png"
+      ],
+      "observed": "The base slab is 384 px wide in the back view and 290 px wide in the front view of the same droid (512 px canvas), so the base grows by a third when the droid turns its back. The back view also has five arms where the front view has six.",
+      "would_pass": "Draw the back view with the base slab 290 px wide on the 512 px canvas, the same as the front view, with the two tread ends under it and the same six arms mirrored.",
+      "smallest_fix": {
+       "what": "Redraw north. Draw the back view with the base slab 290 px wide on the 512 px canvas, the same as the front view, with the two tread ends under it and the same six arms mirrored.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "Front and back of one slab have one width, and that is simple to draw.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_DUM",
+   "canon": "design/RimStarWars/canon_references/droid_dum_pit/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/07_DUM.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes: the wide red hat over a thin body"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+     "sha1": "f93d7fd6fd82f8bc6fa67fdf1e6365d325b0d3d3",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: wide flared cone, one black eye, two antennae, thin arms with claws, ball knees, brick-red worn paint."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+     "sha1": "365b2904db2ad6ddfc48e1a75dd4af3093c48d47",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: the eye pod stands forward under the brim."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png",
+     "sha1": "a865cd9d2dc2481d24c95aa7457e9e23ccd72604",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: closed cone, no eye."
+    }
+   ],
+   "polish": [
+    "The antennae are shorter and thicker than the canon whips."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "f93d7fd6fd82f8bc6fa67fdf1e6365d325b0d3d3",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/DUM_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_MSE",
+   "canon": "design/RimStarWars/canon_references/droid_mse/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/08_MSE.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes from the side; from the front it is a small black wedge with two combs, as canon is"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+     "sha1": "65d00137ba410bfe6bfc98d457485059c10f3453",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: blank wedge on a skirt, two sensor combs, pale base trim, wheels."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+     "sha1": "8ea4cfc73127fd381cdb2a4001da8f5dad36599a",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: long low box, sloped front, side panel, wheel bulges, combs at the rear."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png",
+     "sha1": "a1e1a8c286b2a4ea05e73aa2e7469b0bb7a942c8",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: closed rear. Almost the same as the front, which canon allows for a blank box."
+    }
+   ],
+   "polish": [],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "65d00137ba410bfe6bfc98d457485059c10f3453",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/MSE_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_LIN",
+   "canon": "design/RimStarWars/canon_references/droid_lin/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/09_LIN.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes for a person who remembers the Jawa sale; others see a black dome",
+    "play_zoom": "no, not at once: a black dome with a stub and an aerial. Canon itself has no more to show, so this is no fault of the drawing"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+     "sha1": "171645a87d3504b27eb06e43131a95c9152dbc00",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: smooth black dome wider than tall, periscope with lens, aerial, dust at the rim."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+     "sha1": "a70fa724060e01b51987f0687341474735260145",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: the lens looks forward."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png",
+     "sha1": "25b801d971f65890ad61d04dbc1a841b4a02548a",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: no lens; the aerial has changed side correctly."
+    }
+   ],
+   "polish": [
+    "The canon dome is taller, nearer to a half ball, and the periscope is thinner."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "171645a87d3504b27eb06e43131a95c9152dbc00",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/LIN_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_RA7",
+   "canon": "design/RimStarWars/canon_references/droid_ra7/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/10_RA7.png",
+   "verdict": "REDO",
+   "named_at_once": {
+    "true_size": "no: it reads as a grey space alien, or a jointed shop dummy, before it reads as the Death Star droid",
+    "play_zoom": "no: a pale figure with two dark eyes"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+     "sha1": "9d49e721a110bb7c2d10dd3e12fab3d7e2163d10",
+     "facing": "south",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"HEAD: a smooth skull-like helmet with two huge dark bulging insect eyes that fill half of the face, and a small narrow sour muzzle\"",
+     "seen": "The eyes are right, but there is no muzzle: the face runs down to a small pointed human chin with a thin frowning human mouth and a small nose. Canon has a tall helmet with a brow band and a centre ridge, eyes like joined goggles, and a pinched metal snout that stands out over a slot mouth. With a bald round skull the head is the popular grey alien.",
+     "redo_brief": "Draw the head as a tall metal helmet with a hard brow band and a centre ridge on the forehead, two huge black goggle eyes that meet at the ridge, and under them a narrow metal snout shaped like an upside-down V that stands forward over a small downturned slot, on a protocol droid body with a broad plated chest."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+     "sha1": "dc62d9ecf493fa3af3f6f722d428755f53d87179",
+     "facing": "east",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"HEAD: a smooth skull-like helmet with two huge dark bulging insect eyes that fill half of the face, and a small narrow sour muzzle\"",
+     "seen": "The eyes are right, but there is no muzzle: the face runs down to a small pointed human chin with a thin frowning human mouth and a small nose. Canon has a tall helmet with a brow band and a centre ridge, eyes like joined goggles, and a pinched metal snout that stands out over a slot mouth. With a bald round skull the head is the popular grey alien.",
+     "redo_brief": "Draw the head as a tall metal helmet with a hard brow band and a centre ridge on the forehead, two huge black goggle eyes that meet at the ridge, and under them a narrow metal snout shaped like an upside-down V that stands forward over a small downturned slot, on a protocol droid body with a broad plated chest."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png",
+     "sha1": "23e6ab842775af6d235698ee1e647f672b1d724c",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: smooth back of the helmet, no eyes. Match its skull to the new front head after the redraw."
+    }
+   ],
+   "polish": [
+    "The body is slimmer and more like a doll than the canon plate."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RSW_DW_Cast_RA7",
+    "family": "art_judge_brief",
+    "sha": "9d49e721a110bb7c2d10dd3e12fab3d7e2163d10",
+    "passed": [
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "A2",
+      "criterion_hash": "5b27f97d4a260011",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png"
+      ],
+      "observed": "The eyes are right, but there is no muzzle: the face runs down to a small pointed human chin with a thin frowning human mouth and a small nose. Canon has a tall helmet with a brow band and a centre ridge, eyes like joined goggles, and a pinched metal snout that stands out over a slot mouth. With a bald round skull the head is the popular grey alien.",
+      "would_pass": "Draw the head as a tall metal helmet with a hard brow band and a centre ridge on the forehead, two huge black goggle eyes that meet at the ridge, and under them a narrow metal snout shaped like an upside-down V that stands forward over a small downturned slot, on a protocol droid body with a broad plated chest.",
+      "smallest_fix": {
+       "what": "Redraw south, east. Draw the head as a tall metal helmet with a hard brow band and a centre ridge on the forehead, two huge black goggle eyes that meet at the ridge, and under them a narrow metal snout shaped like an upside-down V that stands forward over a small downturned slot, on a protocol droid body with a broad plated chest.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The canon prop shows the snout clearly and it is large enough on the head to draw.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_SalvageAssist",
+   "canon": "design/RimStarWars/canon_references/droid_salvage_assist/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/11_SalvageAssist.png",
+   "verdict": "REDO",
+   "named_at_once": {
+    "true_size": "no from the front: a red block with a lens; a viewer of Andor may get it from the colour",
+    "play_zoom": "no: a stack of red blocks"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+     "sha1": "332d54079f15d386ebce41c1ae44173a0c88215e",
+     "facing": "south",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"CHASSIS: a squat tower of three thick eight-sided bands with dark gaps between them, wider at the foot, on four big blunt wheel pods that stick out at the corners\"",
+     "seen": "The silhouette is one straight block: in the front view the top band is 427 px wide and the wheel pods 443 px, so nothing sticks out and the foot is not wider. The pods sit flush under the body like a third band. The lid is as wide as the body and level, so the lens sits in the top band and not under a cap.",
+     "redo_brief": "Draw a narrow eight-sided tower about half the picture wide, of three red bands with dark gaps, with a smaller separate red lid tilted like a cap over one large lens and a smaller one, and four big blunt wheel pods that stand well out from the lowest band at the corners like the paws of a sitting dog."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+     "sha1": "e2ee41f5964622ad3dc3f3eca8e7458073f262a8",
+     "facing": "east",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"CHASSIS: a squat tower of three thick eight-sided bands with dark gaps between them, wider at the foot, on four big blunt wheel pods that stick out at the corners\"",
+     "seen": "The silhouette is one straight block: in the front view the top band is 427 px wide and the wheel pods 443 px, so nothing sticks out and the foot is not wider. The pods sit flush under the body like a third band. The lid is as wide as the body and level, so the lens sits in the top band and not under a cap.",
+     "redo_brief": "Draw a narrow eight-sided tower about half the picture wide, of three red bands with dark gaps, with a smaller separate red lid tilted like a cap over one large lens and a smaller one, and four big blunt wheel pods that stand well out from the lowest band at the corners like the paws of a sitting dog."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png",
+     "sha1": "db523e748c5f53223488a9a1af19a6124f937366",
+     "facing": "north",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show line: \"CHASSIS: a squat tower of three thick eight-sided bands with dark gaps between them, wider at the foot, on four big blunt wheel pods that stick out at the corners\"",
+     "seen": "The silhouette is one straight block: in the front view the top band is 427 px wide and the wheel pods 443 px, so nothing sticks out and the foot is not wider. The pods sit flush under the body like a third band. The lid is as wide as the body and level, so the lens sits in the top band and not under a cap.",
+     "redo_brief": "Draw a narrow eight-sided tower about half the picture wide, of three red bands with dark gaps, with a smaller separate red lid tilted like a cap over one large lens and a smaller one, and four big blunt wheel pods that stand well out from the lowest band at the corners like the paws of a sitting dog."
+    }
+   ],
+   "polish": [
+    "The large lens glows red in the centre; canon is a dark lens with a thin red ring."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RSW_DW_Cast_SalvageAssist",
+    "family": "art_judge_brief",
+    "sha": "332d54079f15d386ebce41c1ae44173a0c88215e",
+    "passed": [
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "A2",
+      "criterion_hash": "5b27f97d4a260011",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png"
+      ],
+      "observed": "The silhouette is one straight block: in the front view the top band is 427 px wide and the wheel pods 443 px, so nothing sticks out and the foot is not wider. The pods sit flush under the body like a third band. The lid is as wide as the body and level, so the lens sits in the top band and not under a cap.",
+      "would_pass": "Draw a narrow eight-sided tower about half the picture wide, of three red bands with dark gaps, with a smaller separate red lid tilted like a cap over one large lens and a smaller one, and four big blunt wheel pods that stand well out from the lowest band at the corners like the paws of a sitting dog.",
+      "smallest_fix": {
+       "what": "Redraw south, east, north. Draw a narrow eight-sided tower about half the picture wide, of three red bands with dark gaps, with a smaller separate red lid tilted like a cap over one large lens and a smaller one, and four big blunt wheel pods that stand well out from the lowest band at the corners like the paws of a sitting dog.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "All four canon pictures show the pods far outside the tower; a wide-footed silhouette fits a square canvas.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_B1",
+   "canon": "design/RimStarWars/canon_references/droid_b1/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/12_B1.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes from the side by the long snout; weaker from the front, a thin tan figure"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+     "sha1": "f40687fc12375225fa2ea706b968cd9114feb049",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 yes: long narrow snout head, thin neck, box chest, thin waist, open joints, bone-tan."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+     "sha1": "7502486e1782f690224a42a13ecbda3579c3c837",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: the head hangs forward and down past the chest; the strongest view."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png",
+     "sha1": "45cd30bf222b18dc516ae0ca47fc27b9f3f23521",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: back of the head and the backpack, no eyes."
+    }
+   ],
+   "polish": [
+    "The tan body is close to the colour of sand and soil. The colour is canon and the dark joints and lit edges still separate it, so B2 is met by eye."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "f40687fc12375225fa2ea706b968cd9114feb049",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/B1_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_B2",
+   "canon": "design/RimStarWars/canon_references/droid_b2/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/13_B2.png",
+   "verdict": "REDO",
+   "named_at_once": {
+    "true_size": "no, not at once: it reads as a heavy war robot or a power-armour suit; the red dot and the missing neck are the only hints",
+    "play_zoom": "no, not at once: a wide grey hulk"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+     "sha1": "9d52358c604780b4f6a248f66b7f730b05921be5",
+     "facing": "south",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show lines: \"long comparatively slim legs\"; \"No head visible as a separate shape: a small smooth dome sunk directly into the shoulder yoke with no neck\"; \"not a short stubby dwarf\"",
+     "seen": "All views: short thick armoured legs with block feet, and round shoulder balls that make the droid 343 px wide for 496 px of height, about 0.69; canon is a tall droid on long thin legs. Front: a wide helmet with a visor edge. Side: a big hooked beak of a head that stands forward past the chest like the head of an eagle.",
+     "redo_brief": "Draw a tall droid whose long slim legs are half of its height with small narrow feet, a wedge-shaped chest shell that narrows to a dark ribbed waist, shoulders that slope into that shell, long arms with thick forearms, and a small smooth dome sunk between the shoulders, level with the chest front in the side view."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+     "sha1": "dd078817697b3833c1c458b554ef61e6ac2ff7d7",
+     "facing": "east",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show lines: \"long comparatively slim legs\"; \"No head visible as a separate shape: a small smooth dome sunk directly into the shoulder yoke with no neck\"; \"not a short stubby dwarf\"",
+     "seen": "All views: short thick armoured legs with block feet, and round shoulder balls that make the droid 343 px wide for 496 px of height, about 0.69; canon is a tall droid on long thin legs. Front: a wide helmet with a visor edge. Side: a big hooked beak of a head that stands forward past the chest like the head of an eagle.",
+     "redo_brief": "Draw a tall droid whose long slim legs are half of its height with small narrow feet, a wedge-shaped chest shell that narrows to a dark ribbed waist, shoulders that slope into that shell, long arms with thick forearms, and a small smooth dome sunk between the shoulders, level with the chest front in the side view."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png",
+     "sha1": "3af5abef0eeadccfe276ef0c6629450b6d26216a",
+     "facing": "north",
+     "verdict": "REDO",
+     "violated": "A2",
+     "quote": "Every `## Must show` line is a yes/no check against the picture. Must show lines: \"long comparatively slim legs\"; \"No head visible as a separate shape: a small smooth dome sunk directly into the shoulder yoke with no neck\"; \"not a short stubby dwarf\"",
+     "seen": "All views: short thick armoured legs with block feet, and round shoulder balls that make the droid 343 px wide for 496 px of height, about 0.69; canon is a tall droid on long thin legs. Front: a wide helmet with a visor edge. Side: a big hooked beak of a head that stands forward past the chest like the head of an eagle.",
+     "redo_brief": "Draw a tall droid whose long slim legs are half of its height with small narrow feet, a wedge-shaped chest shell that narrows to a dark ribbed waist, shoulders that slope into that shell, long arms with thick forearms, and a small smooth dome sunk between the shoulders, level with the chest front in the side view."
+    }
+   ],
+   "polish": [],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art.",
+    "C2: the head differs between the facings (helmet with visor in front, hooked beak at the side, low dome at the back). It is part of the A2 refusal and is not recorded as passed."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RSW_DW_Cast_B2",
+    "family": "art_judge_brief",
+    "sha": "9d52358c604780b4f6a248f66b7f730b05921be5",
+    "passed": [
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ]
+     }
+    ],
+    "refusals": [
+     {
+      "clause": "A2",
+      "criterion_hash": "5b27f97d4a260011",
+      "evidence": [
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+       "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png"
+      ],
+      "observed": "All views: short thick armoured legs with block feet, and round shoulder balls that make the droid 343 px wide for 496 px of height, about 0.69; canon is a tall droid on long thin legs. Front: a wide helmet with a visor edge. Side: a big hooked beak of a head that stands forward past the chest like the head of an eagle.",
+      "would_pass": "Draw a tall droid whose long slim legs are half of its height with small narrow feet, a wedge-shaped chest shell that narrows to a dark ribbed waist, shoulders that slope into that shell, long arms with thick forearms, and a small smooth dome sunk between the shoulders, level with the chest front in the side view.",
+      "smallest_fix": {
+       "what": "Redraw south, east, north. Draw a tall droid whose long slim legs are half of its height with small narrow feet, a wedge-shaped chest shell that narrows to a dark ribbed waist, shoulders that slope into that shell, long arms with thick forearms, and a small smooth dome sunk between the shoulders, level with the chest front in the side view.",
+       "attainable": "yes",
+       "cost": "rerun"
+      },
+      "criterion_verdict": "sound",
+      "criterion_why": "The canon picture shows exactly this body, and the B1 and IG pictures prove that long legs can be drawn here.",
+      "new_since": "first"
+     }
+    ]
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_IG",
+   "canon": "design/RimStarWars/canon_references/droid_ig/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/15_IG.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes: the shell-shaped head with red lights and the crossed belts",
+    "play_zoom": "yes, by the pointed head and the extreme thinness, but it is the faintest of the cast; the side view is about 5 px wide"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+     "sha1": "779a4e81a6a6e0c9db2caf4d8f0bb164552138dc",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: ringed cylinder head with a blunt point and red lights, crossed leather bands, bare rods, gunmetal and bronze."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+     "sha1": "3c174ca995ccd4dc73e2d310f1f2e3207857f675",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: thin rod body, the head has no face."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png",
+     "sha1": "d426a83a8620ff0a2c066bc5ca437889a02c02e7",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "A2 yes. Red lights at the back are canon: they sit all round the head. C1 holds, there is no face."
+    }
+   ],
+   "polish": [
+    "The bronze rods are clean and yellowish and look a little like wood; darker rusty bronze and wider thigh shields would be nearer to canon."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "779a4e81a6a6e0c9db2caf4d8f0bb164552138dc",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/IG_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  },
+  {
+   "judge_model": "claude-opus-5-6",
+   "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+   "subject": "RSW_DW_Cast_Viper",
+   "canon": "design/RimStarWars/canon_references/droid_viper/description.md",
+   "sheet": "/mnt/d/ClaudeWork/art/droid-first-cast-2026-12-24/16_Viper.png",
+   "verdict": "KEEP",
+   "named_at_once": {
+    "true_size": "yes",
+    "play_zoom": "yes: dome over ribbed bowl with dangling arms and one white lamp"
+   },
+   "verdicts": [
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+     "sha1": "8cec9bf26edec2de001b348b64ebf1bf84b90e86",
+     "facing": "south",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: flattened dome, neck, ribbed bowl, big black eye, white lamp, smaller lenses, four arms of different lengths with claws."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+     "sha1": "0db6fc0c737e25c1b946b5d1f8ca7a1593372bf7",
+     "facing": "east",
+     "verdict": "KEEP",
+     "notes": "A2 all yes: the big eye is at the front edge, the lamp beside it."
+    },
+    {
+     "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png",
+     "sha1": "9d2ed6f37cc2c688a0e16ec0b54d8490b30167c6",
+     "facing": "north",
+     "verdict": "KEEP",
+     "notes": "C1 yes: plain dome, arms mirrored correctly."
+    }
+   ],
+   "polish": [
+    "Canon is a little darker; a mid-grey body stands out less on stone floors."
+   ],
+   "not_judged": [
+    "D3: there is no game def yet, so there is no footprint to compare with.",
+    "E1 and E2: the origin of the pixels was not checked (placeholder_detect.py was not run); by eye nothing looks like donor or script-drawn art."
+   ],
+   "proposals": [],
+   "contract": {
+    "item": "RIMMANDRAKE_FIRST_CAST_OF_REAL_STAR_WARS_DROIDS_FIND_THE_2",
+    "family": "art_judge_brief",
+    "sha": "8cec9bf26edec2de001b348b64ebf1bf84b90e86",
+    "passed": [
+     {
+      "clause": "A2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "B1a",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "B2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "D1",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     },
+     {
+      "clause": "D4",
+      "evidence": [
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_south.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_east.png",
+       "src/RimStarWars/Droidworks/ArtIncoming/cast/Viper_north.png"
+      ]
+     }
+    ],
+    "refusals": []
+   }
+  }
+ ],
+ "pages": {
+  "verdict": "fix before the owner sees them",
+  "faults": [
+   "Pages 04 and 12: the line under each of our pictures is cut off: \"drawn on Dec 22, never shown to\".",
+   "Pages 02, 07, 08, 09, 10, 11, 15: canon file names are cut off at the picture edge; on page 11 all four read \"wookieepedia_B2EMO\", and one source line is cut to \"other source (he named\".",
+   "\"other source (he named it)\" does not say who \"he\" is or what was named, and \"other source\" under a film picture reads as if it were not canon.",
+   "Pages 02, 07, 08, 13 say \"ours, in the game now\" under a def name (RSW_DW_Cast_...) that is not in the game yet.",
+   "The person stands higher than the droids: his feet are above the line that the droids stand on, seen on the line-up and on page 11, so heights cannot be compared by eye.",
+   "The numbers skip 03, 05 and 14 with no word about them; the line-up shows no numbers.",
+   "The play-zoom strip on the line-up has no names, and it is drawn at 40 px for one cell while the brief judges at 32.",
+   "\"(the spec)\" and \"in-game size 1.6 x 1.6 cells\" for the mouse droid mislead: that is the canvas, and the droid itself is about 0.77 x 0.4 cells."
+  ],
+  "sizes": "All thirteen render and all names are right. Heights beside each other are believable. One size looks wrong: B2 is about a full cell wide and dwarfs the cast; its REDO covers that. LIN and MSE are larger than canon beside a person, which helps them to be seen."
+ },
+ "second_look": {
+  "judge_model": "claude-opus-5-6",
+  "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+  "date": "2026-12-24",
+  "verdicts": [
+   {
+    "subject": "RSW_DW_Cast_SalvageAssist",
+    "facing": "south",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_south.png",
+    "sha1": "c52a08d7d7a7f42f826f32d5f19d1379e772170e",
+    "verdict": "KEEP",
+    "line": "A2 CHASSIS: repaired",
+    "saw": "Three red bands with dark gaps, a separate lid, one large lens and a smaller one under the lid, four blunt pods outside the tower. The tower is about 220 px wide and the foot 396 px, 1.8 times as wide. A viewer of Andor names it at once at true size; at play zoom the red tower on paws is clear.",
+    "polish": [
+     "The tower is taller and slimmer than the squat canon tower.",
+     "Both lenses glow red in the centre; canon lenses are dark with a thin red ring.",
+     "The front tower is about 220 px wide and the back tower about 255 px, 13 per cent less; it does not show in play."
+    ]
+   },
+   {
+    "subject": "RSW_DW_Cast_SalvageAssist",
+    "facing": "east",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_east.png",
+    "sha1": "a7b1a951758a806c1c8c3978ce5c4e0881d79980",
+    "verdict": "KEEP",
+    "line": "A2 CHASSIS: repaired",
+    "saw": "Lid with a brim over the lens at the front edge, three bands, pods reach out before and behind: tower about 270 px, foot 481 px."
+   },
+   {
+    "subject": "RSW_DW_Cast_SalvageAssist",
+    "facing": "north",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/SalvageAssist_north.png",
+    "sha1": "333785b21265a0f7bb4ffd63dcba3025736d1653",
+    "verdict": "KEEP",
+    "line": "A2 CHASSIS: repaired",
+    "saw": "Closed back with a grille under the lid and no lens; tower about 255 px, foot 469 px."
+   },
+   {
+    "subject": "RSW_DW_Cast_RA7",
+    "facing": "south",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_south.png",
+    "sha1": "2f8b56c3199292529edc0a4b94a84e08659ab620",
+    "verdict": "KEEP",
+    "line": "A2 HEAD: repaired",
+    "saw": "Helmet with a brow band and a centre crest, two huge black eyes that meet at the ridge, and a narrow metal snout over an upside-down V mouth. It now reads as the fly-eyed protocol droid and no longer as a space alien. Named at once at true size: yes. At play zoom: a pale protocol droid with a dark eye band, most likely this one.",
+    "polish": [
+     "The body is still slim like a jointed doll; the broad plated chest was not drawn.",
+     "The front is a little paler than the side and the back."
+    ]
+   },
+   {
+    "subject": "RSW_DW_Cast_RA7",
+    "facing": "east",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_east.png",
+    "sha1": "0057a69a47f4f5ec00fab10d29d7355d973a205c",
+    "verdict": "KEEP",
+    "line": "A2 HEAD: repaired",
+    "saw": "The snout stands forward under the big eye, with the downturned mouth; helmet band and crest agree with the front."
+   },
+   {
+    "subject": "RSW_DW_Cast_RA7",
+    "facing": "north",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/RA7_north.png",
+    "sha1": "8f8cd8a0714b77c0e9b8902d3a5eeabf28b05dd5",
+    "verdict": "KEEP",
+    "line": "C1 and C2 on the new drawing",
+    "saw": "Back of the same helmet with band and crest, no eyes; height and width agree with the front (160 px against 156 px)."
+   },
+   {
+    "subject": "RSW_DW_Cast_Treadwell",
+    "facing": "north",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/Treadwell_north.png",
+    "sha1": "27701d6458c60254b090b2e4f39b4a4002e4ba65",
+    "verdict": "KEEP",
+    "line": "C2: repaired",
+    "saw": "The base is about 290 px wide, the same as the front view (292 px). Six arms, mirrored, with the grabber on the right. No lenses at the back."
+   },
+   {
+    "subject": "RSW_DW_Cast_R2",
+    "facing": "south",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_south.png",
+    "sha1": "9a5df58a1a761b02484f5f100cade8155a16e0fa",
+    "verdict": "REDO",
+    "line": "A2 FINISH / COLOUR LAYOUT: stands",
+    "saw": "Not drawn again, the same picture: sand-tan body with rust where canon is off-white."
+   },
+   {
+    "subject": "RSW_DW_Cast_R2",
+    "facing": "east",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_east.png",
+    "sha1": "5f09fb1c8b47e3cce4a12e9d53189146ef610148",
+    "verdict": "REDO",
+    "line": "A2 FINISH / COLOUR LAYOUT: stands",
+    "saw": "Not drawn again, the same picture: sand-tan body with rust where canon is off-white."
+   },
+   {
+    "subject": "RSW_DW_Cast_R2",
+    "facing": "north",
+    "picture": "src/RimStarWars/Droidworks/ArtIncoming/cast/R2_north.png",
+    "sha1": "c53cd43291b3d83cab23334ca973cbcb947b0af0",
+    "verdict": "REDO",
+    "line": "A2 FINISH / COLOUR LAYOUT: stands",
+    "saw": "Not drawn again, the same picture: sand-tan body with rust where canon is off-white."
+   },
+   {
+    "subject": "RSW_DW_Cast_B2",
+    "facing": "south",
+    "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_south.png",
+    "sha1": "9d52358c604780b4f6a248f66b7f730b05921be5",
+    "verdict": "REDO",
+    "line": "A2 CHASSIS: stands",
+    "saw": "Not drawn again, the same picture: short thick legs and a helmet with a visor."
+   },
+   {
+    "subject": "RSW_DW_Cast_B2",
+    "facing": "east",
+    "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_east.png",
+    "sha1": "dd078817697b3833c1c458b554ef61e6ac2ff7d7",
+    "verdict": "REDO",
+    "line": "A2 CHASSIS: stands",
+    "saw": "Not drawn again, the same picture: short thick legs and a hooked beak of a head."
+   },
+   {
+    "subject": "RSW_DW_Cast_B2",
+    "facing": "north",
+    "picture": "src/RimStarWars/Droidworks/Textures/OuterRim/Droid/B2/Body/Naked_Male_north.png",
+    "sha1": "3af5abef0eeadccfe276ef0c6629450b6d26216a",
+    "verdict": "REDO",
+    "line": "A2 CHASSIS: stands",
+    "saw": "Not drawn again, the same picture: short thick legs."
+   }
+  ],
+  "notes_on_pages": {
+   "R2": {
+    "fault_is_true": "yes",
+    "plain": "no, two wordings",
+    "why": "\"The judge's fault\" reads as if the judge did wrong. \"It cannot be drawn again\" is too strong: the service did draw this one on a retry after a refusal. The records confirm a refusal; no record was found that says \"twice\".",
+    "say": "What is wrong: the body is sand-tan with rust; in the films it is off-white with long blue vents. We do not ask for it again, because the drawing service had refused this droid before a retry gave this picture."
+   },
+   "B2": {
+    "fault_is_true": "yes",
+    "plain": "almost",
+    "why": "The refused redraw on Dec 22 is on record (swdroid_or_B2_v2_east). \"The judge's fault\" has the same double meaning, and the legs are too thick as well as too short.",
+    "say": "What is wrong: the legs are too short and thick, and from the side the head is a beak; in the films the legs are long and slim and the head is a small smooth dome. We do not ask for it again, because the drawing service refused the redraw on Dec 22."
+   }
+  },
+  "pages": {
+   "remaining": [
+    "All 13 droid pages: in the true-size row the person still stands about 0.2 cells above the droids' ground line. GNK and MSE float there too, MSE by about half a cell. The line-up is right.",
+    "Page 11: the fourth canon name is still cut off, \"B2EMOdraggingsalvag\".",
+    "Pages 04 and 13: \"The judge's fault\" and \"cannot be drawn again\", see notes_on_pages.",
+    "Page 12 (B1) says only \"new, drawn on Dec 22\". The ledger says that B1 and R2 both came from a retry after a refusal and were left for the user to decide; page 12 does not say so."
+   ],
+   "polish": [
+    "Some canon names are file codes that tell a reader nothing: \"R2 D2 TROSOCE\", \"4A 7 TCWf\", \"infobox\".",
+    "The last two lines of each page (\"map the whole canvas\") are for a builder, not for a reader.",
+    "The droid pages have no play-zoom row."
+   ],
+   "fixed": [
+    "captions cut off in mid-sentence",
+    "\"other source (he named it)\"",
+    "def names",
+    "canvas size given as body size",
+    "skipped numbers explained",
+    "numbers on the line-up",
+    "the person's ground line on the line-up",
+    "LIN is smaller"
+   ],
+   "withdrawn": "\"ours, in the game now\" on pages 02, 07, 08 and 13 is true: Defs/Races_OuterRim.xml shows these pictures.",
+   "sizes": "B2 still looks too wide beside the cast; its REDO covers that."
+  }
+ }
+}

@@ -6,8 +6,10 @@ views (front, side, back), 512 px square. A droid of the cast never replaces a p
 name of its own (RSW_DW_Cast_<key>), and the finished views wait in PIECES until a def wants them.
 
   list                       the cast in order: where each droid's pictures come from and how large the droid is
-  file [--round N] [--dry-run] [key ...]    order the drawings on the art queue (`order` droids only)
-  fetch [--round N] [key ...]               copy finished drawings here and write the three sized views to PIECES
+  file [--round N] [--fix TEXT] [--view VIEW --from-job JOB] [--dry-run] [key ...]
+                             order the drawings on the art queue (`order` droids only); --fix adds the judge's instruction;
+                             --view draws one view again, from the finished drawing JOB of the same droid
+  fetch [--round N] [key ...]               copy finished drawings of rounds 1 to N here and write the sized views to PIECES
   sheet [--out DIR] [key ...]               one picture per droid (canon, our views, true size beside a vanilla human)
                                             and one line-up of the whole cast
 
@@ -23,6 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import droid_redraw as R  # noqa: E402
+import species_heads_redraw as D  # noqa: E402
 import worn_gear_redraw as W  # noqa: E402
 
 REPO, CANVAS, FACINGS = R.REPO, R.CANVAS, R.FACINGS
@@ -39,6 +42,8 @@ FRAME = ("A RimWorld droid sprite: {what}. The whole robot alone, from top to bo
 #   order          drawn by this file, artpipe job swcast_<key>_v<round>_<view>
 #   job:<base>     finished earlier by the art queue and never installed; the drawing is taken as it is
 #   tex:<path>     our picture that a def shows now
+#   refused        the image service's safety system refused it (2026-12-24, round 1: R5, 3PO, and the front view of 2-1B). The refusal stands: it is
+#                  never ordered again and no words are changed to get past it; it has no picture until the user picks another way
 CAST = {
     "ASP7": ("ASP-7 labour droid", "droid_asp7", 1.2, "order", "wookieepedia_ASPlabordroid-NEGTD.png", (
         "an ASP-7 labour droid: a lean bare-metal worker robot whose head is a tall smooth blank bucket like a welding mask, a little "
@@ -47,14 +52,14 @@ CAST = {
         "forearms with blunt grippers, big smooth egg-shaped thigh shells, thin bent shins with round knees and flat wedge feet, in "
         "scuffed grey-brown bare metal, oil-stained and dusted with sand")),
     "GNK": ("GNK power droid (gonk)", "droid_gnk", 1.0, "tex:OuterRim/Droid/GNK", None, None),
-    "R5": ("R5 astromech", "droid_r5", 0.8, "order", "wookieepedia_R5-D4_Sideshow.png", (
+    "R5": ("R5 astromech", "droid_r5", 0.8, "refused", "wookieepedia_R5-D4_Sideshow.png", (
         "an R5 astromech droid: a short upright barrel of a robot whose head is a flat-topped cone, wider at the bottom, like an upturned "
         "flowerpot, cream-white with a thin red ring round its flat top, three small dark round lenses at uneven heights and one thin "
         "aerial; a silver band of small square windows under the head, two stout side legs from round shoulders to wide wedge "
         "feet and a third small foot in front, in dusty cream-white with bright red bars and tall red stripes on the body and small blue "
         "details, scratched, dented and sand-stained")),
     "R2": ("R2 astromech", "droid_r2", 0.85, "job:swdroid_or_Astromech_v1", None, None),
-    "3PO": ("3PO protocol droid", "droid_3po", 1.26, "order", "wookieepedia_C-3PO_EP3.png", (
+    "3PO": ("3PO protocol droid", "droid_3po", 1.26, "refused", "wookieepedia_C-3PO_EP3.png", (
         "a 3PO-series protocol droid: a slim human-shaped robot in smooth gold plate, a rounded helmet of a head with two large round glowing "
         "yellow eyes, a small worried slot of a mouth and flat ear discs, a ringed neck, a smooth chest with a round disc of rings low in "
         "its middle, a bare dark belly full of red and yellow wires between chest and hips, stiff arms bent at the elbows with the hands held "
@@ -66,7 +71,7 @@ CAST = {
         "end; chipped white pole and arms, a pale grey base with a dark red top, thin black cables")),
     "DUM": ("DUM pit droid", "droid_dum_pit", 0.9, "tex:OuterRim/Droid/DUM", None, None),
     "MSE": ("MSE-6 mouse droid", "droid_mse", 0.4, "tex:OuterRim/Droid/MSE", None, None),
-    "LIN": ("LIN mining droid", "droid_lin", 0.6, "order", "wookieepedia_LIN-V8K.png", (
+    "LIN": ("LIN mining droid", "droid_lin", 0.52, "order", "wookieepedia_LIN-V8K.png", (
         "a LIN demolitionmech mining droid: a knee-high robot that is one smooth heavy black metal dome like a tortoise shell, wider than "
         "it is tall, its rim almost on the ground over small hidden treads; one short thick black periscope with a small round lens stands "
         "out of the top of the dome and looks forward, with one thin straight aerial beside it; dull black metal with soft worn highlights, "
@@ -82,7 +87,7 @@ CAST = {
         "scraped to grey metal on every edge, oil and dust in the gaps")),
     "B1": ("B1 battle droid", "droid_b1", 1.43, "job:swdroid_jds_B1_Battle_Droids_v1", None, None),
     "B2": ("B2 super battle droid", "droid_b2", 1.45, "tex:OuterRim/Droid/B2/Body/Naked_Male", None, None),
-    "21B": ("2-1B surgical droid", "droid_21b", 1.31, "order", "wookieepedia_21B-MF26.png", (
+    "21B": ("2-1B surgical droid", "droid_21b", 1.31, "refused", "wookieepedia_21B-MF26.png", (
         "a 2-1B surgical droid: a tall thin medical robot with a bald smooth skull-like mask of a head, two sad downturned softly lit eyes and a "
         "small round grille of a mouthpiece with one thin tube down to its chest; a broad smooth chest plate with a small round silver badge, "
         "a pale see-through ribbed belly with tubes inside, thin bare silver arms with two-fingered curved pincers, and thin ribbed "
@@ -99,6 +104,15 @@ CAST = {
         "in the air; matte dark blue-grey metal, scuffed and frosted with dust")),
 }
 
+# what the reader of a page must know: the faults that the fresh judge of 2026-12-24 saw and that nobody may order again
+FLAGS = {
+    "R2": "What is wrong: the body is sand-tan with rust; in the films it is off-white with long blue vents. We do not ask for it again, "
+          "because the drawing service had refused this droid before a later try gave this picture.",
+    "B1": "The drawing service had refused this droid before a later try gave this picture. We do not ask for it again.",
+    "B2": "What is wrong: the legs are too short and thick, and from the side the head is a beak; in the films the legs are long and slim and "
+          "the head is a small smooth dome. We do not ask for it again, because the drawing service refused the redraw on Dec 22.",
+}
+
 
 def pick(keys) -> list[str]:
     if bad := [k for k in keys if k not in CAST]:
@@ -112,17 +126,18 @@ def ordered(keys) -> list[str]:
 
 def job_base(key: str, rnd: int) -> str:
     src = CAST[key][3]
-    return f"swcast_{key}_v{rnd}" if src == "order" else src.split(":", 1)[1]
+    return src.split(":", 1)[1] if ":" in src else f"swcast_{key}_v{rnd}"
 
 
 def prompt_for(key: str) -> str:
     return " ".join((FRAME.format(what=CAST[key][5]), R.STYLE, "Painted in full natural colour, rich but matte."))
 
 
-def row_for(key: str, rnd: int, priority: int) -> dict:
+def row_for(key: str, rnd: int, priority: int, fix: str = "", view: str = "", from_job: str = "") -> dict:
     _, slug, cells, _, pic, _ = CAST[key]
-    return dict(id=job_base(key, rnd), rimflow_item_id=ITEM, prompt=prompt_for(key), canvas_w=CANVAS, canvas_h=CANVAS,
-                facings=list(FACINGS), priority=priority, background="transparent", target_def=f"RSW_DW_Cast_{key}",
+    return dict(id=job_base(key, rnd), rimflow_item_id=ITEM, prompt=prompt_for(key) + (f" {fix}" if fix else ""),
+                canvas_w=CANVAS, canvas_h=CANVAS, facings=[view] if view else list(FACINGS), priority=priority,
+                **({"derive_from": from_job} if from_job else {}), background="transparent", target_def=f"RSW_DW_Cast_{key}",
                 canon_reference=f"design/RimStarWars/canon_references/{slug}/{pic}", biome_neutral=True, drawsize=round(cells / FILL, 2),
                 install_to=f"{(PIECES / key).relative_to(REPO)}_{{facing}}.png",
                 oversize_reason="droids stand beside people, whose redrawn sets are 512 px",
@@ -173,21 +188,36 @@ def cmd_list(a) -> int:
 
 
 def cmd_file(a) -> int:
-    rows = [row_for(k, a.round, a.priority + i) for i, k in enumerate(ordered(a.keys))]
-    return W.send_rows(rows, f"cast_v{a.round}_{len(rows)}.json", a.dry_run)
+    if bool(a.view) != bool(a.from_job):
+        raise SystemExit("--view and --from-job go together: one view is drawn from a finished drawing of the same droid")
+    rows = [row_for(k, a.round, a.priority + i, a.fix, a.view, a.from_job) for i, k in enumerate(ordered(a.keys))]
+    return W.send_rows(rows, f"cast_v{a.round}_{'_'.join(a.keys) or 'all'}.json", a.dry_run)
+
+
+def newest(key: str, rnd: int, state: dict) -> dict:
+    """{view: job id} of the newest finished drawings up to round `rnd`. A round counts only when every view that it ordered is
+    finished, so one droid never mixes a new view with an old one that was drawn again and refused."""
+    out = {}
+    for r in range(rnd, 0, -1):
+        jobs = {f: f"{job_base(key, r)}_{f}" for f in FACINGS}
+        filed = {f: j for f, j in jobs.items() if state[j] != "absent"}
+        if all(state[j] == "done" for j in filed.values()):
+            out = {**filed, **out}
+    return out
 
 
 def cmd_fetch(a) -> int:
-    keys, tmp = [k for k in pick(a.keys) if not CAST[k][3].startswith("tex:")], R.data() / "cast"
-    rc = W.fetch_renders([f"{job_base(k, a.round)}_{f}" for k in keys for f in FACINGS], tmp)
-    if rc:
+    keys, tmp = [k for k in pick(a.keys) if CAST[k][3].startswith(("order", "job:"))], R.data() / "cast"
+    state = D.queue_states(sorted({f"{job_base(k, r)}_{f}" for k in keys for f in FACINGS for r in range(1, a.round + 1)}))
+    use = {k: newest(k, a.round, state) for k in keys}
+    if rc := W.fetch_renders([j for u in use.values() for j in u.values()], tmp):
         return rc
     PIECES.mkdir(parents=True, exist_ok=True)
     sizes_file = PIECES / "sizes.json"
     sizes = json.loads(sizes_file.read_text()) if sizes_file.is_file() else {}
     for k in keys:
-        got = {f: tmp / f"{job_base(k, a.round)}_{f}.png" for f in FACINGS}
-        if not all(p.is_file() for p in got.values()):
+        got = {f: tmp / f"{j}.png" for f, j in use[k].items()}
+        if len(got) < 3 or not all(p.is_file() for p in got.values()):
             print("not finished:", k)
             continue
         views, sizes[k] = fit({f: W._rgba(p) for f, p in got.items()}, CAST[k][2])
@@ -205,7 +235,8 @@ def lineup(keys, out: Path, ppc: int = 150) -> Path:
     import scale_panel as SP
 
     def strip(ppc, per_row, names):
-        hum, hm, hoff = SP.human_sprite(ppc)
+        hum = SP.human_sprite(ppc)[0]
+        hum = hum.crop(hum.getbbox())
         cw, ch = round(1.75 * ppc), round(1.75 * ppc) + (64 if names else 8)
         cells = [None] + list(keys)
         im = Image.new("RGBA", (cw * per_row, ch * -(-len(cells) // per_row)), SP.TERRAIN + (255,))
@@ -213,7 +244,7 @@ def lineup(keys, out: Path, ppc: int = 150) -> Path:
         for i, k in enumerate(cells):
             x, base = (i % per_row) * cw, (i // per_row) * ch + round(1.7 * ppc)
             if k is None:
-                im.alpha_composite(hum, (x + (cw - hum.width) // 2, max(base - hm - hoff, 0)))
+                im.alpha_composite(hum, (x + (cw - hum.width) // 2, max(base - hum.height, 0)))
             else:
                 p = Image.open(piece(k, "south")).convert("RGBA")
                 q = max(round(draw_size(k) * ppc), 1)
@@ -221,17 +252,21 @@ def lineup(keys, out: Path, ppc: int = 150) -> Path:
                 p = p.crop(p.getbbox())
                 im.alpha_composite(p, (max(x + (cw - p.width) // 2, 0), max(base - p.height, 0)))
             if names:
-                for j, ln in enumerate(F.wrap(d, "a person" if k is None else CAST[k][0], F.f(19, True), cw - 12)[:2]):
+                for j, ln in enumerate(F.wrap(d, "a person" if k is None else f"{order.index(k) + 1}  {CAST[k][0]}", F.f(19, True), cw - 12)[:2]):
                     d.text((x + 6, base + 8 + 24 * j), ln, font=F.f(19, True), fill=(250, 240, 220))
         return im
+    order = list(CAST)
     big = strip(ppc, 6, True)
-    small = strip(40, 17, False)
-    im = Image.new("RGBA", (max(big.width, small.width) + 40, big.height + small.height + 130), F.BG)
+    small = strip(32, 17, False)
+    gone = [f"{order.index(k) + 1} {CAST[k][0]}" for k in CAST if CAST[k][3] == "refused"]
+    im = Image.new("RGBA", (max(big.width, small.width) + 40, big.height + small.height + 170), F.BG)
     d = ImageDraw.Draw(im)
     d.text((20, 12), "The first cast, front views, one scale", font=F.f(30, True), fill=F.COLOURS["gold"])
     im.alpha_composite(big, (20, 56))
-    d.text((20, big.height + 72), "The same at normal play zoom (40 px for one cell)", font=F.f(24, True), fill=F.COLOURS["text"])
+    d.text((20, big.height + 72), "The same droids in the same order, as small as at normal play zoom", font=F.f(24, True), fill=F.COLOURS["text"])
     im.alpha_composite(small, (20, big.height + 110))
+    d.text((20, big.height + small.height + 128), "Not here, because the drawing service refused them: " + ", ".join(gone) + ".",
+           font=F.f(20), fill=F.COLOURS["text"])
     im.convert("RGB").save(out, optimize=True)
     return out
 
@@ -241,13 +276,16 @@ def cmd_sheet(a) -> int:
     out = Path(a.out) if a.out else R.data() / "cast_sheet"
     out.mkdir(parents=True, exist_ok=True)
     order, ready = list(CAST), [k for k in pick(a.keys) if all(piece(k, f).is_file() for f in FACINGS)]
-    says = {"order": "drawn now from canon", "job:": "drawn on Dec 22, never shown to you", "tex:": "ours, in the game now"}
+    says = {"order": "new, drawn from canon", "job:": "new, drawn on Dec 22", "tex:": "ours, in the game now"}
     for k in ready:
-        name, slug, _, src, pic, _ = CAST[k]
-        s = draw_size(k)
+        name, slug, cells, src, pic, _ = CAST[k]
+        s, folder = draw_size(k), R.CANON / slug
         tag = next(v for p, v in says.items() if src.startswith(p))
-        F.build(dict(num=order.index(k) + 1, title=name, mod="Droidworks", texPath=str(piece(k, "south").relative_to(REPO))[:-10],
-                     drawSize=[s, s], canon=dict(slug=slug, first=[pic] if pic else []), out=str(out / f"{order.index(k) + 1:02}_{k}.png"),
+        labels = {p.name: "from the canon folder" for p in folder.glob("wookieepedia_*")}
+        F.build(dict(num=order.index(k) + 1, title=name, texPath=k, drawSize=[s, s],
+                     header=[f"The droid stands {cells:g} cells tall; a person stands about 1.3 cells tall."],
+                     notes=[dict(text=FLAGS[k])] if k in FLAGS else [],
+                     canon=dict(slug=slug, first=[pic] if pic else [], labels=labels), out=str(out / f"{order.index(k) + 1:02}_{k}.png"),
                      rows=[dict(title="Our picture", true_size=True, tiles=[dict(view=f, path=str(piece(k, f)), tag=tag) for f in F.VIEWS])],
                      **{"def": f"RSW_DW_Cast_{k}"}))
     print(lineup(ready, out / "00_line_up.png"))
@@ -269,6 +307,9 @@ def main(argv=None) -> int:
             p.add_argument("--round", type=int, default=1)
         if name == "file":
             p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--fix", default="", help="the judge's instruction, added to the words")
+            p.add_argument("--view", default="", choices=["", *FACINGS])
+            p.add_argument("--from-job", default="")
             p.add_argument("--priority", type=int, default=10, help="lower is drawn sooner")
     a = ap.parse_args(argv)
     return a.fn(a)
