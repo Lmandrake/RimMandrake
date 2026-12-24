@@ -743,6 +743,18 @@ def lost_wsl_start_is_no_copy_and_no_list():
             check(False, "a copy that never ran is no success")
         except G.InstanceError as e:
             check("UtilAcceptVsock" in str(e), "a copy that never ran is a failure that names its cause: %s" % e)
+        moved = R(9, out="   Dirs :  10844  10843  0  0  1  0\n")      # a run changed Steve1's Mods under the copy (9:15 PM)
+        G._run = runs(moved, R(1, out="ok"))
+        try:
+            check(G._copy_tree("/mnt/d/a", "/mnt/d/b") == 1 and len(calls) == 2, "a source that changed under the copy gets a second pass")
+        except G.InstanceError as e:
+            check(False, "a source that changed under the copy gets a second pass: %s" % str(e)[:120])
+        G._run = runs(moved)
+        try:
+            G._copy_tree("/mnt/d/a", "/mnt/d/b")
+            check(False, "a second pass that also fails is a failure")
+        except G.InstanceError:
+            check(len(calls) == 2, "a second pass that also fails is a failure, with no third (%d calls)" % len(calls))
         G._run = runs(lost, R(0, out=G.LIST_OK + "\n"))
         try:
             check(G.games() == [] and len(calls) == 2, "a process list that WSL never started is asked again (%d calls)" % len(calls))

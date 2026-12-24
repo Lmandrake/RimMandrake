@@ -273,6 +273,8 @@ def _copy_tree(src, dst, files=None):
     argv += list(files) if files else ["/E"]
     argv += ["/R:2", "/W:5", "/NFL", "/NDL", "/NP", "/NJH"]
     r = _run_again(argv, timeout=COPY_TIMEOUT_S + 30)
+    if r.returncode >= 8:       # the source is another game's live Mods folder, and its run may swap a mod under the copy
+        r = _run_again(argv, timeout=COPY_TIMEOUT_S + 30)       # (SteveH2, 1 folder of 10,844): a second pass copies the rest
     if r.returncode >= 8 or lost_start(r):
         raise InstanceError("robocopy %s -> %s failed (exit %d): %s" % (
             src, dst, r.returncode, ((r.stdout or "") + (r.stderr or ""))[-600:]))  # cut-ok: the tail of a copy log
