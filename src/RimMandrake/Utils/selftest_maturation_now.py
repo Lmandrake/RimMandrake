@@ -294,6 +294,18 @@ def p6_two_runs():
             shutil.copyfile(MNM.STEVE_READING, os.path.join(snapshot, "running_steve.json"))
         except OSError:
             pass
+        import waiting_starts as WS         # its reasons hold the machine's load, rewritten each minute: pin it too
+        try:
+            shutil.copyfile(WS.state_path(), os.path.join(snapshot, "waiting_starts.json"))
+        except OSError:
+            pass
+        import red_dispatch as RD           # its reading is written every ten minutes: pin it too
+        os.makedirs(os.path.join(snapshot, "red"))
+        for name in ("reading.json", "state.json"):
+            try:
+                shutil.copyfile(os.path.join(RD.sdir(), name), os.path.join(snapshot, "red", name))
+            except OSError:
+                pass
         # the door time line reads the door's timing log and the tip check's reading, which other publishes rewrite: pin both
         sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
         import test_budget as TB
@@ -312,7 +324,9 @@ def p6_two_runs():
         env = dict(os.environ, MATURATION_NOW_CLOCK=str(__import__("time").time()), RM_CONTROL_DB=ctl_db,
                    PUBLISH_RM_ROOT=pin_root, PUBLISH_TIMING_LOG=os.path.join(snapshot, "publish_door.jsonl"),
                    RM_MATURATION_DISPATCH_DIR=snapshot,   # "so far" minutes cannot tick
-                   MATURATION_STEVE_READING=os.path.join(snapshot, "running_steve.json"))
+                   MATURATION_STEVE_READING=os.path.join(snapshot, "running_steve.json"),
+                   RM_RED_DISPATCH_DIR=os.path.join(snapshot, "red"),
+                   RM_WAITING_STARTS_STATE=os.path.join(snapshot, "waiting_starts.json"))
         for attempt in (1, 2):
             s0 = stamp()
             a, b = page_of(REPO, live=True, env=env), page_of(REPO, live=True, env=env)

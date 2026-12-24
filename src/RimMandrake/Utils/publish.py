@@ -289,6 +289,9 @@ def push_lock_path():
     return os.path.join(RM_ROOT, PUSH_LOCK_NAME)
 
 
+_LOCK_UNOPENED = set()      # the push locks that this process could not open and has told of
+
+
 class PushLock:
     """The machine-wide exclusive flock one attempt holds across its fetch, replay and push (2026-11-24: ./publish lost
     the race 8 times in a row and refused, with ~13 runs on this machine landing at once). Never across the tree or
@@ -329,8 +332,10 @@ class PushLock:
                 if (e.strerror or str(e)) not in whys:
                     whys.append(e.strerror or str(e))
         if fd is None:
-            print("publish: could not open the push lock %s (%s); pushing without it" % (self.path, "; ".join(whys)),
-                  file=sys.stderr, flush=True)
+            if self.path not in _LOCK_UNOPENED:         # one landing takes the lock for each push; it says this once
+                _LOCK_UNOPENED.add(self.path)
+                print("publish: could not open the push lock %s (%s); pushing without it" % (self.path, "; ".join(whys)),
+                      file=sys.stderr, flush=True)
             return
         pfd = None
         if self.priority:
@@ -657,6 +662,12 @@ def validate_ejected_repair(top, head, up):
     """Every restored candidate passes its original ejecting checks immediately before push."""
     import publish_ejected_repair
     publish_ejected_repair.validate(sys.modules[__name__], top, head, up, _RESTORE_EJECTED)
+
+
+def restores_ejected(top, up, head):
+    """True when a commit of up..head restores an ejected one: only then does validate_ejected_repair run checks."""
+    import publish_ejected_repair
+    return bool(_RESTORE_EJECTED or publish_ejected_repair.markers(sys.modules[__name__], top, up, head))
 
 
 def replay(top, up, head, say=print):
@@ -1014,7 +1025,8 @@ def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, rec
     machine-wide push lock (push_lock); the classification and the pause between tries do not. A retry repeats only
     what the moved origin can change. A repair is prepared on the replay each time outside the machine lock.
     `pinned`: when set, replay and push that commit rather than HEAD if HEAD moved after the ask. `recheck`: callable
-    (candidate, up) run outside push_lock when origin moved since the door checks finished. -> a Landed sha."""
+    (candidate, up) run outside push_lock when origin moved since the door checks finished (`recheck.needed(up)`).
+    -> a Landed sha."""
     dest, track, label = target_ref(top)
     guard_retried, fails, unconfirmed = False, 0, 0
     for attempt in itertools.count():
@@ -1038,14 +1050,15 @@ def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, rec
             up = out(top, "rev-parse", track) if ref_exists(top, track) else None
             unrepaired = head
             if recheck is not None and up and not (label == BRANCH and is_ancestor(top, head, track)):
-                with lk.released():
+                # given up only for real work: a lock given up for nothing let a peer push in the gap, and cost a whole try
+                with lk.released() if recheck.needed(up) else contextlib.nullcontext():
                     recheck(head, up)
             if prepare is not None:
                 with lk.released():
                     head = prepare(head)
             if up:
-                with lk.released():
-                    validate_replay_resolution(top, head, up)
+                validate_replay_resolution(top, head, up)
+                with lk.released() if restores_ejected(top, up, head) else contextlib.nullcontext():
                     validate_ejected_repair(top, head, up)
             if label == BRANCH and is_ancestor(top, head, track):
                 landed = "nothing local left to push"
@@ -4120,6 +4133,7 @@ def _recheck_on_origin_move(top, check_state, forms):
         if cfg_changed:
             check_state["tree_checks"] = to_run_tree
             check_state["pipeline_checks"] = to_run_pipe
+    recheck.needed = lambda up_now: check_state.get("up") not in (None, "", up_now)
     return recheck
 
 

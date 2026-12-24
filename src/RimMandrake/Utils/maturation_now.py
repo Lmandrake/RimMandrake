@@ -1688,7 +1688,7 @@ def gather(root, live=True, tick=False, readonly=False):
     if live:
         with nullcontext() if readonly else maturation_read_cache.reading():
             data = _gather(root, live, readonly=readonly)
-        data["waiting_starts_line"] = waiting_starts.status_line()
+        data["waiting_starts_line"] = waiting_starts.status_line(time_now())
     else:
         data = _gather(root, live)
         data["waiting_starts_line"] = "Oldest waiting design and review: UNMEASURED (--no-live)"
