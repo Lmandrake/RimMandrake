@@ -1566,3 +1566,4 @@
 {"at": "2026-12-24T22:16:03Z", "by": "BENCH", "eid": "S20261224T220843Z-3296-b-b94d39", "ev": "bind", "key": "S20261224T220843Z-3296", "to": ["item:RIMMANDRAKE_UNTIL_HE_RETURNS_8_9_PM_PST_DEC_24"]}
 {"at": "2026-12-24T22:21:38Z", "eid": "S20261224T222138Z-f0ac", "ev": "said", "host": "Archmagi", "key": "S20261224T222138Z-f0ac", "session": "e060457b-bf78-4959-93a9-0f358b92173b", "source": "typed", "words": "You may question card me now. About anything. Hit me."}
 {"at": "2026-12-24T22:40:13Z", "by": "BENCH", "eid": "S20261224T222138Z-f0ac-a", "ev": "answered", "key": "S20261224T222138Z-f0ac", "why": ""}
+{"at": "2026-12-24T22:57:47Z", "by": "detached_helper launch --said", "eid": "S20261224T193904Z-3ae6-b-febe36", "ev": "bind", "key": "S20261224T193904Z-3ae6", "to": ["unit:rm-detached-bench-rimmandrake-design-pass-by-fable-the-dro-1798152976", "item:RIMMANDRAKE_DESIGN_PASS_BY_FABLE_THE_DROID_WORKSHOP_A_SKILLED"]}
