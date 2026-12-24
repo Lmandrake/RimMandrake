@@ -29,7 +29,7 @@ broken by the Forsakens' failed terramanufacture; the people sundered by the war
   makes the seas violently alive. Gigantism is a nutrient budget, not a conceit.
 - **The seas are impossibly salty** — not the Dead Sea; what the Dead Sea
   becomes. Food and mass, not drink. Exactly three: **The Scald** (painted
-  `Lake` — a named sea, the def stays), **The Twilight Sea**, **The Gray Sea**.
+  `Lake` — a named sea, the def stays), **The Twilight Sea**, **The Grey Sea**.
 - **The ocular forests** drink the high rain and excrete red spore-toxin
   streams that detoxify in transit — the rivers everyone drinks begin as
   poison. One organism's tissue that forgot where to stop. Rare and horrible.

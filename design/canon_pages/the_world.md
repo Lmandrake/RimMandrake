@@ -1,0 +1,64 @@
+# The world: Ash'karr and its one sun
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page; what is true of all biomes is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The lock
+
+- Ash'karr, "The Sundered", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]
+- The world does not spin. It has no day, no season and no gradient by latitude. Everything is measured by arc from the point under the sun. [WORLD:4-6]
+- The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]
+- The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
+- Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
+
+## Heat, cold and the sun
+
+- The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
+- Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
+- A low sun is weaker and throws long shadows. A high sun is stronger, and only a roof or a parasol gives shade under it. [RULINGS:77]
+- Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never cools the air. [RULINGS:79]
+- Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]
+- Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
+- The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]
+- No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]
+
+## Water
+
+- Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
+- It rains only on the peaks, where no ship can land. Ordinary rain is taken out of every other biome's weather. [WORLD:23-25]
+- The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
+- The seas are far saltier than any sea should be. They give food and mass, never drink. The three water seas are the Scald, the Twilight Sea and the Grey Sea. [WORLD:30-32]
+- Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
+- Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]
+- Most desert water is salt or fouled. [WORLD:94]
+- A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]
+- Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
+- Water in bottles as the currency, with silver made rare, is an idea for version two. [WORLD:97-98]
+
+## Fire
+
+- Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]
+- Fire destroys what can burn, and stored harvests with it. Stone and metal walls do not burn and fire does not breach them, but a fierce fire against a wall heats the wall until the far side is dangerous and can set light to what touches it. [WORLD:48]
+
+## From the day to the night
+
+- The night side is a gradient of decay, not one biome. From the terminator inward it runs: the poison forest, the fungus jungle, patches of slime (never a band), the propane lakes and the Lantern Deeps, the last glowing land, and then total darkness. [WORLD:55-58]
+- The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]
+- The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]
+- Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]
+- Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
+
+## The start
+
+- The opening map is the Hutt scrap yard where the ship lies. From there the player flies to any tile. [OWNER:13244] [OWNER:13246]
+- The opening map must be accurate to the lore. [OWNER:13246]
+Where the yard is, and whether the game has a fixed first landing, is not settled: `OPEN_CONFLICTS.md`, "The start site".
+
+## Keys
+
+| key | file |
+|---|---|
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| CANON | `infrastructure/state/canon.yml` |
+| RULINGS | `design/RimMandrake/standing_rulings.md` |
+| BIOMES | `design/RimMandrake/biome_rulings.md` |

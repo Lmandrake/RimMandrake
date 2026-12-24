@@ -1,0 +1,420 @@
+{
+ "page": "the_world.md",
+ "statements": [
+  {
+   "statement": "Ash'karr, \"The Sundered\", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]",
+   "sources": {
+    "WORLD:3-4": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "A tidally locked desert world: one face forever under its one sun that never sets",
+      "[owner 2026-08-30, card V.3], one forever dark, life in the band between. **The axis of everything is ARC from the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The world does not spin. It has no day, no season and no gradient by latitude. Everything is measured by arc from the point under the sun. [WORLD:4-6]",
+   "sources": {
+    "WORLD:4-6": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "[owner 2026-08-30, card V.3], one forever dark, life in the band between. **The axis of everything is ARC from the",
+      "substellar point, never latitude** — this world does not spin, so there is no",
+      "day, season, or latitude gradient. Every number about the painted planet lives"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]",
+   "sources": {
+    "WORLD:12-13": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "The name reads three true ways at once: the world split by the lock; the world",
+      "broken by the Forsakens' failed terramanufacture; the people sundered by the war."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]",
+   "sources": {
+    "CANON:71": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  status: frozen"
+     ]
+    },
+    "CANON:151": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  tiles: 21872"
+     ]
+    },
+    "WORLD:132-133": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- Do not reopen geometry, water fraction, sea count, or the temperature curve —",
+      "  accepted, not merely current [owner 2026-08-20/22/23]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]",
+   "sources": {
+    "CANON:174-175": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  water_pct: 6.62",
+      "  water_pct_incl_ice: 13.51"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]",
+   "sources": {
+    "CANON:196-197": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    reads \"Owner's ruled endpoints: +70 C at the substellar point, +14 C at the",
+      "    terminator, -80 C in deep night, minus an altitude lapse of 5.5 C/km.\" These are"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]",
+   "sources": {
+    "RULINGS:75-76": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Model Direct Sun as one planet-wide heat load feeding vanilla felt temperature and vanilla Heatstroke (no new hediff): `felt heat = 55 °C * sin(sun elevation) * weather sun factor * strength dial`.",
+      "- Derive sun elevation solely from the map tile's position on the planet (fixed sun position on Utinni; on a day/night world, follow the clock or switch Direct Sun off). Never vary sun strength or shade by BiomeDef field, heat kind, or per-biome number."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger, and only a roof or a parasol gives shade under it. [RULINGS:77]",
+   "sources": {
+    "RULINGS:77": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never cools the air. [RULINGS:79]",
+   "sources": {
+    "RULINGS:79": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never reduces ambient air temperature."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]",
+   "sources": {
+    "BIOMES:90": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **Hot water is physics, not a Scald exception.** Apply its harm on any map where hot water exists."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]",
+   "sources": {
+    "BIOMES:147": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]",
+   "sources": {
+    "WORLD:63-65": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "**The nightside is as cold as the dayside is hot** (R-H10): nightside biomes'",
+      "temperatures are forced down; nightside creatures ENJOY frigid cold and die",
+      "crossing the terminator, as dayside life dies going out. The terminator is a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]",
+   "sources": {
+    "WORLD:68-70": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "which makes it valuable. No Jawa carries a cold-tolerance gene: in the dark the",
+      "clan lives on the heat its own factory throws, so hiding costs fuel hauled from",
+      "the dayside, and heater technology is a real progression tier [owner"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]",
+   "sources": {
+    "WORLD:19-21": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "| **the high peaks** | water, violently | flash floods, brief fierce green, rivers, the hypersaline seas — and gigantism |",
+      "| **the terminator seam** | water, as a trace | the stunted, toxin-hoarding poison forest |",
+      "| **the deep night** | hydrocarbons | the propane lakes — a fuel field that kills the unprepared by cold alone |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It rains only on the peaks, where no ship can land. Ordinary rain is taken out of every other biome's weather. [WORLD:23-25]",
+   "sources": {
+    "WORLD:23-25": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- **It rains ONLY on the unlandable peaks.** Ordinary rain is stripped from",
+      "  every other biome's weather table. Every drop of fresh water is stolen from a",
+      "  mountain."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]",
+   "sources": {
+    "WORLD:26-29": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
+      "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",
+      "  condensers, and (flash floods off raw rock) delivers the nutrient load that",
+      "  makes the seas violently alive. Gigantism is a nutrient budget, not a conceit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The seas are far saltier than any sea should be. They give food and mass, never drink. The three water seas are the Scald, the Twilight Sea and the Grey Sea. [WORLD:30-32]",
+   "sources": {
+    "WORLD:30-32": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- **The seas are impossibly salty** — not the Dead Sea; what the Dead Sea",
+      "  becomes. Food and mass, not drink. Exactly three: **The Scald** (painted",
+      "  `Lake` — a named sea, the def stays), **The Twilight Sea**, **The Grey Sea**."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]",
+   "sources": {
+    "WORLD:87-89": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "1. **Thirst is DIFFERENTIAL**: Jawa and desert-natives need much less; offworld",
+      "   xenotypes normal; aquatics/heavy-bodied ELEVATED (a leash, not a penalty);",
+      "   **droids none — that is the Jawa advantage stated mechanically.** Every"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Natural drinking water is always defended, and the water explains why the defenders are there. Water that is made or stored is exempt. [WORLD:91-93]",
+   "sources": {
+    "WORLD:91-93": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "2. **Natural potable water is always DEFENDED** — the defenders' presence is",
+      "   explained by the water. Manufactured/stored water (vaporator farms, the",
+      "   player's stills) is exempt — W4."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Most desert water is salt or fouled. [WORLD:94]",
+   "sources": {
+    "WORLD:94": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "3. **Most desert water is saline or contaminated**; purification is expensive"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]",
+   "sources": {
+    "BIOMES:97-98": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil.",
+      "- For the player, the Scald's water is never potable (`design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` row 1)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]",
+   "sources": {
+    "WORLD:80-83": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "Unusually fast plant growth needs water and enough light. Even desert plants",
+      "grow freakishly fast when a crew spills water on them or irrigates them in",
+      "sufficient light. At the terminator, weak light can hold growth back even with",
+      "water. Nightside biochemistry is different and nothing grows fast there."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Water in bottles as the currency, with silver made rare, is an idea for version two. [WORLD:97-98]",
+   "sources": {
+    "WORLD:97-98": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "4. **v2: water bottles become the currency and silver goes rare.** The most",
+      "   transformative and highest-risk item; wants its own build slot."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Freakish growth, no rain and dry thunderstorms make a standing burn that crosses the savanna for ever. That savanna is the Pyrelands. [WORLD:39-42]",
+   "sources": {
+    "WORLD:39-42": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "Freakish plant growth where there is water and enough light",
+      "+ no rain + dry thunderstorms = **a standing burn that migrates across the",
+      "savanna forever**. The fire lights the storm and the storm lights the fire —",
+      "built from shipped weather mechanics, not simulated. The Pyrelands are the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fire destroys what can burn, and stored harvests with it. Stone and metal walls do not burn and fire does not breach them, but a fierce fire against a wall heats the wall until the far side is dangerous and can set light to what touches it. [WORLD:48]",
+   "sources": {
+    "WORLD:48": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *\"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something...\"*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The night side is a gradient of decay, not one biome. From the terminator inward it runs: the poison forest, the fungus jungle, patches of slime (never a band), the propane lakes and the Lantern Deeps, the last glowing land, and then total darkness. [WORLD:55-58]",
+   "sources": {
+    "WORLD:55-58": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "Sequence, fading spatially: poison forest (the seam) → mycotic jungle →",
+      "gelatinous superorganism (**patches only, never a band**) → propane lakes,",
+      "the Lantern Deeps (lit by minerals, including living, intelligent colonies of nonbiological crystals), self-glowing landscapes (the last light) → **the forsaken",
+      "crags** — total darkness, an alien chemistry that is oddly FULL of life and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]",
+   "sources": {
+    "WORLD:58-61": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "crags** — total darkness, an alien chemistry that is oddly FULL of life and",
+      "deeply hostile: most creatures manhunt on arrival, **nothing is edible**. The",
+      "crags are the exact conjugate of the deep desert: absence kills you there,",
+      "presence kills you here. The one biome where the scavenging loop itself fails."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]",
+   "sources": {
+    "WORLD:125-128": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "find — and then have to leave behind\" [owner 2026-08-12]. The world is REGIONALIZED, not noise: a volcanic",
+      "\"fire coast,\" vast unbroken desert seas, one Shipyards-like cluster (now the",
+      "Rust Cathedral, `03_deep_history.md`), ocular forests on mountains bleeding",
+      "rivers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]",
+   "sources": {
+    "WORLD:115-117": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "Every terrain answers, by construction: ① **Abundant** (why you come),",
+      "② **Scarce** (what it denies — your next need), ③ **Exotic** (located covetable",
+      "wealth), ④ **Threat** (the qualitative timer that evicts you). Closed loop; no"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]",
+   "sources": {
+    "WORLD:118-119": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "tile is a terminus. **Terrain treasures** (quarry/well/deep-drill/wreck/derrick)",
+      "are operable but never player-buildable — wealth bound to place. An"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to any tile. [OWNER:13244] [OWNER:13246]",
+   "sources": {
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    },
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The opening map must be accurate to the lore. [OWNER:13246]",
+   "sources": {
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  }
+ ]
+}
