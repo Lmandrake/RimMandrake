@@ -137,22 +137,61 @@ class CanonPage(unittest.TestCase):
         origin, old = os.path.join(self.root, "origin"), os.path.join(self.root, "old")
         os.makedirs(origin)
         self.git(origin, "init", "-q", "-b", "main")
-        self.git(origin, "commit", "-q", "--allow-empty", "-m", "start")
+        with open(os.path.join(origin, "stale.md"), "w", encoding="utf-8") as f:
+            f.write("The stone sleeps.\n")
+        self.git(origin, "add", "stale.md")
+        self.git(origin, "commit", "-q", "-m", "start")
         self.git(self.root, "clone", "-q", origin, old)
-        def land(text):
-            with open(os.path.join(origin, "deep.md"), "w", encoding="utf-8") as f:
+        def land(name, text):
+            with open(os.path.join(origin, name), "w", encoding="utf-8") as f:
                 f.write(text)
-            self.git(origin, "add", "deep.md")
-            self.git(origin, "commit", "-q", "-m", "deep")
+            self.git(origin, "add", name)
+            self.git(origin, "commit", "-q", "-m", name)
             self.git(old, "fetch", "-q")
-        land("The tree walks.\n")
-        self.write_page("# A page\n\n- The tree walks. [DEEP:1]\n\n## Keys\n\n| DEEP | `%s/deep.md` |\n" % old)
+        land("deep.md", "The tree walks.\n")
+        land("stale.md", "The stone wakes.\n")
+        self.write_page(
+            "# A page\n\n"
+            "- The tree walks. [DEEP:1]\n"
+            "- The stone wakes. [STALE:1]\n\n"
+            "## Keys\n\n"
+            "| DEEP | `%s/deep.md` |\n"
+            "| STALE | `%s/stale.md` |\n" % (old, old)
+        )
         code, out = self.run_tool("pin", self.page)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.run_tool("check")[0], 0)
-        self.assertIn("DEEP:1  The tree walks.", self.run_tool("show", self.page)[1])
-        land("The tree stands.\n")
+        shown = self.run_tool("show", self.page)[1]
+        self.assertIn("DEEP:1  The tree walks.", shown)
+        self.assertIn("STALE:1  The stone wakes.", shown)
+        land("deep.md", "The tree stands.\n")
         self.assertEqual(self.run_tool("check")[0], 1)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        self.assertEqual(self.run_tool("check")[0], 0)
+        land("stale.md", "The stone breaks.\n")
+        self.assertEqual(self.run_tool("check")[0], 1)
+
+    def test_a_source_in_this_repo_is_read_from_disk_even_with_origin_main(self):
+        origin = os.path.join(self.root, "origin_this")
+        work = os.path.join(self.root, "work_this")
+        os.makedirs(os.path.join(origin, canon_page.PAGES))
+        with open(os.path.join(origin, "design", "lore.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(LORE) + "\n")
+        with open(os.path.join(origin, canon_page.PAGES, "clan.md"), "w", encoding="utf-8") as f:
+            f.write(PAGE)
+        self.git(origin, "init", "-q", "-b", "main")
+        self.git(origin, "add", ".")
+        self.git(origin, "commit", "-q", "-m", "start")
+        self.git(self.root, "clone", "-q", origin, work)
+        self.root = work
+        self.page = os.path.join(work, canon_page.PAGES, "clan.md")
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_tool("check")[0], 0)
+        self.write_lore(["# Lore", "Five founders."] + LORE[2:])
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("now:    Five founders.", out)
 
 
 if __name__ == "__main__":
