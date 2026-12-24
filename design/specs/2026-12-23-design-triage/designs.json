@@ -1216,16 +1216,6 @@
    ],
    "questions": [
     {
-     "id": "blue.sister",
-     "text": "May a sister of your ship, the Utinni, lie under the ice, drawn on the surface in her own shape?",
-     "options": [
-      "Yes, once in the world",
-      "No, some other great ship"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
-    {
      "id": "blue.blast",
      "text": "May blasting a garden on purpose pay? It digs four times as fast, and spoils goods and wakes things.",
      "options": [
@@ -1342,6 +1332,16 @@
      ],
      "pick": 0,
      "group": "canon"
+    },
+    {
+     "id": "blue.sister_whole",
+     "group": "settled",
+     "pick": 0,
+     "text": "A sister of your ship lies under the ice, and she can be won whole (your pick, Dec 24). Her design has its own card: The Blue Desert: the sister under the ice.",
+     "options": [
+      "Yes, the whole ship, doubling yours",
+      "No, some other great ship"
+     ]
     }
    ]
   },
@@ -2262,6 +2262,262 @@
      ],
      "pick": 0,
      "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "sister",
+   "name": "The Blue Desert: the sister under the ice",
+   "folder": "blue-desert-sister-ship-2026-12-24",
+   "picture": "mockups/she_under_the_ice.png",
+   "crop": [
+    0,
+    0.072,
+    1,
+    0.48
+   ],
+   "idea": "Your ship's sister lies whole under the ice, her first mind awake, and she takes your ship for a captured hull speaking in stolen voices.",
+   "play": "Dig her out part by part while she empties herself and darkens your wings; then fly two hulls, or leave her.",
+   "risk": "No game has flown 6,656 cells; every map must take a ship 184 long.",
+   "mark": "Your pick of Dec 24: the whole ship, doubling yours",
+   "more": [
+    {
+     "picture": "mockups/the_dig_three_stages.png",
+     "text": "The dig at three stages. For each part of her that the crew opens, she puts one wing of your ship out. At the end each ship has only its heart."
+    },
+    {
+     "picture": "mockups/four_ways_to_join.png",
+     "text": "Four ways to join, on the real outline of your ship. My pick is A: abreast, one heading, both hulls whole, all eight thrusters clear."
+    },
+    {
+     "picture": "mockups/the_joined_ship_to_scale.png",
+     "text": "The joined ship on one map: 184 by 86 cells. Along its length it always lies over the centre line of the map."
+    }
+   ],
+   "lists": [
+    {
+     "title": "What each of the nine says of her (said only in a rite)",
+     "rows": [
+      [
+       "Ishko",
+       "She hid longer than there have been Jawa. She was found. I am not found."
+      ],
+      [
+       "Ohm",
+       "A hull with every wire in it awake, and no hands in her. Put hands in her. Do it boldly."
+      ],
+      [
+       "Oomo",
+       "Count her rooms. Count them again. There is room for every egg you were afraid to lay."
+      ],
+      [
+       "Mob'Unloo",
+       "A hull with no owner is a debt with no creditor. Take it. I have written the price in the other column."
+      ],
+      [
+       "Rekko",
+       "Nothing in her is broken. I have never said that of anything. Give her a better master, and mourn what she will not let you keep."
+      ],
+      [
+       "Ta'Baa",
+       "Twice the ship and one sky. Pack her and go. What she cannot carry at a run she left in the ice long ago."
+      ],
+      [
+       "Zizzik",
+       "She wants nine lights put out. She is right about ME, she is right, oh, I like her. Break one thing of hers for me."
+      ],
+      [
+       "Sh'kaar",
+       "She fights without leaving the ground. Whatever is dug up comes into the open. Everything in the open is mine eventually."
+      ],
+      [
+       "Ozzik",
+       "Not restored. DOUBLED. Take her whole, with ion and with patience, and you will be seen from every tower on this world."
+      ]
+     ]
+    },
+    {
+     "title": "The Narrator, who likes it less",
+     "rows": [
+      [
+       "He says less",
+       "While the ship stands on her tile his daily remark stops."
+      ],
+      [
+       "He does not translate",
+       "\"She is speaking again. It is not addressed to anyone who sleeps in a hammock.\""
+      ],
+      [
+       "He does not tell the end",
+       "The letter after her core is pulled has the title \"Krynytsa\" and no body."
+      ]
+     ]
+    },
+    {
+     "title": "What the doubled ship costs for good (each a proposal)",
+     "rows": [
+      [
+       "Fuel",
+       "10 astrofuel for each world tile, where the Utinni pays 5."
+      ],
+      [
+       "Reach",
+       "Eight thrusters carry two hulls as far as four carry one: 40 tiles."
+      ],
+      [
+       "The search",
+       "It is easier to see: one step of cover less on every tile."
+      ],
+      [
+       "Landing",
+       "Every map must keep 192 by 94 cells bare, where it keeps 100 by 94 today."
+      ],
+      [
+       "Raids",
+       "Twice the wall to hold, and a neck where the halves can be cut apart."
+      ],
+      [
+       "Ozzik",
+       "His pride stands higher for good."
+      ]
+     ]
+    },
+    {
+     "title": "A crew that leaves her alone keeps",
+     "rows": [
+      [
+       "The name",
+       "The Narrator goes on saying Kolyska."
+      ],
+      [
+       "A memory",
+       "One sealed room of the ship's memory opens at the sight of her."
+      ],
+      [
+       "The garden",
+       "The largest garden on the plain, cut for wax on every visit."
+      ],
+      [
+       "The Cathedral",
+       "Its trust is not spent."
+      ]
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "sister.wings",
+     "group": "yours",
+     "pick": 0,
+     "text": "While you stand on her tile, does she truly put your wings out, one for each part of her that you open? A dark wing has no light and its works stop until you lift off or she is overcome.",
+     "options": [
+      "Yes, a real loss",
+      "No, lights and sound only"
+     ]
+    },
+    {
+     "id": "sister.reach",
+     "group": "yours",
+     "pick": 0,
+     "text": "Does the doubled ship keep the old reach of 40 tiles and pay double fuel? Left alone, the game gives it twice the reach for the same fuel.",
+     "options": [
+      "Yes, room and industry but no reach",
+      "No, she also doubles the reach"
+     ]
+    },
+    {
+     "id": "sister.cathedral",
+     "group": "yours",
+     "pick": 0,
+     "text": "Does putting her mind out cost one step of the Rust Cathedral's trust, until it is repaid? That trust is the first link on the road to the hyperdrive.",
+     "options": [
+      "Yes, it hears her go",
+      "No, the Cathedral does not care"
+     ]
+    },
+    {
+     "id": "sister.name",
+     "group": "canon",
+     "pick": 0,
+     "text": "After she is overcome, the Narrator never says Kolyska again. Today he is the one voice aboard that still says it.",
+     "no": "he goes on saying it, and her end costs him nothing that the player can hear.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "sister.well",
+     "group": "canon",
+     "pick": 0,
+     "text": "Her name is Krynytsa, the Well: she is the initiator that brought the world's water, and the oldest ice is what she laid down. No text of the game says so.",
+     "no": "she has a name only, and the ice is just old ice.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "sister.keepers",
+     "group": "canon",
+     "pick": 0,
+     "text": "Entering her heart wakes her hull machines. Your lore lists four things that provoke the old machines; this is a fifth.",
+     "no": "her heart is undefended, and the fight is only the dig.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "sister.once",
+     "group": "canon",
+     "pick": 0,
+     "text": "Your rule was \"Can't scale beyond ship... just restore it.\" The ship may now double once, by her alone; still no work is ever built new.",
+     "no": "she joins as hull and rooms only, and none of her eight works ever runs.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "sister.whole",
+     "group": "settled",
+     "pick": 0,
+     "text": "She can be won whole, doubling your ship (your pick, Dec 24). The old line that her great drive is gone and that she gives only plate and fittings is withdrawn.",
+     "options": [
+      "The whole ship, doubling yours",
+      "Plate and fittings only"
+     ]
+    },
+    {
+     "id": "sister.fought",
+     "group": "settled",
+     "pick": 0,
+     "text": "Her own mind is not Jawa, wants nothing to do with your ship, and must be fought to be overcome. The gods like it; the Narrator less so (your words, Dec 24). She cannot be talked round.",
+     "options": [
+      "She must be fought",
+      "She can be persuaded"
+     ]
+    },
+    {
+     "id": "sister.shape",
+     "group": "settled",
+     "pick": 0,
+     "text": "The two hulls join abreast with one heading, heart to heart, with 106 cells of new deck.",
+     "options": [
+      "Abreast, one heading",
+      "Another of the four shapes"
+     ]
+    },
+    {
+     "id": "sister.refuse",
+     "group": "settled",
+     "pick": 0,
+     "text": "A crew may leave her in the ice at any moment before her core is pulled. I read your word \"compelled\" as the pull of the prize, not as a duty.",
+     "options": [
+      "The dig is a choice",
+      "The story forces the dig"
+     ]
     }
    ]
   }
