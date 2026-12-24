@@ -349,6 +349,18 @@ def lane_status_line_checked_at_writer_never_refused_at_reader():
     check("pronoun" in out.lower() and "should" in out.lower() and "retired-name" in out.lower(),
           f"status_line bad must flag pronoun, should, retired-name via guiding_prose: {out!r}")
 
+    bad_cnl = {
+        "item": ITEM,
+        "lane": "list_dispatch",
+        "status": "router_waits",
+        "why": "The Work Router waits because COULD NOT LOOK.",
+    }
+    res_cnl = run_cli(TOOL, "check-record", "--kind", "status_line", "--json", json.dumps(bad_cnl))
+    out_cnl = (res_cnl.stdout or "") + (res_cnl.stderr or "")
+    check(res_cnl.returncode == 1, f"status_line raw COULD NOT LOOK must exit 1, got {res_cnl.returncode}: {out_cnl}")
+    check("NOT READ:" in out_cnl,
+          f"status_line bad must direct COULD NOT LOOK -> NOT READ: <plain cause>: {out_cnl!r}")
+
 
 def wait_reason_checked_at_writer_never_refused_at_reader():
     """Wait reason rejects coined wait kind, bare pronouns, and raw COULD NOT LOOK at writer; cli.py wait notes without refusing."""
