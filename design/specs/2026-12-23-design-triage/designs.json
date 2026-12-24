@@ -2,6 +2,93 @@
  "title": "The new designs, in about thirty minutes",
  "designs": [
   {
+   "id": "inhabited",
+   "name": "The people of the lands",
+   "folder": "inhabited-biomes-2026-12-24",
+   "picture": "card_four_places.png",
+   "new": "Villages, camps and lone people for eleven lands. Three choices are yours.",
+   "idea": "Each land gets people or droids that it shaped: one look at a home shows how they stay alive there.",
+   "play": "Land, see who is there, trade, steal or help. Come back later: the same people remember you.",
+   "risk": "The game deletes everyone near your ship when you lift off. Keeping them must be built first.",
+   "more": [
+    {
+     "question": "inhabited.green",
+     "picture": "card_openhand.png",
+     "text": "The village, seen from above. Pink blocks are people. The colour of a roof is the colour of the people its owner ran from."
+    },
+    {
+     "question": "inhabited.meat",
+     "picture": "card_kinwall.png",
+     "text": "One such home, seen from above: four families in one long hall. Pink blocks are people."
+    },
+    {
+     "question": "inhabited.roots",
+     "picture": "card_doorwalk.png",
+     "text": "The village, seen from above. Pink blocks are people, and the blue in each house is a bed."
+    }
+   ],
+   "questions": [
+    {
+     "id": "inhabited.green",
+     "group": "yours",
+     "pick": 0,
+     "text": "In the Weeping Stones the animals at a pool turn on anyone who strikes a blow on the green ground round it. May people live there, safe because of that rule? A runaway is safe on the green, and the hunter sent for them can only wait just outside.",
+     "why": "In September you turned down the pools as a place for peace talks. This has no talks: only people who hide, and people who wait.\nYes: you find a village with no wall, where hunter and hunted eat together at the edge of the green. You can fly a runaway out, or lure one off the green for a hunter.\nPassing through: you meet people who fetch water, and nobody lives there.\nAnimals only: the pools stay wild and quiet.",
+     "options": [
+      "Yes, a village and its hunters",
+      "People pass through, nobody lives there",
+      "Animals only"
+     ]
+    },
+    {
+     "id": "inhabited.meat",
+     "group": "yours",
+     "pick": 0,
+     "text": "In the Rot, the mushroom land, the ground eats the dead and grows a pillar where it ate. May the people there make their homes that way, and buy bodies from you to build more? They are warm, well fed and kind.",
+     "why": "Your answer sets how dark the Rot is.\nAny body: they lay the dead in a line until it is a wall. After a raid on you, you can sell them the dead raiders. When you come back, they have a new room, and you know who is in its walls.\nOnly their own dead: the same homes, but from you they buy only animal meat. They feed it to the ground, which keeps them warm.\nHuts: the ground still eats the dead, but these people bury nobody in their walls and buy only animal meat.",
+     "options": [
+      "Yes, and they buy any body",
+      "Only their own dead",
+      "No, they live in huts"
+     ]
+    },
+    {
+     "id": "inhabited.roots",
+     "group": "yours",
+     "pick": 0,
+     "text": "The Wildsteam, the forest people, live in rooms that they cut inside great trees. May one village of theirs, in the Greentide jungle, live beside a great tree instead, in houses that its roots closed round?",
+     "why": "In the shade of that tree, roots grow round whatever stands still, but never across a path that people walk.\nRoots: they stand up a frame, and the roots close it into a house. The door stays open only while people walk through it every day. On each visit, walk the round once with them and their guest house is open to you, a safe bed for your crew. When an owner dies, the village stops walking there, and the roots shut the house for good.\nBuilt by hand: the same village in plain wooden houses. The guest house is always open, and no house ever closes.\nInside trees only: this village is left out, and the Wildsteam you meet live in their trees.\nAnother card, the Greentide, asks whether roots may grow like that at all. If you pick roots here and say no there, these houses are built by hand.",
+     "options": [
+      "Yes, houses closed by roots",
+      "Yes, but built by hand",
+      "No, they live only inside trees"
+     ]
+    },
+    {
+     "id": "inhabited.places",
+     "group": "settled",
+     "pick": 0,
+     "text": "Five places had written people and no home on the map. They now have one: a Jawa house in a rock in the Stillsand, a crawler in the Pyrelands, a farm town in the Cracked Lands, a boiler house in the Miasma, and the droids' fuel works on the Sleeping Ice.",
+     "why": "Your painted map has a droid town with nearly the same name as the fuel works, far out in the dark. One of the two gets another name when you paint.",
+     "options": [
+      "Yes, all five",
+      "No, new people for these lands"
+     ]
+    },
+    {
+     "id": "inhabited.warm",
+     "group": "settled",
+     "pick": 0,
+     "text": "The droids' fuel works on the Sleeping Ice is warm, so the ice round it has sunk deep, and the droids mend the edge of their floor against the beasts below. You can look down into the oldest ice there.",
+     "why": "The first plan had a cold droid town and kept the oldest ice for the end of a long stay.",
+     "options": [
+      "Warm",
+      "Cold and flat"
+     ]
+    }
+   ]
+  },
+  {
    "id": "choice",
    "name": "The droids: choose the vision",
    "folder": "droid-choice-2026-12-24",
