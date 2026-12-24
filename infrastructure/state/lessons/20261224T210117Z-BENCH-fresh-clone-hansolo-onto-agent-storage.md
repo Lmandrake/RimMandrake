@@ -1,1 +1,3 @@
 A fresh clone of HanSolo onto agent storage did not finish in 10 minutes and was stopped by the background limit; the same clone with --sparse --reference /home/mandrake/hansolo was usable in about 2 minutes. Clone HanSolo with --reference, and commit new paths in a sparse clone with git add --sparse.
+
+A second reading, 2026-12-24 about 3:15 PM PST: with --sparse --reference ~/hansolo onto /mnt/d the clone still did not finish in 10 minutes (the index lock sat for 8 minutes). On ext4 the same clone took one second: git clone --no-checkout --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git ~/hansolo-scratch/<name>; git sparse-checkout set concepts/<Concept>; git checkout main. Put a private HanSolo clone on ext4, never on the Windows drive.
