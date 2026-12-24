@@ -233,7 +233,8 @@ def t_a_source_in_another_repo_is_read_at_its_origin_main():
         "a checkout behind its origin does not make a true page red")
     write(stale, "concepts/Jawa/DEEP.md", "\n".join(LORE) + "\n")
     land("# Lore\nFive founders.\n")
-    chk(day() == (0, "red"), "a source changed on origin/main is red, though the old checkout still holds the old text")
+    chk(day() == (0, "red") and "RED" in CU.brief_text(IT, "", "", root),
+        "a source changed on origin/main is red in daily and brief, though the old checkout still holds the old text")
     shutil.rmtree(stale)
     chk(day() == (2, "could not look"), "a machine without the other repo could not look: neither green nor red")
 
@@ -324,6 +325,50 @@ def t_the_form_check_asks_for_the_line():
     chk(len(got) == 1 and JAWA in got[0] and "add a line" in got[0], "the check asks for the missing line: %r" % got)
     chk(asked("CANON PAGE: %s | NOT THERE: nothing\n" % JAWA, with_page) == [], "an answered page is asked for nothing")
     chk(asked("STATUS: DONE\n", without) == [] and JR.canon_errors("x", {}) == [], "no page, no question")
+    # multi-page brief: answering one page still asks for the other
+    two_root = tree("biome_long_shade.md", "biomes_overview.md")
+    shade, over = "design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"
+    two_brief = write(two_root, "b3.md", "Write.\n" + CU.brief_text("LongShade", "", "", two_root))
+    partial = asked("CANON PAGE: %s | NOT THERE: nothing\n" % shade, two_brief)
+    chk(len(partial) == 1 and over in partial[0] and shade not in partial[0],
+        "a multi-page brief asks for each unanswered page: %r" % partial)
+    # end-to-end job_result.py check with RM_BRIEF
+    base = "\n".join((
+        "RESULT: " + IT,
+        "STATUS: DONE",
+        "SUMMARY: Wrote ten greetings for the Jawa crew.",
+        "LANDED: none",
+        "ACCEPTANCE: python3 src/RimMandrake/Utils/selftest_canon_use.py | RED at before the change | GREEN at 1234567",
+        "UNIT: none",
+        "STAYS GREEN: none",
+        "PROMISE PAGE: none",
+        "CHANGED: none",
+        "SWITCH: none",
+        "LIVE: none",
+        "NOT SEEN LIVE: none",
+        "UNTESTED: none",
+        "DIFFERENT FROM THE TICKET: none",
+        "FRESH READ: NOT RUN: selftest fixture",
+        "IF IT BREAKS: none",
+        "NEXT: none",
+    )) + "\n"
+    plain_res = write(root, "r_plain.md", base)
+    jawa_res = write(root, "r_jawa.md", base + "CANON PAGE: %s | NOT THERE: nothing\n" % JAWA)
+    shade_res = write(two_root, "r_shade.md", base + "CANON PAGE: %s | NOT THERE: nothing\n" % shade)
+
+    def run_check(res_path, brief_path):
+        with patch.dict(os.environ, {"RM_BRIEF": brief_path}):
+            return quiet(JR.main, ["check", res_path])
+    rc, out = run_check(plain_res, with_page)
+    chk(rc == 1 and "MISSING CANON PAGE" in out and JAWA in out,
+        "job_result.py check fails and names the missing page: rc=%s %r" % (rc, out))
+    rc, out = run_check(jawa_res, with_page)
+    chk(rc == 0, "job_result.py check passes when the named page is answered: rc=%s %r" % (rc, out))
+    rc, out = run_check(shade_res, two_brief)
+    chk(rc == 1 and "MISSING CANON PAGE" in out and over in out and shade not in out,
+        "job_result.py check fails for the unanswered page of a two-page brief: rc=%s %r" % (rc, out))
+    rc, out = run_check(plain_res, without)
+    chk(rc == 0, "job_result.py check passes when the brief names no page: rc=%s %r" % (rc, out))
 
 
 def t_a_repair_is_counted_when_a_red_page_is_pinned():
