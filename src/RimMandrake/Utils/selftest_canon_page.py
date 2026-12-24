@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Offline tests of canon_page.py: one test for each promise in its docstring, on a small tree made for the test."""
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import canon_page  # noqa: E402
+
+PAGE = """# A page
+
+- The clan has six founders. [LORE:2]
+- The faith has nine gods, and none is evil. [LORE:3-4] [LORE:2]
+
+## Keys
+
+| key | file |
+|---|---|
+| LORE | `design/lore.md` |
+"""
+LORE = ["# Lore", "Six founders.", "Nine gods.", "No god is evil.", "The end."]
+
+
+class CanonPage(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = folder.name
+        os.makedirs(os.path.join(self.root, canon_page.PAGES))
+        self.page = os.path.join(self.root, canon_page.PAGES, "clan.md")
+        self.write_page(PAGE)
+        self.write_lore(LORE)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+
+    def write_page(self, text):
+        with open(self.page, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def write_lore(self, lines):
+        with open(os.path.join(self.root, "design", "lore.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    def run_tool(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = canon_page.main([*args, "--root", self.root])
+        return code, out.getvalue()
+
+    def test_untouched_is_green(self):
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+        self.assertIn("2 statements, 3 pointers, 0 red, 0 moved", out)
+
+    def test_an_edited_line_is_red_and_names_the_statement(self):
+        self.write_lore(["# Lore", "Five founders."] + LORE[2:])
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1)
+        self.assertIn("the cited line has changed", out)
+        self.assertIn("The clan has six founders.", out)
+        self.assertIn("now:    Five founders.", out)
+
+    def test_an_edit_inside_a_cited_range_is_red(self):
+        self.write_lore(LORE[:3] + ["One god is evil."] + LORE[4:])
+        self.assertEqual(self.run_tool("check")[0], 1)
+
+    def test_a_removed_line_is_red(self):
+        self.write_lore([LORE[0]] + LORE[2:])
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1)
+        self.assertIn("The clan has six founders.", out)
+
+    def test_a_file_cut_short_is_red(self):
+        self.write_lore(LORE[:1])
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1)
+        self.assertIn("has 1 lines", out)
+
+    def test_a_moved_line_is_green_with_its_new_number(self):
+        self.write_lore(["New first line."] + LORE)
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+        self.assertIn("LORE:2: the text is whole and now starts at line 3", out)
+
+    def test_a_reworded_statement_is_red(self):
+        self.write_page(PAGE.replace("six founders", "five founders"))
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1)
+        self.assertIn("added or reworded since the pin", out)
+
+    def test_a_statement_that_cites_nothing_is_red_and_cannot_be_pinned(self):
+        self.write_page(PAGE.replace(" [LORE:2]\n- The", "\n- The"))
+        self.assertEqual(self.run_tool("check")[0], 1)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 2)
+
+    def test_a_missing_source_file_is_red(self):
+        os.remove(os.path.join(self.root, "design", "lore.md"))
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1)
+        self.assertIn("the source file is gone", out)
+
+    def test_a_missing_page_or_lock_is_could_not_look(self):
+        lock = canon_page.lock_path(self.page)
+        os.rename(self.page, self.page + ".away")
+        self.assertEqual(self.run_tool("check")[0], 2)
+        os.rename(self.page + ".away", self.page)
+        os.remove(lock)
+        self.assertEqual(self.run_tool("check", self.page)[0], 2)
+        self.assertEqual(self.run_tool("check")[0], 2)      # no page is pinned: never green
+
+    def test_a_pin_of_a_line_that_is_not_there_is_refused(self):
+        self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:3-40]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

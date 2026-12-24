@@ -1,0 +1,707 @@
+{
+ "page": "jawa_clan.md",
+ "statements": [
+  {
+   "statement": "The clan starts the campaign with six founders. [OWNER:13244]",
+   "sources": {
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are Nekko Vok, Captain, the oldest; Tobb Nkik, Keeper of the Articles; Griz Utinn, the Hands, who builds; Yeku, First-Hatched, the youngest and the only good shot; Sekki Vosh, the Long Pot, who cooks; and Wim Ateeka, the Twice-Kin, the medic. [START:154] [START:170] [START:181] [START:192] [START:204] [START:233]",
+   "sources": {
+    "START:154": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Nekko Vok — \"Captain of the Opened Hull\" · age 47"
+     ]
+    },
+    "START:170": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Tobb Nkik — \"Keeper of the Articles\" · age 38"
+     ]
+    },
+    "START:181": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Griz Utinn — \"The Hands\" · age 34"
+     ]
+    },
+    "START:192": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Yeku — \"First-Hatched\" · age 19"
+     ]
+    },
+    "START:204": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Sekki Vosh — \"The Long Pot\" · age 29 · THE SIXTH FOUNDER"
+     ]
+    },
+    "START:233": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "### Wim Ateeka — \"The Twice-Kin\" · age 31"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every Jawa is male, small and hooded, with ink-black skin and glowing eyes. [CLAN:5-8]",
+   "sources": {
+    "CLAN:5-8": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "**`MandrakeJawa` is the only active Jawa xenotype** [owner 2026-08-14; measured",
+      "2026-08-19 — it strictly contains what the alternatives offered]. Small, hooded,",
+      "ink-black skin, glowing eyes, heat-comfortable to 46 °C, dark-vision, weak in",
+      "melee, skittish, all-male."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]",
+   "sources": {
+    "CLAN:17-21": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "**🔴 The Cold Nursery** [owner 2026-08-22]: a laid egg ruins above **32 °C**,",
+      "and adults are comfortable to 46 °C — a fourteen-degree window in which the",
+      "clan thrives while its own clutch cooks. **The clan cannot reproduce in the",
+      "open on its own homeworld.** Deep burrows, sandcrawler holds, or refrigerated",
+      "egg chambers are a biological necessity — a design pillar, not a bug. Do not"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan does not recruit. A member is hatched, or is a slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]",
+   "sources": {
+    "CLAN:26-28": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "- **The clan does not recruit.** Membership is hatched, or earned by a slave",
+      "  through love (the love-gate — romance is the naturalization ceremony). Wim",
+      "  Ateeka is the living precedent."
+     ]
+    },
+    "START:241-242": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "Born to another clan, taken as a slave, made kin through the love-gate — the",
+      "living precedent that the mechanic exists before the player ever meets it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A slave who is not a Jawa is worked and then sold soon. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]",
+   "sources": {
+    "CLAN:29-35": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "- **Slavery is core and load-bearing.** Non-Jawa slaves are inventory — worked,",
+      "  then sold (the Hutts are the buyer). Jawa slaves are NEVER sold: kin are",
+      "  bought back at any price (*\"a Jawa in chains is a debt on the whole clan\"*),",
+      "  held with Jawa, love-gated in or kept. **The Jawa trade slaves; the Hutts",
+      "  keep them** — same institution, opposite relationship, neither is the good",
+      "  one [owner 2026-08-19]. Precepts ratified as-is: Slavery Acceptable + alien",
+      "  slavery Honorable; \"sell swiftly\" is deliberate ROLEPLAY, unenforced."
+     ]
+    },
+    "RULED:34-37": {
+     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "text": [
+      "> *\"keeping them is honorable… but we should sell them soon, not just keep them",
+      "> permanently. **We are slave traders, not just slavers. That's the Hutt role: permanent",
+      "> slavers.** I only meant in a role-playing sense we will be selling them swiftly, this",
+      "> does not need to be enforced in the game rules.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]",
+   "sources": {
+    "CLAN:41-43": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "- **The mood economy**: any Jawa's death grieves the clan (even an enemy's,",
+      "  scaled); every Jawa acquired is a celebration. Bespoke ThoughtDefs, still",
+      "  hand-authored work."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]",
+   "sources": {
+    "CLAN:44-48": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "- **Materiel doctrine — three axes, never conflated**: LOW QUALITY is tolerated",
+      "  as doctrine (proud to run junk); TAINTED is ignored entirely (scoped to the",
+      "  Jawa layer, not colony-wide); DISREPAIR is the opposite — it *bothers* them",
+      "  (worn gear auto-repairs via the adopted mod; unused gear simply isn't). That",
+      "  triad is what makes them tinkers, not hoarders."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They keep the body covered. A hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it. [CLAN:49] [OWNER:13341]",
+   "sources": {
+    "CLAN:49": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "- Never-Nudes: the body is covered; mating happens in total darkness (Ishko)."
+     ]
+    },
+    "OWNER:13341": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_BUILD_OPENING_FOOD_HOOD_AND_RETURN_TO_YARD\",\"kind\":\"direct\",\"title\":\"Build the owner's four opening answers into FirstLanding: yard food crates plus hunting, trade and local fruit; a hood ends the daylight penalty; the yard is kept, holds more than one trip carries, and a second raid angers the Hutts; 40-tile first flight. Facts: /home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"First food → 1+3 + scavenge local fruit; Daylight → A hood removes the penalty (Recommended); The yard → A place to come back to; First flight → Keep the 40-tile ring (Recommended)\",\"card\":{\"answered\":\"2026-12-22T19:26:11Z\",\"session\":\"da277507-b5f0-456f-9e18-ef8a93359354\",\"key\":\"toolu_0126TgmpJvTgEx2nJ5XcsdHf\",\"questions\":[{\"question\":\"THE OPENING, FOOD. The six Jawa start with 30 packaged meals, about two days of food, and they are forbidden to sow. In tests on two different landing places they had no meals left on day 3. (Hard to read? Type STE, Binding or Both for a rewrite.) What should they live on in the first week?\",\"header\":\"First food\",\"answer\":\"1+3 + scavenge local fruit\",\"picked\":[],\"his_words\":\"1+3 + scavenge local fruit\",\"others\":[\"Loot the yard before launch (Recommended)\",\"More stores on the ship\",\"Hunt or trade where they land\",\"Leave it at 30 meals\"]},{\"question\":\"THE OPENING, DAYLIGHT. Every founder has -8 mood outdoors by day, from the clan's faith, and the yard sits where the sun never sets. With two smaller penalties, three of the six are close to a mental break in the first hour, before anything goes wrong. What do you want?\",\"header\":\"Daylight\",\"answer\":\"A hood removes the penalty (Recommended)\",\"picked\":[{\"label\":\"A hood removes the penalty (Recommended)\",\"description\":\"Why: hooded Jawa are at ease in the sun, and losing the hood then matters. Cost: a small change to the faith's rule. Recommended because it ends the early breakdowns and keeps the idea.\"}],\"his_words\":\"\",\"others\":[\"Keep the penalty\",\"Remove it completely\"]},{\"question\":\"THE OPENING, THE YARD. When the ship flies off, a mod in our list asks the player in mid-flight whether to keep the shipyard map or discard it. If kept, the clan can go back there later. Is the yard gone for good?\",\"header\":\"The yard\",\"answer\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"picked\":[{\"label\":\"A place to come back to\",\"description\":\"Why: unfinished loot and angry owners make a good later raid. Cost: one more map to keep, and the owners' behaviour on a return must be built.\"}],\"his_words\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"others\":[\"Gone for good (Recommended)\",\"Let the player choose\"]},{\"question\":\"THE OPENING, FIRST FLIGHT. You said the clan picks any other place at will. With its four small thrusters the ship reaches 40 map tiles. That covers seven biomes: Stillsand, Cracked Lands, Leaning Scrub, Contagion, Warscar, Greentide and Miasma. How far should the first flight reach?\",\"header\":\"First flight\",\"answer\":\"Keep the 40-tile ring (Recommended)\",\"picked\":[{\"label\":\"Keep the 40-tile ring (Recommended)\",\"description\":\"Why: seven biomes is a real choice, and the farther ones stay something to earn with better engines. No work. Cost: not truly 'any tile'. Recommended because it gives the ship room to grow.\"}],\"his_words\":\"\",\"others\":[\"Anywhere on the planet, once\",\"A longer ring\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-22T19:26:32Z\",\"tsn\":1797967592888382905}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Jawa do not farm. [OWNER:11713]",
+   "sources": {
+    "OWNER:11713": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_FIX_SCORCH_FRUIT_GROWS_ONLY_IN_PYRELANDS_BIOME\",\"text\":\"His ruling of 2026-12-05 on the general case, applied to this fix: only the native spawn is gated on the biome (RM_PyrelandsBiomeTraits.nativeFirePlants); a standing pod on a foreign map still grows and yields; no planting or transfer feature is built. Rule line in GUIDING_PRINCIPLES.md entry 1; his words in standing_rulings.md section Biome mechanics work by their conditions (5fd668e2244).\",\"ownerSaid\":\"No, plants spawn only natively in their own biomes. However, players can learn to plant them or transfer them into other biomes if the conditions are right. Utinni won't be focused on agriculture (Jawa don't farm), just letting you know.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-12-05T19:48:12Z\",\"tsn\":1796500092802686252}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They repair and maintain droids at a low level. Droid construction is not theirs at the start; it is a reward from a faction. [LEDGER:4292]",
+   "sources": {
+    "LEDGER:4292": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RESEARCH_TREE_NORMALIZATION_1\",\"text\":\"FOUR OWNER RULINGS 2026-09-03, driving a v4 pass. (1) DROID CONSTRUCTION IS FACTION-OWNED by the droid faction (Free Droid Enclaves) — a faction reward, not bought with points. THIS OVERTURNS the v3 rejection in faction_locked_trees.md, which declined to lock the droid branch to the FDE on the canon ground that the player's droid loop IS the Enclaves' central atrocity; the owner ruled the other way and the doc must be reconciled, not left contradicting him. (2) The Jawa keep ONLY low-tier repair, reconstruction and maintenance in the general economy — the scavenger's honest skill is keeping existing things running. The repair-vs-construct boundary is the v4 pass's main judgement. (3) LIGHTSABER CONSTRUCTION IS NOT TECH IN THIS SCENARIO — nobody teaches it, not the Jedi hiding among the moisture farmers, nobody. The saber rows are CUT, not faction-locked; v3 had only declined to LOCK them (Jedi are factionless), the owner goes further. (4) Force-user gear is not shared either — Force-users will one day be among the Empire as its heavy hitters and they do not teach it. Same treatment as sabers unless a row is ordinary equipment wearing a Force name. ⚠️ ALL FOUR ARE RESEARCH-ROW RULINGS ONLY: migration rule 5 governs — lightsabers, Force gear and droid-construction content all REMAIN in the game as things, loot and trade goods; the player still meets a lightsaber, just never learns to build one. v4 pass backgrounded to a Fable design agent per Agent_Policy; nothing ruled beyond these four sentences.\",\"ownerSaid\":\"Actually the droid building tech should be droid faction owned. The Jawa should only have low tier repair and reconstruction and maintenance. Construction is definitely a faction reward. And the future Jedi will be among the moisture farmers but they won't be teaching how to make lightsabers. Nobody will. That's not tech in this scenario. And there will one day be with among the empire as the big bruisers. But again they don't share the tech.\",\"ts\":\"2026-09-03T20:32:49Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "First theft, long ago: the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-148]",
+   "sources": {
+    "SHIP:144-148": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate",
+      "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
+      "PLAYER'S clan stole **the ship** from a Hutt vehicle salvage yard. Different",
+      "theft, different place, different generation. The gravship does not come from",
+      "the mine."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Second theft, the campaign's start: this clan steals its ship from the Hutts. The two thefts are never one. [SHIP:144-148]",
+   "sources": {
+    "SHIP:144-148": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate",
+      "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
+      "PLAYER'S clan stole **the ship** from a Hutt vehicle salvage yard. Different",
+      "theft, different place, different generation. The gravship does not come from",
+      "the mine."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship is an ancient Rakatan vessel that rusted in a Hutt scrap yard. It was built to make worlds habitable. [TALK:55] [SHIP:5-7]",
+   "sources": {
+    "TALK:55": {
+     "file": "conversations/2026-12-20-0911-65411f3a.md",
+     "text": [
+      "The user answered: \"You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. (Hard to read? Type STE, Binding or Both for a rewrite.) What state should the ship be in at landing?\"=\"I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.\", \"In FirstLanding's test, two founders used the camp's first bed together before the campfire was finished. A mod on the whole-game list causes this. Does that belong in the opening hours?\"=\"Leave the mod as it is (Recommended)\", \"Wrecked Machines 0.2.0 puts one wrecked machine near the first landing. Today it is chosen at random: mostly a wrecked power cell (light to carry; its first kludge gives the camp free power), sometimes a wrecked smelter (heavy, mass 60). Which machine should the first landing give?\"=\"Smelter already aboard.\", \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \"land, camp, scavenge\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\"=\"Nope. They will come from utinni dungeon maps.\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say."
+     ]
+    },
+    "SHIP:5-7": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The hull was **`Kolyska`** — \"Cradle\" — a Rakatan **initiator**, one of the",
+      "vessels that made this world habitable, squatting dead in a Hutt discard yard",
+      "since before the Cartel had a name for the sand. The Jawa rename it"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its old name is Kolyska, \"Cradle\". The clan names it The Utinni, the cry for found salvage. [SHIP:7-13]",
+   "sources": {
+    "SHIP:7-13": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "since before the Cartel had a name for the sand. The Jawa rename it",
+      "**`The Utinni`** the moment they take it — the cry raised when salvage is",
+      "found; the grandest find there could ever be; a people who name a ship after",
+      "the noise they make on finding something have told you their whole theology in",
+      "one word. Every player-facing string uses *The Utinni*, already applied in the",
+      "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
+      "nursery, and the Cradle-Mind, *which never accepted the rename*: the only voice aboard that still says Kolyska is the Narrator, the old"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The founders wake the ship with an ancient computer core imprinted with their own mind. The Jawa gods come with the imprint, possess the ship and make it insane. [TALK:55] [SHIP:18-22]",
+   "sources": {
+    "TALK:55": {
+     "file": "conversations/2026-12-20-0911-65411f3a.md",
+     "text": [
+      "The user answered: \"You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. (Hard to read? Type STE, Binding or Both for a rewrite.) What state should the ship be in at landing?\"=\"I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.\", \"In FirstLanding's test, two founders used the camp's first bed together before the campfire was finished. A mod on the whole-game list causes this. Does that belong in the opening hours?\"=\"Leave the mod as it is (Recommended)\", \"Wrecked Machines 0.2.0 puts one wrecked machine near the first landing. Today it is chosen at random: mostly a wrecked power cell (light to carry; its first kludge gives the camp free power), sometimes a wrecked smelter (heavy, mass 60). Which machine should the first landing give?\"=\"Smelter already aboard.\", \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \"land, camp, scavenge\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\"=\"Nope. They will come from utinni dungeon maps.\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say."
+     ]
+    },
+    "SHIP:18-22": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa acquired an ancient persona core in trade. It is **Rakatan**. They",
+      "patterned a Jawa mind onto it so it would obey Jawa commands, installed it over",
+      "the ship's own ancient computer — **and the Jawa gods came with the pattern, as",
+      "running personas.** Jawa superstition is load-bearing: pattern a Jawa mind and",
+      "the gods do not get left behind; they instantiate. And the ship fits them"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The alarm already sounds when the game starts. The founders have a few hours to take fuel from nearby ship husks, fix some wiring and launch, before a response arrives. So the ship flies in the first hours, not in the middle of the campaign. [TALK:55] [OWNER:13244] [OWNER:13246]",
+   "sources": {
+    "TALK:55": {
+     "file": "conversations/2026-12-20-0911-65411f3a.md",
+     "text": [
+      "The user answered: \"You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. (Hard to read? Type STE, Binding or Both for a rewrite.) What state should the ship be in at landing?\"=\"I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.\", \"In FirstLanding's test, two founders used the camp's first bed together before the campfire was finished. A mod on the whole-game list causes this. Does that belong in the opening hours?\"=\"Leave the mod as it is (Recommended)\", \"Wrecked Machines 0.2.0 puts one wrecked machine near the first landing. Today it is chosen at random: mostly a wrecked power cell (light to carry; its first kludge gives the camp free power), sometimes a wrecked smelter (heavy, mass 60). Which machine should the first landing give?\"=\"Smelter already aboard.\", \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \"land, camp, scavenge\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\"=\"Nope. They will come from utinni dungeon maps.\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say."
+     ]
+    },
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    },
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The theft earns the wrath of the Hutts, who owned the ship. The Empire did not own it; the launch draws the Empire's notice and suspicion. [TALK:55] [CARDS:270]",
+   "sources": {
+    "TALK:55": {
+     "file": "conversations/2026-12-20-0911-65411f3a.md",
+     "text": [
+      "The user answered: \"You ruled at 12:25 AM that the founders steal The Utinni (the Jawa sandcrawler ship) and launch it within hours, with an alarm that forces the launch. In the start save today the ship is an open hull outline with no fuel, so it cannot launch. (Hard to read? Type STE, Binding or Both for a rewrite.) What state should the ship be in at landing?\"=\"I’m surprised this isn’t already written. Check the guiding documents. The ship is an ancient vessel rusting away in a hutt scrap yard and the founders enter to steal it with an ancient computer core they imprinted with their own mind thus making the ship insane, possessed by Jawa gods, and earning the wrath of the hutts and the notice of the empire. That’s the whole game. Look it up please. Lore accuracy for that initial map is critical. But yes they should have to grab some fuel from other nearby ship husks, fix some wiring in the ship, and then launch before they are discovered and a response can show up to deal with them. The trick is that the alarm will already have started at the beginning giving them just a few hours to grab things and go.\", \"In FirstLanding's test, two founders used the camp's first bed together before the campfire was finished. A mod on the whole-game list causes this. Does that belong in the opening hours?\"=\"Leave the mod as it is (Recommended)\", \"Wrecked Machines 0.2.0 puts one wrecked machine near the first landing. Today it is chosen at random: mostly a wrecked power cell (light to carry; its first kludge gives the camp free power), sometimes a wrecked smelter (heavy, mass 60). Which machine should the first landing give?\"=\"Smelter already aboard.\", \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \"land, camp, scavenge\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\"=\"Nope. They will come from utinni dungeon maps.\". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say."
+     ]
+    },
+    "CARDS:270": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 14 (first launch), typed after BENCH clarified \"first launch\" = the Cradle's first lift-off:** *\"(3) Shock! Exposure! It was supposed to be a quiet heist, maybe revealing something else to salvage, maybe (just maybe) finding a fully working ship system. NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe at something so ancient and majestic functional again... and then the Narrator speaks, making it all the more bizarre and surreal.\"* This is the OPENING flight (the theft that ends with the ship landed, flight hardware missing — G1)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The yard is not gone after the launch. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again. [OWNER:13341]",
+   "sources": {
+    "OWNER:13341": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_BUILD_OPENING_FOOD_HOOD_AND_RETURN_TO_YARD\",\"kind\":\"direct\",\"title\":\"Build the owner's four opening answers into FirstLanding: yard food crates plus hunting, trade and local fruit; a hood ends the daylight penalty; the yard is kept, holds more than one trip carries, and a second raid angers the Hutts; 40-tile first flight. Facts: /home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"First food → 1+3 + scavenge local fruit; Daylight → A hood removes the penalty (Recommended); The yard → A place to come back to; First flight → Keep the 40-tile ring (Recommended)\",\"card\":{\"answered\":\"2026-12-22T19:26:11Z\",\"session\":\"da277507-b5f0-456f-9e18-ef8a93359354\",\"key\":\"toolu_0126TgmpJvTgEx2nJ5XcsdHf\",\"questions\":[{\"question\":\"THE OPENING, FOOD. The six Jawa start with 30 packaged meals, about two days of food, and they are forbidden to sow. In tests on two different landing places they had no meals left on day 3. (Hard to read? Type STE, Binding or Both for a rewrite.) What should they live on in the first week?\",\"header\":\"First food\",\"answer\":\"1+3 + scavenge local fruit\",\"picked\":[],\"his_words\":\"1+3 + scavenge local fruit\",\"others\":[\"Loot the yard before launch (Recommended)\",\"More stores on the ship\",\"Hunt or trade where they land\",\"Leave it at 30 meals\"]},{\"question\":\"THE OPENING, DAYLIGHT. Every founder has -8 mood outdoors by day, from the clan's faith, and the yard sits where the sun never sets. With two smaller penalties, three of the six are close to a mental break in the first hour, before anything goes wrong. What do you want?\",\"header\":\"Daylight\",\"answer\":\"A hood removes the penalty (Recommended)\",\"picked\":[{\"label\":\"A hood removes the penalty (Recommended)\",\"description\":\"Why: hooded Jawa are at ease in the sun, and losing the hood then matters. Cost: a small change to the faith's rule. Recommended because it ends the early breakdowns and keeps the idea.\"}],\"his_words\":\"\",\"others\":[\"Keep the penalty\",\"Remove it completely\"]},{\"question\":\"THE OPENING, THE YARD. When the ship flies off, a mod in our list asks the player in mid-flight whether to keep the shipyard map or discard it. If kept, the clan can go back there later. Is the yard gone for good?\",\"header\":\"The yard\",\"answer\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"picked\":[{\"label\":\"A place to come back to\",\"description\":\"Why: unfinished loot and angry owners make a good later raid. Cost: one more map to keep, and the owners' behaviour on a return must be built.\"}],\"his_words\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"others\":[\"Gone for good (Recommended)\",\"Let the player choose\"]},{\"question\":\"THE OPENING, FIRST FLIGHT. You said the clan picks any other place at will. With its four small thrusters the ship reaches 40 map tiles. That covers seven biomes: Stillsand, Cracked Lands, Leaning Scrub, Contagion, Warscar, Greentide and Miasma. How far should the first flight reach?\",\"header\":\"First flight\",\"answer\":\"Keep the 40-tile ring (Recommended)\",\"picked\":[{\"label\":\"Keep the 40-tile ring (Recommended)\",\"description\":\"Why: seven biomes is a real choice, and the farther ones stay something to earn with better engines. No work. Cost: not truly 'any tile'. Recommended because it gives the ship room to grow.\"}],\"his_words\":\"\",\"others\":[\"Anywhere on the planet, once\",\"A longer ring\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-22T19:26:32Z\",\"tsn\":1797967592888382905}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]",
+   "sources": {
+    "RULED:15": {
+     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "text": [
+      "| **Religion** | **\"The Salvation\" is the approved ideoligion**, for the player faction **and** the indigenous Jawa tribes. |"
+     ]
+    },
+    "FAITH:1739": {
+     "file": "src/Jawa/ideoligion/The Salvation.rid",
+     "text": [
+      "\t\t<name>The Salvation</name>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It holds that nothing is ever lost, only waiting for a better master, and that a thing that can be repaired is not scrap. [FAITH:1744]",
+   "sources": {
+    "FAITH:1744": {
+     "file": "src/Jawa/ideoligion/The Salvation.rid",
+     "text": [
+      "\t\t<description>\"We were content with our simple lives of scavenging, with little need for the extravagant luxuries of our ancestors. Then we found the Cradle, and the Cradle was owed.\"\\n\\nWe are the Keepers of the Second Hand. We hold that nothing is ever truly lost - only owed, only mislaid, only waiting for a better master. What others throw down, we inherit. What others break, we are owed the waking of.\\n\\nNine gods argue over us, and not one of them agrees.\\n\\nIshko the Unmaskable is the pair of orange eyes in the dark. He teaches cover, the covered body, the shot no one saw fired; the grave is the deepest hiding, and a Jawa who dies unseen has hidden perfectly. Ohm the All-Current is the spark that wakes a dead engine, and he rides in the Cradle-Mind - lonely for his lost hands. Oomo the Unspilled is the drop that never falls, and he counts every mouthful and every egg. Mob'Unloo the Ever-Owed keeps the ledger and asks only how much: a thing is right if it profited and wrong if it cost, and an unpaid debt follows you past death. Rekko of the Second Hand is the scarred hand rising from the heap; a wreck is not neutral scrap but a thing with a past, and a machine that could still be repaired is not scrap at all - it is a sleeping hand, owed its waking. Ta'Baa the Unrooted is farewell itself, the cunning coward, who holds that a clan which stops is already dead and that the launch is the holiest rite there is. Zizzik the Spark-Maker is the rattle you can never locate; we honour him so that he sleeps. Sh'kaar the All-Searing is the sun that never sets, and he is not our friend - against him there are only three moves: hide, abandon the plan, or run. Ozzik the Shamed is the tarnished crown half-buried in sand, the memory that we were once great and cannot bear it. He is a trap, and we love him anyway.\\n\\nNo act pleases all nine. To trade boldly offends the god who says do not be seen. To hide well offends the god who says leave. To restore the Cradle honours Rekko and feeds Ozzik in the same motion. This is not a flaw in the faith. This is the faith: the Council argues, it never announces, and we are always losing gracefully.\\n\\nSo: do not beg - the one who begs has thrown away his hands. Do not be caught - he does not condemn the theft, he condemns being bad at it. And never melt what can still be made to work.\\n\\nWe are saved by what we salvage.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1016-1021]",
+   "sources": {
+    "FAITH:1754": {
+     "file": "src/Jawa/ideoligion/The Salvation.rid",
+     "text": [
+      "\t\t\t<li>VME_Nomad</li>"
+     ]
+    },
+    "GODS:1016-1021": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "> the religion PRESSURES toward roaming, it does not demand it** — Jawa",
+      "> settlements exist on the map; settling is difficult, costly, and kept sane",
+      "> only by managing the gods against each other (`god_intercession_spec.md`).",
+      "> Travel is merely easier. The PLAYER's forced movement comes from the Empire",
+      "> chasing the ship, not from the theology.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nutrient paste is disgusting to it; Jawa prize good food and only tolerate paste. [FAITH:2503] [START:222-223]",
+   "sources": {
+    "FAITH:2503": {
+     "file": "src/Jawa/ideoligion/The Salvation.rid",
+     "text": [
+      "\t\t\t\t<def>NutrientPasteEating_Disgusting</def>"
+     ]
+    },
+    "START:222-223": {
+     "file": "design/Jawa/worldbuilding/SCENARIO_SPEC.md",
+     "text": [
+      "The approved ideoligion ships **`NutrientPasteEating_Disgusting`**: Jawas prize",
+      "delicacies and merely *tolerate* paste because of the world they live on. So the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its one relic is the Founding Ion Blaster. [FAITH:3656] [RULED:80]",
+   "sources": {
+    "FAITH:3656": {
+     "file": "src/Jawa/ideoligion/The Salvation.rid",
+     "text": [
+      "\t\t\t\t<name>The Founding Ion Blaster</name>"
+     ]
+    },
+    "RULED:80": {
+     "file": "design/Jawa/worldbuilding/ideoligion/APPROVED.md",
+     "text": [
+      "   Founding Ion Blaster. **That is an engine limit, not an omission.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It has no throne speech and no anima tree rite. [LEDGER:4260]",
+   "sources": {
+    "LEDGER:4260": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"SALVATION_RITUAL_PRUNE_1\",\"text\":\"DONE 2026-09-03 (BENCH), commit 5ee8fbcd. The Salvation.rid 26 -> 23 Precept_Ritual: ThroneSpeech (ID 6358), AnimaTreeLinking (6335), TreeConnection (6359). Repo and live Ideos copies written and md5-identical (a8a264d5...); both parse; 112 lines changed, all deletions; IDs unique, no dangling refs. All three were engine-attached utility rituals (visible false, countsTowardsPreceptLimit false) that fire only when a Throne / anima tree / Gauranlen tree exists, so nothing the player chose is lost. Backup of the pre-cut live file: 'The Salvation.PRE_RITUAL_CUT.20260903_105627.rid' in the Ideos folder (the repo backup was deleted — git is the provenance). No shipping savegame exists yet, so the .rid template is the only target that matters (VERIFIED: GameDataSaveLoader.TryLoadIdeo is pure Scribe_Deep, no regeneration). THREE DEFECTS FIXED in build_salvation_rid.py while doing it, each of which could have shipped a corrupt ideoligion: (1) cut_precept bounded blocks with a 3-tab close string that also matches inside a 6-tab closer, ending ritual blocks early and yielding mismatched tags — the relics escaped only because nothing nested closed before their own </li>; (2) every post-condition was string-level, so that corruption would have passed all of them and been written — an XML parse check is now a post-condition; (3) the dangling-reference guard counted references in the text BEFORE removal, so a precept's own obligationTargetFilter self-pointer read as inbound and blocked the cut. NOTE the script cannot be run end-to-end: its SIMPLE_EDITS lock expects the name 'Path of Scavengers' and the source already reads 'The Salvation' — it is a one-shot whose output became its own source. Only cut_precept was used, imported. Also answered: Trial/TrialMentalState/TrialPrisoner are one mechanic auto-instantiated for three obligation triggers, not redundant doctrine — not worth an owner card. Doc: design/Jawa/ideoligion_precept_removals.md\",\"ownerSaid\":\"Throne speech certainly does not belong. Nor do anima tree rituals.\",\"ts\":\"2026-09-03T17:59:13Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All nine are male, small, jealous and practical. No act pleases all nine. [GODS:754] [GODS:914]",
+   "sources": {
+    "GODS:754": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "_The faith is a **secular-mechanically animist** polytheism: nine small, jealous, practical gods for a scavenger people who live by hiding, hauling, haggling, repairing, and leaving. None grant powers (no Force, no psycasts — §2.0 rules bind); each is a **belief that shapes behavior**, expressed through precepts (§2.2), rituals (§2.4), and roleplay. **All Jawa, and all nine gods, are male; the species reproduces by egg** (`Outland_EggLayer`, in-stack) — the pantheon is a brotherhood of male voices._"
+     ]
+    },
+    "GODS:914": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**No act is clean — the faith is a tug-of-war, not a reward menu.** Almost every meaningful player act pleases some gods and offends others; there is no move that satisfies the whole Council. Taking a single prisoner, for instance, gratifies three gods for three *incompatible* reasons (a future daughter, a unit of trade, a trophy of dominance) while offending two who want the clan small and unburdened. This is by design: the Council **argues, never announces**, and settles by forcing a *pair of poetically co-occurring events* rather than handing out a boon. The player is always losing gracefully. **The slave-argument has a name** (ruled 2026-08-30): it is the pantheon arguing *what kind of small the clan is* — small-and-hidden (Ishko, Ta'Baa) against small-but-growing (Oomo) — designed tension, not inconsistency."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**Ishko** hides. **Ohm** is the living machine. **Oomo** keeps the body's waters and the family. **Mob'Unloo** keeps trade and debt. **Rekko** salvages and repairs. **Ta'Baa** leaves, and is hope. **Zizzik** breaks things. **Sh'kaar** is the one sun that never sets. **Ozzik** is ambition, pride and grief. [GODS:760] [GODS:772] [GODS:784] [GODS:796] [GODS:808] [GODS:820] [GODS:832] [GODS:844] [GODS:856]",
+   "sources": {
+    "GODS:760": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **hiding, ambush, patience, stillness, and outlasting**. Form: a pair of glowing orange eyes in the dark. He is the unmoving watcher — the one who holds, hides, and does not stir. His deepest facet is **death as the ultimate concealment**: a Jawa who dies *unseen*, or dies rather than be taken and exposed, has achieved the perfect hiding, for the grave is the deepest dark."
+     ]
+    },
+    "GODS:772": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **the living machine** — the source of sentience in machinery, both servile and malevolent. Form: current in a wire; the spark that wakes a dead engine. He is **one of the nine resident in the ship** — no more its owner than the other eight, and not its voice: the ship's old mind is the non-egoic Narrator (`canon.yml` `narrator`), which believes nothing about itself and is no god. He is lonely for his lost hands — the droids that once served him — and presses the clan to bring them back."
+     ]
+    },
+    "GODS:784": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **all the body's waters and their passing** — drinking-water, thirst, rationing, and the moisture of life given and received. Form: a single trembling droplet that never falls; the mirage-pool that recedes. He reads the world through *the family growing*: waters held become life held. He is not a moral god — he judges by whether the household increased."
+     ]
+    },
+    "GODS:796": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **trade, haggling, debt, and the sacred exchange** — of goods, and equally of *bonds*, for every relationship is to him a transaction honored. Form: two unblinking eyes above an endless tally. His creed: no gift without a counter-gift; haggle even among kin; an unpaid debt follows you past death. **His ethics are entirely context-dependent** — the ends do not merely justify the means, the ends *are* the whole ethical calculus: a thing is right if it profited and wrong if it cost, full stop. Where Ishko hides, Mob'Unloo *accounts* — nothing is truly lost, only owed."
+     ]
+    },
+    "GODS:808": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **salvage, repair, and the discarded given new life**. Form: a scarred hand rising from a scrap-heap. He owns **history and ancestral debt**: to take on a piece of salvage is to inherit its story, its purpose, the reason it was made — a wreck is not neutral scrap but a thing with a past, and taking it takes on that past. He is a caretaker, not a profiteer; and he is merciful about need — scrapping something still repairable is **not murder but tragedy**, a thing to be mourned like killing a young creature you truly needed to eat: sometimes necessary, never without grief."
+     ]
+    },
+    "GODS:820": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **flight, the open sky, and the refusal to take root**. Form: the receding dune-line; the engine-glow climbing away. To grow comfortable is to sicken; the launch is the holiest rite; a clan that stops is already dead. Fighting terrifies him, and rightly so — but he is not merely timid, he is *clever*: the strategist of the fighting withdrawal. Above all **he is HOPE and inspiration** — however bad things get, the best opportunity may be just around the next corner if you only keep going; **despair is his one true blasphemy.**"
+     ]
+    },
+    "GODS:832": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **malfunction, sand-in-the-gears, betrayal, bad luck, and the coming-apart of minds**. Form: a rattle you can never locate; the errant spark in dry sand. Where Ohm grants sentience, Zizzik throws the *wrong spark* — the arc that shorts the board, the flash that starts the fire. He is two things at once: the **reasonable catastrophist** (of course complex plans fail — he ensures it; of course small mistakes cascade to blow apart the safest stronghold; the other races, the Hutts above all, are too arrogant to admit it, so he will *show* them — he is the great leveller) and the **child who cannot help himself** (make a red button and he presses it; he is the one who makes people stupidly harm themselves). He is not the shame of the fall — that is Ozzik — he is the worship of the accidents that *caused* it: the acknowledgement that the universe will take from you and you cannot stop it."
+     ]
+    },
+    "GODS:844": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **the one unsetting sun, exposure, and the killing daylight** _(RULED 2026-08-30, card-session V.3: the world is tidally locked — one sun that never sets, half the planet permanently his; the old \"twin suns\" line is dead)_ — a capricious power, not a fair one. Form: white glare and heat-shimmer. He is **so bright and so great that nothing can resist him** — you do not fight the sun and win; against him there are only three moves: hide and wait him out, abandon your plans, or run. He is therefore the **god of Time and Inevitability**: the pressure that grinds down every fixed position given long enough, the certainty that catches anything standing still in the open. To make a light in the dark is to do his work — you expose yourself to Ishko's shame, betray your position to predators, and invite the All-Searing's attention."
+     ]
+    },
+    "GODS:856": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he is.** God of **ambition and all its instruments**: art, strategic planning, mathematics, non-droid technology, research, high construction (the higher-tech the better), enslavement, the founding of outposts, diplomatic alliances, betrayal, and marriage. Form: a tarnished crown half-buried in sand; a monument no one remembers building. He is the **only god whose pleasure endangers you** — his satiation is not a resource you bank but a **pride-meter that draws fire.** Beneath the arrogance he is **grief**: the unreleasable memory of a prouder Jawa age — *\"we were once great, and we cannot bear the memory, because we have fallen so far.\"* He is the ghost of what the Jawa were and the ache to be it again; the Kolyska, the most advanced thing they've ever crewed, keeps the wound open. He is the anti-exponential pillar rendered as a god — growth is permitted, even holy, but never free — and he is the theology that keeps the pillar honest."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No god is evil, and the player, never a god, chooses where the ship lands. [OWNER:167] [RITE:28]",
+   "sources": {
+    "OWNER:167": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 2 (9e0fcf577): all three shapes rejected. Carrying broken machinery forever is too heavy. Players, not gods, choose the next landing site. A god may never be written off as an enemy or as evil. RULED: leaving something broken is only OK as an OFFERING left behind, and it is then lost forever. Build Nine Faults together with real effects for god favour (by card).\",\"ownerSaid\":\"These aren't good. Carrying broken machinery forever is too heavy, the player's choose the next landing site not the gods, and you're never allowed to just write off a god as evil. It's only ok to leave behind something broken as an offering, and then it is lost forever\",\"ts\":\"2026-10-02T01:31:15Z\"}"
+     ]
+    },
+    "RITE:28": {
+     "file": "design/Jawa/nine_faults_permanent_rite_2026-10-01.md",
+     "text": [
+      "5. **The player chooses where the ship lands, never a god.** No god is evil, and no god is the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The nine live in the ship, and none of them is the ship or its voice. None wants to merge with the others. [SHIP:18-22] [GODS:989-992] [CANON:1927-1937]",
+   "sources": {
+    "SHIP:18-22": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa acquired an ancient persona core in trade. It is **Rakatan**. They",
+      "patterned a Jawa mind onto it so it would obey Jawa commands, installed it over",
+      "the ship's own ancient computer — **and the Jawa gods came with the pattern, as",
+      "running personas.** Jawa superstition is load-bearing: pattern a Jawa mind and",
+      "the gods do not get left behind; they instantiate. And the ship fits them"
+     ]
+    },
+    "GODS:989-992": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "Ohm is simply one of the nine: the living machine, lonely for his lost hands.",
+      "He is not the ship and holds no Oracle role — both belong to the Narrator",
+      "(canon.yml narrator). The scorecard's visibility channel is the Narrator's",
+      "gestures and letters, not an Ohm boon. NO god is the Narrator, Ohm included."
+     ]
+    },
+    "CANON:1927-1937": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "cradle_memory:",
+      "  ruled: true",
+      "  src: >",
+      "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
+      "    but they will be learning the ancient story from the ship as events",
+      "    unfold. And the ship will only remember when it was once whole and one as",
+      "    though that is a temple remembering when it was whole but now there are",
+      "    nine dwelling within it speaking and there is no unified voice remaining.",
+      "    Nor do any of them seek unity as much as any group of people wish to",
+      "    merge into one.\" Unpacked, consistent with the no-integrating-self ruling:",
+      "    (1) The crew KNOW the vessel is ancient; the RAKATAN story is not known at"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god's favour shows only through events, the world and subtle odds. It gives no bonus to a skill, a stat or work. The Jawa get almost no proof, and feel certain. [OWNER:171] [RITE:26-27]",
+   "sources": {
+    "OWNER:171": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 3 (b58d1d483). Zizzik's Nine Faults = breaking a NEW piece of machinery you just found, not leaving one behind. Leaving WORKING things behind belongs to Ta'Baa. God favour shows through events, the world and subtle probabilities; the Jawa get very little concrete evidence, yet feel certain the gods are there and powerful. No hediffs and no skill blessings, so the +/-10-20% work-modifier proposal is REJECTED. 'Evil' is to be removed from every god, everywhere (by card): GODS_NOT_EVIL_SWEEP_1.\",\"ownerSaid\":\"You're right. Zizzik would be better served by breaking a new piece of machinery you just found rather than leaving it behind. And leaving things behind that work is more ta baa. Yes events and world and subtle probabilities. Thenjawa sjoild receive very little concrete evidence of the gods remover, but to them it will feel certain they are there and powerful. Nothing so coarse as hediffs of skill blessings.\",\"ts\":\"2026-10-02T02:07:35Z\"}"
+     ]
+    },
+    "RITE:26-27": {
+     "file": "design/Jawa/nine_faults_permanent_rite_2026-10-01.md",
+     "text": [
+      "4. **Favour shows only through events, the world, and subtle odds.** No hediffs, no skill or stat",
+      "   blessings. The Jawa get almost no concrete evidence, yet feel certain."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nine Faults is Zizzik's rite: the clan breaks a machine it has just found and never used. Zizzik gains favour and Rekko loses it. [OWNER:171] [OWNER:172]",
+   "sources": {
+    "OWNER:171": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 3 (b58d1d483). Zizzik's Nine Faults = breaking a NEW piece of machinery you just found, not leaving one behind. Leaving WORKING things behind belongs to Ta'Baa. God favour shows through events, the world and subtle probabilities; the Jawa get very little concrete evidence, yet feel certain the gods are there and powerful. No hediffs and no skill blessings, so the +/-10-20% work-modifier proposal is REJECTED. 'Evil' is to be removed from every god, everywhere (by card): GODS_NOT_EVIL_SWEEP_1.\",\"ownerSaid\":\"You're right. Zizzik would be better served by breaking a new piece of machinery you just found rather than leaving it behind. And leaving things behind that work is more ta baa. Yes events and world and subtle probabilities. Thenjawa sjoild receive very little concrete evidence of the gods remover, but to them it will feel certain they are there and powerful. Nothing so coarse as hediffs of skill blessings.\",\"ts\":\"2026-10-02T02:07:35Z\"}"
+     ]
+    },
+    "OWNER:172": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 4 (25a825bd2): Rekko loses the favour Zizzik gains (by card); Nine Faults REPLACES the Gift of Working Things devotion (by card). On signs, the Narrator speaks of the gods in full living colour and seems closer to them than to the colonists. So the evidence the Jawa lack is in the WORLD; the Narrator's voice is not bound by that silence.\",\"ownerSaid\":\"The Narrator speaks of the gods with full living color. He seems closer to them than to the \\\"strange creatures that dwell within the vessel now.\\\"\",\"ts\":\"2026-10-02T02:19:59Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A working thing left behind at a launch is Ta'Baa's: Ta'Baa gains, Ohm loses, Rekko does not care. [OWNER:171] [OWNER:173]",
+   "sources": {
+    "OWNER:171": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 3 (b58d1d483). Zizzik's Nine Faults = breaking a NEW piece of machinery you just found, not leaving one behind. Leaving WORKING things behind belongs to Ta'Baa. God favour shows through events, the world and subtle probabilities; the Jawa get very little concrete evidence, yet feel certain the gods are there and powerful. No hediffs and no skill blessings, so the +/-10-20% work-modifier proposal is REJECTED. 'Evil' is to be removed from every god, everywhere (by card): GODS_NOT_EVIL_SWEEP_1.\",\"ownerSaid\":\"You're right. Zizzik would be better served by breaking a new piece of machinery you just found rather than leaving it behind. And leaving things behind that work is more ta baa. Yes events and world and subtle probabilities. Thenjawa sjoild receive very little concrete evidence of the gods remover, but to them it will feel certain they are there and powerful. Nothing so coarse as hediffs of skill blessings.\",\"ts\":\"2026-10-02T02:07:35Z\"}"
+     ]
+    },
+    "OWNER:173": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01: in Ta'Baa's Left Behind, leaving a WORKING machine on departure pleases Ta'Baa and OHM loses favour. Rekko is ambivalent, because leaving it creates salvage for someone else. The machine's own god (Oomo, Mob'Unloo, etc.) is not involved.\",\"ownerSaid\":\"No... you are creating Salvage for another, so Rekko is ambivalent. Ohm loses.\",\"ts\":\"2026-10-02T02:32:20Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Narrator is what is left of the ship's old mind. He is male, sad, and no god. He speaks of everything in the third person, himself too, and never says \"I\" or \"you\". The gods do say \"I\" and \"you\". [CANON:1878-1887] [SAID:1199] [SAID:1223]",
+   "sources": {
+    "CANON:1878-1887": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-12-23, by card, verbatim: \"It doesn't call itself that. It just",
+      "    speaks, and it speaks of itself in the third person as well as everything",
+      "    else in the third person. Refers to the Jawas as the strange little",
+      "    creatures and seems kind of melancholy and sad and has some memories of",
+      "    what happened before and some memories of what's going on now.\" Typed:",
+      "    \"The narrator was supposed to be male actually.\" Card picked the same day",
+      "    for the written lines: \"Rewrite all without \"you\"\". AMENDS the 2026-08-30",
+      "    entry: no Narrator line is in the second person and none says \"I\". A god",
+      "    may still say \"you\" in his own voice. Voice rules:",
+      "    design/Jawa/narrator_corpus/narrator_frame.md section 1."
+     ]
+    },
+    "SAID:1199": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-23T20:07:51Z\", \"eid\": \"S20261223T200751Z-328a\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261223T200751Z-328a\", \"session\": \"fe8bc834-78b6-49ec-b36a-113d193e425a\", \"source\": \"typed\", \"words\": \"The narrator was supposed to be male actually.\"}"
+     ]
+    },
+    "SAID:1223": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-23T20:56:37Z\", \"eid\": \"S20261223T205637Z-9f38\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261223T205637Z-9f38\", \"session\": \"58481e58-a89c-4fc4-ae6f-cf27bf8c8aba\", \"source\": \"typed\", \"words\": \"And yes, the Gods still speak as I and You. They are a very different set of intelligences.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He has no fixed name for the Jawa. \"Strange little creatures\" was an example of his manner, not a phrase to repeat; often he says only \"they\". [SAID:1222] [CANON:1892-1896]",
+   "sources": {
+    "SAID:1222": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-23T20:55:52Z\", \"eid\": \"S20261223T205552Z-9a6f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261223T205552Z-9a6f\", \"session\": \"58481e58-a89c-4fc4-ae6f-cf27bf8c8aba\", \"source\": \"typed\", \"words\": \"While I do like the new Narrator tone, please vary what it calls the Jawa. strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time.\"}"
+     ]
+    },
+    "CANON:1892-1896": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    of how he talks about them, not a locked in phrasae he uses every time.\"",
+      "    AMENDS third_person_src and \"the short ones\" of the 2026-08-30 entry: both",
+      "    are examples of the manner, and neither is a fixed name. Rule: what he calls",
+      "    them comes from the line; often a plain \"they\"",
+      "    (narrator_frame.md section 1, \"What he calls the Jawas\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How many live aboard: about 3 to 8 [CAMPAIGN:29-30], or a hard cap of about 5 to 7 [CLAN:38-39].",
+   "sources": {
+    "CAMPAIGN:29-30": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "permanent colony lives aboard; planetary camps are disposable. Small crew",
+      "(~3–8). No tile is self-sufficient (the four-axis terrain schema, `02_world.md`)"
+     ]
+    },
+    "CLAN:38-39": {
+     "file": "design/Jawa/reconciled_lore/05_the_clan.md",
+     "text": [
+      "  intentionally unbounded; the counterweights are a hard active-clan cap",
+      "  (~5–7 aboard; overflow fosters out to outposts), rapid aging and death, and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Whether the clan meant to fly the ship away: \"NEVER was it supposed to power up and fly everyone away\" [CARDS:270], or \"supposed to immediately launch the ship to steal it\" [OWNER:13244].",
+   "sources": {
+    "CARDS:270": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 14 (first launch), typed after BENCH clarified \"first launch\" = the Cradle's first lift-off:** *\"(3) Shock! Exposure! It was supposed to be a quiet heist, maybe revealing something else to salvage, maybe (just maybe) finding a fully working ship system. NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe at something so ancient and majestic functional again... and then the Narrator speaks, making it all the more bizarre and surreal.\"* This is the OPENING flight (the theft that ends with the ship landed, flight hardware missing — G1)."
+     ]
+    },
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""canon_page.py: a canon page (design/canon_pages/<name>.md) goes red when a source it cites has changed or is gone.
+
+    python3 src/RimMandrake/Utils/canon_page.py check [<page>...]     exit 0 green, 1 red, 2 could not look
+    python3 src/RimMandrake/Utils/canon_page.py pin <page>            record what every cited line says now
+    python3 src/RimMandrake/Utils/canon_page.py show <page>           each statement beside the text it cites
+
+A page is plain sentences in `- ` lines. Each ends with pointers `[KEY:line]` or `[KEY:first-last]`; the table under
+`## Keys` names the file of each key. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
+the exact text of each line it cites. Pin only after reading the statement beside its source (`show`).
+
+Promises, each with its test in selftest_canon_page.py:
+  * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
+  * a cited line that only moved, with its text whole, stays green (the report gives the new line number);
+  * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
+  * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2.
+
+What it cannot see: a new ruling written somewhere the page does not cite. It compares text; it does not judge whether
+the statement follows from the text.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+PAGES = "design/canon_pages"
+POINTER = re.compile(r"\[([A-Z]+):(\d+)(?:-(\d+))?\]")
+KEY_ROW = re.compile(r"^\|\s*([A-Z]+)\s*\|\s*`([^`]+)`\s*\|\s*$")
+
+
+class CouldNotLook(Exception):
+    pass
+
+
+def read_lines(path):
+    with open(path, encoding="utf-8-sig") as f:
+        return [line.rstrip("\r\n") for line in f]
+
+
+def parse(page):
+    """-> ({KEY: repo path}, [(page line number, statement text, [(key, first, last)])])."""
+    try:
+        lines = read_lines(page)
+    except OSError as error:
+        raise CouldNotLook("the page cannot be read: %s" % error) from error
+    keys = {m.group(1): m.group(2) for m in map(KEY_ROW.match, lines) if m}
+    statements = []
+    for number, line in enumerate(lines, 1):
+        if line.startswith("- "):
+            pointers = [(k, int(a), int(b or a)) for k, a, b in POINTER.findall(line)]
+            statements.append((number, line[2:].strip(), pointers))
+    if not statements:
+        raise CouldNotLook("the page holds no `- ` statement: %s" % page)
+    return keys, statements
+
+
+def lock_path(page):
+    return os.path.splitext(page)[0] + ".lock.json"
+
+
+def name(pointer):
+    key, first, last = pointer
+    return "%s:%d" % (key, first) + ("-%d" % last if last != first else "")
+
+
+def cited(root, keys, pointer, cache):
+    """-> (lines of the source file, the cited text as a list); raises LookupError with the plain cause."""
+    key, first, last = pointer
+    if key not in keys:
+        raise LookupError("the page's key table has no key %s" % key)
+    path = keys[key]
+    if path not in cache:
+        try:
+            cache[path] = read_lines(os.path.join(root, path))
+        except OSError:
+            cache[path] = None
+    source = cache[path]
+    if source is None:
+        raise LookupError("the source file is gone: %s" % path)
+    if first < 1 or last < first or last > len(source):
+        raise LookupError("%s has %d lines" % (path, len(source)))
+    return source, source[first - 1:last]
+
+
+def moved_to(source, text):
+    """-> the line number where `text` now stands whole, or None."""
+    return next((i + 1 for i in range(len(source) - len(text) + 1) if source[i:i + len(text)] == text), None)
+
+
+def pin(page, root=REPO):
+    keys, statements = parse(page)
+    cache, out = {}, []
+    for number, text, pointers in statements:
+        if not pointers:
+            raise CouldNotLook("page line %d cites nothing: %s" % (number, text))
+        sources = {}
+        for pointer in pointers:
+            try:
+                sources[name(pointer)] = {"file": keys.get(pointer[0]), "text": cited(root, keys, pointer, cache)[1]}
+            except LookupError as error:
+                raise CouldNotLook("page line %d, %s: %s" % (number, name(pointer), error)) from error
+            if not any(line.strip() for line in sources[name(pointer)]["text"]):
+                raise CouldNotLook("page line %d, %s: the cited line is empty" % (number, name(pointer)))
+        out.append({"statement": text, "sources": sources})
+    with open(lock_path(page), "w", encoding="utf-8") as f:
+        json.dump({"page": os.path.basename(page), "statements": out}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return out
+
+
+def check(page, root=REPO):
+    """-> (reds, notes, count of statements, count of pointers)."""
+    keys, statements = parse(page)
+    try:
+        with open(lock_path(page), encoding="utf-8") as f:
+            locked = {row["statement"]: row["sources"] for row in json.load(f)["statements"]}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise CouldNotLook("the lock cannot be read (%s); pin the page after you read it: canon_page.py pin %s"
+                           % (error, page)) from error
+    cache, reds, notes, count = {}, [], [], 0
+    for number, text, pointers in statements:
+        where = "page line %d" % number
+        if not pointers:
+            reds.append("%s cites nothing: %s" % (where, text))
+            continue
+        if text not in locked:
+            reds.append("%s was added or reworded since the pin: %s" % (where, text))
+            continue
+        for pointer in pointers:
+            count += 1
+            was = locked[text].get(name(pointer)) or {}
+            try:
+                source, now = cited(root, keys, pointer, cache)
+            except LookupError as error:
+                source, now = cache.get(keys.get(pointer[0])) or [], None
+                cause = str(error)
+            if now is not None and now == was.get("text"):
+                continue
+            at = moved_to(source, was["text"]) if was.get("text") else None
+            if at:
+                notes.append("%s, %s: the text is whole and now starts at line %d" % (where, name(pointer), at))
+                continue
+            reds.append("%s, %s: %s\n    the page says: %s\n    pinned: %s\n    now:    %s" % (
+                where, name(pointer), "the cited line has changed" if now is not None else cause, text,
+                " / ".join(was.get("text") or ["(not in the lock)"])[:300],
+                " / ".join(now)[:300] if now is not None else "(gone)"))
+    return reds, notes, len(statements), count
+
+
+def show(page, root=REPO):
+    keys, statements = parse(page)
+    cache = {}
+    for number, text, pointers in statements:
+        print("page line %d: %s" % (number, text))
+        for pointer in pointers:
+            try:
+                got = " / ".join(line.strip() for line in cited(root, keys, pointer, cache)[1])
+            except LookupError as error:
+                got = "NOT READ: %s" % error
+            print("    %s  %s" % (name(pointer), got[:1500]))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=("check", "pin", "show"))
+    ap.add_argument("pages", nargs="*")
+    ap.add_argument("--root", default=REPO, help="the tree that holds the sources (default: this clone)")
+    args = ap.parse_args(argv)
+    folder = os.path.join(args.root, PAGES)
+    pages = args.pages
+    if not pages and args.verb == "check" and os.path.isdir(folder):
+        pages = [os.path.join(folder, f[:-len(".lock.json")] + ".md") for f in sorted(os.listdir(folder))
+                 if f.endswith(".lock.json")]
+    if not pages:
+        print("COULD NOT LOOK: no canon page named, and none pinned in %s" % folder)
+        return 2
+    worst = 0
+    for page in pages:
+        try:
+            if args.verb == "show":
+                show(page, args.root)
+            elif args.verb == "pin":
+                print("PINNED %s: %d statements" % (page, len(pin(page, args.root))))
+            else:
+                reds, notes, statements, pointers = check(page, args.root)
+                for note in notes:
+                    print("moved: " + note)
+                for red in reds:
+                    print("RED: " + red)
+                print("%s %s: %d statements, %d pointers, %d red, %d moved" % (
+                    "RED" if reds else "GREEN", page, statements, pointers, len(reds), len(notes)))
+                worst = max(worst, 1 if reds else 0)
+        except CouldNotLook as error:
+            print("COULD NOT LOOK: %s" % error)
+            worst = 2
+    return worst
+
+
+if __name__ == "__main__":
+    sys.exit(main())
