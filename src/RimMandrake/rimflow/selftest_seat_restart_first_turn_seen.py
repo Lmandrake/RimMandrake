@@ -6,7 +6,9 @@ Measured on Archmagi, 2026-11-26: the relaunched Conductor window aba7072f ended
 typed "Ready for stuck items" 0.8 s later. The verify step read only the transcript's LAST record (tx_summary
 last_kind), so no Dispatcher tick ever saw the window at an ended turn; a 15-min question card later left the transcript
 silent for arm_s, restart:BENCH:firstturn failed it at 23:57:35Z, and restart_reconcile alarmed BENCH unmatched until
-the next kill verified at 03:04Z. The real tx_summary reads a real transcript here; decide() judges it.
+the next kill verified at 03:04Z. 2026-12-24: the fresh window e060457b put a question card to him INSIDE its first turn
+(22:22:21Z, answered 22:39:45Z); no turn ended, the transcript was silent past arm_s, and the same alarm failed a live
+window at 22:37:25Z (incident seats-20261224224020). A card open since the kill proves the window. The real tx_summary reads a real transcript here; decide() judges it.
 
     python3 src/RimMandrake/rimflow/selftest_seat_restart_first_turn_seen.py      exit 0 PASS, 1 FAILED
 """
@@ -81,6 +83,24 @@ def t_first_turn_end_then_long_card_is_verified_not_failed():
             % (s, T.dos(a)))
 
 
+def card(t):
+    r = assistant(t, "tool_use")
+    r["message"]["content"] = [{"type": "tool_use", "id": "toolu_q", "name": "AskUserQuestion", "input": {}}]
+    return r
+
+
+def t_a_first_turn_waiting_on_a_question_card_is_verified_not_failed():
+    late = KILL + 60 + SR.DEFAULTS["arm_s"] + 1
+    s, a = tick([user(KILL + 40, "wake"), card(KILL + 60)], late)
+    T.check(s == "verified" and "restart_verified" in T.dos(a) and not [x for x in a if x["do"] == "alarm"],
+            "a first turn that waits on a question card past arm_s -> verified, no firstturn alarm (%s, %s)"
+            % (s, T.dos(a)))
+    s, _ = tick([card(KILL - 50), user(KILL + 40, "wake"), assistant(KILL + 60, "tool_use")], KILL + 360)
+    T.check(s == "relaunched", "control: a card from before the kill, then an ordinary tool -> not verified (%s)" % s)
+    s, _ = tick([card(KILL - 50)], KILL + 360)
+    T.check(s == "relaunched", "control: a card open since before the kill is not the new window's (%s)" % s)
+
+
 def t_controls_still_hold():
     s, _ = tick([user(KILL + 40, "wake"), assistant(KILL + 300, "tool_use")], KILL + 360)
     T.check(s == "relaunched", "control: no ended turn yet -> not verified (%s)" % s)
@@ -99,7 +119,7 @@ def t_controls_still_hold():
 def main():
     SR.UNFILED = lambda t: None
     for fn in (t_first_turn_end_then_his_input_is_verified, t_first_turn_end_then_long_card_is_verified_not_failed,
-               t_controls_still_hold):
+               t_a_first_turn_waiting_on_a_question_card_is_verified_not_failed, t_controls_still_hold):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

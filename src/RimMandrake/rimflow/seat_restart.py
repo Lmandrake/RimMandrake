@@ -40,6 +40,7 @@ Flow (state per seat in the Dispatcher's state.json, key "seat_restart"):
              one is left at a shell). No window in 90 s more -> failed + alarm.
   relaunched a new session with the seat's name; verified once the doorbell is ARMED for that new session (the first
              prompt makes it end a turn), else failed + alarm after arm_s.
+             A Conductor window has no doorbell: an ended first turn verifies it, or a question card open since the kill.
 Process death (selftest_seat_restart_death.py; TLC: Utils/arena/formal/Handoff.tla, run_tlc.py d_* rows). The killed record is the persisted claim: state.json is
 saved only when a tick ends, so a pending state with an armed record of the same restart whose window is dead reconciles
 to killed; a restart that ends with the window alive disarms its record (restart_abort). A Conductor window that dies by
@@ -1912,11 +1913,16 @@ def _one(seat, cfg, R, st, obs, sessions, now, apply, act):
         # any ended turn since the kill, not only a last record: he may answer it before the next tick reads it
         ended = tx and max((tx.get("last_at") or 0) if tx.get("last_kind") == "assistant_end" else 0,
                            tx.get("end_at") or 0)
+        proof = "ended its first turn"
+        # a question card open since the kill: the first turn waits on him and writes nothing however long he takes
+        # (2026-12-24: a live window was failed at arm_s under its card). The window ran, and it is asking.
+        if not ended and tx and tx.get("open_tool") == "AskUserQuestion":
+            ended, proof = tx.get("last_at"), "put a question card to him"
         if ended and ended >= rs.get("killed_at", 0):
             rs.update(state="verified", ended_at=now, cooldown_until=now + cfg["cooldown_s"])
             act(do="restart_verified", seat=seat, ticket=rs.get("ticket"), note=takes_note(rs.get("ticket")),
-                evidence="fresh %s window %s (pid %s) ended its first turn at %s" % (
-                    seat, rs["new_session"], rs.get("new_pid"), _iso(ended)))
+                evidence="fresh %s window %s (pid %s) %s at %s" % (
+                    seat, rs["new_session"], rs.get("new_pid"), proof, _iso(ended)))
         elif now - rs["relaunched_at"] >= cfg["arm_s"] and not (
                 tx and (tx.get("last_at") or 0) >= rs.get("killed_at", 0) and now - tx["last_at"] < cfg["arm_s"]):
             # danger guarded: a window that died or hung in its first turn. A window whose transcript moved within
