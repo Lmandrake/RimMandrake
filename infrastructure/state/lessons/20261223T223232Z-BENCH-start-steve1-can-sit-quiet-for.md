@@ -1,0 +1,2 @@
+A start of Steve1 can sit quiet for 20 minutes after the last mod-class line of Player.log and still come up: its game lies on Guardian's spinning disk D:, and another process (dllhost, 5.9 MB/s) had that disk at a queue of 10. Before a restart for a hang, read the Windows counter PhysicalDisk(0 D:) Avg. Disk Queue Length and the CPU of RimWorld.exe; a restart starts the wait again. Evidence: 2026-12-23, start 13:33:43, bridge at 13:56:48 PST; the start before it was cut at 13 quiet minutes for nothing.
+item: NONE

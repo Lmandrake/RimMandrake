@@ -1,0 +1,2 @@
+On Guardian the link from WSL to Windows drops for minutes (stderr: UtilAcceptVsock accept4 failed 110). A run's tools/game.sh up or down then prints BLIND or UNMEASURED and does nothing, and a deploy script waits for a bridge that never comes. Ask again in a loop until the answer has no BLIND line, and retry a bridge call only when its output has the UtilAcceptVsock line and no JSON (then it never reached the game). Evidence: Steve2 at 13:21 and Steve1 at 13:33 PST 2026-12-23.
+item: NONE
