@@ -22,7 +22,8 @@
       <value>
             <li Class="RimMandrake.CreatureBehaviors.CompProperties_GrantHediff">
               <hediff>RM_KinMendingNetwork</hediff>
-              <inspectLine>Heals faster among its kin.</inspectLine>
+              <kinNearKey>RM_Pane_Mullgoth_KinNear</kinNearKey>
+              <kinAwayKey>RM_Pane_Mullgoth_Alone</kinAwayKey>
             </li>
       </value>
     </match>
@@ -34,7 +35,8 @@
           <comps>
             <li Class="RimMandrake.CreatureBehaviors.CompProperties_GrantHediff">
               <hediff>RM_KinMendingNetwork</hediff>
-              <inspectLine>Heals faster among its kin.</inspectLine>
+              <kinNearKey>RM_Pane_Mullgoth_KinNear</kinNearKey>
+              <kinAwayKey>RM_Pane_Mullgoth_Alone</kinAwayKey>
             </li>
           </comps>
         </value>

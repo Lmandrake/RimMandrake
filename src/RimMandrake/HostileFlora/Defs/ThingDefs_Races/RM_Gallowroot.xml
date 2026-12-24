@@ -32,7 +32,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Gallowroot</defName>
     <label>gallowroot</label>
-    <description>A squat knot of woody vine and thorn, near enough to the undergrowth around it that nothing gives it away at a glance. It does not hunt. It roots, and it waits, and it does not move again until something comes close enough to reach — then it does, all at once, and the neighbors that were rooted just as still a moment ago are not far behind it.</description>
+    <description>A squat knot of woody vine and thorn that passes for the undergrowth around it. It does not hunt. It waits, and a crew can walk right past it. Cut it or shoot it, and it moves all at once. The others nearby wake with it, so one is seldom only one. A crew learns to look at the soil: around a real bush it is settled, and around a gallowroot that has moved it is freshly broken.</description>
     <statBases>
       <MoveSpeed>2.4</MoveSpeed>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
