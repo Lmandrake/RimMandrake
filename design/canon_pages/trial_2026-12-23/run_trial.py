@@ -8,6 +8,7 @@
 <room> holds files/ (git archive of the repo without .claude, design/canon_pages and canon_page.py with its test) and
 page/ (only CLAUDE.md). Raw streams stay in <room>/raw. Both groups get the same prompt but for one sentence.
 """
+import argparse
 import concurrent.futures
 import json
 import os
@@ -141,4 +142,13 @@ def report():
 
 
 if __name__ == "__main__":
-    {"answer": answer, "judge": judge, "report": report}[sys.argv[1]](*sys.argv[2:])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=("answer", "judge", "report"))
+    ap.add_argument("room", nargs="?", help="needed for answer and judge")
+    args = ap.parse_args()
+    if args.verb == "report":
+        report()
+    elif not args.room:
+        ap.error("%s needs the room" % args.verb)
+    else:
+        {"answer": answer, "judge": judge}[args.verb](args.room)
