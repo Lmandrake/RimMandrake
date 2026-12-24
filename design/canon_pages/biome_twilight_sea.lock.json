@@ -1,0 +1,164 @@
+{
+ "page": "biome_twilight_sea.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are so big, hungry, and quick.\" [DESIGN:37-38]",
+   "sources": {
+    "DESIGN:37-38": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "> *\"A ceiling of cathedral living glass, where every creature is bedecked in reverent light. Shame most of them are",
+      "> so big, hungry, and quick.\"* (owner, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lid of the sea is the waveglass, and its fallen panes are waveglass too. [WORDS:32]",
+   "sources": {
+    "WORDS:32": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-26 23:40Z (ledger, TWILIGHTSEA_FLOOR_PASS_1), on the fallen panes: \"love what you made but just call it waveglass\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Where the lid has holes, literal golden shafts of long, beautiful light reach down to the sea floor. The colours of the sea are lustrous green and blue-green: \"It's a pretty ocean.\" [WORDS:29]",
+   "sources": {
+    "WORDS:29": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- Date not given in the source (same design file): \"literal golden shafts of long beautiful light reaching down to the sea floor.\" and \"Colors should be lustrous green and blue-green. It's a pretty ocean.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A light well is part of the sea from the first. Away from the wells the dark may be pitch; above it hang beautiful glowing shafts of coloured light from the coloured panes, which do not quite reach the floor. The bare spots are much brighter. [WORDS:26-28]",
+   "sources": {
+    "WORDS:26-28": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-11-22 (`design/concepts/TerminalBiomes/TwilightSea_design.md`): \"The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above. It the bare spots are so much brighter! That.\"",
+      "- 2026-11-22 11:04Z (ledger, RIMMANDRAKE_CORRECT_TWILIGHT_DARK_STAYS_PITCH_COLOUR_SHAFTS_ARE_ART): \"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow\"",
+      "- 2026-11-22 10:40Z (ledger): \"Yes light well first version.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sea drops panes of its sky on the landed ship, and the crew must clear them off. [WORDS:36]",
+   "sources": {
+    "WORDS:36": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-27 03:14Z (ledger, TWILIGHTSEA_FLOOR_PASS_1): \"Yes. The grey sea should crystallize the hull, freeze doors shut. twilight drops sky panes on the ship that need to be cleared off.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rivers run along its floor now; in the other seas they are not in the game now. [DESIGN:588]",
+   "sources": {
+    "DESIGN:588": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "8. **Do the other three seas get the river in 0.1.0 or at 0.2.0?** *His card, about 2:19 AM PST:* \"Twilight now,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody sells light here. [WORDS:30]",
+   "sources": {
+    "WORDS:30": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-27 (same design file): \"The Compact does NOT sell light, that's not a mechanic we accepted. Remove.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is the last ordinary sea on the planet, under a lid that is one organism from shore to shore, a living stained-glass ceiling, a sky and not a surface. Kelp towers stand in each shaft of gold, and everything alive carries its own lamp. Rivers that look dry run along the bottom, channels of heavier water. The banks are the wealth, the columns are the light, and the dark between belongs to the hunters. This sea kills with biology: with its own abundance. [DESIGN:42-45] [DESIGN:49-56] [DESIGN:60-62]",
+   "sources": {
+    "DESIGN:42-45": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "The last ordinary sea on the planet, under a lid. The lid is **the waveglass** (his name, typed 2026-09-26: *\"love",
+      "what you made but just call it waveglass\"*): one organism from shore to shore, seen from far below as *\"a living",
+      "stained-glass ceiling\"*, blue-green veined with gold, *\"thick and opaque where it is old, thin and luminous where it",
+      "is new\"*. It is *\"a sky and not a surface\"*. Nothing the crew owns ever touches it. What reaches the floor from it is"
+     ]
+    },
+    "DESIGN:49-56": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "the sea floor.\"* Kelp towers stand in each one. Silver shoals turn in the gold. Everything alive carries its own",
+      "lamp: *\"Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making",
+      "the place dim but well populated by local illumination plus the moving patches from the shafts of golden light.\"*",
+      "And: *\"Colors should be lustrous green and blue-green. It's a pretty ocean.\"*",
+      "",
+      "Along the bottom run **rivers that look dry**: *\"mud-bedded channels where heavier water flows invisibly, carving",
+      "banks like any river anywhere.\"* The sheet's map of the place is one sentence: *\"The banks are the wealth; the",
+      "columns are the light; the dark between is the predator's.\"* Above that dark, glowing colourful shafts of light hang"
+     ]
+    },
+    "DESIGN:60-62": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "A design pass named how this sea hurts people, and the line holds: *\"The Grey kills you with chemistry and the Scald",
+      "with physics; the Twilight kills you with biology — with the abundance itself.\"* Nothing here is hostile the way a",
+      "raid is hostile. *\"The thing you photograph is the thing that hurts you.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]",
+   "sources": {
+    "VISIT:46": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Twilight Sea | Light that is alive: lamp-bladders by the sackful, good for days. *\"The only light on the planet that grows.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): pane; timber, fibre and food from the kelp; meat and catch in quantity; cores of ledger coral. Not salvage. [DESIGN:332-336] [DESIGN:342]",
+   "sources": {
+    "DESIGN:332-336": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Pane,** off the deck and off the floor.",
+      "- **Timber, fibre and food from the kelp:** *\"food, fiber, and the wet lattice-timber\"*, on a world with almost no",
+      "  trees.",
+      "- **Meat and catch,** in quantity; lamp-black from the kelp squid.",
+      "- **Ledger coral cores,** slow to cut and worth carrying: the one thing here a crew chisels out."
+     ]
+    },
+    "DESIGN:342": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "- **Not salvage.** That is the joke of the stop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the suulk, the lamp grazer; the float harness and cargo floats (the river still pushes people); the cultured sun-sphere and its research; the Compact's town and holdings. [OFF:94]",
+   "sources": {
+    "OFF:94": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off, the Twilight Sea:** suulk, the lamp grazer; the float harness and cargo floats (the river still pushes people); the cultured sun-sphere and its research; the Compact's town and holdings."
+     ]
+    }
+   }
+  }
+ ]
+}

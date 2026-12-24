@@ -143,6 +143,50 @@
    }
   },
   {
+   "statement": "A crew is either on a sea's floor or on its beach. There is no place \"on the surface\" of a sea. [SEAS:13]",
+   "sources": {
+    "SEAS:13": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-11-01 14:24Z (ledger, CHILL_SURFACE_SITTING_1): \"You are either on their sea floor, or you are on their beach. There is no 'on their surface' location.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only the ship takes people to a sea floor: \"It's ship or nothing.\" [SEAS:12]",
+   "sources": {
+    "SEAS:12": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-26 (`design/concepts/TerminalBiomes/`, the four designs): \"It's ship or nothing.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rivers that run under the sea are common in all four seas. Each sea also has a special thing of its own. [SEAS:16]",
+   "sources": {
+    "SEAS:16": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-11-20 14:03Z (ledger, RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED): \"Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]",
+   "sources": {
+    "SEAS:21": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-10-24 (ledger, WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP), the seas on the world map: \"Grey Sea: lighter and clearer chosen. Twilight Sea: Darker and Richer (but see note below). The Scald: Today's colour row. The Chill should have no waves and be ominously dark compared to other bodies.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]",
    "sources": {
     "OFF:3-4": {

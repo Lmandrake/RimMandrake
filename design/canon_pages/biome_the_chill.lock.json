@@ -1,0 +1,158 @@
+{
+ "page": "biome_the_chill.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.\" [DESIGN:50-51]",
+   "sources": {
+    "DESIGN:50-51": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "> *\"A frigid alien sea with unspeakable beauty and strangeness. All is fuel yet nothing burns.\"*",
+      "> (owner, typed, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its floor is eerily beautiful, alien, strange and mildly wonderful; delicate, entrancing and precious; shocking when it defends itself, but it can be overcome. It is totally unlike the day side. [DESIGN:63-64]",
+   "sources": {
+    "DESIGN:63-64": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "> *\"eerily beautiful, alien and strange and mildly wonderful\"* · *\"delicate, entrancing, precious, shocking when it",
+      "> can actually defend itself but quite overcomable\"* · *\"totally unlike the dayside.\"* (owner, typed, 2026-09-27)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no oxygen on the sea floor, so nothing there explodes. [DESIGN:68-69]",
+   "sources": {
+    "DESIGN:68-69": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "from inside, *\"the most fireproof place on the planet\"*. *\"So there's no oxygen down in the sea floor so it's not",
+      "explosive.\"* (owner, typed, 2026-09-27.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The garden is beautiful so that the player truly feels the choice, later, to blow it up or not in order to reach the ancient war lab. [DESIGN:71-72]",
+   "sources": {
+    "DESIGN:71-72": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "**Why the garden is beautiful at all.** He said why, the same day: the whole aesthetic exists *\"so that the player",
+      "really feels the choice later to blow it up or not to get to the ancient war lab.\"* The lab under this lake is the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wonder comes before extraction. [DESIGN:75-77]",
+   "sources": {
+    "DESIGN:75-77": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "**Seen from the ship, this is the stop where the hull is the only warm thing in the world.** His answer of",
+      "2026-11-10 to \"what draws an expedition beyond the ship\" is the order of the whole visit: *\"Wonder before",
+      "extraction. Encountering the astonishing living world leads, with exploration worthwhile beyond fuel collection and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crater with its war lab is part of the Chill. [OFF:95]",
+   "sources": {
+    "OFF:95": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays, the Chill:** the crater with its war lab."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its life is hydrocarbon life: nothing of ours can eat it. [RULES:103]",
+   "sources": {
+    "RULES:103": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): at the point of the planet farthest from the sun, the haze of hydrocarbons has pooled into one lake of liquid propane, the planet's fuel tank. From the beach it is a black mirror under the strongest aurora in the world; from inside it is clear as water. Water here is a mineral: ice is the bedrock, wax is flesh, and fuel is the water. [DESIGN:56-60] [DESIGN:66-67]",
+   "sources": {
+    "DESIGN:56-60": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "At the antistellar point, where the cold is far below the temperature at which propane turns liquid, the planet's",
+      "hydrocarbon haze has pooled into one lake. The sheet calls it *\"the planet's fuel tank\"* and its handle for the",
+      "whole region is *\"the exhaust port of a machine\"*. From the beach it is a black mirror under the strongest aurora",
+      "on the world. From inside it is something else: *\"Liquid propane is water-clear; the black mirror is only black",
+      "from above.\"* On the floor the aurora arrives drowned, as dim curtains moving over a garden of crystal and wax,"
+     ]
+    },
+    "DESIGN:66-67": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "The chemistry is upside down, and the flora pass put it in one line: *\"Water here is a mineral, not a solvent.\"*",
+      "Ice is the bedrock. Wax is flesh. Fuel is the water. And because there is no oxygen below, the sea of fuel is,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: full tanks. It is the only place on the planet where the tank fills from a hose. [VISIT:44]",
+   "sources": {
+    "VISIT:44": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Chill | Full tanks: *\"the only place on the planet where the tank fills from a hose.\"* | design | 0.1.0 | replete |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): fuel rendered from the catch; dead filter sheets; cut wax, the sea's only timber; lamp jelly and oddu shells; pitch pearls; salvage that never spoils; and nothing alive. [DESIGN:411-425]",
+   "sources": {
+    "DESIGN:411-425": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **Fuel by the basket:** catch rendered at a refinery, and the frozen sacs off the rare line.",
+      "- **Dead filter sheets** from behind the procession: *\"inert and clean... a refinery input that crews haul back",
+      "  from the file's pauses.\"*",
+      "- **Cut wax,** the sea's only timber, which is supple below and sets hard in air *\"holding whatever curve it",
+      "  drowned in.\"*",
+      "- **Lamp jelly and oddu shells:** the jelly pried out of the oddu; it renders to fuel. (The tarspool gives fuel",
+      "  and nothing else: its crown as a drug was switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).) The oddu's empty valves are kept and traded.",
+      "- **One flawless spar,** and in its smoke-grey heart *\"the planet's prettiest treasure\"*, at a price the",
+      "  description states plainly: the garden it came from was centuries old. (The treasure is still a campaign-tier",
+      "  item hung on a free-tier plant; the cleanse ticketed that and the ticket stands.)",
+      "- **Pitch pearls,** rendered down for their oil.",
+      "- **Salvage.** By the standing wreckage ruling every sea floor carries wrecks densely. The sheet adds what is",
+      "  particular to this one: the dead of the Blue Desert arrive here, and nothing that sinks in an airless, frozen,",
+      "  lightless sea ever spoils.",
+      "- **Nothing alive.** *\"Slackwax sets, ghostpane sublimes, stillbloom dissolves, fuselight detonates — the roster"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the cryoponics vat and floor bed; the euphoric drug from the tarspool (the plant gives only fuel); aurora surge power, the collector mast and the electrojet tap. [OFF:92]",
+   "sources": {
+    "OFF:92": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off, the Chill:** cryoponics vat and floor bed; the euphoric drug from tarspool (the plant only gives fuel); aurora surge power, the collector mast and the electrojet tap."
+     ]
+    }
+   }
+  }
+ ]
+}

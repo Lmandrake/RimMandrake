@@ -1,0 +1,131 @@
+{
+ "page": "biome_grey_sea.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"It looks and smells like it's dying. Yet in the crusted remains bold new life remains and emerges older than what dies.\" [DESIGN:50-51]",
+   "sources": {
+    "DESIGN:50-51": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "His line for the experience, typed 2026-10-20: *\"It looks and smells like it's dying. Yet in the crusted remains",
+      "bold new life remains and emerges older than what dies.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its floor is a wonderland of odd pillars and formations. [DESIGN:53-54]",
+   "sources": {
+    "DESIGN:53-54": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "The Grey Sea is a salt sea with no way out, shrinking, and everything it holds is settling to the bottom. The floor",
+      "is *\"a wonderland of odd pillars and formations\"* (owner, 2026-09-26): bone-pale columns, *\"salt-domes a little like"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Grey Sea crystallizes the hull of the landed ship and freezes its doors shut. [WORDS:36]",
+   "sources": {
+    "WORDS:36": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-27 03:14Z (ledger, TWILIGHTSEA_FLOOR_PASS_1): \"Yes. The grey sea should crystallize the hull, freeze doors shut. twilight drops sky panes on the ship that need to be cleared off.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Brine Elders live only in the Grey Sea, one on each tile of it. [WORDS:37]",
+   "sources": {
+    "WORDS:37": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
+     "text": [
+      "- 2026-09-26 19:09Z, on the Brine Elders (ledger, GREYSEA_BRINE_ELDERS_1): \"ONLY grey sea, but there's one per grey sea tile\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is a salt sea with no way out, shrinking, and all that it holds settles to the bottom. Salt falls through the water like snow, and pools of heavier brine lie in the hollows with their own surfaces and shores. Everything that enters dies, and everything that dies there keeps: what holds still is jacketed in crystal and stands for good, the losses of the war among it. Stillness is death. Two animals own the place: something enormous and crusted that moves between the pillars in a temper, and a skeletal thing the size of a person that watches. [DESIGN:53-60] [DESIGN:63-65] [DESIGN:67-68]",
+   "sources": {
+    "DESIGN:53-60": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "The Grey Sea is a salt sea with no way out, shrinking, and everything it holds is settling to the bottom. The floor",
+      "is *\"a wonderland of odd pillars and formations\"* (owner, 2026-09-26): bone-pale columns, *\"salt-domes a little like",
+      "mushrooms growing, strange shapes everywhere\"*, chimneys *\"shooting up from the sea floor, shooting out murky white",
+      "super-brine\"*. In the hollows lie pools of brine *\"heavier than the murk itself... with their own surfaces, their",
+      "own slow ripples, their own shores, underwater.\"* Salt falls through the water like snow. And the sea keeps what it",
+      "is given: *\"Everything that enters dies; everything that dies there keeps.\"* Anything that holds still long enough is",
+      "jacketed in crystal and stands there for good. The sheet calls the result **the statuary**: *\"the war's losses and",
+      "the sea's whole history, standing.\"*"
+     ]
+    },
+    "DESIGN:63-65": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "soft things pick through what rains down. Two animals own the place: something *\"enormous and crusted\"* that",
+      "*\"moves between the pillars, rarely, in a temper\"*, and *\"a man-sized skeletal thing\"* that *\"picks its careful way,",
+      "watching you longer than you've been watching it.\"*"
+     ]
+    },
+    "DESIGN:67-68": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "An earlier pass put the Grey's kind of danger in one row, and it needs no change: *\"mineral encasement — the sea",
+      "precipitates itself onto you; stillness is death.\"* On the dayside the crew fights the sun. Here they fight the salt."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: crystal salt in four colours: white, pink, violet and amber. [VISIT:43]",
+   "sources": {
+    "VISIT:43": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Grey Sea | Crystal salt in four colours (white, pink, violet, amber; ratified by his card of 2026-09-27). | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket); and nothing alive. [DESIGN:332] [DESIGN:336] [DESIGN:340-341]",
+   "sources": {
+    "DESIGN:332": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **Salt, by the sack:** raw salt off the hull, the doors, the pillars and the jackets."
+     ]
+    },
+    "DESIGN:336": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **Jacketed salvage:** wrecks mined out of crystal. The sheet's phrase for the dead in their cases, *\"half the"
+     ]
+    },
+    "DESIGN:340-341": {
+     "file": "design/concepts/TerminalBiomes/GreySea_design.md",
+     "text": [
+      "- **The rare catch:** a salt cameo, a ring in its jacket.",
+      "- **Nothing alive.** The fessk is never tamed, and the Grey tames nothing."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays, by his cards of 2026-12-22: plants that sting and brine crowns that close; the Brine Elder's treasures; the watcher that hides in place (an idea); the squirt of the pool sentinel. [OFF:97]",
+   "sources": {
+    "OFF:97": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays, the Grey Sea, with no tick on the question:** plants that sting and brine crowns that close; the Brine Elder's treasures; the watcher that hides in place (an idea for the Watchers mod); the pool sentinel's squirt."
+     ]
+    }
+   }
+  }
+ ]
+}

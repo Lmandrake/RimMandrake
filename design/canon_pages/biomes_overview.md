@@ -20,6 +20,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]
 
+## The seas
+
+- A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
+- Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
+- Rivers that run under the sea are common in all four seas. Each sea also has a special thing of its own. [SEAS:16]
+- On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
+
 ## What he switched off
 
 - On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]
@@ -31,3 +38,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| SEAS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |

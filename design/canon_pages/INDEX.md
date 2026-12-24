@@ -48,7 +48,7 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_the_forge.md` | The Forge | written |
 | `biome_rust_cathedral.md` | The Rust Cathedral, the place and the mind in it | written |
 | `biome_warscar.md` | Warscar | written |
-| `biome_the_scald.md` | The Scald, the boiling sea | owed |
+| `biome_the_scald.md` | The Scald, the boiling sea | written |
 | `biome_greentide.md` | The Greentide | owed |
 | `biome_fever_wood.md` | The Fever Wood | owed |
 | `biome_miasma.md` | The Miasma | owed |
@@ -56,12 +56,12 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_webwork.md` | The Webwork | owed |
 | `biome_cauldron.md` | The Cauldron | owed |
 | `biome_contagion.md` | The Contagion | owed |
-| `biome_twilight_sea.md` | The Twilight Sea | owed |
-| `biome_grey_sea.md` | The Grey Sea | owed |
+| `biome_twilight_sea.md` | The Twilight Sea | written |
+| `biome_grey_sea.md` | The Grey Sea | written |
 | `biome_the_rot.md` | The Rot | owed |
 | `biome_gelatinous_slime.md` | The Slime | owed |
 | `biome_lantern_deeps.md` | The Lantern Deeps | owed |
-| `biome_the_chill.md` | The Chill, the hydrocarbon sea, and its crater | owed |
+| `biome_the_chill.md` | The Chill, the hydrocarbon sea, and its crater | written |
 | `biome_sleeping_ice.md` | The Sleeping Ice | owed |
 | `biome_abyss.md` | The Abyss | owed |
 | `biome_auroral_umbra.md` | The Auroral Umbra | owed |
