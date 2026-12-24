@@ -153,12 +153,19 @@
    }
   },
   {
-   "statement": "Outside the Pyrelands they raid as an ordinary tribe for now; the raid for water and the danger on the roads are not in the game now. [WORDS:18]",
+   "statement": "The Pyrelands mod changes nothing in how they raid outside the Pyrelands. The raid for water is built by the Factions mod: they walk to the water, take it, and leave with it. [WORDS:18] [FBARS:5-6]",
    "sources": {
     "WORDS:18": {
      "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
      "text": [
       "- ~1:30 PM (card) Raider scope → \"Pyrelands side only (Recommended)\" (the water raid and road danger are a later concept; outside the Pyrelands they raid as a vanilla tribe for now)"
+     ]
+    },
+    "FBARS:5-6": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/BARS.md",
+     "text": [
+      "1. **The water raid.** Tusken walk to the water, take it, and leave with it; with no water on the map they give a short push and",
+      "   leave. Fails if: they hunt people who do not stand in the way, stay after the water is gone, or stand still."
      ]
     }
    }

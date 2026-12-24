@@ -19,7 +19,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The Deep Desert Tribes stay hostile, but their rite parties in the Pyrelands come under a sacred truce: they fight only to defend the fruit of the scar that they are reaping. To break the truce brings more raids. [WORDS:15]
 - They come for their fire rite and to reap scorch-fruit behind the burn, and then go home. The land burns with them or without them. [VISION:13-15]
 - No raid punishes the crew for lighting fires. [WORDS:12]
-- Outside the Pyrelands they raid as an ordinary tribe for now; the raid for water and the danger on the roads are not in the game now. [WORDS:18]
+- The Pyrelands mod changes nothing in how they raid outside the Pyrelands. The raid for water is built by the Factions mod: they walk to the water, take it, and leave with it. [WORDS:18] [FBARS:5-6]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
@@ -37,3 +37,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
 | SHEET | `design/Jawa/worldbuilding/biomes/the_pyrelands.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md` |
+| FBARS | `/home/mandrake/hansolo/concepts/Factions/BARS.md` |
