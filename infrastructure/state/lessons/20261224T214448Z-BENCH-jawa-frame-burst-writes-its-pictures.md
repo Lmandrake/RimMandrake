@@ -1,0 +1,1 @@
+jawa/frame_burst writes its pictures after the capture while the game keeps running (about 880 ticks lost for 200 frames of 880x720). Start each action right before one burst and keep it shorter than the burst; for a short event step the paused game 4 ticks at a time with jawa/artboard_capture (about 20 s a frame on Steve3).

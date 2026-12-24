@@ -1,0 +1,1 @@
+The drive /mnt/d (drvfs) on Guardian gives 'Cannot allocate memory' now and then on a read or a write of a picture; the same call works on a retry. A tool that reads or writes many pictures there retries each one, or works on a copy under ~/rmbig.
