@@ -27,7 +27,7 @@
       1,
       1
      ],
-     "text": "My pick: the bolt goes on. Left, the droid's card before: it chooses its own work. Right, after: the lists are struck through, and it has a row in the Work tab."
+     "text": "My pick: the bolt goes on. Left, the droid's card before: it chooses its own work. Middle, after: the lists are struck through, and it has a row in the Work tab. The steps on the right tell the scene."
     },
     {
      "question": "minds.click",
@@ -60,7 +60,7 @@
       1,
       0.76
      ],
-     "text": "All five of my picks in one table: what you can tell a droid in each of its states. Green: yours to use. Amber: on the droid's terms. Dark: not there."
+     "text": "My picks for this question and the three above, in one table: what you can tell a droid in each of its states. Sour means neglected or wronged; wiped means that its memory was erased. Green: yours to use. Amber: on the droid's terms. Dark: not there."
     },
     {
      "question": "minds.against",
@@ -87,7 +87,7 @@
      "group": "yours",
      "pick": 0,
      "text": "What does a restraining bolt give you? Your older ruling: a bolted droid \"obeys every click, silent and bitter\". Your words of today: \"If you BOLT a droid, then they will just work for you like that, because you've enslaved them.\"",
-     "why": "\nEverything: the click and the draft from anywhere on the map, and also a row in the Work tab, the Schedule tab and an allowed area. You get the whole familiar control at once; you lose what made it a droid: its own choice of work, its gifts, its talk. \nOnly the set work: it has those three tabs and does all set work with no will of its own, but takes no click and no draft. Then no bolt can buy a click, you lose the bolted soldier and the rescue click, and a bolt is weaker than your older ruling made it.",
+     "why": "\nEverything: you order it by right click and draft it from anywhere on the map, and it has a row in the Work tab, the Schedule tab and an allowed area. \nOnly the set work: it has those three tabs, but takes no right click and no draft. You cannot send it into a fight or call it out of a fire, and a direct order is always earned from a droid, never forced. This is weaker than your older ruling. \nEither way it loses what made it a droid: its own choice of work, the things it did better than any colonist, and its talk.",
      "options": [
       "Everything a colonist has",
       "Only the set work"
@@ -98,7 +98,7 @@
      "group": "yours",
      "pick": 0,
      "text": "May you right click a free droid at all? A free droid is new aboard, unbolted, and does not yet trust anyone.",
-     "why": "\nNo: the menu answers instead of ordering (\"It will come to this by itself, after the dig\"). For about a week you steer it only by what work is open, where its charging socket stands, what is fitted to it and who tends it. For a thing that cannot wait you mark the job itself \"first\", and whichever droid takes that kind of work does it next. The first order it takes is a day you remember. \nPointed: it does next any job that it would take anyway, and refuses every other; less waiting, but in its own kind of work it feels like a colonist. \nEither way a battle droid takes the draft from its first day, a protocol droid takes orders for the work of the house, and any Jawa near a power droid or a mouse droid can point it inside its one job.",
+     "why": "\nNo: the menu answers instead of ordering (\"It will come to this by itself, after the dig\"). It takes about a week to win its trust; until then you steer it only by what work is open, where its charging socket stands, what is fitted to it and who tends it. For a thing that cannot wait you mark the job itself \"first\", and whichever droid takes that kind of work does it next. The first order it takes is a day you remember. \nPointed: it does next any job that it would take anyway, and refuses every other; less waiting, but in its own kind of work it feels like a colonist. \nThree kinds take orders from their first day either way: you can draft a battle droid, a protocol droid takes orders to talk, trade, tend the sick or carry small things, and any Jawa near a power droid or a mouse droid can point it inside its one job.",
      "options": [
       "No, the click is earned",
       "It can be pointed, not pushed"
@@ -109,7 +109,7 @@
      "group": "yours",
      "pick": 0,
      "text": "When you click an order for a droid that trusts you, must somebody it trusts be near enough to say it?",
-     "why": "\nYes: a droid takes an order only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. \nNo: simpler play, but the Jawa who tends it matters less, and a bolt no longer gives you more reach than trust does.",
+     "why": "\nYes: a droid takes an order, to work or to fight, only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. \nNo: simpler play, but the Jawa who tends it matters less, and an order to a droid that trusts you reaches as far as one to a bolted droid.",
      "options": [
       "Yes, orders travel by voice",
       "No, trust gives the click anywhere"
@@ -120,7 +120,7 @@
      "group": "yours",
      "pick": 0,
      "text": "Does a droid that trusts you ever get a row in the Work tab?",
-     "why": "\nNever: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. \nWith the Work tab it is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
+     "why": "\nNever: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. \nWith the Work tab you set its numbers as you do for a colonist. It is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
      "options": [
       "Never, its body is its work tab",
       "Trust gives the Work tab"
@@ -131,7 +131,7 @@
      "group": "yours",
      "pick": 0,
      "text": "May a free droid's own interest ever go against the clan?",
-     "why": "\nIn character: each kind has one or two acts of its own that can cost you, and the droid's card names them from the first day. An astromech mends the worst fault on the map, whoever owns the machine, and may take a bolt off a droid it likes. A protocol droid will not lie at the trade table. A probe droid that remembers an owner reports to that owner. A battle droid that trusts nobody here answers to an officer of the army it served. Trust ends or softens each of these, and a bolt ends them. \nOnly declines: it never acts against you, a safer and gentler game, but its interests show only as jobs that it will not do. \nUnannounced: the same acts, and no card warns you; I advise against it, because a loss that you could not see coming feels like a broken game.",
+     "why": "\nIn character: each kind has one or two acts of its own that can cost you, and the droid's card names them from the first day. An astromech mends the worst fault on the map, whoever owns the machine, and may take a bolt off a droid it likes. A protocol droid will not lie at the trade table. A probe droid that remembers an owner reports to that owner. A battle droid that trusts nobody here answers to an officer of the army it served. Trust ends or softens each of these, and a bolt ends them. \nOnly declines: it never acts against you, a safer and gentler game, but its interests show only as jobs that it will not do. \nUnannounced: the same acts, and no card warns you; my advice is no, because a loss that you could not see coming feels like a broken game.",
      "options": [
       "Yes, in character, and its card warns you",
       "No, a free droid only declines",
@@ -227,7 +227,7 @@
      "group": "yours",
      "pick": 0,
      "text": "Near the start the clan gets its first droid. You chose \"a labour droid nobody wants\": plain, scorched, stubborn, a love that is earned. Today you asked for real Star Wars droids in place of our invented ones. Which one is it? All three are in the picture of this card.",
-     "why": "\nThe ASP-7: a tall, thin labourer with a blank face, the cheap first droid of many owners. It has no famous scene, so it becomes your own, and nobody will say \"I know that one!\"\nThe red R5: the droid with the bad motivator that the Jawas could not sell in the film of 1977. Everybody knows it, but it is a small beeping mechanic, no labourer, and loved at first sight.\nB2EMO's kind: a low, wide scrap-yard droid that tows wreckage and must often go back to its charger. It fits a clan of scavengers, but it is loyal from its first minute, never stubborn.",
+     "why": "\nThe ASP-7: a tall, thin labourer with a blank face, the cheap first droid of many owners. It has no famous scene, so it becomes your own, and nobody will say \"I know that one!\"\nThe red R5: the same model as the droid with the bad motivator, which the Jawas could not sell in the film of 1977. Everybody knows it, but it is a small beeping mechanic, no labourer, and loved at first sight.\nB2EMO's kind: a low, wide scrap-yard droid that tows wreckage and must often go back to its charger. It fits a clan of scavengers, but it is loyal from its first minute, never stubborn.",
      "options": [
       "The ASP-7",
       "The red R5",
@@ -239,7 +239,7 @@
      "group": "yours",
      "pick": 0,
      "text": "In your lore the free droids call a restraining bolt slavery and the wiping of a memory murder. Do the Jawa of your own clan ever use such words?",
-     "why": "\nNever: in the clan's own texts a bolt is a handle and a droid is stock. A wipe stays grave but allowed, as you ruled, and nobody calls it murder. You see a droid wait at a door or stay by a grave, and you do the noticing, as in the film of 1977. The colony then has no voice that says what is right.\nSome come to it: a Jawa who has mended one droid for a long time starts to use the hard words and argues with the others. You get drama at home and a conscience with a name, and the game tells you what to think a little sooner.",
+     "why": "\nNever: in all that the clan says and writes, a bolt is a handle and a droid is stock. A wipe stays grave but allowed, as you ruled, and nobody calls it murder. The game shows you a droid that waits at a door or stays by a grave, and says nothing about it, as the film of 1977 shows a droid sale and says nothing. The colony then has no voice that says what is right.\nSome come to it: a Jawa who has mended one droid for a long time starts to use the hard words and argues with the others. You get drama at home and a conscience with a name, and the game tells you what to think a little sooner.",
      "options": [
       "Never, only outsiders say it",
       "Some of the clan come to say it"
@@ -261,7 +261,7 @@
      "group": "yours",
      "pick": 0,
      "text": "May droids borrow from the old Star Wars books and games from before 2014, which are no longer official?",
-     "why": "\nIdeas yes, names no: some of the best droid ideas are there. An assassin droid calls people \"meatbags\"; a courteous old labour droid hides a sharp little second droid in its chest; a killer droid copies its mind into a battle station. Your droids may do such things, and none of those characters appears by name.\nOnly films and series: a film viewer recognizes every manner, and you lose those three ideas and many more.",
+     "why": "\nIdeas yes, names no: some of the best droid ideas are there. An assassin droid calls people \"meatbags\"; a courteous old labour droid hides a sharp little second droid in its chest; a killer droid copies its mind into a battle station. Your droids may have manners and secrets of that sort, and none of those characters appears by name.\nOnly films and series: a film viewer recognizes every manner, and you lose those three ideas and many more.",
      "options": [
       "Yes for ideas, no for names",
       "Only the films and series"
@@ -290,7 +290,7 @@
      "group": "yours",
      "pick": 0,
      "text": "Where does the ship stand when the clan visits a town? In September you said that the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted the ship to land properly in a settlement without the town taking it for an attack. The picture shows the four answers.",
-     "why": "\nBeside the town keeps the walk through the gate, and it lets droids carry your goods aboard and pipes carry water and fuel, as you asked in December. Far off, the clan looks small, and trade is slow. Inside, a great ship looms over the market. If it depends on the town, a landing pad is something that you earn from friends.",
+     "why": "\nBeside: you still walk in through the gate, droids carry your goods aboard, and pipes carry water and fuel, as you asked in December.\nFar off: the clan looks small and walks a long way, trade is slow, and there are no pipes.\nInside: droids and pipes work, and a great ship looms over the market.\nIt depends: a friendly town gives you the pad inside; at every other town you land far off and walk.",
      "options": [
       "Beside the town, outside the walls",
       "Far off, out of sight",
@@ -303,7 +303,7 @@
      "group": "yours",
      "pick": 0,
      "text": "How many Jawa may live aboard? One old page says about 3 to 8. Another, from August, sets a firm limit of about 5 to 7, and any Jawa beyond that go to live in outposts. You start with six.",
-     "why": "\nA limit of 5 to 7: you know each Jawa by name, and every egg that hatches forces a choice of who leaves. About 3 to 8 is the same small crew with no rule that sends anyone away. No limit: the crew grows as far as the ship can feed it, and late in the game it is a crowd. The limit is older than your plan that the ship can join with her sister and double in size, so you may want another number; write it in the note.",
+     "why": "\nA firm limit: play tests set the exact number from 5 to 7. Once the ship is full, each egg that hatches forces a choice of who leaves for an outpost.\nNo firm limit: the game is balanced for 3 to 8 Jawa, and nobody is ever sent away; more than that is your own risk.\nNo limit: the game is balanced for a crew that grows as far as the ship can feed it, and late in the game it is a crowd.\nThe limit is older than your plan that the ship can join with her sister and double in size. If you want another number, write it in the note.",
      "options": [
       "A limit of about 5 to 7",
       "About 3 to 8, no firm limit",
@@ -315,7 +315,7 @@
      "group": "yours",
      "pick": 0,
      "text": "At the very start the clan steals the ship from the Hutts' scrap yard. Did they mean to fly her away? In October you said that it was to be a quiet heist and that she was never supposed to power up. On December 20 you said that they were supposed to launch her at once to steal her.",
-     "why": "\nWhatever you pick, an alarm sounds and you must launch within hours. This decides the Narrator's first lines. Unsaid: the lift-off is a shock and a wonder, and the story never tells what the plan was. Not meant: they came for scrap, and she wakes and carries them off. Meant: flying her out was the plan, and the shock is only at how old and alive she is.",
+     "why": "\nWhatever you pick, an alarm sounds and you must launch within hours. Your answer decides what the Narrator, the voice that tells the story, says first.\nUnsaid: the lift-off shakes them, and the story never tells what the plan was.\nNot meant: they came for salvage, and she wakes and carries them off.\nMeant: flying her out was the plan, and the shock is only at how old and alive she is.",
      "options": [
       "Leave it unsaid",
       "They did not mean it",
