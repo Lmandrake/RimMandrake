@@ -744,81 +744,141 @@
    "name": "The Forge's Tall Tower",
    "folder": "the-forge-tower-dungeon-2026-12-23",
    "look": "look_tower.html",
-   "picture": "mockups/tower_one_turn_inside.png",
+   "picture": "mockups/tower_part_on_the_ship.png",
    "crop": [
     0,
-    0.034,
+    0,
     1,
     1
    ],
-   "idea": "Each hour of the mountain's clock takes one floor of the tower, and each hour opens the gate to the next.",
-   "play": "Climb just ahead of fire, gas, boiling water and steam, hear the old miner's report, and choose what becomes of the part at the top.",
-   "risk": "The mountain's clock must also run inside the tower, and nobody has tried that.",
+   "idea": "The tower's prize is the Forge's great magnet, worn in the ship's ring: one charge, four firings, and each one costs days and scars the hull.",
+   "play": "Climb the tower ahead of fire, gas, water and steam. Then choose when to lift buried iron, throw metal, darken a map, or darken a far base.",
+   "risk": "It must never become a bigger gun.",
    "mark": "A design only: nothing is to be built yet",
-   "start_here": "You asked for it: the plot dungeon that a wandering clan can do first, and a part that changes your ship.",
+   "start_here": "You said magnetic: the prize of the tower is now a great magnet with four firings, drawn on your ship.",
    "more": [
     {
-     "picture": "mockups/tower_part_on_the_ship.png",
+     "picture": "mockups/tower_part_four_firings.png",
      "crop": [
       0,
-      0.04,
+      0,
       1,
-      0.95
+      1
      ],
-     "text": "The part on your ship: today, fitted, running, and the ring of metal that it leaves behind."
+     "text": "The four firings. LIFT raises buried iron and wrecks under the ring. TWIST drags and throws loose metal and anyone who wears metal. PULSE kills every machine on the map. REACH kills the power of one far place."
+    },
+    {
+     "picture": "mockups/tower_one_turn_inside.png",
+     "crop": [
+      0,
+      0.034,
+      1,
+      1
+     ],
+     "text": "The tower itself stands as it was: each hour of the mountain's clock takes one floor, and each hour opens the gate to the next."
     }
    ],
    "lists": [
     {
-     "title": "What each of the nine makes of the part",
+     "title": "One charge, four firings. Each takes about four days to come back, scars the hull and lights the sky for a day",
+     "rows": [
+      [
+       "LIFT",
+       "Straight down. Iron and wrecks buried under the ring come up, torn. Only what the ring stands on, once."
+      ],
+      [
+       "TWIST",
+       "Round the ship. Loose metal and anyone in metal armour are dragged and thrown into a ring at her feet. Jawas in cloth walk through."
+      ],
+      [
+       "PULSE",
+       "The whole map. Every wire and machine dies, whole and fit to take, your own too unless it stands in a still room."
+      ],
+      [
+       "REACH",
+       "Over the horizon. One place within ten tiles loses its power for about three days. Its people are not touched."
+      ],
+      [
+       "The shield",
+       "A still room: no metal in its walls and no power line through them. On the ship it is built of floatstone, and it is small."
+      ],
+      [
+       "LIFT and digging",
+       "LIFT takes only iron, only under the ring, and tears what it raises. The mine goes anywhere, deeper, and brings things up whole."
+      ]
+     ]
+    },
+    {
+     "title": "What each of the nine makes of the engine",
      "rows": [
       [
        "Ishko",
-       "Hates it: a fire that nothing hides. He wants it cold, or run only under steam, storm or darkness."
+       "Loves the shot from ten tiles away and a map gone dark. Hates the aurora over the ship. He wants it fired under cover, and the ship gone within the day."
       ],
       [
        "Ohm",
-       "Loves the great current woken by Jawa hands, but it silences his droids. He wants a quiet room built for them."
+       "Loves the great current woken by Jawa hands, but it fells his droids. He wants the still room for them, and felled machines woken as crew."
       ],
       [
        "Oomo",
-       "Sees his own sign: a river that hangs and never spills. He wants not a drop lost, and the eggs kept cold."
+       "Fears it: the cooler of the eggs dies with every other machine. He wants the still room for the eggs."
       ],
       [
        "Mob'Unloo",
-       "Sees the clan's largest debt and the best mint on the planet. He wants every pour counted and a share set aside."
+       "Sees the clan's largest debt, and the best lever in a bargain. He wants the dark sold: repair offered to the struck place at a price."
       ],
       [
        "Rekko",
-       "Sees the greatest salvage there is. He wants only true scrap melted, never a thing that could be mended."
+       "Loves machines left whole for a better master. Hates LIFT, which tears, and every scar on the ship. He wants the scars mended at once."
       ],
       [
        "Ta'Baa",
-       "Hates its roots of fire, and loves the ring left behind at each launch. He wants short runs and quick leaving."
+       "Hates the days of waiting for a charge. He wants a firing and a launch in the same hour."
       ],
       [
        "Zizzik",
-       "Sees his altar: melt held over the clan by one thread. He wants it run always, and carelessly."
+       "Sees his altar: one field that breaks every machine. He wants it charged always, and no still room."
       ],
       [
        "Sh'kaar",
-       "Sees his sun worn on the hull. He wants the river dropped on an enemy, and weapons poured from it."
+       "Scorns a weapon that kills nobody. But TWIST takes every blaster and leaves a fight by hand, which feeds him most."
       ],
       [
        "Ozzik",
-       "Sees a prouder age come back. He wants it shown to everybody, and the ship built grander with it."
+       "Sees his own weapon, ion, at the size of a mountain. He wants it fired in sight of strangers, and the scars worn, not mended."
       ]
      ]
     }
    ],
    "questions": [
     {
-     "id": "tower.part",
-     "text": "What is the part, once it is on your ship?",
+     "id": "tower.kill",
+     "text": "When a PULSE or a REACH kills a machine, is the machine broken or destroyed?",
+     "why": "Your words were \"blow out\"; your lore says that ion leaves its target fit to salvage.",
      "options": [
-      "A river of melted metal that hangs in the ring and is poured",
-      "A great burner that looks out through a gap in the hull",
-      "Something else: I will say what"
+      "Broken and whole: it stays dead until a hand mends it with a part",
+      "Destroyed: it burns out and leaves scrap"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.life",
+     "text": "Does the engine wear out?",
+     "why": "Each firing blues one of its 25 seats for good.",
+     "options": [
+      "No: the blue seats are a record only",
+      "Yes: after 25 firings it is dead until the clan returns to the Forge"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.learn",
+     "text": "May an enemy learn to shield itself? Nobody ever answers with greater numbers.",
+     "options": [
+      "Only the Empire: after it has lost one base, its later bases keep one still room",
+      "Nobody learns"
      ],
      "pick": 0,
      "group": "yours"
@@ -840,17 +900,6 @@
      "options": [
       "Only the tower's own work",
       "The whole mountain, for ever"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
-    {
-     "id": "tower.guards",
-     "text": "Your old page gives the tower the fire machines as guards. May it have no guards at all?",
-     "options": [
-      "No guards: the clock is the danger",
-      "The machines clear what stands in their way, and never hunt",
-      "True guards"
      ],
      "pick": 0,
      "group": "yours"
@@ -929,6 +978,59 @@
      ],
      "pick": 0,
      "group": "canon"
+    },
+    {
+     "id": "tower.part",
+     "text": "What is the part, once it is on your ship?",
+     "why": "You said on Dec 24: magnetic, and \"All three, plus pulling up buried metal\".",
+     "options": [
+      "The Forge's great magnet, with four firings: lift, twist, pulse and reach",
+      "Something else: I will say what"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "tower.guards",
+     "text": "May the tower have no guards at all?",
+     "options": [
+      "No guards: the clock is the danger",
+      "The machines clear what stands in their way, and never hunt",
+      "True guards"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "why": "You settled this on Dec 24: the clock is the danger."
+    },
+    {
+     "id": "tower.liftmetal",
+     "text": "LIFT raises only what a magnet takes: iron, and things made of iron. No other deposit answers it.",
+     "options": [
+      "Yes, iron only",
+      "Every metal answers"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "tower.stillroom",
+     "text": "Any wall that is not metal makes a still room. The ship uses floatstone only because it weighs little.",
+     "options": [
+      "Yes, any wall that is not metal",
+      "Only floatstone shields"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "tower.hub",
+     "text": "The hub of the ship is never touched by a firing, so the ship can always take off.",
+     "options": [
+      "Yes, the hub is safe",
+      "No, the hub must be shielded like any room"
+     ],
+     "pick": 0,
+     "group": "settled"
     }
    ]
   },
