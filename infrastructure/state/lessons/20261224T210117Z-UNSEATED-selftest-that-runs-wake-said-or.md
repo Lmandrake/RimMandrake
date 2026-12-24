@@ -1,0 +1,1 @@
+A selftest that runs a wake, said or owed view reads and folds the real ledger (69 MB, ~2 s a fold) unless it binds RIMFLOW_LEDGER to an empty ledger of its own; selftest_seat_restart folded it 39 times (153 s -> 6 s once bound, 2026-12-24). Before calling a rimflow selftest slow by nature, profile it for model.replay/_fold under said._ledger, owed or _compact_owed.
