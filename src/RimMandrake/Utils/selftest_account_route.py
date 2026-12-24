@@ -326,6 +326,54 @@ def t_a_vault_in_use_shares_sessions_and_transcripts():
     check(n + ": the idle share then merges the rest", res["ok"] and (v / "rm-guard").is_symlink(), res)
 
 
+def t_a_real_skills_folder_in_a_vault_becomes_the_link():
+    # 2026-12-23 Archmagi [measured]: Claude Code had made ~/.claude-accounts/steven/skills by itself (synced/ and
+    # .trash/ only) before the vault was shared. share() left it real while the vault was in use, so every window routed
+    # there had no personal skill: the Conductor's question-card answered "Unknown skill".
+    n = "a-real-skills-folder-in-a-vault-becomes-the-link"
+    v = ACC / "lukas"
+
+    def skill(folder, text):
+        folder.mkdir(parents=True)
+        (folder / "SKILL.md").write_text(text)
+
+    for label, users in (("in use", [4242]), ("idle", [])):
+        world()
+        repo = TMP / "home" / "owning_repo"
+        skill(repo / "question-card", "the repo's")
+        skill(repo / "handoff", "the repo's")
+        (HOME / "skills").mkdir()
+        for s in ("question-card", "handoff"):
+            (HOME / "skills" / s).symlink_to(repo / s)
+        skill(HOME / "skills" / "synced" / "acc-system" / "pdf", "system's")
+        skill(v / "skills" / "synced" / "acc-lukas" / "pdf", "lukas's")
+        skill(v / "skills" / ".trash" / "1-x" / "old", "trash")
+        skill(v / "skills" / "only-here", "only the vault")
+        skill(v / "skills" / "handoff", "the vault's own copy")
+        (v / "skills" / "question-card").symlink_to(repo / "question-card")
+        res = AR.share("lukas", users_fn=lambda a: users)
+        p = v / "skills"
+        check(n + ": %s: the folder is a link to ~/.claude's" % label,
+              p.is_symlink() and os.path.realpath(p) == os.path.realpath(HOME / "skills"), res)
+        check(n + ": %s: a personal skill is seen through the vault" % label,
+              (p / "question-card" / "SKILL.md").is_file() and (p / "handoff" / "SKILL.md").read_text() == "the repo's",
+              sorted(os.listdir(p)))
+        kept = {q: (HOME / "skills" / q).read_text() for q in (
+            "synced/acc-system/pdf/SKILL.md", "synced/acc-lukas/pdf/SKILL.md", ".trash/1-x/old/SKILL.md",
+            "only-here/SKILL.md") if (HOME / "skills" / q).is_file()}
+        check(n + ": %s: what only the vault held is kept" % label,
+              list(kept.values()) == ["system's", "lukas's", "trash", "only the vault"], kept)
+        own = HOME / "skills.from-lukas" / "handoff" / "SKILL.md"
+        check(n + ": %s: a skill both hold stays ~/.claude's; the vault's copy is kept beside the skills folder" % label,
+              own.is_file() and own.read_text() == "the vault's own copy"
+              and not list((HOME / "skills").glob("*.from-*")), sorted(os.listdir(HOME)))
+        check(n + ": %s: nothing is written into the repo a skill links to" % label,
+              sorted(str(q.relative_to(repo)) for q in repo.rglob("*") if q.is_file())
+              == ["handoff/SKILL.md", "question-card/SKILL.md"]
+              and (repo / "handoff" / "SKILL.md").read_text() == "the repo's", sorted(repo.rglob("*")))
+        check(n + ": %s: no working folder is left" % label, not list(ACC.glob(".shared-*")), list(ACC.glob(".shared-*")))
+
+
 def t_a_resume_starts_on_its_sessions_account():
     # 2026-12-23 [measured]: Claude Code 2.1.352 refuses `-p --resume` on another account than the session's own
     # ("This session was started with another account"): the fresh reader's repair, read on lukas, failed on the route.
@@ -813,6 +861,7 @@ def main():
     t_a_vault_keeps_the_onboarding_state()
     t_no_merge_under_a_live_process()
     t_a_vault_in_use_shares_sessions_and_transcripts()
+    t_a_real_skills_folder_in_a_vault_becomes_the_link()
     t_a_resume_starts_on_its_sessions_account()
     t_the_plan_switch_writes_the_route_not_use()
     t_the_old_switch_stays_the_fallback()

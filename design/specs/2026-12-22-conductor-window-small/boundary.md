@@ -49,6 +49,10 @@ Offline simulation: no. The savings are a reading of a real start; the tests use
 - **every-door-to-the-window-passes-the-settings-and-no-other-seat-gets-them.** A detached run or role
   run (`RM_ROLE_UNIT` set) keeps every tool and skill. So does the window of the seat MESSENGER, and so does a `claude -p` that a
   command of the Conductor window starts.
+- **a-kept-skill-the-window-will-not-have-is-named.** At each start, a skill of `KEEP_SKILLS` that stands neither in the
+  `skills` folder of the account that the window starts on nor in the repo is named in a red line in the terminal and in
+  one NEEDS CONDUCTOR line in the Conductor log, with the folder and the repair. The window still starts.
+  `conductor_window.py check` exits 1 on the same reading.
 - **a-window-with-no-settings-file-still-starts-and-says-so.** When `conductor_window.py settings` fails, the window
   starts with every tool and skill, and a red line in its terminal says so.
 - **a-long-result-keeps-its-start-its-end-and-a-path-to-the-whole.** A Bash result past `OUTPUT_CAP` (8,000 characters)

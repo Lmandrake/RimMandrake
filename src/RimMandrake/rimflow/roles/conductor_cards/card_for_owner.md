@@ -19,7 +19,7 @@ What reaches the user: `design/RimMandrake/delegation_policy.md` §2 and §6.
 
 ## How to ask
 - Write a detailed question about code in Simplified Technical English: sentences under 20 words, active voice, one
-  idea each, one plain word for one thing, no coined term (the `clear-findings` skill).
+  idea each, one plain word for one thing, no coined term (rules: `~/dev/MandrakeWorkflows/skills/clear-findings/FINDING.md`).
 - Each number has its word (MEASURED, ESTIMATE or UNMEASURED) and comes from a reading you took now.
 - Before you claim that the user has not said or decided a thing, read the words:
   `python3 src/RimMandrake/rimflow/seat_restart.py words --seat CONDUCTOR`, or the OWNER shard. A note is not evidence

@@ -99,13 +99,19 @@ as before."
   stops the window. 2026-12-22 8:59 PM PST on Archmagi [measured]: the Conductor's restart from lukas to system waited at
   "Do you trust this folder?", because the system vault had no entry for `/home/mandrake/rm/bench`.
 - **no-merge-under-a-live-process.** While a Claude process runs with A's vault, `share(A)` merges none of the vault's
-  own entries but `sessions` and `projects`; the route then still points new processes at the vault and says so.
+  own entries but `sessions`, `projects` and `skills`; the route then still points new processes at the vault and says so.
 - **a-vault-in-use-shares-sessions-and-transcripts.** While a process runs with A's vault, `share(A)` still turns the
   vault's `sessions` and `projects` into links to `~/.claude`: it hard-links every file there, swaps the folder for the
   link, then takes what was written between the two. A transcript a process holds or appends by path stays one file;
   a clash keeps both. Readers of `~/.claude` then see the window (2026-12-23 on Archmagi [measured]: the plan routed
   to steven while HanSolo runs used that vault, the restarted Conductor window started in the vault's own `sessions`,
   and the Dispatcher failed the restart, incident seats-20261223143654).
+- **a-real-skills-folder-in-a-vault-becomes-the-link.** Claude Code makes `skills/` (its own `synced/` and `.trash/`) in
+  a vault that has none. `share(A)` turns that folder into the link to `~/.claude/skills`, also while a process runs with
+  A's vault, and keeps in `~/.claude/skills` what only the vault held. A skill that both hold stays the one of
+  `~/.claude`; the vault's copy goes to `~/.claude/skills.from-A`, never into the repo that the link of
+  `~/.claude/skills` leads to. 2026-12-23 on Archmagi [measured]: a vault in use kept its real folder, so each window
+  routed there listed 50 skills of 74, and `question-card` answered "Unknown skill".
 - **a-resume-starts-on-its-sessions-account.** `resume_env()` puts a `claude -p --resume` on the account the session's
   transcript names (the login with no `CLAUDE_CONFIG_DIR` and no reroute, else that account's vault), and leaves the
   launch as it was when the account cannot be told or cannot carry a process. The Claude fresh reader's repair uses it.

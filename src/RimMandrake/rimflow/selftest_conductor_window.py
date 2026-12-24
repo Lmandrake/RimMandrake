@@ -140,6 +140,36 @@ def t_every_door_to_the_window_passes_the_settings_and_no_other_seat_gets_them()
     check(args.count("--settings") == 1 and "/his/own.json" in args, "a caller's own settings file stands", args)
 
 
+def t_a_kept_skill_the_window_will_not_have_is_named():
+    """2026-12-23 on Archmagi: the account folder of the window held Claude Code's own synced/ alone, and nothing said that
+    question-card and handoff were gone."""
+    fixture()
+    full, bare = os.path.join(TMP, "acct_full"), os.path.join(TMP, "acct_bare")
+    for n in CW.KEEP_SKILLS:
+        put(os.path.join(TMP, "personal", n, "SKILL.md"))
+    os.makedirs(full, exist_ok=True)
+    os.symlink(os.path.join(TMP, "personal"), os.path.join(full, "skills"))
+    put(os.path.join(bare, "skills", "synced", "acc1", "handoff", "SKILL.md"))
+    log = os.path.join(TMP, "conductor_log.md")
+    put(log)
+    args, out = start(WINDOW, CLAUDE_CONFIG_DIR=full, RM_CONDUCTOR_LOG=log)
+    with open(log, encoding="utf-8") as f:
+        check("--settings" in args and "!!!" not in out and f.read() == "", "a window that has every kept skill says nothing", out)
+    args, out = start(WINDOW, CLAUDE_CONFIG_DIR=bare, RM_CONDUCTOR_LOG=log)
+    with open(log, encoding="utf-8") as f:
+        logged = f.read()
+    for what, text in (("terminal", out), ("Conductor log", logged)):
+        check("question-card" in text and "handoff" in text and os.path.join(bare, "skills") in text,
+              "the %s names the missing skills and the account folder" % what, text)
+    check(" NEEDS CONDUCTOR: " in logged and "using-rimflow" not in logged, "a skill that the repo holds is not named", logged)
+    check("--settings" in args and args[-len(WINDOW):] == WINDOW, "the window still starts, with its settings", args)
+    for folder, rc in ((full, 0), (bare, 1), (os.path.join(TMP, "acct_none"), 1)):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "conductor_window.py"), "check"], capture_output=True, text=True,
+                           env=dict(os.environ, CLAUDE_CONFIG_DIR=folder), timeout=300)  # budget: class=selftest
+        check(r.returncode == rc and ("question-card" in r.stdout) == bool(rc), "`check` on %s exits %d" % (
+            os.path.basename(folder), rc), r.stdout + r.stderr)
+
+
 def t_a_window_with_no_settings_file_still_starts_and_says_so():
     fixture()
     put(os.path.join(TMP, "a_file"))
@@ -217,6 +247,7 @@ def main():
              t_only_the_kept_skills_are_listed_and_none_is_switched_off,
              t_every_skill_a_conductor_page_names_is_kept,
              t_every_door_to_the_window_passes_the_settings_and_no_other_seat_gets_them,
+             t_a_kept_skill_the_window_will_not_have_is_named,
              t_a_window_with_no_settings_file_still_starts_and_says_so,
              t_a_long_result_keeps_its_start_its_end_and_a_path_to_the_whole,
              t_a_result_is_left_alone_when_a_cut_would_lose_or_gain_nothing,

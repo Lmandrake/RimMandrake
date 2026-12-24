@@ -3,6 +3,9 @@
 
   conductor_window.py settings   write the settings file for this window and print its path (claude_bounded.sh passes it as
                                  `--settings <path>` when the Conductor window starts; no other seat or run gets it)
+                                 and names each skill of KEEP_SKILLS that the window will not have (check)
+  conductor_window.py check      exit 1 when the account folder of this environment (CLAUDE_CONFIG_DIR, else ~/.claude) and
+                                 the repo lack a skill of KEEP_SKILLS, naming each
   conductor_window.py cap        the PostToolUse hook that the settings file registers for Bash: a long result becomes its
                                  start, its end and the path of the whole output
 
@@ -13,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -27,7 +31,7 @@ DROP_TOOLS = ("Agent", "Workflow", "ScheduleWakeup", "ReportFindings", "Notebook
 KEEP_SKILLS = frozenset((
     "question-card", "handoff", "night-shift-orchestration", "effort-high", "effort-medium", "effort-low",
     "rimflow-operations", "using-rimflow", "clone-landing-commits", "using-stevedesktop", "rimworld-review-sheets",
-    "deciding-and-superseding", "clear-findings"))
+    "deciding-and-superseding"))
 
 # The skills inside Claude Code itself: no folder lists them (read from the skill listing of 2.1.352).
 BUNDLED = ("dataviz", "update-config", "keybindings-help", "code-review", "simplify", "ship-local", "steward",
@@ -72,13 +76,51 @@ def _already_set(repo, config_dir):
     return out
 
 
+def _config_dir():
+    return os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
+
+
+def _own(repo, config_dir):
+    """-> the skills that a window of this account folder calls by their bare name."""
+    return (set(_names(os.path.join(config_dir, "skills"))) | set(_names(os.path.join(repo, ".claude", "skills")))
+            | set(_names(os.path.join(repo, ".claude", "commands"), md=True)))
+
+
+def unseen(repo=REPO, config_dir=None):
+    """-> one line that names each skill of KEEP_SKILLS that a window on this account folder will not have, or None."""
+    config_dir = config_dir or _config_dir()
+    lost = sorted(KEEP_SKILLS - _own(repo, config_dir))
+    if not lost:
+        return None
+    folder = os.path.join(config_dir, "skills")
+    return ("the Conductor window has no skill %s: a call answers \"Unknown skill\". Not in %s (%s) and not in %s. "
+            "Repair: `python3 src/RimMandrake/Utils/account_route.py share <account>` makes an account's folder the link "
+            "to ~/.claude/skills; a skill that ~/.claude/skills lacks too needs its link there."
+            % (", ".join(lost), folder, "a link to " + os.path.realpath(folder) if os.path.islink(folder) else
+               "the account's own folder" if os.path.isdir(folder) else "no such folder",
+               os.path.join(repo, ".claude", "skills")))
+
+
+def say_unseen(**kw):
+    """The start check: a skill that the window will not have is one red line in its terminal and one NEEDS CONDUCTOR line
+    in the Conductor log. It never stops the window."""
+    try:
+        text = unseen(**kw)
+        if not text:
+            return
+        sys.stderr.write("\033[1;31m!!! conductor_window: %s\033[0m\n" % text)
+        sys.path.insert(0, HERE)
+        import detached_helper
+        detached_helper.conductor_line(text, time.time(), head="NEEDS CONDUCTOR")
+    except Exception as e:  # noqa: BLE001 - this step never stops a window
+        sys.stderr.write("!!! conductor_window: the skill check did not finish: %s: %s\n" % (type(e).__name__, e))
+
+
 def settings(repo=REPO, config_dir=None):
     """-> the settings of this window, from the skills that stand on this machine now: a new skill is hidden at the next
     start until KEEP_SKILLS names it."""
-    config_dir = config_dir or os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
-    names = set(BUNDLED) | set(_names(os.path.join(config_dir, "skills")))
-    names |= set(_names(os.path.join(repo, ".claude", "skills")))
-    names |= set(_names(os.path.join(repo, ".claude", "commands"), md=True))
+    config_dir = config_dir or _config_dir()
+    names = set(BUNDLED) | _own(repo, config_dir)
     for d in _folders(os.path.join(config_dir, "skills", "synced")):
         names |= {"anthropic-skills:" + n for n in _names(d)}
     hide = names - KEEP_SKILLS - _already_set(repo, config_dir)
@@ -150,8 +192,14 @@ def cap(event, folder=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("settings", "cap"))
-    if ap.parse_args(argv).verb == "settings":
+    ap.add_argument("verb", choices=("settings", "check", "cap"))
+    verb = ap.parse_args(argv).verb
+    if verb == "check":
+        text = unseen()
+        print(text or "every skill of KEEP_SKILLS stands in %s or in the repo" % os.path.join(_config_dir(), "skills"))
+        return 1 if text else 0
+    if verb == "settings":
+        say_unseen()
         print(write_settings())
         return 0
     try:

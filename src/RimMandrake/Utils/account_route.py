@@ -35,7 +35,9 @@ from pathlib import Path
 KEEP = (".credentials.json", ".claude.json", "backups", "capture.json")   # the account's own; never shared
 # What a reader of ~/.claude needs to see a window: its session file and its transcript. Shared even while the vault is
 # in use (share_live): 2026-12-23 a routed Conductor window in an unshared vault was invisible to the Dispatcher.
-LIVE_SHARED = ("sessions", "projects")
+# And skills: Claude Code makes the folder by itself in a vault that has none, and a window that starts there has no
+# personal skill (2026-12-23: the Conductor's question-card, "Unknown skill").
+LIVE_SHARED = ("sessions", "projects", "skills")
 LIVE_PLAN_DIR = "/mnt/d/ClaudeWork/rimmandrake/switching_plan"           # account_actuator.LIVE_OUT
 
 
@@ -354,6 +356,25 @@ def _share_live(src: Path, dst: Path, account: str, moved: list) -> None:
         raise OSError("%s was made again at every try" % src)
 
 
+def _set_own_skills_aside(src: Path, dst: Path, account: str, moved: list) -> None:
+    """A skill of the vault's own skills folder src that dst (~/.claude/skills) has by the same name leaves src: dst's
+    stands, the vault's copy is kept in ~/.claude/skills.from-<account>, so it is neither listed as a second skill nor
+    written into the repo that dst's link leads to. synced and the dot folders are Claude Code's own: they merge."""
+    own = None
+    for p in sorted(src.iterdir()):
+        to = dst / p.name
+        if p.name == "synced" or p.name.startswith(".") or not (to.exists() or to.is_symlink()):
+            continue
+        if p.is_symlink() and os.path.realpath(p) == os.path.realpath(to):
+            p.unlink()
+            continue
+        if own is None:
+            own = _aside(dst, account)
+            own.mkdir()
+        os.rename(p, own / p.name)
+        moved.append(str(own / p.name))
+
+
 # The first-run state of Claude Code, kept in each config dir's .claude.json: a vault without it opens every window on
 # the "Welcome to Claude Code" screen (2026-12-21 09:13 PST Fleet launch on Archmagi [measured]). The login's values
 # are copied in where the vault holds none.
@@ -426,8 +447,10 @@ def share(account: str, users_fn=None) -> dict:
                 continue
             if busy is None:
                 busy = (users_fn or (lambda a: census().get(a, [])))(account)
-            if busy and name in LIVE_SHARED and p.is_dir():
+            if p.is_dir() and (name == "skills" or (busy and name in LIVE_SHARED)):
                 try:
+                    if name == "skills":
+                        _set_own_skills_aside(p, target, account, out["merged"])
                     _share_live(p, target, account, out["merged"])
                     out["linked"].append(name)
                 except OSError as e:                    # a launch never fails for the share
