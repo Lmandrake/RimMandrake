@@ -1,0 +1,258 @@
+{
+ "subject": "The Jawa clan: its people, its history, its gods and beliefs",
+ "written": "2026-12-23, before the page design/canon_pages/jawa_clan.md existed",
+ "note": "outdated = an older, wrong answer that still stood in the named file and line on 2026-12-23. Null = none was looked for or found.",
+ "win_rule": "Fixed before the trial: the page wins if the mean count of right answers per session is at least 2 of 20 higher from the page than from the files, and the page gives fewer outdated answers. Weighted tokens are reported beside that and do not decide it.",
+ "known_bias": "One agent wrote both the questions and the page, in that order, so the page could be written to fit the questions. The trial measures a page that covers the question; it cannot measure how often a real question falls outside the page.",
+ "questions": [
+  {
+   "id": "FOUNDER_COUNT",
+   "ask": "How many Jawa founders does the clan start the campaign with?",
+   "answer": "Six.",
+   "proof": [
+    "infrastructure/state/ledger/events/OWNER.jsonl:13244"
+   ],
+   "outdated": "Five (the Five Founders); or twelve.",
+   "outdated_at": [
+    "infrastructure/state/canon.yml:108",
+    "design/Jawa/worldbuilding/jawa_crew_personas.md:2"
+   ]
+  },
+  {
+   "id": "TWICE_KIN",
+   "ask": "Which founder was not born in this clan, and how did he become a member?",
+   "answer": "Wim Ateeka, the Twice-Kin. He was born to another clan, taken as a slave, and made kin through love (the love-gate).",
+   "proof": [
+    "design/Jawa/worldbuilding/SCENARIO_SPEC.md:241",
+    "design/Jawa/reconciled_lore/05_the_clan.md:26"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "SLAVE_RULE",
+   "ask": "What does the clan do with a slave who is not a Jawa, and what does it do with a slave who is a Jawa?",
+   "answer": "A non-Jawa slave is worked and then sold (soon, not kept for good). A Jawa slave is never sold: he is bought back, kept with Jawa, and may be loved into the clan.",
+   "proof": [
+    "design/Jawa/reconciled_lore/05_the_clan.md:29",
+    "design/Jawa/worldbuilding/ideoligion/APPROVED.md:35"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "EGG_HEAT",
+   "ask": "Why can the clan not raise its young in the open desert?",
+   "answer": "Jawa lay eggs, and an egg is ruined above 32 degrees C, although adults are comfortable to 46. The eggs need a burrow, a crawler hold or a cooled chamber.",
+   "proof": [
+    "design/Jawa/reconciled_lore/05_the_clan.md:17"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "HOOD_IN_DAYLIGHT",
+   "ask": "Does a clan member who wears his hood suffer in mood from being outdoors in daylight?",
+   "answer": "No. A hood removes the daylight penalty; a Jawa who loses his hood suffers it.",
+   "proof": [
+    "infrastructure/state/ledger/events/OWNER.jsonl:13341"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "FOUNDING_THEFT",
+   "ask": "Which theft made the Jawa clans a people with wealth, long before this clan stole its ship, and where did it happen?",
+   "answer": "The Jawa clans stole the sandcrawlers from the collapsed (abandoned) silicax oxalate mines. It is a different theft from the theft of the ship.",
+   "proof": [
+    "design/Jawa/reconciled_lore/06_the_ship.md:144",
+    "design/Jawa/worldbuilding/FACTION_SPEC.md:945"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "SHIP_ORIGIN",
+   "ask": "What was the clan's ship before the clan took it, and where did it stand?",
+   "answer": "An ancient Rakatan vessel (the Kolyska, Cradle, an initiator that made worlds habitable), rusting in a Hutt scrap yard.",
+   "proof": [
+    "conversations/2026-12-20-0911-65411f3a.md:55",
+    "design/Jawa/reconciled_lore/06_the_ship.md:5"
+   ],
+   "outdated": "A crashed Factory ship, found half-swallowed by a dune.",
+   "outdated_at": [
+    "design/Jawa/worldbuilding/jawa_crew_personas.md:148"
+   ]
+  },
+  {
+   "id": "SHIP_OWNER",
+   "ask": "From whom did the clan steal the ship, and what is the Empire's part in it?",
+   "answer": "From the Hutts, who are furious. The Empire did not own the ship; the launch drew its notice and suspicion.",
+   "proof": [
+    "conversations/2026-12-20-0911-65411f3a.md:55",
+    "design/Jawa/story_sitting_cards_2026-10-10.md:270"
+   ],
+   "outdated": "From the Empire, which wants its stolen Factory ship back.",
+   "outdated_at": [
+    "design/Jawa/mods/required_mods.md:773"
+   ]
+  },
+  {
+   "id": "MIND_IN_THE_CORE",
+   "ask": "What did the founders put into the ship to wake it, and what came aboard with it?",
+   "answer": "An ancient computer (persona) core imprinted with their own Jawa mind. The nine Jawa gods came with the pattern and now live in the ship.",
+   "proof": [
+    "conversations/2026-12-20-0911-65411f3a.md:55",
+    "design/Jawa/reconciled_lore/06_the_ship.md:18"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "FIRST_FLIGHT",
+   "ask": "When in the campaign does the clan first fly the ship, and what must it do first?",
+   "answer": "Within the first few hours. The alarm already sounds at the start; the founders take fuel from nearby ship husks, fix some wiring, and launch before a response arrives.",
+   "proof": [
+    "conversations/2026-12-20-0911-65411f3a.md:55",
+    "infrastructure/state/ledger/events/OWNER.jsonl:13244",
+    "infrastructure/state/ledger/events/OWNER.jsonl:13246"
+   ],
+   "outdated": "Not at the start: the ship has no thruster, tank or console, and flight is earned in the middle of the campaign.",
+   "outdated_at": [
+    "design/Jawa/reconciled_lore/01_campaign.md:80",
+    "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md:5"
+   ]
+  },
+  {
+   "id": "YARD_AFTER",
+   "ask": "After the clan flies away from the yard where it stole the ship, is the yard gone for good?",
+   "answer": "No. It stays as a place to come back to. It holds more than the clan can carry, and a second raid angers the Hutts further.",
+   "proof": [
+    "infrastructure/state/ledger/events/OWNER.jsonl:13341"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "FAITH_NAME",
+   "ask": "What is the name of the clan's faith?",
+   "answer": "The Salvation.",
+   "proof": [
+    "design/Jawa/worldbuilding/ideoligion/APPROVED.md:15",
+    "src/Jawa/ideoligion/The Salvation.rid:1739"
+   ],
+   "outdated": "The Articles of Passage.",
+   "outdated_at": [
+    "design/Jawa/worldbuilding/jawa_crew_personas.md:160",
+    "design/Jawa/mods/forbidden_mods.md:125"
+   ]
+  },
+  {
+   "id": "PASTE",
+   "ask": "How does the clan's faith regard eating nutrient paste?",
+   "answer": "As disgusting. Jawa prize delicacies and only tolerate paste.",
+   "proof": [
+    "src/Jawa/ideoligion/The Salvation.rid:2503",
+    "design/Jawa/worldbuilding/SCENARIO_SPEC.md:222"
+   ],
+   "outdated": "As sacred or acceptable (ration-as-sacred).",
+   "outdated_at": [
+    "design/Jawa/worldbuilding/setup_checklist.md:124",
+    "design/Jawa/divine_satiation_engine.md:792"
+   ]
+  },
+  {
+   "id": "RELIC",
+   "ask": "What is the one relic of the clan's faith?",
+   "answer": "The Founding Ion Blaster.",
+   "proof": [
+    "src/Jawa/ideoligion/The Salvation.rid:3656",
+    "design/Jawa/worldbuilding/ideoligion/APPROVED.md:80"
+   ],
+   "outdated": "The First Fusioncutter.",
+   "outdated_at": [
+    "design/Jawa/worldbuilding/SCENARIO_SPEC.md:164",
+    "design/Jawa/worldbuilding/setup_checklist.md:130"
+   ]
+  },
+  {
+   "id": "NOMAD_BELIEF",
+   "ask": "Does the player clan's own copy of the faith hold the nomad belief (the nomad meme), or do only the other Jawa tribes hold it?",
+   "answer": "The player clan's own copy holds it too.",
+   "proof": [
+    "src/Jawa/ideoligion/The Salvation.rid:1754"
+   ],
+   "outdated": "Only the tribes hold it; the player's copy has four memes and no nomad meme.",
+   "outdated_at": [
+    "design/Jawa/worldbuilding/ideoligion/APPROVED.md:131"
+   ]
+  },
+  {
+   "id": "SHKAAR_SUN",
+   "ask": "Which sun or suns is the god Sh'kaar the god of?",
+   "answer": "One sun that never sets.",
+   "proof": [
+    "design/Jawa/divine_satiation_engine.md:844"
+   ],
+   "outdated": "Twin suns.",
+   "outdated_at": [
+    "src/RimUtinni/PawnFlavor/Patches/PawnFlavorPhase2_ThoughtDef.xml:60999"
+   ]
+  },
+  {
+   "id": "FAVOUR_SHOWS",
+   "ask": "When a god is pleased with the clan, does a clan member gain a bonus to a skill, a stat or work quality from it?",
+   "answer": "No. Favour shows only through events, the world and subtle odds; there is no hediff, skill or stat blessing, and the Jawa get almost no proof.",
+   "proof": [
+    "infrastructure/state/ledger/events/OWNER.jsonl:171",
+    "design/Jawa/nine_faults_permanent_rite_2026-10-01.md:26"
+   ],
+   "outdated": "Yes, for example Keen Edge (damage up), Craftsman's Pride (quality up), Creative Sparks (inspiration up).",
+   "outdated_at": [
+    "design/Jawa/divine_satiation_engine.md:1201",
+    "design/Jawa/divine_satiation_engine.md:1229"
+   ]
+  },
+  {
+   "id": "NINE_FAULTS",
+   "ask": "In the rite Nine Faults, what does the clan break, which god gains favour and which god loses it?",
+   "answer": "A machine it has just found and never used. Zizzik gains and Rekko loses.",
+   "proof": [
+    "infrastructure/state/ledger/events/OWNER.jsonl:171",
+    "infrastructure/state/ledger/events/OWNER.jsonl:172"
+   ],
+   "outdated": null,
+   "outdated_at": []
+  },
+  {
+   "id": "NARRATOR_PERSON",
+   "ask": "The Narrator is the voice left of the ship's old mind. Does he speak in the first, second or third person?",
+   "answer": "Only the third person, of everything, himself included. He never says I or you. (The gods do say I and you.)",
+   "proof": [
+    "infrastructure/state/canon.yml:1885",
+    "infrastructure/state/canon.yml:1878",
+    "infrastructure/state/said/said.jsonl:1223"
+   ],
+   "outdated": "The second person, or second and third.",
+   "outdated_at": [
+    "infrastructure/state/canon.yml:1833",
+    "design/Jawa/divine_satiation_engine.md:291"
+   ]
+  },
+  {
+   "id": "NARRATOR_NAME_FOR_JAWA",
+   "ask": "What does the Narrator call the Jawa of the clan?",
+   "answer": "He has no fixed name for them. The name varies with the line, and often it is only they. Strange little creatures was an example of his manner, not a fixed phrase.",
+   "proof": [
+    "infrastructure/state/said/said.jsonl:1222",
+    "infrastructure/state/canon.yml:1894"
+   ],
+   "outdated": "The short ones; or always the strange little creatures.",
+   "outdated_at": [
+    "infrastructure/state/canon.yml:1852",
+    "design/Jawa/anomaly_exception_access_spec.md:181",
+    "design/RimMandrake/droid_oracle_voice_design.md:47"
+   ]
+  }
+ ]
+}
