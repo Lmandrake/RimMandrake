@@ -3401,7 +3401,7 @@
    "name": "The Spire and the War Lab",
    "folder": "spire-and-war-lab-deep-pass-2026-12-24",
    "picture": "mockups/spire_cut_four_times.png",
-   "new": "Two dungeons on one road: the codes from the tower of light open the frozen battle under the ice.",
+   "new": "Three new questions at the end of the card: does the War Lab wake room by room, can a woken builder be kept, and may one of the first Helix come home?",
    "idea": "The Spire is a needle filling with red from the bottom, one floor short of the open sun; the crew carries the noon down it, floor by floor, to the foot, where the codes are.",
    "play": "Open each iris and leave a Jawa to guard it; the codes open the War Lab.",
    "risk": "Not checked: real sunlight on indoor floors.",
@@ -3421,6 +3421,39 @@
       0.66
      ],
      "text": "The War Lab from above. Everything stands still, white with frost. The rooms round the outside are the wings; blue marks a door that shut in time."
+    },
+    {
+     "question": "spire.wake",
+     "picture": "mockups/second_lab_the_pulse.png",
+     "crop": [
+      0,
+      0.085,
+      1,
+      0.93
+     ],
+     "text": "The first hall, three times: the core is seated; the hall warms and wakes (red and bright green); the crew shuts its door and it freezes again."
+    },
+    {
+     "question": "spire.builders",
+     "picture": "mockups/second_lab_gate_and_flight.png",
+     "crop": [
+      0.019,
+      0.115,
+      0.632,
+      0.988
+     ],
+     "text": "The War Lab at its gate (yellow, bottom). The white dots are the frozen staff, caught on their way to it."
+    },
+    {
+     "question": "spire.heir",
+     "picture": "mockups/second_spire_foot.png",
+     "crop": [
+      0.019,
+      0.079,
+      0.556,
+      0.61
+     ],
+     "text": "The bottom floor of the Spire: the seven seated figures (tan dots, top) behind their door, and sentries grown over with red round the pool."
     }
    ],
    "links": [
@@ -3428,6 +3461,11 @@
      "folder": "spire-and-war-lab-deep-pass-2026-12-24",
      "file": "DEEP_PASS.md",
      "text": "The plan in words: near its end, \"Canon I would change\" lists three smaller changes to your lore beside these questions"
+    },
+    {
+     "folder": "spire-and-war-lab-deep-pass-2026-12-24",
+     "file": "SECOND_PASS.md",
+     "text": "The second pass in words (the newest questions come from it)"
     }
    ],
    "questions": [
@@ -3463,15 +3501,49 @@
       "Yes, the safe choice kills them too",
       "No, the fire cannot reach them"
      ]
+    },
+    {
+     "id": "spire.wake",
+     "group": "yours",
+     "pick": 0,
+     "text": "May the War Lab wake room by room, as warmth reaches each room, and not all at once?",
+     "why": "\n\nThe place: the War Lab is a laboratory of the Forsaken, the old builders who made this world, under the ice. A fight between the builders, their machines and their enemy's growth (living flesh that spreads) stopped there in one instant, and cold still holds it, white and still. Its halls lie inside an inner wall, round a sealed chamber at the centre. Your crew wakes the lab by plugging an old computer core into a socket in a small room of the outer ring, just outside that wall. That cannot be undone, and it starts a 15-day countdown: if you have not reached the centre by then, the enemy's beasts held there break out anyway. Your older plan says only that the lab's guardians then come online, and not how.\n\nYes: a thing wakes when its room grows warm enough: the enemy's growth above 40 degrees below zero, people and machines above 5 below (numbers to be tuned). The plugged-in core heats its small room, a great door in the inner wall opens, and the first hall beside it wakes first. Your doors, heaters and cold lamps decide what wakes next. Standing close beside a still figure wakes that one too. A hall you leave cold stays frozen with its guns and fighters in it. Later, when you have decided at the centre what becomes of the enemy, its beasts break out and make for the lab's gate, and you can warm that hall as they pass, so that it fights them for you. Cost: the walk in gets easier, because a patient crew can creep past much of the fight.\n\nNo: everything behind the inner wall wakes when the computer core is plugged in, and the walk in is a fight. The frozen staff out in the outer ring still wake only if warmed. You can still stop a woken hall by cooling it, with cold lamps that you carry and with one lever that freezes the whole lab for an hour, once. You lose the quiet walk and the choice of what wakes first.\n\nMy pick: yes. The crew then chooses the order in which the stopped fight starts again.",
+     "options": [
+      "Yes, warmth wakes room by room",
+      "No, it all wakes at once"
+     ]
+    },
+    {
+     "id": "spire.builders",
+     "group": "yours",
+     "pick": 0,
+     "text": "If your crew wakes one of the frozen builders in the War Lab, can it keep that builder?",
+     "why": "\n\nThe place: the War Lab is a laboratory of the Forsaken, the old builders, where cold has held everything still since a fight inside it. About 125 of its staff stand in it, frozen alive: most in the corridor, caught running for the gate, and a few asleep behind a shut door. The few asleep are the sleepers of the fire question above. Your history puts this old generation only here; the sleepers you meet in the Forsaken vaults, another dungeon of this page, are their far later descendants. Warmth wakes them, like everything else.\n\nNo: a woken one runs for the gate, and nothing you do stops or holds them. On the frozen ground outside, the cold takes them again, and they stand there white for good. None can be kept awake, questioned, recruited or taken aboard, so waking one never gives you a companion or a captive, and no builder of this older generation ever joins your story. This does not touch the sleepers of the vaults.\n\nYes: warm a small room and hold one of them in it, and you have a living builder of the old empire as a prisoner for as long as you keep them warm. Their speech can be followed only as far as your crew has learned to read the old decorated urns, where the builders' knowledge was kept. Cost: this adds a large thing to your story, and the plan does not yet say what the prisoner tells you or how it ends.\n\nMy pick: no. A living builder of that age would change your story far more than this one dungeon needs.",
+     "options": [
+      "No, they run and freeze again",
+      "Yes, one can be kept warm"
+     ]
+    },
+    {
+     "id": "spire.heir",
+     "group": "yours",
+     "pick": 0,
+     "text": "May your crew bring one of the first Helix out of the Spire alive?",
+     "why": "\n\nThe place: the Spire is a tall dark tower of the old builders, where the Helix now breed the red slime. The Helix forged themselves a line of descent from the builders, so that the old guard machines, the sentries, would take them for heirs. In the light the forgery shows, and the sentries shoot. On the sealed bottom floor sit seven Helix of the very first generation to take that forged blood, dressed as builders, like a court. When your crew brings sunlight down there, the sentries wake and kill them. The crew can prevent it: shut the seven's heavy door, put black hoods over the two sentries that see it, or lead the seven out of sight first.\n\nYes: saved, one of them can walk out under a black parasol, which hides them from the sentries, and come to live on your ship as a guest. They know nothing useful. But they are the oldest living proof that the Helix descent is forged, eating at your ship's table, and the Helix want that person back, or silenced. What it does to your standing with the Helix is for the campaign to settle. Cost: parasols are few, and this one could have brought out one of the prisoners in the Helix cells.\n\nNo: you can still save the seven from the sentries, but they will not leave the dark, whatever you do.\n\nMy pick: yes. A crew that takes the trouble to stop the sentries then has something living to show for it.",
+     "options": [
+      "Yes, as a guest who knows little",
+      "No, they stay in the dark"
+     ]
     }
-   ]
+   ],
+   "mark": "3 new questions"
   },
   {
    "id": "stone",
    "name": "The stone below: two dungeons",
    "folder": "stone-below-deep-pass-2026-12-24",
    "picture": "mockups/two_lights.png",
-   "new": "A factory where your lamp wakes an army, and a walk under the Rust Cathedral in the only light there is.",
+   "new": "Two new questions at the end of the card: may a wedge stop the factory taking minds, and can the descent be lost for good?",
    "idea": "In the sentry factory the crew is the light and a lamp wakes every sleeping soldier that the light falls on; under the Rust Cathedral the only light is the attention of the place, and the crew walks inside that light and takes nothing.",
    "play": "Cross one place dark, the other empty-handed.",
    "risk": "Unchecked: hundreds of sleepers reading light, without lag.",
@@ -3486,6 +3558,28 @@
       1
      ],
      "text": "The last floor from above, with your crew in green. Top: the wall made of hearts in cups. Bottom: the plain wall."
+    },
+    {
+     "question": "stone.wedge",
+     "picture": "mockups/second_factory_cradle_hall.png",
+     "crop": [
+      0.27,
+      0.17,
+      0.68,
+      0.97
+     ],
+     "text": "The hall where the minds are grown, seen from above: the five lit cups (pale blue) by the great lamp in the middle, each with a dead machine (white) beside it. The arm that takes them is not drawn."
+    },
+    {
+     "question": "stone.river",
+     "picture": "mockups/second_descent_3_the_cold_river.png",
+     "crop": [
+      0.016,
+      0.47,
+      0.68,
+      0.87
+     ],
+     "text": "The cold river. The pale band is the place's light: it leads over the low slab bridge (the small pale bar, top) or round by the dry span (bottom). Both are shown with the light still on."
     }
    ],
    "links": [
@@ -3493,6 +3587,11 @@
      "folder": "stone-below-deep-pass-2026-12-24",
      "file": "DEEP_PASS.md",
      "text": "The plan in words: near its end, \"Canon I would change\" lists four smaller changes to your lore beside these questions"
+    },
+    {
+     "folder": "stone-below-deep-pass-2026-12-24",
+     "file": "SECOND_PASS.md",
+     "text": "The second pass in words (the newest questions come from it)"
     }
    ],
    "questions": [
@@ -3528,8 +3627,31 @@
       "Yes, it takes the ship down and holds her",
       "No, the ship waits above"
      ]
+    },
+    {
+     "id": "stone.wedge",
+     "group": "yours",
+     "pick": 0,
+     "text": "May your crew jam the sentry factory with a wedge, so that it takes no more minds?",
+     "why": "\n\nThe place: deep under the Lantern Deeps, an old factory of the builders still ticks over on its last orders. It makes soldiers, and each one takes a living mind, a small thinking stone grown in a cup. Five still shine in the hall at the bottom; dead machines sent by the wild stones outside carry light to them. A line of eight stations makes a soldier. Each station has a store of rich salvage whose hatch opens when light makes that station work, and when all eight have worked, a bronze arm takes one cup. Your lore gives the crew a choice at the Lamp, the great dead lamp in that hall: the wild stones beg you to free the five, and the factory's master, the machine mind under the Rust Cathedral, wants the Lamp lit and the factory running again. The first plan has five answers: light the Lamp, free the five, take the five for yourself, break the Lamp's lens, or walk out.\n\nYes: an hour's work sets a steel wedge in the arm's track. The line then makes empty suits of armour, takes no mind, and every store can be opened free. That is a sixth answer. It can be your only act: you have taken neither side, since the Lamp stays dark and the five stay in their cups. The wild stones get less than they begged for and more than they had, and you leave without a mindstone. Or you can wedge the arm and then give another answer as well. Cost: all that salvage then costs you nothing.\n\nNo: the arm cannot be stopped. Emptying all eight stores then costs a mind, because the eighth station to work sends the arm for a cup (three have already worked when you arrive), and the Lamp has only the five answers.\n\nMy pick: yes. It is a scavenger's answer, open to a crew that looked at the machine before it robbed it. The machine mind notes it, as it notes everything.",
+     "options": [
+      "Yes, a wedge stops the arm",
+      "No, the arm cannot be stopped"
+     ]
+    },
+    {
+     "id": "stone.river",
+     "group": "yours",
+     "pick": 0,
+     "text": "Under the Rust Cathedral, may the cold river stop a crew that has lost the light, so that it never reaches the bottom?",
+     "why": "\n\nThe place: once in the whole campaign your crew walks down four floors under the Rust Cathedral. It may light no lamp: the only light is the one the place gives, and it leads. At the bottom the mind of the place speaks to you, the one time it does. A wrong, such as taking a thing, lighting your own lamp or laying hands on the bright bronze, dims the light by one step. It takes three wrongs to put it out, and putting a thing back gives a step back. On the third floor runs a cold river. Nothing hunts you here, so the worst the place can do is give less.\n\nYes: without the light there is no way over. The low bridge of slabs is only as long as the light, and the long dry span downstream is shut. A crew without the light must give back what it took until a step of light returns, and then it can cross. One that cannot or will not do so walks home by its own lamps, and because the walk happens only once, never hears that voice. It is the one loss here that a player would fear, and the place does it by doing nothing. A crew that loses the light after the river still gets one line of slabs home. Cost: your one reveal of the mind can be missed for the whole campaign, and the story must stand without it. (If you let the place hold your ship, the question above, a crew that breaks the clamps to get her free already loses that voice.)\n\nNo: one line of slabs is always laid, out and back. Every crew reaches the bottom; one that arrives without the light hears a shorter speech.\n\nThis comes on top of whatever you answer about the ship.\n\nMy pick: yes. Otherwise three wrongs before the river cost only a dark walk and a shorter speech, which is mild.",
+     "options": [
+      "Yes, the river can stop it",
+      "No, every crew reaches the bottom"
+     ]
     }
-   ]
+   ],
+   "mark": "2 new questions"
   },
   {
    "id": "heat",
