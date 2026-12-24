@@ -63,11 +63,35 @@ internal static class Program
         });
         U("a_shadow_direction_is_vanillas_at_noon_and_midnight", () =>
         {
+            static bool Near(float a, float b) => Math.Abs(a - b) < 1e-4f;
             C.LightVector(0.5f, true, out float x, out float y);
+            C.LightVector(0.25f, true, out float amx, out float amy);
+            C.LightVector(0.75f, true, out float pmx, out float pmy);
             C.LightVector(0f, false, out float mx, out float my);
             C.LightVector(1f, false, out float ex, out float ey);
-            return Math.Abs(x) < 1e-4 && Math.Abs(y + 1.5f) < 1e-4 && Math.Abs(mx) < 1e-4 && Math.Abs(my + 0.9f) < 1e-4 && Math.Abs(ex) < 1e-4
-                ? null : "noon " + x + "," + y + " midnight " + mx + "," + my + " and " + ex;
+            C.LightVector(0.25f, false, out float n1x, out float n1y);
+            C.LightVector(0.75f, false, out float n2x, out float n2y);
+            float dayOffY = -1.5f - 2.5f * (7.5f * 7.5f / 100f);
+            float nightOffY = -0.9f - 2.5f * (7.5f * 7.5f / 100f);
+            return Near(x, 0f) && Near(y, -1.5f)
+                && Near(amx, -7.5f) && Near(amy, dayOffY)
+                && Near(pmx, 7.5f) && Near(pmy, dayOffY)
+                && Near(mx, 0f) && Near(my, -0.9f)
+                && Near(ex, 0f) && Near(ey, -0.9f)
+                && Near(n1x, 7.5f) && Near(n1y, nightOffY)
+                && Near(n2x, -7.5f) && Near(n2y, nightOffY)
+                ? null : $"noon {x},{y} am {amx},{amy} pm {pmx},{pmy} midnight {mx},{my} {ex},{ey} moon {n1x},{n1y} {n2x},{n2y}";
+        });
+        U("day_percent_follows_longitude_and_clamps", () =>
+        {
+            static bool Near(float a, float b) => Math.Abs(a - b) < 1e-4f;
+            float sub = C.DayPercent(0.0, 0.0);
+            float west = C.DayPercent(0.0, -45.0);
+            float east = C.DayPercent(0.0, 45.0);
+            float farWest = C.DayPercent(0.0, -176.0);
+            float farEast = C.DayPercent(0.0, 135.0);
+            return Near(sub, 0.55f) && Near(west, 0.30f) && Near(east, 0.80f) && Near(farWest, 0f) && Near(farEast, 1f)
+                ? null : $"sub {sub} west {west} east {east} farWest {farWest} farEast {farEast}";
         });
         U("a_turning_sun_reads_as_moving_and_a_fixed_one_does_not", () =>
             C.Moves(new List<float> { 0f, 0.4f, 1f, 0.4f }) && !C.Moves(new List<float> { 0.7f, 0.7f, 0.7f }) && !C.Moves(new List<float>())

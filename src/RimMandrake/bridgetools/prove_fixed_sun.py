@@ -59,8 +59,8 @@ def main(argv):
     try:
         r, m = sun()
         doc["start"] = r
-        if not m or not m["planetBiome"] or r["planetMod"] or r["installError"]:
-            print("RESULT UNMEASURED: want a current map of an Ash'karr biome without the planet mod: %s" % json.dumps(r)[:600])
+        if not m or not m["planetBiome"] or m.get("noSky") or r["planetMod"] or r["installError"]:
+            print("RESULT UNMEASURED: want a current map of an Ash'karr biome with sky lighting and without the planet mod: %s" % json.dumps(r)[:600])
             return 2
         print("map %s, tile %s, %s: place %s, sun %s degrees, %s" % (m["mapId"], m["tile"], m["biome"], m["place"], m["sunHeight"], m["light"]))
         need("jawa/calm_profile", action="arm", driver="prove_fixed_sun", spec=json.dumps({"profile": "standard", "minutes": 60}))

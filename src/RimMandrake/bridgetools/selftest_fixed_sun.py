@@ -7,7 +7,9 @@ places; each plant breaks one rule of a copy and must turn its unit red. The Pyt
 places equal the world map, every biome with a canon page has a place, the hooks are installed at the start of the game.
 An offline test proves the rules, never the light in the game: prove_fixed_sun.py does that. Without a .NET SDK it FAILS as
 UNMEASURED. Run: python3 src/RimMandrake/bridgetools/selftest_fixed_sun.py [--no-plants]"""
+import contextlib
 import glob
+import io
 import os
 import re
 import shutil
@@ -33,6 +35,8 @@ PLANTS = [
     ("off does nothing", "off_and_space_have_the_games_own_sun", ' || mode == "off"', ""),
     ("dusk is night", "the_light_is_the_campaigns_curve", "if (height <= -DuskBand) return 0f;", "if (height <= 0) return 0f;"),
     ("the sun is under the other side", "a_day_side_biome_has_day_and_a_night_side_biome_has_night", "return 90.0 - Arc(lat, lon);", "return Arc(lat, lon) - 90.0;"),
+    ("shadows ignore longitude", "day_percent_follows_longitude_and_clamps", "lon < 0.0 ? -arc : arc", "lon < 0.0 ? arc : -arc"),
+    ("shadows drop the sweep", "a_shadow_direction_is_vanillas_at_noon_and_midnight", "x = -15f + 30f * t;", "x = 0f;"),
     ("a turning sun reads fixed", "a_turning_sun_reads_as_moving_and_a_fixed_one_does_not", "hi - lo > 0.001f", "hi - lo > 2f"),
 ]
 
@@ -104,8 +108,47 @@ def t_the_live_proof_wants_one_light_and_then_a_day_and_a_night():
     def arm(v, by):
         return [{"glow": g, "sky": g, "ground": g, "lockedBy": by} for g in v]
     fixed, turning = arm([1.0] * 13, "companion"), arm([0, 0, 0.3, 0.8, 1, 1, 1, 1, 0.8, 0.3, 0, 0, 0], "none")
-    got = [PF.judge(fixed, turning)[0], PF.judge(turning, turning)[0], PF.judge(fixed, fixed)[0], PF.judge(fixed[:5], turning)[0]]
-    return "ok" if got == ["PASS", "FAIL", "FAIL", "UNMEASURED"] else "FAIL reads %s" % got
+    unheld = arm([1.0] * 13, "none")
+    got = [PF.judge(fixed, turning)[0], PF.judge(turning, turning)[0], PF.judge(fixed, fixed)[0],
+           PF.judge(unheld, turning)[0], PF.judge(fixed[:5], turning)[0]]
+    return "ok" if got == ["PASS", "FAIL", "FAIL", "FAIL", "UNMEASURED"] else "FAIL reads %s" % got
+
+
+def t_the_live_proof_refuses_no_sky_maps_as_unmeasured():
+    state = {"mode": "planet", "step": 0, "advances": 0}
+
+    def fake_call(_game, tool, **_p):
+        if tool == "jawa/fixed_sun":
+            if _p.get("action") == "mode":
+                state["mode"] = _p["mode"]
+            on = state["mode"] == "planet"
+            return {"success": True, "planetMod": False, "installError": None, "maps": [{
+                "mapId": 1, "current": True, "tile": 100, "biome": "RM_LanternDeeps", "planetBiome": True,
+                "noSky": True, "place": {"tile": 5936}, "sunHeight": -35.7, "light": "night",
+                "lockedBy": "companion" if on else "none",
+                "glowNow": 0.0 if on else (1.0 if state["step"] % 2 else 0.0), "outdoorTemp": -20.0,
+            }]}
+        if tool == "jawa/calm_profile":
+            return {"success": True}
+        if tool == "jawa/glow_at":
+            return {"success": True, "hour": 12, "skyGlow": 0.0, "cells": [{"roofed": False, "groundGlow": 0.0}]}
+        if tool == "jawa/safe_advance":
+            state["step"] += 1
+            state["advances"] += 1
+            return {"success": True, "state": "done", "tickTo": state["step"] * 5000}
+        return {"_error": "unexpected tool " + tool}
+
+    orig, buf = PF.call, io.StringIO()
+    PF.call = fake_call
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = PF.main(["FakeGame"])
+    finally:
+        PF.call = orig
+    out = buf.getvalue()
+    if rc != 2 or "RESULT UNMEASURED" not in out or state["advances"] != 0:
+        return "FAIL rc=%s advances=%d out=%r" % (rc, state["advances"], out.strip().splitlines()[-1] if out.strip() else "")
+    return "ok"
 
 
 def main(argv):
@@ -117,7 +160,7 @@ def main(argv):
             bad += v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", name, "" if v == "ok" else ": " + v))
         for t in (t_the_written_places_are_the_world_maps, t_every_biome_with_a_canon_page_has_a_place, t_the_hooks_go_on_when_the_game_starts,
-                  t_the_live_proof_wants_one_light_and_then_a_day_and_a_night):
+                  t_the_live_proof_wants_one_light_and_then_a_day_and_a_night, t_the_live_proof_refuses_no_sky_maps_as_unmeasured):
             v = t()
             bad += v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", t.__name__[2:], "" if v == "ok" else ": " + v))
