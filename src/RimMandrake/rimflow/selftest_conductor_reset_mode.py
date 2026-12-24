@@ -315,13 +315,22 @@ def test_status_line_shows_it():
         reg = json.load(f).get("statusLine") or {}
     check(reg.get("type") == "command" and reg.get("command"), "a status line command is registered in .claude/settings.json")
 
+    tap_file = os.path.join(ROOT, "claude-status", "sessions", "sid-line.json")
+    with contextlib.suppress(OSError):
+        os.remove(tap_file)
+    fake_home = os.path.join(WORLD.name, "fake-home")
+
     def registered(seat):
         r = subprocess.run(reg.get("command") or "true", shell=True, input=json.dumps({"session_id": "sid-line", "model": {"id": "x"}}),
-                           capture_output=True, text=True, env=dict(os.environ, AGENT_SEAT=seat, CLAUDE_PROJECT_DIR=WORLD.name),
+                           capture_output=True, text=True,
+                           env=dict(os.environ, AGENT_SEAT=seat, CLAUDE_PROJECT_DIR=WORLD.name, HOME=fake_home,
+                                    AUGUR_CLAUDE_STATUS_DIR=os.path.join(ROOT, "claude-status")),
                            timeout=60)
         return r.stdout
     RM.write("BENCH", RM.HOLD, "sid-line", ROOT)
     check("reset HOLD" in registered("BENCH"), "the registered status line shows hold")
+    check(os.path.isfile(tap_file) and not os.path.exists(os.path.join(fake_home, ".cache", "augur")),
+          "the registered status line writes its Augur tap into the test dir, never into HOME")
     RM.write("BENCH", RM.READY, "sid-line", ROOT)
     check("reset READY" in registered("BENCH"), "the registered status line shows ready")
     os.remove(p)

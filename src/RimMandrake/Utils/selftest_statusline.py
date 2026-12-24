@@ -150,16 +150,22 @@ try:
         return ev
 
     tap_dir = os.path.join(TMP, "claude-status")
+    rm_data_root = os.path.join(TMP, "rmdata")
+    repo_root = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+    os.symlink(os.path.join(repo_root, "src"), os.path.join(TMP, "src"), target_is_directory=True)
+    sl_script = os.path.join(TMP, "src", "RimMandrake", "Utils", "statusline.py")
 
     def line(ev, cols=200):
-        env = dict(os.environ, COLUMNS=str(cols), LODESTAR_ROOT=TMP, AUGUR_CLAUDE_STATUS_DIR=tap_dir)
+        env = dict(os.environ, COLUMNS=str(cols), LODESTAR_ROOT=TMP,
+                   AUGUR_CLAUDE_STATUS_DIR=tap_dir, RM_DATA_ROOT=rm_data_root)
         env.pop("AGENT_SEAT", None)
-        r = subprocess.run([sys.executable, os.path.join(HERE, "statusline.py")], input=json.dumps(ev),
+        r = subprocess.run([sys.executable, sl_script], input=json.dumps(ev),
                            capture_output=True, text=True, env=env, timeout=60)
         return ansi.sub("", r.stdout).strip()
 
     got = line(payload(273_384, 68))
     ok("273k/400k 127k left" in got, "the 2026-12-23 payload reads 273k/400k 127k left, got %r" % got)
+    ok("closed ?" in got, "line() runs in the tempdir fixture, never reading the real repo ledger, got %r" % got)
     ok("window 1.00M" in got, "the model's own window stands beside it when there is width, got %r" % got)
     ok("window" not in line(payload(273_384, 68), cols=45), "a narrow terminal drops the model's own window")
     ok(line(payload(273_384, 68)).startswith(S.bar(0.68)), "the bar is filled to the compact point's 68 percent")
@@ -222,6 +228,15 @@ try:
         ok(json.load(fh)["context_window"]["context_window_size"] == 1_000_000, "the payload is left for Augur")
     ok(not S.augur_tap("{}", "../evil", tap_dir) and os.listdir(tap_dir) == ["sessions"],
        "a session id that is a path is refused, and no rate-limit file is written")
+
+    # line() must write its closed-ticket cache inside TMP (RM_DATA_ROOT), never the real rmpaths cache
+    fixture_ledger = os.path.join(TMP, "infrastructure", "state", "ledger", "events")
+    os.makedirs(fixture_ledger, exist_ok=True)
+    with open(os.path.join(fixture_ledger, "FIXTURE.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write(close_line("FIXTURE", "TF1", iso(today_utc)))
+    line(payload(273_384, 68))
+    ok(os.path.isfile(os.path.join(TMP, "rmdata", "statusline", "closed_counts_cache.json")),
+       "line() writes closed_counts_cache.json under TMP/rmdata, never the real rmpaths cache")
 
 finally:
     shutil.rmtree(TMP, ignore_errors=True)
