@@ -65,7 +65,16 @@ me, a, box = os.path.basename(sys.argv[0]), sys.argv[1:], os.environ["BOX"]
 with open(os.path.join(box, "calls.log"), "a") as f:
     f.write(json.dumps([me] + a) + "\n")
 # each profile has an engine of its own: its state and its volume carry the name's end ("" for rimtest, "2" for rimtest2)
-prof = a[a.index("-p") + 1] if me == "colima" and "-p" in a else a[1][len("colima-"):] if me == "docker" else "rimtest"
+if me == "colima" and a[:1] == ["list"]:
+    prof = "rimtest"
+elif me == "colima":
+    prof = a[a.index("-p") + 1] if "-p" in a else ""
+elif me == "docker":
+    prof = a[1][len("colima-"):] if a[:1] == ["--context"] and len(a) > 1 and a[1].startswith("colima-") else ""
+else:
+    prof = ""
+if not prof.startswith("rimtest"):
+    sys.stderr.write("refused profile %r\n" % (prof,)); sys.exit(1)
 end_ = prof[len("rimtest"):]
 UP, CONT = os.path.join(box, "up" + end_), os.path.join(box, "container" + end_)
 os.environ["RW"] = os.path.join(box, "rw" + end_)
@@ -432,11 +441,23 @@ def t_no_hold_no_game_on_the_mac():
           (mac(), H1._load(N.SESSION), read(os.path.join(BOX, "home/nomadh1/guard.log"))))
 
 
-def rimtest_calls():
+def rimtest_calls(profiles=("rimtest",)):
+    ctx, profs = {"colima-" + p for p in profiles}, set(profiles)
     calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
-    bad = [c for c in calls if not (c[:3] == ["docker", "--context", "colima-rimtest"] or c == ["colima", "list", "--json"]
-                                    or (c[0] == "colima" and c[2:4] == ["-p", "rimtest"]))]
+    bad = [c for c in calls if not ((c[:2] == ["docker", "--context"] and len(c) > 2 and c[2] in ctx)
+                                    or c == ["colima", "list", "--json"]
+                                    or (c[0] == "colima" and len(c) > 3 and c[2] == "-p" and c[3] in profs))]
     return calls, bad
+
+
+def tree_snap(root):
+    snap = {}
+    for d, _s, fs in os.walk(root):
+        for f in fs:
+            p = os.path.join(d, f)
+            st = os.stat(p)
+            snap[os.path.relpath(p, root)] = (st.st_ino, st.st_size, int(st.st_mtime), read(p))
+    return snap
 
 
 def t_the_guard_stops_the_game_when_archmagi_is_gone():
@@ -490,23 +511,46 @@ def t_each_game_on_nomad_has_a_machine_a_port_and_a_keeper_of_its_own():
     check(len({GI.port(g.letter) for g in games}) == len(games), "no two games share the port")
     check((H1.container, H1.profile, GI.port("j")) == ("nomadh1", "rimtest", 5183), "NomadH1 keeps its names: older tools run it too")
     fresh()
+    for i in range(12):
+        write(os.path.join(J, "game/Data/f%d.dat" % i), "d%d" % i, OLD)
     second()
     up()
+    rw1_game = tree_snap(os.path.join(BOX, "rw", "game"))
+    rw1_top = sorted(os.listdir(os.path.join(BOX, "rw")))
+    before_h2 = len(read(os.path.join(BOX, "calls.log")).splitlines())
     r = GL.claim("NomadH2", "a selftest", seat="BENCH")
     rc, text = GI.launch("NomadH2", wait=True, wait_s=30)
     check(r["ok"] and rc == 0 and "port 5184" in text and "bridge up" in text, "NomadH2 starts beside NomadH1", (r["line"], text))
     check(mac() == mac("2") == (True, True), "both run", (mac(), mac("2")))
     sent = int(text.split("copied ", 1)[1].split(" ", 1)[0])
     check("the game's files came from NomadH1's on Nomad" in text and sent < 10
+          and os.path.exists(os.path.join(BOX, "rw2", "game", "Data", "f11.dat"))
           and not os.path.exists(os.path.join(BOX, "rw2", "game", "Mods", "Mine")),
           "its first start takes the files that are on Nomad, and not the other run's mods", text)
+    check(tree_snap(os.path.join(BOX, "rw", "game")) == rw1_game
+          and sorted(os.listdir(os.path.join(BOX, "rw"))) == rw1_top
+          and read(os.path.join(BOX, "rw", "game", "Mods", "Mine", "a.xml")) == "one",
+          "seeding NomadH2 changes nothing in NomadH1's volume")
+    calls, bad = rimtest_calls(("rimtest", "rimtest2"))
+    h2_calls = calls[before_h2:]
+    h2_start = next((c for c in h2_calls if c[:4] == ["colima", "start", "-p", "rimtest2"]), [])
+    h1_reads = [c for c in h2_calls if c[:3] == ["docker", "--context", "colima-rimtest"]]
+    check(not bad and {"--activate=false", "--ssh-config=false"} <= set(h2_start)
+          and any(c[3:5] == ["run", "--rm"] and "rw:/rw:ro" in c for c in h1_reads)
+          and all(c[3:5] == ["image", "inspect"] or c[3:4] == ["save"]
+                  or (c[3:5] == ["run", "--rm"] and "rw:/rw:ro" in c) for c in h1_reads),
+          "NomadH2 only touches rimtest2 and reads rimtest read-only", (bad, h2_start, h1_reads))
     GL.release("NomadH1")
     check(mac() == (False, False) and mac("2") == (True, True), "the release of one leaves the other", (mac(), mac("2")))
-    os.kill(N.of("k")._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
     up()
-    check(until(lambda: mac("2") == (False, False), 20) and mac() == (True, True), "the guard of one leaves the other", (mac(), mac("2")))
+    check(mac() == mac("2") == (True, True), "NomadH1 is back up before NomadH2's keeper dies", (mac(), mac("2")))
+    ses2 = N.of("k")._load(N.SESSION)
+    os.kill(N.of("k")._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
+    check(until(lambda: mac("2") == (False, False) and ses2["session"] in read(os.path.join(BOX, "home/nomadh2/guard.log")), 20)
+          and mac() == (True, True), "the guard of one leaves the other", (mac(), mac("2")))
     GL.release("NomadH2")
     GL.release("NomadH1")
+    check(not rimtest_calls(("rimtest", "rimtest2"))[1], "every command across both games names only rimtest or rimtest2")
 
 
 def t_the_home_network_is_used_only_while_it_reaches_nomad():
@@ -550,8 +594,10 @@ def t_an_installed_game_has_the_files_and_no_runs_work():
 
 def t_any_headless_takes_the_first_free_one():
     fresh()
-    second()
-    check({r[0] for r in GW.wanted("headless")} == {"NomadH1", "NomadH2"}, "the installed headless games of this machine",
+    GL.release("k", force="the next test")
+    shutil.rmtree(K, True)
+    write(os.path.join(K, "game", "RimWorld"), "exe", OLD)
+    check({r[0] for r in GW.wanted("headless")} == {"NomadH1"}, "an incomplete headless install is not offered",
           GW.wanted("headless"))
     me = GL.driver_lock.my_identity()
     other = subprocess.Popen(["sleep", "60"])
@@ -559,6 +605,24 @@ def t_any_headless_takes_the_first_free_one():
         GL.driver_lock.acquire(GI.lock_path("j"), "BENCH", "another run",
                                dict(me, pid=other.pid, start=GL.driver_lock._proc_start(other.pid)))
         why = ("--despite-old-companion", "a selftest")
+        rc, out = cli("game_lock", "claim", "--any", "--list", "headless", "--for", "bars, no picture", *why)
+        check(rc == 75 and "NomadH2: CLAIMED" not in out and not os.path.exists(GI.lock_path("k")),
+              "claim --any --list headless skips an incomplete install", (rc, out))
+        w = subprocess.Popen([sys.executable, os.path.join(HERE, "game_lock.py"), "wait", "--any", "--list", "headless",
+                              "--for", "bars, no picture", "--poll", "0.1", *why],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            check(until(lambda: os.path.isdir(GI.lock_path("j") + ".queue"), 5) and w.poll() is None
+                  and not os.path.exists(GI.lock_path("k")),
+                  "wait --any --list headless skips an incomplete install")
+        finally:
+            w.terminate()
+            w_out, w_err = w.communicate(timeout=10)
+        check(w.returncode != 0 and "NomadH2: CLAIMED" not in w_out + w_err,
+              "wait --any --list headless did not claim the incomplete install", (w.returncode, w_out, w_err))
+        second()
+        check({r[0] for r in GW.wanted("headless")} == {"NomadH1", "NomadH2"}, "the installed headless games of this machine",
+              GW.wanted("headless"))
         rc, out = cli("game_lock", "wait", "--any", "--list", "headless", "--for", "bars, no picture", *why)
         check(rc == 0 and "NomadH2: CLAIMED" in out, "a wait for any headless game takes the free one at once", (rc, out))
         GL.release("NomadH2")
