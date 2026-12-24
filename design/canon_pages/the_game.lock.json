@@ -407,7 +407,7 @@
    }
   },
   {
-   "statement": "Version one is open-ended. The arcs give climaxes and nothing rolls credits; authored endings are for version two. [CAMPAIGN:92-94]",
+   "statement": "The game is open-ended. The arcs give climaxes and nothing rolls credits; no authored ending is in the game now. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -420,12 +420,24 @@
    }
   },
   {
-   "statement": "Version one grants no Force ability. [CAMPAIGN:88]",
+   "statement": "The game grants no Force ability. [CAMPAIGN:88]",
    "sources": {
     "CAMPAIGN:88": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "Campaign version one grants no Force ability, including from the pale tree (owner, 2026-12-01)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Past decisions that put a thing off to \"version two\" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says \"not in the game now\" of such a thing. [QWORDS:14-15]",
+   "sources": {
+    "QWORDS:14-15": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- For every mod (on the Ship's Story card): \"There is no \"version 2\" necessarily, unless you decided it. Don't use",
+      "  our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\""
      ]
     }
    }

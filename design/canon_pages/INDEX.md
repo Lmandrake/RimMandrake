@@ -19,7 +19,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 |---|---|---|
 | `the_game.md` | What the player plays: the premise, the loop, the pillars, the three pressures, how the game ships, how it ends | written |
 | `the_world.md` | Ash'karr and its one sun: the lock, heat and cold, water, fire, the day side, the terminator, the night side, the start site | written |
-| `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the quests | owed |
+| `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the quests | written |
 | `deep_history.md` | The Rakata, the Assailant, the war, the sleepers, the vaults, the Forgotten Arsenal, the urns | owed |
 | `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written; its history and gods sections move to `the_story.md`, `the_ship.md` and `nine_gods.md` when those are written |
 | `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | owed |

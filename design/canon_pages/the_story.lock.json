@@ -1,0 +1,701 @@
+{
+ "page": "the_story.md",
+ "statements": [
+  {
+   "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-145]",
+   "sources": {
+    "SHIP:144-145": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate",
+      "mining holdings — the founding wealth of the Jawa as a people. Much later, the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:145-148]",
+   "sources": {
+    "SHIP:145-148": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
+      "PLAYER'S clan stole **the ship** from a Hutt vehicle salvage yard. Different",
+      "theft, different place, different generation. The gravship does not come from",
+      "the mine."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The founders have crept aboard the ancient vessel with a Jawa mind imprinted on a truly ancient persona core, and have installed it. At once the ship powers up engines and systems thought long dead and loudly announces its pre-flight sequence, in a Hutt junkyard, with angry Gamorreans already running to look. [SWORDS:48-52]",
+   "sources": {
+    "SWORDS:48-52": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "- 2026-08-22 (`Scenario_Utinni.xml`), the opening scene: \"the Jawa have just snuck aboard the ancient vessel with a",
+      "  carefully imprinted Jawa mind upon a truly ancient persona core, installed it... and suddenly the ship is powering",
+      "  up engines and systems thought long since dead and loudly announcing its pre-flight sequence. All of this in a Hutt",
+      "  junkyard, and the squeals of angry Gamorreans can already be heard running to investigate. Time to get out of",
+      "  here!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The alarm sounds from the first moment. The founders have a few hours to take fuel from nearby ship husks, fix some wiring and launch before they are caught. If they stay, the alarm forces the launch. [OWNER:13244] [OWNER:13246]",
+   "sources": {
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    },
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first lift-off feels like shock and exposure. The clan wanted a quiet heist; it got Hutt rage, Imperial suspicion, and wonder at something so old and majestic working again. Then the Narrator speaks, and it grows stranger. [CARDS:270]",
+   "sources": {
+    "CARDS:270": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 14 (first launch), typed after BENCH clarified \"first launch\" = the Cradle's first lift-off:** *\"(3) Shock! Exposure! It was supposed to be a quiet heist, maybe revealing something else to salvage, maybe (just maybe) finding a fully working ship system. NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe at something so ancient and majestic functional again... and then the Narrator speaks, making it all the more bizarre and surreal.\"* This is the OPENING flight (the theft that ends with the ship landed, flight hardware missing — G1)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The theft earns the wrath of the Hutts, who owned the ship, and the notice of the Empire, which did not. [CARDS:270]",
+   "sources": {
+    "CARDS:270": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 14 (first launch), typed after BENCH clarified \"first launch\" = the Cradle's first lift-off:** *\"(3) Shock! Exposure! It was supposed to be a quiet heist, maybe revealing something else to salvage, maybe (just maybe) finding a fully working ship system. NEVER was it supposed to power up and fly everyone away, attract Hutt rage and Imperial curiosity/suspicion. It's a disaster, with the silver lining of absolute wonder and awe at something so ancient and majestic functional again... and then the Narrator speaks, making it all the more bizarre and surreal.\"* This is the OPENING flight (the theft that ends with the ship landed, flight hardware missing — G1)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The yard is not gone after the launch. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again. [OWNER:13341]",
+   "sources": {
+    "OWNER:13341": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_BUILD_OPENING_FOOD_HOOD_AND_RETURN_TO_YARD\",\"kind\":\"direct\",\"title\":\"Build the owner's four opening answers into FirstLanding: yard food crates plus hunting, trade and local fruit; a hood ends the daylight penalty; the yard is kept, holds more than one trip carries, and a second raid angers the Hutts; 40-tile first flight. Facts: /home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"First food → 1+3 + scavenge local fruit; Daylight → A hood removes the penalty (Recommended); The yard → A place to come back to; First flight → Keep the 40-tile ring (Recommended)\",\"card\":{\"answered\":\"2026-12-22T19:26:11Z\",\"session\":\"da277507-b5f0-456f-9e18-ef8a93359354\",\"key\":\"toolu_0126TgmpJvTgEx2nJ5XcsdHf\",\"questions\":[{\"question\":\"THE OPENING, FOOD. The six Jawa start with 30 packaged meals, about two days of food, and they are forbidden to sow. In tests on two different landing places they had no meals left on day 3. (Hard to read? Type STE, Binding or Both for a rewrite.) What should they live on in the first week?\",\"header\":\"First food\",\"answer\":\"1+3 + scavenge local fruit\",\"picked\":[],\"his_words\":\"1+3 + scavenge local fruit\",\"others\":[\"Loot the yard before launch (Recommended)\",\"More stores on the ship\",\"Hunt or trade where they land\",\"Leave it at 30 meals\"]},{\"question\":\"THE OPENING, DAYLIGHT. Every founder has -8 mood outdoors by day, from the clan's faith, and the yard sits where the sun never sets. With two smaller penalties, three of the six are close to a mental break in the first hour, before anything goes wrong. What do you want?\",\"header\":\"Daylight\",\"answer\":\"A hood removes the penalty (Recommended)\",\"picked\":[{\"label\":\"A hood removes the penalty (Recommended)\",\"description\":\"Why: hooded Jawa are at ease in the sun, and losing the hood then matters. Cost: a small change to the faith's rule. Recommended because it ends the early breakdowns and keeps the idea.\"}],\"his_words\":\"\",\"others\":[\"Keep the penalty\",\"Remove it completely\"]},{\"question\":\"THE OPENING, THE YARD. When the ship flies off, a mod in our list asks the player in mid-flight whether to keep the shipyard map or discard it. If kept, the clan can go back there later. Is the yard gone for good?\",\"header\":\"The yard\",\"answer\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"picked\":[{\"label\":\"A place to come back to\",\"description\":\"Why: unfinished loot and angry owners make a good later raid. Cost: one more map to keep, and the owners' behaviour on a return must be built.\"}],\"his_words\":\"(2) there should be more there than the Jawa can carry away. Raiding it again to further anger the Hutts would be hilarious.\",\"others\":[\"Gone for good (Recommended)\",\"Let the player choose\"]},{\"question\":\"THE OPENING, FIRST FLIGHT. You said the clan picks any other place at will. With its four small thrusters the ship reaches 40 map tiles. That covers seven biomes: Stillsand, Cracked Lands, Leaning Scrub, Contagion, Warscar, Greentide and Miasma. How far should the first flight reach?\",\"header\":\"First flight\",\"answer\":\"Keep the 40-tile ring (Recommended)\",\"picked\":[{\"label\":\"Keep the 40-tile ring (Recommended)\",\"description\":\"Why: seven biomes is a real choice, and the farther ones stay something to earn with better engines. No work. Cost: not truly 'any tile'. Recommended because it gives the ship room to grow.\"}],\"his_words\":\"\",\"others\":[\"Anywhere on the planet, once\",\"A longer ring\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-22T19:26:32Z\",\"tsn\":1797967592888382905}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The second launch comes after real repair, by the player's own choice, likely after a probe comes looking. It feels weighty and a little exciting: the clan knows that it is now on the run. [CARDS:271]",
+   "sources": {
+    "CARDS:271": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 14b (the second launch, after repair), typed 2026-10-10 14:05:** *\"The 2nd launch will feel like you're describing. Player intentional. Actual ship repair. Decisions. Realizing they're officially on the run. likely after a probe coming looking for them. Significant, autonomous, gravitas, and a bit exciting.\"* (\"what you're describing\" = BENCH's offer of a distinct tone, e.g. homecoming or dread.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first aim was a fascinating scenario to wander through, and that experience is still primary. The campaign story came later and lies on top of it. [QWORDS:21-23]",
+   "sources": {
+    "QWORDS:21-23": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-12 17:16Z (ledger, `CAMPAIGN_STORY_SITTING_1`): \"File a ticket that we need to have a really strong",
+      "  sit-down to define the whole campaign story. We originally didn't think we'd have a strong campaign, just a",
+      "  fascinating scenario to wander through. And that experience is still primary and vital.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The quests are built as separate stories, each made good alone. Whether they should inform each other is looked at afterwards. [QWORDS:9-10]",
+   "sources": {
+    "QWORDS:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- HOW THEY HANG TOGETHER: \"(3) then we examine whether they should inform each other later please\". Option 3 was:",
+      "  seven separate quests, each made good."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing rolls credits. The arcs give the climaxes. [CAMPAIGN:92]",
+   "sources": {
+    "CAMPAIGN:92": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The nine in the ship.** Feeding a god grows a tenant of the ship. The endgame is which god's programme wins the hull, and keeping all nine small is the most Jawa ending. [ARCS:43-45]",
+   "sources": {
+    "ARCS:43-45": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "3. **The nine-claimant ship** — feeding a god grows a tenant; the endgame is",
+      "   which program wins the Body, and \"keep all nine small\" is the most Jawa",
+      "   ending of all (`05_the_clan.md`, `06_the_ship.md`)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10]",
+   "sources": {
+    "ARCS:8-10": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "2. **The Rakata reversal** — sympathy via the sleeper backstories, revelation",
+      "   via the Assailant flesh dungeon; the twist is that the player's vessel is",
+      "   tyrant technology (`03_deep_history.md`). Register guard: pre-reveal content"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. [ARCS:15-16] [CARDS:272] [ARCS:11-13]",
+   "sources": {
+    "ARCS:15-16": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   the world-unlock meter: read the world back into existence one urn at a",
+      "   time (LANGUAGE → RELIGION → CULTURE → CARTOGRAPHY → VOICE), against the"
+     ]
+    },
+    "CARDS:272": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 15 (ladder stages):** the ship's mind reacts at each of the five stages (the ladder becomes the ship's character arc). Decision taken by question card."
+     ]
+    },
+    "ARCS:11-13": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   stays sympathetic. Now also staged through the urn corpus itself: the same",
+      "   pieces re-read darker as fluency grows (`03_deep_history.md`, the Doctrine",
+      "   section) — the tree corroborates what the dungeon shows in meat."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Urns that the clan sold stay at a settlement of the buyer and can be raided back at great cost. At the step of voice the clan can call out woken ancients, who stand down and leave. [ARCS:18-22]",
+   "sources": {
+    "ARCS:18-22": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   down. Its beats, all ruled: the **Recovery Raid** (sold urns persist at a",
+      "   randomized settlement of the buyer; the error can be paid back at great",
+      "   cost, though the gods intone hopelessness first); the **Call-Out** at",
+      "   VOICE (called-out ancients stand down and LEAVE — a literate custodian",
+      "   outranks an illiterate heir); the **Testament** (the first Call-Out ends"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire hunts urns and destroys what it cannot read. One vault is found already raided, with its shards partly readable. [ARCS:24-27]",
+   "sources": {
+    "ARCS:24-27": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   the **Empire urn-hunt** (they destroy what they cannot read, thinking it",
+      "   a morale fetish) and the **Shattered Vault** (one revealed vault found",
+      "   pre-raided; its shards partially readable — fractal encoding — via droid",
+      "   compute in Rust Cathedral partnership); the **Geonosian Alliance** (a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The Geonosian alliance.** The Hive will trade a strong protected base for ship and urn technology. It begins to work, and then the Empire learns of it and destroys their settlements. [ARCS:27-29]",
+   "sources": {
+    "ARCS:27-29": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   compute in Rust Cathedral partnership); the **Geonosian Alliance** (a",
+      "   protected base for ship/urn tech, until the Empire erases them —",
+      "   `04_factions.md` §8)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The Reclamation.** Late in the game every ancient that the player woke unites to take the ship back, together with the Helix, who turn hostile. If the clan survives, the ancients become neutral for good. It starts when enough ancients are woken, and it does not depend on the crater event. [ARCS:31-36] [CARDS:269]",
+   "sources": {
+    "ARCS:31-36": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   late game, one concentrated event: every ancient the player ever woke,",
+      "   united, tries to take the Utinni back — in local collaboration with the",
+      "   Helix, who turn hostile (ending the Ascendant Ladder boon economy: a",
+      "   price the player should see coming). Survive it and the ancients become",
+      "   permanently neutral — dominated. It starts when enough ancients are woken",
+      "   (a count; owner 2026-10-10, card 13), independent of the crater event."
+     ]
+    },
+    "CARDS:269": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 13 (what starts the Reclamation):** when enough ancients are woken (a count; the number is owed tuning). Decision taken by question card. Replaces the built \"45 days after refusal\" trigger."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The succession.** Nekko Vok, the Captain, grows old toward the clan's own harsh covenant. The crisis is a reckoning: the clan must decide what it is. [ARCS:46-47] [CARDS:277]",
+   "sources": {
+    "ARCS:46-47": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "4. **The succession clock** — Nekko Vok ages toward the clan's own harsh",
+      "   covenant, tested on the pawn the player likes most."
+     ]
+    },
+    "CARDS:277": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 17 (succession crisis moment):** a reckoning — the clan must decide what it is. Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The love-gate.** A slave becomes kin by romance: Wim's past and Yeku's future. [ARCS:48-49]",
+   "sources": {
+    "ARCS:48-49": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "5. **The love-gate** — Yeku's future arc, Wim's settled past: membership by",
+      "   romance, the tribe deciding its own membership."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The droid theft.** Nobody on the planet mass-produces droids. The Geonosians hold the factory knowledge unused in their databases, and the free droids want it badly. The clan most likely steals it from the Hive; barter is possible and unlikely. It is Griz's arc, and it feels like a violation: the clan takes what it cannot give back. [QWORDS:53-58] [QWORDS:59-60] [CARDS:273]",
+   "sources": {
+    "QWORDS:53-58": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-26 16:57Z (ledger, `DROID_MASS_PRODUCTION_QUEST_CHAIN_1`): \"NOBODY currently mass produces droids on this",
+      "  planet. And I'm now ruling a cool change. The Genosians know HOW To mass produce (the factory tech) and the droids",
+      "  NEED it (don't currently have it, are just repairing each other) but want it badly. They are all escaped droids. But",
+      "  the Genosians don't currently have the resources or capacity to use that tech at their current limited faction",
+      "  level (themselves left behind workers from a factory installation, not a full society), so it's latent in their",
+      "  databases. This should be the basis of an entire quest chain that could earn huge free droid faction reputation.\""
+     ]
+    },
+    "QWORDS:59-60": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-10-03, typed on a card (X/`design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
+      "  it must be somehow bartered from the Hive (unlikely) or stolen from the Hive by the Jawa (likely).\""
+     ]
+    },
+    "CARDS:273": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 16 (droid-theft heist payoff):** a violation — the clan takes what it cannot give back. Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Enclaves hold the production line and the player gets its fruits. The line never stands in the clan's own colony. Selling the pattern cores instead stays possible. [QWORDS:61-62]",
+   "sources": {
+    "QWORDS:61-62": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- Recorded rulings: the Enclaves hold the line and the player gets its fruits; selling the cores stays possible",
+      "  (2026-10-03, same file, Q1 and Q3); the line never stands in the clan's colony (2026-10-08, card; in the head of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]",
+   "sources": {
+    "QWORDS:44-48": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- X/`design/Jawa/kyber_trade_plot_spec.md` §The law is headed \"owner, verbatim in intent\". Its marked phrases:",
+      "  selling kyber is \"extremely illegal to the Empire\"; some is \"donated to the cause\"; \"Still no way to help it here:",
+      "  they lost, that's it.\"",
+      "- 2026-09-03 20:32Z (ledger, `RESEARCH_TREE_NORMALIZATION_1`): \"And the future Jedi will be among the moisture",
+      "  farmers but they won't be teaching how to make lightsabers. Nobody will. That's not tech in this scenario.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]",
+   "sources": {
+    "QWORDS:89-91": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-24, question card (in the About of `WildsteamEggBounty`): \"the Wildsteam pay an egg BOUNTY — they pay to",
+      "  destroy eggs, the same shape as the mandible bounty. A second, lower-paying legal outlet beside the smugglers'",
+      "  jackpot.\" The follow-up of the same day: \"virtue pays less.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]",
+   "sources": {
+    "QWORDS:83-85": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-02 05:33Z (ledger, `SANDWORM_MYTHOS_BUILD_1`): \"Keep the giant Krayt dragon just as it is, but create a NEW",
+      "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own",
+      "  treatment. Feel free to borrow from the giant worm mod to build another version for the Krayt.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. [ARCS:58-61]",
+   "sources": {
+    "ARCS:58-61": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "7. **The win paths**, god-mapped: droid-army-by-force (Ohm+Sh'kaar) ·",
+      "   grand-coalition statecraft (Mob'Unloo+Ozzik) · the Hutt-ledger dominion road",
+      "   (the path Ozzik covets and always fails). No ambitious victory avoids the",
+      "   pride-crisis; that is the design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The order is fixed: the trust of the Rust Cathedral lets the clan enter the Spire; the Spire holds the codes; the codes open the War Lab. The Cathedral grants entry and never the codes. [CARDS:257]",
+   "sources": {
+    "CARDS:257": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 7 (Spire vs Cathedral order), typed:** *\"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab\"* ⇒ hard order: Cathedral trust → Spire entry → codes → War Lab. (The Cathedral still does not GRANT the codes; it grants entry to the Spire.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]",
+   "sources": {
+    "QWORDS:38-40": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- Recorded rulings, not his wording (same file): four steps, wary, tolerated, vouched, revealed (§1); no gauge, ever",
+      "  (§3); the way down is a real place the party walks (§5, card A7); full discovery by the Empire can complete (§6.1,",
+      "  card A3); the pass is scoped to the Cathedral's own machines on Cathedral ground (card of 2026-09-13)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix pass among the old machines as friends through their false genetic make-up. The Cathedral can override that when it chooses to reveal itself, and it can grant the same pass to the player's Jawa. [QWORDS:30-32]",
+   "sources": {
+    "QWORDS:30-32": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-12, plot sitting (X/`design/Jawa/cathedral_concealment_arc_spec.md` §3): \"The Helix use their",
+      "  pseudo-genetic makeup to appear as non-hostiles to the Mechanoids (but this can be overrided by the Cathedral if it",
+      "  chooses to reveal itself). The Cathedral can also grant this to the player jawas if it chooses.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Spire is the Scald's dark tower: one building, in the mountains, seen from the Scald's great lake. The Helix study the Contagion there and call it the Overdrive. Taking the codes is cold: a machine that does not care who holds it. [CARDS:256] [ARCS:86-91] [CARDS:263]",
+   "sources": {
+    "CARDS:256": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 6 (Spire vs the Scald's dark tower), typed:** *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"* ⇒ one building; `the_scald.md`'s \"tower in the crater lake\" wording is owed a correction to \"in the mountains, visible from the lake\"."
+     ]
+    },
+    "ARCS:86-91": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "- **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named",
+      "  2026-09-06) — the Helix's live study of the Contagion, on a Contagion peak in",
+      "  the Ashfall Range; its datafiles carry the Helix–Assailant reveal (the forged",
+      "  adoption into the Rakatan line to control the Cathedral's old technology, and",
+      "  the active attempt to make the Contagion more robust — at planet-scale risk).",
+      "  The Helix call it the Overdrive; the locals call the landmark The Spire."
+     ]
+    },
+    "CARDS:263": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 10 (taking the Spire's codes):** \"Cold access\" — a machine that does not care who holds it. Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]",
+   "sources": {
+    "CARDS:255": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 5 (where the Assailant first struck), typed:** *\"It's the same location. It landed, secretly, and unfortunately immediately sent out some scouts that infected other regions. The Rakata thought they came and contained it immediately, built the war lab over it, and eventually excavated a huge site around the impact crater in their efforts to study, control, and contain it. But before that could ever succeed or fail it became clear the original scouts were replicating all over the planet and the war was on. Eventually containment breach in the War Lab triggered emergency statis systems that froze them there, and they waited out armageddon in suspended animation. Eventually the Chill propane liquid body filled in over the War Lab and forgot their story from the world... until now.\"* ⇒ the flesh complex and the war lab are ONE impact site (the excavated crater around the lab); the Umbra placement of the flesh complex in `dungeons_arc_spec.md` §2.1 now contradicts this and is owed a correction."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]",
+   "sources": {
+    "CARDS:247": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 2 (entering the lab), typed:** *\"The environment should be of two terrible forces together. Horrible experiments frozen in progress against the Assailants, hideous mutations and adaptations the other way too. Two immoral forces locked in lethal combat, and an emergency system activation that froze the whole place a LONG time ago when containment was detected... but it was far too late.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]",
+   "sources": {
+    "CARDS:246": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 1 (lab prize), typed:** *\"The assailants have effectively been neutralized by time and the slow efforts of the rust cathedral over millennia already. The Rakatan lost the war, but the rust cathedral ensured the assailants also lost over time too. Except the original assailants left in the war lab. They remain fully armed and capable of reinfecting the entire planet just like before and starting it all over again. The rust cathedral wants to complete its revenge: destroy them once and for all. Only the sad shattered remains of the assailants will survive as homages to patient hatred. Then there is the fear that the empire might get ahold of it and use it against civilian populations like they did with the Death Star.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni: the one way for the ship to leave the planet. [ARCS:76-79] [OWNER:410]",
+   "sources": {
+    "ARCS:76-79": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  sitting card 5]. The original Assailants wait there, fully armed, frozen",
+      "  mid-combat with the Rakatan experiments, and the Rust Cathedral wants the",
+      "  Cradle to strike them. The strike and the player's dive are either/or; the",
+      "  reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner"
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]",
+   "sources": {
+    "CARDS:248": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]",
+   "sources": {
+    "CARDS:258": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 8 (lake ends before the codes), typed:** *\"Blowing up the lake early (harder than you think, but possible) will reveal the War Lab even if it cannot be opened yet. Then the Empire's heat will significantly increase,and a small Imperial force will garrison outside the War Lab that must be defeated to enter and use the codes.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]",
+   "sources": {
+    "QWORDS:68-70": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-10-09, typed (X/`design/concepts/Wastes/design.md`; in the head of `ThroatCask.cs`): \"constantly emitting",
+      "  terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while",
+      "  it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (quoted as his in the quest's own file; not found in the record of his words): the cask holds the guts of the dead sarlacc, and no fire burns down at the lake by itself. [QWORDS:76-78]",
+   "sources": {
+    "QWORDS:76-78": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-27, as `QUESTIONS.md` of this folder quoted it before December 23; **not found** in the ledger or the",
+      "  design files: the guts of the dead sarlacc \"can be carried there to trigger a massive explosion with the lake\", and",
+      "  no fire burns down there by itself. The build follows it, because card 8 above and the cask of 2026-10-09 agree"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the lake opens, the ship feels it on the old Rakatan band and reacts, the Narrator says it, and a feature appears on the map. The scene shows the whole planet reacting, region by region, and then the crater. [CARDS:262] [CARDS:249]",
+   "sources": {
+    "CARDS:262": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 9 (learning the lake opened), typed:** *\"1+2+map change\"* ⇒ all three: the Utinni feels it on the Rakatan band and the ship reacts, the narrator says it, AND a map feature appears."
+     ]
+    },
+    "CARDS:249": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 4 (crater cut-scene):** option B, the planet reacting (every region notices, then cut to the crater). Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In that event the great creature under the Fever Wood, the sekkulaath, rises in rage. It harms Wildsteam sites and closes some places of the world. It shows that the whole world is now upset and more dangerous, and it is only the shadow of the Assailants' return. [CARDS:281]",
+   "sources": {
+    "CARDS:281": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 19 re-asked from `design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md`** (the creature is the sekkulaath / dianoga; the whole-animal rising was the open reserve), **typed:** *\"(1) appears rageful and dangerous, harms local Wildsteam sites, makes certain world sites no longer accessible. Shows \"the whole world is now upset and more dangerous\" and this is merely the shadow of the Assailants re-arrival.\"* ⇒ the whole sekkulaath rises in the crater event; it damages Wildsteam sites and closes some world sites; it reads as the shadow of the Assailants' return. Story docs call it the sekkulaath, not \"the Tenant\" (name collision with the ship's nine tenants)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the Empire fully discovers the Cathedral, the Cathedral fights and slowly falls, the planet becomes a war zone again, and the Hutts may still get the clan off the world for the right price. Something ancient is gone for ever, and the ship mourns. [QWORDS:35-37]",
+   "sources": {
+    "QWORDS:35-37": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-12, card A6 (same file, §6.1): \"The rust cathedral fights the Empire and slowly falls, the planet becomes a",
+      "  warzone again, and in the confusion the Hutts might still be able to get the players offworld... for the right",
+      "  price. But it won't feel very good. Something ancient and wondrous is gone forever, and the ship mourns.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Sump is a fuel route, and the Junkers' supply chain there feeds the pressure of the Hutt ledger. [CARDS:278]",
+   "sources": {
+    "CARDS:278": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 18 (the Sump):** fuel route in v1; the Junkers' supply chain feeds the Hutt ledger pressure at the knit. Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sea floors are an optional side-world: their vaults give finds for the Antiquities ladder, and they are the refuge where the clan hides from the Empire's clock. [CARDS:280]",
+   "sources": {
+    "CARDS:280": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 20 (the Deeps), typed:** *\"1+3\"* ⇒ as shown to him, option 1 = optional side-world for the spine WITH sea-floor vaults yielding Antiquities ladder finds, and option 3 = the Deeps are the refuge where the player hides from the Empire's detection clock. Both apply."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each Hutt site has one job from the Hutt ledger: a palace demands tribute, the kennels send Named Hunters. [CARDS:285]",
+   "sources": {
+    "CARDS:285": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 21 (Hutt sites):** one job each from the Hutt ledger roles (palace = tribute demands, kennels = Named Hunters, …). Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The near asteroids are resources within the orbits of the orbital stations, and hold the Mandalorian forge site. Ship combat and visits to asteroids are not in the game now. [CARDS:286]",
+   "sources": {
+    "CARDS:286": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 22 (asteroid belt), typed:** *\"v2 was going to include gravship chapter 2 with ship combat and asteroid visits. Right now, the near asteroids will be there as resources within the orbital station orbits, and the location of the Mandalorian forge site. That's it so far.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:110-113]",
+   "sources": {
+    "ARCS:110-113": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "- **\"The Claim\"** — the v1 quest: something fell; Jawa law says it belongs to",
+      "  whoever plants a claim-marker first; someone else is already walking. Wreck,",
+      "  timer, race; lose only the opportunity. It teaches the loop: *you get rich by",
+      "  arriving first at something broken.* The rules of its build:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:118-120]",
+   "sources": {
+    "ARCS:118-120": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  - **The reward rule:** the haul holds exactly one item of a category the",
+      "    player cannot yet make — bulk steel is the texture, the one item is the",
+      "    memory. Amounts sit at the low end."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:128-131]",
+   "sources": {
+    "ARCS:128-131": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  - **The salvage rumour**: a scrap of plate with coordinates scratched on it;",
+      "    reading it consumes it and offers the quest (one rumour, one job). Two",
+      "    lanes, never purchase-only: bought from the Hutt Cartel, found in wreck",
+      "    loot, raider inventories and ancient sites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:125-126]",
+   "sources": {
+    "ARCS:125-126": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  - **Every quest we author can be offered to a clan aboard the ship**",
+      "    (`everAcceptableInSpace` true where taking it from orbit is the point)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:132-133]",
+   "sources": {
+    "ARCS:132-133": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "- **Strangers are situations** — vanilla joiner events stay ON; the clan",
+      "  enslaves the outsider or love-gates the Jawa [owner 2026-08-22]."
+     ]
+    }
+   }
+  }
+ ]
+}

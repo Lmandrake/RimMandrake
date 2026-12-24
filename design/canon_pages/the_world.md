@@ -32,7 +32,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Most desert water is salt or fouled. [WORLD:94]
 - A native creature never grows thirsty from the water of its own biome. For the player, the Scald's water can never be drunk. [BIOMES:97-98]
 - Plants grow freakishly fast wherever they have water and enough light, desert plants too. At the terminator, weak light holds growth back. On the night side nothing grows fast. [WORLD:80-83]
-- Water in bottles as the currency, with silver made rare, is an idea for version two. [WORLD:97-98]
+- Water in bottles as the currency, with silver made rare, is his idea and is not in the game now. [WORLD:97-98]
 
 ## Fire
 

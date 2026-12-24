@@ -47,8 +47,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]
 - There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]
 - The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
-- Version one is open-ended. The arcs give climaxes and nothing rolls credits; authored endings are for version two. [CAMPAIGN:92-94]
-- Version one grants no Force ability. [CAMPAIGN:88]
+- The game is open-ended. The arcs give climaxes and nothing rolls credits; no authored ending is in the game now. [CAMPAIGN:92-94]
+- The game grants no Force ability. [CAMPAIGN:88]
+- Past decisions that put a thing off to "version two" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says "not in the game now" of such a thing. [QWORDS:14-15]
 - The test for all of it: would a player care? [SAID:70]
 
 ## Keys
@@ -61,3 +62,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | PRINCIPLES | `GUIDING_PRINCIPLES.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |
+| QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
