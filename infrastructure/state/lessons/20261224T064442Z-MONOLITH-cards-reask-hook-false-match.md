@@ -1,0 +1,1 @@
+block_reasked_card.py matched a new question to an old one by word overlap 0.30 (Jawa eye vs the chips card, 2026-12-23); the pass is [owner-asked] or [revision: ...] in the question text, after checking the match is really false.

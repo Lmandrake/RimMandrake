@@ -1,0 +1,1 @@
+A design-page brief that said 'keep it no longer than now' made the reviser cut 12 of 30 catalogue entries the owner wanted (droid parts page, 2026-12-23). Never cap a design page's length when the owner asked for richness; cap only repetition.
