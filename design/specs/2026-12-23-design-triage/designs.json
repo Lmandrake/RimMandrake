@@ -2,6 +2,145 @@
  "title": "The new designs, in about thirty minutes",
  "designs": [
   {
+   "id": "minds",
+   "name": "The minds of droids",
+   "folder": "droid-minds-2026-12-24",
+   "picture": "mockups/minds_how_it_picks.png",
+   "crop": [
+    0,
+    0.1,
+    1,
+    0.9
+   ],
+   "new": "For your words of this morning: a droid is not a colonist that looks funny. The five questions of the page look_minds.html.",
+   "idea": "A person has needs. A droid has a purpose: one thing that it was made to serve, and the thing is not you.",
+   "play": "You set what needs doing; each droid takes from it what its purpose wants. A click is earned, or forced with a bolt.",
+   "risk": "A droid that will not do what you need may only annoy.",
+   "look": "look_minds.html",
+   "more": [
+    {
+     "question": "minds.bolt",
+     "picture": "mockups/minds_three_scenes.png",
+     "crop": [
+      0,
+      0.685,
+      1,
+      1
+     ],
+     "text": "My pick: the bolt goes on. Left, the droid's card before: it chooses its own work. Right, after: the lists are struck through, and it has a row in the Work tab."
+    },
+    {
+     "question": "minds.click",
+     "picture": "mockups/minds_right_click.png",
+     "crop": [
+      0,
+      0.13,
+      1,
+      0.89
+     ],
+     "text": "My pick: the same right click on the same pile of steel, with the droid Tally in four states. White lines can be clicked, grey lines are answers. Nebit is the Jawa it trusts."
+    },
+    {
+     "question": "minds.voice",
+     "picture": "mockups/minds_earshot.png",
+     "crop": [
+      0.012,
+      0.1,
+      0.682,
+      0.967
+     ],
+     "text": "My pick: the white ring is how far Nebit's voice carries. The blue ring is that of a protocol droid that passes it on. The red line is the caller."
+    },
+    {
+     "question": "minds.worktab",
+     "picture": "mockups/minds_who_may_tell_it.png",
+     "crop": [
+      0,
+      0.06,
+      1,
+      0.76
+     ],
+     "text": "All five of my picks in one table: what you can tell a droid in each of its states. Green: yours to use. Amber: on the droid's terms. Dark: not there."
+    },
+    {
+     "question": "minds.against",
+     "picture": "mockups/minds_three_scenes.png",
+     "crop": [
+      0,
+      0.075,
+      1,
+      0.36
+     ],
+     "text": "My pick in a raid: an astromech that trusts nobody mends your turret unasked, then rolls out to mend a raider's droid, because that one is worse."
+    }
+   ],
+   "links": [
+    {
+     "folder": "droid-minds-2026-12-24",
+     "file": "MINDS_DEEP.md",
+     "text": "The plan in words"
+    }
+   ],
+   "questions": [
+    {
+     "id": "minds.bolt",
+     "group": "yours",
+     "pick": 0,
+     "text": "What does a restraining bolt give you? Your older ruling: a bolted droid \"obeys every click, silent and bitter\". Your words of today: \"If you BOLT a droid, then they will just work for you like that, because you've enslaved them.\"",
+     "why": "Everything: the click and the draft from anywhere on the map, and also a row in the Work tab, the Schedule tab and an allowed area. You get the whole familiar control at once; you lose what made it a droid: its own choice of work, its gifts, its talk. Only the set work: it has those three tabs and does all set work with no will of its own, but takes no click and no draft. Then no bolt can buy a click, you lose the bolted soldier and the rescue click, and a bolt is weaker than your older ruling made it.",
+     "options": [
+      "Everything a colonist has",
+      "Only the set work"
+     ]
+    },
+    {
+     "id": "minds.click",
+     "group": "yours",
+     "pick": 0,
+     "text": "May you right click a free droid at all? A free droid is new aboard, unbolted, and does not yet trust anyone.",
+     "why": "No: the menu answers instead of ordering (\"It will come to this by itself, after the dig\"). For about a week you steer it only by what work is open, where its charging socket stands, what is fitted to it and who tends it. For a thing that cannot wait you mark the job itself \"first\", and whichever droid takes that kind of work does it next. The first order it takes is a day you remember. Pointed: it does next any job that it would take anyway, and refuses every other; less waiting, but in its own kind of work it feels like a colonist. Either way a battle droid takes the draft from its first day, a protocol droid takes orders for the work of the house, and any Jawa near a power droid or a mouse droid can point it inside its one job.",
+     "options": [
+      "No, the click is earned",
+      "It can be pointed, not pushed"
+     ]
+    },
+    {
+     "id": "minds.voice",
+     "group": "yours",
+     "pick": 0,
+     "text": "When you click an order for a droid that trusts you, must somebody it trusts be near enough to say it?",
+     "why": "Yes: a droid takes an order only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. No: simpler play, but the Jawa who tends it matters less, and a bolt no longer gives you more reach than trust does.",
+     "options": [
+      "Yes, orders travel by voice",
+      "No, trust gives the click anywhere"
+     ]
+    },
+    {
+     "id": "minds.worktab",
+     "group": "yours",
+     "pick": 0,
+     "text": "Does a droid that trusts you ever get a row in the Work tab?",
+     "why": "Never: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. With the Work tab it is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
+     "options": [
+      "Never, its body is its work tab",
+      "Trust gives the Work tab"
+     ]
+    },
+    {
+     "id": "minds.against",
+     "group": "yours",
+     "pick": 0,
+     "text": "May a free droid's own interest ever go against the clan?",
+     "why": "In character: each kind has one or two acts of its own that can cost you, and the droid's card names them from the first day. An astromech mends the worst fault on the map, whoever owns the machine, and may take a bolt off a droid it likes. A protocol droid will not lie at the trade table. A probe droid that remembers an owner reports to that owner. A battle droid that trusts nobody here answers to an officer of the army it served. Trust ends or softens each of these, and a bolt ends them. Only declines: it never acts against you, a safer and gentler game, but its interests show only as jobs that it will not do. Unannounced: the same acts, and no card warns you; I advise against it, because a loss that you could not see coming feels like a broken game.",
+     "options": [
+      "Yes, in character, and its card warns you",
+      "No, a free droid only declines",
+      "Yes, and unannounced"
+     ]
+    }
+   ]
+  },
+  {
    "id": "willful",
    "name": "The willful ship",
    "folder": "ships-will-deep-pass-2026-12-24",
