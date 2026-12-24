@@ -1,0 +1,158 @@
+{
+ "page": "biomes_overview.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The planet holds 27 biomes: 26 of our own, and the Auroral Umbra, the land of unending aurora. [BIOMES:30]",
+   "sources": {
+    "BIOMES:30": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- The painted worldmap holds **27 biomes**: 26 `RM_` defs and `RUT_Umbra` (the **Auroral Umbra**, perpetual aurora; sheet `the_propane_lakes.md` §0)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]",
+   "sources": {
+    "BIOMES:32": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **A sea IS its floor:** give each sea one row in a table of biomes with the sea floor's minerals in that row. `RM_SeabedFloor_*` defs are internal plumbing, not biomes."
+     ]
+    },
+    "BIOMES:50": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- All four seas carry `fishTypes` and a real floor roster; count them on the shipping `RM_` defs, not the `RUT_` twins."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The player can switch each biome on or off. [BIOMES:11]",
+   "sources": {
+    "BIOMES:11": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- The biome mods ship as one player-facing `RimMandrake.Biomes` mod, with a toggle for each biome."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every biome is worth a visit for something that only it has. [VISIT:3-4]",
+   "sources": {
+    "VISIT:3-4": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "Item `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`. His note of 2026-11-18, about 4:05 PM PST: *\"We should",
+      "force each biome to be worth it to uniquely visit it for SOMETHING.\"* His fuel answer of 2026-11-19 took the richer"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]",
+   "sources": {
+    "BIOMES:134": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- See every design through the Jawa ship on the run (overriding priority)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A biome's first form holds its land and life, the ship's three shared matters (cover, hull wear, fuel), and exactly one signature that a normal stop is sure to see. [BIOMES:135]",
+   "sources": {
+    "BIOMES:135": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]",
+   "sources": {
+    "BIOMES:110": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Give each biome its own hand-built map-maker rather than a shared landform kit with per-biome weights."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each biome names its own natural stones. [BIOMES:117]",
+   "sources": {
+    "BIOMES:117": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]",
+   "sources": {
+    "BIOMES:6": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Before you design, build or audit a biome's mechanic, read `GUIDING_PRINCIPLES.md` entry 1 (`design/specs/2026-11-21-guiding-principles/conversion_list.md` for next-version conversions)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]",
+   "sources": {
+    "BIOMES:84-85": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Block Royalty's random anima-tree generation on every biome.",
+      "- In Utinni, the anima tree is a rare, unique entity placed only intentionally (no placement design yet)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]",
+   "sources": {
+    "BIOMES:78": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Build no per-biome ritual, ritual special or unique biome tech in any biome version. They wait for a full design pass over all biomes, and they may not be used at all."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]",
+   "sources": {
+    "BIOMES:144": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]",
+   "sources": {
+    "OFF:3-4": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "The user's order, 2026-12-22 6:21 AM PST: \"We're just going to quickly filter out any of the \"why did we even put this in here?\" items I mentioned before. So, for each biome, write me a question card that allows me to switch off some of the smaller, stranger elements of each biome.\" No biome is merged or retired by these cards.",
+      "Off means that the element leaves the biome and its art is kept. An element on a card that was not ticked stays. An element that was on no card is not ruled here. These answers beat the proposals in `Transient/biome_worth_2026-12-21.decisions.json`."
+     ]
+    }
+   }
+  }
+ ]
+}

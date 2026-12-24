@@ -1,0 +1,33 @@
+# Biomes: what is true of all of them
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
+
+## How many, and what counts as one
+
+- The planet holds 27 biomes: 26 of our own, and the Auroral Umbra, the land of unending aurora. [BIOMES:30]
+- A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]
+- The player can switch each biome on or off. [BIOMES:11]
+
+## What every biome owes
+
+- Every biome is worth a visit for something that only it has. [VISIT:3-4]
+- Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]
+- A biome's first form holds its land and life, the ship's three shared matters (cover, hull wear, fuel), and exactly one signature that a normal stop is sure to see. [BIOMES:135]
+- Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]
+- Each biome names its own natural stones. [BIOMES:117]
+- A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
+- No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]
+- No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
+- A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]
+
+## What he switched off
+
+- On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]
+
+## Keys
+
+| key | file |
+|---|---|
+| BIOMES | `design/RimMandrake/biome_rulings.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
