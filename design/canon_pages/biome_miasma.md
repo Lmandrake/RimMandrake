@@ -1,6 +1,6 @@
 # The Miasma
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, flotsam after every surge: timber, brined frames and tanks, loose goods. [VISIT:32]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, flotsam after every surge: timber, brined frames and tanks, loose goods. [VISIT:32]
 - PROPOSED (the design): silver for a stranded young, and what that cost; scuttler meat, clean delta loam, salt and silt; thessamor wood; liliana silk; sarrash cloth; sharpshrimp chitin. [DESIGN:252-255]
 
 ## What he switched off, and what stays

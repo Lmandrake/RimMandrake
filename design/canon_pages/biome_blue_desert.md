@@ -1,6 +1,6 @@
 # The Blue Desert
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -13,7 +13,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, blue ice, the top grade of water on the planet, which also keeps the hold cold while it lasts. [VISIT:22]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, blue ice, the top grade of water on the planet, which also keeps the hold cold while it lasts. [VISIT:22]
 - PROPOSED (the design): salvage (meteoric metal, wreckage, the gear at the old workings); wax as cargo for as long as the hold stays cold; and a cold-blooded pet, for a crew that can keep a room below freezing. [DESIGN:266-270]
 
 ## What he switched off, and what stays

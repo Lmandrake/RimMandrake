@@ -13,6 +13,7 @@ that was red adds one row to the lock's `repairs` (`canon_use.py count` prints h
 Promises, each with its test in selftest_canon_page.py:
   * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
   * a cited line that only moved, with its text whole, stays green (the report gives the new line number);
+  * a pin of an unchanged statement whose cited text moved is refused, and the refusal gives the pointer to write;
   * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
   * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
   * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike.
@@ -154,8 +155,18 @@ def repairs_before(page, root, cache):
     return rows
 
 
+def pinned_sources(page):
+    """-> {statement: {pointer name: source}} of the lock; {} when the page has no lock that reads (repairs_before tells)."""
+    try:
+        with open(lock_path(page), encoding="utf-8") as f:
+            return {row["statement"]: row["sources"] for row in json.load(f)["statements"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def pin(page, root=REPO):
     keys, statements = parse(page)
+    held = pinned_sources(page)
     cache, out = {}, []
     for number, text, pointers in statements:
         if not pointers:
@@ -168,6 +179,12 @@ def pin(page, root=REPO):
                 raise CouldNotLook("page line %d, %s: %s" % (number, name(pointer), error)) from error
             if not any(line.strip() for line in sources[name(pointer)]["text"]):
                 raise CouldNotLook("page line %d, %s: the cited line is empty" % (number, name(pointer)))
+            was = (held.get(text, {}).get(name(pointer)) or {}).get("text")
+            if was and was != sources[name(pointer)]["text"]:
+                at = moved_to(cache[keys[pointer[0]]], was)
+                if at:
+                    raise CouldNotLook("page line %d, %s: its text moved. REPAIR: write [%s] on the page, then pin again" % (
+                        number, name(pointer), name((pointer[0], at, at + len(was) - 1))))
         out.append({"statement": text, "sources": sources})
     repairs = repairs_before(page, root, cache)
     with open(lock_path(page), "w", encoding="utf-8") as f:

@@ -117,7 +117,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]",
+   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]",
    "sources": {
     "VISIT:25": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

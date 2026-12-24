@@ -1,6 +1,6 @@
 # The Lantern Deeps
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 - The ship cannot fly to this biome: it is underground. [WORDS:8-9]
 - PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]
@@ -17,7 +17,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]
 - PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]
 
 ## What he switched off, and what stays

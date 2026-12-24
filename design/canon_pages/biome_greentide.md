@@ -1,6 +1,6 @@
 # The Greentide
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -18,7 +18,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]
 - PROPOSED (the design): greenwood, weak and smoky and beyond counting, which the desert buys by the crawler-load; resin for sealing and lacquer; the stellock lace, as knowledge; and tame grazers. [DESIGN:309-316]
 
 ## What he switched off, and what stays

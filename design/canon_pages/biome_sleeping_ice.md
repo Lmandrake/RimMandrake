@@ -1,6 +1,6 @@
 # The Sleeping Ice
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, salvage in mint condition, the best on the planet for its weight. [VISIT:34]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, salvage in mint condition, the best on the planet for its weight. [VISIT:34]
 - PROPOSED (the design): whatever was in the cylinders; catalyst crust, a building stock; hexplate from the shell of the tellurox, a deck floor both sterile and beautiful; tame zhissa for milk; and a larder that kept. [DESIGN:309-320]
 
 ## What he switched off, and what stays

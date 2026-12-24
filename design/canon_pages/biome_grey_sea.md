@@ -1,6 +1,6 @@
 # The Grey Sea
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## What a crew takes away
 
 - Its crystal salt has four colours: white, pink, violet and amber. [VISIT:43]
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, that crystal salt. [VISIT:43]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, that crystal salt. [VISIT:43]
 - PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket); and nothing alive. [DESIGN:332] [DESIGN:336] [DESIGN:340-341]
 
 ## What stays

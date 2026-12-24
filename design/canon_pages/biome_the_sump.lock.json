@@ -191,7 +191,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, that fuel, with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]",
+   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, that fuel, with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]",
    "sources": {
     "VISIT:38": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

@@ -1,6 +1,6 @@
 # The Chill, the sea of fuel
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`. The War Lab under it is in `deep_history.md` and `the_story.md`.
 
 ## The place
 
@@ -16,7 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## What a crew takes away
 
 - Its frozen beach has fuel without end. [RULES:139]
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, full tanks. It is the only place on the planet where the tank fills from a hose. [VISIT:44]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, full tanks. It is the only place on the planet where the tank fills from a hose. [VISIT:44]
 - PROPOSED (the design): fuel rendered from the catch; dead filter sheets; cut wax, the sea's only timber; lamp jelly and oddu shells; pitch pearls; salvage that never spoils; and nothing alive. [DESIGN:411-425]
 
 ## What he switched off

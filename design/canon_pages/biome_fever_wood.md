@@ -1,6 +1,6 @@
 # The Fever Wood
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -16,7 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## What a crew takes away
 
 - Seep-oil is a richer fuel here. [RULES:139]
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, seep-oil, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, seep-oil, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]
 - PROPOSED (the design): severed tentacle, meat from the one animal that cannot be hunted; nectar; resin medicine, ribbon plumage and potter's clay; and a tame chellow, a bird that goes quiet for water wherever the ship lands. [DESIGN:325-331]
 
 ## What he switched off, and what stays

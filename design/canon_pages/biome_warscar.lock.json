@@ -180,7 +180,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, chatrak plate, the only light-armour leather that turns bullets; and sealed salvage. [VISIT:39]",
+   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, chatrak plate, the only light-armour leather that turns bullets; and sealed salvage. [VISIT:39]",
    "sources": {
     "VISIT:39": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

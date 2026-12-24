@@ -1,6 +1,6 @@
 # The Twilight Sea
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]
 - PROPOSED (the design): pane; timber, fibre and food from the kelp; meat and catch in quantity; cores of ledger coral. Not salvage. [DESIGN:332-336] [DESIGN:342]
 
 ## What he switched off

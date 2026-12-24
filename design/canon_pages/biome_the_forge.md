@@ -1,6 +1,6 @@
 # The Forge
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -19,7 +19,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]
 - PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]
 
 ## What he switched off, and what stays
@@ -29,7 +29,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Proposed: the mountain is one tool
 
-- PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:17-25]
+- PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:21-29]
 
 ## Keys
 

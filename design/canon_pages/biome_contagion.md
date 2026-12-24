@@ -1,6 +1,6 @@
 # The Contagion
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
 
 ## The place
 
@@ -20,7 +20,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]
 - PROPOSED (the design): grown organs, to use or sell; and gallium from the shell of the Scorchpod. [DESIGN:249-252]
 
 ## What he switched off, and what stays

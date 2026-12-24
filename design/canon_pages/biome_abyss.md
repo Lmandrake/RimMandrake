@@ -1,6 +1,6 @@
 # The Abyss
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. How the Dark hides a ship from the search is in `the_game.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. How the Dark hides a ship from the search is in `the_game.md`.
 
 ## The place
 
@@ -16,7 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]
 - Tholin is a richer fuel here. [RULES:139]
 - PROPOSED (the design): the fold lamp, as knowledge; a lamp tree dug up and carried, and glowberries; etchcap, a slow and scarce delicacy; and animals: a pack beast, a milker, and a sorter that tidies. [DESIGN:389-392]
 

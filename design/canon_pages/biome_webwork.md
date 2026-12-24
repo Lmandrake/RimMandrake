@@ -1,6 +1,6 @@
 # The Webwork
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -21,7 +21,7 @@ His word of 2026-10-22 asked for the spiders to raid neighbouring biomes. His ca
 ## What a crew takes away
 
 - The rare traders who resell thrixweave ask a steep price. [DESIGN:328-329]
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, thrixweave. Nothing else on the planet makes it. [VISIT:41]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, thrixweave. Nothing else on the planet makes it. [VISIT:41]
 - PROPOSED (the design): eggs, very valuable if sold before they spoil; mandibles and fangs; tavrosk liquor; and the knowledge that sunlight is a wall. [DESIGN:330-338]
 
 ## What he switched off, and what stays

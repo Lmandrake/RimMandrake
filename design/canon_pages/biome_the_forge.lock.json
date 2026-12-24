@@ -167,7 +167,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]",
+   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]",
    "sources": {
     "VISIT:36": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
@@ -221,9 +221,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:17-25]",
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:21-29]",
    "sources": {
-    "DEEP:17-25": {
+    "DEEP:21-29": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md",
      "text": [
       "The gods did not build on the mountain. They made the mountain into one tool: a casting floor. Fire is led down",

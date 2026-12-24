@@ -85,6 +85,25 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("LORE:2: the text is whole and now starts at line 3", out)
 
+    def test_a_pin_of_a_line_that_moved_is_refused_and_names_its_new_place(self):
+        # 2026-12-24: a pin after a two-word edit elsewhere on the page took the four lines above the moved text as the source
+        self.write_lore(["New first line."] + LORE)
+        with open(canon_page.lock_path(self.page), encoding="utf-8") as f:
+            before = f.read()
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 2, out)
+        self.assertIn("LORE:3", out)
+        with open(canon_page.lock_path(self.page), encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+        self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:4-5]").replace("[LORE:2]", "[LORE:3]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        self.assertIn("0 red, 0 moved", self.run_tool("check")[1])
+
+    def test_a_reworded_statement_may_cite_the_line_that_now_stands_there(self):
+        self.write_lore(["New first line.", "Seven founders."] + LORE)
+        self.write_page(PAGE.replace("six founders", "seven founders").replace("[LORE:3-4] [LORE:2]", "[LORE:5-6]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+
     def test_a_reworded_statement_is_red(self):
         self.write_page(PAGE.replace("six founders", "five founders"))
         code, out = self.run_tool("check")

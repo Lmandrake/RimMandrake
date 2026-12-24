@@ -1,6 +1,6 @@
 # The Cracked Lands
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -16,7 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]
 - PROPOSED (the design): salvage fresh from the flood line; crack-wax; the harvest of the bloom; and fossils cut from seams that the flood lays bare. [DESIGN:259-264]
 
 ## What he switched off, and what stays

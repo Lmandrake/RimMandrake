@@ -1,6 +1,6 @@
 # Warscar
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
 
 ## The place
 
@@ -20,7 +20,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, chatrak plate, the only light-armour leather that turns bullets; and sealed salvage. [VISIT:39]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, chatrak plate, the only light-armour leather that turns bullets; and sealed salvage. [VISIT:39]
 - PROPOSED (the design): sealed crates and ancient pods; a projector core stripped from a dead ring, a prize to carry out and not a recipe; the mark on everyone who stayed; and mynocks, unless every one was found. [DESIGN:320-325]
 
 ## What he switched off, and what stays

@@ -1,6 +1,6 @@
 # The Stillsand
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`; the start of the game is in `the_world.md` and `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`; the start of the game is in `the_world.md` and `the_story.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, biosilica, from the glass nubs and the walls of the grottoes, the only natural glass on the planet that is not volcanic. [VISIT:35]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, biosilica, from the glass nubs and the walls of the grottoes, the only natural glass on the planet that is not volcanic. [VISIT:35]
 - PROPOSED (the design): bright salvage that never rusted; eggs and water sacs, drink that travels; ollim wood, which heat and flame barely touch; glass pearls and dune crawlers fished from the deep sand; the hide, plate and bone of a giant that died in reach; and a cave that the crew knows, a harbour for the next landing. [DESIGN:322-330]
 
 ## The sand swimmers

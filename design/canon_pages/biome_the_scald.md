@@ -1,6 +1,6 @@
 # The Scald, the boiling sea
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -19,7 +19,7 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 ## What a crew takes away
 
 - The signature is the herd. [VISIT:45]
-- PROPOSED (the design's reason to visit; no card of his picked it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]
 - PROPOSED (the design): steel from the thurlsponge; wrecks cooked clean; a catch that comes up cooked; and small keepsakes (kettlewick collars, glass spires, karrash shell, ekkel knots). [DESIGN:341-346]
 
 ## What he switched off, and what stays
