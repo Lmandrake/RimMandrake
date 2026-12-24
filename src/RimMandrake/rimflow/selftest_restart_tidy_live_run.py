@@ -6,6 +6,7 @@ design/specs/2026-12-03-restart-tidy-live-run/boundary.md, each named after it (
 """
 import contextlib
 import io
+import json
 import os
 import shutil
 import sys
@@ -31,10 +32,12 @@ def check(ok, what, got=None):
         FAILS.append(what)
 
 
-def tidy(clones, procs):
-    """clones: {name: risks}; procs: [(clone name, cgroup text)]. -> (restart record, alarms raised)."""
+def tidy(clones, procs, sessions=()):
+    """clones: {name: risks}; procs: [(clone name, cgroup text)]; sessions: [(cgroup text, transcript rows or None)],
+    each a claude process that sits outside every clone. In a row, {base} is the scratch folder.
+    -> (restart record, alarms raised)."""
     tmp = os.path.realpath(tempfile.mkdtemp(prefix="selftest_restart_tidy_"))
-    keep = SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT
+    keep = SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT, SR.PROJECTS
     try:
         base, proc = os.path.join(tmp, "scratch"), os.path.join(tmp, "proc")
         for name in clones:
@@ -46,6 +49,17 @@ def tidy(clones, procs):
             os.symlink(os.path.join(base, "BENCH", name, ".git"), os.path.join(d, "cwd"))   # a subfolder counts
             if cgroup is not None:
                 Path(d, "cgroup").write_text(cgroup)
+        for pid, (cgroup, rows) in enumerate(sessions, 500):
+            d, sid = os.path.join(proc, str(pid)), "00000000-0000-4000-8000-%012d" % pid
+            os.makedirs(d)
+            os.symlink(tmp, os.path.join(d, "cwd"))
+            Path(d, "cgroup").write_text(cgroup)
+            Path(d, "cmdline").write_bytes(("claude\0-p\0--session-id\0%s\0" % sid).encode())
+            if rows is not None:
+                t = os.path.join(tmp, "projects", "-its-own-clone", sid + ".jsonl")
+                os.makedirs(os.path.dirname(t), exist_ok=True)
+                Path(t).write_text("".join(json.dumps(r).replace("{base}", base) + "\n" for r in rows))
+        SR.PROJECTS = os.path.join(tmp, "projects")
         SC.scratch_root = lambda: Path(base)
         SC.clone_unlanded = lambda c: (clones[c.name], 0.0)
         SR.PROC_ROOT = proc
@@ -53,7 +67,7 @@ def tidy(clones, procs):
         SR._clone_tidy("BENCH", rs, {"clones": SR.seat_clones}, lambda **a: alarms.append(a))
         return rs, alarms
     finally:
-        SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT = keep
+        SC.scratch_root, SC.clone_unlanded, SR.PROC_ROOT, SR.PROJECTS = keep
         shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -103,6 +117,38 @@ def t_live_detached_run_does_not_ring():
           "the default BENCH wake prints the recorded clone path and risks", out.getvalue())
 
 
+def used(tool, **inp):
+    return {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": tool, "input": inp}]}}
+
+
+def told(text):
+    return {"type": "user", "message": {"content": [{"type": "tool_result", "content": text}]}}
+
+
+def t_live_run_that_works_there_from_its_own_clone_does_not_ring():
+    # incident seats-20261224224020: two detached runs, each in its own .det clone, wrote ad_source and willful by
+    # `cd ~/rm/scratch/BENCH/<name> && ...` in single Bash calls. No process sat there when the tidy looked; both
+    # clones rang and were pushed minutes later.
+    for row, what in ((used("Bash", command="cd {base}/BENCH/willful && git status"), "a full path in a Bash call"),
+                      (used("Bash", command="cd ~/rm/scratch/BENCH/willful; ls"), "a ~ path in a Bash call"),
+                      (used("Edit", file_path="{base}/BENCH/willful/a.md", old_string="a", new_string="b"), "an Edit")):
+        rs, alarms = tidy({"willful": WORK}, [], [(DETACHED, [row])])
+        check(alarms == [] and list(map(os.path.basename, rs["clones"])) == ["willful"],
+              "a clone that a live detached run works in by %s does not ring, and the record names it" % what,
+              (alarms, rs))
+    call = used("Bash", command="cd {base}/BENCH/willful && git status")
+    for clone, cgroup, rows, what in (
+        ("willful", WINDOW, [call], "only a window's own session names"),
+        ("willful", DETACHED, [told("{base}/BENCH/willful (1 dirty file(s))")], "a live run only read about"),
+        ("will", DETACHED, [call], "shares only the start of its name with a live run's clone"),
+        ("willful", DETACHED, None, "a live run with no transcript cannot vouch for"),
+    ):
+        _, alarms = tidy({clone: WORK}, [], [(cgroup, rows)])
+        check(len(alarms) == 1 and "/%s (" % clone in alarms[0]["why"], "a clone that %s rings" % what, alarms)
+    _, alarms = tidy({"willful": ["unreadable: git failed"]}, [], [(DETACHED, [call])])
+    check(len(alarms) == 1, "an unreadable clone rings even when a live run works in it", alarms)
+
+
 def t_every_other_unlanded_clone_rings():
     for procs, what in (
         ([], "no process"),
@@ -123,7 +169,10 @@ def t_every_other_unlanded_clone_rings():
 def main():
     if not hasattr(SR, "PROC_ROOT"):
         SR.PROC_ROOT = "/proc"        # on the code before the rule, the test reaches its checks and reads red
+    if not hasattr(SR, "PROJECTS"):
+        SR.PROJECTS = ""
     t_live_detached_run_does_not_ring()
+    t_live_run_that_works_there_from_its_own_clone_does_not_ring()
     t_every_other_unlanded_clone_rings()
     print("FAILED: %d" % len(FAILS) if FAILS else "PASS")
     return 1 if FAILS else 0

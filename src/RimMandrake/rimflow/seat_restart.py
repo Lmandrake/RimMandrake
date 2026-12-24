@@ -2154,6 +2154,51 @@ def detached_run_in(c):
     return False
 
 
+PROJECTS = os.path.expanduser("~/.claude/projects")     # every account's projects folder is a link to this one
+
+
+def detached_transcripts():
+    """The session transcripts (helpers' included) of the claude processes that live in a detached run's own service.
+    What cannot be read is left out, so a clone that only it could vouch for rings."""
+    sids = set()
+    for d in glob.glob(os.path.join(PROC_ROOT, "[0-9]*")):
+        try:
+            with open(os.path.join(d, "cgroup")) as f:
+                if not DETACHED_CGROUP.search(f.read()):
+                    continue
+            with open(os.path.join(d, "cmdline"), "rb") as f:
+                argv = f.read().decode("utf-8", "replace").split("\0")
+        except OSError:
+            continue
+        sids.update(v for k, v in zip(argv, argv[1:]) if k in ("--session-id", "--resume") and re.fullmatch(r"[0-9a-f-]{36}", v))
+    return [p for sid in sorted(sids) for tail in (sid + ".jsonl", os.path.join(sid, "subagents", "*.jsonl"))
+            for p in glob.glob(os.path.join(PROJECTS, "*", tail))]
+
+
+def detached_run_works_in(c, transcripts):
+    """True when a tool call in one of `transcripts` names clone `c`. A run that sits in its own clone works in a second
+    one by `cd <clone> && ...` in single calls, so no process has its cwd there between them (incident
+    seats-20261224224020). Only a call's input counts: a run that merely read the clone's name in an output does not."""
+    tail = "/".join(str(c).split(os.sep)[-3:])                # scratch/<SEAT>/<name>: a call may write the home folder as ~
+    names = re.compile(re.escape(tail) + r"(?![\w.-])")
+    for p in transcripts:
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    if tail not in line or '"tool_use"' not in line:
+                        continue
+                    try:
+                        blocks = json.loads(line)["message"]["content"]
+                    except (ValueError, KeyError, TypeError):
+                        continue
+                    if any(isinstance(b, dict) and b.get("type") == "tool_use"
+                           and names.search(json.dumps(b.get("input"))) for b in blocks):
+                        return True
+        except OSError:
+            continue
+    return False
+
+
 def seat_clones(seat):
     """-> [{path, risks, live_run?}] for the seat's own scratch clones (scratch_clone.py puts them under <scratch>/<SEAT>/),
     or None if they cannot be judged. Read only: nothing here deletes or releases a clone."""
@@ -2163,7 +2208,7 @@ def seat_clones(seat):
         base = SC.scratch_root() / seat
         if not base.is_dir():
             return []
-        out = []
+        out, transcripts = [], None
         for c in sorted(base.iterdir()):
             if (c / ".git").exists():
                 ans = MR.read_with_retry(lambda c=c: SC.clone_unlanded(c)[0], retries=1, label=str(c))
@@ -2173,8 +2218,13 @@ def seat_clones(seat):
                     risks = ["unreadable: %s" % ans]
                 row = {"path": str(c), "risks": risks}
                 # asked after the read: a run that ends meanwhile rings. An unreadable clone rings whoever sits in it.
-                if risks and not any(r.startswith("unreadable") for r in risks) and detached_run_in(c):
-                    row["live_run"] = True
+                if risks and not any(r.startswith("unreadable") for r in risks):
+                    if detached_run_in(c):
+                        row["live_run"] = True
+                    else:
+                        transcripts = detached_transcripts() if transcripts is None else transcripts
+                        if detached_run_works_in(c, transcripts):
+                            row["live_run"] = True
                 out.append(row)
         return out
     except Exception as e:  # noqa: BLE001 - a blind reading alarms; it never holds or deletes
@@ -2184,7 +2234,7 @@ def seat_clones(seat):
 def _clone_tidy(seat, rs, ro, act):
     """Pre-kill tidy, step 3 (owner 2026-11-02): the seat's scratch clones. Unlanded work is never deleted and never
     holds the kill (the clone outlives the window): it alarms by name and travels to the wake. A clone that a live
-    detached run sits in travels to the wake but does not alarm: the kill leaves that run at work
+    detached run sits in or works in travels to the wake but does not alarm: the kill leaves that run at work
     (design/specs/2026-12-03-restart-tidy-live-run/boundary.md). A clean clone is left for scratch_reap. Read once per
     restart, at the claim: it costs a git status per clone."""
     if not callable(ro.get("clones")) or "clones" in rs:
