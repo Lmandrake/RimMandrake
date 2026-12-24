@@ -9,8 +9,10 @@ under the sun, latitude 0 longitude 0). A test map stands on any tile of an ordi
 (JawaBenchFixedSun.cs) gives it the light of a real tile of its biome. The tile is the one with the median sun height of that
 biome's tiles in world/ASHKARR_WORLDMAP_tiles.csv (the lowest tile number on a tie), so that a test sees the usual light of
 the biome and not its brightest corner. AT_HEIGHT holds the biomes whose canon page states the light.
-The map's old biome names become the shipping names through paint_inputs_remap.json. selftest_fixed_sun.py keeps the written
+The map's old biome names become the shipping names through paint_inputs_remap.json; the retired names get no row, because no
+mod ships them. selftest_fixed_sun.py keeps the written
 file equal to this table."""
+import argparse
 import csv
 import json
 import math
@@ -62,9 +64,6 @@ def places(world=WORLD, remap=REMAP):
         out[b] = min(rows, key=lambda t: (round(abs(t[3] - want), 4), t[0]))
     for b, of in SHARES.items():
         out[b] = out[of]
-    for old, new in names.items():
-        if new in out:
-            out.setdefault(old, out[new])
     return out
 
 
@@ -80,8 +79,11 @@ def source(table):
 
 
 def main(argv):
+    ap = argparse.ArgumentParser(description="The place on Ash'karr that stands for each biome, from the frozen world map.")
+    ap.add_argument("--write", action="store_true", help="write JawaBenchFixedSunPlaces.cs (without it: print the table)")
+    a = ap.parse_args(argv)
     table = places()
-    if argv == ["--write"]:
+    if a.write:
         with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(source(table))
         print("wrote %s: %d names" % (os.path.relpath(OUT, REPO), len(table)))
