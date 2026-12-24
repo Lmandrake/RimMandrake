@@ -1,0 +1,2 @@
+A walk scene that comes late in a long replay loses its props and people: hungry people ate the egg clutch, a builder left to cool down, and a random colonist with old wounds went down at once. Lay the props when the camera comes, heal each staged colonist, and give the work as a direct order. Test a late scene alone at the lateness it has in the whole walk (PRE_TICKS in the Stillsand walk_replay.py).
+item: RIMMANDRAKE_LAND_THE_THREE_FINISHED_ARCHMAGI_FIX_PASSES_IN

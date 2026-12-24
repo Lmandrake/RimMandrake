@@ -1,0 +1,2 @@
+A debug map's outdoor temperature is not the tile mean that you set: the debug game starts in a season of its own, so a request for 42 C came out as 43, 54 and 58 C, and at 54 C the staged people died before the late scenes. Read jawa/map_info outdoorTempNow after the map is made. A new tile temperature shows only after a save and a load (the game keeps the tile's temperature in a cache). Tool: HanSolo runs/Stillsand-20261220T004219Z/tools/set_temp.py.
+item: RIMMANDRAKE_LAND_THE_THREE_FINISHED_ARCHMAGI_FIX_PASSES_IN

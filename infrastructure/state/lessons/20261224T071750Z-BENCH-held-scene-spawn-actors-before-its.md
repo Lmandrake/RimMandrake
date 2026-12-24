@@ -1,0 +1,2 @@
+A walk scene that is held off the map must spawn its actors before any order of the same scene runs, twin scenes included. The Stillsand's twin scenes ran first, so the hunt order was refused with 'no spawned pawn' and the scene failed about every second replay. Read the release log of each action, not only the outcome: the refusal stood there in words.
+item: RIMMANDRAKE_LAND_THE_THREE_FINISHED_ARCHMAGI_FIX_PASSES_IN
