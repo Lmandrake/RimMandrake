@@ -1,0 +1,251 @@
+{
+ "page": "biome_warscar.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns why.\" [DESIGN:49-50]",
+   "sources": {
+    "DESIGN:49-50": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "> *\"Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns",
+      "> why.\"* (owner, picked by card, 2026-10-20: the experience line)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Warscar is the last stand that defended the Rust Cathedral. What remains there still serves the Cathedral's mind and its Rakatan masters. [HISTORY:205-206]",
+   "sources": {
+    "HISTORY:205-206": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "(owner, 2026-12-23). The Warscar is the last stand that defended it; what",
+      "remains there still serves it and its Rakatan masters (owner, 2026-12-23)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The reason to come is the story of radiation that seeps in, and of fabulous technology too. [WORDS:9-10]",
+   "sources": {
+    "WORDS:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on why anyone comes (`design.md`): \"it's the story of radiation seeping in but fabulous",
+      "  technology too.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The colour of its pools is not life: it is reaction and acid. [WORDS:11]",
+   "sources": {
+    "WORDS:11": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the colour of the pools (`design.md`): \"The color isn't life, it's reaction and acid.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The signature is the mark: the curse that everyone who scavenges here learns. It builds with the time spent here. [DESIGN:523-524]",
+   "sources": {
+    "DESIGN:523-524": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "8. **Which is the Warscar's one 0.1.0 signature, the Settling or the mark?** It was left unchosen in Scope. *His card",
+      "   of 2026-11-20, about 5:45 AM PST:* **The mark**: *\"Why: it is the curse \"everyone who scavenges here learns\". Buys: every stop sees it, because it builds from time"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A person who travels alone accepts an ambush. Companions and local clues protect. [WORDS:15-16]",
+   "sources": {
+    "WORDS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on how it meets people (`design.md`): \"Lone travel accepts an ambush. Companions and",
+      "  local clues provide protection.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plated grazers care little about weapons or about anything, until the madness comes, as it must. [WORDS:12-13]",
+   "sources": {
+    "WORDS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the plated grazer (`design.md`): \"they care little about weapons or much of anything... until the madness",
+      "  inevitably comes.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Invisible hunters live here. [WORDS:14]",
+   "sources": {
+    "WORDS:14": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the invisible hunter (`design.md`): \"Gotta make some invisible hunters now... tricky in this genre.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rakeshank, wonderfully grotesque, lives here. [WORDS:23]",
+   "sources": {
+    "WORDS:23": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- 2026-10-16, on the rakeshank's picture (`design.md`): \"Wonderfully grotesque. Add it to the Warscar.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The kneeling machines are droids that left their owners, ran away and died slowly, and each is a strange case inside. [WORDS:17-18]",
+   "sources": {
+    "WORDS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the kneeling machines (`design.md`): \"Those droids should be INTERESTING cases... they all left their",
+      "  owner, ran away, then died a slow death. That's gotta leave some strange features inside.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A shield generator that is present and still works is salvage. [WORDS:19-20]",
+   "sources": {
+    "WORDS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the live rings (`design.md`): \"We're going to have to evaluate those shield generators if they're present",
+      "  and working. That's salvage man!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The aerosol screen is powerful technology and is useful widely, not only here. [WORDS:21-22]",
+   "sources": {
+    "WORDS:21-22": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- on the aerosol screen (`design.md`): \"I like powerful tech. Don't be afraid of making good ideas broadly",
+      "  useful and powerful.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): fields of craters and terraces of slag lie on the shattered floors of great structures, under a white sun almost overhead. Along every rise a line of old forts faces outward, toward nothing that anyone can see. Nothing is green and nothing ever will be: the poison renews itself. The Jawa do not know who the enemy was, only that it was kept from the Rust Cathedral; they call the place cursed, and they keep coming. [DESIGN:42-45] [DESIGN:54-55] [DESIGN:58-60]",
+   "sources": {
+    "DESIGN:42-45": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "Crater fields and slag terraces on shattered megastructure floors, under a white sun almost straight overhead.",
+      "Along every rise sits a line of old fortification facing **outward**, toward nothing anyone can see: bunkers,",
+      "embankments, ruined turret rings, burnt shield emplacements. Black varnish crusts every crater lip. Nothing is",
+      "green and nothing ever will be: *\"The land can never be made fertile; the toxicity replenishes itself.\"* The pools"
+     ]
+    },
+    "DESIGN:54-55": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "> *\"The Jawa do not know who they were fighting, but they were keeping them away from the Rust Cathedral — that",
+      "> much is clear.\"* ... *\"The place is cursed — though how glorious it would be to be able to... somehow.\"*"
+     ]
+    },
+    "DESIGN:58-60": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "*\"it is, by every Jawa's flat testimony, cursed\"*, and *\"Salvagers return changed — sick in body, marked in mind.",
+      "The Jawa call the place cursed and keep coming anyway.\"* It is the largest heap of old technology on the planet,",
+      "and everything obvious was *\"plundered to skeletons generations ago\"*. What is left is sealed, buried, powered down"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: chatrak plate, the only light-armour leather that turns bullets; and sealed salvage. [VISIT:39]",
+   "sources": {
+    "VISIT:39": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Warscar | Chatrak plate, *\"the only light-armour leather that turns bullets\"*; and sealed salvage. | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): sealed crates and ancient pods; a projector core stripped from a dead ring, a prize to carry out and not a recipe; the mark on everyone who stayed; and mynocks, unless every one was found. [DESIGN:320-325]",
+   "sources": {
+    "DESIGN:320-325": {
+     "file": "design/concepts/Warscar/design.md",
+     "text": [
+      "- **Sealed salvage:** hermetic crates, ancient pods, the contents of the levels under the husks.",
+      "- *(0.2.0)* **Shells and components** from defused ordnance.",
+      "- **Chatrak plate,** *\"the only light-armour leather that turns bullets\"*. It is harder to come by than it",
+      "  sounds: the base game makes a carcass that carried the madness rot unbutcherable more often than not.",
+      "- **A projector core,** from stripping a dead ring: *\"a prize you carry out, not a bench recipe.\"*",
+      "- **The mark,** on everyone who stayed. And **the mynocks,** unless they were all found."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the wall panels in the old tongue and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay). [OFF:76]",
+   "sources": {
+    "OFF:76": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the old-tongue wall panels and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the reaction pools in four phases, as scenery and danger; repair of an old-line turret; the aerosol screen, which a crew can build; the deserter that walks in; visiting vozzik; the scar roach; the rimclaw; the lacquered cloak; the stench of the bileworm. [OFF:77] [OFF:79]",
+   "sources": {
+    "OFF:77": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** the reaction pools in four phases, as scenery and danger; repairing an old-line turret; the buildable aerosol screen; the deserter that walks in; visiting vozzik."
+     ]
+    },
+    "OFF:79": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays, with no tick on the question:** scar roach; rimclaw; lacquered cloak; bileworm stench."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): two hands made this ground. The defenders built to a drill: one plan, repeated at even steps, all of it facing out. Something tore it in an order, stroke after stroke, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:37-40] [DEEP:33]",
+   "sources": {
+    "DEEP:37-40": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md",
+     "text": [
+      "**Two hands made this ground. The defenders built to a drill: one plan, repeated at even steps, all of it facing",
+      "out. Something tore it in an order: stroke after stroke, each laid over the last, for one day. Learn the drill and",
+      "you know what should stand at any step. Learn the strokes and you know what happened there, and when. Where the two",
+      "disagree, something is in the ground.**"
+     ]
+    },
+    "DEEP:33": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md",
+     "text": [
+      "No text in the game says any of this. The plan gives the player rules to read and never a name for the enemy."
+     ]
+    }
+   }
+  }
+ ]
+}

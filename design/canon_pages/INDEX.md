@@ -47,7 +47,7 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_pyrelands.md` | The Pyrelands | written |
 | `biome_the_forge.md` | The Forge | written |
 | `biome_rust_cathedral.md` | The Rust Cathedral, the place and the mind in it | written |
-| `biome_warscar.md` | Warscar | owed |
+| `biome_warscar.md` | Warscar | written |
 | `biome_the_scald.md` | The Scald, the boiling sea | owed |
 | `biome_greentide.md` | The Greentide | owed |
 | `biome_fever_wood.md` | The Fever Wood | owed |
