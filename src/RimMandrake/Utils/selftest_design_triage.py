@@ -102,7 +102,8 @@ class Triage(unittest.TestCase):
     def test_a_faulty_entry_changes_nothing(self):
         before = self.data.read_text()
         two = [dict(QS[0], id="b.q", pick=2)]
-        for bad in (entry("b", idea="word " * 61), entry("b", picture="gone.png"), entry("b", questions=two), entry("b", questions=QS)):
+        for bad in (entry("b", idea="word " * 61), entry("b", picture="gone.png"), entry("b", questions=two), entry("b", questions=QS),
+                    entry("b", questions=[dict(QS[0], id="b.note")])):
             with self.assertRaises(SystemExit):
                 self.add(bad)
         self.assertEqual(self.data.read_text(), before)

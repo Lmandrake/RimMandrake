@@ -48,7 +48,8 @@ def art_root():
 # ---- the data ------------------------------------------------------------------------------------------------------
 def faults(doc, art):
     """Every fault of the data file, as lines; empty = the page can be built."""
-    out, seen = [], set()
+    own = {f"{e.get('id')}.{k}" for e in doc["designs"] for k in ("verdict", "note")}     # the keys of the card itself
+    out, seen = [], own | {"page.note"}
     for e in doc["designs"]:
         n = e.get("id", "?")
         lost = [k for k in ("id", "name", "folder", "picture", "idea", "play", "risk", "questions") if k not in e]

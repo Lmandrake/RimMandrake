@@ -279,6 +279,7 @@ NOT_STARTERS = {
     "Utils/door_cgroup.py::_scope_argv": "it wraps one publish door check in a transient memory scope for its caller "
                                           "(./publish, the tip verifier): a bound on a check already started, no new job",
     "Utils/clone_mem_probe.py": "a probe that a person runs: it starts a transient unit only to measure a clone's memory",
+    "Utils/design_triage.py": "the web server of one review page on this machine: it starts no run and no ticket work",
     "Utils/focus_probe.py": "a probe that a person runs against a game window",
     "Utils/game_instance.py": "the game door itself (`game_instance.py launch <name>`): a person or a starter calls it",
     "Utils/metronome_chores.py": "it starts the oneshot units of timed chores on their clock and decides nothing; a "
