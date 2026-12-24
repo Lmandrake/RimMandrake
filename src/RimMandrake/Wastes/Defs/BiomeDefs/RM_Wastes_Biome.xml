@@ -31,6 +31,8 @@
 
   <BiomeDef>
     <defName>RM_Wastes</defName>
+    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <geyserCountFactor>0</geyserCountFactor>
     <generatesNaturally>false</generatesNaturally>
     <label>the Wastes</label>
     <description>Where rivers die, everything they carried is concentrated into salt and brine; where the sky's exhaust falls, nothing ever washes it away. Nothing here recycles -- water doesn't leave, fallout doesn't wash, history doesn't decay. The wildlife is wretched and mutated as the rule, extremophile-odd as the exception; the danger is the ground, the air and the water, never the creatures. They merely adapt, struggle, and mostly fail.</description>

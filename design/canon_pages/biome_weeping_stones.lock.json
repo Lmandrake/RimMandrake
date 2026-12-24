@@ -90,6 +90,31 @@
    }
   },
   {
+   "statement": "Near a volcano, on open flat ground, its pool is a hot seep oasis: water warmed below comes up through the rock, and steam geysers may stand by it. No other water here steams. `geysers_and_vents.md` has the rule. [SHEET:73-81] [SAID:1444]",
+   "sources": {
+    "SHEET:73-81": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md",
+     "text": [
+      "**2b. The seep oases (owner, 2026-09-06).** The Cratercrown and Anvil tiles (37 of",
+      "223, up to 63.5 °C) are too hot for the dew engine. These — and others near vulcanism —",
+      "are **seep oases**: fed from *below*, groundwater and vent-warmed springs rising",
+      "through the rock, often on open flat ground with no adjacent stone at all. Especially",
+      "amazing, especially magical — a green eye in open nothing. **It is still the Weeping",
+      "Stones: the stones are beneath the oasis now.** Mineral-tasting water, the strangest",
+      "relic states, the ones travelers tell stories about. What feeds each of them is ruled",
+      "under `VAPOR_EMITTER_PLACEMENT_1` (steam sources radially decay from",
+      "mountains/vulcanism, zero before the terminator)."
+     ]
+    },
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): high pale stone stands in the path of a wet sea wind on the hot side of the world. Most of it is bright, dry and scoured, but every cold shaded face weeps, and where the catch is good there is a true pool with a green ring and a crowd. Water here is combed from moving air, never rained, by thin upright surfaces: plants grow as blades, animals carry crests and combs, and so do the ancient condenser machines. [DESIGN:35-41]",
    "sources": {
     "DESIGN:35-41": {

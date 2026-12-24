@@ -12,6 +12,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Imperial raiders take slow, constant damage from the acid air when they raid a crew here. [WORDS:16-17]
 - The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:12-14]
 - The slick's burning slime trail belongs here; it came from the Lantern Deeps. [WORDS:10-11] [OFF:107]
+- Its vents are chemistry, not heat: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]
 - PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react: it is chemistry, not heat, and there is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]
 
 ## What a crew takes away
@@ -38,3 +39,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Cauldron/WORDS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Cauldron/DEEP_PASS.md` |
+| FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

@@ -16,6 +16,7 @@
     "droids.md": ["Droidworks"],
     "technology_and_arms.md": ["Ion Weapons"],
     "trade_fuel_and_water.md": ["Bazaar", "Cuisine"],
+    "geysers_and_vents.md": ["Geyser", "Geysers", "Steam Vent", "Steam Vents", "Gas Vent", "Gas Vents", "Geothermal", "Sulfur Spout", "Sulfur Vent", "Hot Spring", "Hot Springs", "Magma Vent", "Ancient Vent", "Smoke Vent", "Toxic Vent", "Helixien", "Green Gas", "Sumpgas", "Tar Gas", "Vapor Emitter"],
     "creatures.md": ["Bestiary", "Watchers", "Sarlacc"],
     "the_world.md": ["Ash'karr", "Direct Sun"],
     "biome_gelatinous_slime.md": ["The Slime"],

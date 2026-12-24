@@ -1,0 +1,402 @@
+{
+ "page": "geysers_and_vents.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "Steam needs two things in one place: true heat below, and water. The user, 2026-12-24: geysers do not appear \"in every biome randomly.\" \"It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all.\" [SAID:1444]",
+   "sources": {
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Steam is common near the mountain ranges and the volcanoes of the day side, grows rarer with distance, and stops before the terminator. The user, 2026-09-07: \"likelihood of geothermal geysers and other vents that decreases as you move away from mountain ranges on the dayside and drops to zero on the terminator for sure.\" [FREEZE:266-271] [REVIEW:86-88]",
+   "sources": {
+    "FREEZE:266-271": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled: the question was never which province owns volcanism.** Owner,",
+      "2026-09-07: *\"we should compute a density, a likelihood, of geothermal geysers",
+      "and other vents that decreases as you move away from mountain ranges on the",
+      "dayside and drops to zero on the terminator for sure. Just as a guide to prevent",
+      "the utterly random distribution currently observed... It's mostly about",
+      "preventing them from spawning on every map as they do now.\"*"
+     ]
+    },
+    "REVIEW:86-88": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "> Steam geysers are NOT uniformly distributed. Frequency **radially decays away",
+      "> from mountain ranges / overt vulcanism** and reaches **zero before the",
+      "> terminator** — the deep nightside and the seam never see them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The two rulings hold together. The older one gives how often: by distance from the mountains. The newer one adds the second condition, water, and it wins where they differ: a dry biome beside a mountain has no steam. [SAID:1444] [FREEZE:275-277]",
+   "sources": {
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    },
+    "FREEZE:275-277": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "- **likelihood is highest at/near dayside mountain ranges**, and **decays with",
+      "  distance** from them;",
+      "- **zero at the terminator**;"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Steam geysers, sulfur spouts and hot springs are one family and obey one rule. [FREEZE:266-271]",
+   "sources": {
+    "FREEZE:266-271": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "**Ruled: the question was never which province owns volcanism.** Owner,",
+      "2026-09-07: *\"we should compute a density, a likelihood, of geothermal geysers",
+      "and other vents that decreases as you move away from mountain ranges on the",
+      "dayside and drops to zero on the terminator for sure. Just as a guide to prevent",
+      "the utterly random distribution currently observed... It's mostly about",
+      "preventing them from spawning on every map as they do now.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mountains of the day side are volcanic. They are the heat below. The sun, a grass fire and rotting matter are not heat below. [WORLD:26-29] [SAID:1444]",
+   "sources": {
+    "WORLD:26-29": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
+      "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",
+      "  condensers, and (flash floods off raw rock) delivers the nutrient load that",
+      "  makes the seas violently alive. Gigantism is a nutrient budget, not a conceit."
+     ]
+    },
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A geyser stands near its water and its heat. It is never scattered evenly over a map. [SAID:1444] [FREEZE:269-271]",
+   "sources": {
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    },
+    "FREEZE:269-271": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "dayside and drops to zero on the terminator for sure. Just as a guide to prevent",
+      "the utterly random distribution currently observed... It's mostly about",
+      "preventing them from spawning on every map as they do now.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Magma vents stand only in a volcanic crater. [REVIEW:195-196]",
+   "sources": {
+    "REVIEW:195-196": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "- **Magma vents: RULED as proposed** — locked to the volcanic-crater biomes;",
+      "  the 5 out-of-lock tiles are a cleanup item."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Green gas is helixien, a fuel gas; the campaign calls it Sumpgas. Its vents stand only at Junker and wreck sites in the Cauldron (older pages call it the Poison Forest) and in the Rot. They are never on volcanic ground and never in the deep desert. [OWNER:11034] [REVIEW:201-205]",
+   "sources": {
+    "OWNER:11034": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_CARD_HIM_ON_EACH_OLD_RULING_CONTRADICTION_THEN_CODEX\",\"text\":\"HIS ANSWERS BY CARD, card 1 of 4, about 10:47 AM PST 2026-12-01 (contradictions OR-01, OR-03, OR-08, OR-04 of design/specs/2026-12-01-old-rulings-contradictions/contradictions.csv). OR-01 rivers: ri [+702 chars; whole text (900 chars): /mnt/d/ClaudeWork/rimmandrake/fulltext/4c373cb84176c92d4e43.txt]\",\"ownerSaid\":\"(1) and, in fact, desert plants WILL grow freakishly fast if you spill water on them or irrigate them. (1) absolutely everywhere. At the terminator, barely any light so even water won't necessarily make plants explosively grow. Night side has totally different biochemistry, nothing grows fast there.\",\"byCard\":\"Rivers → Rivers may reach seas; Growth law → typed answer; Helixien → Junker sites only; Horror belt → Belt is gone\",\"card\":{\"answered\":\"2026-12-01T18:52:42Z\",\"session\":\"e3e3e189-673b-44ca-917a-e88a27bc841a\",\"key\":\"toolu_011XwMouFBGNh6CB7x9mKw4j\",\"questions\":[{\"question\":\"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea. (Hard to read? Type STE, Binding or Both for a rewrite.) Which is true of the world?\",\"header\":\"Rivers\",\"answer\":\"Rivers may reach seas (Recommended)\",\"picked\":[{\"label\":\"Rivers may reach seas (Recommended)\",\"description\":\"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"}],\"his_words\":\"\",\"others\":[\"Every river dies in salt\"]},{\"question\":\"Helixien is the fuel gas. You ruled that its vents are Junker and wreck related and occur in the Poison Forest and the Rot, never on volcanic or deep-desert ground. The Forge design (the volcanic biome) still cites the older rule that puts helixien on volcanic and deep-desert tiles. Where can a crew find helixien?\",\"header\":\"Helixien\",\"answer\":\"Junker sites only (Recommended)\",\"picked\":[{\"label\":\"Junker sites only (Recommended)\",\"description\":\"Why: your later word, and it ties fuel to wrecks and their owners. Buys one clear fuel geography. Cost: the Forge loses its fuel premise and needs another reason to matter. Recommended: you rejected the volcanic placement in so many words.\"}],\"his_words\":\"\",\"others\":[\"Volcanic and desert too\"]},{\"question\":\"You dissolved the Horror Wastes as a biome: its land becomes its neighbours and the Horrors live in dungeons. The world definition still places two Helix outposts, Cold Stores and Farside Station, 'in the Horror Wastes' as if that belt of land existed. Does the belt still exist?\",\"header\":\"Horror belt\",\"answer\":\"Belt is gone (Recommended)\",\"picked\":[{\"label\":\"Belt is gone (Recommended)\",\"description\":\"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"}],\"his_words\":\"\",\"others\":[\"Belt returns\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-01T18:56:28Z\",\"tsn\":1796151388796336079}"
+     ]
+    },
+    "REVIEW:201-205": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "- **Helixien gas vents: proposal REJECTED, replaced by the owner's rule** —",
+      "  verbatim: \"Nope. They are junker related and happen in the poison forest",
+      "  and rot.\" (\"Junker related\" confirmed spelling.) Helixien vents belong to",
+      "  junker/wreck contexts and occur in the Poison Forest and the Rot — never a",
+      "  volcanic/deep-desert placement. The engine-mechanism check remains owed"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An older word of his, of 2026-09-24, put green gas geysers \"near the terminator right where the sump tends to be\". His card of 2026-12-01 is newer and names only the Cauldron and the Rot, so no green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [SUMPOLD:412] [OWNER:11034] [SUMP:189-190]",
+   "sources": {
+    "SUMPOLD:412": {
+     "file": "design/concepts/TheSump/rewrite_choices.md",
+     "text": [
+      "| The gaslight ruling in full, with green gas geysers \"supposed to be present near the terminator right where the sump tends to be\" | items (`SUMP_GASLIGHT_1`) | kept in 0.2.0; whether a geyser stands on a Sump map is `UNSETTLED` | | |"
+     ]
+    },
+    "OWNER:11034": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_CARD_HIM_ON_EACH_OLD_RULING_CONTRADICTION_THEN_CODEX\",\"text\":\"HIS ANSWERS BY CARD, card 1 of 4, about 10:47 AM PST 2026-12-01 (contradictions OR-01, OR-03, OR-08, OR-04 of design/specs/2026-12-01-old-rulings-contradictions/contradictions.csv). OR-01 rivers: ri [+702 chars; whole text (900 chars): /mnt/d/ClaudeWork/rimmandrake/fulltext/4c373cb84176c92d4e43.txt]\",\"ownerSaid\":\"(1) and, in fact, desert plants WILL grow freakishly fast if you spill water on them or irrigate them. (1) absolutely everywhere. At the terminator, barely any light so even water won't necessarily make plants explosively grow. Night side has totally different biochemistry, nothing grows fast there.\",\"byCard\":\"Rivers → Rivers may reach seas; Growth law → typed answer; Helixien → Junker sites only; Horror belt → Belt is gone\",\"card\":{\"answered\":\"2026-12-01T18:52:42Z\",\"session\":\"e3e3e189-673b-44ca-917a-e88a27bc841a\",\"key\":\"toolu_011XwMouFBGNh6CB7x9mKw4j\",\"questions\":[{\"question\":\"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea. (Hard to read? Type STE, Binding or Both for a rewrite.) Which is true of the world?\",\"header\":\"Rivers\",\"answer\":\"Rivers may reach seas (Recommended)\",\"picked\":[{\"label\":\"Rivers may reach seas (Recommended)\",\"description\":\"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"}],\"his_words\":\"\",\"others\":[\"Every river dies in salt\"]},{\"question\":\"Helixien is the fuel gas. You ruled that its vents are Junker and wreck related and occur in the Poison Forest and the Rot, never on volcanic or deep-desert ground. The Forge design (the volcanic biome) still cites the older rule that puts helixien on volcanic and deep-desert tiles. Where can a crew find helixien?\",\"header\":\"Helixien\",\"answer\":\"Junker sites only (Recommended)\",\"picked\":[{\"label\":\"Junker sites only (Recommended)\",\"description\":\"Why: your later word, and it ties fuel to wrecks and their owners. Buys one clear fuel geography. Cost: the Forge loses its fuel premise and needs another reason to matter. Recommended: you rejected the volcanic placement in so many words.\"}],\"his_words\":\"\",\"others\":[\"Volcanic and desert too\"]},{\"question\":\"You dissolved the Horror Wastes as a biome: its land becomes its neighbours and the Horrors live in dungeons. The world definition still places two Helix outposts, Cold Stores and Farside Station, 'in the Horror Wastes' as if that belt of land existed. Does the belt still exist?\",\"header\":\"Horror belt\",\"answer\":\"Belt is gone (Recommended)\",\"picked\":[{\"label\":\"Belt is gone (Recommended)\",\"description\":\"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"}],\"his_words\":\"\",\"others\":[\"Belt returns\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-01T18:56:28Z\",\"tsn\":1796151388796336079}"
+     ]
+    },
+    "SUMP:189-190": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "- **Solvent is the currency.** The cleaner is a weak acid, and cleaning works by turning tar into green gas. The",
+      "  local acid renders from seepwax, and seepwax comes out of the warm hives under the tar (see the mound, below)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A still older rule, of 2026-08-15, put helixien on volcanic and deep-desert ground. It is dead. [FORGE:440]",
+   "sources": {
+    "FORGE:440": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "> **REPLACED 2026-12-01** (OR-08, “Junker sites only”). His 2026-08-15 fuel list said *\"helixien gas (volcanic/deep-desert tiles)\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An ancient vent (heat, smoke, toxic gas, freezing air, gray pall, blood rain) is a machine of a ruin. It stands only where an ancient ruin stands, and it needs no mountain and no water. [REVIEW:192-194]",
+   "sources": {
+    "REVIEW:192-194": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "- **Ancient*Vent family: RULED as proposed** — ruin decoration only (allowed",
+      "  only on tiles already carrying an ancient-ruin landmark, banned nowhere",
+      "  else)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Gas geysers with no heat follow their biome: rot stink in the swamps, toxic gas in the ruins of dead machines, toxic gas and green gas in the Cauldron. [REVIEW:197-200]",
+   "sources": {
+    "REVIEW:197-200": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "- **Swamp/ruin gas family: RULED as proposed** — each gas type tied to its",
+      "  biome family (rotstink → swamp, toxic/deadlife → dead-machine ruins), and",
+      "  the owner added: **\"Poison forest has toxic gases and green gas.\"** —",
+      "  PoisonForest carries toxic gases and green gas by rule."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No vent raises the dead. [NODEAD:12-13]",
+   "sources": {
+    "NODEAD:12-13": {
+     "file": "src/RimMandrake/EnvironmentalHazards/Defs/RetiredMutatorPorts/RM_RetiredMutatorPorts_Vents.xml",
+     "text": [
+      "     BloodRain (Anomaly; every DLC is assumed). The death pall vent is NOT ported (owner 2026-10-19: no zombies in Utinni). -->",
+      "<Defs>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Forge has the densest geysers on the planet, and power from one is an option there as in the ordinary game. [FORGE:227-229] [FSHEET:111-112]",
+   "sources": {
+    "FORGE:227-229": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "**Power is the thing this mountain gives free.** When he struck the vent machines on 2026-09-29 he kept the plain",
+      "version: *\"lets just keep vent-based power as an option (already present in game).\"* The game's own geothermal",
+      "generator, on the densest geyser field on the planet. It matters for the hull, below."
+     ]
+    },
+    "FSHEET:111-112": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/inspiration/the_forge.md",
+     "text": [
+      "- The geysers are densest here and thin with distance (the vapor law's",
+      "  epicenter)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Scald is a crater sea with volcanic heat under it. Its vents stand on the floor, and geysers thump along the shore. [SCALD:39-40] [SCALD:111-112]",
+   "sources": {
+    "SCALD:39-40": {
+     "file": "design/concepts/TerminalBiomes/TheScald_design.md",
+     "text": [
+      "> *\"A crater sea that boils. Volcanic heat rises under it and the high dayside sun stands over it, and between the",
+      "> two the water never rests... **A place of roiling wonder**.\"* (`the_scald.md` §1; the bold words are his)"
+     ]
+    },
+    "SCALD:111-112": {
+     "file": "design/concepts/TerminalBiomes/TheScald_design.md",
+     "text": [
+      "**On the beach.** The ship comes down through white steam onto dry shore beside water that moves. The margin is",
+      "calm, the shallows ripple, the deep never stops (the owner's own three-way description, built). Geysers thump along"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Most of the Weeping Stones lives on dew and has no steam. Near a volcano, on open flat ground, stand its hot seep oases: groundwater and springs warmed by the vents rise through the rock there. The user named them on 2026-09-06. [WEEP:73-81]",
+   "sources": {
+    "WEEP:73-81": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md",
+     "text": [
+      "**2b. The seep oases (owner, 2026-09-06).** The Cratercrown and Anvil tiles (37 of",
+      "223, up to 63.5 °C) are too hot for the dew engine. These — and others near vulcanism —",
+      "are **seep oases**: fed from *below*, groundwater and vent-warmed springs rising",
+      "through the rock, often on open flat ground with no adjacent stone at all. Especially",
+      "amazing, especially magical — a green eye in open nothing. **It is still the Weeping",
+      "Stones: the stones are beneath the oasis now.** Mineral-tasting water, the strangest",
+      "relic states, the ones travelers tell stories about. What feeds each of them is ruled",
+      "under `VAPOR_EMITTER_PLACEMENT_1` (steam sources radially decay from",
+      "mountains/vulcanism, zero before the terminator)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Stillsand has no geyser, no sulfur spout and no hot spring. [SAID:1444]",
+   "sources": {
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing in the ground of the Rust Cathedral moves: no rain, no tectonics. [RUST:79]",
+   "sources": {
+    "RUST:79": {
+     "file": "/home/mandrake/hansolo/concepts/RustCathedral/inspiration/the_rust_cathedral.md",
+     "text": [
+      "- **Time stopped here.** No rain, no frost, no tectonics, near-zero humidity —"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vents of the Cauldron are chemistry. The user, 2026-09-07: \"we don't need the geothermal here. It's all about the chemistry at the local site, not anything heat-based.\" No steam and no geyser stands there. [FREEZE:296-300] [CSHEET:192-193]",
+   "sources": {
+    "FREEZE:296-300": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "2026-09-07: *\"You showed we didn't actually need the additional heat source, so",
+      "we don't need the geothermal here. It's all about the chemistry at the local",
+      "site, not anything heat-based. The venting was intended to describe flowing",
+      "complex chemistry, vapor formation, and powerful reactions anyway, not vulcanism",
+      "or thermal dependence.\"*"
+     ]
+    },
+    "CSHEET:192-193": {
+     "file": "/home/mandrake/hansolo/concepts/Cauldron/inspiration/cauldron.md",
+     "text": [
+      "- ⛔ **No volcanism, lava, magma, steam or geysers.** The vents are CHEMICAL — no",
+      "  heat source of any kind, nothing seismic (R13)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Abyss has no geothermal of any kind: no vents, no warm springs, no power from below. [ASHEET:176]",
+   "sources": {
+    "ASHEET:176": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/inspiration/abyss.md",
+     "text": [
+      "1. 🔴 **No geothermal** — no vents, no thermal springs, no geothermal power content."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the whole night side no steam vent, geyser or hot spring stands. [FREEZE:277] [ICE:324]",
+   "sources": {
+    "FREEZE:277": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "- **zero at the terminator**;"
+     ]
+    },
+    "ICE:324": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/inspiration/sleeping_ice.md",
+     "text": [
+      "- ⛔ **No vents, no geysers, no geothermal, no volcanism, no hot springs, no fumaroles.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Grey Sea's salt chimneys shoot out \"murky white super-brine\". They look like geysers, and they are brine, not steam. [GREY:236-238]",
+   "sources": {
+    "GREY:236-238": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep.md",
+     "text": [
+      "- **Salt chimneys** — *\"real 'salt chimneys' shooting up from the sea floor, shooting",
+      "  out murky white super-brine\"* (image 04). A vertical floor feature that vents a",
+      "  plume of the same super-brine the pools are made of: a pool's vertical cousin, and the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (2026-12-24): the Greentide has a rare geyser, on the bank of its river, because its rivers fall from the volcanic ranges. Its standing fog is not geysers: the sun makes it from the river. [GREEN:35-37] [WORLD:26-29]",
+   "sources": {
+    "GREEN:35-37": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "A gallery jungle hugging every mile of the rivers that fall off the storm peaks, a ribbon a few tiles wide through",
+      "country that gets full desert sun. The rivers steam all the time and the steam cannot rise, so a hot fog rolls low",
+      "over black mud. Under it everything grows at a speed you can watch, everything eats everything in the open, and"
+     ]
+    },
+    "WORLD:26-29": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "- **The mountains are VOLCANIC, and there are many ranges** — a tectonically",
+      "  dead world with stationary hotspots builds Olympus-class peaks, keeps its",
+      "  condensers, and (flash floods off raw rock) delivers the nutrient load that",
+      "  makes the seas violently alive. Gigantism is a nutrient budget, not a conceit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (2026-12-24): the Contagion has none, although it stands on the volcanic peaks, because its water is rain that runs off the peaks, and an older review kept its peaks apart from the peaks that steam. [REVIEW:147-151]",
+   "sources": {
+    "REVIEW:147-151": {
+     "file": "design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md",
+     "text": [
+      "- **Boundary note, not a rule**: The Contagion's rain-receiving highs",
+      "  (`CONTAGION_BIOME_PLACEMENT_1`) are a different family from volcanic steam",
+      "  highs — nothing in this review's inventory or proposals touches Contagion",
+      "  placement, and none of the emitter types above should be read as",
+      "  overlapping it."
+     ]
+    }
+   }
+  }
+ ]
+}

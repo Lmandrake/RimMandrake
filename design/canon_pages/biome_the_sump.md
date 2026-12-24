@@ -16,6 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - When a camp must be left, the people escape with the goods that the player chooses; the buildings are lost. [WORDS:33-34]
 - Glasswalk resists tar and never needs cleaning, but it is slippery: nobody walks on it at full speed. [WORDS:16-17]
 - The sump mouse has huge paws and is more alien than a mouse. [WORDS:35-36]
+- No green gas vent stands wild here: the crew makes the gas from tar and weak acid. `geysers_and_vents.md` has the rule and his older word. [OWNER:11034] [DESIGN:189-190]
 - PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]
 
 ## What a crew takes away
@@ -45,3 +46,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WASTEWORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

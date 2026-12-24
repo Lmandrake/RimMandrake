@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Offline selftest of the geothermal field: plain .NET, no RimWorld or Unity reference. It compiles the production
+       file ../GeothermalDensityKernel.cs; a `using Verse;` in that file breaks this build.
+       Run: python3 src/RimUtinni/UtinniPatches/selftest_geothermal_density.py -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>GeothermalDensity.SelfTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\GeothermalDensityKernel.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

@@ -15,6 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A biome's first form holds its land and life, the ship's three shared matters (cover, hull wear, fuel), and exactly one signature that a normal stop is sure to see. [BIOMES:135]
 - Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]
 - Each biome names its own natural stones. [BIOMES:117]
+- Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
 - No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
@@ -42,3 +43,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEPS | `design/concepts/LanternDeeps/design.md` |
 | LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
 | TWILIGHT | `design/concepts/TerminalBiomes/TwilightSea_design.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

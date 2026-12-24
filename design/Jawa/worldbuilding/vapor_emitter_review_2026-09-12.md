@@ -44,10 +44,10 @@ was touched.
   `countPer10kCellsRange` (0.7-1) × `BiomeDef.geyserCountFactor` ×
   `TileMutatorDef.geyserCountFactor` **for `GenStep_ScatterGeysers` only** —
   confirmed in `GenStep_ScatterGeysers.cs`. `GenStep_GeothermalVents` does
-  **not** read `geyserCountFactor` at all (confirmed in
-  `GenStep_GeothermalVents.cs`): it fires on **every map, unconditionally,
-  whenever Odyssey is active** — no biome or mutator gate exists in the
-  engine. There is currently no colony map in the save (`<maps>` has 0
+  **not** read `geyserCountFactor` (confirmed in `GenStep_GeothermalVents.cs`).
+  Corrected 2026-12-24: it does not fire on every map. A map gets that step only from
+  a biome or mutator that names it in `extraGenSteps`; RimWorld 1.7 names it in
+  Odyssey's own Glowforest alone (`Glowforest.xml`). There is currently no colony map in the save (`<maps>` has 0
   children), so no Tier-A census is possible from this save; that is a Part-4
   question against a live/quicktest map, not this one.
 - **Tier B — world-tile `TileMutatorDef`s.** These ARE baked into the
@@ -60,7 +60,7 @@ was touched.
 | `SteamGeyser` | ThingDef | Core | steam | `GenStep_ScatterGeysers`, scaled by `geyserCountFactor` |
 | `SteamGeysers_Increased` | TileMutatorDef | Odyssey | steam (lever) | `geyserCountFactor=2`; blacklists `Grasslands, GlacialPlain, AB_MechanoidIntrusion, ZBiome_Sandbar_NoBeach, ZBiome_Iceberg_NoBeach, ZBiome_DesertOasis` |
 | `VEE_SteamGeysers_Decreased` | TileMutatorDef | Vanilla Landmarks Expanded | steam (lever) | `geyserCountFactor=0` — the "kill it" mutator; **0 tiles use it anywhere on Ash'karr** |
-| `GeothermalVent` ("sulfur spout") | ThingDef | Odyssey | steam/sulfur gas | `GenStep_GeothermalVents`, unconditional on any map when Odyssey active — **not gated by `geyserCountFactor`, biome, or mutator at all** |
+| `GeothermalVent` ("sulfur spout") | ThingDef | Odyssey | steam/sulfur gas | `GenStep_GeothermalVents`, run only for a biome or mutator that names the step in `extraGenSteps` (in 1.7: Glowforest alone) — not read by `geyserCountFactor` (corrected 2026-12-24) |
 | `AncientSmokeVent` / `AncientToxVent` / `AncientHeatVent` | ThingDef + matching TileMutatorDef + LandmarkDef | Odyssey | smoke / toxic gas / heat | landmark category `AncientVent`; placed only where that landmark/mutator is assigned |
 | `AB_AncientFreezingVent` / `AB_AncientGreyPallVent` / `AB_AncientBloodRainVent` / `AB_AncientDeathPallVent` | ThingDef + TileMutatorDef | Alpha Biomes | cold-gas / grey pall gas / blood-rain gas / death-pall gas | same `AncientVent`-category mechanic, reskinned gas effects |
 | `AB_MagmaVent` (ThingDef) / `AB_MagmaVents` (TileMutatorDef) | — | Alpha Biomes | magma/steam | `biomeWhitelist=[AB_PyroclasticConflagration, BiomeGRimphire]`, `chanceOnNonLandmarkTile=0.5` |

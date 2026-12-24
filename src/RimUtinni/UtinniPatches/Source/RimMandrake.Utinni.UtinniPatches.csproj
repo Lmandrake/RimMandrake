@@ -47,6 +47,7 @@
 
   <ItemGroup>
     <Compile Include="GeothermalDensityField.cs" />
+    <Compile Include="GeothermalDensityKernel.cs" />
     <!-- SHRINE_GUARDIAN_BIOME_GATE_1 (2026-09-10): plain subclass of Core's
          SymbolResolver_Interior_AncientTemple, swapped in by
          Patches/AmbientShrineGuardians.xml. Still no Harmony reference on this

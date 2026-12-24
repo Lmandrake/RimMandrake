@@ -11,6 +11,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Whether a net catches a creature depends on how fast the creature is. [WORDS:10]
 - The oldest stone-crab carries a running ancient water machine. The Hutts may want it caught for the arena; the moisture farmers may want it kept free from hunters who seek fame. [WORDS:11]
 - A stocked pool is cared for without orders and harvested only on orders, with the game's ordinary animal tools. The player must notice when it is crowded. [WORDS:12]
+- Near a volcano, on open flat ground, its pool is a hot seep oasis: water warmed below comes up through the rock, and steam geysers may stand by it. No other water here steams. `geysers_and_vents.md` has the rule. [SHEET:73-81] [SAID:1444]
 - PROPOSED (the design of 2026-11-18): high pale stone stands in the path of a wet sea wind on the hot side of the world. Most of it is bright, dry and scoured, but every cold shaded face weeps, and where the catch is good there is a true pool with a green ring and a crowd. Water here is combed from moving air, never rained, by thin upright surfaces: plants grow as blades, animals carry crests and combs, and so do the ancient condenser machines. [DESIGN:35-41]
 
 ## What a crew takes away
@@ -31,3 +32,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` |
+| SHEET | `/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

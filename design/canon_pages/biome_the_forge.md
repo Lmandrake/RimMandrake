@@ -13,6 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The old works shape ordinary journeys across the land. [WORDS:21]
 - To land the ship on lava is the worst case: severe damage at once. [WORDS:24-25]
 - Power from a vent is an option here, as in the ordinary game. [WORDS:26-27]
+- Its steam geysers are the densest on the planet, and no green gas vent stands here. `geysers_and_vents.md` has the rule. [DESIGN:227-229] [OWNER:11034]
 - The dhoggur is a bizarre creature that snuffles and digs at the ashy minerals that the volcano has just laid down. Its hide is very tough and resists heat. [WORDS:28-29]
 - Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]
 - PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54]
@@ -40,3 +41,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TheForge/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

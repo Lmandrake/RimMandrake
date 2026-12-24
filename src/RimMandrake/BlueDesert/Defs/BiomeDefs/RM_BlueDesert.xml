@@ -103,6 +103,8 @@
 
   <BiomeDef>
     <defName>RM_BlueDesert</defName>
+    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <geyserCountFactor>0</geyserCountFactor>
     <label>the Blue Desert</label>
     <description>From orbit the bluest thing on the planet; underfoot, colorless. A plateau of the oldest ice on Ash'karr, its "sand" ice grain, its "snow" that same sand blowing, scoured bare by cold wind draining off higher ground. Nothing here runs on water: what lives is a fuel charge stable only in the cold, and warmth is detonation. It is usually clear, silent, and almost empty — then the ablation line gives something up.</description>
     <workerClass>BiomeWorker_IceSheet</workerClass>

@@ -18,6 +18,11 @@
   validation, validators...) is untouched — PatchOperationAttributeSet only
   rewrites the Class attribute on the existing <genStep> node.
 
+  The xpath names the class, not the def: a biome that places its own rare
+  geysers by the water (the Greentide's RM_GenStep_GreentideGeysers) uses the
+  same vanilla class, so the planet's field multiplies its count too. The field
+  also asks for open water on the map: a dry map gets none.
+
   SteamGeysers is Core, always present — but per this mod's own convention
   (JawaResource_Scrapfields.xml's SAFETY note), wrapped in
   PatchOperationConditional anyway with an xpath IDENTICAL to the inner
@@ -28,9 +33,9 @@
 <Patch>
 
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/GenStepDef[defName="SteamGeysers"]/genStep</xpath>
+    <xpath>Defs/GenStepDef/genStep[@Class="GenStep_ScatterGeysers"]</xpath>
     <match Class="PatchOperationAttributeSet">
-      <xpath>Defs/GenStepDef[defName="SteamGeysers"]/genStep</xpath>
+      <xpath>Defs/GenStepDef/genStep[@Class="GenStep_ScatterGeysers"]</xpath>
       <attribute>Class</attribute>
       <value>RimMandrake.Utinni.UtinniPatches.GenStep_ScatterGeysersDensityField</value>
     </match>

@@ -27,6 +27,8 @@
 
   <BiomeDef>
     <defName>RM_TheChill</defName>
+    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <geyserCountFactor>0</geyserCountFactor>
     <label>the Chill</label>
     <description>A black mirror of liquid fuel under the brightest sky on the planet, ringed by a crust of the same compound frozen solid. The cold here is total, and the stillness is older than anyone's records. Yet the fuel is not empty: on its floor, reached only by gravship, heemin, fessu and krellik move slowly through the dark liquid; a line dropped from the crust's edge draws up fessu, krellik, oddu and heemin, and sometimes a slug of raw chemfuel.</description>
     <workerClass>BiomeWorker_Ocean</workerClass>

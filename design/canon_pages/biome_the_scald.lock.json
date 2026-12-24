@@ -70,6 +70,25 @@
    }
   },
   {
+   "statement": "Its steam comes from volcanic heat under the sea: vents on the floor, and geysers along the beach. `geysers_and_vents.md` has the rule. [DESIGN:39-40] [DESIGN:111-112]",
+   "sources": {
+    "DESIGN:39-40": {
+     "file": "design/concepts/TerminalBiomes/TheScald_design.md",
+     "text": [
+      "> *\"A crater sea that boils. Volcanic heat rises under it and the high dayside sun stands over it, and between the",
+      "> two the water never rests... **A place of roiling wonder**.\"* (`the_scald.md` §1; the bold words are his)"
+     ]
+    },
+    "DESIGN:111-112": {
+     "file": "design/concepts/TerminalBiomes/TheScald_design.md",
+     "text": [
+      "**On the beach.** The ship comes down through white steam onto dry shore beside water that moves. The margin is",
+      "calm, the shallows ripple, the deep never stops (the owner's own three-way description, built). Geysers thump along"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The steam over the beach is beautiful, interesting, and deadly without protective gear. [DESIGN:63-64]",
    "sources": {
     "DESIGN:63-64": {

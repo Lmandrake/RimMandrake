@@ -90,7 +90,7 @@ free is defenders from the owning faction** — §6.1.
 
 | # | augmentation | biome(s) | rarity | defs needed — all ✅ verified live unless noted | defenders | anchor | v1/v2 — why |
 |---|---|---|---|---|---|---|---|
-| A1 | **Lone worked geyser** — one `SteamGeyser` with a running `GeothermalGenerator`, no walls | `Desert`, `ExtremeDesert`, `AridShrubland` | common 0.15 | `SteamGeyser`, `GeothermalGenerator`, `Filth_MachineBits` | none | FP | **v1** — 2 defs, `GenStep_ScatterThings` only |
+| A1 | **Lone worked geyser** — one `SteamGeyser` with a running `GeothermalGenerator`, no walls | the Forge, the Scald's beach, a hot seep oasis of the Weeping Stones (never a dry desert: owner, 2026-12-24, `design/canon_pages/geysers_and_vents.md`) | common 0.15 | `SteamGeyser`, `GeothermalGenerator`, `Filth_MachineBits` | none | FP | **v1** — 2 defs, `GenStep_ScatterThings` only |
 | A2 | **Derelict geothermal tap** — dead generator, `AncientPipelineSection` run, slag | as A1 | common 0.12 | + `AncientPipelineSection`, `ChunkSlagSteel` | none | FP | **v1** — same shape as A1 |
 | A3 | ⭐ **Green-gas geyser field** — the owner's example, half of it | Junker and wreck sites in the Poison Forest and the Rot | site-authored | `VHGE_GasGeyser` (Vanilla Helixien Gas Expanded) | none | LM | **v1** — one `geyserCountFactor`-style mutator |
 | A4 | ⭐ **Working helixien tap** — gas geyser + `VHGE_HelixienGenerator` + pipe, unwalled | as A3 | 0.08 | + `VHGE_HelixienGenerator`, `VHGE_HelixienPipe`, `VHGE_GasTank` | none | LM | **v1** — defs exist; power just works |

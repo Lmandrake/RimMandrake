@@ -57,6 +57,8 @@
 
   <BiomeDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RM_Warscar</defName>
+    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <geyserCountFactor>0</geyserCountFactor>
     <label>Warscar</label>
     <description>Crater fields and slag hills on shattered megastructure floors; bunkers, embankments, ruined turret rings and burnt shield emplacements that all tell the same story, still perfectly legible -- a defense, layered and desperate, facing outward. The ground is poisoned in a way that does not fade and never will, the wildlife is mad, and machines defend the place for reasons they do not give. Everyone who lives near it calls it cursed.</description>
     <workerClass>RimWorld.BiomeWorker_Scarlands</workerClass>

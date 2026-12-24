@@ -9,6 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The Stillsand is open sand on the deep day side. The Dune Sea is a region of it, not a biome. [DESIGN:10-11]
 - A few old roads cross it; everything between them is open sand. [DESIGN:61-63]
 - The glare that blinds others does nothing to a Jawa. Slaves may need goggles. [DESIGN:57-58]
+- No steam geyser, sulfur spout, hot spring or green gas vent stands here: no heat below, and no water. `geysers_and_vents.md` has the rule. [SAID:1444] [OWNER:11034]
 - PROPOSED (the design of 2026-11-18): every dune runs the same way and every shadow is the same length, so the whole land is a compass that points at the sun. It looks dead and is not: what lives here lives under the sand, feels every footfall, and wakes when something large arrives. [DESIGN:39-42] [DESIGN:64-65]
 - PROPOSED (the design): the signature is the rock island and its cave: shade, cool, a seep of water and one door. [DESIGN:481-482] [DESIGN:254]
 - PROPOSED (the design): the deep dune kills by absence. Lack of water and food, the sand busters once a camp has been loud for long, and an open sky that hides nothing drive a crew out. [DESIGN:248-251]
@@ -52,3 +53,5 @@ The user approved the look of the sand swimmers and their attacks whole, on 2026
 | SWORDS | `/home/mandrake/hansolo/concepts/Stillsand/WORDS.md` |
 | SWIM | `/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Stillsand/DEEP_PASS.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

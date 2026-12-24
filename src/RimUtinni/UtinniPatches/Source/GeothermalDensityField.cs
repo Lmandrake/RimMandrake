@@ -13,7 +13,10 @@ namespace RimMandrake.Utinni.UtinniPatches
 	// POSITION, so every map on the frozen Ash'karr planet gets ~0.7-1
 	// geysers per 10k cells regardless of whether it sits on the dayside
 	// mountain spine or deep in the nightside cold. This gives every map a
-	// SECOND multiplier, keyed on where the tile actually sits.
+	// SECOND multiplier, keyed on where the tile actually sits, and since
+	// 2026-12-24 on whether water stands on the map (GeothermalDensityKernel.cs
+	// holds both rules). A biome's own geyserCountFactor comes first: a biome
+	// that states 0 has none, whatever this field says.
 	//
 	// The arc-from-substellar-point formula is NOT reinvented here — it is
 	// the exact great-circle test RimMandrake.StarWars.WeatherSuite's
@@ -122,45 +125,48 @@ namespace RimMandrake.Utinni.UtinniPatches
 
 		private static float MountainFalloffDeg => UtinniPatchesSettings.geothermalMountainFalloffDeg;
 
-		// 0..1 per-tile geothermal density. Zero past the terminator
-		// (arc >= 90, the item's own hard cutoff); on the dayside, the max
-		// of "how mountainous is THIS tile" and "how close is the nearest
-		// dayside mountain range."
+		// Cells of open water that stand on the map. The geyser step runs after the terrain, so the ground itself
+		// answers; mud and marsh are no water (TerrainDef.IsWater).
+		private static int WaterCells(Map map)
+		{
+			int cells = 0;
+			TerrainGrid grid = map.terrainGrid;
+			for (int i = 0; i < map.cellIndices.NumGridCells && cells < GeothermalDensityKernel.LeastWaterCells; i++)
+			{
+				if (grid.TerrainAt(i).IsWater)
+				{
+					cells++;
+				}
+			}
+			return cells;
+		}
+
+		// 0..1 geothermal density of a map: the kernel's rule on this map's place and water.
 		//
 		// Fails OPEN (returns 1f, i.e. vanilla behaviour) rather than zeroing
 		// every geyser on the planet if no PlanetGeometryDef is loaded —
 		// mirrors WeatherGeometryUtility's own fail-closed-per-band-but-
 		// fail-safe-for-the-caller shape, and means this code does nothing
 		// destructive on a non-Ashkarr world that happens to load this mod.
-		public static float ComputeDensity(PlanetTile tile)
+		public static float ComputeDensity(Map map)
 		{
+			PlanetTile tile = map.Tile;
 			if (Find.WorldGrid == null || !tile.Valid)
 			{
 				return 1f;
 			}
 			float arc = RimMandrake.StarWars.WeatherSuite.WeatherGeometryUtility.ArcFromSubstellar(tile);
-			if (arc < 0f)
-			{
-				return 1f; // no PlanetGeometryDef loaded — don't gate a world this mod wasn't authored for
-			}
-			if (arc >= 90f)
-			{
-				return 0f; // past the terminator: nightside, hard zero per spec
-			}
-
-			Hilliness hilliness = tile.Tile.hilliness;
-			float ownFactor = OwnHillinessFactor(hilliness);
-
-			float nearestDist = DistanceToNearestDaysideMountainDeg(tile);
-			float distFactor = (nearestDist < 0f) ? 0f : Mathf.Exp(-nearestDist / MountainFalloffDeg);
-
-			return Mathf.Clamp01(Mathf.Max(ownFactor, distFactor));
+			int water = WaterCells(map);
+			bool asksTheRange = arc >= 0f && arc < GeothermalDensityKernel.TerminatorArc && water >= GeothermalDensityKernel.LeastWaterCells;
+			float nearest = asksTheRange ? DistanceToNearestDaysideMountainDeg(tile) : -1f;	// reads every tile of the planet
+			return GeothermalDensityKernel.Density(arc, OwnHillinessFactor(tile.Tile.hilliness), nearest, MountainFalloffDeg, water);
 		}
 	}
 
 	// Swapped in for vanilla's GenStep_ScatterGeysers via
-	// Patches/GeothermalDensityField.xml (PatchOperationAttributeSet on
-	// SteamGeysers' genStep Class attribute) rather than a Harmony patch —
+	// Patches/GeothermalDensityField.xml (PatchOperationAttributeSet on the
+	// genStep Class attribute of every step that uses the vanilla class: the
+	// game's SteamGeysers, and a biome's own copy that asks for water near by) rather than a Harmony patch —
 	// same no-Harmony, plain-subclass shape as LanternDeeps'
 	// GenStep_ScatterCavePortal. Multiplies vanilla's own count (already
 	// gated by biome/mutator geyserCountFactor, minSpacing, terrain
@@ -180,7 +186,7 @@ namespace RimMandrake.Utinni.UtinniPatches
 			}
 			try
 			{
-				float density = GeothermalDensityUtility.ComputeDensity(map.Tile);
+				float density = GeothermalDensityUtility.ComputeDensity(map);
 				return Mathf.RoundToInt(baseCount * density);
 			}
 			catch (Exception e)

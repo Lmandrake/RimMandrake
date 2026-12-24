@@ -9,6 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Vents give warning. A prepared crew that has learned the cycle of the vents and the gathering of the sail creatures can finish a short job through the warning before it retreats. [DESIGN:46-47]
 - A well-equipped ship can stay for a useful working visit of several outings, and withdraws when cooling or supplies run short. It needs only ordinary heat, power and equipment. [DESIGN:48-50]
 - Steam has its clock of exposure, and the water itself is worse: hot water is not the same as hot air. [WORDS:41]
+- Its steam comes from volcanic heat under the sea: vents on the floor, and geysers along the beach. `geysers_and_vents.md` has the rule. [DESIGN:39-40] [DESIGN:111-112]
 - The steam over the beach is beautiful, interesting, and deadly without protective gear. [DESIGN:63-64]
 - The floor is dark; what is seen there is seen by light. [DESIGN:57-58]
 - Its creatures have his names: the bottom walkers are the Mighty Vu'uul, the glowing swirl is Ullium, the guardians are Askirath, and the scalding swarm is Feen. [WORDS:43]

@@ -116,6 +116,17 @@
    }
   },
   {
+   "statement": "Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]",
+   "sources": {
+    "SAID:1444": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:02:49Z\", \"eid\": \"S20261224T180249Z-333c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T180249Z-333c\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #7] There is lore about where geysers appear on this world, and it isn't \\\"in every biome randomly.\\\" It's only where actual geothermal activity occurs and water collide. And I don't think it's in the Stillsand at all. Please look that up and make sure it's got its own entry in the lore knowledge base (what's the formal name for this knowledge base?) as well as where the green gas vents occur too.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]",
    "sources": {
     "BIOMES:6": {

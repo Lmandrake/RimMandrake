@@ -39,6 +39,8 @@
 
   <BiomeDef>
     <defName>RUT_Umbra</defName>
+    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <geyserCountFactor>0</geyserCountFactor>
     <label>Auroral Umbra</label>
     <description>The far end of the world, where the sun never rises: black ice that would be utterly dark if the sky ever rested. It never does. The strongest aurora on the planet burns overhead at every hour -- the magnetosphere slamming back together after its rude shock upstream -- sweeping green and violet across the ice, and it is the only light there is. It is cold enough here that propane falls as rain and gathers in clear, still pools that will burn the instant anything hot reaches them. The fast things run in blue flame, because nothing moves fluidly here without burning; the plants are crystal, and regrow overnight.</description>
     <workerClass>BiomeWorker_IceSheet</workerClass>  <!-- was AlphaBiomes.BiomeWorker_PropaneLakes; Alpha Biomes retired 2026-10-18. A worker scores tiles only at worldgen, which this frozen world never runs. -->

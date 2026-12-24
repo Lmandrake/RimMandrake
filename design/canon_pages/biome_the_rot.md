@@ -11,6 +11,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - When a person is swallowed, a prompt and committed response can still save them. Delay makes it worse. [WORDS:13-14]
 - Spores are not magic. They are particulates, and the ship's light screen handles them. [WORDS:22]
 - Wounds are shared here. [WORDS:23-24]
+- Green gas comes up only at Junker and wreck sites, and no steam geyser stands here. `geysers_and_vents.md` has the rule. [OWNER:11034] [FREEZE:277]
 - PROPOSED (the design of 2026-11-18): it is a pale continent of fungus on the night shoulder of the storm wall: towers of bone-white and lilac under a black sky, a floor of glowing moss that is warm to lie on while the air above would kill, and milky ponds that are not water. Nothing is a plant and nothing is quite an animal; everything is connected, warm from inside, and still alive after it is taken. It is the planet's gut: it digests whatever is set down in it. Its giant digests all but metal and passes the salvage polished. [DESIGN:34-36] [DESIGN:39-41] [DESIGN:48-54]
 
 ## What a crew takes away
@@ -38,3 +39,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TheRot/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheRot/DEEP_PASS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |

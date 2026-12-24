@@ -33,8 +33,8 @@ UNCOVERED here rather than faked:
     `Find.CurrentMap`, already generated before the chain runs) -- the
     tooling this needs does not exist yet on this bridge.
   * `GenStep_ScatterGeysersDensityField` (Geothermal Density Field) scales
-    steam-geyser count by `GeothermalDensityUtility.ComputeDensity`, a pure
-    static function of world position -- but `ComputeDensity`/
+    steam-geyser count by `GeothermalDensityUtility.ComputeDensity` (its
+    arithmetic is tested offline by selftest_geothermal_density.py) -- but `ComputeDensity`/
     `CalculateFinalCount` are ONLY ever called from inside real map
     generation too, and neither is exposed by any bridge tool for a direct
     call. Same gap, same reason -- UNCOVERED here, not faked.

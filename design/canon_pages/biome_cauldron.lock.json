@@ -104,6 +104,27 @@
    }
   },
   {
+   "statement": "Its vents are chemistry, not heat: no steam and no geyser stands here. Green gas comes up only at Junker and wreck sites. `geysers_and_vents.md` has the rule. [FREEZE:296-300] [OWNER:11034]",
+   "sources": {
+    "FREEZE:296-300": {
+     "file": "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md",
+     "text": [
+      "2026-09-07: *\"You showed we didn't actually need the additional heat source, so",
+      "we don't need the geothermal here. It's all about the chemistry at the local",
+      "site, not anything heat-based. The venting was intended to describe flowing",
+      "complex chemistry, vapor formation, and powerful reactions anyway, not vulcanism",
+      "or thermal dependence.\"*"
+     ]
+    },
+    "OWNER:11034": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_CARD_HIM_ON_EACH_OLD_RULING_CONTRADICTION_THEN_CODEX\",\"text\":\"HIS ANSWERS BY CARD, card 1 of 4, about 10:47 AM PST 2026-12-01 (contradictions OR-01, OR-03, OR-08, OR-04 of design/specs/2026-12-01-old-rulings-contradictions/contradictions.csv). OR-01 rivers: ri [+702 chars; whole text (900 chars): /mnt/d/ClaudeWork/rimmandrake/fulltext/4c373cb84176c92d4e43.txt]\",\"ownerSaid\":\"(1) and, in fact, desert plants WILL grow freakishly fast if you spill water on them or irrigate them. (1) absolutely everywhere. At the terminator, barely any light so even water won't necessarily make plants explosively grow. Night side has totally different biochemistry, nothing grows fast there.\",\"byCard\":\"Rivers → Rivers may reach seas; Growth law → typed answer; Helixien → Junker sites only; Horror belt → Belt is gone\",\"card\":{\"answered\":\"2026-12-01T18:52:42Z\",\"session\":\"e3e3e189-673b-44ca-917a-e88a27bc841a\",\"key\":\"toolu_011XwMouFBGNh6CB7x9mKw4j\",\"questions\":[{\"question\":\"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea. (Hard to read? Type STE, Binding or Both for a rewrite.) Which is true of the world?\",\"header\":\"Rivers\",\"answer\":\"Rivers may reach seas (Recommended)\",\"picked\":[{\"label\":\"Rivers may reach seas (Recommended)\",\"description\":\"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"}],\"his_words\":\"\",\"others\":[\"Every river dies in salt\"]},{\"question\":\"Helixien is the fuel gas. You ruled that its vents are Junker and wreck related and occur in the Poison Forest and the Rot, never on volcanic or deep-desert ground. The Forge design (the volcanic biome) still cites the older rule that puts helixien on volcanic and deep-desert tiles. Where can a crew find helixien?\",\"header\":\"Helixien\",\"answer\":\"Junker sites only (Recommended)\",\"picked\":[{\"label\":\"Junker sites only (Recommended)\",\"description\":\"Why: your later word, and it ties fuel to wrecks and their owners. Buys one clear fuel geography. Cost: the Forge loses its fuel premise and needs another reason to matter. Recommended: you rejected the volcanic placement in so many words.\"}],\"his_words\":\"\",\"others\":[\"Volcanic and desert too\"]},{\"question\":\"You dissolved the Horror Wastes as a biome: its land becomes its neighbours and the Horrors live in dungeons. The world definition still places two Helix outposts, Cold Stores and Farside Station, 'in the Horror Wastes' as if that belt of land existed. Does the belt still exist?\",\"header\":\"Horror belt\",\"answer\":\"Belt is gone (Recommended)\",\"picked\":[{\"label\":\"Belt is gone (Recommended)\",\"description\":\"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"}],\"his_words\":\"\",\"others\":[\"Belt returns\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-01T18:56:28Z\",\"tsn\":1796151388796336079}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react: it is chemistry, not heat, and there is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]",
    "sources": {
     "DESIGN:42-48": {

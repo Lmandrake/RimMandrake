@@ -29,6 +29,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 | `droids.md` | Droids: the five states, the shop, the brain, capture, the restraining bolt | written |
 | `technology_and_arms.md` | The laws of harm, ion, weapons, turrets, explosions, the Force, research, wrecked machines | written |
 | `trade_fuel_and_water.md` | What the clan lives on: trade, slaves as goods, fuel and its paths, water, food | written |
+| `geysers_and_vents.md` | Where steam geysers, sulfur spouts, hot springs, green gas and ancient vents stand, and why: the rule, and one row for each biome | written |
 | `creatures.md` | What is true of every creature: one home, true size, flight, what can be eaten, names, watchers | written |
 | `biomes_overview.md` | What is true of every biome: how many, what each owes, what he switched off (where a biome sits is on its own page) | written |
 
