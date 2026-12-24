@@ -1,0 +1,2 @@
+A tracer that circles a moving centre (Windswept's Whirl on an eddy) draws half circles on a wall when the centre rides along the wall and the tracer is killed where its circle meets a solid. Keep the centre a clear distance off every solid and cut the circle's radius to the clear distance; do not kill the tracer at the wall. Measured on Windswept 0.6.4: 70 of 230 eddy loops cut in a corner scene, 0 after.
+item: RIMMANDRAKE_STILLSAND_WALK_FAULTS_GRAINS_BEND_ROUND_WALLS
