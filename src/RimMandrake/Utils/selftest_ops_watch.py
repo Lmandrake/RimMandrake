@@ -33,6 +33,7 @@ os.environ["TESTQ_QUEUE"] = str(TMP / "q")
 os.environ["RM_SCRATCH_REAP_RUNS"] = str(TMP / "reap.jsonl")
 os.environ["RM_OPS_DISKS"] = "root=%s" % TMP
 os.environ["RM_TESTING_METRICS_DIR"] = str(TMP / "no_testing_metrics")     # no collector call may read the real one
+os.environ["RM_ACCOUNT_RESETS_DIR"] = str(TMP / "account_resets")     # nor the server's live Codex percent
 os.environ["RM_DATA_ROOT"] = str(TMP / "data")      # REAL mint_name reaches rmpaths: a bare box has no root and no Lodestar
 import ops_watch as OW  # noqa: E402
 OW.CENSUS_MAX_AGE_S = -1        # the disk cases read the censuses in the pass (the census record is selftest_ops_watch_census.py's)
@@ -1538,6 +1539,40 @@ check("flat_rate: no reading before the window: span runs from the first reading
       OW.flat_rate([(NOW - 5 * 3600, 5.0), (NOW - 4 * 3600, 15.0)], NOW, 3, 6) == (2.0, NOW - 4 * 3600))
 check("codex: an unreadable newer record is not flatness",
       _cnew["m"] == "ESTIMATE" and _cnew["x"]["rate_from"] != "flat" and _cnew["x"]["rate_pct_h"] == 5.0, _cnew)
+# The server's own percent (account_resets polls it each 15 min): an idle Codex writes no rollout, yet it was read.
+# 2026-12-23: rollouts silent 7.8 h read ESTIMATE 84 while the server had said 85 for half an hour.
+_srv = TMP / "account_resets" / "series.jsonl"
+_srv.parent.mkdir(parents=True, exist_ok=True)
+def _server(*rows, extra=""):
+    _srv.write_text("".join(json.dumps({"ts": OW.iso(NOW - h * 3600), "codex_meters": m}) + "\n" for h, m in rows) + extra)
+_rse = OW.epoch(_rs)
+def _cxall(*pts):
+    _cxrun(*pts)
+    return OW.c_codex(NOW, RULES, {})
+_server((7, {"codex primary": [84, _rse]}), (0.6, {"codex primary": [85, _rse]}), (0.1, {"codex primary": [85, _rse]}))
+_csv = _cxall((8, 84.0))
+_server((7, {"codex primary": [84, _rse]}), (3.5, {"codex primary": [84, _rse]}), (0.1, {"codex primary": [84, _rse]}))
+_csf = _cxall((8, 84.0))
+_server((7, {"codex primary": [84, _rse]}), (0.1, {}), extra='{"ts": "torn')
+_csb = _cxall((8, 84.0))
+_server((0.1, {"codex_other primary": [3, _rse], "codex primary": ["x", _rse]}), (-24, {"codex primary": [1, _rse]}))
+_cso = _cxall((8, 84.0))
+_server((0.1, {"codex primary": [85, _rse]}))
+OW.codex_dirs = lambda: [str(TMP / "no_sessions")]
+_csn = OW.c_codex(NOW, RULES, {})
+OW.codex_dirs = lambda: [str(TMP)]
+_srv.unlink()
+check("codex: the server's newer percent is the reading, MEASURED, past a silent rollout",
+      _csv["codex.week_used_pct"]["v"] == 85.0 and _csv["codex.week_used_pct"]["m"] == "MEASURED", _csv)
+check("codex: a flat meter that the server was asked about is a MEASURED flat, not blind to other machines",
+      _csf["codex.runway"]["m"] == "MEASURED" and _csf["codex.runway"]["x"]["rate_from"] == "flat"
+      and "unseen" not in str(_csf["codex.runway"]), _csf["codex.runway"])
+check("codex: a server that did not answer, and a torn line, measure nothing: the old reading stays a floor",
+      _csb["codex.week_used_pct"]["m"] == "ESTIMATE" and _csb["codex.runway"]["m"] == "ESTIMATE", _csb)
+check("codex: another limit's percent, a text percent and a row from tomorrow are not the reading",
+      _cso["codex.week_used_pct"]["v"] == 84.0 and _cso["codex.week_used_pct"]["m"] == "ESTIMATE", _cso)
+check("codex: no sessions folder on this machine, the server alone is a reading",
+      _csn["codex.week_used_pct"]["v"] == 85.0 and _csn["codex.week_used_pct"]["m"] == "MEASURED", _csn)
 OW.codex_dirs = _dirs
 if _cxm is not None:
     sys.modules["csuite_codex_limits"] = _cxm

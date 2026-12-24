@@ -775,6 +775,38 @@ def _c_codex_from_augur(now, cr):
     return out
 
 
+SERVER_TAIL_B = 200_000     # account_resets writes about 350 B a poll, 4 polls an hour: about 5 days of them
+SERVER_SEEN_H = 1.0         # a server percent this new says what every machine spent: silence up to now was looked at
+
+
+def codex_server_rows(now):
+    """[(epoch, used %, reset epoch)] of Codex's weekly window as its server counts it (`codex app-server`, asked by
+    account_resets.py each 15 min and kept in its series.jsonl), oldest first. A rollout is written only when Codex runs
+    here; the server counts every machine, idle or not. A poll with no answer, a torn line, another limit's meter or a
+    row from the future is no row. Under a test's RM_CODEX_SESSIONS the live file is not read unless it is named too."""
+    if os.environ.get("RM_CODEX_SESSIONS") and not os.environ.get("RM_ACCOUNT_RESETS_DIR"):
+        return []
+    path = os.path.join(os.environ.get("RM_ACCOUNT_RESETS_DIR", "/mnt/d/ClaudeWork/rimmandrake/account_resets"), "series.jsonl")
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(max(0, os.fstat(fh.fileno()).st_size - SERVER_TAIL_B))
+            lines = fh.read().decode("utf-8", errors="replace").splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        try:
+            r = json.loads(line)
+            t, meters = epoch(r["ts"]), r.get("codex_meters") or {}
+            for w in ("codex primary", "codex secondary"):      # account_resets keeps weekly windows only
+                used, reset = meters.get(w) or (None, None)
+                if is_num(used) and used >= 0 and is_num(reset) and t is not None and t <= now + 300:
+                    out.append((t, float(used), float(reset)))
+        except (ValueError, TypeError, KeyError, AttributeError):
+            continue
+    return sorted(out)
+
+
 def c_codex(now, rules, ctx):
     cr = rules["codex"]
     aug = _c_codex_from_augur(now, cr)
@@ -782,11 +814,12 @@ def c_codex(now, rules, ctx):
         return aug
     import csuite_codex_limits as CX
     dirs = [d for d in codex_dirs() if os.path.isdir(d)]
-    if not dirs:
+    server = codex_server_rows(now)
+    if not dirs and not server:
         return {k: U("no codex sessions directory (%s)" % os.pathsep.join(codex_dirs())) for k in
                 ("codex.week_used_pct", "codex.hours_to_reset", "codex.runway")}
     recs, nfiles = CX.readings(dirs, newer_than=now - cr["lookback_days"] * DAY,
-                              cache=str(ops_dir() / "codex_readings_cache.json"))
+                              cache=str(ops_dir() / "codex_readings_cache.json")) if dirs else ([], 0)
     week, bad = [], []      # bad: the time of each record that cannot be used; None when not even that reads
     for r in recs:      # (ts, p_used, p_win, p_reset, s_used, s_win, s_reset, plan)
         try:
@@ -804,7 +837,7 @@ def c_codex(now, rules, ctx):
     def usable(w):      # negative usage is no reading: it would clamp to no burn and read as a healthy runway
         return w[0] is not None and w[2] is not None and finite(w[1]) and w[1] >= 0 and w[0] <= now + 300
     bad += [w[0] for w in week if not usable(w)]
-    week = sorted(w for w in week if usable(w))
+    week = sorted([w for w in week if usable(w)] + server)
     if not week:
         why = "no weekly rate_limits reading in %d rollout file(s) modified in %d d" % (nfiles, cr["lookback_days"])
         return {k: U(why) for k in ("codex.week_used_pct", "codex.hours_to_reset", "codex.runway")}
@@ -841,10 +874,11 @@ def c_codex(now, rules, ctx):
     # (2026-12-21: flat 3 h after a burst, 0.448 -> 1.0 %/h, runway 1.43 -> 0.64, a false RUNWAY_LOW)
     flat = None if newer else flat_rate(window, now)
     if flat and (rate is None or flat[0] <= rate):
-        rate, how = flat[0], "the last %d h to now: the meter is flat since %s; spend elsewhere is unseen" % (
-            RECENT_H, iso(flat[1]))
+        seen = bool(server) and now - server[-1][0] <= SERVER_SEEN_H * HOUR
+        rate, how = flat[0], "the last %d h to now: the meter is flat since %s; %s" % (
+            RECENT_H, iso(flat[1]), "the server counts every machine" if seen else "spend elsewhere is unseen")
     else:
-        flat = None
+        flat, seen = None, False
     rw = runway(100.0 - used, rate, h)
     if rw is None:
         out["codex.runway"] = U("no burn rate")
@@ -852,8 +886,8 @@ def c_codex(now, rules, ctx):
         out["codex.runway"] = (M(0.0, "x the time to reset", why="quota spent")
                                if out["codex.week_used_pct"]["m"] == "MEASURED" else
                                E(0.0, "quota spent per an ESTIMATE reading", "x the time to reset"))
-    elif how.startswith("readings") and out["codex.week_used_pct"]["m"] == "MEASURED":
-        out["codex.runway"] = M(rw, "x the time to reset", rate_pct_h=round(rate, 3), rate_from=how)
+    elif (seen or how.startswith("readings")) and out["codex.week_used_pct"]["m"] == "MEASURED":
+        out["codex.runway"] = M(rw, "x the time to reset", rate_pct_h=round(rate, 3), rate_from="flat" if flat else how)
     else:
         out["codex.runway"] = E(rw, "rate from " + how, "x the time to reset", rate_pct_h=round(rate, 3),
                                 rate_from="flat" if flat else how)

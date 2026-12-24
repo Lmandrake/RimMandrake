@@ -105,6 +105,11 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than
   the lookback by more than `CODEX_LATE_WRITE_DAYS`, and reads every rollout in a newer folder.
+- **codex-reads-the-servers-own-percent.** `c_codex` reads the weekly percent that the Codex server states (asked by
+  `account_resets.py` each 15 min, kept in its `series.jsonl`) beside the rollouts, and the newest one is the reading. A
+  poll with no answer, another limit's meter and a row from the future are no reading. Why: a rollout is written only
+  when Codex runs here, so an idle Codex read ESTIMATE 84 for 7.8 h on 2026-12-23 while the server said 85. Guard:
+  `selftest_ops_watch.py`.
 - **the-alarm-pass-files-in-its-own-pass.** The compose pass that measures the alarm family files each crossing, note
   and queued block through the pass's filer, inside the pass's deadline, and the alarm is OPEN on its item when the pass
   ends. A filing the deadline leaves out stays PENDING (counted in `deferred_n`, no try) and the next alarm pass files it.
