@@ -29,9 +29,17 @@ namespace RimMandrake.SouthDrawsFront
         /// the same tint; 0 when it is not known. Read once per plant picture.</summary>
         public static int VeilQueue;
 
+        private struct VeilRect
+        {
+            public float u0, u1, v0, v1, y;
+        }
+
         private static readonly Dictionary<(Texture, Rect), Material> veilMats = new Dictionary<(Texture, Rect), Material>();
         private static readonly List<float> cutsX = new List<float>(), cutsZ = new List<float>();
         private static readonly List<Color32> veilColors = new List<Color32>();
+        private static readonly Dictionary<(SectionQuads, int), List<VeilRect>> emittedVeils = new Dictionary<(SectionQuads, int), List<VeilRect>>();
+        private static readonly List<VeilRect> veilPending = new List<VeilRect>(), veilNext = new List<VeilRect>();
+        private static readonly Stack<List<VeilRect>> veilListPool = new Stack<List<VeilRect>>();
 
         private struct Quad
         {
@@ -177,7 +185,7 @@ namespace RimMandrake.SouthDrawsFront
                         continue;
                     float y = SouthDrawsFrontKernel.OverPlantAltitude(body.y, q.plantZ, standZ, q.overlay, map.Size.z);
                     // A veiled copy stands still: the veil has no sway, and a copy blown a hair aside showed a bright line.
-                    bool veiled = VeilAt != null && EmitVeil(q, map, u0, u1, v0, v1, SouthDrawsFrontKernel.VeilAltitude(y, map.Size.z));
+                    bool veiled = VeilAt != null && EmitVeilUnique(s, i, q, map, u0, u1, v0, v1, y);
                     Emit(q, u0, u1, v0, v1, y, still: veiled);
                 }
             }
@@ -194,6 +202,64 @@ namespace RimMandrake.SouthDrawsFront
             Corner(b, q, u1, v0, y, still);
             b.tris.Add(n); b.tris.Add(n + 1); b.tris.Add(n + 2);
             b.tris.Add(n); b.tris.Add(n + 2); b.tris.Add(n + 3);
+        }
+
+        // Two animals at nearly the same depth (e.g. side by side in the same row) crop overlapping parts of one plant at
+        // altitudes within the veil's lift, so depth testing cannot stop two transparent veils from blending twice. Subtract
+        // any veiled region already emitted for this quad within the veil depth band before emitting new veil triangles.
+        private static bool EmitVeilUnique(SectionQuads s, int quadIndex, in Quad q, Map map, float u0, float u1, float v0, float v1, float y)
+        {
+            float veilY = SouthDrawsFrontKernel.VeilAltitude(y, map.Size.z);
+            if (q.overlay)
+                return EmitVeil(q, map, u0, u1, v0, v1, veilY);
+            float veilLift = SouthDrawsFrontKernel.VeilAltitude(0f, map.Size.z);
+            const float eps = 1e-5f;
+            veilPending.Clear();
+            veilPending.Add(new VeilRect { u0 = u0, u1 = u1, v0 = v0, v1 = v1, y = y });
+            bool covered = false;
+            var key = (s, quadIndex);
+            if (emittedVeils.TryGetValue(key, out List<VeilRect> prior))
+            {
+                for (int p = 0; p < prior.Count && veilPending.Count > 0; p++)
+                {
+                    VeilRect prev = prior[p];
+                    if (Mathf.Abs(prev.y - y) > veilLift)
+                        continue;
+                    veilNext.Clear();
+                    for (int r = 0; r < veilPending.Count; r++)
+                    {
+                        VeilRect cur = veilPending[r];
+                        if (prev.u1 <= cur.u0 + eps || prev.u0 >= cur.u1 - eps || prev.v1 <= cur.v0 + eps || prev.v0 >= cur.v1 - eps)
+                        {
+                            veilNext.Add(cur);
+                            continue;
+                        }
+                        covered = true;
+                        float cu0 = Mathf.Max(cur.u0, prev.u0), cu1 = Mathf.Min(cur.u1, prev.u1);
+                        if (cur.u0 + eps < cu0) veilNext.Add(new VeilRect { u0 = cur.u0, u1 = cu0, v0 = cur.v0, v1 = cur.v1, y = y });
+                        if (cu1 + eps < cur.u1) veilNext.Add(new VeilRect { u0 = cu1, u1 = cur.u1, v0 = cur.v0, v1 = cur.v1, y = y });
+                        if (cur.v0 + eps < prev.v0) veilNext.Add(new VeilRect { u0 = cu0, u1 = cu1, v0 = cur.v0, v1 = prev.v0, y = y });
+                        if (prev.v1 + eps < cur.v1) veilNext.Add(new VeilRect { u0 = cu0, u1 = cu1, v0 = prev.v1, v1 = cur.v1, y = y });
+                    }
+                    veilPending.Clear();
+                    veilPending.AddRange(veilNext);
+                }
+            }
+            bool any = covered;
+            for (int r = 0; r < veilPending.Count; r++)
+            {
+                VeilRect piece = veilPending[r];
+                if (!EmitVeil(q, map, piece.u0, piece.u1, piece.v0, piece.v1, veilY))
+                    continue;
+                any = true;
+                if (prior == null)
+                {
+                    prior = veilListPool.Count > 0 ? veilListPool.Pop() : new List<VeilRect>();
+                    emittedVeils[key] = prior;
+                }
+                prior.Add(piece);
+            }
+            return any;
         }
 
         // The other mod's veil over one copied part, in the plant's outline, cut at cell borders and centres so the veil shades as it
@@ -289,6 +355,15 @@ namespace RimMandrake.SouthDrawsFront
 
         public static void Flush()
         {
+            if (emittedVeils.Count > 0)
+            {
+                foreach (List<VeilRect> list in emittedVeils.Values)
+                {
+                    list.Clear();
+                    veilListPool.Push(list);
+                }
+                emittedVeils.Clear();
+            }
             if (batches.Count == 0)
                 return;
             if (flushFrame != Time.frameCount)

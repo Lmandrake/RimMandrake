@@ -2,8 +2,16 @@
 // one it starts reading breaks this build, which is the signal to extend the fake rather than to test around it.
 // Pawn_DrawTracker.DrawPos below is vanilla 1.6's line (decomp Verse/Pawn_DrawTracker.cs:43) as the transpiler leaves
 // it: SeededYOffset's read replaced by SouthDrawsFrontPawn.OrderedYOffset(this, pawn).
+namespace UnityEngine.Rendering
+{
+    public enum IndexFormat { UInt16, UInt32 }
+}
+
 namespace UnityEngine
 {
+    using System;
+    using System.Collections.Generic;
+
     public struct Vector3
     {
         public float x, y, z;
@@ -13,11 +21,101 @@ namespace UnityEngine
     {
         public float x, y;
         public Vector2(float x, float y) { this.x = x; this.y = y; }
+        public static Vector2 LerpUnclamped(Vector2 a, Vector2 b, float t) => new Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
     }
-    public struct Matrix4x4 { public float m11, m13; }
+    public struct Color
+    {
+        public float r, g, b, a;
+        public Color(float r, float g, float b, float a) { this.r = r; this.g = g; this.b = b; this.a = a; }
+        public static Color white => new Color(1f, 1f, 1f, 1f);
+        private static byte ToByte(float v) => (byte)Mathf.RoundToInt((v < 0f ? 0f : v > 1f ? 1f : v) * 255f);
+        public static implicit operator Color32(Color c) => new Color32(ToByte(c.r), ToByte(c.g), ToByte(c.b), ToByte(c.a));
+    }
+    public struct Color32
+    {
+        public byte r, g, b, a;
+        public Color32(byte r, byte g, byte b, byte a) { this.r = r; this.g = g; this.b = b; this.a = a; }
+        public static Color32 LerpUnclamped(Color32 a, Color32 b, float t) => new Color32(
+            (byte)(a.r + (b.r - a.r) * t), (byte)(a.g + (b.g - a.g) * t), (byte)(a.b + (b.b - a.b) * t), (byte)(a.a + (b.a - a.a) * t));
+    }
+    public struct Rect : IEquatable<Rect>
+    {
+        public float x, y, width, height;
+        public Rect(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; }
+        public Vector2 size => new Vector2(width, height);
+        public Vector2 position => new Vector2(x, y);
+        public static Rect MinMaxRect(float xmin, float ymin, float xmax, float ymax) => new Rect(xmin, ymin, xmax - xmin, ymax - ymin);
+        public bool Equals(Rect o) => x == o.x && y == o.y && width == o.width && height == o.height;
+        public override bool Equals(object o) => o is Rect r && Equals(r);
+        public override int GetHashCode() => HashCode.Combine(x, y, width, height);
+    }
+    public enum FilterMode { Point, Bilinear, Trilinear }
+    public enum TextureWrapMode { Repeat, Clamp }
+    public enum TextureFormat { RGBA32 }
+    public enum RenderTextureFormat { ARGB32 }
+    public class Texture { public string name; public int width = 8, height = 8; public FilterMode filterMode; }
+    public class Texture2D : Texture
+    {
+        public TextureWrapMode wrapMode;
+        private Color32[] pixels;
+        public Texture2D(int w, int h, TextureFormat f, bool mip) { width = w; height = h; pixels = new Color32[w * h]; }
+        public void ReadPixels(Rect r, int destX, int destY)
+        {
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 255);
+        }
+        public Color32[] GetPixels32() => (Color32[])pixels.Clone();
+        public void SetPixels32(Color32[] px) => pixels = (Color32[])px.Clone();
+        public void Apply(bool updateMipmaps, bool makeNoLongerReadable) { }
+    }
+    public class RenderTexture : Texture
+    {
+        public static RenderTexture active;
+        public static RenderTexture GetTemporary(int w, int h, int depth, RenderTextureFormat f) => new RenderTexture { width = w, height = h };
+        public static void ReleaseTemporary(RenderTexture rt) { }
+    }
+    public class Shader { }
+    public class Material
+    {
+        public string name;
+        public Texture mainTexture;
+        public Color color;
+        public int renderQueue = 2450;
+        public Material(Shader s = null) { }
+    }
+    public class Mesh
+    {
+        public string name;
+        public Rendering.IndexFormat indexFormat;
+        public readonly List<Vector3> Verts = new List<Vector3>();
+        public readonly List<Vector3> Uvs = new List<Vector3>();
+        public readonly List<Color32> Colors = new List<Color32>();
+        public readonly List<int> Tris = new List<int>();
+        public void MarkDynamic() { }
+        public void Clear() { Verts.Clear(); Uvs.Clear(); Colors.Clear(); Tris.Clear(); }
+        public void SetVertices(List<Vector3> v) { Verts.Clear(); Verts.AddRange(v); }
+        public void SetUVs(int channel, List<Vector3> u) { Uvs.Clear(); Uvs.AddRange(u); }
+        public void SetColors(List<Color32> c) { Colors.Clear(); Colors.AddRange(c); }
+        public void SetTriangles(List<int> t, int submesh) { Tris.Clear(); Tris.AddRange(t); }
+    }
+    public struct Matrix4x4
+    {
+        public float m11, m13;
+        public static readonly Matrix4x4 identity = new Matrix4x4 { m11 = 1f };
+    }
+    public static class Graphics
+    {
+        public static readonly List<(Mesh mesh, Material mat)> Drawn = new List<(Mesh, Material)>();
+        public static void Blit(Texture src, RenderTexture dst, Vector2 scale, Vector2 offset) { RenderTexture.active = dst; }
+        public static void DrawMesh(Mesh mesh, Matrix4x4 matrix, Material mat, int layer) => Drawn.Add((mesh, mat));
+    }
+    public static class Time { public static int frameCount; }
     public static class Mathf
     {
+        public static float Min(float a, float b) => a < b ? a : b;
         public static float Max(float a, float b) => a > b ? a : b;
+        public static int Min(int a, int b) => a < b ? a : b;
+        public static int Max(int a, int b) => a > b ? a : b;
+        public static int RoundToInt(float a) => (int)Math.Round(a);
         public static float Abs(float a) => a < 0f ? -a : a;
     }
 }
@@ -35,21 +133,6 @@ namespace RimMandrake.SouthDrawsFront
     {
         private static bool pawnRouted = true, printRouted = true, animalsRouted = true, plantsOverRouted = true;
         public static float MatureCells(ThingDef def) => 0f;
-    }
-
-    public static class SouthernPlantsOverAnimals
-    {
-        internal static float? PrintedAltitude(Thing plant, out float x0, out float x1, out float z0, out float z1)
-        {
-            x0 = x1 = z0 = z1 = 0f;
-            return null;
-        }
-
-        internal static bool Meets(Thing plant, Pawn animal, out float plantY, out float animalY, out float animalZ)
-        {
-            plantY = animalY = animalZ = 0f;
-            return false;
-        }
     }
 }
 
@@ -89,6 +172,12 @@ namespace Verse
         public static CameraDriver CameraDriver = new CameraDriver();
     }
 
+    public static class ShaderDatabase { public static readonly Shader Transparent = new Shader(); }
+    public enum DrawPhase { ParallelPreDraw, Draw }
+    public class Section { public const int Size = 17; public Map map; public IntVec3 botLeft; }
+    public class SectionLayer_Things { }
+    public class SectionLayer_ThingsGeneral : SectionLayer_Things { }
+
     public enum ThingRequestGroup { Corpse, Plant }
 
     public class ThingDef { public string defName = "Thing"; }
@@ -98,6 +187,7 @@ namespace Verse
         public IntVec3 Position;
         public ThingDef def = new ThingDef();
         public Vector3 DrawPos;
+        public Map Map;
     }
 
     public class MapPawns { public List<Pawn> AllPawnsSpawned = new List<Pawn>(); }
@@ -179,7 +269,7 @@ namespace Verse
     public class PawnKindLifeStage { public GraphicData bodyGraphicData, femaleGraphicData; }
     public class PawnKindDef { public System.Collections.Generic.List<PawnKindLifeStage> lifeStages = new System.Collections.Generic.List<PawnKindLifeStage> { null }; }
     public class AgeTracker { public PawnKindLifeStage CurKindLifeStage; }
-    public class Corpse : Thing { public bool Spawned = true; public Pawn InnerPawn; public Map Map; }
+    public class Corpse : Thing { public bool Spawned = true; public Pawn InnerPawn; }
     public enum AltitudeLayer { LayingPawn = 20, Pawn = 23 }
     public struct PawnDrawParms { public UnityEngine.Matrix4x4 matrix; public bool Portrait, DrawNow; }
     public struct PawnGraphicDrawRequest { public UnityEngine.Matrix4x4 preDrawnComputedMatrix; }

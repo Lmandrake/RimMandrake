@@ -81,6 +81,7 @@ public static class Scenarios
 
         LyingAndDead(map);
         PlantsAndAnimals();
+        VeilOverlap();
         ProbeFiltering();
 
         Console.WriteLine(failed == 0 ? "PASS: " + passed + " scenarios" : "FAIL: " + failed + " of " + (passed + failed) + " scenarios");
@@ -198,7 +199,9 @@ public static class Scenarios
         Check("plant, its snow, another mod's veil, the next plant south: each at least 2 steps of the depth buffer over the last",
             snow - near > 2f * depthStep && veil - snow > 2f * depthStep && next - veil > 2f * depthStep,
             (snow - near) / depthStep + " " + (veil - snow) / depthStep + " " + (next - veil) / depthStep);
-        Check("none of them reaches the animal in the next row south", K.OverPlantAltitude(y, 0f, 21.5f, true, 250) < southSleeper.Drawer.DrawPosY, "");
+        Check("none of them reaches the animal in the next row south",
+            K.OverPlantAltitude(y, 0f, 21.5f, true, 250) < southSleeper.Drawer.DrawPosY
+            && K.VeilAltitude(K.OverPlantAltitude(y, 0f, 21.5f, false, 250), 250) < southSleeper.Drawer.DrawPosY, "");
     }
 
     static void PlantsAndAnimals()
@@ -223,6 +226,115 @@ public static class Scenarios
         float top = K.PlantAltitude(30, 0f, 0, 250) + K.MaxCarriedOffset;
         Check("no plant from any layer reaches the Item layer", top < 18 * Layer, top.ToString());
         Check("a plant of one cell keeps its layer outside LowPlant..BuildingOnTop", !K.OrdersPlant(7, 1f) && !K.OrdersPlant(18, 1f), "");
+    }
+
+    static void VeilOverlap()
+    {
+        var map = new Map(250);
+        var tree = new Thing { Map = map, Position = new IntVec3(11, 0, 20) };
+        var treeMat = new Material { name = "tree", mainTexture = new Texture(), renderQueue = 2450 };
+        var swayColors = new[] { new Color32(255, 255, 255, 0), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 0) };
+        SouthernPlantsOverAnimals.Record(tree, new Vector3(11f, K.PlantAltitude(20f, 250), 20.5f), new Vector2(3f, 3f), treeMat, false, null, swayColors, 0f, false);
+
+        Pawn DrawnBeast(string name, float x, float z, float cells)
+        {
+            var p = Beast(name, map, x, z, 0f, cells);
+            p.Drawer.renderer.SilhouettePos = new Vector3(x, p.Drawer.DrawPosY, z);
+            return p;
+        }
+
+        // Count how many emitted veil triangles cover point (px, pz), and verify whether every copy vertex is still (alpha == 0).
+        int VeilHits(float px, float pz, out bool allCopiesStill)
+        {
+            int hits = 0;
+            allCopiesStill = true;
+            foreach (var (mesh, mat) in Graphics.Drawn)
+            {
+                if (mat == treeMat)
+                {
+                    foreach (Color32 c in mesh.Colors)
+                        allCopiesStill &= c.a == 0;
+                    continue;
+                }
+                if (mat.name != "SouthernPlantsOverAnimals veil")
+                    continue;
+                for (int t = 0; t + 2 < mesh.Tris.Count; t += 3)
+                {
+                    Vector3 a = mesh.Verts[mesh.Tris[t]], b = mesh.Verts[mesh.Tris[t + 1]], c = mesh.Verts[mesh.Tris[t + 2]];
+                    float d1 = (px - b.x) * (a.z - b.z) - (a.x - b.x) * (pz - b.z);
+                    float d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z);
+                    float d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z);
+                    bool hasNeg = d1 < 0f || d2 < 0f || d3 < 0f, hasPos = d1 > 0f || d2 > 0f || d3 > 0f;
+                    if (!(hasNeg && hasPos))
+                        hits++;
+                }
+            }
+            return hits;
+        }
+
+        var prevVeil = SouthernPlantsOverAnimals.VeilAt;
+        try
+        {
+            SouthernPlantsOverAnimals.VeilAt = (m, x, z) => new Color(0f, 0f, 0f, 0.7f);
+
+            // Case 1: two 3-cell animals standing side-by-side in the same row behind the 3-cell tree (x in [9.5, 12.5]).
+            // Left animal covers x in [9.0, 12.0], right covers x in [10.0, 13.0]; overlap is x in [10.0, 12.0].
+            Time.frameCount++;
+            Graphics.Drawn.Clear();
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("left elephant", 10.5f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("right elephant", 11.5f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.Flush();
+            int midHits = VeilHits(11.12f, 21.28f, out bool still1);
+            int leftHits = VeilHits(9.62f, 21.28f, out _);
+            int rightHits = VeilHits(12.12f, 21.28f, out _);
+            Check("two same-row animals behind a veiled tree: overlap is veiled once, not double-blended",
+                midHits == 1 && leftHits == 1 && rightHits == 1 && still1,
+                $"mid={midHits} left={leftHits} right={rightHits} still={still1}");
+
+            // Case 2: two animals whose z differs by less than the veil lift (~0.017 cells) still veil the overlap once.
+            Time.frameCount++;
+            Graphics.Drawn.Clear();
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("south elephant", 10.5f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("near elephant", 11.5f, 21.505f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.Flush();
+            int closeHits = VeilHits(11.12f, 21.28f, out bool still2);
+            Check("two animals within the veil depth band: overlap is veiled once",
+                closeHits == 1 && still2, $"hits={closeHits} still={still2}");
+
+            // Case 3: a second same-row animal wholly inside the first animal's veiled crop emits no duplicate veil yet stays still.
+            Time.frameCount++;
+            Graphics.Drawn.Clear();
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("big elephant", 11.0f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("inner beast", 11.0f, 21.5f, 2f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.Flush();
+            int innerHits = VeilHits(11.12f, 21.28f, out bool still3);
+            Check("a same-row animal inside another's veiled crop: veiled once and its copy still does not sway",
+                innerHits == 1 && still3, $"hits={innerHits} still={still3}");
+
+            // Case 4: two animals a full row apart (south copy's depth blocks north veil) each still get their own veil.
+            Time.frameCount++;
+            Graphics.Drawn.Clear();
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("south row", 11.0f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("north row", 11.0f, 22.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.Flush();
+            int rowHits = VeilHits(11.12f, 21.28f, out _);
+            Check("two animals a full row apart: both rows emit their own veil (depth separates them)",
+                rowHits == 2, $"hits={rowHits}");
+
+            // Case 5: after Flush, the next frame clears per-flush tracking and veils normally again.
+            Time.frameCount++;
+            Graphics.Drawn.Clear();
+            SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("next frame", 10.5f, 21.5f, 3f), DrawPhase.Draw);
+            SouthernPlantsOverAnimals.Flush();
+            int nextHits = VeilHits(11.12f, 21.28f, out bool still5);
+            Check("next frame after Flush: veil is emitted again cleanly",
+                nextHits == 1 && still5, $"hits={nextHits} still={still5}");
+        }
+        finally
+        {
+            SouthernPlantsOverAnimals.VeilAt = prevVeil;
+            Graphics.Drawn.Clear();
+        }
     }
 
     static void ProbeFiltering()
