@@ -144,8 +144,8 @@ def check(page, root=REPO):
                 continue
             reds.append("%s, %s: %s\n    the page says: %s\n    pinned: %s\n    now:    %s" % (
                 where, name(pointer), "the cited line has changed" if now is not None else cause, text,
-                " / ".join(was.get("text") or ["(not in the lock)"])[:300],
-                " / ".join(now)[:300] if now is not None else "(gone)"))
+                " / ".join(was.get("text") or ["(not in the lock)"])[:300],  # cut-ok: display only; the file and line are named beside it
+                " / ".join(now)[:300] if now is not None else "(gone)"))  # cut-ok: display only; the file and line are named beside it
     return reds, notes, len(statements), count
 
 
@@ -159,7 +159,7 @@ def show(page, root=REPO):
                 got = " / ".join(line.strip() for line in cited(root, keys, pointer, cache)[1])
             except LookupError as error:
                 got = "NOT READ: %s" % error
-            print("    %s  %s" % (name(pointer), got[:1500]))
+            print("    %s  %s" % (name(pointer), got[:1500]))  # cut-ok: display only; the file and line are named beside it
 
 
 def main(argv=None):
