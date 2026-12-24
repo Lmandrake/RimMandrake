@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using RimMandrake.Shared;
 
@@ -73,35 +75,70 @@ namespace RimMandrake.LuminousPigment
         public override string GetInspectString()
         {
             string text = base.GetInspectString();
-            if (!established && seedComp != null && !seedComp.HasFuel)
-            {
-                text = Append(text, "Needs a seed culture: haul one unit of fresh crowncarpet here.");
-            }
-            if (LuminousPigmentSettings.tankNeedsWater && TicksPerUnit > 0)
-            {
-                text = Append(text, WaterLine());
-            }
-            return text;
+            string water = WaterLine();
+            return water == null ? Append(text, SeedLine()) : Append(Append(text, SeedLine()), water);
+        }
+
+        private bool WantsSeed => !established && seedComp != null && !seedComp.HasFuel;
+
+        private string SeedLine()
+        {
+            if (WantsSeed) return "RM_LuminousPigment_Pane_GlowTank_NoSeed".Translate().Resolve();
+            return Parched ? null : "RM_LuminousPigment_Pane_GlowTank_Wet".Translate().Resolve();
         }
 
         private static string Append(string text, string line)
         {
+            if (line == null) return text;
             return string.IsNullOrEmpty(text) ? line : text + "\n" + line;
         }
 
         private string WaterLine()
         {
-            if (!FlowWorksWaterBridge.Present)
+            if (Parched) return "RM_LuminousPigment_Pane_GlowTank_Dry".Translate().Resolve();
+            if (WantsSeed || !DrinksWater) return null;
+            int hours = Mathf.FloorToInt(waterReserveTicks / (float)GenDate.TicksPerHour);
+            if (hours <= 0) return "RM_LuminousPigment_Pane_GlowTank_WaterUnderHour".Translate().Resolve();
+            return hours == 1 ? "RM_LuminousPigment_Pane_GlowTank_WaterOneHour".Translate().Resolve()
+                : "RM_LuminousPigment_Pane_GlowTank_WaterHours".Translate(RM_PaneText.NumberWord(hours)).Resolve();
+        }
+
+        private static bool DrinksWater => WaterGateActive && TicksPerUnit > 0;
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats())
             {
-                return "Ocean water: not needed (FlowWorks not loaded).";
+                yield return e;
             }
-            if (Parched)
+            yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankSeed_Label".Translate(),
+                "RM_LuminousPigment_Card_TankSeed_Value".Translate(), "RM_LuminousPigment_Card_TankSeed_Report".Translate(), 0);
+            if (DrinksWater)
             {
-                return "Dry: growth paused. Pipe salt or boiling water to it from a FlowWorks liquid tank (adjacent, or on a hose run).";
+                yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankWater_Label".Translate(), ReserveValue(),
+                    "RM_LuminousPigment_Card_TankWater_Report".Translate(LuminousPigmentSettings.tankWaterUnitsPerDay.ToString("0.#")), 1);
+                yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankSource_Label".Translate(),
+                    "RM_LuminousPigment_Card_TankSource_Value".Translate(), "RM_LuminousPigment_Card_TankSource_Report".Translate(), 2);
+                yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankDry_Label".Translate(),
+                    "RM_LuminousPigment_Card_TankDry_Value".Translate(), "RM_LuminousPigment_Card_TankDry_Report".Translate(), 3);
             }
-            string kind = lastWaterDrawn == RM_GlowTankWater.BoilingWater ? " (boiling water)"
-                : lastWaterDrawn == RM_GlowTankWater.SaltWater ? " (salt water)" : "";
-            return "Ocean water: " + (waterReserveTicks / 2500f).ToString("0.0") + " h in reserve" + kind + ".";
+            else
+            {
+                yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankSource_Label".Translate(),
+                    "RM_LuminousPigment_Card_TankSource_ValueNone".Translate(), "RM_LuminousPigment_Card_TankSource_ReportNone".Translate(), 2);
+            }
+            float grace = LuminousPigmentSettings.tankPowerGraceHours;
+            yield return RM_PaneText.Row(this, "RM_LuminousPigment_Card_TankPower_Label".Translate(),
+                grace > 0f ? "RM_LuminousPigment_Card_TankPower_Value".Translate(grace.ToString("0.#")) : "RM_LuminousPigment_Card_TankPower_ValueNever".Translate(),
+                grace > 0f ? "RM_LuminousPigment_Card_TankPower_Report".Translate() : "RM_LuminousPigment_Card_TankPower_ReportNever".Translate(), 4);
+        }
+
+        private string ReserveValue()
+        {
+            if (Parched) return "RM_LuminousPigment_Card_TankWater_ValueDry".Translate().Resolve();
+            string key = lastWaterDrawn == RM_GlowTankWater.BoilingWater ? "RM_LuminousPigment_Card_TankWater_ValueBoiling"
+                : lastWaterDrawn == RM_GlowTankWater.SaltWater ? "RM_LuminousPigment_Card_TankWater_ValueSalt" : "RM_LuminousPigment_Card_TankWater_Value";
+            return key.Translate((waterReserveTicks / (float)GenDate.TicksPerHour).ToString("0.0")).Resolve();
         }
 
         /// <summary>LP-2: drink while running, top up from the net at the refill mark.</summary>

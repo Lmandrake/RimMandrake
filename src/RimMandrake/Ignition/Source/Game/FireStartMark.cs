@@ -1,5 +1,6 @@
 // Fire-start map mark (bar fire_start_mark, Ignition 0.2.0).
-// After a large fire, places a selectable RM_FireStartMark at the start cell whose inspect string reads what lit it.
+// After a large fire, places a selectable RM_FireStartMark at the start cell whose inspect string says what a person sees
+// of how it began; its information card says what lit it and how far it spread.
 // Survives spread, extinction and reload; fades with the burn scar.
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
@@ -16,6 +17,8 @@ namespace RimMandrake.Ignition
         public int litTick = -1;
         public int placedTick = -1;
         public int burnedCells;
+        /// <summary>The record of the fire in one plain line, saved with the mark for the proof to read. The pane and the card are
+        /// made from cause, actor and burnedCells, so a mark from an older save shows the present words.</summary>
         public string inspectText = "";
 
         public void Initialize(string cause, string actor, int litTick, int placedTick, int burnedCells)
@@ -28,13 +31,41 @@ namespace RimMandrake.Ignition
             this.inspectText = RM_BurnRecordKernel.FormatInspect(this.cause, this.actor, this.burnedCells);
         }
 
+        // ONE_CLICK_KEYS: RM_Ignition_Pane_FireMark_*
         public override string GetInspectString()
         {
             string baseText = base.GetInspectString();
-            string line = string.IsNullOrEmpty(inspectText)
-                ? RM_BurnRecordKernel.FormatInspect(cause, actor, burnedCells)
-                : inspectText;
+            string line = PaneLine();
             return string.IsNullOrEmpty(baseText) ? line : baseText + "\n" + line;
+        }
+
+        private string PaneLine()
+        {
+            string words = RM_BurnRecordKernel.CauseWords(cause, actor, out string name);
+            if (words == "Declared") return ("RM_Ignition_Pane_FireMark_" + words).Translate(name).Resolve();
+            if (name == null) return ("RM_Ignition_Pane_FireMark_" + words).Translate().Resolve();
+            // A device is always a kind of thing; its label comes with a capital first letter (ActorLabel).
+            string called = WithArticle(words == "DeviceNamed" ? name.UncapitalizeFirst() : name);
+            if (words == "CreatureNamed") called = called.CapitalizeFirst();
+            return ("RM_Ignition_Pane_FireMark_" + words).Translate(called).Resolve();
+        }
+
+        /// <summary>"a fire-hawk" for a kind of thing; a proper name (capital first letter) stays as it is.</summary>
+        private static string WithArticle(string name)
+        {
+            return char.IsUpper(name[0]) ? name : Find.ActiveLanguageWorker.WithIndefiniteArticle(name);
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats()) yield return e;
+            string words = RM_BurnRecordKernel.CauseWords(cause, actor, out string name);
+            string litBy = name == null ? ("RM_Ignition_FireMark_By_" + words).Translate() : ("RM_Ignition_FireMark_By_" + words).Translate(name);
+            yield return RM_PaneText.Row(this, "RM_Ignition_FireMark_LitBy_Label".Translate(), litBy,
+                "RM_Ignition_FireMark_LitBy_Report".Translate(), 0);
+            if (burnedCells <= 0) yield break;
+            yield return RM_PaneText.Row(this, "RM_Ignition_FireMark_Spread_Label".Translate(),
+                "RM_Ignition_FireMark_Spread_Value".Translate(burnedCells), "RM_Ignition_FireMark_Spread_Report".Translate(), 1);
         }
 
         /// <summary>The short cause a person reads on the ground beside the mark ("Lit by lightning"), the first sentence of the

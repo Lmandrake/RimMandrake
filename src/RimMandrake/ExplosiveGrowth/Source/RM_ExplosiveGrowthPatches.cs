@@ -76,7 +76,8 @@ namespace RimMandrake.ExplosiveGrowth
     }
 
     /// <summary>
-    /// The inspect pane names the rule: without this a dry crop just reads "Growth rate: 6%" and no player can tell why.
+    /// The inspect pane says the crop is thirsty: without this a dry crop just reads "Growth rate: 6%" and no player can tell why.
+    /// The rule and its figures are on the information card (<see cref="RM_Patch_Plant_WaterCard"/>).
     /// </summary>
     [HarmonyPatch(typeof(Plant), nameof(Plant.GetInspectString))]
     [RimMandrake.Shared.PatchFeature("Crop water note", typeof(ExplosiveGrowthSettings), "enabled")]
@@ -92,6 +93,24 @@ namespace RimMandrake.ExplosiveGrowth
             if (comp == null) return;
             string note = comp.CropWaterNote(__instance, p);
             if (note != null) __result = __result.NullOrEmpty() ? note : __result + "\n" + note;
+        }
+    }
+
+    /// <summary>The information card of a vanilla plant under the water rule: how slow it grows dry, how near the water must be.</summary>
+    [HarmonyPatch(typeof(Plant), nameof(Plant.SpecialDisplayStats))]
+    [RimMandrake.Shared.PatchFeature("Crop water card", typeof(ExplosiveGrowthSettings), "enabled")]
+    public static class RM_Patch_Plant_WaterCard
+    {
+        [HarmonyPostfix]
+        public static IEnumerable<StatDrawEntry> Postfix(IEnumerable<StatDrawEntry> __result, Plant __instance)
+        {
+            foreach (StatDrawEntry row in __result) yield return row;
+            if (!RM_ExplosiveGrowthRegistry.Ready || !ExplosiveGrowthSettings.On || !__instance.Spawned) yield break;
+            RM_PlantProfile p = RM_ExplosiveGrowthRegistry.For(__instance.def);
+            if (p == null || p.archetype != RM_Archetype.Vanilla) yield break;
+            RM_MapComponent_ExplosiveGrowth comp = RM_MapComponent_ExplosiveGrowth.For(__instance.Map);
+            if (comp == null) yield break;
+            foreach (StatDrawEntry row in comp.CropWaterRows(__instance, p)) yield return row;
         }
     }
 

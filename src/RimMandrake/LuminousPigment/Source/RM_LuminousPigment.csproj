@@ -59,6 +59,7 @@
     <Compile Include="CompMatDiscovery.cs" />
     <Compile Include="GenStep_ShoreMats.cs" />
     <Compile Include="Building_GlowTank.cs" />
+    <Compile Include="RM_PaneText.cs" />
     <Compile Include="HarmonyPatches.cs" />
     <!-- DEEPFIRE_PAINT_STATUS_CUISINE_1: Cuisine, the Ninefold god bridge,
          and the sumptuary status engine. Painting/worn-glow (piece 1/2) are

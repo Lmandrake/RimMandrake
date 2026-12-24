@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.LuminousPigment
@@ -57,9 +59,38 @@ namespace RimMandrake.LuminousPigment
         public override string CompInspectStringExtra()
         {
             if (dead) return null;
-            float lifeDays = LuminousPigmentSettings.matLifeDays;
-            int hoursLeft = RM_DeepfireRules.HoursLeft(ticksAlive, lifeDays, GenDate.TicksPerDay);
-            return "alive: " + hoursLeft.ToString() + "h left";
+            return "RM_LuminousPigment_Pane_FreshMat_Alive".Translate().Resolve() + "\n" + LifeLine();
+        }
+
+        // The usual life is one day, so the pane counts hours up to a day; a longer life from the settings is told in days.
+        private const int HoursToldInHours = GenDate.HoursPerDay;
+
+        private int HoursLeft => RM_DeepfireRules.HoursLeft(ticksAlive, LuminousPigmentSettings.matLifeDays, GenDate.TicksPerDay);
+
+        private string LifeLine()
+        {
+            int hours = HoursLeft;
+            if (hours <= 0) return "RM_LuminousPigment_Pane_FreshMat_LastHour".Translate().Resolve();
+            if (hours == 1) return "RM_LuminousPigment_Pane_FreshMat_OneHour".Translate().Resolve();
+            if (hours <= HoursToldInHours) return "RM_LuminousPigment_Pane_FreshMat_Hours".Translate(RM_PaneText.NumberWord(hours)).Resolve();
+            int days = Mathf.RoundToInt(hours / (float)GenDate.HoursPerDay);
+            return days <= 1 ? "RM_LuminousPigment_Pane_FreshMat_OneDay".Translate().Resolve()
+                : "RM_LuminousPigment_Pane_FreshMat_Days".Translate(RM_PaneText.NumberWord(days)).Resolve();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!dead)
+            {
+                yield return RM_PaneText.Row(parent, "RM_LuminousPigment_Card_MatLife_Label".Translate(),
+                    "RM_LuminousPigment_Card_MatLife_Value".Translate(HoursLeft.ToString()),
+                    "RM_LuminousPigment_Card_MatLife_Report".Translate(LuminousPigmentSettings.matLifeDays.ToString("0.##")), 0);
+            }
+            yield return RM_PaneText.Row(parent, "RM_LuminousPigment_Card_MatCold_Label".Translate(),
+                "RM_LuminousPigment_Card_MatCold_Value".Translate(LuminousPigmentSettings.matChillKillTemp.ToStringTemperature("F0")),
+                "RM_LuminousPigment_Card_MatCold_Report".Translate(), 1);
+            yield return RM_PaneText.Row(parent, "RM_LuminousPigment_Card_MatUse_Label".Translate(),
+                "RM_LuminousPigment_Card_MatUse_Value".Translate(), "RM_LuminousPigment_Card_MatUse_Report".Translate(), 2);
         }
 
         // MAT_DISCOVERY_SIGHT_RULE_1 PROVISIONAL (auto-decided 2026-10-09): fresh mat that a colonist has just

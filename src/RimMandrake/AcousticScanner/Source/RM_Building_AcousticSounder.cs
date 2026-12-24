@@ -47,7 +47,7 @@ namespace RimMandrake.AcousticScanner
                 case RM_PulseGate.NotSpawned: return false;
                 case RM_PulseGate.NoPower: return "RM_Acoustic_NoPower".Translate();
                 case RM_PulseGate.NotOnShip: return "RM_Acoustic_NotOnShip".Translate();
-                case RM_PulseGate.Cooldown: return "RM_Acoustic_Cooldown".Translate(left.ToStringTicksToPeriod());
+                case RM_PulseGate.Cooldown: return "RM_Acoustic_Cooldown".Translate(left.ToStringTicksToPeriod(canUseDecimals: false));
                 default: return true;
             }
         }
@@ -98,6 +98,14 @@ namespace RimMandrake.AcousticScanner
             if (sb.Length > 0) sb.AppendLine();
             sb.Append(can.Accepted ? "RM_Acoustic_Ready".Translate().ToString() : can.Reason);
             return sb.ToString().TrimEndNewlines();
+        }
+
+        // The card holds the figure and the reason; the pane only says that the deck still hums.
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats()) yield return e;
+            yield return RM_PaneText.Row(this, "RM_Acoustic_Card_Rest_Label".Translate(),
+                "RM_Acoustic_Card_Rest_Value".Translate(S.cooldownHours.ToString("0")), "RM_Acoustic_Card_Rest_Report".Translate(), 0);
         }
 
         public void Pulse()

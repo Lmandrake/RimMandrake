@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- One click: what a person standing there notices. One line: the order at work, else why the last one was dropped, else its own last act. -->
+  <RM_UtilityCreatures_Pane_Digger_Digging>Earth flies out behind it. There are {0} steps of pit still to dig.</RM_UtilityCreatures_Pane_Digger_Digging>
+  <RM_UtilityCreatures_Pane_Digger_DiggingLast>Earth flies out behind it. There is one step of pit still to dig.</RM_UtilityCreatures_Pane_Digger_DiggingLast>
+  <RM_UtilityCreatures_Pane_Feller_Felling>Wood cracks, and it leans in harder. There are {0} trees still to fell.</RM_UtilityCreatures_Pane_Feller_Felling>
+  <RM_UtilityCreatures_Pane_Feller_FellingLast>Wood cracks, and it leans in harder. There is one tree still to fell.</RM_UtilityCreatures_Pane_Feller_FellingLast>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_Hunger>It has left the work and gone to look for food.</RM_UtilityCreatures_Pane_Beast_GaveUp_Hunger>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_Sleep>It has left the work and is looking for a place to lie down.</RM_UtilityCreatures_Pane_Beast_GaveUp_Sleep>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_FleeingDanger>It has dropped the work and run.</RM_UtilityCreatures_Pane_Beast_GaveUp_FleeingDanger>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_Downed>It lies where it fell, beside the work.</RM_UtilityCreatures_Pane_Beast_GaveUp_Downed>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_Recovered>It went down at its work, and it has not gone back to it.</RM_UtilityCreatures_Pane_Beast_GaveUp_Recovered>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_MentalState>It has forgotten the work entirely.</RM_UtilityCreatures_Pane_Beast_GaveUp_MentalState>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_ReplacedByNewCommand>It has left the old work for the new.</RM_UtilityCreatures_Pane_Beast_GaveUp_ReplacedByNewCommand>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_OtherJob>It has left the work for something else.</RM_UtilityCreatures_Pane_Beast_GaveUp_OtherJob>
+  <RM_UtilityCreatures_Pane_Beast_GaveUp_TreesReserved>It has left the work. Someone else has claimed the trees that are left.</RM_UtilityCreatures_Pane_Beast_GaveUp_TreesReserved>
+  <RM_UtilityCreatures_Pane_Beast_Own_DiggerPit>There is fresh earth on its claws, and nobody asked it to dig.</RM_UtilityCreatures_Pane_Beast_Own_DiggerPit>
+  <RM_UtilityCreatures_Pane_Beast_Own_DiggerMineRock>There is fresh stone dust on its claws, and nobody asked it to dig.</RM_UtilityCreatures_Pane_Beast_Own_DiggerMineRock>
+  <RM_UtilityCreatures_Pane_Beast_Own_DiggerRefillPit>It has pushed the spoil back into a hole, and it looks pleased.</RM_UtilityCreatures_Pane_Beast_Own_DiggerRefillPit>
+  <RM_UtilityCreatures_Pane_Beast_Own_FellerCutTree>There is bark between its teeth, and nobody asked it to fell.</RM_UtilityCreatures_Pane_Beast_Own_FellerCutTree>
+  <RM_UtilityCreatures_Pane_Beast_Own_FellerPlantSapling>It has pressed a sapling into the ground and stamped the earth down.</RM_UtilityCreatures_Pane_Beast_Own_FellerPlantSapling>
+
+  <!-- Counts in words for the pane; above twelve the pane uses digits. -->
+  <RM_UtilityCreatures_Number_0>zero</RM_UtilityCreatures_Number_0>
+  <RM_UtilityCreatures_Number_1>one</RM_UtilityCreatures_Number_1>
+  <RM_UtilityCreatures_Number_2>two</RM_UtilityCreatures_Number_2>
+  <RM_UtilityCreatures_Number_3>three</RM_UtilityCreatures_Number_3>
+  <RM_UtilityCreatures_Number_4>four</RM_UtilityCreatures_Number_4>
+  <RM_UtilityCreatures_Number_5>five</RM_UtilityCreatures_Number_5>
+  <RM_UtilityCreatures_Number_6>six</RM_UtilityCreatures_Number_6>
+  <RM_UtilityCreatures_Number_7>seven</RM_UtilityCreatures_Number_7>
+  <RM_UtilityCreatures_Number_8>eight</RM_UtilityCreatures_Number_8>
+  <RM_UtilityCreatures_Number_9>nine</RM_UtilityCreatures_Number_9>
+  <RM_UtilityCreatures_Number_10>ten</RM_UtilityCreatures_Number_10>
+  <RM_UtilityCreatures_Number_11>eleven</RM_UtilityCreatures_Number_11>
+  <RM_UtilityCreatures_Number_12>twelve</RM_UtilityCreatures_Number_12>
+
+  <!-- Information card -->
+  <RM_UtilityCreatures_Card_WorkOrdered_Label>Work ordered</RM_UtilityCreatures_Card_WorkOrdered_Label>
+  <RM_UtilityCreatures_Card_WorkOrdered_Report>What it is doing for you now.</RM_UtilityCreatures_Card_WorkOrdered_Report>
+  <RM_UtilityCreatures_Card_WorkOrdered_DigPit>digging a pit, cells left: {0}</RM_UtilityCreatures_Card_WorkOrdered_DigPit>
+  <RM_UtilityCreatures_Card_WorkOrdered_ClearTrees>clearing trees, trees left: {0}</RM_UtilityCreatures_Card_WorkOrdered_ClearTrees>
+  <RM_UtilityCreatures_Card_LastOrder_Label>Last order</RM_UtilityCreatures_Card_LastOrder_Label>
+  <RM_UtilityCreatures_Card_LastOrder_Report>How the last order ended. This is kept for a day.</RM_UtilityCreatures_Card_LastOrder_Report>
+  <RM_UtilityCreatures_Card_LastOrder_Hunger>given up, hungry</RM_UtilityCreatures_Card_LastOrder_Hunger>
+  <RM_UtilityCreatures_Card_LastOrder_Sleep>given up, sleepy</RM_UtilityCreatures_Card_LastOrder_Sleep>
+  <RM_UtilityCreatures_Card_LastOrder_FleeingDanger>given up, fleeing danger</RM_UtilityCreatures_Card_LastOrder_FleeingDanger>
+  <RM_UtilityCreatures_Card_LastOrder_Downed>given up, it went down</RM_UtilityCreatures_Card_LastOrder_Downed>
+  <RM_UtilityCreatures_Card_LastOrder_MentalState>given up, out of its mind</RM_UtilityCreatures_Card_LastOrder_MentalState>
+  <RM_UtilityCreatures_Card_LastOrder_ReplacedByNewCommand>given up, a new order came</RM_UtilityCreatures_Card_LastOrder_ReplacedByNewCommand>
+  <RM_UtilityCreatures_Card_LastOrder_OtherJob>given up, called to something else</RM_UtilityCreatures_Card_LastOrder_OtherJob>
+  <RM_UtilityCreatures_Card_LastOrder_TreesReserved>given up, the trees left are reserved</RM_UtilityCreatures_Card_LastOrder_TreesReserved>
+  <RM_UtilityCreatures_Card_OwnAct_Label>Last thing it did by itself</RM_UtilityCreatures_Card_OwnAct_Label>
+  <RM_UtilityCreatures_Card_OwnAct_Report>What it did without being asked, in the last {0} days.</RM_UtilityCreatures_Card_OwnAct_Report>
+  <RM_UtilityCreatures_Card_OwnAct_DiggerPit>dug a pit</RM_UtilityCreatures_Card_OwnAct_DiggerPit>
+  <RM_UtilityCreatures_Card_OwnAct_DiggerMineRock>mined rock</RM_UtilityCreatures_Card_OwnAct_DiggerMineRock>
+  <RM_UtilityCreatures_Card_OwnAct_DiggerRefillPit>filled a pit</RM_UtilityCreatures_Card_OwnAct_DiggerRefillPit>
+  <RM_UtilityCreatures_Card_OwnAct_FellerCutTree>felled a tree</RM_UtilityCreatures_Card_OwnAct_FellerCutTree>
+  <RM_UtilityCreatures_Card_OwnAct_FellerPlantSapling>planted a sapling</RM_UtilityCreatures_Card_OwnAct_FellerPlantSapling>
+</LanguageData>

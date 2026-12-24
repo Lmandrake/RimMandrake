@@ -145,6 +145,11 @@ namespace RimMandrake.KineticArms
 
         // ── helpers ──────────────────────────────────────────────────────
 
+        // ExplosiveKnockback compiles this only in its proof build, as it does the pit_* scenes that dig the pits; a direct call
+        // did not compile against its release DLL.
+        private static readonly System.Reflection.MethodInfo FillToSurface =
+            typeof(RM_KnockbackCompat).GetMethod("FillToSurface", new[] { typeof(Map), typeof(IntVec3) });
+
         private static void Prepare(IntVec3 o, int r)
         {
             Map map = Map;
@@ -157,7 +162,7 @@ namespace RimMandrake.KineticArms
                         t.Destroy(DestroyMode.Vanish);
                     }
                 }
-                RM_KnockbackCompat.FillToSurface(map, c); // a pit an earlier scene (EK pit_*) dug at this origin
+                FillToSurface?.Invoke(null, new object[] { map, c }); // a pit an earlier scene (EK pit_*) dug at this origin
                 TerrainDef td = c.GetTerrain(map);
                 if (td == null || td.passability == Traversability.Impassable || td.IsWater)
                 {

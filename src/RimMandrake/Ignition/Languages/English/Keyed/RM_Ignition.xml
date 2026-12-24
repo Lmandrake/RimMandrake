@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_Ignition_Pane_AshMound_OneKind>{0} under the ash, by the shape of it.\nIt could be swept clear.</RM_Ignition_Pane_AshMound_OneKind>
+  <RM_Ignition_Pane_AshMound_TwoKinds>{0} and {1} under the ash, by the shape of it.\nIt could be swept clear.</RM_Ignition_Pane_AshMound_TwoKinds>
+  <RM_Ignition_Pane_AshMound_More>{0}, {1} and more under the ash, by the shape of it.\nIt could be swept clear.</RM_Ignition_Pane_AshMound_More>
+  <RM_Ignition_AshMound_Buried_Label>Buried here</RM_Ignition_AshMound_Buried_Label>
+  <RM_Ignition_AshMound_Buried_Report>Everything under the ash. Sweep it, or let rain wash it down.</RM_Ignition_AshMound_Buried_Report>
+  <RM_Ignition_Pane_Wind_Light>The wind leans lightly toward the {0}.\nSmoke and sparks go that way.</RM_Ignition_Pane_Wind_Light>
+  <RM_Ignition_Pane_Wind_Hard>The wind blows hard toward the {0}.\nA fire would run that way.</RM_Ignition_Pane_Wind_Hard>
+  <RM_Ignition_Pane_Wind_Calm_Slack>It hangs slack. There is no wind to speak of.</RM_Ignition_Pane_Wind_Calm_Slack>
+  <RM_Ignition_Pane_Wind_Calm_Vane>It creaks and does not turn. There is no wind to speak of.</RM_Ignition_Pane_Wind_Calm_Vane>
+  <RM_Ignition_Pane_Wind_Calm_Still>The air is still. There is no wind to speak of.</RM_Ignition_Pane_Wind_Calm_Still>
+  <RM_Ignition_Point_East>east</RM_Ignition_Point_East>
+  <RM_Ignition_Point_Northeast>northeast</RM_Ignition_Point_Northeast>
+  <RM_Ignition_Point_North>north</RM_Ignition_Point_North>
+  <RM_Ignition_Point_Northwest>northwest</RM_Ignition_Point_Northwest>
+  <RM_Ignition_Point_West>west</RM_Ignition_Point_West>
+  <RM_Ignition_Point_Southwest>southwest</RM_Ignition_Point_Southwest>
+  <RM_Ignition_Point_South>south</RM_Ignition_Point_South>
+  <RM_Ignition_Point_Southeast>southeast</RM_Ignition_Point_Southeast>
+  <RM_Ignition_Wind_Toward_Label>Wind blows toward</RM_Ignition_Wind_Toward_Label>
+  <RM_Ignition_Wind_Toward_Value>{0} ({1}°)</RM_Ignition_Wind_Toward_Value>
+  <RM_Ignition_Wind_Toward_Report>The way smoke, sparks and fire are carried. The angle is counted from east, turning through north.</RM_Ignition_Wind_Toward_Report>
+  <RM_Ignition_Wind_Strength_Label>Wind strength</RM_Ignition_Wind_Strength_Label>
+  <RM_Ignition_Wind_Strength_Report>How hard the wind leans on a flame here. An ordinary wind reads 50%; from about 57% a grass fire runs before it. It never reaches 100%.</RM_Ignition_Wind_Strength_Report>
+  <RM_Ignition_Wind_StrengthCalm_Value>calm</RM_Ignition_Wind_StrengthCalm_Value>
+  <RM_Ignition_Pane_FireMark_Lightning>The ground is burst and glassy where the sky touched it.\nThe burn runs out from here.</RM_Ignition_Pane_FireMark_Lightning>
+  <RM_Ignition_FireMark_By_Lightning>lightning</RM_Ignition_FireMark_By_Lightning>
+  <RM_Ignition_Pane_FireMark_Blast>The burn runs out from a scorched patch, blown bare in the middle.</RM_Ignition_Pane_FireMark_Blast>
+  <RM_Ignition_FireMark_By_Blast>a hot blast</RM_Ignition_FireMark_By_Blast>
+  <RM_Ignition_Pane_FireMark_Order>The burn runs out from here, and it was lit by hand.</RM_Ignition_Pane_FireMark_Order>
+  <RM_Ignition_FireMark_By_Order>deliberate order</RM_Ignition_FireMark_By_Order>
+  <RM_Ignition_Pane_FireMark_Device>The burn runs out from here.\nSomething made to burn stood at the heart of it.</RM_Ignition_Pane_FireMark_Device>
+  <RM_Ignition_FireMark_By_Device>a fiery device</RM_Ignition_FireMark_By_Device>
+  <RM_Ignition_Pane_FireMark_DeviceNamed>The burn runs out from here.\nThe ground is blackest around {0}.</RM_Ignition_Pane_FireMark_DeviceNamed>
+  <RM_Ignition_FireMark_By_DeviceNamed>a device: {0}</RM_Ignition_FireMark_By_DeviceNamed>
+  <RM_Ignition_Pane_FireMark_Creature>The burn runs out from here.\nSomething came through already alight.</RM_Ignition_Pane_FireMark_Creature>
+  <RM_Ignition_FireMark_By_Creature>a burning creature</RM_Ignition_FireMark_By_Creature>
+  <RM_Ignition_Pane_FireMark_CreatureNamed>The burn runs out from here.\n{0} was seen near it.</RM_Ignition_Pane_FireMark_CreatureNamed>
+  <RM_Ignition_FireMark_By_CreatureNamed>a creature: {0}</RM_Ignition_FireMark_By_CreatureNamed>
+  <RM_Ignition_Pane_FireMark_Incoming>The burn came in here, on the wind.</RM_Ignition_Pane_FireMark_Incoming>
+  <RM_Ignition_FireMark_By_Incoming>an incoming fire from upwind</RM_Ignition_FireMark_By_Incoming>
+  <RM_Ignition_Pane_FireMark_Unknown>The burn runs out from here. Nothing says why.</RM_Ignition_Pane_FireMark_Unknown>
+  <RM_Ignition_FireMark_By_Unknown>nothing known</RM_Ignition_FireMark_By_Unknown>
+  <RM_Ignition_Pane_FireMark_UnknownNamed>The burn runs out from here.\nIt looks like the work of {0}.</RM_Ignition_Pane_FireMark_UnknownNamed>
+  <RM_Ignition_FireMark_By_UnknownNamed>{0}</RM_Ignition_FireMark_By_UnknownNamed>
+  <RM_Ignition_Pane_FireMark_Declared>The burn runs out from here, lit by {0}.</RM_Ignition_Pane_FireMark_Declared>
+  <RM_Ignition_FireMark_By_Declared>{0}</RM_Ignition_FireMark_By_Declared>
+  <RM_Ignition_Pane_FireMark_BlastNamed>The burn runs out from a scorched patch, blown bare in the middle.</RM_Ignition_Pane_FireMark_BlastNamed>
+  <RM_Ignition_Pane_FireMark_OrderNamed>The burn runs out from here, and it was lit by hand.</RM_Ignition_Pane_FireMark_OrderNamed>
+  <RM_Ignition_FireMark_By_BlastNamed>a hot blast ({0})</RM_Ignition_FireMark_By_BlastNamed>
+  <RM_Ignition_FireMark_By_OrderNamed>order ({0})</RM_Ignition_FireMark_By_OrderNamed>
+  <RM_Ignition_FireMark_LitBy_Label>Lit by</RM_Ignition_FireMark_LitBy_Label>
+  <RM_Ignition_FireMark_LitBy_Report>What started the fire, as far as the record knows.</RM_Ignition_FireMark_LitBy_Report>
+  <RM_Ignition_FireMark_Spread_Label>Spread</RM_Ignition_FireMark_Spread_Label>
+  <RM_Ignition_FireMark_Spread_Value>{0} cells</RM_Ignition_FireMark_Spread_Value>
+  <RM_Ignition_FireMark_Spread_Report>How much ground it took.</RM_Ignition_FireMark_Spread_Report>
+</LanguageData>

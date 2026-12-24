@@ -1,0 +1,29 @@
+using RimWorld;
+using Verse;
+
+namespace RimMandrake.KineticArms
+{
+    /// <summary>One-click text of this mod: the pane says what a person standing there notices, the information card
+    /// holds the figures. Every word is in Languages/English/Keyed/RimMandrake_KineticArms.xml.</summary>
+    // ONE_CLICK_KEYS: RM_KineticArms_Number_*
+    internal static class RM_PaneText
+    {
+        // Low, so our rows follow the game's own basic rows, most of which use far higher priorities.
+        private const int FirstRowPriority = 90;
+
+        private const int LargestWordNumber = 12;
+
+        /// <summary>"three" for 3, as the pane says it; digits above twelve.</summary>
+        public static string NumberWord(int n)
+        {
+            return n >= 0 && n <= LargestWordNumber ? ("RM_KineticArms_Number_" + n).Translate().Resolve() : n.ToString();
+        }
+
+        /// <summary>One card row. Rows show in the order they are listed: a higher priority is drawn first.</summary>
+        public static StatDrawEntry Row(Thing parent, string label, string value, string report, int order)
+        {
+            StatCategoryDef category = StatCategoryDefOf.Building;
+            return new StatDrawEntry(category, label, value, report, FirstRowPriority - order);
+        }
+    }
+}

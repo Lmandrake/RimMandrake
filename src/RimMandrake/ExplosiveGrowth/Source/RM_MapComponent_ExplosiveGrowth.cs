@@ -334,14 +334,28 @@ namespace RimMandrake.ExplosiveGrowth
         public string CropWaterNote(Plant plant, RM_PlantProfile prof)
         {
             if (MoistureFactorFor(plant, prof) < 1f)
-                return "Too dry: grows at " + ExplosiveGrowthSettings.vanillaDryMultiplier.ToStringPercent() + " without water within "
-                    + ExplosiveGrowthSettings.nearbyRadius + " cells";
+                return "RM_ExplosiveGrowth_Pane_Crop_Dry".Translate().Resolve();
             int now = Find.TickManager.TicksGame;
-            if (!VanillaCropsNeedWaterHere || !RM_ExplosiveGrowthRegistry.PlantInScope(prof, map.Biome)
-                || Sealed(plant) || !AshFresh(plant.Position, now)
+            if (!WaterRuleTouches(plant, prof) || !AshFresh(plant.Position, now)
                 || RM_WetSources.WaterNearby(this, plant.Position, RM_ExplosiveGrowthRegistry.CleanWaterSet, ExplosiveGrowthSettings.nearbyRadius, now))
                 return null;
-            return "Fresh ash: feeds it as water would, for now";
+            return "RM_ExplosiveGrowth_Pane_Crop_Ash".Translate().Resolve();
+        }
+
+        /// <summary>The vanilla-crop water rule applies to this plant where it stands, watered or not.</summary>
+        private bool WaterRuleTouches(Plant plant, RM_PlantProfile prof)
+            => VanillaCropsNeedWaterHere && RM_ExplosiveGrowthRegistry.PlantInScope(prof, map.Biome) && !Sealed(plant);
+
+        /// <summary>The figures behind <see cref="CropWaterNote"/>, for the information card. Nothing where the rule does not apply.</summary>
+        public IEnumerable<StatDrawEntry> CropWaterRows(Plant plant, RM_PlantProfile prof)
+        {
+            if (!WaterRuleTouches(plant, prof)) yield break;
+            yield return RM_PaneText.Row(plant, "RM_ExplosiveGrowth_Card_Dry_Label".Translate(),
+                "RM_ExplosiveGrowth_Card_Dry_Value".Translate(ExplosiveGrowthSettings.vanillaDryMultiplier.ToStringPercent()),
+                "RM_ExplosiveGrowth_Card_Dry_Report".Translate(ExplosiveGrowthSettings.nearbyRadius.ToString()), 0);
+            if (!AshFresh(plant.Position, Find.TickManager.TicksGame)) yield break;
+            yield return RM_PaneText.Row(plant, "RM_ExplosiveGrowth_Card_Ash_Label".Translate(), "RM_ExplosiveGrowth_Card_Ash_Value".Translate(),
+                "RM_ExplosiveGrowth_Card_Ash_Report".Translate(ExplosiveGrowthSettings.ashFlushDays.ToString("0.#")), 1);
         }
 
         /// <summary>The tree rules (tree_burst_design_2026-10-17.md §3, §4, §6a) run for this tree here: in scope, not sealed,

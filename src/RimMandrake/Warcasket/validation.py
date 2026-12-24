@@ -648,9 +648,9 @@ def core_and_cask_bay(t):
             if _live(t):
                 core_lines = " || ".join(_inspect(t, CORE, full))
                 bay_lines = " || ".join(_inspect(t, BAY, full))
-                if "Unshielded" not in core_lines or "Shielded in a cask bay" not in core_lines:
-                    _fail("core inspect strings should show one Unshielded and one Shielded core: %s" % core_lines)
-                if "Lead-lined" not in bay_lines:
+                if "Your teeth ache beside it" not in core_lines or "The lead has it" not in core_lines:
+                    _fail("core inspect strings should show one core in the open and one held by the lead: %s" % core_lines)
+                if "Whatever is inside stays inside" not in bay_lines:
                     _fail("cask bay inspect string missing its shielding line: %s" % bay_lines)
 
         with t.component("cask_bay_storage_filter"):
@@ -712,10 +712,10 @@ def core_and_cask_bay(t):
                 t.set_setting(SETTINGS, {"caskBayShieldingEnabled": False})
                 core_lines = " || ".join(_inspect(t, CORE, full))
                 bay_lines = " || ".join(_inspect(t, BAY, full))
-                if "Shielded in a cask bay" in core_lines:
+                if "The lead has it" in core_lines or "Your teeth ache beside it" not in core_lines:
                     _fail("a core still reads as shielded with caskBayShieldingEnabled OFF: %s" % core_lines)
-                if "Shielding disabled" not in bay_lines:
-                    _fail("cask bay did not report 'Shielding disabled in Mod Settings' with the setting OFF: %s" % bay_lines)
+                if "Cask shielding is off" not in bay_lines:
+                    _fail("cask bay did not report 'Cask shielding is off in the mod settings' with the setting OFF: %s" % bay_lines)
                 t.set_setting(SETTINGS, {"caskBayShieldingEnabled": True})
 
         with t.component("master_off_core", toggle="masterEnabled"):

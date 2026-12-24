@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -138,21 +139,42 @@ namespace RimMandrake.Warcasket
                 return null;
             }
 
-            if (!(parent is Apparel apparel) || apparel.Wearer == null || !apparel.Wearer.Spawned)
-            {
-                return null;
-            }
-
-            Map map = apparel.Wearer.MapHeld;
-            if (map == null)
-            {
-                return null;
-            }
-
-            int hazards = CountActiveHazards(apparel.Wearer, map);
-            return RM_WarcasketKernel.CanFail(hazards)
-                ? "Compound strain: " + hazards + " hazards active at once — integrity at risk."
+            return RM_WarcasketKernel.CanFail(HazardsNow())
+                ? "RM_Warcasket_Pane_Suit_Strained".Translate().Resolve()
                 : null;
+        }
+
+        /// <summary>How many dangers press on the suit now; none while nobody on a map wears it.</summary>
+        private int HazardsNow()
+        {
+            Pawn wearer = (parent as Apparel)?.Wearer;
+            return wearer != null && wearer.Spawned ? CountActiveHazards(wearer, wearer.Map) : 0;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_WarcasketKernel.FailureActive(RM_WarcasketSettings.masterEnabled, RM_WarcasketSettings.compoundFailureEnabled))
+            {
+                yield break;
+            }
+            yield return RM_PaneText.Row("RM_Warcasket_Card_SuitDangers_Label".Translate(),
+                "RM_Warcasket_Card_SuitDangers_Value".Translate(HazardsNow().ToString(), RM_WarcasketKernel.HazardsToFail.ToString()),
+                "RM_Warcasket_Card_SuitDangers_Report".Translate(Props.extremeColdThresholdC.ToStringTemperature("F0"),
+                    Props.extremeHeatThresholdC.ToStringTemperature("F0")), 0);
+            yield return RM_PaneText.Row("RM_Warcasket_Card_SuitSeam_Label".Translate(),
+                "RM_Warcasket_Card_SuitSeam_Value".Translate(SoundSuitChance(2), SoundSuitChance(3)),
+                "RM_Warcasket_Card_SuitSeam_Report".Translate((GenTicks.TickRareInterval / 60f).ToString("0"),
+                    RM_WarcasketKernel.DamagedFailureFactor.ToString("0.#")), 1);
+            yield return RM_PaneText.Row("RM_Warcasket_Card_SuitDamage_Label".Translate(),
+                "RM_Warcasket_Card_SuitDamage_Value".Translate(Props.integrityDamagePerFailure.ToString(),
+                    (Props.integrityDamagePerFailure + RM_WarcasketKernel.FailureDamageMax(3)).ToString()),
+                "RM_Warcasket_Card_SuitDamage_Report".Translate(), 2);
+        }
+
+        private string SoundSuitChance(int hazards)
+        {
+            return RM_WarcasketKernel.FailureChance(hazards, Props.baseFailureChancePerCheck,
+                Props.failureChancePerExtraHazard, 1, 1).ToStringPercent("0.#");
         }
     }
 }

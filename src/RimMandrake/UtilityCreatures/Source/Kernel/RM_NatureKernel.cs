@@ -423,6 +423,17 @@ namespace RimMandrake.UtilityCreatures
 			}
 		}
 
+		/// <summary>The act a saved mote text names: the animal saves its last own act as that text.</summary>
+		public static RM_NatureActKind ActOfAnimalMote(string mote)
+		{
+			if (string.IsNullOrEmpty(mote)) return RM_NatureActKind.None;
+			foreach (RM_NatureActKind act in System.Enum.GetValues(typeof(RM_NatureActKind)))
+			{
+				if (act != RM_NatureActKind.None && FormatAnimalMote(act) == mote) return act;
+			}
+			return RM_NatureActKind.None;
+		}
+
 		public static string FormatAnimalMote(RM_NatureActKind act)
 		{
 			switch (act)

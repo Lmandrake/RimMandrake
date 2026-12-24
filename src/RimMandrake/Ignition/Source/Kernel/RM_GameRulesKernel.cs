@@ -10,6 +10,8 @@ namespace RimMandrake.Ignition
     {
         /// <summary>Ordinary wind: a crew can hold a prepared break (engine proof: dry grass runs from about 4).</summary>
         public const double Ordinary = 3.0;
+        /// <summary>A strong wind: from here dry grass runs before it (engine proof, about 4). The wind row says "strong" from here.</summary>
+        public const double Strong = 4.0;
         /// <summary>A gust: about twice ordinary.</summary>
         public const double Gust = 7.0;
         /// <summary>A hard dry gale: past the fightable window of the engine proof.</summary>
@@ -99,6 +101,25 @@ namespace RimMandrake.Ignition
             if (local.IsCalm || local.Strength <= 0.0) return previousFacing;
             return WindSample.WrapDegrees(Math.Atan2(local.Vy, local.Vx) * (180.0 / Math.PI));
         }
+
+        /// <summary>The lean below which a reader hangs still.</summary>
+        public const double StillLean = 0.001;
+
+        /// <summary>The pane's three states for a lean: Calm, Light, or Hard from the strength at which a fire runs.</summary>
+        public static string PaneState(double lean)
+        {
+            if (lean <= StillLean) return "Calm";
+            return lean < Lean(RM_WindLevels.Strong) ? "Light" : "Hard";
+        }
+
+        private static readonly string[] PointNames =
+            { "East", "Northeast", "North", "Northwest", "West", "Southwest", "South", "Southeast" };
+
+        /// <summary>Which of the eight compass points a bearing (degrees anticlockwise from east) lies nearest; 0 is east.</summary>
+        public static int PointIndex(double bearing) => (int)Math.Floor((WindSample.WrapDegrees(bearing) + 22.5) / 45.0) % 8;
+
+        /// <summary>The end of the word key for the point a bearing blows toward.</summary>
+        public static string PointName(double bearing) => PointNames[PointIndex(bearing)];
     }
 
     /// <summary>The runtime surface's SmokeMaterialKind ordinals (runtime_surface.md: Grass 0, Tar 1, OrdinaryFire 2,

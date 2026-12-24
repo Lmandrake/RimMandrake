@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -69,8 +70,34 @@ namespace RimMandrake.KineticArms
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
-            string c = "Pulse charges: " + Mathf.FloorToInt(charge + 0.0001f) + " / " + Capacity;
+            string c = PaneLine();
             return s.NullOrEmpty() ? c : s + "\n" + c;
+        }
+
+        private string PaneLine()
+        {
+            int held = Mathf.FloorToInt(charge + 0.0001f);
+            int capacity = Capacity;
+            if (held <= 0) return "RM_KineticArms_Pane_PulseCannon_Empty".Translate().Resolve();
+            if (held >= capacity)
+            {
+                return capacity == 1 ? "RM_KineticArms_Pane_PulseCannon_FullOne".Translate().Resolve()
+                    : "RM_KineticArms_Pane_PulseCannon_Full".Translate(RM_PaneText.NumberWord(capacity)).Resolve();
+            }
+            return held == 1 ? "RM_KineticArms_Pane_PulseCannon_HoldsOne".Translate().Resolve()
+                : "RM_KineticArms_Pane_PulseCannon_Holds".Translate(RM_PaneText.NumberWord(held)).Resolve();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats())
+            {
+                yield return e;
+            }
+            yield return RM_PaneText.Row(this, "RM_KineticArms_Card_PulseHolds_Label".Translate(),
+                "RM_KineticArms_Card_PulseHolds_Value".Translate(Capacity.ToString()), "RM_KineticArms_Card_PulseHolds_Report".Translate(), 0);
+            yield return RM_PaneText.Row(this, "RM_KineticArms_Card_PulseRefill_Label".Translate(),
+                "RM_KineticArms_Card_PulseRefill_Value".Translate((RechargeTicks / 60f).ToString("0")), "RM_KineticArms_Card_PulseRefill_Report".Translate(), 1);
         }
     }
 }

@@ -29,14 +29,13 @@ namespace RimMandrake.Ignition
         {
             if (calm || strength <= 0.0) return "calm";
             if (strength < 2.0) return "light";
-            if (strength < 4.0) return "moderate";
+            if (strength < RM_WindLevels.Strong) return "moderate";
             if (strength < 7.0) return "strong";
             if (strength < 12.0) return "very strong";
             return "gale";
         }
 
-        private static int PointIndex(double mathDegrees) =>
-            (int)Math.Floor((WindSample.WrapDegrees(mathDegrees) + 22.5) / 45.0) % 8;
+        private static int PointIndex(double mathDegrees) => RM_WindReaderRule.PointIndex(mathDegrees);
 
         /// <summary>The compass point the wind comes FROM; towardBearing is where it blows (degrees anticlockwise from east).</summary>
         public static string FromPoint(double towardBearing) => Points[PointIndex(towardBearing + 180.0)];

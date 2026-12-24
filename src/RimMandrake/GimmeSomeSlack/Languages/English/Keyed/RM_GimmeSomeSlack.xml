@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- One click: what a person standing there notices. A pole carries wire or pipe, never both. -->
+  <RM_GSS_Pane_Mast_Cut_Power>A wire has been cut, and it hangs loose.</RM_GSS_Pane_Mast_Cut_Power>
+  <RM_GSS_Pane_Mast_Cut_Pipe>The pipe has been cut through, and it hangs loose.</RM_GSS_Pane_Mast_Cut_Pipe>
+  <RM_GSS_Pane_Mast_Down_Power>A wire has come down and lies on the ground.</RM_GSS_Pane_Mast_Down_Power>
+  <RM_GSS_Pane_Mast_Down_Pipe>A length of pipe has come down and lies on the ground.</RM_GSS_Pane_Mast_Down_Pipe>
+  <RM_GSS_Pane_Mast_Waiting_Power>A wire here is waiting for a crew.</RM_GSS_Pane_Mast_Waiting_Power>
+  <RM_GSS_Pane_Mast_Waiting_Pipe>A length of pipe here is waiting for a crew.</RM_GSS_Pane_Mast_Waiting_Pipe>
+  <RM_GSS_Pane_Mast_Full_Power>Every hook is taken.</RM_GSS_Pane_Mast_Full_Power>
+  <RM_GSS_Pane_Mast_Full_Pipe>Every hook is taken.</RM_GSS_Pane_Mast_Full_Pipe>
+  <RM_GSS_Pane_Mast_Strung_Power>The wire hangs easy from here to the next hook.</RM_GSS_Pane_Mast_Strung_Power>
+  <RM_GSS_Pane_Mast_Strung_Pipe>The pipe runs overhead from here to the next pole.</RM_GSS_Pane_Mast_Strung_Pipe>
+  <RM_GSS_Pane_Mast_Bare_Power>No wire runs from it.</RM_GSS_Pane_Mast_Bare_Power>
+  <RM_GSS_Pane_Mast_Bare_Pipe>No pipe runs from it.</RM_GSS_Pane_Mast_Bare_Pipe>
+  <RM_GSS_Pane_Clamp_Draining>It is warm, and it hums with someone else's power.</RM_GSS_Pane_Clamp_Draining>
+  <RM_GSS_Pane_Clamp_DrainingSeen>It is warm, and it hums.</RM_GSS_Pane_Clamp_DrainingSeen>
+  <RM_GSS_Pane_Clamp_Idle>It has bitten their line, but it is cold and still.</RM_GSS_Pane_Clamp_Idle>
+  <RM_GSS_Pane_Clamp_Seen>{0} has seen it.</RM_GSS_Pane_Clamp_Seen>
+  <RM_GSS_Pane_Clamp_NoCable>It has bitten their line, and the cord ends in the dirt.\nLay our cable up to it.</RM_GSS_Pane_Clamp_NoCable>
+  <RM_GSS_Pane_Clamp_NoLine>The jaws are shut on nothing. Set it on someone else's power line.</RM_GSS_Pane_Clamp_NoLine>
+  <RM_GSS_Pane_Clamp_Off>It is switched off in the mod settings.</RM_GSS_Pane_Clamp_Off>
+
+  <!-- Information card -->
+  <RM_GSS_Card_Wires_Label>Wires</RM_GSS_Card_Wires_Label>
+  <RM_GSS_Card_Wires_Value>{0} of {1}</RM_GSS_Card_Wires_Value>
+  <RM_GSS_Card_Wires_Report>How many run from here, and how many it can hold.</RM_GSS_Card_Wires_Report>
+  <RM_GSS_Card_Pipes_Label>Lengths of pipe</RM_GSS_Card_Pipes_Label>
+  <RM_GSS_Card_Pipes_Value>{0} of {1}</RM_GSS_Card_Pipes_Value>
+  <RM_GSS_Card_Pipes_Report>How many run from here, and how many it can hold.</RM_GSS_Card_Pipes_Report>
+  <RM_GSS_Card_Planned_Label>Waiting to be strung</RM_GSS_Card_Planned_Label>
+  <RM_GSS_Card_Planned_Report>A crew still has to put these up.</RM_GSS_Card_Planned_Report>
+  <RM_GSS_Card_Unlinking_Label>Waiting to come down</RM_GSS_Card_Unlinking_Label>
+  <RM_GSS_Card_Unlinking_Report>A crew still has to take these off.</RM_GSS_Card_Unlinking_Report>
+  <RM_GSS_Card_Cut_Label>Cut</RM_GSS_Card_Cut_Label>
+  <RM_GSS_Card_Cut_Report>These carry nothing until they are mended.</RM_GSS_Card_Cut_Report>
+  <RM_GSS_Card_Down_Label>On the ground</RM_GSS_Card_Down_Label>
+  <RM_GSS_Card_Down_Report>These have come down, and anyone can walk into them.</RM_GSS_Card_Down_Report>
+  <RM_GSS_Card_Drains_Label>Drains</RM_GSS_Card_Drains_Label>
+  <RM_GSS_Card_Drains_Value>{0} W</RM_GSS_Card_Drains_Value>
+  <RM_GSS_Card_Drains_Report>What it takes from their grid at this moment.</RM_GSS_Card_Drains_Report>
+  <RM_GSS_Card_Taken_Label>Taken so far</RM_GSS_Card_Taken_Label>
+  <RM_GSS_Card_Taken_Value>{0} Wd</RM_GSS_Card_Taken_Value>
+  <RM_GSS_Card_Taken_Report>All the power this clamp has brought home.</RM_GSS_Card_Taken_Report>
+  <RM_GSS_Card_Whose_Label>Whose power</RM_GSS_Card_Whose_Label>
+  <RM_GSS_Card_Whose_Report>The people whose lights are dimming.</RM_GSS_Card_Whose_Report>
+  <RM_GSS_Card_Whose_Nobody>nobody holds it</RM_GSS_Card_Whose_Nobody>
+  <RM_GSS_Card_Whose_NobodyReport>It bites a power line that belongs to no faction.</RM_GSS_Card_Whose_NobodyReport>
+  <RM_GSS_Card_Known_Label>Once they know</RM_GSS_Card_Known_Label>
+  <RM_GSS_Card_Known_Value>{0} goodwill a day</RM_GSS_Card_Known_Value>
+  <RM_GSS_Card_Known_Report>What it costs you for each day it goes on draining.</RM_GSS_Card_Known_Report>
+  <RM_GSS_Card_OurCable_Label>Our cable</RM_GSS_Card_OurCable_Label>
+  <RM_GSS_Card_OurCable_Value>within {0} cells</RM_GSS_Card_OurCable_Value>
+  <RM_GSS_Card_OurCable_Report>The cord on the handle reaches no farther.</RM_GSS_Card_OurCable_Report>
+</LanguageData>

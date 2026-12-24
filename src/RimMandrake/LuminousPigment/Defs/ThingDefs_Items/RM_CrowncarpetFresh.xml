@@ -28,7 +28,7 @@
     <thingClass>ThingWithComps</thingClass>
     <tickerType>Rare</tickerType>
     <label>fresh crowncarpet</label>
-    <description>A folded sheet of freshly harvested crowncarpet, still faintly warm and banded rainbow. It will not keep — it dies of its own accord within a day, and it dies at once if it gets cold. Press it soon.</description>
+    <description>A folded sheet of living mat, still faintly warm, banded in every colour. Once cut it has about a day to live, and cold kills it at once. Pressed while it lives it gives deepfire; once dead it is worthless as pigment. A crew learns to tell by looking: a live sheet keeps its colours, and a dead one is grey and slumped.</description>
     <graphicData>
       <texPath>Things/Item/Resource/RM_Deepfire/RM_CrowncarpetFresh</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>

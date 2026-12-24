@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_LuminousPigment_Pane_GlowTank_NoSeed>Bare glass, and nothing living behind it. It wants one fresh crowncarpet to start from.</RM_LuminousPigment_Pane_GlowTank_NoSeed>
+  <RM_LuminousPigment_Pane_GlowTank_Dry>The glass is dry, and nothing in it is growing. It wants salt water, or boiling.</RM_LuminousPigment_Pane_GlowTank_Dry>
+  <RM_LuminousPigment_Pane_GlowTank_Wet>The water moves slowly behind the glass.</RM_LuminousPigment_Pane_GlowTank_Wet>
+  <RM_LuminousPigment_Pane_GlowTank_WaterUnderHour>Enough for less than an hour.</RM_LuminousPigment_Pane_GlowTank_WaterUnderHour>
+  <RM_LuminousPigment_Pane_GlowTank_WaterOneHour>Enough for one hour more.</RM_LuminousPigment_Pane_GlowTank_WaterOneHour>
+  <RM_LuminousPigment_Pane_GlowTank_WaterHours>Enough for {0} hours more.</RM_LuminousPigment_Pane_GlowTank_WaterHours>
+  <RM_LuminousPigment_Card_TankSeed_Label>Seed culture</RM_LuminousPigment_Card_TankSeed_Label>
+  <RM_LuminousPigment_Card_TankSeed_Value>one fresh crowncarpet</RM_LuminousPigment_Card_TankSeed_Value>
+  <RM_LuminousPigment_Card_TankSeed_Report>Spent once, when the tank is first sown. After that the culture lives on its own.</RM_LuminousPigment_Card_TankSeed_Report>
+  <RM_LuminousPigment_Card_TankWater_Label>Water in reserve</RM_LuminousPigment_Card_TankWater_Label>
+  <RM_LuminousPigment_Card_TankWater_Value>{0} hours</RM_LuminousPigment_Card_TankWater_Value>
+  <RM_LuminousPigment_Card_TankWater_Report>It drinks {0} times a day, and draws again when half a draw is left. It uses water only while it has power.</RM_LuminousPigment_Card_TankWater_Report>
+  <RM_LuminousPigment_Card_TankWater_ValueSalt>{0} hours, salt</RM_LuminousPigment_Card_TankWater_ValueSalt>
+  <RM_LuminousPigment_Card_TankWater_ValueBoiling>{0} hours, boiling</RM_LuminousPigment_Card_TankWater_ValueBoiling>
+  <RM_LuminousPigment_Card_TankWater_ValueDry>none</RM_LuminousPigment_Card_TankWater_ValueDry>
+  <RM_LuminousPigment_Card_TankSource_Label>Where water comes from</RM_LuminousPigment_Card_TankSource_Label>
+  <RM_LuminousPigment_Card_TankSource_Value>a FlowWorks liquid tank beside it, or on a hose</RM_LuminousPigment_Card_TankSource_Value>
+  <RM_LuminousPigment_Card_TankSource_Report>It takes salt water or boiling water. Fresh water and brine do not serve.</RM_LuminousPigment_Card_TankSource_Report>
+  <RM_LuminousPigment_Card_TankSource_ValueNone>none needed</RM_LuminousPigment_Card_TankSource_ValueNone>
+  <RM_LuminousPigment_Card_TankSource_ReportNone>The tank asks for water only when FlowWorks is loaded and its need for water is on in the mod settings.</RM_LuminousPigment_Card_TankSource_ReportNone>
+  <RM_LuminousPigment_Card_TankDry_Label>If it runs dry</RM_LuminousPigment_Card_TankDry_Label>
+  <RM_LuminousPigment_Card_TankDry_Value>growth stops</RM_LuminousPigment_Card_TankDry_Value>
+  <RM_LuminousPigment_Card_TankDry_Report>Nothing dies of it, and growth goes on when the water is back.</RM_LuminousPigment_Card_TankDry_Report>
+  <RM_LuminousPigment_Card_TankPower_Label>If the power fails</RM_LuminousPigment_Card_TankPower_Label>
+  <RM_LuminousPigment_Card_TankPower_Value>the crop and the culture die after {0} hours</RM_LuminousPigment_Card_TankPower_Value>
+  <RM_LuminousPigment_Card_TankPower_Report>It must then be seeded again.</RM_LuminousPigment_Card_TankPower_Report>
+  <RM_LuminousPigment_Card_TankPower_ValueNever>nothing dies</RM_LuminousPigment_Card_TankPower_ValueNever>
+  <RM_LuminousPigment_Card_TankPower_ReportNever>The mod settings give the tank no time limit without power.</RM_LuminousPigment_Card_TankPower_ReportNever>
+  <RM_LuminousPigment_Pane_FreshMat_Alive>It is still faintly warm, and the colours still move.</RM_LuminousPigment_Pane_FreshMat_Alive>
+  <RM_LuminousPigment_Pane_FreshMat_LastHour>It will be dead within the hour.</RM_LuminousPigment_Pane_FreshMat_LastHour>
+  <RM_LuminousPigment_Pane_FreshMat_OneHour>It will live one more hour.</RM_LuminousPigment_Pane_FreshMat_OneHour>
+  <RM_LuminousPigment_Pane_FreshMat_Hours>It will live another {0} hours.</RM_LuminousPigment_Pane_FreshMat_Hours>
+  <RM_LuminousPigment_Pane_FreshMat_OneDay>It will live about one more day.</RM_LuminousPigment_Pane_FreshMat_OneDay>
+  <RM_LuminousPigment_Pane_FreshMat_Days>It will live about {0} more days.</RM_LuminousPigment_Pane_FreshMat_Days>
+  <RM_LuminousPigment_Card_MatLife_Label>Alive for</RM_LuminousPigment_Card_MatLife_Label>
+  <RM_LuminousPigment_Card_MatLife_Value>{0} hours more</RM_LuminousPigment_Card_MatLife_Value>
+  <RM_LuminousPigment_Card_MatLife_Report>It lives {0} days from the cut. When stacks are joined, their ages are averaged.</RM_LuminousPigment_Card_MatLife_Report>
+  <RM_LuminousPigment_Card_MatCold_Label>Cold</RM_LuminousPigment_Card_MatCold_Label>
+  <RM_LuminousPigment_Card_MatCold_Value>dies at once below {0}</RM_LuminousPigment_Card_MatCold_Value>
+  <RM_LuminousPigment_Card_MatCold_Report>Keep it warm on the way. A freezer kills it.</RM_LuminousPigment_Card_MatCold_Report>
+  <RM_LuminousPigment_Card_MatUse_Label>Use</RM_LuminousPigment_Card_MatUse_Label>
+  <RM_LuminousPigment_Card_MatUse_Value>press it while it lives</RM_LuminousPigment_Card_MatUse_Value>
+  <RM_LuminousPigment_Card_MatUse_Report>Pressed alive, it gives deepfire. Dead, it is worthless as pigment.</RM_LuminousPigment_Card_MatUse_Report>
+
+  <!-- Counts in words for the pane; above twenty-four the pane uses digits. -->
+  <RM_LuminousPigment_Number_0>zero</RM_LuminousPigment_Number_0>
+  <RM_LuminousPigment_Number_1>one</RM_LuminousPigment_Number_1>
+  <RM_LuminousPigment_Number_2>two</RM_LuminousPigment_Number_2>
+  <RM_LuminousPigment_Number_3>three</RM_LuminousPigment_Number_3>
+  <RM_LuminousPigment_Number_4>four</RM_LuminousPigment_Number_4>
+  <RM_LuminousPigment_Number_5>five</RM_LuminousPigment_Number_5>
+  <RM_LuminousPigment_Number_6>six</RM_LuminousPigment_Number_6>
+  <RM_LuminousPigment_Number_7>seven</RM_LuminousPigment_Number_7>
+  <RM_LuminousPigment_Number_8>eight</RM_LuminousPigment_Number_8>
+  <RM_LuminousPigment_Number_9>nine</RM_LuminousPigment_Number_9>
+  <RM_LuminousPigment_Number_10>ten</RM_LuminousPigment_Number_10>
+  <RM_LuminousPigment_Number_11>eleven</RM_LuminousPigment_Number_11>
+  <RM_LuminousPigment_Number_12>twelve</RM_LuminousPigment_Number_12>
+  <RM_LuminousPigment_Number_13>thirteen</RM_LuminousPigment_Number_13>
+  <RM_LuminousPigment_Number_14>fourteen</RM_LuminousPigment_Number_14>
+  <RM_LuminousPigment_Number_15>fifteen</RM_LuminousPigment_Number_15>
+  <RM_LuminousPigment_Number_16>sixteen</RM_LuminousPigment_Number_16>
+  <RM_LuminousPigment_Number_17>seventeen</RM_LuminousPigment_Number_17>
+  <RM_LuminousPigment_Number_18>eighteen</RM_LuminousPigment_Number_18>
+  <RM_LuminousPigment_Number_19>nineteen</RM_LuminousPigment_Number_19>
+  <RM_LuminousPigment_Number_20>twenty</RM_LuminousPigment_Number_20>
+  <RM_LuminousPigment_Number_21>twenty-one</RM_LuminousPigment_Number_21>
+  <RM_LuminousPigment_Number_22>twenty-two</RM_LuminousPigment_Number_22>
+  <RM_LuminousPigment_Number_23>twenty-three</RM_LuminousPigment_Number_23>
+  <RM_LuminousPigment_Number_24>twenty-four</RM_LuminousPigment_Number_24>
+</LanguageData>

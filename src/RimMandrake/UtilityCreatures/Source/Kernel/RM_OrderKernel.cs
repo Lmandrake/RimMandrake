@@ -531,7 +531,39 @@ namespace RimMandrake.UtilityCreatures
 			return RM_GiveUpReason.OtherJob;
 		}
 
-		public string InspectSummary(int nowTick, int giveUpShowTicks = 60000)
+		/// <summary>How long an ended order is still told: one day.</summary>
+		public const int GiveUpShowTicks = 60000;
+
+		public bool GiveUpStillTold(int nowTick)
+		{
+			return !Active && lastGiveUpReason != RM_GiveUpReason.None && lastGiveUpReason != RM_GiveUpReason.Completed
+				&& lastGiveUpTick >= 0 && (nowTick - lastGiveUpTick) <= GiveUpShowTicks;
+		}
+
+		/// <summary>
+		/// The one line of the inspect pane, as the tail of its key in Languages/English/Keyed (RM_UtilityCreatures_Pane_*):
+		/// the order at work first, then why the last one was dropped, then the animal's own last act (None when there is
+		/// none, or it is too old to tell). Null = no line.
+		/// </summary>
+		public string PaneKey(int nowTick, bool downedNow, RM_NatureActKind ownActStillTold)
+		{
+			if (Active)
+			{
+				bool last = remainingCells.Count == 1;
+				if (kind == RM_CommandKind.DigPit) return last ? "Digger_DiggingLast" : "Digger_Digging";
+				return last ? "Feller_FellingLast" : "Feller_Felling";
+			}
+			if (GiveUpStillTold(nowTick))
+			{
+				// It may be on its feet again within the day.
+				if (lastGiveUpReason == RM_GiveUpReason.Downed && !downedNow) return "Beast_GaveUp_Recovered";
+				return "Beast_GaveUp_" + lastGiveUpReason;
+			}
+			return ownActStillTold != RM_NatureActKind.None ? "Beast_Own_" + ownActStillTold : null;
+		}
+
+		/// <summary>The record in plain words, for the offline checks and the proof log.</summary>
+		public string InspectSummary(int nowTick, int giveUpShowTicks = GiveUpShowTicks)
 		{
 			if (Active)
 			{

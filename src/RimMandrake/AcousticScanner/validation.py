@@ -41,8 +41,8 @@ SOUNDER = "RM_AcousticSounder"
 ENGINE = "GravEngine"
 PULSE_LABEL = "Sound the ground"
 # The inspect line the sounder shows per CanPulse outcome (Languages/English/Keyed).
-TXT = {"ready": "Ready to sound", "nopower": "No power", "notship": "substructure of a landed gravship",
-       "off": "switched off", "cooldown": "Transducer settling"}
+TXT = {"ready": "Ready to sound", "nopower": "No power", "notship": "deck of a landed gravship",
+       "off": "switched off", "cooldown": "deck plates still hum"}
 
 
 # ---------------------------------------------------------------------------------------------- static

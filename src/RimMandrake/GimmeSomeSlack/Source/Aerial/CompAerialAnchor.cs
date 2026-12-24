@@ -790,17 +790,39 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
         }
 
+        /// <summary>The first thing a person standing under this pole would remark on, as the tail of its key.</summary>
+        private string PaneState()
+        {
+            if (links.Any(l => l.state == SpanState.Cut)) return "Cut";
+            if (fallen.Count > 0) return "Down";
+            if (links.Any(l => AerialMath.SpanHasPendingOrder(l.state))) return "Waiting";
+            int up = links.Count(l => AerialMath.SpanIsPhysicallyUp(l.state));
+            if (up == 0) return "Bare";
+            return up >= MaxLinks ? "Full" : "Strung";
+        }
+
+        // ONE_CLICK_KEYS: RM_GSS_Pane_Mast_*
         public override string CompInspectStringExtra()
         {
             string s = base.CompInspectStringExtra();
+            string mine = ("RM_GSS_Pane_Mast_" + PaneState() + (Kind == AerialLineKind.Pipe ? "_Pipe" : "_Power")).Translate().Resolve();
+            return s.NullOrEmpty() ? mine : s + "\n" + mine;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
             int up = links.Count(l => AerialMath.SpanIsPhysicallyUp(l.state)), cut = links.Count(l => l.state == SpanState.Cut);
             int planned = links.Count(l => l.state == SpanState.Planned), unlinking = links.Count(l => l.state == SpanState.Unlinking);
-            string mine = (Kind == AerialLineKind.Pipe ? "Pipe spans: " : "Wires: ") + up + "/" + MaxLinks +
-                (planned > 0 ? ", " + planned + " planned" : "") +
-                (unlinking > 0 ? ", " + unlinking + " unlinking" : "") +
-                (cut > 0 ? ", " + cut + " cut" : "") +
-                (fallen.Count > 0 ? ", " + fallen.Count + " lying on the ground" : "");
-            return s.NullOrEmpty() ? mine : s + "\n" + mine;
+            if (Kind == AerialLineKind.Pipe)
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Pipes_Label".Translate(), "RM_GSS_Card_Pipes_Value".Translate(up, MaxLinks),
+                    "RM_GSS_Card_Pipes_Report".Translate(), 0);
+            else
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Wires_Label".Translate(), "RM_GSS_Card_Wires_Value".Translate(up, MaxLinks),
+                    "RM_GSS_Card_Wires_Report".Translate(), 0);
+            if (planned > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Planned_Label".Translate(), planned.ToString(), "RM_GSS_Card_Planned_Report".Translate(), 1);
+            if (unlinking > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Unlinking_Label".Translate(), unlinking.ToString(), "RM_GSS_Card_Unlinking_Report".Translate(), 2);
+            if (cut > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Cut_Label".Translate(), cut.ToString(), "RM_GSS_Card_Cut_Report".Translate(), 3);
+            if (fallen.Count > 0) yield return RM_PaneText.Row(parent, "RM_GSS_Card_Down_Label".Translate(), fallen.Count.ToString(), "RM_GSS_Card_Down_Report".Translate(), 4);
         }
 
         public override void PostDrawExtraSelectionOverlays()

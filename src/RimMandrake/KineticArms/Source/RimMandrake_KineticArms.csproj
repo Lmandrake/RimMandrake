@@ -42,6 +42,7 @@
     <Compile Include="RM_Projectile_KineticBolt.cs" />
     <Compile Include="RM_Building_KickerMine.cs" />
     <Compile Include="RM_Building_PulseCannon.cs" />
+    <Compile Include="RM_PaneText.cs" />
     <Compile Include="RM_KineticArmsProof.cs" />
     <Compile Include="RM_LootedKineticWeapons.cs" />
     <Compile Include="RM_KineticRuinsAndCompat.cs" />

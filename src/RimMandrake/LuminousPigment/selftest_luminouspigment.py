@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -54,6 +55,12 @@ DEFAULTS = {"matLifeDays": "1", "matChillKillTemp": "10", "pressGate": "Research
             "apparelPaintable": "True", "weaponsPaintable": "True", "cuisineEnabled": "True"}
 CLASS_OF = {"Wall": ("wallsPaintable", "Construction"), "Stool": ("furniturePaintable", "Construction"),
             "Apparel_Parka": ("apparelPaintable", "Crafting"), "MeleeWeapon_Knife": ("weaponsPaintable", "Crafting")}
+
+
+def _keyed(key):
+    """The shipped one-click text: the mock game says what the mod says, so a reworded line cannot pass here and fail live."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Languages", "English", "Keyed", "RM_LuminousPigment.xml")
+    return ET.parse(path).getroot().find("RM_LuminousPigment_" + key).text
 
 
 def _mock_default(field):
@@ -204,7 +211,7 @@ class FakeGame(MockGame):
         return MockGame.handle(self, tool, p)
 
     def t_jawa_get_defs(self, p):
-        known = set(VM.ALL_DEFS) | {"TerrainDef/WaterOceanShallow", "ThingDef/ElectricStove", "ThingDef/FueledStove",
+        known = set(VM.ALL_DEFS) | {VM.FLOWWORKS_TANK, "TerrainDef/WaterOceanShallow", "ThingDef/ElectricStove", "ThingDef/FueledStove",
                                     "DesignationCategoryDef/Orders"}
         defs, nf = [], []
         for spec in str(p["defs"]).split(";"):
@@ -320,11 +327,11 @@ class FakeGame(MockGame):
         i = self.items.get(p["thingIds"])
         lines = []
         if i and i["d"] == "RM_CrowncarpetFresh":
-            lines = ["alive: 24h left"]
+            lines = [_keyed("Pane_FreshMat_Alive"), _keyed("Pane_FreshMat_Hours").replace("{0}", _keyed("Number_24"))]
         if i and i["d"] == "RM_GlowTank" and not i["seeded"]:
-            lines = ["Needs a seed culture: haul one unit of fresh crowncarpet here."]
+            lines = [_keyed("Pane_GlowTank_NoSeed")]
         if i and i["d"] == "RM_GlowTank" and self.cond("tankNeedsWater") != "False" and "water_gate_ignored" not in self.bugs:
-            lines = lines + ["Dry: growth paused. Pipe salt or boiling water to it from a FlowWorks liquid tank."]  # LP-2: FlowWorks modelled loaded, no net
+            lines = lines + [_keyed("Pane_GlowTank_Dry")]  # LP-2: FlowWorks modelled loaded, no net
         return {"success": True, "things": [{"id": p["thingIds"], "inspect": lines}]}
 
     def t_jawa_mod_settings_field(self, p):

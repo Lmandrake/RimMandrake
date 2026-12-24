@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- One click on a geyser: what a person standing there notices -->
+  <RM_TileFeatures_Pane_ToxicVent_Blowing>Green gas is pouring out of the crack. Your eyes run.</RM_TileFeatures_Pane_ToxicVent_Blowing>
+  <RM_TileFeatures_Pane_ToxicVent_Quiet>The rock is stained green around the crack. The air is clean.</RM_TileFeatures_Pane_ToxicVent_Quiet>
+  <RM_TileFeatures_Pane_RotstinkVent_Blowing>It smells of something long dead, and it is getting stronger.</RM_TileFeatures_Pane_RotstinkVent_Blowing>
+  <RM_TileFeatures_Pane_RotstinkVent_Quiet>Flies walk around the rim. They are waiting for something.</RM_TileFeatures_Pane_RotstinkVent_Quiet>
+  <RM_TileFeatures_Pane_SmokeVent_Blowing>Smoke rolls out along the ground. You cannot see your own hand.</RM_TileFeatures_Pane_SmokeVent_Blowing>
+  <RM_TileFeatures_Pane_SmokeVent_Quiet>The stones around it are warm, and black with soot.</RM_TileFeatures_Pane_SmokeVent_Quiet>
+  <RM_TileFeatures_Pane_Vent_SwitchedOff>It is switched off in the mod settings.</RM_TileFeatures_Pane_Vent_SwitchedOff>
+
+  <!-- Information card of a geyser -->
+  <RM_TileFeatures_Card_Blows_Label>Breathes out</RM_TileFeatures_Card_Blows_Label>
+  <RM_TileFeatures_Card_Blows_Value>{0} to {1}</RM_TileFeatures_Card_Blows_Value>
+  <RM_TileFeatures_Card_Blows_Report>It blows for so long at a time, and then it stops by itself.</RM_TileFeatures_Card_Blows_Report>
+  <RM_TileFeatures_Card_Rests_Label>Lies quiet</RM_TileFeatures_Card_Rests_Label>
+  <RM_TileFeatures_Card_Rests_Value>{0} to {1}</RM_TileFeatures_Card_Rests_Value>
+  <RM_TileFeatures_Card_Rests_Report>Then it blows again. Nothing tells the hour.</RM_TileFeatures_Card_Rests_Report>
+</LanguageData>

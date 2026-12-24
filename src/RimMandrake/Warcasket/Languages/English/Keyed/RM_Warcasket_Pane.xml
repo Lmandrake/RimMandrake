@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- One click: what a person standing there notices -->
+  <RM_Warcasket_Pane_Core_Open>Your teeth ache beside it, and the air tastes of coins.</RM_Warcasket_Pane_Core_Open>
+  <RM_Warcasket_Pane_Core_Belongs>It belongs in a cask bay.</RM_Warcasket_Pane_Core_Belongs>
+  <RM_Warcasket_Pane_Core_InBay>The lead has it. The air here tastes of nothing.</RM_Warcasket_Pane_Core_InBay>
+  <RM_Warcasket_Pane_CaskBay_Working>The lead is cold to the hand. Whatever is inside stays inside.</RM_Warcasket_Pane_CaskBay_Working>
+  <RM_Warcasket_Pane_CaskBay_Off>The lead does nothing. Cask shielding is off in the mod settings.</RM_Warcasket_Pane_CaskBay_Off>
+  <RM_Warcasket_Pane_Suit_Strained>The seams creak and whine. It was not built for a place like this.</RM_Warcasket_Pane_Suit_Strained>
+
+  <!-- Information card -->
+  <RM_Warcasket_Card_CorePoisons_Label>Poisons</RM_Warcasket_Card_CorePoisons_Label>
+  <RM_Warcasket_Card_CorePoisons_Value>everyone within {0} cells</RM_Warcasket_Card_CorePoisons_Value>
+  <RM_Warcasket_Card_CorePoisons_Report>The dose is strongest beside it and thins with distance. Whatever keeps toxins out of a person keeps this out too.</RM_Warcasket_Card_CorePoisons_Report>
+  <RM_Warcasket_Card_CoreInBay_Label>In a lead-lined cask bay</RM_Warcasket_Card_CoreInBay_Label>
+  <RM_Warcasket_Card_CoreInBay_Value>harms nobody</RM_Warcasket_Card_CoreInBay_Value>
+  <RM_Warcasket_Card_CoreInBay_Report>The lead stops all of it.</RM_Warcasket_Card_CoreInBay_Report>
+  <RM_Warcasket_Card_BayCasks_Label>Casks stored here</RM_Warcasket_Card_BayCasks_Label>
+  <RM_Warcasket_Card_BayCasks_Value>do not dissolve</RM_Warcasket_Card_BayCasks_Value>
+  <RM_Warcasket_Card_BayCasks_Report>Toxic waste keeps for as long as it stays in the bay.</RM_Warcasket_Card_BayCasks_Report>
+  <RM_Warcasket_Card_BayCores_Label>Cores stored here</RM_Warcasket_Card_BayCores_Label>
+  <RM_Warcasket_Card_BayCores_Value>harm nobody</RM_Warcasket_Card_BayCores_Value>
+  <RM_Warcasket_Card_BayCores_Report>A hot core gives off nothing through the lead.</RM_Warcasket_Card_BayCores_Report>
+  <RM_Warcasket_Card_BayOff_Value>no better than the open ground</RM_Warcasket_Card_BayOff_Value>
+  <RM_Warcasket_Card_BayOff_Report>Cask shielding is off in the mod settings, so whatever is stored here acts as it would anywhere.</RM_Warcasket_Card_BayOff_Report>
+  <RM_Warcasket_Card_SuitDangers_Label>Dangers at once</RM_Warcasket_Card_SuitDangers_Label>
+  <RM_Warcasket_Card_SuitDangers_Value>{0} now, fails at {1}</RM_Warcasket_Card_SuitDangers_Value>
+  <RM_Warcasket_Card_SuitDangers_Report>Vacuum counts as one, and so does poisoned ground or toxic fallout. Killing cold and killing heat count as one between them: below {0} or above {1}. The suit shrugs off a single danger for ever.</RM_Warcasket_Card_SuitDangers_Report>
+  <RM_Warcasket_Card_SuitSeam_Label>A seam gives</RM_Warcasket_Card_SuitSeam_Label>
+  <RM_Warcasket_Card_SuitSeam_Value>{0} with two dangers, {1} with three</RM_Warcasket_Card_SuitSeam_Value>
+  <RM_Warcasket_Card_SuitSeam_Report>The chance each time the suit is tested, about every {0} seconds while too many dangers press on it together. A battered suit gives sooner, up to {1} times as often.</RM_Warcasket_Card_SuitSeam_Report>
+  <RM_Warcasket_Card_SuitDamage_Label>When a seam gives</RM_Warcasket_Card_SuitDamage_Label>
+  <RM_Warcasket_Card_SuitDamage_Value>{0} to {1} damage to the suit</RM_Warcasket_Card_SuitDamage_Value>
+  <RM_Warcasket_Card_SuitDamage_Report>The suit is never destroyed by it. The wearer gets a warcasket breach, worse with every danger.</RM_Warcasket_Card_SuitDamage_Report>
+</LanguageData>

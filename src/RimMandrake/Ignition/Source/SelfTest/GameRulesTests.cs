@@ -115,6 +115,27 @@ namespace RimMandrake.Ignition.SelfTest
                 f = RM_WindReaderRule.Facing(77.0, new WindSample(3, 130));
                 TestRunner.AssertNear(130.0, f, 1e-9, "a reader faces the way the air moves");
             });
+            t.RunCase("game_rules/reader_pane_state_and_compass_word", () =>
+            {
+                TestRunner.AssertEqual("Calm", RM_WindReaderRule.PaneState(RM_WindReaderRule.Lean(0)), "no wind");
+                TestRunner.AssertEqual("Light", RM_WindReaderRule.PaneState(RM_WindReaderRule.Lean(0.1)), "a breath of wind");
+                TestRunner.AssertEqual("Light", RM_WindReaderRule.PaneState(RM_WindReaderRule.Lean(RM_WindLevels.Ordinary)), "an ordinary wind is not hard");
+                TestRunner.AssertEqual("Hard", RM_WindReaderRule.PaneState(RM_WindReaderRule.Lean(RM_WindLevels.Strong)), "a strong wind is hard");
+                TestRunner.AssertEqual("Hard", RM_WindReaderRule.PaneState(RM_WindReaderRule.Lean(RM_WindLevels.Gale)), "a gale is hard");
+                string[] want = { "East", "Northeast", "North", "Northwest", "West", "Southwest", "South", "Southeast" };
+                int read = 0;
+                for (int d = -720; d <= 720; d++)
+                {
+                    double x = Math.Cos(d * Math.PI / 180.0), z = Math.Sin(d * Math.PI / 180.0);
+                    string p = RM_WindReaderRule.PointName(d);
+                    // The word agrees with where the tail is drawn (x east, z north) on every side but the two within 22.5 degrees.
+                    if (Math.Abs(x) > 0.3827) TestRunner.AssertEqual(x > 0, p.ToLowerInvariant().Contains("east"), "east side at " + d);
+                    if (Math.Abs(z) > 0.3827) TestRunner.AssertEqual(z > 0, p.ToLowerInvariant().Contains("north"), "north side at " + d);
+                    read++;
+                }
+                for (int i = 0; i < 8; i++) TestRunner.AssertEqual(want[i], RM_WindReaderRule.PointName(i * 45.0), "point " + i);
+                Console.WriteLine("  game_rules/reader_pane_state_and_compass_word: " + read + " bearings read, 0 wrong");
+            });
             t.RunCase("game_rules/plume_density_and_material", () =>
             {
                 var k = new RM_PlumeKernel();

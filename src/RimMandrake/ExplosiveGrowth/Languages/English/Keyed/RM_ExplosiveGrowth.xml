@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_ExplosiveGrowth_Pane_Crop_Dry>The soil is dust, and the leaves have curled. It needs water close by.</RM_ExplosiveGrowth_Pane_Crop_Dry>
+  <RM_ExplosiveGrowth_Pane_Crop_Ash>Ash lies thick around the stem, and the leaves are dark with it.</RM_ExplosiveGrowth_Pane_Crop_Ash>
+  <RM_ExplosiveGrowth_Card_Dry_Label>Without water</RM_ExplosiveGrowth_Card_Dry_Label>
+  <RM_ExplosiveGrowth_Card_Dry_Value>grows at {0} of its pace</RM_ExplosiveGrowth_Card_Dry_Value>
+  <RM_ExplosiveGrowth_Card_Dry_Report>In this land a vanilla crop needs clean water close by. The farthest that water may lie, in cells: {0}. Without it the plant grows and ages at the pace shown here.</RM_ExplosiveGrowth_Card_Dry_Report>
+  <RM_ExplosiveGrowth_Card_Ash_Label>Fresh ash</RM_ExplosiveGrowth_Card_Ash_Label>
+  <RM_ExplosiveGrowth_Card_Ash_Value>as good as water</RM_ExplosiveGrowth_Card_Ash_Value>
+  <RM_ExplosiveGrowth_Card_Ash_Report>Ash from a recent fire feeds the crop as water would. It stays fresh for about {0} days, and a new seedling starts that time again.</RM_ExplosiveGrowth_Card_Ash_Report>
+</LanguageData>

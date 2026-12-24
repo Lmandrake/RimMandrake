@@ -577,7 +577,8 @@ def mat_vitality(t):
                 ins = _call(t, "jawa/inspect_string", thingIds=fresh[0].get("id"))
                 _ok(t, ins, "inspect_string")
                 text = json.dumps(ins.get("things") or ins, default=str)
-                _chk(t, "alive:" in text, "inspect string carries no 'alive: Nh left' countdown: %s" % text[:300])
+                _chk(t, MAT_ALIVE_TELL in text and any(w in text for w in MAT_LIFE_TELLS),
+                     "inspect string does not say the mat lives and how long it has: %s" % text[:300])
 
     with _comp(t, "mat_dies_on_clock", toggle="matLifeDays"):
         with _settings(t, matChillKillTemp=MAT_CHILL_OFF, matLifeDays="0.005"):   # 0.005 d = 300 ticks < ticksAlive
@@ -911,6 +912,16 @@ def press_refine(t):
 
 # ===================================================================================== chain 7: the GlowTank
 
+# Phrases of the one-click lines in Languages/English/Keyed/RM_LuminousPigment.xml. selftest_luminouspigment.py's mock game
+# serves that file's own text, so a reworded line turns the selftest red here before a live run.
+NO_SEED_TELL = "It wants one fresh crowncarpet"
+DRY_TELL = "The glass is dry"
+MAT_ALIVE_TELL = "still faintly warm"
+MAT_LIFE_TELLS = ("It will live", "It will be dead within the hour")
+# The pane no longer names FlowWorks when it is absent; its liquid tank def says whether it is loaded.
+FLOWWORKS_TANK = "ThingDef/RM_LiquidTank_Industrial"
+
+
 @suite.chain("glowtank")
 def glowtank(t):
     """Spec 2.5: unseeded tank says so; a blackout past tankPowerGraceHours kills the seed culture, and power
@@ -926,7 +937,7 @@ def glowtank(t):
             ins = _call(t, "jawa/inspect_string", thingIds=ids["tank"])
             _ok(t, ins, "inspect_string")
             text = json.dumps(ins.get("things") or ins, default=str)
-            _chk(t, "Needs a seed culture" in text, "an unseeded GlowTank's inspect string lacks 'Needs a seed culture': %s" % text[:300])
+            _chk(t, NO_SEED_TELL in text, "an unseeded GlowTank's inspect string lacks %r: %s" % (NO_SEED_TELL, text[:300]))
 
     with _comp(t, "blackout_kills_seed", toggle="tankPowerGraceHours"):
         if _live(t):
@@ -941,7 +952,7 @@ def glowtank(t):
             for _ in range(8):
                 _wait(t, 250)
                 ins = _call(t, "jawa/inspect_string", thingIds=ids["tank"])
-                if "Needs a seed culture" not in json.dumps(ins.get("things") or ins, default=str):
+                if NO_SEED_TELL not in json.dumps(ins.get("things") or ins, default=str):
                     seeded = True
                     break
             if not seeded:
@@ -950,29 +961,31 @@ def glowtank(t):
                 _power(t, ids["tank"], on=True)
                 _wait(t, 800)
                 ins = _call(t, "jawa/inspect_string", thingIds=ids["tank"])
-                _chk(t, "Needs a seed culture" not in json.dumps(ins.get("things") or ins, default=str),
+                _chk(t, NO_SEED_TELL not in json.dumps(ins.get("things") or ins, default=str),
                      "control: with the tank powered the seed culture was lost anyway")
                 _power(t, ids["tank"], on=False)
                 _wait(t, 1000)
                 ins = _call(t, "jawa/inspect_string", thingIds=ids["tank"])
-                _chk(t, "Needs a seed culture" in json.dumps(ins.get("things") or ins, default=str),
+                _chk(t, NO_SEED_TELL in json.dumps(ins.get("things") or ins, default=str),
                      "a blackout longer than tankPowerGraceHours=0.1 did not kill the seed culture")
 
-    # DESIGN_PASS LP-2 (GLOW_TANK_LIQUID_FEED_1): with FlowWorks loaded, a tank on no liquid net reads "Dry: growth
-    # paused"; the setting off removes the line. FlowWorks absent: the gate never applies, so this cannot be judged.
+    # DESIGN_PASS LP-2 (GLOW_TANK_LIQUID_FEED_1): with FlowWorks loaded, a tank on no liquid net reads dry
+    # (DRY_TELL); the setting off removes the line. FlowWorks absent: the gate never applies, so this cannot be judged.
     with _comp(t, "water_gate_dry_tank_pauses", toggle="tankNeedsWater"):
         if _live(t):
             _power(t, ids["tank"], on=True)
             with _settings(t, tankNeedsWater="True"):
                 _wait(t, 500)
                 on = json.dumps(_call(t, "jawa/inspect_string", thingIds=ids["tank"]), default=str)
-            if "not needed (FlowWorks not loaded)" in on:
+            fw = _call(t, "jawa/get_defs", defs=FLOWWORKS_TANK, fields="defName")
+            _ok(t, fw, "get_defs")
+            if not fw.get("defs"):
                 _unmeasured(t, "FlowWorks is not loaded on this list, so the water gate cannot apply")
-            _chk(t, "Dry: growth paused" in on, "a GlowTank on no liquid net did not read dry with FlowWorks loaded: %s" % on[:300])
+            _chk(t, DRY_TELL in on, "a GlowTank on no liquid net did not read dry with FlowWorks loaded: %s" % on[:300])
             with _settings(t, tankNeedsWater="False"):
                 _wait(t, 500)
                 off = json.dumps(_call(t, "jawa/inspect_string", thingIds=ids["tank"]), default=str)
-            _chk(t, "Dry: growth paused" not in off, "tankNeedsWater=False still reads dry")
+            _chk(t, DRY_TELL not in off, "tankNeedsWater=False still reads dry")
 
 
 # ================================================================================== chain 8: painting a thing

@@ -2,10 +2,9 @@
 // over buried loose things"). Ash buries a cell's loose supplies in one Moving Dunes cache (RM_DunesAdapter.BuryAsh), and
 // that cache draws nothing (its def: drawerType None, selectable false). So Ignition stands its own RM_AshMound on each
 // cell where it buried supplies under ash: a pale heap drawn above the ash clumps, selectable, whose inspect text names
-// what lies under it. It goes away on the first ash step after the cell's ash cache is gone (a sweep opens it at once:
+// the kinds of thing under it and whose information card counts them. It goes away on the first ash step after the cell's ash cache is gone (a sweep opens it at once:
 // OnAshCleared; rain at the cache's own rare tick). selftest_ash_mound_visible.py guards the def, the art and the wiring.
 using System.Collections.Generic;
-using System.Text;
 using RimWorld;
 using Verse;
 
@@ -16,25 +15,51 @@ namespace RimMandrake.Ignition
         public override string GetInspectString()
         {
             string baseText = base.GetInspectString();
-            string line = BuriedLine();
+            string line = BuriedPane();
             if (string.IsNullOrEmpty(baseText)) return line;
             return string.IsNullOrEmpty(line) ? baseText : baseText + "\n" + line;
         }
 
-        /// <summary>"Buried under ash: steel x75, ..." from the cell's ash cache, or "" when no cache lies here.</summary>
-        private string BuriedLine()
+        // Kinds the pane names before it says "and more".
+        private const int KindsNamed = 2;
+
+        private ThingOwner Held()
         {
-            if (!Spawned) return "";
+            if (!Spawned) return null;
             var holder = RM_DunesAdapter.AshCacheAt(Position, Map) as IThingHolder;
-            ThingOwner held = holder?.GetDirectlyHeldThings();
-            if (held == null || held.Count == 0) return "";
-            var sb = new StringBuilder("Buried under ash: ");
+            return holder?.GetDirectlyHeldThings();
+        }
+
+        /// <summary>What a person sees of the heap: the kinds under it, without counts; "" when no cache lies here.</summary>
+        private string BuriedPane()
+        {
+            List<string> kinds = KindsHeld();
+            if (kinds.Count == 0) return "";
+            string first = kinds[0].CapitalizeFirst();
+            if (kinds.Count == 1) return "RM_Ignition_Pane_AshMound_OneKind".Translate(first).Resolve();
+            if (kinds.Count > KindsNamed) return "RM_Ignition_Pane_AshMound_More".Translate(first, kinds[1]).Resolve();
+            return "RM_Ignition_Pane_AshMound_TwoKinds".Translate(first, kinds[1]).Resolve();
+        }
+
+        private List<string> KindsHeld()
+        {
+            var kinds = new List<string>();
+            ThingOwner held = Held();
+            if (held == null) return kinds;
             for (int i = 0; i < held.Count; i++)
-            {
-                if (i > 0) sb.Append(", ");
-                sb.Append(held[i].LabelCap);
-            }
-            return sb.ToString();
+                if (!kinds.Contains(held[i].def.label)) kinds.Add(held[i].def.label);
+            return kinds;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats()) yield return e;
+            ThingOwner held = Held();
+            if (held == null || held.Count == 0) yield break;
+            var each = new List<string>();
+            for (int i = 0; i < held.Count; i++) each.Add(held[i].LabelCap);
+            yield return RM_PaneText.Row(this, "RM_Ignition_AshMound_Buried_Label".Translate(), each.ToCommaList(),
+                "RM_Ignition_AshMound_Buried_Report".Translate(), 0);
         }
     }
 

@@ -43,6 +43,7 @@
         <tailColor>(0.95, 0.45, 0.15)</tailColor>
         <tailLength>1.1</tailLength>
         <tailWidth>0.32</tailWidth>
+        <calmLook>Slack</calmLook>
       </li>
     </comps>
   </ThingDef>
@@ -65,6 +66,7 @@
         <tailColor>(0.35, 0.35, 0.4)</tailColor>
         <tailLength>0.8</tailLength>
         <tailWidth>0.14</tailWidth>
+        <calmLook>Vane</calmLook>
       </li>
     </comps>
   </ThingDef>

@@ -168,6 +168,8 @@ def static_checks():
     for (tag, dn), e in defs.items():
         for x in e.iter():
             t = (x.text or "").strip()
+            if x.tag in ("blowingKey", "quietKey"):
+                continue    # word keys, not defs: the vent check below reads them against Languages/English/Keyed
             if re.fullmatch(r"RM_\w+", t) and t not in ours and t not in FLOWWORKS_NAMES:
                 bad.append("%s %s names %s, which this mod does not define" % (tag, dn, t))
     muts = {dn: e for (tag, dn), e in defs.items() if tag == "TileMutatorDef"}
@@ -208,6 +210,9 @@ def static_checks():
             bad.append("%s: the vent comp ticks only rarely; tickerType must be Rare" % dn)
         if comp.findtext("gasType") not in GAS:
             bad.append("%s: gasType %r is not a vanilla grid gas" % (dn, comp.findtext("gasType")))
+        for tag2 in ("blowingKey", "quietKey"):
+            if "<%s>" % comp.findtext(tag2) not in _read("Languages", "English", "Keyed", "RM_TileFeatures.xml"):
+                bad.append("%s: %s %r has no keyed line (the pane shows the raw key)" % (dn, tag2, comp.findtext(tag2)))
     for v in ("RM_ToxicVents", "RM_RotstinkVents", "RM_SmokeVents"):
         e = muts.get(v)
         pf = e.findtext("modExtensions/li/prefabsToSpawn/li") if e is not None else None
@@ -224,8 +229,8 @@ def static_checks():
     if "Array.IndexOf(Vents, def.defName)" not in tune:
         bad.append("Tune scales prefabsToSpawnAmount on non-vent features (every VEF extension has a default 1~1)")
     gz = _read("Source", "RM_CompGeyserGas.cs").split("CompInspectStringExtra", 1)[1].split("PostExposeData", 1)[0]
-    if "ventsEnabled" not in gz:
-        bad.append("a switched-off vent still reads 'Venting gas.'")
+    if "ventsEnabled" not in gz or "RM_TileFeatures_Pane_Vent_SwitchedOff" not in gz:
+        bad.append("a switched-off vent still reads as a vent that blows")
     rs = _read("Source", "RM_GameCondition_RottenStench.cs")
     if "RemoveHediff" not in rs or "!RM_TileFeaturesSettings.weatherEnabled) return" in rs:
         bad.append("weather off leaves the two-day RM_RottenStench hediff on pawns (tooltip: 'stops at once')")

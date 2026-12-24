@@ -177,16 +177,39 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             finally { drainTicksSinceEvent = keep; }
         }
 
+        /// <summary>Goodwill leaks only while both settings are on (PowerTheftConsequences).</summary>
+        private static bool TheftCosts => AerialSettings.tapEvents && AerialSettings.theftGoodwill;
+
         public override string CompInspectStringExtra()
         {
-            if (!AerialSettings.tapsEnabled) return "Power taps are switched off in Mod Settings.";
-            PowerNet v = VictimNet(out Thing vt);
-            if (v == null) return "Not biting anyone's conduit.";
-            if (Trader?.PowerNet == null) return "Biting " + (vt.Faction?.Name ?? "an unowned") + " grid; no cable of ours within 6 cells to bring it home.";
-            string s = "Draining " + lastStolenW.ToString("0") + " W from " + (vt.Faction?.Name ?? "an unowned") + " grid (" + stolenTotalWd.ToString("0") + " Wd so far).";
-            if (caughtBy != null && AerialSettings.tapEvents && AerialSettings.theftGoodwill)
-                s += "\nCaught by " + caughtBy.Name + ": costs " + AerialSettings.theftGoodwillPerDay + " goodwill per day of draining.";
+            if (!AerialSettings.tapsEnabled) return "RM_GSS_Pane_Clamp_Off".Translate().Resolve();
+            if (VictimNet(out _) == null) return "RM_GSS_Pane_Clamp_NoLine".Translate().Resolve();
+            if (Trader?.PowerNet == null) return "RM_GSS_Pane_Clamp_NoCable".Translate().Resolve();
+            bool seen = caughtBy != null && TheftCosts;
+            bool flows = lastStolenW > 0f;
+            string s = (!flows ? "RM_GSS_Pane_Clamp_Idle" : seen ? "RM_GSS_Pane_Clamp_DrainingSeen" : "RM_GSS_Pane_Clamp_Draining").Translate().Resolve();
+            if (seen) s += "\n" + "RM_GSS_Pane_Clamp_Seen".Translate(caughtBy.Name).Resolve();
             return s;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (parent.Spawned && AerialSettings.tapsEnabled && VictimNet(out Thing vt) != null)
+            {
+                bool owned = vt.Faction != null;
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Drains_Label".Translate(), "RM_GSS_Card_Drains_Value".Translate(lastStolenW.ToString("0")),
+                    "RM_GSS_Card_Drains_Report".Translate(), 0);
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Whose_Label".Translate(),
+                    owned ? vt.Faction.Name : "RM_GSS_Card_Whose_Nobody".Translate().Resolve(),
+                    owned ? "RM_GSS_Card_Whose_Report".Translate() : "RM_GSS_Card_Whose_NobodyReport".Translate(), 2);
+            }
+            yield return RM_PaneText.Row(parent, "RM_GSS_Card_Taken_Label".Translate(), "RM_GSS_Card_Taken_Value".Translate(stolenTotalWd.ToString("0")),
+                "RM_GSS_Card_Taken_Report".Translate(), 1);
+            if (TheftCosts)
+                yield return RM_PaneText.Row(parent, "RM_GSS_Card_Known_Label".Translate(), "RM_GSS_Card_Known_Value".Translate(AerialSettings.theftGoodwillPerDay),
+                    "RM_GSS_Card_Known_Report".Translate(), 3);
+            yield return RM_PaneText.Row(parent, "RM_GSS_Card_OurCable_Label".Translate(), "RM_GSS_Card_OurCable_Value".Translate(Patch_TryConnect_TapOwnFaction.CordReach),
+                "RM_GSS_Card_OurCable_Report".Translate(), 4);
         }
     }
 
@@ -272,6 +295,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     [HarmonyPatch(typeof(PowerConnectionMaker), nameof(PowerConnectionMaker.TryConnectToAnyPowerNet))]
     internal static class Patch_TryConnect_TapOwnFaction
     {
+        /// <summary>Cells the clamp's cord reaches: vanilla's own connector reach (BestTransmitterForConnector).</summary>
+        internal const int CordReach = 6;
+
         private static bool Prefix(CompPower pc, List<PowerNet> disallowedNets)
         {
             if (!TapUtil.IsTap(pc) || !pc.parent.Spawned) return true;
@@ -289,7 +315,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             IntVec3 at = pc.parent.def.building != null && pc.parent.def.building.isAttachment
                 ? (GenConstruct.GetWallAttachedTo(pc.parent)?.Position ?? pc.parent.Position)
                 : pc.parent.Position;
-            CellRect r = CellRect.SingleCell(at).ExpandedBy(6).ClipInsideMap(map);
+            CellRect r = CellRect.SingleCell(at).ExpandedBy(CordReach).ClipInsideMap(map);
             float bestD = float.MaxValue;
             CompPower best = null;
             foreach (IntVec3 c in r)

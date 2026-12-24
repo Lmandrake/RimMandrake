@@ -16,12 +16,30 @@
   <RM_Wreckage_Setting_Hazards>Wreck hazards</RM_Wreckage_Setting_Hazards>
   <RM_Wreckage_Setting_Hazards_Tip>Some wrecks are dangerous to strip: a colonist who carefully deconstructs an irradiated wreck takes a dose of toxic buildup. Off: salvage never harms the salvager. The wrecks and their loot stay the same either way.</RM_Wreckage_Setting_Hazards_Tip>
   <RM_Wreckage_WreckFallMessage>Wreckage is falling from the sky. It will be salvageable once it lands.</RM_Wreckage_WreckFallMessage>
-  <RM_Wreckage_InspectLootTier>Salvage: {0}</RM_Wreckage_InspectLootTier>
-  <RM_Wreckage_InspectNothingInside>Salvage: picked clean, nothing inside</RM_Wreckage_InspectNothingInside>
-  <RM_Wreckage_InspectHazard>Stripping it carefully gives the salvager {0}</RM_Wreckage_InspectHazard>
+  <RM_Wreckage_InspectNothingInside>Everything worth carrying is gone.</RM_Wreckage_InspectNothingInside>
   <RM_Wreckage_Tier_Scrap>scrap</RM_Wreckage_Tier_Scrap>
   <RM_Wreckage_Tier_Hull>hull parts</RM_Wreckage_Tier_Hull>
   <RM_Wreckage_Tier_Tank>tankage</RM_Wreckage_Tier_Tank>
   <RM_Wreckage_Tier_Carapace>droid parts</RM_Wreckage_Tier_Carapace>
   <RM_Wreckage_Tier_Sealed>sealed, intact parts</RM_Wreckage_Tier_Sealed>
+
+  <!-- What a person sees in the wreck, one line per loot tier -->
+  <RM_Wreckage_Pane_Wreck_Scrap>Bent plate and loose bolts, nothing better.</RM_Wreckage_Pane_Wreck_Scrap>
+  <RM_Wreckage_Pane_Wreck_Hull>Good plate, under the scorch marks.</RM_Wreckage_Pane_Wreck_Hull>
+  <RM_Wreckage_Pane_Wreck_Tank>A tank inside still sloshes when you knock on it.</RM_Wreckage_Pane_Wreck_Tank>
+  <RM_Wreckage_Pane_Wreck_Carapace>Jointed fingers stick out of the wreckage.</RM_Wreckage_Pane_Wreck_Carapace>
+  <RM_Wreckage_Pane_Wreck_Sealed>One hatch never opened. The seal is still bright.</RM_Wreckage_Pane_Wreck_Sealed>
+  <RM_Wreckage_Pane_Wreck_Poison>It stings the back of your throat.</RM_Wreckage_Pane_Wreck_Poison>
+
+  <!-- Information card of a wreck -->
+  <RM_Wreckage_Card_Holds_Label>Holds</RM_Wreckage_Card_Holds_Label>
+  <RM_Wreckage_Card_Holds_Report>What a crew can expect to bring out of it, on top of the plate, when it takes the wreck apart with care. A smashed wreck gives none of it.</RM_Wreckage_Card_Holds_Report>
+  <RM_Wreckage_Card_Holds_Nothing>nothing</RM_Wreckage_Card_Holds_Nothing>
+  <RM_Wreckage_Card_Poison_Label>Stripping it with care</RM_Wreckage_Card_Poison_Label>
+  <RM_Wreckage_Card_Poison_Value>gives {0}</RM_Wreckage_Card_Poison_Value>
+  <RM_Wreckage_Card_Poison_Report>Whoever does the careful work takes in some of what leaked.</RM_Wreckage_Card_Poison_Report>
+  <RM_Wreckage_Card_Rare_Label>A rare find</RM_Wreckage_Card_Rare_Label>
+  <RM_Wreckage_Card_Rare_Value>about 1 in {0}</RM_Wreckage_Card_Rare_Value>
+  <RM_Wreckage_Card_Rare_Report>The chance that careful work brings out something better than the rest.</RM_Wreckage_Card_Rare_Report>
+  <RM_Wreckage_Card_Rare_BySkill>It grows with skill in construction: about 1 in {0} for a worker with none, 1 in {1} for a master.</RM_Wreckage_Card_Rare_BySkill>
 </LanguageData>

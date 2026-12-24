@@ -65,6 +65,8 @@ namespace RimMandrake.Wreckage
         }
     }
 
+    // ONE_CLICK_KEYS: RM_Wreckage_Pane_Wreck_*
+    // ONE_CLICK_KEYS: RM_Wreckage_Tier_*
     public class RM_CompSalvageLoot : ThingComp
     {
         public RM_CompProperties_SalvageLoot Props => (RM_CompProperties_SalvageLoot)props;
@@ -149,13 +151,45 @@ namespace RimMandrake.Wreckage
             {
                 return "RM_Wreckage_InspectNothingInside".Translate().Resolve();
             }
-            string tier = ("RM_Wreckage_Tier_" + Props.lootTier).Translate().Resolve();
-            string s = "RM_Wreckage_InspectLootTier".Translate(tier).Resolve();
-            if (Props.salvageHediff != null && RM_WreckageSettings.wreckHazards)
+            string s = ("RM_Wreckage_Pane_Wreck_" + Props.lootTier).Translate().Resolve();
+            return PoisonsSalvager ? s + "\n" + "RM_Wreckage_Pane_Wreck_Poison".Translate().Resolve() : s;
+        }
+
+        private bool PoisonsSalvager => Props.salvageHediff != null && RM_WreckageSettings.wreckHazards;
+
+        // The card names what the pane only shows: the tier, the dose and the odds.
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (RM_WreckageSettings.SalvageLootActive)
             {
-                s += "\n" + "RM_Wreckage_InspectHazard".Translate(Props.salvageHediff.label).Resolve();
+                string holds = Props.noLoot ? "RM_Wreckage_Card_Holds_Nothing".Translate().Resolve()
+                    : ("RM_Wreckage_Tier_" + Props.lootTier).Translate().Resolve();
+                yield return RM_PaneText.Row(parent, "RM_Wreckage_Card_Holds_Label".Translate(), holds,
+                    "RM_Wreckage_Card_Holds_Report".Translate(), 0);
+                if (!Props.noLoot && Props.rareChance > 0f && Props.RareMaker != null)
+                {
+                    string report = "RM_Wreckage_Card_Rare_Report".Translate().Resolve();
+                    if (RM_WreckageSettings.skillScalesRare)
+                    {
+                        report += " " + "RM_Wreckage_Card_Rare_BySkill".Translate(
+                            OneIn(RM_WreckageKernel.RareChance(Props.rareChance, true, true, 0)),
+                            OneIn(RM_WreckageKernel.RareChance(Props.rareChance, true, true, SkillRecord.MaxLevel))).Resolve();
+                    }
+                    yield return RM_PaneText.Row(parent, "RM_Wreckage_Card_Rare_Label".Translate(),
+                        "RM_Wreckage_Card_Rare_Value".Translate(OneIn(Props.rareChance)), report, 1);
+                }
             }
-            return s;
+            if (PoisonsSalvager)
+            {
+                yield return RM_PaneText.Row(parent, "RM_Wreckage_Card_Poison_Label".Translate(),
+                    "RM_Wreckage_Card_Poison_Value".Translate(Props.salvageHediff.label), "RM_Wreckage_Card_Poison_Report".Translate(), 2);
+            }
+        }
+
+        /// <summary>5% as "20", for "1 in 20".</summary>
+        private static string OneIn(float chance)
+        {
+            return Mathf.Max(1, Mathf.RoundToInt(1f / chance)).ToString();
         }
     }
 }

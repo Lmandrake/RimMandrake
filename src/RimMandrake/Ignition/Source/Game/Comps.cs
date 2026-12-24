@@ -16,6 +16,8 @@ namespace RimMandrake.Ignition
         public Color tailColor = new Color(0.95f, 0.45f, 0.15f);
         public Vector3 pivotOffset = new Vector3(0f, 0f, 0.35f);
         public bool drawTail = true;
+        /// <summary>What this reader is seen to do in a calm: Slack (cloth), Vane (metal), Still (anything else).</summary>
+        public string calmLook = "Still";
 
         public CompProperties_WindReader() { compClass = typeof(RM_CompWindReader); }
     }
@@ -68,9 +70,29 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref lean, "lean");
         }
 
+        // ONE_CLICK_KEYS: RM_Ignition_Pane_Wind_*, RM_Ignition_Point_*
         public override string CompInspectStringExtra()
         {
-            return lean <= 0.001f ? "Wind: calm (slack)" : "Wind: toward " + facingDeg.ToString("0") + "°, lean " + lean.ToStringPercent();
+            string look = RM_WindReaderRule.PaneState(lean);
+            if (look == "Calm") return ("RM_Ignition_Pane_Wind_Calm_" + Props.calmLook).Translate().Resolve();
+            return ("RM_Ignition_Pane_Wind_" + look).Translate(TowardWord()).Resolve();
+        }
+
+        private string TowardWord() => ("RM_Ignition_Point_" + RM_WindReaderRule.PointName(facingDeg)).Translate().Resolve();
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry e in base.SpecialDisplayStats() ?? new List<StatDrawEntry>()) yield return e;
+            if (RM_WindReaderRule.PaneState(lean) == "Calm")
+            {
+                yield return RM_PaneText.Row(parent, "RM_Ignition_Wind_Strength_Label".Translate(), "RM_Ignition_Wind_StrengthCalm_Value".Translate(),
+                    "RM_Ignition_Wind_Strength_Report".Translate(), 1);
+                yield break;
+            }
+            yield return RM_PaneText.Row(parent, "RM_Ignition_Wind_Toward_Label".Translate(),
+                "RM_Ignition_Wind_Toward_Value".Translate(TowardWord(), facingDeg.ToString("0")), "RM_Ignition_Wind_Toward_Report".Translate(), 0);
+            yield return RM_PaneText.Row(parent, "RM_Ignition_Wind_Strength_Label".Translate(), lean.ToStringPercent(),
+                "RM_Ignition_Wind_Strength_Report".Translate(), 1);
         }
     }
 

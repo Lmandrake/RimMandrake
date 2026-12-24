@@ -30,7 +30,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>RM_HalfExtractedCore</defName>
     <label>half-extracted core</label>
-    <description>A reactor fuel core, cut half-free of whatever ruin it powered and never finished. Clamp scars ring its casing where a Junker's extraction rig bit in, and the seals the rig was meant to close are still open. It is valuable fuel to anyone mad enough to run it, and it gives off a slow poison to everyone standing near it until it is locked away in a lead-lined cask bay.</description>
+    <description>A reactor fuel core, cut half-free of the ruin it powered and then left. Clamp scars ring its casing where a Junker's rig bit in, and the seals the rig was meant to close still stand open. It is good fuel for anyone mad enough to run it. Until then it gives a slow poison to everyone who works or sleeps near it, and no one feels the first dose. Aching teeth and a taste of metal are the only warning. A crew learns to carry it straight to a lead-lined cask bay and shut the door.</description>
     <graphicData>
       <texPath>Things/Item/Resource/RM_HalfExtractedCore/RM_HalfExtractedCore</texPath>
       <graphicClass>Graphic_Single</graphicClass>

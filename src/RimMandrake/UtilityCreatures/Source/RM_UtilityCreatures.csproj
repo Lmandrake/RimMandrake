@@ -43,6 +43,7 @@
     <Compile Include="UtilityCreaturesMod.cs" />
     <Compile Include="RM_MapComponent_UtilitySigns.cs" />
     <Compile Include="RM_CompUtilityCreature.cs" />
+    <Compile Include="RM_PaneText.cs" />
     <Compile Include="RM_Designator_UtilityCommand.cs" />
     <Compile Include="RM_JobGivers.cs" />
     <Compile Include="RM_JobDrivers.cs" />

@@ -13,7 +13,7 @@
   <ThingDef ParentName="BuildingNaturalBase">
     <defName>RM_ToxicVent</defName>
     <label>toxic geyser</label>
-    <description>A volatile fissure that periodically spews noxious green gas, poisoning the air and sickening anything that breathes it.</description>
+    <description>A crack in the rock with something poisonous a long way below it. For most of the day it does nothing at all. Then it blows, for an hour or so, and thick green gas rolls out over the ground and sickens whatever breathes it. It keeps no hours, so nobody can say when. A crew learns that a quiet one is only waiting, and builds its beds well away.</description>
     <graphicData>
       <texPath>Things/Building/RM_ToxicVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -38,6 +38,8 @@
     <comps>
       <li Class="RimMandrake.TileFeatures.RM_CompProperties_GeyserGas">
         <gasType>ToxGas</gasType>
+        <blowingKey>RM_TileFeatures_Pane_ToxicVent_Blowing</blowingKey>
+        <quietKey>RM_TileFeatures_Pane_ToxicVent_Quiet</quietKey>
         <activeTicksRange>1500~3000</activeTicksRange>
         <inactiveTicksRange>30000~90000</inactiveTicksRange>
         <gasPerRareTick>1020</gasPerRareTick>
@@ -48,7 +50,7 @@
   <ThingDef ParentName="BuildingNaturalBase">
     <defName>RM_RotstinkVent</defName>
     <label>rotstink geyser</label>
-    <description>A foul geyser that intermittently belches clouds of corpse-born miasma, choking the air with the stench of decay.</description>
+    <description>A hole in the ground that breathes out the smell of the dead. Something rots far below it, more of it than anyone cares to think about, and from time to time the air down there comes up all at once. The cloud hangs for an hour or so, chokes whoever stands in it, and thins away. Between times it is only a hole. A crew learns not to trust the quiet, and does not build a kitchen beside it.</description>
     <graphicData>
       <texPath>Things/Building/RM_RotstinkVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -73,6 +75,8 @@
     <comps>
       <li Class="RimMandrake.TileFeatures.RM_CompProperties_GeyserGas">
         <gasType>RotStink</gasType>
+        <blowingKey>RM_TileFeatures_Pane_RotstinkVent_Blowing</blowingKey>
+        <quietKey>RM_TileFeatures_Pane_RotstinkVent_Quiet</quietKey>
         <activeTicksRange>1500~3000</activeTicksRange>
         <inactiveTicksRange>30000~90000</inactiveTicksRange>
         <gasPerRareTick>1020</gasPerRareTick>
@@ -83,7 +87,7 @@
   <ThingDef ParentName="BuildingNaturalBase">
     <defName>RM_SmokeVent</defName>
     <label>smoke geyser</label>
-    <description>A smoldering fissure that intermittently exhales thick, acrid smoke, reducing visibility and choking the lungs.</description>
+    <description>A crack with a fire somewhere under it that nobody has ever seen. The smoke gathers below until the ground cannot hold it, and then it comes out thick and bitter for an hour or so. It blinds everyone in it, friend and enemy alike, and it catches in the lungs. Then it stops, for half a day or longer. A crew learns not to set a guard post beside it, where one breath of smoke would leave it blind.</description>
     <graphicData>
       <texPath>Things/Building/RM_SmokeVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -108,6 +112,8 @@
     <comps>
       <li Class="RimMandrake.TileFeatures.RM_CompProperties_GeyserGas">
         <gasType>BlindSmoke</gasType>
+        <blowingKey>RM_TileFeatures_Pane_SmokeVent_Blowing</blowingKey>
+        <quietKey>RM_TileFeatures_Pane_SmokeVent_Quiet</quietKey>
         <activeTicksRange>1500~3000</activeTicksRange>
         <inactiveTicksRange>30000~90000</inactiveTicksRange>
         <gasPerRareTick>1020</gasPerRareTick>

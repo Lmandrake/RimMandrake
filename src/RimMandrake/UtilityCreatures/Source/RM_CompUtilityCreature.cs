@@ -620,21 +620,51 @@ namespace RimMandrake.UtilityCreatures
 			return RM_NatureKernel.PickFellerAct(snap, false, felledMemory.RecentDefs, cells, Rand.Value, Rand.Int);
 		}
 
+		// ONE_CLICK_KEYS: RM_UtilityCreatures_Pane_*
 		public override string CompInspectStringExtra()
 		{
 			int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
-			var lines = new List<string>(2);
-			string cmdLine = commandRecord.InspectSummary(now);
-			if (!string.IsNullOrEmpty(cmdLine))
+			bool downedNow = Animal != null && Animal.Downed;
+			int cellsLeft = commandRecord.RemainingCells.Count;
+			string state = commandRecord.PaneKey(now, downedNow, OwnActStillTold(now));
+			if (state == null)
 			{
-				lines.Add(cmdLine);
+				return null;
 			}
-			if (!string.IsNullOrEmpty(lastNatureActText) && lastNatureActTick >= 0
-				&& (now - lastNatureActTick) <= RM_MapComponent_UtilitySigns.SignLifetimeTicks)
+			return ("RM_UtilityCreatures_Pane_" + state).Translate(RM_PaneText.NumberWord(cellsLeft)).Resolve();
+		}
+
+		/// <summary>The animal's own last act while its sign on the ground still stands; None after that.</summary>
+		private RM_NatureActKind OwnActStillTold(int now)
+		{
+			return lastNatureActTick >= 0 && (now - lastNatureActTick) <= RM_MapComponent_UtilitySigns.SignLifetimeTicks
+				? RM_NatureKernel.ActOfAnimalMote(lastNatureActText)
+				: RM_NatureActKind.None;
+		}
+
+		// ONE_CLICK_KEYS: RM_UtilityCreatures_Card_WorkOrdered_*, RM_UtilityCreatures_Card_LastOrder_*, RM_UtilityCreatures_Card_OwnAct_*
+		public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+		{
+			int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
+			if (commandRecord.Active)
 			{
-				lines.Add("Last own act: " + lastNatureActText);
+				yield return RM_PaneText.Row(parent, "RM_UtilityCreatures_Card_WorkOrdered_Label".Translate(),
+					("RM_UtilityCreatures_Card_WorkOrdered_" + commandRecord.Kind).Translate(commandRecord.RemainingCells.Count),
+					"RM_UtilityCreatures_Card_WorkOrdered_Report".Translate(), 0);
 			}
-			return lines.Count > 0 ? string.Join("\n", lines) : null;
+			else if (commandRecord.GiveUpStillTold(now))
+			{
+				yield return RM_PaneText.Row(parent, "RM_UtilityCreatures_Card_LastOrder_Label".Translate(),
+					("RM_UtilityCreatures_Card_LastOrder_" + commandRecord.LastGiveUpReason).Translate(),
+					"RM_UtilityCreatures_Card_LastOrder_Report".Translate(), 1);
+			}
+			RM_NatureActKind own = OwnActStillTold(now);
+			if (own != RM_NatureActKind.None)
+			{
+				yield return RM_PaneText.Row(parent, "RM_UtilityCreatures_Card_OwnAct_Label".Translate(),
+					("RM_UtilityCreatures_Card_OwnAct_" + own).Translate(),
+					"RM_UtilityCreatures_Card_OwnAct_Report".Translate(RM_MapComponent_UtilitySigns.SignLifetimeTicks / GenDate.TicksPerDay), 2);
+			}
 		}
 
 		public override void PostExposeData()

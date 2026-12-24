@@ -15,10 +15,10 @@
 
   <RM_Acoustic_PulseLabel>Sound the ground</RM_Acoustic_PulseLabel>
   <RM_Acoustic_PulseDesc>Fire a sounding pulse through the hull and listen to what the ground gives back. The reply is drawn over the map as broad bands of likelihood for a few hours.</RM_Acoustic_PulseDesc>
-  <RM_Acoustic_Disabled>Acoustic sounding is switched off in Mod Settings.</RM_Acoustic_Disabled>
+  <RM_Acoustic_Disabled>It is switched off in the mod settings.</RM_Acoustic_Disabled>
   <RM_Acoustic_NoPower>No power.</RM_Acoustic_NoPower>
-  <RM_Acoustic_NotOnShip>The sounder must stand on the substructure of a landed gravship.</RM_Acoustic_NotOnShip>
-  <RM_Acoustic_Cooldown>Transducer settling: ready in {0}.</RM_Acoustic_Cooldown>
+  <RM_Acoustic_NotOnShip>It must stand on the deck of a landed gravship.</RM_Acoustic_NotOnShip>
+  <RM_Acoustic_Cooldown>The deck plates still hum from the last pulse. {0} until the next.</RM_Acoustic_Cooldown>
   <RM_Acoustic_Ready>Ready to sound.</RM_Acoustic_Ready>
 
   <RM_Acoustic_LetterLabel>Sounding reading</RM_Acoustic_LetterLabel>
@@ -28,4 +28,9 @@
   <RM_Acoustic_TierFaint>a faint return</RM_Acoustic_TierFaint>
   <RM_Acoustic_TierModerate>a clear return</RM_Acoustic_TierModerate>
   <RM_Acoustic_TierStrong>a strong return</RM_Acoustic_TierStrong>
+
+  <!-- Information card of the sounder -->
+  <RM_Acoustic_Card_Rest_Label>Between two pulses</RM_Acoustic_Card_Rest_Label>
+  <RM_Acoustic_Card_Rest_Value>{0} hours</RM_Acoustic_Card_Rest_Value>
+  <RM_Acoustic_Card_Rest_Report>The transducer must settle and the sounder fall quiet before it can listen again. The hours are set in the mod settings.</RM_Acoustic_Card_Rest_Report>
 </LanguageData>

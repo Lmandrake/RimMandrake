@@ -392,6 +392,54 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 			Program.Assert(laterReload.LastGiveUpReason == RM_GiveUpReason.None && laterReload.InspectSummary(5400) == null,
 				"a load must not bring the cleared give-up back");
 
+			// The pane's one line: the order at work, else why the last one was dropped, else the animal's own last act.
+			var pane = new RM_CommandRecord();
+			var told = new List<string>();
+			Program.Assert(pane.PaneKey(0, false, RM_NatureActKind.None) == null, "an animal with nothing to tell has no pane line");
+			foreach (RM_NatureActKind act in System.Enum.GetValues(typeof(RM_NatureActKind)))
+			{
+				casesRead++;
+				Program.Assert(RM_NatureKernel.ActOfAnimalMote(act == RM_NatureActKind.None ? "" : RM_NatureKernel.FormatAnimalMote(act)) == act,
+					"the saved mote text must name its act: " + act);
+				if (act == RM_NatureActKind.None) continue;
+				told.Add(pane.PaneKey(0, false, act));
+				Program.Assert(told[told.Count - 1] == "Beast_Own_" + act, "own act " + act + " told as " + told[told.Count - 1]);
+			}
+			pane.Accept(RM_CommandKind.DigPit, area2, 4, 100);
+			told.Add(pane.PaneKey(100, false, RM_NatureActKind.DiggerPit));
+			Program.Assert(told[told.Count - 1] == "Digger_Digging", "the order at work comes before its own act");
+			pane.MarkCellDone(new RM_CellPos(9, 9));
+			told.Add(pane.PaneKey(100, false, RM_NatureActKind.None));
+			Program.Assert(told[told.Count - 1] == "Digger_DiggingLast", "one cell left has its own line");
+			pane.Accept(RM_CommandKind.ClearTrees, area2, 0, 200);
+			told.Add(pane.PaneKey(200, false, RM_NatureActKind.None));
+			pane.MarkCellDone(new RM_CellPos(9, 9));
+			told.Add(pane.PaneKey(200, false, RM_NatureActKind.None));
+			pane.ClearActive();
+			told.Add(pane.PaneKey(200, false, RM_NatureActKind.FellerCutTree));
+			Program.Assert(told[told.Count - 1] == "Beast_GaveUp_ReplacedByNewCommand", "a replaced order is told when the newer one is cleared unfinished");
+			pane.Accept(RM_CommandKind.DigPit, area2, 4, 250);
+			pane.Accept(RM_CommandKind.ClearTrees, area2, 0, 260);
+			pane.MarkCellDone(new RM_CellPos(9, 9));
+			pane.MarkCellDone(new RM_CellPos(10, 9));
+			Program.Assert(pane.PaneKey(270, false, RM_NatureActKind.FellerCutTree) == "Beast_Own_FellerCutTree",
+				"a finished newer order leaves nothing to tell of the replaced one");
+			foreach (RM_GiveUpReason why in System.Enum.GetValues(typeof(RM_GiveUpReason)))
+			{
+				if (why == RM_GiveUpReason.None || why == RM_GiveUpReason.Completed || why == RM_GiveUpReason.ReplacedByNewCommand) continue;
+				casesRead++;
+				pane = new RM_CommandRecord();
+				pane.Accept(RM_CommandKind.DigPit, area2, 4, 300);
+				pane.Interrupt(why, 300, out _, out _);
+				told.Add(pane.PaneKey(300 + RM_CommandRecord.GiveUpShowTicks, true, RM_NatureActKind.DiggerPit));
+				Program.Assert(told[told.Count - 1] == "Beast_GaveUp_" + why, "give-up " + why + " told as " + told[told.Count - 1]);
+				Program.Assert(pane.PaneKey(301 + RM_CommandRecord.GiveUpShowTicks, true, RM_NatureActKind.DiggerPit) == "Beast_Own_DiggerPit",
+					"after a day the give-up makes room for its own act");
+				if (why == RM_GiveUpReason.Downed) told.Add(pane.PaneKey(300, false, RM_NatureActKind.None));
+			}
+			Program.Assert(told.Contains("Beast_GaveUp_Recovered"), "an animal on its feet again must not read as lying there");
+			// Its words: selftest_utilitycreatures_order_kernel.py compares these states with the shipped Keyed file.
+
 			// An animal that stands ON the square it is to dig steps beside it first (found live, sitting of 2026-12-10:
 			// the digger dug the square under its feet to depth 6, stood in a pit deeper than it climbs, and every later
 			// command read AreaUnreachable). The four squares beside it, in a fixed order.

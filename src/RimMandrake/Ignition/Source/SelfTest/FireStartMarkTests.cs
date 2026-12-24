@@ -65,6 +65,35 @@ namespace RimMandrake.Ignition.SelfTest
                 Console.WriteLine("  fire_start_mark/all_five_causes_read_plainly_and_distinctly: 6 distinct cause texts verified");
             });
 
+            t.RunCase("fire_start_mark/every_cause_has_its_own_pane_words_and_no_code_name_gets_in", () =>
+            {
+                void Words(string cause, string actor, string want, string wantName)
+                {
+                    string got = RM_BurnRecordKernel.CauseWords(cause, actor, out string name);
+                    TestRunner.AssertEqual(want, got, $"words for {cause}/{actor}");
+                    TestRunner.AssertEqual(wantName ?? "(none)", name ?? "(none)", $"name for {cause}/{actor}");
+                }
+                Words("lightning", "unknown", "Lightning", null);
+                Words("flashstorm", "Ada", "Lightning", null);
+                Words("hot_blast", "unknown", "Blast", null);
+                Words("hot_blast", "boomrat", "BlastNamed", "boomrat");
+                Words("fire_order", "unknown", "Order", null);
+                Words("fire_order", "Ada", "OrderNamed", "Ada");
+                Words("declared_device", "unknown", "Device", null);
+                Words("declared_device", "Torch lamp", "DeviceNamed", "Torch lamp");
+                Words("declared_device", "RM_IgnitionFixture_DeclaredIgniter", "Device", null);
+                Words("attached", "", "Creature", null);
+                Words("attached", "fire-hawk", "CreatureNamed", "fire-hawk");
+                Words("burn_query", "PyrelandsClock", "Incoming", null);
+                Words("vanilla", "unknown", "Unknown", null);
+                Words(null, null, "Unknown", null);
+                Words("othermod_silent_id", "OtherModClock", "Unknown", null);
+                Words("othermod_silent_id", "fire-hawk", "UnknownNamed", "fire-hawk");
+                TestRunner.AssertTrue(RM_BurnRecordKernel.DeclareCause("othermod_pane_burn", "a wildfire on the wind"), "words declared");
+                Words("othermod_pane_burn", "OtherModClock", "Declared", "a wildfire on the wind");
+                Console.WriteLine("  fire_start_mark/every_cause_has_its_own_pane_words_and_no_code_name_gets_in: 17 cases");
+            });
+
             t.RunCase("fire_start_mark/label_beside_the_mark_names_the_cause_in_a_few_words", () =>
             {
                 // The user's walk of 2026-12-12: nobody found a mark. The words drawn beside the mark are the cause alone.

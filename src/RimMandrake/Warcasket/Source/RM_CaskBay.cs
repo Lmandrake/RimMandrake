@@ -66,9 +66,22 @@ namespace RimMandrake.Warcasket
         {
             if (!ShieldingActive)
             {
-                return "Shielding disabled in Mod Settings: stored casks behave as they would anywhere.";
+                return "RM_Warcasket_Pane_CaskBay_Off".Translate().Resolve();
             }
-            return "Lead-lined: stored casks neither dissolve nor dose.";
+            return "RM_Warcasket_Pane_CaskBay_Working".Translate().Resolve();
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            bool on = ShieldingActive;
+            string offValue = "RM_Warcasket_Card_BayOff_Value".Translate().Resolve();
+            string offReport = "RM_Warcasket_Card_BayOff_Report".Translate().Resolve();
+            yield return RM_PaneText.Row("RM_Warcasket_Card_BayCasks_Label".Translate(),
+                on ? "RM_Warcasket_Card_BayCasks_Value".Translate().Resolve() : offValue,
+                on ? "RM_Warcasket_Card_BayCasks_Report".Translate().Resolve() : offReport, 0);
+            yield return RM_PaneText.Row("RM_Warcasket_Card_BayCores_Label".Translate(),
+                on ? "RM_Warcasket_Card_BayCores_Value".Translate().Resolve() : offValue,
+                on ? "RM_Warcasket_Card_BayCores_Report".Translate().Resolve() : offReport, 1);
         }
 
         // True when the thing (or whatever holds it) sits on a cell of a
@@ -162,9 +175,29 @@ namespace RimMandrake.Warcasket
             {
                 return null;
             }
-            return RM_CompCaskShielding.IsShielded(parent)
-                ? "Shielded in a cask bay: no dose."
-                : "Unshielded: doses everyone within " + Props.radius.ToString("0") + " cells.";
+            if (RM_CompCaskShielding.IsShielded(parent))
+            {
+                return "RM_Warcasket_Pane_Core_InBay".Translate().Resolve();
+            }
+            string s = "RM_Warcasket_Pane_Core_Open".Translate().Resolve();
+            // With the shielding switched off a bay would not help, so the pane does not send anyone to one.
+            return RM_CompCaskShielding.ShieldingActive ? s + "\n" + "RM_Warcasket_Pane_Core_Belongs".Translate().Resolve() : s;
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!RM_WarcasketKernel.DoseActive(RM_WarcasketSettings.masterEnabled, RM_WarcasketSettings.coreDoseEnabled))
+            {
+                yield break;
+            }
+            yield return RM_PaneText.Row("RM_Warcasket_Card_CorePoisons_Label".Translate(),
+                "RM_Warcasket_Card_CorePoisons_Value".Translate(Props.radius.ToString("0.#")),
+                "RM_Warcasket_Card_CorePoisons_Report".Translate(), 0);
+            if (RM_CompCaskShielding.ShieldingActive)
+            {
+                yield return RM_PaneText.Row("RM_Warcasket_Card_CoreInBay_Label".Translate(),
+                    "RM_Warcasket_Card_CoreInBay_Value".Translate(), "RM_Warcasket_Card_CoreInBay_Report".Translate(), 1);
+            }
         }
 
         public override void PostExposeData()

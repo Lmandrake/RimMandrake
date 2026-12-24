@@ -98,6 +98,7 @@
     <Compile Include="Game\Wind.cs" />
     <Compile Include="RM_IgnitionSettings.cs" />
     <Compile Include="RM_IgnitionMod.cs" />
+    <Compile Include="RM_PaneText.cs" />
   </ItemGroup>
 
   <ItemGroup>

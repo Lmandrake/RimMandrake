@@ -292,6 +292,29 @@ namespace RimMandrake.Ignition
             return FormatCause(cause, actor).TrimEnd('.');
         }
 
+        /// <summary>Which words the pane and the card use for what lit the fire: Lightning, Blast, Order, Device, Creature,
+        /// Incoming, Unknown, each with "Named" after it when `name` is set (the last two never), or Declared. `name` is what
+        /// goes in the words, or null; a code name is never given. The pane has no named words for a blast or an order.</summary>
+        public static string CauseWords(string cause, string actor, out string name)
+        {
+            name = DeclaredFor(cause);
+            if (name != null) return "Declared";
+            string c = NormalizeCause(cause);
+            string a = NormalizeActor(actor);
+            if (a != "unknown" && IsPlayerWords(a)) name = a;
+            string named = name != null ? "Named" : "";
+            switch (c)
+            {
+                case "lightning": name = null; return "Lightning";
+                case "blast": return "Blast" + named;
+                case "order": return "Order" + named;
+                case "device": return "Device" + named;
+                case "creature": return "Creature" + named;
+                case "incoming_fire": name = null; return "Incoming";
+                default: return "Unknown" + named;
+            }
+        }
+
         public static string FormatInspect(string cause, string actor, int burnedCells)
         {
             string line = FormatCause(cause, actor);

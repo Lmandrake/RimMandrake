@@ -47,7 +47,8 @@ namespace RimMandrake.Warcasket
         }
 
         /// <summary>One hazard alone is exactly what the suit is built to shrug off: only a stack of two or more can fail it.</summary>
-        public static bool CanFail(int hazards) { return hazards >= 2; }
+        public const int HazardsToFail = 2;
+        public static bool CanFail(int hazards) { return hazards >= HazardsToFail; }
 
         /// <summary>Chance per check once two or more hazards stack: the base for two, one extra step per hazard beyond, up to 1.6x for a
         /// wrecked suit, clamped to a probability.</summary>

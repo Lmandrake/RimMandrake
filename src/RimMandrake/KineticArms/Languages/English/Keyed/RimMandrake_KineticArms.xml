@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- One click on the pulse cannon -->
+  <RM_KineticArms_Pane_PulseCannon_Empty>It is empty, and quiet.</RM_KineticArms_Pane_PulseCannon_Empty>
+  <RM_KineticArms_Pane_PulseCannon_HoldsOne>It holds one pulse.</RM_KineticArms_Pane_PulseCannon_HoldsOne>
+  <RM_KineticArms_Pane_PulseCannon_Holds>It holds {0} pulses.</RM_KineticArms_Pane_PulseCannon_Holds>
+  <RM_KineticArms_Pane_PulseCannon_FullOne>It holds its one pulse, and it hums.</RM_KineticArms_Pane_PulseCannon_FullOne>
+  <RM_KineticArms_Pane_PulseCannon_Full>It holds all {0} pulses, and it hums.</RM_KineticArms_Pane_PulseCannon_Full>
+
+  <!-- Counts in words for the pane; above twelve the pane uses digits. -->
+  <RM_KineticArms_Number_0>zero</RM_KineticArms_Number_0>
+  <RM_KineticArms_Number_1>one</RM_KineticArms_Number_1>
+  <RM_KineticArms_Number_2>two</RM_KineticArms_Number_2>
+  <RM_KineticArms_Number_3>three</RM_KineticArms_Number_3>
+  <RM_KineticArms_Number_4>four</RM_KineticArms_Number_4>
+  <RM_KineticArms_Number_5>five</RM_KineticArms_Number_5>
+  <RM_KineticArms_Number_6>six</RM_KineticArms_Number_6>
+  <RM_KineticArms_Number_7>seven</RM_KineticArms_Number_7>
+  <RM_KineticArms_Number_8>eight</RM_KineticArms_Number_8>
+  <RM_KineticArms_Number_9>nine</RM_KineticArms_Number_9>
+  <RM_KineticArms_Number_10>ten</RM_KineticArms_Number_10>
+  <RM_KineticArms_Number_11>eleven</RM_KineticArms_Number_11>
+  <RM_KineticArms_Number_12>twelve</RM_KineticArms_Number_12>
+
+  <!-- Information card of the pulse cannon -->
+  <RM_KineticArms_Card_PulseHolds_Label>Holds</RM_KineticArms_Card_PulseHolds_Label>
+  <RM_KineticArms_Card_PulseHolds_Value>{0} pulses</RM_KineticArms_Card_PulseHolds_Value>
+  <RM_KineticArms_Card_PulseHolds_Report>How many shots it stores. Each burst spends one, and an empty cannon picks no target until it has charged again.</RM_KineticArms_Card_PulseHolds_Report>
+  <RM_KineticArms_Card_PulseRefill_Label>Stores a new pulse</RM_KineticArms_Card_PulseRefill_Label>
+  <RM_KineticArms_Card_PulseRefill_Value>every {0} seconds</RM_KineticArms_Card_PulseRefill_Value>
+  <RM_KineticArms_Card_PulseRefill_Report>It draws its pulses from the power grid. Without power it stores nothing.</RM_KineticArms_Card_PulseRefill_Report>
+</LanguageData>

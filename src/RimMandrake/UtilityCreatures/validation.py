@@ -919,7 +919,7 @@ def _read_command_yard(S, staged, mark):
     sd_h = _state(b, dig["nid"])
     S.notes["hungry_digger"] = sd_h
     S.claim("given_up.hunger_drops", dig2.get("accepted") == "True" and sd_h.get("activeCmd") == "False"
-            and sd_h.get("giveUp") == "Hunger" and "hungry" in sd_h.get("inspect", "").lower(),
+            and sd_h.get("giveUp") == "Hunger" and "look for food" in sd_h.get("inspect", "").lower(),
             "after hunger: activeCmd %s giveUp %s inspect %s" % (sd_h.get("activeCmd"), sd_h.get("giveUp"),
                                                                 sd_h.get("inspect")))
     _ready(b, dig)
