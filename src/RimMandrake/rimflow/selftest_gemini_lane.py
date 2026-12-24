@@ -1348,6 +1348,21 @@ def t_a_landed_or_unreceipted_work_desktop_job_holds_no_archmagi_slot():
     assert CL.gemini_slots_held(recs, CL.desktop_landed(claims)) == (2, 3)
 
 
+def t_gemini_work_goes_to_guardian_up_to_its_own_slots():
+    """A sent Gemini job on Guardian holds a slot of Guardian and none of Archmagi's or the Work Desktop's; the plan's
+    placement itself is selftest_work_router.py::t_gemini_overflow_goes_to_guardian_up_to_its_own_slots."""
+    import codex_lane as CL
+    import selftest_work_router as SW
+    recs = {"S1": {"state": "sent", "kind": "gemini", "host": "SteveDesktop", "at": NOW},
+            "S2": {"state": "sent", "kind": "gemini-review", "host": "SteveDesktop", "at": NOW},
+            "S3": {"state": "sent", "kind": "build", "host": "SteveDesktop", "at": NOW},
+            "S4": {"state": "whole_returned", "kind": "gemini", "host": "SteveDesktop", "at": NOW},
+            "A1": {"state": "sent", "kind": "gemini", "at": NOW}}
+    assert CL.gemini_guardian_held(recs) == 2, CL.gemini_guardian_held(recs)
+    assert CL.gemini_slots_held(recs, {}) == (1, 0), CL.gemini_slots_held(recs, {})
+    SW.t_gemini_overflow_goes_to_guardian_up_to_its_own_slots()
+
+
 def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
     """2026-12-08 06:25Z: four Work Desktop jobs had no receipt and rang unknown_run alarms (incident
     refusals-20261208062743). Two of their tickets had already closed in the ledger: one landed through the worker's
@@ -1747,7 +1762,7 @@ def main():
              t_claude_for_mod_builds_counts_a_gemini_try_that_leaves_the_ticket_open,
              t_claude_for_mod_builds_is_on_by_default_and_off_restores_todays_routes,
              t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room,
-             t_the_work_desktop_takes_no_mod_or_live_work,
+             t_the_work_desktop_takes_no_mod_or_live_work, t_gemini_work_goes_to_guardian_up_to_its_own_slots,
              t_an_ordered_gemini_ticket_with_no_check_goes_as_a_whole_job,
              t_one_gemini_ticket_runs_on_one_machine,
              t_a_busy_worker_keeps_its_room_fresh_by_its_claims,

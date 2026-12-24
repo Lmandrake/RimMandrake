@@ -1663,6 +1663,20 @@ def t_the_gemini_repair_resumes_in_the_read_room():
     return unittest.defaultTestLoader.loadTestsFromTestCase(GR.GeminiRepairResumesWhereTheReadRan)
 
 
+def t_the_gemini_reader_runs_on_the_machine_the_router_names():
+    """The cases live beside the Gemini route's tests: the read, the sealed record's machine, the repair."""
+    import sys
+    utils = str(Path(__file__).resolve().parent.parent / "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import selftest_fresh_reader_gemini_route as GR
+    return unittest.TestSuite((
+        GR.GeminiTransport("test_a_read_routed_to_the_other_machine_runs_there_though_agy_is_here"),
+        GR.RouteCases("test_the_sealed_record_names_the_other_machine_that_read"),
+        GR.GeminiPatchBack("test_a_read_that_ran_on_the_other_machine_is_repaired_there_though_agy_is_here"),
+    ))
+
+
 def t_the_gemini_read_and_the_repair_begin_with_a_title():
     return ReaderTests("test_the_gemini_read_and_the_repair_begin_with_a_title")
 
@@ -1761,6 +1775,7 @@ def main():
         t_the_repair_goes_back_to_the_reader_that_sealed(),
         t_the_gemini_reader_runs_where_agy_is(),
         t_the_gemini_repair_resumes_in_the_read_room(),
+        t_the_gemini_reader_runs_on_the_machine_the_router_names(),
         t_the_gemini_read_and_the_repair_begin_with_a_title(),
         t_every_sealed_caller_gets_the_gemini_route(),
         t_when_codex_and_gemini_cannot_look_claude_reads(),
