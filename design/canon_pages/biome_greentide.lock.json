@@ -1,0 +1,218 @@
+{
+ "page": "biome_greentide.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Abundance with teeth: everything grows, and everything sinks. Fight the jungle every day or lose your base to it.\" [DESIGN:46-47]",
+   "sources": {
+    "DESIGN:46-47": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "His line for the experience, picked by card on 2026-10-20: *\"Abundance with teeth: everything grows, and everything",
+      "sinks. Fight the jungle every day or lose your base to it.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is not an oasis. It is an open free-for-all. [DESIGN:40]",
+   "sources": {
+    "DESIGN:40": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "> *\"This is NOT an oasis, it's an open free-for-all.\"* (owner, 2026-09-06)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The jungle is filled with truly intimidating dangers: plants, beasts, diseases and insects. Against them stand tremendous abundance of food, unique medicines, and endless ingredients for cooking. [DESIGN:42-44]",
+   "sources": {
+    "DESIGN:42-44": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "> *\"The jungle should be filled with really intimidating dangers in terms of plants, beasts, diseases, and insects.",
+      "> That should in turn be countered with tremendous food abundance, unique medicines, a seemingly endless possibility",
+      "> for Star Wars cuisine ingredients...\"* (owner, 2026-09-22)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The jungle visibly grows: not like an animal that moves, but plainly bigger as the player watches. [WORDS:12]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-07 01:32Z (ledger, EXPLOSIVE_PLANT_GROWTH_1): \"The jungles should visibly grow. Not like animal movement, but actually visibly getting bigger to the player. That is so cool and intimidating.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Almost no cell is free of lush foliage. It is choked, intimidating to hack through, and very hard to move in. [WORDS:14]",
+   "sources": {
+    "WORDS:14": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-23 03:04Z (ledger, GREENTIDE_BIOME_DENSITY_1): \"There should be virtually no squares uncovered by lush foliage. Choked with foliage. Immediately intimidating to hack through, movement extremely difficult.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its wild trees have bizarre names and are of at least ten kinds, beside the one huge tree. [WORDS:15]",
+   "sources": {
+    "WORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-23 02:32Z (ledger, GREENTIDE_JUNGLE_TREE_ROSTER_1): \"We should have wild jungle trees with bizarre Starwars names. And lots of them, a diversity of perhaps ten types of trees at least. Plus the signature huge tree.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The greatbole is a tree so vast that the game cannot show it. Its trunk is a blob of wood on the map, edged with bark as stone is edged, which a crew mines like rock, tunnels into, and can live inside. The wood slowly heals back. Its crown, above the screen, shades a vast part of the map. [WORDS:10-11] [WORDS:7-8]",
+   "sources": {
+    "WORDS:10-11": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-23 10:51Z (ledger, GREATBOLE_BARK_EDGE_ART_1):",
+      "  > There has been a significant error in communication. Here's what I want. A blob of wood on the map, representing a trunk so vast that you can't even see the tree in the game. The outside edge looks like Bark, the same way that the outside edge of stone or minerals looks different than the inside. And it \"heals\" slowly within itself: wood once removed slowly returns back. The player can carve out tunnels within and even remain inside so long as they continue to mine out the wood. How this became a Deep Drill I have no idea."
+     ]
+    },
+    "WORDS:7-8": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-12-06 19:14Z, on the greatbole (ledger, RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE):",
+      "  > Oh dear. So there's been a vast miscommunication about the Great Arbole. The intention was that the tree would appear to look like a literal \"mineable region of wood\" because the tree is SO BIG that it's trunk is just a large region of the map filled in with wood, essentially \"projecting out of the screen towards the player\". Then, the shade region surrounding the Great Arbole would depict a VAST region of shade from the crown \"above\" the screen for a huge chunk of the map. Instead I'm seeing a large (and unselectable) tree with a big fat trunk and narrow top, with large circles of shade surrounding it in a grid. There had also been a discussion that when the player zooms WAY out on the map, a \"canopy\" view overlays the map, showing the true \"huge region of leaves\" that covers the map, explaining the shade. That was all in the Great Arbole mod, and I understand that's not quite what you're showing me, but I want to make sure that all exists and is properly recorded. Please confirm in that Biome that this is the content recorded. Now... for this shade walk... what subset of that functionality was intended to be shown? I can't imagine it passes. In no situation should there be a large grid of circular shade spots..."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trees throw big patches of shade, with bright sunlit ground between that plainly shines. This holds in every heavily grown biome. [WORDS:19]",
+   "sources": {
+    "WORDS:19": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-10-12 16:35Z, on every jungle (ledger, CANOPY_SHADE_DESIGN_BIG_DARK_PATCHES): \"But the trees above should have shade canopy that produces areas of shade. This is true in the other jungle adjacent heavily vegetated biomes. Big shade patches. A bright sunlit regions should shine and be clearly visible.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its fish are exotic: weird water worms, eels, parasitic moving plants, toothy tadpoles, spiked eels. [WORDS:16]",
+   "sources": {
+    "WORDS:16": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-23 02:32Z (ledger, GREENTIDE_EXOTIC_JUNGLE_FISH_1): \"Create exotic new jungle fish to catch, not base game fish. Weird aquatic worms, eels, parasitic moving plants, toothy tadpoles, spiked eels... get wild\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Very small, numerous wasps boil out of hives fixed to plants. Each is easy to kill and its sting is a small irritation, but many stings add up fast and overwhelm. [WORDS:18]",
+   "sources": {
+    "WORDS:18": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
+     "text": [
+      "- 2026-09-23 06:02Z (ledger, GREENTIDE_WASP_SWARM_1): \"Let's do some very small, numerous wasps that boil out of hives attached to plants. They are easy to kill and sting you for a very small irritating HEDIFF, but multiple stings add up quickly and overwhelm.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is a gallery jungle a few tiles wide along the rivers that fall from the storm peaks, through country under full desert sun. The rivers steam and the steam cannot rise, so a hot fog rolls low over black mud. The crash of falling trees is the sound of the place. It is a destination, not a home: the jungle starts to take the landing site back on the first day. [DESIGN:35-38] [DESIGN:49-54]",
+   "sources": {
+    "DESIGN:35-38": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "A gallery jungle hugging every mile of the rivers that fall off the storm peaks, a ribbon a few tiles wide through",
+      "country that gets full desert sun. The rivers steam all the time and the steam cannot rise, so a hot fog rolls low",
+      "over black mud. Under it everything grows at a speed you can watch, everything eats everything in the open, and",
+      "*\"the crashing of trees — cracked, gnawed, or simply shouldered over — is the background percussion of the place.\"*"
+     ]
+    },
+    "DESIGN:49-54": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "**Seen from the ship, the base is the ship.** The crew does not found a jungle home; it parks a stolen hull in the",
+      "most productive ground on the planet to fill the larder, and the jungle starts taking the landing site back the same",
+      "day. The older sheet already said where Jawa stand in this place: *\"trade, not settlement... crawlers park at the",
+      "band's edge.\"* They have sold both survival kits at that edge all their lives. They have never been inside. An",
+      "earlier design pass put the whole biome in one sentence that needs no change: *\"The Greentide is a destination,",
+      "not a home.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]",
+   "sources": {
+    "VISIT:28": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Greentide | True hardwood: *\"only from a felled greatbole. 'The price gap between the two woods tells the biome's story.'\"* Food, *\"more than any other stop\"*, beside it. | design | 0.1.0 | lost |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): greenwood, weak and smoky and beyond counting, which the desert buys by the crawler-load; resin for sealing and lacquer; the stellock lace, as knowledge; and tame grazers. [DESIGN:309-316]",
+   "sources": {
+    "DESIGN:309-316": {
+     "file": "design/concepts/Greentide/design.md",
+     "text": [
+      "- **Greenwood,** weak, smoky and *\"abundant beyond counting\"*, on a world with almost no trees. *\"The desert buys it",
+      "  by the crawler-load.\"* It leaves green: *\"green wood does not burn; seasoned wood does\"*, and the drying is somebody",
+      "  else's season of work.",
+      "- **True hardwood,** only from a felled greatbole. *\"The price gap between the two woods tells the biome's story.\"*",
+      "- **Resin,** for sealing and lacquer.",
+      "- **A hold full of greenwood,** which is what the crawlers at the band's edge sell fuel for.",
+      "- **The stellock lace,** as knowledge: learned here, crafted anywhere.",
+      "- **Tame grazers,** if the crew wants a living hedge-trimmer aboard."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: raids of giant ants, with ant carapace leather and wall; the lifelong fever-marked state and its immunity (the Frenzy can come back); the Ceded Room and Uprooting rites. [OFF:87]",
+   "sources": {
+    "OFF:87": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** giant ant raids, with the ant carapace leather and wall; the lifelong fever-marked state and its immunity (the Frenzy can come back); the Ceded Room and Uprooting rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: skerrel wasps and their galls; the zrrik, which heals by stabbing; ookala in the crowns and gristle tunnels; the stench grenade; stellock lace; the Frenzy dose; greatbole meditation and the dryad host; greatbole fruit, its products, seed and grubs; the greatbole that can be felled; toxin sealant; and, as ideas, Wildsteam villages, droid enclaves, greatbole dungeons, plants that grab and spit, and steam devils. [OFF:88-89]",
+   "sources": {
+    "OFF:88-89": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** skerrel wasps and their galls; zrrik healing by stabbing; ookala in the crowns and gristle tunnels; stench grenade; stellock lace; the Frenzy dose; Wildsteam villages, droid enclaves and greatbole dungeons (ideas); plants that grab and spit (an idea); steam devils (an idea).",
+      "- **Stays, with no tick on the question:** greatbole meditation and dryad host; greatbole fruit, its products, seed and grubs; the fellable greatbole; toxin sealant."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the greatbole does not stand; it walks. It grows at one end and rots at the other, and so crosses the land over centuries, always up the water. Everything in its path is taken in the same order and still lies somewhere along it, so in the Greentide \"how long ago\" is a distance that a player can pace out. [DEEP:48-51]",
+   "sources": {
+    "DEEP:48-51": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md",
+     "text": [
+      "**The greatbole does not stand. It walks.** It grows at one end and rots at the other, so over the centuries it",
+      "crosses the land: about a pace a year [guess], always up the water. Everything in its path is taken in the same",
+      "order, and everything it took is still somewhere along it, in that order. So in the Greentide \"how long ago\" is a",
+      "distance, and a player can pace it out."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "page": "biome_fever_wood.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A world in the treetops above a black mirror nobody touches. You live on the branches, and the water remembers.\" [WORDS:6-7]",
+   "sources": {
+    "WORDS:6-7": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- 2026-10-20 (picked by card) (`design.md`): \"A world in the treetops above a black mirror nobody touches. You",
+      "  live on the branches, and the water remembers.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Under the water lives the classic Star Wars beast that is too big to enter the screen. It reaches up with tentacles to lash out, grab, and pull under. [DESIGN:54-55]",
+   "sources": {
+    "DESIGN:54-55": {
+     "file": "design/concepts/FeverWood/design.md",
+     "text": [
+      "> *\"It's the classic Star Wars beast that is so big it can't even enter the screen, but it can reach up with",
+      "> tentacles to lash out, grab, pull under.\"* (owner, 2026-09-23)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It strips the loot from its victims and scatters it near the pools: treasure as a lure. [DESIGN:57-58]",
+   "sources": {
+    "DESIGN:57-58": {
+     "file": "design/concepts/FeverWood/design.md",
+     "text": [
+      "> *\"Perhaps it literally strips loot of its victims and scatters it near the pools to attract you: treasure to",
+      "> lure.\"* (owner, 2026-09-23)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beast is not unknown, but it stays a mystery for most of the game. It shocks even those who know it. [WORDS:12-13] [WORDS:19]",
+   "sources": {
+    "WORDS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- 2026-10-10, on what the player understands (`design.md`): \"It is not an unknown mystery, but a mystery still",
+      "  for most of the game.\""
+     ]
+    },
+    "WORDS:19": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- undated there, on the animal (`design.md`): \"shocking even to those who know them.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When someone is taken, a companion close by has a fair chance to save them. Work at the shore rewards a crew that brings help; someone across the camp may come too late. [WORDS:14-15]",
+   "sources": {
+    "WORDS:14-15": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- undated there, on the rescue (`design.md`): \"A nearby companion should have a fair chance. Shore work rewards",
+      "  bringing help; someone across the settlement may arrive too late.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Water fouled with certain poisons or radioactive material quiets a pool for several days, until the stuff diffuses away. [WORDS:16-17]",
+   "sources": {
+    "WORDS:16-17": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- 2026-09-23, on quieting a pool (`design.md`): \"Fouling the water with specific poisons or radioactive material",
+      "  will cause it to be supressed for several days as the material diffuses away.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The noise of the crown is the sum of its animals: each makes its own noise. [WORDS:18]",
+   "sources": {
+    "WORDS:18": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/WORDS.md",
+     "text": [
+      "- undated there, on the birds (`design.md`): \"Each animal literally makes its own noise and just adds together\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): trunks wider than houses grew their limbs together into roads of living wood, high above shallow, perfectly black pools that never ripple. The crown is the loudest place on the planet; the floor is dim, wet and nearly empty. Every pool is a window onto one water table, and under it lives one animal, the sekkulaath. The horror is its scale, not a mystery. The sound that nobody forgets is the whole crown falling silent at once. [DESIGN:44-49] [DESIGN:62-65]",
+   "sources": {
+    "DESIGN:44-49": {
+     "file": "design/concepts/FeverWood/design.md",
+     "text": [
+      "The place where trees finally won. Trunks wider than houses rooted the backswamp still, and their limbs grew together",
+      "into roads of living wood above shallow, perfectly black pools that never ripple. The crown is the loudest place on",
+      "the planet: alien birds, nectar herds, things clamped to bark. The floor is dim, wet and nearly empty. Under all of",
+      "it, under one water table that every pool is only a window onto, lives the **sekkulaath**: one animal, too big ever",
+      "to be seen whole, that reaches up with tentacles, takes what comes near, and sets its victims' gear out at the",
+      "water's edge as bait."
+     ]
+    },
+    "DESIGN:62-65": {
+     "file": "design/concepts/FeverWood/design.md",
+     "text": [
+      "baits them *\"because it can, not because it is hungry\"*. Everything in the first two versions serves that meeting,",
+      "plus the one sound nobody forgets: the whole crown going silent at once.",
+      "",
+      "It is known and it is named, and that costs nothing: *\"The horror is SCALE, not mystery.\"* His line for how much"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: seep-oil, a richer fuel, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]",
+   "sources": {
+    "VISIT:26": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Fever Wood | Seep-oil, the richer fuel, skimmed from under the water's nose; and the bait, the gear of everyone the water ever took. | design | 0.1.0 | richer (seep-oil) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): severed tentacle, meat from the one animal that cannot be hunted; nectar; resin medicine, ribbon plumage and potter's clay; and a tame chellow, a bird that goes quiet for water wherever the ship lands. [DESIGN:325-331]",
+   "sources": {
+    "DESIGN:325-331": {
+     "file": "design/concepts/FeverWood/design.md",
+     "text": [
+      "- **Severed tentacle:** meat from the one animal that cannot be hunted. In the campaign it is dianoga, with a canon",
+      "  kitchen behind it.",
+      "- **Nectar**, the crown's trade good, *\"priced in the herd's peace\"*.",
+      "- **Seep-oil:** *\"scent, slick, and flame\"*: a trade good from the first day, and from 0.2.0 the Fever Wood's fuel.",
+      "- **Resin medicine, ribbon plumage** sheared from the murrelith, **potter's clay**.",
+      "- **A chellow**, if someone tames one: a beakless bird with a throat like *\"a lamp with a bellows\"*, and a private",
+      "  alarm that still goes quiet for water anywhere the ship lands near it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the whole ant hive dungeon; resin doors; broken ant hives by the pools; ants against spiders; the world's anger over a captive young. [OFF:13]",
+   "sources": {
+    "OFF:13": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the whole ant hive dungeon (guards, bug farm, alarm); resin doors; broken ant hives by the pools; ants against spiders (the live-bait stake's two fronts); world anger over captive young."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the tank for a captive young; the gift for returning a young; the charge that quiets a pool; plennith soil-making; the corvath grave-marker; cistrel safe water; the skimmel over mud; the mirror list and the ripple of a pool; the grolth's acid trail; the thieving skellick; trunks that regrow and crush. [OFF:14-15]",
+   "sources": {
+    "OFF:14-15": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** tank for a captive young; gift for returning a young; the charge that quiets a pool.",
+      "- **Stays, with no tick on either question:** plennith soil-making; corvath grave-marker; cistrel safe water; skimmel over mud; mirror list and pool ripple; grolth acid trail; thieving skellick; trunks that regrow and crush."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the water keeps the body and lays out the rest, on the spot and in the pose; then that shore waits for the same act again. Takings happen where people must come near water, so the laid-out shores mark the good places, and every good place by the water already has its dead. [DEEP:63-64] [DEEP:70]",
+   "sources": {
+    "DEEP:63-64": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/DEEP_PASS.md",
+     "text": [
+      "**The water keeps the body and lays out the rest: on the spot, in the pose. Then that shore waits for the same act",
+      "again.**"
+     ]
+    },
+    "DEEP:70": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/DEEP_PASS.md",
+     "text": [
+      "| layout | Takings happen where people must come near water: where a road crosses the water's road, where the firm ground beside a pool is good for a camp, where the oil seeps, where a ship can land. So the laid-out shores mark the good places, and every good place by the water already has its dead. |"
+     ]
+    }
+   }
+  }
+ ]
+}
