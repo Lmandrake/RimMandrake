@@ -110,6 +110,14 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("check", self.page)[0], 2)
         self.assertEqual(self.run_tool("check")[0], 2)      # no page is pinned: never green
 
+    def test_an_unpinned_page_beside_a_pinned_page_is_could_not_look(self):
+        other = os.path.join(self.root, canon_page.PAGES, "faith.md")
+        with open(other, "w", encoding="utf-8") as f:
+            f.write(PAGE)
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 2, out)
+        self.assertIn("the lock cannot be read", out)
+
     def test_a_pin_of_a_line_that_is_not_there_is_refused(self):
         self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:3-40]"))
         self.assertEqual(self.run_tool("pin", self.page)[0], 2)

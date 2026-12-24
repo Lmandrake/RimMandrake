@@ -171,8 +171,10 @@ def main(argv=None):
     folder = os.path.join(args.root, PAGES)
     pages = args.pages
     if not pages and args.verb == "check" and os.path.isdir(folder):
-        pages = [os.path.join(folder, f[:-len(".lock.json")] + ".md") for f in sorted(os.listdir(folder))
-                 if f.endswith(".lock.json")]
+        entries = os.listdir(folder)
+        names = ({f[:-len(".lock.json")] + ".md" for f in entries if f.endswith(".lock.json")}
+                 | {f for f in entries if f.endswith(".md")})
+        pages = [os.path.join(folder, f) for f in sorted(names)]
     if not pages:
         print("COULD NOT LOOK: no canon page named, and none pinned in %s" % folder)
         return 2
