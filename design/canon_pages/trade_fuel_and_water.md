@@ -1,0 +1,67 @@
+# Trade, fuel, water and food: what the clan lives on
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Where water comes from on the planet is in `the_world.md`; slaves and who may be sold are in `jawa_clan.md`; each biome's own goods are on its page. Other pages: `INDEX.md`.
+
+## Fuel
+
+- The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:98-102]
+- Every biome has a fuel source, but in most it is the hideously slow rendering of biomass into chemfuel: for emergencies only. A few biomes have richer sources. Fuel can also be bought, and buying it is the reason the clan must trade all the time. [ZWORDS:46-49]
+- The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:139]
+- Helixien gas is found and finite only: no plant to extract it can be built. [WORLD:121-123]
+- An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]
+- "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
+
+## Trade
+
+- Haggling is for the whole deal, never item by item. [ZWORDS:17-18]
+- Trade should be fun and never a chore. The player need not carry goods across a town: the player can deal with one item where it lies, with a shopkeeper for the whole shop, or by comms with the whole settlement at once. [ZWORDS:87-91]
+- A protocol droid helps the negotiation, loader droids carry the goods to the ship, and pipes move liquids bought and sold. [ZWORDS:91-94]
+- Protocol droids speak the language of trade droids. Dealing without one is dangerous. [ZWORDS:26-27] [ZWORDS:25]
+- The heart of trade is the finds. Haggling uses tricks from the clan's own crew, and the player may cheat. [ZWORDS:96-97]
+- Rare goods show up in traders' stock or as loot, and they are costly. [ZWORDS:50-51]
+- A gift opens the same window, with no bargaining. Places have mild differences of price that stay the same. [ZWORDS:71] [ZWORDS:74]
+- The Hutt town has a counter that asks no questions, a shop of live and strange things, a shop of pawned machines, and a water counter. [ZWORDS:55-56]
+- Messages go out from towns that are drying up, offering high barter for water. Bringing water is among the first things a clan can do for profit. [FWORDS:53-54]
+- Too much trade has a price: offers of alliance arrive that are really demands to come and trade or lose standing, and the clan can satisfy only one of three. [FWORDS:59-60]
+
+## Stolen goods
+
+- Goods can be stolen goods. They are cheaper, and may bring the owner's wrath or even raids. [ZWORDS:33] [ZWORDS:36]
+- Without a scanner, Social skill gives some sense that a thing is stolen, the more so the more distinct the thing. A scanner is a registry of known lost and stolen goods. [ZWORDS:34-37]
+- A buyer refuses stolen goods if he recognises them. [ZWORDS:95]
+- An owner learns of a theft because people see: one of his who sees the thing in the clan's hands, on a shelf or for sale tells it at home. What nobody saw costs nothing, and no meter shows it. [ZWORDS:80-81]
+- A thief who is caught in a town is held, unless a fine is paid. [ZWORDS:57-58]
+
+## Water as goods
+
+- In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]
+- Water is not food. [CWORDS:82]
+- Purifying water is costly technology for the player. The Deepwater Compact's monopoly and the Jawa's salvage stills already exist. [WORLD:94-96]
+
+## Food
+
+- Food from strange creatures is a large part of the game, and it must be exciting, never a tedious list of odd recipes and bins. [CWORDS:9-11]
+- The pantry is alive: many strange pens, pits, aquariums, great bottles, cages and floating tethers. It should look amazing and bizarre. [CWORDS:35-37]
+- The cook is the helper. He sees what could be made from what is aboard, the player chooses, and the cook says what would make it better, so that the player wants to bring odd things home to see what happens. [CWORDS:12-15]
+- Dishes have effects from mild to great: good, bad, strange and wonderful, and somewhat unreliable. They are made as chances come, not farmed. [CWORDS:37-39]
+- A better cook is right more often, and also judges better how hard a dish is. Got wrong, a dish may leave a frog-alien growing in the stomach or burn off half a tongue; got right, it soothes all the tension in the colony for a time. [CWORDS:16-20]
+- The player chooses who takes the first bite. Prisoners are often chosen, but the effect depends on the eater's kind. Scars from a bad dish stay; only neglect kills. [CWORDS:28-30]
+- A meal for a guest is a very big boon or a very big bane, and the menu helps the player see what would suit. A dinner for a Hutt is the great case: one guest, one table, one huge result. [CWORDS:41-43] [CWORDS:24-25]
+- Seizing a squealing creature from a bowl and eating it alive gives a big lift of mood and honours a Hutt above all. [CWORDS:61-62]
+- A feast for the nine gods earns knowledge, communion with the gods and calmer gods, and can open another layer of the ship's trust. Many dishes serve each god. [CWORDS:44-47]
+- Recipes are found, starting from plain things: anyone can roast a thing on a stick and eat it. [CWORDS:53-54] [CWORDS:85-86]
+- Food is kept by many means, not by canning: salt, tar, sand, cold, carbonite. Different foods need different means, some of which also give the best tastes, and that is a reason to visit the salt flats, the tar pits or the dunes. [CWORDS:56-60] [CWORDS:81] [CWORDS:89-90]
+- Some food-making works much better in the right biome or the right place on the planet, and only ticks along elsewhere. [CWORDS:48-50]
+- Ingredients are sought among all venomous creatures, all eggs, some hides, blood, fruits, leaves, sap and oils; and tar; and slime. [CWORDS:66-67]
+- Life of the hydrocarbon biomes can never be eaten: "it would be like drinking propane." [CWORDS:71-73] [BIOMES:103]
+
+## Keys
+
+| key | file |
+|---|---|
+| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| BIOMES | `design/RimMandrake/biome_rulings.md` |
+| ZWORDS | `/home/mandrake/hansolo/concepts/Bazaar/WORDS.md` |
+| CWORDS | `/home/mandrake/hansolo/concepts/Cuisine/WORDS.md` |
+| FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |

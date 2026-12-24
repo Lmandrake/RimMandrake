@@ -1,0 +1,538 @@
+{
+ "page": "trade_fuel_and_water.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:98-102]",
+   "sources": {
+    "CAMPAIGN:98-102": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "**Many paths to fuel, or the ship starves** [owner 2026-08-15]: helixien gas",
+      "(junker and wreck sites in the Poison Forest and the Rot [owner 2026-09-12]: \"They are junker",
+      "related and happen in the poison forest and rot.\"), propane lakes (the deep night), tar pits (the",
+      "Pyrelands margin). They differ in ACCESS COST, never in viability; no quest or",
+      "faction may ever gate the last remaining path. Redundancy is the requirement."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every biome has a fuel source, but in most it is the hideously slow rendering of biomass into chemfuel: for emergencies only. A few biomes have richer sources. Fuel can also be bought, and buying it is the reason the clan must trade all the time. [ZWORDS:46-49]",
+   "sources": {
+    "ZWORDS:46-49": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2026-11-18 23:16Z** (ledger, RIMMANDRAKE_REWRITE_BLUEDESERT_TO_SLIME_UTINNI_LENS, on ship fuel): \"Every biome has a",
+      "  fuel source, but for most its the hideously slow route of rendering biomass into chemfuel. Uselessly slow, only for",
+      "  emergencies. A few biomes have richer sources. You can also buy it (the intended motivation to have to trade",
+      "  constantly, very Jawa). You should always look for solutions that make you say Very Jawa.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:139]",
+   "sources": {
+    "BIOMES:139": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Helixien gas is found and finite only: no plant to extract it can be built. [WORLD:121-123]",
+   "sources": {
+    "WORLD:121-123": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "whose threat bounds the dwell. So helixien gas is found and finite only — the",
+      "mod's infinite starting pocket is removed and its extraction plant is never",
+      "buildable [2026-08-10] — and the Star Wars ore deposits (durasteel, beskar,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]",
+   "sources": {
+    "FWORDS:48": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-15, on an astrofuel explosion: it \"should instantly summon raids ... and massive imperial heat increase\" (ledger)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"You should always look for solutions that make you say Very Jawa.\" [ZWORDS:49]",
+   "sources": {
+    "ZWORDS:49": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "  constantly, very Jawa). You should always look for solutions that make you say Very Jawa.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Haggling is for the whole deal, never item by item. [ZWORDS:17-18]",
+   "sources": {
+    "ZWORDS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2026-09-13** (bench sitting; `design/RimMandrake/bazaar_trade_window_design.md` §5): \"haggling for the whole deal",
+      "  seems really like the only important thing. Otherwise it's monotonous to do it on each item.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Trade should be fun and never a chore. The player need not carry goods across a town: the player can deal with one item where it lies, with a shopkeeper for the whole shop, or by comms with the whole settlement at once. [ZWORDS:87-91]",
+   "sources": {
+    "ZWORDS:87-91": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **1:50 to 2:13 PM PST** (question card, THE MOVES): \"Please rethink the bazaar with me. YUou are a much smarter model than",
+      "  originally helped me. Let's make this MUCH more fun for the player and less of a tedious effort.\"",
+      "- **The same cards** (A SHOP IN THE TOWN): \"Don't have the player carry it all the way over, that's tedium. Instead they",
+      "  can interact with the item to bring up an item-specific dialog OR they an talk to the shopkeeper to engage the whole",
+      "  shop at once OR use the comms with the whole settlement to deal with all shops at the same time. Whatever the player"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A protocol droid helps the negotiation, loader droids carry the goods to the ship, and pipes move liquids bought and sold. [ZWORDS:91-94]",
+   "sources": {
+    "ZWORDS:91-94": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "  shop at once OR use the comms with the whole settlement to deal with all shops at the same time. Whatever the player",
+      "  finds most enjoyable at that moment. Make sure to include protocol droids as part of that negotiation process /",
+      "  improvement / helper, and loader droids to get it moved into the ship! And pipes to transfer liquids bought and sold",
+      "  (when not using the whole settlement dialog for expediency)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Protocol droids speak the language of trade droids. Dealing without one is dangerous. [ZWORDS:26-27] [ZWORDS:25]",
+   "sources": {
+    "ZWORDS:26-27": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2026-09-20** (ledger item BAZAAR_STOLEN_GOODS_PROPERTY_1): \"Protocol droids know how to 'speak' the language of trade",
+      "  droids (how Star Wars seems to handle databases and data formats).\""
+     ]
+    },
+    "ZWORDS:25": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2026-09-06** (the same design, §4, on the droid's trade advantage working for both sides): \"dangerous not to\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The heart of trade is the finds. Haggling uses tricks from the clan's own crew, and the player may cheat. [ZWORDS:96-97]",
+   "sources": {
+    "ZWORDS:96-97": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2:43 PM PST** (the rethink cards): he picked labels and typed no words: \"The finds\" as the heart; \"Tricks from",
+      "  your crew\" for haggling; all kinds of find, and he may cheat; \"Depends on the droid\" for the ready deals."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rare goods show up in traders' stock or as loot, and they are costly. [ZWORDS:50-51]",
+   "sources": {
+    "ZWORDS:50-51": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **2026-09-10 07:45Z** (ledger, ECONOMY_TRADE_SWEEP_1, on rare goods): \"having them show up in trader inventories or as",
+      "  loot is very fun. It should be expensive indeed.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A gift opens the same window, with no bargaining. Places have mild differences of price that stay the same. [ZWORDS:71] [ZWORDS:74]",
+   "sources": {
+    "ZWORDS:71": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- A gift opens the same window, with no bargaining."
+     ]
+    },
+    "ZWORDS:74": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- On a world with no written tags, places get mild price differences by chance that stay the same."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutt town has a counter that asks no questions, a shop of live and strange things, a shop of pawned machines, and a water counter. [ZWORDS:55-56]",
+   "sources": {
+    "ZWORDS:55-56": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **Dec 23 2026, about 10 AM PST** (card, the shops of the Hutt town; `../Inhabited/ANSWERS.md` 6): \"No-questions counter,",
+      "  Live and strange, The pawned machines, The water counter\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Messages go out from towns that are drying up, offering high barter for water. Bringing water is among the first things a clan can do for profit. [FWORDS:53-54]",
+   "sources": {
+    "FWORDS:53-54": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on towns: \"Messages could go out for help: 'Offering high barter for water, we're drying up here.' This could be one of",
+      "  the first things the Jawa focus on early in the game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Too much trade has a price: offers of alliance arrive that are really demands to come and trade or lose standing, and the clan can satisfy only one of three. [FWORDS:59-60]",
+   "sources": {
+    "FWORDS:59-60": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on too much trade: \"Too many \"offers\" of alliance showing up that are really demands you come and trade with others or",
+      "  else suffer lowered faction... and you can only choose one of the three required presences.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Goods can be stolen goods. They are cheaper, and may bring the owner's wrath or even raids. [ZWORDS:33] [ZWORDS:36]",
+   "sources": {
+    "ZWORDS:33": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- \"The stolen goods angle is brilliant and now must be included as integration with the property mod.\""
+     ]
+    },
+    "ZWORDS:36": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- \"Cheaper but may gain the wrath of the owner or even raids.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Without a scanner, Social skill gives some sense that a thing is stolen, the more so the more distinct the thing. A scanner is a registry of known lost and stolen goods. [ZWORDS:34-37]",
+   "sources": {
+    "ZWORDS:34-37": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- \"Without a scanner the social skill will give you some inkling that something is stolen, proportional to how distinct",
+      "  the item is.\"",
+      "- \"Cheaper but may gain the wrath of the owner or even raids.\"",
+      "- \"The scanner is a registry of known lost and stolen goods.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A buyer refuses stolen goods if he recognises them. [ZWORDS:95]",
+   "sources": {
+    "ZWORDS:95": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **The same cards** (WHO BUYS WHAT YOU STOLE): he picked the label \"Refuses it if recognised\" and typed no words."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An owner learns of a theft because people see: one of his who sees the thing in the clan's hands, on a shelf or for sale tells it at home. What nobody saw costs nothing, and no meter shows it. [ZWORDS:80-81]",
+   "sources": {
+    "ZWORDS:80-81": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- How the owner of a stolen thing finds out (August 31 and September 2): people see it. One of theirs who sees the",
+      "  thing in your hands, on a shelf or offered for sale tells it at home; what nobody saw costs nothing; no meter shows it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thief who is caught in a town is held, unless a fine is paid. [ZWORDS:57-58]",
+   "sources": {
+    "ZWORDS:57-58": {
+     "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
+     "text": [
+      "- **Dec 22 2026, about 10:40 PM PST** (card, a caught thief; `../Inhabited/ANSWERS.md` 4): \"(2) unless you can pay a file",
+      "  to escape. See the mod Ownership, it's a GREAT concept!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]",
+   "sources": {
+    "WORLD:100-102": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "Layer discipline: in fiction water is the master resource; in the v1 engine it",
+      "is DBH-Lite Thirst-only (real need, no plumbing, no free-water generator; the",
+      "ship carries storage, never generation). Do not let fiction confidence leak"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Water is not food. [CWORDS:82]",
+   "sources": {
+    "CWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-10-15 19:01Z (ledger, card, WATER_NUTRITION_JUDGE_DRINKING_DINNER): \"Water isn't food\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Purifying water is costly technology for the player. The Deepwater Compact's monopoly and the Jawa's salvage stills already exist. [WORLD:94-96]",
+   "sources": {
+    "WORLD:94-96": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "3. **Most desert water is saline or contaminated**; purification is expensive",
+      "   v2 tech *for the player* — the Deepwater monopoly and Jawa salvage stills",
+      "   already exist and stand (W5)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Food from strange creatures is a large part of the game, and it must be exciting, never a tedious list of odd recipes and bins. [CWORDS:9-11]",
+   "sources": {
+    "CWORDS:9-11": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- \"And then there's another HUGE mod: Star Wars Cuisine. This one needs real, deep design work to make it as exciting and",
+      "  interesting as possible so it's not just tedious \"weird recipies\" and hundreds of odd ingredient bins/types to keep track",
+      "  of, plus all the benefits of it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pantry is alive: many strange pens, pits, aquariums, great bottles, cages and floating tethers. It should look amazing and bizarre. [CWORDS:35-37]",
+   "sources": {
+    "CWORDS:35-37": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- The pantry of hazards: \"YES! I really want there to be many strange pens, pits, aquariums, large bottles, cages, floating",
+      "  tethers... the bestiary for a star wars food culturing area should look absolutely amazing and bizarre. Need to think",
+      "  about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cook is the helper. He sees what could be made from what is aboard, the player chooses, and the cook says what would make it better, so that the player wants to bring odd things home to see what happens. [CWORDS:12-15]",
+   "sources": {
+    "CWORDS:12-15": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- What carries it, picked \"Living pantry, cook proposes\", and: \"(1) is SO GOOD! The cook is your helper, realizing the",
+      "  opportunities, and the player selects from what is possible... also is told what would make things much better so he can",
+      "  keep an eye out for cool new things. Makes the player WANT to bring back odd ingredients to \"see what happens.\" That's",
+      "  GREAT!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dishes have effects from mild to great: good, bad, strange and wonderful, and somewhat unreliable. They are made as chances come, not farmed. [CWORDS:37-39]",
+   "sources": {
+    "CWORDS:37-39": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "  about how to animate it to look even more amazing. Cuisine should all have mild to major effects too, not necessarily",
+      "  intended to be \"farmed\" regularly so much as opportunistically prepared and enjoyed and rolled with. Good, bad, strange,",
+      "  and wonderful effects. Somewhat unreliable as well, to prevent min/maxing.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A better cook is right more often, and also judges better how hard a dish is. Got wrong, a dish may leave a frog-alien growing in the stomach or burn off half a tongue; got right, it soothes all the tension in the colony for a time. [CWORDS:16-20]",
+   "sources": {
+    "CWORDS:16-20": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Rhythm, picked \"1+4\" (a find triggers it; and any tank can become dinner any day), and: \"and the quality of your cook",
+      "  suggests how often they are \"right.\" Get it wrong and you might have a frog-alien growing in your stomach or burn half",
+      "  your tongue off. Get it right and the meal is so sublime all tension in the colony is briefly soothed. Give options with",
+      "  different risks/rewards/difficulties, and the skill of the chef doesn't just unlock or enable them, but also represents",
+      "  how good he is at assessing something's difficulty entirely (perhaps also with intelligence).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The player chooses who takes the first bite. Prisoners are often chosen, but the effect depends on the eater's kind. Scars from a bad dish stay; only neglect kills. [CWORDS:28-30]",
+   "sources": {
+    "CWORDS:28-30": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Who takes the first bite: \"(2) yes prisoners will be often chosen, but it's also a function of race, so you can't always tell",
+      "  what will happen to a Hutt.\" (2 = you choose the diner.)",
+      "- How bad it may get, picked: \"Scars stay, only neglect kills\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A meal for a guest is a very big boon or a very big bane, and the menu helps the player see what would suit. A dinner for a Hutt is the great case: one guest, one table, one huge result. [CWORDS:41-43] [CWORDS:24-25]",
+   "sources": {
+    "CWORDS:41-43": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Meals for guests: \"This should be mostly a VERY big boon or VERY big bane, or else it's a weak \"isn't this food nice.\"",
+      "  Menu should help you recognize what would do best here, not make the player remember a bunch of arcane lore. Likely",
+      "  requires a special \"diplomatic meal\" event or something to make this easier to remember.\""
+     ]
+    },
+    "CWORDS:24-25": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- What comes after the pantry, picked: \"Dinner for a Hutt\" (one guest, one table, one huge result, so food changes the world",
+      "  outside the ship)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Seizing a squealing creature from a bowl and eating it alive gives a big lift of mood and honours a Hutt above all. [CWORDS:61-62]",
+   "sources": {
+    "CWORDS:61-62": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Eating it alive: \"YES! And a lot more like this. This is deep Star Wars cannon. Grabbing a squealing creature from a fish",
+      "  bowl and eating it live should get a big mood buff and honor especially the Hutt. Gotta be animated somehow.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A feast for the nine gods earns knowledge, communion with the gods and calmer gods, and can open another layer of the ship's trust. Many dishes serve each god. [CWORDS:44-47]",
+   "sources": {
+    "CWORDS:44-47": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- The feast of nine: \"Should earn valuable information, communion with the gods, calming of wild diefic relations, and a",
+      "  general ce-centering on Jawaness for all. Should have many kinds of meals/ingredients that serve each god, not just one",
+      "  specific thing, or it won't ever happen. Could easily unlock another layer of ship trust, sharing of old technology, and",
+      "  other plot elements. (Helps calm the ship too, essentially, feel better about it's inherent new Jawaness).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Recipes are found, starting from plain things: anyone can roast a thing on a stick and eat it. [CWORDS:53-54] [CWORDS:85-86]",
+   "sources": {
+    "CWORDS:53-54": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Finding recipes: \"That is SO Jawa!!! Absolutely. Start with basic stuff, and progress up the tree. Ingest the \"stuff on a",
+      "  stick\" mod into our own version and jettison that mod eventually... it's rather silly anyway (I think there are two of"
+     ]
+    },
+    "CWORDS:85-86": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-10-27 01:00Z (ledger, card, CUISINE_STICKS_BUILD_HUNGRY_SELF_ROAST): \"Should roast on a stick become the meal anyone",
+      "  can make? -> Anyone roasts, then self-serve (Recommended)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Food is kept by many means, not by canning: salt, tar, sand, cold, carbonite. Different foods need different means, some of which also give the best tastes, and that is a reason to visit the salt flats, the tar pits or the dunes. [CWORDS:56-60] [CWORDS:81] [CWORDS:89-90]",
+   "sources": {
+    "CWORDS:56-60": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Keeping food: \"SO GOOD! Canning is terrestrial. This is awesome. Different food will need different preservation methods.",
+      "  And now we know why we want to go to the salt flats, or the tar pits, or sand dunes. Let's make everything salvageable",
+      "  commodoties! The ship should be absolutely full of weird stuff. I love the idea of piles of sand in a box, or a barrel of",
+      "  tar. So good. More than one method should work for each food type, maybe some work for all, just think about each one.",
+      "  Sand-oven should be sand-drying.\""
+     ]
+    },
+    "CWORDS:81": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-10-26 (keeping food): \"some of them would not only be food preservation but required to impart particularly wonderful tastes\""
+     ]
+    },
+    "CWORDS:89-90": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-12-10 17:33Z (ledger, card, COLDSTORAGE_DESIGN_FIRST_TOUCH), on Cold Storage: \"Stasis and seals. This should also have",
+      "  the famous canon carbonite storage.\"; the cooling units: \"Move into Cold Storage\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some food-making works much better in the right biome or the right place on the planet, and only ticks along elsewhere. [CWORDS:48-50]",
+   "sources": {
+    "CWORDS:48-50": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- Drinks and land: \"LOVE the idea that some of the cuisine manufacturing \"works better\" in different biomes or latitudes.",
+      "  The others should slowly tick along still, but some \"supercharge\" in the right conditions and really crank out or produce",
+      "  higher quality output. that's gold.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ingredients are sought among all venomous creatures, all eggs, some hides, blood, fruits, leaves, sap and oils; and tar; and slime. [CWORDS:66-67]",
+   "sources": {
+    "CWORDS:66-67": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-09-15 (same design page): \"Search for ALL venomous creatures, all eggs, some exotic hides, some exotic blood, many",
+      "  fruits, some leaves, some sap, some oils... for ingredients. And tar. And slime.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Life of the hydrocarbon biomes can never be eaten: \"it would be like drinking propane.\" [CWORDS:71-73] [BIOMES:103]",
+   "sources": {
+    "CWORDS:71-73": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-12-05 18:12Z (ledger, RIMMANDRAKE_REMAKE_ODDU_OPEN_CLOSED_NO_FACINGS_HYDROCARBON_INEDIBLE): \"We can't eat anything on that",
+      "  side, different biochemistry. Please make that clear in whatever docs need it: hydrocarbon-based life is inedible to us, it",
+      "  would be like drinking propane.\""
+     ]
+    },
+    "BIOMES:103": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life."
+     ]
+    }
+   }
+  }
+ ]
+}
