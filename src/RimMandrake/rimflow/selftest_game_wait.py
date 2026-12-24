@@ -640,7 +640,13 @@ def t_a_place_outlives_the_longest_measured_re_arm_gap():
     place = until(lambda: tickets(bx.b))
     p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "came later", "--poll", "0.3")
     until(lambda: len(tickets(bx.b)) == 2)
+    old_t = time.time() - 4000
+    os.utime(os.path.join(bx.b + ".queue", place[0]), (old_t, old_t))
     stop(p1)
+    r0 = bx.gl("query", "b")
+    check(len(tickets(bx.b, ".kept")) == 1 and "place kept" in r0.stdout,
+          "a long-waiting ticket's kept place measures grace from when the waiter left, not when it queued",
+          (tickets(bx.b, ".kept"), r0.stdout))
     _age_kept(bx.b, 3047 + 60)           # the longest measured re-arm gap, and a minute more
     p1b = spawn(one, sleeper(), "wait", "b", "--for", "long gap", "--poll", "0.3")
     until(lambda: len(tickets(bx.b)) == 2)
@@ -690,6 +696,8 @@ def t_a_ticket_of_an_earlier_boot_becomes_a_kept_place():
            "job": "SOLO: One review", "since": "2026-12-22T22:30:00Z", "games": ["ArchSmall"]}
     with open(os.path.join(d, tid + ".json"), "w", encoding="utf-8") as f:
         json.dump(old, f)
+    old_t = time.time() - 4000
+    os.utime(os.path.join(d, tid + ".json"), (old_t, old_t))
     p2 = spawn(as_job(bx, "SOLO: Two review"), sleeper(), "wait", "b", "--for", "after the boot", "--poll", "0.3")
     until(lambda: tickets(bx.b) and tickets(bx.b, ".kept"))
     check(tickets(bx.b, ".kept") == [tid + ".kept"], "the first reader after the boot turns the old ticket into a kept place",
