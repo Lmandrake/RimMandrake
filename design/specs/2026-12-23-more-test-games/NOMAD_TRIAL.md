@@ -4,15 +4,15 @@ Trial of 2026-12-23, 8:30 PM to 8:45 PM PST. Line: `RIMMANDRAKE_NOMAD_TRIAL_OF_O
 
 ## Answer
 
-Nomad is the user's work laptop, a Mac (M1 Max, 64 GB). SteveH1 is the first headless test game on Guardian. The verdict
-rule of the brief: Nomad is worth keeping if a state-only sitting takes no more than three times its time on SteveH1, and
+Nomad is the user's work laptop, a Mac with an Apple arm64 processor and 64 GB of memory. SteveH1 is the first headless test game on Guardian. The verdict
+rule of the brief: Nomad is worth keeping if a test sitting that reads game state and takes no pictures needs no more than three times its time on SteveH1, and
 the Mac stays usable.
 
 **No game ran on Nomad, so "worth keeping" is not decided.** One thing blocks the trial: we do not hold the Linux
 build of RimWorld 1.7, and only a signed-in Steam account that owns the game supplies it.
 
 All that could be tested without the game passed. Steam has a **native Linux arm64 build** of RimWorld 1.7, so the
-game needs no Rosetta and no qemu on this Mac. A container on Nomad started, stayed inside the disk bound, answered on
+game needs no Rosetta and no qemu on this Mac. A container on Nomad started, left more than the ordered 8 GB of the Mac's disk free, answered on
 a localhost port through ssh, and ran a small .NET program faster than Guardian did.
 
 ## The blocker
