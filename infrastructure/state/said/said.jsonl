@@ -1254,3 +1254,4 @@
 {"at": "2026-12-24T00:22:30Z", "eid": "S20261224T002230Z-a884", "ev": "said", "host": "Archmagi", "key": "S20261224T002230Z-a884", "session": "878e7c19-73dd-438a-b088-f8c03b4f4749", "source": "typed", "words": "Make sure to make the windows accessible once it's ready, rather than pinned to the background."}
 {"at": "2026-12-24T00:22:42Z", "by": "BENCH", "eid": "S20261224T002230Z-a884-b-5abc4e", "ev": "bind", "key": "S20261224T002230Z-a884", "to": ["item:RIMMANDRAKE_RUST_CATHEDRAL_WALK_LOADED_ON_AN_ARCHMAGI_GAME"]}
 {"at": "2026-12-24T00:30:41Z", "eid": "S20261224T003041Z-09f7", "ev": "said", "host": "Archmagi", "key": "S20261224T003041Z-09f7", "session": "878e7c19-73dd-438a-b088-f8c03b4f4749", "source": "typed", "words": "ready to walk"}
+{"at": "2026-12-24T00:30:53Z", "by": "BENCH", "eid": "S20261224T003041Z-09f7-b-d951f7", "ev": "bind", "key": "S20261224T003041Z-09f7", "to": ["item:RIMMANDRAKE_RUST_CATHEDRAL_WALK_LOADED_ON_AN_ARCHMAGI_GAME"]}
