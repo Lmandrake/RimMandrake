@@ -137,6 +137,21 @@
      ]
     }
    }
+  },
+  {
+   "statement": "PROPOSED (the design digest): after 1 day rime lies on the plates; after 2.5 days the first outer door is salted shut from outside, then one more each day; after 5 to 15 days blocks of crust round the hull hold the launch. A salted door still opens from the inside, by force. [GREYDIGEST:32-36]",
+   "sources": {
+    "GREYDIGEST:32-36": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md",
+     "text": [
+      "| 1 | rime on the plates; one letter, once |",
+      "| 2.5 | the first outer door is salted shut from outside; then one more each day |",
+      "| 5 to 15 | crust blocks round the hull, up to a third of it; they hold the launch |",
+      "",
+      "- A salted door still opens from the inside, by force. Chip from either side: 240 ticks a door, 420 a block, no tools."
+     ]
+    }
+   }
   }
  ]
 }

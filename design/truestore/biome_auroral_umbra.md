@@ -13,9 +13,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 No design for a stop of the ship here, no draw that only it has, and no card of 2026-12-22 exist for this biome in the sources of this page.
 
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- The sixth Rakatan vault, the frozen one, stands here on the deepest night side, at about minus 70 degrees C, farther from any road or settlement than the other five. [ARC:590]
+
 ## Keys
 
 | key | file |
 |---|---|
 | RULED | `design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` |
 | SHEET | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
+| ARC | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |

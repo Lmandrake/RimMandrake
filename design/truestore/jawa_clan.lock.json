@@ -1,6 +1,13 @@
 {
  "page": "jawa_clan.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T19:46:43Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/05_the_clan.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The clan starts the campaign with six founders. [OWNER:13244]",
@@ -55,15 +62,21 @@
    }
   },
   {
-   "statement": "Every Jawa is male, small and hooded, with ink-black skin and glowing eyes. [CLAN:5-8]",
+   "statement": "Every Jawa is male, small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]",
    "sources": {
     "CLAN:5-8": {
      "file": "design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "**`MandrakeJawa` is the only active Jawa xenotype** [owner 2026-08-14; measured",
       "2026-08-19 — it strictly contains what the alternatives offered]. Small, hooded,",
-      "ink-black skin, glowing eyes, heat-comfortable to 46 °C, dark-vision, weak in",
+      "ink-black skin, glowing gem goggles, heat-comfortable to 46 °C, dark-vision, weak in",
       "melee, skittish, all-male."
+     ]
+    },
+    "FACESANSWERS:16": {
+     "file": "/home/mandrake/hansolo/concepts/Faces/ANSWERS.md",
+     "text": [
+      "   \"The glowing lights are actually gems put in front of their eyes to protect from the sun for their light sensitive eyes. So they should respect that goggle like nature. Only what goggles do\""
      ]
     }
    }

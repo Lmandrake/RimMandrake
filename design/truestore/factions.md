@@ -139,6 +139,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A visiting free droid asks the clan's droids, not the clan, how they are treated, and believes the answer. [FANSWERS:19]
 - At Zeddo's Toll everyone's coin is good: pay the toll, hand in weapons, no questions. Below it is a battle arena that a crew can sneak into for salvage while the beasts sleep. Who is caught goes down the hole, unless a fine is paid. If the clan takes the town, another Hutt moves in, with the same bartender, who saw it all. [INHABITEDANSWERS:3-12]
 
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- The Tusken burn their dead on a funeral pyre with their weapons. [TUSKEN:62]
+- Factions paint their own symbols on things, with Aurebesh scrawl and defaced art, above all in raids. Moisture farmers favour starbirds; the Hutts and bounty hunters do not. [FWORDS:36-37] [FWORDS:117]
+- Wall climbers come from the Wildsteam, the Junkers, the Blackstar, the Jawa and the Deep Desert tribes. Breachers and sappers come from anyone. [FWORDS:39-40]
+- The names Tallmere Combs, Sacrileg Hunters and Space Exchange are not wanted in the game. [FWORDS:44-45]
+- The Deepwater Compact can give the clan an underwater base, guarded by trained creatures of the deep sea. [FWORDS:174-175]
+
 ## Keys
 
 | key | file |
@@ -151,3 +159,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | SEATS | `world/_final/live_settlements.csv` |
 | FANSWERS | `/home/mandrake/hansolo/concepts/Factions/ANSWERS.md` |
 | INHABITEDANSWERS | `/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md` |
+| TUSKEN | `design/RimStarWars/canon_references/tusken_raider/description.md` |

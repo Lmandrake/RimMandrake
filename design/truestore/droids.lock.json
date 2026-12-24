@@ -732,6 +732,27 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Droids make pilgrimage to the Rust Cathedral and are spared there, and nobody knows why. Free Droid enclaves stand on Cathedral ground: it is their holy city. [CATHEDRAL:142-144] [CATHEDRAL:181-183]",
+   "sources": {
+    "CATHEDRAL:142-144": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "  **the first of many sacred moments.** No text explains it (§6).",
+      "- Eight of the twelve Free Droid enclaves stand on Cathedral ground; it is",
+      "  their holy city, and \"remote from organics\" is what its remoteness means."
+     ]
+    },
+    "CATHEDRAL:181-183": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "everyone — everyone — eventually notices is *reacting to them*. The droids",
+      "make pilgrimage here and are inexplicably spared, and their only counsel is",
+      "the line the sheet keeps verbatim: **\"Why have you angered this place? We"
+     ]
+    }
+   }
   }
  ]
 }

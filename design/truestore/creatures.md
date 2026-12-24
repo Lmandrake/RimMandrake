@@ -28,7 +28,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Watchers are small creatures that sit and watch, poke out, and jerk away and hide when anyone comes near. Every biome has its own. [VWORDS:20] [VWORDS:22]
 - They live in ground and in water, and their little holes are part of how they look. They have the full set of senses. [VWORDS:23-24]
 - A watcher cannot be flushed out. Almost any damage over an area destroys it, and its remains are sad and worth little. [VWORDS:29]
-- They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more appear each day, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]
+- They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more rise out of the ground as time passes, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]
 - They also look at whatever is near: the edge where the next attack will come, a crew member in trouble, something buried. [VWORDS:7]
 - The world has no morning and no night, so now and then a new one simply rises out of the ground. [VWORDS:8]
 - A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground, stay and remember, or hide aboard by itself. [VWORDS:9-10]
@@ -57,6 +57,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The storm giant's family is the Summ. The young one is a summing, and it grows constantly and problematically. The brood-mother, Summ the All-Render, is as large as a landscape. [OWNER:151] [OWNER:155]
 - Watchers never attack. People who are watched for long sleep worse; kill one, and the rest stare at the killer from then on, on every map of that kind. A watcher warns with a run of tiny plops from the side of the danger. [WATCHERSANSWERS:8-9]
 - The world has no morning and no night, so watchers do not gather by the day: now and then a new one rises out of the ground. [WATCHERSANSWERS:4]
+
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- The wyyyschokk has a blue-grey body, a yellow-orange cross on the abdomen, spiky tufts of bristle, blue-black legs and clustered black eyes. [YWORDS:99-100]
 
 ## Keys
 

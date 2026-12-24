@@ -21,6 +21,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - No raid punishes the crew for lighting fires. [WORDS:12]
 - Outside the Pyrelands they raid as an ordinary tribe for now; the raid for water and the danger on the roads are not in the game now. [WORDS:18]
 
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- The quickgrass is a forage crop that the Rakatan engineered, gone feral: its roots go down to the water table, it grows back in days, and it crowds out everything else, all by design. The war left a lawn that still works as built. [SHEET:75-78]
+- Never true here: a permanent settlement in the path of the burn (only the moving camps of the Tribes stand there); a plant that fire cannot touch (the sealed pod of the scorch-fruit is the one exception); raw scorch-fruit that keeps. [SHEET:138-149]
+- The Tribes worship no sun; they worship the repayment. The sun poured its theft into the grass, and when the grass burns the debt is paid back to the land. The flame harvest is the collection. [SHEET:202-206]
+- The letter "The burn is coming" comes only in the Pyrelands. [CARDA:3]
+
 ## Keys
 
 | key | file |
@@ -28,3 +35,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
 | VISION | `/home/mandrake/hansolo/concepts/Pyrelands/VISION.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
+| SHEET | `design/Jawa/worldbuilding/biomes/the_pyrelands.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md` |

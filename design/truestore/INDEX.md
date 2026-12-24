@@ -76,3 +76,5 @@ One page for each of the 27 biomes of the painted world, and one for the Lantern
 |---|---|
 | `OPEN_CONFLICTS.md` | Each case where two sources disagree and no ruling settles it: both sides, and the pick the pages use until he rules |
 | `TRIAL_2026-12-23.md` | The trial of the first page against search over the files |
+| `COMBED.md` | What the comb of 2026-12-24 read: one line for each lore document, with its verdict and how it was read |
+| `TRUESTORE_CARDS.md` | The questions that the comb put to the user, each with its options and a pick |

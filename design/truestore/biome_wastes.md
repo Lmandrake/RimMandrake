@@ -34,6 +34,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - An ash storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]
 - The cinderwire storm may come by itself anywhere in the Wastes. [WASTESANSWERS:4]
 
+## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
+
+- PROPOSED (the design): plants are the dosimeter. The lushest ground is the deadliest, and locals camp where nothing grows. [DESIGN:176-177]
+- PROPOSED (the design): rib-vaults, the bones of great creatures, are the only architecture for miles and the usual shelter from an ash storm. [DESIGN:217-218]
+- DELEGATED (a call of the design; the user may change it): the Middenshell goes round the ship. [DESIGN:522-523]
+
 ## Keys
 
 | key | file |

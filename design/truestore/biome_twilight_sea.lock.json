@@ -61,12 +61,13 @@
    }
   },
   {
-   "statement": "Rivers run along its floor now; in the other seas they are not in the game now. [DESIGN:588]",
+   "statement": "Rivers run along its floor, as along the floor of every sea; the Twilight Sea got its river first. [RIVER:8-9]",
    "sources": {
-    "DESIGN:588": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+    "RIVER:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md",
      "text": [
-      "8. **Do the other three seas get the river in 0.1.0 or at 0.2.0?** *His card, about 2:19 AM PST:* \"Twilight now,"
+      "- All four seas get a bottom river. It is no sea's special thing. [S7]",
+      "- Build the Twilight's first and see it live; then the other three. [S6][S7]"
      ]
     }
    }
@@ -156,6 +157,18 @@
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Off, the Twilight Sea:** suulk, the lamp grazer; the float harness and cargo floats (the river still pushes people); the cultured sun-sphere and its research; the Compact's town and holdings."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design digest): a map holds 3 to 6 light wells, and a well lives 5 to 9 days. [WELLS:26-27]",
+   "sources": {
+    "WELLS:26-27": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Twilight.md",
+     "text": [
+      "| on a map | 3 to 6 |",
+      "| life | 5 to 9 days (setting: frozen, week, slow) |"
      ]
     }
    }

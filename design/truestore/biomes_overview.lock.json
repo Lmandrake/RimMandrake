@@ -194,7 +194,7 @@
    }
   },
   {
-   "statement": "Rivers that run under the sea belong to all four seas; in the game now only the Twilight Sea has them. Each sea also has a special thing of its own. [SEAS:16] [TWILIGHT:588-590]",
+   "statement": "Rivers that run under the sea belong to all four seas: \"All four seas get a bottom river. It is no sea's special thing.\" Each sea also has a special thing of its own. [SEAS:16] [RIVER:8]",
    "sources": {
     "SEAS:16": {
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
@@ -202,12 +202,10 @@
       "- 2026-11-20 14:03Z (ledger, RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED): \"Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special.\""
      ]
     },
-    "TWILIGHT:588-590": {
-     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+    "RIVER:8": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md",
      "text": [
-      "8. **Do the other three seas get the river in 0.1.0 or at 0.2.0?** *His card, about 2:19 AM PST:* \"Twilight now,",
-      "   others 0.2.0\". The Twilight keeps its built river in 0.1.0; the Grey Sea, the Chill and the Scald get it at",
-      "   0.2.0."
+      "- All four seas get a bottom river. It is no sea's special thing. [S7]"
      ]
     }
    }
@@ -231,6 +229,32 @@
      "text": [
       "The user's order, 2026-12-22 6:21 AM PST: \"We're just going to quickly filter out any of the \"why did we even put this in here?\" items I mentioned before. So, for each biome, write me a question card that allows me to switch off some of the smaller, stranger elements of each biome.\" No biome is merged or retired by these cards.",
       "Off means that the element leaves the biome and its art is kept. An element on a card that was not ticked stays. An element that was on no card is not ruled here. These answers beat the proposals in `Transient/biome_worth_2026-12-21.decisions.json`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rivers end where they end. Many branches die in a dead salt plain, or in a tiny pool of brine if the branch was big when it died. Even the Grey Sea has begun to turn into a salt flat. [DEFINITION:294-297]",
+   "sources": {
+    "DEFINITION:294-297": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "5. **Rivers end where they end** (freeze ruling R2, owner 2026-09-07). Many branches die in a",
+      "   dead salt plain, or in a tiny hypersaline pool if the branch was big when it died. **The salt",
+      "   end is the planet's direction of travel, not a law that every river has already obeyed:**",
+      "   even the Grey Sea has begun the journey towards salt flat itself."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing that a bottom river takes is lost: everything ends at the sink. The edge of the river is a warning that a person can walk out of; the middle takes him. [RIVER:11-12]",
+   "sources": {
+    "RIVER:11-12": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md",
+     "text": [
+      "- The margin is a warning that you can walk out of. The middle takes you. [S17]",
+      "- Nothing it takes is lost: everything ends at the sink, and a letter says where that is. [S17]"
      ]
     }
    }

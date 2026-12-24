@@ -1,0 +1,618 @@
+# What the comb of 2026-12-24 read
+
+One line for each document that can hold lore. The verdict is one of: **in the pages already**, **added**, **superseded by <ruling>** (the false line was corrected where it stood), **no lore**, or **not read**. "Not read" is a fifth verdict that the order did not name: the lore tree is about 11 MB, and one run could not read every file whole. The third column says how each file was read, so that nobody takes an extract of lines for a whole reading.
+
+Counts: 124 documents read whole, 156 read by their ruling lines or cited lines, 283 not read.
+
+How the old tree was read: a script took every line of `design/Jawa` that carries a date and a ruling of the user (213 KB from 328 files). The first half of that extract was read; it gave almost nothing that the pages did not hold, so the second half was left. The pages were built from the HanSolo `WORDS.md` files and the reconciled lore, and both of those were read whole. The newest source, which no page cited, was the user's card answers of 2026-12-22 to 2026-12-24 in the HanSolo run inboxes and `ANSWERS.md` files; all of those were read whole.
+
+## Folders that were left out, and why
+
+| folder | why |
+|---|---|
+| `design/Jawa/art`, `design/Jawa/desert_wraps_judging`, `design/Jawa/worldbuilding/palettes`, `design/Jawa/worldbuilding/ui_references` | art records |
+| `design/Jawa/research_review`, `design/Jawa/reviews`, `design/Jawa/worldbuilding/review`, `design/Jawa/worldbuilding/research` | reviews and research of other people's mods; no fact of our world |
+| `design/Jawa/mods` | code maps of mods |
+| `design/Jawa/worldbuilding/data`, `design/Jawa/worldbuilding/rosters`, `design/Jawa/worldbuilding/enrichment` | generated tables and exports |
+| `design/Jawa/worldbuilding/junk`, `design/Jawa/worldbuilding/donor_harvest` | retired material, and harvest lists of donor mods |
+| the templates of `design/Jawa/bridge` | operation of the live game |
+| test reports, tickets, consult logs, code maps, `infrastructure/state/items` | named by the order as no lore |
+| files of `design/concepts/<mod>` that are not the design sheet (plans, tests, tables) | how the game is built |
+
+## The lore tree: design/Jawa
+
+| file | verdict | how it was read |
+|---|---|---|
+| `design/Jawa/OPUS5_HANDOFF.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/anomaly_exception_access_spec.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/antiquities_design.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/biome_rites_pass_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/bridge/INHABITED_CAST_BLACKSTAR.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_DEEPWATER.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_DROIDS.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_EMPIRE.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_GEONOSIAN.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_HELIX.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/bridge/INHABITED_CAST_HOMESTEAD.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_HUTT.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_JAWA.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_JUNKERS.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_TUSKEN.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_WILDSTEAM.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_DESIGN.md` | in the pages already | its 12 dated ruling lines were read, not the whole file |
+| `design/Jawa/bridge/INHABITED_SPECIES_TEXTURE.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/build_plan.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` | in the pages already | its 28 dated ruling lines were read, not the whole file |
+| `design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/canon_reintegration_plan.md` | in the pages already | its 24 dated ruling lines were read, not the whole file |
+| `design/Jawa/cantina_kitchen_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/carbonite_trophy_mod.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/cathedral_concealment_arc_spec.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/concept.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/covered_pit_traps_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/desert_wraps_design_capture.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/devotional_sacrifice_catalog.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/divine_dilemma_events.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/divine_satiation_engine.md` | in the pages already | its 12 dated ruling lines were read, not the whole file |
+| `design/Jawa/donor_proper_noun_backlog.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droid_census_2026-08-29.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/droid_ruling.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droid_system_build_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/droid_system_spec.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droids/D1_donor_reference_grep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droids/DROID_PROGRAM_STATE_2026-09-06.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/droidworks_assumptions.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/explosion_energy_model.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/faction_semipermanent_bases_seed.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/fauna/CREATURE_RESIZE_LIST.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/first_contact_chains.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/first_live_access.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/folk_gesture_mechanics.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/force_system_inventory.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/force_users_build_spec.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
+| `design/Jawa/god_intercession_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/graffiti_spec.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/ideoligion_precept_removals.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/kyber_trade_plot_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/narrator_corpus/judgement_and_council.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/narrator_frame.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/narrator_corpus/rewrite_for_his_read_2026-12-23.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/the_knowing.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/narrator_corpus/triad_body.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/triad_fall.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/narrator_corpus/triad_path.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/nine_faults_permanent_rite_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/ownership_settlement_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/parked_mod_concepts.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/pawn_flavor_design.md` | in the pages already | its 15 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/README.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/fire_ecology_deep_design.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/god_modes_deep_design.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/high_cuisine_deep_design.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/llm_driven_mods_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/ludicrous_livestock_deep_design.md` | in the pages already | its 9 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/plot_mechanisms_wave.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/proposals/propane_gas_deep_design.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/sarlacc_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/ship_shields_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/skyhook_deep_design.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/sw_mod_concepts_triage.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/tar_pits_deep_design.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/underground_caverns_deep_design.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/proposals/weather_suite_deep_design.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
+| `design/Jawa/quests/cathedral_surveyor_misdirection_quest.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/quests/flood_witness_invitation_quest.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/race_regen_architecture.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/research_normalization_principles.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/research_tree_prep.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/research_tree_taxonomy.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/salvation_engine_build_spec.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/salvation_engine_review.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/salvation_rites_2026-10-01.md` | in the pages already | its 43 dated ruling lines were read, not the whole file |
+| `design/Jawa/salvation_rites_unification_audit_2026-10-02.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/story_sitting_cards_2026-10-10.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/sw_ownership_survey.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/text_lore_load_report.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/tibanna_embargo_plot_spec.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/trap_renaissance_spec.md` | in the pages already | its 9 dated ruling lines were read, not the whole file |
+| `design/Jawa/waking_mind_ai_deep_dive.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/world_rename_proposals.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` | added | its 46 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/Alien_Bestiary.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/EMPIRE_GAP_AUDIT.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/FACTION_SPEC.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/GRAVSHIP_LAUNCH_TOOL_DESIGN.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/Gravship_Campaign_Planning_Discussion_2026-08-02.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/LIQUID_BIOMES_MAP_1_RECONCILIATION.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/Livestock_Trade_Utility_Pets_v1.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/PLANT_GROWTH_SPEC.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/PRE_WORLDGEN_GATE.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/REGIONS_THAT_LIE.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/RETIREMENT_CHECKLIST.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/SCENARIO_SETTINGS_SPEC.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/SCENARIO_SPEC.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/WORLDMAP_BRIDGE_SURFACE.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/WORLD_REDRAFT.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/alpha_family_source_review.md` | in the pages already | its 22 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/aquatic_movement_routes.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/ashfall_research_base.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/beast_normalization_spec.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/big_repaint_plan_2026-10-21.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biome_flora_rosters.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biome_name_candidates_2026-09-26.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biome_review_comments.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biome_terrain_palette.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md` | in the pages already | its 16 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/_assignment_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/_def_bindings_2026-09-09.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/_freeze_review_2026-09-07.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` | in the pages already | its 23 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/_openers_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/abyss_free_cryptid_2026-10-01.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/cauldron_trunk_deposits_design_2026-11-02.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/caverns_replacement_scoping.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.judge.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/edible_genepack_native_mechanism.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/fall_line.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/forge_bedazzle_cast_2026-09-29.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/grandfathered_bedazzle_scores_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/greatbole_atmosphere_crossovers_design_2026-10-02.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/grey_deep_pool_sentinel_2026-09-27.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/grey_deep_sitting_agenda_2026-09-27.md` | in the pages already | its 23 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/kits/forge_kit_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md` | in the pages already | its 15 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/kits/rot_kit_spec.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/kits/shokkweave_sole_source_spec.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/leaningscrub_sweetline_name_register_2026-10-03.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/longshade_bedazzle_cast_2026-09-29.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md` | in the pages already | its 18 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md` | in the pages already | its 16 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md` | in the pages already | its 25 dated ruling lines were read, not the whole file |
+| `design/Jawa/worldbuilding/biomes/pyrelands_bedazzle_review_2026-10-01.md` | not read | its 9 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/rosters/_SCHEMA.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/rosters/_fish_assignment_proposal.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md` | not read | its 50 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md` | not read | its 6 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/sweetline_guardian_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/terminator_sea.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` | not read | its 7 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep.md` | in the pages already | its 35 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` | not read | its 30 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_propane_lake_floor_sitting_agenda_2026-10-02.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` | in the pages already | its 22 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/biomes/the_pyrelands.md` | added | its 7 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` | added | its 24 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/biomes/the_rust_cathedral_SCALD_HISTORY_amendment_draft.md` | not read | its 8 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_scald.md` | not read | its 13 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_scald_floor_gpt_consult_2026-10-02.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep.md` | not read | its 6 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_bedazzle_2026-09-26.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md` | not read | its 16 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md` | not read | its 8 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_light_economy_pass_2026-09-27.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/twilight_bottom_cast_draft_2026-10-29.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/warscar_bedazzle_cast_2026-09-30.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md` | not read | its 9 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md` | not read | its 12 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md` | not read | its 10 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/wreck_fields.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/cherrypick_inbox.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/cherrypick_resolved.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/colony_visibility_stat.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/complexlayoutdef_acm_reference.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/contagion_placement_candidates.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/creature_abilities_inventory.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/creature_names_ashkarr.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creature_normalization_doctrine.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creature_recognizability_rule.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creature_size_model.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md` | not read | its 11 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` | not read | its 14 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` | not read | its 24 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/RUT_slime_transformation_system.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/goo_boom_commission.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/depths_build_spec_v1.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/depths_concept.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/desert_ecology_feasibility.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/desert_shade_plants_design.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/desert_world_design.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/droid_chassis_coverage.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/droid_taxonomy.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/dungeons_arc_spec.md` | added | its 26 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/enrichment_agents.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/explosive_plant_growth_design.md` | not read | its 25 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_equipment_clusters.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_equipment_guidance.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/faction_religions.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/faction_religions_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_roster_v2.md` | not read | its 17 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_stage3_buildable_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_tech_alignment.md` | not read | its 19 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_world_spec.md` | not read | its 9 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fall_line_major_region_label.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/README.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/judge_prompt.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/judge_verdict.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/fauna_placement.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fauna_tolerance_violations_2026-09-11.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fish_bestiary_commission_2026-09-10.md` | not read | its 7 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/flood_witness_event_design.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/flora_commission_template.md` | not read | its 6 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/founders/README.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/genepack_mods_plunder.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/graphics_pipeline_recommendation.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/gravship_flight_invariants.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/gravship_landing_relaxation.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/gravship_pursuer_mechanism.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/hiding_the_gravship.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/horrorwastes_dissolve_execution.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/hydrology_and_fire_ecology.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/ideoligion/APPROVED.md` | in the pages already | its 3 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/ideoligion/the_salvation_description.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/jawa_dialogue_source_audit.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/jawa_society.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/landmark_art_direction.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/mass_consumer_audit.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` | in the pages already | its 6 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/mindstone_arc_legends.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/mod_retirement_audit.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/mountain_system_2026-10-20.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/mutation_modifiers_survey.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/named_places_draft.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/orbital_towers_and_the_sky_ladder.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/parity_causes_2026-10-20.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/pawnkind_roster.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/planet_state_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/propane_lands_name_candidates_2026-10-03.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/rakatan_legacy_index.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/restraining_bolt_doctrine.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/restraining_bolt_technical.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/rimworld_worldmap_loadsavecreate.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/row8_build_order.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sacred_sites_pass_1.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sarlacc_discussion_pack.md` | not read | its 8 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` | not read | its 16 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sarlacc_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sea_beasts_def_spec.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sea_beasts_family_review_grid_key.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/sea_beasts_roster.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` | not read | its 7 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sekkulaath_rising_crater_event_2026-11-01.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/setting_physics.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/setup_checklist.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/ship_build/ship_build.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/ship_deck_plan.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/ship_designs.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/ship_distinctive_features.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/ship_legacy_armoury.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/starwars_iconic_creatures.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/structure_injection_roster.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/structure_procedural_spec.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/the_forgotten_war.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/the_one_map.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/the_seas.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/tidally_locked_world.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/tile_augmentation_catalogue.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/tile_augmentation_matrix.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/ui_appearance_spec.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/ui_shell_spec.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/unused_mutators_census.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/v1_quest_the_claim.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/vapor_emitter_inventory.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` | in the pages already | its 2 dated ruling lines were extracted and not read; the lines that a page cites were read |
+| `design/Jawa/worldbuilding/vault_siting_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/vault_thaw_quest_family.md` | not read | its 8 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/warlab_garrison_early_blast_2026-11-01.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/water_doctrine.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/water_taxonomy.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/what_the_machines_are.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/world_decal_atlas_contract.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/world_faces_own_art_2026-10-23.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/world_glyphs_4b_judge_rounds_2026-12-10.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/world_look_program_2026-10-24.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/world_paths_readable_2026-10-20.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/worldgen_interactive_build_concepts.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/worldgen_interactive_def.md` | not read | its 12 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/worldmap_in_game_audit_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/worldmap_mods_study_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/wrecked_machines_resurrection.md` | not read | its 2 dated ruling lines were extracted and not read |
+
+## Design sheets of design/concepts
+
+| file | verdict | how it was read |
+|---|---|---|
+| `design/concepts/Abyss/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/BlueDesert/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Cauldron/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Contagion/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/CrackedLands/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/FeverWood/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/FlowWorks/version/next_version/fountain_design_2026-11-30.md` | not read | not read |
+| `design/concepts/GelatinousSlime/design.md` | added | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Greentide/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Ignition/design_eval_knockback_merge_2026-12-21.md` | not read | not read |
+| `design/concepts/LanternDeeps/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/LeaningScrub/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/LongShade/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Miasma/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/RustCathedral/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/SacredRepair/design.md` | not read | not read |
+| `design/concepts/SleepingIce/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Stillsand/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TerminalBiomes/GreySea_design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TerminalBiomes/TheChill_design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TerminalBiomes/TheScald_design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TerminalBiomes/TwilightSea_design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TheForge/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TheRot/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/TheSump/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Warscar/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Wastes/design.md` | added | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/Webwork/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+| `design/concepts/WeepingStones/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
+
+## Biome and faction sheets of design/RimMandrake
+
+| file | verdict | how it was read |
+|---|---|---|
+| `design/RimMandrake/alpha_biomes_census_2026-11-01.md` | not read | not read |
+| `design/RimMandrake/alpha_biomes_retirement_2026-10-16.md` | not read | not read |
+| `design/RimMandrake/artist_biome_inspiration_design.md` | not read | not read |
+| `design/RimMandrake/biome_bars_sitting_2026-10-20.md` | not read | not read |
+| `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md` | not read | not read |
+| `design/RimMandrake/biome_experiences_2026-10-20.md` | not read | not read |
+| `design/RimMandrake/biome_map_makers_design_2026-10-10.md` | not read | not read |
+| `design/RimMandrake/biome_mod_architecture.md` | not read | not read |
+| `design/RimMandrake/biome_mod_unification_spec.md` | not read | not read |
+| `design/RimMandrake/biome_name_provenance_audit_2026-10-28.md` | not read | not read |
+| `design/RimMandrake/biome_owner_cards_2026-10-22.md` | not read | not read |
+| `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` | in the pages already | the lines that a page cites were read, not the whole file |
+| `design/RimMandrake/biome_review_save_standard.md` | not read | not read |
+| `design/RimMandrake/biome_rulings.md` | in the pages already | the lines that a page cites were read, not the whole file |
+| `design/RimMandrake/biome_shared_machinery_2026-11-18.md` | not read | not read |
+| `design/RimMandrake/biome_sprint_kickoff_2026-10-15.md` | not read | not read |
+| `design/RimMandrake/biome_switch_off_2026-12-22.md` | in the pages already | the lines that a page cites were read, not the whole file |
+| `design/RimMandrake/biome_texture_regeneration_audit_2026-10-18.md` | not read | not read |
+| `design/RimMandrake/biome_transitions_judgment_2026-11-01.md` | not read | not read |
+| `design/RimMandrake/biome_worth_cases_2026-12-21.md` | not read | not read |
+| `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` | not read | not read |
+| `design/RimMandrake/faction_authoring_mechanism.md` | not read | not read |
+| `design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` | not read | not read |
+| `design/RimMandrake/four_biomes_readiness_2026-10-19.md` | not read | not read |
+| `design/RimMandrake/gss_flowworks_rulings_2026-10-11.md` | not read | not read |
+| `design/RimMandrake/old_biome_files_deleted_2026-11-28.md` | not read | not read |
+| `design/RimMandrake/rulings_audit_2026-12-14.md` | not read | not read |
+| `design/RimMandrake/rulings_audit_2026-12-14.tables.md` | not read | not read |
+| `design/RimMandrake/standing_rulings.md` | in the pages already | the lines that a page cites were read, not the whole file |
+| `design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md` | in the pages already | the lines that a page cites were read, not the whole file |
+
+## The user's rulings
+
+| file | verdict | how it was read |
+|---|---|---|
+| `infrastructure/state/ledger/events/OWNER.jsonl` | added | the events that name lore were read (a filter by words), not every event |
+| `infrastructure/state/ledger/events.jsonl` | added | the same, for August and September 2026 |
+| `infrastructure/state/said/said.jsonl` | added | his typed words that name lore were read (a filter by words) |
+
+## HanSolo: WORDS.md, ANSWERS.md and VISION.md of each mod (read at origin/main; nothing was changed there)
+
+| file | verdict | how it was read |
+|---|---|---|
+| `/home/mandrake/hansolo/concepts/Abyss/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Arms/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Balance/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Bazaar/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Bestiary/WORDS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Cauldron/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Contagion/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Cuisine/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/ExplosiveKnockback/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Faces/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Factions/WORDS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/FeverWood/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/FirstLanding/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/FlowWorks/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Graffiti/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Greentide/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Inhabited/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/LongShade/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Miasma/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/MovingDunes/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/RustCathedral/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/SharedWorkSpots/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Stillsand/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/TheForge/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/TheRot/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/TheSump/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Watchers/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Webwork/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/WholeGame/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/WreckedMachines/WORDS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Bazaar/ANSWERS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` | no lore that stands without its question cards (four option labels) | whole |
+| `/home/mandrake/hansolo/concepts/Cuisine/ANSWERS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Faces/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Factions/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/LeaningScrub/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/LongShade/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Shipworks/ANSWERS.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` | added | whole |
+| `/home/mandrake/hansolo/concepts/Abyss/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Arms/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Balance/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Bazaar/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Bestiary/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/BlueDesert/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/CampaignQuests/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Cauldron/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Contagion/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/CrackedLands/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Cuisine/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Droidworks/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/ExplosiveKnockback/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Faces/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Factions/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/FeverWood/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/FirstLanding/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/FlowWorks/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/GelatinousSlime/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Greentide/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Inhabited/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/LanternDeeps/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/LeaningScrub/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/LongShade/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Miasma/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/MovingDunes/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Pyrelands/VISION.md` | in the pages already | the lines that a page cites were read, not the whole file |
+| `/home/mandrake/hansolo/concepts/RustCathedral/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/SharedWorkSpots/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Shipworks/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/SleepingIce/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Stillsand/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/TheForge/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/TheRot/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/TheSump/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Warscar/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Wastes/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Watchers/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Webwork/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/WeepingStones/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/WholeGame/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md` | added | the lines that a builder named were read, not the whole file |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md` | added | the lines that a builder named were read, not the whole file |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Twilight.md` | added | the lines that a builder named were read, not the whole file |
+
+## HanSolo: the user's card answers in each run's inbox
+
+| file | verdict | how it was read |
+|---|---|---|
+| `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261222T225736Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261223T224610Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261222T225157Z_owner_card_answers_recolour_and_air.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261223T220009Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261223T224622Z_owner_card_monolith.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261222T225736Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T044242Z_owner_card_red_pools_are_flowworks_red_slime.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T193649Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T201000Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T011348Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045506Z_owner_card_droid_parts2.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` | added | whole |
+| `/home/mandrake/hansolo/runs/ExplosiveKnockback-20261220T003501Z/inbox/20261223T224610Z_owner_card_monolith.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/FeverWood-20261222T180345Z/inbox/20261223T024025Z_owner_card_answers.md` | in the pages already | whole |
+| `/home/mandrake/hansolo/runs/FeverWood-20261222T180345Z/inbox/20261223T224610Z_owner_card_monolith.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md` | added | whole |
+| `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261222T193152Z_owner_card_answer_tank_switch.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261222T225157Z_owner_card_answer_pit_depth.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261224T011348Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261222T225157Z_owner_card_answer_heat_and_shade.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T030317Z_owner_card_answer_light.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T194329Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T201400Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T230709Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T232332Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/LongShade-20261223T203454Z/inbox/20261224T011348Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T023616Z_owner_card_answer.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T220009Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261224T011348Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T193152Z_owner_card_answers_haboob_and_planet_wind.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T225723Z_owner_card_answer_shelter.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T030317Z_owner_card_answer_downbursts.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T044242Z_owner_card_wind_scales_with_size.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T230709Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T230709Z_owner_card_monolith.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261223T220009Z_owner_card_monolith.md` | no lore | whole |
+| `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md` | added | whole |
+| `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T200500Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T201400Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261222T225736Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T023616Z_owner_card_answer.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T193649Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T194532Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T201000Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` | added | whole |
+| `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/WeepingStones-20261222T180402Z/inbox/20261223T220009Z_owner_card_monolith.md` | added | whole |
+| `/home/mandrake/hansolo/runs/WreckedMachines-20261220T044944Z/inbox/20261223T224610Z_owner_card_monolith.md` | no lore | whole |
+
+## Other sources that a builder named
+
+| file | verdict | how it was read |
+|---|---|---|
+| `design/RimStarWars/canon_references/tusken_raider/description.md` | added | the named lines |
