@@ -2400,8 +2400,10 @@ def t_holder_checkpoint_reads_its_earlier_dispatch_grant():
 
 def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     """RIMMANDRAKE_RECORD_DESPITE_LOAD_LAUNCH_IN_LEDGER_NOT_RUN_FILE_ONLY: a launch started over the machine's load
-    line with --despite-load ALSO writes (and publishes) one ledger `note` event on the run's item holding the reason
-    and all three load readings (1m/5m/15m). A normal launch without --despite-load, a failed launch, and a refused
+    line with --despite-load ALSO writes one ledger `note` event on the run's item holding the reason and all three
+    load readings (1m/5m/15m). The launch does not publish the note: on 2026-12-24 that publish kept two launches
+    waiting 4 and 3.5 min on a loaded Guardian after their runs had started, and the list tick behind them. The note
+    lands with the run's next ledger landing (its finish step lands the seat's shard at the latest). A normal launch without --despite-load, a failed launch, and a refused
     blank-reason launch write no note. A ledger-note failure warns without failing an already-started run."""
     import contextlib
     import io
@@ -2475,7 +2477,11 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
 
         LL.git(clone, "fetch", "--quiet", "origin", "main")
         events = [json.loads(ln) for ln in LL.git(clone, "show", "origin/main:" + LL.SEAT_SHARD).splitlines()]
-        notes = [e for e in events if e.get("event") == "note" and e.get("id") == item]
+        landed = [e for e in events if e.get("event") == "note" and e.get("id") == item]
+        with open(bench_shard, encoding="utf-8") as fh:
+            notes = [e for e in map(json.loads, fh) if e.get("event") == "note" and e.get("id") == item]
+        if note_rc is None:
+            check(landed == [], "despite-load: the launch waits for no publish of the note (%r)" % (landed,))
         rdir = DH.runs_dir(state, create=False)
         units = [f[:-5] for f in os.listdir(rdir) if f.endswith(".json")] if os.path.isdir(rdir) else []
         rec = DH.read_record(units[0], state) if units else None
@@ -2484,19 +2490,30 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     # 1. --despite-load over the line: launches AND leaves one `note` event on the item with reason + 3 load readings
     rc, text, sysd, ncalls, notes, rec, clone = run_case(["--despite-load", reason], over)
     check(rc == 0 and len(sysd) == 1, "despite-load: launch succeeded (rc %s, %d systemd calls)" % (rc, len(sysd)))
-    check(len(ncalls) == 1 and ncalls[0][1] == clone and "--publish" in ncalls[0][0]
+    check(len(ncalls) == 1 and ncalls[0][1] == clone and "--publish" not in ncalls[0][0]
           and ncalls[0][0][2:4] == ["note", item],
-          "despite-load: one cli.py note --publish call on the item from the clone (%r)" % (ncalls,))
+          "despite-load: one cli.py note call on the item from the clone, with no publish (%r)" % (ncalls,))
     nt = (notes[0].get("text") or "") if notes else ""
     check(len(notes) == 1 and reason in nt,
-          "despite-load: origin/main's BENCH shard holds one `note` on %s with the reason (%d notes, %r)"
+          "despite-load: the clone's BENCH shard holds one `note` on %s with the reason (%d notes, %r)"
           % (item, len(notes), nt[:200]))
     check(all(("%.1f" % over[k]) in nt for k in ("load1", "load5", "load15")) and "per CPU (load" in nt and "14 CPUs" in nt
           and "--despite-load" in nt,
           "despite-load: ledger note text holds all three load readings (1m/5m/15m) and cores (%r)" % (nt[:200],))
 
-    check((rec or {}).get("despite_load_note", "").startswith("published "),
-          "despite-load: launch records a published note (%r)" % (rec or {}).get("despite_load_note"))
+    check((rec or {}).get("despite_load_note", "").startswith("written"),
+          "despite-load: launch records a written note (%r)" % (rec or {}).get("despite_load_note"))
+    # the landing that finish runs (ledger_landing.publish_argv on the seat's shard) carries the note to origin/main
+    import ledger_landing
+    with patch.object(LL, "TMP", os.path.dirname(clone)):
+        env = LL.cli_env(clone)
+    pub = subprocess.run(ledger_landing.publish_argv("ledger: detached run on %s ended" % item, [LL.SEAT_SHARD],
+                                                     pub=[sys.executable, ledger_landing.PUBLISH_PY]),
+                         cwd=clone, capture_output=True, text=True, env=env, timeout=120)
+    LL.git(clone, "fetch", "--quiet", "origin", "main")
+    check(reason in LL.git(clone, "show", "origin/main:" + LL.SEAT_SHARD),
+          "despite-load: the run's next ledger landing carries the note to origin/main (%r)" % (
+              (pub.stdout + pub.stderr)[-400:],))
 
     # 2. Normal launch without --despite-load: no ledger note
     rc2, _text2, sysd2, ncalls2, notes2, _rec2, _c2 = run_case([], under)

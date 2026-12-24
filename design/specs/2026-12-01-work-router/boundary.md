@@ -105,7 +105,13 @@ Workshop's ready rows, which apply the same rule. Tested by
 - **room-freshness-uses-machine-time.** `machines_of` dates slot freshness by the lane's `machines_at`, falling
   back to `at` for older readings. Fresh room published during a tick remains usable beside older ticket rows;
   stale room still takes the existing remote refresh path. The machine page labels room by the same date.
-  Enforced by: `selftest_work_router.py::t_a_long_tick_does_not_close_a_host_to_a_hand_launch` and
+  This machine's own stale row is counted again from its run records (`list_dispatch.own_live_now`, with the
+  `slot_items` that the tick published); a count that cannot be made leaves the row stale. Danger it guards: on
+  2026-12-24 a list tick spent 15.5 min on two queued launches before it published room, and two hand launches were
+  refused while Archmagi had room. A count that missed a live run would start one past the slots.
+  Enforced by: `selftest_work_router.py::t_a_long_tick_does_not_close_a_host_to_a_hand_launch`,
+  `selftest_work_router.py::t_a_long_tick_does_not_close_this_machine_to_a_hand_launch`,
+  `selftest_list_dispatch.py::t_own_live_now_counts_what_holds_a_slot_now` and
   `selftest_list_dispatch.py::t_room_is_published_before_launches`.
 
 ## Replay

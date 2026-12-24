@@ -4732,30 +4732,31 @@ def despite_load_note_text(unit, why, load_reading):
 
 
 def record_despite_load_note(rec, unit, clone, root, runner):
-    """Write and publish one ledger `note` event on `rec['item']` recording a `--despite-load` launch with its reason
-    and three load readings. Never fails an already-started run: records status on the run record and returns a warning
-    line on failure (None on success)."""
+    """Write one ledger `note` event on `rec['item']` in the run's clone, recording a `--despite-load` launch with its
+    reason and three load readings. It is not published here: the launcher, and on a remote launch the list tick
+    behind it, waited 3.5 min for that publish after the run had started (Guardian, 2026-12-24, twice in one tick). The
+    note lies in the seat's shard, which the run's next ledger landing takes, and finish at the latest. Never fails an
+    already-started run: records status on the run record and returns a warning line on failure (None on success)."""
     why = (rec.get("despite_load") or "").strip()
     if not why:
         return None
     cli = os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py")
     text = despite_load_note_text(unit, why, rec.get("load_at_launch"))
     argv = ["python3", cli, "note", rec["item"], "--text", text, "--seat", rec["seat"],
-            "--why", "detached launch over load line", "--publish"]
+            "--why", "detached launch over load line"]
     # The caller's seat can differ from the launched run's. rimflow resolves the environment before --seat.
     env = dict(os.environ, RIMFLOW_SEAT=rec["seat"])
     warn = None
     try:
         r = runner(argv, cwd=clone, env=env, capture_output=True, text=True,
-                   timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
+                   timeout=300, stdin=subprocess.DEVNULL)  # budget: class=rimflow
     except (OSError, subprocess.SubprocessError) as e:
         status = "failed (%s: %s)" % (type(e).__name__, e)
         warn = "WARNING: --despite-load ledger note %s" % status
     else:
         out = ((r.stdout or "") + (r.stderr or "")).strip()
         if r.returncode == 0:
-            m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
-            status = "published " + m.group(1)[:10] if m else "ok"
+            status = "written; it lands with the run's next ledger landing"
         else:
             tail = " | ".join(ln.strip() for ln in out.splitlines()[-2:]) or "no output"
             status = "failed (exit %d: %s)" % (r.returncode, tail)

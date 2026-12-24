@@ -43,6 +43,11 @@ Offline simulation: yes. The test runs the real `detached_helper.main` with the 
   starts nothing, and names `--despite-load`.
 - **a-named-reason-starts-it-and-the-record-keeps-it.** With `--despite-load WHY` the launch starts and its record
   fields carry WHY and the reading.
+- **the-load-note-waits-for-no-publish.** A launch that `--despite-load` passed over the line writes one ledger note on
+  its item in the run's clone and does not publish the note; the run's next ledger landing carries it to origin/main, and
+  the finish step lands the seat's shard at the latest. Danger: on 2026-12-24 that publish took 3.5 min on a loaded
+  Guardian for each of two queued launches, after their runs had started, and the list tick waited for both. Enforced by:
+  `selftest_detached_helper.py::t_a_despite_load_launch_notes_the_item_in_the_ledger`.
 - **a-programs-launch-is-never-held.** A launch with `--by-program` starts at the same load.
 - **the-mod-ticks-own-launch-is-a-programs-launch.** The Maturation tick's launch
   (`maturation_autonomy.launch_brief`, a local one and a `--host` one) names `--by-program maturation`, so a steward or

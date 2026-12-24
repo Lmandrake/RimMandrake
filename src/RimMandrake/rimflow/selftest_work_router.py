@@ -1452,6 +1452,7 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
             return reply
         with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
                 patch.object(R.LD, "host_facts", side_effect=read), \
+                patch.object(R.LD, "own_live_now", return_value=R.PR.could_not_look("the records folder is gone")), \
                 patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
                 patch.object(R, "gemini_account", return_value=R.PR.empty()), \
                 patch.object(R.CL, "saved_status", return_value={"items": {}}), \
@@ -1464,7 +1465,7 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
     check.assertIs(machines[R.STEVE]["slots_stale"], False, machines[R.STEVE])
     check.assertEqual(machines[R.STEVE]["free_slots"], 2, machines[R.STEVE])
     check.assertEqual(machines[R.STEVE]["slots_at"], NOW, machines[R.STEVE])
-    check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])     # this machine's row is not re-read here
+    check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])     # its own read failed: it stays stale
     s = snapshot()
     s["machines"] = machines
     offer = dict(item="HAND_STEVE", kind="hand_launch", needs="offline", provider_order="claude",
@@ -1495,6 +1496,62 @@ def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
     stale_page = R.render(dict(snapshot(), machines=machines))
     arch_line = next(line for line in stale_page.splitlines() if line.startswith(f"- {R.ARCH} "))
     check.assertIn("(last tick, stale)", arch_line)
+
+
+def t_a_long_tick_does_not_close_this_machine_to_a_hand_launch():
+    """2026-12-24: a list tick spent 15.5 min on two queued launches before it published its room, so Archmagi's row of
+    the tick before was older than AP.NOTICE_FRESH_S and two hand launches were queued "Archmagi: Claude slot reading is
+    stale" while the machine had room. The stale row of this machine is counted again from its run records, once; the
+    count is the count of now (a full one refuses); a count that cannot be made leaves the row stale."""
+    import gemini_lane
+
+    cfg = dict(machine_load_per_core=1.25, max_live=2, hosts={})
+    old = NOW - R.AP.NOTICE_FRESH_S - 300
+    facts = dict(items={"LANE_ITEM": {"effect": "true"}, "OTHER_ITEM": {}}, runs={}, load=4.0, cores=14, hosts={})
+    dispatch = dict(at=old, machines=R.LD.machine_reading(cfg, facts))
+    check.assertEqual(dispatch["machines"][R.ARCH].get("slot_items"), ["LANE_ITEM"], dispatch["machines"][R.ARCH])
+
+    def run(reply):
+        errors, reads = {}, []
+        with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
+                patch.object(R.LD, "own_live_now", side_effect=lambda ids, since: reads.append((ids, since)) or reply), \
+                patch.object(R.AP, "can_use", return_value=(R.AP.OK, "yes")), \
+                patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+                patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+                patch.object(R.CL, "desktop_landed", return_value={}), \
+                patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")):
+            return R.machines_of(dispatch, cfg, {"live": "steven"}, {"accounts": {}}, NOW, errors), errors, reads
+
+    def route(machines):
+        s = snapshot()
+        s["machines"] = dict(s["machines"], **{R.ARCH: machines[R.ARCH]})
+        return R._route_offer(dict(item="HAND_ARCH", kind="hand_launch", needs="offline", provider_order="claude",
+                                   model="sonnet", pins=dict(machine=R.ARCH)), s)
+
+    machines, errors, reads = run(R.PR.value(1))
+    arch = machines[R.ARCH]
+    check.assertEqual(reads, [(["LANE_ITEM"], old)], reads)
+    check.assertEqual((arch["slots_stale"], arch["live"], arch["free_slots"], arch["slots_at"]), (False, 1, 1, NOW), arch)
+    routed = route(machines)
+    check.assertEqual((routed["provider"], routed["machine"]), ("Claude", R.ARCH), routed)
+
+    # the machine filled up since the tick's reading: no start on the old count
+    machines, errors, reads = run(R.PR.value(2))
+    check.assertEqual(machines[R.ARCH]["free_slots"], 0, machines[R.ARCH])
+    routed = route(machines)
+    check.assertIsNone(routed.get("machine"), routed)
+    check.assertIn("no free Claude slots", str(routed), routed)
+
+    # the records cannot be counted: the row stays stale, with its cause
+    machines, errors, reads = run(R.PR.could_not_look("the run-record folder could not be listed"))
+    check.assertEqual((machines[R.ARCH]["slots_stale"], machines[R.ARCH]["slots_at"]), (True, old), machines[R.ARCH])
+    check.assertTrue(any("could not be listed" in v for v in errors.values()), errors)
+
+    # a fresh reading is not counted again
+    dispatch["machines_at"] = NOW
+    machines, errors, reads = run(R.PR.value(2))
+    check.assertEqual((reads, machines[R.ARCH]["free_slots"]), ([], 2), reads)
 
 
 t_room_freshness_uses_machine_time = t_a_long_tick_does_not_close_a_host_to_a_hand_launch
@@ -2049,6 +2106,7 @@ def main():
         t_a_claude_wait_names_each_machines_cause_not_the_account,
         t_long_work_prefers_gemini_or_codex_near_claude_switch,
         t_a_long_tick_does_not_close_a_host_to_a_hand_launch,
+        t_a_long_tick_does_not_close_this_machine_to_a_hand_launch,
         t_lane_off_does_not_close_a_host_to_a_hand_launch,
         t_reachable_machine_carries_load_and_line,
         t_reachable_machine_without_load_fails_check,

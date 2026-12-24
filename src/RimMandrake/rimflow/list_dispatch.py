@@ -783,23 +783,59 @@ def _need(iid, it, why, smallest):
     return {"outcome": outcome, "why_not_recovered": why, "smallest_act": smallest}
 
 
-def own_live(facts):
-    """-> the live lane runs on this machine's own slots: runs on lane items with a check, route, or intake due, less the
-    ones on a host. --only narrows `items`; the slots are the whole lane's (lane_items)."""
-    runs = (facts or {}).get("runs") or {}
+def slot_items(facts):
+    """-> the lane's items whose runs take this machine's own slots (sorted): the ones with a check, a route or intake due.
+    --only narrows `items`; the slots are the whole lane's (lane_items)."""
     lane = (facts or {}).get("lane_items") or (facts or {}).get("items") or {}
+    return sorted(i for i in lane if any((lane[i] or {}).get(key) for key in ("effect", "shape_due", "route")))
+
+
+def own_live(facts):
+    """-> the live lane runs on this machine's own slots: runs on slot_items, less the ones on a host."""
+    runs = (facts or {}).get("runs") or {}
     return sum(len((runs.get(i) or {}).get("live") or []) - len((runs.get(i) or {}).get("host_live") or [])
-               for i in lane if any((lane[i] or {}).get(key) for key in ("effect", "shape_due", "route")))
+               for i in slot_items(facts))
+
+
+def own_live_now(items, since):
+    """-> probe_result: own_live as this machine's run records say it now, for a caller whose tick reading of `since`
+    is stale (work_router.machines_of; 2026-12-24). items: that reading's slot_items. A live local run counts when its
+    item is one of them, or when it started since the reading and is no direct line (its item may be new to the lane):
+    a count that missed one would start a run past the slots. A record written since the reading that cannot be read,
+    a folder that cannot be listed, or a reading that names no slot items is could-not-look, never a count."""
+    import detached_helper as DH
+    import probe_result as PR
+    if not isinstance(items, list):
+        return PR.could_not_look("the tick's reading does not name the items that take this machine's slots")
+    ids, blind, n, now = set(items), [], 0, time.time()
+
+    def unread(name):
+        why = _could_be_recent(os.path.join(DH.runs_dir(), name), now, now - since)
+        if why:
+            blind.append("the run record %s could not be read and %s" % (name, why))
+    try:
+        for rec in reapable_records(unreadable=unread):
+            if rec.get("host") or rec.get("status") not in LIVE_ON_DISK:
+                continue
+            at = rec.get("at")
+            old = type(at) in (int, float) and at <= since
+            if (rec.get("item") in ids or not (old or rec.get("direct"))) and DH.live_status(rec) in LIVE_ON_DISK:
+                n += 1
+    except OSError as e:
+        return PR.could_not_look("the run-record folder could not be listed (%s: %s)" % (type(e).__name__, e))
+    return PR.could_not_look(blind[0]) if blind else PR.value(n)
 
 
 def machine_reading(cfg, facts):
     """-> {machine: its room as this tick measured it}, for the page (maturation_nonmod.machines). Archmagi: its own
-    live lane runs, max_live, load, load_line and machine line; each host of cfg["hosts"]: its facts (None where they
-    could not be read) with its max_live, min_left_pct, load, cores and machine line. Pure."""
+    live lane runs, the items that take its slots (own_live_now counts by them), max_live, load, load_line and machine
+    line; each host of cfg["hosts"]: its facts (None where they could not be read) with its max_live, min_left_pct, load,
+    cores and machine line. Pure."""
     import machine_line as ML
     cores = (facts or {}).get("cores")
     out = {"Archmagi": {"live": own_live(facts) if (facts or {}).get("items") is not None else None,
                         "max_live": int(cfg.get("max_live", 2)), "load": (facts or {}).get("load"),
+                        "slot_items": slot_items(facts) if (facts or {}).get("items") is not None else None,
                         "load_line": cfg.get("load_line"), "cores": cores,
                         "machine_line": ML.line_of(cores, cfg)[0]}}
     for name, hc in sorted((cfg.get("hosts") or {}).items()):
@@ -3831,12 +3867,13 @@ def _runs(ids, now, lag, hosts=None, unread_old=None, cache=None):
     return out, PR.could_not_look(unreadable[0]) if unreadable else PR.value(recent)
 
 
-def reapable_records(path=None):
+def reapable_records(path=None, unreadable=None):
     """The run records that reap_dead_lane_runs can act on: each record of the folder past the ones that RECORD_CACHE
     says ended (its entry has the inode of the file now; a record is replaced whole, so a rewritten one is read again).
     A record that has ended reads "ended" to `detached_helper.unit_reading` and is never reaped, so it is not opened
     (2,712 records, 10.1 s of an applied tick, measured 2026-12-11). A cache that cannot be read is an empty one. An
-    OSError when the folder cannot be listed, as DH.all_records raises it."""
+    OSError when the folder cannot be listed, as DH.all_records raises it. unreadable: called with the file name of each
+    record that cannot be read (as DH.all_records does)."""
     import detached_helper as DH
     got = _read(path or os.path.join(sdir(create=False), RECORD_CACHE), None)
     cache = got["ended"] if isinstance(got, dict) and got.get("v") == RECORD_CACHE_V and isinstance(
@@ -3850,6 +3887,8 @@ def reapable_records(path=None):
         rec = DH.read_record(u)
         if DH.is_record(rec, u):
             yield rec
+        elif rec is None and unreadable:
+            unreadable(u + ".json")
 
 
 def _paused(now):

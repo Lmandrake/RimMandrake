@@ -3571,6 +3571,53 @@ def t_reap_opens_no_record_that_the_cache_says_ended():
             os.environ["RM_DISPATCHER_STATE"] = old
 
 
+def t_own_live_now_counts_what_holds_a_slot_now():
+    """work_router counts this machine's own slots again when the tick's reading is stale (2026-12-24). The count is
+    own_live's, of now: live local runs on the items that held a slot at the reading, and each run started since the
+    reading unless it is a direct line. An older hand run on no lane item, an ended run and a remote run take no slot. A
+    record written since the reading that cannot be read, or a reading that names no slot items, is no count."""
+    import detached_helper as DH
+    import time
+    d = tempfile.mkdtemp(prefix="ld_ownlive_")
+    env = {"RM_DISPATCHER_STATE": d, "RM_LIST_DISPATCH_DIR": d}
+    with patch.dict(os.environ, env):
+        try:
+            DH._RUNS_DIRS.clear()
+            since = time.time() - 1500
+
+            def put(unit, status="running", at=since - 600, **kw):
+                rec = dict(_lane_rec(unit, status), at=at, **kw)
+                rec = {k: v for k, v in rec.items() if v is not None}
+                DH.write_record(rec)
+            put("rm-lane", item="LANE_ITEM")
+            put("rm-ended", "finished", item="LANE_ITEM")
+            put("rm-dead", item="LANE_ITEM")
+            put("rm-remote", item="LANE_ITEM", host="SteveDesktop")
+            put("rm-old-hand", item="NO_LANE_ITEM", next_act_owner=None)
+            put("rm-new-direct", item="A_DIRECT_LINE", at=since + 60, next_act_owner=None, direct="a known job")
+            put("rm-new-hand", item="FILED_SINCE", at=since + 60, next_act_owner=None)
+            status = lambda rec, *a, **k: "dead" if rec["unit"] == "rm-dead" else rec["status"]  # noqa: E731
+            with patch.object(DH, "live_status", status):
+                got = LD().own_live_now(["LANE_ITEM"], since)
+                chk(lambda: got.ok and got.value == 2, "own_live_now counts rm-lane and rm-new-hand (%s)" % got)
+                none = LD().own_live_now(None, since)
+                chk(lambda: not none.ok, "a reading with no slot items is no count (%s)" % none)
+                bad = DH.record_path("rm-broken")
+                with open(bad, "w", encoding="utf-8") as f:
+                    f.write("{")
+                os.utime(bad, (since - 900, since - 900))
+                old = LD().own_live_now(["LANE_ITEM"], since)
+                chk(lambda: old.ok and old.value == 2, "an unreadable record older than the reading blinds nothing (%s)" % old)
+                os.utime(bad, None)
+                new = LD().own_live_now(["LANE_ITEM"], since)
+                chk(lambda: not new.ok, "an unreadable record written since the reading is no count (%s)" % new)
+            with patch.object(LD(), "reapable_records", side_effect=OSError("no folder")):
+                gone = LD().own_live_now(["LANE_ITEM"], since)
+                chk(lambda: not gone.ok, "a folder that cannot be listed is no count (%s)" % gone)
+        finally:
+            DH._RUNS_DIRS.clear()
+
+
 def t_a_young_launching_record_is_not_touched():
     """Case 2: a launching record younger than LAUNCH_GRACE_S may not have its unit yet: it is not finished, and its dead
     clock does not start."""
@@ -4438,6 +4485,7 @@ def main():
               t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
               t_a_dead_lane_run_is_finished_and_its_clone_returned,
               t_reap_opens_no_record_that_the_cache_says_ended,
+              t_own_live_now_counts_what_holds_a_slot_now,
               t_a_young_launching_record_is_not_touched,
               t_a_unit_that_cannot_be_read_finishes_nothing,
               t_the_tick_runs_the_dead_run_chore,

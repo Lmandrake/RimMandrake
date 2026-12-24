@@ -245,6 +245,40 @@ def t_first_come_first_served():
           "fifo: with room, they start oldest first (%r)" % started)
 
 
+def t_a_wait_for_one_machine_holds_only_its_own_line():
+    """2026-12-24: the oldest entry was pinned to Guardian, whose slots were full, and two later launches that Archmagi
+    could take waited behind it."""
+    pinned_full = "pinned machine SteveDesktop is closed: Guardian: no free Claude slots"
+    reset()
+    W.route_why = REAL_WAIT
+    cli(launch_argv("FIRST_PINNED_TO_GUARDIAN", extra=["--host", "Guardian"]))
+    cli(launch_argv("SECOND_PINNED_TO_GUARDIAN", extra=["--host=SteveDesktop"]))
+    cli(launch_argv("THIRD_FOR_ANY_MACHINE"))
+    cli(launch_argv("FOURTH_FOR_ANY_MACHINE"))
+    check(len(HQ.entries()) == 4, "pinned: four launches queued (%d)" % len(HQ.entries()))
+    order = []
+
+    def seen(argv, env=None, **k):
+        item = argv[argv.index("--item") + 1]
+        order.append(item)
+        W.route_why = pinned_full if "PINNED" in item else any_why
+        return runner(argv, env=env, **k)
+    any_why = None
+    out = HQ.drain(runner=seen)
+    check(order == ["FIRST_PINNED_TO_GUARDIAN", "THIRD_FOR_ANY_MACHINE", "FOURTH_FOR_ANY_MACHINE"]
+          and [a[1] for a, k in W.starts] == ["THIRD_FOR_ANY_MACHINE", "FOURTH_FOR_ANY_MACHINE"]
+          and [e["item"] for e in HQ.entries()] == ["FIRST_PINNED_TO_GUARDIAN", "SECOND_PINNED_TO_GUARDIAN"],
+          "pinned: a full Guardian holds only the launches pinned to Guardian, oldest first (tried %r, %r)" % (order, out))
+    # an entry that any machine could take still holds each later one: no machine had room for it
+    any_why = W.route_why = REAL_WAIT
+    cli(launch_argv("FIFTH_FOR_ANY_MACHINE"))
+    cli(launch_argv("SIXTH_FOR_ANY_MACHINE"))
+    order.clear()
+    HQ.drain(runner=seen)
+    check(order == ["FIRST_PINNED_TO_GUARDIAN", "FIFTH_FOR_ANY_MACHINE"],
+          "pinned: an unpinned entry that waits holds each later entry (tried %r)" % order)
+
+
 def t_a_refusal_of_another_kind_drops_the_entry_with_a_line():
     reset()
     W.route_why = REAL_WAIT
@@ -387,6 +421,7 @@ def main():
     _run(t_no_drainer_no_queue)
     _run(t_a_queued_launch_starts_when_the_load_drops)
     _run(t_first_come_first_served)
+    _run(t_a_wait_for_one_machine_holds_only_its_own_line)
     _run(t_a_refusal_of_another_kind_drops_the_entry_with_a_line)
     _run(t_one_entry_per_item)
     _run(t_distinct_direct_launches_keep_both_briefs)

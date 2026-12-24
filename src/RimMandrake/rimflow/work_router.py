@@ -521,7 +521,8 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
         # A tick that starts many runs ends long after it read each host's room, so its reading lands stale and the
         # next one too: on 2026-12-12 a tick of 21.5 min refused every hand launch "Claude slot reading is stale" for
         # over 40 min while the host had a free slot. Such a row of a remote host is read from the host here as well,
-        # and the reading is then as old as this read; a read that fails leaves the row stale.
+        # and the reading is then as old as this read; a read that fails leaves the row stale. This machine's own row
+        # is counted again from its run records (2026-12-24: 15.5 min of queued launches ran before the tick's reading).
         long_tick = not recent and number(slots_at) and isinstance(row, dict) and bool(row)
         if host != ARCH and (lane_off or long_tick):
             source = f"{host} launch room (the ticket lane is off)" if lane_off \
@@ -533,6 +534,11 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
                 row = dict(row, **fresh[host])
                 if long_tick and not lane_off:
                     recent, slots_at = True, now
+        elif long_tick:
+            own = read_value(errors, f"{host} live runs (the tick's reading is stale)", LD.own_live_now,
+                             row.get("slot_items"), slots_at)
+            if number(own):
+                row, recent, slots_at = dict(row, live=own), True, now
         live, limit = row.get("live"), row.get("max_live")
         free = max(0, limit - live) if number(live) and number(limit) else None
         slot_free = free

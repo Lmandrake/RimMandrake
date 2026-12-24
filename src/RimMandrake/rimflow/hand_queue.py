@@ -6,9 +6,10 @@ On 2026-12-15 `detached_helper.py launch` refused four of the Conductor's hand l
 with room: ... no free Claude slots; ... at or over the machine's line" and kept nothing, so the Conductor retried by
 hand. Now such a launch (a hand launch: no --by-program) is kept here with its brief and its flags, and exits
 QUEUED_RC. The list-dispatch tick (`list_dispatch.py tick --apply`, rm-list-dispatch.timer) drains the queue before its
-own lane work: it runs each kept launch again, oldest first, and stops at the first one that still waits for room. A
-start writes one line in the Conductor log; a refusal of another kind (an account line, a pause, a closed item) drops
-the entry with one line, because a wait for room is all this queue holds.
+own lane work: it runs each kept launch again, oldest first, and stops at the first one that still waits for room (one
+that --host pins to a machine holds only the later ones pinned to that machine). A start writes one line in the
+Conductor log; a refusal of another kind (an account line, a pause, a closed item) drops the entry with one line,
+because a wait for room is all this queue holds.
 
     python3 src/RimMandrake/rimflow/hand_queue.py show
     python3 src/RimMandrake/rimflow/hand_queue.py drain           what the drain would try (changes nothing)
@@ -140,6 +141,18 @@ def _without_brief(argv):
     return out
 
 
+def pinned(argv):
+    """-> the key of the machine that a launch's --host pins it to (the last --host, as argparse reads it), or None."""
+    import game_names
+    host = ""
+    for i, a in enumerate(argv):
+        if a == "--host" and i + 1 < len(argv):
+            host = argv[i + 1]
+        elif a.startswith("--host="):
+            host = a.partition("=")[2]
+    return game_names.machine_key(host) or host.strip().lower() or None
+
+
 class _Lock:
     """The queue's lock: held only while files are read and written, never while a launch runs."""
     def __init__(self, name=".lock", wait=True):
@@ -240,9 +253,11 @@ def _first_lines(out, n=3):
 
 def drain(apply=True, runner=subprocess.run, now=None):
     """Run the queued launches again, oldest first. Started (exit 0): the entry goes and one Conductor log line says so.
-    Still waiting for room (exit QUEUED_RC): it stays, and no later entry is tried (first come, first served). Any other
-    refusal: the entry goes with one Conductor log line naming the refusal. A replay that raises or hangs: the entry
-    stays and the drain stops (a system failure, tried again next tick). -> the drain's report, one line per entry."""
+    Still waiting for room (exit QUEUED_RC): it stays, and no later entry is tried (first come, first served), except
+    that an entry pinned to one machine holds only the later entries pinned to that machine: on 2026-12-24 one launch
+    pinned to a full Guardian held two launches that Archmagi could take. Any other refusal: the entry goes with one
+    Conductor log line naming the refusal. A replay that raises or hangs: the entry stays and the drain stops (a system
+    failure, tried again next tick). -> the drain's report, one line per entry."""
     now = time.time() if now is None else now
     out = []
     if not os.path.isdir(qdir(create=False)) or not entries():
@@ -250,7 +265,12 @@ def drain(apply=True, runner=subprocess.run, now=None):
     with _Lock(".drain.lock", wait=False) as dl:
         if not dl.got:
             return "hand queue: another drain is running; this one does nothing"
+        full = set()        # the machines that an entry pinned to them waits for
         for e in entries():
+            pin = pinned(e["argv"])
+            if pin in full:
+                out.append("%s waits behind an older launch pinned to the same machine (%s)" % (e["id"], pin))
+                continue
             waited = "%d min" % max(0, round((now - e["queued_at"]) / 60))
             cmd = [sys.executable, DH_PATH] + e["argv"]
             if not apply:
@@ -276,9 +296,13 @@ def drain(apply=True, runner=subprocess.run, now=None):
             if r.returncode == QUEUED_RC:
                 why = _first_lines(text, 1)
                 _update(e["id"], tries=tries, last_try=now, last_why=why)
-                out.append("%s still waits for room (queued %s ago): %s; later entries wait behind it" % (
-                    e["id"], waited, why[:300]))    # cut-ok: the tick's printed line; the entry keeps it whole
-                break
+                out.append("%s still waits for room (queued %s ago): %s; %s wait behind it" % (
+                    e["id"], waited, why[:300],     # cut-ok: the tick's printed line; the entry keeps it whole
+                    "later entries pinned to %s" % pin if pin else "later entries"))
+                if not pin:
+                    break
+                full.add(pin)
+                continue
             _take(e["id"])
             out.append(_say("QUEUED LAUNCH DROPPED", "%s (queued %s ago) was refused for a reason that room does not end "
                             "(exit %d), so it left the queue; launch it again when that reason is gone: %s" % (

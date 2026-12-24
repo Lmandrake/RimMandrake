@@ -1,6 +1,6 @@
 # Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it
 
-Version 0.1.0.
+Version 0.2.0.
 
 Code: `src/RimMandrake/rimflow/hand_queue.py` (the queue and its drain), `src/RimMandrake/rimflow/detached_helper.py`
 (`capacity_queue`, `forget_queued`, `main`'s two refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
@@ -24,7 +24,8 @@ ledger: a direct line opens only when its launch starts.
 Each applied `list_dispatch.py tick --apply` (rm-list-dispatch.timer) first drains the queue: it runs each entry's
 launch again, oldest first. A start (exit 0) takes the entry out and writes one `QUEUED LAUNCH STARTED` line in the
 Conductor log. A launch that still waits for room (exit 3) stays, and no later entry is tried in that drain: first
-come, first served. Any other refusal (an account line, a pause, a hold, a closed item) takes the entry out with one
+come, first served. An entry that `--host` pins to one machine holds only the later entries pinned to that machine.
+Any other refusal (an account line, a pause, a hold, a closed item) takes the entry out with one
 `QUEUED LAUNCH DROPPED` line that names the refusal, since room does not end it. A replay that raises or hangs keeps
 the entry and stops the drain; the next tick tries again.
 
@@ -43,8 +44,9 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
 
 ## DOES NOT SURVIVE (not handled)
 
-- **a-head-that-waits-for-one-machine-holds-the-rest.** First come, first served is strict: an oldest entry that only
-  one full machine can take holds back later entries that another machine could start.
+- **a-later-launch-takes-a-slot-that-frees-in-the-same-drain.** A pinned entry waits, and a slot of its machine frees
+  seconds later in the same drain: a later entry for any machine can take that slot. The pinned entry is first again on
+  the next drain.
 - **a-launch-started-on-another-machine.** A hand launch on SteveDesktop that starts there does not take an Archmagi
   queue entry out; the drain meets ONE LIVE RUN PER ITEM and drops the entry with its line.
 - **the-ticks-ten-minutes.** The drain runs at the list tick's cadence (its timer, 10 minutes), not the moment the load
@@ -63,6 +65,9 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   writes one Conductor log line; a second drain starts nothing more. The replay runs with the launcher's principal
   environment, never the tick's own `RM_ROLE_UNIT`, so the Conductor's launch stays the Conductor's.
 - **first-come-first-served.** While the oldest entry waits, no later one is tried; with room they start oldest first.
+- **a-wait-for-one-machine-holds-only-its-own-line.** An entry pinned to a machine by `--host` that waits for room holds
+  the later entries pinned to the same machine, and no other. An entry with no `--host` that waits holds each later
+  entry. Danger: on 2026-12-24 one launch pinned to a full Guardian held two launches that Archmagi could take.
 - **a-refusal-of-another-kind-drops-the-entry-with-a-line.** A replay refused for a reason that room does not end takes
   the entry out with one Conductor log line each.
 - **one-entry-per-item.** A second launch of a queued item replaces its entry and keeps its place; a launch of the
