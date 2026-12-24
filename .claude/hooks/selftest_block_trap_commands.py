@@ -43,6 +43,11 @@ RED = [
     ("find-disk-root", "find / -name TerrainGrid.cs -not -path '/proc/*' 2>/dev/null"),
     ("find-disk-root", "cd /x && timeout 600 find / -type f \\( -name A.cs -o -name B.cs \\) -not -path '/proc/*'"),
     ("find-disk-root", "find -L // -type d -path '*Data/Core/Defs' | head -3"),
+    ("find-disk-root", "find / -maxdepth 9 -name Assembly-CSharp.dll 2>/dev/null | head -5"),
+    ("find-disk-root", "find / -maxdepth -name x"),
+    ("find-disk-root", "timeout 60 ssh -o BatchMode=yes u@host 'ls -d /mnt/d/*rim* 2>/dev/null; find / -name A.dll | head -5'"),
+    ("find-disk-root", "cd /x\nssh host \"grep -h 'M=' ~/a/*.sh | head -5; find / -maxdepth 9 -name A.dll -ipath '*r*'\""),
+    ("find-disk-root", "ssh -p 22 host find / -name x"),
 ]
 GREEN = [
     "pgrep -A -f my_probe.py",
@@ -72,6 +77,10 @@ GREEN = [
     "find / -xdev -name provision.py",
     "find / -maxdepth 2 -type d -name Defs",
     "find / \\( -name a -o -name b \\) -xdev",
+    "find / -maxdepth 9 -xdev -name x",
+    "ssh host 'find / -xdev -name x; find ~/rm -name y'",
+    "ssh host 'cat a; echo \"find / -name x\"' | grep 'find /'",
+    "ssh host uptime; echo 'find / -name x'",
     "find /home/mandrake /mnt/d/ClaudeWork -maxdepth 3 -name x",
     "find . -name '*.py' -path '*/x/*'",
     "echo 'find / -name x'; grep -rn 'find /' notes.md",

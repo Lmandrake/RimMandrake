@@ -16,8 +16,10 @@ Refuses (exit 2, reason on stderr):
   hansolo-full-clone
                   `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
                   about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
-  find-disk-root  `find /` with no -xdev and no -maxdepth: it walks every drive, /mnt ones too. On 2026-12-23 five such
-                  searches ran 11 to 73 minutes on stevedesktop at load 44 to 90, and the account probe there starved.
+  find-disk-root  `find /` with no -xdev and no -maxdepth of 3 or less, here or as the command of an `ssh`: it walks every
+                  drive, /mnt ones too. On 2026-12-23 five such searches ran 11 to 73 minutes on stevedesktop at load 44
+                  to 90, and the account probe there starved. On 2026-12-24 `find / -maxdepth 9` sent over ssh and one
+                  plain `find /` ran 113 minutes there with no reader left: the disk stall read 22% with them, 1% without.
 
 Only invocations are read: a mention (grep, echo, a path, a quoted note) passes. A command carrying a
 `# trap-ok: <why>` comment passes whole. A crash or unreadable input lets the command through (fails open).
@@ -46,12 +48,15 @@ ROUTE = {
                           "set .claude agents concepts console design field_guide harness recall (one run too: "
                           "sparse-checkout add runs/<name>)",
     "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
-                      "off /mnt drives) or -maxdepth N",
+                      "off /mnt drives) or -maxdepth 3 or less",
 }
 # `git clone` options whose value is the next word, so that value is never read as the repo to clone.
 CLONE_VALUE = {"--reference", "--reference-if-able", "-b", "--branch", "--depth", "-o", "--origin", "-c", "--config",
                "--filter", "-j", "--jobs", "-u", "--upload-pack", "--template", "--separate-git-dir",
                "--shallow-since", "--shallow-exclude", "--server-option"}
+# ssh options whose value is the next word, so that value is never read as the host.
+SSH_VALUE = set("-B -b -c -D -E -e -F -I -i -J -L -l -m -O -o -P -p -Q -R -S -W -w".split())
+ROOT_DEPTH_MAX = 3      # /mnt/<drive>/<folder>: a list of the drives' top folders, never a walk of a drive
 NO_FULL_CHECKOUT = {"--sparse", "--no-checkout", "-n", "--bare", "--mirror"}
 
 
@@ -152,7 +157,41 @@ def hansolo_full_clone(command):
     return False
 
 
+def ssh_commands(command):
+    """The remote command of each `ssh host <command>` in the text. The whole text is read as shell words first: a `;` or a
+    `|` inside the quoted remote command must not split it."""
+    lex = shlex.shlex(trap_lint.strip_heredocs(command), posix=True, punctuation_chars=";|&()\n")
+    lex.whitespace, lex.whitespace_split, lex.commenters = " \t\r", True, ""
+    try:
+        words = list(lex)
+    except ValueError:
+        return []
+    out, seg = [], []
+    for word in words + [";"]:
+        if word.strip(";|&()\n"):
+            seg.append(word)
+            continue
+        args, seg = trap_lint.head_words(seg), []
+        if not args or os.path.basename(args[0]) != "ssh":
+            continue
+        args = args[1:]
+        while args and args[0].startswith("-"):
+            args = args[2:] if args[0] in SSH_VALUE else args[1:]
+        if args[1:]:
+            out.append(" ".join(args[1:]))
+    return out
+
+
+def _bounded(words):
+    if {"-xdev", "-mount"} & set(words):
+        return True
+    depth = words[words.index("-maxdepth") + 1:][:1] if "-maxdepth" in words else []
+    return bool(depth) and depth[0].isdigit() and int(depth[0]) <= ROOT_DEPTH_MAX
+
+
 def find_disk_root(command):
+    if any(find_disk_root(remote) for remote in ssh_commands(command)):
+        return True
     command = trap_lint.strip_heredocs(command).replace("\\\n", " ").replace("\\(", " ").replace("\\)", " ")
     for seg in trap_lint.SEG_SPLIT.split(command):
         try:
@@ -168,7 +207,7 @@ def find_disk_root(command):
             if word.startswith(("-", "!")):
                 break
             starts.append(word)
-        if any(s and not s.strip("/") for s in starts) and not {"-xdev", "-mount", "-maxdepth"} & set(words):
+        if any(s and not s.strip("/") for s in starts) and not _bounded(words):
             return True
     return False
 
