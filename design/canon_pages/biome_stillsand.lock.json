@@ -1,0 +1,361 @@
+{
+ "page": "biome_stillsand.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"An ocean of nothing under a sun that never sets, crossed by giants. Rock islands are your harbours, and their caves are your fortune.\" [DESIGN:46-47]",
+   "sources": {
+    "DESIGN:46-47": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "> *\"An ocean of nothing under a sun that never sets, crossed by giants. Rock islands are your harbours, and their",
+      "> caves are your fortune.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is the poster biome of old Tatooine: huge skeletons on the sand, barren tracks of apparent nothing. [DESIGN:51-52]",
+   "sources": {
+    "DESIGN:51-52": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "> *\"This is THE poster biome of the old tattoine. Huge skeletons on the sand. Barren tracks of apparent",
+      "> nothingness.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Stillsand is open sand on the deep day side. The Dune Sea is a region of it, not a biome. [DESIGN:10-11]",
+   "sources": {
+    "DESIGN:10-11": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "**Kind, checked against the sheets' own headers:** land. Open sand on the deep dayside. *\"The Dune Sea is a region,",
+      "not a biome. Be careful!\"* (owner, 2026-09-28.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A few old roads cross it; everything between them is open sand. [DESIGN:61-63]",
+   "sources": {
+    "DESIGN:61-63": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "sheet banned roads here outright (*\"No roads through the deep dune\"*); his later word of 2026-10-20 put the old",
+      "road lines back across it (*\"For now just replicate where we had roads before.\"*), so on the world map a few",
+      "roads cross the Stillsand and everything between them is this. The sheet's own word for the place is still the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The glare that blinds others does nothing to a Jawa. Slaves may need goggles. [DESIGN:57-58]",
+   "sources": {
+    "DESIGN:57-58": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "the ramp without flinching. By the owner's ruling of 2026-09-30 the glare that blinds everyone else does nothing to",
+      "them (*\"the Jawa won't need it, but the slaves might\"*)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): every dune runs the same way and every shadow is the same length, so the whole land is a compass that points at the sun. It looks dead and is not: what lives here lives under the sand, feels every footfall, and wakes when something large arrives. [DESIGN:39-42] [DESIGN:64-65]",
+   "sources": {
+    "DESIGN:39-42": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "Every dune runs the same way. Every shadow is the same length and points the same way, so *\"the whole landscape is a",
+      "compass pointing at the star.\"* There is no night, no evening, no cool hour to wait for. It looks dead: *\"the",
+      "standing crop of this biome would fit in a bucket.\"* It is not dead. *\"The dune sea is not lifeless, it is latent,",
+      "and it is armed. It looks the same whether it is empty or loaded, and the player is the detonator.\"*"
+     ]
+    },
+    "DESIGN:64-65": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "right one: *\"It is not a place you visit. It is the distance between places.\"* What lives here lives under the sand, feels every footfall, and has been asleep for years waiting",
+      "for something to do something. A ship landing is something."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the signature is the rock island and its cave: shade, cool, a seep of water and one door. [DESIGN:481-482] [DESIGN:254]",
+   "sources": {
+    "DESIGN:481-482": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "1. **[scope] Should the muurrok or the gale come forward into 0.1.0?** *His card of 2026-11-19 (first version):* no.",
+      "   Neither is the signature (the rock island and its cave), so both stay in 0.2.0 as written, and the sand busters"
+     ]
+    },
+    "DESIGN:254": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "- A secured cave: shade, cool, a seep, one door."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the deep dune kills by absence. Lack of water and food, the sand busters once a camp has been loud for long, and an open sky that hides nothing drive a crew out. [DESIGN:248-251]",
+   "sources": {
+    "DESIGN:248-251": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "- Water and food. *\"The deep dune kills by absence.\"* The eggs, the sacs and the sand's small catch stretch a",
+      "  larder; they do not fill one.",
+      "- The busters, once the camp has been loud for long enough.",
+      "- Open sky. Nothing here slows the search."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: biosilica, from the glass nubs and the walls of the grottoes, the only natural glass on the planet that is not volcanic. [VISIT:35]",
+   "sources": {
+    "VISIT:35": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Stillsand | Biosilica, from the glass nubs and the grotto walls: *\"the only natural glass on the planet that is not volcanic.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): bright salvage that never rusted; eggs and water sacs, drink that travels; ollim wood, which heat and flame barely touch; glass pearls and dune crawlers fished from the deep sand; the hide, plate and bone of a giant that died in reach; and a cave that the crew knows, a harbour for the next landing. [DESIGN:322-330]",
+   "sources": {
+    "DESIGN:322-330": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "- **Salvage, bright and unrusted,** and whatever a sealed cache held.",
+      "- **Eggs and water sacs:** drink that travels.",
+      "- **Biosilica** from the glass nubs and the grotto walls: *\"the only natural glass on the planet that is not",
+      "  volcanic.\"* **Glass sand** by the shovel.",
+      "- **Ollim wood:** near-immune to heat and flame, *\"helpless against sharp and blunt.\"*",
+      "- **Glass pearls and dune crawlers** from fishing the deep sand.",
+      "- **Giant hide, plate and bone,** if something vast died within reach.",
+      "- Karrask plate, from a livestock animal that sheds it: switched off by the owner on 2026-12-22 (`design/RimMandrake/biome_switch_off_2026-12-22.md`).",
+      "- **A cave the crew knows.** A second landing on the same tile starts with a harbour."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sand is relief under a fixed sun. A swell over an animal's back is a small moving dune, light on its sun side and dark on the other; a pit is a dune turned inside out. The length of a shade is the height of what throws it. Fresh-turned sand is dark and bleaches pale again. [SWIM:41-47]",
+   "sources": {
+    "SWIM:41-47": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "- A **swell** over an animal's back is a small dune that moves. Its sun side is lighter than the sand and its far",
+      "  side is darker.",
+      "- A **pit** is a dune turned inside out: the shade is on the sun side of the hole.",
+      "- **The length of the shade is the height.** A deep animal throws none. A cruising animal throws a short one. A",
+      "  body that is out of the sand throws a long one, and its shadow leaves the body as it leaps.",
+      "- **Fresh is dark, old is pale.** Sand that was turned a moment ago is darker. It bleaches back in a few seconds",
+      "  near the animal and in about a minute along its track. The build's track marks already do this; the wake joins them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sand is not water: a wake stands where it fell and sinks in a second or two, nothing splashes, and a hole fills slowly from its rim and leaves a dish. [SWIM:49-51]",
+   "sources": {
+    "SWIM:49-51": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "Sand is not water, and three things follow. A wake in sand does not travel: the two banks of the V stand where",
+      "they fell and sink in one to two seconds. Nothing splashes: sand lifts in clods and falls straight back. A hole",
+      "does not close at once: it fills from its rim in two or three seconds and leaves a shallow dish."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A deep animal shows nothing, except near the crew: within 6 cells of a person, grains jump and a faint ring pulses. [SWIM:57]",
+   "sources": {
+    "SWIM:57": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "| Deep | Nothing, unless it is within 6 cells of one of your people: then grains that jump, and a faint ring every 45 ticks | Something is under you, here |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A cruising animal is a low swell with a short shade and a V of two banks behind it. Then a part of the animal breaks the sand, a different part for each kind, and it has chosen someone. It turns straight at that person, gives its warning, and breaches. [SWIM:58-62]",
+   "sources": {
+    "SWIM:58-62": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "| Cruising | A low swell with a short shade, and a V of two low banks behind it | Where it is, which way it goes, how fast |",
+      "| Showing | A part of the animal breaks the sand: the part differs by animal | Which animal it is. It has chosen someone |",
+      "| Committed | It turns straight at one person and speeds up; the V narrows | Who it chose |",
+      "| The warning | By animal: the sail comes all the way in, or the sign stops dead and the sand lies smooth for about one second | Move that person now |",
+      "| The breach | The sand domes and splits, or claws punch through; clods fly | Too late to move |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No swimmer can leave the sand. Firm ground and rock are safety. [SWIM:118-120] [SWIM:91-92]",
+   "sources": {
+    "SWIM:118-120": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "| Muurrok | One arc, one body, gone | No | Not to be the one it marked; reach firm ground before the next pass |",
+      "| Vekka | Leaps out and under, again and again | No | Keep moving to firm ground; it cannot be shot between leaps |",
+      "| Qorrax | Stays waist-deep and holds | No | Stand and shoot it off the victim |"
+     ]
+    },
+    "SWIM:91-92": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "party, with only grains that jump; then it leaps again. Between leaps nobody can hit it. It cannot leave the sand:",
+      "when the party reaches rock, the film shows it turn along the rock's edge and circle."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The muurrok is too big to hide. Its mirror sail rides above the sand like a fin and winks as it circles. When it commits, it throws the sun's beam on the one it chose. It comes out whole in one arc, takes one victim, and goes back under; it does not stay to fight. [SWIM:71-78]",
+   "sources": {
+    "SWIM:71-78": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "It is too big to hide and does not try. **Cruising**, the mirror sail rides above the sand at all times, like a",
+      "fin, with its own long shadow, over a swell 9 cells long and 2.6 wide. The V starts at its nose and is 8 cells long. **Circling**",
+      "a party at about 13 cells, the sail flashes once each time its heading turns through the sun: a regular wink that",
+      "gives its distance and its pace. **Committed**, it turns straight in at 1.3 times its speed and throws the sun's",
+      "beam on the one it chose, so the player sees the victim marked. The sail does not sink: it comes all the way in.",
+      "This is the user's first answer for this animal. **The breach**: the sand domes over 20 ticks, 2.6 cells across,",
+      "and cracks; then the whole body comes out in one arc, 6 cells from exit to entry, in 142 ticks. It takes one victim",
+      "as it breaks out, lets the body fall, and goes back under, nose first, sail last. **It does not stay to fight.** An animal of body"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vekka hunts in a pack. Two shoulder blades show and roll like a cat's. Three cells out it stops dead and the sand lies smooth: a sign that vanishes is worse than a sign that shows. Then it leaps out over the victim and under again, time after time, and nobody can hit it between leaps. [SWIM:85-91]",
+   "sources": {
+    "SWIM:85-91": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "**Cruising**, a swell 2 cells long and 1 wide, with a V of 5 cells. **Showing**, two shoulder blades break the",
+      "sand and roll in turn, as a cat's shoulders do when it walks; it follows behind and to one side of the party.",
+      "**Committed**, straight in, the blades faster. **The warning**: 3 cells out it stops dead and sinks, and the sand",
+      "lies smooth for 72 ticks. The stop is the warning: a player learns that a sign that vanishes is worse than a sign",
+      "that shows. **The breach and the fight** are one thing: claws first, the whole body out in one leap of 48 ticks",
+      "over the victim, with its shadow apart from it, and under again on the far side. Then it is deep, turning under the",
+      "party, with only grains that jump; then it leaps again. Between leaps nobody can hit it. It cannot leave the sand:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The qorrax is fast. Eight tentacle tips rise in a ring round the victim before the body shows, and the victim cannot walk out. It stays waist-deep and holds on; this is the one that a crew can shoot off its victim. [SWIM:96-102]",
+   "sources": {
+    "SWIM:96-102": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "**Cruising** is fast: a narrow swell and a long thin V, narrower than the vekka's because it is faster.",
+      "**Showing**, a smooth tan back; the build already has this picture. **The warning**: it sinks, and the sand lies",
+      "smooth for 70 ticks. **The breach** begins round the victim and not under them: eight tentacle tips rise in a ring,",
+      "one after another, over 44 ticks, before the body shows. The victim cannot walk out of the ring. Then the body",
+      "domes up beside the victim. **The fight**: it stays, waist-deep in a collar of sand that churns, and holds on for",
+      "about 300 ticks. This is the animal a crew can shoot off its victim. **Going under**: the body first, the",
+      "tentacles last."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The drazzik does not swim to its prey. It drums from one still spot, two beats and a rest. When someone steps within 2 cells, the sand drops into a funnel under their feet and it comes up in the middle. It never leaves its pit; a drum that is seen is a place to walk round. [SWIM:106-112]",
+   "sources": {
+    "SWIM:106-112": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/SAND_SWIMMING.md",
+     "text": [
+      "It does not swim to you. **The drum**: rings pulse from one still spot, two beats 24 ticks apart and then a rest,",
+      "150 ticks in all. The limp in the beat is what lets a player tell a drum from a swimmer's deep sign at a glance.",
+      "**The breach**: when someone steps within 2 cells, the sand drops into a funnel 2.2 cells wide under their feet and",
+      "the animal comes up in the middle of it. **The fight**: it fights from its pit, waist-deep, and never leaves it.",
+      "Step out of its reach and it has lost you. **Going under**: it sinks where it stands, the pit fills, and after a",
+      "rest it drums again from the same spot. A drum that you can see is a place to walk around, and a place where the",
+      "vekka go when they hear it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the karrask and its plate; the Sun-Debt water ledger, pouring water into the sand, and the wet line; the brine dipping spot and boiling brine to salt; the geophone; the Last Track, Unspilled March and Return rites. [OFF:100]",
+   "sources": {
+    "OFF:100": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** karrask, its shed and cured plate; the Sun-Debt water ledger, pouring water into the sand, and the wet line; the brine dipping spot and boiling brine to salt; the geophone (the Watchers mod's optional geophone cue goes with it); the Last Track, Unspilled March and Return rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: sand busters and their brood; the zuurrik; the muurrok's mirror beam; the wringing still; the gale that carries people away; sun blindness and goggles; the \"dust on the horizon\" letter; solar ovens; the glass workshop; the sun lance; the solar still. [OFF:101-102]",
+   "sources": {
+    "OFF:101-102": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** sand busters and their brood; zuurrik; the muurrok's mirror beam; the wringing still; the gale that carries people away; sun blindness and goggles; the \"dust on the horizon\" letter.",
+      "- **Stays, with no tick on the question:** solar ovens; the glass workshop; the sun lance; the solar still."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two wears on the landed ship stay cut: \"the dunes take the ship\", and abrasion by the gale. Heat, blown sand and drift wear the hull. [DESIGN:484-486]",
+   "sources": {
+    "DESIGN:484-486": {
+     "file": "design/concepts/Stillsand/design.md",
+     "text": [
+      "2. **[hull] The two wears on the ship that were cut: \"the dunes take the ship\" and gale abrasion.** *His card of",
+      "   2026-11-19 (declined ship ideas):* they stay cut. Heat, blown sand and drift carry the hull. He can bring either",
+      "   back by name."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the Stillsand is a sea, and its chart is depth. There are three depths of sand, and everything follows from which one a person stands on: firm rippled sand that bears weight, pale smooth deep sand where the swimmers live, and rock. A broken line of standing things (a ribcage, a wreck) on patches of firm sand is the way across to the rock. [DEEP:22-27] [DEEP:10-18]",
+   "sources": {
+    "DEEP:22-27": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/DEEP_PASS.md",
+     "text": [
+      "## One idea: the Stillsand is a sea, and its chart is depth",
+      "",
+      "The user called it an ocean, with rock islands for harbours. The user's ruling on the swimmers says the sand is a",
+      "sea and depth is its language. This plan takes both at their word, for the ground itself.",
+      "",
+      "**There are three depths, and everything follows from which one you stand on.**"
+     ]
+    },
+    "DEEP:10-18": {
+     "file": "/home/mandrake/hansolo/concepts/Stillsand/DEEP_PASS.md",
+     "text": [
+      "You come down the ramp into white light. The ship behind you is the only large shade there is. Round the ship the",
+      "sand is the colour of old bone, rippled, with a little scrub: it bears your weight. Sixty paces out the colour",
+      "changes. The sand turns pale and perfectly smooth, and nothing grows on it and nothing stands on it. Far across",
+      "that pale sand is one dark rock with a long shadow. Between you and the rock, a little way out, a ribcage stands in",
+      "a patch of the darker sand; beyond it something else stands in another patch; and so on, in a broken line that",
+      "bends toward the rock. Out on the pale sand a bright point winks, once, and again a while later from farther round.",
+      "",
+      "That is the whole place: the ship, the rock, the pale sand between, and a broken line of standing things that",
+      "turns out to be the way across."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -37,7 +37,7 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 
 | page | biome | state |
 |---|---|---|
-| `biome_stillsand.md` | The Stillsand, the deep desert and the start of the game | owed |
+| `biome_stillsand.md` | The Stillsand, the deep desert and the start of the game | written |
 | `biome_long_shade.md` | The Long Shade | owed |
 | `biome_leaning_scrub.md` | The Leaning Scrub | owed |
 | `biome_wastes.md` | The Wastes | owed |
