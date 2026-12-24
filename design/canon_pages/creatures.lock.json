@@ -1,0 +1,464 @@
+{
+ "page": "creatures.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "An animal belongs to one biome, unless the game gives a reason. Only two reasons count: a flier that migrates, and a stage of life that moves. A shared kind of country is no reason. [BIOMES:41]",
+   "sources": {
+    "BIOMES:41": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **An animal belongs to ONE biome unless there is an IN-GAME reason.** When the user names several biomes, pick one home from that candidate set. Only two in-game reasons allow multi-biome residency: a migrating flier (including wetter region to hot region to lay eggs), or a moving life stage. Shared habitat (\"both arid / both nightside / both sea\") does not count."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A gap in a biome's animals is filled with a new creature, never with a neighbour's. [BIOMES:42]",
+   "sources": {
+    "BIOMES:42": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **Fill a hole in a roster with a NEW creature; never re-use a neighbour's creature.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every biome's own animals are rich enough to stand without any Star Wars name. Star Wars creatures are added on top and never stand in for a poor list. [BIOMES:70]",
+   "sources": {
+    "BIOMES:70": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **Make every `RM_` roster rich enough to stand alone.** An `RM_` biome gets the same rich base roster as the campaign one, with canon added on top; canon never substitutes for an impoverished base."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every country has many more small creatures than large ones: the small ones are at least half of what a crew meets. [CANON:673] [CANON:678-679]",
+   "sources": {
+    "CANON:673": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    rule: \"every biome's wildAnimals roster needs small fauna (race.baseBodySize < 1.0) carrying >= 50% of the roster's total commonality (weight = commonality, not def count)\""
+     ]
+    },
+    "CANON:678-679": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "      Owner, 2026-09-14: \"So there's a standing rule that all ecosystems must have many",
+      "      more smaller critters than large ones. Food pyramid and all that.\" Threshold ruled"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In each sea, every kind of sea creature lives on the sea floor. Only creatures of the size of a fish can also be caught; giants and hunters are met on the floor only. [BIOMES:48]",
+   "sources": {
+    "BIOMES:48": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **In every sea, each sea species owes a living floor resident in `<wildAnimals>`.** Only fish-sized creatures also owe a catchable entry in `<fishTypes>`; giants and predators (`RM_GrippingTerror`, `RSW_SandoAquaMonster`) stay floor-only."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A native creature in or beside its own biome's water never thirsts from that water. [BIOMES:97]",
+   "sources": {
+    "BIOMES:97": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- In every biome of Baroque Biomesᴸ, a native creature in or beside its own biome's water accrues no thirst or dehydration from that water, including the Scald's boil."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The night side's creatures love the cold and die if they cross to the day; the day's creatures die going the other way. [WORLD:63-65]",
+   "sources": {
+    "WORLD:63-65": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "**The nightside is as cold as the dayside is hot** (R-H10): nightside biomes'",
+      "temperatures are forced down; nightside creatures ENJOY frigid cold and die",
+      "crossing the terminator, as dayside life dies going out. The terminator is a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Life of the hydrocarbon biomes eats only its like, and nothing of ours can eat it. A crew uses it for fuel, materials and trade. [BIOMES:103-105]",
+   "sources": {
+    "BIOMES:103-105": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life.",
+      "- Every race carries `RM_HydrocarbonLife` and butchers to an inedible product; items carry no `<ingestible>`, food parent or food category; corpses fail `CanEverEat`.",
+      "- Player use is fuel, materials and trade goods, never food. Water ice and melt water are water, not hydrocarbon life."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Star Wars is known for huge beasts and alien plants and animals, and this game has them. [YWORDS:110-111]",
+   "sources": {
+    "YWORDS:110-111": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-08-31 00:18Z (ledger, SW_SEA_MONSTERS_ART_1): \"Star Wars is legendary for huge beasts. Alien plants and animals. We",
+      "  will totally do that by the way.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Star Wars name means that the creature is that creature. A name of our own may change. [YWORDS:119-120]",
+   "sources": {
+    "YWORDS:119-120": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-11 23:56Z (ledger, ART_REGEN_WAVE4_SOURCE_DECISION_1): \"Improve, and I can define it for you. The general kind",
+      "  of creature is ok. Star Wars names mean it is that creature. Non Star Wars names are subject to change. But the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Creatures are strange, not animals of Earth: a hideous thing is hideous and nothing like a rat of Earth, and a creature that should be itself is not a frog. [OWNER:10620] [YWORDS:85-86]",
+   "sources": {
+    "OWNER:10620": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"FACING_CAPPED_REDRAW_STUBBORN_NORTHS\",\"text\":\"HIS ANSWERS by card at about 10:00 AM PST 2026-11-28, third card, all four typed (his words are on this event, in the order Blarth swimming, Womp Rat, young Runyip, ysalamir). No redrawn picture of these four sets is used. Each set is redrawn from canon. He attached two canon pictures to the card (a womp rat and a runyip); the Conductor holds no file of them.\",\"ownerSaid\":\"Blarth swimming. Side view (east) is ok, front view (south) is too big, and the new render of the north view doesn't even look like the same creature. Redo. Use canon. I have included another canon image from Wookieepedia. Do not invent new art here, there is plenty of stock, but the canon is hugely varying. I want something closer to that \\\"side view (east) Installed (not kept)\\\". I have also included an image here that is very similar. Base it on that. They are supposed to be hideous, not at all like terrestrial rats. I want you to use the canon much more than you are to help resolve these issues. That offered creature is SO BAD you shouldn't have even shown it to me. (Image attached) Looks like it's supposed to be ysalamiri, not ysalamir, according to canon. I need to see the canon next to these images next time... and so do you. You can do your own judging when you make such a sheet before I see it. The refused redraws aren't too far off actually, but sure, try again. The north view isn't the right size anyway.\",\"byCard\":\"Blarth → Blarth swimming. Side view (east) is ok, front view (south) is too big), and the new render of the north view doesn;t even look like the same creature. Redo.; Womp Rat → \\\"Use canon. I have included another canon image from wookiepedia. Do not invent new art here, there is plenty of stock, but the cannon is hugely varying. I want something closer to that \\\\\\\"side view (east) Installed (not kept). I have also included an image here that is very similar. Base it on that. They are supposed to be hideous, not at all like terrestrial rats. \\\"; Runyip → I want you to use the canon much more than you are to help resolve these issues. That offered creature is SO BAD you shouldn't have even shown it to me. (Image attached); Ysalamir → Looks like it's supposed to be ysalamiri, nor ysalamir, according to canon. I need to see the canon next to these images next time... and so do you. You can do your own judging when you make such a sheet before I see it. The refused redraws aren't too far off actually, but sure, try again. The north view isn't the right size anyway.\",\"card\":{\"answered\":\"2026-11-28T18:05:45Z\",\"session\":\"6ca65975-f8da-44f9-8592-fc74b6c477c2\",\"key\":\"toolu_015FVY8zUDM2onHe6dVSBALS\",\"questions\":[{\"question\":\"[owner-asked] Sat Nov 28, 9:52 AM PST. Understood on the Blixus: the walking one gets your side view and the new front view only, and nothing is used from the swimming redraw. My fault: I offered  [+896 chars; whole text (1092 chars): /mnt/d/ClaudeWork/rimmandrake/fulltext/8dd607100192ef20059c.txt]\",\"header\":\"Blarth\",\"answer\":\"Blarth swimming. Side view (east) is ok, front view (south) is too big), and the new render of the north view doesn;t even look like the same creature. Redo.\",\"picked\":[],\"his_words\":\"Blarth swimming. Side view (east) is ok, front view (south) is too big), and the new render of the north view doesn;t even look like the same creature. Redo.\",\"others\":[\"Redraw in blue-grey (Recommended)\",\"New back view as it is\",\"Keep your back view\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-11-28T18:09:29Z\",\"tsn\":1795889369078161466}"
+     ]
+    },
+    "YWORDS:85-86": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-16 (quoted in `design/RimStarWars/canon_references/gizka/description.md`): \"You just made a frog. I don't want a",
+      "  frog.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hybrid is a hybrid of our own creatures from other biomes, never of Earth's animals. [OWNER:198]",
+   "sources": {
+    "OWNER:198": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"ROT_RM_CAST_MIGRATION_1\",\"text\":\"Thozzik, illoth and brogg are redrawn: fungus hybrids of OUR OWN custom creatures from other biomes, not of Earth animals (no wasp, moth, camel-llama). New art owed.\",\"ownerSaid\":\"I like that they were hybridized, but NOT terrain animals hybridized. Our own custom creatures from other biomes.\",\"ts\":\"2026-10-02T18:56:05Z\",\"tsn\":1790967365499029604}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:121]",
+   "sources": {
+    "RULINGS:121": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Where two large things overlap, draw the more southern one in front, game-wide. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting \"Southern things draw in front\"). It changes the order of drawing and nothing else."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:1109]",
+   "sources": {
+    "RULINGS:1109": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Whenever you touch the def of a creature that flies in the fiction, give it real flight (do not sweep untouched defs)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No animal ever vanishes without a sign that the player can read. [RULINGS:81]",
+   "sources": {
+    "RULINGS:81": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Ensure no animal or pawn ever vanishes without a readable sign."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Watchers are small creatures that sit and watch, poke out, and jerk away and hide when anyone comes near. Every biome has its own. [VWORDS:20] [VWORDS:22]",
+   "sources": {
+    "VWORDS:20": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-09-30 (Item): \"strikes me that there could be a new collection of creatures that just sit and watch and poke out and then jerk away and hide when the players get near. Almost every biome could use this. It might even be a mod of its own that now informs all of them.\""
+     ]
+    },
+    "VWORDS:22": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-10-08, how many (Item): \"All biomes. It's a new fixture.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They live in ground and in water, and their little holes are part of how they look. They have the full set of senses. [VWORDS:23-24]",
+   "sources": {
+    "VWORDS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-10-08, the ground (Item): \"Ground and water for now. And we can bake in their little holes and things as part of their art.\"",
+      "- 2026-10-08, the senses (Item): \"Full set.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A watcher cannot be flushed out. Almost any damage over an area destroys it, and its remains are sad and worth little. [VWORDS:29]",
+   "sources": {
+    "VWORDS:29": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-10-08, death (Item): \"Watchers can't be flushed. They just won't. Many damage types will take them out like fire explosions acid l, mostly aoe. Should take almost no damage to destroy them. Remains are of highly dubious value and kind of sad. But they could easily become Star Wars cuisine ingredients.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are a charm that also warns: they duck before a gas cloud, a buried hunter or a patrol arrives. In disturbing biomes (perhaps the Rot, the Contagion, Warscar) they unsettle: more appear each day, all facing the crew, and sometimes all facing something else. In hard country (perhaps the Long Shade, or the caves of the Stillsand) their trust can be earned with food and calm, and then they come closer and bring small gifts. [VWORDS:15-18]",
+   "sources": {
+    "VWORDS:15-18": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-12-22, 10:18 PM PST (card; `concepts/BIG_BURN_WORDS_2026-12-22.md`), on what they are for: \"(1) plus (3) in some disturbing biomes (maybe Rot, Contagion, Warscar) and (4) in hostile, difficult terrain (maybe shade in Longshadow or caves in Stillsand)\". The option texts he picked:",
+      "  - 1: \"Charm that also warns you: delight first; they duck before a gas cloud, a buried hunter or a patrol arrives.\"",
+      "  - 3: \"Unsettling: more of them appear each day, all facing you, and sometimes all facing something else.\"",
+      "  - 4: \"Trust you can earn: feed them and stay calm, and they stop hiding, come closer and bring small gifts.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They also look at whatever is near: the edge where the next attack will come, a crew member in trouble, something buried. [VWORDS:7]",
+   "sources": {
+    "VWORDS:7": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- The other thing they look at: \"1+2+3 whatever is nearby\" (1 = what is coming: the edge where the next attack arrives; 2 = the one of your people in trouble; 3 = something buried)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The world has no morning and no night, so now and then a new one simply rises out of the ground. [VWORDS:8]",
+   "sources": {
+    "VWORDS:8": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- How they come closer: \"There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground or other surface\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A trusted watcher shows things (follow its eyes) and keeps one person company. When the ship leaves, it may come in a tray of its own ground, stay and remember, or hide aboard by itself. [VWORDS:9-10]",
+   "sources": {
+    "VWORDS:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- What trust gives at the end: \"1+2\" (1 = it shows you things: follow its eyes; 2 = it keeps one person company)",
+      "- When the ship leaves: \"1+2+4\" (1 = a tray of its own ground carried aboard; 2 = it stays and remembers; 4 = it hides aboard by itself)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The watcher of the Rust Cathedral is a little stalk that rises like a camera, turns to watch, and pulls away when approached. It alone is called simply a Watcher. [VWORDS:25-26]",
+   "sources": {
+    "VWORDS:25-26": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/WORDS.md",
+     "text": [
+      "- 2026-10-08, the Rust Cathedral (Item): \"Making a watcher here that looked like a little stalk that rose up like a camera and just watched and rotated to watch, then always pulled away when approached would be hilarious and very Star Wars.\"",
+      "- 2026-10-08, the same (Item): \"Eight span is good. But call it literally a 'Watcher.' Only for this biome. And it should be very shy when approached.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are many sarlaccs. The truly huge ones stay in one place; smaller ones move. [YWORDS:21-22]",
+   "sources": {
+    "YWORDS:21-22": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - One pit as one landmark: \"Nope. There should be many Sarlacc's, but they should be semi-permanent when they're really",
+      "    huge. But there are smaller, more mobile ones...\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sarlacc has stages of life: Seeker, Digger, Dreamer, Devourer. The Dreamer is young, full of water and food, still half mobile, and reaches up or under the sand for what it needs. The Devourer has grown so large that it needs more than it has: a massive pit that reaches for giant prey and reshapes the land to drain water into itself. [YWORDS:52] [YWORDS:65]",
+   "sources": {
+    "YWORDS:52": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-26 03:29Z (ledger, SARLACC_HABITAT_BUILD_1): \"Seeker digger dreamer devourer\""
+     ]
+    },
+    "YWORDS:65": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  \"I believe the Dreamer was supposed to be one that is replete with water and food, young and still semi-mobile, able to rise up or reach under the sand to get what it needs. The Devourer is when it (inevitably) gets so big that it needs more than it has, a truly massive pit, that now aggressively reaches out to secure Giant-scale prey and restructure all of the land to angle water into itself in the vain hopes of getting still larger.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The seeking young sarlacc is a worm that wanders until it finds rich food and water to claim. A sarlacc turns light desert into extreme desert by taking all the water. [YWORDS:53-57]",
+   "sources": {
+    "YWORDS:53-57": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-10-04 (desert sheet, quoted in the item SARLACC_SEEKER_ROOTING_1), of the worm now named gulloth: \"It is now a",
+      "  life stage of the Sarlacc (see entry) that quests until it finds rich food and a water source to claim. ... Lives at",
+      "  the RSW level.\"",
+      "- 2026-10-09 (same item): \"The lore is that it converts light desert into extreme desert by absorbing all the water. So",
+      "  either of those two biomes.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Noise wakes a sarlacc. A crew can creep up on one, and the signs rise before it strikes. [YWORDS:26-27]",
+   "sources": {
+    "YWORDS:26-27": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - Noise wakes it; walk softly; the signs rise before a strike: \"ABSOLUTELY. It must work like this, or else no one",
+      "    would go to the map. You can definitely sneak up on the Sarlacc.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Inside it are dungeons and trapped living things. Someone who climbs out is changed for good. [YWORDS:23-24] [YWORDS:30-31]",
+   "sources": {
+    "YWORDS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - A sarlacc that builds a mind from what it ate (cut): \"This is actually Star Wars lore, but it's bizarre and",
+      "    unsettling. I don't like it. But yes, within it, there are dungeons and trapped living things. But not like this.\""
+     ]
+    },
+    "YWORDS:30-31": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - Someone climbs out: \"This must simply be true. Returning from \"that place\" leaves you permanently changed. Come up",
+      "    with many such explanations as to how, all disturbing and interesting.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It does not build a mind from what it ate. [YWORDS:23-24]",
+   "sources": {
+    "YWORDS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - A sarlacc that builds a mind from what it ate (cut): \"This is actually Star Wars lore, but it's bizarre and",
+      "    unsettling. I don't like it. But yes, within it, there are dungeons and trapped living things. But not like this.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sarlacc is a great deep store of water grown in place, a cistern of living flesh. [YWORDS:35-36]",
+   "sources": {
+    "YWORDS:35-36": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "  - The accepted design gives his framing: \"a massive deep reservoir of water permanently grown in place like a cistern",
+      "    of living flesh.\" (`design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giant Krayt dragon stays as it is, and a great sandworm with its own mythos exists beside it. [YWORDS:117-118]",
+   "sources": {
+    "YWORDS:117-118": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-02 05:33Z (ledger, SANDWORM_MYTHOS_BUILD_1): \"Keep the giant Krayt dragon just as it is, but create a NEW",
+      "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. Only food limits them. [YWORDS:79-80] [YWORDS:88-89] [YWORDS:154]",
+   "sources": {
+    "YWORDS:79-80": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- Quoted in `design/RimStarWars/gizka_ship_pest_draft.md` as his sentence (no date on the page): \"finding one of these in",
+      "  the ships should be an event... cute at first but then becomes a real problem.\""
+     ]
+    },
+    "YWORDS:88-89": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-18 03:46Z (same item): \"Build it now as you say. But also ensure that the gizka creature itself does have that",
+      "  crazy reproduction rate everywhere in the world.\""
+     ]
+    },
+    "YWORDS:154": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "The Conductor's orders of the same day, on his authority: the gizka have no hidden ceiling; food is their limit. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Brain worms never walk a corpse. A people at war with the Jawa may bring a catapult, hurl worm eggs at the ship, and leave. [YWORDS:71-73]",
+   "sources": {
+    "YWORDS:71-73": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-11 (quoted in `design/RimStarWars/brain_worm_spec.md`): \"Never corpse-walker. Too gross.\"",
+      "- 2026-09-11 (same page): \"As punishment if they go to war against the Jawa: bring a catapult and hurl eggs at their",
+      "  ship, then leave.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dianoga is not farmed; it is imprisoned. [CWORDS:68]",
+   "sources": {
+    "CWORDS:68": {
+     "file": "/home/mandrake/hansolo/concepts/Cuisine/WORDS.md",
+     "text": [
+      "- 2026-09-23, on the dianoga tank (same design page): \"That's why they're not farmed, they're imprisoned.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]",
+   "sources": {
+    "FWORDS:66-68": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-10, on beasts of the factions: rancor, acklay, roggwart \"Hutt arena fodder\"; blurrg \"Moisture Farmers territory, domesticated\";",
+      "  nexu \"combat pets of the Wildsteam\"; bearded troll \"Semi-sentient guardian used by Wildsteam\"; animus vox \"sold as a pet by the Helix",
+      "  faction\"; corellian hound \"Used as domesticated dog alternative everywhere\"; behemoth \"huuuge trader pack animal\""
+     ]
+    }
+   }
+  }
+ ]
+}
