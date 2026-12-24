@@ -8,7 +8,7 @@ Three identical scenes 10 squares apart: an RM_GlowTank (2x2) powered by a charg
 RM_LiquidTank touching it holding 10 draws of SALT water (scene S), FRESH water (scene F) or BRINE (scene B).
 Rows:
   GLOWTANK_SALT_DRAWN_ONE_UNIT   EXPECT within 500 ticks S's tank lost exactly one draw (200 L = 2000 dL) and the glow tank
-                                 reads "Ocean water: ... (salt water)"; F's and B's tanks lost nothing and read "Dry".
+                                 reads a reserve line ("Enough for ..."); F's and B's tanks lost nothing and read the dry line.
   GLOWTANK_SALT_CROP_GROWS       EXPECT over --ticks (default 60000, one whole day) S's crop grew more than F's (F is parched:
                                  growth paused).
   GLOWTANK_SETTING_OFF_NO_LINE   EXPECT with LuminousPigmentSettings.tankNeedsWater off the inspect has no water line
@@ -45,6 +45,24 @@ CHUNK = 1000          # ticks between pins: a 32-cell room with 4 open drifts ~1
 MIN_GROW_C = 0.0      # crowncarpet's minGrowthTemperature (PlantProperties default): a pin found at or under it is a SITE miss
 GROWN = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*%\s*grown\b", re.I)
 NO_SEASON = "cannot grow"
+PANE_KEYS = os.path.join(HERE, "..", "..", "LuminousPigment", "Languages", "English", "Keyed", "RM_LuminousPigment.xml")
+
+
+def pane_words():
+    """The glow tank's pane texts as the mod ships them: (the dry line, the prefix of a reserve line).
+    The pane says no figure and no kind of water (the information card does), so the proof reads these words
+    from the keyed file and never from a copy that can go stale."""
+    text = open(PANE_KEYS, encoding="utf-8").read()
+    def key(k):
+        m = re.search(r"<RM_LuminousPigment_Pane_GlowTank_%s>(.*?)</" % k, text, re.S)
+        if not m:
+            raise RuntimeError("no keyed text RM_LuminousPigment_Pane_GlowTank_%s in %s" % (k, PANE_KEYS))
+        return m.group(1).strip()
+    lines = [key("WaterUnderHour"), key("WaterOneHour"), key("WaterHours")]
+    reserve = os.path.commonprefix(lines)
+    if len(reserve) < 6:
+        raise RuntimeError("the three reserve lines share no opening words: %r" % (lines,))
+    return key("Dry"), reserve
 
 
 def grown_fraction(lines):
@@ -194,9 +212,10 @@ def main():
         row("GLOWTANK_SALT_DRAWN_ONE_UNIT", "UNMEASURED", "HARNESS", {"why": "a tank's units were unreadable", "scenes": sc})
         return 2
     drawS = S["units0"] - S["units1"]
-    salt_line = any("salt water" in ln for ln in S["inspect1"])
-    dry_f = any(ln.startswith("Dry") for ln in F["inspect1"]) and F["units0"] == F["units1"]
-    dry_b = any(ln.startswith("Dry") for ln in Bb["inspect1"]) and Bb["units0"] == Bb["units1"]
+    DRY, RESERVE = pane_words()
+    salt_line = any(ln.startswith(RESERVE) for ln in S["inspect1"]) and DRY not in S["inspect1"]   # the pane names no kind of water: the drawn units do
+    dry_f = DRY in F["inspect1"] and F["units0"] == F["units1"]
+    dry_b = DRY in Bb["inspect1"] and Bb["units0"] == Bb["units1"]
     row("GLOWTANK_SALT_DRAWN_ONE_UNIT", "PASS" if drawS == DRAW and salt_line and dry_f and dry_b else "FAIL", "MOD",
         {"saltDrawn": drawS, "saltInspect": S["inspect1"], "fresh": [F["units0"], F["units1"], F["inspect1"]],
          "brine": [Bb["units0"], Bb["units1"], Bb["inspect1"]]})
@@ -232,7 +251,7 @@ def main():
         off = inspect(S)
     finally:      # `w0 or "True"` turned an original False into True
         B.call("jawa/mod_settings_field", typeName=LPS, action="set", field="tankNeedsWater", value="True" if w0 is None else str(w0))
-    has_line = any(("Ocean water" in ln) or ln.startswith("Dry") for ln in off)
+    has_line = any(ln.startswith(RESERVE) or ln == DRY for ln in off)
     row("GLOWTANK_SETTING_OFF_NO_LINE", "PASS" if not has_line else "FAIL", "MOD", {"inspectOff": off, "restoredTo": w0})
     res["scenes"] = sc
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")

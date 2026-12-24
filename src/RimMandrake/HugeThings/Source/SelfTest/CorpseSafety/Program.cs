@@ -123,6 +123,11 @@ class Program
                 Check(corpse.Destroyed,"pending conversion did not resume after load and clear space");
                 var site=map.Cells.Values.SelectMany(ts=>ts).OfType<Building_TitanicCorpseSite>().Distinct().Single();
                 Check(site.MeatRemaining==10000 && site.MakeSessionProducts().Single(t => t.def == corpse.InnerPawn.RaceProps.leatherDef).stackCount==100,"conversion changed source pools");
+                // One click says what is left in words; both pools stay readable, as figures, on the card.
+                Check(site.GetInspectString()=="RM_TitanicCorpseSite_PaneMeatAndHide","the pane of a fresh site does not say meat and hide are left: "+site.GetInspectString());
+                var card=site.SpecialDisplayStats().ToDictionary(e=>e.Label,e=>e.Value);
+                Check(card.TryGetValue("RM_TitanicCorpseSite_CardMeat",out string cardMeat) && cardMeat=="10000","the card lost the meat figure");
+                Check(card.TryGetValue("RM_TitanicCorpseSite_CardLeather",out string cardHide) && cardHide=="100","the card lost the leather figure");
             }
             foreach(bool after in new[]{false,true})
             {

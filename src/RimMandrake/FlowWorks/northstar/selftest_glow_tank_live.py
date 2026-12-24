@@ -34,7 +34,9 @@ def check(name, ok, detail=""):
 class Fake:
     AMBIENT = -15.0
 
-    def __init__(self, room_ok=True, inspect_style="grown", salt_drinks=True, start_tick=50000, ambient=-15.0, leak=0.0002):
+    def __init__(self, room_ok=True, inspect_style="grown", salt_drinks=True, start_tick=50000, ambient=-15.0, leak=0.0002,
+                 off_keeps_line=False, pane="shipped"):
+        self.off_keeps_line, self.pane = off_keeps_line, pane
         self.AMBIENT, self.leak = ambient, leak
         self.calls = []
         self.tick = start_tick
@@ -154,8 +156,11 @@ class Fake:
                 if t["d"] == "RM_GlowTank":
                     ln = ["Power needed: 180 W",
                           "Growing season here now." if self.season((t["x"], t["z"])) else "Cannot grow (bad seasonal temperature)."]
-                    if G_SETTING["tankNeedsWater"]:
-                        ln.append("Dry: growth paused." if self.parched(tid) else "Ocean water: 5.9 h in reserve (salt water).")
+                    dry, reserve = G.pane_words()
+                    if self.pane == "old":      # the words before 2026-12-24: the proof must not read them as a pass
+                        dry, reserve = "Dry: growth paused.", "Ocean water: 5.9 h in reserve (salt water)."
+                    if G_SETTING["tankNeedsWater"] or self.off_keeps_line:
+                        ln.append(dry if self.parched(tid) else reserve + "five hours more.")
                 else:
                     pct = int((t["growth"] + 0.0001) * 100)
                     ln = (["%d%% grown" % pct] if self.style == "grown" else ["Growth: %d%%" % pct]) + ["Growth rate: 71%"]
@@ -258,6 +263,15 @@ def main():
     rc, rows, _ = run(Fake(inspect_style="growth"))
     crop = rows.get("GLOWTANK_SALT_CROP_GROWS", {})
     check("an inspect without 'N% grown' is UNMEASURED HARNESS", crop.get("status") == "UNMEASURED" and crop.get("class") == "HARNESS", crop)
+
+    off = rows.get("GLOWTANK_SETTING_OFF_NO_LINE", {})
+    check("setting off, no water line: the row is PASS", off.get("status") == "PASS", off)
+    rc, rows, _ = run(Fake(off_keeps_line=True))
+    off = rows.get("GLOWTANK_SETTING_OFF_NO_LINE", {})
+    check("a water line that stays with the setting off is a FAIL", off.get("status") == "FAIL", off)
+    rc, rows, _ = run(Fake(pane="old"))
+    drawn = rows.get("GLOWTANK_SALT_DRAWN_ONE_UNIT", {})
+    check("a pane in the words of before 2026-12-24 is no PASS of the drawn row", drawn.get("status") == "FAIL", drawn)
 
     rc, rows, _ = run(Fake(salt_drinks=False))
     crop = rows.get("GLOWTANK_SALT_CROP_GROWS", {})

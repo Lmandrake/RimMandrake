@@ -9,6 +9,13 @@ namespace RimWorld
 {
     public static class StatDefOf { public static object MeatAmount = new object(), LeatherAmount = new object(); }
     public class CompProperties_Rottable { public int TicksToRotStart = 120000; }
+    public class StatCategoryDef {}
+    public static class StatCategoryDefOf { public static StatCategoryDef Building = new StatCategoryDef(); }
+    public class StatDrawEntry
+    {
+        public string Label, Value;
+        public StatDrawEntry(StatCategoryDef category, string label, string valueString, string reportText, int displayPriorityWithinCategory) { Label = label; Value = valueString; }
+    }
 }
 namespace Verse
 {
@@ -39,6 +46,7 @@ namespace Verse
         public virtual void TickRare() {}
         public virtual void ExposeData() {}
         public virtual string GetInspectString() => "";
+        public virtual IEnumerable<RimWorld.StatDrawEntry> SpecialDisplayStats() { yield break; }
         public void DeSpawn() { foreach (var ts in Map.Cells.Values) ts.Remove(this); Spawned=false; }
         public void Destroy(DestroyMode mode = DestroyMode.Vanish) { if (Spawned) DeSpawn(); Destroyed=true; }
     }
