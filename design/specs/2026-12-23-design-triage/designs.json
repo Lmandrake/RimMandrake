@@ -607,6 +607,43 @@
      "group": "settled"
     }
    ]
+  },
+  {
+   "id": "cauldron",
+   "name": "The Cauldron",
+   "folder": "cauldron-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_a_pot_at_the_boil.png",
+   "crop": [
+    0,
+    0.04,
+    1,
+    0.875
+   ],
+   "idea": "Every steam vent keeps its own rings: a white collar, bare ground, one bright rank of old steel trees, then the wood.",
+   "play": "Read the trees to find the best steel, cut it, and get clear of the low acid gutters before the vent breathes.",
+   "risk": "The walk that waits for you must be set up again.",
+   "questions": [
+    {
+     "id": "cauldron.lone",
+     "text": "All the vents fall silent together, and that stays. May a single vent that was blocked also breathe alone now and then, over its own ring only?",
+     "options": [
+      "Yes, but rare and small",
+      "No, only the great silence"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "cauldron.dead",
+     "text": "A stranger killed by the breath stays standing where he stopped, plated in steel. Does the same happen to your own people, who must then be chiselled free to be buried?",
+     "options": [
+      "Yes, the same for everybody",
+      "No, only strangers stand"
+     ],
+     "pick": 0,
+     "group": "yours"
+    }
+   ]
   }
  ],
  "collisions": [
