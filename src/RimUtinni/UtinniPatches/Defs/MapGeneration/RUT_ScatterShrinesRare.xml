@@ -5,12 +5,13 @@
   ============================================================================
   MECH_PRESENCE_ENFORCEMENT_1, piece 2/4 support file. The ratified ANCIENT
   column (design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md) marks
-  four biomes RARE rather than ALLOW/DENY: ExtremeDesert, BiomeGRimond,
-  PoisonForest, BiomeCypreJungle. The MECHANISM section's own recipe for a
+  four lands RARE rather than ALLOW/DENY: ExtremeDesert, BiomeGRimond,
+  PoisonForest, BiomeCypreJungle (now RM_Stillsand, RM_BlueDesert, RM_Cauldron,
+  RM_Greentide; Core's own ExtremeDesert follows its row too). The MECHANISM section's own recipe for a
   RARE ancient-danger biome: "prevent the stock genstep and add a cloned
   GenStepDef with a lower countPer10kCellsRange via extraGenSteps." This is
   that clone; AncientDangerGenSteps_AmbientDoctrine.xml is what wires it onto
-  the four biomes (alongside preventGenSteps->ScatterShrines to stop the
+  those biomes (alongside preventGenSteps->ScatterShrines to stop the
   stock, full-rate version).
 
   EVERY FIELD BELOW IS COPIED FROM THE SHIPPED DONOR

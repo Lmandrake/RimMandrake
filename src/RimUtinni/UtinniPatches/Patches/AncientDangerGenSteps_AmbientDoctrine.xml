@@ -1,190 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ============================================================================
-  AncientDangerGenSteps_AmbientDoctrine.xml   UtinniPatches - new 2026-09-10
-  ============================================================================
-  MECH_PRESENCE_ENFORCEMENT_1, piece 2/4. Enforces the ratified ANCIENT column
-  (ancient dangers/cryptosleep ruins at map generation) from
-  design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md.
+  AncientDangerGenSteps_AmbientDoctrine.xml   (UtinniPatches)
 
-  VERIFIED before writing (rimsage, 2026-09-10):
-  - `BiomeDef.cs`: `public List<GenStepDef> extraGenSteps` and
-    `public List<GenStepDef> preventGenSteps` are real fields (both default
-    to an empty, already-instantiated List<GenStepDef> - so an empty `[]` in
-    the def dump proves nothing about whether the raw XML node exists).
-  - The scatterer itself: Core's `BasePlayerMapGenerator.xml` registers
-    `GenStepDef defName="ScatterShrines"` (order 750, `genStep Class=
-    "GenStep_ScatterShrines"`, `allowInWaterBiome=false`,
-    `countPer10kCellsRange` 0.12-0.25) - fires on every player-home map
-    (75% skip chance on non-starting maps is in `ShouldSkipMap`, C#, not a
-    field). Confirmed live precedent for the exact patch shape: two vanilla-
-    adjacent biomes already ship `preventGenSteps: [ScatterShrines]` in the
-    current def dump - `ZBiome_Iceberg_NoBeach` and `ZBiome_Sandbar_NoBeach`
-    (More Vanilla Biomes) - so `<li>ScatterShrines</li>` inside
-    `<preventGenSteps>` is the real, working shape, not invented here.
-  - Biome defNames confirmed live/painted the same way as the sibling
-    MechClusterBiomes_AmbientDoctrine.xml (against
-    `_def_bindings_2026-09-09.md`'s wildAnimals-owner column, cross-checked
-    against today's fresh def dump, fingerprint 577/577 matching live
-    ModsConfig.xml).
-  - `COMIGO_GreaterSwamp_Tropical`'s owning mod ships NEITHER
-    `preventGenSteps` NOR `extraGenSteps` on either the abstract parent
-    `COMIGO_GreaterSwamp` or the concrete child (raw XML read directly,
-    `.../3620545124/1.6/Defs/BiomeDefs/GreaterSwamps.xml` - no such element
-    on either). Unlike the sibling fish patch (which had to target the
-    ABSTRACT PARENT for `fishTypes` because patches run before
-    `ParentName` inheritance resolves and the field lived only on the
-    parent), there is nothing to inherit here - this patch targets the
-    CONCRETE CHILD directly and simply creates the field fresh, no
-    inheritance-timing trap.
+  Makes the ANCIENT column of the user's ruling of 2026-09-10 true: which lands get vanilla's ancient dangers
+  (sealed vaults with cryptosleep caskets) when a map is made. The table is in
+  design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md. It names the biomes of that day; most have been
+  replaced since by our own RM_ BiomeDefs. selftest_ancient_shrines_by_ruling.py (this mod's folder) holds the map
+  from each row to its live biome and checks every row. When a biome is renamed or added, change that map and this file.
 
-  RARE rows (ExtremeDesert, BiomeGRimond, PoisonForest, BiomeCypreJungle)
-  follow the MECHANISM section's own recipe: prevent the stock full-rate
-  `ScatterShrines` and add `RUT_ScatterShrinesRare`
-  (Defs/MapGeneration/RUT_ScatterShrinesRare.xml, this same commit) - a clone
-  with a quartered `countPer10kCellsRange`, documented there.
+  HOW IT WORKS (Verse.MapGenerator.GenerateMap, read in 1.6 and 1.7)
+  The game takes the map generator's steps, adds the biome's extraGenSteps, then removes each step that the biome's
+  preventGenSteps names. Vanilla's step is ScatterShrines (Core, Base_Player only).
+    DENY   preventGenSteps gets ScatterShrines.
+    RARE   the same, and extraGenSteps gets RUT_ScatterShrinesRare (Defs/MapGeneration/RUT_ScatterShrinesRare.xml),
+           so the stock step never runs beside the rare one.
+    ALLOW  no patch: vanilla's step runs.
 
-  ANCIENT=ALLOW rows (the two poles, Scarlands, the Forge, the deleted TheScald twin,
-  Wasteland, RM_TheSump, the deleted Sump twin, ZBiome_DesertOasis, ZBiome_Badlands, Desert) get NO
-  patch here - default vanilla behaviour already allows the stock genstep,
-  and this item's spec does not ask for anything tighter on those rows.
-  the deleted TwilightSea twin/the deleted GreySea twin (ANCIENT=DENY) are confirmed `isWaterBiome:
-  true` in the live def dump - `ScatterShrines`'s own `allowInWaterBiome:
-  false` already excludes them, matching the ratified table's own text
-  ("the engine already refuses shrine scatter in water biomes...so DENY
-  costs nothing") - no patch needed there either.
+  DENY, closed here:   the Leaning Scrub (row AridShrubland), the Rot (AB_MycoticJungle), the Contagion
+    (AB_OcularForest), the Webwork (AB_FeraliskInfestedJungle), the Miasma (AB_MiasmicMangrove), the Abyss
+    (AB_RockyCrags), the Sleeping Ice, and Core's own AridShrubland.
+  DENY, closed elsewhere: RM_FeverWood and RM_Pyrelands in their own defs; RM_GelatinousSlime in
+    SlimeRainStrip_Campaign.xml; the Twilight Sea and the Grey Sea by isWaterBiome (both steps refuse water).
+  RARE, here:   the Stillsand (row ExtremeDesert), the Blue Desert (BiomeGRimond), the Cauldron (PoisonForest), the
+    Greentide (BiomeCypreJungle), and Core's own ExtremeDesert.
+  ALLOW:   RM_RustCathedral, RUT_Umbra, RM_TheChill, RM_Warscar, RM_TheForge, RM_TheScald, RM_Wastes, RM_TheSump,
+    RM_WeepingStones, RM_FloodedCanyon, RM_LongShade. (The Chill and the Scald are water, so they get none anyway.)
 
-  Piece 4 (curating shrine CONTENTS where ANCIENT-ALLOW/RARE meets
-  AMBIENT-DENY, so a shrine can't wake mechanoid guardians in a biome that
-  bans mech clusters) is NOT built here - see the rimflow note on
-  MECH_PRESENCE_ENFORCEMENT_1: `GenStep_ScatterShrines.ScatterAt` pushes a
-  hardcoded symbol ("ancientTemple" -> `SymbolResolver_AncientTemple` ->
-  "interior_ancientTemple") through `RimWorld.BaseGen`/`SketchGen`, gated
-  only by the GLOBAL `Storyteller.difficulty.peacefulTemples` toggle - no
-  per-biome or per-GenStepDef XML field selects guardian type/faction. There
-  is no field to patch; doing this for real needs a Harmony postfix on the
-  resolver, which is C#, out of this item's XML-only scope.
-  ============================================================================
+  SHAPE. For each field, one operation gives an empty list to each named biome that has none, and one adds the step to
+  the list of each. Both test first, so a biome whose mod is not loaded is skipped with no error line.
+
+  What stands INSIDE a shrine is not decided here: Source/AmbientShrineGuardians.cs.
 -->
 <Patch>
 
-  <!-- Alpha Biomes: 6 ANCIENT-DENY rows, prevent only. -->
-  <!-- A PatchOperationFindMod on "Alpha Biomes" stood here; that donor was retired 2026-10-18, so it could never match again and was deleted. -->
-
-
-
-  <!-- Twin op for RM_SleepingIce (NIGHTSIDEICE_RM_MOD_BUILD_1 step 4, §7(b)): the live
-       world still carries 100% RUT_ tiles, so the RUT_ op above stays; this op keeps
-       RM_SleepingIce behaving identically for any OTHER world that already generates on
-       it, until Phase B's repaint. FindMod on the composed biomes mod so the op is a
-       silent no-op if RimMandrake: Baroque Biomes is not loaded. -->
-  <Operation Class="PatchOperationFindMod">
-    <mods><li>RimMandrake: Baroque Biomes</li></mods>
-    <match Class="PatchOperationConditional">
-      <xpath>/Defs/BiomeDef[defName="RM_SleepingIce"]/preventGenSteps</xpath>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>/Defs/BiomeDef[defName="RM_SleepingIce"]</xpath>
-        <value><preventGenSteps><li>ScatterShrines</li></preventGenSteps></value>
-      </nomatch>
-      <match Class="PatchOperationAdd">
-        <xpath>/Defs/BiomeDef[defName="RM_SleepingIce"]/preventGenSteps</xpath>
-        <value><li>ScatterShrines</li></value>
-      </match>
-    </match>
-  </Operation>
-
-  <!-- GRiNDTerra Terrain Retexture: AridShrubland (DENY), ExtremeDesert (RARE). -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>GRiNDTerra Terrain Retexture</li>
-    </mods>
-    <match Class="PatchOperationSequence">
-      <success>Always</success>
-      <operations>
-
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/BiomeDef[defName="AridShrubland"]/preventGenSteps</xpath>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="AridShrubland"]</xpath>
-            <value><preventGenSteps><li>ScatterShrines</li></preventGenSteps></value>
-          </nomatch>
-          <match Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="AridShrubland"]/preventGenSteps</xpath>
-            <value><li>ScatterShrines</li></value>
-          </match>
-        </li>
-
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]/preventGenSteps</xpath>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]</xpath>
-            <value><preventGenSteps><li>ScatterShrines</li></preventGenSteps></value>
-          </nomatch>
-          <match Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]/preventGenSteps</xpath>
-            <value><li>ScatterShrines</li></value>
-          </match>
-        </li>
-
-        <li Class="PatchOperationConditional">
-          <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]/extraGenSteps</xpath>
-          <nomatch Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]</xpath>
-            <value><extraGenSteps><li>RUT_ScatterShrinesRare</li></extraGenSteps></value>
-          </nomatch>
-          <match Class="PatchOperationAdd">
-            <xpath>/Defs/BiomeDef[defName="ExtremeDesert"]/extraGenSteps</xpath>
-            <value><li>RUT_ScatterShrinesRare</li></value>
-          </match>
-        </li>
-
-      </operations>
-    </match>
-  </Operation>
-
-
-  <!-- Comigo's Greater Swamps (Continued): COMIGO_GreaterSwamp_Tropical, DENY.
-       Targets the CONCRETE CHILD directly - see file header, no inheritance
-       trap here (neither field exists on parent or child). -->
-  <Operation Class="PatchOperationFindMod">
-    <mods>
-      <li>Comigo's Greater Swamps (Continued)</li>
-    </mods>
-    <match Class="PatchOperationConditional">
-      <xpath>/Defs/BiomeDef[defName="COMIGO_GreaterSwamp_Tropical"]/preventGenSteps</xpath>
-      <nomatch Class="PatchOperationAdd">
-        <xpath>/Defs/BiomeDef[defName="COMIGO_GreaterSwamp_Tropical"]</xpath>
-        <value><preventGenSteps><li>ScatterShrines</li></preventGenSteps></value>
-      </nomatch>
-      <match Class="PatchOperationAdd">
-        <xpath>/Defs/BiomeDef[defName="COMIGO_GreaterSwamp_Tropical"]/preventGenSteps</xpath>
-        <value><li>ScatterShrines</li></value>
-      </match>
-    </match>
-  </Operation>
-
-
-
+  <!-- DENY and RARE: vanilla's full-rate step does not run. -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]/preventGenSteps</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]</xpath>
-      <value><preventGenSteps><li>ScatterShrines</li></preventGenSteps></value>
-    </nomatch>
+    <xpath>/Defs/BiomeDef[defName="RM_LeaningScrub" or defName="AridShrubland" or defName="RM_TheRot" or defName="RM_Contagion" or defName="RM_Webwork" or defName="RM_Miasma" or defName="RM_Abyss" or defName="RM_SleepingIce" or defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"][not(preventGenSteps)]</xpath>
     <match Class="PatchOperationAdd">
-      <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]/preventGenSteps</xpath>
+      <xpath>/Defs/BiomeDef[defName="RM_LeaningScrub" or defName="AridShrubland" or defName="RM_TheRot" or defName="RM_Contagion" or defName="RM_Webwork" or defName="RM_Miasma" or defName="RM_Abyss" or defName="RM_SleepingIce" or defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"][not(preventGenSteps)]</xpath>
+      <value><preventGenSteps /></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/BiomeDef[defName="RM_LeaningScrub" or defName="AridShrubland" or defName="RM_TheRot" or defName="RM_Contagion" or defName="RM_Webwork" or defName="RM_Miasma" or defName="RM_Abyss" or defName="RM_SleepingIce" or defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"]/preventGenSteps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_LeaningScrub" or defName="AridShrubland" or defName="RM_TheRot" or defName="RM_Contagion" or defName="RM_Webwork" or defName="RM_Miasma" or defName="RM_Abyss" or defName="RM_SleepingIce" or defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"]/preventGenSteps</xpath>
       <value><li>ScatterShrines</li></value>
     </match>
   </Operation>
 
+  <!-- RARE: the sparse step runs in its place. -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]/extraGenSteps</xpath>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]</xpath>
-      <value><extraGenSteps><li>RUT_ScatterShrinesRare</li></extraGenSteps></value>
-    </nomatch>
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"][not(extraGenSteps)]</xpath>
     <match Class="PatchOperationAdd">
-      <xpath>/Defs/BiomeDef[defName="RM_Cauldron"]/extraGenSteps</xpath>
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"][not(extraGenSteps)]</xpath>
+      <value><extraGenSteps /></value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"]/extraGenSteps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand" or defName="ExtremeDesert" or defName="RM_BlueDesert" or defName="RM_Cauldron" or defName="RM_Greentide"]/extraGenSteps</xpath>
       <value><li>RUT_ScatterShrinesRare</li></value>
     </match>
   </Operation>
