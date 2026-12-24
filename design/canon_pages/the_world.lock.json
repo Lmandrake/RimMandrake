@@ -182,6 +182,99 @@
    }
   },
   {
+   "statement": "On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:118-119]",
+   "sources": {
+    "DEFINITION:142-143": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "- **On both sides the average ground wind blows toward the sun.** A thing that the wind carries along the ground",
+      "  (sand, ash, smoke, a leaning plant) goes toward the sub-solar point. Shadows point the other way."
+     ]
+    },
+    "DEFINITION:118-119": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "",
+      "> The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Gusts and storms change the wind for a while, and then the average returns (his words of 2026-12-24). [OWNER:13391] [DEFINITION:130] [DEFINITION:144-145]",
+   "sources": {
+    "OWNER:13391": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Wind → The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"event\":\"note\",\"text\":\"card question 4 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"Wind direction, for the whole planet. No lore page says which way the wind blows. The wind study you ordered on Dec 22 finds that on the day side it blows toward the point under the sun. If that becomes lore, every dune walks sunward, and the kind of dune tells a crew how near the sun they are. Should the ground wind blow toward the sun?\",\"header\":\"Wind\",\"answer\":\"The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"picked\":[],\"his_words\":\"The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"others\":[\"Yes, everywhere on the day side (Recommended)\",\"No, each map keeps its own direction\",\"Only in the dune country\"]}]},\"ts\":\"2026-12-24T09:38:25Z\",\"tsn\":1798105105252880069}"
+     ]
+    },
+    "DEFINITION:130": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "> The winds point inward on average but there are gusty variations and storms that change it temporarily."
+     ]
+    },
+    "DEFINITION:144-145": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "- **Gusts and storms change it for a while.** A gust swings the wind of the moment. A storm turns it for as long as the",
+      "  storm lasts, and then the average returns. What the wind builds slowly follows the average: the walk of the dunes, the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]",
+   "sources": {
+    "DEFINITION:145-147": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "  storm lasts, and then the average returns. What the wind builds slowly follows the average: the walk of the dunes, the",
+      "  long tails, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire,",
+      "  smoke, scent. So no text says that the wind of a place never turns; it says so of the average."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So shadows point up the average wind, away from the sun. [DEFINITION:143]",
+   "sources": {
+    "DEFINITION:143": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "  (sand, ash, smoke, a leaning plant) goes toward the sub-solar point. Shadows point the other way."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]",
+   "sources": {
+    "DEFINITION:148-150": {
+     "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
+     "text": [
+      "- **The Stormwall** stands at the terminator, all the way round. The two cells disagree there in vertical velocity. The",
+      "  Stormwall gives the terminator biomes their weather: the volatile precipitates, the lightning. It damages a ship that",
+      "  enters the night side unprepared."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:282-284]",
+   "sources": {
+    "DUNES:282-284": {
+     "file": "/home/mandrake/hansolo/concepts/MovingDunes/DEEP_PASS.md",
+     "text": [
+      "   Still a proposal: **the kind of dune tells a crew how far it is from the sun.** Streaks and runners stand where the",
+      "   sand is thin, combs in the Dune Sea, and stars only within about 3 degrees of the point under the sun, where the",
+      "   winds meet. The study puts 14 tiles there: 5 of the Stillsand and 9 of the Rust Cathedral. The ground just"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]",
    "sources": {
     "WORLD:19-21": {

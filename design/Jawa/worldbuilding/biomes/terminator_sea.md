@@ -54,7 +54,7 @@ shadows. One blade of dark tissue here. Nothing for twenty minutes' walk. Anothe
 one. Each is enormous, each is alone, and the ground between them is salt crust that
 crunches and shows your footprints for years.
 
-The wind never stops and never changes direction. It comes off the nightside, cold
+The wind never stops, and its average never changes direction. It comes off the nightside, cold
 and dry, crosses the water, and goes on dayward, and it takes a little more of the
 sea with it every year. You can see where the sea used to be: **terraces**, ring after
 ring of stranded shoreline stepping down toward water that has retreated from all of
@@ -80,7 +80,7 @@ sinks with no outflow.
 - **Temperature:** mild and stable — ordinary carbon-and-water biochemistry runs here
   and nowhere else on the planet. That is real and it is not enough.
 - **Anomaly:** ⭐ **standing hypersaline water on the day→night convection line** —
-  a sea that is being evaporated by a wind that never turns, in a basin with no exit.
+  a sea that is being evaporated by a wind whose average never turns, in a basin with no exit.
 
 ### Why the terminator's coast is salt and the Scald's coast is jungle 🔴
 The owner's rule says *rivers and coasts* are the dayside's lush lines, so the word
@@ -101,7 +101,8 @@ and a low sun. Those make a *habitable* place, not an abundant one.
 The global circulation is a single cell: air rises at the substellar point, travels
 aloft to the nightside, sinks at the antistellar point, and returns **along the
 surface from night to day**. So the terminator's surface wind is **cold, dry
-nightside air moving dayward**, permanently, from a fixed bearing.
+nightside air moving dayward**, from one bearing on average. Gusts and storms turn it for
+a while, and then the average returns (`ASHKARR_WORLD_DEFINITION.md` §2c, ruled 2026-12-24).
 
 - It crosses the water, loads with vapour, and **carries it dayward, where it warms
   and never condenses as rain.** The sea's water is being pumped onto the dayside and lost.
@@ -124,7 +125,7 @@ empty*. They interleave along the band and a tile is one or the other.
 
 ## 3. Driving forces
 
-**Weak permanent light from one fixed bearing, a wind that only ever blows one way,
+**Weak permanent light from one fixed bearing, a wind that blows one way on average,
 and a terminal sea concentrating toward saturation with no way out.** Life here is
 limited not by energy and not by water but by **osmosis** — and osmotic limits do not
 reduce the amount of life, they reduce the **number of kinds**.
@@ -200,8 +201,8 @@ here, and it is a measurable claim, not a mood.**
 
 - The star is **on the horizon, on one fixed bearing**; every shadow is long,
   parallel and permanent.
-- **The wind blows, always, from the nightside toward the dayside.** There is no calm
-  and no reversal.
+- **The wind blows, on average, from the nightside toward the dayside.** There is no calm
+  and no lasting reversal; a storm turns the wind only for a while.
 - **The seas are hypersaline, terminal and retreating**, and the stranded shorelines
   are visible as terraces.
 - **The ground is salt crust**, white, and it takes a footprint.
@@ -259,7 +260,7 @@ here, and it is a measurable claim, not a mood.**
 ## 8. Inhabited objects
 
 Everything built here is built to **catch water, hold salt, or stand in the wind**,
-and everything is oriented to the same fixed bearing because the wind and the light
+and everything is oriented to the same fixed bearing because the average wind and the light
 share it.
 
 - **Fog nets and condenser walls**, strung across the wind, sometimes for kilometres.

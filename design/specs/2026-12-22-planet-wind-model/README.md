@@ -10,6 +10,9 @@ Item `RIMMANDRAKE_BUILD_PLANET_WIND_MODEL_BY_HIS_OWN_HAND`. Program `planet_wind
 
 **What existed.** The owner's ruling of 2026-11-30 (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §2c)
 fixes the direction: on both sides the ground wind blows toward the sun point, and the Stormwall stands at the terminator.
+On 2026-12-24 the owner ruled that this is the average, and
+that "there are gusty variations and storms that change it temporarily" (same section). The plan that puts it into the game
+is `concepts/MovingDunes/SUNWARD_WIND_PLAN.md` in the hansolo repository.
 No field of speeds existed, so this work builds one. It is one overturning cell about the sun axis, with speeds from
 continuity (air rises over the sun point and at the Stormwall and sinks everywhere else). Slope, cold-air drainage,
 roughness and the slow spin then bend and slow the wind on each tile.

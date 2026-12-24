@@ -1,6 +1,6 @@
 # The world: Ash'karr and its one sun
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page; what is true of all biomes is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page; what is true of all biomes is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The lock
 
@@ -20,6 +20,15 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
 - The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]
 - No Jawa has a gene for cold. In the dark the clan lives on the heat of its own factory, so hiding there costs fuel, and heating is a real tier of progress. [WORLD:68-70]
+
+## The wind
+
+- On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:118-119]
+- Gusts and storms change the wind for a while, and then the average returns (his words of 2026-12-24). [OWNER:13391] [DEFINITION:130] [DEFINITION:144-145]
+- What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]
+- So shadows point up the average wind, away from the sun. [DEFINITION:143]
+- At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
+- PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:282-284]
 
 ## Water
 
@@ -59,6 +68,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 |---|---|
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
+| DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
+| DUNES | `/home/mandrake/hansolo/concepts/MovingDunes/DEEP_PASS.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |

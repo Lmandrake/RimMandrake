@@ -387,7 +387,7 @@ herds. He cut both at the sitting. Both stay cut (`Answered on 2026-11-19` 1).
 
 | the player sees | the scene | what rules out a fake |
 |---|---|---|
-| Every plant leans one way, the wind always blows that way, and the Stall and the Gale are each unmistakable at normal zoom and sound. | A landed ship on a generated map through an ordinary day, a Gale and a Stall. | A motionless fog sheet in a Gale; ambience that is stuck on or silent in both. |
+| Every plant leans one way, the wind blows that way on average (gusts and storms turn it for a while), and the Stall and the Gale are each unmistakable at normal zoom and sound. | A landed ship on a generated map through an ordinary day, a Gale and a Stall. | A motionless fog sheet in a Gale; ambience that is stuck on or silent in both. |
 | Wind gives the ship real, usable power, and a Gale puts that gear at risk. | Wind gear wired to the ship's own consumers across the same three states. | A number on an inspect pane with nothing powered by it. |
 | Ordinary work keeps to ground and routes the crew maintains, or visibly waits; only an ordered trip enters the vine, and it comes back. | A needed item beyond a thicket with a long safe way round and no safe way; then an ordered expedition. | One detour that passes while a later errand quietly walks through poison. |
 | Venomvine passes the small, slows and scratches people, and stops the big; the venom builds by scratches and fades. | A small animal, a crew member, a trooper-sized stranger and a large animal at the same stand. | Any health loss called venom; a boundary size that passes or fails depending on the day. |

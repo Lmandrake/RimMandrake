@@ -381,7 +381,7 @@ _Status: ruled-kept, pending a buildability check: can the gods' engine damp the
 
 ## 7. The Leaning Scrub
 
-**What it already has.** Everything leans. One fixed wind runs darkward to sunward. The Stall kills
+**What it already has.** Everything leans. One wind runs darkward to sunward on average. The Stall kills
 the wind (true silence; every small creature freezes; anything moving under the fuzz is lit up),
 and the Gale whites the canopy out, with raids riding it. Thunderstep giants stamp out any fire
 and its source. The sheet's **calling-pyre** is the plain's one prayer: torch your own fields to
@@ -475,7 +475,7 @@ is not reused.
 ## 9. The Stillsand
 
 **What it already has.** Old Tatooine: the place Jawas were made for. A flat to every horizon, one
-wind from one bearing, every shadow pointing at the star. The sand keeps tracks until the wind
+wind from one bearing on average, every shadow pointing at the star. The sand keeps tracks until the wind
 erases them, crawler treads among them, sometimes with a dead crawler at the end. The rumble moves
 under the sand. The mirage shows water that is not there. **The Return** is the Sun-Debt's ritual
 (built, `RUT_TheReturn.xml`): the Deep Desert Tribes pour water into the sand at a debt stone.

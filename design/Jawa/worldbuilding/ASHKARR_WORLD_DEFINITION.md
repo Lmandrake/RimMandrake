@@ -111,7 +111,8 @@ numeric check.
 ## 2c. The planetary wind: two opposed cells that meet in the Stormwall
 
 This section is the single cited source for the wind of Ash'karr. The ruling is R4 of
-`design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` (owner, 2026-09-07). He stated it again on 2026-11-30.
+`design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` (owner, 2026-09-07). The owner stated it again on 2026-11-30, and on
+2026-12-24 ruled that it is an average.
 
 **The owner's words, 2026-11-30:**
 
@@ -124,6 +125,10 @@ This section is the single cited source for the wind of Ash'karr. The ruling is 
 > vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator
 > biomes and damages the ship if not prepared as it seeks to enter the night side.
 
+**The owner's words, 2026-12-24:**
+
+> The winds point inward on average but there are gusty variations and storms that change it temporarily.
+
 **The model, in arc** (arc 0 is the sub-solar point, arc 90 is the terminator, arc 180 is the anti-solar point):
 
 | where | at the ground (the player's wind) | at high altitude (the player never feels it) |
@@ -134,8 +139,12 @@ This section is the single cited source for the wind of Ash'karr. The ruling is 
 | the anti-solar point | the coldest air falls | |
 | the terminator | the night-side ground wind meets the warm day-side air and rises | the two return flows part |
 
-- **On both sides the prevailing ground wind blows toward the sun.** A thing that the wind carries along the ground
+- **On both sides the average ground wind blows toward the sun.** A thing that the wind carries along the ground
   (sand, ash, smoke, a leaning plant) goes toward the sub-solar point. Shadows point the other way.
+- **Gusts and storms change it for a while.** A gust swings the wind of the moment. A storm turns it for as long as the
+  storm lasts, and then the average returns. What the wind builds slowly follows the average: the walk of the dunes, the
+  long tails, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire,
+  smoke, scent. So no text says that the wind of a place never turns; it says so of the average.
 - **The Stormwall** stands at the terminator, all the way round. The two cells disagree there in vertical velocity. The
   Stormwall gives the terminator biomes their weather: the volatile precipitates, the lightning. It damages a ship that
   enters the night side unprepared.
@@ -145,7 +154,7 @@ This section is the single cited source for the wind of Ash'karr. The ruling is 
 - **Local wind can dominate at the ground:** elevation, water and other local factors make local weather, and the high
   mountain ranges are the extreme case (R4).
 - **For mods.** A mod of the generic tier reads the wind as it blows at each moment, from any direction, and names no
-  planet. The prevailing bearing above is data of the Utinni setting.
+  planet. The average bearing above is data of the Utinni setting.
 
 ## 3. The gazetteer — every named place, in (arc, bearing)
 

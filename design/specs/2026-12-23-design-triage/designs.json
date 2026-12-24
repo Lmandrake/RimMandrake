@@ -1966,9 +1966,9 @@
     1,
     1
    ],
-   "idea": "The floor never moves, and the dunes walk over it. They cover what lies ahead and give back what lies behind.",
+   "idea": "The floor never moves. The dunes walk over it toward the sun, hiding and giving back, and a storm turns them for a while.",
    "play": "Walk the dark strip that a dune has just left, take what nobody has seen, and judge how long an open door stays open.",
-   "risk": "Nobody knows whether shaped dunes keep their shape for a whole season in the game.",
+   "risk": "Nobody knows whether shaped dunes keep their shape for a whole season.",
    "mark": "For the version after the present one",
    "questions": [
     {
@@ -1994,19 +1994,19 @@
     },
     {
      "id": "dunes.wind",
-     "text": "The wind on the day side blows toward the sun, so every dune walks toward it.",
+     "text": "The wind blows toward the sun on average. Gusts and storms turn it for a while, and then the average comes back.",
      "options": [
       "Yes",
-      "No, each map keeps the direction it has"
+      "No"
      ],
      "pick": 0,
      "group": "settled",
-     "why": "The wind study that you ordered on Dec 22 found the same."
+     "why": "Your answer of December 24."
     },
     {
      "id": "dunes.still",
-     "text": "In the heart of the Stillsand, where the winds meet, stand great star-shaped dunes that never walk.",
-     "no": "its dunes all run one way, and the star is only a rare map.",
+     "text": "On the few maps right under the sun, where the winds meet, stand great star-shaped dunes that never walk. So the kind of dune tells a crew how near the sun it is.",
+     "no": "all dunes run one way there too, and the star is only a rare map.",
      "options": [
       "Yes, change my lore",
       "No, keep my lore"
@@ -2035,6 +2035,12 @@
      ],
      "pick": 0,
      "group": "canon"
+    }
+   ],
+   "more": [
+    {
+     "picture": "mockups/the_average_and_the_storm.png",
+     "text": "The wind you ruled on Dec 24: toward the sun on average. A storm turns it for some hours and bares ground that no ordinary week would."
     }
    ]
   },
@@ -2075,7 +2081,7 @@
     },
     {
      "id": "longshade.heaps",
-     "text": "The wind blows toward the sun, so it piles its finds at the shaded foot of each stone, which is the side it strikes.",
+     "text": "The average wind blows toward the sun, so it piles its finds at the shaded foot of each stone, which is the side it strikes.",
      "no": "the heaps lie in the same places, and the reason stays unsaid.",
      "options": [
       "Yes, change my lore",
@@ -2086,8 +2092,8 @@
     },
     {
      "id": "longshade.lean",
-     "text": "On some maps the wind may lean a little off the sun's line.",
-     "no": "it never leans.",
+     "text": "On some maps hills may turn even the average wind a little off the sun's line. (Gusts and storms do so for a while on every map, as you ruled.)",
+     "no": "the average never leans.",
      "options": [
       "Yes, change my lore",
       "No, keep my lore"
@@ -2266,7 +2272,7 @@
   "Every plan teaches its rules by looking, with no words in the game. One silent place is a mystery; nearly thirty may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
   "Same trick: in the Contagion and the Weeping Stones the sun that never moves puts all shade on one side of things. In one you hide from the sun, in the other you find water. My pick: keep both; they lie far apart and look nothing alike.",
   "Same trick: the Blue Desert and the Sleeping Ice both bury things in ice. In the Blue Desert you mostly read the plants above a thing, and warmth is the enemy; in the Sleeping Ice you look at the thing itself, and warmth uncovers it. My pick: keep both.",
-  "One wind for the whole world: the Wastes, the Moving Dunes, the Long Shade, the Leaning Scrub and the Weeping Stones all rest on a wind that blows toward the sun, as the study you ordered found. If you say no to it (the Moving Dunes, in the settled list), each map keeps its own wind, and nothing else changes.",
+  "One wind for the whole world, as you ruled on Dec 24: toward the sun on average, turned for a while by gusts and storms. The Wastes, the Moving Dunes, the Long Shade, the Leaning Scrub and the Weeping Stones now all say so.",
   "Same trick: the Moving Dunes, the Stillsand and the Wastes all bury things and give them back. My pick: walking dunes only in the Moving Dunes, deep sand in the Stillsand, and small ash drifts in the Wastes.",
   "Same trick: in the Miasma and the Leaning Scrub the plants stand in rows with gaps that everything must pass. My pick: keep both. Water draws one and wind the other, and the Miasma's rows are safe roads in a flood while the Scrub's walls are never safe.",
   "Same trick: the Abyss and the Sleeping Ice both punish a warm ship that stays. My pick: the Abyss leans on light and noise, the Ice on heat alone.",

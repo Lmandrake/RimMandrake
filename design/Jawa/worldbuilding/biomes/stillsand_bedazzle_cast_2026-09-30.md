@@ -32,7 +32,7 @@ Each carries a Mod Settings toggle per feature and the readable-sign rule.
 |---|---|---|
 | `STILLSAND_BEDAZZLE_CONTENT_1` | wire 6 finished render sets; the 9 ruled fill-out defs; wire this commission's creature art; copy borrowed textures in; vaalok, qorrax inline, eemmok, vozzik comp; catches to `RM_` | nothing |
 | `STILLSAND_SAND_SWIM_KIT_1` | the sand-swim kit (submerge, wake, rumble, breach, signs); droids invisible; the wet thumper; sand fishing on `RM_Stillsand`; the sound bed and singing-dune warning | nothing |
-| `STILLSAND_SUN_FROM_LATITUDE_1` | pinned sky from the tile; clamp ~85°; cover by sun angle; sin(elev) heat; glare floor; race-gated glare-blind and goggles; the mirage; wind locked to the sun bearing | `SOLAR_HEAT_EXPOSURE_1` |
+| `STILLSAND_SUN_FROM_LATITUDE_1` | pinned sky from the tile; clamp ~85°; cover by sun angle; sin(elev) heat; glare floor; race-gated glare-blind and goggles; the mirage; average wind toward the sun, turned for a while by gusts and storms | `SOLAR_HEAT_EXPOSURE_1` |
 | `STILLSAND_EVENT_CREATURES_1` | krayt attack incident (krayts stay wild); the muurrok and its mirror beam; sarlacc comes to root; greater krayt den quest; krayt horn; Long Hunger live-fire | the swim kit |
 | `STILLSAND_PRECIOUS_CAVES_1` | the rock genstep, the cave as a place, the precious table; **replaces `STILLSAND_CAVERN_AUTHORING_1`** | nothing |
 | `STILLSAND_DUNE_GALE_1` | the dune gale, abrasion, carry-and-return, static, one emergence (mummified caravan), seeding, dust devils, tracks wiped | `MOVING_DUNES_BUILD_1` live run |

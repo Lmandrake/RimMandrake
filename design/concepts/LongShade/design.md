@@ -136,7 +136,7 @@ begins to tell on them.
   dew-ringed shadow with nothing in it is the loudest warning on the map... The animals know; the player learns to
   watch the animals."* He kept this as a rule by card (2026-10-04, admitted 2026-10-08): every hidden danger in
   the shade empties its patch.
-- **The shade is the dig site.** The wind never reverses, so *"everything that blows across this desert ends up
+- **The shade is the dig site.** The average wind never reverses (storms turn it for a while), so *"everything that blows across this desert ends up
   in a shadow: nutrients, and also bones, debris and wreckage."* Heaps lie in the lee of the big shade-casters and
   can be searched once each, for scrap, bone and now and then a real find. Every heap is inside a shadow, and
   every shadow has tenants.

@@ -2320,8 +2320,13 @@ planetary_wind:
     prevailing GROUND wind blows toward the sub-solar point on both sides.
     A generic-tier mod reads the wind of the moment, from any direction
     (his words: "The mod should respect ANY instantaneous wind direction");
-    the prevailing bearing is Utinni setting data. Full model:
+    the prevailing bearing is Utinni setting data. Owner, 2026-12-24 (card):
+    "The winds point inward on average but there are gusty variations and
+    storms that change it temporarily." So the prevailing bearing is an
+    average: a storm turns the wind of the moment, then the average returns.
+    Full model:
     design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md section 2c.
   superseded:
+    - "the wind of a place never changes direction (terminator_sea.md and the Stillsand sheets, before 2026-12-24); only the average never does"
     - "one cell: day-side air flows to the night side aloft and returns along the ground (weather_suite_deep_design.md section 4, before 2026-11-30)"
     - "a locked wind blows away from the sun, along the shadows (the default of MovingDunes DuneWindBearing.cs; no biome def sets the reverse, measured 2026-11-30)"
