@@ -6,9 +6,11 @@
     python3 src/RimMandrake/Utils/design_triage.py start              start the server in its own systemd unit
     python3 src/RimMandrake/Utils/design_triage.py answers            what he answered, against my picks
 
-All content is in design/specs/2026-12-23-design-triage/designs.json; an entry is one object of its `designs` list. The
-page folder (PAGE) stands alone: `build` puts a copy of this file there and the server runs from that copy, so no clone
-is held. A reload of the page shows a new build; the server needs no restart. His answers are in PAGE/answers.json (the
+All content is in design/specs/2026-12-23-design-triage/designs.json; an entry is one object of its `designs` list. A
+question's `group` is `yours` (on the card), `canon` (folded on the card: a change to his lore, with `no`, what happens
+if he refuses) or `settled` (the list at the end). Optional: `more` (extra pictures, each with a line), `lists` (a title
+and [name, line] rows), `look` (the full page, else look.html), `links` (a page in another art folder). The page folder (PAGE) stands alone: `build` puts a copy of this file there and the server runs from that copy, so no clone
+is held. A reload of the page shows a new build; only a change of this program's server needs a restart. His answers are in PAGE/answers.json (the
 state now) and PAGE/answers.log.jsonl (each click). No build writes either file.
 """
 import argparse
@@ -32,7 +34,7 @@ DATA = HERE.parents[3] / "design/specs/2026-12-23-design-triage/designs.json" if
 PORT = 8797
 UNIT = "rm-design-triage"
 VERDICTS = ["Love it", "Fine, build it", "Change it", "Talk to me"]
-MAX_WORDS = 60          # the user's limit for one card, so that thirteen cards take ten minutes
+MAX_WORDS = 60          # the user's limit for the idea, the play and the risk of one card, so that a card takes under a minute
 MEANING = "A key that is not here was not touched: my pick stands."
 
 
@@ -59,19 +61,34 @@ def faults(doc, art):
         words = len(f"{e['idea']} {e['play']} {e['risk']}".split())
         if words > MAX_WORDS:
             out.append(f"{n}: idea, play and risk hold {words} words; the limit is {MAX_WORDS}")
-        for rel in (e["picture"], "look.html"):
-            if not (art / e["folder"] / rel).is_file():
-                out.append(f"{n}: no file {art / e['folder'] / rel}")
+        for at in [art / e["folder"] / rel for rel in (e.get("look", "look.html"), *(p["picture"] for p in pictures(e)))] + \
+                  [art / k["folder"] / k["file"] for k in e.get("links", [])]:
+            if not at.is_file():
+                out.append(f"{n}: no file {at}")
+        if any(len(row) != 2 for part in e.get("lists", []) for row in part["rows"]):
+            out.append(f"{n}: each row of a list is [name, line]")
         for key in [n] + [q["id"] for q in e["questions"]]:
             if key in seen or not re.fullmatch(r"[a-z0-9_.-]+", key):
                 out.append(f"{n}: the id {key!r} is used twice or is not plain")
             seen.add(key)
         for q in e["questions"]:
-            if q.get("group") not in ("yours", "settled"):
-                out.append(f"{q['id']}: group must be yours or settled")
+            if q.get("group") not in ("yours", "canon", "settled"):
+                out.append(f"{q['id']}: group must be yours, canon or settled")
+            if q.get("group") == "canon" and not q.get("no"):
+                out.append(f"{q['id']}: a change to the lore says in `no` what happens if he refuses")
             if not 0 <= q.get("pick", -1) < len(q["options"]) or len(set(q["options"])) < 2:
                 out.append(f"{q['id']}: needs two different options and a pick among them")
     return out
+
+
+def pictures(e):
+    """The pictures of one card: the first, then the `more` ones."""
+    return [e, *e.get("more", [])]
+
+
+def folders(doc):
+    """Every art folder that the page may serve."""
+    return {f["folder"] for e in doc["designs"] for f in [e, *e.get("links", [])]}
 
 
 def build(doc, page, art):
@@ -81,11 +98,12 @@ def build(doc, page, art):
         raise SystemExit("design_triage: the page was not built:\n  " + "\n  ".join(bad))
     (page / "img").mkdir(parents=True, exist_ok=True)
     for e in doc["designs"]:
-        im = Image.open(art / e["folder"] / e["picture"]).convert("RGB")
-        x0, y0, x1, y1 = e.get("crop") or (0, 0, 1, 1)
-        im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
-        im.thumbnail((1300, 1000), Image.LANCZOS)
-        im.save(page / "img" / f"{e['id']}.jpg", quality=88)
+        for i, p in enumerate(pictures(e)):
+            im = Image.open(art / e["folder"] / p["picture"]).convert("RGB")
+            x0, y0, x1, y1 = p.get("crop") or (0, 0, 1, 1)
+            im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+            im.thumbnail((1300, 1000), Image.LANCZOS)
+            im.save(page / "img" / (f"{e['id']}+{i}.jpg" if i else f"{e['id']}.jpg"), quality=88)
     blob = json.dumps(dict(doc, verdicts=VERDICTS), ensure_ascii=False).replace("</", "<\\/")
     text = HTML.replace("@@TITLE@@", html.escape(doc["title"])).replace("@@DATA@@", blob)
     (page / "index.html").write_text(text, encoding="utf-8")
@@ -151,7 +169,7 @@ def make_handler(page):
             elif path.startswith("/art/"):      # only the folders that the data file names
                 folder, _, rest = path[5:].partition("/")
                 doc = re.search(r'id="DATA">(.*?)</script>', (page / "index.html").read_text(encoding="utf-8"), re.S)
-                if folder not in {e["folder"] for e in json.loads(doc.group(1))["designs"]}:
+                if folder not in folders(json.loads(doc.group(1))):
                     return self.send(404, {"error": "not a design of this page"})
                 f, root = art / folder / rest, art / folder
             else:
@@ -228,6 +246,8 @@ p{margin:0 0 8px}a{color:#8fc1ff}.dim{color:var(--dim)}
 .btns button:hover{border-color:#fff}.btns button.pick{border:1px solid var(--go)}.btns button.pick::after{content:"my pick";font-size:12px;color:var(--go);margin-left:8px}
 .btns button.pick.soft{background:#453a22}.btns button.on{background:#2f7d57;border-color:#7fe0b0;color:#fff}.btns button.on::before{content:"\2713  "}.btns button.on.pick::after{color:#d8ffe9}
 textarea{width:100%;font:inherit;font-size:16px;background:#14161a;color:var(--ink);border:1px solid #4a515c;border-radius:6px;padding:7px 9px;resize:vertical;min-height:40px}
+.left>*+*{margin-top:12px}.left p{margin:4px 0 0}.fold{background:none;margin-top:10px;padding:8px 12px}.fold summary{font-size:17px;color:var(--go)}
+.gods{display:grid;grid-template-columns:120px minmax(0,1fr);gap:5px 12px;margin:8px 0 0;font-size:16px}.gods b{color:var(--go);font-weight:600}
 .q{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.q b.t{color:var(--go);font-size:14px;display:block}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}summary{cursor:pointer;font-size:19px}
 .s{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:7px 0;align-items:center}.s .btns{margin:0}.s .btns button{font-size:14px;padding:4px 10px}
@@ -277,15 +297,23 @@ let ns=0;
 for(const d of order){const base='/art/'+d.folder+'/';
   $('#bar').append(el('a',{id:'n-'+d.id,href:'#'+d.id,textContent:d.name.replace(/^The /,'')}));
   if(d.start_here)$('#start').append(el('a',{href:'#'+d.id},el('b',{textContent:d.name}),d.start_here));
-  const pic=el('button',{className:'pic',type:'button',title:'Click to enlarge'},el('img',{src:'/img/'+d.id+'.jpg',alt:d.name}));pic.onclick=()=>zoom(base+d.picture);
+  const left=el('div',{className:'left'});
+  [d,...d.more||[]].forEach((p,i)=>{const b=el('button',{className:'pic',type:'button',title:'Click to enlarge'},el('img',{src:'/img/'+d.id+(i?'+'+i:'')+'.jpg',alt:p.text||d.name}));
+    b.onclick=()=>zoom(base+p.picture);left.append(b);if(i)left.append(el('p',{className:'dim',textContent:p.text}))});
+  for(const part of d.lists||[]){const g=el('div',{className:'gods'});for(const [who,what] of part.rows)g.append(el('b',{textContent:who}),el('span',{textContent:what}));
+    left.append(el('div',{},el('b',{textContent:part.title}),g))}
+  const lore=d.questions.filter(q=>q.group==='canon'),fold=el('details',{className:'fold'},el('summary',{textContent:'What it changes in your lore: '+lore.length+(lore.length===1?' thing':' things')+'. Each stands unless you say no.'}));
   const h=el('h3',{textContent:d.name});if(d.mark)h.append(el('span',{className:'mark',textContent:d.mark}));
   const part=(l,t)=>el('p',{},el('span',{className:'lab',textContent:l}),t);
   const r=el('div',{},h,part('The idea',d.idea),part('What you do',d.play),part('Biggest risk or cost',d.risk),
     buttons(d.id+'.verdict',D.verdicts,-1),note(d.id+'.note','A note, if you want'));
   for(const q of d.questions){if(q.group==='yours')r.append(el('div',{className:'q'},el('b',{className:'t',textContent:'Yours to decide'}),el('span',{textContent:q.text+(q.why?' '+q.why:'')}),buttons(q.id,q.options,q.pick)));
+    else if(q.group==='canon')fold.append(el('div',{className:'q'},el('span',{textContent:q.text+' If you say no: '+q.no}),buttons(q.id,q.options,q.pick)));
     else{ns++;$('#srows').append(el('div',{className:'s'},el('span',{className:'dim',textContent:d.name}),el('span',{textContent:q.text+(q.why?' '+q.why:'')+(q.agreed?' You agreed to this on December 23.':'')}),buttons(q.id,q.options,q.pick)))}}
-  r.append(el('p',{style:'margin-top:10px'},el('a',{href:base+'look.html',target:'_blank',textContent:'Open the full page with all its pictures'})));
-  $('#cards').append(el('section',{className:'card',id:d.id},pic,r))}
+  if(lore.length)r.append(fold);
+  const link=(href,t)=>r.append(el('p',{style:'margin-top:10px'},el('a',{href,target:'_blank',textContent:t})));
+  link(base+(d.look||'look.html'),'Open the full page with all its pictures');for(const k of d.links||[])link('/art/'+k.folder+'/'+k.file,k.text);
+  $('#cards').append(el('section',{className:'card',id:d.id},left,r))}
 $('#bar').append(el('a',{href:'#settled',textContent:'Settled'}),el('span',{id:'state'}));
 $('#sd summary').textContent=ns+' smaller questions, each on my pick. Open to check or reverse one.';
 (D.collisions.length?D.collisions:['None: no two designs use the same trick or contradict each other.']).forEach(c=>$('#coll').append(el('li',{textContent:c})));
@@ -328,7 +356,8 @@ def main(argv=None):
         a.data.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     qs = [q for e in doc["designs"] for q in e["questions"]]
     print(f"built {page / 'index.html'}: {len(doc['designs'])} designs, "
-          f"{sum(q['group'] == 'yours' for q in qs)} questions in yours, {sum(q['group'] == 'settled' for q in qs)} settled")
+          f"{sum(q['group'] == 'yours' for q in qs)} questions in yours, {sum(q['group'] == 'canon' for q in qs)} lore changes, "
+          f"{sum(q['group'] == 'settled' for q in qs)} settled")
 
 
 if __name__ == "__main__":

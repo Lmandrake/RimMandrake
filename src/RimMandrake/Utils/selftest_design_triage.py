@@ -116,6 +116,26 @@ class Triage(unittest.TestCase):
         self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"}, Origin=self.url)[0], 200)
         self.assertEqual(json.loads(self.http("/answers")[1])["a.q"]["value"], "No")
 
+    def test_extra_pictures_canon_rows_lists_and_links_reach_the_page(self):
+        canon = {"id": "b.lore", "text": "Trees walk.", "no": "They stand.", "options": ["Change it", "Keep it"], "pick": 0, "group": "canon"}
+        (self.art / "older").mkdir()
+        (self.art / "older" / "look2.html").write_text("older")
+        (self.art / "plan-a" / "other.html").write_text("other")
+        e = entry("b", look="other.html", more=[{"picture": "p.png", "text": "the second"}], questions=[dict(QS[0], id="b.q"), canon],
+                  lists=[{"title": "The nine", "rows": [["Ohm", "likes it"]]}], links=[{"folder": "older", "file": "look2.html", "text": "First plan"}])
+        self.assertIn("1 lore changes", self.add(e))
+        for path in ("/img/b.jpg", "/img/b+1.jpg", "/art/older/look2.html", "/art/plan-a/other.html"):
+            self.assertEqual(self.http(path)[0], 200, path)
+        self.http("/answer", {"key": "b.lore", "value": "Keep it"})
+        self.assertIn("CHANGED Trees walk.", self.run_tool("answers"))
+        before = self.data.read_text()
+        for bad in (dict(e, more=[{"picture": "gone.png", "text": "x"}]), dict(e, links=[{"folder": "older", "file": "gone.html", "text": "x"}]),
+                    dict(e, look="gone.html"), dict(e, questions=[{k: v for k, v in canon.items() if k != "no"}]),
+                    dict(e, lists=[{"title": "x", "rows": [["only a name"]]}])):
+            with self.assertRaises(SystemExit):
+                self.add(bad)
+        self.assertEqual(self.data.read_text(), before)
+
     def test_img_and_byte_ranges_are_served(self):
         code, body, _ = self.http_full("/img/a.jpg")
         self.assertEqual(code, 200)
@@ -129,7 +149,9 @@ class Triage(unittest.TestCase):
         node = shutil.which("node") or os.path.expanduser("~/.local/bin/node")
         self.assertTrue(os.path.isfile(node), "node is required to run the page script test")
         self.add(entry("plan.1"))
-        self.add(entry("plan.a"))
+        self.add(entry("plan.a", more=[{"picture": "p.png", "text": "the second"}], lists=[{"title": "N", "rows": [["Ohm", "x"]]}],
+                       links=[{"folder": "plan-a", "file": "look.html", "text": "Older"}],
+                       questions=[dict(QS[0], id="plan.a.lore", no="It stays.", group="canon")]))
         html_text = self.http("/")[1].decode("utf-8")
         data_m = re.search(r'<script type="application/json" id="DATA">(.*?)</script>', html_text, re.S)
         script_m = re.search(r'</script>\s*<script>(.*?)</script>', html_text, re.S)
@@ -230,6 +252,8 @@ setTimeout(() => {
     console.log(JSON.stringify({
       done1: n1 && n1.classList.contains('done'),
       donea: na && na.classList.contains('done'),
+      lore: document.querySelectorAll('.btns').filter(b => b.dataset.key === 'plan.a.lore').length,
+      pics: document.querySelectorAll('img').filter(i => i.src && i.src.startsWith('/img/plan.a')).map(i => i.src),
       fetches
     }));
   }, 20);
@@ -240,6 +264,7 @@ setTimeout(() => {
         out = json.loads(r.stdout)
         self.assertTrue(out["done1"])
         self.assertTrue(out["donea"])
+        self.assertEqual((out["lore"], out["pics"]), (1, ["/img/plan.a.jpg", "/img/plan.a+1.jpg"]))
         self.assertIn("/answers", [f["url"] for f in out["fetches"]])
         self.assertIn({"key": "plan.1.q", "value": "No"}, [f["body"] for f in out["fetches"] if f["url"] == "/answer"])
 

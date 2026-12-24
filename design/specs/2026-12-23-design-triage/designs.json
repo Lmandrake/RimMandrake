@@ -1,5 +1,5 @@
 {
- "title": "The new designs, in about ten minutes",
+ "title": "The new designs, in about twenty-five minutes",
  "designs": [
   {
    "id": "droids",
@@ -160,6 +160,36 @@
    "risk": "It is a huge job: more than 120 different places, wrecks and events to make.",
    "mark": "This adds to the version you agreed to on December 23",
    "questions": [
+    {
+     "id": "cathedral.ground",
+     "text": "A crew sees the hall where failing droids go to stop only if the city trusts the crew, and one of the crew's own failing droids asks to be walked there.",
+     "options": [
+      "Yes, both conditions",
+      "No, make it easier to see"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "cathedral.stayers",
+     "text": "Past your lore, where only droids live here: the ruin of a looters' camp that lasted fourteen years, all dead now, with their own crooked graves.",
+     "options": [
+      "Keep it",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "cathedral.stepwell",
+     "text": "Past your lore: the water in the great well falls when the city's mood falls, so a player with the sound off can see it.",
+     "options": [
+      "Keep it",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
     {
      "id": "cathedral.mind",
      "text": "Corrected after your words of Dec 23: the city is one mind that grieves and hides. It knows you in every part of it, answers a wrong by shutting itself and never by striking, and acts only where nothing can see it. No text says so.",
@@ -347,6 +377,16 @@
    "risk": "Trunks that size, and a second level up in the branches, could slow the game.",
    "questions": [
     {
+     "id": "wildsteam.wake",
+     "text": "Past your lore: before the clan gets angry at a cut tree, a few of them sit down in the open cut and sing until it has closed.",
+     "options": [
+      "Keep it",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
      "id": "wildsteam.paint",
      "text": "Corrected after your words of Dec 23: the clan cuts its rooms and paints them with the toxin. Theirs are round, deep in the heart, and rimmed in a glaze that glows. A stranger's are square, pale, and start at the bark.",
      "options": [
@@ -384,8 +424,18 @@
    "risk": "It is subtle: a player who misses the pattern sees only grey ground and pits.",
    "questions": [
     {
+     "id": "warscar.fire",
+     "text": "Is every stroke on this ground, each pit and burn, the defence's own fire, with nothing left of the enemy?",
+     "options": [
+      "Yes, all of it is their own",
+      "No, some of it is the enemy's"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
      "id": "warscar.out",
-     "text": "Corrected after your words of Dec 23: nothing ever faces the Rust Cathedral. The garrison walled its own doors and faced out to the end, and every shot on the ground was the defence's own.",
+     "text": "Corrected after your words of Dec 23: nothing ever faces the Rust Cathedral. The garrison walled its own doors and faced out to the end.",
      "options": [
       "Good",
       "Still not right"
@@ -568,7 +618,7 @@
   },
   {
    "id": "cauldron",
-   "name": "The Cauldron",
+   "name": "The Cauldron, first design",
    "folder": "cauldron-deep-pass-2026-12-23",
    "picture": "mockups/map_1_a_pot_at_the_boil.png",
    "crop": [
@@ -577,40 +627,1552 @@
     1,
     0.875
    ],
-   "idea": "Every steam vent keeps its own rings: a white collar, bare ground, one bright rank of old steel trees, then the wood.",
+   "idea": "Every vent keeps its own rings: a white collar, bare ground, one bright rank of old steel trees, then the wood.",
    "play": "Read the trees to find the best steel, cut it, and get clear of the low acid gutters before the vent breathes.",
-   "risk": "The walk that waits for you must be set up again.",
+   "risk": "The game that is set up for you to try must be set up again.",
    "questions": [
     {
      "id": "cauldron.lone",
-     "text": "All the vents fall silent together, and that stays. May a single vent that was blocked also breathe alone now and then, over its own ring only?",
+     "text": "All the vents fall silent together, and that stays. One vent that was blocked may also breathe alone now and then, over its own ring only.",
      "options": [
       "Yes, but rare and small",
       "No, only the great silence"
      ],
      "pick": 0,
-     "group": "yours"
+     "group": "settled",
+     "agreed": true
     },
     {
      "id": "cauldron.dead",
-     "text": "A stranger killed by the breath stays standing where he stopped, plated in steel. Does the same happen to your own people, who must then be chiselled free to be buried?",
+     "text": "Whoever the breath kills stays standing where he died, plated in steel: strangers and your own people alike. Your own can be chiselled free and buried.",
      "options": [
       "Yes, the same for everybody",
       "No, only strangers stand"
      ],
      "pick": 0,
+     "group": "settled",
+     "agreed": true
+    }
+   ],
+   "mark": "One of two answers for this place: compare"
+  },
+  {
+   "id": "cauldron2",
+   "name": "The Cauldron, second design",
+   "folder": "cauldron-second-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_two_grounds_and_a_seam.png",
+   "crop": [
+    0,
+    0.04,
+    1,
+    0.882
+   ],
+   "idea": "Every vent stands where dry day ground touches wet night ground, and a wall of steel trees grows along that line.",
+   "play": "Land on the dry side, go through a gap for acid and the oldest steel trees, and get home before the vents breathe.",
+   "risk": "The wall as drawn holds far too much steel.",
+   "mark": "One of two answers for this place: compare",
+   "more": [
+    {
+     "picture": "mockups/close_the_caught.png",
+     "crop": [
+      0,
+      0.045,
+      1,
+      0.885
+     ],
+     "text": "The dead stand where the breath caught them, as you answered, and most of them point the way out."
+    }
+   ],
+   "questions": [
+    {
+     "id": "cauldron2.order",
+     "text": "What orders the ground: the line where dry meets wet, or a round country for each vent, as in the first design?",
+     "options": [
+      "The line, and each vent on it keeps its own age and mood",
+      "A round country for each vent"
+     ],
+     "pick": 0,
      "group": "yours"
+    },
+    {
+     "id": "cauldron2.green",
+     "text": "One green flower grows at the feet of a dead stranger. May that be the only green thing here?",
+     "options": [
+      "Yes, so the green crystals on the grazing beasts turn amber",
+      "No"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "cauldron2.weight",
+     "text": "Metal in the body also slows a person's feet, a little.",
+     "no": "it hurts and dulls only, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "cauldron2.breath",
+     "text": "The vents' breath stops early on dry ground and lies for hours on wet ground.",
+     "no": "it spreads the same way on every side.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "cauldron2.sound",
+     "text": "Drumming animals fall silent just before the vents do. You took this place's own sounds out in October.",
+     "no": "the same warning is seen and not heard.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "name": "The Forge's Tall Tower",
+   "folder": "the-forge-tower-dungeon-2026-12-23",
+   "look": "look_tower.html",
+   "picture": "mockups/tower_one_turn_inside.png",
+   "crop": [
+    0,
+    0.034,
+    1,
+    1
+   ],
+   "idea": "Each hour of the mountain's clock takes one floor of the tower, and each hour opens the gate to the next.",
+   "play": "Climb just ahead of fire, gas, boiling water and steam, hear the old miner's report, and choose what becomes of the part at the top.",
+   "risk": "The mountain's clock must also run inside the tower, and nobody has tried that.",
+   "mark": "A design only: nothing is to be built yet",
+   "start_here": "You asked for it: the plot dungeon that a wandering clan can do first, and a part that changes your ship.",
+   "more": [
+    {
+     "picture": "mockups/tower_part_on_the_ship.png",
+     "crop": [
+      0,
+      0.04,
+      1,
+      0.95
+     ],
+     "text": "The part on your ship: today, fitted, running, and the ring of metal that it leaves behind."
+    }
+   ],
+   "lists": [
+    {
+     "title": "What each of the nine makes of the part",
+     "rows": [
+      [
+       "Ishko",
+       "Hates it: a fire that nothing hides. He wants it cold, or run only under steam, storm or darkness."
+      ],
+      [
+       "Ohm",
+       "Loves the great current woken by Jawa hands, but it silences his droids. He wants a quiet room built for them."
+      ],
+      [
+       "Oomo",
+       "Sees his own sign: a river that hangs and never spills. He wants not a drop lost, and the eggs kept cold."
+      ],
+      [
+       "Mob'Unloo",
+       "Sees the clan's largest debt and the best mint on the planet. He wants every pour counted and a share set aside."
+      ],
+      [
+       "Rekko",
+       "Sees the greatest salvage there is. He wants only true scrap melted, never a thing that could be mended."
+      ],
+      [
+       "Ta'Baa",
+       "Hates its roots of fire, and loves the ring left behind at each launch. He wants short runs and quick leaving."
+      ],
+      [
+       "Zizzik",
+       "Sees his altar: melt held over the clan by one thread. He wants it run always, and carelessly."
+      ],
+      [
+       "Sh'kaar",
+       "Sees his sun worn on the hull. He wants the river dropped on an enemy, and weapons poured from it."
+      ],
+      [
+       "Ozzik",
+       "Sees a prouder age come back. He wants it shown to everybody, and the ship built grander with it."
+      ]
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "tower.part",
+     "text": "What is the part, once it is on your ship?",
+     "options": [
+      "A river of melted metal that hangs in the ring and is poured",
+      "A great burner that looks out through a gap in the hull",
+      "Something else: I will say what"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.top",
+     "text": "The tower's mind has kept the part ready for collectors who can never come. What may the crew do?",
+     "options": [
+      "Take the part by letting it believe; tell it the truth and get the stores; or leave",
+      "No choice: it hands the part over",
+      "No part, only the old records"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.stops",
+     "text": "When that mind is done, what stops?",
+     "options": [
+      "Only the tower's own work",
+      "The whole mountain, for ever"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.guards",
+     "text": "Your old page gives the tower the fire machines as guards. May it have no guards at all?",
+     "options": [
+      "No guards: the clock is the danger",
+      "The machines clear what stands in their way, and never hunt",
+      "True guards"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.name",
+     "text": "May the tower's few words say the name Archon, which no player knows yet?",
+     "options": [
+      "Yes, the name alone",
+      "No, it says only \"the part\""
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.out",
+     "text": "May the crew ever take the part out of the ship again?",
+     "options": [
+      "No, the ship is changed for good",
+      "Yes"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "tower.gulf",
+     "text": "Your ship has open ground inside her ring because ships of her kind once carried such engines there. Nobody says it aloud.",
+     "no": "the open ground stays unexplained.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "tower.makers",
+     "text": "The builders kept the making of Archon's parts out of its own hands, here at the Forge.",
+     "no": "nothing says who made them.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "tower.fresh",
+     "text": "A finished part spoils, so the tower melts and recasts it about once a week. The crew has that one week to fit it.",
+     "no": "it hangs there finished, and the crew has all the time it wants.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "tower.where",
+     "text": "The miner's report names the gallery it came from, and the world map gets a mark in the Lantern Deeps.",
+     "no": "the report is only a record and leads nowhere.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "tower.table",
+     "text": "The great anvil on every Forge map is also the table where such ships once landed to load.",
+     "no": "it stays an anvil and nothing more.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "greentide",
+   "name": "The Greentide, first design",
+   "folder": "greentide-deep-pass-2026-12-23",
+   "picture": "mockups/the_whole_tree.png",
+   "crop": [
+    0,
+    0.072,
+    1,
+    0.755
+   ],
+   "idea": "The giant tree walks. It grows in front and rots behind, up the river, so how long ago is a distance you can pace.",
+   "play": "See which way it is heading, strip what its roots are caging now, and dig in the trail behind it.",
+   "risk": "The tree has sixteen times more wood than today's, which may slow the game.",
+   "mark": "One of two answers for this place: compare",
+   "start_here": "Two designs for one jungle. In this one the giant tree walks across the land.",
+   "more": [
+    {
+     "picture": "mockups/map_1_the_head.png",
+     "crop": [
+      0,
+      0.055,
+      0.752,
+      1
+     ],
+     "text": "A whole map: the front of the tree is coming, and the ship has landed in its path."
+    }
+   ],
+   "questions": [
+    {
+     "id": "greentide.walk",
+     "text": "Does the great tree walk?",
+     "options": [
+      "Yes, and the second design fills the ground between the trees",
+      "It never moved: new wood on one side, rot on the other",
+      "It stands as built (the second design)"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide.crown",
+     "text": "You wanted the jungle very hard to move through everywhere. May the ground under the great tree be easy?",
+     "options": [
+      "Yes: low, soft plants on every step",
+      "No: as hard as outside",
+      "Yes: bare roots, where a crew can see and shoot"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide.pace",
+     "text": "How fast does the trunk move?",
+     "options": [
+      "A pace a year: in one stay you see only the roots move",
+      "A pace a season: a long stay sees the wood come nearer"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide.heal",
+     "text": "Cut wood closes again fast at the front of the tree and slowly in the middle, but never at the dying tail.",
+     "no": "all the wood closes, and the grey tail is only a colour.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "greentide2",
+   "name": "The Greentide, second design",
+   "folder": "greentide-second-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_the_reach.png",
+   "crop": [
+    0,
+    0.055,
+    0.752,
+    1
+   ],
+   "idea": "Everybody who held ground here lost it at the same speed, so the height of the green tells when a place was given up.",
+   "play": "Watch the jungle retake your own clearing, then date old camps from the air and dig up what they kept.",
+   "risk": "Nobody knows yet whether a straight green edge can be seen from far out.",
+   "mark": "One of two answers for this place: compare",
+   "start_here": "The other answer: the tree stands still, and the green itself is a clock.",
+   "more": [
+    {
+     "picture": "mockups/map_1_read_as_a_calendar.png",
+     "crop": [
+      0,
+      0.055,
+      0.752,
+      1
+     ],
+     "text": "The same map coloured by how long ago each piece was given up. The game never shows this; the plants say it."
+    }
+   ],
+   "questions": [
+    {
+     "id": "greentide2.floor",
+     "text": "This design leaves the ground under the great tree open, all roots. Your answer to the same question in the first design counts for both. If you take only this design: open?",
+     "options": [
+      "Open roots, where a crew can see and shoot",
+      "As thick as anywhere"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide2.rooms",
+     "text": "Do roots come up in the crew's own dark rooms?",
+     "options": [
+      "Yes, slowly, and the settings can turn it off",
+      "No, only in rooms that were given up"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide2.paving",
+     "text": "Paving holds the jungle off only while the sun reaches it. Once trees shade it, roots lift it.",
+     "no": "paving stays bare for ever, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "greentide2.mud",
+     "text": "The sinking mud lies in the old beds of the river, so each patch has an age.",
+     "no": "the mud stays scattered, and lost boats lie in any of it.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "greentide2.ring",
+     "text": "If the tree stands still, its wood shows a ring for each century, and one black ring from a year of fire that your history does not name.",
+     "no": "the rings stay and the black one goes.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "blue",
+   "name": "The Blue Desert",
+   "folder": "BlueDesert-deep-pass-2026-12-23",
+   "picture": "mockups/above_and_below.png",
+   "crop": [
+    0,
+    0.073,
+    0.757,
+    1
+   ],
+   "idea": "Every garden on the blue plain is a drawing of what the ice holds under it, and every stroke of the drawing is a charge.",
+   "play": "Read the drawing, cut its fuses with a knife and dig one room out cold, or fire one shot and spoil half.",
+   "risk": "Digging down through a lid of ice is new work.",
+   "mark": "Two designs found the same idea, each alone",
+   "links": [
+    {
+     "folder": "blue-desert-deep-pass-2026-12-23",
+     "file": "look.html",
+     "text": "Open the other design's page: there one long ridge orders the plain"
+    }
+   ],
+   "questions": [
+    {
+     "id": "blue.sister",
+     "text": "May a sister of your ship, the Utinni, lie under the ice, drawn on the surface in her own shape?",
+     "options": [
+      "Yes, once in the world",
+      "No, some other great ship"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "blue.blast",
+     "text": "May blasting a garden on purpose pay? It digs four times as fast, and spoils goods and wakes things.",
+     "options": [
+      "Yes, a real offer with a price",
+      "No, a blast is only a mistake"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "blue.lamp",
+     "text": "The two designs disagree on the violet lamp plant. What does it stand over?",
+     "options": [
+      "Only something that still has power",
+      "Anything made of metal"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "blue.glow",
+     "text": "The red plant over bodies and the amber plant over fuel glow faintly, so they can be read from far off.",
+     "options": [
+      "Yes, weaker than the violet lamp",
+      "No, only the violet one shines"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "blue.empty",
+     "text": "Plants grow only over things that the ice buried, so the ground round the ship is almost bare.",
+     "no": "plants stay scattered over the whole plain.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.lesson",
+     "text": "The first heater by the ramp sets off one small tuft, and a grain of iron lies in the hole.",
+     "no": "it sets off the plants round the ship, as you wrote it.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.words",
+     "text": "Each plant has a meaning: blue-green for metal, gold for a room, red for a body, amber for fuel.",
+     "no": "they are only plants, and a garden shows where a thing lies but not what it is.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.lid",
+     "text": "A wreck lies flat under a lid of ice that you walk on and mine through.",
+     "no": "wrecks stay locked in standing blocks of ice.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.ages",
+     "text": "Each of the five peoples who dug here before had its own way past the charges, and each old cut shows it.",
+     "no": "they differ only in how their quarry walls look.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.hem",
+     "text": "A find inside a hill of ice shows beforehand, as plants round the foot of the hill.",
+     "no": "finds stay a rare surprise.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.rows",
+     "text": "The things that the old war left asleep in the ice lie in planted rows, and one place holds the great field of them.",
+     "no": "that place goes and only small fields stay.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "blue.giant",
+     "text": "One place shows why you must not still the mountain: a giant as big as a hill, killed, under clear ice.",
+     "no": "the warning stays words.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "miasma",
+   "name": "The Miasma",
+   "folder": "miasma-deep-pass-2026-12-23",
+   "picture": "map_1_a_forest_of_tide_lines.png",
+   "crop": [
+    0,
+    0.055,
+    0.752,
+    1
+   ],
+   "idea": "Every tree stands where the sea once stopped: the forest is rows of trees on old tide lines, with open mud between.",
+   "play": "Walk the mud while the sea is out and the tree rows when it floods, and bridge or fence the gaps.",
+   "risk": "The dim closed forest goes, and so many walls may slow the game.",
+   "questions": [
+    {
+     "id": "miasma.roof",
+     "text": "May the forest lose its roof, so that trees stand only in rows and most of the ground is open?",
+     "options": [
+      "Yes, open it",
+      "No, keep it closed"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "miasma.fence",
+     "text": "May a crew fence a gap so that the sea's young cannot leave?",
+     "options": [
+      "Yes, and the mother counts it as a sale",
+      "Yes, and it is only fishing",
+      "No, a fence does not hold them"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "miasma.eggs",
+     "text": "Strings of eggs on the innermost roots, to sell to an ordinary trader? On October 2 you passed over an idea about hatching an egg.",
+     "options": [
+      "Yes, on rare maps",
+      "No eggs"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "miasma.cover",
+     "text": "The trees hide the ship from orbit only when it lands among them. The haze hides it wherever it lands.",
+     "no": "the trees too hide it wherever it lands, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "miasma.stranded",
+     "text": "The young one left behind by the sea is the one that grew too big for the gap in its row, not a random one.",
+     "no": "it stays chance.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "miasma.leaving",
+     "text": "After a flood a crowd of wild young moves out through the gaps to the sea. You once cut the story of raising one until it leaves.",
+     "no": "they stay where they are.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "miasma.gates",
+     "text": "A crew may dam a gap with ordinary building. You once turned down salt gates.",
+     "no": "gaps can be bridged but never closed.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "sump",
+   "name": "The Sump",
+   "folder": "the-sump-deep-pass-2026-12-23",
+   "picture": "map_1_a_common_landing.png",
+   "crop": [
+    0,
+    0.058,
+    0.752,
+    1
+   ],
+   "idea": "The black tar turns like a slow whirlpool, and each thing lost in it came for the thing lost before it.",
+   "play": "Read a line of wrecks from the newest to the oldest, learn what stopped each party, and dig where you dare.",
+   "risk": "The stories need many new ruins and signs, and tar in long bands may run slowly.",
+   "questions": [
+    {
+     "id": "sump.walk",
+     "text": "The first step (the tar wound into bands, the old wrecks laid in one line) goes in before you try the place in the game.",
+     "options": [
+      "Before you try it",
+      "After you try it"
+     ],
+     "pick": 0,
+     "group": "settled"
+    },
+    {
+     "id": "sump.eggs",
+     "text": "The sealed eggs that a dig finds are dead and never hatch.",
+     "options": [
+      "Yes, they are only goods",
+      "No eggs at all"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "why": "You said that no normal life survives the tar."
+    },
+    {
+     "id": "sump.ages",
+     "text": "The tar holds things of five ages with plain names: beasts, machines, road-builders, columns, diggers. The campaign names them later.",
+     "options": [
+      "Yes",
+      "No: I will say which peoples they are"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "sump.bands",
+     "text": "The tar lies in long bands that all bend one way toward one black eye.",
+     "no": "pools and black glass stay scattered anywhere.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "sump.pays",
+     "text": "What a dig pays depends on what lies under it, and the ruin on the bank tells you.",
+     "no": "it pays by depth alone, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "contagion",
+   "name": "The Contagion",
+   "folder": "contagion-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_under_the_lid.png",
+   "crop": [
+    0,
+    0.055,
+    0.764,
+    0.917
+   ],
+   "idea": "Sunlight kills the red water, so flesh keeps growing over it like a lid, and never closes by itself.",
+   "play": "Apart from your ship, those lids are the only shade. Watch which animals dive first, and reach one before the clouds tear.",
+   "risk": "A roof of skin may not read from above in the game.",
+   "questions": [
+    {
+     "id": "contagion.shallow",
+     "text": "Does shallow water hide a person when the sun breaks through?",
+     "options": [
+      "No, only deep water",
+      "Yes, any water, as now"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "contagion.vessels",
+     "text": "May five old vessels of the builders stand on one map, four broken open and one still sealed?",
+     "options": [
+      "Yes, and it cannot be opened yet",
+      "No vessels"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "contagion.thickets",
+     "text": "Tall growth stands only as lids on the sun side of red pools, with bare ground between.",
+     "no": "thickets stay all over the valley, thinner.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.water",
+     "text": "The sun has already cleaned the shallow edges of every pool, so there is safe water with a hunter beside it.",
+     "no": "all pools are red, with the one clean spring of today.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.dive",
+     "text": "Before the sun breaks through, animals hide in an order: bare skin first, thick hides last.",
+     "no": "they all hide at once.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.depth",
+     "text": "Maps at the edge of the storm get the sun often; maps at its heart, rarely.",
+     "no": "every map gets it equally often.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.shape",
+     "text": "The slime stays random and has no mind, but everything that lasts looks like a lid, because the sun removes the rest.",
+     "no": "the lids are only where plants happen to live.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.mass",
+     "text": "The great growing mass of your design is one lid closing over its pool while you watch.",
+     "no": "it stays a mass.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "contagion.helix",
+     "text": "The Helix also pay for a scan of a lid, and the one finished lid in the world has their metal in it.",
+     "no": "they buy scans of beasts only.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "weeping",
+   "name": "The Weeping Stones",
+   "folder": "weeping-stones-deep-pass-2026-12-23",
+   "picture": "mockups/close_one_court.png",
+   "crop": [
+    0,
+    0.093,
+    0.8,
+    1
+   ],
+   "idea": "The sun never moves, so each stone throws one shadow for ever. Water stands only there, and each pool is a court where every animal has its seat.",
+   "play": "Find water behind the stones, drink among beasts that keep the truce, and read old crimes from how the bones lie.",
+   "risk": "Animals may not keep their seats.",
+   "more": [
+    {
+     "picture": "mockups/old_crimes_read_from_the_ground.png",
+     "crop": [
+      0,
+      0.036,
+      1,
+      0.985
+     ],
+     "text": "Old crimes: the whole dead were wronged, and the scattered dead were guilty."
+    }
+   ],
+   "questions": [
+    {
+     "id": "weeping.green",
+     "text": "Is the edge of the green the edge of the truce?",
+     "options": [
+      "Yes, the plants show where it ends",
+      "No, it ends ten steps from any water"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "weeping.pool",
+     "text": "If a crew hunts nearby until few animals come, may a wild pool go bad and breed something wrong?",
+     "options": [
+      "Yes, slowly, and one kill mends it",
+      "No, only the crew's own pen can"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "weeping.people",
+     "text": "May the pools show that people once met there: old weapons left at the edge, two rows of old fires? In September you turned down the truce as a place for talks.",
+     "options": [
+      "Yes, as relics only",
+      "No, only marks of animals"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "weeping.rings",
+     "text": "A pool is drawn out by the sun into stone, water, green and salt, not into even rings.",
+     "no": "the green lies in even rings round a pool at the foot of its stone.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "weeping.seats",
+     "text": "The order at the water is who sits where, not who drinks when.",
+     "no": "they take turns, and the seats are only habits.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "weeping.salt",
+     "text": "Each pool spills into the sun and leaves a white tail of salt that animals lick.",
+     "no": "the spill leaves a pale stain with no use.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "weeping.door",
+     "text": "Animals bring the truce to any pool that is large and shaded, your own included, with no rite.",
+     "no": "the truce never comes to your door.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "pyrelands",
+   "name": "The Pyrelands, next version",
+   "folder": "pyrelands-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_a_common_landing.png",
+   "crop": [
+    0,
+    0.055,
+    0.752,
+    1
+   ],
+   "idea": "The longer ground goes unburned, the greater its fire. A great fire bakes the ash into a red floor that can never burn.",
+   "play": "Read the colours as a clock, camp behind things that cannot burn, and land out of the path of the Tribes' fire.",
+   "risk": "Nobody has tried whether a burning wood can bake the ground without slowing the game.",
+   "mark": "For its next version: what you walked and passed stays",
+   "questions": [
+    {
+     "id": "pyrelands.dead",
+     "text": "Do the Tribes burn their dead, with their weapons, in a wood that they keep from the fire until then?",
+     "options": [
+      "Yes, and a stone marks each fire",
+      "No, they burn woods only for the fruit"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "pyrelands.line",
+     "text": "Where the Tribes have laid a line of sand, does their wall of fire start from that line?",
+     "options": [
+      "Yes, so you can see where it will run",
+      "No, always straight at the camp"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "pyrelands.court",
+     "text": "Once in the world: the burned ship in which the Tribes' forebears came.",
+     "options": [
+      "Keep it",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "pyrelands.seep",
+     "text": "Once in the world: a burning lake of tar from which the Tribes take fire.",
+     "options": [
+      "Keep it",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "pyrelands.debt",
+     "text": "Once in the world: a forest that has never burned, behind a wall that the builders left.",
+     "options": [
+      "Keep the forest; the wall is a cliff until I say",
+      "Keep both; I will say what the wall is",
+      "Leave it out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "pyrelands.floors",
+     "text": "You ruled that no fixed foothold outlasts the fires. Small red floors do, each too narrow for a base or the ship.",
+     "no": "grass takes the floors back, and only rock, water and ruins give shelter.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "slime",
+   "name": "The Gelatinous Slime",
+   "folder": "gelatinous-slime-deep-pass-2026-12-23",
+   "picture": "mockups/map_2_the_third_landing.png",
+   "crop": [
+    0,
+    0.055,
+    0.76,
+    1
+   ],
+   "idea": "The living ground sets firm wherever a guest rested, and keeps each camp as a kindness for the next. In time it keeps yours.",
+   "play": "Sleep, drink and eat in strangers' camps, count who never got up, and leave before it learns too much of you.",
+   "risk": "A camp that waits for you may feel like a mind, which you ruled out.",
+   "more": [
+    {
+     "picture": "mockups/map_1_a_first_landing.png",
+     "crop": [
+      0,
+      0.055,
+      0.76,
+      1
+     ],
+     "text": "A first landing: every amber shape is a guest who came before you."
+    }
+   ],
+   "questions": [
+    {
+     "id": "slime.carry",
+     "text": "May it copy your stay to ground where you have never been: the outline of your ship, and a small bed for each of the crew it read?",
+     "options": [
+      "Yes, late and softened",
+      "No, only where you stayed"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "slime.mend",
+     "text": "May its beds heal more than poison: wounds in any bed, and one lasting hurt at a time in your own?",
+     "options": [
+      "Yes, while it reads you",
+      "No, only poison"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "slime.fields",
+     "text": "A field that turns back into slime keeps its rows and grows the slime's own copy of the crop.",
+     "no": "the field is lost, as now, and only its lanes stay.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "slime.farm",
+     "text": "Those rows last, though your old page says that nobody farms here for good.",
+     "no": "they fade within a season.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "wastes",
+   "name": "The Wastes",
+   "folder": "wastes-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_the_staircase.png",
+   "crop": [
+    0.012,
+    0.078,
+    0.68,
+    0.985
+   ],
+   "idea": "A dead lake fell in steps. Each step left a shore with its wrecks in a row, and each shore down is richer and more poisonous.",
+   "play": "Count the shores, go one deeper than last time, rest on the clean gravel of the dry river, and be home before the storm.",
+   "risk": "Nobody knows whether each step will feel different in play.",
+   "questions": [
+    {
+     "id": "wastes.lake",
+     "text": "Did a lake once stand in each basin? Your lore says only that rivers end here. In September you turned down an idea called Waste Stratigraphy; only its name is left.",
+     "options": [
+      "Yes",
+      "No, the steps are only salt"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "wastes.down",
+     "text": "Is \"down\" a true direction on the planet, so that a player can work out where each basin's lowest place lies?",
+     "options": [
+      "Yes",
+      "No, each map picks its own, and the lowest places are marked"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "wastes.sarlacc",
+     "text": "Did a great sarlacc drink one of the lakes and die of it, and is that the Stenchlands?",
+     "options": [
+      "Yes, and no text says so",
+      "No, the Stenchlands goes where the story wants it"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "wastes.poison",
+     "text": "Poison lies by depth, thicker with each shore down, and less of it in all.",
+     "no": "it stays in patches round the wrecks, and only the rows are new.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "wastes.hill",
+     "text": "The giant walking heap keeps to one level between two shores, and eats the wrecks on it.",
+     "no": "it goes where it likes, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "wastes.ribs",
+     "text": "The great ribcages lie on the shores with their skulls toward the lost water.",
+     "no": "they stay where the dust is thickest.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "dunes",
+   "name": "The Moving Dunes",
+   "folder": "moving-dunes-deep-pass-2026-12-23",
+   "picture": "mockups/one_tile_four_landings.png",
+   "crop": [
+    0,
+    0.045,
+    1,
+    1
+   ],
+   "idea": "The floor never moves, and the dunes walk over it. They cover what lies ahead and give back what lies behind.",
+   "play": "Walk the dark strip that a dune has just left, take what nobody has seen, and judge how long an open door stays open.",
+   "risk": "Nobody knows whether shaped dunes keep their shape for a whole season in the game.",
+   "mark": "For the version after the present one",
+   "questions": [
+    {
+     "id": "dunes.revisit",
+     "text": "May one place show a different floor at each visit, because the dunes have moved with the date?",
+     "options": [
+      "Yes, everywhere",
+      "Only on special places",
+      "No, always the same"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "dunes.places",
+     "text": "Three places once in the world: a lost convoy of the ancients with its urns, the greatest dune with a door under it, and a stronghold of the Tribes that holds a dune field still. Keep them for the story?",
+     "options": [
+      "Keep all three, and build none until I say",
+      "Leave them out"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "dunes.wind",
+     "text": "The wind on the day side blows toward the sun, so every dune walks toward it.",
+     "options": [
+      "Yes",
+      "No, each map keeps the direction it has"
+     ],
+     "pick": 0,
+     "group": "settled",
+     "why": "The wind study that you ordered on Dec 22 found the same."
+    },
+    {
+     "id": "dunes.still",
+     "text": "In the heart of the Stillsand, where the winds meet, stand great star-shaped dunes that never walk.",
+     "no": "its dunes all run one way, and the star is only a rare map.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "dunes.back",
+     "text": "The long back of a dune is easier to walk than its steep front. You accepted half speed for all deep sand.",
+     "no": "both sides cost the same.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "dunes.wreck",
+     "text": "Only low wrecks go under. A tall one keeps a bank and a tail of sand that tells how long it has stood.",
+     "no": "all wrecks go under, and only rocks and walls tell time.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "longshade",
+   "name": "The Long Shade",
+   "folder": "long-shade-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_long_stone_country.png",
+   "crop": [
+    0,
+    0.06,
+    0.77,
+    1
+   ],
+   "idea": "Every stone points at the sun, with shade on one side and sand on the other. Whatever lies across that line is alive, or somebody left it.",
+   "play": "Dash from shadow to shadow along beaten tracks, distrust the fine shadow that nothing runs to, and dig where the wind drops things.",
+   "risk": "Shade covers little ground here and may feel thin.",
+   "questions": [
+    {
+     "id": "longshade.hard",
+     "text": "May most of the shade lie on hard, safe ground, with the sand out in the light?",
+     "options": [
+      "Yes, so the two kinds of shade look different",
+      "No, most shade lies on sand"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "longshade.road",
+     "text": "Is the road of dead speeders a find on one map in three, or on every map?",
+     "options": [
+      "A find",
+      "On every map with a wide gap"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "longshade.heaps",
+     "text": "The wind blows toward the sun, so it piles its finds at the shaded foot of each stone, which is the side it strikes.",
+     "no": "the heaps lie in the same places, and the reason stays unsaid.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "longshade.lean",
+     "text": "On some maps the wind may lean a little off the sun's line.",
+     "no": "it never leans.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "scrub",
+   "name": "The Leaning Scrub",
+   "folder": "leaning-scrub-deep-pass-2026-12-23",
+   "picture": "mockups/map_1_a_common_stop.png",
+   "crop": [
+    0,
+    0.058,
+    0.752,
+    1
+   ],
+   "idea": "The venomvine stands in long walls across the wind, like surf, and each wall creeps toward the sun: dead and grey behind, soft and rust-red ahead.",
+   "play": "Walk the open lanes, comb the grey side for what the wind brought, and send a Jawa into the thorns for more.",
+   "risk": "Long walks to the gaps may tire a player.",
+   "mark": "On December 14 you doubted this place: this is what it could be",
+   "questions": [
+    {
+     "id": "scrub.walls",
+     "text": "Your card says heavy islands of vine. May they become long walls in rows across the wind?",
+     "options": [
+      "Yes, walls",
+      "No, islands"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "scrub.strip",
+     "text": "May each wall have a pale dry strip ahead of it? You refused such marks round your own machines and behind your ship; no built thing makes this one.",
+     "options": [
+      "Yes, keep the strip",
+      "No strip"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "scrub.share",
+     "text": "Vine covers 5 parts in 100 in the driest country and 21 in the wettest, not about 15 everywhere.",
+     "no": "it is about 15 everywhere, and only the distance between walls differs.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "scrub.creep",
+     "text": "The front of a wall grows as fast as its back dies, so it walks for ever and never spreads.",
+     "no": "it spreads to a limit and stops, as now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "scrub.kinds",
+     "text": "Each kind of vine keeps to its own part of a wall, where a player can learn its trick.",
+     "no": "they stand where they stand now.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    }
+   ]
+  },
+  {
+   "id": "seas",
+   "name": "The four sea floors",
+   "folder": "terminal-biomes-deep-pass-2026-12-23",
+   "picture": "four_floors_at_a_glance.png",
+   "crop": [
+    0,
+    0.044,
+    1,
+    1
+   ],
+   "idea": "No wind or rain ever rubs a sea floor clean, so each keeps the trace of one thing: light, salt, warmth, or a grazing herd.",
+   "play": "Read the trace from above to choose where to land and what comes next, and find your own trail when you return.",
+   "risk": "Nobody knows whether you see the floor before choosing where to land.",
+   "questions": [
+    {
+     "id": "seas.salt",
+     "text": "In the Grey Sea, do the four colours of salt mean four ages, white newest and amber oldest? Then a crew near the shore finds no amber.",
+     "options": [
+      "Yes, colour is age",
+      "No, all four colours everywhere"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "seas.wells",
+     "text": "In the Twilight Sea, does the next shaft of light open a step further along the same line, where gold light already hangs?",
+     "options": [
+      "Yes, the light walks",
+      "No, it opens anywhere, as now"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "seas.flowers",
+     "text": "On the floor of the Chill, do flowers come up behind every warm thing, your own crew included?",
+     "options": [
+      "Yes, everybody leaves a trail",
+      "No, only the ship and the giants"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "seas.giants",
+     "text": "The wax giants of the Chill keep to their own lanes.",
+     "no": "they wander, and the lanes only show where they once went.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "seas.beasts",
+     "text": "Some old salt statues hold beasts, though the salt takes no living animal in play.",
+     "no": "they hold only people and crates.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "seas.river",
+     "text": "The river on the floor of the Scald rises at a vent and runs off the map.",
+     "no": "it ends in a hole on the map, like the other three.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
+    },
+    {
+     "id": "seas.glow",
+     "text": "The plant mats of the Scald light its dark floor, brighter as they ripen.",
+     "no": "they only change colour, and a crew brings lamps.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ],
+     "pick": 0,
+     "group": "canon"
     }
    ]
   }
  ],
  "collisions": [
-  "Read against your lore on Dec 23. The Warscar, the Rust Cathedral, the droids and the Wildsteam are corrected after your words. Five more plans had one thing repaired each: the Lantern Deeps, the Fever Wood, the Abyss, the Rot and the Forge. Each plan names its repairs.",
-  "All thirteen teach their rules by looking, with no words in the game. One silent place is a mystery; thirteen may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
+  "Read against your lore on Dec 23, every plan on this page. The four that your words corrected are the Warscar, the Rust Cathedral, the droids and the Wildsteam. Where a plan still goes past your lore, its card says so and you can say no there.",
+  "Two answers for one place: the Greentide and the Cauldron. My pick for the Greentide: the tree walks, and the second design fills the ground between the trees. My pick for the Cauldron: the line, with the first design's vents on it.",
+  "Every plan teaches its rules by looking, with no words in the game. One silent place is a mystery; nearly thirty may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
+  "Same trick: in the Contagion and the Weeping Stones the sun that never moves puts all shade on one side of things. In one you hide from the sun, in the other you find water. My pick: keep both; they lie far apart and look nothing alike.",
+  "Same trick: the Blue Desert and the Sleeping Ice both bury things in ice. In the Blue Desert you mostly read the plants above a thing, and warmth is the enemy; in the Sleeping Ice you look at the thing itself, and warmth uncovers it. My pick: keep both.",
+  "One wind for the whole world: the Wastes, the Moving Dunes, the Long Shade, the Leaning Scrub and the Weeping Stones all rest on a wind that blows toward the sun, as the study you ordered found. If you say no to it (the Moving Dunes, in the settled list), each map keeps its own wind, and nothing else changes.",
+  "Same trick: the Moving Dunes, the Stillsand and the Wastes all bury things and give them back. My pick: walking dunes only in the Moving Dunes, deep sand in the Stillsand, and small ash drifts in the Wastes.",
+  "Same trick: in the Miasma and the Leaning Scrub the plants stand in rows with gaps that everything must pass. My pick: keep both. Water draws one and wind the other, and the Miasma's rows are safe roads in a flood while the Scrub's walls are never safe.",
   "Same trick: the Abyss and the Sleeping Ice both punish a warm ship that stays. My pick: the Abyss leans on light and noise, the Ice on heat alone.",
   "Same trick: hunters in the Fever Wood, the Webwork and the Stillsand all notice your steps. They play differently (read the pose, read the lines, read the sand), so I keep all three.",
-  "Five places remember you at a later landing: the Fever Wood, the Lantern Deeps, the Rust Cathedral, the Sleeping Ice and the Wildsteam. My pick: build that memory once and share it.",
-  "Opposite signals: gold means fed and generous in the Rot, but guarded in the Rust Cathedral. My pick: the Rot's gold is a glow and the Cathedral's is polished metal, and a walk must show that nobody mixes them up.",
+  "The dead tell a story by how they lie in six places: posed on the shore in the Fever Wood, standing in the Cauldron, whole or scattered in the Weeping Stones, in a line of wrecks in the Sump, sorted in the Rust Cathedral, and skull toward the lost water in the Wastes. My pick: keep these and add no more.",
+  "Eight places remember you at a later landing: the Fever Wood, the Lantern Deeps, the Rust Cathedral, the Sleeping Ice, the Wildsteam, the Gelatinous Slime, the Moving Dunes and the sea floors. My pick: build that memory once and share it.",
+  "Opposite signals: gold means fed and generous in the Rot, guarded in the Rust Cathedral, and fever in the pools of the Miasma. My pick: keep them, and let a walk show whether anybody mixes them up.",
+  "Two words to keep apart: the Weeping Stones and the Pyrelands both call their meeting place a court. No player ever reads the word.",
   "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, and you allowed both on Dec 23."
  ]
 }
