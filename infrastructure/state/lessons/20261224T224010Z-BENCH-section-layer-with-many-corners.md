@@ -1,0 +1,3 @@
+A SectionLayer that draws marks as corners is redrawn whole for every step in its 17x17 section, and for every boot print that shares its mesh flag. Measured on Steve3 2026-12-24 with six heavy mechs in one section: 58 ms a redraw, 173 ms at most. What mended it (20 ms, about 1 ms a step): a hash of what the section shows, so an unchanged section returns at once; each mark kept worked out and only the new cut applied to it; redraws at most every 0.25 s of real time; old marks drawn with a tenth of the corners. A test with one walker shows none of this: stage a crowded section before you call the cost small.
+item: RIMMANDRAKE_ROLLING_DROIDS_AND_MECHANOIDS_LEAVE_WHEEL_AND
+home: skills/rimworld-modding
