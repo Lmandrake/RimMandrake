@@ -679,6 +679,17 @@ home paths. To refresh, copy from Archmagi with rsync (no build on Guardian):
 `rsync -rltz mandrake@archmagi-wsl:/mnt/d/Luke/checkout/RimSage17/ ~/rmbig/checkout/RimSage17/`.
 Check both machines: `python3 src/RimMandrake/Utils/mcp_start_check.py` (rm-deadman arm `mcp_servers`).
 
+## Gemini (agy) in WSL
+
+- `agy` (Gemini, and its own Claude models) is `~/.local/bin/agy`, a copy of Archmagi's file. Its login and its
+  conversations are in `~/.gemini`, on the WSL root volume, as `~/.codex` is.
+- The login is Archmagi's own, copied on 2026-12-23. Each machine renews its access token by itself, so one login serves
+  both. Both draw on one quota: count Gemini's room once.
+- Read the sign-in and the quota: `~/.local/bin/agy -p /usage </dev/null`. When agy is signed out, copy
+  `~/.gemini/antigravity-cli/antigravity-oauth-token` from Archmagi (mode 600), and never print it. When Archmagi is signed
+  out too, run `~/dev/Machinist/tools/agy-login` there first.
+- The most Gemini jobs at once here: `./pipe settings ticket_lane.gemini_guardian_max_live`.
+
 ## Lockout safety (what the bootstrap never does)
 
 - It never edits `sshd_config`, so password logins on the LAN stay as Windows ships them.
