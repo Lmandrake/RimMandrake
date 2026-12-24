@@ -508,13 +508,24 @@ def t_the_count_subcommand_is_wired(root, c):
     count_line = "2 direct commits"
     table_line = "pipeline tickets 1"
     buf = io.StringIO()
-    with patch.object(DR, "count", return_value=(0, [count_line])), \
-         patch.object(DR, "workshop_table", return_value=(0, [table_line])), \
+    with patch.object(DR, "count", autospec=True, return_value=(0, [count_line])) as m_count, \
+         patch.object(DR, "workshop_table", autospec=True, return_value=(0, [table_line])) as m_table, \
          contextlib.redirect_stdout(buf):
         rc = DR.main(["count", "--root", root, "--since", "2026-11-21", "--until", "2026-12-05"])
     out = buf.getvalue()
     chk(lambda: rc == 0 and count_line in out.splitlines() and table_line in out.splitlines(),
         "direct_record.py count prints the direct count and the Workshop table: rc %s, %r" % (rc, out))
+    chk(lambda: m_count.call_args.args == (root, "2026-11-21", "2026-12-05T23:59:59Z") and not m_count.call_args.kwargs
+        and m_table.call_args.args == ("2026-11-21T00:00:00Z", "2026-12-05T23:59:59Z") and not m_table.call_args.kwargs,
+        "direct_record.py count forwards --root, --since and --until: count=%r table=%r"
+        % (m_count.call_args, m_table.call_args))
+    for rc1, rc2 in ((2, 0), (0, 2)):
+        with patch.object(DR, "count", autospec=True, return_value=(rc1, [count_line])), \
+             patch.object(DR, "workshop_table", autospec=True, return_value=(rc2, [table_line])), \
+             contextlib.redirect_stdout(io.StringIO()):
+            rc = DR.main(["count", "--root", root, "--since", "2026-11-21", "--until", "2026-12-05"])
+        chk(lambda rc=rc: rc == 2,
+            "direct_record.py count preserves COULD NOT LOOK exit 2 from (%d, %d): rc %s" % (rc1, rc2, rc))
 
 
 
