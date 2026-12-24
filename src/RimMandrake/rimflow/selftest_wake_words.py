@@ -17,6 +17,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_wake_words_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["CLAUDE_CONFIG_DIR"] = os.path.join(TMP, "claude")
+# The wake's said and owed lines read and fold the ledger: an empty ledger of the test's own, so no case reads the real
+# 69 MB one (4.0 s -> 0.6 s on Monolith, 2026-12-24) and none depends on its content.
+os.makedirs(os.path.join(TMP, "ledger", "events"), exist_ok=True)
+open(os.path.join(TMP, "ledger", "events.jsonl"), "a").close()
+os.environ["RIMFLOW_LEDGER"] = os.path.join(TMP, "ledger", "events.jsonl")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
 import seat_restart as SR  # noqa: E402
