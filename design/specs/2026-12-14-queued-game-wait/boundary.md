@@ -62,8 +62,8 @@ waiter whose killed neighbour left a ticket deletes it before the new code can k
 
 `game_lock.claim` of a fresh take refuses with `QUEUED` (exit 75) while a live ticket stands before the caller's own, or
 when the caller has none. So a freed game goes to the longest waiter, never to a caller that polls at the right second.
-Not refused: a re-entrant claim, `--force`, and `take-back` (a `for_mod` claim: a given-back game's reservation is the
-caller's own). `query` names the waiters of a held game.
+Not refused: a re-entrant claim, `--force`, `take-back` (a `for_mod` claim: a given-back game's reservation is the
+caller's own), and a claim with `--with-owner` (he is at the desk; it still never breaks a live hold). `query` names the waiters of a held game.
 
 A game of the other machine is reached through that machine's own `game_lock.py` over ssh (one call reads and claims all of
 its wanted games, every `--far-poll` seconds, 20 s default; measured 0.34 s per call), so its own queue, its closure of
@@ -140,6 +140,7 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
 - **wait-takes-a-flyers-flight-like-any-work.** A flight purpose waits for a game and claims it (the user lifted the human-only
   live flight test on 2026-12-19).
 - **take-back-passes-the-queue.**
+- **a-claim-with-the-owners-words-passes-the-queue.** The waiters keep their places; a live hold still refuses it.
 - **the-ticket-names-who-waits.** The ticket holds purpose, seat and the wait process's identity; `query` shows it.
 - A query of a game nobody waits for imports and reads nothing more than before (`selftest_game_lock.py`, the query-work case).
 

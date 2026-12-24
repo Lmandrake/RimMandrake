@@ -487,6 +487,27 @@ def t_take_back_passes_the_queue():
     kill(s)
 
 
+def t_a_claim_with_the_owners_words_passes_the_queue():
+    """2026-12-23: `./pipe` held ArchSmall for his walk, so the runs that waited for it could never take it, and their
+    tickets still refused the walk's own claim QUEUED, for as long as they waited."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    waiter = sleeper()
+    p = spawn(bx, waiter, "wait", "b", "--for", "a review", "--poll", "30")
+    until(lambda: tickets(bx.b))
+    walk = sleeper()
+    r = bx.gl("claim", "b", "--for", "his walk", "--with-owner", "let's try it out", pid=walk.pid)
+    check(r.returncode == 75 and "QUEUED" not in r.stdout, "his words never break a live hold", (r.returncode, r.stdout))
+    kill(holder)
+    r = bx.gl("claim", "b", "--for", "plain", pid=sleeper().pid)
+    check(r.returncode == 75 and "QUEUED" in r.stdout, "a plain claim still yields to the waiter", (r.returncode, r.stdout))
+    r = bx.gl("claim", "b", "--for", "his walk", "--with-owner", "let's try it out", pid=walk.pid)
+    check(r.returncode == 0, "a claim with his words takes the free game before the waiter", (r.returncode, r.stdout, r.stderr))
+    check(p.poll() is None and len(tickets(bx.b)) == 1, "the waiter keeps its place", tickets(bx.b))
+    p.kill()
+    kill(walk)
+
+
 def t_the_ticket_names_who_waits():
     bx, _far = world()
     holder = hold(bx, "b")
@@ -980,6 +1001,7 @@ def main():
         t_wait_ends_at_once_when_it_can_look_at_nothing,
         t_wait_takes_a_flyers_flight_like_any_work,
         t_take_back_passes_the_queue,
+        t_a_claim_with_the_owners_words_passes_the_queue,
         t_the_ticket_names_who_waits,
         t_a_waiter_that_ends_keeps_its_place_for_the_same_job,
         t_an_absent_waiter_never_blocks_the_next_in_line,

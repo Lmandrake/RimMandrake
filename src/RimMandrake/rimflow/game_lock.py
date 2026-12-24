@@ -470,7 +470,7 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
     for_mod: the mod this take is for (else the run's RM_CONTROL_MOD): a game that a deploy kept for another mod's visit
     is refused (driver_lock.reserve), as a held one is.
     ticket: the id of this caller's own place in the game's wait queue (game_wait); a fresh take is refused while a live
-    ticket stands before it, or before a caller with none. `force` and a take-back (for_mod) pass the queue.
+    ticket stands before it, or before a caller with none. `force`, a take-back (for_mod) and `with_owner` pass the queue.
     companion: a fresh take is refused when the game's JawaBench companion is not the current source (companion_guard:
     exit 4 OLD or NONE, exit 2 UNREAD, each with its REPAIR line); the doors `claim`, `run`, `wait` and scene.py's open
     pass it. despite_companion: the reason to take it anyway, said on stderr."""
@@ -505,7 +505,7 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
     closed = machine_closed_text()   # a NEW take only: a run that already holds the game is not touched
     if closed:
         return _res(False, EX_HIS, g, "HIS HOLD: " + closed)
-    if not force and not for_mod:
+    if not force and not for_mod and not with_owner:   # he is at the desk: his words pass the queue, not a live hold
         first = _wait().ahead(path, ticket) if os.path.isdir(path + driver_lock.QUEUE_SUFFIX) else None
         if first:
             return _res(False, EX_HELD, g, "QUEUED: %s has waited for it since %s (%s); the queue is first come first "
