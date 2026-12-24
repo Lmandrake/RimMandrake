@@ -54,7 +54,7 @@ temper wanders) are distinct and canon-flavored.
 | **⑤ Rekko** (salvage/repair) | Positive when we mend, sharply negative when we scrap-the-mendable | Warm but proud; wounded easily by waste, generous when honored. |
 | **⑥ Ta'Baa** (leaving) | Negative-drifting on its OWN clock the longer we sit (see §3) | Restless, rising; the longer rooted the worse the Mood, regardless of satiation. |
 | **⑦ Zizzik** (malfunction/betrayal) | Feeds on OUR misfortune — rises when things break/betray. **NOT a simple keep-LOW god: STARVED → he SLUMBERS (dormant, no boon/bane); FED → offers positives alongside the misfortune (see §3⑦-reframe)** | Gleeful, chaotic, high-amplitude; the trickster. Never trust his calm. |
-| **⑧ Sh'kaar** (searing light/exposure) | Perverse: fed by destruction & exposure (incl. *our* losses); angered by comfort/abundance. **RISES with every violent battle (the escalation meter, §3⑧-reframe) — hardens the clan but breeds exposure/doom** | Harsh, arbitrary; a capricious power, not a fair one. Bad Mood is the default weather. |
+| **⑧ Sh'kaar** (searing light/exposure) | Perverse: fed by destruction & exposure (incl. *our* losses); angered by comfort/abundance. **RISES with every violent battle (the escalation meter, §3⑧-reframe) — enemies lose their nerve sooner, but it breeds exposure/doom** | Harsh, arbitrary; a capricious power, not a fair one. Bad Mood is the default weather. |
 | **⑨ Ozzik** (ambition/pride/grief — THE TRAP) | Rises with ambition-acts (art, research, high tech/construction, statecraft, enslavement, outposts, alliances, betrayal, marriage); his HIGH satiation is itself a danger (see §3⑨) | Grieving and proud at once — swings between hollow grandeur and bitter shame; volatile when courted, sullen when ignored. |
 
 > **Ta'Baa's independent clock (user, highlighted):** Ta'Baa's satiation erodes purely with *time
@@ -118,7 +118,7 @@ narrative build-up, never a flat modifier.
   & efficiency; lavish water use is comfortable but profane. **Note the Sh'kaar cross-tension:** topping
   water tanks to full comforts the colony but *angers Sh'kaar* (§8) — the same act reads opposite to two
   gods.
-- **(c) Exalted:** "the desert provides" — water-find opportunities, efficient rationing outcomes.
+- **(c) Exalted:** "the desert provides" — water-find opportunities, a dry spell that ends early.
   **Wrathful:** thirst bites harder — spoilage, a dry-spell complication.
 
 ### ④ Mob'Unloo the Ever-Owed — debt, trade, the sacred exchange
@@ -183,8 +183,8 @@ narrative build-up, never a flat modifier.
   LOW is the goal._
 - **★ (a-reframe) The BATTLE-ESCALATION METER — Sh'kaar as the Unbeatable One / god of Time & Inevitability
   (user 2026-08-08).** Every **violent battle the clan fights** wakes him **more awake, more passionate,
-  hungrier** — a rising meter with a **double edge**: it **HARDENS the Jawa** (a grim battle-fervour —
-  tougher, better able to resist pain and shock), **BUT** as it climbs it **breeds dominance-seeking
+  hungrier** — a rising meter with a **double edge**: it **goes before the Jawa into battle** (an enemy
+  that has bled is a little likelier to break and run), **BUT** as it climbs it **breeds dominance-seeking
   arguments in the clan, draws more frequent animal/brute attacks, and grows a sense of unease and
   approaching doom — enemies seem to know where the clan is and close faster; hiding places stop feeling
   safe.** War begets exposure begets more war. He **HATES Ishko** for being the one thing that *evades*
@@ -674,7 +674,7 @@ leave/never-root · ⑦Zizzik malfunction/betrayal/breaks (inverted) · ⑧Sh'ka
 **Combat & defense doctrine**
 - **Win by attrition — close doors, let the enemy break on the walls and leave** → `↑Ishko` (large — his ideal defense, §①), `↓Sh'kaar` (denied his exposure).
 - **Win by open, aggressive sally in daylight** → `▲Sh'kaar` (his kind of war), `↓Ishko`, `↑Ozzik` faint (martial pride).
-- **Fight ANY violent battle at all** → `▲Sh'kaar` climbs the **battle-escalation meter** (§3⑧) — a rising Sh'kaar *hardens* the clan but breeds dominance-quarrels, more beast/brute attacks, doom-unease, and faster-arriving enemies. The way to keep him low is **Ishko's stillness — don't fight.**
+- **Fight ANY violent battle at all** → `▲Sh'kaar` climbs the **battle-escalation meter** (§3⑧) — a rising Sh'kaar *thins the enemy's nerve* but breeds dominance-quarrels, more beast/brute attacks, doom-unease, and faster-arriving enemies. The way to keep him low is **Ishko's stillness — don't fight.**
 - **Stage a prisoner death-match (gladiatorial)** → **calms a woken Sh'kaar** (feed him a death that isn't yours; escalation meter drops, doom-unease eases — the §3⑧ costly lever), but `▲Zizzik` (catastrophe fed) and `↓Oomo` faint (life spilled). A dark reprieve bought with atrocity — §19.5-clean (mood/threat relief only, never loot).
 - **Fire a RANGED weapon (any distance weapon)** → `↑Ishko` (small — killing at a remove, the shot from cover, is his kind of violence), `▲Sh'kaar` (small — still fighting, still exposure). The Jawa's blessed way to fight: hurt them before they reach you.
 - **Fight in MELEE (any close weapon)** → `↓Ishko` (med — dragged out of cover into the open, hands-on and seen), `▲Sh'kaar` (large — close, exposed, brutal is his purest war; feeds the escalation meter hard). Melee is the impious way to fight.
@@ -849,7 +849,7 @@ _Each god is given as a uniform block: **name & epithets** (every title he holds
 
 **How he regards the others:** he **hates Ishko** above all — the one thing that *evades* him, the hider who slips the inevitable, the shadow the sun cannot reach; together the two make darkness *doubly* sacred (one demands you hide, the other punishes those who break the dark). He and **Zizzik** are the two hungry clocks, feeding together on violence and catastrophe. He wants the big destructive weapons **Ozzik** despises. High **Ozzik** satiation wakes him — ambition draws his gaze.
 
-**Mechanics:** → `design/Jawa/divine_satiation_engine.md` §3⑧ (the **battle-escalation meter** — every violent fight wakes him, hardening the clan but breeding dominance-quarrels, more beast/brute attacks, doom-unease, and faster-arriving enemies; stillness cools it; the costly prisoner-death-match lever, §19.5-clean), §2 (sign-inverted band), §8b (combat deltas); §2.2 (light-taboo, running-lights-only-when-safe, `ship_distinctive_features.md` §5); `design/Jawa/divine_satiation_engine.md` §2.0c (Melee, open-firefight Shooting).
+**Mechanics:** → `design/Jawa/divine_satiation_engine.md` §3⑧ (the **battle-escalation meter** — every violent fight wakes him, thinning the enemy's nerve but breeding dominance-quarrels, more beast/brute attacks, doom-unease, and faster-arriving enemies; stillness cools it; the costly prisoner-death-match lever, §19.5-clean), §2 (sign-inverted band), §8b (combat deltas); §2.2 (light-taboo, running-lights-only-when-safe, `ship_distinctive_features.md` §5); `design/Jawa/divine_satiation_engine.md` §2.0c (Melee, open-firefight Shooting).
 
 **⑨ Ozzik the Shamed** — _also: the Fragile, the Arrogant, the Foolish, and — deepest — the Grief; the god who is a trap._ (name near-rhymes with Zizzik ⑦ on purpose — the Arrogant and the Treacherous are two faces of one folly.)
 
@@ -996,6 +996,7 @@ Format: deeds ± (satiation movers) · boons S/M/L · demands S/M/L · taboos
 S/M/L with an L reign-breaker (taboo break can flip the front mid-reign) ·
 CURSES S/M/L (what an angry or starved god actively does — added at the
 owner's catch on ②).
+**The boon test:** a boon is an event, a change in the world, or a small shift in the odds of something happening; a flat bonus to a pawn's or a machine's stat, skill, work speed, move speed, quality or damage fails (owner, 2026-10-01: *"events and world and subtle probabilities ... Nothing so coarse as hediffs of skill blessings"*).
 
 > **Rulings 2026-08-30 (card-session, `salvation_engine_review.md`):**
 > **Ownership** — permanent law lives in the ideoligion's precepts; *rotating* law
@@ -1049,9 +1050,9 @@ returning) · machines built and powered · ship systems restored · a full day
 of clean uptime.
 DEEDS −: droids destroyed or sold · machines left broken · deconstructing
 ship systems · power outages.
-BOONS: S Steady Current (fewer breakdowns, small power efficiency) · M The
-Hands Remember (droid work/charge speed up; occasionally a broken machine
-found repaired overnight) · L All-Current (a reign of perfect function: no
+BOONS: S Steady Current (breakdowns and short circuits come a little less
+often) · M The Hands Remember (one night the idle droids leave their posts and
+stand where the old crew worked; by morning one broken machine is whole) · L All-Current (a reign of perfect function: no
 breakdowns, every damaged machine slowly self-repairs).
 DEMANDS: S no droid hits zero power · M build or restore one machine this
 reign · L a droid choir kept aboard.
@@ -1072,8 +1073,10 @@ DEEDS +: births/pregnancies · lovin' and new bonds/marriages · feasts ·
 ransoming or rescuing kin · children raised well.
 DEEDS −: malnutrition/hunger · kin left unransomed or lost · droids stationed
 in bedrooms · dehydration.
-BOONS: S Full Cisterns (food satisfies more, small rest efficiency) · M The
-Body's Tide (healing faster, fertility up, meal joy up) · L Increase (a
+BOONS: S Full Cisterns (a heavy dew beads the hull and wets the ground around
+it; sickness comes a little less often, and wandering farm animals come to the
+water a little more often) · M The Body's Tide (one sickness aboard breaks in
+the night; lovin' is a little likelier to end in an egg) · L Increase (a
 blessed birth — healthy, possibly twins — or kin arrive seeking to join).
 DEMANDS: S every mouth a real cooked meal daily (paste is drought) · M a
 feast this reign · L a union formed or a child begun this reign.
@@ -1095,8 +1098,10 @@ overlap: raid-and-vanish is doubly holy) · debts collected, ransoms taken ·
 caravans returning heavier than they left.
 DEEDS −: being caught (public failure of a theft/capture) · unpaid debts ·
 selling at a loss · gifts with no return.
-BOONS: S Thumb on the Scale (small sell bonus) · M The Ledger Smiles
-(favorable prices both ways, more caravans) · L The Perfect Deal (one
+BOONS: S Thumb on the Scale (the next trader's stock leans toward a thing the
+clan is short of) · M The Ledger Smiles (caravans and orbital traders come a
+little more often, and one comes out of its way to buy what the clan has too
+much of) · L The Perfect Deal (one
 extraordinary trade event; or a one-time fence for hot goods at full value).
 DEMANDS: S every visitor caravan traded with · M turn a profit this reign ·
 L collect a debt (ransom, fee or repayment from another faction).
@@ -1120,9 +1125,11 @@ salvage a home (installing/wearing/using reclaimed things) · damaged goods
 made whole.
 DEEDS −: scrapping the repairable · destroying usable goods · deterioration
 in the open · buying new what could have been restored.
-BOONS: S Second Wind (repair speed up, less material) · M The Better Home
-(restored items gain a quality step; deterioration slows colony-wide) ·
-L Rekko's Eye (a salvage revelation: hidden cache/wreck site appears).
+BOONS: S Second Wind (one thing on the scrap heap is found working; salvage
+falls from the sky a little more often) · M The Better Home (a thing the clan
+once sold, lost or left behind comes home in a trader's pack; what lay out in
+the weather is found under cover by morning) · L Rekko's Eye (a salvage
+revelation: hidden cache/wreck site appears).
 DEMANDS: S nothing deteriorating in the open · M restore one wreck/find this
 reign · L restoration tithe: the reign's finest fix is USED, not sold.
 TABOOS: S smelting/scrapping above half condition · M destroying a repairable
@@ -1146,8 +1153,10 @@ breaks resisted · explosive/trap escapes (the bomb as a door held open behind
 you — restored 2026-08-30 per canon weapon doctrine).
 DEEDS −: rooted-erosion (satiation decays per day landed — his canon clock) ·
 despair (breaks, catatonia) · fuel run dry · ship immobilized/engine-stripped.
-BOONS: S Tailwind (move/caravan speed) · M The Open Door (launch fuel cost
-down; break thresholds ease) · L Somewhere Better (a revealed opportunity
+BOONS: S Tailwind (the wind turns and blows toward open country; travellers and
+herds pass a little more often) · M The Open Door (one departure goes
+unhindered: no raid and no storm comes while the ship or the caravan makes
+ready; mental breaks come a little less often) · L Somewhere Better (a revealed opportunity
 site reachable this reign).
 DEMANDS: S keep a fueled lift margin always · M send a caravan/sortie this
 reign · L LAUNCH before the reign ends.
@@ -1198,8 +1207,10 @@ DEEDS − (the only calming verbs): a death that isn't yours — an enemy dying
 far away, a caused-but-unjoined faction battle, a prisoner released into the
 desert, a sacrifice; long true peace starves him quiet. He is the one god you
 WANT starving.
-BOONS: S Keen Edge (damage up slightly) · M The Searing Hour (one fight where
-volleys burn: turret damage +, burn riders) · L Annihilation (one battle
+BOONS: S Keen Edge (the enemy's nerve wears thin: a raid that has bled is a
+little likelier to break and run) · M The Searing Hour (one fight under a
+killing noon: fog and rain burn off, and the dry ground kindles among the
+enemy) · L Annihilation (one battle
 simply won — the enemy routs at first blood).
 DEMANDS: S blood this reign · M a battle joined, not avoided · L a
 conflagration: an enemy position burned to nothing.
@@ -1226,8 +1237,10 @@ DEEDS −: humility — wealth given away, trophies melted, staying small,
 declining glory · explosives used (the loud folly that destroys what could be
 taken — restored 2026-08-30 per canon weapon doctrine); grief-valve: restoring RAKATAN works feeds his grief-side
 gently without the pride spike (ties him to the vaults and the ship's past).
-BOONS: S Craftsman's Pride (quality chances up) · M The Prouder Age (research
-speed up, inspiration on great works) · L Glory (a triumph event: honor,
+BOONS: S Craftsman's Pride (a visitor comes to see the clan's best work and
+carries word of it; visitors come a little more often) · M The Prouder Age (a
+ruin of the prouder age is found within reach; a maker who finishes a great
+work is a little likelier to be struck by inspiration) · L Glory (a triumph event: honor,
 recruits, goodwill — and the pride-meter silently leaps).
 DEMANDS: S display it (trophies/masterworks shown, not stored) · M a great
 work finished this reign · L a public triumph BROADCAST (splits the pantheon

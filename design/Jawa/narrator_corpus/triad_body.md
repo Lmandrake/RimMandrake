@@ -33,12 +33,13 @@ colony is *for*. Oomo the Unspilled counts every mouthful, every egg, every
 shared bed. He has begun counting theirs.
 
 ### Boons
-- **S — "Full Cisterns."** The water tastes sweeter than the tanks should allow,
-  and the evening meal sits in the belly like a kindness. The household is being
-  tended by something that loves it. Sleep comes easy tonight.
-- **M — "The Body's Tide."** A tide has come in that no sea sent. Wounds knit
-  while their owners dream, the sick sleep quiet, and every appetite aboard —
-  every one — runs high. The Unspilled is pleased with his family, and the
+- **S — "Full Cisterns."** The hull woke beaded with dew, and the ground around
+  it is dark and wet where no rain fell. The water tastes sweeter than the tanks
+  should allow, and beasts have smelled it from a long way off. The household is
+  being tended by something that loves it.
+- **M — "The Body's Tide."** A tide has come in that no sea sent. In the night a
+  fever turned and went out with it, the sick sleep quiet, and every appetite
+  aboard — every one — runs high. The Unspilled is pleased with his family, and the
   family will grow, if they let it.
 - **L — "Increase."** The god of shared waters has opened his hands. What
   arrives now — the cradle filled, or kin walking out of the heat-shimmer
@@ -151,10 +152,10 @@ they woke tonight: one. He would like to discuss the rest.
   flicker; the power flows as if the ship were newly made. The All-Current is
   keeping his side of the house in order, because somebody with a very small oil
   can has been keeping the other.
-- **M — "The Hands Remember."** The droids move today the way they must have
-  moved in the old crew's time — sure, quick, unhesitating — and in the night
-  something walked the dark workshops: a machine left broken stands whole at
-  its post by morning. No tool was lifted to it. Ohm remembers how, and wanted
+- **M — "The Hands Remember."** In the night the idle droids left their posts,
+  and stood where the old crew stood, each at a station no one had shown it. By
+  morning they were back, and a machine left broken stands whole at its post.
+  No one aboard lifted a tool to it. Ohm remembers how, and wanted
   them to know he remembers.
 - **L — "All-Current."** For this reign the ship is what it was built to be.
   Nothing jams. Nothing sparks wrong. Damage closes over like water — the
@@ -263,14 +264,14 @@ Hand has taken notice of them. He is not angry. That is not how he does it. But
 he will show them something next, and he will not show it twice for free.
 
 ### Boons
-- **S — "Second Wind."** The work of mending goes strangely easily today —
-  seams find their true lines, parts fit on the first offering, and less is
-  asked of the stores than the damage deserved. Somewhere under the heaps, a
-  scarred hand steadies theirs.
-- **M — "The Better Home."** What they restore now comes back finer than it
-  ever was — as if each mended thing, grateful, put on its best. And across the
-  whole camp, the slow biting of sun and sand has gentled. The keeper of the
-  discarded is keeping *their* things, because they kept his.
+- **S — "Second Wind."** Something on the heap is running. It was thrown there
+  dead, and this morning it stands upright among the scrap, ticking over, waiting
+  to be asked. Somewhere under the heaps, a scarred hand has set it on its feet.
+- **M — "The Better Home."** A thing they had given up has found its way back:
+  sold, or lost, or left on some far sand, and here it is in a trader's pack,
+  asking for its old hook on the wall. And what lay out in the weather last night
+  lies under cover this morning. The keeper of the discarded is keeping *their*
+  things, because they kept his.
 - **L — "Rekko's Eye."** He has opened his hand to the ones who pick through
   heaps, as he does. Out in the wastes something has been waiting — a cache, a
   wreck, a sleeping engine under the sand, hidden from every eye but the one

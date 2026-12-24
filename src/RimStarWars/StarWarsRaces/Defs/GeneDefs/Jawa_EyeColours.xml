@@ -84,8 +84,8 @@
   listing several on one xenotype makes the engine pick one. The same mod family
   already relies on this: guy762_xenotype_hutt lists four big-eye colours.
 
-  They remain individually assignable in Character Editor for the five authored
-  founding Jawa in jawa_crew_personas.md.
+  They remain individually assignable in Character Editor for the six authored
+  founding Jawa in design/Jawa/worldbuilding/SCENARIO_SPEC.md.
 
   ⚠️ Do NOT edit a non-human pawn's HEAD in Character Editor. Confirmed
   2026-08-10: doing so destroys the head on Mon Calamari and Bith. Eye and gene

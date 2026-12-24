@@ -22,8 +22,8 @@ through letters, gestures, and mood — because the core never depends on the ed
 - A `GameComponent` (`RM_SalvationEngine`) holding all state (§2), ticking clocks,
   receiving event signals (§6), rolling invocations (§4), and dispatching **text
   and gestures only**: letters from the pre-authored corpus, light/sound cues,
-  mood thoughts (ThoughtDefs), and stat offsets that ride existing systems
-  (StatParts, ThoughtWorkers — no incident injection).
+  mood thoughts (ThoughtDefs, ThoughtWorkers), and small shifts in the odds of
+  vanilla incidents (no incident injection; no stat offset, ever: the boon test below).
 - **v1 has NO LLM.** Every line of prose comes from `design/Jawa/narrator_corpus/`
   keyed `(god, occasion, tier)`. The corpus is data (Keyed/DefModExtension or a
   simple keyed-string table); the engine never composes sentences, it selects them.
@@ -113,7 +113,9 @@ is invisible dice (the exact frustration F8 exists to prevent).
 Roll cadence: one invocation opportunity per game-day per relevant god (front
 god always; non-front gods only on their own extreme events). TUNE.
 
-- **(a) Boons** — front god only, from his matrix page. Tier odds scale with
+- **(a) Boons** — front god only, from his matrix page. **The boon test**
+  (engine doc, matrix Format paragraph): an event, a world change or a small shift
+  in odds; never a flat bonus to a stat, skill, speed, quality or damage. Tier odds scale with
   band (Content: mostly S; Exalted: M common, L possible) × decadence penalty.
 - **(b) Demands** — issued at reign start (S) and mid-reign (M/L), tracked in
   `reignDeeds`; met demands raise satiation and next-boon tier; unmet demands

@@ -22,7 +22,6 @@ Dispositions:
 | force_users_build_spec.md | SPEC (v2) — Force powers deferred wholesale |
 | carbonite_trophy_mod.md | SPEC (parked, greenlit) → FUTURE_VECTORS |
 | explosion_energy_model.md | SPEC (v2) → FUTURE_VECTORS |
-| jawa_crew_personas.md | HISTORY — 5-founder draft; SCENARIO_SPEC's six supersede (per-founder prose still good) |
 | parked_mod_concepts.md · build_plan.md · first_live_access.md | OPERATIONAL |
 
 ## worldbuilding/ — the planet

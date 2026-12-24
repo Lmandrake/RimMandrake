@@ -1,5 +1,5 @@
 {
-  "_source": "design/Jawa/worldbuilding/jawa_crew_personas.md (the Five Founders); fidelity scope only — characterful, not optimal",
+  "_source": "SUPERSEDED record of the 2026-09-08 start (five founders); the live crew is design/Jawa/worldbuilding/SCENARIO_SPEC.md, section The six founders",
   "remove_test_colonists": ["Brandy", "Zelph", "Gender"],
   "founders": [
     {"name": "Nekko Vok",  "nick": "Captain",   "role": "leader",  "age": "old, near aging threshold",

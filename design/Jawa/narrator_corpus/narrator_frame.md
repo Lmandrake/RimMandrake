@@ -155,8 +155,8 @@ canonical instances.
 > given — that is how current prefers to flow."*
 
 **Boon M** — anatomy: the gift shown mid-happening + the relationship named.
-> **The Ledger Smiles** — *"Three caravans in a week, and every price already
-> tilted before the shouting and the finger-counting began. Mob'Unloo has opened
+> **The Ledger Smiles** — *"Three caravans in a week, and the last came a long
+> way round to buy the one thing they have too much of. Mob'Unloo has opened
 > a line of credit in the name of the loudest haggler in the clan. It is worth
 > remembering: with him, credit is not a gift. It is an appetite for
 > repayment."*

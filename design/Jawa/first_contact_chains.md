@@ -46,9 +46,9 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   had a past, and now it has only pieces. Below the heaps of this old vessel —
   once a maker of worlds, though none aboard remember it — a scarred hand
   closes. Rekko of the Second Hand has taken notice of them."*
-- **DELIGHT.** The first offense is written, not charged. Instead: the next
-  repair the colony completes comes back **better than it went in** (one-off
-  quality step, his matrix M-boon as a gift), and the Narrator points at a
+- **DELIGHT.** The first offense is written, not charged. Instead: next
+  morning one thing from the scrap heap is found **working**, set upright beside
+  the path (his matrix S-boon as a one-off gift), and the Narrator points at a
   gleam in the wastes — a salvage spot marked on the map. *"He shows them what
   the discarded are worth. He will not show them twice for free."*
 - **REALIZATION.** *"The scrap is watching what I throw away."*
@@ -69,8 +69,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   ship counted every one of them. Somewhere in its long life it learned that a
   thing which stops moving is already being buried — and tonight, dreaming, it
   tried to leave without them."*
-- **DELIGHT.** For one full day, every colonist walks with the wind at their
-  back — a one-off Tailwind, movement quickened, wanderlust singing. On the
+- **DELIGHT.** For one full day the wind turns and blows toward open country
+  — a one-off Tailwind; a herd passes along it, wanderlust singing. On the
   horizon, half-glimpsed, the Narrator notes *somewhere better*: a distant
   opportunity site revealed, far but reachable. Hope, uninvited.
 - **REALIZATION.** *"This ship does not want to be a building."*
@@ -92,9 +92,9 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   cradles in its time — someone might ask it, someday, what it once seeded — and
   it remembers what a colony is FOR. Oomo the Unspilled counts every mouthful,
   every egg, every shared bed. He has begun counting theirs."*
-- **DELIGHT.** Overnight, every wound aboard knits visibly — a one-off Body's
+- **DELIGHT.** Overnight one sickness aboard breaks — a one-off Body's
   Tide; the sick sleep easy; the next meal cooked tastes like a feast (mood,
-  not material). The household is being *tended*.
+  not material). With no one sick, dew beads the hull until morning. The household is being *tended*.
 - **REALIZATION.** *"The ship counts every mouth and every bed."*
 - **STRATEGY.** The player cooks real meals (paste is drought), builds proper
   bunkrooms, tends the sick promptly, starts thinking of the colony as a
@@ -152,9 +152,9 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   only owed. Two unblinking eyes have opened a page with a new name on it, and
   they will keep it past the last who answers to that name. Mob'Unloo the
   Ever-Owed asks only one question of his debtors, ever: how much?"*
-- **DELIGHT.** Mid-deal on the next trade, the prices visibly **recalculate in
-  your favor** — a one-off Thumb on the Scale, the tilt shown on screen so the
-  player sees the thumb itself.
+- **DELIGHT.** On the next trade the trader unpacks, unasked, **the one thing
+  the clan is short of** — a one-off Thumb on the Scale. He cannot say why he
+  brought it.
 - **REALIZATION.** *"Every deal I make has a third party at the table."*
 - **STRATEGY.** The player trades with every caravan, refuses gifts-for-nothing,
   plans thefts to be *clean*, starts settling debts. **Mob'Unloo's meter
@@ -200,8 +200,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   world the sun does not set — it WAITS — and everything that fights beneath it
   is feeding something that cannot lose, only be postponed. Sh'kaar the
   All-Searing has begun to warm to them. This is not good news."*
-- **DELIGHT.** The dark gift: a one-off Keen Edge — grim battle-fervour, pain
-  shrugged off, shock resisted; the clan feels *harder*, and it feels good.
+- **DELIGHT.** The dark gift: a one-off Keen Edge — in the next fight the enemy
+  bleeds a little, breaks and runs; the clan feels *feared*, and it feels good.
   The Narrator does not congratulate you. *(Design note: his gift is real and
   the player should enjoy it and distrust it in the same breath — that IS the
   escalation meter's first lesson.)*
@@ -229,8 +229,8 @@ player trusts the pantheon, which is exactly what makes ⑧ and ⑨ land.
   their song ends. There is a god here who loves what they just did more than
   any of the others love anything, and he is the only one whose love they should
   fear. Ozzik the Shamed has seen their work. So, soon, will everyone else."*
-- **DELIGHT.** A one-off Craftsman's Pride — an inspiration fires on your best
-  maker; the next work gleams. It is a genuine gift. It is also bait, and the
+- **DELIGHT.** A one-off Craftsman's Pride — a visitor comes out of the desert to
+  see the work, and stands a long time before it. It is a genuine gift. It is also bait, and the
   letter's last line says so: *"He gives freely. What he gives is APPETITE."*
 - **REALIZATION.** *"Every great thing I make is seen — and mourned — and
   answered."*

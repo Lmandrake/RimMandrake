@@ -35,8 +35,10 @@ to rule:
   of people). Theology-rich; cost: sometimes you step on a mine because your god
   sulked — reads unfair unless well-signed.
 - **Option C — both, layered — ✅ RULED (owner, 2026-08-30)**: the gene gives sight + a solid
-  disarm bonus always (paranoia is biology); Ishko's favor upgrades disarm speed
-  and yield ("the dark shows its teeth to its own"). Mob'Unloo books each
+  disarm bonus always (paranoia is biology); Ishko's favor makes a
+  disarmed trap a little likelier to come away whole ("the dark shows its teeth to
+  its own"); it gives no disarm speed or yield, because a god's favour never raises
+  a stat (owner, 2026-10-01; the boon test in `divine_satiation_engine.md`). Mob'Unloo books each
   disarmed-trap salvage as a small `↑` (profit from another's preparation is the
   perfect deal's little brother).
 

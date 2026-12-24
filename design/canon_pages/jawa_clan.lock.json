@@ -362,7 +362,7 @@
    }
   },
   {
-   "statement": "It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1016-1021]",
+   "statement": "It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1017-1022]",
    "sources": {
     "FAITH:1754": {
      "file": "src/Jawa/ideoligion/The Salvation.rid",
@@ -370,7 +370,7 @@
       "\t\t\t<li>VME_Nomad</li>"
      ]
     },
-    "GODS:1016-1021": {
+    "GODS:1017-1022": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "> the religion PRESSURES toward roaming, it does not demand it** — Jawa",

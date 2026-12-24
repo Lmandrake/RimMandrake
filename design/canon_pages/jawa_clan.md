@@ -31,7 +31,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]
 - It holds that nothing is ever lost, only waiting for a better master, and that a thing that can be repaired is not scrap. [FAITH:1744]
-- It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1016-1021]
+- It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1017-1022]
 - Nutrient paste is disgusting to it; Jawa prize good food and only tolerate paste. [FAITH:2503] [START:222-223]
 - Its one relic is the Founding Ion Blaster. [FAITH:3656] [RULED:80]
 - It has no throne speech and no anima tree rite. [LEDGER:4260]

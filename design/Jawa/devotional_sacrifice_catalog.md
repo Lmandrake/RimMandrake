@@ -129,8 +129,8 @@ are the ways a well-run clan pays the entropy tax on its own schedule._
 - **The Woken Sleeper** — ACT: haul one ruined find to FULL repair and then
   install or wear it — give it a home, not a shelf (matrix tithe, at
   will). · COST: materials and hours on a thing you didn't need. · BUYS:
-  satiation; deterioration kindness colony-wide for a span. · SIGN: the
-  woken thing runs one shade better than its stats say it should.
+  satiation; a thing the clan once lost is a little likelier to come home. ·
+  SIGN: the woken thing hums for a breath before anyone switches it on.
 - **The Mourning** — ACT: when scrapping is truly unavoidable, hold the small
   rite FIRST — the machine's funeral; only then deconstruct. · COST: the
   gathered hour; the scrap yields no faster. · BUYS: converts the scrap's
@@ -153,8 +153,8 @@ are the ways a well-run clan pays the entropy tax on its own schedule._
   ship, the left thing glints once, like a wave.
 - **The Rehearsal** — ACT: a fuel-burning liftoff-and-return with no
   destination — the engines proven, the clan drilled. · COST: the fuel,
-  wholly. · BUYS: satiation; despair thresholds ease (hope is his gift and
-  readiness is hope made solid). · SIGN: the landing kicks up dust in the
+  wholly. · BUYS: satiation; mental breaks come a little less often for a while (hope is
+  his gift and readiness is hope made solid). · SIGN: the landing kicks up dust in the
   shape of the dune-line receding.
 - **The Far Walker** — ACT: send one pawn on a long caravan loop that trades
   nothing and fetches nothing — out, around, home. The road kept alive. ·

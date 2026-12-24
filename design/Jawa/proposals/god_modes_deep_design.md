@@ -196,29 +196,28 @@ only).
 
 ### ③-P Oomo — "The Green Hour" (pleased-lock)
 Look: condensation everywhere; humid air even in desert light. Rules:
-hydroponics/crop yield doubles; romantic advances auto-succeed; courtship
+wild food plants spring up overnight in the wet ground around the ship; romantic advances auto-succeed; courtship
 jobs preempt work queues. Opportunity: free population growth. Cost/
 Yearning: the boom outpaces housing and food-per-mouth math — the gift
 becomes its own logistics crisis. Exit: a feast held explicitly to "close the
-tide." Mechanics: `GameConditionDef` doubling hydroponics yield via
-`StatPart`; Harmony patch on romance-interaction success roll. Scar: one
+tide." Mechanics: `GameConditionDef` spawning wild food plants near the
+ship each night; Harmony patch on romance-interaction success roll. Scar: one
 Jawa born during the mode carries a minor permanent flavor trait.
 
 ### ③-A Oomo — "The Long Drought" (angry-lock)
-Look: full cisterns, light still reads bone-dry. Rules: stored water potency
-halved unless underground/shielded; thirst debuffs apply regardless of
-supply; romantic advances refused colony-wide. Opportunity: points at a
+Look: full cisterns, light still reads bone-dry. Rules: half of the stored water
+sours each night unless underground/shielded; no dew, no rain; romantic advances refused colony-wide. Opportunity: points at a
 literal fix — a Sacred Site oasis (F16) becomes reachable specifically now, a
 pilgrimage that ends the drought early. Cost/Yearning: morale stall, no
 population growth. Exit: the pilgrimage, or patient endurance to duration
-cap. Mechanics: `GameConditionDef` applying a thirst-multiplier Hediff; reads
+cap. Mechanics: `GameConditionDef` souring stored water nightly; reads
 the pre-authored sacred-sites tile pass, no new tile generation. Scar: the
 found oasis is permanently promoted to a Sacred Site.
 
 ### ④-P Mob'Unloo — "The Open Market" (pleased-lock) — *the owner's spark, realized*
 Look: trader icons converge on the colony from every direction on the world
 map. Rules: every faction's traders reroute in at drastically increased
-frequency; prices favor the colony hard both ways; storage overflow forces
+frequency, each come to buy what the clan has most of; storage overflow forces
 goods into the open (silos physically burst — excess spoils/sits exposed).
 Opportunity: a transformative trade windfall for the mode's span. Cost/
 Yearning: raid math scales visibly off displayed wealth — raids follow the
@@ -227,7 +226,7 @@ caravan, publicly — "closing the scale." Mechanics: `GameConditionDef`
 multiplying trader-visit weight via `IncidentWorker_TraderCaravanArrival`;
 stack-capacity override forcing overflow onto open ground; existing F12/F18
 visibility-wealth hook reads the spike natively — no new threat math. Scar:
-one trade route permanently favors the colony by a small margin.
+one caravan keeps the colony on its route for good.
 
 ### ④-A Mob'Unloo — "The Collectors" (angry-lock)
 Look: every price display reads in red. Rules: every faction ever traded with
@@ -245,9 +244,9 @@ faction relation carries a permanent small "settled" bonus if collected.
 ### ⑤-P Rekko — "The Second Life" (pleased-lock)
 Look: every surface reads faintly mended rather than broken. Rules: nothing
 deteriorates for the duration; deliberate scrap/smelt above ruined condition
-fails outright — the material "won't give up its form"; every repair this
-reign gains a bonus quality step. Opportunity: a free quality-and-
-preservation pass across the whole colony. Cost/Yearning: the scrap-for-
+fails outright — the material "won't give up its form"; most mornings a thing
+the clan once sold, lost or left behind comes home. Opportunity: a free
+preservation pass across the whole colony, and the lost things back. Cost/Yearning: the scrap-for-
 resources economy stops working entirely. Exit: a wreck restored, its
 salvage put back into use, not stored. Mechanics: `GameConditionDef` zeroing
 the deterioration `StatPart` map-wide, blocking smelt/deconstruct
@@ -269,14 +268,14 @@ becomes a small permanent local-map landmark line.
 
 ### ⑥-P Ta'Baa — "Fair Winds" (pleased-lock)
 Look: sky reads perpetually clear and close, constant wind sound. Rules:
-launch/relocation cost drops near-zero; idle pawns auto-start wanderlust
+no raid and no storm comes while the ship makes ready to leave; idle pawns auto-start wanderlust
 behaviors instead of true idle/joy; rooted rest doesn't fully restore mood.
-Opportunity: cheap chainable relocation — multiple "somewhere better" sites
+Opportunity: safe chainable relocation — multiple "somewhere better" sites
 revealed in sequence for as long as it runs. Cost/Yearning: the colony can
 never consolidate; defenses never mature; the crew audibly wants to just
 stay. Exit: land and hold one site through a full rite without launching.
-Mechanics: `GameConditionDef` zeroing launch fuel via `CompLaunchable` stat
-override; small ThinkNode nudging idle pawns to wander-flavored jobs. Scar:
+Mechanics: `GameConditionDef` holding raids and storms off while a launch is
+being readied; small ThinkNode nudging idle pawns to wander-flavored jobs. Scar:
 the next site landed on gets a permanent small "chosen at last" mood bonus.
 
 ### ⑥-A Ta'Baa — "The Long Walk" (angry-lock) — *the owner's spark, realized*
@@ -327,7 +326,7 @@ retold incident.
 
 ### ⑧-P Sh'kaar — "The Long Noon" (pleased-lock, hunger-inverted)
 Look: flat white light at all hours, no true shade anywhere. Rules:
-battle-fervor toughness permanently active on every pawn; animal/brute
+every enemy band breaks and runs once it has bled; animal/brute
 aggression fires on a predictable schedule instead of randomly; all
 stealth/ambush tooling disabled — Ishko's tricks don't work here.
 Opportunity: guaranteed, telegraphed fights make the mode an arena — prepared
@@ -335,40 +334,41 @@ combat for gear and trophy farming. Cost/Yearning: attrition without rest,
 compounding doom-unease — being *fed* is bad for you even when it feels like
 a gift, per his inverted sign. Exit: a death that isn't yours, delivered
 deliberately (his existing calming lever, now closing a mode). Mechanics:
-`GameConditionDef` applying the toughness Hediff map-wide, scheduling
+`GameConditionDef` lowering the losses at which a raid flees, scheduling
 aggression on a fixed cadence, disabling the stealth JobGivers from ①. Scar:
 one battle becomes a named permanent Narrator callback.
 
 ### ⑧-A Sh'kaar — "The Cold Vigil" (angry-lock, hunger-inverted)
 Look: an unnatural hush — even wind and machinery read quieter. Rules:
-pain/shock tolerance drops colony-wide (gone soft from disuse); any conflict,
-even minor, triggers an outsized panic/rout; fragile high-risk work (surgery,
-birth, delicate construction) succeeds at a bonus. Opportunity: the safest
+any conflict, even minor, triggers an outsized panic/rout (gone soft from
+disuse); fragile high-risk work (surgery, birth, delicate construction) goes
+wrong a little less often. Opportunity: the safest
 window in the design — correct time for every risky project sitting on the
 shelf. Cost/Yearning: complacency and defensive atrophy build the whole time;
 he always wakes eventually, worse for how soft the clan went. Exit: duration
 cap only — the one mode designed to be waited out, since ending it early
-defeats its point. Mechanics: `GameConditionDef` applying a pain-tolerance
-debuff plus surgery/birth success bonus; no forced AI. Scar: the fragile
-project completed during the vigil keeps a permanent small quality bonus.
+defeats its point. Mechanics: `GameConditionDef` raising the chance of a
+panicked flight and easing the odds of a surgery or birth going wrong; no
+forced AI. Scar: the fragile project completed during the vigil is recorded
+by name.
 
 ### ⑨-P Ozzik — "The Grand Court" (pleased-lock)
 Look: polished surfaces, banners and trophies catching every light. Rules:
 pawns gain a recurring display/brag compulsion, generating rank friction;
 crafters auto-reroll toward legendary attempts over practical orders; envoys
 arrive constantly requesting audiences. Opportunity: a genuine growth spurt —
-guaranteed inspiration/quality windfalls and alliance opportunities on
+guaranteed creative inspirations and alliance opportunities on
 demand. Cost/Yearning: the pride is visibly watched the whole time (his
 exposure bias made continuous); internal rank squabbles rise. Exit: a public
 triumph broadcast and answered — his existing "Glory" resolution, sustained
-until claimed. Mechanics: `GameConditionDef` biasing quality rolls upward,
+until claimed. Mechanics: `GameConditionDef` firing creative inspirations,
 scheduling envoy incidents at increased frequency; reads the existing
 Ozzik−Ishko exposure arithmetic (F13), no second exposure track. Scar: one
 masterwork permanently displayed and named in colony flavor text.
 
 ### ⑨-A Ozzik — "The Shamed Court" (angry-lock)
 Look: the colony reads muted, polished things covered rather than shown.
-Rules: work speed/mood carry a shame-malus tied to displaying anything above
+Rules: mood carries a shame-malus tied to displaying anything above
 a set quality; diplomatic doors close entirely; research/great-work
 production stalls under the pall. Opportunity: the correct window for the
 Unburdening (F13) — performed here it costs less and vents more, the mode

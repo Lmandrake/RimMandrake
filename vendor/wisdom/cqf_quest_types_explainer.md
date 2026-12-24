@@ -89,7 +89,7 @@ Conditions decide which dialog tree shows and which options a pawn qualifies for
 
 Plus **`ZoneCondition`** variants for zone-completion objectives: **Size**, **Tag**, **CoreTag**, **Wealth** (e.g., "clear a zone of a certain wealth" / "bring tagged items into this zone").
 
-*Inference:* skill/trait/hediff gating is exactly the "roleplay-check" texture that makes the five authored Jawa founders (`jawa_crew_personas.md`) matter — a quest can react to *which* Jawa you send in.
+*Inference:* skill/trait/hediff gating is exactly the "roleplay-check" texture that makes the six authored Jawa founders (`design/Jawa/worldbuilding/SCENARIO_SPEC.md`) matter — a quest can react to *which* Jawa you send in.
 
 ---
 

@@ -147,9 +147,9 @@ a gap. Do not add `ScenPart_DisableIncident` later "to finish the def".**
 ## The six founders
 
 All six: xenotype **`MandrakeJawa`**, apparel locked to the Jawa robe and hood
-(`apparelRequired`), gender male (the clan is all-male by lore). Skill spreads
-follow `jawa_crew_personas.md` §5.6; **traits, passions, ages, work disables and
-gear are decided here.**
+(`apparelRequired`), gender male (the clan is all-male by lore). **Skill spreads,
+traits, passions, ages, work disables and gear are decided here;** the backstory
+prose and voice of each founder follow in §The founders' backstories and voices.
 
 ### Nekko Vok — "Captain of the Opened Hull" · age 47
 
@@ -253,6 +253,75 @@ that it STAYS hard** — a scavenger clan is not a war party. The sixth founder
 feeds the crew without defending it, so adding him did not soften the opening.
 If a live session proves it unsurvivable, the cheapest fix is giving Nekko
 Shooting 4, **not** re-enabling anyone's violence.
+
+### The founders' backstories and voices
+
+Authored prose for the backstory fields and the voice layer. Skills and work
+disables are in the blocks above, not here. The six exported from the starting
+save (`founders/`) carry other backstories; this is the text to put in their place.
+Sekki Vosh joined later and has no childhood or adulthood text yet: his block above
+is all there is.
+
+**Nekko Vok** holds the faith's Chief role and leads.
+- *Childhood, "Crawler-Born Haggler":* Nekko was hatched in the belly of a wandering
+  clan-crawler and cut his teeth on the trade-floor, not the sand. Before he could
+  carry a fusioncutter he could talk a Toydarian down to half-price. He learned that a
+  clan lives or dies by who speaks for it, and that the one who speaks must never be
+  caught digging.
+- *Adulthood, "Captain of the Opened Hull":* When the clan found the dead hull in the
+  Hutts' yard, it was Nekko who went in first, and who named the clan's new covenant
+  inside it. He leads now by voice and by memory of every debt owed and owned. His
+  hands are too old for the grunt-work; his authority is the tool he still swings.
+- *Voice:* ceremonial, over-formal pronouncements over trivial salvage; every haggle is
+  a state occasion.
+
+**Tobb Nkik** holds the faith's Keeper of the Articles role: he preaches and converts.
+- *Childhood, "Litany-Keeper's Apprentice":* Tobb memorized the Articles before he could
+  read a wiring diagram. Where other hatchlings hoarded scrap, he hoarded rules: which
+  parts are sacred, which rites a broken droid is owed.
+- *Adulthood, "Keeper of the Articles":* The clan's rememberer and conscience. Tobb
+  preaches reverence for the machine, presides over the rite when a droid is destroyed,
+  and leads the mourning when any Jawa dies, even an enemy. He is deep in the books and
+  hopeless with a rifle.
+- *Voice:* quotes the Articles as scripture; scandalized by wasted repairable scrap;
+  delivers eulogies for broken machinery.
+
+**Griz Utinn** makes and mends, and crawls the ruins; he does not talk to outsiders.
+- *Childhood, "Scrap-Warren Whelp":* Griz grew up in the tunnel-warrens under a wrecked
+  crawler, learning to strip a servo blind and re-seat a power cell by feel in the dark.
+  He never learned to talk to outsiders; the machines were company enough.
+- *Adulthood, "The Hands":* The industrial spine of the clan. Griz runs the salvage loop,
+  the smithy, and (one day) the stolen droid-line. He talks to half-dead droids more
+  easily than to people and is physically pained by scrapping something "still good."
+- *Arc:* he leads the theft of the droid-building secret from the Geonosian Hive, and his
+  own creed, repair and breed no new hands, is what that theft tests.
+- *Voice:* loving repair monologues to half-dead droids.
+
+**Yeku** hunts and skirmishes: Jawa fight by running and shooting.
+- *Childhood, "Newly-Grown":* Yeku is the proof of the clan's fast growth: hatched and
+  hurried to adulthood in what felt like a single season. He skipped the long
+  apprenticeship the elders had: quick to the trigger, quick to anger, thin on patience
+  and everything else.
+- *Adulthood, "First-Hatched":* The clan's skirmisher, and Yeku runs fastest.
+  Overconfident, impulsive, forever talking back to the Captain. His pack-beast likes him
+  better than most of the crew does.
+- *Arc:* he is the likeliest to fall in love with a captured Jawa of another clan, and so
+  to open the love-gate himself.
+- *Voice:* brash, impatient chatter; overconfident "Utinni!" battle-cries.
+
+**Wim Ateeka** treats flesh and machine alike, and is the clan's conscience about kin.
+- *Childhood, "Born to Another Crawler":* Wim was hatched to a *different* clan and raised
+  on its dialect and its medicine, a tinkerer taught to work on bodies as well as bots. He
+  never quite lost the accent, or the sense of being slightly apart.
+- *Adulthood, "The Twice-Kin":* Taken as a slave in a raid, Wim earned full clan
+  membership the rare way, through love. He is the living precedent that a Jawa is never
+  sold. He heals the clan and is its quiet conscience about the kin it keeps.
+- *Voice:* dry, slightly formal; now and then a loan-word from his birth-clan's dialect.
+
+**The limits on the authoring tools.** Character Editor only makes a founder match this
+page: it never improves skills, adds bionics or raises stats (the user, 2026-08-06). When
+Vanilla Traits Expanded is in the list, its mod options set the commonality of its
+stat-upgrade traits to 0.
 
 ## Starting stock
 

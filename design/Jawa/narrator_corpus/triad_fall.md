@@ -149,13 +149,14 @@ Ozzik mourns, Sh'kaar simply *arrives*, on schedule, like noon.
 > begun to warm to them. This is not good news.
 
 **Boons** _(the dark gifts — enjoy and distrust in the same breath)_:
-- **S — Keen Edge.** > A hardness has come into them. Pain arrives and is set
-  aside; the hand does not shake on the trigger. This is his gift, and it is
+- **S — Keen Edge.** > Whoever comes against them now comes with the sun in his
+  eyes and a little less nerve than he left home with. A few drops of blood, and
+  he will remember somewhere else to be. This is Sh'kaar's gift, and it is
   real, and it is exactly the gift a farmer gives a fattening animal: everything
   it needs to grow, nothing it needs to leave.
 - **M — The Searing Hour.** > For one fight, the light itself will lean on one
-  side of the field, and it is theirs — every volley lands burning, every barrel
-  runs hot and true. He wants to see what they do with it. They will enjoy this;
+  side of the field, and it is not theirs — the mist burns off, the shade goes
+  thin, and the dry ground under the enemy begins to smoke. He wants to see what they do with it. They will enjoy this;
   but he is not watching them win. He is watching them fight.
 - **L — Annihilation.** > The enemy will break at the first blood. Not because
   the ones facing it are strong — because he has walked ahead of them into the
@@ -253,13 +254,14 @@ all.
 > Shamed has seen their work. So, soon, will everyone else.
 
 **Boons** _(bait, and the letter admits it)_:
-- **S — Craftsman's Pride.** > A steadiness has come into [PAWN]'s hands, an
-  old sureness, as if some grander age were briefly lending its fingers. The
-  work that comes of it will gleam. He gives freely. What he gives is
+- **S — Craftsman's Pride.** > A stranger has crossed the desert to look at
+  [THING]. He will stand before it longer than is polite, and he will ask who
+  made it, and he will say the name wherever he goes next. The Shamed sent him. He gives freely. What he gives is
   APPETITE.
-- **M — The Prouder Age.** > For a while the benches remember what they were
-  for. Ideas arrive dressed; the work sings under the hands; the crew walk
-  taller past what they have made. The Shamed is dreaming through them, and his
+- **M — The Prouder Age.** > The sand has drawn back from something out there: a
+  wall too straight to be rock, a stair that goes down. It was built by hands
+  that did not hide. The makers aboard have begun to talk late, and one of them
+  will wake with a work already whole in his head. The Shamed is dreaming through them, and his
   dreams are magnificent, and every one of them, the ship recalls, has already
   come true once — briefly.
 - **L — Glory.** > Word of a clan that lives in a dead ship is abroad, and it

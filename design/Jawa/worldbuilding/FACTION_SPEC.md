@@ -872,7 +872,7 @@ There are two live Jawa xenotypes, both labelled "Jawa", both from our own
 | **also carries** | `AG_Stinky`, `Mood_Pessimist`, `AG_SurvivalInstinct_High`, `AG_FrailSkin`, `StrongStomach` | `DarkVision`, `Outland_Blood_Gray`, `Outland_Chest_Fur`, three Aptitude genes, a Jawa head gene |
 | **shared** | body size, slow healing, superclotting, heat tolerance, weak melee, extra pain, bald, beardless, ink-black skin, huge yellow/orange eyes, Skittish | *(same)* |
 
-🔴 **Neither is correct on its own.** `jawa_crew_personas.md` §(b) rules the clan
+🔴 **Neither is correct on its own.** `design/Jawa/reconciled_lore/05_the_clan.md` §The species rules the clan
 is *all-male, homosexual, egg-laying, fast-growing and rapid-aging* — **that is
 split across both defs and complete in neither.**
 

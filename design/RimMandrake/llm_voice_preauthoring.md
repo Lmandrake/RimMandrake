@@ -21,7 +21,7 @@ we'll A/B against the static, already-built **JawaVoice** SpeakUp reskin.
 `design/Jawa/divine_satiation_engine.md` (ideoligion "The Keepers of the Second Hand"; "we give the second
 hand to what others discarded, we do not breed new hands"), `jawa_dialogue_source_audit.md`
 (Grade-A canon Jawaese + the §10 synthesis rule + the `Jawaese. (English gloss)` shape),
-`ship_distinctive_features.md` (Kolyska = "Cradle"; the standalone `kolyska_ship_name.md` this once named has never been written), `jawa_crew_personas.md` (the five founders).
+`ship_distinctive_features.md` (Kolyska = "Cradle"; the standalone `kolyska_ship_name.md` this once named has never been written), `design/Jawa/worldbuilding/SCENARIO_SPEC.md` §The six founders and §The founders' backstories and voices.
 
 ---
 

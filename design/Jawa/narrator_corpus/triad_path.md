@@ -153,14 +153,13 @@ leave, live.* He never uses the words *home*, *settle*, or *enough*; he says
 
 ### Boons
 **S — Tailwind**
-> The wind has changed sides. It is at every back, in every stride, under every
-> wheel; the whole clan walks downhill today in all directions. Somewhere ahead
-> of them, something is holding a door open.
+> The wind has changed sides. It blows out toward open country now, and
+> everything that wanders has begun to wander along it: herds, strangers, a line
+> of far dust. Somewhere ahead of them, something is holding a door open.
 
 **M — The Open Door**
-> The ship sits lighter on its skids, the fuel burns willing, and the weight of
-> everything they own seems less certain it must be carried. Even the worst
-> thoughts find the exits easily tonight. He has oiled every hinge they have,
+> The sky has emptied. No storm is coming and no one is on the road, and it will
+> stay so for exactly as long as it takes to leave. Even the worst thoughts find the exits easily tonight. He has oiled every hinge they have,
 > including the ones in their small chests.
 
 **L — Somewhere Better**
@@ -278,15 +277,17 @@ exist. He is courteous even in ruin; especially in ruin.
 
 ### Boons
 **S — Thumb on the Scale**
-> The prices, one observes, lean their way today, gently, the way a scale leans
-> when a patient thumb rests upon it. No one at the table will mention it. It
-> would be poor manners, and worse business, to be the first to mention it.
+> The next trader's pack, one observes, will hold the very thing they are short
+> of, near the top, as if a patient thumb had rested on the choosing. No one at
+> the table will mention it. It would be poor manners, and worse business, to be
+> the first to mention it.
 
 **M — The Ledger Smiles**
 > The roads have remembered the way to this door, and every trader on them has
 > heard — from no one in particular — that dealing at this gate is dealing well.
-> The traders will come heavier and leave lighter, and count themselves lucky
-> both ways. He is fond of his hagglers this season. It is itemized.
+> One is coming a long way round to buy the very thing they have too much of, and
+> will count himself lucky. Mob'Unloo is fond of his hagglers this season. It is
+> itemized.
 
 **L — The Perfect Deal**
 > Once in a long lifetime the ledger produces a page with no wrong side: a deal

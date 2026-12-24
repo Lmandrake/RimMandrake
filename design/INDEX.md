@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3948 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3954 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -213,7 +213,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `judgement_and_council.md` | Narrator Corpus — Judgement at Landing & the Council of Voices | ? draft — fable handoff sprint tail, 2026-08-30 |
+| `names_for_his_read_2026-12-23.md` | What the Narrator calls the Jawas: twelve lines, this morning beside now | — |
 | `narrator_frame.md` | The Narrator Frame — voice bible, livery, and letter templates (v1 corpus) | ? draft — fable handoff sprint 2026-08-30, item fable_handoff_sprint_1 |
+| `rewrite_for_his_read_2026-12-23.md` | The Narrator without "you": ten lines, old beside new | — |
 | `the_knowing.md` | The Knowing — the integration-letter register | ? canon register — f1 catch-up 2026-09-04, from the owner's
      antiquities comment pass (canon.yml antiquities.ship_archive) and the
      nine-god roster (divine_satiation_engine.md §2). sixth corpus file |
@@ -372,7 +374,6 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `hiding_the_gravship.md` | Hiding the gravship — the third verb |  |
 | `horrorwastes_dissolve_execution.md` | HorrorWastes dissolve — execution record (HORRORWASTES_BIOME_DISSOLVE_1 + NIGHTSIDE_ICE_DEF_1) | — |
 | `hydrology_and_fire_ecology.md` | hydrology_and_fire_ecology.md — where the water goes, and what burns — moved | — |
-| `jawa_crew_personas.md` | Jawa Crew Personas — the Five Founders |  |
 | `jawa_dialogue_source_audit.md` | Jawa Dialogue and Translation Corpus — Source-Audited |  |
 | `jawa_society.md` | Jawa society — slavery, reproduction, the life-cycle, and what they carry — moved | — |
 | `landmark_art_direction.md` | Landmark art direction — Ash'karr | — |
@@ -3999,6 +4000,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `art_judge_verdict.md` | The Utinni's world-map flight icon: art judge verdict (2026-11-27, look 2) | — |
+
+### `design/canon_pages/`
+
+| doc | title | status |
+|---|---|---|
+| `TRIAL_2026-12-23.md` | The canon page trial, 2026-12-23: the page did not win | — |
+| `jawa_clan.md` | The Jawa clan: its people, its history, its gods | — |
 
 ### `design/concepts/`
 
@@ -9630,6 +9638,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | Gemini and Claude work on Archmagi (`agy` lane) | — |
+| `polish.md` | — | — |
 
 ### `design/specs/2026-12-01-workshop-intake/`
 
@@ -11728,6 +11737,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: the list of the big mods, and the tool that joins any of them, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-23-mcp-servers-start/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: every MCP server of `.mcp.json` starts where runs start, Design Version 0.1.0 | — |
 
 ### `design/specs/annotated-facing-elevation/`
 
