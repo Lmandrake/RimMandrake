@@ -89,7 +89,7 @@ def t_the_written_places_are_the_world_maps():
     return "ok" if read(FP.OUT) == FP.source(FP.places()) else "FAIL run fixed_sun_places.py --write"
 
 
-def t_every_biome_with_a_canon_page_has_a_place():
+def t_every_biome_with_a_truestore_page_has_a_place():
     table, miss = FP.places(), []
     for p in glob.glob(os.path.join(REPO, "design", "truestore", "biome_*.md")):
         n = os.path.basename(p)[6:-3]
@@ -188,7 +188,7 @@ def main(argv):
         for name, v in got.items():
             bad += v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", name, "" if v == "ok" else ": " + v))
-        for t in (t_the_written_places_are_the_world_maps, t_every_biome_with_a_canon_page_has_a_place, t_the_hooks_go_on_when_the_game_starts,
+        for t in (t_the_written_places_are_the_world_maps, t_every_biome_with_a_truestore_page_has_a_place, t_the_hooks_go_on_when_the_game_starts,
                   t_the_live_proof_wants_one_light_and_then_a_day_and_a_night, t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields,
                   t_the_live_proof_refuses_no_sky_maps_as_unmeasured):
             v = t()

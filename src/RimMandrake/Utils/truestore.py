@@ -301,6 +301,8 @@ def count(root=REPO, state=None, runs=None, far=_far_rows):
 
 # ---- the old name ---------------------------------------------------------------------------------------------------
 OLD = r"(?<![A-Za-z])canon(?:[ _-]pages?(?![A-Za-z])|_(?:use|subjects)(?![A-Za-z])|_(?:sweep|note)\.py)"
+# no text stands in these; git would unpack each one (5 GB of memory at one commit, 2026-12-24)
+_NO_TEXT = "png jpg jpeg webp gif bmp tga dds psd wav ogg mp3 mp4 dll pdb exe zip gz 7z npz npy rws glb blend pdf db".split()
 _WIKI = re.compile(r"Wookieepedia(?:'s)? canon pages?", re.I)     # the wiki's own word for its page of the current canon
 
 
@@ -311,11 +313,12 @@ def old_names(root, rev="HEAD", today=None, only=None):
     with open(OLD_NAMES, encoding="utf-8") as fh:
         table = json.load(fh)
     keep = [":(top,exclude)" + p + end for p in list(table["not_living"]) + list(table["until"]) for end in ("", "/*")]
+    keep += [":(top,exclude,icase)*." + end for end in _NO_TEXT]
     look = [":(top,literal)" + p for p in only] if only is not None else [":(top)"]
     if only is not None and not only:
         return []
     out = []
-    rc, text = TP.git(root, "grep", "-nIiP", "-z", OLD, rev, "--", *look, *keep)
+    rc, text = TP.git(root, "grep", "--threads=1", "-nIiP", "-z", OLD, rev, "--", *look, *keep)
     if rc not in (0, 1):
         raise TP.CouldNotLook("git grep of %s at %s ended with %d" % (root, rev, rc))
     for line in text.split("\n"):
@@ -340,8 +343,9 @@ def old_names(root, rev="HEAD", today=None, only=None):
     return out
 
 
-def _told(found, where=""):
-    return "; ".join("%s%s%s" % (where, p, ":%d" % n if n else " (%s)" % what) for p, n, what in found[:10]) + (
+def _told(found):
+    """-> the first ten of names_everywhere as one text."""
+    return "; ".join("%s%s" % (p, ":%d" % n if n else " (%s)" % what) for p, n, what in found[:10]) + (
         "; and %d more (python3 src/RimMandrake/Utils/truestore.py names)" % (len(found) - 10) if len(found) > 10 else "")
 
 
@@ -350,13 +354,11 @@ OLD_NAME_REPAIR = ("REPAIR: write design/truestore/, \"the Truestore\" or \"True
 
 
 def names_everywhere(root):
-    """-> (the old names of this repo at HEAD and of ~/hansolo at its origin/main, as one text; "" for none). A machine
-    without ~/hansolo is looked at without it."""
-    told = _told(old_names(root))
+    """-> old_names of this repo at HEAD, then of ~/hansolo at its origin/main. A machine without ~/hansolo is looked at
+    without it."""
     solo = os.path.expanduser("~/hansolo")
-    if os.path.isdir(solo):
-        told = "; ".join(x for x in (told, _told(old_names(solo, "origin/main"), "~/hansolo/")) if x)
-    return told
+    there = old_names(solo, "origin/main") if os.path.isdir(solo) else []
+    return old_names(root) + [("~/hansolo/" + p, n, what) for p, n, what in there]
 
 
 # ---- a source that changed ------------------------------------------------------------------------------------------
@@ -417,7 +419,7 @@ def daily(root, out_dir, log_path, now=None, force=False):
             pages[page], rc = "could not look", 2
             lines.append("TRUESTORE PAGE COULD NOT LOOK: %s: %s." % (page, " ".join(str(e).split())))
     try:
-        old = names_everywhere(root)
+        old = _told(names_everywhere(root))
         if old:
             lines.append("THE TRUESTORE'S OLD NAME stands in living files: %s. %s." % (old, OLD_NAME_REPAIR))
     except TP.CouldNotLook as e:
@@ -490,13 +492,14 @@ def main(argv=None):
         return 0
     if a.verb == "names":
         try:
-            told = names_everywhere(a.root)
+            found = names_everywhere(a.root)
         except TP.CouldNotLook as e:
             print("COULD NOT LOOK: %s" % e)
             return 2
-        print("RED: the old name stands in living files: %s. %s." % (told, OLD_NAME_REPAIR) if told else
-              "GREEN: no living file says the Truestore's old name")
-        return 1 if told else 0
+        for path, line, what in found:
+            print("RED: %s:%d: %s" % (path, line, what[:200]))  # cut-ok: display only; the file and line are named beside it
+        print("%d red. %s." % (len(found), OLD_NAME_REPAIR) if found else "GREEN: no living file says the Truestore's old name")
+        return 1 if found else 0
     if a.verb == "rows":
         for row in answers():
             print(json.dumps(row, ensure_ascii=False))

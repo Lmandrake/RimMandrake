@@ -28,7 +28,7 @@ import truestore as TS  # noqa: E402
 
 FAILS = []
 REAL_NAMES = TS.names_everywhere
-TS.names_everywhere = lambda root: ""       # the throwaway trees are no git repo; t_an_old_name_is_told uses the real one
+TS.names_everywhere = lambda root: []       # the throwaway trees are no git repo; t_an_old_name_is_told uses the real one
 JAWA = "design/truestore/jawa_clan.md"
 IT = "RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"
 LORE = ["# Lore", "Six founders.", "Nine gods.", "The end."]
@@ -474,16 +474,17 @@ def t_an_old_name_is_told():
         chk([(p, n) for p, n, _ in TS.old_names(root)] == [("living.md", 2)], "red: %s" % text)
     write(root, "living.md", "two\n")
     write(root, "design/canon_pages/new_page.md", "a page\n")
+    write(root, "many.md", "a canon page\n" * 12)
     write(root, "src/RimMandrake/Utils/canon_use.py", "import canon_page\n")
     git(root, "add", "-A")
     git(root, "commit", "-qm", "a page in the old folder")
-    chk([p for p, _, _ in TS.old_names(root, today="2026-12-25")] == ["design/canon_pages/new_page.md"],
+    chk([p for p, _, _ in TS.old_names(root, today="2026-12-25")] == ["many.md"] * 12 + ["design/canon_pages/new_page.md"],
         "a page in the old folder is red by its path; an old file is quiet until its day")
     late = [p for p, _, _ in TS.old_names(root, today="2027-01-08")]
     chk("src/RimMandrake/Utils/canon_use.py" in late, "an old file past its day is red: %r" % late)
     head = git(root, "rev-parse", "HEAD")
     text = TS.after_publish(root, base, head, head)
-    chk("WARNING" in text and "new_page.md" in text and "REPAIR" in text, "a landing that says the old name is told: %r" % text)
+    chk("WARNING" in text and "many.md:1;" in text and "REPAIR" in text, "a landing that says the old name is told: %r" % text)
     write(root, "other.md", "x\n")
     git(root, "add", "-A")
     git(root, "commit", "-qm", "other")
@@ -493,11 +494,12 @@ def t_an_old_name_is_told():
     log = os.path.join(out, "log.md")
     with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": out}):
         quiet(TS.daily, root, out, log)
-        rc, _ = quiet(TS.main, ["names", "--root", root])
+        rc, shown = quiet(TS.main, ["names", "--root", root])
         far, _ = quiet(TS.main, ["names", "--root", out])
     with open(log, encoding="utf-8") as fh:
         text = fh.read()
-    chk("OLD NAME" in text and "new_page.md" in text, "the daily check writes it in the Conductor log: %r" % text)
+    chk("OLD NAME" in text and "many.md:10" in text and "and 3 more" in text, "the daily check writes it in the Conductor log: %r" % text)
+    chk("many.md:12" in shown and "new_page.md" in shown and "REPAIR" in shown, "names shows every one of them")
     chk((rc, far) == (1, 2), "names ends with 1 for a red and 2 when it could not look: %r" % ((rc, far),))
 
 

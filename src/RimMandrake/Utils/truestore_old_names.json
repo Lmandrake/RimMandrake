@@ -22,12 +22,12 @@
   "concepts/Bestiary/WORDS.md": "the user's words as he said them",
   "LEXICON.md": "it lists the retired name",
   "src/RimMandrake/Utils/truestore_old_names.json": "this table",
-  "src/RimMandrake/Utils/selftest_truestore.py": "it plants the old name"
+  "src/RimMandrake/Utils/selftest_truestore.py": "it plants the old name",
+  "harness/selftest_truestore_note.py": "it calls the old name"
  },
  "until": {
   "src/RimMandrake/Utils/canon_use.py": {"day": "2027-01-07", "what": "delete it: the runs launched before 2026-12-24 have ended"},
   "src/RimMandrake/Utils/canon_page.py": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
-  "src/RimMandrake/Utils/canon_sweep.py": {"day": "2026-12-25", "what": "delete it: rm-canon-sweep.service names truestore_sweep.py"},
   "design/canon_pages/MOVED.md": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
   "src/RimMandrake/Utils/truestore.py": {"day": "2027-01-07", "what": "take out what reads an old brief, an old CANON PAGE line and the old state folder (OLD_HEAD, _ANSWER, answers), then this row"},
   "harness/canon_note.py": {"day": "2027-01-07", "what": "delete it: the HanSolo loops started before 2026-12-24 have ended"}
