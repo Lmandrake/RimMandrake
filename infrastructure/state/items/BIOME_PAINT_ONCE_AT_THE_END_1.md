@@ -145,7 +145,7 @@ At the final painting, in its game-up phase, before the save:
 5. Generate one map on a tile of each landmark: its walls are the landmark's `stones_now` from `geo_landmarks.csv`.
 Never stamp the Rust Cathedral or a sea tile; the frozen list excludes them.
 
-## Paint list addition 2026-12-24 — vents by the canon page (`design/canon_pages/geysers_and_vents.md`)
+## Paint list addition 2026-12-24 — vents by the Truestore page (`design/truestore/geysers_and_vents.md`)
 
 Read in `world/paint_inputs_2026-10-20/ASHKARR_WORLDMAP_mutators.csv`. The biome defs already give these tiles no geyser;
 the tile's own page on the world map would still promise one. At the final painting, compare every vent and geyser
