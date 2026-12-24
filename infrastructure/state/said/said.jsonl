@@ -1413,3 +1413,4 @@
 {"at": "2026-12-24T17:39:00Z", "by": "BENCH", "eid": "S20261224T171352Z-eae5-b-3aee58", "ev": "bind", "key": "S20261224T171352Z-eae5", "to": ["item:RIMMANDRAKE_SIX_WALKS_FOR_HIM_ON_DEC_24_RUST_CATHEDRAL"]}
 {"at": "2026-12-24T17:39:06Z", "by": "BENCH", "eid": "S20261224T172103Z-5fa1-b-cccbfe", "ev": "bind", "key": "S20261224T172103Z-5fa1", "to": ["item:RIMMANDRAKE_SIX_WALKS_FOR_HIM_ON_DEC_24_RUST_CATHEDRAL"]}
 {"at": "2026-12-24T17:39:12Z", "by": "BENCH", "eid": "S20261224T171811Z-8289-b-44ca3b", "ev": "bind", "key": "S20261224T171811Z-8289", "to": ["item:RIMMANDRAKE_EVERY_WALK_ASKS_ONLY_BIG_QUESTIONS_OF_TASTE_LOOKS"]}
+{"at": "2026-12-24T17:39:17Z", "by": "BENCH", "eid": "S20261224T173825Z-3ee6-a", "ev": "answered", "key": "S20261224T173825Z-3ee6", "why": ""}
