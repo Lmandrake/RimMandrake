@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-23-more-test-games/nomad_boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_nomad_game.py"
+}

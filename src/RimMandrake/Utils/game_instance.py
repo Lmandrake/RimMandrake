@@ -87,6 +87,8 @@ import uuid
 _RF = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
 if _RF not in sys.path:
     sys.path.insert(0, _RF)
+if __name__ == "__main__":          # nomad_game imports this module: its Blind must be the one that main() catches
+    sys.modules["game_instance"] = sys.modules["__main__"]
 import game_names  # noqa: E402  (the one map from a game's letter to its name: ArchBig, ArchSmall, Steve1, Steve2)
 
 
@@ -168,6 +170,12 @@ _WSLENV = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "GABP_S
            "RIMFLOW_DRIVER_LOCK/p", "RM_INSTANCES_ROOT/p", "RM_GAME_A_LOGDIR/p", "RM_GAME_A_USERDATA/p",
            "RM_DATA_ROOT/p")   # python.exe cannot run Lodestar's helper: without it a driver-lock tool died RmDataRootUnset
 _SAVE_RE = re.compile(r'"-savedatafolder=([^"]*)"|-savedatafolder="([^"]*)"|-savedatafolder=([^\s"]+)', re.I)
+
+
+def _far():
+    """nomad_game: the far half of a game whose process runs on another machine (game_names.runs_on)."""
+    import nomad_game
+    return nomad_game
 
 
 class InstanceError(ValueError):
@@ -314,6 +322,12 @@ def install(name=None, refresh=False, copier=None, source=None, remover=None):
     if _same_or_inside(dst, src) or _same_or_inside(src, dst):
         raise Refused("%s's install %s and %s's %s overlap: a write for one would land in the other" % (
             _n(name), dst, _n(DEFAULT), src))
+    if game_names.runs_on(name):        # another build of the game: Archmagi's Windows files are no source for it
+        far = _far()
+        if not os.path.exists(os.path.join(dst, far.EXE)):
+            raise InstanceError("%s's install %s has no %s.\n  REPAIR: get the Linux files as %s says under \"The files\"" % (
+                _n(name), dst, far.EXE, far.PAGE))
+        return dst, []
     copier = copier or _copy_tree
     remover = remover or _remove_engine_16
     # never a copy from an install of another RimWorld version (2026-12-03: Steam moved game a to 1.7 while every mod,
@@ -693,6 +707,8 @@ _SEEN = {}
 def procs(name=None):
     """This instance's games as [{pid, start}], oldest pid first. Raises Blind if any game's owner cannot be read."""
     name = check_name(name or current())
+    if game_names.runs_on(name):
+        return _far().procs()
     rows = games()
     unread = [g for g in rows if g["instance"] is None]
     if unread:
@@ -726,6 +742,8 @@ def pid(name=None):
 def running(name=None):
     """Is this instance's game up? A game nobody can attribute counts as up. Raises Blind when the list did not answer."""
     name = check_name(name or current())
+    if game_names.runs_on(name):
+        return bool(procs(name))
     return any(g["instance"] in (name, None) for g in games())
 
 
@@ -859,6 +877,9 @@ def stop(pid_=None, force=False, name=None, purpose=None, despite=None, seat=Non
     uses the emergency stop rule (CLAUDE.md §Facts you cannot guess), including held games.
     expected_start pins an ordinary stop to a previously measured process (pid and start time)."""
     name = check_name(name or current())
+    far = game_names.runs_on(name)
+    if far and (broken or pid_ is not None):
+        raise Refused("%s runs on %s: stop it by its name (stop --instance %s)" % (_n(name), far, _n(name)))
     if broken:
         import game_watcher
         reading, confirmed = game_watcher.confirm(name)
@@ -889,6 +910,8 @@ def stop(pid_=None, force=False, name=None, purpose=None, despite=None, seat=Non
         why = bridge_refusal(name, purpose, seat=seat, despite=despite)   # his pipe hold, passed on purpose there too
         if why:
             raise Refused(why)
+    if far:
+        return 0, "%s: %s" % (_n(name), _far().stop())
     rc, out = 0, []
     for p in targets:
         try:
@@ -1075,7 +1098,8 @@ def prepare(name=None):
     d = data_dir(name)
     if re.search(r"\s", d):
         raise Refused("instance folder %r has whitespace: the launch's -savedatafolder is unquoted, as measured" % d)
-    up = running(name)
+    # a far game reads this folder only at its start: whether it runs changes nothing here, and Nomad may not answer
+    up = not game_names.runs_on(name) and running(name)
     if up and _unseeded(name, d):
         raise Refused("%s is running; it rewrites Prefs.xml on exit, so %s cannot be seeded now. Stop it first" % (
             _n(name), ", ".join(_unseeded(name, d))))
@@ -1337,12 +1361,15 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
     pid. wait: until this run's log has the port line. Every start opens behind his windows and takes no focus
     (launch_behind.guarded); front="<reason>" (an owner sitting) lets it come to the front."""
     name = check_name(name or current())
-    up = pid(name)
+    far = game_names.runs_on(name)
+    up = None if far else pid(name)     # a far game is up for its holder only: _launch_far reads whose start it is
     if up:
         return 0, "game %s already running, pid %d" % (name, up)
     held = hold_refusal(name, despite)
     if held:
         raise Refused(held)
+    if far:
+        return _launch_far(name, wait, wait_s, sleep, clock)
     session_guard(name)
     if not _steam_running():
         raise Refused("Steam is not running, and a game started now would have no Workshop mods (rw_game.sh up starts it)")
@@ -1359,6 +1386,36 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
     stamped = launch_stamp(name)
     line = list_line(name)
     rc, text = _launch_named(name, d, wait, wait_s, sleep, clock, front)
+    return rc, "%s; %s%s" % (text, line, stamped)
+
+
+def _launch_far(name, wait, wait_s, sleep, clock):
+    """The start of a game whose process runs on another machine, under the caller's own live hold only: the end of that
+    hold is what stops the game (nomad_game.keep). A Steam, a desktop session and a window have no part in it."""
+    far = _far()
+    other = live_holder(name)
+    if other:
+        raise Refused("%s is another live driver's: %s" % (_n(name), other))
+    cur, problem = far.holder()
+    if problem:
+        raise Blind("the lock of %s is %s" % (_n(name), problem))
+    if cur is None:
+        raise Refused("nobody holds %s, so nothing would stop it on %s.\n  REPAIR: python3 src/RimMandrake/rimflow/game_lock.py "
+                      "claim %s --for \"<what>\"" % (_n(name), game_names.runs_on(name), _n(name)))
+    if far.started_under(cur.get("generation")):
+        return 0, "game %s already running on %s" % (name, game_names.runs_on(name))
+    archive_logs(name)
+    prepare(name)
+    version_guard(name)
+    off = far.version_refusal()
+    if off:
+        raise Refused(off)
+    stamped = launch_stamp(name)
+    line = list_line(name)
+    try:
+        rc, text = far.launch(cur.get("generation"), wait, wait_s, sleep, clock)
+    except far.Fault as e:
+        rc, text = 1, "%s did not start: %s" % (_n(name), e)
     return rc, "%s; %s%s" % (text, line, stamped)
 
 
@@ -1648,6 +1705,13 @@ def status_lines():
     rows = games()
     names = sorted({DEFAULT, current()} | {g["instance"] or "?" for g in rows})
     out = []
+    if game_names.runs_on(current()):
+        me = names.pop(names.index(current()))
+        try:
+            up = "running on %s" % game_names.runs_on(me) if procs(me) else "stopped"
+        except Blind as e:
+            up = "COULD NOT LOOK: %s" % e
+        out.append("%-9s  %-22s  port %s  | %s" % (_n(me), up, port(me), _driver(me)))
     for n in names:
         mine = [g["pid"] for g in rows if (g["instance"] or "?") == n]
         out.append("%-9s  %-22s  port %s%s" % (_n(n), "running pid %s" % ",".join(map(str, mine)) if mine else "stopped",

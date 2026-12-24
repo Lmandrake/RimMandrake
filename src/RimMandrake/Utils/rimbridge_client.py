@@ -111,7 +111,7 @@ __all__ = ["RimBridge", "RimBridgeError", "discover_from_log", "DEFAULT_PLAYER_L
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5174
-LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1)     # ArchBig and ArchSmall (game_instance.port: BASE_PORT + letter)
+LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1, DEFAULT_PORT + 9)   # ArchBig, ArchSmall and NomadH1 (game_instance.port)
 DEFAULT_TOKEN = ""
 # A call waits for its answer up to time_budget.BRIDGE_CALL_S (a frozen game with an open socket). A game that is GONE is
 # found sooner by a reading, not by that limit: after this many seconds with no byte the client asks the process list
@@ -1111,6 +1111,15 @@ class HeadlessGameError(RimBridgeError):
 _PICTURE_TOOL = re.compile(r"screenshot|artboard")
 
 
+def _far_game(port):
+    """-> (name, machine) of the game on `port` whose process runs on another machine (NomadH1, Nomad), or None."""
+    if _RIMFLOW_DIR not in sys.path:
+        sys.path.append(_RIMFLOW_DIR)
+    import game_names
+    return next(((n, game_names.RUNS_ON[n]) for n, _k, _m, l in game_names.HEADLESS
+                 if n in game_names.RUNS_ON and DEFAULT_PORT + ord(l) - ord("a") == port), None)
+
+
 def _picture_refusal(tool, port):
     """-> why a picture call to `port` is refused, or None. Danger: a headless game has no graphics device, so the call
     gives no picture and its error does not say why (design/specs/2026-12-23-more-test-games/boundary.md)."""
@@ -1352,6 +1361,12 @@ class RimBridge:
             self.sock = socket.create_connection((self.host, self.port),
                                                  timeout=self.connect_timeout)
         except OSError as ex:
+            away = _far_game(self.port)
+            if away:
+                raise RimBridgeError(
+                    "COULD NOT LOOK: no connection to %s on port %d (%s). The game runs on %s; it is not started, or %s "
+                    "does not answer.\n  LOOK: python3 src/RimMandrake/Utils/nomad_game.py state" % (
+                        away[0], self.port, ex, away[1], away[1])) from ex
             # Under WSL this is never "the game is down" -- RimBridge binds
             # Windows loopback and WSL2 is NAT-mode, so there is no route at
             # all. Saying "is RimWorld running?" here sends the reader to check
@@ -1523,7 +1538,10 @@ class RimBridge:
             break
         if not chunk:
             self.close()
-            raise RimBridgeTransportError("bridge closed the connection")
+            away = _far_game(self.port)
+            raise RimBridgeTransportError("bridge closed the connection" + (
+                ": COULD NOT LOOK, %s runs on %s and the connection to it ended; the call in flight is INDETERMINATE and no "
+                "test failed by this" % away if away else ""))
         self.buf += chunk
 
     def _peer_alive(self):

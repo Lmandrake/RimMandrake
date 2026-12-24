@@ -13,11 +13,11 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_headles
 `src/RimMandrake/bridgetools/TpsMathSelfTest/UnitsHeadless.cs`, run by `src/RimMandrake/Utils/selftest_tps_record.py`.
 
 A headless game is a RimWorld 1.7 game that the engine's own switch `-Headless` starts with no window, no graphics
-device and no sound. Its simulation, its saves, its log and its bridge work. It draws nothing.
+device and no sound. Its simulation, its saves, its log and its bridge work. A headless game draws nothing.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **the-names-steveh1-and-steveh2.** In any letter case, their letters `h` and `i` on Guardian, and their bridge keys
+- **the-names-steveh1-and-steveh2.** (NomadH1, which runs on the user's laptop, has its own page: `nomad_boundary.md`.) In any letter case, their letters `h` and `i` on Guardian, and their bridge keys
   `stevedesktop.h` and `stevedesktop.i`.
 - **rimworld-1-7.** The switch belongs to the 1.7 engine. A 1.6 install has another one (`-batchmode -nographics`).
 

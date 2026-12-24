@@ -21,22 +21,20 @@ The game is the native Linux arm64 build. That build needed no change of ours, n
 bridge DLLs that run on Guardian loaded as they are, with the same 478 JawaBench tools and the same build name
 (`c5caad5ea6fa`).
 
-The game's container is in the Colima profile `rimtest`, a virtual machine on Nomad that is now stopped. The profile uses 3.4 GB of the Mac's disk. The game has no lock name yet, so no run can
-claim it (§What NomadH1 still needs).
+The game's container is in the Colima profile `rimtest`, a virtual machine on Nomad that runs only while a run holds the
+game. The profile uses 3.4 GB of the Mac's disk. The game's lock name is NomadH1 (§How a run uses NomadH1).
 
 ## The files
 
-The Linux files are in `D:\ClaudeWork\rimmandrake\linux-rimworld\` on Archmagi. The game files are licensed: never commit
-or publish the game files.
+The game's files are in `D:\ClaudeWork\rimmandrake\instances\j\` on Archmagi, and the readings of the trial are in
+`D:\ClaudeWork\rimmandrake\linux-rimworld\`. The game files are licensed: never commit or publish the game files.
 
 | folder | content |
 |---|---|
-| `game` | RimWorld 1.7.5041 rev1065 for Linux arm64 with the five expansions, 994 MB. (`Version.txt`; Archmagi's Windows install has the same version.) |
-| `h1` | SteveH1's 22 mods from outside the game, its bridge DLL, its settings and three test saves, 328 MB |
-| `image` | the two files that build the container |
-| `tools` | `h_compare.py`, the program that took the readings on both games |
-| `readings` | its results, the load of the Mac, and both logs |
-| `token` | the bridge password of the container's game |
+| `instances\j\game` | RimWorld 1.7.5041 rev1065 for Linux arm64 with the five expansions, 994 MB, the mods in `Mods` and the bridge DLL in `BridgeTools`. (`Version.txt`; Archmagi's Windows install has the same version.) |
+| `instances\j` | the settings, the saves, the log, the lock and the bridge password |
+| `linux-rimworld\tools` | `h_compare.py`, the program that took the readings on both games |
+| `linux-rimworld\readings` | its results, the load of the Mac, and both logs |
 
 The `Data` folder of the Linux files is the same as the Windows one, file for file (`diff -rq`). The DLLs differ.
 
@@ -51,7 +49,8 @@ steam.exe +download_depot 294100 <depot> <manifest>
 The depots are 294117 (game, Linux arm64), 1149643 (Royalty), 294108 (Ideology), 367686 (Biotech), 294112 (Anomaly) and
 294116 (Odyssey). The manifests of a new version stand in Steam's own record,
 `C:\Program Files (x86)\Steam\appcache\appinfo.vdf`; the six used here are those of Steam build 27448281. Each download took
-less than 10 s. Steam puts the files in `steamapps\content\app_294100`; move them out and delete that folder.
+less than 10 s. Steam puts the files in `steamapps\content\app_294100`; move them into `instances\j\game` over the old ones
+(leave `Mods` and `BridgeTools`) and delete that folder. The next start of NomadH1 sends the new files to Nomad.
 
 ## What was measured
 
@@ -103,65 +102,46 @@ bridge listed 614 tools. After the stop, the port refuses again. The port is on 
 The load average of the Mac fell from 17.7 to 7.9 during the measurement, so other programs made most of it. The whole
 processor was 40% to 71% idle. The profile may take 12 GB of memory at most.
 
-## The profile and its use
+## The profile
 
 `default` was not touched: its `colima.yaml`, `~/.ssh/config` and `~/.docker/config.json` have the checksums from before, and
 the tailscale container still reads "Up 11 days". `~/.colima/ssh_config` has an entry for `rimtest` only while the profile
 runs. The profile `pillar` is gone, but not by this trial: the Conductor's window deleted it at 9:22 PM, in the cleaning of
 Nomad's disk.
 
-Start, on Nomad (keep the last three flags of the first line: without them Colima makes the profile the active Docker
-context, writes to `~/.ssh/config` and mounts the Mac's home folder):
+`src/RimMandrake/Utils/nomad_game.py` holds every command: the flags of the profile, the Dockerfile, the container's start
+script and the copy. Without the flags `--activate=false --ssh-config=false --mount none` Colima makes the profile the active
+Docker context, writes to `~/.ssh/config` and mounts the Mac's home folder. A start makes the profile, the image and the
+volume again when they are gone. Remove all with `colima delete -p rimtest --force --data` on Nomad.
+
+## How a run uses NomadH1
+
+Promises: `nomad_boundary.md`. All commands run on Archmagi, in WSL.
 
 ```
-colima start -p rimtest --activate=false --ssh-config=false --mount none
-docker --context colima-rimtest start nomadh1
+python3 src/RimMandrake/rimflow/game_lock.py claim NomadH1 --for "<what>, about <N> min, no picture"
+eval "$(python3 src/RimMandrake/Utils/game_instance.py env NomadH1)"        deploy tools, bridge client and log checks follow it
+python3 src/RimMandrake/Utils/game_instance.py launch NomadH1 --wait        copies what changed, starts, waits for the bridge
+python3 src/RimMandrake/Utils/game_instance.py stop --instance NomadH1      before a deploy; brings settings and saves back
+python3 src/RimMandrake/rimflow/game_lock.py release NomadH1                stops the game, the container and the profile
 ```
 
-Reach the bridge from Archmagi with `ssh -N -L 127.0.0.1:5191:127.0.0.1:5191 nomad`, host 127.0.0.1, port 5191 and the
-password in `token`. Stop with `docker --context colima-rimtest stop nomadh1`, then `colima stop -p rimtest`. Remove all with
-`colima delete -p rimtest --force --data`.
+- Deploy into `instances/j/game/Mods` and write `instances/j/Config/ModsConfig.xml` as for ArchSmall, while the game is down.
+  The next start sends the change. The log is `instances/j/Player.log`, while the game runs too.
+- The bridge is on port 5183 of Archmagi, for WSL Python and Windows Python.
+- "Nomad does not answer" is COULD NOT LOOK: the laptop is closed, away or on another network. No test failed. Take another
+  game.
+- NomadH1 has no Steam. A Workshop mod must be a folder in `instances/j/game/Mods`.
+- `./pipe off game:NomadH1 --why "..."` keeps the game off the laptop.
 
-To make it again from nothing, add `--arch aarch64 --vm-type vz --cpus 4 --memory 12 --disk 3 --root-disk 5` to the first
-line. Build the image from this Dockerfile, send `game`, the mods and the settings into the Docker volume `rw` with `tar`
-over ssh (9 minutes for 1.3 GB), and run the container with `-v rw:/rw -p 127.0.0.1:5191:5192`.
+**Readings of the first claims, 2026-12-23, 10:41 PM to 10:48 PM PST.**
 
-```
-FROM debian:trixie-slim
-RUN apt-get update && apt-get install -y --no-install-recommends libicu76 libssl3t64 libstdc++6 libgcc-s1 libvulkan1 \
-    zlib1g socat procps ca-certificates && rm -rf /var/lib/apt/lists/*
-ENV HOME=/rw/home LANG=C.UTF-8
-CMD ["/rw/start.sh"]
-```
-
-`start.sh` in the volume. The bridge listens on the container's own localhost only, so `socat` hands it to the open port:
-
-```
-#!/bin/sh
-mkdir -p /rw/home /rw/save
-socat TCP-LISTEN:5192,fork,reuseaddr TCP:127.0.0.1:5191 &
-cd /rw/game
-export GABP_SERVER_PORT=5191 GABP_TOKEN="$(cat /rw/token)"
-exec ./RimWorld -savedatafolder=/rw/save -logfile /rw/save/Player.log -Headless -NoCrashDialog
-```
-
-The game writes its log to the container's output: `docker --context colima-rimtest logs nomadh1`.
-
-## What NomadH1 still needs
-
-The name NomadH1 in the game lock (`src/RimMandrake/rimflow/game_lock.py`, the record of who drives each game) needs:
-
-1. **A machine in the list of games.** `src/RimMandrake/rimflow/game_names.py` knows two machines, `archmagi` and
-   `stevedesktop`. Add `nomad` and the row for NomadH1 in `HEADLESS`. Give NomadH1 the game letter `j` in that
-   row. For that letter the port rule of
-   `rimbridge_client.py` gives port 5183, so change 5191 to 5183 in the container.
-2. **A place for the lock file.** Nomad has no clone of this repo. The lock can live on Archmagi, because the orders come from
-   there through the tunnel.
-3. **Start and stop in `game_instance.py`.** Start the profile and the container, open the tunnel and wait for the bridge.
-   Stop all three at the end, so that the Mac gets its memory back.
-4. **Mods in, log out.** The deploy tools and the log checks use a folder on their own machine. Nomad needs a copy step over
-   ssh for a mod before the start, and the log as a file on Archmagi.
-5. **The answer when the laptop is away.** The Mac sleeps, travels and changes networks. A Nomad that does not answer must
-   read "could not look", never "free", and a run must lose no more than its sitting.
-6. **The version check.** Steam updates Archmagi and Guardian, but not these files. Before a start, compare `Version.txt` with
-   the install on Archmagi.
+| step | reading |
+|---|---|
+| Start to bridge, 28 mods, with 76 MB of changed files | 50 s |
+| Start to bridge again, one changed file | 29 s |
+| Shipworks sitting, 17 proofs, two times | 20.5 s and 20.7 s; the same verdicts as in the trial |
+| One bridge call from Archmagi, median of 60 | 37 ms |
+| The ssh connection cut by hand | back by itself in less than 12 s, with the same map loaded |
+| Release to a stopped profile | 17 s |
+| A holder killed with SIGKILL to a stopped profile | 30 s |

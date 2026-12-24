@@ -13,8 +13,8 @@ How about Veilhearth?"* All times are PST.
 - **The games are not idle in the hands of the builders.** In 24 hours the holders left 10% of the held time without a bridge
   call. The larger loss is holds that run past the time that they asked for.
 - **A fifth windowed game on Guardian: not now.** Memory and graphics have room. The processor has none at its peaks.
-- **Nomad: not decided.** The machine can do it, but at 8:45 PM we did not hold the Linux build of RimWorld. `NOMAD_TRIAL.md`
-  beside this page has the trial, its newest state and the act that it needs.
+- **Nomad has one test game, NomadH1.** It has no window, and it runs in a container on the laptop only while a run on
+  Archmagi holds it. `NOMAD_TRIAL.md` beside this page has the trial and the use.
 - **Veilhearth: no.** It is Steven Lewis's own computer, a MacBook Air (`machines.md` of Lodestar). Mandrake's agents do not
   configure it. Nothing was measured on it.
 - **Archmagi: no more games.** It ran two games with 8 GB of its 64 GB free and the processor at 100% (read the same evening).
@@ -108,4 +108,4 @@ games for a day. No fifth windowed game was started.
 
 1. Use the headless games for state bars, so that a windowed game is held for looks only.
 2. Make a hold that runs past its asked time visible to its holder and to the queue. It is the largest loss in section 1.
-3. Let the user decide the Linux download for Nomad (`NOMAD_TRIAL.md`).
+3. Use NomadH1 for state bars from Archmagi (`NOMAD_TRIAL.md`, "How a run uses NomadH1").

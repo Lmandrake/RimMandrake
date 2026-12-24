@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_nomad_game.py",
+  "seconds": 35,
+  "inputs": [
+    "design/specs/2026-12-23-more-test-games/nomad_boundary.md"
+  ],
+  "_why": "NomadH1, the headless game on the user's laptop"
+}

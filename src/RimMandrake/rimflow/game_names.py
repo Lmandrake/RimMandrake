@@ -35,7 +35,12 @@ GAMES = (
 HEADLESS = (
     ("SteveH1", "stevedesktop.h", "stevedesktop", "h"),  # instances/h/game, bridge port 5181
     ("SteveH2", "stevedesktop.i", "stevedesktop", "i"),  # instances/i/game, bridge port 5182
+    ("NomadH1", "archmagi.j", "archmagi", "j"),          # instances/j on Archmagi, bridge port 5183; it runs on Nomad
 )
+# The machine that runs a game's process, for a game whose lock, log, mods and saves are on the machine of its row. Nomad is
+# the user's work laptop: it sleeps and travels, so a reading of such a game can end as "could not look".
+# Page: design/specs/2026-12-23-more-test-games/nomad_boundary.md.
+RUNS_ON = {"NomadH1": "Nomad"}
 ALL = GAMES + HEADLESS                  # every game a name can reach; the lists below stay GAMES
 MACHINES = ("archmagi", "stevedesktop")
 # Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
@@ -100,8 +105,14 @@ def is_headless(g, mach=None):
 
 
 def headless_on(mach):
-    """-> the letters of machine `mach`'s headless games, in order ('h', 'i' on stevedesktop; none on archmagi)."""
+    """-> the letters of machine `mach`'s headless games, in order ('h', 'i' on stevedesktop; 'j' on archmagi)."""
     return tuple(l for _n, _k, m, l in HEADLESS if m == mach)
+
+
+def runs_on(g, mach=None):
+    """-> the machine that runs game `g` (a name, a key, or a letter on `mach`) when it is not the machine of its lock, else
+    None: NomadH1 -> 'Nomad'."""
+    return RUNS_ON.get(show(g, mach))
 
 
 def machine(m=None):
@@ -251,7 +262,8 @@ def main(argv=None):
     for n, k, m, l in GAMES:
         print("%-10s  bridge key %-15s  letter %s on %s" % (n, k, l, m))
     for n, k, m, l in HEADLESS:
-        print("%-10s  bridge key %-15s  letter %s on %s  (headless: no pictures)" % (n, k, l, m))
+        print("%-10s  bridge key %-15s  letter %s on %s  (headless: no pictures%s)" % (
+            n, k, l, m, "; runs on " + RUNS_ON[n] if n in RUNS_ON else ""))
     print("(type any of these names, any letter case; the old keys and letters still work)")
     return 0
 

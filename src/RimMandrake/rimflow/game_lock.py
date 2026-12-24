@@ -282,8 +282,25 @@ def _local(ts):
         return ts or "?", None
 
 
-def query(g, pipe=True, path=None):
-    """-> the answer for game g: {game, state, code, line, ...}. state is FREE, HELD, HIS_HOLD or UNKNOWN."""
+def _far_reading(g, r, fresh):
+    """A game that runs on another machine (NomadH1): a free one that does not answer is UNKNOWN, never FREE; a held one
+    says since when its machine is away. Danger: a run waits on a laptop that is closed, or calls its test failed."""
+    machine = game_names.runs_on(g)
+    if not machine:
+        return
+    import nomad_game
+    r["runs_on"] = machine
+    if r["state"] == "FREE":
+        ok, why = nomad_game.answers(fresh=fresh)
+        if not ok:
+            r.update(state="UNKNOWN", code=EX_BLIND, cause=why, away=True)
+    elif nomad_game.link_down():
+        r["link_down"] = nomad_game.link_down()
+
+
+def query(g, pipe=True, path=None, fresh=True):
+    """-> the answer for game g: {game, state, code, line, ...}. state is FREE, HELD, HIS_HOLD or UNKNOWN. fresh=False: a game
+    that runs on another machine may be read from that machine's answer of the last minute (`query all`)."""
     t0 = time.perf_counter()
     try:
         g = check_game(g)
@@ -319,6 +336,7 @@ def query(g, pipe=True, path=None):
             r.update(state="FREE", code=EX_FREE, note="its last holder (%s) is gone" % how)
     else:
         r.update(state="FREE", code=EX_FREE, generation=driver_lock._last_gen(path))
+    _far_reading(g, r, fresh)
     if os.path.isdir(path + driver_lock.QUEUE_SUFFIX):
         W = _wait()
         waiting = W.live_tickets(path)
@@ -361,7 +379,7 @@ def query_headless(pipe=True):
     for g in game_names.headless_on(game_names.machine()):
         # `prepare` writes this file last: a game whose copy still runs is not there yet (SteveH2 read FREE, 2026-12-23)
         if os.path.isfile(os.path.join(game_instance.data_dir(g), "JawaBench", "companion_profile.json")):
-            r = query(g, pipe=pipe)
+            r = query(g, pipe=pipe, fresh=False)
             r["headless"] = True
             r["line"] += "; headless: no pictures"
             out.append(r)
@@ -402,6 +420,9 @@ def line(r):
             out += "; pipe off game:%s: %s" % (n, r["pipe_hold"])
     else:
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
+    if r.get("link_down"):
+        out += "; %s does not answer since %s: its bridge and its log stand still" % (
+            r["runs_on"], time.strftime("%H:%M %Z", time.localtime(r["link_down"])))
     if r.get("kept_for", {}).get("attempt"):
         out += "; kept for %s (%s) until %s: a launch chose it for that run" % (
             driver_lock._keep_who(r["kept_for"]), r["kept_for"].get("purpose") or "-",
@@ -536,6 +557,12 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
             old = companion_guard.claim_refusal(g)
             if old:
                 return _res(False, old[0], g, old[1])
+    if game_names.runs_on(g) and not force and not (cur and driver_lock._alive(cur)[0]):
+        import nomad_game
+        ok, why = nomad_game.answers()
+        if not ok:
+            return _res(False, EX_BLIND, g, "COULD NOT LOOK: %s; nothing claimed. Take another game (`game_lock.py query "
+                        "all`)" % why)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path,
                               for_mod=for_mod)
@@ -599,6 +626,15 @@ def unreserve(g, mod=None, path=None):
     return driver_lock.unreserve(path, mod) if path else False
 
 
+def _far_stop(g):
+    """Before the lock of a game that runs on another machine is free, its container and its virtual machine stop, so that
+    the user's laptop has its memory back -> the words for the release's line ("" for every other game)."""
+    if not game_names.runs_on(g):
+        return ""
+    import nomad_game
+    return "; " + nomad_game.give_back()
+
+
 def release(g, force=None, seat=None, path=None, identity=None):
     """Release game g when this process tree holds it, or when `identity` (a far caller's, far_verb) is its holder.
     Another live holder's lock needs --force (recorded; his OWNER hold still refuses unless his rule is measured
@@ -618,9 +654,10 @@ def release(g, force=None, seat=None, path=None, identity=None):
         return _res(True, EX_FREE, g, "already FREE")
     if cur is not None and (in_my_tree(cur.get("identity"), cur) or
                             (identity is not None and driver_lock.same_process(identity, cur.get("identity")))):
+        far = _far_stop(g)
         r = driver_lock.release(path, cur.get("seat") or seat, cur["identity"])
         return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
-                    "RELEASED" if r["ok"] else "NOT RELEASED: %s" % r["why"])
+                    "RELEASED" + far if r["ok"] else "NOT RELEASED: %s" % r["why"])
     if cur is not None and not force:
         alive, how = driver_lock._alive(cur)
         if not alive and cur.get("seat") != "OWNER":
@@ -630,7 +667,7 @@ def release(g, force=None, seat=None, path=None, identity=None):
                         cur.get("seat"), how), holder=cur)
     r = _host_guard().release(seat, force=force, identity=driver_lock.my_identity(), path=path, expect=cur)
     return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
-                "RELEASED (forced: %s)" % force if r["ok"] else "NOT RELEASED: %s" % r["why"])
+                "RELEASED (forced: %s)%s" % (force, _far_stop(g)) if r["ok"] else "NOT RELEASED: %s" % r["why"])
 
 
 # --- the give-back and the take-back (design/specs/2026-12-13-held-game-use/boundary.md) ---------------------------
@@ -901,7 +938,10 @@ def run(g, purpose, cmd, seat=None, force=None, with_owner=None, despite=None, c
     finally:
         try:
             if release_ours and path:
+                far = _far_stop(g)
                 driver_lock.release(path, seat or default_seat(), me)
+                if far:
+                    sys.stderr.write("%s: RELEASED%s\n" % (game_names.show(g), far))
         finally:
             for s, h in olds.items():
                 signal.signal(s, h)
@@ -942,7 +982,8 @@ def _query_main(args):
                 print(r["line"])
             print("Games of the other machine (%s): not read from here; %s"
                   % (", ".join(game_names.show_key(h) for h in far), how))
-        return EX_BLIND if any(r["code"] == EX_BLIND for r in rs + headless) else 0
+        # a laptop that is away is no fault of the reading: its own row says so, and the exit stays the other games'
+        return EX_BLIND if any(r["code"] == EX_BLIND and not r.get("away") for r in rs + headless) else 0
     r = query(game)
     _emit(r, as_json)
     return r["code"]
