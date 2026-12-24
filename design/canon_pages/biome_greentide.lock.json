@@ -1,6 +1,13 @@
 {
  "page": "biome_greentide.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T10:33:20Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"Abundance with teeth: everything grows, and everything sinks. Fight the jungle every day or lose your base to it.\" [DESIGN:46-47]",
@@ -201,15 +208,48 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): the greatbole does not stand; it walks. It grows at one end and rots at the other, and so crosses the land over centuries, always up the water. Everything in its path is taken in the same order and still lies somewhere along it, so in the Greentide \"how long ago\" is a distance that a player can pace out. [DEEP:48-51]",
+   "statement": "The great tree stands still, round, as built. The user picked this on 2026-12-24 and turned down a tree that creeps with rare lurches, a tree that creeps and is never seen moving, and a tree that leans but has never moved. [DEEP:6-8]",
    "sources": {
-    "DEEP:48-51": {
+    "DEEP:6-8": {
      "file": "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md",
      "text": [
-      "**The greatbole does not stand. It walks.** It grows at one end and rots at the other, so over the centuries it",
-      "crosses the land: about a pace a year [guess], always up the water. Everything in its path is taken in the same",
-      "order, and everything it took is still somewhere along it, in that order. So in the Greentide \"how long ago\" is a",
-      "distance, and a player can pace it out."
+      "**This page replaces the plan of 2026-12-23, \"the tree that walks\".** You were asked how the great tree should move,",
+      "and on Dec 24 at 1:38 AM you picked: \"It stands still, round, as built\". You turned down three others: a tree that",
+      "creeps with rare lurches, a tree that creeps and is never seen moving, and a tree that leans but has never moved. So"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-24): the light forgets and the dark keeps. The great tree is one round dark that has never moved. Outside it the leaf takes ground in days and has forgotten it in a lifetime; inside it, roots come down on whatever stands still. [DEEP:46]",
+   "sources": {
+    "DEEP:46": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md",
+     "text": [
+      "**The light forgets. The dark keeps. The great tree is one round dark that has never moved.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): what the roots build toward is a closed room round a still thing, and what is in the room stays whole. [DEEP:184-185]",
+   "sources": {
+    "DEEP:184-185": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md",
+     "text": [
+      "`what_the_roots_build.png`. The first plan said that with a tree that stands still \"the root has no shape to build",
+      "toward\". This is the shape: **a closed room round a still thing.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): a second map lies under the tree, about as wide as its shade, where what sank long ago hangs among the roots. [DEEP:228]",
+   "sources": {
+    "DEEP:228": {
+     "file": "/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md",
+     "text": [
+      "**A second map under the tree, about as wide as the shade.** `one_tree_cut_through.png` shows why it belongs here."
      ]
     }
    }

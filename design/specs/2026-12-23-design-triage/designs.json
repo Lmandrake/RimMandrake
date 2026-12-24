@@ -1036,43 +1036,60 @@
   },
   {
    "id": "greentide",
-   "name": "The Greentide, first design",
+   "name": "The Greentide: the tree stands still",
    "folder": "greentide-deep-pass-2026-12-23",
-   "picture": "mockups/the_whole_tree.png",
+   "picture": "mockups/map_a_reach_with_the_great_tree.png",
    "crop": [
-    0,
-    0.072,
-    1,
-    0.755
+    0.005,
+    0.06,
+    0.666,
+    0.71
    ],
-   "idea": "The giant tree walks. It grows in front and rots behind, up the river, so how long ago is a distance you can pace.",
-   "play": "See which way it is heading, strip what its roots are caging now, and dig in the trail behind it.",
-   "risk": "The tree has sixteen times more wood than today's, which may slow the game.",
-   "mark": "One of two answers for this place: compare",
-   "start_here": "Two designs for one jungle. In this one the giant tree walks across the land.",
+   "idea": "The light forgets and the dark keeps: under a tree that never moves, roots close a room round anything left standing and keep it whole.",
+   "play": "Walk a great root in, cut into the root cages, guard your own goods, and go below for what sank.",
+   "risk": "Roots that grow in the dark are a new engine; below is a second map.",
+   "mark": "Reworked Dec 24 for your answer: it stands still",
+   "start_here": "Your answer is in: the tree stands still. This is the plan written again for it; the second design gives the ground in the light.",
    "more": [
     {
-     "picture": "mockups/map_1_the_head.png",
+     "picture": "mockups/one_tree_cut_through.png",
+     "text": "The whole idea from the side: the crown above the screen, the roots under it, the map between. The deeper the dark, the older the find."
+    },
+    {
+     "picture": "mockups/under_the_crown.png",
      "crop": [
       0,
-      0.055,
-      0.752,
+      0.085,
+      0.68,
       1
      ],
-     "text": "A whole map: the front of the tree is coming, and the ship has landed in its path."
+     "text": "Under the crown, close: hanging roots, pillars, a lander in a cage, a closed keep, a door that healed in the bark."
+    },
+    {
+     "picture": "mockups/what_the_roots_build.png",
+     "text": "What the roots build toward: a closed room round a still thing. One lander at six dates, then opened."
+    },
+    {
+     "picture": "mockups/the_roots_below.png",
+     "crop": [
+      0,
+      0.08,
+      0.67,
+      0.885
+     ],
+     "text": "The roots below: a second map under the tree, where what sank long ago hangs among the roots."
     }
    ],
    "questions": [
     {
      "id": "greentide.walk",
-     "text": "Does the great tree walk?",
+     "text": "How should the great tree move? You answered on Dec 24: \"It stands still, round, as built\". The walk, the trail behind it and the question of its speed are gone from the plan.",
      "options": [
-      "Yes, and the second design fills the ground between the trees",
-      "It never moved: new wood on one side, rot on the other",
-      "It stands as built (the second design)"
+      "Good",
+      "Still not right"
      ],
      "pick": 0,
-     "group": "yours"
+     "group": "settled"
     },
     {
      "id": "greentide.crown",
@@ -1086,19 +1103,29 @@
      "group": "yours"
     },
     {
-     "id": "greentide.pace",
-     "text": "How fast does the trunk move?",
+     "id": "greentide.dark",
+     "text": "Your law says darkness brings roots. Do roots come to every dark place, the crew's own roofed rooms too, or only under the great tree?",
      "options": [
-      "A pace a year: in one stay you see only the roots move",
-      "A pace a season: a long stay sees the wood come nearer"
+      "Every dark place, slowly, and the settings can turn it off",
+      "Only under the great tree and below it"
      ],
      "pick": 0,
      "group": "yours"
     },
     {
-     "id": "greentide.heal",
-     "text": "Cut wood closes again fast at the front of the tree and slowly in the middle, but never at the dying tail.",
-     "no": "all the wood closes, and the grey tail is only a colour.",
+     "id": "greentide.below",
+     "text": "Is there a second map under the tree, among its roots, for what sank long ago?",
+     "options": [
+      "Yes, as a late step",
+      "No: what sank stays near the top of the mud"
+     ],
+     "pick": 0,
+     "group": "yours"
+    },
+    {
+     "id": "greentide.rootdark",
+     "text": "The design of Nov 18 promised no root growth in the dark. This plan has roots come down in the shade on whatever stands still.",
+     "no": "only the layout remains: roots as roads, pillars, and root cages that are laid on the map and never grow.",
      "options": [
       "Yes, change my lore",
       "No, keep my lore"
@@ -1122,8 +1149,8 @@
    "idea": "Everybody who held ground here lost it at the same speed, so the height of the green tells when a place was given up.",
    "play": "Watch the jungle retake your own clearing, then date old camps from the air and dig up what they kept.",
    "risk": "Nobody knows yet whether a straight green edge can be seen from far out.",
-   "mark": "One of two answers for this place: compare",
-   "start_here": "The other answer: the tree stands still, and the green itself is a clock.",
+   "mark": "The ground in the light, for the plan above",
+   "start_here": "The same jungle away from the tree: the green itself is a clock.",
    "more": [
     {
      "picture": "mockups/map_1_read_as_a_calendar.png",
@@ -1139,7 +1166,7 @@
    "questions": [
     {
      "id": "greentide2.floor",
-     "text": "This design leaves the ground under the great tree open, all roots. Your answer to the same question in the first design counts for both. If you take only this design: open?",
+     "text": "This design leaves the ground under the great tree open, all roots. Your answer to the same question in the design above counts for both. If you take only this design: open?",
      "options": [
       "Open roots, where a crew can see and shoot",
       "As thick as anywhere"
@@ -1149,7 +1176,7 @@
     },
     {
      "id": "greentide2.rooms",
-     "text": "Do roots come up in the crew's own dark rooms?",
+     "text": "Do roots come up in the crew's own dark rooms? (The design above asks the same; one answer counts for both.)",
      "options": [
       "Yes, slowly, and the settings can turn it off",
       "No, only in rooms that were given up"
@@ -1159,7 +1186,7 @@
     },
     {
      "id": "greentide2.paving",
-     "text": "Paving holds the jungle off only while the sun reaches it. Once trees shade it, roots lift it.",
+     "text": "Paving holds the jungle off only while the sun reaches it. Once trees shade it, roots lift it. (The design above needs stone to hold in the dark, so a yes here changes it.)",
      "no": "paving stays bare for ever, as now.",
      "options": [
       "Yes, change my lore",
@@ -1181,7 +1208,7 @@
     },
     {
      "id": "greentide2.ring",
-     "text": "If the tree stands still, its wood shows a ring for each century, and one black ring from a year of fire that your history does not name.",
+     "text": "The tree's wood shows a ring for each century, and one black ring from a year of fire that your history does not name.",
      "no": "the rings stay and the black one goes.",
      "options": [
       "Yes, change my lore",
@@ -2534,7 +2561,7 @@
  ],
  "collisions": [
   "Read against your lore on Dec 23, every plan on this page. The four that your words corrected are the Warscar, the Rust Cathedral, the droids and the Wildsteam. Where a plan still goes past your lore, its card says so and you can say no there.",
-  "Two answers for one place: the Greentide and the Cauldron. My pick for the Greentide: the tree walks, and the second design fills the ground between the trees. My pick for the Cauldron: the line, with the first design's vents on it.",
+  "Two answers for one place: the Cauldron. My pick: the line, with the first design's vents on it. The Greentide's two designs are now one plan in two parts: you answered that the tree stands still, the first design was written again for that, and the second gives the ground in the light.",
   "Every plan teaches its rules by looking, with no words in the game. One silent place is a mystery; nearly thirty may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
   "Same trick: in the Contagion and the Weeping Stones the sun that never moves puts all shade on one side of things. In one you hide from the sun, in the other you find water. My pick: keep both; they lie far apart and look nothing alike.",
   "Same trick: the Blue Desert and the Sleeping Ice both bury things in ice. In the Blue Desert you mostly read the plants above a thing, and warmth is the enemy; in the Sleeping Ice you look at the thing itself, and warmth uncovers it. My pick: keep both.",

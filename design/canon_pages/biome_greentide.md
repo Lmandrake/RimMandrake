@@ -1,6 +1,6 @@
 # The Greentide
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -26,9 +26,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: raids of giant ants, with ant carapace leather and wall; the lifelong fever-marked state and its immunity (the Frenzy can come back); the Ceded Room and Uprooting rites. [OFF:87]
 - Stays: skerrel wasps and their galls; the zrrik, which heals by stabbing; ookala in the crowns and gristle tunnels; the stench grenade; stellock lace; the Frenzy dose; greatbole meditation and the dryad host; greatbole fruit, its products, seed and grubs; the greatbole that can be felled; toxin sealant; and, as ideas, Wildsteam villages, droid enclaves, greatbole dungeons, plants that grab and spit, and steam devils. [OFF:88-89]
 
-## Proposed: the greatbole walks
+## The great tree stands still
 
-- PROPOSED (the deep pass of 2026-12-23): the greatbole does not stand; it walks. It grows at one end and rots at the other, and so crosses the land over centuries, always up the water. Everything in its path is taken in the same order and still lies somewhere along it, so in the Greentide "how long ago" is a distance that a player can pace out. [DEEP:48-51]
+- The great tree stands still, round, as built. The user picked this on 2026-12-24 and turned down a tree that creeps with rare lurches, a tree that creeps and is never seen moving, and a tree that leans but has never moved. [DEEP:6-8]
+- PROPOSED (the deep pass of 2026-12-24): the light forgets and the dark keeps. The great tree is one round dark that has never moved. Outside it the leaf takes ground in days and has forgotten it in a lifetime; inside it, roots come down on whatever stands still. [DEEP:46]
+- PROPOSED (the same pass): what the roots build toward is a closed room round a still thing, and what is in the room stays whole. [DEEP:184-185]
+- PROPOSED (the same pass): a second map lies under the tree, about as wide as its shade, where what sank long ago hangs among the roots. [DEEP:228]
 
 ## Keys
 
