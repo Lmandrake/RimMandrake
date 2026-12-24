@@ -11,6 +11,7 @@ namespace RimMandrake.TitanicCreatures
         public static JobDef RM_TitanClearObstacle;
         public static JobDef RM_TitanSqueeze;
         public static JobDef RM_TitanPassageCross;
+        public static StatCategoryDef RM_HugeCreature;
 
         static RM_TitanicCreaturesDefOf()
         {

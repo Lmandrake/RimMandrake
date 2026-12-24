@@ -42,8 +42,11 @@ check(W.selftest() == [], "kernel mirror equals design section 3 (blows per cell
 check(W.ladder_ts(3, 510.0, False) == [1, 2, 3], "ladder_ts B3 granite: 1, B-1, B")
 check(W.ladder_ts(6, 195.0, False, full=True) == [1, 2, 3, 4, 5, 6], "full ladder is 1..6")
 check(W.stops_up_to(3) == 3 and W.stops_up_to(1) == 1 and W.stops_up_to(0) == 0, "wall inspect: StopsUpTo")
-check(W.creature_line(4, 4, dict(hold_line=1.0, per=100.0), True).startswith("Breadth 4 (needs 4-wide gaps) · squeezes gaps of 2+ · breaks walls up to 400 HP"),
-      "creature line for B4 (design 5.9 example)")
+check(W.creature_line(4, 4, dict(hold_line=1.0, per=100.0), True)
+      == "Breadth 4 cells · Squeezes through gaps of 2 cells · Walks through walls of up to 400 hit points · Smashes walls up to 3 cells thick · Held by walls 4 cells thick",
+      "creature card rows for B4 (design 5.9 example, on the card since 2026-12-24)")
+check(W.wall_line(3, 3) == "Holds huge creatures up to breadth 3 · 3 thick here" and W.wall_line(0, 1) == "Holds huge creatures none · 1 thick here",
+      "wall card row as one line")
 check(W.parse_cell({"x": 3, "z": 9}) == (3, 9) and W.parse_cell("(3, 0, 9)") == (3, 9) and W.parse_cell([3, 0, 9]) == (3, 9), "cell parsing")
 check(W.interp_cross([(0, 5, 0), (10, 7, 0)], 6) == 5.0, "interp_cross is linear between samples")
 z = W.shelf_pack([("a", 30, 41), ("b", 30, 41), ("c", 30, 41)], (15, 15, 100, 120))

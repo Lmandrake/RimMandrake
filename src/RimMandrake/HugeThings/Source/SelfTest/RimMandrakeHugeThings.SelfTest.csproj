@@ -30,6 +30,7 @@
     <Compile Include="..\Kernel\RM_TitanClearingKernel.cs" />
     <Compile Include="..\Kernel\RM_WallsSlotsKernel.cs" />
     <Compile Include="..\Kernel\RM_WallsSlotsMemoKernel.cs" />
+    <Compile Include="..\Kernel\RM_GiantPaneKernel.cs" />
     <Compile Include="HugeThingsFuzz.cs" />
     <Compile Include="HugeTitanFuzz.cs" />
     <Compile Include="TitanicFuzz.cs" />

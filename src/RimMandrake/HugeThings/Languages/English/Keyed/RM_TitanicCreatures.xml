@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <RM_TitanicCorpseSite_Source>Remains of: {0}</RM_TitanicCorpseSite_Source>
-  <RM_TitanicCorpseSite_Remaining>Remaining: {0} meat, {1} leather</RM_TitanicCorpseSite_Remaining>
-  <RM_TitanicCorpseSite_Visitors>At the remains: {0} scavengers, {1} campers</RM_TitanicCorpseSite_Visitors>
+  <!-- One click on the remains: what is left, in words, and who else is at it. {0} is the creature. The counts are on the card. -->
+  <RM_TitanicCorpseSite_PaneMeatAndHide>What is left of the {0}. There is meat on it yet, and hide.</RM_TitanicCorpseSite_PaneMeatAndHide>
+  <RM_TitanicCorpseSite_PaneMeatOnly>What is left of the {0}. The hide is all cut; the meat is not.</RM_TitanicCorpseSite_PaneMeatOnly>
+  <RM_TitanicCorpseSite_PaneHideOnly>What is left of the {0}. The meat is gone. The hide is still worth cutting.</RM_TitanicCorpseSite_PaneHideOnly>
+  <RM_TitanicCorpseSite_PaneTurning>What is left of the {0}. The meat is turning, and will not keep much longer.</RM_TitanicCorpseSite_PaneTurning>
+  <RM_TitanicCorpseSite_PaneScavengers>Scavengers are feeding at it.</RM_TitanicCorpseSite_PaneScavengers>
+  <RM_TitanicCorpseSite_PaneCamp>Strangers have camped beside it and are cutting their share.</RM_TitanicCorpseSite_PaneCamp>
+  <RM_TitanicCorpseSite_PaneBoth>Scavengers are feeding at it, and strangers have camped beside it.</RM_TitanicCorpseSite_PaneBoth>
+  <RM_TitanicCorpseSite_CardMeat>meat left</RM_TitanicCorpseSite_CardMeat>
+  <RM_TitanicCorpseSite_CardMeat_Desc>The meat still on the remains. Each work session cuts a part of it. It rots at the temperature of the place, all at once, when its fresh time is over; scavengers and campers eat from it each day while they stay.</RM_TitanicCorpseSite_CardMeat_Desc>
+  <RM_TitanicCorpseSite_CardLeather>leather left</RM_TitanicCorpseSite_CardLeather>
+  <RM_TitanicCorpseSite_CardLeather_Desc>The hide still on the remains. Each work session cuts a part of it. It does not rot.</RM_TitanicCorpseSite_CardLeather_Desc>
+  <RM_TitanicCorpseSite_CardVisitors>at the remains</RM_TitanicCorpseSite_CardVisitors>
+  <RM_TitanicCorpseSite_CardVisitorsValue>{0} scavengers, {1} campers</RM_TitanicCorpseSite_CardVisitorsValue>
+  <RM_TitanicCorpseSite_CardVisitors_Desc>Wild predators that the smell drew, and people of another faction who came to cut their share. Both eat from the meat while they stay near.</RM_TitanicCorpseSite_CardVisitors_Desc>
   <RM_TitanicCorpseSite_Scavengers>{0} have caught the scent of the {1} and are coming to feed.</RM_TitanicCorpseSite_Scavengers>
   <RM_TitanicCorpseSite_CampLabel>Camp at the remains</RM_TitanicCorpseSite_CampLabel>
   <RM_TitanicCorpseSite_CampText>A party from {0} has come to camp by the {1} and cut their share of it. They will stay a while, then go.</RM_TitanicCorpseSite_CampText>

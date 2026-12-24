@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The card (the i button) of a huge creature: breadth, squeeze, wall strength, thickness, restlessness. These figures
+       stood on the one-click pane until 2026-12-24 (CompTitanicWake.SpecialDisplayStats). -->
+  <StatCategoryDef>
+    <defName>RM_HugeCreature</defName>
+    <label>huge creature</label>
+    <displayOrder>12</displayOrder>
+  </StatCategoryDef>
+</Defs>

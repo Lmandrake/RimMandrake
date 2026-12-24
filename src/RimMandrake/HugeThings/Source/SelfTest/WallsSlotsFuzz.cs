@@ -11,6 +11,9 @@
 //   monotone  §7 test 10: bigger never weaker, thicker never easier, roof never makes a wall weaker, rock never damaged.
 //   restless  the meter stays in [0,1], rises only with a cause, falls without; the full rule and the calm detour gate.
 //   trench    card 3: steps over a trench strictly narrower than B/4.
+//   pane      the one-click text (Kernel/RM_GiantPaneKernel.cs; the user, 2026-12-24): the line he saw on the oommok does NOT fit
+//             the pane; every shipped RM_GiantPane_* and RM_TitanicCorpseSite_Pane* text does (at most two lines, two figures,
+//             no bracket, no dot between facts, no exclamation mark); an act beats a temper beats calm; a count is a word to twelve.
 //   wallsdeterminism every family replays a seed identically.
 using System;
 using System.Collections.Generic;
@@ -327,7 +330,77 @@ namespace RimMandrake.HugeThings.SelfTest
             return fails == 0 && ran > 0;
         }
 
-        public static readonly string[] Families = { "breadth", "gap", "table", "sandwich", "plug", "monotone", "restless", "trench", "wallsdeterminism" };
+        /// <summary>The pane line the user saw on the oommok on 2026-12-24, word for word: the red case.</summary>
+        internal const string OldOommokPane = "Breadth 6 (needs 6-wide gaps) · squeezes gaps of 3+ · breaks walls up to 600 HP · smashes up to 5 thick · stopped by 6 thick\nRestless 0%";
+
+        private static Dictionary<string, string> keyed;
+
+        /// <summary>The shipped English keyed texts, read from the mod's own Languages folder (found upward from the test's folder).</summary>
+        private static Dictionary<string, string> Keyed()
+        {
+            if (keyed != null) return keyed;
+            string dir = AppContext.BaseDirectory;
+            string lang = Environment.GetEnvironmentVariable("RM_HUGETHINGS_KEYED");   // a harness that builds elsewhere names the folder
+            if (lang != null && !System.IO.Directory.Exists(lang)) throw new Exception("RM_HUGETHINGS_KEYED names no folder: " + lang);
+            for (int i = 0; lang == null && i < 10 && dir != null; i++, dir = System.IO.Path.GetDirectoryName(dir.TrimEnd('\\', '/')))
+            {
+                string c = System.IO.Path.Combine(dir, "Languages", "English", "Keyed");
+                if (System.IO.Directory.Exists(c)) { lang = c; break; }
+            }
+            if (lang == null) throw new Exception("Languages/English/Keyed not found above " + AppContext.BaseDirectory);
+            var d = new Dictionary<string, string>();
+            foreach (string f in System.IO.Directory.GetFiles(lang, "*.xml"))
+                foreach (var e in System.Xml.Linq.XDocument.Load(f).Root.Elements())
+                    d[e.Name.LocalName] = e.Value.Replace("\\n", "\n");
+            return keyed = d;
+        }
+
+        internal static string CasePane(int seed)
+        {
+            var r = new Random(seed);
+            Check(!GiantPane.Fits(OldOommokPane), "the line the user refused on 2026-12-24 fits the pane");
+            Check(GiantPane.Lines(OldOommokPane) == 2 && GiantPane.Numbers(OldOommokPane) == 7, "the old line counts " + GiantPane.Lines(OldOommokPane) + " lines, " + GiantPane.Numbers(OldOommokPane) + " figures");
+            var k = Keyed();
+            int seen = 0;
+            foreach (var kv in k)
+            {
+                bool pane = kv.Key.StartsWith("RM_GiantPane_") || kv.Key.StartsWith("RM_GiantVoice_") || kv.Key.StartsWith("RM_TitanicCorpseSite_Pane");
+                if (!pane) continue;
+                seen++;
+                string text = kv.Value.Replace("{0}", GiantPane.NumberWord(r.Next(1, 13)));
+                Check(GiantPane.Fits(text), kv.Key + " does not fit the pane: " + text);
+                Check(text.IndexOf(':') < 0, kv.Key + " is a label with a colon: " + text);
+            }
+            Check(seen >= 15, "only " + seen + " pane texts were read");
+            // every mood of every kind of creature has a shipped line
+            foreach (GiantMood m in Enum.GetValues(typeof(GiantMood)))
+                foreach (bool breaks in new[] { true, false })
+                    Check(k.ContainsKey(GiantPane.GenericKey(m, breaks)), "no shipped text " + GiantPane.GenericKey(m, breaks));
+            // the worst pane of the corpse site: one line of what is left, one line of who is at it
+            Check(GiantPane.Fits(k["RM_TitanicCorpseSite_PaneTurning"].Replace("{0}", "oommok") + "\n" + k["RM_TitanicCorpseSite_PaneBoth"]), "the corpse site's fullest pane");
+            // an act beats a temper beats calm
+            bool br = r.Next(4) == 0, sq = r.Next(4) == 0, held = r.Next(4) == 0, full = r.Next(3) == 0;
+            float rest = r.Next(10) == 0 ? float.NaN : (float)r.NextDouble();
+            GiantMood got = GiantPane.Mood(br, sq, held, full, rest);
+            GiantMood want = br ? GiantMood.Breaking : sq ? GiantMood.Squeezing : held ? GiantMood.Held : full ? GiantMood.Restless
+                : rest >= 0.5f ? GiantMood.Uneasy : GiantMood.Calm;
+            Check(got == want, "Mood(" + br + "," + sq + "," + held + "," + full + "," + rest + ") = " + got + ", want " + want);
+            int n = r.Next(-3, 40);
+            string w = GiantPane.NumberWord(n);
+            Check((n >= 0 && n <= 12) == (GiantPane.Numbers(w) == 0), "NumberWord(" + n + ") = " + w);
+            Check(GiantPane.NumberWord(6) == "six" && GiantPane.NumberWord(13) == "13", "NumberWord six / 13");
+            Check(GiantPane.IsNoLine("-") && GiantPane.IsNoLine(" - ") && GiantPane.IsNoLine("") && !GiantPane.IsNoLine("It is in no hurry."), "IsNoLine");
+            // the witness voice (the user, 2026-12-24): no shipped pane line names a cause, a meter or a rule
+            foreach (var kv in k)
+                if (kv.Key.StartsWith("RM_GiantPane_") || kv.Key.StartsWith("RM_GiantVoice_"))
+                    foreach (string expert in new[] { "restless", "hunger", "hungry", "breadth", "hit points", "%", "calm" })
+                        Check(kv.Value.IndexOf(expert, StringComparison.OrdinalIgnoreCase) < 0, kv.Key + " speaks as an expert (\"" + expert + "\"): " + kv.Value);
+            Check(GiantPane.OwnKey("RM_Oommok", GiantMood.Calm) == "RM_GiantVoice_RM_Oommok_Calm", "OwnKey");
+            Check(GiantPane.GenericKey(GiantMood.Calm, false) == "RM_GiantPane_Calm_NoBreak" && GiantPane.GenericKey(GiantMood.Held, false) == "RM_GiantPane_Held", "GenericKey");
+            return got + ":" + w;
+        }
+
+        public static readonly string[] Families = { "breadth", "gap", "table", "sandwich", "plug", "monotone", "restless", "trench", "pane", "wallsdeterminism" };
 
         public static bool Run(double scale, int? one, string only)
         {
@@ -341,6 +414,7 @@ namespace RimMandrake.HugeThings.SelfTest
             if (only == null || only == "monotone") ok &= Family("monotone", N(8000), one, CaseMonotone);
             if (only == null || only == "restless") ok &= Family("restless", N(6000), one, CaseRestless);
             if (only == null || only == "trench") ok &= Family("trench", N(2000), one, CaseTrench);
+            if (only == null || only == "pane") ok &= Family("pane", N(400), one, CasePane);
             if (only == null || only == "wallsdeterminism")
                 ok &= Family("wallsdeterminism", N(300), one, s =>
                 {

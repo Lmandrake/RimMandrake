@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -10,8 +11,8 @@ namespace RimMandrake.TitanicCreatures
     /// enters, driven by the same Thing.Position assignment vanilla's own PathFollower already makes (Verse/AI/Pawn_PathFollower.cs
     /// TryEnterNextPathCell: "this.pawn.Position = nextCell;") - event-driven, not a scan.
     ///
-    /// BIG_CREATURES_DESIGN_WALLS_AND_SLOTS §5.7: it also carries the creature's restlessness meter (saved, on the inspect panel)
-    /// and the walls-and-slots inspect line (§5.9). The meter is the comp's only periodic work: every RestlessIntervalTicks, and
+    /// BIG_CREATURES_DESIGN_WALLS_AND_SLOTS §5.7: it also carries the creature's restlessness meter (saved; on the card) and the
+    /// one-click line (§5.9, rewritten 2026-12-24: a mood in words on the pane, the figures on the card). The meter is the comp's only periodic work: every RestlessIntervalTicks, and
     /// nothing at all while the rule or its temperament switch is off. Only big creatures carry this comp, so only they pay.
     /// </summary>
     public class CompTitanicWake : ThingComp
@@ -79,14 +80,20 @@ namespace RimMandrake.TitanicCreatures
             }
         }
 
+        /// <summary>One click: one mood's line in the creature's own voice, never a figure (the figures are the card rows below).</summary>
         public override string CompInspectStringExtra()
         {
             Pawn pawn = parent as Pawn;
             if (pawn == null || !pawn.Spawned || !RM_HugeThingsSettings.WallsSlotsActive || WallsSlotsUtility.Breadth(pawn) <= 1) return null;
-            string s = WallsSlotsUtility.CreatureLine(pawn);
-            if (RM_HugeThingsSettings.TemperamentActive)
-                s += "\n" + "RM_WallsSlots_Restlessness".Translate((restless * 100f).ToString("0"));
-            return s;
+            return WallsSlotsUtility.PaneText(pawn);
+        }
+
+        /// <summary>The card (the i button): breadth, squeeze, wall strength, thickness and the restlessness meter.</summary>
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            Pawn pawn = parent as Pawn;
+            if (pawn == null || !RM_HugeThingsSettings.WallsSlotsActive || WallsSlotsUtility.Breadth(pawn) <= 1) yield break;
+            foreach (StatDrawEntry row in WallsSlotsUtility.CardRows(pawn, restless)) yield return row;
         }
 
         public override void PostExposeData()

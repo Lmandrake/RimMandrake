@@ -21,7 +21,7 @@ PLANTS = [
     ("minTier typo", C, "<minTier>T2</minTier>", "<minTier>T4</minTier>", "minTier"),
     ("crushable typo", C, "<crushable>true</crushable>", "<crushable>yes</crushable>", "crushable"),
     ("chunks become crushable", C, "<crushable>false</crushable>", "<crushable>true</crushable>", "Chunks row"),
-    ("translation key missing", "Languages/English/Keyed/RM_TitanicCreatures.xml", "<RM_TitanicCorpseSite_Remaining>", "<RM_TitanicCorpseSite_Remainin>", "RM_TitanicCorpseSite_Remaining"),
+    ("translation key missing", "Languages/English/Keyed/RM_TitanicCreatures.xml", "<RM_TitanicCorpseSite_PaneTurning>", "<RM_TitanicCorpseSite_PaneTurnin>", "RM_TitanicCorpseSite_PaneTurning"),
     ("kernel imports Verse", "Source/Kernel/RM_TitanicKernel.cs", "using System;", "using System;\nusing Verse;", "tc-kernel"),
     ("kernel day length drifts", "Source/Kernel/RM_TitanicKernel.cs", "TicksPerDay = 60000;", "TicksPerDay = 24000;", "TicksPerDay"),
     ("crush damages inverted", "Source/Kernel/RM_TitanicKernel.cs", "CrushDamageLight = 20f;", "CrushDamageLight = 90f;", "light < heavy"),

@@ -3,7 +3,7 @@
 // (multiplies every case count; must be > 0), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME, where NAME is
 // any|full|boundary|symmetry|ledger|planner|items|root|cache|damage|hitbox|determinism (plants), tier|yield|crush|pool|visitors (titans) or
 // smash|smashstep|gates|titandeterminism (the seam) or clearing|line|lane|clearingdeterminism (titan breakthrough clearing) or
-// breadth|gap|table|sandwich|plug|monotone|restless|trench|wallsdeterminism or memo|heldprune (walls-and-slots decider memos) (big creatures vs walls and slots).
+// breadth|gap|table|sandwich|plug|monotone|restless|trench|pane|wallsdeterminism or memo|heldprune (walls-and-slots decider memos) (big creatures vs walls and slots).
 using System;
 using System.Linq;
 

@@ -24,7 +24,9 @@ CSPROJ = os.path.join(SELFTEST, "RimMandrakeHugeThings.SelfTest.csproj")
 
 
 def main(argv):
-    rc, rec = winbuild.stage_build(CSPROJ, stage_name="HugeThingsFuzzSelfTest")
+    # the "pane" family reads the shipped keyed texts: they are staged beside the sources
+    keyed = os.path.join(REPO, "src", "RimMandrake", "HugeThings", "Languages", "English", "Keyed")
+    rc, rec = winbuild.stage_build(CSPROJ, stage_name="HugeThingsFuzzSelfTest", extra_dirs=[keyed])
     if rc:
         print("selftest build FAILED")
         return rc

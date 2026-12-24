@@ -203,6 +203,16 @@ namespace RimMandrake.TitanicCreatures
             }
         }
 
+        /// <summary>From this share of the meat's fresh life on, the pane says the meat is turning (the player's last days to cut it).</summary>
+        private const float TurningFrom = 0.7f;
+
+        private bool MeatTurning()
+        {
+            var rot = meatRemaining > 0 ? meatDef?.GetCompProperties<CompProperties_Rottable>() : null;
+            return rot != null && rot.TicksToRotStart > 0 && meatRotProgress >= TurningFrom * rot.TicksToRotStart;
+        }
+
+        /// <summary>One click: what is left, in words, and who else is at it. The counts are on the card (SpecialDisplayStats).</summary>
         public override string GetInspectString()
         {
             var sb = new StringBuilder(base.GetInspectString());
@@ -210,16 +220,33 @@ namespace RimMandrake.TitanicCreatures
             {
                 sb.AppendLine();
             }
-            sb.Append("RM_TitanicCorpseSite_Source".Translate(sourceLabel));
-            sb.AppendLine();
-            sb.Append("RM_TitanicCorpseSite_Remaining".Translate(meatRemaining, leatherRemaining));
+            bool meat = meatRemaining > 0 && meatDef != null, hide = leatherRemaining > 0 && leatherDef != null;
+            string left = meat && MeatTurning() ? "RM_TitanicCorpseSite_PaneTurning"
+                : meat && hide ? "RM_TitanicCorpseSite_PaneMeatAndHide"
+                : meat ? "RM_TitanicCorpseSite_PaneMeatOnly" : "RM_TitanicCorpseSite_PaneHideOnly";
+            sb.Append(left.Translate(sourceLabel));
             int sc = scavengers.Count(p => CorpseSiteVisitors.AtSite(p, this)), cm = campers.Count(p => CorpseSiteVisitors.AtSite(p, this));
             if (sc + cm > 0)
             {
                 sb.AppendLine();
-                sb.Append("RM_TitanicCorpseSite_Visitors".Translate(sc, cm));
+                sb.Append((sc > 0 && cm > 0 ? "RM_TitanicCorpseSite_PaneBoth" : sc > 0 ? "RM_TitanicCorpseSite_PaneScavengers"
+                    : "RM_TitanicCorpseSite_PaneCamp").Translate());
             }
             return sb.ToString();
+        }
+
+        /// <summary>The card: the two pools and the visitors, as figures.</summary>
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry row in base.SpecialDisplayStats()) yield return row;
+            StatCategoryDef cat = StatCategoryDefOf.Building;
+            yield return new StatDrawEntry(cat, "RM_TitanicCorpseSite_CardMeat".Translate(), meatRemaining.ToString(),
+                "RM_TitanicCorpseSite_CardMeat_Desc".Translate(), 1980);
+            yield return new StatDrawEntry(cat, "RM_TitanicCorpseSite_CardLeather".Translate(), leatherRemaining.ToString(),
+                "RM_TitanicCorpseSite_CardLeather_Desc".Translate(), 1970);
+            int sc = scavengers.Count(p => CorpseSiteVisitors.AtSite(p, this)), cm = campers.Count(p => CorpseSiteVisitors.AtSite(p, this));
+            yield return new StatDrawEntry(cat, "RM_TitanicCorpseSite_CardVisitors".Translate(),
+                "RM_TitanicCorpseSite_CardVisitorsValue".Translate(sc, cm), "RM_TitanicCorpseSite_CardVisitors_Desc".Translate(), 1960);
         }
     }
 }

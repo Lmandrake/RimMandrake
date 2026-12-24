@@ -1275,10 +1275,14 @@ def wall_inspect_rows(s):
             s.row("A8_wall_line_t%d" % t, "A8", "UNMEASURED", "SITE", dict(why="wall not built"), "B3")
             continue
         up = stops_up_to(t, s.knobs["hold_line"])
-        lines = " ".join(s.inspect(thing["id"]))
-        want = ("Holds big creatures up to breadth %d" % up) if up >= 2 else "Too thin to hold a big creature"
-        s.row("A8_wall_line_t%d" % t, "A8", "PASS" if want in lines and ("(%d thick here)" % t) in lines else "FAIL", "MOD",
-              dict(want=want, thick=t, got=lines[-160:]), "B3")
+        # the wall's figure is a row of its card (the i button), read as one line by static WallLine; its one-click pane
+        # carries no figure of ours (the user, 2026-12-24: the breakdown is behind the i)
+        ok_w, card = s.static("WallLine", str(thing["id"]))
+        pane = " ".join(s.inspect(thing["id"]))
+        want = wall_line(up, t)
+        clean = "thick here" not in pane and "breadth" not in pane.lower()
+        s.row("A8_wall_line_t%d" % t, "A8", "PASS" if ok_w and card.strip() == want and clean else "FAIL", "MOD",
+              dict(want=want, thick=t, got=card[-160:], pane=pane[-160:], pane_clean=clean), "B3")
     s.clear(zone2)
     for slot in CAST:
         info = s.cast.live.get(slot) or {}
@@ -1288,22 +1292,28 @@ def wall_inspect_rows(s):
             continue
         want = creature_line(info["b"], info["p"], s.knobs, str(s.sget("breadth2BreakingEnabled")).lower() != "false")
         s.row("A8_creature_line_%s" % slot, "A8", "PASS" if line.strip() == want else "FAIL", "MOD",
-              dict(got=line, want=want, note="inspect_string of the pawn also carries it; static_call CreatureLine is the exact text"), "B3")
+              dict(got=line, want=want, note="the card rows of the creature as one line (static_call CreatureLine); the pane holds no figure"), "B3")
+
+
+def wall_line(up, thick):
+    """WallsSlotsUtility.WallLine in English: the wall's card row (Keyed RM_WallCard_*) and its thickness here."""
+    return "Holds huge creatures %s · %d thick here" % (("up to breadth %d" % up) if up >= 2 else "none", thick)
 
 
 def creature_line(b, p, knobs, b2_breaks):
-    """WallsSlotsUtility.CreatureLine in English (Keyed RM_WallsSlots_Part*): parts joined by ' · '."""
-    parts = ["Breadth %d (needs %d-wide gaps)" % (b, p)]
+    """WallsSlotsUtility.CreatureLine in English: the creature's card rows (Keyed RM_GiantCard_*), label and value, joined
+    by ' · ', without the restlessness row."""
+    parts = ["Breadth %d cells" % p]
     if p > 1:
-        parts.append("squeezes gaps of %d+" % min_squeeze(p))
+        parts.append("Squeezes through gaps of %d cells" % min_squeeze(p))
     hold = hold_thickness(b, knobs["hold_line"])
     if b >= 3 or (b == 2 and b2_breaks):
-        parts.append("breaks walls up to %d HP" % round(trample_budget(b, knobs["per"])))
+        parts.append("Walks through walls of up to %d hit points" % round(trample_budget(b, knobs["per"])))
         if hold > 1:
-            parts.append("smashes up to %d thick" % (hold - 1))
-        parts.append("stopped by %d thick" % hold)
+            parts.append("Smashes walls up to %d cells thick" % (hold - 1))
+        parts.append("Held by walls %d cells thick" % hold)
     else:
-        parts.append("stopped by any built wall")
+        parts.append("Held by walls any built wall")
     return " · ".join(parts)
 
 
@@ -1837,7 +1847,7 @@ def pen_runner(s, name, zone, inner, thick, fed, shot, granite=False):
         s.row(rid, "A5", "PASS" if ok else "FAIL", "MOD", dict(detail, bar="calm, fed, unconfined: stays; no wall dies"), "B7")
     elif name == "hungry_small":
         if rate is None or rest0 is None:
-            s.row(rid, "A5", "UNMEASURED", "HARNESS", dict(detail, why="Restless line unreadable (inspect 'Restless N%')"), "B7")
+            s.row(rid, "A5", "UNMEASURED", "HARNESS", dict(detail, why="Restless unreadable (static_call Restless)"), "B7")
         else:
             day = 60000.0
             expect_rate = (1 if confined else 0) + (1 if not fed else 0)
@@ -1864,11 +1874,7 @@ def pen_runner(s, name, zone, inner, thick, fed, shot, granite=False):
 
 def restless_of(s, pid):
     ok, txt = s.static("Restless", str(pid))
-    v = fnum(txt) if ok else None
-    if v is not None:
-        return v
-    m = re.search(r"Restless\s+(\d+)%", " ".join(s.inspect(pid)))
-    return int(m.group(1)) / 100.0 if m else None
+    return fnum(txt) if ok else None   # the meter is a card row; the pane says it in words only
 
 
 # ============================================================================ catalog, plan, verify lines
@@ -2132,7 +2138,6 @@ class FakeHugeGame(object):
                 lines.append("squeezing through a gap.")
             if p["state"] == "smash":
                 lines.append("smashing through Wall.")
-            lines.append("Restless %d%%" % int(p["restless"] * 100))
             return {"success": True, "things": [{"id": p["id"], "inspect": lines}]}
         for c, t in self.things.items():
             if t["id"] == str(thingIds):
@@ -2145,8 +2150,7 @@ class FakeHugeGame(object):
                     run_l += 1
                 th = run + run_l
                 up = stops_up_to(th)
-                line = ("Holds big creatures up to breadth %d (%d thick here)" % (up, th)) if up >= 2 else "Too thin to hold a big creature (%d thick here)" % th
-                return {"success": True, "things": [{"id": t["id"], "inspect": [line]}]}
+                return {"success": True, "things": [{"id": t["id"], "inspect": []}]}
         return {"success": True, "things": []}
 
     def t_j_static_call(self, type=None, method=None, args="", **kw):
@@ -2159,6 +2163,16 @@ class FakeHugeGame(object):
         if method == "Restless":
             p = self.pawns.get(str(args))
             return {"success": bool(p), "result": "%.4f" % p["restless"] if p else "error"}
+        if method == "WallLine":
+            for c, t in self.things.items():
+                if t["id"] == str(args):
+                    x, run, run_l = c[0], 1, 0
+                    while (x + run, c[1]) in self.things and self.things[(x + run, c[1])]["d"] == "Wall":
+                        run += 1
+                    while (x - run_l - 1, c[1]) in self.things and self.things[(x - run_l - 1, c[1])]["d"] == "Wall":
+                        run_l += 1
+                    return {"success": True, "result": wall_line(stops_up_to(run + run_l), run + run_l)}
+            return {"success": False, "error": "no thing"}
         if method == "CreatureLine":
             p = self.pawns.get(str(args))
             knobs = dict(hold_line=1.0, per=100.0)

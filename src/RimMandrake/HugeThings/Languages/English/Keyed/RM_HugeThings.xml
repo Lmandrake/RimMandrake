@@ -66,7 +66,7 @@
   <RM_HugeThings_RoofHp>    A wall holding up a roof counts its hit points x{0}</RM_HugeThings_RoofHp>
   <RM_HugeThings_RoofDamage>    and takes {0}% of each smash blow</RM_HugeThings_RoofDamage>
   <RM_HugeThings_Temperament>    Temperament: calm creatures do not break walls</RM_HugeThings_Temperament>
-  <RM_HugeThings_Temperament_Desc>A calm, fed creature goes round or squeezes rather than break anything, and never breaks out of a pen. Restlessness rises while it is shut in a small space (under 6 x its width squared cells) or hungry, and shows on its inspect panel; at 100%, or while fleeing, enraged or hunting, it breaks whatever the rules let it. Off: every big creature breaks walls whenever the detour slider says so.</RM_HugeThings_Temperament_Desc>
+  <RM_HugeThings_Temperament_Desc>A calm, fed creature goes round or squeezes rather than break anything, and never breaks out of a pen. Restlessness rises while it is shut in a small space (under 6 x its width squared cells) or hungry; its inspect panel says when it grows uneasy, and its information card shows the figure. At 100%, or while fleeing, enraged or hunting, it breaks whatever the rules let it. Off: every big creature breaks walls whenever the detour slider says so.</RM_HugeThings_Temperament_Desc>
   <RM_HugeThings_Breadth2>    Breadth 2 creatures (thrumbo class) break thin walls too</RM_HugeThings_Breadth2>
   <RM_HugeThings_Breadth2_Desc>On by default (owner ruling, 2026-10-18). Off: breadth 2 creatures only squeeze; every built wall stops them.</RM_HugeThings_Breadth2_Desc>
   <RM_HugeThings_TrenchStep>    Titans step over narrow trenches</RM_HugeThings_TrenchStep>
@@ -76,18 +76,48 @@
   <RM_WallsSlots_BacksOut>backs out of the gap</RM_WallsSlots_BacksOut>
   <RM_WallsSlots_BreaksThrough>breaks through</RM_WallsSlots_BreaksThrough>
   <RM_WallsSlots_Smashes>smashes at the wall</RM_WallsSlots_Smashes>
-  <RM_WallsSlots_Held>held by the wall ({0} thick)</RM_WallsSlots_Held>
+  <RM_WallsSlots_Held>held by the wall</RM_WallsSlots_Held>
   <RM_WallsSlots_GivesUp>gives up on the wall</RM_WallsSlots_GivesUp>
   <RM_WallsSlots_Restless>grows restless</RM_WallsSlots_Restless>
-  <RM_WallsSlots_PartBreadth>Breadth {0} (needs {1}-wide gaps)</RM_WallsSlots_PartBreadth>
-  <RM_WallsSlots_PartSqueeze>squeezes gaps of {0}+</RM_WallsSlots_PartSqueeze>
-  <RM_WallsSlots_PartBreaks>breaks walls up to {0} HP</RM_WallsSlots_PartBreaks>
-  <RM_WallsSlots_PartSmashes>smashes up to {0} thick</RM_WallsSlots_PartSmashes>
-  <RM_WallsSlots_PartStopped>stopped by {0} thick</RM_WallsSlots_PartStopped>
-  <RM_WallsSlots_PartStoppedAny>stopped by any built wall</RM_WallsSlots_PartStoppedAny>
-  <RM_WallsSlots_Restlessness>Restless {0}%</RM_WallsSlots_Restlessness>
-  <RM_WallsSlots_WallStops>Holds big creatures up to breadth {0} ({1} thick here)</RM_WallsSlots_WallStops>
-  <RM_WallsSlots_WallStopsNone>Too thin to hold a big creature ({0} thick here)</RM_WallsSlots_WallStopsNone>
+  <!-- One click on a huge creature: one mood's line, no figure (field guide "The text of one click"; the user, 2026-12-24).
+       The line is a witness: what a person standing there sees the creature do. It names no cause, no rule and no meter
+       (the user, the same day: the text must not read "like the creature was telling me the truth about itself and I was
+       some kind of ... expert"); those are on the card. {0} is the thickness of wall that holds it, as a word.
+       A giant's own mod may give it its own line for a mood with a key
+       RM_GiantVoice_<race defName>_<Calm|Uneasy|Restless|Breaking|Squeezing|Held>; a line that is only "-" means the giant
+       shows no line in that mood (a swimmer under the sand). These are the lines of a giant with none. -->
+  <RM_GiantPane_Calm>It is in no hurry. It goes round what stands in its way.</RM_GiantPane_Calm>
+  <RM_GiantPane_Calm_NoBreak>It is in no hurry. A built wall turns it aside.</RM_GiantPane_Calm_NoBreak>
+  <RM_GiantPane_Uneasy>It paces, and stops, and paces. It keeps turning toward the walls.</RM_GiantPane_Uneasy>
+  <RM_GiantPane_Restless>It has stopped going round things.
+A wall {0} deep might turn it.</RM_GiantPane_Restless>
+  <RM_GiantPane_Restless_NoBreak>It is roused, and tries every gap. A built wall still turns it.</RM_GiantPane_Restless_NoBreak>
+  <RM_GiantPane_Breaking>It is going through the wall.</RM_GiantPane_Breaking>
+  <RM_GiantPane_Squeezing>It is forcing its body through the gap, and the gap is giving.</RM_GiantPane_Squeezing>
+  <RM_GiantPane_Held>It leans on the wall and the wall holds. It has not gone away.</RM_GiantPane_Held>
+  <!-- The card (the i button) of a huge creature: the figures, one row each with its explanation. -->
+  <RM_GiantCard_Cells>{0} cells</RM_GiantCard_Cells>
+  <RM_GiantCard_CellsThick>{0} cells thick</RM_GiantCard_CellsThick>
+  <RM_GiantCard_HitPoints>{0} hit points</RM_GiantCard_HitPoints>
+  <RM_GiantCard_AnyWall>any built wall</RM_GiantCard_AnyWall>
+  <RM_GiantCard_Breadth>breadth</RM_GiantCard_Breadth>
+  <RM_GiantCard_Breadth_Desc>How wide a gap this creature needs to walk through freely. Its breadth is the square root of its body size, rounded ({0}); a creature that stands on more cells than that needs the wider gap ({1}).</RM_GiantCard_Breadth_Desc>
+  <RM_GiantCard_Squeeze>squeezes through gaps of</RM_GiantCard_Squeeze>
+  <RM_GiantCard_Squeeze_Desc>The narrowest gap it can force its body through: half its breadth, rounded up. It goes straight through, slowed, and is never stopped half way. Each step scrapes the built walls on both sides. A door is a gap only to a creature that can open it. A narrower gap is a wall to it.</RM_GiantCard_Squeeze_Desc>
+  <RM_GiantCard_WalksThrough>walks through walls of up to</RM_GiantCard_WalksThrough>
+  <RM_GiantCard_WalksThrough_Desc>A thin wall with no more hit points than this, counted through its whole thickness, breaks as the creature walks: it does not stop. A wall that holds up a roof counts for more. Natural rock is never broken.</RM_GiantCard_WalksThrough_Desc>
+  <RM_GiantCard_Smashes>smashes walls up to</RM_GiantCard_Smashes>
+  <RM_GiantCard_Smashes_Desc>A wall too strong to walk through and no thicker than this, the creature beats down: it stops and strikes, one blow as wide as its body each second, until the wall falls.</RM_GiantCard_Smashes_Desc>
+  <RM_GiantCard_HeldBy>held by walls</RM_GiantCard_HeldBy>
+  <RM_GiantCard_HeldBy_Desc>A built wall this thick stops the creature whatever the wall is made of. It tries, gives up, and looks for another way.</RM_GiantCard_HeldBy_Desc>
+  <RM_GiantCard_HeldByAny_Desc>This creature breaks no built wall. It can only walk or squeeze through gaps.</RM_GiantCard_HeldByAny_Desc>
+  <RM_GiantCard_Restless>restlessness</RM_GiantCard_Restless>
+  <RM_GiantCard_Restless_Desc>A calm, fed creature goes round walls or squeezes through gaps and breaks nothing. Restlessness rises while it is hungry, and while it is shut in a small space; each cause fills it in a day, and it falls again in two days with no cause. At 100%, or while it flees, hunts or is enraged, it breaks whatever the rows above let it break.</RM_GiantCard_Restless_Desc>
+  <!-- The card of a built wall. -->
+  <RM_WallCard_Holds>holds huge creatures</RM_WallCard_Holds>
+  <RM_WallCard_HoldsUpTo>up to breadth {0}</RM_WallCard_HoldsUpTo>
+  <RM_WallCard_HoldsNone>none</RM_WallCard_HoldsNone>
+  <RM_WallCard_Holds_Desc>The wall is {0} cells thick here, counted along its thinner way. A built wall stops a huge creature that is no broader than the wall is thick; the creature's own card gives its breadth. A thinner wall it walks through or smashes.</RM_WallCard_Holds_Desc>
   <RM_HugeThings_CorpseVisitorMeat>  Meat each scavenger or camper takes per day: {0} (provisional)</RM_HugeThings_CorpseVisitorMeat>
   <RM_HugeThings_CorpseScavengers>  Scavengers are drawn to the remains</RM_HugeThings_CorpseScavengers>
   <RM_HugeThings_CorpseScavengers_Desc>Once a day the remains may draw wild predators of this map's own biomes (never a titan). They eat from the meat pool while they stay near it, and they are dangerous to anyone harvesting. Off: nothing comes.</RM_HugeThings_CorpseScavengers_Desc>

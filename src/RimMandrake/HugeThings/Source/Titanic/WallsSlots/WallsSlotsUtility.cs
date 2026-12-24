@@ -492,29 +492,103 @@ namespace RimMandrake.TitanicCreatures
             if (lastScrape.Count > 4096) lastScrape.Clear();
         }
 
-        // ---- inspect lines ------------------------------------------------------------------------------------------------------
-        /// <summary>§5.9, the creature: "Breadth 4 (needs 4-wide gaps) · squeezes gaps of 2+ · breaks walls up to 400 HP · smashes up
-        /// to 3 thick · stopped by 4 thick".</summary>
+        // ---- the one-click text and the card rows ---------------------------------------------------------------------------
+        public static bool BreaksWalls(Pawn p)
+        {
+            int b = Breadth(p);
+            return b >= 3 || (b == 2 && RM_HugeThingsSettings.breadth2BreakingEnabled);
+        }
+
+        public static int HoldThickness(Pawn p) => WallsSlots.HoldThickness(Breadth(p), RM_HugeThingsSettings.holdLineFactor);
+
+        /// <summary>True while this creature stands held at a wall it tried and could not pass (the decider's memo, not yet expired).</summary>
+        public static bool IsHeld(Pawn p)
+        {
+            if (!AnyHeld || p?.Map == null) return false;
+            lock (heldGate)
+            {
+                heldScratch.Clear();
+                held.CellsFor(p.thingIDNumber, p.Map.uniqueID, Find.TickManager.TicksGame, TitanClearing.GiveUpMemoTicks, heldScratch);
+                return heldScratch.Count > 0;
+            }
+        }
+        private static readonly List<int> heldScratch = new List<int>();
+
+        public static GiantMood MoodOf(Pawn p)
+        {
+            JobDef j = p?.CurJobDef;
+            return GiantPane.Mood(j == RM_TitanicCreaturesDefOf.RM_TitanClearObstacle, j == RM_TitanicCreaturesDefOf.RM_TitanSqueeze,
+                IsHeld(p), FullRule(p), Restless(p));
+        }
+
+        /// <summary>The pane: one mood's line, in the creature's own voice when its mod gave it one (GiantPane's contract), else
+        /// this mod's. No figures, no rules: those are CardRows. {0} is the wall that holds it, as a word. Null when the giant's own
+        /// mod says that it shows no line in this mood (GiantPane.IsNoLine).</summary>
+        // ONE_CLICK_KEYS: RM_GiantPane_*, RM_GiantVoice_*
+        public static string PaneText(Pawn p)
+        {
+            GiantMood mood = MoodOf(p);
+            string hold = GiantPane.NumberWord(HoldThickness(p));
+            string own = GiantPane.OwnKey(p.def.defName, mood);
+            if (own.CanTranslate())
+            {
+                string line = own.Translate(hold);
+                return GiantPane.IsNoLine(line) ? null : line;
+            }
+            return GiantPane.GenericKey(mood, BreaksWalls(p)).Translate(hold);
+        }
+
+        /// <summary>The card (the i button): every figure the pane used to print, one row each with its explanation.</summary>
+        public static IEnumerable<StatDrawEntry> CardRows(Pawn p, float restless)
+        {
+            StatCategoryDef cat = RM_TitanicCreaturesDefOf.RM_HugeCreature;
+            int b = Breadth(p), pw = Passage(p), hold = HoldThickness(p);
+            yield return new StatDrawEntry(cat, "RM_GiantCard_Breadth".Translate(), "RM_GiantCard_Cells".Translate(pw),
+                "RM_GiantCard_Breadth_Desc".Translate(b, pw), 5060);
+            if (RM_HugeThingsSettings.SqueezeActive && pw > 1)
+                yield return new StatDrawEntry(cat, "RM_GiantCard_Squeeze".Translate(), "RM_GiantCard_Cells".Translate(WallsSlots.MinSqueeze(pw)),
+                    "RM_GiantCard_Squeeze_Desc".Translate(), 5050);
+            if (BreaksWalls(p))
+            {
+                yield return new StatDrawEntry(cat, "RM_GiantCard_WalksThrough".Translate(),
+                    "RM_GiantCard_HitPoints".Translate(WallsSlots.TrampleBudget(b, RM_HugeThingsSettings.trampleBudgetPerBreadth).ToString("0")),
+                    "RM_GiantCard_WalksThrough_Desc".Translate(), 5040);
+                if (hold > 1)
+                    yield return new StatDrawEntry(cat, "RM_GiantCard_Smashes".Translate(), "RM_GiantCard_CellsThick".Translate(hold - 1),
+                        "RM_GiantCard_Smashes_Desc".Translate(), 5030);
+                yield return new StatDrawEntry(cat, "RM_GiantCard_HeldBy".Translate(), "RM_GiantCard_CellsThick".Translate(hold),
+                    "RM_GiantCard_HeldBy_Desc".Translate(), 5020);
+            }
+            else
+                yield return new StatDrawEntry(cat, "RM_GiantCard_HeldBy".Translate(), "RM_GiantCard_AnyWall".Translate(),
+                    "RM_GiantCard_HeldByAny_Desc".Translate(), 5020);
+            if (RM_HugeThingsSettings.TemperamentActive)
+                yield return new StatDrawEntry(cat, "RM_GiantCard_Restless".Translate(), restless.ToStringPercent("0"),
+                    "RM_GiantCard_Restless_Desc".Translate(), 5010);
+        }
+
+        /// <summary>The card rows of a creature as one line, for a live proof to read by jawa/static_call (the pane holds no figure
+        /// any more): "Breadth 6 cells · Squeezes through gaps of 3 cells · ...", without the restlessness meter (static Restless).</summary>
         public static string CreatureLine(Pawn p)
         {
-            int b = Breadth(p), pw = Passage(p);
-            var parts = new List<string> { "RM_WallsSlots_PartBreadth".Translate(b, pw) };
-            if (RM_HugeThingsSettings.SqueezeActive && pw > 1) parts.Add("RM_WallsSlots_PartSqueeze".Translate(WallsSlots.MinSqueeze(pw)));
-            int hold = WallsSlots.HoldThickness(b, RM_HugeThingsSettings.holdLineFactor);
-            bool breaks = b >= 3 || (b == 2 && RM_HugeThingsSettings.breadth2BreakingEnabled);
-            if (breaks)
-            {
-                parts.Add("RM_WallsSlots_PartBreaks".Translate(WallsSlots.TrampleBudget(b, RM_HugeThingsSettings.trampleBudgetPerBreadth).ToString("0")));
-                if (hold > 1) parts.Add("RM_WallsSlots_PartSmashes".Translate(hold - 1));
-                parts.Add("RM_WallsSlots_PartStopped".Translate(hold));
-            }
-            else parts.Add("RM_WallsSlots_PartStoppedAny".Translate());
+            var parts = new List<string>();
+            foreach (StatDrawEntry row in CardRows(p, 0f))
+                if (row.LabelCap != "RM_GiantCard_Restless".Translate().CapitalizeFirst()) parts.Add(row.LabelCap + " " + row.ValueString);
             return string.Join(" · ", parts);
         }
 
-        /// <summary>§5.9, the wall: the thickness of the run of wall it belongs to here (the thinner of its two straight runs
-        /// through this cell, any material, roof not counted) and the widest creature that holds back.</summary>
+        /// <summary>The wall's card row as one line, for a live proof: "Holds huge creatures up to breadth 3 · 3 thick here".</summary>
         public static string WallLine(Building b)
+        {
+            StatDrawEntry row = WallRow(b, out int t);
+            return row.LabelCap + " " + row.ValueString + " · " + t + " thick here";
+        }
+
+        public static StatDrawEntry WallRow(Building b) => WallRow(b, out _);
+
+        /// <summary>§5.9, the wall, on its card and never in its pane: the thickness of the run of wall it belongs to here (the
+        /// thinner of its two straight runs through this cell, any material, roof not counted) and the widest creature it holds back.</summary>
+        public static StatDrawEntry WallRow(Building b, out int thickness)
         {
             Map map = b.Map;
             int Run(int dx, int dz)
@@ -533,7 +607,10 @@ namespace RimMandrake.TitanicCreatures
             }
             int t = Math.Min(Run(1, 0), Run(0, 1));
             int up = WallsSlots.StopsUpTo(t, RM_HugeThingsSettings.holdLineFactor);
-            return up >= 2 ? "RM_WallsSlots_WallStops".Translate(up, t) : "RM_WallsSlots_WallStopsNone".Translate(t);
+            thickness = t;
+            return new StatDrawEntry(StatCategoryDefOf.Building, "RM_WallCard_Holds".Translate(),
+                up >= 2 ? "RM_WallCard_HoldsUpTo".Translate(up) : "RM_WallCard_HoldsNone".Translate(),
+                "RM_WallCard_Holds_Desc".Translate(t), 1990);
         }
     }
 }

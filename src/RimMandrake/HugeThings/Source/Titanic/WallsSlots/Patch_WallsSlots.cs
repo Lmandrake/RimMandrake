@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using RimMandrake.HugeThings;
 
@@ -20,20 +22,20 @@ namespace RimMandrake.TitanicCreatures
     }
 
     /// <summary>
-    /// §5.9: a built wall's inspect panel says how wide a creature its run of wall holds back ("Holds big creatures up to breadth
-    /// 3 (3 thick here)"). Inspect-only, never a ground marker (his 2026-10-12 Q4 is about markers). Only impassable, non-rock
-    /// buildings, only while the rule is on.
+    /// §5.9: a built wall's CARD (the i button) says how wide a creature its run of wall holds back. It was a line on every wall's
+    /// one-click pane until 2026-12-24 (the user: the pane keeps atmosphere and a sprinkling of critical information; the
+    /// breakdown is behind the i). Only impassable, non-rock buildings, only while the rule is on.
     /// </summary>
-    [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetInspectString))]
-    internal static class Patch_WallInspect_WallsSlots
+    [HarmonyPatch(typeof(Building), nameof(Building.SpecialDisplayStats))]
+    internal static class Patch_WallCard_WallsSlots
     {
-        private static void Postfix(ThingWithComps __instance, ref string __result)
+        private static IEnumerable<StatDrawEntry> Postfix(IEnumerable<StatDrawEntry> __result, Building __instance)
         {
-            if (!RM_HugeThingsSettings.WallsSlotsActive) return;
-            if (!(__instance is Building b) || !b.Spawned || b.def.passability != Traversability.Impassable) return;
-            if (b.def.building == null || b.def.building.isNaturalRock || b is Building_TrunkBlocker || !b.def.destroyable) return;
-            string line = WallsSlotsUtility.WallLine(b);
-            __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
+            foreach (StatDrawEntry row in __result) yield return row;
+            Building b = __instance;
+            if (!RM_HugeThingsSettings.WallsSlotsActive || b == null || !b.Spawned || b.def.passability != Traversability.Impassable) yield break;
+            if (b.def.building == null || b.def.building.isNaturalRock || b is Building_TrunkBlocker || !b.def.destroyable) yield break;
+            yield return WallsSlotsUtility.WallRow(b);
         }
     }
 }

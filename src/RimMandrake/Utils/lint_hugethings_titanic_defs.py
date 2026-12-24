@@ -107,7 +107,8 @@ def main(argv):
     for p in glob.glob(os.path.join(mod, "Languages", "*", "Keyed", "*.xml")):
         keyed += read(p)
     code = "\n".join(read(p) for p in glob.glob(os.path.join(src, "**", "*.cs"), recursive=True) if os.sep + "SelfTest" + os.sep not in p)
-    for k in sorted(set(re.findall(r'"(RM_Titanic\w+)"\s*\.Translate', code))):
+    # a key picked by a ?: stands apart from its .Translate(): every "RM_TitanicCorpseSite_<Name>" literal is a key too
+    for k in sorted(set(re.findall(r'"(RM_Titanic\w+)"\s*\.Translate', code)) | set(re.findall(r'"(RM_TitanicCorpseSite_\w+)"', code))):
         n["keys"] += 1
         if f"<{k}>" not in keyed:
             E("tc-keys", f'"{k}".Translate() has no <{k}> in Languages/*/Keyed (the game shows the raw key)')
