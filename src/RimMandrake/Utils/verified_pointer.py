@@ -65,6 +65,8 @@ RULES_OF = {"src/RimMandrake/Utils/ops_watch_rules.json": ("src/RimMandrake/Util
             "src/RimMandrake/rimflow/testing_policy.json": ("src/RimMandrake/rimflow/testing_policy.py",),
             "src/RimMandrake/rimflow/list_dispatch.json": ("src/RimMandrake/rimflow/list_dispatch.py",),
             "src/RimMandrake/rimflow/modledger.json": ("src/RimMandrake/rimflow/modledger.py",),
+            "src/RimMandrake/Utils/mod_roadmap.json": ("src/RimMandrake/Utils/mod_roadmap.py",),
+            "src/RimMandrake/Utils/mod_roadmap.html": ("src/RimMandrake/Utils/mod_roadmap.py",),
             "src/RimMandrake/rimflow/dispatcher_schedule.json": ("src/RimMandrake/rimflow/dispatcher.py",
                                                                  "src/RimMandrake/rimflow/seat_restart.py")}
 # budget: danger=a hung git call holds a tick's sync; ends no work: the call fails and the sync says so; longest=2.5 s

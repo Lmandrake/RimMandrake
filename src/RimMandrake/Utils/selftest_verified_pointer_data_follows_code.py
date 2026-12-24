@@ -88,6 +88,21 @@ def main():
     check(why is None, "no refusal for the dispatcher/schedule change (%r)" % why)
     check(dj in want, "dispatcher_schedule.json is held when dispatcher.py, one of its readers, changed (got %s)"
           % sorted(want))
+
+    # 2026-12-23: the public mod roadmap stood still for 24 minutes: the held mod_roadmap.py read the new plan, KeyError.
+    rp, rj, rh = ("src/RimMandrake/Utils/mod_roadmap." + x for x in ("py", "json", "html"))
+    for rel in (rp, rj, rh):
+        put(repo, rel, "old\n")
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "pointer three")
+    pointer = git(repo, "rev-parse", "HEAD")
+    put(repo, rj, "new\n")
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "plan only")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None and rj not in want, "a hand edit of the roadmap plan alone stays at HEAD (got %s)" % sorted(want))
+    put(repo, rp, "new\n"); put(repo, rh, "new\n")
+    git(repo, "add", "-A"); git(repo, "commit", "-qm", "roadmap code, plan and template")
+    want, why = VP._wanted(repo, pointer, git(repo, "rev-parse", "HEAD"))
+    check(why is None and {rp, rj, rh} <= set(want), "the roadmap's plan and template are held with its code (got %s)" % sorted(want))
     print("FAIL" if FAILS else "PASS", "selftest_verified_pointer_data_follows_code")
     return 1 if FAILS else 0
 

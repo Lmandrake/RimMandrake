@@ -432,8 +432,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   `read-tree -m -u` wrote `d56dcaeba2`'s files (`design.md`, `acts.jsonl`, `snapshot.json`, `OWNER.jsonl`,
   `UNSEATED.jsonl`) into `.git/index` and the worktree while `reset --mixed` failed under `HEAD` `70648074da`, wedging
   `/home/mandrake/rm/dispatch` 73 commits behind (`OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW`).
-- **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (today
-  `ops_watch_rules.json`, read by `ops_watch.py`) takes the pointer's bytes while its code is held back, so old code
+- **runner_clone_holds_rules_with_their_code.** A rules file named in `verified_pointer.RULES_OF` (for example
+  `ops_watch_rules.json`, read by `ops_watch.py`, and the plan and template of `mod_roadmap.py`) takes the pointer's bytes while its code is held back, so old code
   never reads new rules. A change of the rules alone stays the newest. Such a file holds no pause and no hold.
 - **runner_sync_is_one_command.** `verified_pointer.py sync <clone>` runs `seat_sync.py` on a marked clone, so
   `land.sh` and the tick keep the overlay. The
