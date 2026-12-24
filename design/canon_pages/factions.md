@@ -1,0 +1,134 @@
+# The thirteen factions
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The player's own clan is in `jawa_clan.md`; the Rakata and the Forgotten Arsenal are in `deep_history.md`; the Rust Cathedral is in `biome_rust_cathedral.md`. Other pages: `INDEX.md`.
+
+## All of them
+
+- There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]
+- The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:362] [CANON:373-386]
+- On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]
+- How each people celebrates, guards, shares or shuts away its water defines its settlements more than anything else. Drinking water that nobody defends is very rare in the wild. [FWORDS:50-52]
+- Poisoning a settlement's aquifer is a high crime: every settlement turns against the one who did it. [FWORDS:55-56]
+- Each faction holds its own technology, and its gates open on goods from that faction. Beside those are common technology, the Jawa's own specialities, and things that only the ship can release. [FWORDS:12-14]
+- Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]
+- Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
+- Feuds between factions that their stories name are fiction only; the game has no mechanism for them. [FACTIONS:208-210]
+- No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
+- The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]
+- The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
+- The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]
+
+## The Galactic Empire
+
+- The occupier: procedural, not hateful. One Empire, one Emperor. It is always the clan's enemy. [FACTIONS:33-37]
+- It has three seats on the surface, by his order; the rest of its reach is from orbit. It holds the ground under the sun. [FWORDS:73] [FACTIONS:38-39]
+- Its escalation is not only more troopers: it is more kinds of raid, rising fast until the clan moves. It always starts with probes that can be evaded. [FWORDS:74-75]
+- It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]
+- It pays no ransom: it retrieves or erases. [FACTIONS:40]
+- Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
+- In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone, and watches their ammunition run out. [FWORDS:76-78]
+
+## The Hutt Cartel
+
+- Wealthy, decentralised, transactional; a cutthroat place. The eight palaces of the greater Hutts each stand beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]
+- Each palace is named for its lord: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Mokka's palace has no well. [FACTIONS:44-48] [FWORDS:90]
+- The eleven lesser holdings hold no water and sell a service: tolls, markets, kennels, waystations, vaults, the casino, the spicehouse. [FACTIONS:47-50]
+- They own the only door off the world that is not Imperial. [FACTIONS:50-52]
+- The clan stole the ship from their yard. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54]
+- They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]
+- The Hutts press debts and favours on everyone, hard. The clan's debt for the ship is for sale. [FWORDS:57-58] [QWORDS:16-17]
+- The Kiln was once the most powerful Hutt settlement on the planet. It crossed the wrong syndicate, and a great thermal detonator in a cargo took out the whole area, to this day. [FWORDS:91-93]
+- Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]
+
+## The Homestead Defense League
+
+- The most numerous people and the least organised: decent, tired, badly armed moisture farmers, libertarian by temper. They never raid. [FACTIONS:57-59] [FWORDS:15-16]
+- Their faith is guilt: the water was given, then withdrawn, and they deserved it. [FACTIONS:60-61]
+- If they must, they defend themselves with utility droids that fight badly beside them. [FWORDS:21-23]
+- A rare Jedi may shelter quietly among them. He teaches nothing about lightsabers; nobody does. [FACTIONS:61-62] [FWORDS:113-114]
+
+## The Deep Desert Tribes
+
+- Tusken-style raiders, hostile and dangerous to anyone on the roads or in the sands. They live only in the deep sands, far from every settlement and from each other, and build no roads. [FWORDS:135] [FWORDS:128-129]
+- Their faith has two sides. Water is life and holiness, the priest's side. Fire is the warrior's and hunter's side: fire lit on the Pyrelands burns away the life and shows the food. They do not farm; they reap the flames. [FWORDS:121-126]
+- What does not belong (settlements, vehicles, offworlders) burns too. What belongs regrows; what does not feeds the soil as ash. They live on sand because sand does not burn. [FWORDS:122-127]
+- In the Pyrelands they are calmer, because the place is sacred. Watch them and do not confront them; offer trade and leave them their share. [FWORDS:135-138]
+- A crew that picks scorchfruit during one of their events is warned, then driven off; that is a defence of the fruit, not a raid. An open attack on them brings raids in return. [FWORDS:130-132]
+- When they come, they line up and start a wall of fire toward the camp, hostile or not. A crew that puts the fire out becomes their enemy; a crew that shares the harvest and lets it burn is tolerated. [FWORDS:139-141]
+- Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]
+- Only Star Wars peoples are among them. [FWORDS:133-134]
+
+## The Free Droid Enclaves
+
+- Battle droids who woke and decided that they belong to themselves. All are escaped droids. They repair each other and cannot build more. [FACTIONS:89-90] [FWORDS:181-183]
+- One group lives in the Rust Cathedral: fouling it, worshipping it, building more, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]
+- The other fled into the cold dark of the night side. They make fuel and sell it to the Junkers through long pipes that they must keep running, and it feels to them like having a master again. [FWORDS:151-154]
+- A restraining bolt is slavery to them: every bolt the clan uses, on any droid, costs their goodwill. Wiping a memory is worse to them than killing. [FWORDS:146-147] [FACTIONS:92-93]
+- They do not raid the clan unless it is in their territory and already their enemy. [FWORDS:26]
+- They began hostile, because Jawa enslave and sell droids; the theft of the ship from the Hutts made them neutral. [FWORDS:148-149]
+- The building of droids is theirs to give: the clan earns it from them as a reward. [FWORDS:155-156]
+
+## The Wildsteam Clan
+
+- A forest people on the wrong planet, bound to a few springs, who hold every living thing as kin. The name is the mist off cool springs, never steam machines. [FACTIONS:98-101]
+- Terrible at home and nearly useless far from water. They raid slavers to free slaves. They are a friendly ally. [FACTIONS:102-104]
+- Their island is a kind of prison colony where they try to reform violent offenders. [FWORDS:163-164]
+- Nexu are their combat pets, and the bearded troll is their half-thinking guardian. [FWORDS:67]
+
+## The Deepwater Compact
+
+- Amphibian holders of the deep water that renews: the aquifers. They sell to everyone, the Empire too, and cutting off anyone's water costs their goodwill. They never raid. [FACTIONS:106-110]
+- Their doctrine of Balance is a Mon Calamari doctrine that the Quarren are made to hold. [FACTIONS:111-112]
+- No exact words of his about this faction are on record. [FWORDS:176]
+
+## The Geonosian Foundry Hive
+
+- One faction on two sites. At the Ore Seams the queen would not leave when the mining company pulled out: a hive whose work is unfinished cannot stop. On the Plateau a splinter colony worships the machinery of the Rust Cathedral and has failed for nine years to reach it. [FACTIONS:115-121]
+- It fails because they are organic and the Cathedral is not. They are worshippers cast off by a god that prefers its pets, the droids. [FACTIONS:121-126]
+- They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134]
+- They are workers left behind by a factory installation, not a whole society. Geonosians do not understand politics at all. [FWORDS:183-184] [FWORDS:180]
+
+## The Ascendant Helix
+
+- A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]
+- Refused by the woken Rakata, they turn to what destroyed them: "If you will not share your wisdom and power, then I will learn from what destroyed you." [FACTIONS:150-153]
+- Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
+- They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
+- At the Ashfall Research Base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
+- They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]
+
+## The Blackstar Company
+
+- One outfit, never a word for all pirates: professionals under a Code, hostile when someone paid them and never otherwise. [FACTIONS:165-170]
+- They exchange prisoners and take no money for them. To capture a Mandalorian bounty hunter and then free him is the way to their regard. [FACTIONS:169-170] [FWORDS:200]
+- They have jump packs. [FWORDS:201]
+
+## The Jawa Trade Moot
+
+- The player's own people at the scale of a nation. Its Jawa are kin: to enslave one is the clan's own taboo. The Moot ransoms generously and remembers. [FACTIONS:173-175]
+- On the ship the Moot is torn in public: "Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?" In secret it finds ways to trade with the ship all the same. [FACTIONS:176-179]
+- When the clan's work on the urns is known, the Moot becomes the network that finds urns. [FACTIONS:181-185]
+- The Moot loves droids of every kind and buys and sells them. [FWORDS:27]
+
+## The Junkers
+
+- Rich in bad water: the seas at the terminator cannot be drunk, and distilling costs much fuel. So they are a nation of fuel first, and fuel is mostly what they sell. [FWORDS:214-216]
+- They weld their own people into warcaskets, a small spaceship as a person: slow in thought, slow in motion, very dangerous, with bursting flame, toxic spew, razor saws and coarse laughter. [FWORDS:216-219]
+- Two kinds wear the caskets. Passive scavengers were sealed in against their will after hard times, mostly for good. Elite hostiles are honoured, a little mad, and eager to fight. Both travel in their trade caravans. [FWORDS:230-232]
+- Only Junkers have caskets. A Jawa could wear only a scavenged one. [FACTIONS:200-201] [FWORDS:221]
+- They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]
+- They do not know that the Rust Cathedral is alive. [FWORDS:228-229]
+
+## Who owns which guns
+
+- Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]
+
+## Keys
+
+| key | file |
+|---|---|
+| FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
+| CANON | `infrastructure/state/canon.yml` |
+| FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
+| QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
+| XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |

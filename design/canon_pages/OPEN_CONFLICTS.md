@@ -29,3 +29,5 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - The same file named RimWorld 1.6. The game is on RimWorld 1.7.
 - `design/Jawa/reconciled_lore/02_world.md` spelled the Grey Sea "Gray". The shipped name is the Grey Sea.
 - `infrastructure/state/canon.yml` records "the Five Founders" aboard the save of 2026-09-12. That is a dated record and it stays. The founders are six: his card of 2026-12-20.
+- `design/Jawa/reconciled_lore/03_deep_history.md` said that mechanoids stay in the raid roster in full (rulings of 2026-08-15 and 2026-08-20). His ruling of 2026-09-10 denies random mechanoid raids everywhere (`design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md`). The line now says so.
+- `design/Jawa/reconciled_lore/04_factions.md` said that the Junkers run no caravans and are a source of loot, not a market. His words of 2026-08-30 (they are a fuel-first nation, "and that's mostly what they sell") and of 2026-10-09 ("You can see both in their trade caravans") say otherwise. The line now says so.

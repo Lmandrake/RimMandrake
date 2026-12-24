@@ -118,8 +118,8 @@ hidden. Build detail: `worldbuilding/ANCIENTS_AS_RAKATA_SPEC.md`.
 `FactionDef Mechanoid`, relabelled — **a class of thing, not an army**:
 self-replicating Rakatan defensive systems, buried by sand, still guarding
 fortified vaults. Legibility is the design: it guards a perimeter, it does not
-hunt. Mechanoids stay in the raid roster in full [owner 2026-08-15, 2026-08-20
-— twice ruled against emptying it]; the emphasis belongs at the vaults.
+hunt. No storyteller rolls a mechanoid raid anywhere on the planet [owner 2026-09-10,
+`worldbuilding/mechanoid_biome_presence_draft.md`]; their violence is a provoked response.
 Lore wall: Arsenal mechanoids are ancient self-replicating tech, **utterly
 incompatible with modern droid parts** — the boundary between mechanoids and
 droids (`08_droids.md`).

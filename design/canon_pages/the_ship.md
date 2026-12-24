@@ -30,7 +30,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - What returns only repairs her factory modules. It never builds new ones: "Can't scale beyond ship... just restore it." [SHIP:102-104]
 - The modules wake in one fixed order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [SHIP:104-106]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
-- A memory, when it returns, is a page in a book with torn edges and no count. No sealed part of the hull opens with it. [SWORDS:147-149]
+- PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:147-149]
 
 ## What marks her
 

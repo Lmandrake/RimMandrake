@@ -40,13 +40,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Everything the Forsaken left is still carrying out its last instruction: the machines, the sleepers and the ship. That is the theme. [HIST:107-109]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
 - A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:215-219]
-- The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:144-149]
+- The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The vaults and the Forgotten Arsenal
 
 - A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:131-133]
 - The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:118-121]
-- The mechanoids still raid as in the base game. [HIST:121-122]
+- No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]
 - Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:123-125]
 
 ## Keys
@@ -55,3 +55,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 |---|---|
 | HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
+| MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |

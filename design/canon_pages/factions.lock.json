@@ -1,0 +1,1165 @@
+{
+ "page": "factions.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]",
+   "sources": {
+    "FACTIONS:3-7": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "Canon count: **13** — 8 authored `Jawa_*` FactionDefs + 5 vessels reskinned",
+      "(`Empire`, `OutlanderCivil`, `TribeCivil`, `Pirate`, `Mechanoid`)",
+      "(`canon.yml > factions`). Twelve carry dossiers and settlements; the Forgotten",
+      "Arsenal is the thirteenth, hidden. The Unbound Hive was **cut** as a faction",
+      "(its insects remain in the world). Engine fields: `worldbuilding/FACTION_SPEC.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:362] [CANON:373-386]",
+   "sources": {
+    "CANON:362": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  total: 96"
+     ]
+    },
+    "CANON:373-386": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  by_faction:",
+      "    OutlanderCivil: 27",
+      "    RUT_Jawa_HuttCartel: 12",
+      "    RUT_Jawa_WildsteamClan: 9",
+      "    TribeCivil: 9",
+      "    RUT_Jawa_FreeDroidEnclaves: 7",
+      "    RUT_Jawa_AscendantHelix: 7",
+      "    RUT_Jawa_DeepwaterCompact: 6",
+      "    RUT_Jawa_GeonosianFoundryHive: 5",
+      "    Pirate: 4",
+      "    RUT_Jawa_Junkers: 4",
+      "    Empire: 3",
+      "    RUT_Jawa_IndigenousTribes: 2",
+      "    PlayerColony: 1"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]",
+   "sources": {
+    "FACTIONS:12-13": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "The organising idea of the faiths [2026-08-14]: **on a world with a face that",
+      "never turns from the sun, every religion is a position on the light.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How each people celebrates, guards, shares or shuts away its water defines its settlements more than anything else. Drinking water that nobody defends is very rare in the wild. [FWORDS:50-52]",
+   "sources": {
+    "FWORDS:50-52": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on water: \"how each race celebrates, protects, shared, or isolates its water is the most defining characteristic of",
+      "  the faction architecture and settlement design. It should be exceptionally rare to have an undefended potable water source in the",
+      "  wilderness.\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`, as are the next four)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Poisoning a settlement's aquifer is a high crime: every settlement turns against the one who did it. [FWORDS:55-56]",
+   "sources": {
+    "FWORDS:55-56": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02: \"Poisoning a settlement's acquifer should be a High Crime, making ALL the settlements turn against you. Something",
+      "  unthinkable and eventually reload-worthy. Unless they like to be hated I guess.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each faction holds its own technology, and its gates open on goods from that faction. Beside those are common technology, the Jawa's own specialities, and things that only the ship can release. [FWORDS:12-14]",
+   "sources": {
+    "FWORDS:12-14": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-01: \"Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the",
+      "  factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus",
+      "  items only the ship can release.\" (ledger, `TECHPRINT_FACTION_GATING_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]",
+   "sources": {
+    "FWORDS:34-35": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-11, on what visitors do at a fence: \"Any of these depending on the faction. Faction dominates. Attack negotiate",
+      "  threaten complain or just hover nearby and wait and sneak.\" (ledger, the giant plants cards)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]",
+   "sources": {
+    "FWORDS:47": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-10, on raiders: \"Yes they steal everything, and there are also stealing raids.\" (ledger)"
+     ]
+    },
+    "FWORDS:49": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-15, on raiders: \"that oppress with left-behind threats and marks for future attacks\" (ledger)"
+     ]
+    },
+    "FWORDS:38": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-15, **by card**: a raider's mark left standing brings that faction's next raid sooner or bigger."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Feuds between factions that their stories name are fiction only; the game has no mechanism for them. [FACTIONS:208-210]",
+   "sources": {
+    "FACTIONS:208-210": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "- Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔",
+      "  Hutt, Moot↔Junkers, etc.) are **fiction-only in v1** — no engine mechanism",
+      "  exists and none may be invented."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]",
+   "sources": {
+    "FWORDS:20-27": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-06, on droids: \"The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and",
+      "  the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility",
+      "  droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military",
+      "  droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves",
+      "  up against the enemy or their structures. Many traders will come with protocol droids to help them with communication",
+      "  and trade advantage (there should be real trade advantage to having a protocol droid with you, dangerous not to). Then",
+      "  there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies.",
+      "  And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. [...] Oh, and there's the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]",
+   "sources": {
+    "FWORDS:83-84": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on paperwork in place of a fight: \"Wait, this is GREAT! The Jawa don't enter the settlements with their massive ship,",
+      "  they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]",
+   "sources": {
+    "FACTIONS:62-64": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "a survivor of the broken Rebel cell. **The Rebel Alliance exists here only in",
+      "the past tense** [owner 2026-08-12]: no Rebel faction, settlements or raids; its",
+      "surplus gear turns up on the Junkers and the Homestead and in Hutt weapon lots."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]",
+   "sources": {
+    "FACTIONS:217-221": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "- **Force powers are v2 in their entirety** (VPE out of the list); Jedi/Sith",
+      "  pawn kinds still ship and field no powers. The pale tree grants no Force ability",
+      "  in campaign v1 [owner 2026-12-01]. Lightsabers are v1 (weapons, not",
+      "  powers) [owner 2026-08-20]. **Miraluka are gone completely, every version**",
+      "  [owner 2026-08-20]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The occupier: procedural, not hateful. One Empire, one Emperor. It is always the clan's enemy. [FACTIONS:33-37]",
+   "sources": {
+    "FACTIONS:33-37": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**1 · Galactic Empire.** The occupier: procedural, not hateful. Vanilla `Empire`",
+      "reskinned — one Empire, one Emperor (Palpatine, `Jawa_Empire_Leader`);",
+      "`OuterRim_GalacticEmpire`'s FactionDef is cut once-and-for-all while its MOD",
+      "stays as the gear/xenotype donor [owner 2026-08-28]. **Permanent enemy** — the",
+      "Royalty questline deliberately goes dark. ~3 surface seats; the rest is orbital"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It has three seats on the surface, by his order; the rest of its reach is from orbit. It holds the ground under the sun. [FWORDS:73] [FACTIONS:38-39]",
+   "sources": {
+    "FWORDS:73": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-23: \"Only three, as I requested, not a gap.\" (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` section 7)"
+     ]
+    },
+    "FACTIONS:38-39": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "fiction; reach is mostly orbital (the pursuit timer, `01_campaign.md`). Holds",
+      "the subsolar ground. Ion EMPLACEMENTS are Imperial anti-ship tech"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its escalation is not only more troopers: it is more kinds of raid, rising fast until the clan moves. It always starts with probes that can be evaded. [FWORDS:74-75]",
+   "sources": {
+    "FWORDS:74-75": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-27: \"Escallation isn't just 'more troopers' it's more kinds of raids that rapidly escalate until you move. Always",
+      "  start with probes that can be evaded.\" (ticket `EMPIRE_ESCALATION_LADDER_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]",
+   "sources": {
+    "FWORDS:20-21": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-06, on droids: \"The Empire will use Droids in their attacks. Stormtroopers + Attack Droids working together (and",
+      "  the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It pays no ransom: it retrieves or erases. [FACTIONS:40]",
+   "sources": {
+    "FACTIONS:40": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "[owner 2026-08-29]. Capture economy: no ransom — retrieves or erases."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]",
+   "sources": {
+    "FWORDS:83-86": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on paperwork in place of a fight: \"Wait, this is GREAT! The Jawa don't enter the settlements with their massive ship,",
+      "  they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just",
+      "  offered should be possible interactions. The locals might even cheer your resistance if you do, or just laugh. No such thing as binary",
+      "  \"angry/content\" town moods, make it interesting!\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the Tibanna plot the Empire comes to hold the tibanna harvest over everyone, and watches their ammunition run out. [FWORDS:76-78]",
+   "sources": {
+    "FWORDS:76-78": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-07: \"it should then be the Empire who now holds the tibanna harvest over the heads of all, watching their",
+      "  ammunition slowly run out with a smart grin. The situation must resolve soon or those who resist will have no guns to",
+      "  speak back\" (ledger, `TIBANNA_EMBARGO_PLOT_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wealthy, decentralised, transactional; a cutthroat place. The eight palaces of the greater Hutts each stand beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]",
+   "sources": {
+    "FACTIONS:43-47": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: the 8 palaces of the greater Hutts",
+      "(Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo",
+      "the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) each sit",
+      "BESIDE an oasis, never on it, so the player can always reach the water — Mokka",
+      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water"
+     ]
+    },
+    "FWORDS:94": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-24: \"you can raid the well without besieging the town\" (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` section 7)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each palace is named for its lord: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Mokka's palace has no well. [FACTIONS:44-48] [FWORDS:90]",
+   "sources": {
+    "FACTIONS:44-48": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "(Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo",
+      "the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) each sit",
+      "BESIDE an oasis, never on it, so the player can always reach the water — Mokka",
+      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water",
+      "and sell a service (tolls, markets, kennels, waystations, vaults, the casino,"
+     ]
+    },
+    "FWORDS:90": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-22: \"The Hutt settlements that are on oasis should all be named (Hutt Lord's name)'s Palace.\" (ledger, `HUTT_LORDS_AND_POSTS_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The eleven lesser holdings hold no water and sell a service: tolls, markets, kennels, waystations, vaults, the casino, the spicehouse. [FACTIONS:47-50]",
+   "sources": {
+    "FACTIONS:47-50": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water",
+      "and sell a service (tolls, markets, kennels, waystations, vaults, the casino,",
+      "the spicehouse, the skimhouse) — so Hutt rank reads from the map [owner",
+      "2026-08-24]. They also own and the only non-Imperial orbital"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They own the only door off the world that is not Imperial. [FACTIONS:50-52]",
+   "sources": {
+    "FACTIONS:50-52": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "2026-08-24]. They also own and the only non-Imperial orbital",
+      "node — the door off-world. The Jawa stole the Utinni from their salvage yard:",
+      "strongly negative, recoverable — they want the ship back and they want paying."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan stole the ship from their yard. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54]",
+   "sources": {
+    "FACTIONS:51-54": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "node — the door off-world. The Jawa stole the Utinni from their salvage yard:",
+      "strongly negative, recoverable — they want the ship back and they want paying.",
+      "A Hutt never appears in a raid group. **Permanent slavers** (the Jawa are slave",
+      "*traders* — the moral separation, both ways [owner 2026-08-19]). Always pays"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]",
+   "sources": {
+    "FACTIONS:53-55": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "A Hutt never appears in a raid group. **Permanent slavers** (the Jawa are slave",
+      "*traders* — the moral separation, both ways [owner 2026-08-19]). Always pays",
+      "ransom for its own."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutts press debts and favours on everyone, hard. The clan's debt for the ship is for sale. [FWORDS:57-58] [QWORDS:16-17]",
+   "sources": {
+    "FWORDS:57-58": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02, on debts and favours: \"This is required for the Hutt dealings, so no reason you can't enter into this state with others.",
+      "  The hutt's just aim at it aggressively, offer it.\""
+     ]
+    },
+    "QWORDS:16-17": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- The same day, about 11:56 AM PST, on the Factions card THE HUTT BOOK he picked \"The debt is for sale\"",
+      "  (`../Factions/ANSWERS.md`, answer 6)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Kiln was once the most powerful Hutt settlement on the planet. It crossed the wrong syndicate, and a great thermal detonator in a cargo took out the whole area, to this day. [FWORDS:91-93]",
+   "sources": {
+    "FWORDS:91-93": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-23: \"'The Kiln' was an old Hutt settlement, the most powerful on the planet, but they messed with the wrong crime",
+      "  syndicate and ended up with a massive Thermal Detonator released in a cargo shipment, taking out the entire area to",
+      "  this day.\" (`design/Jawa/worldbuilding/faction_roster_v2.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]",
+   "sources": {
+    "XWORDS:33": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-10-01, typed: \"Your idea for the hoist should be repurposed. Inhabited locations ijnhutt territories that are slave pits. You can sell any slave to the pit and the characters walk them over and lower them down the pit. Also has slaves already down there in an oubliette that cannot get out. Will also pay for unconscious beasts even if not tamed. Slave put fodder for the arenas. Could also have dungeon entrances that support this joist up and down. Now I'm wondering if we can have a universal cool new mechanic be the ships's houst. A cargo device that is universal for vertical cargo movement. Could be a unique gravship component in this campaign. Reuse it all over the place. Send this idea out for deep planning, then get gpt commentary on how to next it and all the differentnusefulnplot moments it might help in. I named two here. Could we even incorporate a lottery in the hutt trading areas like that cool old catapult idea from the ancients rimworld expansion mod in their vault? Replaced what you sent with items of similar value. Lots of possibilities here. Just have to be careful we don't get caught in endless animation development.\""
+     ]
+    },
+    "XWORDS:36": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- Cards, 2026-10-01 (the design's section 6): colonists may ride the hoist awake; a ship part, plus fixed hoists built into sites, and players do not build fixed hoists; the pit buys slaves, knocked-out beasts (tame or not) and unenslaved prisoners, for silver; the lottery takes a house cut, and slaves and beasts may be staked; the arena is offstage for now."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The most numerous people and the least organised: decent, tired, badly armed moisture farmers, libertarian by temper. They never raid. [FACTIONS:57-59] [FWORDS:15-16]",
+   "sources": {
+    "FACTIONS:57-59": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**3 · Homestead Defense League.** The most numerous, least centralised: decent,",
+      "tired, badly armed moisture farmers on vaporator trickle (manufactured water —",
+      "exempt from the defended-source rule). `raidsForbidden` as mechanism. Their"
+     ]
+    },
+    "FWORDS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-20: \"Do consider the different faction personalities. Folks in the Hutt org should make sense in a pretty",
+      "  terrible, cutthroat place. The moisture farmers are libertarian and generally pretty decent. Things like that.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their faith is guilt: the water was given, then withdrawn, and they deserved it. [FACTIONS:60-61]",
+   "sources": {
+    "FACTIONS:60-61": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "guilt-theology: the water was withdrawn, and the withdrawal was deserved.",
+      "Capture: morally ugly excellence. A rare Jedi may quietly shelter among them —"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If they must, they defend themselves with utility droids that fight badly beside them. [FWORDS:21-23]",
+   "sources": {
+    "FWORDS:21-23": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  the occasional Sith wielding a lightsabre). If they must, the Moisture Farmers will defend themselves with utility",
+      "  droids also trying to fight alongside (badly). The Hutts mostly rely on muscle but could easily have some military",
+      "  droids they purchased. Junkers might have one or two atrocious, clumsy droids spewing fire and able to blow themselves"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A rare Jedi may shelter quietly among them. He teaches nothing about lightsabers; nobody does. [FACTIONS:61-62] [FWORDS:113-114]",
+   "sources": {
+    "FACTIONS:61-62": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "Capture: morally ugly excellence. A rare Jedi may quietly shelter among them —",
+      "a survivor of the broken Rebel cell. **The Rebel Alliance exists here only in"
+     ]
+    },
+    "FWORDS:113-114": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-03: \"the future Jedi will be among the moisture farmers but they won't be teaching how to make lightsabers. Nobody",
+      "  will.\" (ledger, `RESEARCH_TREE_NORMALIZATION_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Tusken-style raiders, hostile and dangerous to anyone on the roads or in the sands. They live only in the deep sands, far from every settlement and from each other, and build no roads. [FWORDS:135] [FWORDS:128-129]",
+   "sources": {
+    "FWORDS:135": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-12-18: \"They absolutely are Tusken-style raiders, hostile and dangerous to any on the roads or in the desert sands."
+     ]
+    },
+    "FWORDS:128-129": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-24: \"dwell within the sands only, very far from any other settlement and each other… they prefer the deep desert",
+      "  locations and are very private.\" And: \"they do not build roads\" (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` section 7)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their faith has two sides. Water is life and holiness, the priest's side. Fire is the warrior's and hunter's side: fire lit on the Pyrelands burns away the life and shows the food. They do not farm; they reap the flames. [FWORDS:121-126]",
+   "sources": {
+    "FWORDS:121-126": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-30: \"Keep everything water-priest (life and sacredness). But then there is the Warrior/Hunter side, and that is the",
+      "  Fire. the Fire is lit on the Pyrelands to burn away the life and reveal the food: take the scorched fruits and seeds that",
+      "  remain and move on. That may also include settlements, vehicles, and offworlders who do not belong here. Shoot/kill/burn",
+      "  what lay before you and drink in the rewards. If they belong here, they will regrow by themselves again. If they do",
+      "  not... then their ash enriches the soil for the next harvest. Strike 'farmers' from the name. They do not farm. But they",
+      "  do reap the flames.\" And: \"It also explains why they feel comfortable living on the sand: it doesn't burn. That's"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What does not belong (settlements, vehicles, offworlders) burns too. What belongs regrows; what does not feeds the soil as ash. They live on sand because sand does not burn. [FWORDS:122-127]",
+   "sources": {
+    "FWORDS:122-127": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  Fire. the Fire is lit on the Pyrelands to burn away the life and reveal the food: take the scorched fruits and seeds that",
+      "  remain and move on. That may also include settlements, vehicles, and offworlders who do not belong here. Shoot/kill/burn",
+      "  what lay before you and drink in the rewards. If they belong here, they will regrow by themselves again. If they do",
+      "  not... then their ash enriches the soil for the next harvest. Strike 'farmers' from the name. They do not farm. But they",
+      "  do reap the flames.\" And: \"It also explains why they feel comfortable living on the sand: it doesn't burn. That's",
+      "  safety.\" (`infrastructure/state/canon.yml`, deep_desert_tribes)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the Pyrelands they are calmer, because the place is sacred. Watch them and do not confront them; offer trade and leave them their share. [FWORDS:135-138]",
+   "sources": {
+    "FWORDS:135-138": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-12-18: \"They absolutely are Tusken-style raiders, hostile and dangerous to any on the roads or in the desert sands.",
+      "  However, in the Pyrelands, their nature changes into one that's a bit more calm and peaceful due to the sacred nature of",
+      "  where they are. [...] It's part of their religion.\" (`design/Jawa/worldbuilding/biomes/the_pyrelands.md` section 8)",
+      "- 2026-11-13: \"learning to watch rather than confront. Offer trade and leave them their share, and you'll be ok.\" (ledger)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew that picks scorchfruit during one of their events is warned, then driven off; that is a defence of the fruit, not a raid. An open attack on them brings raids in return. [FWORDS:130-132]",
+   "sources": {
+    "FWORDS:130-132": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-05: \"If you try to pick the scorchfruit during one of their events, they issue warnings, then attack to drive you",
+      "  away (not a full blown raid, just defense of the fruit). [...] Attacking them overtly makes them raid you back of course,",
+      "  and they may continue to do so later.\" (ledger, `PYRELANDSMECHANICS_DESIGN_FIRST_TOUCH`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When they come, they line up and start a wall of fire toward the camp, hostile or not. A crew that puts the fire out becomes their enemy; a crew that shares the harvest and lets it burn is tolerated. [FWORDS:139-141]",
+   "sources": {
+    "FWORDS:139-141": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-02: \"Superb! When their raids show up, have them line up and start a Wall of Fire right at the players, even if they're not",
+      "  hostile. It's just what they do. If the players try to put out the fire they become hostile. If they share in the harvest but don't",
+      "  put out fire, they are tolerated. Alien culture and values for the win.\" (`design/Jawa/worldbuilding/review/proposal_suite_review.decisions.json`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]",
+   "sources": {
+    "FACTIONS:74-75": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "farming sacrilege, **offworld technology abhorrent — destroyed, not used**",
+      "(doctrinal, not primitive: they descend from a spacefaring people). Short raid"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only Star Wars peoples are among them. [FWORDS:133-134]",
+   "sources": {
+    "FWORDS:133-134": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-12-01: \"there should be no Impids in the Desert Tribes faction [...] That was a mistake, only Star Wars races should be",
+      "  present.\" (ledger, `RIMMANDRAKE_REMOVE_IMPIDS_FROM_DESERT_TRIBES_ONLY_STAR_WARS_RACES`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Battle droids who woke and decided that they belong to themselves. All are escaped droids. They repair each other and cannot build more. [FACTIONS:89-90] [FWORDS:181-183]",
+   "sources": {
+    "FACTIONS:89-90": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "dependency that feels like having a master again. Battle droids who woke up and decided they belong",
+      "to themselves. Settle where organics cannot: Cathedral ground, volcanic seats,"
+     ]
+    },
+    "FWORDS:181-183": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-26: \"NOBODY currently mass produces droids on this planet. And I'm now ruling a cool change. The Genosians know HOW",
+      "  To mass produce (the factory tech) and the droids NEED it (don't currently have it, are just repairing each other) but want",
+      "  it badly. They are all escaped droids. But the Genosians don't currently have the resources or capacity to use that tech"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One group lives in the Rust Cathedral: fouling it, worshipping it, building more, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]",
+   "sources": {
+    "FWORDS:150-151": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-30: \"Those in the Rust Cathedral poisoning it, worshiping it, building more, and learning ancient tech from the",
+      "  whispered voices deep in the old machinery [...] Then there are the droids who fled deep into the cold dark of the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The other fled into the cold dark of the night side. They make fuel and sell it to the Junkers through long pipes that they must keep running, and it feels to them like having a master again. [FWORDS:151-154]",
+   "sources": {
+    "FWORDS:151-154": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  whispered voices deep in the old machinery [...] Then there are the droids who fled deep into the cold dark of the",
+      "  nightside. [...] Not a great existence, but they have learned to generate fuel they sell to the Junkers via long-distance",
+      "  pipes they keep running... at the cost of their customers becoming their slave masters if they are sloppy, and it feels",
+      "  like they have a master again (emotionally displeasing).\" (`infrastructure/state/canon.yml`, free_droid_enclaves)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A restraining bolt is slavery to them: every bolt the clan uses, on any droid, costs their goodwill. Wiping a memory is worse to them than killing. [FWORDS:146-147] [FACTIONS:92-93]",
+   "sources": {
+    "FWORDS:146-147": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-13: \"We should drop faction goodwill every time we use a restraint bolt, to the independent droid faction, whether",
+      "  it's on one of their droids or not. It's slavery to them.\" (`restraining_bolt_doctrine.md`)"
+     ]
+    },
+    "FACTIONS:92-93": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "at a source they cannot drink. **Restraining bolts are slavery; memory erasure",
+      "is worse than killing** — the goodwill mechanic. They judge rather than raid: they raid you only when you are in their territory and already their enemy [owner 2026-09-06]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They do not raid the clan unless it is in their territory and already their enemy. [FWORDS:26]",
+   "sources": {
+    "FWORDS:26": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  there's the free droid enclave. They won't raid you unless you're in their territory and have already made them enemies."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They began hostile, because Jawa enslave and sell droids; the theft of the ship from the Hutts made them neutral. [FWORDS:148-149]",
+   "sources": {
+    "FWORDS:148-149": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-19, on why they start neutral: \"They were hostile due to Jawa tendency to enslave and sell droids, but then they",
+      "  stole the ship and angered the Hutts\" (`design/concepts/RustCathedral/rewrite_choices.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The building of droids is theirs to give: the clan earns it from them as a reward. [FWORDS:155-156]",
+   "sources": {
+    "FWORDS:155-156": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-03: \"the droid building tech should be droid faction owned. The Jawa should only have low tier repair and",
+      "  reconstruction and maintenance. Construction is definitely a faction reward.\" (ledger, `RESEARCH_TREE_NORMALIZATION_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A forest people on the wrong planet, bound to a few springs, who hold every living thing as kin. The name is the mist off cool springs, never steam machines. [FACTIONS:98-101]",
+   "sources": {
+    "FACTIONS:98-101": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**6 · Wildsteam Clan.** ⚠️ The name is the mist off cool upland springs — NOT",
+      "steam tech [owner 2026-08-29]. A forest people on the wrong planet, hard-sited",
+      "to the few springs, holding a covenant that treats every living thing as kin",
+      "(the wildpods included; killing one requires a rite). Devastating at home,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Terrible at home and nearly useless far from water. They raid slavers to free slaves. They are a friendly ally. [FACTIONS:102-104]",
+   "sources": {
+    "FACTIONS:102-104": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "near-useless expeditionary (elevated thirst is the leash). Runs Liberation",
+      "raids against slavers — keeping Wildsteam slaves invites them. Friendly ally.",
+      "Keeps the VFES flamer turret [owner 2026-08-29]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their island is a kind of prison colony where they try to reform violent offenders. [FWORDS:163-164]",
+   "sources": {
+    "FWORDS:163-164": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-18, on their island: \"Island exception, AND it's kind of a prison colony where they try to reform violent",
+      "  offenders\" (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` section 7)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nexu are their combat pets, and the bearded troll is their half-thinking guardian. [FWORDS:67]",
+   "sources": {
+    "FWORDS:67": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  nexu \"combat pets of the Wildsteam\"; bearded troll \"Semi-sentient guardian used by Wildsteam\"; animus vox \"sold as a pet by the Helix"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Amphibian holders of the deep water that renews: the aquifers. They sell to everyone, the Empire too, and cutting off anyone's water costs their goodwill. They never raid. [FACTIONS:106-110]",
+   "sources": {
+    "FACTIONS:106-110": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**7 · Deepwater Compact.** Amphibian water monopolists; the Balance is secular",
+      "and enforced — **they sell to everyone, the Empire included**, and interrupting",
+      "ANYONE's water costs their goodwill: the campaign's central dilemma. They hold",
+      "the deep renewable water — the aquifers — not every wet tile (W6); their",
+      "purification monopoly is their reason to exist (W5). `raidsForbidden` — wardens"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their doctrine of Balance is a Mon Calamari doctrine that the Quarren are made to hold. [FACTIONS:111-112]",
+   "sources": {
+    "FACTIONS:111-112": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "dehydrate off-water and both of you know it. Internal fracture: the Balance is",
+      "a Mon Calamari doctrine the Quarren are required to hold. Prompt, capped,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No exact words of his about this faction are on record. [FWORDS:176]",
+   "sources": {
+    "FWORDS:176": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- No exact words of his about this faction were found. That is a gap, not a sign that he agrees with everything written."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One faction on two sites. At the Ore Seams the queen would not leave when the mining company pulled out: a hive whose work is unfinished cannot stop. On the Plateau a splinter colony worships the machinery of the Rust Cathedral and has failed for nine years to reach it. [FACTIONS:115-121]",
+   "sources": {
+    "FACTIONS:115-121": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**8 · Geonosian Foundry Hive.** One faction, two sites [owner 2026-08-17]: the",
+      "**Ore Seams** (bought whole by a silicax concern a century ago; when the",
+      "company pulled out the queen would not leave — *that refusal IS Meckgin*: a",
+      "hive whose work is unfinished cannot stop) and the **Plateau** (a splinter",
+      "colony worshipping the Rust Cathedral's machinery, nine years trying to",
+      "commune with it, and failing — and the failure has ONE cause [owner",
+      "2026-09-04]: **they are organic, and the Cathedral is not.** It has no time"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It fails because they are organic and the Cathedral is not. They are worshippers cast off by a god that prefers its pets, the droids. [FACTIONS:121-126]",
+   "sources": {
+    "FACTIONS:121-126": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "2026-09-04]: **they are organic, and the Cathedral is not.** It has no time",
+      "for any other race, period; it favors the Droids as echoes of itself. The",
+      "Geonosians — hive-minds who love to build, longing for exactly such a god —",
+      "are **cast-off worshipers, cultists to an ambivalent god that prefers its",
+      "pets**, and the pets are, to Geonosian eyes, infuriatingly crude). When the",
+      "urn secret propagates they bid heavily for antiquities too, but **they have"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are formally allied with the Free Droid Enclaves, and trade with them. They do not trade with the clan at the start. Prisoners become labour. [FACTIONS:129-134]",
+   "sources": {
+    "FACTIONS:129-134": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "the end of the world. **Formally ALLIED with the Free Droid Enclaves, with",
+      "trade** — the cruellest ground on the planet is the one place with a",
+      "functioning peace, and allying with the god's favored pets is the closest to",
+      "the god the Hive has ever been allowed. No trade with the player at start;",
+      "no ransom, no rescue; prisoners become labour. **The Alliance arc** [owner",
+      "2026-09-04]: unsung and desperate, they will trade a powerful protected base"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They are workers left behind by a factory installation, not a whole society. Geonosians do not understand politics at all. [FWORDS:183-184] [FWORDS:180]",
+   "sources": {
+    "FWORDS:183-184": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  it badly. They are all escaped droids. But the Genosians don't currently have the resources or capacity to use that tech",
+      "  at their current limited faction level (themselves left behind workers from a factory installation, not a full society),"
+     ]
+    },
+    "FWORDS:180": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-04: \"Geonosians just don't understand politics at all.\" (`design/Jawa/canon_reintegration_plan.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]",
+   "sources": {
+    "FACTIONS:139-143": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**9 · Ascendant Helix.** A small, obscenely wealthy gene-cult: the body is a",
+      "rough draft, the species a project, and the supremacy points INWARD at its own",
+      "manufactured underclass (the Made). It does not raid; it **retrieves**. Sited",
+      "on the bioweapon biomes because the living residue is the only surviving",
+      "specimen of the Assailant's craft. **Their blood is real and their kinship is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Refused by the woken Rakata, they turn to what destroyed them: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" [FACTIONS:150-153]",
+   "sources": {
+    "FACTIONS:150-153": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "denied, distant grandchildren** — and the rejection is the wound that turns",
+      "them, after the Reclamation fails, to the Assailants' residue in so many",
+      "words: *\"If you will not share your wisdom and power, then I will learn from",
+      "what destroyed you.\"* They buy every antiquity offered, paying MORE for"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]",
+   "sources": {
+    "FWORDS:192": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-12: \"But it also DID work... they can walk past the Mechanoids with impudence (or so it seems).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]",
+   "sources": {
+    "FACTIONS:153-155": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "what destroyed you.\"* They buy every antiquity offered, paying MORE for",
+      "unread pieces (a child would want the reading), brute-forcing a canon",
+      "engineered to resist exactly that. Containment response is a standing pawn"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "At the Ashfall Research Base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]",
+   "sources": {
+    "FACTIONS:156-161": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "group. Escaped Assets are hunted alive. **The Overdrive** [owner 2026-09-06,",
+      "`OCULAR_OVERDRIVE_SITE_1`]: their in-faction name for the Contagion and their",
+      "program at the **Ashfall Research Base**",
+      "(`worldbuilding/ashfall_research_base.md`) — actively modifying the weapon to",
+      "make it more robust and productive, at the risk of unleashing it planet-wide;",
+      "the base's datafiles are where the forged-adoption reveal lives, and the siding"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]",
+   "sources": {
+    "FWORDS:194-195": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-06, on droid minds: \"Helix might be able to, but they have no interest in Droids other than as disposable research",
+      "  assistants.\" (`design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md`, ruling 6)"
+     ]
+    },
+    "FWORDS:67-68": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  nexu \"combat pets of the Wildsteam\"; bearded troll \"Semi-sentient guardian used by Wildsteam\"; animus vox \"sold as a pet by the Helix",
+      "  faction\"; corellian hound \"Used as domesticated dog alternative everywhere\"; behemoth \"huuuge trader pack animal\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One outfit, never a word for all pirates: professionals under a Code, hostile when someone paid them and never otherwise. [FACTIONS:165-170]",
+   "sources": {
+    "FACTIONS:165-170": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "**10 · Blackstar Company.** One dangerous person with a name — **one outfit,",
+      "never a genus** [ruled 2026-08-22]; the vanilla `Pirate` vessel keeps",
+      "`permanentEnemy` for the raid economy, but the fiction is professionals under",
+      "the Code: a broken contract is the only true death. No money ransom — honored",
+      "prisoner EXCHANGES; freeing a Named Hunter is the only lever on a permanent",
+      "enemy. Hostile when someone paid them; never otherwise."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They exchange prisoners and take no money for them. To capture a Mandalorian bounty hunter and then free him is the way to their regard. [FACTIONS:169-170] [FWORDS:200]",
+   "sources": {
+    "FACTIONS:169-170": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "prisoner EXCHANGES; freeing a Named Hunter is the only lever on a permanent",
+      "enemy. Hostile when someone paid them; never otherwise."
+     ]
+    },
+    "FWORDS:200": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-09: \"Capturing then freeing a mandalorian bounty hunter is the preferred way.\" (ledger, `BESKAR_ARMORER_QUEST_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They have jump packs. [FWORDS:201]",
+   "sources": {
+    "FWORDS:201": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-11-25: \"The Blackstar faction definitely has jump packs (it is canon lore that Mandalorians have jump packs).\" (ledger,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The player's own people at the scale of a nation. Its Jawa are kin: to enslave one is the clan's own taboo. The Moot ransoms generously and remembers. [FACTIONS:173-175]",
+   "sources": {
+    "FACTIONS:173-175": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "`05_the_clan.md`. Trade Moot pawns are kin: enslaving them is the taboo the",
+      "colony itself feels; the Moot ransoms generously and REMEMBERS, both ways.",
+      "**On the ship, publicly ambivalent** [owner 2026-09-04]: \"Look, you're kin,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the ship the Moot is torn in public: \"Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?\" In secret it finds ways to trade with the ship all the same. [FACTIONS:176-179]",
+   "sources": {
+    "FACTIONS:176-179": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "but WTF are you doing in that huge ship attracting Empire and Hutt hatred?!",
+      "Stay away please... unless it's safe right now?\" — and then, secretly, the",
+      "Moot finds ways to trade with the ship anyway: kinship among the Jawa IS",
+      "respected and protected, so long as it doesn't cost them publicly and bring"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the clan's work on the urns is known, the Moot becomes the network that finds urns. [FACTIONS:181-185]",
+   "sources": {
+    "FACTIONS:181-185": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "clan's urn project becomes known, the Moot is the **urn-finders' network** —",
+      "kin caravans surface pieces below market (\"a page in strange hands is a debt",
+      "on the whole clan\"), covert at first (night caravans, dead drops),",
+      "normalizing as the clan's standing grows. The Moot finds; it does not mint.",
+      ""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Moot loves droids of every kind and buys and sells them. [FWORDS:27]",
+   "sources": {
+    "FWORDS:27": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  And of course the Trade Moot loves droids of all kinds and buys/sells them, just like you. [...] Oh, and there's the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rich in bad water: the seas at the terminator cannot be drunk, and distilling costs much fuel. So they are a nation of fuel first, and fuel is mostly what they sell. [FWORDS:214-216]",
+   "sources": {
+    "FWORDS:214-216": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-30: \"A blend of (1) and (2). They are rich in BAD water (terminator seas are not potable themselves) and it takes a",
+      "  lot of fuel to distill it. So they are a fuel-first nation and that's mostly what they sell, mining the edge of the dark",
+      "  and the edge of potable water to produce products to sell via their bolted-together, kludgey, dangerous tech... and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They weld their own people into warcaskets, a small spaceship as a person: slow in thought, slow in motion, very dangerous, with bursting flame, toxic spew, razor saws and coarse laughter. [FWORDS:216-219]",
+   "sources": {
+    "FWORDS:216-219": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "  and the edge of potable water to produce products to sell via their bolted-together, kludgey, dangerous tech... and",
+      "  stuffing their own people into those machines and welding them there for their mini-spaceship-as-a-person warcaskets. Slow",
+      "  thinking, slow moving, extremely dangerous, and usually accompanied by bursting flames, toxic spew, buzzing razor saws, and",
+      "  coarse laughter. Space orcs rebranded as industrial factory workers gone amok via lord of the flies.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Two kinds wear the caskets. Passive scavengers were sealed in against their will after hard times, mostly for good. Elite hostiles are honoured, a little mad, and eager to fight. Both travel in their trade caravans. [FWORDS:230-232]",
+   "sources": {
+    "FWORDS:230-232": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-10-09, on the people in welded suits: \"there are both kinds. Passive scavengers are often unwillingly done to Junker",
+      "  society members fallen onto rough times and usually irreversible. Elite Hostiles are celebrated members of society who are a",
+      "  bit psychotic and too eager for conflict. You can see both in their trade caravans.\" (ledger)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only Junkers have caskets. A Jawa could wear only a scavenged one. [FACTIONS:200-201] [FWORDS:221]",
+   "sources": {
+    "FACTIONS:200-201": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "SALVAGERS_FOLD_JUNKERS`); caskets are Junker-exclusive by construction.",
+      "Dedicated Turrets quartet + big flamers are theirs [owner 2026-08-29]."
+     ]
+    },
+    "FWORDS:221": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-11: \"a Jawa could only wear a scavenged suit, and even then that's a hilarious image and too cool to say no to.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They dump severe toxic waste into the dead sarlacc called the Gaping Doom, and sell the right to dump there. The build-up threatens the world. [FWORDS:223-225]",
+   "sources": {
+    "FWORDS:223-225": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-09-09: \"'The Gaping Doom' [...] This is the dead sarlacc that they've been dumping severe toxic waste into (and selling",
+      "  that right to anyone who has garbage to haul), causing a world-threatening buildup of dangerous chemical, nuclear, and",
+      "  exotic energies.\" (ledger, `GAPING_DOOM_SITE_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They do not know that the Rust Cathedral is alive. [FWORDS:228-229]",
+   "sources": {
+    "FWORDS:228-229": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- No date on the page: \"absolutely cut that the Junkers know the rust cathedral is alive or wants the crystals. That is late",
+      "  game lore only.\" (`design/Jawa/worldbuilding/mindstone_arc_legends.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]",
+   "sources": {
+    "FACTIONS:222-227": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "- Turret ownership at normalization [owner 2026-08-29]: ion emplacements =",
+      "  Empire; tesla + railgun = Ascendant Helix; Dedicated Turrets quartet =",
+      "  Junkers; gravitic pieces = Cradle/Rakatan ruins and Forsaken vaults; bio",
+      "  spitters = Geonosian Hive; ballista = Deep Desert Tribes; uranium slug =",
+      "  Homestead; beam/graser/incinerator complexes = Hutt Cartel; anticraft caster",
+      "  = the Utinni. Full assignment: `worldbuilding/review/turret_register.json`."
+     ]
+    }
+   }
+  }
+ ]
+}

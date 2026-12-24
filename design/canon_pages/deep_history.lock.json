@@ -1,6 +1,13 @@
 {
  "page": "deep_history.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T05:28:54Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says \"Rakata\"; a Jawa, a Hutt or an Imperial clerk says \"the Forsaken\". All written text of the game follows this. [HIST:5-8]",
@@ -363,11 +370,12 @@
    }
   },
   {
-   "statement": "The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:144-149]",
+   "statement": "The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]",
    "sources": {
-    "FACTIONS:144-149": {
+    "FACTIONS:143-149": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
+      "specimen of the Assailant's craft. **Their blood is real and their kinship is",
       "forged** [owner 2026-09-04]: a diluted thread of genuine descent persists —",
       "Rakata who adapted by merging with other races — but the woken ancestors no",
       "longer respect or value what they became, and the Helix spliced recovered",
@@ -400,19 +408,26 @@
       "`FactionDef Mechanoid`, relabelled — **a class of thing, not an army**:",
       "self-replicating Rakatan defensive systems, buried by sand, still guarding",
       "fortified vaults. Legibility is the design: it guards a perimeter, it does not",
-      "hunt. Mechanoids stay in the raid roster in full [owner 2026-08-15, 2026-08-20"
+      "hunt. No storyteller rolls a mechanoid raid anywhere on the planet [owner 2026-09-10,"
      ]
     }
    }
   },
   {
-   "statement": "The mechanoids still raid as in the base game. [HIST:121-122]",
+   "statement": "No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]",
    "sources": {
-    "HIST:121-122": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+    "MECH:46": {
+     "file": "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md",
      "text": [
-      "hunt. Mechanoids stay in the raid roster in full [owner 2026-08-15, 2026-08-20",
-      "— twice ruled against emptying it]; the emphasis belongs at the vaults."
+      "**Random mechanoid raids: DENY everywhere.** The Scarlands sheet states the law of the"
+     ]
+    },
+    "MECH:50-52": {
+     "file": "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md",
+     "text": [
+      "rolling a raid. Under this doctrine mechanoid violence reaches the player only as",
+      "scripted/provoked response: Cathedral trespass, war-lab breach, Deeps mining, Forge-tower",
+      "or Scald-tower assault. This is also the cheap doctrine to enforce (see MECHANISM: a"
      ]
     }
    }

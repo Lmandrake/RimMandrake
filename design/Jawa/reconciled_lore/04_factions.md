@@ -195,7 +195,7 @@ The bottom of the scrap heap given weapons and a grudge;
 scavengers who arrive second and kill whoever arrived first, welded into
 warcaskets cut off other people's bodies. No doctrine, only the ladder; a
 casket is a biography; no funerals, because a corpse is stock. Hostile on
-sight, bribable, no caravans — a loot source, not a market. **One casket
+sight, bribable; their trade caravans sell fuel [owner 2026-10-09]. **One casket
 faction**: Odyssey's Salvagers are folded in (`canon.yml > ruled >
 SALVAGERS_FOLD_JUNKERS`); caskets are Junker-exclusive by construction.
 Dedicated Turrets quartet + big flamers are theirs [owner 2026-08-29].
