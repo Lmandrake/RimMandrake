@@ -57,9 +57,12 @@ namespace RimMandrake.SouthDrawsFront
         // that animal.
         public const float StackShare = 0.4f;
         public const float PawnMeshLift = 0.0018292684f;   // MeshMakerPlanes.BackLiftAmount: a pawn mesh's north edge
-        public const float OverPlantFloor = 0.5f;   // of one row above the animal
-        public const float OverPlantBand = 0.4f;    // spread over OverPlantRows rows, so two such plants keep their order
-        public const float OverPlantRows = 32f;
+        public const float OverPlantFloor = 0.45f;  // of one row above the animal
+        public const float OverPlantBand = 0.5f;    // spread over OverPlantRows rows, so two such plants keep their order
+        public const float OverPlantRows = 20f;
+        // A row of that spread holds the plant's copy, its snow and another mod's veil over both, in this order. On a 250-deep
+        // map a third of it is 1e-5: 2.5 steps of the depth buffer (3.9e-6, above). Under one step the order would be chance.
+        public const float SnowRows = 1f / 3f, VeilRows = 2f / 3f;
         public const float OverPlantMinRows = 0.5f; // the plant's cell centre must lie at least this far south of the animal
 
         /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
@@ -169,10 +172,29 @@ namespace RimMandrake.SouthDrawsFront
         /// of that animal, under the next row's animal, and the more southern of two such plants higher.</summary>
         public static float OverPlantAltitude(float animalY, float plantZ, float animalZ, bool overlay, int mapSizeZ)
         {
-            float rows = animalZ - plantZ + (overlay ? 0.25f : 0f);
+            float rows = animalZ - plantZ + (overlay ? SnowRows : 0f);
             if (rows < 0f) rows = 0f;
             else if (rows > OverPlantRows) rows = OverPlantRows;
             return animalY + RowStep(mapSizeZ) * (OverPlantFloor + OverPlantBand * rows / OverPlantRows);
+        }
+
+        /// <summary>The altitude of the veil over such a copy (SouthernPlantsOverAnimals.VeilAt): over the copy and over the
+        /// plant's own snow, under the next southern plant's copy.</summary>
+        public static float VeilAltitude(float copyY, int mapSizeZ)
+        {
+            return copyY + RowStep(mapSizeZ) * OverPlantBand * VeilRows / OverPlantRows;
+        }
+
+        /// <summary>Where the side [lo, hi] is cut so that a veil given per cell is drawn as smoothly as a map mesh draws it:
+        /// at every cell border and cell centre. Always starts at lo and ends at hi, always rising.</summary>
+        public static void VeilCuts(float lo, float hi, System.Collections.Generic.List<float> cuts)
+        {
+            cuts.Clear();
+            cuts.Add(lo);
+            for (float c = (float)System.Math.Floor(lo * 2f) * 0.5f + 0.5f; c < hi - 0.01f; c += 0.5f)
+                if (c > lo + 0.01f)
+                    cuts.Add(c);
+            cuts.Add(hi);
         }
 
         /// <summary>The part [lo, hi] of a quad side [min, max] inside [cropMin, cropMax], as fractions of the side; false

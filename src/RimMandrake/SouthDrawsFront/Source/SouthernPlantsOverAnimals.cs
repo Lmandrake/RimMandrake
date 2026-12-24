@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using RimWorld;
@@ -18,6 +19,20 @@ namespace RimMandrake.SouthDrawsFront
     // Everything here runs on the main thread (MapDrawer's regeneration, DrawPhase.Draw).
     public static class SouthernPlantsOverAnimals
     {
+        /// <summary>For a mod that lays a veil of its own over the printed plants and under the pawns (the Dark of the Abyss):
+        /// the veil's colour and, as alpha, its opacity at a point (x, z) of the map; alpha 0 for none. The copies drawn here lie
+        /// over the animal and so over that veil; without this the copied part of the plant stood out as a bright square the size
+        /// of the animal's picture (Abyss review 001, ABY1-12). The veil is laid on the copy too, in the plant's own outline.
+        /// Set by reflection or directly; called on the main thread while drawing, only where a copy is drawn.</summary>
+        public static Func<Map, float, float, Color> VeilAt;
+        /// <summary>The render queue of that mod's own veil, so the copy's veil meets the light overlay in the same order and has
+        /// the same tint; 0 when it is not known. Read once per plant picture.</summary>
+        public static int VeilQueue;
+
+        private static readonly Dictionary<(Texture, Rect), Material> veilMats = new Dictionary<(Texture, Rect), Material>();
+        private static readonly List<float> cutsX = new List<float>(), cutsZ = new List<float>();
+        private static readonly List<Color32> veilColors = new List<Color32>();
+
         private struct Quad
         {
             public float x0, x1, z0, z1;      // the quad's sides
@@ -160,31 +175,116 @@ namespace RimMandrake.SouthDrawsFront
                         || !SouthDrawsFrontKernel.Crop(q.x0, q.x1, x0, x1, out float u0, out float u1)
                         || !SouthDrawsFrontKernel.Crop(q.z0, q.z1, z0, z1, out float v0, out float v1))
                         continue;
-                    Emit(q, u0, u1, v0, v1, SouthDrawsFrontKernel.OverPlantAltitude(body.y, q.plantZ, standZ, q.overlay, map.Size.z));
+                    float y = SouthDrawsFrontKernel.OverPlantAltitude(body.y, q.plantZ, standZ, q.overlay, map.Size.z);
+                    // A veiled copy stands still: the veil has no sway, and a copy blown a hair aside showed a bright line.
+                    bool veiled = VeilAt != null && EmitVeil(q, map, u0, u1, v0, v1, SouthDrawsFrontKernel.VeilAltitude(y, map.Size.z));
+                    Emit(q, u0, u1, v0, v1, y, still: veiled);
                 }
             }
         }
 
-        private static void Emit(in Quad q, float u0, float u1, float v0, float v1, float y)
+        private static void Emit(in Quad q, float u0, float u1, float v0, float v1, float y, bool still)
         {
             if (!batches.TryGetValue(q.mat, out Batch b))
                 batches[q.mat] = b = new Batch();
             int n = b.verts.Count;
-            Corner(b, q, u0, v0, y);
-            Corner(b, q, u0, v1, y);
-            Corner(b, q, u1, v1, y);
-            Corner(b, q, u1, v0, y);
+            Corner(b, q, u0, v0, y, still);
+            Corner(b, q, u0, v1, y, still);
+            Corner(b, q, u1, v1, y, still);
+            Corner(b, q, u1, v0, y, still);
             b.tris.Add(n); b.tris.Add(n + 1); b.tris.Add(n + 2);
             b.tris.Add(n); b.tris.Add(n + 2); b.tris.Add(n + 3);
         }
 
-        private static void Corner(Batch b, in Quad q, float u, float v, float y)
+        // The other mod's veil over one copied part, in the plant's outline, cut at cell borders and centres so the veil shades as it
+        // does on the map mesh.
+        // True when a veil lies there.
+        private static bool EmitVeil(in Quad q, Map map, float u0, float u1, float v0, float v1, float y)
+        {
+            Texture tex = q.mat.mainTexture;
+            if (tex == null)
+                return false;
+            float w = q.x1 - q.x0, h = q.z1 - q.z0;
+            SouthDrawsFrontKernel.VeilCuts(q.x0 + w * u0, q.x0 + w * u1, cutsX);
+            SouthDrawsFrontKernel.VeilCuts(q.z0 + h * v0, q.z0 + h * v1, cutsZ);
+            veilColors.Clear();
+            bool any = false;
+            for (int j = 0; j < cutsZ.Count; j++)
+                for (int i = 0; i < cutsX.Count; i++)
+                {
+                    Color32 c = VeilAt(map, cutsX[i], cutsZ[j]);
+                    any |= c.a > 1;
+                    veilColors.Add(c);
+                }
+            if (!any || q.overlay)   // the plant's own veil lies over its snow too
+                return any;
+            // After every plant copy: in one queue Unity orders whole meshes by their middles, and a veil drawn before its copy is
+            // lost (bright squares that came and went, Steve4 2026-12-23). The copies write depth, so no veil reaches a plant in front.
+            Rect uv = Rect.MinMaxRect(Mathf.Min(q.uvBL.x, q.uvTR.x), Mathf.Min(q.uvBL.y, q.uvTR.y), Mathf.Max(q.uvBL.x, q.uvTR.x), Mathf.Max(q.uvBL.y, q.uvTR.y));
+            if (!veilMats.TryGetValue((tex, uv), out Material mat))
+                veilMats[(tex, uv)] = mat = new Material(ShaderDatabase.Transparent)
+                {
+                    name = "SouthernPlantsOverAnimals veil", mainTexture = Outline(tex, uv), color = Color.white,
+                    renderQueue = Mathf.Max(VeilQueue, q.mat.renderQueue + 1),
+                };
+            if (!batches.TryGetValue(mat, out Batch b))
+                batches[mat] = b = new Batch();
+            int n = b.verts.Count, across = cutsX.Count;
+            for (int j = 0; j < cutsZ.Count; j++)
+                for (int i = 0; i < across; i++)
+                {
+                    float u = (cutsX[i] - q.x0) / w, v = (cutsZ[j] - q.z0) / h;
+                    b.verts.Add(new Vector3(cutsX[i], y, cutsZ[j]));
+                    Vector2 at = UvAt(q, u, v);
+                    b.uvs.Add(new Vector3((at.x - uv.x) / uv.width, (at.y - uv.y) / uv.height, 0f));
+                    b.colors.Add(veilColors[j * across + i]);
+                }
+            for (int j = 0; j + 1 < cutsZ.Count; j++)
+                for (int i = 0; i + 1 < across; i++)
+                {
+                    int k = n + j * across + i;
+                    b.tris.Add(k); b.tris.Add(k + across); b.tris.Add(k + across + 1);
+                    b.tris.Add(k); b.tris.Add(k + across + 1); b.tris.Add(k + 1);
+                }
+            return true;
+        }
+
+        // A white picture with the plant's outline (part uv of its texture, which may be an atlas): the Transparent shader multiplies
+        // the texture into the colour, so over the plant's own picture the veil would lose its tint. Full wherever the cutout
+        // shader draws the plant (alpha from one half up). Made once per plant picture; the game's textures cannot be read directly.
+        private static Texture2D Outline(Texture tex, Rect uv)
+        {
+            int w = Mathf.Max(1, Mathf.RoundToInt(tex.width * uv.width)), h = Mathf.Max(1, Mathf.RoundToInt(tex.height * uv.height));
+            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32), was = RenderTexture.active;
+            Graphics.Blit(tex, rt, uv.size, uv.position);
+            RenderTexture.active = rt;
+            var made = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "SouthernPlantsOverAnimals outline", wrapMode = TextureWrapMode.Clamp, filterMode = tex.filterMode };
+            made.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+            RenderTexture.active = was;
+            RenderTexture.ReleaseTemporary(rt);
+            Color32[] px = made.GetPixels32();
+            for (int i = 0; i < px.Length; i++)
+                px[i] = new Color32(255, 255, 255, (byte)Mathf.Min(255, px[i].a * 2));
+            made.SetPixels32(px);
+            made.Apply(true, true);
+            return made;
+        }
+
+        private static Vector2 UvAt(in Quad q, float u, float v)
+        {
+            return Vector2.LerpUnclamped(Vector2.LerpUnclamped(q.uvBL, q.uvBR, u), Vector2.LerpUnclamped(q.uvTL, q.uvTR, u), v);
+        }
+
+        private static void Corner(Batch b, in Quad q, float u, float v, float y, bool still)
         {
             b.verts.Add(new Vector3(q.x0 + (q.x1 - q.x0) * u, y, q.z0 + (q.z1 - q.z0) * v));
-            Vector2 uv = Vector2.LerpUnclamped(Vector2.LerpUnclamped(q.uvBL, q.uvBR, u), Vector2.LerpUnclamped(q.uvTL, q.uvTR, u), v);
+            Vector2 uv = UvAt(q, u, v);
             b.uvs.Add(new Vector3(uv.x, uv.y, q.payload));
             // The alpha is how far the wind moves this height of the plant, so the copy sways with its plant.
-            b.colors.Add(Color32.LerpUnclamped(Color32.LerpUnclamped(q.cBL, q.cBR, u), Color32.LerpUnclamped(q.cTL, q.cTR, u), v));
+            Color32 c = Color32.LerpUnclamped(Color32.LerpUnclamped(q.cBL, q.cBR, u), Color32.LerpUnclamped(q.cTL, q.cTR, u), v);
+            if (still)
+                c.a = 0;
+            b.colors.Add(c);
         }
 
         public static void Flush()

@@ -193,6 +193,11 @@ public static class Scenarios
         Check("of two southern plants the more southern one is in front", far > near, "");
         Check("the plant's snow lies over the plant and under the next plant south",
             K.OverPlantAltitude(y, 20.5f, 21.5f, true, 250) > near && K.OverPlantAltitude(y, 20.5f, 21.5f, true, 250) < K.OverPlantAltitude(y, 19.5f, 21.5f, false, 250), "");
+        float snow = K.OverPlantAltitude(y, 20.5f, 21.5f, true, 250), veil = K.VeilAltitude(near, 250), next = K.OverPlantAltitude(y, 19.5f, 21.5f, false, 250);
+        const float depthStep = 65f / (1 << 24);   // the camera's 0.5..65.5 over a 24-bit depth buffer
+        Check("plant, its snow, another mod's veil, the next plant south: each at least 2 steps of the depth buffer over the last",
+            snow - near > 2f * depthStep && veil - snow > 2f * depthStep && next - veil > 2f * depthStep,
+            (snow - near) / depthStep + " " + (veil - snow) / depthStep + " " + (next - veil) / depthStep);
         Check("none of them reaches the animal in the next row south", K.OverPlantAltitude(y, 0f, 21.5f, true, 250) < southSleeper.Drawer.DrawPosY, "");
     }
 
@@ -202,6 +207,12 @@ public static class Scenarios
         Check("a plant one row south covers it", K.PlantCovers(19.5f, 20.5f), "");
         Check("crop: the middle half of a 4-cell side", K.Crop(10f, 14f, 11f, 13f, out float lo, out float hi) && lo == 0.25f && hi == 0.75f, "");
         Check("crop: a picture beside the plant takes nothing", !K.Crop(10f, 14f, 14f, 16f, out _, out _) && !K.Crop(10f, 14f, 7f, 10f, out _, out _), "");
+        var cuts = new List<float>();
+        K.VeilCuts(10.2f, 12.1f, cuts);
+        Check("a veil is cut at every cell border and centre inside the copied part",
+            string.Join(" ", cuts.ConvertAll(c => c.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture))) == "10.2 10.5 11.0 11.5 12.0 12.1", string.Join(" ", cuts));
+        K.VeilCuts(10f, 10.3f, cuts);
+        Check("... and a part inside one half cell stays one piece", cuts.Count == 2 && cuts[0] == 10f && cuts[1] == 10.3f, string.Join(" ", cuts));
         // Plants from other layers on the common one.
         Check("a ground mat of 1.1 cells: the more southern of two is in front",
             K.PlantAltitude(7, 20.1f, 20, 250) > K.PlantAltitude(7, 21.0f, 21, 250), "");
