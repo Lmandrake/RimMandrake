@@ -1,0 +1,196 @@
+{
+ "page": "biome_cracked_lands.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it leaves.\" [DESIGN:36-37]",
+   "sources": {
+    "DESIGN:36-37": {
+     "file": "design/concepts/CrackedLands/design.md",
+     "text": [
+      "> *\"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it",
+      "> leaves.\"* (owner, by card, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The floods are violent, downward floods of hot water full of crud: fertilizer, life, death, disaster and damage in one. [WORDS:10-11]",
+   "sources": {
+    "WORDS:10-11": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
+     "text": [
+      "- undated there, on the flood (`design.md`): \"violent downward floods of hot, crud-laden water that are",
+      "  fertilizer, life, death, disaster and damage all rolled into one\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The river can kill, by drowning and by impact: death is not certain, but damage that may kill is. The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61]",
+   "sources": {
+    "DESIGN:59-61": {
+     "file": "design/concepts/CrackedLands/design.md",
+     "text": [
+      "His answers of 2026-11-10 fix the three things that matter: the river *\"can kill\"*, by drowning and by impact,",
+      "*\"death not guaranteed but damage that may be lethal is\"*; the warning saves people, and *\"you should never rely",
+      "on a valley floor being safe for slow transport, it's a gamble\"*; and the mud is *\"wetted and highly fertile but"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody builds on the bottom of a canyon: \"NEVER the bottom. NEVER.\" [WORDS:16]",
+   "sources": {
+    "WORDS:16": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
+     "text": [
+      "- undated there, on building in a canyon (`design.md`): \"NEVER the bottom. NEVER.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first flood is tied to what the player does, not to the calendar. A crew meets the flood on its first stop. [WORDS:15] [VISIT:25]",
+   "sources": {
+    "WORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
+     "text": [
+      "- 2026-09-10, on the first flood (`design.md`): \"tied to player motion, not the calendar\""
+     ]
+    },
+    "VISIT:25": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Cracked Lands | The flood itself, met on the first stop, and the mud it leaves: *\"Listen for the chimes and farm the mud it leaves.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]",
+   "sources": {
+    "WORDS:17-19": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
+     "text": [
+      "- 2026-09-02, on shields and water (`design.md`): \"Slow pressing things move through all shields is",
+      "  long-standing canon, including the crew. This is why nothing 'holds out water,' it just doesn't work that",
+      "  way.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No rain and no snow fall here. [WASTEWORDS:10]",
+   "sources": {
+    "WASTEWORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-17 03:35Z (ledger, EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS): \"Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]",
+   "sources": {
+    "OFF:37": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Change:** \"The talus plant should have explosive growth to help mining in shorter times when exposed to water\". Use the shared explosive growth mod."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): canyon country under the only mountains of the day side that get rain: mesas, hoodoos, slot canyons, pans of clay split into polygons. The water is the runoff of the Contagion, cleaned by the sun on the way down, and its crud is the Contagion's dead, which is why it fertilizes. It leaves the only real soil of the dry lands, in the shade. The animals are divided by when they are alive: the Sealed sleep under the clay through the dry years, the Spenders live a whole life in the weeks of flood, and the Patient wait in the line of shade. [DESIGN:41-50]",
+   "sources": {
+    "DESIGN:41-50": {
+     "file": "design/concepts/CrackedLands/design.md",
+     "text": [
+      "Canyon country below the only dayside mountains that rain: mesas, hoodoos, slot canyons, clay pans split into",
+      "polygons. *\"Most of the time it is dry, cracked, shadowed and still.\"* Then the water comes down: *\"violent downward",
+      "floods of hot, crud-laden water that are fertilizer, life, death, disaster and damage all rolled into one\"* (owner).",
+      "The water is the Contagion's runoff: *\"red at the peaks, brown at the flats\"*, sterilised by the sun on the way",
+      "down, and *\"the crud is the Contagion's dead, which is why it fertilizes.\"* It leaves soil in the shade, the only",
+      "real soil on the dryland ladder, and then *\"the water hides\"* in the cracks. *\"Everything alive here knows where",
+      "the high ground is.\"*",
+      "The animals here are divided *\"by when it is alive\"*: the Sealed, who sleep through the dry years under the clay;",
+      "the Spenders, who live a whole life in the flood-weeks; the Patient, who wait in the shade line. *\"You see nothing",
+      "all day, and are watched the whole time.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: the flood itself, and the fertile mud that it leaves. [VISIT:25]",
+   "sources": {
+    "VISIT:25": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Cracked Lands | The flood itself, met on the first stop, and the mud it leaves: *\"Listen for the chimes and farm the mud it leaves.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): salvage fresh from the flood line; crack-wax; the harvest of the bloom; and fossils cut from seams that the flood lays bare. [DESIGN:259-264]",
+   "sources": {
+    "DESIGN:259-264": {
+     "file": "design/concepts/CrackedLands/design.md",
+     "text": [
+      "- **Salvage,** fresh from the flood line: components, slag, the half-buried hulls and speeders.",
+      "- **Crack-wax,** the sleepers' burrow lining, the Farmers' waterproofing.",
+      "- **The bloom harvest,** whatever of it can be gathered before the dry; ink-bladder for the pot, rope reed for",
+      "  cloth.",
+      "- **Fossils (0.2.0):** *\"the ship's take is fossil cargo\"*, cut from seams the flood exposes: fern-mats and",
+      "  trackway slabs, rarely *\"a whole small animal in the stone\"*. His words for why: *\"the canyon walls are FULL of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the muttavaq's dams (the animal stays); the wax suit; the Chime Vigil and Mud Claim rites; ledge carvings; the survey for hidden water and the cistern; named one-off fossils (fossils are plain cargo); prices that shift after a bloom; the Hutt toll gate. [OFF:36]",
+   "sources": {
+    "OFF:36": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** muttavaq dams the water (the animal stays); wax suit; the Chime Vigil and Mud Claim rites; ledge carvings; hidden water survey and cistern; named one-off fossils (fossils become plain cargo); prices shift after a bloom; Hutt toll gate."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: steel from giant lithops; the uttaqar's stone bite; ruqqal reed and cloth; zennaq filament; the fossil display case; roads with travellers; giants that pass through. [OFF:38]",
+   "sources": {
+    "OFF:38": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** steel from giant lithops; uttaqar's stone bite; ruqqal reed and cloth; zennaq filament; fossil display case; roads with travellers; giants passing through."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): fast water takes and slow water gives. The canyon is one crack that swells and pinches like a string of beads, slot then wide room then slot. Each room shows the last flood: a pale thread of dry streambed, a grey fan of stones under its upstream end, lines of gravel that all point one way, a sheet of red-brown mud in the far corner, and a thin green edge in the shade. [DEEP:1] [DEEP:30-34]",
+   "sources": {
+    "DEEP:1": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/DEEP_PASS.md",
+     "text": [
+      "# The Cracked Lands, deep pass: fast water takes, slow water gives"
+     ]
+    },
+    "DEEP:30-34": {
+     "file": "/home/mandrake/hansolo/concepts/CrackedLands/DEEP_PASS.md",
+     "text": [
+      "across the sun are blue with shade. The cracks that lie along it glare white to the bottom. One crack is not like",
+      "the others. It swells and pinches like a string of beads: a narrow slot, then a wide room, then a slot again. The",
+      "rooms carry all the colour on the map. Each has a pale thread of dry streambed along one wall, a grey fan of",
+      "stones under its upstream end, lines of gravel that all point one way, a red-brown sheet of mud in the corner",
+      "farthest from the stream, and a thin green edge in the shade of the wall on the sun's side. One look tells which"
+     ]
+    }
+   }
+  }
+ ]
+}

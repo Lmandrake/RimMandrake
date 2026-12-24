@@ -1,0 +1,33 @@
+# The Weeping Stones
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The place
+
+- The user's line for it: "Bright dry stone and secret weeping shade, where every pool is a gathering. Keep the oasis healthy, or it breeds something wrong." [DESIGN:43-44]
+- The signature is the truce at the water. It holds completely, and it is strangely sacred on so dangerous a world. Even the Jawa feel it: if there is enough for all, you take what you need and you leave. [WORDS:7] [DESIGN:46-49]
+- Anyone who fights near the water, raiders who attack the crew included, is punished by the animals. A crew that does not fight back is fought for. [WORDS:8]
+- The life in the pools is nasty and far too active, and some of it is not fish but alien beasts that a crew wonders whether to eat. [WORDS:9]
+- Whether a net catches a creature depends on how fast the creature is. [WORDS:10]
+- The oldest stone-crab carries a running ancient water machine. The Hutts may want it caught for the arena; the moisture farmers may want it kept free from hunters who seek fame. [WORDS:11]
+- A stocked pool is cared for without orders and harvested only on orders, with the game's ordinary animal tools. The player must notice when it is crowded. [WORDS:12]
+- PROPOSED (the design of 2026-11-18): high pale stone stands in the path of a wet sea wind on the hot side of the world. Most of it is bright, dry and scoured, but every cold shaded face weeps, and where the catch is good there is a true pool with a green ring and a crowd. Water here is combed from moving air, never rained, by thin upright surfaces: plants grow as blades, animals carry crests and combs, and so do the ancient condenser machines. [DESIGN:35-41]
+
+## What a crew takes away
+
+- Only here: full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]
+- PROPOSED (the design): iaala paste, a ration that keeps; huldu fur; medicine and food that keeps (salvecomb, bladder-fruit, dewgourd); and a tirbak, a pack animal that carries its own water for days. [DESIGN:301-306]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: fan eels that escape the pen (they stay in the water); the Refused Toll and Open Water rites; pilgrims with gifts; the Oasis Maker. [OFF:112]
+- Stays: the stocked pool pen, with its controls; the vhorrin and its cull; the Imperial metering station (an idea); guiding the crab or selling its next stop, catching it alive for the Hutts, guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol. [OFF:113-114]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/WeepingStones/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` |

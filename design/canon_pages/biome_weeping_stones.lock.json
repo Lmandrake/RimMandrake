@@ -1,0 +1,160 @@
+{
+ "page": "biome_weeping_stones.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Bright dry stone and secret weeping shade, where every pool is a gathering. Keep the oasis healthy, or it breeds something wrong.\" [DESIGN:43-44]",
+   "sources": {
+    "DESIGN:43-44": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "> *\"Bright dry stone and secret weeping shade, where every pool is a gathering. Keep the oasis healthy, or it",
+      "> breeds something wrong.\"* (owner, picked by card, 2026-10-20: the experience line)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The signature is the truce at the water. It holds completely, and it is strangely sacred on so dangerous a world. Even the Jawa feel it: if there is enough for all, you take what you need and you leave. [WORDS:7] [DESIGN:46-49]",
+   "sources": {
+    "WORDS:7": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-11-20, on the biome's one signature (card; ledger, RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED), he picked: \"Truce at the water\""
+     ]
+    },
+    "DESIGN:46-49": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "And at the water there is a law. The owner's own passage, near-verbatim in the sheet: *\"At the water, the truce",
+      "holds — completely. It is strangely sacred, especially for such a deeply dangerous world ... Even the Jawa — who",
+      "specialize in trade, profit, and salvaging things slightly before they were ready — feel it. If there is enough for",
+      "all, you take what you need and you leave.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Anyone who fights near the water, raiders who attack the crew included, is punished by the animals. A crew that does not fight back is fought for. [WORDS:8]",
+   "sources": {
+    "WORDS:8": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-09-24, on the truce (design): \"I like that anyone fighting including raiders attacking you near the water get animal retribution. That's cool ... Don't fight back and the creatures will fight for you.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The life in the pools is nasty and far too active, and some of it is not fish but alien beasts that a crew wonders whether to eat. [WORDS:9]",
+   "sources": {
+    "WORDS:9": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-09-24, on the pool stock (design): \"Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Whether a net catches a creature depends on how fast the creature is. [WORDS:10]",
+   "sources": {
+    "WORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-10-07 13:39Z (ledger, WEEPINGSTONES_NET_TARGET_FLEES_1): \"It’s supposed to depend on how fast they are. Whether the net can hit the right place. How is this becoming our problem? Net mechanics are already in the game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The oldest stone-crab carries a running ancient water machine. The Hutts may want it caught for the arena; the moisture farmers may want it kept free from hunters who seek fame. [WORDS:11]",
+   "sources": {
+    "WORDS:11": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-10-02 20:13Z, on the condenser crab (ledger, WEEPINGSTONES_SCORING_SITTING_1): \"I love (1). Optional quest from Hutts to capture it for the Arena (sad), or work with Moisture Farmers to keep it free by foiling fellow hunters (Blackstar hunting it for fame).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A stocked pool is cared for without orders and harvested only on orders, with the game's ordinary animal tools. The player must notice when it is crowded. [WORDS:12]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the pen's routine (design): \"Care automatically; harvest only on orders. Use existing RimWorld animal tools for this work; do not invent new UI. Deliberate harvest orders protect breeding stock, while the player must notice overcrowding.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): high pale stone stands in the path of a wet sea wind on the hot side of the world. Most of it is bright, dry and scoured, but every cold shaded face weeps, and where the catch is good there is a true pool with a green ring and a crowd. Water here is combed from moving air, never rained, by thin upright surfaces: plants grow as blades, animals carry crests and combs, and so do the ancient condenser machines. [DESIGN:35-41]",
+   "sources": {
+    "DESIGN:35-41": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "High pale stone standing in the path of a wet sea-wind on the hot side of the world. Most of it is *\"bright, dry,",
+      "wind-scoured ridge and shoulder — but every cold shaded face of it weeps: thin black streaks of wet running down",
+      "white rock, moss and mat-growth crowding the seep lines, and here and there, where the catch is good enough, a true",
+      "pool with a green ring around it and a crowd at the water.\"* Water here *\"is combed from moving air, never",
+      "rained\"*, and one shape does the combing: *\"a thin upright surface held into the airflow.\"* Plants grow as blades.",
+      "Animals carry crests and combs. So do the ancients' condenser machines, *\"and at a distance you cannot tell the",
+      "relics from the living.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]",
+   "sources": {
+    "VISIT:42": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Weeping Stones | Full water tanks on the hot side of the world, and a hold of fish. | design | 0.1.0 (breeding stock is 0.2.0 with the pen, by his card of 2026-11-20) | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): iaala paste, a ration that keeps; huldu fur; medicine and food that keeps (salvecomb, bladder-fruit, dewgourd); and a tirbak, a pack animal that carries its own water for days. [DESIGN:301-306]",
+   "sources": {
+    "DESIGN:301-306": {
+     "file": "design/concepts/WeepingStones/design.md",
+     "text": [
+      "- **Iaala paste,** a ration *\"that keeps\"*, and **huldu fur,** which he called *\"a trading commodity\"*.",
+      "- *(0.2.0)* **Breeding stock in a wet skin,** for the next water the crew can pen. The stocked-pool design's own picture:",
+      "  *\"A colonist nets breeding stock at a strange oasis, carries it home in a wet skin.\"*",
+      "- **Medicine and keeping food:** salvecomb, bladder-fruit, a dewgourd.",
+      "- **A tirbak,** if one can be bought or tamed: a pack animal that carries its own water for days. (Tirbak and",
+      "  vellak walk in traders' caravans as pack beasts, which is where a crew buys one.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: fan eels that escape the pen (they stay in the water); the Refused Toll and Open Water rites; pilgrims with gifts; the Oasis Maker. [OFF:112]",
+   "sources": {
+    "OFF:112": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** fan eels escaping the pen (they stay in the water); the Refused Toll and Open Water rites; pilgrims with gifts; the Oasis Maker."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the stocked pool pen, with its controls; the vhorrin and its cull; the Imperial metering station (an idea); guiding the crab or selling its next stop, catching it alive for the Hutts, guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol. [OFF:113-114]",
+   "sources": {
+    "OFF:113-114": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** the stocked pool pen (he left \"the whole pen\" unticked); the vhorrin and its cull; pen controls, readout and rings; the Imperial metering station (an idea).",
+      "- **Stays, with no tick on the other two questions:** guiding the crab or selling its next stop; catching it alive for the Hutts; guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol."
+     ]
+    }
+   }
+  }
+ ]
+}

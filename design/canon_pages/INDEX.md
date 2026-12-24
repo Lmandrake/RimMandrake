@@ -40,10 +40,10 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_stillsand.md` | The Stillsand, the deep desert and the start of the game | written |
 | `biome_long_shade.md` | The Long Shade | written |
 | `biome_leaning_scrub.md` | The Leaning Scrub | written |
-| `biome_wastes.md` | The Wastes | owed |
-| `biome_blue_desert.md` | The Blue Desert | owed |
-| `biome_cracked_lands.md` | The Cracked Lands | owed |
-| `biome_weeping_stones.md` | The Weeping Stones | owed |
+| `biome_wastes.md` | The Wastes | written |
+| `biome_blue_desert.md` | The Blue Desert | written |
+| `biome_cracked_lands.md` | The Cracked Lands | written |
+| `biome_weeping_stones.md` | The Weeping Stones | written |
 | `biome_pyrelands.md` | The Pyrelands | owed |
 | `biome_the_forge.md` | The Forge | owed |
 | `biome_rust_cathedral.md` | The Rust Cathedral, the place and the mind in it | owed |

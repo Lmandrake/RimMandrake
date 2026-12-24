@@ -1,0 +1,246 @@
+{
+ "page": "biome_wastes.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the monster, and the creatures are its victims.\" [DESIGN:38-39]",
+   "sources": {
+    "DESIGN:38-39": {
+     "file": "design/concepts/Wastes/design.md",
+     "text": [
+      "> *\"Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the",
+      "> monster, and the creatures are its victims.\"* (owner, picked by card, 2026-10-20: the experience line)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]",
+   "sources": {
+    "WORDS:7": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-28, on the animals (design): \"ugly warty life that was already tough enough to survive the waste products… creatures that already ate the waste of other beings, survived extreme environments.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The poison of the land is radiation and pollution together. [WORDS:8]",
+   "sources": {
+    "WORDS:8": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-28, on the poison (design): \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No rain and no snow fall here. [WORDS:10]",
+   "sources": {
+    "WORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-17 03:35Z (ledger, EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS): \"Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]",
+   "sources": {
+    "WORDS:9": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- Date not given in the source, on the Middenshell (design): \"Bezoar Colossus loved, hardened shell of waste/scavenge debris/bezoars, TWENTY CELLS WIDE.\""
+     ]
+    },
+    "WORDS:27": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-30, on the Middenshell (`RM_Middenshell.cs`): \"Yes it can make 20 wide. Just do it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gripper is a beast that steals: it is always carrying something. [WORDS:25]",
+   "sources": {
+    "WORDS:25": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-29, on the gripper (`RM_GripperTheft.cs`): \"This beast is capable of stealing. Needs a new name to deconflict Middenshell. How about a Gripper? Always carrying something.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A warcasket is a primitive tank round a person. Junker society makes two kinds of wearer: passive scavengers, sealed in against their will when they fall on hard times, usually for good; and elite hostiles, who are celebrated and a little mad. [WORDS:24] [WORDS:30]",
+   "sources": {
+    "WORDS:24": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-28, on the warcasket (design): \"a primitive tank around a person\""
+     ]
+    },
+    "WORDS:30": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-09, on who wears a warcasket (WARCASKET_JUNKER_KINDS_BUILD_1): \"there are both kinds. Passive scavengers are often unwillingly done to Junker society members fallen onto rough times and usually irreversible. Elite Hostiles are celebrated members of society who are a bit psychotic and too eager for conflict. You can see both in their trade caravans.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A throat cask gives off terrible radiation without end. It is dangerous to be near even in a sealed chamber, and the ship malfunctions again and again while one is aboard. [WORDS:31]",
+   "sources": {
+    "WORDS:31": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-09, on the throat cask, campaign (THROAT_CASK_ITEM_1): \"constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The brine creature, the Isi Isi, is an alien thing: a strange rubbery disc with a few thin, disturbing limbs of unknown purpose and strange patterns on its skin. [WORDS:32]",
+   "sources": {
+    "WORDS:32": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-10 (WASTELAND_SHIPPING_NAMES_1), the brine creature's name: \"Isi Isi\". Its look: \"Nope. This is an alien being, a strange rubbery disc with a few thin, disturbing appendages hanging out for unknown purposes. Strange patterns along its surface.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A contract to carry waste ends with its stated term. [WORDS:34]",
+   "sources": {
+    "WORDS:34": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-11-11 (card, same item as above), on the waste contract, he picked: \"The contract ends with its stated term\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A giant passes through, as one should in every biome: \"It's Star Wars.\" [WORDS:12]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-21 21:43Z, on giants that pass through (ledger, TITAN_PASSAGE_PRUNE_WHALES_ON_FOOT): \"Every biome should have something like this. It's Star Wars.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Deep drift may bury loose items, corpses and wrecks; it never buries a stockpile, a building or a living person. [WORDS:35]",
+   "sources": {
+    "WORDS:35": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-12-19 1:43 AM PST (card, concept MovingDunes), what deep drift may bury, he picked: \"Plus corpses and wrecks\" (wild items, corpses and wrecks; never stockpiles, buildings or living pawns)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): the Wastes is where the planet drains to and nothing drains from: basins where dying rivers dry to salt and brine, the dark shoulder where soot falls and is never washed away, and the poisons of the old war. It is one biome in three forms by where it lies: warm salt-white basins, the margin, and the cold dark scour. The land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]",
+   "sources": {
+    "DESIGN:32-36": {
+     "file": "design/concepts/Wastes/design.md",
+     "text": [
+      "The planet's drain. *\"A wasteland is anywhere the planet drains to and nothing drains from\"*: the basins where",
+      "dying rivers evaporate to salt and brine, the dark shoulder where the sky's soot falls and no rain will ever wash",
+      "it, and the old war's poisons, *\"used and left\"*. *\"Nothing recycles here — water doesn't leave, fallout doesn't",
+      "wash, history doesn't decay — and for all the ages since the war it has also been the place you throw what nobody",
+      "wants, because it was already ruined.\"*"
+     ]
+    },
+    "DESIGN:41-43": {
+     "file": "design/concepts/Wastes/design.md",
+     "text": [
+      "It is the gentlest-looking deadly place on Ash'karr. The sheet: *\"the land itself is the only danger, and there is",
+      "almost nothing alive to fear. You can sleep here without a watch. The ground will still be killing you while you",
+      "do.\"*"
+     ]
+    },
+    "DESIGN:52-54": {
+     "file": "design/concepts/Wastes/design.md",
+     "text": [
+      "**Seen from the ship, the Wastes is three stops with one name.** By ruling it is one biome that varies only by",
+      "where the tile sits: the **warm basins** (blinding salt-white under a low sun), the **margin**, and the **dark",
+      "scour** (cold, high, lit only by the stormwall's glow on one horizon). Which one the crew lands in decides what the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: war salvage that nobody has stripped, and whatever each storm turned up. [VISIT:40]",
+   "sources": {
+    "VISIT:40": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Wastes | *\"War salvage nobody has stripped, and whatever each storm turned up\"*; warcasket sarcophagi where the Warcasket mod loads. | design | 0.1.0 | lost |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): warcasket sarcophagi and what is in them; a sloghog or a sootgrazer with its bezoars and soot bricks; salt, glass and brine minerals; a tamed gripper, which never steals from its own crew; a kroffa for clean milk and a frethik for the galley; and the dose that each of the crew carries away, which leaving stops and does not cure. [DESIGN:354-362]",
+   "sources": {
+    "DESIGN:354-362": {
+     "file": "design/concepts/Wastes/design.md",
+     "text": [
+      "- **War salvage nobody has stripped,** and whatever each storm turned up.",
+      "- **Warcasket sarcophagi and what is in them.**",
+      "- **A sloghog or a sootgrazer in the hold,** and their bezoars and bricks.",
+      "- **Fuel:** soot bricks, wartshrub chemfuel, or barrels bought at a toll gate.",
+      "- **Salt, glass and brine minerals** (the brine beds are 0.2.0).",
+      "- **A tamed gripper,** which never steals from its own crew, by design.",
+      "- **The dose** each of them is carrying. Leaving stops the dose and cures nothing.",
+      "- **A kroffa for clean milk, a frethik for the galley,** and, where the campaign's cast is loaded, **a thuffor**",
+      "  to carry the rest."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the deadlight halo; the Inherited Wreck, Salted Keeping and Storm's Receipt rites (\"remove waste rites\"). [OFF:122]",
+   "sources": {
+    "OFF:122": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the deadlight halo; the Inherited Wreck, Salted Keeping and Storm's Receipt rites (his later word, 8:20 AM PST: \"remove waste rites\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]",
+   "sources": {
+    "OFF:123-124": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison.",
+      "- **Stays, with no tick on the other three questions:** waste casks, paid tipping with its paperwork, the powered cask rack, secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab; the dead Middenshell as a quarry; kroffa milk and frethik eggs; dead sarlacc throats (an idea); Junker toll gates (an idea); waste caravans (an idea)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Four ideas were refused on 2026-09-30: Waste Stratigraphy, the Unburied Ledger, Crime Strata and Rootglass Vaults. [WORDS:28]",
+   "sources": {
+    "WORDS:28": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-09-30, on Waste Stratigraphy, Unburied Ledger, Crime Strata and Rootglass Vaults (enrichment item): \"None of these thanks.\""
+     ]
+    }
+   }
+  }
+ ]
+}

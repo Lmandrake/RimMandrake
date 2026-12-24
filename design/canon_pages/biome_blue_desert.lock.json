@@ -1,0 +1,161 @@
+{
+ "page": "biome_blue_desert.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb.\" [DESIGN:33-34]",
+   "sources": {
+    "DESIGN:33-34": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "> *\"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or",
+      "> risk your own passion's heat turning everything into a bomb.\"* (owner, typed 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To mine carefully is to prepare containment: separate the dangerous growth and secure the ways of escape before digging. [WORDS:10-11]",
+   "sources": {
+    "WORDS:10-11": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on digging (`design.md`): \"Prepare containment: separate dangerous growth and secure",
+      "  escape routes before digging\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ice is mined like an ordinary mineral, with no special way of cutting: \"it's just ice\". Loose blue ice stays cold for a very, very long time. [WORDS:12-14]",
+   "sources": {
+    "WORDS:12-14": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the ice (`design.md`): \"should be minable like an ordinary mineral.\"",
+      "- 2026-11-10, his answer on a special way of cutting (`design.md`): \"it's just ice\"",
+      "- 2026-11-10 (written in), on how long loose ice cools (`design.md`): \"a very, very long time\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship needs no rack for blue ice. [WORDS:15]",
+   "sources": {
+    "WORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the rack (`design.md`): \"no rack needed\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is a plateau of the oldest ice on the planet, scoured bare by cold wind; its sand is grains of ice. It is clear, silent, beautiful and almost empty, until the ice gives something up: a meteorite, a hull, a body that fell from orbit, a cocoon that has waited since the war. [DESIGN:38-41]",
+   "sources": {
+    "DESIGN:38-41": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "A plateau of the oldest ice on Ash'karr, scoured bare by cold wind. Its sand is ice grain; its snow is that sand",
+      "blowing. *\"It is usually clear, and silent, and beautiful, and almost empty. Then the ablation line gives something",
+      "up — a meteorite, a hull, a freeze-dried body that fell from orbit, or a cocoon that has waited since the war — and",
+      "the beauty has a price tag on it.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): nothing alive here runs on water. Its plants and animals are transparent stores of butane and pentane, each a charge of fuel that only the cold keeps quiet. It is very hard to set them burning, and when they go it is not a fire but an explosion that chains. The ground never explodes; the life on it does. The crew, warm and armed with ion weapons, is the heat. [DESIGN:43-47] [DESIGN:50-54] [DESIGN:59]",
+   "sources": {
+    "DESIGN:43-47": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "Nothing alive here runs on water. Plants and animals are *\"hydrocarbon plumbing\"*: butane and pentane for stored",
+      "energy, *\"transparent, needing no light and so growing fractal branches for gas exchange in place of leaves — ferns,",
+      "dandelions, fuzzballs.\"* Every one is a charge of fuel that only the cold keeps quiet. *\"Cold enough that starting",
+      "them burning is very hard; when they do go, it is not a fire, it is an explosive chain reaction.\"* *\"Everything alive",
+      "here lives two degrees on the warm side of a phase line. Two degrees the other way, and the propane pools\"*: that is"
+     ]
+    },
+    "DESIGN:50-54": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "**Seen from the ship, the crew is the heat.** Jawa are comfortable to 46 °C and have never been cold in their lives",
+      "(`reconciled_lore/05_the_clan.md`). They arrive in the warmest object for a hundred kilometres, need a heater to",
+      "stay alive, and carry ion weapons as their whole identity (*\"personal, carryable ion is the Jawa innovation and",
+      "identity\"*, `07_physics_and_arms.md`). Everything outside the ramp is free fuel, free salvage and the purest water",
+      "on the planet, and every one of those three habits (warmth, ion, hauling it all aboard) is the wrong one here. They"
+     ]
+    },
+    "DESIGN:59": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "mineral.\"* The ground never explodes. The life on it does."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: blue ice, the top grade of water on the planet, which also keeps the hold cold while it lasts. [VISIT:22]",
+   "sources": {
+    "VISIT:22": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Blue Desert | Blue ice: *\"the top grade of water on the planet, and the hold's own refrigeration while it lasts.\"* | design | 0.1.0 | lost |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): salvage (meteoric metal, wreckage, the gear at the old workings); wax as cargo for as long as the hold stays cold; and a cold-blooded pet, for a crew that can keep a room below freezing. [DESIGN:266-270]",
+   "sources": {
+    "DESIGN:266-270": {
+     "file": "design/concepts/BlueDesert/design.md",
+     "text": [
+      "- **Salvage:** meteoritic metal, wreckage, the gear at the old workings.",
+      "- **Wax as cargo,** to sell on the dayside, for as long as the hold stays cold. *\"The phase-line physics travels",
+      "  with you.\"*",
+      "- **A cold-blooded pet,** if the crew tames a dovvik or a choir of ossivel, and can keep a room below freezing for",
+      "  it for the rest of its life. Nothing aboard feeds a native (qeshra roe as feed is switched off), so its stay is short. The source's warning: *\"A tamed dorrak"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the cold rack for blue ice (loose blue ice still cools the hold); the Charged Reed and the Returned rites; qeshra roe as animal feed (natives cannot be fed aboard). [OFF:71]",
+   "sources": {
+    "OFF:71": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the blue-ice cold rack (loose blue ice still cools the hold); the Charged Reed and the Returned rites; qeshra roe as animal feed (natives cannot be fed aboard)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: loot that thaws out of mined blue ice; the Haze's film on the lungs; ice fog that grounds shuttles; study of the five ages of the quarry walls; a second passing giant (an idea); thunderbeast lightning and its storm call; the murrek under the sand; the tame dovvik that finds charges; tapping a live vhaulk; rimetangle; milelace, hazebell and longglass; the vashpuk; kethevar char-lace. [OFF:72-73]",
+   "sources": {
+    "OFF:72-73": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** thaw loot in mined blue ice; the Haze's film on the lungs; ice fog grounds shuttles; studying the five ages of quarry walls; a second passing giant (an idea).",
+      "- **Stays, with no tick on the question:** thunderbeast lightning and storm call; murrek under the sand; tame dovvik minesweeper; tapping a live vhaulk; rimetangle; milelace, hazebell and longglass; vashpuk; kethevar char-lace."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): empty ice carries only a dusting of pale floss. Real growth needs metal and old fuel, which come up only from things that the ice buried. So a garden of glass plants stands exactly over each buried thing, in the shape of that thing: the garden is the map of what is below, the lock on it, and the bomb. [DEEP:30-32]",
+   "sources": {
+    "DEEP:30-32": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/DEEP_PASS.md",
+     "text": [
+      "**Empty ice carries nothing but a dusting of pale floss. Real growth needs metal and old fuel, and those only come up",
+      "out of things that the ice buried. So a garden stands exactly over each buried thing, in the shape of the thing. The garden is the map of what",
+      "is below, the lock on it, and the bomb.**"
+     ]
+    }
+   }
+  }
+ ]
+}
