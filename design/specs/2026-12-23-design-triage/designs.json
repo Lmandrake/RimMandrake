@@ -6,7 +6,7 @@
    "name": "The droids: choose the vision",
    "folder": "droid-choice-2026-12-24",
    "picture": "mockups_vision_trade/one_minute_at_the_line.png",
-   "new": "Three finished plans for what a droid is. Pick one in the first question; six forks follow.",
+   "new": "Three finished plans for what a droid is. Pick one in the first question; five forks follow.",
    "idea": "My pick of the three: a droid is goods until the clan knows it, and to know it is what makes it hard to sell.",
    "play": "Dig up droids, tag them, sell them from a row; the ones your Jawas come to know get a name.",
    "risk": "The game never forces fondness: a player can stay a cold dealer.",
@@ -29,18 +29,7 @@
     },
     {
      "picture": "mockups_vision_society/01_the_minute.png",
-     "text": "The third answer, the other tribe: you chalk three marks and the droids, gathered in a ring, settle who goes. The droid at the lower left is bolted and is the only one that you can send."
-    },
-    {
-     "question": "choice.bolt",
-     "picture": "mockups_vision_trade/the_caller_and_the_post.png",
-     "crop": [
-      0.012,
-      0.09,
-      0.488,
-      0.452
-     ],
-     "text": "The first answer, a handle: a Jawa with the caller, and the three orders. Under Post, the list says what this droid would do at each place before you choose."
+     "text": "The third answer, the other tribe: you chalk three marks and the droids, gathered in a ring, settle who goes. The droid at the lower left is bolted; the picture was drawn when a bolted droid still took your orders, which you took back at 1:00 PM."
     }
    ],
    "questions": [
@@ -48,8 +37,8 @@
      "id": "choice.vision",
      "group": "yours",
      "pick": 0,
-     "text": "What is a droid in the clan's life? Three finished plans answer in three ways. In all three, a droid without a restraining bolt has no row in the Work tab and no draft button. The four questions below that begin \"If droids are stock\" matter only with the first answer.",
-     "why": "\nStock: the clan deals in droids, as the Jawas of the 1977 film do. Every droid that you dig up gets a chalk number and two prices, whole and in parts. For each you decide: stand it in the row for sale, let it work, or strip it for parts. Buyers walk the row and pick. A droid that works beside your Jawas gets known, then named, and a named one is hard to sell. It is laid on top of \"The minds of droids\", the plan that you said at 1:00 PM you really like, and changes nothing in it. You get a living for the clan and the hardest click in the mod: to sell the one you know. You lose a game that makes you care; a player can stay a cold dealer.\nFriends: each droid belongs with one Jawa, one room or one last order, and works only near that. You never click a droid; you move its Jawa, or a Jawa walks up and tells it one thing. You get R2-D2 and Luke: a droid that follows one Jawa and one day saves her, unasked. You lose droids as workers (about half a colonist each), and it replaces the way in which droids choose their work in the plan that you like.\nTribe: the droids without bolts are a second people in your house. You chalk a mark on what needs doing, and they settle among themselves who goes; you never pick one. You earn better answers by giving them a room, power and a say. You get a household that is plainly not yours and still works with twenty droids. You lose the simple picture of one droid and one master, since the droids share out the work as a group; and you lose an easy start, since their rules take a good while to learn.",
+     "text": "What is a droid in the clan's life? Three finished plans answer in three ways. In all three, no droid has a row in the Work tab or the draft button of a colonist. What a restraining bolt does is asked once, in the next card, \"The minds of droids\". The four questions below that begin \"If droids are stock\" matter only with the first answer.",
+     "why": "\nStock: the clan deals in droids, as the Jawas of the 1977 film do. Every droid that you dig up gets a chalk number and two prices, whole and in parts. For each you decide: stand it in the row for sale, let it work, or strip it for parts. Buyers walk the row and pick. A droid that works beside your Jawas gets known, then named, and a named one is hard to sell. It is laid on top of \"The minds of droids\", the plan that you said at 1:00 PM you really like, and changes nothing in it. You get a living for the clan and the hardest click in the mod: to sell the one you know. You lose a game that makes you care; a player can stay a cold dealer.\nFriends: each droid belongs with one Jawa, one room or one last order, and works only near that. You never click a droid; you move its Jawa, or a Jawa walks up and tells it one thing. You get R2-D2 and Luke: a droid that follows one Jawa and one day saves him, unasked. You lose droids as workers (about half a colonist each), and it replaces the way in which droids choose their work in the plan that you like.\nTribe: the droids without bolts are a second people in your house. You chalk a mark on what needs doing, and they settle among themselves who goes; you never pick one. You earn better answers by giving them a room, power and a say. You get a household that is plainly not yours and still works with twenty droids. You lose the simple picture of one droid and one master, since the droids share out the work as a group; and you lose an easy start, since their rules take a good while to learn.",
      "options": [
       "Stock with a soul",
       "The crew's strange friends",
@@ -57,23 +46,11 @@
      ]
     },
     {
-     "id": "choice.bolt",
-     "group": "yours",
-     "pick": 0,
-     "text": "What does a restraining bolt do? At 1:00 PM today you said that a bolt should not make a droid \"just like a colonist\", and asked for alternatives. With each of these three the bolt takes the droid's personality (your words: \"what a Bolt steals from them\"): it is silent, does nothing unasked, loses its special gifts, and grows bitter: by your ruling a droid that was bolted for about twelve days turns on the clan when the bolt comes off.",
-     "why": "\nA handle: a bolted droid stays where a Jawa puts it and does there the plain work that it was built for. A Jawa who carries a caller, the hand device of the films, gives it three orders from within about 25 cells: Come, Halt, and Post (go to that place or person and work or guard there). No Work tab, no right click, no draft. Bolted droids are easy to herd, to stand in a row and to sell; but one that is out of reach of a caller keeps its last order until a Jawa walks there.\nA timetable: it gets a row in the Work tab and a schedule and does all the work set there, but takes no right click and no draft. A perfect labourer; no use in a fight or a fire, and the Work tab row is the most colonist-like thing of all.\nA pair of hands: it takes every right click, but whatever it was, it now only carries, digs and cleans, at nine tenths of its speed, and mends, crafts and trades like a beginner. Quick and simple; but there is no reason to bolt a skilled droid, and you can click it as you click a colonist.",
-     "options": [
-      "A handle: three orders from a caller",
-      "A timetable: the Work tab, no click",
-      "A pair of hands: every click, plain work only"
-     ]
-    },
-    {
      "id": "choice.fond",
      "group": "yours",
      "pick": 0,
      "text": "If droids are stock: each droid starts as a number and a price, and nobody minds when it is sold or stripped. At some point it becomes one of the house: from then on, to sell, strip or wipe it costs the Jawa who knows it best mood for ten days, and the other droids of the house trust you less. Who decides that this point has come?",
-     "why": "\nYour Jawas: a Jawa who has three times seen a droid do a thing that nobody ordered starts to call it by a name, and with the name it is of the house. You can also make any droid without a bolt of the house yourself, with a lock \"Keep\". Fondness creeps up on you, and a droid that you meant to sell may get its name first.\nOnly you: a droid is of the house when you set \"Keep\" on it, and never otherwise. A clean ledger; a careful dealer never has to feel anything.\nOnly the droid: one without a bolt that wants to stay picks one Jawa and follows her, and with that it is of the house. There is no \"Keep\". That is the film's picture, a droid that chooses its master; you have no say, and a droid that is kept bolted never becomes somebody.",
+     "why": "\nYour Jawas: a Jawa who has three times seen a droid do a thing that nobody ordered starts to call it by a name, and with the name it is of the house. You can also make any droid without a bolt of the house yourself, with a lock \"Keep\". Fondness creeps up on you, and a droid that you meant to sell may get its name first.\nOnly you: a droid is of the house when you set \"Keep\" on it, and never otherwise. A clean ledger; a careful dealer never has to feel anything.\nOnly the droid: one without a bolt that wants to stay picks one Jawa and follows him, and with that it is of the house. There is no \"Keep\". That is the film's picture, a droid that chooses its master; you have no say, and a droid that is kept bolted never becomes somebody.",
      "options": [
       "Your Jawas, by themselves, or you",
       "Only you",
@@ -141,33 +118,66 @@
     1,
     0.9
    ],
-   "new": "For your words of this morning: a droid is not a colonist that looks funny. The five questions of the page look_minds.html.",
-   "idea": "A person has needs. A droid has a purpose: one thing that it was made to serve, and the thing is not you.",
-   "play": "You set what needs doing; each droid takes from it what its purpose wants. A click is earned, or forced with a bolt.",
+   "new": "Second pass, for your words of 1:00 PM. The first question is new: what a bolt really does. The plan also gives each model a personality as large as its duty; that part asks you nothing.",
+   "idea": "A person has needs. A droid has a purpose that is not you, and a temper as large.",
+   "play": "You set what needs doing; each droid takes what its purpose wants, and its temper goes off at things on the map. A click is earned; a bolt buys quiet.",
    "risk": "A droid that will not do what you need may only annoy.",
    "look": "look_minds.html",
    "more": [
     {
-     "question": "minds.bolt",
-     "picture": "mockups/minds_three_scenes.png",
+     "question": "minds.boltdoes",
+     "picture": "mockups/minds_bolt_card.png",
      "crop": [
       0,
-      0.702,
+      0.085,
       1,
       1
      ],
-     "text": "My pick: the bolt goes on. Left, the droid's card before: it chooses its own work. Middle, after: the lists are struck through, and it has a row in the Work tab. The steps on the right tell the scene."
+     "text": "One astromech, free and under five of the answers; my pick is the green one. The wreck is the thing that this droid cannot pass. The handle is not drawn: it looks as my pick does, with the Jawa near."
+    },
+    {
+     "question": "minds.boltdoes",
+     "picture": "mockups/minds_bolt_alternatives.png",
+     "crop": [
+      0,
+      0.085,
+      1,
+      0.935
+     ],
+     "text": "The same, as a table: read a row across to compare what works for you, what you can tell it, what you see, and what happens when the bolt comes off. Click it to read it large."
+    },
+    {
+     "question": "minds.boltdoes",
+     "picture": "mockups_vision_trade/the_caller_and_the_post.png",
+     "crop": [
+      0.012,
+      0.09,
+      0.488,
+      0.452
+     ],
+     "text": "The second answer, a handle: a Jawa with the caller, and the three orders. Under Post, the list says what this droid would do at each place before you choose."
+    },
+    {
+     "question": "minds.boltdoes",
+     "picture": "mockups/minds_three_scenes.png",
+     "crop": [
+      0,
+      0.685,
+      1,
+      0.96
+     ],
+     "text": "My pick as one minute of play: the bolt goes on. Left, the droid's card before. Middle, after: every line that was its own is grey, and there is still no row in the Work tab. The steps on the right tell the scene."
     },
     {
      "question": "minds.click",
      "picture": "mockups/minds_right_click.png",
      "crop": [
       0,
-      0.13,
+      0.125,
       1,
-      0.89
+      0.895
      ],
-     "text": "My pick: the same right click on the same pile of steel, with the droid Tally in four states. White lines can be clicked, grey lines are answers. Nebit is the Jawa it trusts."
+     "text": "My pick: the same right click on the same pile of steel, with the droid Tally in four states. White lines can be clicked, grey lines are answers. Nebit is the Jawa it trusts. Under a bolt the menu answers too, and the two words of the caller stand in it."
     },
     {
      "question": "minds.voice",
@@ -178,7 +188,7 @@
       0.682,
       0.967
      ],
-     "text": "My pick: the white ring is how far Nebit's voice carries. The blue ring is that of a protocol droid that passes it on. The red line is the caller."
+     "text": "My pick: the white ring is how far Nebit's voice carries. The blue ring is that of a protocol droid that passes it on. The red line is the caller of a bolt: it reaches anywhere, and in my pick it carries two words, Halt and Come."
     },
     {
      "question": "minds.worktab",
@@ -187,9 +197,9 @@
       0,
       0.06,
       1,
-      0.76
+      0.775
      ],
-     "text": "My picks for this question and the three above, in one table: what you can tell a droid in each of its states. Sour means neglected or wronged; wiped means that its memory was erased. Green: yours to use. Amber: on the droid's terms. Dark: not there."
+     "text": "My picks for this question and the three above, in one table: what you can tell a droid in each of its states. No state has a row in the Work tab. Sour means neglected or wronged; wiped means that its memory was erased. Green: yours to use. Amber: on the droid's terms. Dark: not there."
     },
     {
      "question": "minds.against",
@@ -201,6 +211,26 @@
       0.36
      ],
      "text": "My pick in a raid: an astromech that trusts nobody mends your turret unasked, then rolls out to mend a raider's droid, because that one is worse."
+    },
+    {
+     "picture": "mockups/minds_tempers.png",
+     "crop": [
+      0,
+      0,
+      1,
+      0.502
+     ],
+     "text": "New, for your words \"their personalities appear as large as their duties\": the temper of each model, what sets it off, what you then see on the map, what it costs and what it gives. These are eight of the sixteen; the others are on the full page."
+    },
+    {
+     "picture": "mockups/minds_why_it_misbehaves.png",
+     "crop": [
+      0,
+      0.09,
+      1,
+      0.975
+     ],
+     "text": "New: why a droid misbehaves. Something on the map touched its temper, and the droid looked at it first. Below: the three sizes of a temper, and how trust changes whom it is aimed at and never its size."
     }
    ],
    "links": [
@@ -212,14 +242,18 @@
    ],
    "questions": [
     {
-     "id": "minds.bolt",
+     "id": "minds.boltdoes",
      "group": "yours",
      "pick": 0,
-     "text": "What does a restraining bolt give you? Your older ruling: a bolted droid \"obeys every click, silent and bitter\". Your words of today: \"If you BOLT a droid, then they will just work for you like that, because you've enslaved them.\"",
-     "why": "\nEverything: you order it by right click and draft it from anywhere on the map, and it has a row in the Work tab, the Schedule tab and an allowed area. \nOnly the set work: it has those three tabs, but takes no right click and no draft. You cannot send it into a fight or call it out of a fire, and a direct order is always earned from a droid, never forced. This is weaker than your older ruling. \nEither way it loses what made it a droid: its own choice of work, the things it did better than any colonist, and its talk.",
+     "text": "What does a restraining bolt do to a droid? At 1:00 PM today you took back that a bolted droid is \"just like a colonist\", and asked for alternatives. In each of the six answers the bolt steals the droid's personality (your words: \"that is what a Bolt steals from them\"), and a bolted droid is no colonist: it has no row in the Work tab, you cannot draft it as you draft a colonist, and a right click gives it no order. Every cost that you ruled stays: it grows bitter, and after about twelve days it turns on the clan when the bolt comes off; those near it are uneasy; the free droids count your bolts. Before a bolt is spent, the game says how much it would take from that droid: from a power droid, little (your words of 1:02 PM: \"fairly useless\").",
+     "why": "\nHeld down: a bolt is a hand on the droid's shoulder; it holds, and it does not steer. The someone in the droid is held down. The chassis goes on with the plain work that it was built for, and with carrying and cleaning: always the nearest job, without judgment and without its special gifts. A Jawa who carries the caller, the hand device of the films, can say two things to it from anywhere on the map: Halt (it stops) and Come (it walks to him). To place it, a Jawa leads it somewhere and lets it go, and it works there. The stud on its chest shows it push against the bolt: it flashes red when the droid passes a thing that it would have gone to, and it is redder every day, so you see the last safe day coming. You get a quiet droid that needs no company, a stop and a summons. You lose all that its personality gave you, and every order. \nA handle: the pick of the plan \"Stock with a soul\" in the card above. As Held down, but the caller reaches only about 25 cells and has a third order, Post: go to that place or person, and work or guard there. Bolted droids are easy to herd, to stand in a row and to sell. One that is out of reach of a caller keeps its last order until a Jawa walks there, and it has no warning light. \nThe hollow: nobody is home. The same plain work, with no caller and no sign of anybody inside. The simplest bolt; but you cannot stop it or call it, and a hollow droid in a burning store goes on carrying. \nThe last order: a Jawa gives it one order (carry this to there, work this area, hold this spot, follow this Jawa). It does that to the letter, also when it has become foolish, until a Jawa at its side gives it another. You get a production line that you wrote yourself; forty bolted droids are forty orders to keep true, and of the six this stands nearest to a colonist's control. \nThe leash: the droid stays as good at its work as it was and loses only its life outside the work; you get Halt and Come. The best worker of the six; but then a bolted droid works better than a free one, and your ruling that a bolt takes away the gains of experience and birth is bent. \nThe muzzle: the bolt forces the body to do every kind of work, also what the droid would refuse, and the person inside stays awake: all day you watch it start toward its friend and snap back. The truest picture of a slave, and the droid is whole again when the bolt comes off; but it is grim without a pause, and it is the dearest to draw. \nTwo answers that stood on this page before are gone, because each made a bolted droid a colonist: a row in the Work tab, and every right click.",
      "options": [
-      "Everything a colonist has",
-      "Only the set work"
+      "Held down: a stop, a summons, and you see it push",
+      "A handle: Come, Halt and Post, near a Jawa",
+      "The hollow: nobody is home",
+      "The last order: one order, for ever",
+      "The leash: it keeps its duty",
+      "The muzzle: it is all still in there"
      ]
     },
     {
@@ -238,7 +272,7 @@
      "group": "yours",
      "pick": 0,
      "text": "When you click an order for a droid that trusts you, must somebody it trusts be near enough to say it?",
-     "why": "\nYes: a droid takes an order, to work or to fight, only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. \nNo: simpler play, but the Jawa who tends it matters less, and an order to a droid that trusts you reaches as far as one to a bolted droid.",
+     "why": "\nYes: a droid takes an order, to work or to fight, only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films. It reaches the whole map, and it carries only what you choose in the first question: in my pick, Halt and Come. You lose the click on a trusted droid whose people are all elsewhere. \nNo: simpler play, but the Jawa who tends it matters less, and an order to a droid that trusts you reaches as far as the caller of a bolt.",
      "options": [
       "Yes, orders travel by voice",
       "No, trust gives the click anywhere"
@@ -249,7 +283,7 @@
      "group": "yours",
      "pick": 0,
      "text": "Does a droid that trusts you ever get a row in the Work tab?",
-     "why": "\nNever: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. \nWith the Work tab you set its numbers as you do for a colonist. It is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
+     "why": "\nNever: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks his work). It takes single orders, and that is all; nothing gives you the numbers: a bolted droid has no row either. \nWith the Work tab you set its numbers as you do for a colonist. It is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
      "options": [
       "Never, its body is its work tab",
       "Trust gives the Work tab"
