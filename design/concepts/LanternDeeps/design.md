@@ -36,7 +36,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 > *"A blue lantern burning under the mountain, and a dead miner's suit walking toward it."* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §9)
 
 Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it
-grew in are the Deeps: enclosed, still, humming, lethally cold (his word of 2026-12-23), lit from inside by **lanternstone**, the
+grew in are the Deeps: enclosed, still, humming, *"warm-by-comparison"*, lit from inside by **lanternstone**, the
 blue crystal that carries light, and pastured by glowing fungus. *"Nothing here has a body in the ordinary sense.
 The oldest minds in the caverns cannot move at all, and so they wear what the dead brought down with them."*
 
@@ -240,7 +240,7 @@ divide the crew:
 - **They have been here before.** His ruling of 2026-09-11 has the Empire aware of the Deeps and likely to have
   mined them. Nothing sends this pursuit down the shaft, but the cave is not news to them.
 - **Leaving people behind is possible, and readable.** The Deep is persistent. A party still below when the ship
-  must fly is not deleted; they are in a cave with food, and the tile remembers. Coming back for them is a
+  must fly is not deleted; they are in a warm cave with food, and the tile remembers. Coming back for them is a
   landing on a tile the Empire has already searched.
 
 `Answered on 2026-11-19` 1 (below): the Empire does not come down the shaft in 0.1.0.
@@ -271,7 +271,7 @@ divide the crew:
 - A full hold. This is the one place that the crew may leave because it cannot carry any more.
 
 **Stay, longer than the Empire would like:**
-- A whole cave with food, cloth, fuel and no sky, under a surface nobody can live on.
+- A whole warm cave with food, cloth, fuel and no sky, under a surface nobody can live on.
 - The crew invisible below; the ship in the dark above.
 - A standing Lantern, kept instead of sold.
 - A suit that knows them.

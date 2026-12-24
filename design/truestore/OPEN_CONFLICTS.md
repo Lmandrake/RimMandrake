@@ -2,17 +2,13 @@
 
 Each case gives both sides with their sources, and the pick that the Truestore pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
 
-The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks. The user may overrule every pick. Five of the cases are put to him as question cards in `TRUESTORE_CARDS.md`.
+The Conductor took the three picks below as delegated decisions. The user may still overrule each one.
 
-| rank | case | what a player sees | state |
-|---|---|---|---|
-| 1 | Does the ship land at a town | every visit to a settlement | picked by the comb, 2026-12-24; card |
-| 2 | Is a droid's skill in a module or in a hand | what droid loot is and what a wipe leaves | picked by the comb, 2026-12-24; card |
-| 3 | How many live aboard | the size of the crew | picked by the Conductor, 2026-12-23; card |
-| 4 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
-| 5 | How fast the burnt grass grows back | the look of the Pyrelands after a burn | picked by the comb, 2026-12-24; card |
-| 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
-| 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| case | state |
+|---|---|
+| The start site | picked by the Conductor, 2026-12-23 |
+| Was the first launch meant | picked by the Conductor, 2026-12-23 |
+| How many live aboard | picked by the Conductor, 2026-12-23 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -35,32 +31,6 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** "a hard active-clan cap (~5–7 aboard; overflow fosters out to outposts)" (`design/Jawa/reconciled_lore/05_the_clan.md`, The breeding colony, owner 2026-08-07).
 - **Pick** (picked by the Conductor, 2026-12-23). The cap of about 5 to 7, because it carries his date and a mechanism. The start has six.
 
-## Does the ship land at a town
-
-- **One side.** His words of 2026-09-02: "The Jawa don't enter the settlements with their massive ship, they walk in from afar" (`/home/mandrake/hansolo/concepts/Factions/WORDS.md`, lines 83 to 84).
-- **The other side.** His words of 2026-10-02: "We need a way for gravship to land properly in settlement and not be seen as attacking. That remains to be proven." (`infrastructure/state/ledger/events/OWNER.jsonl`, line 169). His card of 2026-12-23 on trade has loader droids that carry goods to the ship and pipes that move liquids bought and sold (`/home/mandrake/hansolo/concepts/Bazaar/ANSWERS.md`, line 6), and both need the ship close.
-- **Why they conflict.** The later word is the newer one, but it asks for a proof and states no rule; the earlier word is a rule that he called great.
-- **Pick** (picked by the comb, 2026-12-24). Both, of different distances. The ship sets down beside the town, outside its walls, and the town does not take the landing for an attack. The Jawa walk in through the gate. Loaders and pipes run from the town's edge to the ship. `factions.md` keeps "The clan does not fly its ship into a settlement".
-
-## Is a droid's skill in a module or in a hand
-
-- **One side.** His words of 2026-11-28: "Droids receive skills and abilities through modules and augmentation via their limbs and actuators" (`/home/mandrake/hansolo/concepts/Droidworks/WORDS.md`, line 86). His card of 2026-12-23, 5:56 PM PST: "Many skills will be embodied in installed chips and plugins. Those remain" after a wipe (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md`, line 5).
-- **The other side.** His card of the same day, 7:57 PM PST: hands only, no skill chips, "because then there can be hands, actuators, and elaborate manipulators that explain WHY they have such high skill, not just a skill chip + a primitive hand" (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md`, line 3).
-- **Why they conflict.** The later card ends the skill chip. It does not say what a "module" now is, and `droids.md` still says that modules are loot and that benches build modules.
-- **Pick** (picked by the comb, 2026-12-24). The later card rules. A module is a physical part: a hand, an actuator, a manipulator, a sensor. Chips hold mind only. A wipe leaves the skill of the fitted parts, since they are no part of the mind.
-
-## How fast the burnt grass grows back
-
-- **One side.** His words of 2026-09-14: "Let's make them fully grow within 1 day." (`infrastructure/state/ledger/events.jsonl`, line 8469).
-- **The other side.** "The grass grows back within about a week" (`/home/mandrake/hansolo/concepts/Pyrelands/VISION.md`, lines 5 to 6, written in December for the build that he walked). The old sheet says "regrowth in days" (`design/Jawa/worldbuilding/biomes/the_pyrelands.md`, line 77).
-- **Pick** (picked by the comb, 2026-12-24). About a week, as `biome_pyrelands.md` says: it is the newest text, and a burn that heals in one day leaves no black trail to see. His word of September was about a number in a test, not about the look.
-
-## How many Free Droid enclaves
-
-- **One side.** "Eight of the twelve Free Droid enclaves stand on Cathedral ground" (`design/Jawa/worldbuilding/biomes/the_rust_cathedral.md`, line 143).
-- **The other side.** The frozen world holds seven Free Droid settlements (`infrastructure/state/canon.yml`, the settlement counts that `factions.md` cites).
-- **Pick** (picked by the comb, 2026-12-24). Seven, the frozen world. `droids.md` says that enclaves stand on Cathedral ground and gives no count.
-
 ## Corrected where they stood (settled by a later ruling; not open)
 
 - `design/Jawa/reconciled_lore/01_campaign.md` said that the campaign opens when the stolen ship sets down with its flight hardware missing, and that getting it off the ground is the campaign. His ruling of 2026-12-20 puts the first flight in the opening hours. The lines now say so.
@@ -75,12 +45,3 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - Two pages said that the first flight reaches any tile of the planet. His card of 2026-12-22 keeps it to a ring of 40 tiles. `the_game.md` and `the_world.md` now say so.
 - `design/concepts/Webwork/design.md` keeps his word of 2026-10-22 for a spider raid on neighbouring biomes. His card of 2026-12-22 took the Webwork's spiders off other biomes' maps and kept the siege of a home. `biome_webwork.md` follows the card.
 - `design/concepts/Miasma/design.md` and his line for the Miasma say "Rot is power". His card of 2026-12-22 switched off power from rotting food. His line is not altered; `biome_miasma.md` says that no power comes from rot now.
-- `design/Jawa/reconciled_lore/02_world.md` said that it rains only on the unlandable peaks. His ruling of 2026-09-18 says: "It only rains where there's an excuse... Only select biomes, only in their select way, and rarely." The line and `the_world.md` now say so.
-- `design/Jawa/reconciled_lore/04_factions.md` said that feuds between factions are fiction only. His card of 2026-12-23 picked "Both": the feud shows on the clan's ground, and helping one side cools its enemy. The line and `factions.md` now say so.
-- `design/Jawa/reconciled_lore/06_the_ship.md` said that the first version has no talking ship. His words of 2026-12-23 order the Council built now ("There is no "version 2" necessarily"), and the Narrator speaks in written lines. The line now says so.
-- `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` put the sarlacc off to a second version. His card of 2026-12-23 picked "Lairs", and the sarlacc's lair is built. The line now says so.
-- `design/concepts/LanternDeeps/design.md` called the Deeps warm by comparison, and a warm cave. His words of 2026-12-23: "INTENSELY cold, supremely absurdly cold, and not livable without advanced technology." Three lines of the sheet and `biome_lantern_deeps.md` are corrected.
-- `design/Jawa/reconciled_lore/05_the_clan.md` gave the Jawa glowing eyes. His words of 2026-12-23: "The glowing lights are actually gems put in front of their eyes". The line and `jawa_clan.md` now say so.
-- `droids.md` said that a wipe makes traits random and clears quirks. His cards of 2026-12-23 say that no wipe is factory clean: learned skills go, and leanings and oddities stay and pile up. The page now says so.
-- `creatures.md` said that more watchers appear each day. His card of 2026-12-22: "There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground". The page now says so.
-- `biomes_overview.md` and `biome_twilight_sea.md` said that only the Twilight Sea has a bottom river in the game. All four seas get one (`/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md`, line 8). The pages now say so.

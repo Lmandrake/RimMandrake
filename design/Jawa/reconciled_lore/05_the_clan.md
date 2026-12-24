@@ -4,7 +4,7 @@
 
 **`MandrakeJawa` is the only active Jawa xenotype** [owner 2026-08-14; measured
 2026-08-19 — it strictly contains what the alternatives offered]. Small, hooded,
-ink-black skin, glowing gem goggles, heat-comfortable to 46 °C, dark-vision, weak in
+ink-black skin, glowing eyes, heat-comfortable to 46 °C, dark-vision, weak in
 melee, skittish, all-male.
 
 **Reproduction**: all-male, homosexual, egg-laying. Every Jawa carries both

@@ -29,13 +29,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The only rain here is slime rain. The rain at the landing covers the first thirst. [CARDA:1]
 
-## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
-
-- PROPOSED (the design): the body lies flat on the terminator itself, in the mildest and steadiest climate on the planet, with no water and no river. It is not a sea, and the ship lands on it. [DESIGN:33-35]
-- PROPOSED (the design): there are three kinds of ground: crust that can be built on, soft ground that is slow, and liquid channels that move. Nothing here is rock. [DESIGN:111-113]
-- PROPOSED (the design): the readerbloom, a pale disc on a stalk, stands where the flow beneath is dense. Animals wander in from the lands next door. [DESIGN:146-149]
-- PROPOSED (the design): what the body holds moves on currents. The seeker points to where and when the current that carries one gene will pass; a crew member sets it down there and stands exposed while it drinks. [DESIGN:155-158]
-
 ## Keys
 
 | key | file |

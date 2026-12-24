@@ -82,10 +82,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The droid mod has one set of names, the Star Wars ones: "I don't think we should make a "non-star-wars" version of Droidworks. It's Star Wars. Period." "Droidworks sits at the Star Wars layer." This ends his card answer of 2026-12-23 for neutral family names with the familiar words as an optional layer. [WALKA:3-4] [CARDF:1]
 - Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
 
-## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
-
-- Droids make pilgrimage to the Rust Cathedral and are spared there, and nobody knows why. Free Droid enclaves stand on Cathedral ground: it is their holy city. [CATHEDRAL:142-144] [CATHEDRAL:181-183]
-
 ## Keys
 
 | key | file |
@@ -102,4 +98,3 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
 | WALKA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
-| CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |

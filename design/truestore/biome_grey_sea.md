@@ -20,10 +20,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Stays, by his cards of 2026-12-22: plants that sting and brine crowns that close; the Brine Elder's treasures; the watcher that hides in place (an idea); the squirt of the pool sentinel. [OFF:97]
 
-## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
-
-- PROPOSED (the design digest): after 1 day rime lies on the plates; after 2.5 days the first outer door is salted shut from outside, then one more each day; after 5 to 15 days blocks of crust round the hull hold the launch. A salted door still opens from the inside, by force. [GREYDIGEST:32-36]
-
 ## Keys
 
 | key | file |
@@ -32,4 +28,3 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
-| GREYDIGEST | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md` |

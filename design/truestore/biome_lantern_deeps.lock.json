@@ -6,12 +6,6 @@
    "changed": [
     "design/concepts/LanternDeeps/design.md"
    ]
-  },
-  {
-   "at": "2026-12-24T19:46:42Z",
-   "changed": [
-    "design/concepts/LanternDeeps/design.md"
-   ]
   }
  ],
  "statements": [
@@ -125,13 +119,13 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]",
+   "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]",
    "sources": {
     "DESIGN:38-41": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it",
-      "grew in are the Deeps: enclosed, still, humming, lethally cold (his word of 2026-12-23), lit from inside by **lanternstone**, the",
+      "grew in are the Deeps: enclosed, still, humming, *\"warm-by-comparison\"*, lit from inside by **lanternstone**, the",
       "blue crystal that carries light, and pastured by glowing fungus. *\"Nothing here has a body in the ordinary sense.",
       "The oldest minds in the caverns cannot move at all, and so they wear what the dead brought down with them.\"*"
      ]
