@@ -1,0 +1,1 @@
+An empty apparelTags list on a PawnKindDef means any apparel in the game, not no apparel: PawnApparelGenerator.CanUsePair skips the tag check when the list is null or empty, so a dune ranger may roll a Sith uniform. To dress a kind only in its apparelRequired, give it one tag that no item carries (RUT_NothingMore).
