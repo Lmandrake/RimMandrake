@@ -1541,3 +1541,4 @@
 {"at": "2026-12-24T19:52:50Z", "by": "BENCH", "eid": "S20261224T194640Z-afdb-n", "ev": "noted", "key": "S20261224T194640Z-afdb", "why": "Fable runs on Inhabited and dungeons launched, Opus builds after; briefs in ~/.seat-tmp/BENCH/fable2"}
 {"at": "2026-12-24T19:52:56Z", "by": "BENCH", "eid": "S20261224T194650Z-8b02-n", "ev": "noted", "key": "S20261224T194650Z-8b02", "why": "push back invited; given in the reply"}
 {"at": "2026-12-24T19:53:03Z", "by": "BENCH", "eid": "S20261224T194724Z-a248-n", "ev": "noted", "key": "S20261224T194724Z-a248", "why": "Monolith had no game to land on; given merge, check-script and test-speed work at 11:58 AM; worker adds Nomad games"}
+{"at": "2026-12-24T19:53:08Z", "by": "BENCH", "eid": "S20261224T194106Z-5476-b-e4c7fc", "ev": "bind", "key": "S20261224T194106Z-5476", "to": ["unit:rm-detached-bench-rimmandrake-canon-study-by-fable-how-dro-1798141524"]}
