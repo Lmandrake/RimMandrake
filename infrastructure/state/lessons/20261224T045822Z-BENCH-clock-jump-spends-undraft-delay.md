@@ -1,0 +1,3 @@
+A walk stage that jumps the clock (DebugSetTicksGame, a probe such as Hour) spends the 10,000 ticks after which RimWorld undrafts an idle drafted colonist (RimWorld.AutoUndrafter): every colonist staged as drafted walks off at the first tick after the save is loaded. Undraft and draft again after the jump, and give each station's people an allowed area no wider than the station (jawa/paint_area with createIfMissing, then jawa/set_player_settings area), because the draft ends by itself after 2.8 minutes at 1x anyway. Seen live on GelatinousSlime walk_e, 2026-12-23.
+item: NONE
+home: rimworld-live-review
