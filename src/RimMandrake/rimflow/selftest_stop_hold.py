@@ -800,8 +800,26 @@ def t_agy_hook_runs_from_its_hooks_folder():
         check("agy: the installed command holds from the hooks.json folder", res.get("ok") is True, (cmd, res))
 
 
+def t_a_test_that_patches_under_test_rings_no_live_alarm():
+    """selftest_gemini_lane.t_run_finds_agy_outside_the_path patches under_test to False and runs the real canary. When
+    that canary failed, it wrote the live alarm row stop_hold_canary:Archmagi:agy, and the open row (2026-12-07 to
+    2026-12-24) would have hidden the first real failure."""
+    import test_process
+    with tempfile.TemporaryDirectory() as tmp:
+        rang = []
+        env = {k: v for k, v in os.environ.items() if k not in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR")}
+        with patch.dict(os.environ, env, clear=True), patch.object(RC, "REAL_DIR", str(Path(tmp) / "live")), \
+                patch.object(test_process, "under_test", return_value=False), \
+                patch.object(RC, "alarm", side_effect=lambda subject, *a, **k: rang.append(subject)):
+            res = SH.mark_route_down("agy", "PatchHost", "hook_crashed", "x", route_path=Path(tmp) / "down.json")
+            check("patched under_test: the live alarm store is not rung", rang == [] and res["alarm"] is None,
+                  (rang, res))
+            check("patched under_test: the test's own route book is still written", res["route_written"] is True, res)
+
+
 def main():
     tests = (
+        t_a_test_that_patches_under_test_rings_no_live_alarm,
         t_each_harness_holds_on_unanswered_refusal_and_allows_clean_end,
         t_hold_allows_end_after_three_blocks_with_refusals_on_end_record,
         t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start,

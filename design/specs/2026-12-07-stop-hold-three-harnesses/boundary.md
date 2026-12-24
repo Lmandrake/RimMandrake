@@ -85,6 +85,9 @@ scripts against isolated scratch directories and scratch repositories.
   "$(git rev-parse --show-toplevel)"`), and the start canary runs agy's hook from `.agents/`, so a command that works
   only from the clone root fails the canary. (The relative command failed 4,249 times in Archmagi's agy logs to
   2026-12-14 and never held an agy job; found by `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`.)
+- **a-test-that-patches-under-test-rings-no-live-alarm.** A test that patches `test_process.under_test` to False and runs
+  the canary writes its own route book and never the live alarm store. The open row that such a test left would hide the
+  first real canary failure.
 - **a-unit-absent-from-the-ledger-skips-the-ledger-parse.** Before it parses the whole ledger for the run's sets, the
   hook searches the raw bytes of each ledger file for the unit's JSON string. When no file holds it, the run filed
   nothing, the hook gives the same answer and parses the ledger 0 times; a unit present in a file is parsed once as

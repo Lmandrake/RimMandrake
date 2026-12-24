@@ -451,7 +451,8 @@ def _side_effects_allowed(rpath):
     import refusal_contract as RC
     import test_process
 
-    if not test_process.under_test():
+    # is_test_process, not under_test: a test that patches under_test to False still is a test
+    if not test_process.is_test_process():
         return True, True
     real_route = os.path.realpath(os.path.join(doorbell.DEFAULT_STATE, ROUTE_DOWN_FILENAME))
     route_ok = os.path.realpath(str(rpath)) != real_route
