@@ -1,0 +1,167 @@
+{
+ "page": "biome_pyrelands.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The Pyrelands are an engineered grass savanna that has burned for millennia and still burns. The ground is deep ash, fertile where water reaches it, and loose ash blows across it like snow. [VISION:4-5]",
+   "sources": {
+    "VISION:4-5": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "a genetically engineered grass savanna that has burned for millennia and is burning still. The ground is deep ash,",
+      "fertile where water reaches it, and free ash blows across it like snow. A line of grass fire walks the map with a black"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A line of grass fire walks the land with a black trail behind it and is never out for long. The grass grows back in about a week. [VISION:5-6]",
+   "sources": {
+    "VISION:5-6": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "fertile where water reaches it, and free ash blows across it like snow. A line of grass fire walks the map with a black",
+      "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Behind the front, scorch-fruit comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. [VISION:6-7]",
+   "sources": {
+    "VISION:6-7": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit",
+      "comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. The animals are the fire's own cast:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals are the fire's own: the fire-hawk carries a burning twig ahead of the blaze, ullai herds graze old burns, the ashwallow dives underground as the front arrives, the flamefang's bite is venomous, and the giant furnace-beast warms anyone near it. [VISION:7-9]",
+   "sources": {
+    "VISION:7-9": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. The animals are the fire's own cast:",
+      "the fire-hawk carries a burning twig ahead of the blaze, ullai herds graze old burns, the ashwallow dives underground",
+      "as the front arrives, the flamefang's bite carries venom, and the giant furnace-beast warms anyone near it. The sky"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sky brings falls of ash, cinders and black rain, never ordinary rain. Ruins stand blackened. [VISION:9-10]",
+   "sources": {
+    "VISION:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "as the front arrives, the flamefang's bite carries venom, and the giant furnace-beast warms anyone near it. The sky",
+      "brings ash fall, cinderfall and black rain, never ordinary rain. Ruins stand blackened. The biome is whole on its own."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is the high-risk, high-reward land: the best soil on the planet, on a schedule that nobody controls. [WORLD:42-44]",
+   "sources": {
+    "WORLD:42-44": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "built from shipped weather mechanics, not simulated. The Pyrelands are the",
+      "high-risk/high-reward tile: the planet's best soil (ash), on a schedule you do",
+      "not control. The **tar pits** are the receipt — eons of ash-and-flood churned"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No fixed foothold outlasts the cycle of burns, so everyone who works here moves with the burns, the Empire too. A sandcrawler is a wall that moves. [WORLD:48-51]",
+   "sources": {
+    "WORLD:48-51": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *\"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something...\"*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone",
+      "who works here must move with the burns, including the Empire. Tuskens camp in",
+      "the scar behind the front. The Deep Desert Tribes reap the flames",
+      "(`04_factions.md`). A Jawa sandcrawler is a wall that moves."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Tar pits lie scattered along the margin of the Pyrelands, never in a band. Tar kills by holding on, and it keeps what it catches. [WORLD:44-48]",
+   "sources": {
+    "WORLD:44-48": {
+     "file": "design/Jawa/reconciled_lore/02_world.md",
+     "text": [
+      "not control. The **tar pits** are the receipt — eons of ash-and-flood churned",
+      "into biologically rich tar at the margin, preserving what they catch",
+      "(including things that are not bones). They lie",
+      "interspersed with the Pyrelands' margin, never in a band, and tar kills by",
+      "holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy flammable structures and stored harvests; stone and metal walls do not burn and are not breached by fire, but a fierce fire against a wall heats it significantly until the far side is dangerously hot and can ignite what sits against it [owner 2026-12-01, HIS-5: *\"If fierce fire is against a wall, the wall should begin to significantly heat up. So sitting on the other side exposes you to a very hot wall. If that wall becomes hot enough to ignite something...\"*]. Combined with smoke and over-wall embers, fixed footholds cannot outlast the burn cycle, so everyone"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody farms by burning fields on purpose. [VISION:40-41]",
+   "sources": {
+    "VISION:40-41": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "**What it does not do.** No worldgen (the world is one hand-painted save; it has 9 Tribes settlements). No farming by",
+      "burning fields on purpose (his word, 2026-12-05). No water raid and no road danger yet (a later concept). No new"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Deep Desert Tribes stay hostile, but their rite parties in the Pyrelands come under a sacred truce: they fight only to defend the fruit of the scar that they are reaping. To break the truce brings more raids. [WORDS:15]",
+   "sources": {
+    "WORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
+     "text": [
+      "- ~1:30 PM (card) How the calm shows in the game → \"Hostile, sacred truce (Recommended)\" (the faction stays hostile; rite parties in the Pyrelands come under a truce and fight only to defend their fruit; breaking the truce brings extra raids)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "They come for their fire rite and to reap scorch-fruit behind the burn, and then go home. The land burns with them or without them. [VISION:13-15]",
+   "sources": {
+    "VISION:13-15": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
+     "text": [
+      "and in the desert sands. In the Pyrelands they are calm, because that ground is sacred to their religion. They come",
+      "for their fire rite and to reap scorch-fruit behind the burn, then go home; the Pyre burns with or without them. Under",
+      "the sacred truce they defend only the fruit of the scar they are harvesting. Attack them openly and the truce breaks."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No raid punishes the crew for lighting fires. [WORDS:12]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
+     "text": [
+      "- ~1:10 PM (card) The fire-counting (arson-justice) raid → \"Delete it (Recommended)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Outside the Pyrelands they raid as an ordinary tribe for now; the raid for water and the danger on the roads are not in the game now. [WORDS:18]",
+   "sources": {
+    "WORDS:18": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
+     "text": [
+      "- ~1:30 PM (card) Raider scope → \"Pyrelands side only (Recommended)\" (the water raid and road danger are a later concept; outside the Pyrelands they raid as a vanilla tribe for now)"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+# The Forge
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The place
+
+- The user's line for it: "Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence." [DESIGN:37-38]
+- It is a biome of fire and water. The open lava is horrible, hot and deadly. Now and then a wash of superheated gas bursts out and sets much of the map alight. Then torrential rain pours down and floods it, with huge plumes of steam, and the lava vents turn for a time into basalt shingle and chunks of pumice. [WORDS:9-12]
+- In the end glowing cracks form in the rock cover, and it all melts back into lava and destroys what stood on it. [WORDS:13-14]
+- Floatstone is an ultra-light pumice like spun glass whirled into tangles: a very strong, light building stone that does not burn, is valuable, and makes walls like blocks of swirled spun sugar. [WORDS:15-17]
+- The crew is recalled before the gas. Before the melt there is an orderly retreat; loads may be abandoned, and a late rescue stays risky. [WORDS:18-20]
+- Walls stop the front of the steam. A roof alone gives little shelter from steam that moves sideways. [WORDS:22-23]
+- The old works shape ordinary journeys across the land. [WORDS:21]
+- To land the ship on lava is the worst case: severe damage at once. [WORDS:24-25]
+- Power from a vent is an option here, as in the ordinary game. [WORDS:26-27]
+- The dhoggur is a bizarre creature that snuffles and digs at the ashy minerals that the volcano has just laid down. Its hide is very tough and resists heat. [WORDS:28-29]
+- Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]
+- PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54]
+
+## What a crew takes away
+
+- Only here: floatstone, a building stone that weighs little in the hold and that, once studied, gives the ship a hull and a door. [VISIT:36]
+- PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: the dhokkur's polished trails and its shoving of walls; the jossur's liking for prey near the vent columns; the study of gardens before building in floatstone (a crew builds once it has the stone); the cooling promised of the heatsink fungus (the plant stays); the Anvil Gift and Flawed Masterwork rites. [OFF:61]
+- Stays: the dhuvvox's slowing and clicks; the floatstone door; blue gel from the bulloo; the tower dungeon (an idea); moving fronts of steam; floods after the rain; the ummisk; the zhaskel watcher (an idea); bulloos that split and explode; the lava flea, beldon, maguana and tibidee. [OFF:62-63]
+
+## Proposed: the mountain is one tool
+
+- PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:17-25]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/TheForge/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/TheForge/WORDS.md` |
+| DEEP | `/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md` |

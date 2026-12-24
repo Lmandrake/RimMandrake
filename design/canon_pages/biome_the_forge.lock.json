@@ -1,0 +1,237 @@
+{
+ "page": "biome_the_forge.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your presence.\" [DESIGN:37-38]",
+   "sources": {
+    "DESIGN:37-38": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "> *\"Where the gods came to forge a world is now the ruins that seek to unmake you. Even the beasts challenge your",
+      "> presence.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is a biome of fire and water. The open lava is horrible, hot and deadly. Now and then a wash of superheated gas bursts out and sets much of the map alight. Then torrential rain pours down and floods it, with huge plumes of steam, and the lava vents turn for a time into basalt shingle and chunks of pumice. [WORDS:9-12]",
+   "sources": {
+    "WORDS:9-12": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-09-29 (typed), the cycle (`design.md`): \"This is a biome of fire and water. The open lava is horrible,",
+      "  hot, deadly. The occasional washes of superheated gas burst ignite much of the map. Then the torrential rains",
+      "  pour down, causing flooding. There should be huge plumes of steam and transformation of the lava vents to",
+      "  temporary basalt shingle and pumice chunk.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the end glowing cracks form in the rock cover, and it all melts back into lava and destroys what stood on it. [WORDS:13-14]",
+   "sources": {
+    "WORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-09-29 (typed), its end (`design.md`): \"Eventually glowing cracks form on the rock covering, and the whole",
+      "  thing melts back into lava again, destroying them.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Floatstone is an ultra-light pumice like spun glass whirled into tangles: a very strong, light building stone that does not burn, is valuable, and makes walls like blocks of swirled spun sugar. [WORDS:15-17]",
+   "sources": {
+    "WORDS:15-17": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-09-29 (typed), on floatstone (`design.md`): \"Ultra-light pumice made of what looks like spun glass",
+      "  whirled into tangles. Super strong and light building material, not flammable, quite valuable, and the walls",
+      "  it makes look like swirled stone spun sugar made into blocks. Very beautiful.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crew is recalled before the gas. Before the melt there is an orderly retreat; loads may be abandoned, and a late rescue stays risky. [WORDS:18-20]",
+   "sources": {
+    "WORDS:18-20": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the hiss (`design.md`): \"Recall before gas.\"",
+      "- 2026-11-10, his answer on the melt (`design.md`): \"orderly retreat before melting... loads may be abandoned",
+      "  and delayed rescues remain risky.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Walls stop the front of the steam. A roof alone gives little shelter from steam that moves sideways. [WORDS:22-23]",
+   "sources": {
+    "WORDS:22-23": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on steam (`design.md`): \"Walls stop the immediate front; roofs alone offer little",
+      "  protection from sideways steam.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The old works shape ordinary journeys across the land. [WORDS:21]",
+   "sources": {
+    "WORDS:21": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the works (`design.md`): \"Old works shape ordinary journeys.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To land the ship on lava is the worst case: severe damage at once. [WORDS:24-25]",
+   "sources": {
+    "WORDS:24-25": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-09-02, on landing on lava (`design.md`): \"Landing on lava should be the worst case causing immediate",
+      "  severe damage (don't do that).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Power from a vent is an option here, as in the ordinary game. [WORDS:26-27]",
+   "sources": {
+    "WORDS:26-27": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-09-29, on vent machines (`design.md`): \"lets just keep vent-based power as an option (already present in",
+      "  game).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dhoggur is a bizarre creature that snuffles and digs at the ashy minerals that the volcano has just laid down. Its hide is very tough and resists heat. [WORDS:28-29]",
+   "sources": {
+    "WORDS:28-29": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
+     "text": [
+      "- 2026-10-16, on the dhoggur (`design.md`): \"a bizarre creature that constantly snuffles and digs at the ashy",
+      "  minerals freshly deposited by volcanic sputter. Very tough heat resistant hide\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]",
+   "sources": {
+    "DESIGN:289-290": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "  durasteel on the ship's alloy forge. By his cards of 2026-10-09 it is a rare local ore with one home biome, and",
+      "  that biome is this one: *\"I like the forge makes that mineral.\"* It is built in the campaign tier. A live read"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is one mountain, with red seams and open lava below, skirts of ash, tall dark towers above, and herds that float in the columns of vapour. One turn of its cycle takes five to seven days, so a stop sees it several times. To the Jawa it is the anvil of their war-sun god. [DESIGN:30-33] [DESIGN:41-43] [DESIGN:53-54]",
+   "sources": {
+    "DESIGN:30-33": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "One mountain. Red seams and open lava below, ash skirts around, tall dark towers above, and over all of it, floating",
+      "in the columns of vapor, herds. *\"The mountain rains on itself in scalding bursts.\"* On a world where every joule",
+      "belongs to the star, *\"vulcanism is the one heat that owes nothing to the sun.\"* The sheet's name for it is *\"the",
+      "only unstolen fire.\"*"
+     ]
+    },
+    "DESIGN:41-43": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "learn.** The whole place turns on one cycle, built and measured in source: two or three days of still heat; a hiss;",
+      "gas that burns off every exposed plant; hours of boiling rain; and then the lava itself crusts over, gardens of",
+      "light stone ripen on the crust, the crust cracks, and it all goes back to lava. One turn takes five to seven days."
+     ]
+    },
+    "DESIGN:53-54": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "For this crew there are two more things. The sheet says whose mountain it is to them: *\"the Jawa sacred geography",
+      "sees Sh'kaar's forge — the war-sun's anvil.\"* They are parking a stolen ship on their own god's workbench. And the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: floatstone, a building stone that weighs little in the hold and that, once studied, gives the ship a hull and a door. [VISIT:36]",
+   "sources": {
+    "VISIT:36": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Forge | Floatstone: building stone that weighs little in the hold, and, studied, a hull and a door for the ship. | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]",
+   "sources": {
+    "DESIGN:284-287": {
+     "file": "design/concepts/TheForge/design.md",
+     "text": [
+      "- **Dhokkur hide,** from the one giant, if the crew dares: heat-shielding.",
+      "- **Julmox,** tame, as a herd that knows how to sit out a rain.",
+      "- **Firevine wood,** and what the flash plants give.",
+      "- **Salvage** from the broken works."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the dhokkur's polished trails and its shoving of walls; the jossur's liking for prey near the vent columns; the study of gardens before building in floatstone (a crew builds once it has the stone); the cooling promised of the heatsink fungus (the plant stays); the Anvil Gift and Flawed Masterwork rites. [OFF:61]",
+   "sources": {
+    "OFF:61": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the dhokkur's polished trails and its wall shoving; the jossur's preference for prey near the vent columns; the garden study before floatstone building (build once you have the stone); the heatsink fungus cooling promise (the plant stays, correct its text); the Anvil Gift and Flawed Masterwork rites."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the dhuvvox's slowing and clicks; the floatstone door; blue gel from the bulloo; the tower dungeon (an idea); moving fronts of steam; floods after the rain; the ummisk; the zhaskel watcher (an idea); bulloos that split and explode; the lava flea, beldon, maguana and tibidee. [OFF:62-63]",
+   "sources": {
+    "OFF:62-63": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** dhuvvox slowing and clicks; floatstone door; blue gel from bulloo; tower dungeon (an idea); moving steam fronts; floods after the rain.",
+      "- **Stays, with no tick on the question:** ummisk; the zhaskel watcher (an idea for the Watchers mod); bulloo splitting and explosions; lava flea, beldon, maguana and tibidee."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:17-25]",
+   "sources": {
+    "DEEP:17-25": {
+     "file": "/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md",
+     "text": [
+      "The gods did not build on the mountain. They made the mountain into one tool: a casting floor. Fire is led down",
+      "from a crucible at the top in made channels and fills moulds. Mouths blow burning gas across the moulds. Water",
+      "falls and sets the casting. Then somebody was meant to draw the casting out. Nobody does, so the forge melts it",
+      "down and casts it again, once a week, for ever.",
+      "",
+      "So the mountain's clock is not weather. It is the forge at work, and each hour of the clock has a home in the",
+      "stone that a player can find and learn. The crew lives in the gaps of a working machine that does not know they",
+      "are there. That is the sense of \"the ruins that seek to unmake you\": the place unmakes everything on its floor,",
+      "on time, and the crew is standing on the floor."
+     ]
+    }
+   }
+  }
+ ]
+}
