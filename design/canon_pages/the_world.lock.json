@@ -182,7 +182,7 @@
    }
   },
   {
-   "statement": "On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:118-119]",
+   "statement": "On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:119-122]",
    "sources": {
     "DEFINITION:142-143": {
      "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
@@ -191,11 +191,13 @@
       "  (sand, ash, smoke, a leaning plant) goes toward the sub-solar point. Shadows point the other way."
      ]
     },
-    "DEFINITION:118-119": {
+    "DEFINITION:119-122": {
      "file": "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md",
      "text": [
-      "",
-      "> The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that"
+      "> The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that",
+      "> flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised",
+      "> at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The",
+      "> same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back"
      ]
     }
    }

@@ -23,7 +23,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## The wind
 
-- On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:118-119]
+- On both sides of the world the ground wind blows toward the point under the sun, on average. Air is heated there and rises, and it flows back at a height that the player never feels. [DEFINITION:142-143] [DEFINITION:119-122]
 - Gusts and storms change the wind for a while, and then the average returns (his words of 2026-12-24). [OWNER:13391] [DEFINITION:130] [DEFINITION:144-145]
 - What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]
 - So shadows point up the average wind, away from the sun. [DEFINITION:143]
