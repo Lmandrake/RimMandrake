@@ -114,6 +114,35 @@ def t_the_live_proof_wants_one_light_and_then_a_day_and_a_night():
     return "ok" if got == ["PASS", "FAIL", "FAIL", "FAIL", "UNMEASURED"] else "FAIL reads %s" % got
 
 
+def t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields():
+    """The bridge drops each null: a game with every hook on sends no installError, and a turning sun sends no light."""
+    st = {"mode": "planet", "tick": 0}
+
+    def fake_call(_game, tool, **p):
+        on = st["mode"] == "planet"
+        glow = 1.0 if on else (1.0 if 20000 < st["tick"] % 60000 < 50000 else 0.0)
+        if tool == "jawa/fixed_sun":
+            st["mode"] = p.get("mode", st["mode"])
+            m = {"mapId": 1, "current": True, "tile": 100, "biome": "RM_Miasma", "planetBiome": True, "noSky": False,
+                 "lockedBy": "companion" if on else "none", "sunMoves": not on, "glowNow": glow, "outdoorTemp": 20.0}
+            return {"success": True, "planetMod": False, "maps": [dict(m, place={"tile": 5040}, sunHeight=38.7, light="day") if on else m]}
+        if tool == "jawa/calm_profile":
+            return {"success": True}
+        if tool == "jawa/glow_at":
+            return {"success": True, "hour": 12, "skyGlow": glow, "cells": [{"roofed": False, "groundGlow": glow}]}
+        st["tick"] += p["ticks"]
+        return {"success": True, "state": "done", "tickTo": st["tick"]}
+
+    orig, buf = PF.call, io.StringIO()
+    PF.call = fake_call
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = PF.main(["FakeGame"])
+    finally:
+        PF.call = orig
+    return "ok" if rc == 0 and st["mode"] == "planet" else "FAIL exit %s: %s" % (rc, buf.getvalue()[-300:])
+
+
 def t_the_live_proof_refuses_no_sky_maps_as_unmeasured():
     state = {"mode": "planet", "step": 0, "advances": 0}
 
@@ -160,7 +189,8 @@ def main(argv):
             bad += v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", name, "" if v == "ok" else ": " + v))
         for t in (t_the_written_places_are_the_world_maps, t_every_biome_with_a_canon_page_has_a_place, t_the_hooks_go_on_when_the_game_starts,
-                  t_the_live_proof_wants_one_light_and_then_a_day_and_a_night, t_the_live_proof_refuses_no_sky_maps_as_unmeasured):
+                  t_the_live_proof_wants_one_light_and_then_a_day_and_a_night, t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields,
+                  t_the_live_proof_refuses_no_sky_maps_as_unmeasured):
             v = t()
             bad += v != "ok"
             print("%s %s%s" % ("ok  " if v == "ok" else "FAIL", t.__name__[2:], "" if v == "ok" else ": " + v))

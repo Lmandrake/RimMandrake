@@ -59,10 +59,10 @@ def main(argv):
     try:
         r, m = sun()
         doc["start"] = r
-        if not m or not m["planetBiome"] or m.get("noSky") or r["planetMod"] or r["installError"]:
+        if not m or not m["planetBiome"] or m.get("noSky") or r.get("planetMod") or r.get("installError"):
             print("RESULT UNMEASURED: want a current map of an Ash'karr biome with sky lighting and without the planet mod: %s" % json.dumps(r)[:600])
             return 2
-        print("map %s, tile %s, %s: place %s, sun %s degrees, %s" % (m["mapId"], m["tile"], m["biome"], m["place"], m["sunHeight"], m["light"]))
+        print("map %s, tile %s, %s: place %s, sun %s degrees, %s" % (m["mapId"], m["tile"], m["biome"], m.get("place"), m.get("sunHeight"), m.get("light")))
         need("jawa/calm_profile", action="arm", driver="prove_fixed_sun", spec=json.dumps({"profile": "standard", "minutes": 60}))
         cell = None
         for x, z in ((20, 20), (30, 30), (60, 20), (20, 60), (100, 100), (80, 40)):
@@ -82,7 +82,7 @@ def main(argv):
                 _, m = sun()
                 gl = need("jawa/glow_at", cells=cell)
                 rows.append({"tick": s.get("tickTo"), "hour": gl["hour"], "glow": m["glowNow"], "sky": gl["skyGlow"],
-                             "ground": gl["cells"][0]["groundGlow"], "temp": m["outdoorTemp"], "lockedBy": m["lockedBy"], "light": m["light"]})
+                             "ground": gl["cells"][0]["groundGlow"], "temp": m["outdoorTemp"], "lockedBy": m["lockedBy"], "light": m.get("light")})
                 print("%-6s tick %s hour %5s sun %.3f sky %.3f ground %.3f air %.1f C %s" % (
                     mode, rows[-1]["tick"], rows[-1]["hour"], rows[-1]["glow"], rows[-1]["sky"], rows[-1]["ground"], rows[-1]["temp"], m["lockedBy"]), flush=True)
         verdict, why = judge(doc["planet"], doc["off"])
