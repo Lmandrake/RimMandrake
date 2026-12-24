@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""selftest_canon_use.py: each promise of design/specs/2026-12-23-canon-pages-in-use/boundary.md, by name.
+
+Offline: a throwaway tree with a small Jawa page and its source, a throwaway state folder, a temp Conductor log."""
+import contextlib
+import datetime as dt
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+for _p in (HERE, RIMFLOW):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+sys.dont_write_bytecode = True
+os.environ["RM_UNDER_SELFTEST"] = "1"
+TMP = tempfile.TemporaryDirectory(prefix="canon_use_")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP.name, "state")
+import canon_page as CP  # noqa: E402
+import canon_use as CU  # noqa: E402
+
+FAILS = []
+JAWA = "design/canon_pages/jawa_clan.md"
+IT = "RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"
+LORE = ["# Lore", "Six founders.", "Nine gods.", "The end."]
+
+
+def chk(cond, what):
+    print(("ok   " if cond else "FAIL ") + what)
+    if not cond:
+        FAILS.append(what)
+
+
+def write(root, rel, text):
+    path = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return path
+
+
+def page(root, name, statement="The clan has six founders. [LORE:2]"):
+    path = write(root, "%s/%s" % (CP.PAGES, name),
+                 "# A page\n\n- %s\n\n## Keys\n\n| key | file |\n|---|---|\n| LORE | `design/lore.md` |\n" % statement)
+    CP.pin(path, root)
+    return path
+
+
+def tree(*names):
+    root = tempfile.mkdtemp(dir=TMP.name)
+    write(root, "design/lore.md", "\n".join(LORE) + "\n")
+    for name in names or ("jawa_clan.md",):
+        page(root, name)
+    return root
+
+
+def quiet(fn, *a, **k):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = fn(*a, **k)
+    return rc, out.getvalue()
+
+
+def git(root, *a):
+    return subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def t_a_jawa_job_names_the_jawa_page():
+    import detached_helper as D
+    import whole_jobs as WJ
+    root, brief = tree(), "Write ten greetings for the Jawa crew."
+    direct = D.direct_message(brief, IT, "BENCH", root)
+    chk(JAWA in direct and "before you search" in direct.lower(), "a direct line's brief names the page, to be read first")
+    chk(JAWA in D.brief_message(brief, IT, "BENCH", root), "a detached run's brief names the page")
+    for provider in ("gemini", "codex"):
+        packet = {"item": IT, "title": "Jawa greetings", "effect": "", "brief": brief, "provider": provider}
+        with patch.object(WJ, "CANON_ROOT", root):
+            chk(JAWA in WJ.job_prompt(packet), "a %s whole job's prompt names the page" % provider)
+    chk(CU.pages_named(direct) == [JAWA], "the pages of a brief are read back from it")
+
+
+def t_a_job_with_no_page_gets_no_word():
+    import detached_helper as D
+    root = tree()
+    for item, brief in (("RIMMANDRAKE_REPAIR_THE_SEAT_STATUS_LINE", "The status line of the seat is late."),
+                        ("RIMMANDRAKE_DRAW_THE_LONG_SHADE", "The Long Shade needs a picture.")):
+        chk(CU.brief_text(item, "", brief, root) == "" and "canon_pages" not in D.direct_message(brief, item, "BENCH", root),
+            "no word about pages for %s" % item)
+    chk(CU.brief_text(IT, "", "", tempfile.mkdtemp(dir=TMP.name)) == "", "no word in a clone that holds no page")
+
+
+def t_a_biome_is_found_by_its_mod():
+    root = tree("biome_long_shade.md", "biomes_overview.md", "biome_warscar.md", "biome_the_rot.md")
+    shade = ["design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"]
+    for name in ("LongShade", "The Long Shade is dark", "RIMMANDRAKE_FIX_LONG_SHADE_LIGHT", "RIMMANDRAKE_FIX_LONGSHADE_LIGHT",
+                 "LongShadeReview002"):
+        chk(CU.pages_for(name, "", root) == shade, "%s gives its page, then the page of all biomes" % name)
+    chk(CU.pages_for("Scarlands", "", root)[0].endswith("biome_warscar.md"), "the Scarlands mod gives the Warscar page")
+    chk(CU.pages_for("Meat that starts to rot", "", root) == [], "a common word is no biome")
+
+
+def t_the_job_s_name_decides_before_the_brief():
+    root = tree("jawa_clan.md", "biome_stillsand.md", "the_game.md")
+    chk(CU.pages_for(IT, "It is hot in the Stillsand. The Stillsand is wide.", root) == [JAWA],
+        "a subject that only the brief names adds nothing to a named job")
+    chk(CU.pages_for("RIMMANDRAKE_KEEP_A_PLACE_IN_THE_GAME_QUEUE", "Keep its place.\nOne run of Stillsand waited.", root) == [],
+        "THE_GAME in a ticket and one mention in a brief are no subject")
+    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry his answers into the Stillsand page.\nMore.", root)
+        == ["design/canon_pages/biome_stillsand.md"], "a nameless job takes the subject of its brief's first line")
+    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nEdit src/RimMandrake/Stillsand/a.cs\n"
+                     "and src/RimMandrake/Stillsand/b.cs", root) == ["design/canon_pages/biome_stillsand.md"],
+        "a nameless job takes the mod whose files its brief names")
+    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nRead design/Jawa/a.md and design/Jawa/b.md", root) == [],
+        "the folder design/Jawa is no subject")
+
+
+def t_a_fresh_start_role_gets_no_page():
+    import detached_helper as D
+    root = tree()
+    brief = "You are a blind judge. Judge the Jawa crew."
+    chk("canon_pages" not in D.brief_message(brief, IT, "BENCH", root), "a blind judge gets no page")
+    chk("canon_pages" not in D.brief_message("Judge it.", IT, "BENCH", root, env={"RM_FRESH_ROLE": "fresh reader"}),
+        "a role named on the launch gets no page")
+
+
+def t_a_red_page_says_so_in_the_brief():
+    root = tree()
+    chk("RED" not in CU.brief_text(IT, "", "", root), "a green page is only named")
+    write(root, "design/lore.md", "# Lore\nFive founders.\n")
+    text = CU.brief_text(IT, "", "", root)
+    chk(JAWA in text and "RED" in text and "design/lore.md:2" in text, "a red page is named with its changed source line")
+
+
+def t_a_launch_never_fails_on_the_pages():
+    import detached_helper as D
+    root = tree()
+    with patch.object(CU, "pages_for", side_effect=ValueError("broken")):
+        text = D.direct_message("Write.", IT, "BENCH", root)
+    chk("CANON PAGES: could not look" in text and "broken" in text, "the brief goes out and says could not look")
+
+
+def t_one_log_line_for_a_changed_source():
+    root, out = tree(), tempfile.mkdtemp(dir=TMP.name)
+    log, now = os.path.join(out, "log.md"), dt.datetime(2026, 12, 24, 15, 0, tzinfo=dt.timezone.utc)
+    daily = lambda t, **k: quiet(CU.daily, root, out, log, now=t, **k)  # noqa: E731
+    daily(now)
+    chk(not os.path.exists(log), "a green day writes no line")
+    write(root, "design/lore.md", "# Lore\nFive founders.\nNine gods.\nThe end.\n")
+    daily(now + dt.timedelta(hours=1))
+    chk(not os.path.exists(log), "the same day is not checked twice")
+    daily(now + dt.timedelta(days=1))
+    daily(now + dt.timedelta(days=1, minutes=30))
+    with open(log, encoding="utf-8") as fh:
+        lines = [x for x in fh.read().splitlines() if x.strip()]
+    chk(len(lines) == 1, "one planted change gives one log line: %r" % lines)
+    chk(all(x in lines[0] for x in (JAWA, "design/lore.md:2", "Five founders.")),
+        "the line names the page, the source line and what it says now")
+    import canon_sweep as S
+    seen = []
+    with patch.object(CU, "daily", side_effect=lambda *a, **k: seen.append(a) or 0), \
+            patch.object(S, "run", return_value=2):
+        rc = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
+    chk(rc == 2 and seen and seen[0][0] == root and seen[0][2] == log,
+        "canon_sweep.py run, the half-hour timer, runs the daily check and keeps its own exit code")
+
+
+def t_a_page_that_cannot_be_read_is_told():
+    root, out = tree(), tempfile.mkdtemp(dir=TMP.name)
+    log = os.path.join(out, "log.md")
+    write(root, "design/canon_pages/jawa_clan.lock.json", "{")
+    rc, _ = quiet(CU.daily, root, out, log)
+    with open(log, encoding="utf-8") as fh:
+        text = fh.read()
+    chk(rc == 2 and "COULD NOT LOOK" in text and "jawa_clan" in text, "an unreadable lock is told, exit 2")
+
+
+def t_a_landing_that_changes_a_cited_line_warns():
+    import publish as P
+    root = tree()
+    write(root, "other.md", "a\n")
+    git(root, "init", "-q")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "base")
+    base = git(root, "rev-parse", "HEAD")
+
+    def after(a, b):
+        P.PROSE_RANGE[:] = [a, b, b]
+        try:
+            return quiet(P.canon_after, root)
+        finally:
+            P.PROSE_RANGE[:] = []
+    write(root, "other.md", "b\n")
+    git(root, "commit", "-qam", "other")
+    other = git(root, "rev-parse", "HEAD")
+    chk(after(base, other)[1] == "", "a landing that touches no cited file prints nothing")
+    write(root, "design/lore.md", "# Lore\nFive founders.\n")
+    git(root, "commit", "-qam", "lore")
+    lore = git(root, "rev-parse", "HEAD")
+    write(root, "design/lore.md", "\n".join(LORE) + "\n")      # the landed text decides, not the working tree
+    rc, text = after(other, lore)
+    chk(rc is None and "WARNING" in text and JAWA in text and "design/lore.md:2" in text, "the red page is shown: %r" % text)
+    with patch.object(CU, "after_publish", side_effect=ValueError("broken")):
+        chk("COULD NOT LOOK" in after(other, lore)[1], "a check that breaks says so and stops nothing")
+    with open(P.__file__, encoding="utf-8") as fh:
+        chk("            canon_after(toplevel())" in fh.read(), "publish.main runs it after the landing")
+
+
+def t_the_worker_s_answer_is_kept():
+    state = tempfile.mkdtemp(dir=TMP.name)
+    brief = CU.brief_text(IT, "", "", tree())
+    result = "STATUS: DONE\nCANON PAGE: %s | NOT THERE: who may marry\nCANON PAGE: %s | NOT THERE: the clan's debt\n" % (JAWA, JAWA)
+    CU.keep_answer("u1", IT, brief, result, state)
+    CU.keep_answer("u2", IT, brief, "CANON PAGE: %s | NOT THERE: nothing\n" % JAWA, state)
+    CU.keep_answer("u3", IT, brief, "STATUS: DONE\n", state)
+    CU.keep_answer("u4", IT, "a brief with no page", "STATUS: DONE\n", state)
+    CU.keep_answer("u1", IT, brief, result, state)     # a finish that ran twice
+    rows = CU.answers(state)
+    chk([r["unit"] for r in rows] == ["u1", "u2", "u3"], "one row for each run that was given a page: %r" % rows)
+    chk(rows[0]["missing"] == [{"page": JAWA, "fact": "who may marry"}, {"page": JAWA, "fact": "the clan's debt"}],
+        "each missing fact is kept with its page")
+    chk(rows[1]["missing"] == [] and rows[1]["unanswered"] == [], "'nothing' is an answer with no fact")
+    chk(rows[2]["unanswered"] == [JAWA], "a run with no line gave no answer")
+    # the real end of a detached run, on the fixtures of its own selftest (their state folder is their own)
+    r = subprocess.run([sys.executable, "-c", END, write(state, "brief.md", brief)], capture_output=True, text=True,
+                       cwd=RIMFLOW, env={k: v for k, v in os.environ.items() if k != "RM_DISPATCHER_STATE"})
+    got = r.stdout.strip().splitlines()[-1:]
+    chk(got and json.loads(got[0]) == [{"page": JAWA, "fact": "who may marry"}],
+        "detached_helper.finish keeps the answer of the run's last message: %s %s" % (got, r.stderr[-300:]))
+    import whole_jobs as WJ
+    write(state, "job/prompt.md", brief)
+    write(state, "job/RESULT.md", result)
+    chk(WJ.local_result_reading(job_dir=os.path.join(state, "job")).get("canon_pages") == [JAWA],
+        "a whole job's result is read with the pages its prompt named")
+    with open(WJ.__file__, encoding="utf-8") as fh:
+        chk("keep_answer(" in fh.read(), "whole_jobs.record_end keeps the answer")
+
+
+END = """
+import json, sys
+import selftest_detached_end_record as E
+E.end("canon", report="STATUS: DONE\\nCANON PAGE: jawa_clan.md | NOT THERE: who may marry\\n", rec_over={"brief_file": sys.argv[1]})
+print(json.dumps([m for r in E.DH._canon_use().answers() for m in r["missing"]]))
+"""
+
+
+def t_the_form_check_asks_for_the_line():
+    import job_result as JR
+    root = tree()
+    with_page = write(root, "b1.md", "Write.\n" + CU.brief_text(IT, "", "", root))
+    without = write(root, "b2.md", "Write.\n")
+    asked = lambda text, b: JR.canon_errors(text, {"RM_BRIEF": b})  # noqa: E731
+    got = asked("STATUS: DONE\n", with_page)
+    chk(len(got) == 1 and JAWA in got[0] and "add a line" in got[0], "the check asks for the missing line: %r" % got)
+    chk(asked("CANON PAGE: %s | NOT THERE: nothing\n" % JAWA, with_page) == [], "an answered page is asked for nothing")
+    chk(asked("STATUS: DONE\n", without) == [] and JR.canon_errors("x", {}) == [], "no page, no question")
+
+
+def t_a_repair_is_counted_when_a_red_page_is_pinned():
+    root = tree()
+    path = os.path.join(root, JAWA)
+
+    def repairs():
+        with open(CP.lock_path(path), encoding="utf-8") as fh:
+            return len(json.load(fh)["repairs"])
+    chk(repairs() == 0, "a new page has no repair")
+    page(root, "jawa_clan.md", "The clan began with six founders. [LORE:2]")
+    write(root, "design/lore.md", "\n".join(["New first line."] + LORE) + "\n")
+    page(root, "jawa_clan.md", "The clan began with six founders. [LORE:3]")
+    chk(repairs() == 0, "a reworded page and a line that only moved are no repair")
+    write(root, "design/lore.md", "# Lore\nFive founders.\n")
+    page(root, "jawa_clan.md", "The clan has five founders. [LORE:2]")
+    page(root, "jawa_clan.md", "The clan has five founders. [LORE:2]")
+    chk(repairs() == 1, "a red page that is corrected and pinned is one repair, and it stays counted")
+
+
+def t_one_command_prints_both_counts():
+    root, state, runs = tree(), tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
+    lock = os.path.join(root, "design/canon_pages/jawa_clan.lock.json")
+    with open(lock, encoding="utf-8") as fh:
+        old = json.load(fh)
+    old.pop("repairs")
+    write(root, "design/canon_pages/jawa_clan.lock.json", json.dumps(old))
+    rc, text = quiet(CU.count, root, state, runs, far=lambda: ("Archmagi", None, "no route"))
+    chk(rc == 0 and text.count("not measured") == 2, "with no reading both counts say not measured: %r" % text)
+    chk("Archmagi" in text and "no route" in text, "a machine that did not answer is named")
+    page(root, "jawa_clan.md")
+    write(root, "design/lore.md", "# Lore\nFive founders.\n")
+    page(root, "jawa_clan.md", "Five founders began it. [LORE:2]")
+    CU.keep_answer("u1", IT, CU.brief_text(IT, "", "", root), "CANON PAGE: %s | NOT THERE: who may marry\n" % JAWA, state)
+    far = [{"unit": "u9", "pages": [JAWA], "missing": [], "unanswered": [JAWA]}]
+    write(runs, "Stillsand-1/canon/PAGES.json", json.dumps([JAWA]))
+    write(runs, "Stillsand-1/outbox/canon_pages.md", "CANON PAGE: %s | NOT THERE: how deep the sand is\n" % JAWA)
+    write(runs, "Pyrelands-1/canon/PAGES.json", json.dumps([JAWA]))      # still at work: it owes no answer yet
+    _, text = quiet(CU.count, root, state, runs, far=lambda: ("Archmagi", far, ""))
+    chk("FACTS NOT FOUND ON A PAGE: 2" in text and "who may marry" in text and "how deep the sand is" in text,
+        "the facts of helpers and of HanSolo runs are counted and shown: %r" % text)
+    chk("3 runs were given a page" in text and "1 gave no answer" in text, "the runs and the silent ones are counted")
+    chk("PAGE REPAIRS: 1" in text and "not measured" not in text, "the repairs are counted")
+
+
+def main():
+    for fn in (t_a_jawa_job_names_the_jawa_page, t_a_job_with_no_page_gets_no_word, t_a_biome_is_found_by_its_mod,
+               t_the_job_s_name_decides_before_the_brief, t_a_fresh_start_role_gets_no_page,
+               t_a_red_page_says_so_in_the_brief, t_a_launch_never_fails_on_the_pages,
+               t_one_log_line_for_a_changed_source, t_a_page_that_cannot_be_read_is_told,
+               t_a_landing_that_changes_a_cited_line_warns, t_the_worker_s_answer_is_kept,
+               t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
+               t_one_command_prints_both_counts):
+        print("--", fn.__name__)
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001
+            chk(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
+    TMP.cleanup()
+    print("selftest_canon_use: %s" % ("PASS" if not FAILS else "%d FAILED: %s" % (len(FAILS), "; ".join(FAILS))))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

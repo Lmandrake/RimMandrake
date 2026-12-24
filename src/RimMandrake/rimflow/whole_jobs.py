@@ -533,8 +533,14 @@ def local_result_reading(result_path=None, job_dir=None):
 
     _, raw = JR._end_source(result_path=result_path, job_dir=job_dir)
     text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else raw or ""
-    return {"fields": JR.read_text(text),
-            "form": JR.end_reading(result_path=result_path, job_dir=job_dir), "text": text}
+    try:
+        from detached_helper import _canon_use
+        pages = _canon_use().pages_named((Path(job_dir) / "prompt.md").read_text(encoding="utf-8")) if job_dir else []
+    except (OSError, ValueError):
+        pages = []
+    reading = {"fields": JR.read_text(text),
+               "form": JR.end_reading(result_path=result_path, job_dir=job_dir), "text": text}
+    return dict(reading, canon_pages=pages) if pages else reading
 
 
 def result_reading(host, result_path=None, job_dir=None):
@@ -605,6 +611,11 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     reading = result_reading(host, result_path=(result or {}).get("result_path"),
                              job_dir=rec.get("job") if isinstance(rec, dict) else None)
     result_fields = reading["fields"]
+    try:        # what the job said of the canon pages its prompt named (canon_use.py count)
+        from detached_helper import _canon_use
+        _canon_use().keep_answer(unit, iid, "", reading["text"], pages=reading.get("canon_pages") or [])
+    except Exception as exc:  # noqa: BLE001  a count never stops the end of a job
+        print(f"whole_jobs: the canon page answer of {unit} was not kept: {exc}", file=sys.stderr)
     evidence = f"{evidence}; {JR.format_evidence(result_fields)}"
     # the launcher's check of the result form at the joint (job_result.end_reading): one line, refuses nothing
     result_form = reading["form"]
@@ -730,6 +741,15 @@ def admitted_alive(unit):
     return PR.value(alive if row is None else False)
 
 
+CANON_ROOT = LD.REPO
+
+
+def canon_text(packet):
+    """-> the canon pages of the job's subject (Utils/canon_use.py), as a detached run gets them; "" for none."""
+    from detached_helper import canon_text as pages_text
+    return pages_text(packet["brief"] or "", packet["item"], CANON_ROOT, packet["title"] or "")
+
+
 def job_prompt(packet, desktop=False):
     from steering_numbers import BRIEF_POINTER
     prompt = (f"Own the whole RimMandrake ticket {packet['item']} in {{clone}}.\n{packet['title']}\n"
@@ -755,7 +775,7 @@ def job_prompt(packet, desktop=False):
                    "Keep the owner's holds, his acts and pipe stops. Start no Claude run. "
                    "Append the local time, landed work and SHA to {job}/progress.md after each publish. "
                    "Leave the outcome and evidence in {job}/DONE.md when done, or the next step in {job}/state.md.\n")
-    return prompt + BRIEF_POINTER
+    return prompt + BRIEF_POINTER + canon_text(packet)
 
 
 def _lease_cli_path():

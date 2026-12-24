@@ -23,6 +23,9 @@ whose scheduled check (roles/conductor_cards/scheduled_check.md, step b) fixes t
 reported again. A contradiction is keyed by (path, rule, value found), not line number, so an edit above it does not
 re-ring it.
 
+Once in each local day it also checks the canon pages of design/canon_pages/ (canon_use.py daily): a page whose cited
+source changed is one line in the Conductor log.
+
 Exit 0 = measured (contradictions are findings, not a unit failure). Exit 2 = UNMEASURED (check_canon could not read
 canon, e.g. no PyYAML, or git failed): nothing advances, latest.json says UNMEASURED, and the unit fails loudly.
 
@@ -251,7 +254,14 @@ def main(argv=None):
         print("%s %s reason=%s files=%s contradictions=%s" % (latest.get("at"), latest.get("state"), latest.get(
             "reason"), latest.get("files_checked"), latest.get("contradictions")))
         return 0 if latest.get("state") == "MEASURED" else 2
-    return run(os.path.abspath(a.repo), a.out, a.conductor_log, a.full, a.nightly_h)
+    repo = os.path.abspath(a.repo)
+    try:        # the canon pages (design/canon_pages/), once a day; its reading: <out>/canon_pages.json
+        import canon_use
+        pages_rc = canon_use.daily(repo, a.out, a.conductor_log)
+    except Exception as e:  # noqa: BLE001  this check never stops the sweep; the unit fails, so signal_watch sees it
+        print("canon_sweep: the canon pages: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
+        pages_rc = 2
+    return run(repo, a.out, a.conductor_log, a.full, a.nightly_h) or pages_rc
 
 
 if __name__ == "__main__":

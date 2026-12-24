@@ -178,6 +178,8 @@ python3 src/RimMandrake/Utils/picture_judge.py "q" -i <png>...  judge pictures: 
 ./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
 ./sound help                                        the sound roster: every needed SoundDef, its candidate samples, the
                                                     locked official one, publish into the mods (design/specs/2026-12-19-sound-roster/)
+python3 src/RimMandrake/Utils/canon_use.py count     canon pages (design/canon_pages/): facts workers did not find, page repairs;
+                                                    `pages "<title>"` names the pages that a job gets
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
 python3 src/RimMandrake/Utils/refresh.py            what went stale since the mod list changed (changes nothing);
                                                     --offline rebuilds what needs no game load

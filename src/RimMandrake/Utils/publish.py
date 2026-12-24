@@ -3975,6 +3975,23 @@ def direct_after(top):
     print(text)
 
 
+def canon_after(top):
+    """The canon pages (design/canon_pages/) that this run's landing left red, because it changed a line that they cite
+    (canon_use.after_publish; page design/specs/2026-12-23-canon-pages-in-use/boundary.md). Run by main() after the
+    landing, like prose_after: it prints, refuses nothing and never changes the exit code."""
+    if not PROSE_RANGE:
+        return
+    base, head, sha = PROSE_RANGE
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import canon_use
+        text = canon_use.after_publish(top, base, head, str(sha))
+    except Exception as e:  # noqa: BLE001  the landing is done
+        text = "CANON PAGES: COULD NOT LOOK, the check did not run (%s: %s). The landing is complete." % (type(e).__name__, e)
+    if text:
+        print(text)
+
+
 def plant_door(top):
     """A planted fault that a killed `maturation.py red-seen` left in this clone is reversed from its record before
     anything is committed, and named in one line; one that cannot be reversed, an unreadable record or a red-seen
@@ -4417,6 +4434,7 @@ def main(argv=None):
             print("close with: rimflow close <ID> --sha %s" % sha[:12])
             prose_after(toplevel())
             direct_after(toplevel())
+            canon_after(toplevel())
         return 0
     except _publish_job().JobReplaced as e:
         print(str(e), flush=True)

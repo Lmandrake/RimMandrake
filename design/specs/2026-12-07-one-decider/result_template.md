@@ -66,6 +66,9 @@ writes stands alone): a result stands alone, for another program and for a perso
   `python3 src/RimMandrake/Utils/guiding_prose.py check <file>`. `job_result.py check` runs the same check. The
   job repairs each fault that the check returns, in the same run.
 - No reader refuses a result for a fault of language.
+- A worker whose brief names canon pages adds one line for each fact that a page did not hold: `CANON PAGE: <page> | NOT
+  THERE: <the fact>`, or `CANON PAGE: <page> | NOT THERE: nothing`. The line is no key of the template: a worker with no
+  page writes none (`src/RimMandrake/Utils/canon_use.py`).
 
 ## What each line is for
 

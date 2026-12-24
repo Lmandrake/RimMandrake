@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_canon_use.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/canon_use.py",
+    "src/RimMandrake/Utils/canon_page.py",
+    "src/RimMandrake/Utils/canon_subjects.json",
+    "src/RimMandrake/Utils/canon_sweep.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/job_result.py",
+    "design/specs/2026-12-23-canon-pages-in-use/boundary.md"
+  ]
+}

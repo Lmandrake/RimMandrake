@@ -7,7 +7,8 @@
 
 A page is plain sentences in `- ` lines. Each ends with pointers `[KEY:line]` or `[KEY:first-last]`; the table under
 `## Keys` names the file of each key; a file in the folder with no such table and no lock is no page. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
-the exact text of each line it cites. Pin only after reading the statement beside its source (`show`).
+the exact text of each line it cites. Pin only after reading the statement beside its source (`show`). A pin of a page
+that was red adds one row to the lock's `repairs` (`canon_use.py count` prints how many there are).
 
 Promises, each with its test in selftest_canon_page.py:
   * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
@@ -19,6 +20,7 @@ What it cannot see: a new ruling written somewhere the page does not cite. It co
 the statement follows from the text.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -65,15 +67,16 @@ def name(pointer):
     return "%s:%d" % (key, first) + ("-%d" % last if last != first else "")
 
 
-def cited(root, keys, pointer, cache):
-    """-> (lines of the source file, the cited text as a list); raises LookupError with the plain cause."""
+def cited(root, keys, pointer, cache, read=None):
+    """-> (lines of the source file, the cited text as a list); raises LookupError with the plain cause.
+    read(repo path) gives the lines from another place than the disk (a landed commit); it raises OSError for no file."""
     key, first, last = pointer
     if key not in keys:
         raise LookupError("the page's key table has no key %s" % key)
     path = keys[key]
     if path not in cache:
         try:
-            cache[path] = read_lines(os.path.join(root, path))
+            cache[path] = read(path) if read else read_lines(os.path.join(root, path))
         except OSError:
             cache[path] = None
     source = cache[path]
@@ -87,6 +90,34 @@ def cited(root, keys, pointer, cache):
 def moved_to(source, text):
     """-> the line number where `text` now stands whole, or None."""
     return next((i + 1 for i in range(len(source) - len(text) + 1) if source[i:i + len(text)] == text), None)
+
+
+def repairs_before(page, root, cache):
+    """-> the lock's rows of repairs, with one more when a line that the lock holds is no longer in its source: the page
+    was red, and this pin is its repair. A line that only moved is no repair. No lock yet: no rows."""
+    try:
+        with open(lock_path(page), encoding="utf-8") as f:
+            lock = json.load(f)
+        held = [source for row in lock["statements"] for source in row["sources"].values()]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise CouldNotLook("the old lock cannot be read (%s): restore it from git, so its repairs stay counted" % error) from error
+    changed = set()
+    for source in held:
+        path = source["file"]
+        if path not in cache:
+            try:
+                cache[path] = read_lines(os.path.join(root, path))
+            except OSError:
+                cache[path] = None
+        if cache[path] is None or moved_to(cache[path], source["text"]) is None:
+            changed.add(path)
+    rows = list(lock.get("repairs") or [])
+    if changed:
+        rows.append({"at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "changed": sorted(changed)})
+    return rows
 
 
 def pin(page, root=REPO):
@@ -104,14 +135,16 @@ def pin(page, root=REPO):
             if not any(line.strip() for line in sources[name(pointer)]["text"]):
                 raise CouldNotLook("page line %d, %s: the cited line is empty" % (number, name(pointer)))
         out.append({"statement": text, "sources": sources})
+    repairs = repairs_before(page, root, cache)
     with open(lock_path(page), "w", encoding="utf-8") as f:
-        json.dump({"page": os.path.basename(page), "statements": out}, f, indent=1, ensure_ascii=False)
+        json.dump({"page": os.path.basename(page), "repairs": repairs, "statements": out}, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return out
 
 
-def check(page, root=REPO):
-    """-> (reds, notes, count of statements, count of pointers)."""
+def findings(page, root=REPO, read=None):
+    """-> (reds, notes, count of statements, count of pointers). A red is a dict: `text`, the whole report of it, and
+    for a cited line `file`, `line` and `now` (None when the line is gone)."""
     keys, statements = parse(page)
     try:
         with open(lock_path(page), encoding="utf-8") as f:
@@ -123,16 +156,16 @@ def check(page, root=REPO):
     for number, text, pointers in statements:
         where = "page line %d" % number
         if not pointers:
-            reds.append("%s cites nothing: %s" % (where, text))
+            reds.append({"text": "%s cites nothing: %s" % (where, text)})
             continue
         if text not in locked:
-            reds.append("%s was added or reworded since the pin: %s" % (where, text))
+            reds.append({"text": "%s was added or reworded since the pin: %s" % (where, text)})
             continue
         for pointer in pointers:
             count += 1
             was = locked[text].get(name(pointer)) or {}
             try:
-                source, now = cited(root, keys, pointer, cache)
+                source, now = cited(root, keys, pointer, cache, read)
             except LookupError as error:
                 source, now = cache.get(keys.get(pointer[0])) or [], None
                 cause = str(error)
@@ -142,11 +175,32 @@ def check(page, root=REPO):
             if at:
                 notes.append("%s, %s: the text is whole and now starts at line %d" % (where, name(pointer), at))
                 continue
-            reds.append("%s, %s: %s\n    the page says: %s\n    pinned: %s\n    now:    %s" % (
+            told = "%s, %s: %s\n    the page says: %s\n    pinned: %s\n    now:    %s" % (
                 where, name(pointer), "the cited line has changed" if now is not None else cause, text,
                 " / ".join(was.get("text") or ["(not in the lock)"])[:300],  # cut-ok: display only; the file and line are named beside it
-                " / ".join(now)[:300] if now is not None else "(gone)"))  # cut-ok: display only; the file and line are named beside it
+                " / ".join(now)[:300] if now is not None else "(gone)")  # cut-ok: display only; the file and line are named beside it
+            old = was.get("text") or []     # the first line of the range that differs is the changed line
+            off = next((i for i, line in enumerate(now or []) if i >= len(old) or line != old[i]), 0)
+            reds.append({"text": told, "file": keys.get(pointer[0]), "line": pointer[1] + off,
+                         "now": now[off] if now else None})
     return reds, notes, len(statements), count
+
+
+def check(page, root=REPO):
+    """-> (reds as text, notes, count of statements, count of pointers)."""
+    reds, notes, statements, pointers = findings(page, root)
+    return [red["text"] for red in reds], notes, statements, pointers
+
+
+def page_files(root=REPO):
+    """-> the pages of `root`, sorted: each pinned name, and each file with a key table."""
+    folder = os.path.join(root, PAGES)
+    if not os.path.isdir(folder):
+        return []
+    entries = os.listdir(folder)
+    names = ({f[:-len(".lock.json")] + ".md" for f in entries if f.endswith(".lock.json")}
+             | {f for f in entries if f.endswith(".md") and "## Keys" in read_lines(os.path.join(folder, f))})
+    return [os.path.join(folder, f) for f in sorted(names)]
 
 
 def show(page, root=REPO):
@@ -170,11 +224,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     folder = os.path.join(args.root, PAGES)
     pages = args.pages
-    if not pages and args.verb == "check" and os.path.isdir(folder):
-        entries = os.listdir(folder)
-        names = ({f[:-len(".lock.json")] + ".md" for f in entries if f.endswith(".lock.json")}
-                 | {f for f in entries if f.endswith(".md") and "## Keys" in read_lines(os.path.join(folder, f))})
-        pages = [os.path.join(folder, f) for f in sorted(names)]
+    if not pages and args.verb == "check":
+        pages = page_files(args.root)
     if not pages:
         print("COULD NOT LOOK: no canon page named, and none pinned in %s" % folder)
         return 2
