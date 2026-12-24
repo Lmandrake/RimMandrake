@@ -1563,3 +1563,4 @@
 {"at": "2026-12-24T22:15:40Z", "by": "BENCH", "eid": "S20261224T220923Z-8852-a", "ev": "answered", "key": "S20261224T220923Z-8852", "why": ""}
 {"at": "2026-12-24T22:15:47Z", "by": "BENCH", "eid": "S20261224T221043Z-b101-a", "ev": "answered", "key": "S20261224T221043Z-b101", "why": ""}
 {"at": "2026-12-24T22:15:54Z", "by": "BENCH", "eid": "S20261224T221132Z-829d-a", "ev": "answered", "key": "S20261224T221132Z-829d", "why": ""}
+{"at": "2026-12-24T22:16:03Z", "by": "BENCH", "eid": "S20261224T220843Z-3296-b-b94d39", "ev": "bind", "key": "S20261224T220843Z-3296", "to": ["item:RIMMANDRAKE_UNTIL_HE_RETURNS_8_9_PM_PST_DEC_24"]}
