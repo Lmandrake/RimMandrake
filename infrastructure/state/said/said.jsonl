@@ -1464,3 +1464,4 @@
 {"at": "2026-12-24T18:20:33Z", "by": "BENCH", "eid": "S20261224T181935Z-b488-b-a0a7a7", "ev": "bind", "key": "S20261224T181935Z-b488", "to": ["item:RIMMANDRAKE_SIX_WALKS_FOR_HIM_ON_DEC_24_RUST_CATHEDRAL"]}
 {"at": "2026-12-24T18:20:38Z", "by": "BENCH", "eid": "S20261224T182016Z-bd1e-a", "ev": "answered", "key": "S20261224T182016Z-bd1e", "why": ""}
 {"at": "2026-12-24T18:20:46Z", "by": "BENCH", "eid": "S20261224T181759Z-2168-b-83f7fe", "ev": "bind", "key": "S20261224T181759Z-2168", "to": ["item:RIMMANDRAKE_NAME_THE_KEPT_CANON_REFERENCE_PAGES_BY_HIS_CHOICE"]}
+{"at": "2026-12-24T18:21:01Z", "eid": "S20261224T182101Z-ae2f", "ev": "said", "host": "Archmagi", "key": "S20261224T182101Z-ae2f", "session": "5a10570e-c3ca-4224-b442-c00b44e314f3", "source": "typed", "words": "Orichalc it is. Ancient Orichalc (meant to say severely corroded)"}
