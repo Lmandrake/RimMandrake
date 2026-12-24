@@ -1,6 +1,30 @@
 {
- "note": "The plan: every mod in the order we mean to make them. Edit by hand; the public page is rebuilt from it every few minutes (rm-public-monitors), or now with: python3 src/RimMandrake/Utils/mod_roadmap.py --push. A mod is [name, one line, kind, hand-written state, HanSolo run name, folders under src/]. The figures, the stage, the version and what runs now are read from the runs; the hand-written state shows only for a mod with no run. `no_run` is the stage of the group's mods that have no run yet (next or later). A folder that no mod names is listed under the table as not placed yet.",
- "with": {"Ignition": "Pyrelands", "Deep Desert Tribes": "Pyrelands"},
+ "note": "One entry for each mod: [name, one line, kind, hand-written state, HanSolo run name, folders under src/]. Edit by hand; the public page is rebuilt from it every few minutes (rm-public-monitors), or now with: python3 src/RimMandrake/Utils/mod_roadmap.py --push. Which big mod a folder ships in is not here: src/big_mods.json holds it. The figures, the stage, the version and what runs now are read from the runs and the concept folders; the hand-written state shows only for a mod with no run. An empty run name means: a run or a concept folder named like one of the mod's folders. NEVER put an entry between two others: add it at the end, because an address of the page names an entry by its place (#open=61).",
+ "with_note": "A mod that is built in the run of another mod: its stage is that run's, and its figures stand in that mod's row.",
+ "with": {
+  "Ignition": "Pyrelands", "Deep Desert Tribes": "Pyrelands", "Deep Diving": "The Four Sea Floors",
+  "Jawa Ion Weapons": "Droidworks", "Restraining Bolts": "Droidworks", "Droid Repair Jobs": "Droidworks",
+  "Property": "Inhabited", "Stranded": "Inhabited", "Inhabited on Ash'karr": "Inhabited",
+  "Aftermath": "Factions", "Raid Redesigner": "Factions", "Pawn Flavor": "Factions", "Aftermath on Ash'karr": "Factions",
+  "Star Wars Races": "Living Faces", "Star Wars Faces": "Living Faces",
+  "Landing Reveal": "Shipworks", "Acoustic Scanner": "Shipworks", "Keel Hoist": "Shipworks", "Mine Shaft": "Shipworks",
+  "Deep Drill": "Shipworks", "Solar Mirrors": "Shipworks", "Atmospheric Base": "Shipworks",
+  "Salvation Rites": "Ship's Story", "Ship Memory": "Ship's Story",
+  "Sarlacc": "Bestiary", "Shokk": "Bestiary", "Brain Worms": "Bestiary", "Gizka Stowaway": "Bestiary",
+  "The Cathedral Pass": "Campaign Quests", "The Long Hunger": "Campaign Quests", "Waste Run": "Campaign Quests",
+  "The Unfinished Line": "Campaign Quests", "The Kyber Trade": "Campaign Quests", "The Reckoning": "Campaign Quests",
+  "Wildsteam Egg Bounty": "Campaign Quests"
+ },
+ "builds_note": "A row that is one build of several parts, and no part itself: the big mod of src/big_mods.json that it stands under.",
+ "builds": {"Shipworks": "shipworks", "Ship's Story": "campaign", "Campaign Quests": "campaign"},
+ "waves_note": "What is made next, in order: [title, [[mod, what it waits for or empty], ...]]. The stage of each is read from the runs.",
+ "waves": [
+  ["First wave: ten builds", [["Droidworks", ""], ["Watchers", ""], ["Inhabited", ""], ["The Leaning Scrub", ""], ["The Long Shade", ""], ["Cuisine", ""], ["Factions", ""], ["The Wastes", ""], ["The Four Sea Floors", ""], ["Living Faces", ""]]],
+  ["Second wave", [["Ship's Story", ""], ["Shipworks", ""], ["The Bazaar", ""], ["Bestiary", "after Cuisine"]]],
+  ["After that", [["Campaign Quests", "after a design talk with the owner"]]]
+ ],
+ "design_names_note": "The name of a concept folder that has a design pass and belongs to no mod of the list.",
+ "design_names": {"Wildsteam": "The Wildsteam great trees"},
  "verdicts_note": "The owner's verdict of each walk, sorted by a person from the run's inbox/<stamp>_walk_verdict.md: passed, fix asked, or accepted (finished: a later tweak needs no new walk). A verdict with no line here shows as 'walked'.",
  "verdicts": {
   "SharedWorkSpots": {"20261217T060000Z": "passed", "20261221T183951Z": "accepted"},
@@ -8,16 +32,17 @@
   "Graffiti": {"20261217T164500Z": "passed", "20261219T185140Z": "fix asked"},
   "MovingDunes": {"20261222T031729Z": "fix asked", "20261222T061107Z": "fix asked", "20261222T183517Z": "fix asked"},
   "FlowWorks": {"20261222T082323Z": "fix asked"},
+  "RustCathedral": {"20261224T005043Z": "fix asked"},
   "Pyrelands": {"20261221T065119Z": "passed", "20261222T010248Z": "passed"}
  },
  "runs_of_no_mod": {"WholeGame": "the whole game run", "DroidVoices": "droid voices", "GeminiAudio": "a sound trial"},
  "groups": [
-  {"no_run": "next", "title": "Done for now", "mods": [
+  {"title": "Done for now", "mods": [
    ["Shared Work Spots", "Two work benches share one place to stand.", "Mechanic", "", "SharedWorkSpots", []],
    ["Explosive Knockback", "Every blast throws the light things near it.", "Mechanic", "", "ExplosiveKnockback", ["ExplosiveKnockback"]],
    ["Graffiti", "Colonists, raiders and visitors write on your walls.", "Looks", "", "Graffiti", ["Graffiti"]]
   ]},
-  {"no_run": "next", "title": "In development now", "mods": [
+  {"title": "In development now", "mods": [
    ["Windswept", "Wind that moves sand, snow, ash and people. Was Moving Dunes.", "Mechanic", "", "MovingDunes", ["MovingDunes"]],
    ["Wrecked Machines", "Ancient machines lie split open; strip them or mend them.", "Items", "", "WreckedMachines", ["WreckedMachines"]],
    ["FlowWorks", "Dig, and let water and other liquids flow.", "Mechanic", "", "FlowWorks", ["FlowWorks"]],
@@ -25,7 +50,7 @@
    ["Ignition", "Fire, smoke, wind and air. Built with Pyrelands.", "Mechanic", "", "Pyrelands", ["Ignition"]],
    ["Deep Desert Tribes", "The people who live by the fire. Built with Pyrelands.", "People", "", "Pyrelands", ["PyrelandsMechanics"]]
   ]},
-  {"no_run": "next", "title": "Next up", "mods": [
+  {"title": "Next up", "mods": [
    ["Watchers", "Little creatures that peek out, watch you, and duck.", "Creatures", "", "Watchers", ["Watchers"]],
    ["The Stillsand", "Open sand under a fixed sun, crossed by giants.", "Biome", "", "Stillsand", ["Stillsand"]],
    ["The Lantern Deeps", "Climb down into the dark, where your own lamp calls the hunter.", "Biome", "", "LanternDeeps", ["LanternDeeps"]],
@@ -51,13 +76,13 @@
    ["The Wastes", "Poisoned ground where storms uncover salvage.", "Biome", "", "Wastes", ["Wastes"]],
    ["The Leaning Scrub", "A creeping thorn maze that only small bodies can cross.", "Biome", "", "LeaningScrub", ["LeaningScrub"]]
   ]},
-  {"no_run": "later", "title": "1. Started, to be finished", "mods": [
+  {"title": "1. Started, to be finished", "mods": [
    ["Gimme Some Slack", "Loose power cords in place of neat conduit.", "Mechanic", "Well along", "", ["GimmeSomeSlack"]],
    ["Direct Sun", "One sun: heat, glare and shade from where it stands.", "Mechanic", "Part built", "", []],
    ["Utility Creatures", "Two working beasts, the digger and the feller.", "Creatures", "Passed the old checks", "", ["UtilityCreatures"]],
    ["First Landing", "The first hours of the game, start to finish.", "Story", "", "FirstLanding", []]
   ]},
-  {"no_run": "later", "title": "2. Droids, weapons and the balance of a fight", "mods": [
+  {"title": "2. Droids, weapons and the balance of a fight", "mods": [
    ["Droidworks", "One platform for every droid.", "Droids", "", "", ["Droidworks"]],
    ["Arms", "One set of numbers for weapons and armour.", "Weapons", "", "Arms", ["Armoury"]],
    ["Balance", "The study of a fair fight: weapons, armour, beasts and droids.", "Weapons", "", "Balance", []],
@@ -68,7 +93,7 @@
    ["Warcasket", "Heavy survival armour.", "Weapons", "", "", ["Warcasket"]],
    ["Beskar Armorer", "", "Weapons", "", "", ["BeskarArmorer"]]
   ]},
-  {"no_run": "later", "title": "3. Shared parts that the biomes use", "mods": [
+  {"title": "3. Shared parts that the biomes use", "mods": [
    ["Creature Behaviors", "", "Mechanic", "", "", ["CreatureBehaviors"]],
    ["Environmental Hazards", "", "Mechanic", "", "", ["EnvironmentalHazards"]],
    ["Hostile Flora", "", "Mechanic", "", "", ["HostileFlora"]],
@@ -84,15 +109,15 @@
    ["Bones", "", "Mechanic", "", "", ["Bones"]],
    ["Pyrinth", "", "Mechanic", "", "", ["Pyrinth"]],
    ["Ship Vermin", "", "Creatures", "", "", ["ShipVermin"]],
-   ["Weather Suite", "", "Mechanic", "", "", ["WeatherSuite", "AshkarrWeatherSuite"]],
-   ["Structure Injections", "", "Mechanic", "", "", ["StructureInjections", "StructureInjectionsSW", "StructureInjectionsRUT"]],
-   ["Lore Stages", "", "Mechanic", "", "", ["LoreStages", "ScarlandsLadder"]]
+   ["Weather Suite", "", "Mechanic", "", "", ["WeatherSuite"]],
+   ["Structure Injections", "", "Mechanic", "", "", ["StructureInjections"]],
+   ["Lore Stages", "", "Mechanic", "", "", ["LoreStages"]]
   ]},
-  {"no_run": "later", "title": "4. People, places and trade", "mods": [
-   ["The Bazaar", "Reading the trader is the game.", "People", "", "", ["TheBazaar"]],
-   ["Inhabited", "Settlements where somebody really lives.", "People", "", "", ["Inhabited", "AshkarrInhabited"]],
+  {"title": "4. People, places and trade", "mods": [
+   ["The Bazaar", "Every trader has one thing worth stopping for, and he remembers you.", "People", "", "Bazaar", ["TheBazaar"]],
+   ["Inhabited", "Settlements where somebody really lives.", "People", "", "", ["Inhabited"]],
    ["Property", "Who owns what, and who saw you take it.", "People", "", "", ["RimProperty"]],
-   ["Aftermath", "", "People", "", "", ["Aftermath", "AftermathRites"]],
+   ["Aftermath", "", "People", "", "", ["Aftermath"]],
    ["Raid Redesigner", "Old friends come back.", "People", "", "", ["RaidRedesigner"]],
    ["Colony Visibility", "", "People", "", "", ["Visibility"]],
    ["Oracle", "", "People", "", "", ["Oracle"]],
@@ -102,7 +127,7 @@
    ["Jawa Voice", "", "People", "", "", ["JawaVoice"]],
    ["Jawa Rules", "", "People", "", "", ["JawaRules"]]
   ]},
-  {"no_run": "later", "title": "5. Ship and workshop", "mods": [
+  {"title": "5. Ship and workshop", "mods": [
    ["Landing Reveal", "", "Ship", "", "", ["GravshipLanding"]],
    ["Acoustic Scanner", "", "Items", "", "", ["AcousticScanner"]],
    ["Keel Hoist", "", "Items", "", "", ["KeelHoist"]],
@@ -113,20 +138,20 @@
    ["Atmospheric Base", "", "Ship", "", "", ["AtmosphericBase"]],
    ["Assailant Salvage", "", "Ship", "", "", ["AssailantSalvage"]],
    ["Cold Storage", "", "Items", "", "", ["ColdStorage"]],
-   ["Cuisine", "", "Items", "", "", ["Cuisine"]],
+   ["Cuisine", "Star Wars food, its cooks and its risks.", "Items", "", "", ["Cuisine"]],
    ["Bacta", "", "Items", "", "", ["Bacta"]],
    ["Trophy Craft", "", "Items", "", "", ["TrophyCraft"]],
    ["Propane Lake", "", "Items", "", "", ["PropaneLakeMechanics"]]
   ]},
-  {"no_run": "later", "title": "6. Star Wars creatures and powers", "mods": [
-   ["Bestiary", "", "Creatures", "", "", ["SWBestiary"]],
+  {"title": "6. Star Wars creatures and powers", "mods": [
+   ["Bestiary", "Star Wars monsters that are places and events, the sarlacc first.", "Creatures", "", "Bestiary", ["SWBestiary"]],
    ["Sarlacc", "", "Creatures", "", "", ["Sarlacc"]],
    ["Shokk", "", "Creatures", "", "", ["Shokk"]],
    ["Brain Worms", "", "Creatures", "", "", ["BrainWorms"]],
    ["Gizka Stowaway", "", "Creatures", "", "", ["GizkaStowaway"]],
    ["Sith Line", "", "People", "", "", ["SithLine"]]
   ]},
-  {"no_run": "later", "title": "7. The Utinni campaign", "mods": [
+  {"title": "7. The Utinni campaign", "mods": [
    ["Empire Pursuit", "", "Story", "", "", ["EmpirePursuit"]],
    ["Ship Memory", "", "Ship", "", "", ["ShipMemory"]],
    ["Salvation Rites", "", "Story", "", "", ["Rites"]],
@@ -145,7 +170,7 @@
    ["Doctrine", "", "Mechanic", "", "", ["Doctrine"]],
    ["Research Retag", "", "Mechanic", "", "", ["ResearchRetag"]]
   ]},
-  {"no_run": "later", "title": "8. Looks and finish", "mods": [
+  {"title": "8. Looks and finish", "mods": [
    ["Luminous Pigment", "", "Looks", "", "", ["LuminousPigment"]],
    ["Sacred Marks", "", "Looks", "", "", ["SacredGraffiti"]],
    ["Imperial Graffiti", "", "Looks", "", "", ["GraffitiImperial"]],
@@ -155,6 +180,20 @@
    ["Menu Shell", "", "Looks", "", "", ["MenuShell"]],
    ["Landmark Art", "", "Looks", "", "", ["AshkarrLandmarkArt"]],
    ["Desert Vehicle Reskin", "", "Looks", "", "", ["DesertVehicleReskin"]]
+  ]},
+  {"title": "Added with the big mods, December 23 2026", "mods": [
+   ["Living Faces", "Faces that look, blink and speak, on people and machines.", "Looks", "", "Faces", ["LivingFaces", "Faces"]],
+   ["Star Wars Faces", "The faces of Star Wars species and droids.", "Looks", "", "", ["StarWarsFaces"]],
+   ["Factions", "You can tell who raids you by what they do.", "People", "", "Factions", ["Factions"]],
+   ["Ship's Story", "The Narrator, the nine gods and the ship's memory as one thread.", "Story", "", "ShipStory", []],
+   ["Shipworks", "A landed ship that works its ground. One build of seven parts.", "Ship", "", "Shipworks", []],
+   ["Campaign Quests", "Seven quests of the campaign, each made good by itself.", "Story", "", "CampaignQuests", []],
+   ["Inhabited on Ash'karr", "", "People", "", "", ["AshkarrInhabited"]],
+   ["Weather Suite on Ash'karr", "", "Mechanic", "", "", ["AshkarrWeatherSuite"]],
+   ["Aftermath on Ash'karr", "", "People", "", "", ["AftermathRites"]],
+   ["Lore Stages on Ash'karr", "", "Mechanic", "", "", ["ScarlandsLadder"]],
+   ["Star Wars Building Plans", "", "Mechanic", "", "", ["StructureInjectionsSW"]],
+   ["Ash'karr Building Plans", "", "Mechanic", "", "", ["StructureInjectionsRUT"]]
   ]}
  ],
  "not_scheduled": {"title": "Patches and test tools", "sub": "Kept working, never scheduled as mods of their own.", "folders": ["MandrakePatches", "StarWarsPatches", "UtinniPatches", "KotORBandolierNorthFix", "HugeThingsTestRaces", "ModernFittingsCandidates", "LoadTracer", "NullTexTrace", "RimDefDump", "PlanetPresetPrime", "BirthHatchDemo"]}

@@ -22,9 +22,9 @@ Offline simulation is yes. Every source is a file or a JSON answer, so a fixture
 
 ## The mod roadmap
 
-Files: `src/RimMandrake/Utils/mod_roadmap.py` (the figures of a row and the page), `src/RimMandrake/Utils/mod_roadmap_read.py` (what each machine's runs say), `src/RimMandrake/Utils/mod_roadmap.html` (the template with the page's own script), `src/RimMandrake/Utils/mod_roadmap.json` (the plan: order, name, pitch and kind of each mod, and the hand-sorted walk verdicts) and `src/RimMandrake/Utils/selftest_mod_roadmap.py`.
+Files: `src/RimMandrake/Utils/mod_roadmap.py` (the figures of a row and the page), `src/RimMandrake/Utils/mod_roadmap_read.py` (what each machine's runs say), `src/RimMandrake/Utils/mod_roadmap.html` (the template with the page's own script), `src/RimMandrake/Utils/mod_roadmap.json` (the name, pitch and kind of each mod, what is built together, what is made next, and the hand-sorted walk verdicts), `src/big_mods.json` (which big mod each part ships in; read by `big_mods.py`) and `src/RimMandrake/Utils/selftest_mod_roadmap.py`.
 
-`roadmap.html` is one table of every mod, one row each. The same timer pass makes it (`public_monitors.refresh_roadmap`). `mod_roadmap.py --push` makes and sends it by hand. The rule of the other pages, "not filtered", does not hold for this page: it holds only mod names, pitches and figures.
+`roadmap.html` has two views. The first shows the big mods of `design/MOD_CONSOLIDATION_PLAN.md` with their parts, and what comes next. The second is one table of every mod, one row each. The same timer pass makes it (`public_monitors.refresh_roadmap`). `mod_roadmap.py --push` makes and sends it by hand. The rule of the other pages, "not filtered", does not hold for this page: it holds only mod names, pitches and figures.
 
 - **roadmap_counts_a_reviews_own_faults.** A review round counts each fault ID that heads an entry of its findings file, once. It does not count a fault of an earlier review that it checked again. `test_findings`.
 - **roadmap_open_faults_join_the_newest_review.** Open faults are the builder's open lines, plus the whole newest finished review when the builder was not handed it, wherever that review ran. The newest review's faults that only the builder closed are shown apart, after a plus. `test_open_faults`, `test_plus`.
@@ -34,6 +34,10 @@ Files: `src/RimMandrake/Utils/mod_roadmap.py` (the figures of a row and the page
 - **roadmap_four_answers_differ.** 0 is a count; "—" is a figure that does not exist yet; blank is a mod with no run; "?" is a figure that could not be read, with the cause on it. A machine that does not answer never reads as "nothing runs". `test_four_answers`.
 - **roadmap_holds_no_private_name.** A page that holds a path, an address, a port, a machine name, an account name or an amount of money is refused: nothing is written or sent. Text is escaped. `test_public`, `test_page`.
 - **roadmap_failed_build_keeps_the_old_page.** A build that raises, or that shows no run at all, writes nothing. The old page stays with its own time on it, and the page says so itself when it is old. `test_refresh_refuses`.
+- **roadmap_shows_the_big_mods.** Each big mod shows one block for each part, coloured by the stage of the part's row, and says what is missing before it can be joined (`big_mods.ready`). Fixes that ship in a big mod are named and not counted. A planned part with no row, and a live run with no place in the plan, are named and not lost. `test_specs`, `test_big_mods_view`.
+- **roadmap_run_is_found_by_folder.** A run or a concept folder with the name of a mod's folder is that mod's run, with no edit of the plan. A mod with no run reads "Designed" when its concept folder has bars, else "Not started". `test_specs`, `test_stage`.
+- **roadmap_reads_the_design_passes.** A brief or a guide with no plan beside it on any machine is an open design pass; the newest pass decides. `test_designs`.
+- **roadmap_old_address_still_opens.** An address with `show`, `open`, `sort` or `q` opens the table as before, and `open=<n>` names the same mod: a new entry of `mod_roadmap.json` goes at the end. `test_page_script`, `test_specs`.
 - **roadmap_unknown_sorts_last.** A sort in either direction puts a row with no figure last. `test_sort`.
 
 The longest measured read of both machines is 12 s with no cache (3 to 8 s with it); the limit on one machine's read is 1200 s, and it guards the timer against a dead ssh or drive read.

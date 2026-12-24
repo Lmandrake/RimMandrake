@@ -206,15 +206,25 @@ def test_bar_titles():
 
 
 PLAN = {"with": {"Fire": "X"}, "verdicts": {"X": {"20261220T030000Z": "fix asked", "20261220T040000Z": "accepted"}},
-        "runs_of_no_mod": {}, "not_scheduled": {"title": "Tools", "folders": []},
-        "groups": [{"no_run": "next", "title": "", "mods": [["X", "Pitch <b>.", "Biome", "", "X", ["X"]],
+        "runs_of_no_mod": {}, "not_scheduled": {"title": "Tools", "folders": ["Fixes"]},
+        "builds": {"Zed": "two"}, "waves": [["First wave: two", [["X", ""], ["Zed", "after X"]]]], "design_names": {"Tree": "The tree"},
+        "groups": [{"title": "", "mods": [["X", "Pitch <b>.", "Biome", "", "X", ["X"]],
                                                          ["Fire", "Hot.", "Mechanic", "", "X", ["Fire"]],
-                                                         ["Zed", "", "Biome", "Old words", "Zed", ["Zed"]]]}]}
+                                                         ["Zed", "", "Biome", "Old words", "", ["Zed"]]]}]}
+BIG = {"groups": {"one": {"name": "One <i>", "tier": "RimMandrake", "joined": False, "parts": [
+                      {"folder": "RimMandrake/Fire", "name": "Fire"}, {"folder": "RimMandrake/X", "name": "X"},
+                      {"folder": "RimMandrake/Fixes", "name": "The fixes"}, {"folder": "RimMandrake/New", "name": "New", "planned": "x"}]},
+                  "two": {"name": "Two", "tier": "RimUtinni", "joined": False, "parts": []}},
+       "alone": [], "never_shipped": []}
+
+
+def entries(*known):
+    return M.specs(PLAN, BIG, set(known))
 
 
 def row(*runs, i=0, concepts=None):
     facts = {"runs": {r["run"]: r for r in runs}, "concepts": concepts or {}, "unread": []}
-    return M.row_of(M.specs(PLAN)[i], facts, PLAN["verdicts"], 1000 + R.epoch("20261220T050000Z"))
+    return M.row_of(entries("X", *(concepts or {}))[i], facts, PLAN["verdicts"], 1000 + R.epoch("20261220T050000Z"))
 
 
 def test_stage():
@@ -222,7 +232,10 @@ def test_stage():
     t = R.epoch
     b = lambda **k: run("X-20261220T000000Z", **k)  # noqa: E731
     rev = run("XReview001-20261220T010000Z", live=True)
-    check(row(i=2)["stage"], "next", "no run: the plan's stage")
+    check((row(i=2)["stage"], row(i=2, concepts={"Zed": [[1, "a", "untested"]]})["stage"]), ("later", "next"),
+          "no run: not started, or designed when its concept folder has bars")
+    check((row(i=1, concepts={"X": [[1, "a", "untested"]]})["stage"], row(b(live=True), i=1)["stage"]), ("next", "building"),
+          "a mod built with another has that mod's stage")
     check(row(b(live=True, requests=[t("20261220T010000Z")]))["stage"], "building", "a live builder builds, walk written or not")
     check(row(b(), rev)["stage"], "review", "a live review")
     check(row(b(requests=[t("20261220T010000Z")]))["stage"], "walk", "a finished builder and an open walk request")
@@ -291,7 +304,60 @@ def test_public():
 
 def page_of(*runs):
     facts = {"runs": {r["run"]: r for r in runs}, "concepts": {}, "unread": []}
-    return M.render(PLAN, facts, 1000 + R.epoch("20261220T050000Z"))[0]
+    with patch.object(M.B, "ready", lambda src, key, part: (False, "")):   # the real one reads the real list
+        return M.render(PLAN, dict(facts, designs={"X": "written", "Tree": "open"}), 1000 + R.epoch("20261220T050000Z"), BIG)[0]
+
+
+def test_specs():
+    """roadmap_run_is_found_by_folder, roadmap_shows_the_big_mods."""
+    check([e["run"] for e in entries("X")], ["X", "X", ""], "no run and no concept of its folder: no run")
+    check(entries("X", "Zed")[2]["run"], "Zed", "a run named like the folder is found with no edit of the plan")
+    check([(e["n"], e["home"], e["ships"]) for e in entries()], [(2, "one", "One <i>"), (1, "one", "One <i>"), (3, "two", "Two")],
+          "the place in the plan and the big mod come from the list of the big mods")
+    with open(os.path.join(HERE, "mod_roadmap.json"), encoding="utf-8") as fh:
+        plan = json.load(fh)
+    got = M.specs(plan, M.B.load(M.SRC), set())
+    check(got[61]["mod"][0], "Weather Suite", "the open address #show=later&open=61 still names Weather Suite")
+    names = {e["mod"][0] for e in got}
+    asked = set(plan["with"]) | set(plan["with"].values()) | set(plan["builds"]) | {m for _, ms in plan["waves"] for m, _ in ms}
+    check((asked - names, set(plan["builds"].values()) - set(M.B.load(M.SRC)["groups"])), (set(), set()),
+          "each name in the real plan's lists is an entry, and each big mod exists")
+    check([e["mod"][0] for e in got if not e["home"]], [], "each mod of the real plan has a place in the list of the big mods")
+    fixes = set(plan["not_scheduled"]["folders"]) | {"SouthDrawsFront"}
+    check([p["folder"] for _, _, ps in M.homes(M.B.load(M.SRC)) for p in ps
+           if M.row_of_part(p, got) is None and p["folder"].split("/")[1] not in fixes], [], "each part of a big mod has a row")
+
+
+def test_designs():
+    """roadmap_reads_the_design_passes."""
+    d = R.design_state
+    check((d(["README.md"]), d(["DEEP_PASS_BRIEF.md"]), d(["DEEP_PASS_BRIEF.md", "DEEP_PASS.md"])), (None, "open", "written"),
+          "no pass; a brief alone is open; a plan is written")
+    check((d(["DESIGN_PASS_2.md", "DESIGN_PASS_3_GUIDE.md"]), d(["DESIGN_PASS_2_GUIDE.md", "DESIGN_PASS_3.md"])), ("open", "written"),
+          "the newest pass decides")
+    a = {"concepts": {"A": [1]}, "passes": {"A": ["DEEP_PASS_BRIEF.md"]}}
+    b = {"concepts": {"A": [2], "B": [3]}, "passes": {"A": ["DEEP_PASS.md"]}}
+    check(R.join_designs([a, b]), ({"A": [1], "B": [3]}, {"A": "written"}), "a page that only one machine has yet still counts")
+    check(R.join_designs([{"concepts": {}}]), ({}, {}), "an answer kept from before this reading holds no pass")
+
+
+def test_big_mods_view():
+    """roadmap_shows_the_big_mods."""
+    j = lambda ok: M.missing(False, [("A", "done", ok), ("B", "walk", False), ("C", "building", False), ("D", "later", False)])  # noqa: E731
+    check(j(True), "Can join now: A. Still missing: 1 to pass a walk, 1 to be finished and walked, 1 to be built. Then one walk of "
+          "the joined mod.", "what is missing before a big mod can be joined")
+    check(j(False).startswith("No part can join yet. Still missing: 1 to land in the build that was walked"), True,
+          "a passed part whose walked build is not in the shared code is still missing")
+    check(M.missing(False, [("A", "done", True)]), "All 1 parts can join now. Then the joined mod gets one walk of its own.", "all passed")
+    p = page_of(run("X-20261220T000000Z", live=True), run("Odd-20261220T000000Z", live=True))
+    card = p[p.index("<details class=big data-g=one"):]
+    card = card[:card.index("</details>")]
+    check(("One &lt;i&gt;" in card, "<small>2 parts</small>" in card, "<b>2</b> building" in card, "kept working: The fixes." in card,
+           card.count("class=pt")), (True, True, True, True, 2), "a big mod shows its parts by stage; fixes are named, not counted")
+    check("not in the table yet: New." in p, True, "a planned part with no row is named, not lost")
+    check(("1 of 2 started" in p, "after X" in p, "New designs written <small>1</small></h3><p>X</p>" in p, "<p>The tree</p>" in p),
+          (True, True, True, True), "what comes next: the waves by real stage, and the design passes")
+    check("no place in the plan yet</h3><p>Odd</p>" in p, True, "a run that nobody has placed is shown, not hidden")
 
 
 def test_page():
@@ -374,8 +440,8 @@ function mkEl(tag, ds, txt) {
     after: function(){}, remove: function(){}
   };
 }
-var cols = ["mod","plan","stage","needs","now","bars","failing","untested","open","latest","mean","reviews","seen","version","walks","verdict","sessions","hours","tokens","last","kind"];
-var heads = mkEl("tr"); heads.children = cols.map(function(k){ return mkEl("th", {k:k, n:(k==="mod"||k==="kind"||k==="seen"||k==="version")?"t":"n"}); });
+var cols = ["mod","plan","stage","needs","now","bars","failing","untested","open","latest","mean","reviews","seen","version","walks","verdict","sessions","hours","tokens","last","ships","kind"];
+var heads = mkEl("tr"); heads.children = cols.map(function(k){ return mkEl("th", {k:k, n:(k==="mod"||k==="kind"||k==="ships"||k==="seen"||k==="version")?"t":"n"}); });
 var sum = mkEl("tr"); sum.children = cols.map(function(k){ return mkEl("td", {k:k}); });
 function mkRow(i, name, kind, barsTxt, barsT) {
   var r = mkEl("tr", {i: ""+i, s: "building"});
@@ -392,11 +458,15 @@ var body = mkEl("tbody"); body._id = "rows";
 body.children = [mkRow(0, "Graffiti Framework", "Mechanic", "5/10", "5,0,0,10"), mkRow(1, "Other Mod", "Biome", "?", "")];
 var q = mkEl("input"); q._id = "q";
 var box = mkEl("div"); box._id = "box";
-var els = {box: box, rows: body, heads: heads, sum: sum, q: q, count: mkEl("span"), more: mkEl("span"), stamp: mkEl("span")};
-var chips = [mkEl("button", {c:"active"}), mkEl("button", {c:"all"})];
+var plan = mkEl("div"); plan._id = "plan"; var next = mkEl("details"); next.open = true;
+var pt = mkEl("div", {p: "1"}); pt.children = [mkEl("button")]; var big = mkEl("details", {g: "one"});
+var tabs = [mkEl("button", {v: "plan"}), mkEl("button", {v: "table"})]; tabs.forEach(function(t, i){ t._id = "tab" + i; });
+global.innerWidth = 390;
+var els = {d1: {content: {cloneNode: function(){ return mkEl("div"); }}}, plan: plan, next: next, box: box, rows: body, heads: heads, sum: sum, q: q, count: mkEl("span"), more: mkEl("span"), stamp: mkEl("span")};
+var chips = [mkEl("button", {c:"active"}), mkEl("button", {c:"later"}), mkEl("button", {c:"all"})];
 global.document = {
   getElementById: function(id){ return els[id]; },
-  querySelectorAll: function(){ return chips; },
+  querySelectorAll: function(q){ return q === ".big" ? [big] : q === ".pt" ? [pt] : q === ".tabs button" ? tabs : chips; },
   documentElement: { dataset: { gen: "" + Math.floor(Date.now()/1000) } },
   hidden: false, activeElement: null,
   addEventListener: function(){}, createElement: function(t){ return mkEl(t); }
@@ -404,9 +474,17 @@ global.document = {
 global.location = { hash: "", pathname: "/roadmap.html", search: "", reload: function(){} };
 global.history = { replaceState: function(a,b,u){ global.location.hash = u.indexOf("#") >= 0 ? u.slice(u.indexOf("#")) : ""; } };
 global.sessionStorage = { getItem: function(){ return null; }, setItem: function(){}, removeItem: function(){} };
-global.addEventListener = function(){};
+var winL = {}; global.addEventListener = function(e, f){ winL[e] = f; };
 global.setInterval = function(){};
 eval(process.argv[1]);
+var first = [plan.hidden, box.hidden, next.open, location.hash];
+listeners["tab1:click"][0].call(tabs[1]);
+var second = [plan.hidden, box.hidden, location.hash];
+global.location.hash = "#show=later&open=1"; winL.hashchange();
+var old = [plan.hidden, box.hidden, location.hash];
+global.location.hash = "#big=one"; winL.hashchange();
+var bigs = [plan.hidden, big.open, location.hash];
+global.location.hash = ""; winL.hashchange();
 var barsBefore = sum.children[cols.indexOf("bars")].innerHTML;
 q.value = "Graffiti ";
 listeners["q:input"].forEach(function(fn){ fn.call(q); });
@@ -414,10 +492,17 @@ var afterSpace = q.value;
 q.value = afterSpace + "F";
 listeners["q:input"].forEach(function(fn){ fn.call(q); });
 var shown = body.children.filter(function(r){ return !r.hidden; }).map(function(r){ return r.cells[0].textContent; });
-console.log(JSON.stringify({afterSpace: afterSpace, shown: shown, barsHasFloor: barsBefore.indexOf("≥") >= 0}));
+console.log(JSON.stringify({afterSpace: afterSpace, shown: shown, barsHasFloor: barsBefore.indexOf("≥") >= 0, first: first, second: second, old: old, bigs: bigs, found: plan.hidden}));
 """
     p = subprocess.run([node, "-e", js, script], capture_output=True, text=True, timeout=600)
     res = json.loads(p.stdout or "null")
+    if p.returncode:
+        print(p.stderr[-600:])
+    view = {k: (res or {}).pop(k, None) for k in ("first", "second", "old", "bigs", "found")}
+    check(view, {"first": [False, True, False, ""], "second": [True, False, "#view=table"],
+                 "old": [True, False, "#view=table&show=later&open=1"], "bigs": [False, True, "#big=one"], "found": True},
+          "the page opens on the big mods; one click shows the table; an address from before still opens its row in the table; "
+          "a search goes to the table")
     check(res, {"afterSpace": "Graffiti ", "shown": ["Graffiti Framework"], "barsHasFloor": True},
           "search input keeps trailing space for multi-word names, and bars total shows '≥' when a mod has '?'")
 

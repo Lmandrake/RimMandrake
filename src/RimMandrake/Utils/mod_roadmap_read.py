@@ -127,6 +127,22 @@ def bar_titles(text):
     return out
 
 
+# ------------------------------------------------------------------------------------------------------ design passes
+
+PASS = re.compile(r"^(DEEP_PASS|DESIGN_PASS(?:_\d+)?)(_BRIEF|_GUIDE)?\.md$")
+
+
+def design_state(files):
+    """The file names of one concept folder -> "written", "open" (it was ordered, and no plan is there yet), or None (no
+    design pass). A later pass counts before an earlier one."""
+    got = {}
+    for m in filter(None, map(PASS.match, files)):
+        n = int((re.findall(r"\d+", m.group(1)) or [1])[0])
+        key = (m.group(1) == "DEEP_PASS", n)
+        got[key] = got.get(key, False) or not m.group(2)
+    return None if not got else "written" if got[max(got)] else "open"
+
+
 # --------------------------------------------------------------------------------------------- what waits on the owner
 
 def questions_open(text):
@@ -337,10 +353,13 @@ def probe(root=None):
     with open(cache_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"v": CACHE_V, "rows": cache}, fh)
     os.replace(cache_path + ".tmp", cache_path)
-    concepts = {}
+    concepts, passes = {}, {}
     for p in glob.glob(os.path.join(root, "concepts", "*", "BARS.md")):
         concepts[p.split(os.sep)[-2]] = [[n, t, "untested"] for n, t in bar_titles(read(p) or "").items()]
-    return {"at": time.time(), "runs": runs, "concepts": concepts}
+    for p in glob.glob(os.path.join(root, "concepts", "*", "*_PASS*.md")):
+        if PASS.match(os.path.basename(p)):
+            passes.setdefault(p.split(os.sep)[-2], []).append(os.path.basename(p))
+    return {"at": time.time(), "runs": runs, "concepts": concepts, "passes": passes}
 
 
 # ------------------------------------------------------------------------------------------------------ both machines
@@ -374,8 +393,19 @@ def join(answers):
     return out
 
 
+def join_designs(answers):
+    """-> ({concept: its bars}, {concept: "written" | "open"}). A concept folder reaches the other machine later, so the
+    answer is what any machine holds."""
+    concepts, files = {}, {}
+    for a in reversed(answers):
+        concepts.update(a["concepts"])
+        for k, names in a.get("passes", {}).items():
+            files.setdefault(k, []).extend(names)
+    return concepts, {k: design_state(v) for k, v in files.items()}
+
+
 def gather(state_dir, root=None):
-    """-> {"runs": {name: record}, "concepts": {...}, "unread": [age in seconds of each machine's kept answer, or None
+    """-> {"runs": {name: record}, "concepts": {...}, "designs": {...}, "unread": [age in seconds of each machine's kept answer, or None
     for a machine that never answered]}. A machine that does not answer keeps its last answer, marked old."""
     root = os.path.expanduser(root or os.environ.get("HANSOLO_HOME") or "~/hansolo")
     sys.path.insert(0, os.path.join(root, "harness"))
@@ -405,8 +435,8 @@ def gather(state_dir, root=None):
         answers.append(got)
     if not answers:
         raise RuntimeError("no machine answered and none answered before")
-    fresh = [a for a in answers if not a.get("old")] or answers
-    return {"runs": join(answers), "concepts": fresh[0]["concepts"], "unread": unread}
+    concepts, designs = join_designs(sorted(answers, key=lambda a: bool(a.get("old"))))
+    return {"runs": join(answers), "concepts": concepts, "designs": designs, "unread": unread}
 
 
 if __name__ == "__main__":

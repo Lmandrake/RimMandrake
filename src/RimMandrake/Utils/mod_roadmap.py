@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""mod_roadmap.py: the public page of every mod, one sortable table (the user's order, 2026-12-22 9:12 PM PST).
+"""mod_roadmap.py: the public page of every mod: the big mods of the plan with their parts and what comes next, and one
+sortable table of all mods (the user's orders, 2026-12-22 9:12 PM PST and 2026-12-23 6:41 PM PST).
 
-The plan (order, one line, kind) is hand-edited in mod_roadmap.json. Every figure is read from the HanSolo runs of both
-machines by mod_roadmap_read.py. rm-public-monitors rebuilds and uploads the page on its own timer (public_monitors.py
+The mods (one line, kind, what is built together, what is made next) are hand-edited in mod_roadmap.json. Which big mod
+a part ships in is read from src/big_mods.json by big_mods.py. Every stage and figure is read from the HanSolo runs and
+concept folders of both machines by mod_roadmap_read.py. rm-public-monitors rebuilds and uploads the page on its own timer (public_monitors.py
 calls refresh()); a failed build keeps the old page, whose own "Updated" time then shows its age.
 Boundary page: design/specs/2026-12-18-public-monitors/boundary.md, section "The mod roadmap".
 
@@ -15,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import big_mods as B  # noqa: E402
 import mod_roadmap_read as R  # noqa: E402
 
 SRC = os.path.dirname(os.path.dirname(HERE))
@@ -25,7 +28,8 @@ URL = "https://www.myrandus.com/monitors/roadmap.html"
 PT = ZoneInfo("America/Los_Angeles")
 
 # Pipeline order: the Stage column sorts by it. (key, word, what it means)
-STAGES = [("later", "Later", "planned, no run yet"), ("next", "Next", "next in line, no run yet"),
+STAGES = [("later", "Not started", "no new design pages and no build yet; older code may exist"),
+          ("next", "Designed", "its design pages are written; no build has started"),
           ("paused", "Paused", "has a run; nothing works on it and no walk is ready"),
           ("building", "Building", "a builder works on it now"),
           ("review", "In review", "a reviewer who did not build it tests it now"),
@@ -38,8 +42,8 @@ SAID = {"fix asked": ("fix asked", 1), "walked": ("walked", 2), "passed": ("pass
 
 COLS = [ # key, header, group, kind of value (n number, t text), what it says
     ("mod", "Mod", "", "t", "click a row for its bars and its reviews"),
-    ("plan", "Plan", "", "n", "place in the plan"),
-    ("stage", "Stage", "", "n", "sorts from Later to Done"),
+    ("plan", "Plan", "", "n", "place in the plan of the big mods"),
+    ("stage", "Stage", "", "n", "sorts from Not started to Done"),
     ("needs", "Needs you", "", "n", "a walk or a question that waits for the owner"),
     ("now", "Running", "", "n", "how long the session that runs now has been going"),
     ("bars", "Passing/all", "Bars", "n", "solid: a reviewer saw it pass. After the plus: the builder says it works"),
@@ -57,8 +61,12 @@ COLS = [ # key, header, group, kind of value (n number, t text), what it says
     ("hours", "Hours", "Cost", "n", "builder and reviewers together"),
     ("tokens", "Tokens", "Cost", "n", "weighted tokens, builder and reviewers together"),
     ("last", "Last active", "", "n", "a time today, else the day; Pacific"),
+    ("ships", "Ships in", "", "t", "the big mod that this part ships in"),
     ("kind", "Kind", "", "t", ""),
 ]
+TIER = {"RimMandrake": "General", "RimStarWars": "Star Wars", "RimUtinni": "Campaign"}
+TIERS = [("RimMandrake", "General", "for any RimWorld game"), ("RimStarWars", "Star Wars", "for any Star Wars game"),
+         ("RimUtinni", "Campaign", "the Utinni story on Ash'karr")]
 
 
 # ------------------------------------------------------------------------------------------------- the public check
@@ -216,26 +224,29 @@ def bars_cell(states):
 def row_of(spec, facts, verdicts, now, most=1):
     """One mod's record from the runs -> {cells, stage, running, needs, detail}. spec: the plan's entry. most: the
     highest fault count of any review on the page, the one scale of every row's small bars."""
-    name, pitch, kind, state, run_mod, folders = spec["mod"]
+    name, pitch, kind, state, _, folders = spec["mod"]
+    run_mod = spec["run"]
     runs = [r for r in facts["runs"].values() if run_mod and r["mod"] == run_mod]
     builders = sorted((r for r in runs if not r["suffix"]), key=lambda r: r["stamp"])
     reviews = sorted((r for r in runs if r["suffix"]), key=lambda r: r["stamp"])
     shown = "<b class=name>%s</b>" % html.escape(name)
-    c = {"plan": num(spec["n"]), "kind": V(html.escape(kind), kind)}
-    note = pitch + (" " + state + "." if state else "")
+    c = {"plan": num(spec["n"]), "kind": V(html.escape(kind), kind),
+         "ships": V(html.escape(spec["ships"]), spec["ships"]) if spec["ships"] else blank()}
+    note = pitch + (" " + state + "." if state and not builders else "")
     if spec["with"]:
         shown += " <span class=with>with %s</span>" % html.escape(spec["with"])
     c["mod"] = V("%s<small>%s</small>" % (shown, html.escape(note)), name.lower().removeprefix("the "))
     d = {"note": note, "bars": [], "reviews": [], "walks": [], "cost": None, "causes": [], "with": spec["with"]}
 
     if not builders:
-        c["stage"] = V("<span class='st %s'>%s</span>" % (spec["no_run"], WORD[spec["no_run"]]), RANK[spec["no_run"]])
-        bars = next((facts["concepts"][k] for k in [run_mod] + folders if k in facts["concepts"]), None)
-        if bars:
+        bars = facts["concepts"].get(run_mod)
+        stage = "next" if bars else "later"
+        c["stage"] = V("<span class='st %s'>%s</span>" % (stage, WORD[stage]), RANK[stage])
+        if bars and not spec["with"]:
             d["bars"] = [(n, public(t), "untested") for n, t, _ in bars]
             c["bars"] = V("—<s>/%d</s>" % len(bars), tip="the bars are written; no run has started")
         c["version"] = src_version(folders)
-        return {"cells": c, "stage": spec["no_run"], "running": False, "needs": 0, "detail": d}
+        return {"cells": c, "stage": stage, "running": False, "needs": 0, "detail": d}
 
     b = builders[-1]
     done_reviews = [r for r in reviews if r["live"] is False and r["faults"] is not None]
@@ -446,12 +457,151 @@ def cell_html(key, v, kind):
     return "<td%s>%s</td>" % ("".join(a), v.show)
 
 
-def specs(plan):
-    out = []
-    for g in plan["groups"]:
-        for m in g["mods"]:
-            out.append({"mod": m, "n": len(out) + 1, "no_run": g["no_run"], "with": plan["with"].get(m[0])})
+def homes(data):
+    """src/big_mods.json -> [(key of the big mod, or "alone" or "never_shipped"; the big mod, or None; its parts)]."""
+    return [(k, g, g["parts"]) for k, g in data["groups"].items()] + [(k, None, data[k]) for k in ("alone", "never_shipped")]
+
+
+def specs(plan, data, known):
+    """-> [the entry of each mod, in the order of mod_roadmap.json, which the addresses of the page count by]. known: the
+    names that a run or a concept folder has. Entry: mod; run (the name of its run and concept); with (the mod it is built
+    with); home (the key of its big mod); ships (that mod's name); n (its place in the plan of the big mods)."""
+    mods = [m for g in plan["groups"] for m in g["mods"]]
+    by = {m[0]: m for m in mods}
+
+    def run_of(m):
+        m = by[plan["with"].get(m[0], m[0])]
+        return m[4] or next((f for f in m[5] if f in known), "")
+    out = [{"mod": m, "run": run_of(m), "with": plan["with"].get(m[0]), "home": None, "ships": "", "part": None} for m in mods]
+    order = []
+    for key, g, parts in homes(data):
+        for i, s in enumerate(out):
+            if g and plan["builds"].get(s["mod"][0]) == key:
+                s.update(home=key, ships=g["name"])
+                order.append(i)
+        for p in parts:
+            i = row_of_part(p, out)
+            if i is not None and out[i]["part"] is None:
+                out[i].update(home=key, ships=g["name"] if g else "Alone" if key == "alone" else "", part=p)
+                order.append(i)
+    order += [i for i in range(len(out)) if i not in order]
+    for n, i in enumerate(order):
+        out[i]["n"] = n + 1
     return out
+
+
+def row_of_part(part, entries):
+    """The place of the entry that is this part of src/big_mods.json, or None: by its folder, then by its name."""
+    f = part["folder"].split("/")[1]
+    for same in (lambda m: f in m[5], lambda m: not m[5] and m[4] == f, lambda m: not m[5] and m[0] == part["name"]):
+        for i, s in enumerate(entries):
+            if same(s["mod"]):
+                return i
+    return None
+
+
+# ---------------------------------------------------------------------------------------------- the big mods, in cards
+
+def blocks(stages):
+    """One block for each part, from done to not started, then the counts in words."""
+    n = [(k, sum(1 for s in stages if s == k)) for k in reversed(list(RANK))]
+    tip = {k: t for k, _, t in STAGES}
+    return ("<span class=blocks>%s</span><span class=cnt>%s</span>" % (
+        "".join("<i class=%s></i>" % k * c for k, c in n),
+        " ".join("<span class='%s' title='%s'><b>%d</b> %s</span>" % (k, tip[k], c, WORD[k].lower()) for k, c in n if c)))
+
+
+def part_html(i, spec, row, design, tail=""):
+    """One part: a line that opens to the figures of its row in the table."""
+    c = row["cells"]
+    bars = "<span class=pb>%s</span>" % c["bars"].show if "bars" in c and c["bars"].show else ""
+    now = "<span class=dot title='a builder or a reviewer works on it now'></span>" if row["running"] else ""
+    say = [("built with " + spec["with"]) if spec["with"] else "", {"written": "new design written", "open": "design pass open"}.get(design, ""), tail]
+    say = "".join("<em>%s</em>" % html.escape(x) for x in say if x)
+    return ("<div class=pt data-p=%d><button type=button aria-expanded=false>%s<span class=pn>%s<b>%s</b>%s<small>%s</small></span>%s</button></div>"
+            % (i, c["stage"].show, now, html.escape(spec["mod"][0]), say, html.escape(row["detail"]["note"]), bars))
+
+
+def missing(joined, rows):
+    """What stands between a big mod and its joined form. rows: [(name, stage, may join)] of its parts."""
+    n, can = len(rows), [name for name, _, ok in rows if ok]
+    k = lambda *st: sum(1 for _, s, ok in rows if s in st and not ok)  # noqa: E731
+    todo = [(k("done"), "to land in the build that was walked"), (k("walk"), "to pass a walk"),
+            (k("review", "building", "paused"), "to be finished and walked"), (k("next", "later"), "to be built")]
+    todo = ", ".join("%d %s" % (c, w) for c, w in todo if c)
+    if joined:
+        head = "Already joined as one mod, for play testing. "
+        return head + ("%d of its %d parts passed a walk. Still missing: %s." % (len(can), n, todo) if todo else
+                       "All its parts passed a walk.")
+    if not todo:
+        return "All %d parts can join now. Then the joined mod gets one walk of its own." % n
+    return "%s. Still missing: %s. Then one walk of the joined mod." % (
+        "Can join now: " + ", ".join(can) if can else "No part can join yet", todo)
+
+
+def plan_html(plan, data, entries, rows, facts):
+    """-> the page's first view: each big mod with its parts, what stays alone, what comes next."""
+    E, designs = html.escape, facts.get("designs", {})
+    by = {s["mod"][0]: i for i, s in enumerate(entries)}
+    design = lambda s: None if s["with"] else designs.get(s["run"])  # noqa: E731
+    line = lambda i, tail="": part_html(i, entries[i], rows[i][1], design(entries[i]), tail)  # noqa: E731
+    fixes = set(plan["not_scheduled"]["folders"])
+    cards, loose, alone, never = {t: [] for t, _, _ in TIERS}, [], [], []
+    for key, g, parts in homes(data):
+        if key == "never_shipped":
+            never = [p["name"] for p in parts]
+            continue
+        got, kept = [], []
+        for p in parts:
+            i = row_of_part(p, entries)
+            if p["folder"].split("/")[1] in fixes or i is None:
+                (kept if p["folder"].split("/")[1] in fixes or not p.get("planned") else loose).append(p["name"])
+            else:
+                got.append((i, p))
+        got.sort(key=lambda x: (-RANK[rows[x[0]][1]["stage"]], entries[x[0]]["n"]))
+        if key == "alone":
+            alone = [line(i, TIER[p["folder"].split("/")[0]]) for i, p in got]
+            continue
+        built = [i for i, s in enumerate(entries) if s["home"] == key and s["part"] is None]
+        state = [(rows[i][0], rows[i][1]["stage"], B.ready(SRC, key, p)[0]) for i, p in got]
+        ok = sum(1 for _, _, x in state if x)
+        cards[g["tier"]].append(
+            "<details class=big data-g=%s><summary><span class=bn><b>%s</b><small>%d parts%s</small></span>%s</summary>"
+            "<p class=miss>%s</p>%s%s</details>" % (
+                key, E(g["name"]), len(got), ", joined for testing" if g.get("joined") else ", %d can join" % ok if ok else "", blocks([s for _, s, _ in state]),
+                E(missing(g.get("joined"), state)),
+                "".join(line(i, "one build of %d parts" % sum(1 for s in entries if s["with"] == entries[i]["mod"][0])) for i in built)
+                + "".join(line(i, "passed: can join" if x[2] else "") for (i, _), x in zip(got, state)),
+                "<p class=m>Ships in it too, and is always kept working: %s.</p>" % E(", ".join(kept)) if kept else ""))
+    main = "".join("<section class=%s><h2>%s <small>%s</small></h2>%s</section>" % (t, w, E(tip), "".join(cards[t]))
+                   for t, w, tip in TIERS if cards[t])
+    main += "<section class=alone><h2>Ships alone <small>never joined to another mod</small></h2>%s</section>" % "".join(alone)
+    if loose:
+        main += "<p class=m>In the plan, and not in the table yet: %s.</p>" % E(", ".join(loose))
+    if never:
+        main += "<p class=m>Not mods, never shipped: %d test tools.</p>" % len(never)
+
+    side, heads = [], []
+    for title, mods in plan["waves"]:
+        got = [(by[m], why) for m, why in mods]
+        begun = sum(1 for i, _ in got if rows[i][1]["stage"] not in ("later", "next"))
+        heads.append("%s, %d of %d started" % (title.split(":")[0].lower(), begun, len(got)))
+        side.append("<h3>%s <small>%d of %d started</small></h3><ol>%s</ol>" % (E(title), begun, len(got), "".join(
+            "<li><button type=button data-go=%d>%s</button>%s%s" % (
+                i, E(rows[i][0]), rows[i][1]["cells"]["stage"].show,
+                "<small>%s</small>" % E(why) if why and rows[i][1]["stage"] in ("later", "next") else "") for i, why in got)))
+    runs = {s["run"]: s["mod"][0] for s in entries if not s["with"]}
+    name = lambda k: runs.get(k) or plan["design_names"].get(k) or re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k)  # noqa: E731
+    for word, title in (("written", "New designs written"), ("open", "Design passes ordered, not written yet")):
+        got = sorted((name(k) for k, v in designs.items() if v == word), key=lambda x: x.removeprefix("The "))
+        if got:
+            side.append("<h3>%s <small>%d</small></h3><p>%s</p>" % (title, len(got), E(", ".join(got))))
+    known = {s["run"] for s in entries} | set(plan["runs_of_no_mod"])
+    new = sorted({r["mod"] for r in facts["runs"].values() if r["live"] and r["mod"] not in known})
+    if new:
+        side.append("<h3>Running, with no place in the plan yet</h3><p>%s</p>" % E(", ".join(map(name, new))))
+    return main, "<details id=next open><summary><h2>What comes next</h2><small>%s</small></summary>%s</details>" % (
+        E("; ".join(heads[:2])), "".join(side))
 
 
 KEY = "".join("<i class=%s></i>%s" % x for x in (
@@ -463,11 +613,12 @@ def folders_here():
     return {f.split(os.sep)[-3] for f in glob.glob(os.path.join(SRC, "*", "*", "About", "About.xml"))}
 
 
-def render(plan, facts, now):
-    """-> (page, rows). rows: [(name, row)] in plan order."""
+def render(plan, facts, now, data):
+    """-> (page, rows). rows: [(name, row)] in the order of mod_roadmap.json. data: src/big_mods.json."""
     E, rows = html.escape, []
     most = max([len(r["faults"]) for r in facts["runs"].values() if r["faults"]], default=1)
-    for s in specs(plan):
+    entries = specs(plan, data, {r["mod"] for r in facts["runs"].values()} | set(facts["concepts"]))
+    for s in entries:
         rows.append((s["mod"][0], row_of(s, facts, plan["verdicts"], now, most)))
     body, details = [], []
     for i, (name, r) in enumerate(rows):
@@ -476,7 +627,7 @@ def render(plan, facts, now):
                                                            " data-need" if r["needs"] >= 2 else "", tds))
         details.append(detail_html(r, name))
     n = {k: sum(1 for _, r in rows if r["stage"] == k) for k in RANK}
-    chips = [("active", "In play", len(rows) - n["later"], "every mod with a run, and the next in line"),
+    chips = [("active", "In play", len(rows) - n["later"], "every mod with a run or with design pages"),
              ("needs", "Needs you", sum(1 for _, r in rows if r["needs"] >= 2), "a walk is ready or a question is written"),
              ("running", "Running now", sum(1 for _, r in rows if r["running"]), "a builder or a reviewer works on it now; a mod built with another is not counted again")]
     chips += [(k, w, n[k], tip) for k, w, tip in reversed(STAGES) if n[k]] + [("all", "All mods", len(rows), "")]
@@ -497,7 +648,7 @@ def render(plan, facts, now):
     have = folders_here()
     lost = sorted(have - placed)
     foot = []
-    mods = {s["mod"][4] for s in specs(plan)}
+    mods = {s["run"] for s in entries}
     extra = {}
     for r in facts["runs"].values():
         if r["mod"] not in mods:
@@ -518,7 +669,9 @@ def render(plan, facts, now):
         warn = "<p class=warn>One of the machines did not answer; its figures are %s.</p>" % (
             "from %s" % clock(now - max(ages)) if ages else "missing")
     page = PAGE
-    for a, v in (("@@STAMP@@", clock(now)), ("@@GEN@@", str(int(now))), ("@@WARN@@", warn), ("@@KEY@@", KEY), ("@@NAV@@", nav), ("@@G@@", first),
+    big, side = plan_html(plan, data, entries, rows, facts)
+    for a, v in (("@@BIG@@", big), ("@@SIDE@@", side), ("@@STAGES@@", " ".join("<b>%s</b>: %s." % (w, t) for _, w, t in reversed(STAGES))), ("@@NB@@", str(len(data["groups"]))), ("@@NM@@", str(len(rows))),
+                 ("@@STAMP@@", clock(now)), ("@@GEN@@", str(int(now))), ("@@WARN@@", warn), ("@@KEY@@", KEY), ("@@NAV@@", nav), ("@@G@@", first),
                  ("@@H@@", heads), ("@@T@@", sums), ("@@ROWS@@", "\n".join(body)), ("@@NC@@", str(len(COLS))),
                  ("@@FOOT@@", "".join("<p>%s</p>" % f for f in foot)),
                  ("@@DET@@", "".join("<template id=d%d>%s</template>\n" % (i, x) for i, x in enumerate(details)))):
@@ -536,8 +689,11 @@ def refresh(out=SITE, state_dir=STATE, now=None):
     now = now or time.time()
     with open(os.path.join(HERE, "mod_roadmap.json"), encoding="utf-8") as fh:
         plan = json.load(fh)
+    data = B.load(SRC)
+    if data is None:
+        raise ValueError("the list of the big mods, big_mods.json, is absent")
     facts = R.gather(state_dir)
-    page, rows = render(plan, facts, now)
+    page, rows = render(plan, facts, now, data)
     import public_monitors   # its untracked-project filter: one that cannot load raises, and nothing is written
     bad = leaks(page) + [what for _, what in public_monitors.leaks(page)]
     if bad:
@@ -546,8 +702,10 @@ def refresh(out=SITE, state_dir=STATE, now=None):
         raise ValueError("no mod shows a run: the runs were not read")
     say = ["%s: the walk verdict %s is not sorted in mod_roadmap.json" % (r["mod"], v) for r in facts["runs"].values()
            if not r["suffix"] for v in r["verdicts"] if v not in plan["verdicts"].get(r["mod"], {})]
-    known = {s["mod"][4] for s in specs(plan)} | set(plan["runs_of_no_mod"])
+    entries = specs(plan, data, {r["mod"] for r in facts["runs"].values()} | set(facts["concepts"]))
+    known = {s["run"] for s in entries} | set(plan["runs_of_no_mod"])
     say += ["run %s belongs to no mod of mod_roadmap.json" % m for m in sorted({r["mod"] for r in facts["runs"].values()} - known)]
+    say += ["%s has no place in src/big_mods.json" % s["mod"][0] for s in entries if not s["home"]]
     with open(out + ".tmp", "w", encoding="utf-8") as f:
         f.write(page)
     os.replace(out + ".tmp", out)
@@ -561,7 +719,7 @@ def main():
     o = a.parse_args()
     try:
         page, say = refresh(o.out)
-    except (ValueError, RuntimeError) as e:
+    except (ValueError, RuntimeError, B.ListError) as e:
         print("NOT BUILT, the old page stays: %s" % e)
         return 1
     print("wrote %s" % o.out)
