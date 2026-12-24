@@ -50,6 +50,10 @@ The promises below say NomadH1 and hold for each of them.
   a lease or a guard. The end of one, by a release or by its guard, leaves the others running. The first start of a game takes
   its files from a game that is up on Nomad; it reads that game's volume and changes nothing there. NomadH1 keeps the names of
   2026-12-23, because older copies of these tools still run it.
+- **the-home-network-is-used-only-while-it-reaches-nomad.** A start asks Nomad for its address on the home network, and each later call
+  goes there while that address takes a connection; the host key must be Nomad's all the same. When it fails, the same call goes
+  the usual way of `ssh nomad`, and the address is forgotten until the next start. Danger: the usual way is a relay with 1 to 2 MB/s,
+  so a deploy of 188 MB took 5 minutes; and a laptop that moved must not be missed.
 - **an-installed-game-has-the-files-and-no-runs-work.** `nomad_game.py install NomadH2` makes the folder on Archmagi from NomadH1's:
   the game, the bridge and the Workshop mods, and no mod or save of a run. Again after an update, it brings the new files and
   leaves the deployed mods. A held game is refused.

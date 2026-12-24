@@ -12,6 +12,7 @@ import json
 import os
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,8 @@ with open(os.path.join(box, "ssh.log"), "a") as f:
 away = os.path.join(box, "away")
 if os.path.exists(away):
     sys.stderr.write("ssh: connect to host nomad port 22: Operation timed out\n"); sys.exit(255)
+if [o for o in opts if o.startswith("HostName=")] and os.path.exists(os.path.join(box, "other_host")):
+    sys.stderr.write("Host key verification failed.\n"); sys.exit(255)
 env = dict(os.environ, PATH=os.path.join(box, "bin") + ":" + os.environ["PATH"], RW=os.path.join(box, "rw"), BOX=box)
 p = subprocess.Popen(["sh", "-c", cmd], env=env, start_new_session=True)
 def end(*_a):
@@ -506,6 +509,26 @@ def t_each_game_on_nomad_has_a_machine_a_port_and_a_keeper_of_its_own():
     GL.release("NomadH1")
 
 
+def t_the_home_network_is_used_only_while_it_reaches_nomad():
+    fresh()
+    door = socket.socket()
+    door.bind(("127.0.0.1", 0))
+    door.listen(8)
+    rec = os.path.join(INST, N.LAN)
+    write(rec, json.dumps({"ip": "127.0.0.1", "port": door.getsockname()[1]}))
+    last = lambda: json.loads(read(os.path.join(BOX, "ssh.log")).splitlines()[-1])
+    check(H1.answers()[0] and "HostName=127.0.0.1" in last(), "an address that takes a connection is used", last())
+    write(os.path.join(BOX, "other_host"), "")
+    check(H1.answers()[0] and "HostName=127.0.0.1" not in last() and not os.path.exists(rec),
+          "another machine at that address: the usual way answers, and the address is forgotten", last())
+    os.remove(os.path.join(BOX, "other_host"))
+    write(rec, json.dumps({"ip": "127.0.0.1", "port": door.getsockname()[1]}))
+    door.close()
+    check(H1.answers()[0] and "HostName=127.0.0.1" not in last(), "an address that takes no connection is not used", last())
+    N.learn_lan("")
+    check(not os.path.exists(rec), "a Nomad with no address here leaves none")
+
+
 def t_an_installed_game_has_the_files_and_no_runs_work():
     fresh()
     write(os.path.join(J, "game", "Mods", "2009463077", "About", "About.xml"), "<harmony/>", OLD)
@@ -560,6 +583,7 @@ def main():
               t_the_guard_stops_the_game_when_archmagi_is_gone,
               t_only_the_profile_rimtest_is_touched,
               t_each_game_on_nomad_has_a_machine_a_port_and_a_keeper_of_its_own,
+              t_the_home_network_is_used_only_while_it_reaches_nomad,
               t_an_installed_game_has_the_files_and_no_runs_work,
               t_any_headless_takes_the_first_free_one):
         print("== " + f.__name__[2:], flush=True)

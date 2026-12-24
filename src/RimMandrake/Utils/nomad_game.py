@@ -20,6 +20,7 @@ import json
 import os
 import shlex
 import signal
+import socket
 import subprocess
 import sys
 import tarfile
@@ -109,18 +110,53 @@ class Fault(RuntimeError):
 
 
 # --- one call to Nomad ---------------------------------------------------------------------------------------------
+# The home network's own way to Nomad, when both stand on it. `ssh nomad` goes through a relay in another city: 1 to 2 MB/s and 40 ms
+# a call; the home network gave 50 MB/s (2026-12-24). Nomad tells its address at each start; the host key still has to be Nomad's.
+LAN = "nomad_lan.json"
+
+
+def _lan():
+    """-> the ssh option for the address on the home network, when it takes a connection now, else []."""
+    with contextlib.suppress(OSError, ValueError, KeyError, TypeError):
+        with open(os.path.join(game_instance.root(), LAN), encoding="utf-8") as f:
+            d = json.load(f)
+        socket.create_connection((d["ip"], d["port"]), timeout=1).close()
+        return ["-o", "HostName=" + d["ip"]]
+    return []
+
+
+def _by_lan(argv):
+    return any(a.startswith("HostName=") for a in argv)
+
+
+def forget_lan():
+    with contextlib.suppress(OSError):
+        os.remove(os.path.join(game_instance.root(), LAN))
+
+
+def learn_lan(said):
+    """Keep the first address in `said` (Nomad's own answer) that takes a connection from here."""
+    forget_lan()
+    for ip in said.split():
+        with contextlib.suppress(OSError):
+            socket.create_connection((ip, 22), timeout=1).close()
+            with open(os.path.join(game_instance.root(), LAN), "w", encoding="utf-8") as f:
+                json.dump({"ip": ip, "port": 22}, f)
+            return
+
+
 def _ssh(*opts):
     """-> the ssh argv up to the command. ServerAlive ends a call within 30 s when the laptop goes to sleep under it.
     RM_NOMAD_SSH: a selftest's stand-in for ssh and Nomad; a test without it never reaches the real laptop."""
     stub = os.environ.get("RM_NOMAD_SSH")
     if stub:
-        return shlex.split(stub) + list(opts)
+        return shlex.split(stub) + _lan() + list(opts)
     if os.environ.get("RIMFLOW_LEDGER"):
         raise NoAnswer("%s does not answer: a test names no RM_NOMAD_SSH" % MACHINE)
     if os.name == "nt":
         raise NoAnswer("%s is reached from WSL only: run this with WSL python3" % MACHINE)
     return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=%d" % CONNECT_S, "-o", "ServerAliveInterval=10",
-            "-o", "ServerAliveCountMax=3", "-o", "LogLevel=ERROR"] + list(opts) + [SSH_HOST]
+            "-o", "ServerAliveCountMax=3", "-o", "LogLevel=ERROR"] + _lan() + list(opts) + [SSH_HOST]
 
 
 def _no_answer(cause):
@@ -180,12 +216,17 @@ class Far:
         self.guard_sh = self.prelude + self.r_sh + GUARD_SH % {"beat": BEAT_S, "beats": GUARD_BEATS, "container": self.container}
         self.carry = self.r_sh + CARRY_SH % self.container
 
-    def far(self, script, *args, stdin=None, timeout=CALL_S, ok=(0,)):
+    def far(self, script, *args, timeout=CALL_S, ok=(0,)):
         """Run `script` with sh on Nomad -> its output. Raises NoAnswer when ssh gets no answer, Fault for any other exit."""
         cmd = "sh -c %s nomad %s" % (shlex.quote(self.prelude + script), " ".join(shlex.quote(str(a)) for a in args))
         try:
-            p = subprocess.run(_ssh() + [cmd], stdin=stdin or subprocess.DEVNULL, capture_output=True, text=True,
+            argv = _ssh()
+            p = subprocess.run(argv + [cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                encoding="utf-8", errors="replace", timeout=timeout)
+            if p.returncode == 255 and _by_lan(argv):       # another machine has that address now, or its door is shut
+                forget_lan()
+                p = subprocess.run(_ssh() + [cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace", timeout=timeout)
         except subprocess.TimeoutExpired:
             raise _no_answer("a call took more than %d s" % timeout)
         except OSError as e:
@@ -502,6 +543,7 @@ class Far:
             if old:
                 self._end_keeper()
             s = self.state()
+            learn_lan(self.far("for i in 0 1 2 3 4 5 6 7 8 9; do ipconfig getifaddr en$i 2>/dev/null; done; true"))
             self._up_profile(s["profile"], say)
             self.far("d rm -f %s >/dev/null 2>&1; true" % self.container)
             n, size, gone = self.push()
@@ -660,6 +702,8 @@ class Far:
             why = link.ended()
             if why:
                 tell("down", why)
+                if _by_lan(link.p.args):
+                    forget_lan()
                 link.close()
             else:
                 link.beat()
