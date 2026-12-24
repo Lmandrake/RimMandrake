@@ -34,6 +34,11 @@ os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["TESTQ_QUEUE"] = os.path.join(TMP, "testq")
 os.environ["RM_SEAT_LOG_DIR"] = os.path.join(TMP, "seat_log")
 os.environ["SEAT_RESTART_NO_TICK"] = "1"
+# The wake reads the ledger (model.read) and folds it: bound to an empty ledger of the test's own, so no case reads the real
+# 69 MB ledger (39 folds of it were 78 of the test's 153 s on Monolith, 2026-12-24) and no case depends on its content.
+os.makedirs(os.path.join(TMP, "ledger", "events"), exist_ok=True)
+open(os.path.join(TMP, "ledger", "events.jsonl"), "a").close()
+os.environ["RIMFLOW_LEDGER"] = os.path.join(TMP, "ledger", "events.jsonl")
 # hermetic on any machine: a launch argv needs a Fable id (role_launch.launch_model), and SteveDesktop's settings carry
 # none (2026-11-24: the test crashed there before any verdict). The id is a fixture; no check reads its value.
 os.environ.setdefault("ANTHROPIC_DEFAULT_FABLE_MODEL", "claude-fable-selftest")
