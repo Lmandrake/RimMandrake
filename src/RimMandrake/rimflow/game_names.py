@@ -36,11 +36,16 @@ HEADLESS = (
     ("SteveH1", "stevedesktop.h", "stevedesktop", "h"),  # instances/h/game, bridge port 5181
     ("SteveH2", "stevedesktop.i", "stevedesktop", "i"),  # instances/i/game, bridge port 5182
     ("NomadH1", "archmagi.j", "archmagi", "j"),          # instances/j on Archmagi, bridge port 5183; it runs on Nomad
+    ("NomadH2", "archmagi.k", "archmagi", "k"),          # instances/k, port 5184, and so on: one letter and one port each
+    ("NomadH3", "archmagi.l", "archmagi", "l"),
+    ("NomadH4", "archmagi.m", "archmagi", "m"),
+    ("NomadH5", "archmagi.n", "archmagi", "n"),
+    ("NomadH6", "archmagi.o", "archmagi", "o"),          # the last: a seventh slowed the others (NOMAD_TRIAL.md, 2026-12-24)
 )
 # The machine that runs a game's process, for a game whose lock, log, mods and saves are on the machine of its row. Nomad is
 # the user's work laptop: it sleeps and travels, so a reading of such a game can end as "could not look".
 # Page: design/specs/2026-12-23-more-test-games/nomad_boundary.md.
-RUNS_ON = {"NomadH1": "Nomad"}
+RUNS_ON = {n: "Nomad" for n, _k, _m, _l in HEADLESS if n.startswith("Nomad")}
 ALL = GAMES + HEADLESS                  # every game a name can reach; the lists below stay GAMES
 MACHINES = ("archmagi", "stevedesktop")
 # Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
@@ -105,7 +110,7 @@ def is_headless(g, mach=None):
 
 
 def headless_on(mach):
-    """-> the letters of machine `mach`'s headless games, in order ('h', 'i' on stevedesktop; 'j' on archmagi)."""
+    """-> the letters of machine `mach`'s headless games, in order ('h', 'i' on stevedesktop; 'j', 'k', ... on archmagi)."""
     return tuple(l for _n, _k, m, l in HEADLESS if m == mach)
 
 

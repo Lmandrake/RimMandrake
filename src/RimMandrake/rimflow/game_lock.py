@@ -291,13 +291,14 @@ def _far_reading(g, r, fresh):
     if not machine:
         return
     import nomad_game
+    far = nomad_game.of(g)
     r["runs_on"] = machine
     if r["state"] == "FREE":
-        ok, why = nomad_game.answers(fresh=fresh)
+        ok, why = far.answers(fresh=fresh)
         if not ok:
             r.update(state="UNKNOWN", code=EX_BLIND, cause=why, away=True)
-    elif nomad_game.link_down():
-        r["link_down"] = nomad_game.link_down()
+    elif far.link_down():
+        r["link_down"] = far.link_down()
 
 
 def query(g, pipe=True, path=None, fresh=True):
@@ -374,14 +375,19 @@ def query_all(pipe=True):
     return [query(g, pipe=pipe) for g in games()]
 
 
+def headless_ready(g):
+    """Is the install of headless game `g` complete? `prepare` writes this file last: a game whose copy still runs is not there
+    yet (SteveH2 read FREE, 2026-12-23)."""
+    import game_instance
+    return os.path.isfile(os.path.join(game_instance.data_dir(g), "JawaBench", "companion_profile.json"))
+
+
 def query_headless(pipe=True):
     """-> [query(g)] for each headless game of this machine whose install is complete (game_names.HEADLESS), each marked
     headless. Apart from query_all: its readers pick a free game for a run, and that run may need a picture."""
-    import game_instance
     out = []
     for g in game_names.headless_on(game_names.machine()):
-        # `prepare` writes this file last: a game whose copy still runs is not there yet (SteveH2 read FREE, 2026-12-23)
-        if os.path.isfile(os.path.join(game_instance.data_dir(g), "JawaBench", "companion_profile.json")):
+        if headless_ready(g):
             r = query(g, pipe=pipe, fresh=False)
             r["headless"] = True
             r["line"] += "; headless: no pictures"
@@ -565,7 +571,7 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
                 return _res(False, old[0], g, old[1])
     if game_names.runs_on(g) and not force and not (cur and driver_lock._alive(cur)[0]):
         import nomad_game
-        ok, why = nomad_game.answers()
+        ok, why = nomad_game.of(g).answers()
         if not ok:
             return _res(False, EX_BLIND, g, "COULD NOT LOOK: %s; nothing claimed. Take another game (`game_lock.py query "
                         "all`)" % why)
@@ -639,7 +645,7 @@ def _far_stop(g):
     if not game_names.runs_on(g):
         return ""
     import nomad_game
-    return "; " + nomad_game.give_back()
+    return "; " + nomad_game.of(g).give_back()
 
 
 def release(g, force=None, seat=None, path=None, identity=None):
@@ -1153,8 +1159,9 @@ def main(argv=None):
         s.add_argument("--force", default=None, help="break a live or unreadable lock; the reason is recorded")
         if name in ("claim", "wait"):
             s.add_argument("--any", action="store_true", help="the first free game of the five that can run the list")
-            s.add_argument("--list", dest="list_kind", choices=("full", "tier"), default="tier",
-                           help="the caller's mod list: full is ArchBig only; tier (default) any game, ArchBig last")
+            s.add_argument("--list", dest="list_kind", choices=("full", "tier", "headless"), default="tier",
+                           help="the caller's mod list: full is ArchBig only; tier (default) any game with pictures, ArchBig "
+                                "last; headless is a game of this machine that draws no pictures")
             s.add_argument("--machine", type=lambda t: game_names.machine_key(t) or t, choices=game_names.MACHINES, default=None,
                            help="only this machine's games: Archmagi or Guardian (key stevedesktop)")
         if name in ("claim", "release"):

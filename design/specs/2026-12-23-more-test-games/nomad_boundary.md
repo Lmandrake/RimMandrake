@@ -1,4 +1,4 @@
-# BOUNDARY: NomadH1, a headless game whose process runs on the user's laptop, Design Version 0.1.0
+# BOUNDARY: NomadH1, NomadH2 and on, headless games whose processes run on the user's laptop, Design Version 0.2.0
 
 Code: `src/RimMandrake/Utils/nomad_game.py` (the whole file: it runs on Archmagi and sends commands to Nomad), `src/RimMandrake/rimflow/game_names.py` (`HEADLESS`,
 `RUNS_ON`, `runs_on`), `src/RimMandrake/rimflow/game_lock.py` (`query`, `claim`, `release`, `run`),
@@ -13,6 +13,11 @@ NomadH1 is a game of Archmagi for every program: its letter is `j`, its bridge k
 Nomad: the container `nomadh1` in the Colima profile `rimtest`. A start copies the folder to Nomad; a stop copies the
 settings and the saves back.
 
+NomadH2 is the same with the letter `k`, port 5184, the container `nomadh2` and the profile `rimtest2`, and so on: each game has
+the next letter and port, and a virtual machine, a container, a keeper and a guard of its own. `game_names.HEADLESS` lists the
+games. The user asked for as many as Nomad carries (2026-12-24); `NOMAD_TRIAL.md` §How many games Nomad carries has the readings.
+The promises below say NomadH1 and hold for each of them.
+
 ## THE WORDS
 
 - **the keeper**: the one process on Archmagi for each start. The keeper holds one ssh connection to Nomad, which carries the
@@ -22,7 +27,7 @@ settings and the saves back.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **one-game-on-one-mac.** The one container `nomadh1` in the profile `rimtest` on the ssh host `nomad`.
+- **the-games-of-one-mac.** The games of `game_names.HEADLESS` that `RUNS_ON` places on Nomad, on the ssh host `nomad`.
 - **claims-from-wsl-on-archmagi.** The start and the stop run under WSL Python on Archmagi. A bridge call works from WSL
   Python and from Windows Python.
 
@@ -38,7 +43,16 @@ settings and the saves back.
 ## PROMISES (each one is owed a test of the same name)
 
 - **nomadh1-is-claimed-by-name-and-never-by-any.** `claim`, `query`, `wait` and `release` take the name NomadH1 through the
-  lock `<instances root>/j/DRIVER_LOCK.json`. No `--any` claim, no list of windowed games and no job of the test lane (`testq.py`) gets NomadH1.
+  lock `<instances root>/j/DRIVER_LOCK.json`. No plain `--any` claim, no list of windowed games and no job of the test lane (`testq.py`) gets NomadH1.
+- **any-headless-takes-the-first-free-one.** `claim --any --list headless` and `wait --any --list headless` take the first free
+  headless game of this machine whose install is complete, and name it. Danger: five runs waited for NomadH1 by its name.
+- **each-game-on-nomad-has-a-machine-a-port-and-a-keeper-of-its-own.** No two games share a letter, a port, a profile, a container,
+  a lease or a guard. The end of one, by a release or by its guard, leaves the others running. The first start of a game takes
+  its files from a game that is up on Nomad; it reads that game's volume and changes nothing there. NomadH1 keeps the names of
+  2026-12-23, because older copies of these tools still run it.
+- **an-installed-game-has-the-files-and-no-runs-work.** `nomad_game.py install NomadH2` makes the folder on Archmagi from NomadH1's:
+  the game, the bridge and the Workshop mods, and no mod or save of a run. Again after an update, it brings the new files and
+  leaves the deployed mods. A held game is refused.
 - **a-nomad-that-does-not-answer-reads-could-not-look.** With NomadH1 free and Nomad away, `query NomadH1` says COULD NOT LOOK
   with exit 2, and `claim NomadH1` is refused with exit 2 and takes no lock. `query all` keeps the exit of the other games.
   Danger: a run waits on, or reports a failed test from, a laptop that is closed.
@@ -58,6 +72,6 @@ settings and the saves back.
   process dies, the keeper does the same. When a release cannot reach Nomad, the lock is free all the same, and the line says
   that the guard stops the game.
 - **the-guard-stops-the-game-when-archmagi-is-gone.** The guard stops the container and the profile when no sign of life comes.
-  The guard of an earlier start leaves a later start alone. Danger: the game keeps up to 12 GB of the user's memory for nobody.
-- **only-the-profile-rimtest-is-touched.** Every `colima` and `docker` command that this code sends to Nomad names the profile
-  `rimtest`. Danger: the profile `default` holds the user's own tailscale container.
+  The guard of an earlier start leaves a later start alone. Danger: the game keeps up to 5 GB of the user's memory for nobody.
+- **only-the-profile-rimtest-is-touched.** Every `colima` and `docker` command that this code sends to Nomad names the game's own
+  profile (`rimtest` for NomadH1); a first start also reads from another game's. Danger: the profile `default` holds the user's own tailscale container.

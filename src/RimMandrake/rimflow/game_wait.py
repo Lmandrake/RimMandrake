@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """game_wait.py - take any free game, or queue for one: `game_lock.py claim --any` and `game_lock.py wait`.
 
-    game_lock.py claim --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>" [--seat S]
+    game_lock.py claim --any [--list full|tier|headless] [--machine archmagi|stevedesktop] --for "<what>" [--seat S]
     game_lock.py wait   <Game>|--any [same flags] [--poll S] [--far-poll S]
 
 `claim --any` takes the first free game of ArchBig, ArchSmall, Steve1 to Steve4 that can run the caller's mod
@@ -16,7 +16,8 @@ its last line. `game_lock.claim` refuses a fresh take of a game that a live tick
 claim is the waiter's own, or `--force`, or a `take-back` of a given-back game.
 
 Order of choice for a small-list caller: this machine's games, then the other machine's, ArchBig last (the one game
-that holds the full list). `--list full` offers ArchBig only. A game of the other machine is reached over ssh through
+that holds the full list). `--list full` offers ArchBig only. `--list headless` offers this machine's headless games, which
+draw no pictures (game_names.HEADLESS); no other list has them. A game of the other machine is reached over ssh through
 that machine's own `game_lock.py`, so its own queue and its own closure of the machine apply there.
 
 Exit codes are game_lock's: 0 claimed, 75 every wanted game held (claim --any), or this job took another game meanwhile
@@ -302,6 +303,9 @@ def wanted(list_kind="tier", machine=None, only=None):
     if only:
         return [resolve(only)]
     here = game_names.machine()
+    if list_kind == "headless":
+        gl = _gl()
+        return [(n, m, l) for n, _k, m, l in game_names.HEADLESS if m == here == (machine or here) and gl.headless_ready(l)]
     rows = [(n, m, l) for n, _k, m, l in game_names.GAMES if not machine or m == machine]
     if list_kind == "full":
         return [r for r in rows if r[0] in FULL_LIST_GAMES]

@@ -172,10 +172,10 @@ _WSLENV = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "GABP_S
 _SAVE_RE = re.compile(r'"-savedatafolder=([^"]*)"|-savedatafolder="([^"]*)"|-savedatafolder=([^\s"]+)', re.I)
 
 
-def _far():
-    """nomad_game: the far half of a game whose process runs on another machine (game_names.runs_on)."""
+def _far(name):
+    """The far half of game `name`, whose process runs on another machine (game_names.runs_on; nomad_game.Far)."""
     import nomad_game
-    return nomad_game
+    return nomad_game.of(name)
 
 
 class InstanceError(ValueError):
@@ -323,10 +323,11 @@ def install(name=None, refresh=False, copier=None, source=None, remover=None):
         raise Refused("%s's install %s and %s's %s overlap: a write for one would land in the other" % (
             _n(name), dst, _n(DEFAULT), src))
     if game_names.runs_on(name):        # another build of the game: Archmagi's Windows files are no source for it
-        far = _far()
+        far = _far(name)
         if not os.path.exists(os.path.join(dst, far.EXE)):
-            raise InstanceError("%s's install %s has no %s.\n  REPAIR: get the Linux files as %s says under \"The files\"" % (
-                _n(name), dst, far.EXE, far.PAGE))
+            raise InstanceError("%s's install %s has no %s.\n  REPAIR: python3 src/RimMandrake/Utils/nomad_game.py install %s "
+                                "(NomadH1: get the Linux files as %s says under \"The files\")" % (
+                                    _n(name), dst, far.EXE, _n(name), far.PAGE))
         return dst, []
     copier = copier or _copy_tree
     remover = remover or _remove_engine_16
@@ -708,7 +709,7 @@ def procs(name=None):
     """This instance's games as [{pid, start}], oldest pid first. Raises Blind if any game's owner cannot be read."""
     name = check_name(name or current())
     if game_names.runs_on(name):
-        return _far().procs()
+        return _far(name).procs()
     rows = games()
     unread = [g for g in rows if g["instance"] is None]
     if unread:
@@ -911,7 +912,7 @@ def stop(pid_=None, force=False, name=None, purpose=None, despite=None, seat=Non
         if why:
             raise Refused(why)
     if far:
-        return 0, "%s: %s" % (_n(name), _far().stop())
+        return 0, "%s: %s" % (_n(name), _far(name).stop())
     rc, out = 0, []
     for p in targets:
         try:
@@ -1392,7 +1393,7 @@ def launch(name=None, wait=False, wait_s=WAIT_S, sleep=time.sleep, clock=time.ti
 def _launch_far(name, wait, wait_s, sleep, clock):
     """The start of a game whose process runs on another machine, under the caller's own live hold only: the end of that
     hold is what stops the game (nomad_game.keep). A Steam, a desktop session and a window have no part in it."""
-    far = _far()
+    far = _far(name)
     other = live_holder(name)
     if other:
         raise Refused("%s is another live driver's: %s" % (_n(name), other))

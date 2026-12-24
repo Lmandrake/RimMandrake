@@ -13,8 +13,8 @@ How about Veilhearth?"* All times are PST.
 - **The games are not idle in the hands of the builders.** In 24 hours the holders left 10% of the held time without a bridge
   call. The larger loss is holds that run past the time that they asked for.
 - **A fifth windowed game on Guardian: not now.** Memory and graphics have room. The processor has none at its peaks.
-- **Nomad has one test game, NomadH1.** It has no window, and it runs in a container on the laptop only while a run on
-  Archmagi holds it. `NOMAD_TRIAL.md` beside this page has the trial and the use.
+- **Nomad has several test games, NomadH1, NomadH2 and on** (the others since 2026-12-24). They have no window, and each runs in a
+  container on the laptop only while a run on Archmagi holds it. `NOMAD_TRIAL.md` beside this page has the trial and the use.
 - **Veilhearth: no.** It is Steven Lewis's own computer, a MacBook Air (`machines.md` of Lodestar). Mandrake's agents do not
   configure it. Nothing was measured on it.
 - **Archmagi: no more games.** It ran two games with 8 GB of its 64 GB free and the processor at 100% (read the same evening).
@@ -86,7 +86,7 @@ tick time beside a busy headless game is UNMEASURED. (Each game's own `JawaBench
 pictures and speed. Before that, Bazaar had refused the offer because its `GAMES.md` did not name SteveH1. The offer now says
 that a run may take the game all the same.
 
-How a run gets one: by name, `GAME=SteveH1 tools/claim.sh`. No `--any` claim and no lane job gets a headless game. When a run
+How a run gets one: `harness/wait_lock.sh headless`, or by name, `GAME=SteveH1 tools/claim.sh`. No plain `--any` claim and no lane job gets a headless game. When a run
 waits for a held windowed game, HanSolo's lock door prints `OFFER`, or `TAKE IT` when the run's `--for` says "no picture".
 
 ## 3. A fifth windowed game on Guardian
@@ -110,4 +110,4 @@ games for a day. No fifth windowed game was started.
 2. Give the HanSolo runs a new copy of the RimMandrake tools. Since 2026-12-23, `game_lock.py` shows each hold that runs past
    its asked time, to its holder and to the runs that wait (`design/specs/2026-12-23-hold-past-its-time/boundary.md`). The
    frozen copy that the HanSolo runs use is older.
-3. Use NomadH1 for state bars from Archmagi (`NOMAD_TRIAL.md`, "How a run uses NomadH1").
+3. Use the games on Nomad for state bars from Archmagi (`NOMAD_TRIAL.md`, "How a run uses NomadH1").

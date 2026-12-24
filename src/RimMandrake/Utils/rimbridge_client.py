@@ -111,7 +111,8 @@ __all__ = ["RimBridge", "RimBridgeError", "discover_from_log", "DEFAULT_PLAYER_L
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5174
-LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1, DEFAULT_PORT + 9)   # ArchBig, ArchSmall and NomadH1 (game_instance.port)
+LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1) + tuple(   # ArchBig, ArchSmall and the games on Nomad (game_instance.port)
+    range(DEFAULT_PORT + 9, DEFAULT_PORT + 26))
 DEFAULT_TOKEN = ""
 # A call waits for its answer up to time_budget.BRIDGE_CALL_S (a frozen game with an open socket). A game that is GONE is
 # found sooner by a reading, not by that limit: after this many seconds with no byte the client asks the process list

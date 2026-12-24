@@ -61,7 +61,12 @@ import json, os, signal, subprocess, sys, time
 me, a, box = os.path.basename(sys.argv[0]), sys.argv[1:], os.environ["BOX"]
 with open(os.path.join(box, "calls.log"), "a") as f:
     f.write(json.dumps([me] + a) + "\n")
-UP, CONT = os.path.join(box, "up"), os.path.join(box, "container")
+# each profile has an engine of its own: its state and its volume carry the name's end ("" for rimtest, "2" for rimtest2)
+prof = a[a.index("-p") + 1] if me == "colima" and "-p" in a else a[1][len("colima-"):] if me == "docker" else "rimtest"
+end_ = prof[len("rimtest"):]
+UP, CONT = os.path.join(box, "up" + end_), os.path.join(box, "container" + end_)
+os.environ["RW"] = os.path.join(box, "rw" + end_)
+os.makedirs(os.environ["RW"], exist_ok=True)
 def pid():
     try:
         p = int(open(CONT).read()); os.kill(p, 0)
@@ -72,14 +77,15 @@ def end():
 if me == "colima":
     if a[0] == "list":
         print('{"name":"default","status":"Running"}')
-        print('{"name":"rimtest","status":"%s"}' % ("Running" if os.path.exists(UP) else "Stopped"))
-    elif a[0] == "start": open(UP, "w").close()
+        for n in ("", "2"):
+            n and not os.path.exists(os.path.join(box, "made2")) or print('{"name":"rimtest%s","status":"%s"}' % (n, "Running" if os.path.exists(os.path.join(box, "up" + n)) else "Stopped"))
+    elif a[0] == "start": open(UP, "w").close(); open(os.path.join(box, "made" + end_), "w").close()
     elif a[0] == "stop":
         end(); os.path.exists(UP) and os.remove(UP)
     sys.exit(0)
 if not os.path.exists(UP): sys.stderr.write("no engine\n"); sys.exit(1)
 a = a[2:]
-if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh1")
+if a[0] == "ps": os.path.exists(CONT) and print("HAS nomadh" + (end_ or "1"))
 elif a[0] == "inspect":
     if not os.path.exists(CONT): sys.exit(1)
     p = pid(); print("IS", "true" if p else "false", p, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
@@ -90,6 +96,7 @@ elif a[0] == "stop":
 elif a[0] == "exec": os.execvp("sh", a[2:])
 elif a[0] == "run" and a[1] == "--rm": os.execvp("sh", a[a.index("sh"):])
 elif a[0] == "run":
+    os.environ["PORT"] = a[a.index("-p") + 1].split(":")[1]
     p = subprocess.Popen(["sh", os.path.join(box, "game.sh")], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     open(CONT, "w").write(str(p.pid))
@@ -98,7 +105,7 @@ sys.exit(0)
 # The game: a log that grows, a save and settings written in play, and last words at its end.
 GAME = r'''cd "$RW/save"; mkdir -p Logs; trap 'echo "last words" >> Logs/Player.log; exit 0' TERM
 [ -f ../game/RimWorld ] && [ -f ../token ] || { echo "no game files" >> Logs/Player.log; exit 1; }
-echo "GABP server connected to GABS on port 5183" >> Logs/Player.log
+echo "GABP server connected to GABS on port $PORT" >> Logs/Player.log
 mkdir -p Saves Config TextureCache; echo played > Saves/made_in_play.rws; echo x > TextureCache/big
 echo game > Config/ModsConfig.xml; echo "<PrefsData>game</PrefsData>" > Config/Prefs.xml
 n=0; while :; do n=$((n+1)); echo "line $n" >> Logs/Player.log; sleep 0.05; done
@@ -129,7 +136,8 @@ import nomad_game as N           # noqa: E402
 import rimbridge_client as RC    # noqa: E402
 
 FAILS = []
-J = os.path.join(INST, "j")
+H1 = N.of("NomadH1")
+J, K = os.path.join(INST, "j"), os.path.join(INST, "k")
 OLD = time.time() - 9000
 LIST = "<ModsConfigData><version>%s</version><activeMods><li>one</li></activeMods></ModsConfigData>" % VERSION.strip()
 
@@ -172,27 +180,30 @@ def away(yes):
         os.remove(p)
 
 
-def mac():
-    """-> (the profile is up, the container's process lives), read in the folder and not through the code under test."""
+def mac(n=""):
+    """-> (the profile is up, the container's process lives), read in the folder and not through the code under test. n: "2" for
+    NomadH2's."""
     try:
-        with open("/proc/%s/stat" % read(os.path.join(BOX, "container")).strip()) as f:
+        with open("/proc/%s/stat" % read(os.path.join(BOX, "container" + n)).strip()) as f:
             live = f.read().split(")")[1].split()[0] != "Z"
     except (OSError, IndexError):       # no container yet: "/proc//stat" is the machine's own file
         live = False
-    return os.path.exists(os.path.join(BOX, "up")), live
+    return os.path.exists(os.path.join(BOX, "up" + n)), live
 
 
 def fresh():
     """NomadH1 as it stands before a claim: its folder on Archmagi, nothing running, Nomad awake."""
     away(False)
     GL.release("j", force="the next test")
-    k = N._load(N.LINK) or {}
+    k = H1._load(N.LINK) or {}
     if k.get("keeper"):
         try:
             os.kill(k["keeper"]["pid"], signal.SIGKILL)
         except OSError:
             pass
-    for f in ("up", "calls.log", "ssh.log", "home/lease", "home/guard.log"):
+    if os.path.exists(os.path.join(INST, "nomad_answer.json")):
+        os.remove(os.path.join(INST, "nomad_answer.json"))
+    for f in ("up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -261,14 +272,14 @@ def t_a_nomad_that_does_not_answer_reads_could_not_look():
     r = GW.wait("a selftest", seat="BENCH", only="NomadH1", poll_s=0.1, say=lambda _s: None)
     check(not r["ok"] and r["code"] == 2, "a wait ends at once and does not wait on a closed laptop", r)
     rows = GL.query_headless()
-    check([(x["state"], x["code"]) for x in rows] == [("UNKNOWN", 2)], "query all gives its row as could not look", rows)
+    check([(x["state"], x["code"]) for x in rows if x["game"] == "j"] == [("UNKNOWN", 2)], "query all gives its row as could not look", rows)
     check(state_line() == (2, True), "the state command says could not look too", state_line())
     away(False)
-    real, N._state_text = N._state_text, lambda: (_ for _ in ()).throw(N.Fault("on Nomad, exit 9: no engine"))
+    real, N.Far._state_text = N.Far._state_text, lambda _self: (_ for _ in ()).throw(N.Fault("on Nomad, exit 9: no engine"))
     try:                                # a look while the profile stops: colima still says Running and docker has no engine
         check(state_line() == (2, True), "a look while the profile stops is a line, not a traceback")
     finally:
-        N._state_text = real
+        N.Far._state_text = real
         away(True)
     os.makedirs(os.path.join(INST, "b"), exist_ok=True)
     os.environ["RIMFLOW_DRIVER_LOCK"] = os.path.join(TMP, "a.lock")
@@ -358,9 +369,9 @@ def t_the_log_is_a_file_on_archmagi():
     log = GI.log_path("j")
     check(until(lambda: "line 5\n" in read(log)), "the log grows on Archmagi", read(log))
     away(True)
-    until(N.link_down)
+    until(H1.link_down)
     away(False)
-    until(lambda: not N.link_down())
+    until(lambda: not H1.link_down())
     check("already running" in GI.launch("NomadH1")[1], "a second start under the same hold starts nothing")
     n = read(log).count("\n")
     check(until(lambda: read(log).count("\n") > n + 5), "it goes on after a lost connection", read(log)[-200:])
@@ -401,10 +412,10 @@ def t_no_hold_no_game_on_the_mac():
     check(until(lambda: os.path.exists(held), 40) and mac() == (True, True), "a run holds and starts it", mac())
     os.killpg(p.pid, signal.SIGKILL)
     p.wait()
-    check(until(lambda: mac() == (False, False) and N._load(N.SESSION) is None)
-          and not os.path.exists(os.path.join(BOX, "home/guard.log")),
+    check(until(lambda: mac() == (False, False) and H1._load(N.SESSION) is None)
+          and not os.path.exists(os.path.join(BOX, "home/nomadh1/guard.log")),
           "a holder that is killed leaves nothing running (stopped by the keeper, not the guard)",
-          (mac(), N._load(N.SESSION), read(os.path.join(BOX, "home/guard.log"))))
+          (mac(), H1._load(N.SESSION), read(os.path.join(BOX, "home/nomadh1/guard.log"))))
     fresh()
     up()
     away(True)
@@ -412,10 +423,10 @@ def t_no_hold_no_game_on_the_mac():
     check(r["ok"] and "COULD NOT LOOK" in r["line"] and "guard" in r["line"] and not os.path.exists(GI.lock_path("j")),
           "an away Nomad does not hold the lock", r["line"])
     away(False)
-    check(until(lambda: mac() == (False, False) and N._load(N.SESSION) is None)
-          and not os.path.exists(os.path.join(BOX, "home/guard.log")),
+    check(until(lambda: mac() == (False, False) and H1._load(N.SESSION) is None)
+          and not os.path.exists(os.path.join(BOX, "home/nomadh1/guard.log")),
           "and the game ends when Nomad is back (stopped by the keeper, not the guard)",
-          (mac(), N._load(N.SESSION), read(os.path.join(BOX, "home/guard.log"))))
+          (mac(), H1._load(N.SESSION), read(os.path.join(BOX, "home/nomadh1/guard.log"))))
 
 
 def rimtest_calls():
@@ -428,12 +439,12 @@ def rimtest_calls():
 def t_the_guard_stops_the_game_when_archmagi_is_gone():
     fresh()
     up()
-    ses = N._load(N.SESSION)
+    ses = H1._load(N.SESSION)
     before = len(read(os.path.join(BOX, "calls.log")).splitlines())
-    os.kill(N._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
+    os.kill(H1._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
     check(until(lambda: "does not answer" in GL.query("j")["line"], 3), "a dead keeper reads as no connection", GL.query("j")["line"])
     check(until(lambda: mac() == (False, False), 20), "no sign of life: the guard stops both", mac())
-    check(until(lambda: ses["session"] in read(os.path.join(BOX, "home/guard.log"))), "it writes what it did")
+    check(until(lambda: ses["session"] in read(os.path.join(BOX, "home/nomadh1/guard.log"))), "it writes what it did")
     calls, bad = rimtest_calls()
     guard_calls = calls[before:]
     check(not bad and ["colima", "stop", "-p", "rimtest"] in guard_calls
@@ -441,8 +452,8 @@ def t_the_guard_stops_the_game_when_archmagi_is_gone():
           "the guard's commands name rimtest too", (bad, guard_calls))
     # a later start: the old guard sees another session in the lease and ends, and the game goes on
     write(os.path.join(BOX, "up"), "")
-    write(os.path.join(BOX, "home/lease"), "later 1\n")
-    p = subprocess.run([sys.executable, os.path.join(TMP, "ssh.py"), BOX, "sh %s/home/guard.sh %s" % (BOX, ses["session"])],
+    write(os.path.join(BOX, "home/nomadh1/lease"), "later 1\n")
+    p = subprocess.run([sys.executable, os.path.join(TMP, "ssh.py"), BOX, "sh %s/home/nomadh1/guard.sh %s" % (BOX, ses["session"])],
                        timeout=30)
     check(p.returncode == 0 and mac()[0], "the guard of an earlier start leaves a later one alone", mac())
 
@@ -458,6 +469,84 @@ def t_only_the_profile_rimtest_is_touched():
           first)
 
 
+def second():
+    """NomadH2 as `nomad_game.py install` makes it, not running."""
+    GL.release("k", force="the next test")
+    shutil.rmtree(K, True)
+    shutil.rmtree(os.path.join(BOX, "rw2"), True)
+    if os.path.exists(os.path.join(BOX, "made2")):
+        os.remove(os.path.join(BOX, "made2"))
+    rc = N.main(["install", "NomadH2"])
+    check(rc == 0, "NomadH2 is installed")
+
+
+def t_each_game_on_nomad_has_a_machine_a_port_and_a_keeper_of_its_own():
+    games = N.every()
+    for what in ("letter", "container", "profile", "prelude", "r_sh", "guard_sh", "carry"):
+        check(len({getattr(g, what) for g in games}) == len(games) > 1, "no two games share the %s" % what)
+    check(len({GI.port(g.letter) for g in games}) == len(games), "no two games share the port")
+    check((H1.container, H1.profile, GI.port("j")) == ("nomadh1", "rimtest", 5183), "NomadH1 keeps its names: older tools run it too")
+    fresh()
+    second()
+    up()
+    r = GL.claim("NomadH2", "a selftest", seat="BENCH")
+    rc, text = GI.launch("NomadH2", wait=True, wait_s=30)
+    check(r["ok"] and rc == 0 and "port 5184" in text and "bridge up" in text, "NomadH2 starts beside NomadH1", (r["line"], text))
+    check(mac() == mac("2") == (True, True), "both run", (mac(), mac("2")))
+    sent = int(text.split("copied ", 1)[1].split(" ", 1)[0])
+    check("the game's files came from NomadH1's on Nomad" in text and sent < 10
+          and not os.path.exists(os.path.join(BOX, "rw2", "game", "Mods", "Mine")),
+          "its first start takes the files that are on Nomad, and not the other run's mods", text)
+    GL.release("NomadH1")
+    check(mac() == (False, False) and mac("2") == (True, True), "the release of one leaves the other", (mac(), mac("2")))
+    os.kill(N.of("k")._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
+    up()
+    check(until(lambda: mac("2") == (False, False), 20) and mac() == (True, True), "the guard of one leaves the other", (mac(), mac("2")))
+    GL.release("NomadH2")
+    GL.release("NomadH1")
+
+
+def t_an_installed_game_has_the_files_and_no_runs_work():
+    fresh()
+    write(os.path.join(J, "game", "Mods", "2009463077", "About", "About.xml"), "<harmony/>", OLD)
+    second()
+    have = {os.path.relpath(os.path.join(d, f), K) for d, _s, fs in os.walk(K) for f in fs}
+    check({"game/RimWorld", "game/Mods/2009463077/About/About.xml", "game/Mods/SouthDrawsFront/About/About.xml",
+           "Config/ModsConfig.xml", "Config/Prefs.xml", "bridge_token.txt", "JawaBench/companion_profile.json"} <= have,
+          "the game, the Workshop mods, a mod list and a password", have)
+    check(not [x for x in have if "Mine" in x or "kept.rws" in x or "LOCK" in x] and GI.read_token("k") != GI.read_token("j"),
+          "no mod or save of a run, and a password of its own", have)
+    write(os.path.join(K, "game", "Mods", "Mine", "a.xml"), "a run's")
+    write(os.path.join(J, "game", "RimWorld"), "newer exe")
+    check(N.main(["install", "NomadH2"]) == 0 and read(os.path.join(K, "game", "RimWorld")) == "newer exe"
+          and read(os.path.join(K, "game", "Mods", "Mine", "a.xml")) == "a run's", "again: the new files, and the deployed mods stay")
+    GL.claim("NomadH2", "a selftest", seat="BENCH")
+    check(N.main(["install", "NomadH2"]) == 1 and N.main(["install", "NomadH1"]) == 1, "a held game and NomadH1 are refused")
+    GL.release("NomadH2")
+
+
+def t_any_headless_takes_the_first_free_one():
+    fresh()
+    second()
+    check({r[0] for r in GW.wanted("headless")} == {"NomadH1", "NomadH2"}, "the installed headless games of this machine",
+          GW.wanted("headless"))
+    me = GL.driver_lock.my_identity()
+    other = subprocess.Popen(["sleep", "60"])
+    try:
+        GL.driver_lock.acquire(GI.lock_path("j"), "BENCH", "another run",
+                               dict(me, pid=other.pid, start=GL.driver_lock._proc_start(other.pid)))
+        why = ("--despite-old-companion", "a selftest")
+        rc, out = cli("game_lock", "wait", "--any", "--list", "headless", "--for", "bars, no picture", *why)
+        check(rc == 0 and "NomadH2: CLAIMED" in out, "a wait for any headless game takes the free one at once", (rc, out))
+        GL.release("NomadH2")
+        rc, out = cli("game_lock", "claim", "--any", "--list", "headless", "--for", "bars, no picture", *why)
+        check(rc == 0 and "NomadH2: CLAIMED" in out, "and a claim too", (rc, out))
+    finally:
+        other.kill()
+        other.wait()
+        GL.release("NomadH2")
+
+
 def main():
     for f in (t_nomadh1_is_claimed_by_name_and_never_by_any,
               t_a_nomad_that_does_not_answer_reads_could_not_look,
@@ -469,7 +558,10 @@ def main():
               t_a_stop_brings_back_what_the_game_wrote,
               t_no_hold_no_game_on_the_mac,
               t_the_guard_stops_the_game_when_archmagi_is_gone,
-              t_only_the_profile_rimtest_is_touched):
+              t_only_the_profile_rimtest_is_touched,
+              t_each_game_on_nomad_has_a_machine_a_port_and_a_keeper_of_its_own,
+              t_an_installed_game_has_the_files_and_no_runs_work,
+              t_any_headless_takes_the_first_free_one):
         print("== " + f.__name__[2:], flush=True)
         try:
             f()

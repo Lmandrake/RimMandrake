@@ -114,7 +114,64 @@ script and the copy. Without the flags `--activate=false --ssh-config=false --mo
 Docker context, writes to `~/.ssh/config` and mounts the Mac's home folder. A start makes the profile, the image and the
 volume again when they are gone. Remove all with `colima delete -p rimtest --force --data` on Nomad.
 
+## How many games Nomad carries
+
+**Six: NomadH1 to NomadH6.** Read 2026-12-24, 12:30 PM to 2:00 PM PST, on the user's order of that day ("as many instances as you'd
+like"). The user's own programs ran all the time. Every game ran the same save (`RM_TestSite_river_v3`, 28 mods) with
+`jawa/safe_advance` without a pause for 40 s, which is the hardest load that a sitting makes. NomadH1 and NomadH2 were in the hands of
+HanSolo runs meanwhile. Program: `linux-rimworld\tools\burn.py`; results: `linux-rimworld\readings\many\`.
+
+| games up | busy games of this reading | ticks per second of each | sum | processor idle |
+|---|---|---|---|---|
+| 5 | 1 | 3,700 | 3,700 | 3% |
+| 5 | 2 | 2,980 to 3,041 | 6,021 | 8% |
+| 5 | 3 | 2,840 to 2,983 | 8,715 | 16% |
+| 6 | 4 (three times) | 2,099 to 2,849 | 8,798 to 10,663 | 2% to 7% |
+| 7 | 5 (two times) | 1,480 to 2,213 | 7,678 and 9,848 | 1% |
+
+- With a seventh game each game lost 12% to 42% of its speed, the sum grew by 10% or fell, a load took up to 14 s for 5 s, and the
+  Mac's compressed memory went from 9 to 19 GB. With six games, a sitting that does not run ticks without a pause lost nothing that
+  could be read: 865 to 900 ticks per second at Ultrafast, 41 to 45 ms for a call.
+- **The processor is the limit.** A busy game takes about one core. The user's programs took 3 to 4 of the 10 cores; the largest was
+  the app Sprites with 2.3 cores (its page draws all the time), then the security programs of the Mac with about 1. Sprites is the
+  user's and was left alone. The load average (11 to 140) says little here: it was 11 with the processor 69% idle.
+- Memory: the virtual machine of a game takes 4.6 to 6.0 GB of the Mac (its limit is 5 GB; NomadH1 had 12). The largest game of a
+  real sitting needed 3.6 GB. No memory was swapped out.
+- Disk: about 3 GB for each game, for good. 71 GB were free after the sixth.
+- Each virtual machine runs at a low priority (`renice 10`), so that the user's programs come first. It cost the games no speed.
+- The first start of a game makes its virtual machine and copies its files: 3 to 8 minutes from a game that is up on Nomad, 17 minutes
+  over the network. Each later start took 29 to 56 s.
+
+To add or remove one: a line in `game_names.HEADLESS`, then `python3 src/RimMandrake/Utils/nomad_game.py install <Game>`. Remove it with
+`colima delete -p <profile> --force --data` on Nomad and its folder in `instances\`.
+
+### Could Monolith carry headless games in the same way?
+
+**Yes, in the same way, but only while our other work there is small.** Read by ssh at 1:35 and 2:00 PM PST the same day; nothing was
+installed.
+
+| part | reading | room |
+|---|---|---|
+| Processor (Apple M4 Max, 16 cores) | 4% idle at 2:00 PM: browsers of our own agents took 7 to 10 cores, git and the security programs 2 to 3 | none at that moment; about 10 cores without the browsers |
+| Memory (128 GB) | 66% free by its pressure, 36 GB compressed, 6.4 GB swapped out | four games (20 GB) are safe to try |
+| Disk | 5.2 TB free | yes |
+| Programs | Colima 0.10.3, lima and docker are there | yes |
+
+The steps:
+
+1. Colima on Monolith has the profiles `default` and `pillar`. Use neither.
+2. In `game_names.py`: rows `MonolithH1` and on in `HEADLESS`, the next letters, machine `archmagi`, and `RUNS_ON` to `Monolith`.
+3. In `nomad_game.py`: `MACHINE` and `SSH_HOST` come from the row and no longer from a constant; `ssh monolith` works from Archmagi.
+   `every()`, the shared answer file and the copy between games then go by machine.
+4. In HanSolo: the name pattern `NomadH[1-9]` in `lock_guard.py`, `env.sh`, `deploy_check.py`, `toolbox.py` and the door.
+5. `nomad_game.py install MonolithH1`, claim it, launch it, one bridge call. The first start sends 1.3 GB over the network.
+6. Run `burn.py` with one more game at a time, as above, and stop where one more slows the others.
+
+Monolith builds and compiles for this project too, and each busy game takes a core from that work.
+
 ## How a run uses NomadH1
+
+NomadH2 to NomadH6 work in the same way. `game_lock.py wait --any --list headless --for "..."` takes the first free one.
 
 Promises: `nomad_boundary.md`. All commands run on Archmagi, in WSL.
 
@@ -134,6 +191,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release NomadH1                stop
 - "Nomad does not answer" is COULD NOT LOOK: the laptop is closed, away or on another network. No test failed. Take another
   game.
 - NomadH1 has no Steam. A Workshop mod must be a folder in `instances/j/game/Mods`.
+- After new Linux files are in NomadH1's folder, run `nomad_game.py install` for each other game.
 - `./pipe off game:NomadH1 --why "..."` keeps the game off the laptop.
 
 **Readings of the first claims, 2026-12-23, 10:41 PM to 10:59 PM PST.**
