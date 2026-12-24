@@ -1748,7 +1748,7 @@
     "All 13 droid pages: in the true-size row the person still stands about 0.2 cells above the droids' ground line. GNK and MSE float there too, MSE by about half a cell. The line-up is right.",
     "Page 11: the fourth canon name is still cut off, \"B2EMOdraggingsalvag\".",
     "Pages 04 and 13: \"The judge's fault\" and \"cannot be drawn again\", see notes_on_pages.",
-    "Page 12 (B1) says only \"new, drawn on Dec 22\". The ledger says that B1 and R2 both came from a retry after a refusal and were left for the user to decide; page 12 does not say so."
+    "Page 12 (B1) says only \"new, drawn on Dec 22\". The ledger (BENCH.jsonl line 64516) says that an astromech and a B1 drawing came from a retry after a refusal and were left for the user to decide. The astromech is the R2 picture. Two B1 sets were drawn that night, and the record does not say which one is meant: check it, and say it on the page if it is this one."
    ],
    "polish": [
     "Some canon names are file codes that tell a reader nothing: \"R2 D2 TROSOCE\", \"4A 7 TCWf\", \"infobox\".",

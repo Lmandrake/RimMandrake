@@ -1,0 +1,1 @@
+refusal_contract.py submit counts refusals by item id: give each subject of one art verdict file its own item id (the droid's def name), because five subjects under one ticket id read as repeats and raise a false REFUSAL_NOTHING_COULD_EVER_PASS alarm at the Conductor
