@@ -26,6 +26,7 @@
   "mods": {
     "TerminalBiomes": ["biome_the_scald.md", "biome_twilight_sea.md", "biome_grey_sea.md", "biome_the_chill.md"],
     "Scarlands": ["biome_warscar.md"],
+    "LongShadeSecond": ["biome_long_shade.md"],
     "Arms": ["technology_and_arms.md"],
     "Armoury": ["technology_and_arms.md"],
     "Balance": ["technology_and_arms.md"],
