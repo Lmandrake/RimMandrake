@@ -275,6 +275,13 @@ added history. Changes no ruling above or below.**
   downstream of this. Everything it tolerates — the droids, the Utinni's
   clan, the missions it lets them run — it tolerates as a possible instrument
   against the Assailants.
+- **It grieves (owner, 2026-12-23).** "It was the great machine mind intended
+  to run the planetary factory. It even had a name. And it is grieving from
+  losing the war for the planet so long ago." Archon is one mind, so it knows
+  on every tile what a crew took on another.
+- **The droids' sacred place (owner, 2026-12-23).** Where dying free droids go
+  "would be a sacred place within the rust cathedral and quite protected by the
+  hum itself. Revealed only after great closeness."
 - **Two reserves it has not spent** (owner rulings, 2026-09-10):
   - **The night-side sentry factory IS the Lantern Deeps' mechanoid
     production facility** (`MECHANOID_ORIGIN_CANON_1`) — one factory, not on

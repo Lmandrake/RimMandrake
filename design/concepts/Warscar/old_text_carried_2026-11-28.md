@@ -20,6 +20,10 @@ They are copied here unchanged. Each old file's path and last commit are in
    canon, `the_propane_lakes.md`) and worked their way here. This was the grand
    plan, the place that couldn't fall. It fell. *Gate: earned lore via the
    neutral droids / the Cathedral.*
+   **Owner, 2026-12-23**, on a design that turned the last guns on the
+   Cathedral: "You need to read about the cathedral and its fight against the
+   bioweapon. They would never point at the cathedral. In fact they still serve
+   it and their rakatan masters." Every work faces out, to protect it.
 2. **The Sentinels**: the survivors — units in the wrong place at the wrong time
    to help, the only ones left. They guard their builders' graves and their
    god's deathbed. *Gate: as above; "Forgotten Sentinels" is the player-facing

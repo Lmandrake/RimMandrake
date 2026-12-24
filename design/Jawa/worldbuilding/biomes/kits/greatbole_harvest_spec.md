@@ -45,6 +45,10 @@ emergent truth with an arbitrary one.
 
 ---
 
+**How a room stays open (owner, 2026-12-23)**, on a design that burnt rooms into
+the tree: "Burning won't work. But cutting and painting with a toxin does as the
+lore of the place says." The Wildsteam's own rooms are made this way too.
+
 ## 2. The three events
 
 ### 2a. 40% — The Great Shaking
