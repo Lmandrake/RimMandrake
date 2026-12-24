@@ -1,0 +1,1 @@
+A Monolith sweep that reads only next_step.py and the last lines of nomad_sweep_progress.md misses Conductor orders: the Conductor holds review claims so next_step.py shows nothing due, and its ORDER line was 3 lines up (2026-12-24 1:33 AM, missed at 1:54 AM). Every sweep greps the file for Conductor lines since the last sweep first.
