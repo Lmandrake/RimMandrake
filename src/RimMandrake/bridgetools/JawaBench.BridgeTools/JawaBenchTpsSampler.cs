@@ -442,22 +442,36 @@ namespace JawaBench.BridgeTools
             // The heartbeat runs even when the sampler body is disabled (a disabled sampler must not read as a silent
             // main thread), in its OWN boundary: a throwing Beat is a visible fault, never an exception in Root.Update.
             if (main) { try { WD.Beat(); } catch (Exception e) { try { GRoot.Fault("heartbeat", e); } catch { } } }
+            // Keep the watcher's scene live even after RuntimeError (same reason as WD.Beat and WD.FrameEnded): a
+            // frozen scene="loading" with live beats/frames triggers a false stuck_load kill after 600 s, and a frozen
+            // scene="map" + paused=true masks unpauses and loads. A scene-read fault clears to "" (could_not_look).
+            Game game = null;
+            ProgramState programState = default(ProgramState);
+            bool playing = false, sceneOk = false;
+            if (main)
+            {
+                try
+                {
+                    game = Current.Game;
+                    // A game is "entered" only once it is Playing WITH a world. Loading a save from inside a game creates a
+                    // bare `new Game()` in the load's PreLoadAct (decompiled 1.6) while ProgramState still reads Playing;
+                    // C3 live run 2026-10-10 saw that transient object take the load's save label (game 3, no windows)
+                    // and the real loaded game arrive as an unlabelled game 4.
+                    programState = Current.ProgramState;
+                    playing = game != null && programState == ProgramState.Playing && game.World != null;
+                    WD.SetScene(programState == ProgramState.MapInitializing ? "loading" :
+                                programState == ProgramState.Entry ? "menu" :
+                                playing ? (game.CurrentMap == null ? "no_map" : "map") : "");
+                    sceneOk = true;
+                }
+                catch (Exception e) { try { WD.SetScene(""); GRoot.Note("scene", e); } catch { } }
+            }
             try
             {
                 if (!GRoot.TryEnter(main, out __state)) return;
-                if (RuntimeError != null) return;
+                if (RuntimeError != null || !sceneOk) return;
                 double now = WD.Now;
                 Explained.RootPre(now);
-                Game game = Current.Game;
-                // A game is "entered" only once it is Playing WITH a world. Loading a save from inside a game creates a
-                // bare `new Game()` in the load's PreLoadAct (decompiled 1.6) while ProgramState still reads Playing;
-                // C3 live run 2026-10-10 saw that transient object take the load's save label (game 3, no windows)
-                // and the real loaded game arrive as an unlabelled game 4.
-                var programState = Current.ProgramState;
-                bool playing = game != null && programState == ProgramState.Playing && game.World != null;
-                WD.SetScene(programState == ProgramState.MapInitializing ? "loading" :
-                            programState == ProgramState.Entry ? "menu" :
-                            playing ? (game.CurrentMap == null ? "no_map" : "map") : "");
                 var ev = Life.OnFrame(game, playing, now);
                 if (ev != JawaBenchTpsLifecycle.Event.None)
                 {
@@ -635,8 +649,17 @@ namespace JawaBench.BridgeTools
             __state = default(JawaBenchHookGuard.Scope);
             try
             {
-                if (RuntimeError != null || __instance == null || !_gameEntered) { __state.Rejected = true; return; }
-                if (!GTmu.TryEnter(OnMain(), out __state)) return;
+                bool main = OnMain();
+                if (RuntimeError != null)
+                {
+                    if (main && __instance != null)
+                        try { WD.SetFrameState(__instance.Paused, __instance.TickRateMultiplier, (int)__instance.CurTimeSpeed, __instance.TicksGame); }
+                        catch (Exception e) { try { GTmu.Note("tick-watcher", e); } catch { } }
+                    __state.Rejected = true;
+                    return;
+                }
+                if (__instance == null || !_gameEntered) { __state.Rejected = true; return; }
+                if (!GTmu.TryEnter(main, out __state)) return;
                 double now = WD.Now;
                 bool paused = __instance.Paused;
                 double mult = __instance.TickRateMultiplier;
@@ -667,6 +690,12 @@ namespace JawaBench.BridgeTools
         {
             try
             {
+                if (RuntimeError != null)
+                {
+                    if (OnMain() && __instance != null)
+                        try { WD.NoteTicks(__instance.TicksGame); }
+                        catch (Exception e) { try { GTmu.Note("tick-watcher-fin", e); } catch { } }
+                }
                 if (!GTmu.Exit(__state)) return;
                 if (__exception != null) GTmu.NoteThrew();
                 if (__state.T1 == 1) WD.Exit();

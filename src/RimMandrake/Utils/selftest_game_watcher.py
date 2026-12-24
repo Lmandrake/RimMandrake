@@ -57,6 +57,47 @@ def writing_site(path):
     return (Path(__file__).resolve().parent.parent / "bridgetools" / "JawaBench.BridgeTools" / path).read_text()
 
 
+def _method_body(src, name):
+    clean = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+    clean = re.sub(r"//[^\n]*", "", clean)
+    m = re.search(r"static\s+void\s+" + re.escape(name) + r"\s*\([^)]*\)\s*\{", clean)
+    assert m, "method %s not found" % name
+    depth, i = 0, m.end() - 1
+    for j in range(i, len(clean)):
+        if clean[j] == "{":
+            depth += 1
+        elif clean[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return clean[i:j + 1]
+    raise AssertionError("unbalanced braces in %s" % name)
+
+
+def _runs_on_runtime_error(body, call):
+    """True when `call` runs even if RuntimeError != null (before the gate or inside its branch before return)."""
+    m = re.search(r"if\s*\([^)]*RuntimeError\s*!=\s*null", body)
+    if not m:
+        return call in body
+    if call in body[:m.start()]:
+        return True
+    p = body.find(")", m.end())
+    assert p >= 0, "unclosed RuntimeError condition"
+    after = body[p + 1:].lstrip()
+    if not after.startswith("{"):
+        return False
+    depth = 0
+    for j, ch in enumerate(after):
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                blk = after[:j + 1]
+                ci, ri = blk.find(call), blk.find("return")
+                return ci >= 0 and (ri < 0 or ci < ri)
+    return False
+
+
 def t_ticking(d):
     write(d, HB)
     read(d, "ticking", "recent tick progress")
@@ -67,6 +108,10 @@ def t_ticking(d):
     write(d, dict(HB, lastTickMono=0))
     read(d, "could_not_look", "an unpaused map with no recent tick progress")
     assert 'lastTickMono' in writing_site("JawaBenchTpsWatchdog.cs"), "the disk writer does not publish tick progress"
+    fin = _method_body(writing_site("JawaBenchTpsSampler.cs"), "TmuFinalizer")
+    exit_pos = fin.find("GTmu.Exit(__state)")
+    assert exit_pos >= 0 and "WD.NoteTicks(" in fin[:exit_pos], (
+        "TmuFinalizer skips WD.NoteTicks after RuntimeError (TmuPrefix rejects __state, so GTmu.Exit returns before NoteTicks)")
 
 
 def t_paused(d):
@@ -79,6 +124,9 @@ def t_paused(d):
     read(d, "could_not_look", "a paused heartbeat silent past freshness has no live frames")
     write(d, hb, age=90)
     read(d, "could_not_look", "a stale paused heartbeat must never be paused")
+    tmu = _method_body(writing_site("JawaBenchTpsSampler.cs"), "TmuPrefix")
+    assert _runs_on_runtime_error(tmu, "WD.SetFrameState("), (
+        "TmuPrefix skips WD.SetFrameState after RuntimeError, freezing a stale paused=true flag on a live heartbeat")
 
 
 def t_ordinary_stop_matches_parent():
@@ -254,6 +302,11 @@ def t_stuck_load(d):
         assert not W.confirm("a")[1], "a different load start time must not confirm as the same stuck load"
     write(d, dict(HB, phase="load", mainBeatMono=2950, silentS=650))
     read(d, "stuck_load", "the main thread is stuck within the load")
+    root = _method_body(writing_site("JawaBenchTpsSampler.cs"), "RootPrefix")
+    assert _runs_on_runtime_error(root, "WD.SetScene("), (
+        "RootPrefix skips WD.SetScene after RuntimeError, freezing scene=\"loading\" into a false stuck_load kill")
+    assert _runs_on_runtime_error(root, 'WD.SetScene("")'), (
+        "RootPrefix must clear WD.SetScene(\"\") on a scene-read fault so a stale scene cannot survive")
 
 
 def t_menu(d):
