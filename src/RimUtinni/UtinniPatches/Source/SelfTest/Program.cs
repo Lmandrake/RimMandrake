@@ -25,11 +25,14 @@ static class Program
 		Check("the least water counts", D(own: 1f, water: GeothermalDensityKernel.LeastWaterCells) == 1f);
 		Check("nearer the range is more", D(near: 2f) > D(near: 10f) && D(near: 10f) > D(near: 30f));
 		Check("one falloff away is 1/e", Math.Abs(D(own: 0f, near: 20f) - 0.3679f) < 0.001f);
+		Check("one falloff away is 1/e for another falloff too", Math.Abs(D(own: 0f, near: 40f, falloff: 40f) - 0.3679f) < 0.001f);
+		Check("wider falloff reaches farther", D(own: 0f, near: 20f, falloff: 40f) > D(own: 0f, near: 20f, falloff: 10f));
 		Check("a flat tile keeps its own small share far from every range", D(near: 170f) == 0.15f);
 		Check("a planet with no range leaves only the tile's own share", D(near: -1f) == 0.15f);
 		Check("zero at the terminator", D(arc: 90f, own: 1f) == 0f);
 		Check("zero on the night side", D(arc: 150f, own: 1f, near: 0f) == 0f);
 		Check("just before the terminator it still counts", D(arc: 89.9f, own: 1f) == 1f);
+		Check("a dry tile directly under the sun has none", D(arc: 0f, own: 1f, water: 0) == 0f);
 		Check("no planet known: the game's own count, dry or wet", D(arc: -1f, water: 0) == 1f && D(arc: -1f) == 1f);
 		bool inside = true;
 		for (float a = 0f; a < 180f; a += 7f)

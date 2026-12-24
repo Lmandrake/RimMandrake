@@ -21,12 +21,20 @@ DEFS = """<Defs>
 </Defs>"""
 
 
+TARGET_CLASS = "RimMandrake.Utinni.UtinniPatches.GenStep_ScatterGeysersDensityField"
+
+
 def patch_reaches():
     """-> the def names whose step the patch rewrites on DEFS."""
-    xpaths = {x.text for x in ET.parse(os.path.join(HERE, "Patches", "GeothermalDensityField.xml")).iter("xpath")}
-    assert len(xpaths) == 1, "the conditional and its match must name one xpath: %s" % xpaths
+    patch = ET.parse(os.path.join(HERE, "Patches", "GeothermalDensityField.xml"))
+    xpaths = [x.text for x in patch.iter("xpath")]
+    assert len(xpaths) >= 2 and len(set(xpaths)) == 1, "the conditional and its match must name one xpath: %s" % xpaths
+    match = patch.find(".//match")
+    assert match is not None, "patch must have a <match> operation"
+    assert match.findtext("attribute") == "Class", "patch must rewrite Class, got %r" % match.findtext("attribute")
+    assert match.findtext("value") == TARGET_CLASS, "patch must target %s, got %r" % (TARGET_CLASS, match.findtext("value"))
     root = ET.fromstring(DEFS)
-    path = xpaths.pop()
+    path = xpaths[0]
     assert path.startswith("Defs/"), path
     hit = root.findall(path[len("Defs/"):])
     return [d.findtext("defName") for d in root for step in d.findall("genStep") if step in hit]
