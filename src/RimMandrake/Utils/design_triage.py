@@ -8,7 +8,7 @@
 
 All content is in design/specs/2026-12-23-design-triage/designs.json; an entry is one object of its `designs` list. A
 question's `group` is `yours` (on the card), `canon` (folded on the card: a change to his lore, with `no`, what happens
-if he refuses) or `settled` (the list at the end). Optional:
+if he refuses) or `settled` (the list at the end). A line break in its `text` or `why` shows. Optional:
   `new`    one line: the card stands at the top, marked New, before those with `start_here`; the last one added stands first;
            the key goes when he has seen it
   `more`   extra pictures, each with a line; one with `question` (the id of a `yours` question of this card) stands at it
@@ -260,7 +260,7 @@ p{margin:0 0 8px}a{color:#8fc1ff}.dim{color:var(--dim)}
 textarea{width:100%;font:inherit;font-size:16px;background:#14161a;color:var(--ink);border:1px solid #4a515c;border-radius:6px;padding:7px 9px;resize:vertical;min-height:40px}
 .left>*+*{margin-top:12px}.left p{margin:4px 0 0}.fold{background:none;margin-top:10px;padding:8px 12px}.fold summary{font-size:17px;color:var(--go)}
 .gods{display:grid;grid-template-columns:120px minmax(0,1fr);gap:5px 12px;margin:8px 0 0;font-size:16px}.gods b{color:var(--go);font-weight:600}
-.q{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.q b.t{color:var(--go);font-size:14px;display:block}
+.q{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.q b.t{color:var(--go);font-size:14px;display:block}.q>span{white-space:pre-line}
 details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}summary{cursor:pointer;font-size:19px}
 .s{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:7px 0;align-items:center}.s .btns{margin:0}.s .btns button{font-size:14px;padding:4px 10px}
 li{margin:0 0 7px}#big{position:fixed;inset:0;z-index:9;background:#000d;display:none;overflow:auto;cursor:zoom-out}#big.open{display:block}

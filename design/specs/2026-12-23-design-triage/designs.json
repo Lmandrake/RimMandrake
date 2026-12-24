@@ -23,7 +23,7 @@
      "picture": "mockups/minds_three_scenes.png",
      "crop": [
       0,
-      0.685,
+      0.702,
       1,
       1
      ],
@@ -87,7 +87,7 @@
      "group": "yours",
      "pick": 0,
      "text": "What does a restraining bolt give you? Your older ruling: a bolted droid \"obeys every click, silent and bitter\". Your words of today: \"If you BOLT a droid, then they will just work for you like that, because you've enslaved them.\"",
-     "why": "Everything: the click and the draft from anywhere on the map, and also a row in the Work tab, the Schedule tab and an allowed area. You get the whole familiar control at once; you lose what made it a droid: its own choice of work, its gifts, its talk. Only the set work: it has those three tabs and does all set work with no will of its own, but takes no click and no draft. Then no bolt can buy a click, you lose the bolted soldier and the rescue click, and a bolt is weaker than your older ruling made it.",
+     "why": "\nEverything: the click and the draft from anywhere on the map, and also a row in the Work tab, the Schedule tab and an allowed area. You get the whole familiar control at once; you lose what made it a droid: its own choice of work, its gifts, its talk. \nOnly the set work: it has those three tabs and does all set work with no will of its own, but takes no click and no draft. Then no bolt can buy a click, you lose the bolted soldier and the rescue click, and a bolt is weaker than your older ruling made it.",
      "options": [
       "Everything a colonist has",
       "Only the set work"
@@ -98,7 +98,7 @@
      "group": "yours",
      "pick": 0,
      "text": "May you right click a free droid at all? A free droid is new aboard, unbolted, and does not yet trust anyone.",
-     "why": "No: the menu answers instead of ordering (\"It will come to this by itself, after the dig\"). For about a week you steer it only by what work is open, where its charging socket stands, what is fitted to it and who tends it. For a thing that cannot wait you mark the job itself \"first\", and whichever droid takes that kind of work does it next. The first order it takes is a day you remember. Pointed: it does next any job that it would take anyway, and refuses every other; less waiting, but in its own kind of work it feels like a colonist. Either way a battle droid takes the draft from its first day, a protocol droid takes orders for the work of the house, and any Jawa near a power droid or a mouse droid can point it inside its one job.",
+     "why": "\nNo: the menu answers instead of ordering (\"It will come to this by itself, after the dig\"). For about a week you steer it only by what work is open, where its charging socket stands, what is fitted to it and who tends it. For a thing that cannot wait you mark the job itself \"first\", and whichever droid takes that kind of work does it next. The first order it takes is a day you remember. \nPointed: it does next any job that it would take anyway, and refuses every other; less waiting, but in its own kind of work it feels like a colonist. \nEither way a battle droid takes the draft from its first day, a protocol droid takes orders for the work of the house, and any Jawa near a power droid or a mouse droid can point it inside its one job.",
      "options": [
       "No, the click is earned",
       "It can be pointed, not pushed"
@@ -109,7 +109,7 @@
      "group": "yours",
      "pick": 0,
      "text": "When you click an order for a droid that trusts you, must somebody it trusts be near enough to say it?",
-     "why": "Yes: a droid takes an order only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. No: simpler play, but the Jawa who tends it matters less, and a bolt no longer gives you more reach than trust does.",
+     "why": "\nYes: a droid takes an order only within about 25 cells of a person it trusts, and the game draws that person's ring. The Jawa who tends a droid matters in every fight, and a droid sent far off is truly on its own. A talking droid that trusts you passes orders on. A bolt comes with a caller, the hand device of the films, which reaches the whole map. You lose the click on a trusted droid whose people are all elsewhere. \nNo: simpler play, but the Jawa who tends it matters less, and a bolt no longer gives you more reach than trust does.",
      "options": [
       "Yes, orders travel by voice",
       "No, trust gives the click anywhere"
@@ -120,7 +120,7 @@
      "group": "yours",
      "pick": 0,
      "text": "Does a droid that trusts you ever get a row in the Work tab?",
-     "why": "Never: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. With the Work tab it is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
+     "why": "\nNever: its card shows what it seeks, what it takes when nothing better is open, and what it leaves. You change those lists at the bench (fit a drill arm and it seeks mining) and over time (twenty days beside one Jawa and it seeks her work). It takes single orders, and that is all; only a bolt gives you the numbers. \nWith the Work tab it is as easy to run as a colonist, and late in a game every droid is a colonist with a lamp.",
      "options": [
       "Never, its body is its work tab",
       "Trust gives the Work tab"
@@ -131,11 +131,70 @@
      "group": "yours",
      "pick": 0,
      "text": "May a free droid's own interest ever go against the clan?",
-     "why": "In character: each kind has one or two acts of its own that can cost you, and the droid's card names them from the first day. An astromech mends the worst fault on the map, whoever owns the machine, and may take a bolt off a droid it likes. A protocol droid will not lie at the trade table. A probe droid that remembers an owner reports to that owner. A battle droid that trusts nobody here answers to an officer of the army it served. Trust ends or softens each of these, and a bolt ends them. Only declines: it never acts against you, a safer and gentler game, but its interests show only as jobs that it will not do. Unannounced: the same acts, and no card warns you; I advise against it, because a loss that you could not see coming feels like a broken game.",
+     "why": "\nIn character: each kind has one or two acts of its own that can cost you, and the droid's card names them from the first day. An astromech mends the worst fault on the map, whoever owns the machine, and may take a bolt off a droid it likes. A protocol droid will not lie at the trade table. A probe droid that remembers an owner reports to that owner. A battle droid that trusts nobody here answers to an officer of the army it served. Trust ends or softens each of these, and a bolt ends them. \nOnly declines: it never acts against you, a safer and gentler game, but its interests show only as jobs that it will not do. \nUnannounced: the same acts, and no card warns you; I advise against it, because a loss that you could not see coming feels like a broken game.",
      "options": [
       "Yes, in character, and its card warns you",
       "No, a free droid only declines",
       "Yes, and unannounced"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "How a story reaches the ground",
+   "folder": "story-to-ground-deep-pass-2026-12-24",
+   "picture": "mockups/first_the_ship_three_times.png",
+   "new": "What you asked for this morning: a way to tell a story with things that stand on the ground.",
+   "idea": "A story is on the ground only when a stranger can tell it back. So strangers who know nothing look at each scene, and we mend it until they can.",
+   "play": "You walk in, look, and work out what happened here.",
+   "risk": "Tested on drawn scenes only, with an AI as the stranger; none has run in the game.",
+   "more": [
+    {
+     "question": "story.crew",
+     "picture": "mockups/case_ship_round4_close.png",
+     "crop": [
+      0.49,
+      0.03,
+      1,
+      0.88
+     ],
+     "text": "My pick: the rows beside the fallen ship. The top row is the crew: five skulls, the largest first, the smallest a child's. Then guns, clothes, hats, books, meals and stools, sorted the same way. The pale strip is a swept path."
+    },
+    {
+     "question": "story.labels",
+     "picture": "mockups/case_kind_round2_clicks_page.png",
+     "text": "The kind place: at a crossroads somebody kept beds, a table and water for strangers. The eight yellow numbers are the things that a player can click. With the picture alone, a stranger took it for one small village; with the eight labels, the stranger told the whole story."
+    }
+   ],
+   "links": [
+    {
+     "folder": "story-to-ground-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words"
+    }
+   ],
+   "questions": [
+    {
+     "id": "story.crew",
+     "group": "yours",
+     "pick": 0,
+     "text": "In the Rust Cathedral a ship came down, and its crew lived in the wreck for a while. Then the keepers, the old machines that guard that place, laid everything aboard out in rows, by kind and by size. Do the crew themselves lie in those rows?",
+     "why": "This is the spot on your walk that you called \"just a blob of grey\", and it says how cold your keepers are. \nYes: five clean skulls lie in the first row, with no sign of a fight; the keepers do not tell crew from cargo, and how the five died stays open. Only with the skulls did a stranger see that somebody other than the crew had made the rows. \nNo: the people are simply gone; that is gentler and the keepers seem harmless, but the rows look like a tidy camp.",
+     "options": [
+      "Yes, the crew are in the rows",
+      "No, no bodies: they are simply gone"
+     ]
+    },
+    {
+     "id": "story.labels",
+     "group": "yours",
+     "pick": 0,
+     "text": "May a scene need its labels, the few words that show when you click a thing? This morning you asked for \"only a sprinkling of critical information\" there.",
+     "why": "A picture can show six beds, never that they were kept for strangers. \nYes: only for what people meant to each other (kindness, a debt, a family), at most two short lines, in the voice of a witness; all the rest must be clear with no click. \nNo: every scene must be clear with no click at all; then an empty ruin tells only what happened, never why, and stories of kindness or debt are told only in towns where living people act them out.",
+     "options": [
+      "Yes, for what people meant to each other",
+      "No, a scene must be clear with no click"
      ]
     }
    ]
