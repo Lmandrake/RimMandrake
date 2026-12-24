@@ -336,6 +336,25 @@ def t_publish_prints_the_direct_record_and_never_fails(root, c):
     chk(lambda: r is None and "DIRECT RECORD: COULD NOT LOOK" in buf.getvalue() and "planted" in buf.getvalue()
         and "direct_record.py check" in buf.getvalue(),
         "a check that breaks prints COULD NOT LOOK with the command, and raises nothing")
+    # another writer's direct commit landed between this run's base and its landing: the run's commit was replayed on top
+    root2, c2 = toy()
+    git(root2, "checkout", "-q", "-b", "other", c2["doc"])
+    theirs = commit(root2, "their fix\n\nDirect: another writer's", {"src/RimMandrake/rimflow/bar.py": "b = 3\n"})
+    git(root2, "checkout", "-q", "-b", "mine", c2["doc"])
+    mine = commit(root2, "my fix\n\nDirect: this run's", {"src/RimMandrake/rimflow/foo.py": "x = 3\n"})
+    git(root2, "checkout", "-q", "other")
+    git(root2, "cherry-pick", mine)
+    landed = git(root2, "rev-parse", "HEAD")
+    P.PROSE_RANGE[:] = [c2["doc"], mine, landed]
+    seen[:] = []
+    DR.check = fake
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            P.direct_after(root2)
+    finally:
+        DR.check = real
+    chk(lambda: theirs != landed and seen == [[landed]],
+        "a replayed landing prints the record of this run's commit only, never another writer's: %r" % seen)
     src = open(os.path.join(UTILS, "publish.py")).read()
     chk(lambda: "prose_after(toplevel())\n            direct_after(toplevel())" in src,
         "publish.main runs direct_after right after prose_after, on a landing")

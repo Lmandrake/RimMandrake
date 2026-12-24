@@ -3972,11 +3972,14 @@ def direct_after(top):
     the landing, like prose_after: it prints, refuses nothing and never changes the exit code."""
     if not PROSE_RANGE:
         return
-    base, _head, sha = PROSE_RANGE
+    base, head, sha = PROSE_RANGE
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
         import direct_record as DR
         shas = DR.landed_direct(top, base, sha)
+        if shas and head != sha:        # replayed on others' landings: base..sha holds their direct commits too
+            own = {_carrier(top, c, base, sha) for c in out(top, "rev-list", "%s..%s" % (base, head)).split()}
+            shas = [s for s in shas if s in own]
         if not shas:
             return
         _rc, lines = DR.check(top, shas)
