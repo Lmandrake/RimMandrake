@@ -29,6 +29,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Stays: brine mineral beds with sparkcrab and brineleech; the cinderwire storm; roots that hold old poison; waste casks, paid tipping, the powered cask rack and secret reburial; bezoars and soot bricks; the Middenshell's tentacle grab, and the dead Middenshell as a quarry; kroffa milk and frethik eggs; and three ideas: dead sarlacc throats, Junker toll gates and waste caravans. [OFF:123-124]
 - Four ideas were refused on 2026-09-30: Waste Stratigraphy, the Unburied Ledger, Crime Strata and Rootglass Vaults. [WORDS:28]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- An ash storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]
+- The cinderwire storm may come by itself anywhere in the Wastes. [WASTESANSWERS:4]
+
 ## Keys
 
 | key | file |
@@ -37,3 +42,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
+| WASTESANSWERS | `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` |

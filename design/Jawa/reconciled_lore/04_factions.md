@@ -206,8 +206,8 @@ hidden; no settlements, no diplomacy, no ideo.
 ## Cross-faction rulings that bind authoring
 
 - Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔
-  Hutt, Moot↔Junkers, etc.) are **fiction-only in v1** — no engine mechanism
-  exists and none may be invented.
+  Hutt, Moot↔Junkers, etc.) show on the clan's own ground, and helping one side
+  cools its enemy; the result is shown before the player acts [owner card 2026-12-23].
 - Leader TITLES must be written onto each ideo (def titles are invisible —
   ideo overrides def, 36 of 37 measured); override all twelve
   [ruled 2026-08-22].

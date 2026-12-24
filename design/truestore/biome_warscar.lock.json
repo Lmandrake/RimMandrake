@@ -254,6 +254,39 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Below a hatch it is safe. Opening a hatch costs a hack. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md",
+     "text": [
+      "Your question 1, below the hatch. Picked: **Safe below.** \"As built. Shelter that costs a hack to open is a fair reward. Cost: a patient crew can wait out days underground.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Nothing green\" is a rule about growing things. The mint colour of the pools stays. [CARDB:3]",
+   "sources": {
+    "CARDB:3": {
+     "file": "/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md",
+     "text": [
+      "Does \"nothing green\" cover the pools? His pick: \"Mint may stay\". The rule is about growing things; the mint phase of the pools stays."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ground is destroyed, not industrial blight: pitted with craters from explosions, blaster marks and fires; defensive lines of piled slag; ground bunkers ripped open, with real depth to explore. The last line fell thousands of years ago, and no old gun of it points at the Cathedral. [SAID:1496]",
+   "sources": {
+    "SAID:1496": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:52:55Z\", \"eid\": \"S20261224T185255Z-c005\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T185255Z-c005\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"Ugh. Warscar reads as just a big slab of concrete. I like the lines but they just look visually like rock made to look like lines, they don't look like piled up slag made into defensive lines at all. The ground doesn't look destroyed, it looks like industrial blight. The \\\"polluted scorched megastructure\\\" is the right idea visually, but it's hardly a \\\"megastructure\\\" it's just a big blob. There's a big lack of inspiration in this area, I can see that. The ground should be crater-pitted from explosions, blaster marks, fires, etc. There should be ground bunker installations that were ripped open and now use FlowWorks pits to allow actual depth to explore and tell the story. Total redesign I think...  I like the hint of \\\"glower\\\" corrosion around the purple pools, but they have no information otherwise and I can't understand them visually. The purple pool just looks like a region selection box, blocky and dischordant with the surrounding environment. \\\"Old line gun, barrel turned on Cathedral\\\" is here, that's not even plot consistent. I'm aborting this walk and I'm upset. This is a very low quality product asking questions that don't make sense. Please tell it to read the canon again, get a better idea, and completely redo this look. This is sloppy, inconsistent, and unhelpful. So much history should be said here. And what the heck is a Totchak? [Image #13] It was NOT part of the last line, that was thousands of years ago...\"}"
+     ]
+    }
+   }
   }
  ]
 }

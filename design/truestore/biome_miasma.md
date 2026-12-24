@@ -27,6 +27,12 @@ His line says "Rot is power", and the power from rotting food is off. The line s
 
 - PROPOSED (the deep pass of 2026-12-23): every tree stands where the sea once stopped. A surge comes in, stands and goes home, and leaves its drift along the edge: wrack, goods, salt and seed. Blooms come up on the drift in days, and in years the edge is a row of trees. [DEEP:50-54]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Every Miasma map has a brine lagoon at one end, too small for the world map, and it surges. So the surge comes inland too. [CARDA:2-3]
+- Karravels breathe in brine, the adults too. [CARDB:1]
+- A stranded young karravel is safe only from a predator's hunt. [CARDC:1]
+
 ## Keys
 
 | key | file |
@@ -36,3 +42,6 @@ His line says "Rot is power", and the power from rotting food is off. The line s
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Miasma/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Miasma/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T023616Z_owner_card_answer.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T220009Z_owner_card_monolith.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261224T011348Z_owner_card_monolith.md` |

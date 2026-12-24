@@ -172,6 +172,39 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Hunters held at the edge of a built floor slowly break the outermost floor tile, in plain view. The crew guards and mends the line. Nothing comes up through whole floor. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md",
+     "text": [
+      "Picked: **Hunters claw the edge.** \"Hunters held at the edge slowly break the outermost floor tile, in plain view. The crew must guard and mend the line. Nothing comes up through intact floor, so your rule holds. Cost: floor becomes upkeep.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hunters also claw at the edge of the ship's deck, more slowly than at a floor. [CARDB:3]",
+   "sources": {
+    "CARDB:3": {
+     "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md",
+     "text": [
+      "Q4, should a ship standing on its own deck be in danger from the hunters? His pick: \"They slowly claw the deck\". Nothing comes up through a floor or the hull; they tear at the edge of the deck, slower than a floor."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]",
+   "sources": {
+    "CARDB:5": {
+     "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md",
+     "text": [
+      "Q1, should the Empire search see the heat of the ship on the ice? His pick: \"Yes, only the Empire\". A hot engine shortens the stay. Raiders and animals stay not drawn by warmth. The request goes to the ship mods (outbox/ship_notes.md); Sleeping Ice does not build it alone."
+     ]
+    }
+   }
   }
  ]
 }

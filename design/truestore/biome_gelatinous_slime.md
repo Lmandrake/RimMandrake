@@ -25,6 +25,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: all slime rites; the slime-cooks at the edge. [OFF:66]
 - Stays: research into slime chemistry; slime poured down the Glowing Throat (an idea); the gene hunt with its coma; the archive vat; the slime-proof gene; the slime-marked; the wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the vault plugged with flesh. [OFF:67-68]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The only rain here is slime rain. The rain at the landing covers the first thirst. [CARDA:1]
+
 ## Keys
 
 | key | file |
@@ -33,3 +37,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261224T011348Z_owner_card_monolith.md` |

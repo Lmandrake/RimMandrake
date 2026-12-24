@@ -195,6 +195,17 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The only rain here is slime rain. The rain at the landing covers the first thirst. [CARDA:1]",
+   "sources": {
+    "CARDA:1": {
+     "file": "/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261224T011348Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 5:06 PM PST), word for word: \"Slime rain only (recommended)\": the biome keeps no plain Rain or FoggyRain; the landing rain covers the first thirst."
+     ]
+    }
+   }
   }
  ]
 }

@@ -214,6 +214,64 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Shade is rare everywhere in the valley, so every trip outside is a plan. One dash between two refuges stays possible and hurts. [CARDA:3-4]",
+   "sources": {
+    "CARDA:3-4": {
+     "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261222T225736Z_owner_card_answers.md",
+     "text": [
+      "- **Q1, shade. He picked: \"Shade is rare everywhere\".** It read: \"Why: every trip outside should be a plan. Buys dread on each step. Costs daily work: farming, hauling and building in the open become very hard.\" He did not take the recommended \"mostly sheltered, some flats\".",
+      "  So: thin the shade over the whole valley, not only in the flats. Bars 3 and 4 still hold: one dash between two refuges must stay possible and hurt, and a party that goes too far is caught. Keep a landing or camp spot from which a crew can reach first shade. Measure it (share of open ground farther than one dash from shade, before and after) and look at it in the game."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The red pools are red slime, a liquid that looks like blood. They are not painted ground. [CARDB:4-6]",
+   "sources": {
+    "CARDB:4-6": {
+     "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T044242Z_owner_card_red_pools_are_flowworks_red_slime.md",
+     "text": [
+      "\"What are you talking about? We have blood in FlowWorks as a liquid type that looks red. This should just be red slime like that, right?\"",
+      "",
+      "Yes. So the red pools become FlowWorks' red slime, not painted ground:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Clean water must be earned here: \"Must earn it. And distillation still works.\" Distilling the slime gives clean water. [CARDC:3]",
+   "sources": {
+    "CARDC:3": {
+     "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T193649Z_owner_card_answers.md",
+     "text": [
+      "Where should clean water come from? His words: \"Must earn it. And distillation still works.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A simple filter screens one room or one doorway. The screen of a ship is better. [CARDD:3]",
+   "sources": {
+    "CARDD:3": {
+     "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T201000Z_owner_card_answers.md",
+     "text": [
+      "Should Contagion bring a small screen of its own? His pick: \"Yes, a small one\": a simple filter for one room or doorway. The screen of a ship mod still works and is better. One building and its picture."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The fleshsop is a weapon system, not a sad zombie. It does not need to be loved to live another day. [OWNER:2282]",
+   "sources": {
+    "OWNER:2282": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"FLESHSOP_REDESIGN_AS_WEAPON_SYSTEM\",\"title\":\"Fleshsop reframed as a weapon system, not a sad zombie (description/behaviour)\",\"kind\":\"task\",\"target\":\"v1\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"These are weapon systems, not sad zombies. Eliminate the \\\"it needs to be loved to live another day.\\\" That's ridiculous.\",\"ts\":\"2026-10-24T14:10:07Z\",\"tsn\":1792851007615502705}"
+     ]
+    }
+   }
   }
  ]
 }

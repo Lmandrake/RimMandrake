@@ -52,6 +52,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Past decisions that put a thing off to "version two" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says "not in the game now" of such a thing. [QWORDS:14-15]
 - The standard for a judgment of the game is: would a player care? [SAID:70]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- In the first week the clan eats what it looted from the yard before the launch, what it hunts or trades where it lands, and local fruit that it scavenges. It does not sow. [CARDA:3]
+- No design is put off to a "version 2": "There is no "version 2" necessarily... Go as far as you can now." [SHIPSTORYANSWERS:6]
+
 ## Keys
 
 | key | file |
@@ -63,3 +68,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md` |
+| SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |

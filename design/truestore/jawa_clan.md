@@ -38,6 +38,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "How many live aboard"): about 5 to 7 live aboard, and the overflow is fostered out.
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The glowing lights of a Jawa are gems worn before the eyes, which the sun hurts. They behave as goggles do: they never blink, slide, narrow or widen. [FACESANSWERS:16-17]
+- The robe and hood let a Jawa bear direct sunlight. Hot air, fire and steam still hurt him. [CARDA:3]
+- "Jawas love graffiti. All the various kinds." [LEDGER:3336]
+
 ## Keys
 
 
@@ -51,3 +57,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
 | GODS | `design/Jawa/divine_satiation_engine.md` |
 | START | `design/Jawa/worldbuilding/SCENARIO_SPEC.md` |
+| FACESANSWERS | `/home/mandrake/hansolo/concepts/Faces/ANSWERS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |

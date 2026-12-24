@@ -180,6 +180,17 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Only a blow struck at the water opens the fight at the pools. A raid fought on dry stone does not make the colony guilty there. [CARDA:1]",
+   "sources": {
+    "CARDA:1": {
+     "file": "/home/mandrake/hansolo/runs/WeepingStones-20261222T180402Z/inbox/20261223T220009Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 1:49 PM PST), the option he picked word for word: \"Only blows at the water (recommended)\": only a blow struck at the water opens the fight; a raid fought on dry stone does not make the colony guilty at the pools (WST1-1)."
+     ]
+    }
+   }
   }
  ]
 }

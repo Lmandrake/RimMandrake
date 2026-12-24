@@ -20,9 +20,9 @@ broken by the Forsakens' failed terramanufacture; the people sundered by the war
 | **the terminator seam** | water, as a trace | the stunted, toxin-hoarding poison forest |
 | **the deep night** | hydrocarbons | the propane lakes — a fuel field that kills the unprepared by cold alone |
 
-- **It rains ONLY on the unlandable peaks.** Ordinary rain is stripped from
-  every other biome's weather table. Every drop of fresh water is stolen from a
-  mountain.
+- **It rains only where there is an excuse** [owner 2026-09-18]: the great
+  mountains, the Blackrain of the Pyrelands, brief intense rain in the steaming
+  jungles over rivers. Each in its own way, and rarely; no rain on any other hex.
 - **The mountains are VOLCANIC, and there are many ranges** — a tectonically
   dead world with stationary hotspots builds Olympus-class peaks, keeps its
   condensers, and (flash floods off raw rock) delivers the nutrient load that

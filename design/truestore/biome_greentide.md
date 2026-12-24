@@ -33,6 +33,14 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - PROPOSED (the same pass): what the roots build toward is a closed room round a still thing, and what is in the room stays whole. [DEEP:184-185]
 - PROPOSED (the same pass): a second map lies under the tree, about as wide as its shade, where what sank long ago hangs among the roots. [DEEP:228]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The heat stays, and shade is what matters: under the great trees the added heat drops away, and clearings stay deadly. [CARDA:5-6]
+- The place is so hot and miserable that the peoples of Star Wars who cannot bear dry heat live here, and they still cool themselves aggressively. "Fortunately cooling tech is abundant." [CARDB:4]
+- On the milder ground the shade of the great trees keeps a crew alive with no coolers. On the hottest ground living needs active cooling. [CARDC:3]
+- Deep mud is half hidden. The clue is the bare bank, which a careful player learns. [CARDD:2]
+- The steam of the Roil is thin threads. The floor stays in sight. [CARDD:3]
+
 ## Keys
 
 | key | file |
@@ -42,3 +50,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Greentide/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261222T225157Z_owner_card_answer_heat_and_shade.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md` |
+| CARDD | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md` |

@@ -32,6 +32,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): two hands made this ground, and both were the defence's. The garrison built to a drill: one plan, repeated at even steps, all of it facing out. The great guns far behind the line struck to a rule: stroke after stroke on their own works, as each was lost, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:44-48] [DEEP:40]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Below a hatch it is safe. Opening a hatch costs a hack. [CARDA:3]
+- "Nothing green" is a rule about growing things. The mint colour of the pools stays. [CARDB:3]
+- The ground is destroyed, not industrial blight: pitted with craters from explosions, blaster marks and fires; defensive lines of piled slag; ground bunkers ripped open, with real depth to explore. The last line fell thousands of years ago, and no old gun of it points at the Cathedral. [SAID:1496]
+
 ## Keys
 
 | key | file |
@@ -42,3 +48,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

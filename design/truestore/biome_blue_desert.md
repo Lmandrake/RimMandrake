@@ -31,6 +31,11 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - She is a very complex moment. Her computer was never corrupted by Jawa minds, so it wants nothing to do with the modern ship, and it has to be fought to overcome it. The gods like that; the Narrator likes it less. [OWNER:13392]
 - PROPOSED (the design of 2026-12-24): everything else about her. That covers her name, her words, the dig by parts, what she does to the Utinni, the crew that leaves her alone, the shape of the join, and what the doubled ship costs. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:17-18]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The Blue Desert is always dark, on an ordinary planet too: the darkness is the place. [CARDA:3]
+- Idle colonists keep away from plants in their orange stage by themselves. [CARDB:1]
+
 ## Keys
 
 | key | file |
@@ -42,3 +47,5 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/BlueDesert/DEEP_PASS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |
+| CARDA | `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261222T225736Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261223T224610Z_owner_card_monolith.md` |

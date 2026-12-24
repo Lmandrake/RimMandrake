@@ -203,6 +203,52 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The Scald is the floor of a whole boiling ocean, and the crew is immersed in it: outside the ship or a sealed room, everything burns. On every sea floor the crew stands under a sea, in its liquid, never in open air. [TERMINALBIOMESANSWERS:4-5]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:4-5": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "   \"You realize the scald is the sea floor of an entire boiling ocean the player is immersed in right?\"",
+      "   So: yes, everywhere outside the ship or a sealed room. The card was wrong: it showed the floor as hot ground with pools. The same truth holds for each sea floor of this mod: the crew stands under a sea, in its liquid, never in open air."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A sealed suit with a helmet gives air on the sea floors. Without one a person drowns in minutes. Peoples who breathe water need none. [TERMINALBIOMESANSWERS:6]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:6": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "2. HOW THE CREW BREATHES ON THE SEA FLOORS (card, Dec 23 2026, about 11:18 AM PST). Picked: \"A sealed suit gives air\": in a sealed suit with helmet you breathe freely; without one you drown in minutes; species that breathe water need none; no second gauge. All four floors."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Pools of boiling water belong to the Scald's shore. Each of the four seas has a shore with rules of its own. [TERMINALBIOMESANSWERS:7-8]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:7-8": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "3. THE FOUR SHORES (his message, Dec 23 2026, 11:20 AM PST): \"And you also need to think about the four sea shores and their special rules. That's where pools of boiling water make sense for the scald.\"",
+      "   Then on the card of about 11:25 AM PST: the Scald shore \"Both\" (the steam sets the clock; the pools are the prize); the Twilight shore \"Both of the first two.\" (the wind brings gifts; the glowing tide); the Grey shore \"Both\" (salt grows on everything; the domes hold things). The Chill shore keeps its pump and its listener. Design page: `DIGEST_Shores.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Alien macro life lives in the boil itself. [OWNER:4328]",
+   "sources": {
+    "OWNER:4328": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"SCALD_DOCS_CORRECT_MACRO_LIFE_BAN_WITHDRAWN\",\"title\":\"Ban 4 withdrawn (spec and the_scald.md fixed 2026-11-01): fix remaining statements in scald_kit_spec, underwater_flora_pass, sea_catch_rosters, biome_findings, hydrocarbon commission, RM_ScaldFloorFauna.xml and RUT_ScaldWater.xml comments\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"offline\",\"caused_by\":\"SCALD_STEAM_WEATHER_DESIGN_1\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"The no macro-life in the boil itself is wrong. There is now alien macro life down there\",\"ranBy\":\"FOUNDRY\",\"ts\":\"2026-11-01T14:08:29Z\",\"tsn\":1793542109152930619}"
+     ]
+    }
+   }
   }
  ]
 }

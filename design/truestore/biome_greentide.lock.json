@@ -253,6 +253,62 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The heat stays, and shade is what matters: under the great trees the added heat drops away, and clearings stay deadly. [CARDA:5-6]",
+   "sources": {
+    "CARDA:5-6": {
+     "file": "/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261222T225157Z_owner_card_answer_heat_and_shade.md",
+     "text": [
+      "- **He typed: \"(3) and make sure Direct Sun is being used so shade matters\".** Option 3 read: \"Keep the heat, make shade save you. Why: the answer to heat should be the jungle itself. Under the great trees the added heat drops away. Buys a reason to hug the trees. Costs more building work, and clearings stay deadly.\"",
+      "- So: keep the 12 C and the 28 C floor. Under the great trees the added heat drops away; clearings stay deadly. Check first that the shared Direct Sun model (one model, a pure function of tile geometry) really acts on this map and that tree shade counts as shade in it. Use that model; never write a second sun or a Greentide-only sun rule. If tree shade does not count there, write what the shared model needs in `outbox/shared_engine_changes.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The place is so hot and miserable that the peoples of Star Wars who cannot bear dry heat live here, and they still cool themselves aggressively. \"Fortunately cooling tech is abundant.\" [CARDB:4]",
+   "sources": {
+    "CARDB:4": {
+     "file": "/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md",
+     "text": [
+      "> The whole beat of this biome is that it's so hot and miserable that the aliens in Star Wars who can't tolerate dry heat live here and still need to aggressive cool themselves. Fortunately cooling tech is abundant."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the milder ground the shade of the great trees keeps a crew alive with no coolers. On the hottest ground living needs active cooling. [CARDC:3]",
+   "sources": {
+    "CARDC:3": {
+     "file": "/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md",
+     "text": [
+      "Is shade enough on the milder half? His pick: \"Yes, shade is enough\". On the milder tiles the shade of the great trees keeps a crew alive with no coolers; on the hottest tiles living still needs active cooling. Raise no heat for this."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Deep mud is half hidden. The clue is the bare bank, which a careful player learns. [CARDD:2]",
+   "sources": {
+    "CARDD:2": {
+     "file": "/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md",
+     "text": [
+      "- Mud (question 1): \"Half hidden, bare banks\". The clue is the bare bank; a careful player learns it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The steam of the Roil is thin threads. The floor stays in sight. [CARDD:3]",
+   "sources": {
+    "CARDD:3": {
+     "file": "/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md",
+     "text": [
+      "- Steam, the Roil (question 2): \"Thin threads, as now\". The floor stays in sight."
+     ]
+    }
+   }
   }
  ]
 }

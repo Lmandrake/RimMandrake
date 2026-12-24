@@ -64,6 +64,15 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The sister's computer was never corrupted by Jawa minds. Her computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]
 - PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what she costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]
+- The ship repairs itself a little. For that reason a flight after the first costs it less than a flight costs an ordinary ship. [CARDA:4-5]
+- The Ship is WILLFUL and cares deeply when things are added to it. Old Rakatan technology is welcome: it restores the ship's wounds. The Rust Cathedral is one source of it. [SAID:1471]
+- The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]
+- The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
+- When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
+
 ## Keys
 
 | key | file |
@@ -76,3 +85,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |
+| CARDA | `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
+| SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |

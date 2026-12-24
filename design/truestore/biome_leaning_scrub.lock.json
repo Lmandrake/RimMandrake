@@ -199,6 +199,56 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A Jawa goes through the vine slowly and barely marked. Nobody chases or escapes through the thorns. [LEANINGSCRUBANSWERS:3]",
+   "sources": {
+    "LEANINGSCRUBANSWERS:3": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/ANSWERS.md",
+     "text": [
+      "1. HOW A JAWA GOES THROUGH THE VINE (card, Dec 23 2026, about 10 AM PST): \"Slow, barely marked\": small people pick their way through with care; no chase or escape through the thorns. Not the default."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The grass burns slowly downwind. The stall and the gale each come about once a week. [LEANINGSCRUBANSWERS:4-5]",
+   "sources": {
+    "LEANINGSCRUBANSWERS:4-5": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/ANSWERS.md",
+     "text": [
+      "2. DOES THE GRASS BURN (same card): \"Burns slowly downwind\".",
+      "4. HOW OFTEN THE STALL AND THE GALE (card, Dec 23 2026, about 10:58 AM PST). Picked: \"One of each a week\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A smother-blanket takes 120 days, and the map has old fields that others covered long ago, nearly ready to cut. [LEANINGSCRUBANSWERS:6]",
+   "sources": {
+    "LEANINGSCRUBANSWERS:6": {
+     "file": "/home/mandrake/hansolo/concepts/LeaningScrub/ANSWERS.md",
+     "text": [
+      "6. HOW LONG A SMOTHER-BLANKET TAKES (card, Dec 23 2026, about noon PST). Picked: \"120 days, with old fields\": the map has fields that others covered long ago, nearly ready to cut."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mullgoth (hair, moss, lichen and black slime) belongs here. The fungal durrok belongs to the Rot. [CARDA:3-8]",
+   "sources": {
+    "CARDA:3-8": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md",
+     "text": [
+      "1. Durrok and mullgoth. His words: \"Look at them. If fungal than rot else leaning scrub. They might have been added as creatures that wander in or something but that isn’t the way to skin that properly.\"",
+      "   The Conductor looked (pictures and def texts):",
+      "   - **Durrok is fungal: it is the Rot's.** It sheds spore clumps that become young, and the fungus beneath its hide is eaten raw. Move",
+      "     `RM_Durrok.xml` and its `RM_Durrok` pictures from `src/RimMandrake/LeaningScrub/` into your mod, put it on your animal list, and take it off",
+      "     Leaning Scrub's list. Keep the defName and the picture paths. No Leaning Scrub run is live, so you may make that edit there.",
+      "   - **Mullgoth is not fungal: it stays Leaning Scrub's.** It is hair, moss, lichen and black slime. It stays off your list, with no \"visits when both are installed\" entry."
+     ]
+    }
+   }
   }
  ]
 }

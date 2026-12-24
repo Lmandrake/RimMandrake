@@ -43,6 +43,12 @@ The user approved the look of the sand swimmers and their attacks whole, on 2026
 
 - PROPOSED (the deep pass of 2026-12-23): the Stillsand is a sea, and its chart is depth. There are three depths of sand, and everything follows from which one a person stands on: firm rippled sand that bears weight, pale smooth deep sand where the swimmers live, and rock. A broken line of standing things (a ribcage, a wreck) on patches of firm sand is the way across to the rock. [DEEP:22-27] [DEEP:10-18]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- A Jawa in robe and hood is barely hurt by direct sunlight; one who lost the robe is not spared. Only sunlight is eased: hot air, fire and steam still hurt. [CARDA:3]
+- People who are not Jawa, left in the open sand, are down in 7 to 8 hours. [CARDB:3]
+- The shelter is the fortune: something small lies in every cave, and a real cache in one kind of seven. [CARDC:3]
+
 ## Keys
 
 | key | file |
@@ -55,3 +61,6 @@ The user approved the look of the sand swimmers and their attacks whole, on 2026
 | DEEP | `/home/mandrake/hansolo/concepts/Stillsand/DEEP_PASS.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T200500Z_owner_card_answers.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T201400Z_owner_card_answers.md` |

@@ -28,6 +28,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: bodyprints; Contagion mulch, mulched soil and seed-fist fertilizer (dead flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning and the Unfinished Laid Down rites. [OFF:82]
 - Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea); the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. [OFF:83-84]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Shade is rare everywhere in the valley, so every trip outside is a plan. One dash between two refuges stays possible and hurts. [CARDA:3-4]
+- The red pools are red slime, a liquid that looks like blood. They are not painted ground. [CARDB:4-6]
+- Clean water must be earned here: "Must earn it. And distillation still works." Distilling the slime gives clean water. [CARDC:3]
+- A simple filter screens one room or one doorway. The screen of a ship is better. [CARDD:3]
+- The fleshsop is a weapon system, not a sad zombie. It does not need to be loved to live another day. [OWNER:2282]
+
 ## Keys
 
 | key | file |
@@ -37,3 +45,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Contagion/WORDS.md` |
 | LORE | `/home/mandrake/hansolo/concepts/Contagion/LORE.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261222T225736Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T044242Z_owner_card_red_pools_are_flowworks_red_slime.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T193649Z_owner_card_answers.md` |
+| CARDD | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T201000Z_owner_card_answers.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

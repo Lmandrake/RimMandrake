@@ -32,6 +32,16 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:21-29]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- One silent kind of machine works in the melt: the tender. [CARDA:3]
+- Bring cooling or die: a crew with no cooler does not live through the first turn of the mountain. [CARDB:2-3]
+- A ring of dead red creep lies at the foot of the mountain. Nothing in it lives or spreads. [CARDC:3]
+- The Tall Tower has no guards. The clock is the danger. [OWNER:13386]
+- The part won from the Tall Tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]
+- The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]
+- Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower. [SAID:1359]
+
 ## Keys
 
 | key | file |
@@ -42,3 +52,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/TheForge/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheForge/DEEP_PASS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261222T225736Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T023616Z_owner_card_answer.md` |
+| CARDC | `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T193649Z_owner_card_answers.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

@@ -248,6 +248,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Animals dash from shadow to shadow by habit, also when the sun would not harm them. The size of the body sets the distance. [LONGSHADEANSWERS:3]",
+   "sources": {
+    "LONGSHADEANSWERS:3": {
+     "file": "/home/mandrake/hansolo/concepts/LongShade/ANSWERS.md",
+     "text": [
+      "- DO ANIMALS DASH BY HABIT (card, Dec 23 2026, about 10:35 AM PST). Picked: \"Yes, by habit\": from shadow to shadow also when the sun would not harm them, the distance set by body size."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only a starving colonist eats vorrel raw, and pays for it. Other colonists never eat it raw. [CARDA:1]",
+   "sources": {
+    "CARDA:1": {
+     "file": "/home/mandrake/hansolo/runs/LongShade-20261223T203454Z/inbox/20261224T011348Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 5:06 PM PST), the option he picked word for word: \"Starving colonists may\" — only a desperate (starving) colonist eats vorrel raw, and pays for it ('deadly raw'). Other colonists never eat it raw. (Bar 12.)"
+     ]
+    }
+   }
   }
  ]
 }

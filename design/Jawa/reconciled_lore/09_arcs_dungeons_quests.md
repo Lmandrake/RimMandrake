@@ -100,10 +100,10 @@
   `worldbuilding/ashfall_research_base.md` §6.
 - **Vault dungeons with the owner** (`VAULT_DUNGEON_CONCEPT_1`) — open design
   item.
-- v2 gravity wells: **the Sarlacc** (Anomaly pit-gate rebrand — confirmed
-  buildable, v1 does not attempt it) and the **They! giant-ant nests** (deep
+- Gravity wells: **the Sarlacc** (its lairs are built now: owner card
+  2026-12-23, "Lairs") and the **They! giant-ant nests** (deep
   desert hazard colonies — ⚠️ their faction must be ticked at world creation
-  or v2 ants need a new world).
+  or the ants need a new world).
 
 ## Quests
 

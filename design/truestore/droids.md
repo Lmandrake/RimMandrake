@@ -28,7 +28,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Four grades of mind. A blank droid waits and needs nothing. A mindless droid does low work and needs nothing. A programmable droid has complex skills and a mood, and no need of joy, beauty or comfort. A sapient droid has a full inner life. [DROIDS:72-77] [DWORDS:31]
 - A sapient droid has morale and breakdowns, rare skills, quirks good and bad, friendships (also with droids that are not sapient), and it rebels if it gets too little maintenance and recreation. [DWORDS:49]
 - Brains are never made on this world. Personality matrices, processors and databanks are imported from the great makers or salvaged from wrecks. Hacking them is close to impossible. A damaged brain is still used, quirks and all, because it is rare. [DWORDS:33]
-- A wipe does not clear traits; it makes them random. It clears quirks, relations and social ties, and makes the droid the player's. [DWORDS:58]
+- A wipe makes the droid the player's. It clears relations and social ties. What it does to skills and quirks is under the later answers at the end of this page. [DWORDS:58]
 - A wipe is severe: seven bad days in which the droid bumps into walls, relearns its body and forgets what it was doing. Often it leaves a hardware quirk for good, and quirks only pile up. [DWORDS:34]
 - Some factions embrace wiping (the Junkers, the Helix, the Empire). Most hold it wrong and sometimes needed, like a lobotomy. The free droids and the moisture farmers hold it to be murder. [DWORDS:59]
 - A wild droid works for itself. Some look for a master and join at once; others flee or resist. [DWORDS:48]
@@ -66,6 +66,22 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:102]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:101]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- A droid can never be wiped to a factory-clean state. Learned skills and experience are lost; leanings and oddities stay and pile up, good and bad. Something of what was lost always lingers: a master crafter may stay drawn to crafting. [CARDA:2] [CARDB:5]
+- There is no careful wipe: "It's kinda brutal." A wipe costs dearly, in morals and in lost skill, and must earn something real. [CARDB:7] [CARDA:2]
+- A wipe clears the bitterness of a bolt, and the bitterness leaves an imprint that no wipe takes out: mistrust, anxiety or rebelliousness. [CARDB:9]
+- The clan starts by holding a wipe grave but allowed. A droid that was never sapient keeps only echoes of skills and habits after a wipe. [CARDB:11]
+- Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. [CARDC:3-4]
+- A hand's skill grows with use. A newly fitted hand gives a quarter of its skill at once and all of it after five days. [CARDC:5]
+- A strong frame can carry more arms and more legs. No droid has more than one head. [CARDC:6-7]
+- The ghost of an old mind fades in a new body. Rarely, a part carries the deep residue of its old mind, and names whose. [CARDC:8]
+- No mechanoid part ever fits a droid. A swappable processor sets how many mind chips a droid runs. [CARDD:3-5]
+- With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. [CARDE:3-4]
+- A found droid that still has its memory wakes as a full person, with moods, wishes and relationships. It can refuse, sulk or leave. [DROIDWORKSANSWERS:12]
+- Droid families carry neutral names, such as a dome tech droid. The familiar Star Wars words are an optional layer. [CARDF:1]
+- Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
+
 ## Keys
 
 | key | file |
@@ -73,3 +89,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DROIDS | `design/Jawa/reconciled_lore/08_droids.md` |
 | WORLD | `design/Jawa/reconciled_lore/02_world.md` |
 | DWORDS | `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T011348Z_owner_card_monolith.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md` |
+| CARDD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045506Z_owner_card_droid_parts2.md` |
+| CARDE | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md` |
+| DROIDWORKSANSWERS | `/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md` |
+| CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

@@ -29,6 +29,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): light is the only food under the mountain, and everything in the cave has a part in moving it. The fungus makes light where there is water; the blue stone carries it, and a vein is a road for light through rock; a mind keeps it, and a mind is the heart of a geode. The miners followed lit veins to the geodes and took the vein as ore, so every straight way in the cave is a vein that somebody dug out: the mine is a chart of the minds' own roads. [DEEP:46-53]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The Lantern Deeps lie on the night side: "INTENSELY cold, supremely absurdly cold, and not livable without advanced technology." [CARDA:2]
+- A light that a person carries or wears calls the hunter, as a lamp set down does. A worn miner's lamp counts. A crew with no light at all is not hunted. [CARDB:3-4] [CARDC:3]
+- The bite of the drinker takes blood and leaves the victim weak. A friend with a light can drive the drinker off in time, and a victim who is tended lives. Alone, the victim dies. [CARDD:3] [CARDA:1-3]
+- Nothing organic rises here: "dead organic bodies don't rise (no zombies)". The figures that lie down and rise again are machinery: articulated space suits, old robot bodies, machines. [CARDE:2-3]
+- Only taking a stone wakes the lying figures again, not every blow of a pick. [CARDE:1]
+
 ## Keys
 
 | key | file |
@@ -39,3 +47,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
 | HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T232332Z_owner_card_monolith.md` |
+| CARDB | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T030317Z_owner_card_answer_light.md` |
+| CARDC | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T201400Z_owner_card_answers.md` |
+| CARDD | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T194329Z_owner_card_answers.md` |
+| CARDE | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T230709Z_owner_card_monolith.md` |

@@ -397,6 +397,40 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The glowing lights of a Jawa are gems worn before the eyes, which the sun hurts. They behave as goggles do: they never blink, slide, narrow or widen. [FACESANSWERS:16-17]",
+   "sources": {
+    "FACESANSWERS:16-17": {
+     "file": "/home/mandrake/hansolo/concepts/Faces/ANSWERS.md",
+     "text": [
+      "   \"The glowing lights are actually gems put in front of their eyes to protect from the sun for their light sensitive eyes. So they should respect that goggle like nature. Only what goggles do\"",
+      "   So: the lights are goggles of gem, not eyes. They never blink, slide, narrow or widen. They move only because the head moves. The recommended option (lights that look and widen) is refused."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The robe and hood let a Jawa bear direct sunlight. Hot air, fire and steam still hurt him. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md",
+     "text": [
+      "Should Jawas be at home in the sun? His pick: \"Yes, while robed\": the robe and hood do the work. A robed Jawa is barely hurt by direct sunlight; one who lost the robe is not spared. Only sunlight is eased: hot air, fire and steam still hurt. Direct Sun is one model for every biome (GUIDING_PRINCIPLES.md and standing_rulings.md, Direct Sun), so make the tolerance a property of the robe or the wearer that every map honours, not a Stillsand exception; if the code belongs to a shared mod, write the wish in concepts/consolidation/SHARED_CODE.md."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Jawas love graffiti. All the various kinds.\" [LEDGER:3336]",
+   "sources": {
+    "LEDGER:3336": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"GRAFFITI_FRAMEWORK_BUILD_1\",\"title\":\"Build mandrake.rm.graffiti (SUPERSEDES Mlie.GraffitiMod - absorb spree, retire from modlist, VERIFY license before asset reuse) + mandrake.rut.marks: five families, taunt funnel in v1, faint-scrawl cant\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"offline\",\"spec\":\"design/Jawa/graffiti_spec.md\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"Fully flesh out the graffiti mod now for tremendous application in the Jawa game. Jawas love graffiti. All the various kinds. Go for it!\",\"ts\":\"2026-08-31T06:36:21Z\"}"
+     ]
+    }
+   }
   }
  ]
 }

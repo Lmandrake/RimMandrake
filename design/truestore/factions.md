@@ -12,7 +12,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Each faction holds its own technology, and its gates open on goods from that faction. Beside those are common technology, the Jawa's own specialities, and things that only the ship can release. [FWORDS:12-14]
 - Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]
 - Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
-- Feuds between factions that their stories name are fiction only: the game has no mechanism for them, and none is to be invented. [FACTIONS:208-210]
+- Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]
 - No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
 - The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
@@ -123,6 +123,22 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Ion emplacements are the Empire's. Tesla and railgun are the Helix's. Big flamers and the dedicated turrets are the Junkers'. Gravitic pieces belong to Rakatan ruins and vaults. Bio spitters are the Hive's, the ballista the Tribes', the uranium slug the Homestead's, beam and incinerator complexes the Hutts'. The anticraft caster is the ship's. [FACTIONS:222-227]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Every attack by every faction names its price, and paying it ends the attack. The Empire's price is the ship. A bounty hunter takes a slave in place of the one it hunts. [FANSWERS:4-5]
+- If the clan hands the ship to the Empire, the Empire keeps it. The player is told that the campaign is over in effect, and goes on living and building. [FANSWERS:8-9]
+- Each faction has up to three recurring people whom play makes: one the clan spared, cheated or traded with. They remember. The leader of each faction is written. [FANSWERS:11-12]
+- Goodwill is not irrational: "Just trading with my enemy does not make me hate you. Selling them weapons does." [FANSWERS:15-16]
+- A faction that holds one of the crew names a very high price, and holds the person where the clan can go and rescue them. [FANSWERS:17-18]
+- The clan's Jawa kin never attack. [FANSWERS:20]
+- The Hutts sell pieces of the clan's debt. Hunters, Junkers and traders each come to collect in their own way; the clan can buy pieces back cheaply; the player can read the book. [FANSWERS:21]
+- A Blackstar contract cannot be outbid: that would break the contract. A delay can be arranged. [FANSWERS:23-24]
+- That the Junkers eat people is only ever a rumour: hints everywhere, never proof. [FANSWERS:25]
+- Adoption by the Tusken is earned by one great ordeal in the deep desert, done alone. Who fails likely dies. [FANSWERS:26]
+- A clan that takes too much from the moisture farmers loses their goodwill, and they stop giving. [FANSWERS:27]
+- A visiting free droid asks the clan's droids, not the clan, how they are treated, and believes the answer. [FANSWERS:19]
+- At Zeddo's Toll everyone's coin is good: pay the toll, hand in weapons, no questions. Below it is a battle arena that a crew can sneak into for salvage while the beasts sleep. Who is caught goes down the hole, unless a fine is paid. If the clan takes the town, another Hutt moves in, with the same bartender, who saw it all. [INHABITEDANSWERS:3-12]
+
 ## Keys
 
 | key | file |
@@ -133,3 +149,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
 | SEATS | `world/_final/live_settlements.csv` |
+| FANSWERS | `/home/mandrake/hansolo/concepts/Factions/ANSWERS.md` |
+| INHABITEDANSWERS | `/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md` |

@@ -286,6 +286,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Raiders find an unlit camp after about a day: they search in the dark, and the player hears and sees them come closer. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T194532Z_owner_card_answers.md",
+     "text": [
+      "Should raiders ever find an unlit camp? His pick: \"Yes, after a day\". They search in the dark, the player hears and sees them come closer, and after about a day of searching they find the camp."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No plant here gives light. Light comes only from what the crew brings. [CARDB:4]",
+   "sources": {
+    "CARDB:4": {
+     "file": "/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T201000Z_owner_card_answers.md",
+     "text": [
+      "Light from a harvested wick plant: \"No such light\". Light comes only from what the crew brings. Build no wick plant."
+     ]
+    }
+   }
   }
  ]
 }

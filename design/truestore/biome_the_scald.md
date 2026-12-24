@@ -28,6 +28,13 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 - Off since 2026-12-22: the Margin Bath rite (people can still bathe). [OFF:93]
 - Stays: steam devils; the condenser and distilled water; thurlsponge over wrecks. [OFF:96]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The Scald is the floor of a whole boiling ocean, and the crew is immersed in it: outside the ship or a sealed room, everything burns. On every sea floor the crew stands under a sea, in its liquid, never in open air. [TERMINALBIOMESANSWERS:4-5]
+- A sealed suit with a helmet gives air on the sea floors. Without one a person drowns in minutes. Peoples who breathe water need none. [TERMINALBIOMESANSWERS:6]
+- Pools of boiling water belong to the Scald's shore. Each of the four seas has a shore with rules of its own. [TERMINALBIOMESANSWERS:7-8]
+- Alien macro life lives in the boil itself. [OWNER:4328]
+
 ## Keys
 
 | key | file |
@@ -36,3 +43,5 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
+| TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

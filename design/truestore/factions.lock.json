@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/04_factions.md"
    ]
+  },
+  {
+   "at": "2026-12-24T19:33:48Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/04_factions.md"
+   ]
   }
  ],
  "statements": [
@@ -140,14 +146,20 @@
    }
   },
   {
-   "statement": "Feuds between factions that their stories name are fiction only: the game has no mechanism for them, and none is to be invented. [FACTIONS:208-210]",
+   "statement": "Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]",
    "sources": {
     "FACTIONS:208-210": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
       "- Inter-faction hostilities named in dossiers (Homestead↔Tribes, Wildsteam↔",
-      "  Hutt, Moot↔Junkers, etc.) are **fiction-only in v1** — no engine mechanism",
-      "  exists and none may be invented."
+      "  Hutt, Moot↔Junkers, etc.) show on the clan's own ground, and helping one side",
+      "  cools its enemy; the result is shown before the player acts [owner card 2026-12-23]."
+     ]
+    },
+    "FANSWERS:13": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "4. ENEMIES AT YOUR DOOR (same card). Picked: \"Both\": you see the feud on your ground, and helping one cools its enemy. The result is shown before you act."
      ]
     }
    }
@@ -1201,6 +1213,164 @@
       "  spitters = Geonosian Hive; ballista = Deep Desert Tribes; uranium slug =",
       "  Homestead; beam/graser/incinerator complexes = Hutt Cartel; anticraft caster",
       "  = the Utinni. Full assignment: `worldbuilding/review/turret_register.json`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every attack by every faction names its price, and paying it ends the attack. The Empire's price is the ship. A bounty hunter takes a slave in place of the one it hunts. [FANSWERS:4-5]",
+   "sources": {
+    "FANSWERS:4-5": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "   \"Even the empire will do this. They want the ship. Yes always a price. Even bounty hunters will take a slave. Everyone.\"",
+      "   So: every attack by every faction names its price, and giving it ends the attack. The Empire's price is the ship. A bounty hunter also takes a slave in place of the one it hunts. The Tusken deal too: no faction is an exception."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the clan hands the ship to the Empire, the Empire keeps it. The player is told that the campaign is over in effect, and goes on living and building. [FANSWERS:8-9]",
+   "sources": {
+    "FANSWERS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "   \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\"",
+      "   So: a clear message says that the campaign is over in effect; the game does not end, and nothing blocks play on the ground. Build no quest to get the ship back."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each faction has up to three recurring people whom play makes: one the clan spared, cheated or traded with. They remember. The leader of each faction is written. [FANSWERS:11-12]",
+   "sources": {
+    "FANSWERS:11-12": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "3. ONE FACE EACH (same card), his own words: \"Each faction should have up to three such individuals that are earned through play. Leaders are set by writing.\"",
+      "   So: up to three recurring people for each faction, made by what happens in play (one you spared, cheated, traded with). They remember. Nobody writes them in advance. The leader of each faction is written."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Goodwill is not irrational: \"Just trading with my enemy does not make me hate you. Selling them weapons does.\" [FANSWERS:15-16]",
+   "sources": {
+    "FANSWERS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "   \"But faction goodwill is not irrational. Just trading with my enemy does not make me hate you. Selling them weapons does.\"",
+      "   So: ordinary trade, visits and talk with an enemy of theirs cost nothing. Goodwill falls only for an act that hurts them: weapons sold to their enemy (his example); by the same reason, fighting on the enemy's side (the Conductor's reading)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A faction that holds one of the crew names a very high price, and holds the person where the clan can go and rescue them. [FANSWERS:17-18]",
+   "sources": {
+    "FANSWERS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "5. YOUR LOST CREW (card, Dec 23 2026, about 10:58 AM PST), his own words: \"Very high price plus rescue option.\"",
+      "   So: the faction that holds your person names a very high price, and the person is held where you can go and rescue them. The recommended option (they come back as one of theirs in the next raid) was not taken: do not build it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan's Jawa kin never attack. [FANSWERS:20]",
+   "sources": {
+    "FANSWERS:20": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "DO YOUR JAWA KIN EVER ATTACK (same card). Picked: \"Never\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutts sell pieces of the clan's debt. Hunters, Junkers and traders each come to collect in their own way; the clan can buy pieces back cheaply; the player can read the book. [FANSWERS:21]",
+   "sources": {
+    "FANSWERS:21": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "6. THE HUTT BOOK (card, Dec 23 2026, about 11:56 AM PST). Picked: \"The debt is for sale\": the Hutts sell pieces of your debt; hunters, Junkers and traders each come to collect in their own way; you can buy pieces back cheap; the player can read the book. The limit stands: no new story of the stolen ship."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Blackstar contract cannot be outbid: that would break the contract. A delay can be arranged. [FANSWERS:23-24]",
+   "sources": {
+    "FANSWERS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "   \"Black Star would not allow someone to simply pay more. That would break the contract. But a delay could be arranged…\"",
+      "   So: no outbidding, ever. A delay of one contract can be arranged. No truce."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "That the Junkers eat people is only ever a rumour: hints everywhere, never proof. [FANSWERS:25]",
+   "sources": {
+    "FANSWERS:25": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "DO THE JUNKERS EAT PEOPLE (same card). Picked: \"Only ever a rumour\": hints everywhere, never proof."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Adoption by the Tusken is earned by one great ordeal in the deep desert, done alone. Who fails likely dies. [FANSWERS:26]",
+   "sources": {
+    "FANSWERS:26": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "WHAT EARNS ADOPTION BY THE TUSKEN (card, Dec 23 2026, about noon PST). Picked: \"One great ordeal\": a single dangerous trial in the deep desert, done alone. Succeed and that person is Tusken; fail and they likely die. Not the default."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A clan that takes too much from the moisture farmers loses their goodwill, and they stop giving. [FANSWERS:27]",
+   "sources": {
+    "FANSWERS:27": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "WHAT TAKING TOO MUCH FROM THE FARMERS COSTS (same card). Picked: \"They stop giving\": goodwill drops and the trough is locked to you. Not the default; do not build the people who get thinner."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A visiting free droid asks the clan's droids, not the clan, how they are treated, and believes the answer. [FANSWERS:19]",
+   "sources": {
+    "FANSWERS:19": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "7. THE WITNESS IN YOUR HOLD (same card). Picked: \"It asks your droids\": the visiting free droid asks them, not you, and believes the answer."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "At Zeddo's Toll everyone's coin is good: pay the toll, hand in weapons, no questions. Below it is a battle arena that a crew can sneak into for salvage while the beasts sleep. Who is caught goes down the hole, unless a fine is paid. If the clan takes the town, another Hutt moves in, with the same bartender, who saw it all. [INHABITEDANSWERS:3-12]",
+   "sources": {
+    "INHABITEDANSWERS:3-12": {
+     "file": "/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md",
+     "text": [
+      "1. THE TOWN: Zeddo's Toll.",
+      "2. HOW THIEVES WALK IN: \"1+3\" (1 = you owe them; 3 = everyone's coin is good: pay the toll, hand in weapons, no questions).",
+      "   LIMIT, his: \"You need to read the story lore so far extensively before taking on the player debt from the ship... there's a whole arc already there.\"",
+      "   So no new debt story is invented here. Read whole, before a line on debt is written: design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md, design/Jawa/story_sitting_cards_2026-10-10.md (with his rulings at its end), design/Jawa/reconciled_lore/01_campaign.md, 06_the_ship.md and 09_arcs_dungeons_quests.md, design/Jawa/worldbuilding/dungeons_arc_spec.md, and the ledger rulings on \"Hutt\". Then say in VISION.md which existing thread the town carries (the Hutt ledger: they want the ship back and they want paying) and where the town must stay silent.",
+      "3. WHAT LIES BELOW: \"But as for the dungeon, yes make it a battle arena that can be snuck into and some great salvage/loot taken (yet more theft!) while the beasts sleep. Don't wake them!\"",
+      "   This replaces the Book as the dungeon. (An older ruling says the arena is spoken of and not visited; this newer word wins for this arena.)",
+      "4. WHEN YOU ARE CAUGHT: \"(2) unless you can pay a file to escape. See the mod Ownership, it's a GREAT concept!\"",
+      "   (2 = always down the hole. \"pay a file\" is read as \"pay a fine\".) Ownership = design/Jawa/ownership_settlement_spec.md and src/RimMandrake/RimProperty: use it for what is theft, who saw it, and what is owed.",
+      "",
+      "5. IF YOU TAKE THE TOWN (card, Dec 23 2026, about 9:50 AM PST): \"Another Hutt moves in\". A new boss and new rules, with the same bartender, who saw what you did."
      ]
     }
    }

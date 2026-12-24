@@ -59,6 +59,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]
 - Nobody digs with bare hands: digging needs a shovel, a trained digging animal, a droid or a machine. [DWORDS:84]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
+- Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
+- Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
+
 ## Keys
 
 | key | file |
@@ -74,3 +80,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | DWORDS | `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` |
+| OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |

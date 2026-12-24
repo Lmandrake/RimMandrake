@@ -29,6 +29,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): each vent keeps a country: four rings round it, always in the same order, a white collar, a bare pan, one bright rank of the oldest steel trees, and the wood. Countries meet at gutters, low lines with chains of acid pools. The caught are strangers whom the breath took: they stand where they stopped, plated a little more by each breath, and still point the way they ran. [DEEP:29-38]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The air burns and scars. Suits are the normal work wear here, and a crew that arrives without them takes lasting harm. [CARDA:7]
+- Zisska meat is tasty and toxic: the toxic prized meat. [CARDB:1]
+- One vent may breathe by itself, over its own ring only. That is rare and small: never in the first two days, and at most once between two great silences. [CARDC:5]
+- The dead of the breath stand where they stopped, the crew's own people too. A figure can always be chiselled free and buried. [CARDC:6]
+
 ## Keys
 
 | key | file |
@@ -41,3 +48,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/Cauldron/DEEP_PASS.md` |
 | FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261222T225157Z_owner_card_answers_recolour_and_air.md` |
+| CARDB | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261223T220009Z_owner_card_monolith.md` |
+| CARDC | `/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md` |

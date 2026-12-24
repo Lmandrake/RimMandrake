@@ -373,6 +373,39 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A Jawa in robe and hood is barely hurt by direct sunlight; one who lost the robe is not spared. Only sunlight is eased: hot air, fire and steam still hurt. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md",
+     "text": [
+      "Should Jawas be at home in the sun? His pick: \"Yes, while robed\": the robe and hood do the work. A robed Jawa is barely hurt by direct sunlight; one who lost the robe is not spared. Only sunlight is eased: hot air, fire and steam still hurt. Direct Sun is one model for every biome (GUIDING_PRINCIPLES.md and standing_rulings.md, Direct Sun), so make the tolerance a property of the robe or the wearer that every map honours, not a Stillsand exception; if the code belongs to a shared mod, write the wish in concepts/consolidation/SHARED_CODE.md."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "People who are not Jawa, left in the open sand, are down in 7 to 8 hours. [CARDB:3]",
+   "sources": {
+    "CARDB:3": {
+     "file": "/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T200500Z_owner_card_answers.md",
+     "text": [
+      "How hard should the sun be on people who are not Jawa? His pick: \"As built, half a day\": left alone in open sand they are down in 7 to 8 hours. No change."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shelter is the fortune: something small lies in every cave, and a real cache in one kind of seven. [CARDC:3]",
+   "sources": {
+    "CARDC:3": {
+     "file": "/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T201400Z_owner_card_answers.md",
+     "text": [
+      "Is the shelter the fortune? His pick: \"Yes, as built\": something small in every cave, a real cache in one kind of seven. No change."
+     ]
+    }
+   }
   }
  ]
 }

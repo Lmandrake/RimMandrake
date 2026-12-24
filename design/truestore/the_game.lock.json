@@ -467,6 +467,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "In the first week the clan eats what it looted from the yard before the launch, what it hunts or trades where it lands, and local fruit that it scavenges. It does not sow. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md",
+     "text": [
+      "1. **Food in the first week.** His words: \"1+3 + scavenge local fruit\". Option 1: loot the yard before launch (crates in the yard hold about a week of food, and carrying them uses alarm time). Option 3: hunt or trade where they land. Plus: local fruit to scavenge at the landing place. Sowing stays forbidden."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No design is put off to a \"version 2\": \"There is no \"version 2\" necessarily... Go as far as you can now.\" [SHIPSTORYANSWERS:6]",
+   "sources": {
+    "SHIPSTORYANSWERS:6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **A RITE:** what is a Council in the first version, with written lines only? He wrote: \"Go ahead and try to build it now! There is no \"version 2\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\""
+     ]
+    }
+   }
   }
  ]
 }

@@ -214,6 +214,50 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The air burns and scars. Suits are the normal work wear here, and a crew that arrives without them takes lasting harm. [CARDA:7]",
+   "sources": {
+    "CARDA:7": {
+     "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261222T225157Z_owner_card_answers_recolour_and_air.md",
+     "text": [
+      "- **Q2, the air. He picked: \"Burns and scars, as built (Recommended)\".** The option read: \"Why: suits become the normal work wear, so the place changes how you live. Buys a real reason to make or buy suits. Costs lasting harm to crews that arrive without them.\" No change."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Zisska meat is tasty and toxic: the toxic prized meat. [CARDB:1]",
+   "sources": {
+    "CARDB:1": {
+     "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261223T220009Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 1:49 PM PST), the option he picked word for word: \"Tasty and toxic (recommended)\": zisska meat stays RawTasty and toxic (his ruling 'toxic prized meat'). Undo the CA2-6 RawBad change; Monolith's monolith.patch (Monolith ~/ClaudeWork/rimmandrake/monolith-fix/Cauldron-r002/) does exactly that."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One vent may breathe by itself, over its own ring only. That is rare and small: never in the first two days, and at most once between two great silences. [CARDC:5]",
+   "sources": {
+    "CARDC:5": {
+     "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md",
+     "text": [
+      "- May one vent breathe by itself, over its own ring only? **Yes, but rare and small**: never in the first two days, and at most once between two great silences."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dead of the breath stand where they stopped, the crew's own people too. A figure can always be chiselled free and buried. [CARDC:6]",
+   "sources": {
+    "CARDC:6": {
+     "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261224T055500Z_owner_card_answers.md",
+     "text": [
+      "- Do the dead of the breath stand where they stopped, the crew's own people too? **Yes, the same for everybody.** The figure can always be chiselled free and buried."
+     ]
+    }
+   }
   }
  ]
 }

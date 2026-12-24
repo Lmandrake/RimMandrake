@@ -487,6 +487,40 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]",
+   "sources": {
+    "OLDLEDGER:8527": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RAKATAN_ARCHOTECH_MACHINES_1\",\"title\":\"Design session with the owner: extend Wrecked Machines into the core Rakatan tech trait - robust, survives, degrades gracefully; mobile structures included; archotech officially reinterpreted as Rakatan Ancient technology, found as sacred loot the ship loves and heals over time\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"owner\",\"for\":\"BENCH\",\"ownerSaid\":\"Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.\",\"ts\":\"2026-09-15T12:00:48Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]",
+   "sources": {
+    "SAID:1419": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T17:54:30Z\", \"eid\": \"S20261224T175430Z-3945\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T175430Z-3945\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"Then I walked right over the light-pipe nub and they didn't even flinch. Only some of them are reacting and others are not. Apparently they are plants? I cannot attack them, but I can mark them \\\"cut plant.\\\" I love how deadly the heat is though. The game needs to have excellent options for heat resistant clothing, there are notes in our materials for building different technologies for these from the different factions at different competence levels, in the tech area. I LOVE the animations for the sand swimmers so far. Anything else I need to do here right now?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]",
+   "sources": {
+    "CARDA:5-6": {
+     "file": "/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "  \"Very simple rule: colonists and guesdts should NEVER step into colony traps, only traps belonging to other factions. And other factions should never step onto traps owned by their faction, but colonists can (say in dungeons or in a town)\"",
+      "  So: your own traps are never stepped on by colonists or guests; a trap of another faction is avoided by that faction's people but not by colonists. Check the snap traps follow this by owner faction, not by a flat path cost."
+     ]
+    }
+   }
   }
  ]
 }

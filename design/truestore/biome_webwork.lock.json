@@ -241,6 +241,40 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Fire on the wall of a nest sends the woken guardians to the nearest intruder. [CARDA:2]",
+   "sources": {
+    "CARDA:2": {
+     "file": "/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "- \"Nearest intruder (recommended)\": fire on the nest wall sends the woken guardians to the nearest intruder."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A ring that the player causes wakes only the watching groups near it, not the whole map. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "- \"Only nearby groups (recommended)\": a ring the player causes wakes only the watching groups near it, not the whole map."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Colonists and guests never step into the colony's own traps. Another faction's people never step on that faction's traps, and colonists can. This holds everywhere, in dungeons and towns too. [CARDA:5-6]",
+   "sources": {
+    "CARDA:5-6": {
+     "file": "/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "  \"Very simple rule: colonists and guesdts should NEVER step into colony traps, only traps belonging to other factions. And other factions should never step onto traps owned by their faction, but colonists can (say in dungeons or in a town)\"",
+      "  So: your own traps are never stepped on by colonists or guests; a trap of another faction is avoided by that faction's people but not by colonists. Check the snap traps follow this by owner faction, not by a flat path cost."
+     ]
+    }
+   }
   }
  ]
 }

@@ -26,6 +26,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Hunters held at the edge of a built floor slowly break the outermost floor tile, in plain view. The crew guards and mends the line. Nothing comes up through whole floor. [CARDA:3]
+- The hunters also claw at the edge of the ship's deck, more slowly than at a floor. [CARDB:3]
+- The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]
+
 ## Keys
 
 | key | file |
@@ -35,3 +41,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/SleepingIce/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md` |
+| CARDB | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md` |

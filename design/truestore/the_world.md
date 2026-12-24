@@ -33,7 +33,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## Water
 
 - Three things condense on the planet. On the high peaks, water, violently: flash floods, brief fierce green, rivers and the salt seas. At the terminator, a trace of water: the stunted poison forest. In the deep night, hydrocarbons: the propane lakes. [WORLD:19-21]
-- It rains only on the peaks, where no ship can land. Ordinary rain is taken out of every other biome's weather. [WORLD:23-25]
+- It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]
 - The mountains are volcanic, and there are many ranges. Floods off the raw rock carry the nutrients that make the seas violently alive; the giants of the seas are fed by that. [WORLD:26-29]
 - The seas are far saltier than any sea should be. They give food and mass, never drink. The three water seas are the Scald, the Twilight Sea and the Grey Sea. [WORLD:30-32]
 - Thirst differs by kind: Jawa and desert natives need much less water, offworld people a normal amount, water people and heavy bodies more, and droids none. [WORLD:87-89]
@@ -62,6 +62,20 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The opening map must be accurate to the lore. [OWNER:13246]
 Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "The start site"): the yard is Zeddo's Yard on tile 17007, and the game has no fixed first landing.
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The great windstorm of the planet is the Haboob. No text that a player reads says "hurricane". [CARDA:3]
+- Storms reach the top of the scale: "It's an alien world. Crank it up." [CARDB:4]
+- Colonists who are not drafted take shelter under a roof from a Haboob by themselves. [CARDC:3-4]
+- Wind works on size and mass. The bigger the creature, the more wind it resists, so a rat is blown about long before a person. Items go by the mass of one unit, never of the pile. [CARDD:4-5]
+- A map has one drifting powder: the one that covers the most ground at the time. Heavy snow on a desert makes the snow the mover and the sand lies still, and the other way round. [CARDE:3-5]
+- Wind chill touches only people and animals in the open. Rain locks sand until it dries, about a day, and the wet sand is darker. Tall crops fall in strong wind, and hedges or fences counter it. [CARDE:6-7]
+- Wind with ash, with snow, with sand, with rain, and pure wind should each act differently. How is not designed yet. [CARDF:2-3]
+- Sand ground does not blow away, and under wind it is a constant source of blown sand. So are snow, and deep ash in the Pyrelands and on volcanic ground. Blown sand is a real threat to a colony: it clogs doorways, kills fields and fills water sources. [SAID:919]
+- Fences catch blown sand for a while, and walls for longer, until the pile is high enough to blow over the top. A double wall holds back more: thickness stands for height. Paving over sand shuts off that source. A person can always walk on sand; it is only slow. [SAID:923] [SAID:959]
+- Fire is of several kinds, by what burns: big roaring flames on chemfuel, bright and frightening; brushfire on grass; a blaze on sound wood; reluctant flame on living things. They differ in brightness, colour, duration, size and heat. [SAID:1001] [SAID:1003]
+- There are no eclipses. [OWNER:148]
+
 ## Keys
 
 | key | file |
@@ -73,3 +87,11 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | CANON | `infrastructure/state/canon.yml` |
 | RULINGS | `design/RimMandrake/standing_rulings.md` |
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
+| OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T193152Z_owner_card_answers_haboob_and_planet_wind.md` |
+| CARDB | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T030317Z_owner_card_answer_downbursts.md` |
+| CARDC | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T225723Z_owner_card_answer_shelter.md` |
+| CARDD | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T044242Z_owner_card_wind_scales_with_size.md` |
+| CARDE | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md` |
+| CARDF | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T230709Z_owner_card_monolith.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

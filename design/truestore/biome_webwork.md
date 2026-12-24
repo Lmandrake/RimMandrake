@@ -33,6 +33,12 @@ His word of 2026-10-22 asked for the spiders to raid neighbouring biomes. His ca
 
 - PROPOSED (the deep pass of 2026-12-23): the spider is blind. It sits on one seat and holds eight lines, one under each foot, and each line runs out through the great trees to one thing that it wants to feel. The whole Webwork is that habit repeated: a seat, eight lines, eight feet. From the air each reach looks like the animal that made it. [DEEP:37-42]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Fire on the wall of a nest sends the woken guardians to the nearest intruder. [CARDA:2]
+- A ring that the player causes wakes only the watching groups near it, not the whole map. [CARDA:3]
+- Colonists and guests never step into the colony's own traps. Another faction's people never step on that faction's traps, and colonists can. This holds everywhere, in dungeons and towns too. [CARDA:5-6]
+
 ## Keys
 
 | key | file |
@@ -42,3 +48,4 @@ His word of 2026-10-22 asked for the spiders to raid neighbouring biomes. His ca
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Webwork/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Webwork/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |

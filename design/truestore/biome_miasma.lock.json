@@ -148,6 +148,40 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Every Miasma map has a brine lagoon at one end, too small for the world map, and it surges. So the surge comes inland too. [CARDA:2-3]",
+   "sources": {
+    "CARDA:2-3": {
+     "file": "/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T023616Z_owner_card_answer.md",
+     "text": [
+      "Question (your Q2): only 12 of the 93 tiles touch a sea; what happens on the 81 inland tiles?",
+      "Picked: **Surge everywhere.** \"Every Miasma map has a brine lagoon at one end, too small for the world map, and it surges. This is how it is built now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Karravels breathe in brine, the adults too. [CARDB:1]",
+   "sources": {
+    "CARDB:1": {
+     "file": "/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261223T220009Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 1:49 PM PST), the option he picked word for word: \"Yes, adults too (recommended)\": adult karravels breathe in brine too. Add RM_Karravel to RM_Miasma_SeaBreathers.xml (MIA1-1)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A stranded young karravel is safe only from a predator's hunt. [CARDC:1]",
+   "sources": {
+    "CARDC:1": {
+     "file": "/home/mandrake/hansolo/runs/Miasma-20261222T180349Z/inbox/20261224T011348Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 5:06 PM PST), word for word: \"Only from hunting (recommended)\": a stranded young karravel stays safe only from a predator's hunt (MIA1-6 as built)."
+     ]
+    }
+   }
   }
  ]
 }

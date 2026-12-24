@@ -257,6 +257,84 @@
      ]
     }
    }
+  },
+  {
+   "statement": "One silent kind of machine works in the melt: the tender. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261222T225736Z_owner_card_answers.md",
+     "text": [
+      "- **Q1, the machines in the melt. He picked: \"One silent kind (Recommended)\".** Keep the tender as built."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Bring cooling or die: a crew with no cooler does not live through the first turn of the mountain. [CARDB:2-3]",
+   "sources": {
+    "CARDB:2-3": {
+     "file": "/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T023616Z_owner_card_answer.md",
+     "text": [
+      "Question (your 5): should a crew with no cooler live through the first turn of the mountain?",
+      "Picked: **Bring cooling or die.** \"Keep the full 15 C. The Forge is a place you must prepare for. Cost: an unprepared crew dies without ever seeing the cycle.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A ring of dead red creep lies at the foot of the mountain. Nothing in it lives or spreads. [CARDC:3]",
+   "sources": {
+    "CARDC:3": {
+     "file": "/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T193649Z_owner_card_answers.md",
+     "text": [
+      "Do you want a ring of dead red creep at the Forge's foot? His pick: \"Yes, dead ground only\". A ring of dead creep to see at the foot of the mountain; nothing lives or spreads. The Forge must work with the creep's own mod absent."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Tall Tower has no guards. The clock is the danger. [OWNER:13386]",
+   "sources": {
+    "OWNER:13386": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The part won from the Tall Tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]",
+   "sources": {
+    "OWNER:13389": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Magnetism → All three, plus pulling up buried metal\",\"event\":\"note\",\"text\":\"card question 2 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\",\"header\":\"Magnetism\",\"answer\":\"All three, plus pulling up buried metal\",\"picked\":[{\"label\":\"All three, plus pulling up buried metal\",\"description\":\"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"}],\"his_words\":\"\",\"others\":[\"All three, slow and costly (Recommended)\",\"Pulse and Twist only\",\"All three, fired freely\"]}]},\"ts\":\"2026-12-24T09:38:22Z\",\"tsn\":1798105102063705876}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]",
+   "sources": {
+    "SAID:1363": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T06:28:16Z\", \"eid\": \"S20261224T062816Z-1483\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T062816Z-1483\", \"session\": \"9844f1fe-1a24-4450-a86c-2f92573aa7be\", \"source\": \"typed\", \"words\": \"The part should be distinctly odd for a ship. Something important for a planetary scale factory. Something oversized in the extreme and yet interesting. Like something that produces a massive magnetic field or huge amounts of heat to enable magma processing or something or that nature. The adaptation to the ship would need to be creative and unusual and a real modification of the ship. And it would come with strong religious implications to each of the Nine.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower. [SAID:1359]",
+   "sources": {
+    "SAID:1359": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T06:14:49Z\", \"eid\": \"S20261224T061449Z-0dae\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T061449Z-0dae\", \"session\": \"59af3ec1-1b90-4122-84b0-837075674160\", \"source\": \"typed\", \"words\": \"The lore does state that archon can't grant the opening codes to the war lab because the rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower. If it truly is forging a next part for archon, it would be such a monumental task to install it it wouldn't even really matter anymore. That alone might be why archon doesn't care. As you say. Futility. Grief. And it wouldn't even matter anymore. Like finally receiving that new kidney you need long after all hospitals are gone.\"}"
+     ]
+    }
+   }
   }
  ]
 }

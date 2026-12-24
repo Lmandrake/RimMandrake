@@ -29,6 +29,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: the smoke haze and the ash that follows it; learning shade gear by watching animals; the Shade Tithe and Shadow Walk rites. [OFF:117]
 - Stays: the lure awning; the soundscape; the clan that returns to tow its crawler, and the bargaining over the tow; the mirror field with its vault (an idea); tollok ticks; the harrok; the skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves. [OFF:118-119]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Animals dash from shadow to shadow by habit, also when the sun would not harm them. The size of the body sets the distance. [LONGSHADEANSWERS:3]
+- Only a starving colonist eats vorrel raw, and pays for it. Other colonists never eat it raw. [CARDA:1]
+
 ## Keys
 
 | key | file |
@@ -37,3 +42,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/LongShade/WORDS.md` |
+| LONGSHADEANSWERS | `/home/mandrake/hansolo/concepts/LongShade/ANSWERS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/LongShade-20261223T203454Z/inbox/20261224T011348Z_owner_card_monolith.md` |

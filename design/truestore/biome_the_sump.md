@@ -35,6 +35,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): tar that moves stays liquid, and tar that stands still sets. The whole basin creeps round and inward to the Deep Black, a hand's breadth a year. So the black is banded like stirred ink: a band that moves is a current of wet tar, and a band that has stood still is set ground that bears a person, a wall and a ship. [DEEP:55-60]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Raiders find an unlit camp after about a day: they search in the dark, and the player hears and sees them come closer. [CARDA:3]
+- No plant here gives light. Light comes only from what the crew brings. [CARDB:4]
+
 ## Keys
 
 | key | file |
@@ -47,3 +52,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T194532Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T201000Z_owner_card_answers.md` |

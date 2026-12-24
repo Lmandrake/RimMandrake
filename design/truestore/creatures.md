@@ -50,6 +50,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The dianoga is not farmed; it is imprisoned. [CWORDS:68]
 - The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- "Beasts in Star Wars are lethal just like real life." A beast is as dangerous as its size suggests. [OLDLEDGER:3279]
+- A dead sarlacc is not the Devourer. The player reads "a dead sarlacc". [BESTIARYANSWERS:18-20]
+- The storm giant's family is the Summ. The young one is a summing, and it grows constantly and problematically. The brood-mother, Summ the All-Render, is as large as a landscape. [OWNER:151] [OWNER:155]
+- Watchers never attack. People who are watched for long sleep worse; kill one, and the rest stare at the killer from then on, on every map of that kind. A watcher warns with a run of tiny plops from the side of the danger. [WATCHERSANSWERS:8-9]
+- The world has no morning and no night, so watchers do not gather by the day: now and then a new one rises out of the ground. [WATCHERSANSWERS:4]
+
 ## Keys
 
 | key | file |
@@ -63,3 +71,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VWORDS | `/home/mandrake/hansolo/concepts/Watchers/WORDS.md` |
 | CWORDS | `/home/mandrake/hansolo/concepts/Cuisine/WORDS.md` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
+| OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
+| BESTIARYANSWERS | `/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md` |
+| WATCHERSANSWERS | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` |

@@ -614,6 +614,73 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
+     "text": [
+      "3. The open hull. His pick: \"Fully open, as built\": nothing is roofed; every room is earned by building it. The bar line about the ship's rooms means rooms the clan builds."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship repairs itself a little. For that reason a flight after the first costs it less than a flight costs an ordinary ship. [CARDA:4-5]",
+   "sources": {
+    "CARDA:4-5": {
+     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
+     "text": [
+      "11. The launch penalties. His words, no option picked: \"It's milder because the ship is a little self-repairing of its own. Who do I still got with me? Me.\" (The last two sentences look like dictation picked up from the room; do not build on them.)",
+      "   So: the theft flight stays free. Later flights keep a grounding and a mishap risk, but milder than the game's own numbers, and the reason the player is told is that the ship repairs itself a little."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Ship is WILLFUL and cares deeply when things are added to it. Old Rakatan technology is welcome: it restores the ship's wounds. The Rust Cathedral is one source of it. [SAID:1471]",
+   "sources": {
+    "SAID:1471": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:24:38Z\", \"eid\": \"S20261224T182438Z-b428\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182438Z-b428\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you \\\"add things to it.\\\" Adding old Rakatan tech is seen as wonderful and helpful, restoring its \\\"wounds.\\\" The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]",
+   "sources": {
+    "SAID:1087": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-23T02:39:38Z\", \"eid\": \"S20261223T023938Z-c9f5\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261223T023938Z-c9f5\", \"session\": \"bd62d538-d206-4f21-8ac9-6524dc7b04bb\", \"source\": \"typed\", \"words\": \"It is clear that the utinni ship will need powerful coolers as a fairly ubiquitous technology available in many places including native Jawa scrapper tech.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]",
+   "sources": {
+    "OLDLEDGER:2885": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"STARTING_SHIP_ANTICRAFT_1\",\"title\":\"Place a disconnected VGE_AnticraftCaster on the starting gravship as a showpiece / v1 challenge\",\"kind\":\"build\",\"target\":\"v1\",\"needs\":\"deploy\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"let's absolutely keep your decision anticraft caster for the Utinni... In fact I want to put one on the starting ship (disconnected) just to show this bizarre weapon, and let that be part of the initial v1 challenge.\",\"ts\":\"2026-08-29T22:57:46Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the Narrator is heard aloud, his voice is \"Dry, exact, and old\". [SHIPSTORYANSWERS:13]",
+   "sources": {
+    "SHIPSTORYANSWERS:13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "> \"Dry, exact, and old\""
+     ]
+    }
+   }
   }
  ]
 }

@@ -1,6 +1,13 @@
 {
  "page": "the_world.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T19:33:51Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/02_world.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "Ash'karr, \"The Sundered\", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]",
@@ -290,14 +297,20 @@
    }
   },
   {
-   "statement": "It rains only on the peaks, where no ship can land. Ordinary rain is taken out of every other biome's weather. [WORLD:23-25]",
+   "statement": "It rains only where there is an excuse, each place in its own way, and rarely: on the great mountains; the Blackrain of the Pyrelands; brief, intense rain in the steaming jungles over rivers; perhaps hydrocarbon rain on the night side one day. No rain falls on any other ground. [WORLD:23-25] [OLDLEDGER:9340]",
    "sources": {
     "WORLD:23-25": {
      "file": "design/Jawa/reconciled_lore/02_world.md",
      "text": [
-      "- **It rains ONLY on the unlandable peaks.** Ordinary rain is stripped from",
-      "  every other biome's weather table. Every drop of fresh water is stolen from a",
-      "  mountain."
+      "- **It rains only where there is an excuse** [owner 2026-09-18]: the great",
+      "  mountains, the Blackrain of the Pyrelands, brief intense rain in the steaming",
+      "  jungles over rivers. Each in its own way, and rarely; no rain on any other hex."
+     ]
+    },
+    "OLDLEDGER:9340": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"BENCH\",\"event\":\"note\",\"id\":\"RAIN_BAN_SCOPE_DRIFTED_1\",\"text\":\"OWNER RULED 2026-09-18 (worldmap pass card), verbatim: 'It only rains where there's an excuse. The hugely mountainous terrain can (as here). There is the Blackrain in the Pyrelands. There may be some brief, intense rains in the steaming jungles on top of rivers. There may be strange hydrocarbon rain on the night side (one day, not currently implemented). So there are exceptions. The ban is to ensure that it doesn't just start raining on any old hex. Only select biomes, only in their select way, and rarely.' DOCTRINE: the ban is the default everywhere; exceptions are enumerated, each in its own manner, rare - mountainous terrain, Pyrelands Black Rain, steaming-jungle river squalls, and (future, NOT built) nightside hydrocarbon rain. The 17-biome selector is thus correct in spirit; any biome wanting rain must name its excuse.\",\"ts\":\"2026-09-18T18:35:26Z\"}"
      ]
     }
    }
@@ -520,6 +533,145 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great windstorm of the planet is the Haboob. No text that a player reads says \"hurricane\". [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T193152Z_owner_card_answers_haboob_and_planet_wind.md",
+     "text": [
+      "- **Which weathers reach rung 6 (your DECIDE 3).** His words: \"We should develop a deeper assessment of the planetary locations prone to hurricanes with this unusual fixed sun tidal locked configuration. But yes, Windstorms (not called hurricanes, just call them Windstorms or even better Haboob)\". So: rung 6 is a new event named **Haboob** (never \"hurricane\" in any text a player reads); the old gales top out at rung 4. Where on the planet it may strike comes from the planet wind model below; until then keep the places in one table that the model can fill."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Storms reach the top of the scale: \"It's an alien world. Crank it up.\" [CARDB:4]",
+   "sources": {
+    "CARDB:4": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T030317Z_owner_card_answer_downbursts.md",
+     "text": [
+      "> Absolutely this planet should have storms that get to the top. It's an alien world. Crank it up."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Colonists who are not drafted take shelter under a roof from a Haboob by themselves. [CARDC:3-4]",
+   "sources": {
+    "CARDC:3-4": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261222T225723Z_owner_card_answer_shelter.md",
+     "text": [
+      "Should colonists take shelter from a Haboob by themselves? He picked: **\"Yes, anyone not drafted (Recommended)\"**. It read: \"Why: it is a chore nobody enjoys, and sensible people would run. Buys fewer silly deaths; drafted people still obey you. Costs interrupted work, and less danger from the storm. Recommended because the game already does this for toxic fallout.\"",
+      "So: undrafted colonists go to a reachable roof when the Haboob is announced; drafted people, and those with no reachable roof, are left alone. Give it a settings switch and a live check."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wind works on size and mass. The bigger the creature, the more wind it resists, so a rat is blown about long before a person. Items go by the mass of one unit, never of the pile. [CARDD:4-5]",
+   "sources": {
+    "CARDD:4-5": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T044242Z_owner_card_wind_scales_with_size.md",
+     "text": [
+      "\"It should be a function of size. The bigger the creature, the more wind they can resist. So that small things like rat get blown around much",
+      "earlier. Same with items and their mass. And individual items (like blocks) should be per-block values, not per pile. Keep going like that. Make this interesting!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A map has one drifting powder: the one that covers the most ground at the time. Heavy snow on a desert makes the snow the mover and the sand lies still, and the other way round. [CARDE:3-5]",
+   "sources": {
+    "CARDE:3-5": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md",
+     "text": [
+      "Q1, one powder a map: \"We already ruled this, refer to it. A map has one powder, but on any map if there is more snow than the native powder, the snow becomes the mover while the other freezes, and vice versa. The more abundant powder wins.\"",
+      "  The earlier ruling (Windswept walk cards, 2026-12-22, ~TheMovingDunes inbox 20261222T024809Z): which powder drifts on a map: \"Whatever covers the most ground\".",
+      "  So: one drifting powder a map, always the one covering the most ground at the time; it can change mid-game (heavy snow on a desert makes snow the mover and the sand freezes still; as it melts, the sand moves again)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wind chill touches only people and animals in the open. Rain locks sand until it dries, about a day, and the wet sand is darker. Tall crops fall in strong wind, and hedges or fences counter it. [CARDE:6-7]",
+   "sources": {
+    "CARDE:6-7": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md",
+     "text": [
+      "Q2 and Q3: \"Pawns only, no roof fall (recommended)\": wind chill only on pawns in the open; no snow-load roof collapse for now.",
+      "Q4 to Q9: \"Accept all six (recommended)\": storm salvage only from wrecks on the map, a stripped wreck gives no more; rain locks sand fully until it dries (about a day, darker sand); tall crops fall from rung 4, hedges or fences counter; scent and sound for animals first; each carried matter stays with its owning mod; no world-map wind travel yet."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wind with ash, with snow, with sand, with rain, and pure wind should each act differently. How is not designed yet. [CARDF:2-3]",
+   "sources": {
+    "CARDF:2-3": {
+     "file": "/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T230709Z_owner_card_monolith.md",
+     "text": [
+      "- Storm letter vs shelter: he picked the first option, \"Letter starts at 3.2 (recommended)\", and typed: \"(1) but I'd also like to point out that WIND + (many other weather effects) should act differently. Wind + ash, Wind + snow, Wind + sand, Wind + rain, or pure Wind should all act differently. Give some deep thought on fun ideas to build into this concept, and other elements to combine with the wind to make it interesting.\"",
+      "  So: the storm letter starts at the shelter's 3.2 now. The wind-combinations idea is a design question: a concept page is being written on Monolith (pointer in nomad_sweep_progress.md); do not build it before he rules on that page."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sand ground does not blow away, and under wind it is a constant source of blown sand. So are snow, and deep ash in the Pyrelands and on volcanic ground. Blown sand is a real threat to a colony: it clogs doorways, kills fields and fills water sources. [SAID:919]",
+   "sources": {
+    "SAID:919": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-22T03:02:52Z\", \"eid\": \"S20261222T030252Z-e94f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261222T030252Z-e94f\", \"session\": \"479c2292-1314-4e30-89d0-41fe44ef44b1\", \"source\": \"typed\", \"words\": \"I think we should think about even deeper blowing sand dunes. So it's a real threat to a colony, and they have to build real walls to keep it at bay to prevent it from clogging doorways, killing fields, filling water sources, etc. No, I don't think a \\\"sand\\\" terrain type should blow away, but I do think it should be a constant source of blown sand when under windy conditions. Same with snow or deep ash in the Pyrelands or volcanic tiles.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fences catch blown sand for a while, and walls for longer, until the pile is high enough to blow over the top. A double wall holds back more: thickness stands for height. Paving over sand shuts off that source. A person can always walk on sand; it is only slow. [SAID:923] [SAID:959]",
+   "sources": {
+    "SAID:923": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-22T03:06:15Z\", \"eid\": \"S20261222T030615Z-4d91\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261222T030615Z-4d91\", \"session\": \"479c2292-1314-4e30-89d0-41fe44ef44b1\", \"source\": \"typed\", \"words\": \"Fences catch it for awhile. Walls catch it farther but still for awhile: it stars to \\\"blow over the top\\\" if it piles up too high. Paving over sand terrain would \\\"shut off\\\" one of the sources (still blows in from the edge in some biomes). Look more deeply into the game source code. Can we just overload their \\\"max 1\\\" definition so we can get their existing system to go higher?\"}"
+     ]
+    },
+    "SAID:959": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-22T05:37:58Z\", \"eid\": \"S20261222T053758Z-a49a\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261222T053758Z-a49a\", \"session\": \"8f57f7e6-bd4a-4a9b-afe6-8b7009197167\", \"source\": \"typed\", \"words\": \"1) Agreed, you can always walk on sand, it's just slow. 2) No, it has nothing to do with strength, it has to do with height. DOUBLE thick walls should be able to hold back yet more sand. (that's the proxy for higher walls in Rimworld)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fire is of several kinds, by what burns: big roaring flames on chemfuel, bright and frightening; brushfire on grass; a blaze on sound wood; reluctant flame on living things. They differ in brightness, colour, duration, size and heat. [SAID:1001] [SAID:1003]",
+   "sources": {
+    "SAID:1001": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-22T13:37:43Z\", \"eid\": \"S20261222T133743Z-b5d9\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261222T133743Z-b5d9\", \"session\": \"bc0ea628-2197-443a-baee-f2c62dc610b1\", \"source\": \"typed\", \"words\": \"I think we should have several kinds of fire in the game depending on what's burning. BIG roaring angry flames on chemfuel and other incindiary-type material (pick C). Pick B for brushfire and grass fires. Blaze (D) for robust wood fires. (A) for more contained reluctant materials (like living things). Push back or interact with me about this idea.\"}"
+     ]
+    },
+    "SAID:1003": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-22T13:53:18Z\", \"eid\": \"S20261222T135318Z-bc20\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261222T135318Z-bc20\", \"session\": \"bc0ea628-2197-443a-baee-f2c62dc610b1\", \"source\": \"typed\", \"words\": \"1: Yes, absolutely, and chemfuel fire should be really special (bright and frightening). 2: Absolutely, they should all burn differently in intensity/brightness/color, duration, size, heat. This is a fantastic addition to Ignition\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are no eclipses. [OWNER:148]",
+   "sources": {
+    "OWNER:148": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CONDITION_GATED_RITUALS_MOD_1\",\"text\":\"Rituals card 09:22 PDT: mod is RimUtinni tier (mandrake.rut.*), darkness only, no eclipse; discoverable dark rite found in the Abyss deep dark (candidate Dark Vigil, owner to confirm). Clicks: anywhere dark, slot-free variants plus new rites, break = fail + Sh'kaar. Concept doc 6 and item updated.\",\"ownerSaid\":\"There are no eclipses on this planet. This mod is going to be specific to the utinni scenario. Just make a discoverable rite here in the deep dark that they can perform later. That’s the discoverable tech, or one of them anyway.\",\"ts\":\"2026-10-01T17:06:49Z\"}"
      ]
     }
    }

@@ -228,6 +228,67 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The durrok is fungal and belongs to the Rot. The mullgoth is not fungal and belongs to the Leaning Scrub. [CARDA:3-8]",
+   "sources": {
+    "CARDA:3-8": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md",
+     "text": [
+      "1. Durrok and mullgoth. His words: \"Look at them. If fungal than rot else leaning scrub. They might have been added as creatures that wander in or something but that isn’t the way to skin that properly.\"",
+      "   The Conductor looked (pictures and def texts):",
+      "   - **Durrok is fungal: it is the Rot's.** It sheds spore clumps that become young, and the fungus beneath its hide is eaten raw. Move",
+      "     `RM_Durrok.xml` and its `RM_Durrok` pictures from `src/RimMandrake/LeaningScrub/` into your mod, put it on your animal list, and take it off",
+      "     Leaning Scrub's list. Keep the defName and the picture paths. No Leaning Scrub run is live, so you may make that edit there.",
+      "   - **Mullgoth is not fungal: it stays Leaning Scrub's.** It is hair, moss, lichen and black slime. It stays off your list, with no \"visits when both are installed\" entry."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A desperate, thirsty colonist can drink the milk, and pays for it with sickness or a slow change. [CARDA:10]",
+   "sources": {
+    "CARDA:10": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md",
+     "text": [
+      "2. The milk (your question 3). Picked: **Yes, at a price.** \"A desperate, thirsty colonist can drink it and pays for it with sickness or a slow change. It makes a tempting choice. Cost: one more effect to build and tune.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Small arms do almost nothing to the slow giant: its hide is nearly impervious. \"A mega giant should take ship level guns to kill.\" [CARDB:3-4]",
+   "sources": {
+    "CARDB:3-4": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md",
+     "text": [
+      "Q4, how should the slow giant be killed? His words: \"Hey! We had this whole armor system we were working on to make thick hides nearly impervious to some kinds of damage. Make sure to look at that. And then yes a mega giant should take ship level guns to kill.\"",
+      "- So: small arms do almost nothing to the giant; guns of the ship's class kill it. Use the thick-hide armor work that exists; do not invent a second one. Start in /home/mandrake/rm/bench at design/Jawa/worldbuilding/creature_normalization_doctrine.md, design/Jawa/worldbuilding/beast_normalization_spec.md and design/Jawa/mods/titans_design_extraction.md, and search src/ for what is built."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "People never blunder into the cloud of an armed mushroom by themselves. [CARDB:7]",
+   "sources": {
+    "CARDB:7": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md",
+     "text": [
+      "Q5, may people blunder into the cloud of an armed mushroom? His pick: \"Never by themselves\". It stays as built in 0.1.1."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rot covers a crew from orbit in three steps: canopy, fog and dark. [OWNER:9472]",
+   "sources": {
+    "OWNER:9472": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED\",\"text\":\"Rot cover from orbit: canopy, fog and dark, three steps.\",\"byCard\":\"Does the Rot's darkness count as a third hiding step? -> It counts: three steps (Recommended)\",\"card\":{\"answered\":\"2026-11-22T10:24:45Z\",\"session\":\"2c5e1f2d-2b1a-4b30-a20d-fea24bf88533\",\"key\":\"toolu_01PR8nLCn5np5qzhnweZtmjH\",\"questions\":[{\"question\":\"Your cover card counts full darkness as one step of hiding the ship from orbit, measured by the sun's angle, and says anything that lights the ship takes the dark away. Each step multiplies how long the ship can stay by about 1.4. The Rot is on the night side, so it is dark by the sun's angle, but its floor glows. It already has two steps: canopy and fog. Does the Rot's darkness count as a third hiding step?\",\"header\":\"Rot dark\",\"answer\":\"It counts: three steps (Recommended)\",\"picked\":[{\"label\":\"It counts: three steps (Recommended)\",\"description\":\"Follows your card's measure, the sun's angle; the glow is on the ground under the caps, not the ship's own lights. Buys: one consistent rule. Costs: the Rot becomes one of the best hideouts on land, about 2.7 times the open-ground wait (my arithmetic, ~80% sure).\"}],\"his_words\":\"\",\"others\":[\"Glow cancels it: two steps\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-11-22T10:25:14Z\",\"tsn\":1795343114889112779}"
+     ]
+    }
+   }
   }
  ]
 }

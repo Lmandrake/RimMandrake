@@ -30,6 +30,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): the Rot builds where it eats. Everything that stands in it stands on a meal and has the meal's shape: one body leaves a small grave of pale caps with its metal clean beside it, a heap leaves a pillar, a giant beast or a fallen ship leaves a hall. The slow giant feeds the ground where it crawls, so the tallest caps stand in two rows along its road, the nave of the cathedral. [DEEP:20-27]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- The durrok is fungal and belongs to the Rot. The mullgoth is not fungal and belongs to the Leaning Scrub. [CARDA:3-8]
+- A desperate, thirsty colonist can drink the milk, and pays for it with sickness or a slow change. [CARDA:10]
+- Small arms do almost nothing to the slow giant: its hide is nearly impervious. "A mega giant should take ship level guns to kill." [CARDB:3-4]
+- People never blunder into the cloud of an armed mushroom by themselves. [CARDB:7]
+- The Rot covers a crew from orbit in three steps: canopy, fog and dark. [OWNER:9472]
+
 ## Keys
 
 | key | file |
@@ -41,3 +49,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/TheRot/DEEP_PASS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | FREEZE | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` |
+| CARDA | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md` |
+| CARDB | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md` |

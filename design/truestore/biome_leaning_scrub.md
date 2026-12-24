@@ -25,6 +25,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: scent carried downwind and hiding by the wind; dead cane that burns better and the comfort of felt (cane and felt stay as plain goods); the Calling-pyre with its beliefs, and the Stall-Hold rite (any big fire still calls the giants); Sweetline pilgrims, camps, tokens and the register of visitors (animals still rub the tree). [OFF:127]
 - Stays: hiding in the ripple with a faint shimmer; fuzzviper and shokka ambushes; the surrik under the crust; the smother-blanket; the wind vaporator; the vissler's shed arm and its regrowth; dead farmsteads; scavenger camps; and the kinds of vine: quench, weeper, shedding, crown, twitcher, rearing, sleeper and lure vines, and the sworn hedge. [OFF:128-129]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- A Jawa goes through the vine slowly and barely marked. Nobody chases or escapes through the thorns. [LEANINGSCRUBANSWERS:3]
+- The grass burns slowly downwind. The stall and the gale each come about once a week. [LEANINGSCRUBANSWERS:4-5]
+- A smother-blanket takes 120 days, and the map has old fields that others covered long ago, nearly ready to cut. [LEANINGSCRUBANSWERS:6]
+- The mullgoth (hair, moss, lichen and black slime) belongs here. The fungal durrok belongs to the Rot. [CARDA:3-8]
+
 ## Keys
 
 | key | file |
@@ -33,3 +40,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/LeaningScrub/WORDS.md` |
+| LEANINGSCRUBANSWERS | `/home/mandrake/hansolo/concepts/LeaningScrub/ANSWERS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md` |

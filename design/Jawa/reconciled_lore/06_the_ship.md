@@ -107,10 +107,10 @@ Apothecary, Assembler — because the urns lock what they unlock; each stage
 carries authored art, permanently placed, a progress meter you can walk
 through (sibling to the running-lights rule below).
 
-**v1 has no talking ship** [owner 2026-08-15]: all in-game LLM voice is v2.
-The nine are **felt, not heard** — the satiation tracks, boons and banes,
-whose kind of week the colony keeps having, pre-authored letters attributed to
-a fragment. Nothing in v1 may write a unified ship-voice; the v2 cast must be
+**The ship talks now** [owner 2026-12-23: "Go ahead and try to build it now!"]:
+the Narrator speaks in written lines on a band of his own, and the nine speak
+in their own voices in a rite, from the ship's speakers. Outside a rite the nine
+are felt, not heard. No one voice speaks for the whole ship; the cast must be
 a revelation, not a retcon. The ghosts aboard are the core's holographic
 hallucinations of its old crew — the clan reads them as Mob'Unloo's unsettled
 debtors; both readings coexist.

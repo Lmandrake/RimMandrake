@@ -464,6 +464,70 @@
      ]
     }
    }
+  },
+  {
+   "statement": "\"Beasts in Star Wars are lethal just like real life.\" A beast is as dangerous as its size suggests. [OLDLEDGER:3279]",
+   "sources": {
+    "OLDLEDGER:3279": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"BEAST_DANGER_NORMALIZATION_1\",\"title\":\"Build mandrake.rsw.beastnorm: Law 3 danger pass on the 161 SW beasts (best-hit 12-15x bodySize, sublinear DPS, revenge knobs) - manifest-driven, quicktest the coefficient first\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"offline\",\"spec\":\"design/Jawa/worldbuilding/beast_normalization_spec.md\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"Then we should ensure that beasts are as dangerous as that new body size would suggest. Beasts in Star Wars are lethal just like real life.\",\"ts\":\"2026-08-30T23:57:18Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A dead sarlacc is not the Devourer. The player reads \"a dead sarlacc\". [BESTIARYANSWERS:18-20]",
+   "sources": {
+    "BESTIARYANSWERS:18-20": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md",
+     "text": [
+      "The reading \"Devourer is the dead throat\" was an agent's, never his, and has ended. He said nothing new of Seeker and Digger, or of a name for the dead one.",
+      "",
+      "The Conductor's order of the same day, on his authority: the dead sarlacc is not the Devourer; the text for the player calls it a dead sarlacc. The design that follows these words: `DIGEST_Life.md`, `DIGEST_Dreamer.md`, `DIGEST_Devourer.md`, `DIGEST_Land.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The storm giant's family is the Summ. The young one is a summing, and it grows constantly and problematically. The brood-mother, Summ the All-Render, is as large as a landscape. [OWNER:151] [OWNER:155]",
+   "sources": {
+    "OWNER:151": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"ABYSS_DONOR_BEASTS_FREED_1\",\"text\":\"N1 storm giant: owner named the family Summ; RM_Summ, RM_Summ_Juvenile, RUT_SummAllRender (Summ the All-Render, brood-mother), RUT_SummEgg. Cast bible and art CSV updated.\",\"ownerSaid\":\"Summ the All-Render, with the lesser forms of it other Summ creatures.\",\"ts\":\"2026-10-01T18:40:33Z\"}"
+     ]
+    },
+    "OWNER:155": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"ABYSS_LIGHTFALL_BROOD_WRECK_1\",\"text\":\"Owner ruling B: juvenile is a summing (RM_Summing); brood-mother Summ the All-Render is landscape-sized (FOUNDRY decides feasibility: huge drawSize or multi-cell presence); summing grows constantly and problematically. Spec, criteria, cast bible and art briefs updated.\",\"ownerSaid\":\"Summing for the little one. (Not so little ) the brood mother must be landscape sized. And the little one should be constantly growing problemmatically.\",\"ts\":\"2026-10-01T19:00:30Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Watchers never attack. People who are watched for long sleep worse; kill one, and the rest stare at the killer from then on, on every map of that kind. A watcher warns with a run of tiny plops from the side of the danger. [WATCHERSANSWERS:8-9]",
+   "sources": {
+    "WATCHERSANSWERS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md",
+     "text": [
+      "6. HARM (card, Dec 23 2026, about 9:50 AM PST): \"Wears you down + grudge\". The unsettling ones never attack. People watched for long sleep worse. Kill one, and the rest stare at the killer from then on, on every map of that kind.",
+      "7. HOW LOUD A WARNING IS (same card): \"A soft sound\". A run of tiny plops from the side where the danger is; one sound for each kind of ground. No message."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The world has no morning and no night, so watchers do not gather by the day: now and then a new one rises out of the ground. [WATCHERSANSWERS:4]",
+   "sources": {
+    "WATCHERSANSWERS:4": {
+     "file": "/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md",
+     "text": [
+      "2. How they come closer: \"There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground or other surface\". So no morning count, no night visits, no unseen moves."
+     ]
+    }
+   }
   }
  ]
 }

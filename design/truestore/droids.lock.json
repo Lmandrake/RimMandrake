@@ -239,7 +239,7 @@
    }
   },
   {
-   "statement": "A wipe does not clear traits; it makes them random. It clears quirks, relations and social ties, and makes the droid the player's. [DWORDS:58]",
+   "statement": "A wipe makes the droid the player's. It clears relations and social ties. What it does to skills and quirks is under the later answers at the end of this page. [DWORDS:58]",
    "sources": {
     "DWORDS:58": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
@@ -569,6 +569,166 @@
      "file": "design/Jawa/reconciled_lore/08_droids.md",
      "text": [
       "Immune: poison, frostbite, heat below ~300 °C. Extremely vulnerable: ion/stun."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A droid can never be wiped to a factory-clean state. Learned skills and experience are lost; leanings and oddities stay and pile up, good and bad. Something of what was lost always lingers: a master crafter may stay drawn to crafting. [CARDA:2] [CARDB:5]",
+   "sources": {
+    "CARDA:2": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T011348Z_owner_card_monolith.md",
+     "text": [
+      "\"Some elements are lost (like skills) but predelections and oddities remain and accumulate. You can never truly wipe to factory clean states. Hence oddities accumulate, good and bad. There should always be some lingering element of what was lost: a high skill crafter may retain \"attracted to crafting\" as a tendency as an example. Do an exhaustive design pass on this... what are ALL the odd things that might accumulate that record the history of what was lost yet still peaks through, good, bad, amazing, and terrible? A useful mental model: the conscous mind is wiped, the unconscious is not (not literal, just to inspire you). But highly traumatic events tht mess with a droid's sanity should also be both mostly erased but have lingering effect too. The wipe is EXPENSIVE morally and by skill loss, so it must earn something real too.\""
+     ]
+    },
+    "CARDB:5": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md",
+     "text": [
+      "1. Skills: \"Many skills will be embodied in installed chips and plugins. Those remain, they are not part of the mind that is wiped. But there are learned skills and experiences too. All that is wiped (or converted to a few quirks remaining).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no careful wipe: \"It's kinda brutal.\" A wipe costs dearly, in morals and in lost skill, and must earn something real. [CARDB:7] [CARDA:2]",
+   "sources": {
+    "CARDB:7": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md",
+     "text": [
+      "2. Residue removal / picking: \"(1) no such thing as a careful wipe. It's kinda brutal.\""
+     ]
+    },
+    "CARDA:2": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T011348Z_owner_card_monolith.md",
+     "text": [
+      "\"Some elements are lost (like skills) but predelections and oddities remain and accumulate. You can never truly wipe to factory clean states. Hence oddities accumulate, good and bad. There should always be some lingering element of what was lost: a high skill crafter may retain \"attracted to crafting\" as a tendency as an example. Do an exhaustive design pass on this... what are ALL the odd things that might accumulate that record the history of what was lost yet still peaks through, good, bad, amazing, and terrible? A useful mental model: the conscous mind is wiped, the unconscious is not (not literal, just to inspire you). But highly traumatic events tht mess with a droid's sanity should also be both mostly erased but have lingering effect too. The wipe is EXPENSIVE morally and by skill loss, so it must earn something real too.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A wipe clears the bitterness of a bolt, and the bitterness leaves an imprint that no wipe takes out: mistrust, anxiety or rebelliousness. [CARDB:9]",
+   "sources": {
+    "CARDB:9": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md",
+     "text": [
+      "3. Bolt bitterness: \"(2) clears it all, but bitterness leaves an unwipable imprint of mistrust, anxiety, and rebelliousness (randomly within this space, expand this design further)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan starts by holding a wipe grave but allowed. A droid that was never sapient keeps only echoes of skills and habits after a wipe. [CARDB:11]",
+   "sources": {
+    "CARDB:11": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md",
+     "text": [
+      "4 and 5: \"Accept both (recommended)\": a new Ideology issue 'Droid minds' with three stances, the clan starting on 'grave but allowed'; a never-sapient droid gets only skill echoes and habits."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Skill lives in physical parts: hands, actuators and elaborate manipulators, whose build explains why the droid is so skilled. There are no skill chips. Chips hold mind only. [CARDC:3-4]",
+   "sources": {
+    "CARDC:3-4": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md",
+     "text": [
+      "1. Chips and hands: \"(3) because then there can be hands, actuators, and elaborate manipulators that explain WHY they have such high skill, not just a skill chip + a primitive hand\"",
+      "   So: hands only, no skill chips. Skill lives in physical parts (hands, actuators, elaborate manipulators), whose build explains the skill. Chips are mind-only (personality, quirks). This also changes the droid-wipe page: its skill chip proposal goes."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hand's skill grows with use. A newly fitted hand gives a quarter of its skill at once and all of it after five days. [CARDC:5]",
+   "sources": {
+    "CARDC:5": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md",
+     "text": [
+      "2 and 4. Hand growth: \"Grows, five days to attune (recommended)\": a hand's skill memory grows by use; a newly fitted hand gives a quarter of its skill at once, full after five days."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A strong frame can carry more arms and more legs. No droid has more than one head. [CARDC:6-7]",
+   "sources": {
+    "CARDC:6-7": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md",
+     "text": [
+      "3. Extra limbs: \"and more legs, but not more heads\"",
+      "   So: extra arms AND extra legs, through a harness on a strong enough frame within the power and weight budgets; never more than one head."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ghost of an old mind fades in a new body. Rarely, a part carries the deep residue of its old mind, and names whose. [CARDC:8]",
+   "sources": {
+    "CARDC:8": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md",
+     "text": [
+      "5 and 6. Ghosts: \"Fades; rare deep carry (recommended)\": a firmware ghost fades in a new body (one step per 200 days); rarely (~10%) a part carries its old mind's deep residue, naming whose."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No mechanoid part ever fits a droid. A swappable processor sets how many mind chips a droid runs. [CARDD:3-5]",
+   "sources": {
+    "CARDD:3-5": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045506Z_owner_card_droid_parts2.md",
+     "text": [
+      "8. Mechanoid parts: \"Never (recommended)\": no mechanoid part ever fits a droid.",
+      "10. Glitches: \"Short acts, rare letter (recommended)\": a glitch is a short act on the map; a letter only for the first ghost of a known droid.",
+      "11. Mind slots: \"Set by the processor (recommended)\": a swappable processor sets how many mind chips a droid runs."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. [CARDE:3-4]",
+   "sources": {
+    "CARDE:3-4": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md",
+     "text": [
+      "Should the first droid need a real droid cell? His own words, no option picked: \"One component lets it be hooked up to the power grid, not be autonomous.\"",
+      "So: a component patch wakes the droid only while it is connected to the power grid. It is awake, but tied to the grid. To walk free on its own power it needs a real droid cell. Show the player both facts: that it is plugged in, and what sets it free."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A found droid that still has its memory wakes as a full person, with moods, wishes and relationships. It can refuse, sulk or leave. [DROIDWORKSANSWERS:12]",
+   "sources": {
+    "DROIDWORKSANSWERS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "FOUND DROID WITH ITS MEMORY (card, Dec 23 2026, about 9:50 AM PST): \"A full person\". A found droid that still has its memory wakes as a full thinking person, with moods, wishes and relationships like a colonist. It can refuse, sulk or leave."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droid families carry neutral names, such as a dome tech droid. The familiar Star Wars words are an optional layer. [CARDF:1]",
+   "sources": {
+    "CARDF:1": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 8:55 PM PST), word for word: \"Neutral labels + layer (recommended)\": droid families get neutral shipped labels (e.g. 'dome tech droid'); the optional Star Wars layer keeps the familiar words and maps the houses to his makers; 'motivator' is renamed with them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]",
+   "sources": {
+    "SAID:1423": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T17:56:03Z\", \"eid\": \"S20261224T175603Z-0bc3\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T175603Z-0bc3\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"Rolling droids and mechanoids should not leave footprints, they should leave tracks.\"}"
      ]
     }
    }

@@ -185,6 +185,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A ship that lands on the pan wakes the giant and moves it away. [CARDA:2]",
+   "sources": {
+    "CARDA:2": {
+     "file": "/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "- \"Wake and move it (recommended)\": CL2-7 stays as built: a ship landing on the pan wakes the giant and moves it away."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Tame animals, slaves and rescuers without an order hold back at the edge of the water. A hand order always goes in. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md",
+     "text": [
+      "- \"All but ordered rescues (recommended)\": CL2-1 stays as built: the water-edge hold covers tame animals, slaves and unordered rescuers; a hand order always goes in."
+     ]
+    }
+   }
   }
  ]
 }

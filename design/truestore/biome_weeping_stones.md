@@ -24,6 +24,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: fan eels that escape the pen (they stay in the water); the Refused Toll and Open Water rites; pilgrims with gifts; the Oasis Maker. [OFF:112]
 - Stays: the stocked pool pen, with its controls; the vhorrin and its cull; the Imperial metering station (an idea); guiding the crab or selling its next stop, catching it alive for the Hutts, guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol. [OFF:113-114]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- Only a blow struck at the water opens the fight at the pools. A raid fought on dry stone does not make the colony guilty there. [CARDA:1]
+
 ## Keys
 
 | key | file |
@@ -34,3 +38,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md` |
 | SHEET | `/home/mandrake/hansolo/concepts/WeepingStones/inspiration/weeping_stones.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| CARDA | `/home/mandrake/hansolo/runs/WeepingStones-20261222T180402Z/inbox/20261223T220009Z_owner_card_monolith.md` |

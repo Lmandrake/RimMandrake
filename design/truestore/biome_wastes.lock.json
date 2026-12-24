@@ -241,6 +241,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "An ash storm buries goods that the crew left in the open, and the crew can dig them up: a mound with a word on it shows that they are buried, not gone. [WASTESANSWERS:3]",
+   "sources": {
+    "WASTESANSWERS:3": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
+     "text": [
+      "1. DOES AN ASH STORM BURY GOODS THAT THE CREW LEFT IN THE OPEN (card, Dec 23 2026, about 11:10 AM PST). Picked: \"Yes, and you can dig them up\": one rule for everything; a roof gets a reason, and each storm a hunt. Not the default. The player must see that the goods are buried, not gone: a mound and a word on it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cinderwire storm may come by itself anywhere in the Wastes. [WASTESANSWERS:4]",
+   "sources": {
+    "WASTESANSWERS:4": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md",
+     "text": [
+      "2. WHERE THE CINDERWIRE STORM MAY COME BY ITSELF (same card). Picked: \"Anywhere in the Wastes\". Not the default."
+     ]
+    }
+   }
   }
  ]
 }

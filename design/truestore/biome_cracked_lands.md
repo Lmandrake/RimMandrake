@@ -28,6 +28,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): fast water takes and slow water gives. The canyon is one crack that swells and pinches like a string of beads, slot then wide room then slot. Each room shows the last flood: a pale thread of dry streambed, a grey fan of stones under its upstream end, lines of gravel that all point one way, a sheet of red-brown mud in the far corner, and a thin green edge in the shade. [DEEP:1] [DEEP:30-34]
 
+## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+
+- A ship that lands on the pan wakes the giant and moves it away. [CARDA:2]
+- Tame animals, slaves and rescuers without an order hold back at the edge of the water. A hand order always goes in. [CARDA:3]
+
 ## Keys
 
 | key | file |
@@ -38,3 +43,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md` |
 | WASTEWORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/CrackedLands/DEEP_PASS.md` |
+| CARDA | `/home/mandrake/hansolo/runs/CrackedLands-20261222T180354Z/inbox/20261223T224622Z_owner_card_monolith.md` |

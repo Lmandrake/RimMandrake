@@ -190,6 +190,28 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The Blue Desert is always dark, on an ordinary planet too: the darkness is the place. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261222T225736Z_owner_card_answers.md",
+     "text": [
+      "- **Q1, night. He picked: \"Always dark there too (Recommended)\".** It read: \"Why: the darkness is the place. Buys the same look and the same warning glow everywhere. Costs realism on a normal planet, and needs a small sky effect.\" So the mod darkens the Blue Desert itself on an ordinary world. In the campaign the planet already does it: do not darken twice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Idle colonists keep away from plants in their orange stage by themselves. [CARDB:1]",
+   "sources": {
+    "CARDB:1": {
+     "file": "/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261223T224610Z_owner_card_monolith.md",
+     "text": [
+      "The owner's answer on a question card (Monolith session, 2026-12-23 2:35-2:41 PM PST), the option he picked word for word: \"Yes, keep away (recommended)\": BD1-8 — idle colonists keep away from orange-stage plants on their own (the half not built yet), besides the alert."
+     ]
+    }
+   }
   }
  ]
 }
