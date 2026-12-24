@@ -1507,3 +1507,4 @@
 {"at": "2026-12-24T19:06:41Z", "by": "BENCH", "eid": "S20261224T185704Z-bb30-a", "ev": "answered", "key": "S20261224T185704Z-bb30", "why": ""}
 {"at": "2026-12-24T19:07:44Z", "by": "BENCH", "eid": "S20261224T185736Z-16d9-a", "ev": "answered", "key": "S20261224T185736Z-16d9", "why": ""}
 {"at": "2026-12-24T19:09:40Z", "by": "detached_helper launch --said", "eid": "S20261224T175603Z-0bc3-b-783717", "ev": "bind", "key": "S20261224T175603Z-0bc3", "to": ["unit:rm-detached-bench-rimmandrake-rolling-droids-and-mechanoid-1798139072", "item:RIMMANDRAKE_ROLLING_DROIDS_AND_MECHANOIDS_LEAVE_WHEEL_AND"]}
+{"at": "2026-12-24T19:12:17Z", "by": "detached_helper launch --said", "eid": "S20261224T185736Z-16d9-b-aea02a", "ev": "bind", "key": "S20261224T185736Z-16d9", "to": ["unit:rm-detached-bench-rimmandrake-fable-combs-every-lore-docum-1798139266", "item:RIMMANDRAKE_FABLE_COMBS_EVERY_LORE_DOCUMENT_INTO_THE"]}
