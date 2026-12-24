@@ -3,6 +3,7 @@
 import contextlib
 import io
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -127,6 +128,31 @@ class CanonPage(unittest.TestCase):
     def test_a_pin_of_a_line_that_is_not_there_is_refused(self):
         self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:3-40]"))
         self.assertEqual(self.run_tool("pin", self.page)[0], 2)
+
+    def git(self, folder, *args):
+        subprocess.run(["git", "-C", folder, "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True, capture_output=True)
+
+    def test_a_source_in_another_repo_is_read_at_its_origin_main(self):
+        # Archmagi 2026-12-23: ~/hansolo stood behind its origin, and `check` told four true pages as red ("is gone")
+        origin, old = os.path.join(self.root, "origin"), os.path.join(self.root, "old")
+        os.makedirs(origin)
+        self.git(origin, "init", "-q", "-b", "main")
+        self.git(origin, "commit", "-q", "--allow-empty", "-m", "start")
+        self.git(self.root, "clone", "-q", origin, old)
+        def land(text):
+            with open(os.path.join(origin, "deep.md"), "w", encoding="utf-8") as f:
+                f.write(text)
+            self.git(origin, "add", "deep.md")
+            self.git(origin, "commit", "-q", "-m", "deep")
+            self.git(old, "fetch", "-q")
+        land("The tree walks.\n")
+        self.write_page("# A page\n\n- The tree walks. [DEEP:1]\n\n## Keys\n\n| DEEP | `%s/deep.md` |\n" % old)
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_tool("check")[0], 0)
+        self.assertIn("DEEP:1  The tree walks.", self.run_tool("show", self.page)[1])
+        land("The tree stands.\n")
+        self.assertEqual(self.run_tool("check")[0], 1)
 
 
 if __name__ == "__main__":

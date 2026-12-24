@@ -14,7 +14,8 @@ Promises, each with its test in selftest_canon_page.py:
   * a cited line that was edited or removed is red, and the report names the statement of the page that rests on it;
   * a cited line that only moved, with its text whole, stays green (the report gives the new line number);
   * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
-  * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2.
+  * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
+  * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike.
 
 What it cannot see: a new ruling written somewhere the page does not cite. It compares text; it does not judge whether
 the statement follows from the text.
@@ -24,6 +25,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
@@ -39,6 +41,38 @@ class CouldNotLook(Exception):
 def read_lines(path):
     with open(path, encoding="utf-8-sig") as f:
         return [line.rstrip("\r\n") for line in f]
+
+
+def git(top, *args):
+    r = subprocess.run(["git", "-C", top, *args], capture_output=True, timeout=120)     # budget: danger=a hung git holds a launch or the end of a landing; longest=1s
+    return r.returncode, r.stdout.decode("utf-8", "replace")
+
+
+def text_lines(text):
+    return [line.rstrip("\r") for line in text.lstrip("\ufeff").split("\n")[:-1 if text.endswith("\n") else None]]
+
+
+def source_reader(root):
+    """-> the reader of a cited file. A file of this tree is read from the disk. A file of another repo (~/hansolo) is
+    read at that repo's origin/main: its checkout here can stand behind, or hold another writer's draft. A file that its
+    origin/main does not hold yet is read from the disk."""
+    def read(path):
+        full = os.path.join(root, path)
+        if not os.path.isabs(path):
+            return read_lines(full)
+        folder = os.path.dirname(full)
+        while not os.path.isdir(folder):
+            folder = os.path.dirname(folder)
+        rc, top = git(folder, "rev-parse", "--show-toplevel")
+        if rc == 0:
+            top = top.rstrip("\n")
+            rc, text = git(top, "show", "origin/main:" + os.path.relpath(os.path.realpath(full), os.path.realpath(top)))
+            if rc == 0:
+                return text_lines(text)
+        elif not os.path.isfile(full):
+            raise CouldNotLook("this machine has no repo that holds %s" % path)
+        return read_lines(full)
+    return read
 
 
 def parse(page):
@@ -69,14 +103,14 @@ def name(pointer):
 
 def cited(root, keys, pointer, cache, read=None):
     """-> (lines of the source file, the cited text as a list); raises LookupError with the plain cause.
-    read(repo path) gives the lines from another place than the disk (a landed commit); it raises OSError for no file."""
+    read(path) gives the lines from another place than source_reader (a landed commit); it raises OSError for no file."""
     key, first, last = pointer
     if key not in keys:
         raise LookupError("the page's key table has no key %s" % key)
     path = keys[key]
     if path not in cache:
         try:
-            cache[path] = read(path) if read else read_lines(os.path.join(root, path))
+            cache[path] = (read or source_reader(root))(path)
         except OSError:
             cache[path] = None
     source = cache[path]
@@ -108,7 +142,7 @@ def repairs_before(page, root, cache):
         path = source["file"]
         if path not in cache:
             try:
-                cache[path] = read_lines(os.path.join(root, path))
+                cache[path] = source_reader(root)(path)
             except OSError:
                 cache[path] = None
         if cache[path] is None or moved_to(cache[path], source["text"]) is None:

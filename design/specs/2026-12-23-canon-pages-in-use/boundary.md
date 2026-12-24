@@ -7,7 +7,7 @@ Code: `src/RimMandrake/Utils/canon_use.py`, `src/RimMandrake/Utils/canon_page.py
 `src/RimMandrake/rimflow/detached_helper.py`, `src/RimMandrake/rimflow/whole_jobs.py`,
 `src/RimMandrake/rimflow/gemini_worker.py`, `src/RimMandrake/rimflow/job_result.py`,
 `src/RimMandrake/Utils/canon_sweep.py` and `src/RimMandrake/Utils/publish.py`.
-Tests: `src/RimMandrake/Utils/selftest_canon_use.py`.
+Tests: `src/RimMandrake/Utils/selftest_canon_use.py`, `src/RimMandrake/Utils/selftest_canon_page.py`.
 In `~/hansolo`: `harness/canon_note.py`, called by `harness/solo_loop.sh` and `harness/window_loop.sh`, with
 `harness/selftest_canon_note.py`.
 
@@ -46,8 +46,8 @@ In `~/hansolo`: `harness/canon_note.py`, called by `harness/solo_loop.sh` and `h
 - **one-log-line-for-a-changed-source.** A changed line in a cited source gives one Conductor log line that names the page
   and the source line. A second run on the same day writes none, and a green check writes none.
 - **a-page-that-cannot-be-read-is-told.** A daily check that could not look writes one line that says so, never green.
-- **a-source-in-another-repo-is-read-at-its-origin-main.** The daily check and the brief read a cited file of another repo
-  (`~/hansolo`) at that repo's origin/main, so an old checkout makes no page red. A file not landed there yet is read
+- **a-source-in-another-repo-is-read-at-its-origin-main.** The daily check, the brief and `canon_page.py` (`check`, `pin`,
+  `show`) read a cited file of another repo (`~/hansolo`) at that repo's origin/main, so an old checkout makes no page red. A file not landed there yet is read
   from the disk. A machine without that repo could not look.
 - **a-landing-that-changes-a-cited-line-warns.** `./publish` prints the red page after a landing that changed a file the
   page cites, prints nothing for another landing, and never changes its exit code.
