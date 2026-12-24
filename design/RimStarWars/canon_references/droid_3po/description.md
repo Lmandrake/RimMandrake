@@ -39,6 +39,8 @@ A slim human shape in polished GOLD plate. The head is a smooth rounded helmet w
 
 ## Candidate images
 
+- `wookieepedia_C-3PO_EP3.png` (720×900): https://static.wikia.nocookie.net/starwars/images/5/51/C-3PO_EP3.png. The best view of head, chest disc and wire belly; the art orders attach it.
+- `wookieepedia_C3PO22BBY-SWI157.png` (2254×3004): https://static.wikia.nocookie.net/starwars/images/3/38/C3PO22BBY-SWI157.png. C-3PO in 22 BBY in rusted grey plate: the finish of a droid that a scavenger mended.
 - `wookieepedia_C-3PO-TROSTGG.png` (1288×1717): https://static.wikia.nocookie.net/starwars/images/a/a2/C-3PO-TROSTGG.png
 - `wookieepedia_C3POK3PO-TESB40.png` (626×977): https://static.wikia.nocookie.net/starwars/images/0/03/C3POK3PO-TESB40.png
 - `wookieepedia_Threepio-19bby.jpg` (1600×1200): https://static.wikia.nocookie.net/starwars/images/c/c0/Threepio-19bby.jpg

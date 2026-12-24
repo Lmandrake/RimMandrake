@@ -43,6 +43,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -74,7 +75,16 @@ CANON_RISE = 0.67
 # judge-ruled repaint may land near the line, not on it; 0.40 (the r7 this replaced) stays well outside
 CANON_RISE_TOL = 0.07
 CANVAS = 512
-ARCHMAGI = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@archmagi-wsl"]
+
+
+def queue_shell(host: str | None = None) -> list[str]:
+    """The command prefix that runs one shell line on Archmagi, where the art queue is: a plain shell when this is Archmagi."""
+    if (host or socket.gethostname()).split(".")[0].lower() == "archmagi":
+        return ["bash", "-c"]
+    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "mandrake@archmagi-wsl"]
+
+
+ARCHMAGI = queue_shell()
 REMOTE_CLONE = "~/rm/bench"
 REMOTE_QUEUE = "/mnt/d/ClaudeWork/rimmandrake/artpipe"
 REMOTE_ROWS = "/mnt/d/ClaudeWork/rimmandrake/scratch/species_heads"
