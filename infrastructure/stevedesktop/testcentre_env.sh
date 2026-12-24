@@ -17,6 +17,9 @@ export RM_GAME_USERDATA="/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/Ri
 export RM_GAME_LOGDIR="$RM_GAME_USERDATA"
 export RM_DATA_ROOT=/mnt/d/RimTest/data
 export RM_INSTANCES_ROOT=/mnt/d/ClaudeWork/rimmandrake/instances   # game_instance.py: where games b's and c's data folders live
+# Augur's folder on this machine (augur.service sets the same value). Without it augur_snapshot.py looks beside RM_DATA_ROOT, in
+# /mnt/d/RimTest, where there is no Augur, and `./acct can-use agy` reads Gemini as UNMEASURED (2026-12-23).
+export AUGUR_HOME=/mnt/d/ClaudeWork/augur
 # No RM_GAME_INSTANCES here: game_instance.instances reads this machine's games from game_names.GAMES, the one list. The
 # unset clears an old list that a shell started before 2026-12-22 still carries (a,b,c left Steve4 out).
 unset RM_GAME_INSTANCES

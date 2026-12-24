@@ -297,7 +297,7 @@ def t_a_gemini_session_is_not_cut_by_the_git_limit():
 
 def t_one_gemini_account_has_unmeasured_allowance():
     account = GL.account()
-    assert set(account["hosts"]) == {"Archmagi", "Work Desktop"}
+    assert set(account["hosts"]) == {"Archmagi", "Guardian", "Work Desktop"}
     assert account["budget_basis"] == "one Claude Max account" and account["left"] is None
     with TemporaryDirectory() as work:
         def refused(argv, **kwargs):

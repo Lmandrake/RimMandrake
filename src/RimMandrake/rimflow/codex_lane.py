@@ -2278,6 +2278,15 @@ def gemini_slots_held(recs, landed=None):
     return arch, desk
 
 
+def gemini_guardian_held(recs):
+    """-> the count of `sent` Gemini records that run on Guardian (stored host `SteveDesktop`): each holds one of
+    Guardian's own slots (`ticket_lane.gemini_guardian_max_live`), none of Archmagi's."""
+    from whole_jobs import STEVE
+
+    return sum(1 for x in (recs or {}).values() if x.get("state") == "sent" and x.get("host") == STEVE
+               and str(x.get("kind") or "").startswith("gemini"))
+
+
 def gemini_holds_doc(lane=None, now=None, binds=None):
     """-> {"schema": 1, "at", "holds": [ticket ids], "router_binds", "router_why"}: the lane's Gemini jobs that run on
     Archmagi now (state sent, a Gemini kind, no host), and whether the router's plan binds the lanes (router.binds;

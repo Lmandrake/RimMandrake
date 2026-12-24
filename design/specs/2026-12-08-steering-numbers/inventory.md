@@ -232,6 +232,7 @@ The seed records migration inputs; no runtime reader uses the seed as a fallback
 | `testq.tier_stay_bonus` | `selftest_steering_testq.py` |
 | `ticket_lane.alarm_load_per_core` | `selftest_steering_rest.py` |
 | `ticket_lane.gemini_desktop_max_live` | `selftest_steering_retries.py` |
+| `ticket_lane.gemini_guardian_max_live` | `selftest_steering_retries.py` |
 | `ticket_lane.gemini_max_live` | `selftest_steering_retries.py` |
 | `ticket_lane.gemini_tries` | `selftest_steering_retries.py` |
 | `ticket_lane.kind_bundles.N_INSTALL` | `selftest_steering_rest.py` |

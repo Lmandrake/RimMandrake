@@ -126,6 +126,22 @@ class SteeringRetries(unittest.TestCase):
         self.value("ticket_lane.gemini_max_live", 0)
         self.assertIn("full", LD.gemini_slots_full({"items": {}}, "Archmagi", fx))
 
+    def test_gemini_guardian_slots_read_store(self):
+        import list_dispatch as LD
+        from whole_jobs import STEVE
+        state = {"items": {"held": {"state": "sent", "kind": "gemini", "host": STEVE}}}
+        fx = {"desktop_landed": lambda: {}}
+        self.value("ticket_lane.gemini_guardian_max_live", 1)
+        self.assertIn("full", LD.gemini_slots_full(state, STEVE, fx) or "")
+        self.assertIsNone(LD.gemini_slots_full({"items": {"a": {"state": "sent", "kind": "gemini", "host": None},
+                                                          "b": {"state": "sent", "kind": "build", "host": STEVE},
+                                                          "c": {"state": "whole_returned", "kind": "gemini", "host": STEVE}}},
+                                               STEVE, fx))
+        self.value("ticket_lane.gemini_guardian_max_live", 2)
+        self.assertIsNone(LD.gemini_slots_full(state, STEVE, fx))
+        self.value("ticket_lane.gemini_guardian_max_live", 0)
+        self.assertIn("full", LD.gemini_slots_full({"items": {}}, STEVE, fx))
+
     def test_gemini_desktop_slots_read_store(self):
         import list_dispatch as LD
         from gemini_lane import WORK_DESKTOP

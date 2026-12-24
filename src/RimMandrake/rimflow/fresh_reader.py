@@ -475,9 +475,9 @@ def route_fresh_read(root, sha, paths, *, hand=None, order=None, maker_sessions=
 
 
 def reader_call(provider, packet, route, store, name):
-    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict). The Claude reader runs
-    on the machine the router named."""
-    extra = {"machine": route.get("machine")} if provider == "claude" else {}
+    """Run the reader of `provider` on the packet through fresh_read_beside. -> (session, verdict). The Gemini and the
+    Claude reader run on the machine the router named."""
+    extra = {"machine": route.get("machine")} if provider in ("gemini", "claude") else {}
     return beside.read_sealed(store, packet, provider=provider, name=name, model=route.get("model"), **extra)
 
 
@@ -539,7 +539,12 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
             except (beside.CouldNotLook, OSError, ValueError, subprocess.SubprocessError) as error:
                 reasons.append("%s: %s" % (provider.capitalize(), error))
                 continue
-            return session, verdict, {"provider": provider.capitalize(), "model": route.get("model")}
+            who = {"provider": provider.capitalize(), "model": route.get("model")}
+            if provider == "gemini":        # its conversation lives where it ran: the repair resumes it there
+                import fresh_read_gemini as G
+                if G.carried_host(route.get("machine")):
+                    who["machine"] = route["machine"]
+            return session, verdict, who
         raise beside.CouldNotLook(NO_READER + "; ".join(reasons))
 
     if all(route is False for route in routes.values()) and len(routes) == len(PROVIDERS):

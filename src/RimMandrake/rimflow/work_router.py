@@ -472,6 +472,11 @@ def _gemini_desktop_max_live():
     return CS.setting("ticket_lane.gemini_desktop_max_live")
 
 
+def _gemini_guardian_max_live():
+    import control_settings as CS
+    return CS.setting("ticket_lane.gemini_guardian_max_live")
+
+
 def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, state=...):
     import machine_line as ML
     from gemini_lane import WORK_DESKTOP, desktop_room
@@ -621,6 +626,9 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
         steve = read_value(errors, f"{STEVE} Gemini room", read_room, STEVE, "gemini")
         if steve is not None:
             why = room_refusal(cfg or {}, steve)
+            most = _gemini_guardian_max_live()
+            if not why and lane is not None and CL.gemini_guardian_held(lane.get("items")) >= most:
+                why = f"its {most} Gemini slots are full"
             machines[STEVE].update(gemini_why=why, gemini_load_open=not why,
                                    gemini_account=None if why else "agy")
         else:

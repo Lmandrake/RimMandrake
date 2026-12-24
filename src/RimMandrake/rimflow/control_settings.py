@@ -36,6 +36,7 @@ STEPS = {
     "steering-bundles": 2,
     "steering-restart": 2,
     "steering-walk-look": 2,
+    "steering-gemini-guardian": 2,
 
     "ticket-lane-steering": 1,
     "mod-pipeline-steering": 1,
@@ -447,6 +448,14 @@ DECLARATIONS = registry((
                 "Operational capacity and alarm lines can starve work or overload a machine.",
                 "Preserves the currently deployed routing and load alarm settings.",
                 "steering-rest", "src/RimMandrake/rimflow/steering_numbers.seed.json", ('ticket_lane.gemini_desktop_max_live',)),
+    # Its own step: a declaration added to a migrated step has no row and stops every reader of that step.
+    Declaration('ticket_lane.gemini_guardian_max_live', ValueType("int", bounds=(0, 1000)), 2,
+                "More Gemini jobs at once on Guardian than its memory carries end each other's processes (ENOMEM on Archmagi "
+                "2026-11-29); too few leave Guardian idle while Gemini work waits.",
+                "agy on Guardian since 2026-12-23. Guardian has 27 GiB of memory, as Archmagi has, and Archmagi's "
+                "measured cap is 4 (design/specs/2026-12-01-work-router-gemini/boundary.md).",
+                "steering-gemini-guardian", "src/RimMandrake/rimflow/steering_numbers.seed.json",
+                ('ticket_lane.gemini_guardian_max_live',)),
     Declaration('ticket_lane.alarm_load_per_core', ValueType("float", bounds=(0.0, 20.0)), 2,
                 "Operational capacity and alarm lines can starve work or overload a machine.",
                 "Preserves the currently deployed routing and load alarm settings.",

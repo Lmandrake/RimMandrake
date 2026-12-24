@@ -88,7 +88,7 @@ plan binds; the lane's records of sent, built and queued jobs go on as before.
   ticket that the plan gives to Gemini is queued and picked up as a whole job (`codex_lane.queue_routed`, then
   `dispatch_queued` in the same tick, as `work_router.py send` does) on the plan's machine, and no Claude run starts.
   Within one applied tick, `router_sends` orders sends by `codex_lane.placement_rank` (builds and fixes before review
-  reads) and enforces `gemini_slots_full` (`ticket_lane.gemini_max_live` on Archmagi,
+  reads) and enforces `gemini_slots_full` (`ticket_lane.gemini_max_live` on Archmagi, `ticket_lane.gemini_guardian_max_live` on Guardian,
   `ticket_lane.gemini_desktop_max_live` on Work Desktop); overflow rows or `owned_paths` read failures (with their
   `bundled` members via `bundle_wait_rows`) become `router_waits`.
 - **a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send.** The same for a Codex route; a ticket whose plan

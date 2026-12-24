@@ -84,7 +84,8 @@ class Fixture(unittest.TestCase):
             asked.append(who)
             if who in closed:
                 return {"provider": None, "why": closed[who], "bound": True}
-            return open_route(who.capitalize(), req.get("model") or models[who])
+            return dict(open_route(who.capitalize(), req.get("model") or models[who]),
+                        machine=getattr(self, "machine", "Host"))
 
         def reader(packet, route):
             who = route["provider"].lower()
@@ -116,7 +117,16 @@ class RouteCases(Fixture):
         record, = self.sealed()
         self.assertEqual(record["reader"]["provider"], "Gemini")
         self.assertEqual(record["reader"]["model"], "gemini-4-neon-high")
+        self.assertNotIn("machine", record["reader"], "a read on this machine names none")
         self.assertEqual(record["session"], "gemini-reader-session")
+
+    def test_the_sealed_record_names_the_other_machine_that_read(self):
+        import machine_route as MR
+        self.machine = MR.STEVE
+        with patch.object(MR, "this_machine", return_value=MR.ARCH):
+            self.read(closed={"codex": CODEX_SPENT})
+        record, = self.sealed()
+        self.assertEqual(record["reader"], {"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
 
     def test_with_gemini_spent_the_read_takes_the_codex_route(self):
         out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
@@ -363,6 +373,32 @@ class GeminiTransport(Fixture):
         self.assert_blind_prompt(shlex.split(seen["argv"][-1]))
         self.assertEqual(json.loads(seen["input"]), self.PACKET)
 
+    def test_a_read_routed_to_the_other_machine_runs_there_though_agy_is_here(self):
+        """agy is on Archmagi and on Guardian (2026-12-23): the router's machine decides where the read runs."""
+        import fresh_read_gemini as G
+        import machine_route as MR
+        reply = json.dumps({"conversation_id": "c-6", "status": "SUCCESS",
+                            "response": json.dumps({"code.py": {"decision": "PASS"}})})
+
+        def read(here, machine):
+            argvs = []
+            with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value="/x/agy"), \
+                    patch.object(MR, "this_machine", return_value=here):
+                out = B.read_sealed(Path(t), self.PACKET, provider="gemini", model="gemini-4-neon-high", machine=machine,
+                                    runner=lambda argv, **kw: argvs.append(argv) or
+                                    subprocess.CompletedProcess(argv, 0, reply, ""))
+            self.assertEqual(out[0], "c-6")
+            return argvs[0]
+
+        argv = read(MR.ARCH, MR.STEVE)
+        self.assertEqual(argv[0], "ssh")
+        self.assertIn(MR.PROBE_TARGET[MR.STEVE], argv)
+        self.assertIn(G.GUARDIAN_ROOM_BASE + "/rm-gemini-room-", argv[-1], "never on Guardian's hard disk")
+        self.assertIn(MR.PROBE_TARGET[MR.ARCH], read(MR.STEVE, MR.ARCH))
+        for here, machine in ((MR.ARCH, MR.ARCH), (MR.STEVE, MR.STEVE), (MR.ARCH, None), (MR.STEVE, None),
+                              (MR.ARCH, "Work Desktop")):
+            self.assertEqual(read(here, machine)[0], "/x/agy", (here, machine))
+
     def test_no_agy_and_no_host_is_could_not_look_with_the_cause(self):
         import fresh_read_gemini as G
         with tempfile.TemporaryDirectory() as t, patch.object(G, "local_agy", return_value=None), \
@@ -525,7 +561,8 @@ class GeminiPatchBack(unittest.TestCase):
             return subprocess.run(argv, **kw)
 
         finished = {}
-        with patch.dict(os.environ, {"CLAUDE_SESSION_ID": "fixer"}), patch.object(G, "local_agy", return_value=None), \
+        with patch.dict(os.environ, {"CLAUDE_SESSION_ID": "fixer"}), \
+                patch.object(G, "local_agy", return_value=getattr(self, "agy", None)), \
                 patch.object(G, "agy_host", return_value="someone@somewhere"), \
                 patch.object(G, "agy_clone", return_value="/the/clone"), \
                 patch.object(B, "check_stops", return_value=None), \
@@ -558,6 +595,20 @@ class GeminiPatchBack(unittest.TestCase):
         record_args = finished["args"]
         self.assertEqual(record_args[4], "conv-7")
         self.assertTrue(record_args[5].splitlines()[0] == "c" * 40, "the answer of the repair is the published sha")
+
+    def test_a_read_that_ran_on_the_other_machine_is_repaired_there_though_agy_is_here(self):
+        import fresh_read_gemini as G
+        import machine_route as MR
+        self.RECORD = dict(self.RECORD, packet_sha256="e" * 64,
+                           reader={"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
+        self.agy = "/x/agy"
+        with patch.object(MR, "this_machine", return_value=MR.ARCH):
+            out, calls, _ = self.run_repair(self.remote_output(self.reply(), self.patch))
+        self.assertEqual(out, "REPAIRED")
+        self.assertEqual(calls[0][0][0], "ssh")
+        self.assertIn(MR.PROBE_TARGET[MR.STEVE], calls[0][0])
+        self.assertIn(G.GUARDIAN_ROOM_BASE + "/rm-gemini-room-", calls[0][0][-1])
+        self.assertEqual((self.root / "code.py").read_text(), "print('two')\n")
 
     def test_a_temp_dir_the_reader_makes_on_the_agy_host_goes_with_the_room(self):
         # 2026-12-22: four 7.6 GB copies made with mktemp during a repair outlived it in /tmp.
@@ -898,10 +949,11 @@ class SealedCallers(Fixture):
     def test_fresh_reader_caller_uses_beside_sealed_read_and_repair(self):
         packet = {"requested": ["code.py"], "inputs": {"code.py": []}, "files": {"code.py": "print('fixed')\n"}}
         with patch.object(B, "read_sealed", return_value=("s-1", {"code.py": {"decision": "PASS"}})) as read_s:
-            out = FR.reader_call("gemini", packet, {"model": "gemini-4-neon-high"}, self.store, "Fresh read: code.py")
+            out = FR.reader_call("gemini", packet, {"model": "gemini-4-neon-high", "machine": "SteveDesktop"}, self.store,
+                                 "Fresh read: code.py")
         self.assertEqual(out[0], "s-1")
         read_s.assert_called_once_with(self.store, packet, provider="gemini", name="Fresh read: code.py",
-                                       model="gemini-4-neon-high")
+                                       model="gemini-4-neon-high", machine="SteveDesktop")
         records = [{"reader": {"provider": "Gemini", "model": "gemini-4-neon-high"}}]
         with patch.object(B, "repair_sealed", return_value="REPAIRED") as rep_s:
             self.assertEqual(FR.repair_for(self.root, self.store, records, hand="order"), "REPAIRED")

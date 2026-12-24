@@ -134,7 +134,7 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   blindness rests on the call's contents and not on a one-file rule in a prompt as it does for agy.
 - **the-claude-reader-runs-on-the-machine-the-router-names.** The router is asked for provider `claude` with the Claude
   reader's model kept (`keep_model`, a blind read-only fresh reader that needs only offline work). It may name SteveDesktop
-  or Archmagi (SteveDesktop has Claude and no Gemini); a machine over its load line, a hold of the owner, a pipe stop
+  or Archmagi; a machine over its load line, a hold of the owner, a pipe stop
   and the account plan bind as for every route, and the account is the host's live plan account that the router names
   (`route["account"]`): no account, key or login is named in code, and the call runs with the machine's own login.
   When the routed machine is another machine than the caller's, the read is carried there by `judge_remote.run` (the empty
@@ -164,6 +164,12 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   the finding stays sealed. Only the contract lines of the reader's answer count (a full sha, `WITHDRAWN <path>:` lines):
   agy's reply holds the narration between its tool calls too. The model is `FRESH_READER_GEMINI_MODEL`, else the
   Gemini lane's default.
+- **the-gemini-reader-runs-on-the-machine-the-router-names.** agy is on Archmagi and, from 2026-12-23, on Guardian (the
+  user: "If Gemini isn't installed on Guardian, it should be made to be."). A bound route that names the other one of the
+  two sends the read there over ssh, though agy is here too, and the sealed record's `reader` then holds `machine`; the
+  repair resumes the conversation on that machine and the caller lands its patch. A route on this machine, on the Work
+  Desktop or with no machine (the router off: every read on Guardian) runs here. The room on Guardian is under
+  `/home/mandrake/rmbig/scratch`, on its fast disk, never in its `/tmp` (the hard disk).
 - **the-gemini-repair-resumes-in-the-read-room.** A resumed agy conversation runs its commands in the directory where
   it began (measured on Archmagi 2026-12-19). So the Gemini read's room is named by the sealed packet's digest
   (`room_path`: `/tmp/rm-gemini-room-<digest>` on the agy host, the same name under the fresh-read store with agy local),

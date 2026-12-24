@@ -93,7 +93,7 @@
 - [say-stage-not-passed-and-launch-vs-look](say-stage-not-passed-and-launch-vs-look.md)
 - [spring-cleaning-rulings-2026-09-23](spring-cleaning-rulings-2026-09-23.md)
 - [stalled-queue-is-unblocked-not-watched](stalled-queue-is-unblocked-not-watched.md)
-- [stevedesktop-codex-only-no-agy](stevedesktop-codex-only-no-agy.md)
+- [guardian-has-gemini-agy](guardian-has-gemini-agy.md)
 - [stevedesktop-is-ours-say-its-name](stevedesktop-is-ours-say-its-name.md)
 - [steven-account-is-steves-use-sparingly](steven-account-is-steves-use-sparingly.md)
 - [token-budget-plentiful-test-constantly](token-budget-plentiful-test-constantly.md)

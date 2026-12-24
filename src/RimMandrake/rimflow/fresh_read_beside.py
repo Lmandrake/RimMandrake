@@ -470,7 +470,7 @@ def read_fix(root, store, sha, paths, reader, repair=None):
             packet = build_packet(root, sha, targets)
             answered = reader(packet)
             session, verdict = answered[0], answered[1]
-            who = answered[2] if len(answered) > 2 else None    # {"provider", "model"} that read; Codex's records had none
+            who = answered[2] if len(answered) > 2 else None    # {"provider", "model"} that read, and Gemini's "machine" when it is not the caller's; Codex's records had none
             from review_identity import SESSION_ENVS, parse_makers
             stamps = git(root, "log", "-1", "--format=%(trailers:only,unfold)", sha)
             if session in parse_makers(stamps)["session"] or session in {os.environ.get(key) for key in SESSION_ENVS}:
@@ -480,7 +480,8 @@ def read_fix(root, store, sha, paths, reader, repair=None):
             body = {"commit": sha, "session": session, "packet_sha256": digest(packet),
                     "decisions": verdict, "at": judge.iso()}
             if who:
-                body["reader"] = {"provider": str(who["provider"]), "model": str(who["model"])}
+                body["reader"] = {"provider": str(who["provider"]), "model": str(who["model"]),
+                                  **({"machine": str(who["machine"])} if who.get("machine") else {})}
             record = write_record(path, body)
             if any(v["decision"] != "PASS" for v in verdict.values()):
                 pending.append((path, record))
@@ -688,10 +689,12 @@ def read_with_codex(store, packet, *, brief=BRIEF, name=None):
     return session, json.loads(text)
 
 
-def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runner=None):
+def read_with_gemini(store, packet, *, brief=BRIEF, name=None, model=None, runner=None, machine=None):
     """One blind sealed read on Gemini (agy); delegates to fresh_read_gemini so every caller of this module gets it."""
     import fresh_read_gemini as gemini
     kw = {"brief": brief, "name": name, "model": model}
+    if machine is not None:
+        kw["machine"] = machine
     if runner is not None:
         kw["runner"] = runner
     return gemini.read_with_gemini(store, packet, **kw)
@@ -708,12 +711,12 @@ def read_with_claude(store, packet, *, brief=BRIEF, name=None, model=None, runne
 
 def read_sealed(store, packet, *, provider="codex", brief=BRIEF, name=None, model=None, runner=None, machine=None):
     """Run one blind sealed read on `provider` ("codex", "gemini" or "claude"). `machine`: the router's machine for the
-    Claude read. -> (session, verdict dict)."""
+    Gemini or the Claude read. -> (session, verdict dict)."""
     who = str(provider or "codex").strip().lower()
     if who == "codex":
         return read_with_codex(store, packet, brief=brief, name=name)
     if who == "gemini":
-        return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner)
+        return read_with_gemini(store, packet, brief=brief, name=name, model=model, runner=runner, machine=machine)
     if who == "claude":
         return read_with_claude(store, packet, brief=brief, name=name, model=model, runner=runner, machine=machine)
     raise CouldNotLook("no sealed reader on provider %r" % (provider,))

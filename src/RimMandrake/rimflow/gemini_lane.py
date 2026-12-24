@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Antigravity (`agy`) transport for the Archmagi Workshop lane (Gemini and Claude models)."""
+"""Antigravity (`agy`) transport for the Workshop lane on Archmagi and Guardian (Gemini and Claude models)."""
 import json
 import math
 import os
@@ -57,7 +57,7 @@ _LISTED_CACHE = None
 
 
 def account(pool=POOL):
-    return {"account": pool, "hosts": ["Archmagi", WORK_DESKTOP], "left": None, "reset": None,
+    return {"account": pool, "hosts": ["Archmagi", "Guardian", WORK_DESKTOP], "left": None, "reset": None,
             "budget_basis": "one Claude Max account"}
 
 

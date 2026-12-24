@@ -725,6 +725,53 @@ def t_shadow_sends_gemini_overflow_to_the_work_desktop():
         S.set_values(prior, "restore isolated router test store capacity")
 
 
+def t_gemini_overflow_goes_to_guardian_up_to_its_own_slots():
+    """agy is on Guardian since 2026-12-23: Gemini work goes there when Archmagi's slots are full, up to Guardian's own
+    cap (memory), and then to the Work Desktop. A Guardian with no sign-in still takes none."""
+    import control_snapshot
+    import gemini_lane
+    import test_process
+    import whole_jobs
+
+    import control_settings as S
+    names = ("ticket_lane.gemini_max_live", "ticket_lane.gemini_guardian_max_live")
+    prior = S.read_snapshot(names)
+    S.set_values(dict(zip(names, (1, 2))), "set capacity in isolated router test store")
+    try:
+        offers = [dict(item="LIST", provider_order="gemini", needs="offline", has_check=False)]
+        dispatch = dict(at=NOW, machines={R.ARCH: dict(live=0, max_live=2), R.STEVE: dict(live=0, max_live=2)})
+
+        def plan_for(sent, room=dict(load=2, cores=18, why=None)):
+            lane = {"items": {"G%d" % i: dict(state="sent", kind="gemini", host=host) for i, host in enumerate(sent)}}
+            s = snapshot(offers=offers)
+            with patch.object(R.LD, "load_now", return_value=R.PR.value(1)), \
+                    patch.object(R.LD, "host_load", return_value=R.PR.value({"load": 2.0, "cores": 18})), \
+                    patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                    patch.object(R, "gemini_account", return_value=R.PR.value("agy")), \
+                    patch.object(R.CL, "saved_status", return_value=lane), \
+                    patch.object(gemini_lane, "desktop_room", return_value=dict(load=2, cores=16, why=None)), \
+                    patch.object(test_process, "under_test", return_value=False), \
+                    patch.object(control_snapshot, "use_snapshot", return_value=False), \
+                    patch.object(whole_jobs, "read_room", return_value=dict(room)):
+                s["machines"] = R.machines_of(dispatch, dict(machine_load_per_core=1, codex_lane=dict(gemini=True)),
+                                              None, None, NOW, s["errors"])
+            return {r["item"]: r for r in R.plan(s)}["LIST"], s["machines"]
+
+        row, _ = plan_for([])
+        check.assertEqual(row["machine"], R.ARCH, row)
+        row, _ = plan_for([None])
+        check.assertEqual((row["provider"], row["machine"], row["account"]), ("Gemini", R.STEVE, "agy"), row)
+        row, _ = plan_for([None, R.STEVE])
+        check.assertEqual(row["machine"], R.STEVE, row)
+        row, machines = plan_for([None, R.STEVE, R.STEVE])
+        check.assertEqual(row["machine"], gemini_lane.WORK_DESKTOP, row)
+        check.assertIn("its 2 Gemini slots are full", machines[R.STEVE]["gemini_why"])
+        row, _ = plan_for([None], room=dict(why="Gemini CLI or sign-in marker is missing"))
+        check.assertEqual(row["machine"], gemini_lane.WORK_DESKTOP, row)
+    finally:
+        S.set_values(prior, "restore isolated router test store capacity")
+
+
 def t_unordered_sonnet_offline_tickets_route_to_gemini():
     """RIMMANDRAKE_OPEN_GEMINI_TO_EVERY_SONNET_LEVEL_TICKET_NOT_READ_ONLY: an unordered, not read-only, offline
     Sonnet-class (or unset-model) ticket routes to Gemini when Gemini has room, including checkless tickets as
@@ -1972,6 +2019,7 @@ def main():
         t_dec1_evening_replay_keeps_source_evidence,
         t_agy_pools_stay_separate_in_router_room_and_runs,
         t_shadow_sends_gemini_overflow_to_the_work_desktop,
+        t_gemini_overflow_goes_to_guardian_up_to_its_own_slots,
         t_unordered_sonnet_offline_tickets_route_to_gemini,
         t_bundle_is_asked_once,
         t_bundle_takes_strictest_need,

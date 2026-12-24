@@ -120,7 +120,7 @@ def missing_provider_refusal(host, provider, reading, *, needs="offline"):
     if needs in BRIDGE_NEEDS:
         alternatives = [ARCH] if host != ARCH else []
     elif provider == "gemini":
-        alternatives = [h for h in (ARCH, WORK_DESKTOP) if h != host]
+        alternatives = [h for h in (ARCH, STEVE, WORK_DESKTOP) if h != host]
     else:
         alternatives = [h for h in (ARCH, STEVE) if h != host]
     if alternatives:

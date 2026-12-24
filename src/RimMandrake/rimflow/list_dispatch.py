@@ -1685,13 +1685,16 @@ def lane_hold(iid, it, takes=None):
 
 def gemini_slots_full(cst, machine, fx):
     """-> why the machine's Gemini slots are all held now, else None. The plan reads the held count once at the start of
-    the tick, so a tick that sends many rows must count its own sends: the lane's cap (ticket_lane.gemini_max_live; its
-    danger is memory on Archmagi, ENOMEM on 2026-11-29) holds for the bound path as for the lane's own path."""
+    the tick, so a tick that sends many rows must count its own sends: the lane's cap (ticket_lane.gemini_max_live, and
+    ticket_lane.gemini_guardian_max_live on Guardian; its danger is memory, ENOMEM on Archmagi on 2026-11-29) holds for the bound path as for the lane's own path."""
     import codex_lane as CL
     import control_settings as CS
     from gemini_lane import WORK_DESKTOP
-    from whole_jobs import ARCH
+    from whole_jobs import ARCH, STEVE
 
+    if machine == STEVE:
+        most = CS.setting("ticket_lane.gemini_guardian_max_live")
+        return "its %d Gemini slots are full" % most if CL.gemini_guardian_held(cst.get("items")) >= most else None
     try:
         landed = (fx.get("desktop_landed") or CL.desktop_landed)()
     except (OSError, ValueError):

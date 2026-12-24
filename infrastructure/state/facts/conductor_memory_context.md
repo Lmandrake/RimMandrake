@@ -134,11 +134,14 @@ into an indefinite hold. Current stops are read through `control.py hook`.
 
 ## SteveDesktop provider record
 
-2026-12-02: "No, keep SteveDesktop for CODEX at this time. Its disk makes me hesitant
-to install more stuff on it like agy. Gemini can stay on Archmagi."
-The original memory invented an exclusive disk-replacement condition for asking
-again. That condition is absent from the user's words. Current routing uses
-`infrastructure/agents/Agent_Policy.md` and the router, subject to recorded stops.
+2026-12-23: "I also note Guardian has low CPU load, so it has room to do more. We
+should do more. Remember we have Gemini too. If Gemini isn't installed on Guardian,
+it should be made to be."
+agy (Gemini, and its Claude models) is installed and signed in on Guardian (the
+machine's old name: SteveDesktop) from 2026-12-23, on the same account as Archmagi.
+These words replace the user's order of 2026-12-02 that kept SteveDesktop for Codex.
+Current routing uses `infrastructure/agents/Agent_Policy.md` and the router, subject
+to recorded stops.
 
 ## Debug-save conversion
 

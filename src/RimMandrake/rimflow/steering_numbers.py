@@ -90,7 +90,7 @@ def config_faults(name, data, declarations):
                 faults.append("ticket_lane.kind_bundles." + key)
         if "alarm_load_per_core" in data:
             faults.append("ticket_lane.alarm_load_per_core")
-        for key in ("gemini_max_live", "gemini_desktop_max_live"):
+        for key in ("gemini_max_live", "gemini_desktop_max_live", "gemini_guardian_max_live"):
             if key in data.get("codex_lane", {}):
                 faults.append("ticket_lane." + key)
     elif name == "dispatcher_schedule.json":
