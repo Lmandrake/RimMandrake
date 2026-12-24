@@ -4,25 +4,26 @@ Trial of 2026-12-23, 8:30 PM to 8:45 PM PST. Line: `RIMMANDRAKE_NOMAD_TRIAL_OF_O
 
 ## Answer
 
-Nomad is the user's work laptop, a Mac with an Apple arm64 processor and 64 GB of memory. SteveH1 is the first headless test game on Guardian. The brief
-gives the verdict rule. A test sitting that takes no pictures may need three times its time on SteveH1, and no more. The
+Nomad is the user's work laptop, a Mac with an Apple arm64 processor and 64 GB of memory. SteveH1 is the first headless
+test game on Guardian. The Conductor's order for this trial gives the verdict rule. A test sitting that takes no pictures may need three times its time on SteveH1, and no more. The
 Mac must also stay usable.
 
 **No game ran on Nomad, so "worth keeping" is not decided.** One thing blocks the trial: we do not hold the Linux
 build of RimWorld 1.7, and only a signed-in Steam account that owns the game supplies it.
 
 All that could be tested without the game passed. Steam has a **native Linux arm64 build** of RimWorld 1.7, so the
-game needs no Rosetta and no qemu on this Mac. A container on Nomad started, left more than the ordered 8 GB of the Mac's disk free, answered on
-a localhost port through ssh, and ran a small .NET program faster than Guardian did.
+game needs no Rosetta and no qemu on this Mac. A container on Nomad started, left more than the ordered 8 GB of
+the Mac's disk free, answered on a localhost port through ssh, and ran a small .NET program faster than Guardian did.
 
 ## The blocker
 
 - Nomad has no Steam and no RimWorld. (`ls` of the Steam folder and of `/Applications`, and `mdfind -name RimWorld`,
   which found only notes and music.)
 - Archmagi and Guardian hold the Windows build only, 1.7.5041 rev1065. (`Version.txt` in both installs;
-  `InstalledDepots` in Archmagi's `appmanifest_294100.acf` lists the Windows 64-bit depots.) A search of Guardian's
-  home folder and `D:\ClaudeWork` for `RimWorldLinux*` found nothing. The same search on Archmagi hit its time limit,
-  so Archmagi outside the Steam folders is UNMEASURED.
+  `InstalledDepots` in Archmagi's `appmanifest_294100.acf` lists the Windows 64-bit depots.) A file search of both
+  machines found no Linux copy: no `libcoreclr.so` except the standard .NET one, no `depot_29*` folder, and no archive
+  named for RimWorld on Linux. The search went 8 folders deep in the WSL home folders and `D:`, and in Archmagi's `E:`
+  and `F:`; some folders refused the read.
 - The headless game on Guardian (SteveH1) is the Windows build with `-Headless`, so that lane has no Linux files.
   (First lines of `D:\ClaudeWork\rimmandrake\instances\h\Logs\Player.log`.)
 
