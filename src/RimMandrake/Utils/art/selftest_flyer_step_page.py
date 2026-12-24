@@ -56,10 +56,20 @@ def main() -> int:
         expect("four facings, five frames each, full and true scale",
                sorted(views) == ["east", "north", "south", "west"] and all(len(v) == 5 and len(v[0]) == 2 for v in views.values()), str(views)[:300])
         if views:
+            expect("every full and true-scale frame exists and opens",
+                   all((out / p).is_file() and Image.open(out / p).size[0] > 0 for v in views.values() for pair in v for p in pair))
             e = np.asarray(Image.open(out / views["east"][0][0]))
             w = np.asarray(Image.open(out / views["west"][0][0]))
+            e5 = np.asarray(Image.open(out / views["east"][4][0]))
             expect("west is east mirrored", np.array_equal(w, e[:, ::-1]))
             expect("a 128 px frame is shown at 2x", e.shape[1] == 256, str(e.shape))
+            expect("frames differ across the cycle", not np.array_equal(e, e5))
+            se = np.asarray(Image.open(out / views["east"][0][1]))
+            sw = np.asarray(Image.open(out / views["west"][0][1]))
+            sz = round(1.35 * 64)
+            be, bw = se[:, se.shape[1] - 8 - sz:se.shape[1] - 8], sw[:, sw.shape[1] - 8 - sz:sw.shape[1] - 8]
+            expect("west true-scale bird is east mirrored",
+                   not np.array_equal(be, bw) and np.array_equal(bw, be[:, ::-1]))
         expect("the change note is on the page", "what changed" in page)
         r = subprocess.run([sys.executable, str(TOOL), "--out", str(t / "pageA"), "--title", "T",
                             "--cand", f"X|{t / 'src'}|{PREFIX}|5|2|1.35|n|east=31.5,63.5;south=63.5,20"], capture_output=True, text=True)
@@ -67,7 +77,22 @@ def main() -> int:
         ma = re.search(r"const DATA=(\[.*?\]);const TICK_MS", pa, re.S)
         cr = json.loads(ma.group(1))[0]["cross"] if ma else {}
         expect("crosshair on the placed head, west mirrored, unplaced facing at the centre",
-               cr.get("east") == [25.0, 50.0] and cr.get("west") == [75.0, 50.0] and cr.get("north") == [50.0, 50.0], str(cr) + r.stderr)
+               cr.get("east") == [25.0, 50.0] and cr.get("west") == [75.0, 50.0]
+               and cr.get("south") == [50.0, 16.02] and cr.get("north") == [50.0, 50.0], str(cr) + r.stderr)
+
+        out_s = t / "pageSpecial"
+        r = subprocess.run([sys.executable, str(TOOL), "--out", str(out_s), "--title", "T",
+                            "--cand", f"#1 baseline (100%)|{t / 'src'}|{PREFIX}|5|2|1.35|hash and percent",
+                            "--cand", f"v1/baseline|{t / 'src'}|{PREFIX}|5|2|1.35|slash"], capture_output=True, text=True)
+        ps = (out_s / "index.html").read_text() if r.returncode == 0 else ""
+        ms = re.search(r"const DATA=(\[.*?\]);const TICK_MS", ps, re.S)
+        ds = json.loads(ms.group(1)) if ms else []
+        s_paths = [p for c in ds for v in c["views"].values() for pair in v for p in pair]
+        expect("candidate names with # / % keep display names and use URL/path-safe asset paths",
+               r.returncode == 0 and [c["name"] for c in ds] == ["#1 baseline (100%)", "v1/baseline"]
+               and bool(s_paths)
+               and all(not any(ch in p for ch in "#?%") and p.count("/") == 1 and (out_s / p).is_file() for p in s_paths),
+               r.stdout + r.stderr + str(s_paths[:2]))
 
         (t / "src" / f"{PREFIX}3_south.png").unlink()
         r = subprocess.run([sys.executable, str(TOOL), "--out", str(t / "page2"), "--title", "T",

@@ -71,8 +71,9 @@ def build(out: Path, title: str, intro: str, cands: list[dict]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     human, hm, hoff = SP.human_sprite(SP.SCENE_PPC)
     data = []
-    for c in cands:
-        src, d = Path(c["dir"]), out / c["name"]
+    for idx, c in enumerate(cands):
+        slug = f"c{idx}"
+        src, d = Path(c["dir"]), out / slug
         if d.exists():
             shutil.rmtree(d)
         d.mkdir()
@@ -88,7 +89,7 @@ def build(out: Path, title: str, intro: str, cands: list[dict]) -> None:
                 f1, f2 = f"{facing}_{i}.png", f"{facing}_{i}_scale.png"
                 full(png, mirror).save(d / f1)
                 scene(png, c["cells"], human, hm, hoff, mirror).save(d / f2)
-                files.append([f"{c['name']}/{f1}", f"{c['name']}/{f2}"])
+                files.append([f"{slug}/{f1}", f"{slug}/{f2}"])
             views[facing] = files
         ticks = engine_ticks(c["frames"], c["ticks"])
         side = Image.open(src / f"{c['prefix']}1_east.png").width
