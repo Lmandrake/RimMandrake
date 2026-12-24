@@ -4090,48 +4090,62 @@ def _sr_list(node):
     return False
 
 
+def call_site_file(rel):
+    """True when the census reads the file `rel` (relative to src/RimMandrake): a .py that is no test."""
+    *dirs, f = rel.split("/")
+    return (f.endswith(".py") and not (f.startswith("selftest") or f.startswith("test_") or f.endswith("_accept.py"))
+            and not any(x.startswith(".") or x == "__pycache__" for x in dirs))
+
+
+def sites_in(rel, text):
+    """-> the call_sites rows of one file's text; [] when it does not parse. The style door reads a changed file here."""
+    import ast
+    import warnings
+    if "systemd" not in text:   # no literal can name systemd-run: not parsed (8.3 s -> under 1 s for the tree;
+        return []               # "systemd" also meets a literal split as "systemd-" "run")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return []
+    out = []
+
+    def visit(node, fn):
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                visit(ch, ch.name)
+                continue
+            if _sr_list(ch):
+                k = "%s:%s" % (rel, fn)
+                why = ("not pipeline: " + NOT_PIPELINE[rel] if rel in NOT_PIPELINE else
+                       "bookkeeping: " + BOOKKEEPING[k] if k in BOOKKEEPING else
+                       "UNROUTED: starts a unit without control.launch_unit")
+                out.append({"file": rel, "func": fn, "line": ch.lineno, "col": ch.col_offset,
+                            "routed": not why.startswith("UNROUTED"), "why": why})
+            visit(ch, fn)
+    visit(tree, "<module>")
+    return out
+
+
 def call_sites(root=None):
     """-> [{"file", "func", "line", "col", "routed" (bool), "why"}] for every list literal whose first element is
     systemd-run in every non-test .py under `root` (src/RimMandrake). Routed only when NOT_PIPELINE or BOOKKEEPING names
     it; the selftest fails on any routed=False."""
-    import ast
-    import warnings
     root = root or os.path.join(REPO, "src", "RimMandrake")
     out = []
     for d, _dirs, files in os.walk(root):
-        parts = os.path.relpath(d, root).split(os.sep)
-        if any(x.startswith(".") and x != "." for x in parts) or "__pycache__" in parts:
-            continue
         for f in files:
-            if not f.endswith(".py") or f.startswith("selftest") or f.startswith("test_") or f.endswith("_accept.py"):
-                continue
             path = os.path.join(d, f)
             rel = os.path.relpath(path, root).replace(os.sep, "/")
+            if not call_site_file(rel):
+                continue
             try:
                 with open(path, encoding="utf-8") as fh:
                     text = fh.read()
-                if "systemd" not in text:   # no literal can name systemd-run: not parsed (8.3 s -> under 1 s for the
-                    continue                # tree; "systemd" also meets a literal split as "systemd-" "run")
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    tree = ast.parse(text)
-            except (OSError, SyntaxError, ValueError):
+            except (OSError, ValueError):
                 continue
-
-            def visit(node, fn):
-                for ch in ast.iter_child_nodes(node):
-                    if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        visit(ch, ch.name)
-                        continue
-                    if _sr_list(ch):
-                        k = "%s:%s" % (rel, fn)
-                        why = ("not pipeline: " + NOT_PIPELINE[rel] if rel in NOT_PIPELINE else
-                               "bookkeeping: " + BOOKKEEPING[k] if k in BOOKKEEPING else
-                               "UNROUTED: starts a unit without control.launch_unit")
-                        out.append({"file": rel, "func": fn, "line": ch.lineno, "col": ch.col_offset,
-                                    "routed": not why.startswith("UNROUTED"), "why": why})
-                    visit(ch, fn)
-            visit(tree, "<module>")
+            out += sites_in(rel, text)
     return out
 
 

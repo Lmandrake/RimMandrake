@@ -24,6 +24,9 @@ scope, with the lint's own rules and allowlist as the candidate holds them:
   launches          launch_permissions.launch_scan (changed launch files: --effort and a job_title title; a
                     changed FOLLOWED module or a launch it cannot read owes the whole row)
   source escapes    selftest_source_escapes.warns (changed .py files compile with no SyntaxWarning; its probe first)
+  call sites        control.sites_in (changed src/RimMandrake .py files: a systemd-run call on neither list of control.py)
+  work starters     work_starters.start_calls (changed rimflow and Utils .py files; a start that NOT_STARTERS does not
+                    name runs the census here, and the faults of the changed files are this lint's)
 
 A change that edits a lint's own code or its list cannot be judged file by file: that lint is OWED its whole-tree row,
 which the door then runs with no deadline (publish._STYLE["whole"]). The could-not-look lint is not here: it reports in
@@ -334,6 +337,39 @@ def source_escapes(repo, changed):
     return out
 
 
+SRC = "src/RimMandrake/"
+
+
+def call_sites(repo, changed):
+    """control.call_sites on the changed files: a systemd-run call that neither control.launch_unit makes nor a list of
+    control.py names. control is imported only when a changed file says systemd."""
+    texts = {p: _text(repo, p) for p in changed if p.startswith(SRC) and p.endswith(".py") and _exists(repo, p)}
+    texts = {p: t for p, t in texts.items() if "systemd" in t}
+    if not texts:
+        return []
+    L = _imp("control", RIMFLOW)
+    return ["%s:%d: %s() %s" % (p, s["line"], s["func"], s["why"]) for p, t in sorted(texts.items())
+            if L.call_site_file(p[len(SRC):]) for s in L.sites_in(p[len(SRC):], t) if not s["routed"]]
+
+
+def work_starts(repo, changed):
+    """work_starters.census for the changed files. Most changes make no start call, or one that NOT_STARTERS names, and
+    build no call graph; else the census (14 s) says whether a starter on the list reaches the call."""
+    mine = [p[len(SRC):] for p in changed if p.startswith((R, U)) and p.endswith(".py") and _exists(repo, p)]
+    if not mine:
+        return []
+    L = _imp("work_starters", RIMFLOW)
+    try:
+        g = L.Graph(os.path.join(repo, SRC.rstrip("/")))
+        if not any("%s::%s" % (rel, q) not in L.NOT_STARTERS for rel in mine
+                   if rel in g.paths and rel not in L.NOT_STARTERS for q, _line, _what in L.start_calls(g, rel)):
+            return []
+        bad = L.census(g.root, graph=g)
+    except L.Unreadable as e:
+        raise OSError("the census of work starters could not look: %s" % e)
+    return [SRC + b for b in bad if b.split(":", 1)[0] in mine]
+
+
 def def_dump(repo, changed):
     L = _imp("lint_def_existence")
     baseline = os.path.join(repo, os.path.relpath(L.BASELINE, L.REPO))
@@ -398,6 +434,15 @@ LINTS = (
     Lint("source escapes", [], [U + "selftest_source_escapes.py"], source_escapes,
          "write the backslash as a raw string (r\"...\") or double it, or repair the syntax the compiler names",
          [U + "selftest_source_escapes.py"], ("*.py",)),
+    # two censuses of the programs that start a unit or a run (selftests of 40 s and 35 s): the door deferred them, and a
+    # new start call went red on main again and again (tip_red-20261224052216); the changed files are read here
+    Lint("call sites", [], [], call_sites,
+         "start the unit through control.launch_unit, or name the file in control.NOT_PIPELINE (or the function in "
+         "control.BOOKKEEPING) with its reason (src/RimMandrake/rimflow/control.py)", [R + "selftest_control.py"],
+         ("src/RimMandrake/*.py",)),
+    Lint("work starters", [], [R + "work_starters.py"], work_starts,
+         "name it in STARTERS or NOT_STARTERS of src/RimMandrake/rimflow/work_starters.py",
+         [R + "selftest_work_starters_census.py"], (R + "*.py", U + "*.py")),
     Lint("boundary check", [U + "boundary_check.py"],
          [U + "boundary_check.py", U + "shared_lists.py", U + "boundary_pages.d/"], boundary,
          "give each promise a test of its name that main() runs, or mark it `(PLANNED: <ITEM>)`"),

@@ -66,7 +66,7 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/Utils/launch_per
         "src/RimMandrake/Utils/proof_restore_check.py", "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py",
         "src/RimMandrake/rimflow/selftest_retired_era_gone.py", "src/RimMandrake/rimflow/selftest_retired_word_gone.py",
         "src/RimMandrake/rimflow/era_text.py", "src/RimMandrake/Utils/selftest_one_path_seam.py",
-        "src/RimMandrake/Utils/selftest_source_escapes.py"]
+        "src/RimMandrake/Utils/selftest_source_escapes.py", "src/RimMandrake/rimflow/work_starters.py"]
 # each lint: its fixture selftest and its whole-tree run (the lint's own row)
 ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
            ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
@@ -316,10 +316,10 @@ def t_name_rules_judge_the_changed_files():
 
 def t_a_change_reader_that_cannot_look_owes_its_row():
     """style-lints-judge-the-changes-own-files: a reader whose whole-tree row is selected only by its own files (restore,
-    live settings, retired era, retired word, one path seam, biome twins, launches, source escapes) that cannot look leaves its row OWED at this
+    live settings, retired era, retired word, one path seam, biome twins, launches, source escapes, call sites, work starters) that cannot look leaves its row OWED at this
     door (WHOLE), so the change is read by the whole row instead of by nothing."""
     picked = [x for x in SD.LINTS if not x.rows]
-    check(len(picked) == 8 and all(x.whole and x.scope for x in picked),
+    check(len(picked) == 10 and all(x.whole and x.scope for x in picked),
           "each change reader names the row it stands in for and the paths it reads", [(x.name, x.whole) for x in picked])
     saved = [(x, x.judge) for x in picked]
 
@@ -333,7 +333,7 @@ def t_a_change_reader_that_cannot_look_owes_its_row():
         for x, j in saved:
             x.judge = j
     owed = {row for _n, row in res["whole"]}
-    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 8,
+    check(owed == {r for x in picked for r in x.whole} and len(res["unread"]) == 10,
           "a reader that cannot look owes its whole-tree row, and says it could not look", res)
 
 
@@ -1028,8 +1028,49 @@ def t_the_selftest_preserves_the_inherited_rm_root():
               (before, after, r.stdout, r.stderr))
 
 
+def t_unit_starts_read_on_the_change():
+    """style-lints-judge-the-changes-own-files, call sites and work starters: a new systemd-run call in a file that neither
+    list names went red on main after the door deferred both censuses (door_cgroup.py, tip_check.py, design_triage.py at
+    f0a1d22a94a, tip_red-20261224052216). The style door reads the changed files with the two censuses' own rules."""
+    plant = "src/RimMandrake/Utils/zz_unit_probe.py"
+    path = os.path.join(REPO, plant)
+    src = 'import subprocess\n\n\ndef main():\n    subprocess.run(["systemd-run", "--user", "true"], timeout=60)\n'
+    real_text, real_exists = SD._text, SD._exists
+    CT, WS = SD._imp("control", SD.RIMFLOW), SD._imp("work_starters", SD.RIMFLOW)
+    if os.path.exists(path):
+        raise RuntimeError("%s exists: the plant would hide it" % path)
+    real_files = WS.files
+    with tempfile.TemporaryDirectory() as d:
+        probe = os.path.join(d, "zz_unit_probe.py")
+        with open(probe, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        SD._text = lambda repo, rel: src if rel == plant else real_text(repo, rel)
+        SD._exists = lambda repo, rel: rel == plant or real_exists(repo, rel)
+        WS.files = lambda root: dict(real_files(root), **{"Utils/zz_unit_probe.py": probe})
+        try:
+            red = SD.judge(REPO, [plant])["red"]
+            check(len([x for x in red if x.startswith("REPAIR: call sites: %s:5: main() UNROUTED" % plant)]) == 1,
+                  "a changed file with an unlisted systemd-run call is a call sites REPAIR line", red)
+            check(len([x for x in red if x.startswith("REPAIR: work starters: %s:5 main() starts work" % plant)]) == 1,
+                  "the same file is a work starters REPAIR line", red)
+            CT.NOT_PIPELINE["Utils/zz_unit_probe.py"] = WS.NOT_STARTERS["Utils/zz_unit_probe.py"] = "a planted probe"
+            red = SD.judge(REPO, [plant])["red"]
+            check(not [x for x in red if "call sites" in x or "work starters" in x],
+                  "the file named on both lists is green", red)
+        finally:
+            SD._text, SD._exists, WS.files = real_text, real_exists, real_files
+            CT.NOT_PIPELINE.pop("Utils/zz_unit_probe.py", None)
+            WS.NOT_STARTERS.pop("Utils/zz_unit_probe.py", None)
+    listed = "src/RimMandrake/Utils/design_triage.py"
+    red = SD.judge(REPO, [listed])["red"]
+    check(not [x for x in red if "call sites" in x or "work starters" in x], "a listed file of the tree is green", red)
+    res = SD.judge(REPO, ["src/RimMandrake/rimflow/work_starters.py"])
+    check(("work starters", "src/RimMandrake/rimflow/selftest_work_starters_census.py") in res["whole"],
+          "a change to the starters list owes the whole census", res)
+
+
 def main():
-    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_source_escapes_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_a_census_lint_judges_the_changed_files, t_the_trap_lint_judges_the_changed_files, t_whole_tree_audits_judge_the_changed_files, t_name_rules_judge_the_changed_files, t_a_change_reader_that_cannot_look_owes_its_row, t_biome_twins_read_on_the_change, t_launches_read_on_the_change, t_source_escapes_read_on_the_change, t_unit_starts_read_on_the_change, t_an_inputs_only_row_is_not_picked_by_the_import_graph, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,

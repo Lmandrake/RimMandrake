@@ -65,7 +65,9 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   scan for `--effort` and a `job_title` title, where a change to a module the launches call into owes the whole row
   (`t_launches_read_on_the_change`); and the source escapes compile (`selftest_source_escapes.py`, every tracked `.py`
   with SyntaxWarning as an error: 5.3 s at 661 doors 2026-12-14..20, never red), which compiles the changed `.py` files
-  after its probe (`t_source_escapes_read_on_the_change`). A change reader
+  after its probe (`t_source_escapes_read_on_the_change`); and the two censuses of start calls (`control.sites_in` and
+  `work_starters.census`: a new `systemd-run` call on neither list), whose selftests the door's budget deferred, so that
+  each new start call went red on main (`t_unit_starts_read_on_the_change`). A change reader
   that cannot look leaves the row it stands in for owed at that door, so the change is read whole instead of by nothing
   (`t_a_change_reader_that_cannot_look_owes_its_row`). Such a row, and a row that reads its named files only as text,
   is marked `inputs_only`: its inputs and its own file select it, never the import graph, which follows each file a
