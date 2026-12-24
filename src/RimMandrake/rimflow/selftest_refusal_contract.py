@@ -188,6 +188,34 @@ def store_and_counts(root, ops):
               "refused": 0, "verdicts": 1, "clauses": {}, "malformed": {}}, RC.counters()["items"]["ITEM_P"])
 
 
+def first_look_under_a_shared_item(root):
+    """2026-12-24: five droids' verdicts went in under one ledger item; four correct first looks read as repeats and
+    rang family:art_judge_brief (brief FAILED). The item id is the launcher's fact, so it is never the brief's fault."""
+    g = given(root)
+    RC.submit(good(item="ITEM_CAST"), g, now=1794006100)
+    v = good(item="ITEM_CAST", sha="droid2")
+    v["refusals"][0]["new_since"] = "first"
+    rs = [RC.submit(v, g, now=1794006200 + i) for i in range(4)]
+    check("shared item: 'first' after another subject's refusal is refused with its REPAIR",
+          all(not r["ok"] and any("REPAIR:" in e and "ITEM_CAST:<subject>" in e for e in r["errors"]) for r in rs),
+          rs[0]["errors"])
+    check("shared item: it counts nothing against the brief and rings no alarm",
+          not any(r["alarms"] for r in rs) and not RC.counters()["items"]["ITEM_CAST"]["malformed"], rs[-1]["alarms"])
+    own = dict(v, item="ITEM_CAST:droid2")
+    r = RC.submit(own, g, now=1794006300)
+    check("shared item: the REPAIR works, the same verdict under its own id is counted", r["ok"] and r["counted"], r)
+    # must still ring: a verdict with a fault of the judge's own beside 'first', and a judge that leaves new_since out
+    for name, item, edit in (("another fault beside 'first'", "ITEM_CAST2", {"would_pass": "insufficient"}),
+                             ("new_since left out", "ITEM_CAST3", {"new_since": ""})):
+        RC.submit(good(item=item), g, now=1794006400)
+        b = copy.deepcopy(dict(v, item=item))
+        b["refusals"][0].update(edit)
+        rs = [RC.submit(b, g, now=1794006500 + i) for i in range(2)]
+        check("shared item: %s still alarms the family" % name,
+              [a["subject"] for a in rs[1]["alarms"]] == ["family:scene_look"], rs[1])
+        RC.clear("family:scene_look", "test reset")
+
+
 def families(root):
     g = given(root)
     os.environ["RM_REFUSAL_DIR"] = os.path.join(root, "fam")
@@ -475,6 +503,7 @@ def main():
             os.environ.update(RM_JUDGE_CALIBRATION=os.path.join(root, "cal.json"), RM_CALIBRATION_ROOT=root)
             malformed(root)
             store_and_counts(root, ops)
+            first_look_under_a_shared_item(root)
             families(root)
             advisory(root)
             cli(root)

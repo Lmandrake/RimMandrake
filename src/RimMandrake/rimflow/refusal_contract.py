@@ -28,7 +28,9 @@ answers a repeat (same item, clause, criterion hash, evidence content and sha) f
   the 4th refused verdict on one item            -> the item's alarm row; may_judge(item) reads False until it is cleared
                                                     (no production caller asks may_judge: the alarm TELLS, it blocks
                                                     nothing; maturation_advance is pinned alarm-only, FAMILY_TUNING)
-  a 2nd malformed verdict from one brief         -> the family's alarm row (brief FAILED)
+  a 2nd malformed verdict from one brief         -> the family's alarm row (brief FAILED); a verdict whose only fault is
+                                                    `first` on an item refused before is refused with its REPAIR and not
+                                                    counted (two subjects under one item id: the launcher's fault)
   a family refusing >70% of its last 20, or all of its last 8 across >=3 items -> the family's alarm row
 
     python3 src/RimMandrake/rimflow/refusal_contract.py check <verdict.json> [--given <given.json>]   errors, exit 1
@@ -208,6 +210,10 @@ FIELDS = ("clause", "criterion_hash", "evidence", "observed", "would_pass", "sma
 VERDICTS = ("sound", "flawed", "unattainable")
 COSTS = ("edit", "rerun", "new instrument", "owner")
 NON_REFUSAL_BUCKETS = ("could_not_look", "later_stage", "bar_flawed")
+# The item id is the launcher's fact, not the judge's. 2026-12-24: five droids went in under one ledger item, and four
+# correct first looks read as repeats and rang brief FAILED. A verdict whose only fault is this one is refused with its
+# REPAIR and counts nothing against the brief.
+FIRST_AGAIN = "new_since 'first' after the item's first refusal"
 NEW_SINCE = ("unfixed", "changed", "regression")       # each as "<tag>:<what>"; or the bare "late"
 # Phrases that say a thing failed without saying what would pass. A would_pass/smallest_fix left with fewer than
 # MIN_WORDS content words once these and the stopwords are struck is empty.
@@ -494,7 +500,10 @@ def check(verdict, given=None, prior=0):
         if prior and not ns:
             errs.append("%s: new_since is required after the item's first refusal" % where)
         elif prior and ns == "first":
-            errs.append("%s: new_since 'first' after the item's first refusal (%d counted before)" % (where, prior))
+            errs.append("%s: %s (%d counted before). REPAIR: when this is the first look at another subject of the "
+                        "same ledger item, set the verdict's item to '%s:<subject>' and submit again; when it is a "
+                        "later look at the same subject, set new_since to unfixed:<clause>, changed:<input>, "
+                        "regression:<clause> or late" % (where, FIRST_AGAIN, prior, verdict.get("item")))
         elif ns and ns not in ("first", "late") and not (ns.split(":", 1)[0] in NEW_SINCE and ns.split(":", 1)[1:]
                                                          and ns.split(":", 1)[1].strip()):
             errs.append("%s: new_since %r is not unfixed:<clause>, changed:<input>, regression:<clause> or late"
@@ -683,7 +692,7 @@ def submit(verdict, given=None, now=None):
         if res["errors"]:
             stored.update(kind="malformed", errors=res["errors"], verdict=verdict)
             res["pointer"] = store(stored)
-            if item and fam:
+            if item and fam and not all(FIRST_AGAIN in e for e in res["errors"]):
                 it["malformed"][fam] = it["malformed"].get(fam, 0) + 1
                 if it["malformed"][fam] >= CS.setting("judge.malformed_limit"):
                     _write(counters_path(), c)

@@ -64,7 +64,10 @@ Length is not a test, because padding is easy.
 
 A verdict that fails the check is **refused itself**. It does not count against the item, the builder is not sent back, and
 the judge is re-run once with the check's error list. A second malformed verdict from the same brief marks the brief
-FAILED in calibration (§5) and raises the alarm in §3.
+FAILED in calibration (§5) and raises the alarm in §3. One fault is not the brief's: `new_since` `first` on an item that
+was refused before, with no other fault. The item id comes from the launcher, and one ledger item can cover many subjects.
+`submit` refuses that verdict with a `REPAIR:` line (one id for each subject, `<ledger item>:<subject>`) and counts nothing.
+Enforced by: `src/RimMandrake/rimflow/selftest_refusal_contract.py` (`first_look_under_a_shared_item`).
 
 ## 2. The criteria-repair route
 
