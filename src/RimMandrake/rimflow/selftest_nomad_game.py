@@ -36,8 +36,10 @@ for _p in (UTILS, HERE):
         sys.path.insert(0, _p)
 
 SSH = r'''
-import os, signal, subprocess, sys, time
+import json, os, signal, subprocess, sys, time
 box, opts, cmd = sys.argv[1], sys.argv[2:-1], sys.argv[-1]
+with open(os.path.join(box, "ssh.log"), "a") as f:
+    f.write(json.dumps(opts + [cmd]) + "\n")
 away = os.path.join(box, "away")
 if os.path.exists(away):
     sys.stderr.write("ssh: connect to host nomad port 22: Operation timed out\n"); sys.exit(255)
@@ -190,7 +192,7 @@ def fresh():
             os.kill(k["keeper"]["pid"], signal.SIGKILL)
         except OSError:
             pass
-    for f in ("up", "calls.log", "home/lease", "home/guard.log"):
+    for f in ("up", "calls.log", "ssh.log", "home/lease", "home/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -322,15 +324,18 @@ def t_a_start_copies_only_what_changed():
     fresh()
     claim()
     write(os.path.join(J, "DRIVER_LOCK.json.queue", "waiter.json"), "{}")
+    write(os.path.join(J, "Player.log"), "old log\n")
     rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
     check(rc == 0 and "bridge up" in text, "NomadH1 starts", text)
     rw = os.path.join(BOX, "rw")
     check(read(os.path.join(rw, "game/Mods/Mine/a.xml")) == "one" and "copied" in text, "the first start copies the game", text)
     have = {os.path.relpath(os.path.join(d, f), rw) for d, _s, fs in os.walk(rw) for f in fs}
-    check(not [x for x in have if "DRIVER_LOCK" in x or "DefDump" in x or "bridge_token" in x or "nomad_" in x],
-          "the lock and Archmagi's own files stay on Archmagi", have)
+    check(not [x for x in have if "DRIVER_LOCK" in x or "DefDump" in x or "bridge_token" in x or "nomad_" in x
+               or (os.path.basename(x).startswith("Player") and x != "save/Logs/Player.log")],
+          "the lock, the log and Archmagi's own files stay on Archmagi", have)
     tok = GI.read_token("j")
-    check(read(os.path.join(rw, "token")) == tok and tok not in text + read(os.path.join(BOX, "calls.log")),
+    check(read(os.path.join(rw, "token")) == tok
+          and tok not in text + read(os.path.join(BOX, "calls.log")) + read(os.path.join(BOX, "ssh.log")),
           "the password reaches the container in the copy and stands in no command")
     GI.stop(name="j")
     write(os.path.join(J, "game/Mods/Mine/b.xml"), "two")
@@ -340,6 +345,9 @@ def t_a_start_copies_only_what_changed():
     text = GI.launch("j")[1]
     sent = int(text.split("copied ", 1)[1].split(" ", 1)[0])
     check(sent <= 4 and "deleted 1 there" in text, "the next start sends the new file, the lists and no more", text)
+    have = {os.path.relpath(os.path.join(d, f), rw) for d, _s, fs in os.walk(rw) for f in fs}
+    check(not [x for x in have if os.path.basename(x).startswith("Player") and x != "save/Logs/Player.log"],
+          "the log stays on Archmagi on the next start too", have)
     check(not os.path.exists(os.path.join(rw, "game/Mods/Mine/a.xml")) and read(os.path.join(rw, "game/Mods/Mine/b.xml")) == "two"
           and os.stat(os.path.join(rw, "game/RimWorld")).st_ino == keep, "the mod folder there is the one here")
 
@@ -367,6 +375,7 @@ def t_a_stop_brings_back_what_the_game_wrote():
     until(lambda: read(os.path.join(BOX, "rw/save/Config/ModsConfig.xml")) == "game\n")
     time.sleep(1.1)
     write(os.path.join(J, "Config/ModsConfig.xml"), "Archmagi's new list")
+    write(os.path.join(BOX, "rw/save/Config/ModsConfig.xml"), "game later\n", time.time() + 5)
     text = GI.stop(name="j")[1]
     check(read(os.path.join(J, "Saves/made_in_play.rws")) == "played\n" and read(os.path.join(J, "Config/Prefs.xml")) == "<PrefsData>game</PrefsData>\n",
           "the save and the setting of the game are here", text)
@@ -409,14 +418,27 @@ def t_no_hold_no_game_on_the_mac():
           (mac(), N._load(N.SESSION), read(os.path.join(BOX, "home/guard.log"))))
 
 
+def rimtest_calls():
+    calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
+    bad = [c for c in calls if not (c[:3] == ["docker", "--context", "colima-rimtest"] or c == ["colima", "list", "--json"]
+                                    or (c[0] == "colima" and c[2:4] == ["-p", "rimtest"]))]
+    return calls, bad
+
+
 def t_the_guard_stops_the_game_when_archmagi_is_gone():
     fresh()
     up()
     ses = N._load(N.SESSION)
+    before = len(read(os.path.join(BOX, "calls.log")).splitlines())
     os.kill(N._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
     check(until(lambda: "does not answer" in GL.query("j")["line"], 3), "a dead keeper reads as no connection", GL.query("j")["line"])
     check(until(lambda: mac() == (False, False), 20), "no sign of life: the guard stops both", mac())
     check(until(lambda: ses["session"] in read(os.path.join(BOX, "home/guard.log"))), "it writes what it did")
+    calls, bad = rimtest_calls()
+    guard_calls = calls[before:]
+    check(not bad and ["colima", "stop", "-p", "rimtest"] in guard_calls
+          and any(c[:4] == ["docker", "--context", "colima-rimtest", "stop"] for c in guard_calls),
+          "the guard's commands name rimtest too", (bad, guard_calls))
     # a later start: the old guard sees another session in the lease and ends, and the game goes on
     write(os.path.join(BOX, "up"), "")
     write(os.path.join(BOX, "home/lease"), "later 1\n")
@@ -429,9 +451,7 @@ def t_only_the_profile_rimtest_is_touched():
     fresh()
     up()
     GL.release("NomadH1")
-    calls = [json.loads(x) for x in read(os.path.join(BOX, "calls.log")).splitlines()]
-    bad = [c for c in calls if not (c[:3] == ["docker", "--context", "colima-rimtest"] or c[1:] == ["list", "--json"]
-                                    or (c[0] == "colima" and c[2:4] == ["-p", "rimtest"]))]
+    calls, bad = rimtest_calls()
     check(len(calls) > 8 and not bad, "every command names rimtest", bad)
     first = next(c for c in calls if c[:2] == ["colima", "start"])
     check({"--activate=false", "--ssh-config=false"} <= set(first), "the start leaves the user's docker and ssh settings alone",
