@@ -1,0 +1,1 @@
+To fetch a Steam depot of an owned game from a script, run steam.exe with +download_depot <app> <depot> <manifest>: the running signed-in Steam takes the order with no typing in its console, writes the progress to logs/console_log.txt and the files to steamapps/content; its window comes to the front, so minimize it after (2026-12-23, six RimWorld Linux depots).
