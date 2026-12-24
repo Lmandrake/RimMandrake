@@ -145,6 +145,16 @@ At the final painting, in its game-up phase, before the save:
 5. Generate one map on a tile of each landmark: its walls are the landmark's `stones_now` from `geo_landmarks.csv`.
 Never stamp the Rust Cathedral or a sea tile; the frozen list excludes them.
 
+## Paint list addition 2026-12-24 — vents by the canon page (`design/canon_pages/geysers_and_vents.md`)
+
+Read in `world/paint_inputs_2026-10-20/ASHKARR_WORLDMAP_mutators.csv`. The biome defs already give these tiles no geyser;
+the tile's own page on the world map would still promise one. At the final painting, compare every vent and geyser
+mutator with that page's table, and take these off:
+- `HotSprings` on four Abyss tiles (9023, 9777, 9781, 20727): past the terminator, where nothing geothermal stands. This
+  one also lays warm pools on the map.
+- `SteamGeysers_Increased` on tile 70 (the Stillsand), 8153 (the Pyrelands) and 10527 (the Rot).
+- `VEE_DeadlifeVents` on ten tiles (48, 220, 138, 216, 2373 to 2377, 2380): no vent raises the dead.
+
 ## facts from the 2026-08-21 paint rehearsal, for the one paint (its file was deleted 2026-11-23)
 
 The full text: `git show de64ce0db7:infrastructure/state/WORLDPAINT_REHEARSAL.md`. What the paint must remember:
