@@ -1,0 +1,578 @@
+{
+ "page": "the_ship.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The hull was Kolyska, \"Cradle\": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]",
+   "sources": {
+    "SHIP:5-7": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The hull was **`Kolyska`** — \"Cradle\" — a Rakatan **initiator**, one of the",
+      "vessels that made this world habitable, squatting dead in a Hutt discard yard",
+      "since before the Cartel had a name for the sand. The Jawa rename it"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Jawa name it The Utinni the moment they take it: the cry raised when salvage is found. Every text that the player reads says The Utinni. [SHIP:7-11]",
+   "sources": {
+    "SHIP:7-11": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "since before the Cartel had a name for the sand. The Jawa rename it",
+      "**`The Utinni`** the moment they take it — the cry raised when salvage is",
+      "found; the grandest find there could ever be; a people who name a ship after",
+      "the noise they make on finding something have told you their whole theology in",
+      "one word. Every player-facing string uses *The Utinni*, already applied in the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The old name lives on only inside the hull. The one voice aboard that still says Kolyska is the Narrator, with no feeling about it. [SHIP:12-14]",
+   "sources": {
+    "SHIP:12-14": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
+      "nursery, and the Cradle-Mind, *which never accepted the rename*: the only voice aboard that still says Kolyska is the Narrator, the old",
+      "mind's remnant — with no mood about it, the old name simply kept."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:203-205]",
+   "sources": {
+    "HIST:203-205": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "The ship is a Forsaken **initiator** — one of the vessels that started this",
+      "world (`06_the_ship.md`). Every ruin is her people's; a woken sleeper who sees",
+      "her sees an initiator with the wrong crew aboard."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Jawa got an ancient Rakatan persona core in trade, patterned a Jawa mind onto it so that it would obey Jawa, and installed it over the ship's own ancient computer. The Jawa gods came with the pattern and run there as persons. [SHIP:18-22]",
+   "sources": {
+    "SHIP:18-22": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The Jawa acquired an ancient persona core in trade. It is **Rakatan**. They",
+      "patterned a Jawa mind onto it so it would obey Jawa commands, installed it over",
+      "the ship's own ancient computer — **and the Jawa gods came with the pattern, as",
+      "running personas.** Jawa superstition is load-bearing: pattern a Jawa mind and",
+      "the gods do not get left behind; they instantiate. And the ship fits them"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No self stands above the nine. Any one voice for the whole ship with moods, any description of itself, any \"my other selves\" is forbidden. [SHIP:26] [SHIP:38-39]",
+   "sources": {
+    "SHIP:26": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**🔴 There is no \"and yet I am me.\"** No integrating self. What speaks above the"
+     ]
+    },
+    "SHIP:38-39": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "and neither will remember or accept that the other spoke. Forbidden: any",
+      "unified voice with moods, any self-description, any \"my other selves.\" The crew"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A talk with the ship is a talk with whoever answered. Ask twice and another god may answer, and neither will accept that the other spoke. [SHIP:36-38]",
+   "sources": {
+    "SHIP:36-38": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "thing in the walls calls itself nothing. A conversation with the ship is a",
+      "conversation with whoever answered; ask twice and a different god may take it,",
+      "and neither will remember or accept that the other spoke. Forbidden: any"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Cradle-Mind\" is the crew's name for the thing in the walls. To the crew it is the temple where all nine can be heard. [SHIP:35-36] [SHIP:39-41]",
+   "sources": {
+    "SHIP:35-36": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "them. \"The Cradle-Mind\" is the CREW's name for the thing in the walls; the",
+      "thing in the walls calls itself nothing. A conversation with the ship is a"
+     ]
+    },
+    "SHIP:39-41": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "unified voice with moods, any self-description, any \"my other selves.\" The crew",
+      "name no landlord: to them the Cradle-Mind is the temple where all nine are",
+      "audible, and Ohm — the machine-god — is one tenant of nine, not the ship and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each god wants to grow into the ship as his own body, in the presence of the other eight: one hull, nine claimants. [SHIP:44-45]",
+   "sources": {
+    "SHIP:44-45": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**Each god seeks to grow into THEIR body — the ship — in the presence of the",
+      "other eight. One hull, nine claimants. That is the campaign arc.** The old"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Under the nine, the Cradle's first purpose still runs: make a planet habitable. Nine gods want the ship; the ship wants the planet. [SHIP:48-51]",
+   "sources": {
+    "SHIP:48-51": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "security. Beneath",
+      "them runs the tenth strand: the Cradle's own initiator purpose, still",
+      "executing — *make a planet habitable* — pointed at the world outside the hull.",
+      "Nine gods want the ship; the ship wants the planet. And below even that, a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Near Rakatan vaults or salvage, something under the gods relaxes, as in comfort, and it draws the ship toward the vaults. [SHIP:51-54]",
+   "sources": {
+    "SHIP:51-54": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "Nine gods want the ship; the ship wants the planet. And below even that, a",
+      "kinship it cannot explain: near Rakatan vaults or salvage, something in the",
+      "substrate **relaxes** — not warning, comfort — and it draws the ship toward",
+      "the vaults. The gods are Jawa; the floor they stand on is not."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "She still receives on dead Rakatan frequencies that nobody else listens on. On them she hears the mind under the Rust Cathedral at work. She alone in the world knows that it is alive, and her word is what lets the clan onto its ground. [SHIP:56-63]",
+   "sources": {
+    "SHIP:56-63": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**She is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,",
+      "`cathedral_concealment_arc_spec.md`]: *\"She knows, because she can 'feel'",
+      "(receive) the Ratakan transponder working on frequencies no longer used.\"* The",
+      "substrate under the nine still listens on the Rakatan transponder band nobody",
+      "else alive listens on, and on it she hears the mind under the Rust Cathedral's",
+      "plates working. That is HOW she alone, of everyone in-world, knows it is alive",
+      "(the knowledge gate's sole exception), and why her vouching is what lets the",
+      "clan onto its ground (`03_deep_history.md` §The Rust Cathedral). It is the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "That knowledge shows only in what she does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]",
+   "sources": {
+    "SHIP:65-67": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "hardware answering Rakatan hardware. In v1 it surfaces only as what she",
+      "DOES — receivers turned to a frequency the crew cannot hear, a mark put on",
+      "every screen, hatches left open — never as a ship-voice (v1 has no talking"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship is a temple that remembers being whole. The crew learn the ancient story from the ship as events unfold. [SHIP:74-77] [SHIP:80-81]",
+   "sources": {
+    "SHIP:74-77": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**The temple remembers being whole** [owner 2026-08-29, canon.yml",
+      "cradle_memory]: the crew know the vessel is ancient, and the ANCIENT STORY is",
+      "learned from the ship as events unfold — it surfaces from the substrate's own",
+      "memory of when it was whole and one, a temple remembering wholeness while nine"
+     ]
+    },
+    "SHIP:80-81": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "The reveal channel for the Rakatan history is therefore the ship itself,",
+      "event-driven."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Her store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. She remembers that she was whole, not what she held. [SHIP:85-88]",
+   "sources": {
+    "SHIP:85-88": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "store is severely degraded — damaged and faded across the centuries, then",
+      "rudely overwritten by the kludged Jawa-mind core — a massive archive of",
+      "fragments and incomprehensible garbage. She remembers THAT she was whole,",
+      "not WHAT she held. Each urn read into her (the Antiquities loop) offers"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each urn read into her lets a small part be rebuilt. The urns never hold her operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]",
+   "sources": {
+    "SHIP:88-92": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "not WHAT she held. Each urn read into her (the Antiquities loop) offers",
+      "pattern-matching and a reconstruction scaffold for a small portion, the way",
+      "random fragments of correct DNA reassemble on even a poor template. The urns",
+      "never encode her operating system, so nothing restored can ever overwrite",
+      "the Jawa-born gods — only the Rakatan racial/faction database regenerates."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "She forgets in two ways. Rooms sealed by trauma open when she recognises something: show her a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
+   "sources": {
+    "SHIP:96-100": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
+      "Memory-Core event (`ShipMemory` mod: show her a chained beast, or carry the",
+      "enemy in from the frozen place, and she remembers the war-containment",
+      "practice below her own decks); eroded archives open by RECONSTRUCTION —",
+      "urns, one piece at a time."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What returns only repairs her factory modules. It never builds new ones: \"Can't scale beyond ship... just restore it.\" [SHIP:102-104]",
+   "sources": {
+    "SHIP:102-104": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**Restoration, not manufacture** [owner 2026-09-04]: tech radiated from",
+      "integrations only ever REPAIRS her factory modules — never builds new ones.",
+      "\"Can't scale beyond ship... just restore it.\" The modules wake in a FIXED,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The modules wake in one fixed order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [SHIP:104-106]",
+   "sources": {
+    "SHIP:104-106": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "\"Can't scale beyond ship... just restore it.\" The modules wake in a FIXED,",
+      "fully authored order — Mill, Loom, Galley, Farm, Press, Machining Bay,",
+      "Apothecary, Assembler — because the urns lock what they unlock; each stage"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]",
+   "sources": {
+    "SWORDS:56-57": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "- 2026-09-03 (`src/RimUtinni/ShipMemory/About/About.xml`): \"I did not cut the anomaly content. I only cut the players",
+      "  ability to research that tech tree.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A memory, when it returns, is a page in a book with torn edges and no count. No sealed part of the hull opens with it. [SWORDS:147-149]",
+   "sources": {
+    "SWORDS:147-149": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "Three more questions were taken off his list by the judge before he saw the cards, and their written defaults stand",
+      "as decided: how often he speaks (one small remark a day at most, with a switch), a memory (a page in the book, torn",
+      "edges, no count, and no sealed part of the hull opens), and when a god is present (light and sound; no figure yet)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]",
+   "sources": {
+    "SHIP:120-122": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
+      "grav-engine core, plus one frozen enemy trophy (the parked carbonite mod's",
+      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The engine is the god: the shrine at the core is no figure of speech. [SHIP:122]",
+   "sources": {
+    "SHIP:122": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip stays a broken stump for ever. [SHIP:123-124]",
+   "sources": {
+    "SHIP:123-124": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "asymmetry as identity — the mandible arm visibly from a different wreck ·",
+      "**the dead prong** — one mandible tip stays a broken, unrepaired stump forever"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Running lights show the progress of repair: only restored wings glow. [SHIP:125-126]",
+   "sources": {
+    "SHIP:125-126": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "· **running lights as the repair progress bar** — only restored wings glow;",
+      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crew sleep in hammocks among the machines. Each pod has a small altar to its trade. Glyphs and tallies of raids are painted by the airlocks. [SHIP:126-128]",
+   "sources": {
+    "SHIP:126-128": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
+      "graffiti and clan glyphs — territory marks and raid tallies by the airlocks · **hammocks among the machines** — the crew sleeps in the",
+      "working guts, machine-dwelling as doctrine · heat vents that glow when the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]",
+   "sources": {
+    "XWORDS:67-68": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- \"It treats the grid of player lights as a tapestry to swirl patterns around creatively.\"",
+      "- \"Onboard the Utinni, the players don't change the color of the lights, the gods do.\""
+     ]
+    },
+    "XWORDS:80": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- Ledger, card, 2026-10-24 04:43Z: \"god-patterns cards 2026-10-23: Nine only on Utinni gravships (lore; off-Utinni = neutral player-selectable patterns, no gods); Sh'kaar stays visibly gold, Rekko bronze; Full is Full for dark gods, Gentle keeps floor; boundary = authored canon pairings, leader's shape elsewhere\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lights can go fully black with a small writhing motion left, so that it reads as meant and not as a power cut. [XWORDS:72]",
+   "sources": {
+    "XWORDS:72": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- \"Let it go absolutely black, but there will almost be a little motion, a little flickering, a writhing that lets you know that it's not a power outage. It's there for a reason. Figure it out. There will be other sources of light that aren't similarly controlled (holograms, lights that aren't recognized by the mod)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A landing is a moment of reset: of thought on what was left behind and where the clan now is. [XWORDS:74]",
+   "sources": {
+    "XWORDS:74": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- \"landing is a moment of RESET and contemplation of how/what was left and where they are now\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship flies in the first hours of the game. [SHIP:135-137]",
+   "sources": {
+    "SHIP:135-137": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**The ship flies in the first hours.** The alarm already sounds at the start;",
+      "the founders take fuel from ship husks, fix wiring and launch before they are",
+      "caught. The second launch comes after repair, by the player's choice"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Thrusters give all of its range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:138-139]",
+   "sources": {
+    "SHIP:138-139": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "[owner 2026-10-10, card 14b]. Range is entirely thrusters",
+      "(+10/+16 world tiles each); fuel is astrofuel at 5/tile. Engine numbers and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only the ship carries the crew to a sea floor and back. No single person dives or returns. [BIOMES:49] [XWORDS:37]",
+   "sources": {
+    "BIOMES:49": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **Only the gravship carries the player onto the sea floor and off it.** The ship flies to planet layer `RM_SeabedLayer`; no single pawn dives or returns. `RM_SeaDiveHatch` is retired and due for removal; do not build on it."
+     ]
+    },
+    "XWORDS:37": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- On the seas, the same day: \"the sea hatch might have been something from a previous build. Now the ship just flies to a new planetary layer called sea floor.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Everything on the hull is a building, installed like any other. There are no hull sockets. Any art on the ship must turn when the ship turns. [XWORDS:85] [XWORDS:84]",
+   "sources": {
+    "XWORDS:85": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-11-27 03:18Z: \"There are no 'hull sockets,' they are just buildings that get installed on the gravship like any other.\""
+     ]
+    },
+    "XWORDS:84": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-10-22 07:25Z: \"the player should defintely be able to rotate Reels or they can't go on a gravship. All art installable on a gravship MUST be able to rotate when the ship does.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The landing site is shown before the ship comes down; the ship never lands blind. [XWORDS:21-23]",
+   "sources": {
+    "XWORDS:21-23": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-09-12 16:08Z: \"when I tried to land my gravship in the right spot, fog of war and/or CAI were obscuring the whole map except for one tiny room in a large complex... so I was forced to land blind and crashed.\"",
+      "- 2026-09-12 16:14Z: \"let's work that ticket right now to completion\"",
+      "- 2026-09-12 19:14Z: \"it worked! Mark it as so.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship has a belly sounder, an acoustic scanner, that does something in every biome. It hears bands in the ground, then a test bore proves them; at a higher level of technology the bands name the ore. [XWORDS:27] [XWORDS:15]",
+   "sources": {
+    "XWORDS:27": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-09-30, typed on a question card: \"I like the belly sounder immensely and it should do something in every biome actually. Acoustic scanner.\""
+     ]
+    },
+    "XWORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- WHAT THE SHIP HEARS: \"1+2, where 2 is a higher level of tech\" (1 = bands, then a test bore; 2 = bands that name the ore.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's hoist is one device for moving cargo straight up and down, a part unique to this ship. Colonists may ride it awake. Fixed hoists stand in some sites, and players do not build those. [XWORDS:33] [XWORDS:36]",
+   "sources": {
+    "XWORDS:33": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-10-01, typed: \"Your idea for the hoist should be repurposed. Inhabited locations ijnhutt territories that are slave pits. You can sell any slave to the pit and the characters walk them over and lower them down the pit. Also has slaves already down there in an oubliette that cannot get out. Will also pay for unconscious beasts even if not tamed. Slave put fodder for the arenas. Could also have dungeon entrances that support this joist up and down. Now I'm wondering if we can have a universal cool new mechanic be the ships's houst. A cargo device that is universal for vertical cargo movement. Could be a unique gravship component in this campaign. Reuse it all over the place. Send this idea out for deep planning, then get gpt commentary on how to next it and all the differentnusefulnplot moments it might help in. I named two here. Could we even incorporate a lottery in the hutt trading areas like that cool old catapult idea from the ancients rimworld expansion mod in their vault? Replaced what you sent with items of similar value. Lots of possibilities here. Just have to be careful we don't get caught in endless animation development.\""
+     ]
+    },
+    "XWORDS:36": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- Cards, 2026-10-01 (the design's section 6): colonists may ride the hoist awake; a ship part, plus fixed hoists built into sites, and players do not build fixed hoists; the pit buys slaves, knocked-out beasts (tame or not) and unenslaved prisoners, for silver; the lottery takes a house cut, and slaves and beasts may be staked; the arena is offstage for now."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's works (the mine, the hoist) stand alongside the ship. A mine shaft is a real hole with crew inside. [XWORDS:13-14]",
+   "sources": {
+    "XWORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- WHERE THE WORKS STAND: he picked \"Alongside the ship\".",
+      "- WHAT A MINE SHAFT IS: he picked \"A real hole, crew inside\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The noise of the works has a price: the ground answers, and raiders come sooner. The ship can always take off; at worst a cable needs a small repair. [XWORDS:16]",
+   "sources": {
+    "XWORDS:16": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- WHAT THE NOISE COSTS: \"(1) + (2), and YES the ship can simply take off of course! Why wouldn't it? At worst it would be a minor repair to the cable to save the entire ship.\" (1 = the ground answers; 2 = raiders sooner.) This ends the card of 2026-10-01 below that the ship does not lift with its cable down."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Significant ore does not lie about in veins, iron apart. Advanced materials come mostly from salvage, and beskar, duranium and doonium almost only from salvage. Deep drilling finds iron everywhere and every other deep deposit only in its home biome. [XWORDS:51-53]",
+   "sources": {
+    "XWORDS:51-53": {
+     "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
+     "text": [
+      "- 2026-09-25, typed: \"they shouldn't just be lying around the planet in veins to mine from random outcroppings like Vanilla does it. Actually no significant ore should other than things like iron.\"",
+      "- The same design quotes him: \"SALVAGE (a major source of advanced materials)\"; \"Beskar, Duranium, Doonium are almost certainly salvage-only\"; components and plasteel from rock \"made NO sense at all\".",
+      "- Card, 2026-10-03, again 2026-10-09: deep drilling finds iron everywhere; every other deep deposit only in its home biome."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In each biome the landed ship meets three shared things: cover from orbit, wear on the hull, and fuel. [BIOMES:135]",
+   "sources": {
+    "BIOMES:135": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]",
+   "sources": {
+    "BIOMES:144": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
+     ]
+    }
+   }
+  }
+ ]
+}

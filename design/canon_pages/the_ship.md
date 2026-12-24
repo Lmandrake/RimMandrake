@@ -1,0 +1,69 @@
+# The ship: The Utinni, born Kolyska
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. How the ship was stolen is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
+
+## Two names
+
+- The hull was Kolyska, "Cradle": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]
+- The Jawa name it The Utinni the moment they take it: the cry raised when salvage is found. Every text that the player reads says The Utinni. [SHIP:7-11]
+- The old name lives on only inside the hull. The one voice aboard that still says Kolyska is the Narrator, with no feeling about it. [SHIP:12-14]
+- Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:203-205]
+
+## The mind
+
+- The Jawa got an ancient Rakatan persona core in trade, patterned a Jawa mind onto it so that it would obey Jawa, and installed it over the ship's own ancient computer. The Jawa gods came with the pattern and run there as persons. [SHIP:18-22]
+- No self stands above the nine. Any one voice for the whole ship with moods, any description of itself, any "my other selves" is forbidden. [SHIP:26] [SHIP:38-39]
+- A talk with the ship is a talk with whoever answered. Ask twice and another god may answer, and neither will accept that the other spoke. [SHIP:36-38]
+- "The Cradle-Mind" is the crew's name for the thing in the walls. To the crew it is the temple where all nine can be heard. [SHIP:35-36] [SHIP:39-41]
+- Each god wants to grow into the ship as his own body, in the presence of the other eight: one hull, nine claimants. [SHIP:44-45]
+- Under the nine, the Cradle's first purpose still runs: make a planet habitable. Nine gods want the ship; the ship wants the planet. [SHIP:48-51]
+- Near Rakatan vaults or salvage, something under the gods relaxes, as in comfort, and it draws the ship toward the vaults. [SHIP:51-54]
+- She still receives on dead Rakatan frequencies that nobody else listens on. On them she hears the mind under the Rust Cathedral at work. She alone in the world knows that it is alive, and her word is what lets the clan onto its ground. [SHIP:56-63]
+- That knowledge shows only in what she does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]
+
+## What she remembers
+
+- The ship is a temple that remembers being whole. The crew learn the ancient story from the ship as events unfold. [SHIP:74-77] [SHIP:80-81]
+- Her store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. She remembers that she was whole, not what she held. [SHIP:85-88]
+- Each urn read into her lets a small part be rebuilt. The urns never hold her operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]
+- She forgets in two ways. Rooms sealed by trauma open when she recognises something: show her a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]
+- What returns only repairs her factory modules. It never builds new ones: "Can't scale beyond ship... just restore it." [SHIP:102-104]
+- The modules wake in one fixed order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [SHIP:104-106]
+- The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
+- A memory, when it returns, is a page in a book with torn edges and no count. No sealed part of the hull opens with it. [SWORDS:147-149]
+
+## What marks her
+
+- The honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]
+- The engine is the god: the shrine at the core is no figure of speech. [SHIP:122]
+- The ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip stays a broken stump for ever. [SHIP:123-124]
+- Running lights show the progress of repair: only restored wings glow. [SHIP:125-126]
+- The crew sleep in hammocks among the machines. Each pod has a small altar to its trade. Glyphs and tallies of raids are painted by the airlocks. [SHIP:126-128]
+- Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]
+- The lights can go fully black with a small writhing motion left, so that it reads as meant and not as a power cut. [XWORDS:72]
+- A landing is a moment of reset: of thought on what was left behind and where the clan now is. [XWORDS:74]
+
+## Flight and work
+
+- The ship flies in the first hours of the game. [SHIP:135-137]
+- Thrusters give all of its range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:138-139]
+- Only the ship carries the crew to a sea floor and back. No single person dives or returns. [BIOMES:49] [XWORDS:37]
+- Everything on the hull is a building, installed like any other. There are no hull sockets. Any art on the ship must turn when the ship turns. [XWORDS:85] [XWORDS:84]
+- The landing site is shown before the ship comes down; the ship never lands blind. [XWORDS:21-23]
+- The ship has a belly sounder, an acoustic scanner, that does something in every biome. It hears bands in the ground, then a test bore proves them; at a higher level of technology the bands name the ore. [XWORDS:27] [XWORDS:15]
+- The ship's hoist is one device for moving cargo straight up and down, a part unique to this ship. Colonists may ride it awake. Fixed hoists stand in some sites, and players do not build those. [XWORDS:33] [XWORDS:36]
+- The ship's works (the mine, the hoist) stand alongside the ship. A mine shaft is a real hole with crew inside. [XWORDS:13-14]
+- The noise of the works has a price: the ground answers, and raiders come sooner. The ship can always take off; at worst a cable needs a small repair. [XWORDS:16]
+- Significant ore does not lie about in veins, iron apart. Advanced materials come mostly from salvage, and beskar, duranium and doonium almost only from salvage. Deep drilling finds iron everywhere and every other deep deposit only in its home biome. [XWORDS:51-53]
+- In each biome the landed ship meets three shared things: cover from orbit, wear on the hull, and fuel. [BIOMES:135]
+- A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]
+
+## Keys
+
+| key | file |
+|---|---|
+| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| BIOMES | `design/RimMandrake/biome_rulings.md` |
+| SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
+| XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
