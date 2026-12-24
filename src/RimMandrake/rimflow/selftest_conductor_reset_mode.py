@@ -296,7 +296,8 @@ def test_status_line_shows_it():
 
     def line(seat):
         r = subprocess.run([sys.executable, sl], input=json.dumps({"session_id": "sid-line", "model": {"id": "x"}}), capture_output=True,
-                           text=True, env=dict(os.environ, AGENT_SEAT=seat), timeout=60)
+                           text=True, env=dict(os.environ, AGENT_SEAT=seat, AUGUR_CLAUDE_STATUS_DIR=os.path.join(ROOT, "claude-status")),
+                           timeout=60)
         return r.stdout
     p = RM.path("BENCH", ROOT)
     with contextlib.suppress(OSError):
@@ -736,13 +737,17 @@ def test_status_line_says_past_the_ceiling():
 
     def line(used):
         ev = {"session_id": "sid-line", "model": {"id": "x"},
-              "context_window": {"context_window_size": 1_000_000, "used_percentage": 100.0 * used / 1_000_000}}
+              "version": "2.1.352",
+              "context_window": {"context_window_size": 1_000_000, "total_input_tokens": used,
+                                 "used_percentage": min(100, round(used / 4000))}}   # of a 400k auto-compact window
         return subprocess.run([sys.executable, sl], input=json.dumps(ev), capture_output=True, text=True,
-                              env=dict(os.environ, AGENT_SEAT="BENCH"), timeout=60).stdout
+                              env=dict(os.environ, AGENT_SEAT="BENCH", AUGUR_CLAUDE_STATUS_DIR=os.path.join(ROOT, "claude-status")),
+                              timeout=60).stdout
     RM.write("BENCH", RM.HOLD, "sid-line", ROOT)
     try:
         check("reset HOLD past its ceiling" in line(ceil + 1000), "hold past the token ceiling: the badge says so")
         check("reset HOLD" in line(ceil - 1000) and "past its ceiling" not in line(ceil - 1000), "under it: plain HOLD")
+        check("past its ceiling" not in line(273_384), "273k tokens at 68 percent of a 400k compact window is under the ceiling")
         check("past its ceiling" in RM.badge(RM.HOLD, True) and "past" not in RM.badge(RM.HOLD, False), "badge() carries it")
     finally:
         os.remove(RM.path("BENCH", ROOT))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Selftest for statusline.py's closed-ticket counter (Task 2, owner 2026-12-16: "Yes,
-build it"). Covers today-vs-yesterday Pacific-date bucketing, an unreadable shard
+"""Selftest for statusline.py: the context figures (true token count, compact point, room left)
+and the closed-ticket counter (Task 2, owner 2026-12-16: "Yes, build it"). The counter part covers today-vs-yesterday Pacific-date bucketing, an unreadable shard
 rendering "?" rather than 0, and the grow-only incremental re-read (never a byte-0
 rescan of an unchanged or merely-grown shard). Runs entirely in a fixture tree under
 a tempdir; never touches the real ledger or the real rmpaths cache.
@@ -10,6 +10,7 @@ a tempdir; never touches the real ledger or the real rmpaths cache.
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -132,6 +133,95 @@ try:
     # missing/non-executable script.
     seg = S.budget_segment(budget_read=os.path.join(TMP, "no-such-script.sh"))
     ok(seg == "", "budget_segment is '' when the script does not exist, got %r" % (seg,))
+
+    # -- the context figures --------------------------------------------------------------
+    # Claude Code since 2.1.336 gives used_percentage as a percentage of the AUTO-COMPACT window
+    # (https://code.claude.com/docs/en/statusline.md, context window fields).
+    ansi = S._ANSI_RE
+
+    def payload(total=None, pct=None, size=1_000_000, version="2.1.352", usage=None, transcript=None):
+        ev = {"session_id": "selftest-line", "model": {"id": "claude-opus-5-6", "display_name": "Opus"},
+              "context_window": {"context_window_size": size, "used_percentage": pct,
+                                 "total_input_tokens": total, "current_usage": usage}}
+        if version:
+            ev["version"] = version
+        if transcript:
+            ev["transcript_path"] = transcript
+        return ev
+
+    tap_dir = os.path.join(TMP, "claude-status")
+
+    def line(ev, cols=200):
+        env = dict(os.environ, COLUMNS=str(cols), LODESTAR_ROOT=TMP, AUGUR_CLAUDE_STATUS_DIR=tap_dir)
+        env.pop("AGENT_SEAT", None)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "statusline.py")], input=json.dumps(ev),
+                           capture_output=True, text=True, env=env, timeout=60)
+        return ansi.sub("", r.stdout).strip()
+
+    got = line(payload(273_384, 68))
+    ok("273k/400k 127k left" in got, "the 2026-12-23 payload reads 273k/400k 127k left, got %r" % got)
+    ok("window 1.00M" in got, "the model's own window stands beside it when there is width, got %r" % got)
+    ok("window" not in line(payload(273_384, 68), cols=45), "a narrow terminal drops the model's own window")
+    ok(line(payload(273_384, 68)).startswith(S.bar(0.68)), "the bar is filled to the compact point's 68 percent")
+    # a payload recorded from Claude Code 2.1.345 (2026-12-21, Augur's tap)
+    got = line(payload(60_110, 15, version="2.1.345", usage={
+        "input_tokens": 2, "output_tokens": 431, "cache_creation_input_tokens": 414,
+        "cache_read_input_tokens": 59_694}))
+    ok("60k/400k 340k left" in got, "a recorded 2.1.345 payload reads 60k/400k, got %r" % got)
+    got = line(payload(273_384, 27))
+    ok("273k/1.00M 727k left" in got and "window" not in got,
+       "auto-compact off: the percentage is of the whole window, got %r" % got)
+    ok("98k/200k 102k left" in line(payload(98_000, 49, size=200_000)), "a 200k window reads 98k/200k")
+    ok(S.compact_point(490_000, 50, 1_000_000) == 980_000, "a compact window of 980k is read as 980k")
+    ok(S.compact_point(273_384, 68.346, 1_000_000) == 400_000, "a percentage with decimals gives the same point")
+    for tokens in range(12_000, 367_000, 5_000):
+        if S.compact_point(tokens, round(tokens / 4000), 1_000_000) != 400_000:
+            ok(False, "the compact point moved at %d tokens" % tokens)
+            break
+    else:
+        ok(True, "the compact point stays 400k from 12k to 367k tokens, whatever the percentage rounded to")
+    got = line(payload(5_000, 1))
+    ok("5k 99% left" in got, "at 1 percent the compact point is not readable: no invented token figure, got %r" % got)
+
+    # an old Claude Code: total_input_tokens held only the uncached part (measured 2026-09-16)
+    got = line(payload(7_000, 45, version="2.1.250"))
+    ok("450k/1.00M 550k left" in got, "old version, uncached total: the count comes from the percentage, got %r" % got)
+    tx = os.path.join(TMP, "t.jsonl")
+
+    def usage_line(n, **more):
+        return json.dumps(dict({"type": "assistant", "message": {"model": "claude-opus-5-6", "usage": {
+            "input_tokens": 2, "cache_creation_input_tokens": 0, "cache_read_input_tokens": n - 2}}}, **more)) + "\n"
+    with open(tx, "w", encoding="utf-8") as fh:
+        fh.write(usage_line(449_524))
+    got = line(payload(7_000, 45, version=None, transcript=tx))
+    ok("450k/1.00M 550k left" in got, "no version, a total too small for its percentage: the transcript counts, got %r" % got)
+    ok("180k/400k 220k left" in line(payload(None, 45, usage={"input_tokens": 0, "cache_creation_input_tokens": 0,
+                                                              "cache_read_input_tokens": 180_000})),
+       "no total: current_usage gives the count")
+    got = line(payload(None, 68))
+    ok("68% 32% left" in got and "k" not in got.split("left")[0],
+       "no count anywhere: percentages only, never tokens made from the window, got %r" % got)
+
+    # used_percentage is null until the first reply
+    got = line(payload(0, None, transcript=tx))
+    ok("450k" in got and "left" not in got, "null percentage: the transcript's count, and no invented room, got %r" % got)
+    got = line(payload(0, None))
+    ok("context —" in got, "null percentage and no transcript: context —, got %r" % got)
+    with open(tx, "a", encoding="utf-8") as fh:
+        fh.write(usage_line(90_000, isSidechain=True))
+        fh.write(json.dumps({"type": "assistant", "message": {"model": "<synthetic>", "usage": {
+            "input_tokens": 0, "cache_read_input_tokens": 0}}}) + "\n")
+    ok(S.context_used(tx) == 449_524, "a subagent's turn and a synthetic turn are not this window's count")
+    with open(tx, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"type": "system", "subtype": "compact_boundary",
+                             "compactMetadata": {"postTokens": 31_000}}) + "\n")
+    ok(S.context_used(tx) == 31_000, "after a compaction the count is the compacted one")
+
+    # Augur reads sessions[].context from this tap; the handoff rule reads Augur
+    with open(os.path.join(tap_dir, "sessions", "selftest-line.json"), encoding="utf-8") as fh:
+        ok(json.load(fh)["context_window"]["context_window_size"] == 1_000_000, "the payload is left for Augur")
+    ok(not S.augur_tap("{}", "../evil", tap_dir) and os.listdir(tap_dir) == ["sessions"],
+       "a session id that is a path is refused, and no rate-limit file is written")
 
 finally:
     shutil.rmtree(TMP, ignore_errors=True)

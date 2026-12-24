@@ -10,14 +10,25 @@ Self-test against a real transcript, no Claude Code required:
 
     python3 src/RimMandrake/Utils/statusline.py --selftest <transcript.jsonl>
 
-WHERE THE NUMBER COMES FROM
+WHERE THE NUMBERS COME FROM
 ===========================
-Claude Code hands the status line a `context_window` block on stdin —
-`used_percentage`, `context_window_size` and a `current_usage` breakdown. That is
-authoritative and costs nothing, so it is the primary source.
+Claude Code hands the status line a `context_window` block on stdin
+(https://code.claude.com/docs/en/statusline.md, context window fields):
 
-The transcript fallback below exists only for the gap: `used_percentage` is null
-until the session's first API response. It derives the same figure as
+- `total_input_tokens` is the true token count of the last request.
+- `used_percentage` is that count as a percentage of the AUTO-COMPACT window, since 2.1.336. Before
+  2.1.336, and with auto-compact off, it is a percentage of `context_window_size`. It is a whole number.
+- `context_window_size` is the model's own window.
+
+The digits show the count. The bar and "left" run to the auto-compact window, `compact_point()`:
+count / percentage. Never multiply `context_window_size` by the percentage on 2.1.336 or later: on
+2026-12-23 that read "680k/1.00M 320k left" in a window that held 273k of 400k.
+
+"left" counts to the auto-compact window, and Claude Code starts the compaction a little before it (its
+docs: near 367k of a 400k window). The payload does not carry that margin, so the line does not show it.
+
+The transcript count (`context_used`) is for a payload with no usable count: it is null or 0 until the
+session's first API response. It is
 
     input_tokens + cache_creation_input_tokens + cache_read_input_tokens
 
@@ -28,7 +39,9 @@ multiplies the answer by the turn count.
 
 ⚠️ The status line runs on every turn with a 300 ms debounce. Keep it cheap —
 the fallback tails the file rather than reading it, and only runs when the
-native field is missing.
+native count is missing.
+
+The payload is also left for Augur (`augur_tap`), as Lodestar's own status line does.
 
 WHAT IT CANNOT SHOW
 ===================
@@ -54,6 +67,10 @@ from settings_source import settings_path  # noqa: E402
 
 # The 1M-context variants advertise it in the model id; everything else is 200k.
 BIG, SMALL = 1_000_000, 200_000
+# The first version whose used_percentage is of the auto-compact window, and the smallest auto-compact
+# window that Claude Code accepts (https://code.claude.com/docs/en/env-vars.md).
+PCT_OF_COMPACT_SINCE = (2, 1, 336)
+MIN_COMPACT_WINDOW = 100_000
 BAR = 14
 
 _ANSI_RE = re.compile(r"\033\[[0-9;]*m")
@@ -149,7 +166,14 @@ def context_used(path):
             d = json.loads(line)
         except ValueError:
             continue
-        u = (d.get("message") or {}).get("usage")
+        if d.get("subtype") == "compact_boundary":
+            post = (d.get("compactMetadata") or {}).get("postTokens")
+            last = {"input_tokens": post} if isinstance(post, int) else None
+            continue
+        msg = d.get("message") if isinstance(d.get("message"), dict) else {}
+        if d.get("isSidechain") or msg.get("model") == "<synthetic>":
+            continue                       # a subagent's turn, or a turn that no model answered
+        u = msg.get("usage")
         if isinstance(u, dict) and ("input_tokens" in u or "cache_read_input_tokens" in u):
             last = u
     if not last:
@@ -157,6 +181,70 @@ def context_used(path):
     return (last.get("input_tokens", 0)
             + last.get("cache_creation_input_tokens", 0)
             + last.get("cache_read_input_tokens", 0))
+
+
+def _number(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def compact_point(used, pct, win):
+    """The auto-compact window in tokens, from the count and its percentage. None when it is not readable.
+
+    A whole percentage only bounds the window, so the raw quotient moves by some thousand tokens from turn
+    to turn. The answer is the roundest size inside the bounds; `win` itself when the bounds hold it. Below
+    2 percent the bounds are too wide to tell 400k from 1M."""
+    if not used or not pct or pct < 2:
+        return None
+    half = 0.5 if pct == int(pct) else 0.005
+    raw, low, high = (used * 100.0 / p for p in (pct, pct + half, pct - half))
+    if high >= win:
+        return win
+    for step in (100_000, 50_000, 10_000, 1_000):
+        near = int(round(raw / step)) * step
+        if low <= near <= high:
+            return near
+    return int(round(raw))
+
+
+def context_figures(ev, win):
+    """(used, room, pct): the true token count, the size it counts towards, the percentage of that size.
+    None for each one that the payload and the transcript do not give; never a figure made from another window."""
+    cw = ev.get("context_window") or {}
+    pct = _number(cw.get("used_percentage"))
+    version = tuple(int(n) for n in re.findall(r"\d+", str(ev.get("version") or ""))[:3])
+    before = bool(version) and version < PCT_OF_COMPACT_SINCE
+    if before and pct is not None:
+        # An old total_input_tokens held only the uncached part of the last request (measured 2026-09-16:
+        # 7k beside a true 449,524), and an old percentage is of the whole window: the percentage decides.
+        return int(round(win * pct / 100.0)), win, pct
+    usage = cw.get("current_usage") if isinstance(cw.get("current_usage"), dict) else {}
+    used = max(_number(cw.get("total_input_tokens")) or 0,
+               sum(_number(usage.get(k)) or 0 for k in (
+                   "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")))
+    if used and pct and pct > 0.5 and used * 100.0 / (pct - 0.5) < min(MIN_COMPACT_WINDOW, win):
+        used = 0                           # too few tokens for that percentage: the uncached part only
+    used = used or context_used(ev.get("transcript_path"))
+    if pct is None:
+        return used, win if before and used else None, 100.0 * used / win if before and used else None
+    return used, compact_point(used, pct, win), pct
+
+
+def augur_tap(raw, session_id, directory=None):
+    """Leave the payload where Augur reads it: sessions[].context, which the handoff rule reads, needs the
+    percentage to know the auto-compact window. The same file as the tap in Lodestar's claude/statusline/base.sh;
+    this status line replaces that one in a seat window. No rate-limit file: ./acct has its own sources."""
+    if not isinstance(session_id, str) or not re.fullmatch(r"[0-9A-Za-z_-]{1,128}", session_id):
+        return False
+    directory = directory or os.environ.get("AUGUR_CLAUDE_STATUS_DIR") or os.path.expanduser("~/.cache/augur/claude-status")
+    tmp = os.path.join(directory, "sessions", ".tmp.%d" % os.getpid())
+    try:
+        os.makedirs(os.path.dirname(tmp), mode=0o700, exist_ok=True)
+        with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as fh:
+            fh.write(raw)
+        os.replace(tmp, os.path.join(directory, "sessions", session_id + ".json"))
+    except OSError:
+        return False                       # Augur then reads the transcript
+    return True
 
 
 def bar(frac, width=BAR):
@@ -397,10 +485,14 @@ def main():
                     human(w), bar(used / w), round(100 * used / w)))
         return 0
 
+    raw = sys.stdin.read()
     try:
-        ev = json.load(sys.stdin)
-    except Exception:
+        ev = json.loads(raw)
+    except ValueError:
         ev = {}
+    if not isinstance(ev, dict):
+        ev = {}
+    augur_tap(raw, ev.get("session_id"))
     model = ev.get("model") or {}
     model_id = model.get("id") or ""
     name = model.get("display_name") or model_id or "claude"
@@ -408,43 +500,25 @@ def main():
 
     cw = ev.get("context_window") or {}
     win = cw.get("context_window_size") or window_for(model_id, name)
-    used = cw.get("total_input_tokens")
-    pct = cw.get("used_percentage")
-
-    # 🔴 `used_percentage` is the authoritative occupancy; `total_input_tokens` is
-    # NOT cumulative context. With prompt caching almost the whole context arrives
-    # as cache reads, so that field reports only the last request's uncached slice.
-    # Deriving the number FROM the percentage is what makes the bar and the digits
-    # incapable of disagreeing -- they now have one source.
-    #
-    # MEASURED 2026-09-16 (owner reported the mismatch): the bar drew 45% while the
-    # digits read "7k/1.00M  993k left", and summing the transcript's last usage
-    # (input + cache_creation + cache_read) gave 449,524. The digits were
-    # overstating remaining headroom by ~440k -- the dangerous direction, since the
-    # line exists to warn before a context blowout.
-    if pct is not None and win:
-        used = int(round(win * pct / 100.0))
-    elif used is None:                     # null until the first API response
-        used = context_used(ev.get("transcript_path"))
-    if pct is None and used is not None and win:
-        pct = 100.0 * used / win
+    used, room, pct = context_figures(ev, win)
 
     # Context sits immediately after the seat name — owner's ask, 2026-08-29:
     # the queue-item title was pushing it off to the right.
     parts = []
     if seat:
         parts.append("\033[1m%s\033[0m" % seat)
-    if pct is None:
+    if used is None and pct is None:
         parts.append("%s  \033[2mcontext —\033[0m" % name)
+    elif pct is None:                      # before the first reply: a count, and no room to count towards
+        parts.append("%s \033[2min context\033[0m" % human(used))
     else:
         frac = min(1.0, pct / 100.0)
-        left = "%s left" % human(max(0, win - used)) if used is not None else \
-               "%d%% left" % round(100 - pct)
-        parts.append("%s%s\033[0m %s \033[2m%s\033[0m" % (
-            colour(frac), bar(frac),
-            "%s/%s" % (human(used), human(win)) if used is not None
-            else "%d%%" % round(pct),
-            left))
+        digits = "%d%%" % round(pct) if used is None else human(used) if room is None else \
+                 "%s/%s" % (human(used), human(room))
+        left = "%d%% left" % max(0, round(100 - pct)) if room is None else \
+               "%s left" % human(max(0, room - used))
+        parts.append("%s%s\033[0m %s \033[2m%s\033[0m" % (colour(frac), bar(frac), digits, left))
+    context_at = len(parts) - 1
     if seat:
         item = current_item(seat)
         if item:
@@ -478,6 +552,11 @@ def main():
     for extra in tail:
         candidate = shown + [extra]
         if _visible_len("  ".join(candidate)) <= width or not shown:
+            shown = candidate
+    if room and room < win:                # last claim on the width: the model's own window, beside the context
+        candidate = list(shown)
+        candidate[context_at] += " \033[2m(window %s)\033[0m" % human(win)
+        if _visible_len("  ".join(candidate)) <= width:
             shown = candidate
     print("  ".join(shown))
     return 0
