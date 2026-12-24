@@ -436,12 +436,23 @@ def t_a_run_from_before_the_rename_is_still_heard():
     chk("canon_pages/" in old and TS.pages_named(old) == [JAWA], "an old brief's pages are read, in the folder they stand in now")
     TS.keep_answer("u1", IT, old, line % "who may marry", state)
     TS.keep_answer("u2", IT, new, line % "nothing", state)
+    TS.keep_answer("u3", IT, new, "TRUESTORE PAGE: %s | NOT THERE: the first camp\n" % JAWA, state)
+    TS.keep_answer("u_far", IT, "", line % "nothing", state, pages=["design/canon_pages/jawa_clan.md"])
     write(state, "canon_pages/answers.jsonl", json.dumps({"unit": "u0", "item": IT, "pages": ["design/canon_pages/jawa_clan.md"],
           "missing": [{"page": "design/canon_pages/jawa_clan.md", "fact": "the first camp"}], "unanswered": []}) + "\n")
     rows = {r["unit"]: r for r in TS.answers(state)}
     chk(rows["u1"]["missing"] == [{"page": JAWA, "fact": "who may marry"}] and not rows["u1"]["unanswered"],
         "an old line answers an old brief: %r" % rows["u1"])
     chk(not rows["u2"]["unanswered"] and "u0" in rows, "an old line answers a new brief, and the rows kept before are read")
+    chk(rows["u0"]["pages"] == [JAWA] and rows["u0"]["missing"] == [{"page": JAWA, "fact": "the first camp"}],
+        "a row kept before the rename names the page in its new folder: %r" % rows["u0"])
+    chk(rows["u_far"]["pages"] == [JAWA] and rows["u_far"]["unanswered"] == [],
+        "a remote run whose caller passed pre-rename pages is answered and stored under the new folder: %r" % rows["u_far"])
+    far_old = [{"unit": "u_arch", "item": IT, "pages": ["design/canon_pages/jawa_clan.md"],
+                "missing": [{"page": "design/canon_pages/jawa_clan.md", "fact": "the first camp"}], "unanswered": []}]
+    _, counted = quiet(TS.count, root, state, runs, far=lambda: ("Archmagi", far_old, ""))
+    chk("FACTS NOT FOUND ON A PAGE: 2 (6 runs were given a page; 0 gave no answer)" in counted,
+        "count deduplicates the same missing fact across pre-rename and post-rename rows: %r" % counted)
     write(runs, "Rot-1/canon/PAGES.json", json.dumps(["design/canon_pages/jawa_clan.md"]))
     write(runs, "Rot-1/outbox/canon_pages.md", line % "what they drink")
     write(runs, "Rot-1/truestore/PAGES.json", json.dumps([JAWA]))
@@ -501,6 +512,36 @@ def t_an_old_name_is_told():
     chk("OLD NAME" in text and "many.md:10" in text and "and 3 more" in text, "the daily check writes it in the Conductor log: %r" % text)
     chk("many.md:12" in shown and "new_page.md" in shown and "REPAIR" in shown, "names shows every one of them")
     chk((rc, far) == (1, 2), "names ends with 1 for a red and 2 when it could not look: %r" % ((rc, far),))
+    # ~/hansolo is checked at origin/main, not its stale checkout
+    clean_root = tree()
+    write(clean_root, "clean.md", "The Truestore.\n")
+    git(clean_root, "init", "-qb", "main")
+    git(clean_root, "add", "-A")
+    git(clean_root, "commit", "-qm", "clean")
+    solo_home = tempfile.mkdtemp(dir=TMP.name)
+    solo_seed, solo_bare, solo_dir = (os.path.join(solo_home, x) for x in ("seed", "bare.git", "hansolo"))
+    os.makedirs(solo_seed)
+    git(solo_seed, "init", "-qb", "main")
+    write(solo_seed, "note.md", "The Truestore.\n")
+    git(solo_seed, "add", "-A")
+    git(solo_seed, "commit", "-qm", "init")
+    git(solo_home, "clone", "-q", "--bare", solo_seed, solo_bare)
+    git(solo_home, "clone", "-q", solo_bare, solo_dir)
+    write(solo_seed, "note.md", "Read the canon pages.\n")
+    git(solo_seed, "commit", "-qam", "old name on origin")
+    git(solo_seed, "push", "-q", solo_bare, "main")
+    git(solo_dir, "fetch", "-q")     # stale checkout still holds "The Truestore."
+    with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": solo_home}):
+        rc_solo, shown_solo = quiet(TS.main, ["names", "--root", clean_root])
+    chk(rc_solo == 1 and "~/hansolo/note.md:1" in shown_solo,
+        "names catches an old name on ~/hansolo origin/main even when its checkout is behind: rc=%s %r" % (rc_solo, shown_solo))
+    write(solo_seed, "note.md", "The Truestore.\n")
+    git(solo_seed, "commit", "-qam", "clean on origin")
+    git(solo_seed, "push", "-q", solo_bare, "main")
+    git(solo_dir, "fetch", "-q")
+    with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": solo_home}):
+        rc_clean, _ = quiet(TS.main, ["names", "--root", clean_root])
+    chk(rc_clean == 0, "names exits 0 once ~/hansolo origin/main is clean: %r" % rc_clean)
 
 
 def main():

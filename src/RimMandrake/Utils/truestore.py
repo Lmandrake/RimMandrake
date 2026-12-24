@@ -159,6 +159,7 @@ _ANSWER = re.compile(r"^\W*(?:TRUESTORE|CANON) PAGE:\s*`?(?:[\w./-]*/)?([\w-]+\.
 
 def read_answer(pages, text):
     """-> {"pages", "missing": [{"page", "fact"}], "unanswered": [page]} of the `TRUESTORE PAGE:` lines of a result."""
+    pages = [_page(p) for p in pages]
     said, missing = set(), []
     for name, fact in _ANSWER.findall(text or ""):
         page = _page(name)
@@ -166,7 +167,14 @@ def read_answer(pages, text):
         row = {"page": page, "fact": fact}
         if fact.strip("`. ").lower() not in ("nothing", "none") and row not in missing:
             missing.append(row)
-    return {"pages": list(pages), "missing": missing, "unanswered": [p for p in pages if p not in said]}
+    return {"pages": pages, "missing": missing, "unanswered": [p for p in pages if p not in said]}
+
+
+def _norm_row(row):
+    """-> `row` with every page path in the folder where the pages stand now (a row kept before 2026-12-24)."""
+    return dict(row, pages=[_page(p) for p in row.get("pages") or []],
+                unanswered=[_page(p) for p in row.get("unanswered") or []],
+                missing=[dict(m, page=_page(m["page"])) for m in row.get("missing") or []])
 
 
 def _state_dir():
@@ -181,7 +189,7 @@ def answers(state=None):
         path = os.path.join(state or _state_dir(), folder, "answers.jsonl")
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
-                rows += [json.loads(line) for line in fh if line.strip()]
+                rows += [_norm_row(json.loads(line)) for line in fh if line.strip()]
     return rows
 
 
@@ -258,7 +266,7 @@ def count(root=REPO, state=None, runs=None, far=_far_rows):
     machine, others, why = far()
     if others is None:
         told.append("COULD NOT LOOK at %s: %s" % (machine, why))
-    rows += others or []
+    rows += [_norm_row(r) for r in others or []]
     facts = []
     for row in rows:            # a run that was resumed says the same line again
         for m in row["missing"]:
