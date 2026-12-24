@@ -698,7 +698,7 @@ def main(argv=None):
         return 0
     try:
         s = state()
-    except NoAnswer as e:
+    except game_instance.Blind as e:    # NoAnswer, or a look while the profile stops
         print("%s: COULD NOT LOOK: %s" % (NAME, e))
         return 2
     link = "down" if link_down() else (_load(LINK) or {}).get("link") or "none"

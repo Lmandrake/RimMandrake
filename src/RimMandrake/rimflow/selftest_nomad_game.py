@@ -6,6 +6,8 @@ Nomad here is a folder: RM_NOMAD_SSH names a stand-in that runs each command in 
 keeper, the guard, the copies and the locks are the real code. No live game, lock or laptop is read or written.
 """
 import atexit
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -229,7 +231,20 @@ def t_nomadh1_is_claimed_by_name_and_never_by_any():
     check("j" not in GI.instances() and "NomadH1" not in {r[0] for k in ("tier", "full") for r in GW.wanted(k)} and
           "archmagi.j" not in GN.keys_on("archmagi") and "j" not in {r["game"] for r in GL.query_all()},
           "no list for `any game` holds it")
-    check("NomadH1" in str(RC._picture_refusal("rimworld/take_screenshot", 5183)), "a picture call to it is refused by name")
+    said = str(RC._picture_refusal("rimworld/take_screenshot", 5183))
+    check("NomadH1" in said, "a picture call to it is refused by name")
+    check("ArchBig" in said and "Steve1" not in said, "and the refusal names the windowed games of Archmagi, not of Guardian", said)
+
+
+def state_line():
+    """-> (the exit of `nomad_game.py state`, whether its line says COULD NOT LOOK)."""
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            rc = N.main(["state"])
+    except GI.Blind as e:
+        return "traceback", str(e)
+    return rc, "COULD NOT LOOK" in out.getvalue()
 
 
 def t_a_nomad_that_does_not_answer_reads_could_not_look():
@@ -245,6 +260,14 @@ def t_a_nomad_that_does_not_answer_reads_could_not_look():
     check(not r["ok"] and r["code"] == 2, "a wait ends at once and does not wait on a closed laptop", r)
     rows = GL.query_headless()
     check([(x["state"], x["code"]) for x in rows] == [("UNKNOWN", 2)], "query all gives its row as could not look", rows)
+    check(state_line() == (2, True), "the state command says could not look too", state_line())
+    away(False)
+    real, N._state_text = N._state_text, lambda: (_ for _ in ()).throw(N.Fault("on Nomad, exit 9: no engine"))
+    try:                                # a look while the profile stops: colima still says Running and docker has no engine
+        check(state_line() == (2, True), "a look while the profile stops is a line, not a traceback")
+    finally:
+        N._state_text = real
+        away(True)
     os.makedirs(os.path.join(INST, "b"), exist_ok=True)
     os.environ["RIMFLOW_DRIVER_LOCK"] = os.path.join(TMP, "a.lock")
     try:

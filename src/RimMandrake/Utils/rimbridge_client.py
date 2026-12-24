@@ -1144,9 +1144,9 @@ def _picture_refusal(tool, port):
     if _RIMFLOW_DIR not in sys.path:
         sys.path.append(_RIMFLOW_DIR)
     import game_names
-    name = next((n for n, _k, _m, l in game_names.HEADLESS if DEFAULT_PORT + ord(l) - ord("a") == int(port)), None)
+    name, mach = next(((n, m) for n, _k, m, l in game_names.HEADLESS if DEFAULT_PORT + ord(l) - ord("a") == int(port)), (None, None))
     return name and ("%s is headless and draws no picture, so %s is not sent.\n  REPAIR: take a windowed game for the "
-                     "picture bars (%s)" % (name, tool, ", ".join(game_names.names_on("stevedesktop"))))
+                     "picture bars (%s)" % (name, tool, ", ".join(game_names.names_on(mach))))
 
 
 class RaidPausedError(RimBridgeError):

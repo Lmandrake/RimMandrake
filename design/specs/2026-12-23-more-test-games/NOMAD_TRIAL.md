@@ -126,6 +126,8 @@ python3 src/RimMandrake/Utils/game_instance.py stop --instance NomadH1      befo
 python3 src/RimMandrake/rimflow/game_lock.py release NomadH1                stops the game, the container and the profile
 ```
 
+- A HanSolo run on Archmagi takes the game with its own kit (`GAME=NomadH1 tools/claim.sh`). When it takes the game, and what the game
+  cannot show, is in HanSolo's `field_guide/machines_and_games.md`, "Headless games".
 - Deploy into `instances/j/game/Mods` and write `instances/j/Config/ModsConfig.xml` as for ArchSmall, while the game is down.
   The next start sends the change. The log is `instances/j/Player.log`, while the game runs too.
 - The bridge is on port 5183 of Archmagi, for WSL Python and Windows Python.
