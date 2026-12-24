@@ -1,0 +1,1 @@
+The Utinni's ship export (design/Jawa/worldbuilding/ship_build/exported/Gravship_v2_ring_2026-09-12.xml) has row 0 as the SOUTH row: the four SmallThrusters stand at z=5 with their five-cell lanes at z 0..4. A drawing that puts row 0 at the top shows the ship with its stern to the north (ship_outline.txt of the two Blue Desert deep passes did).
