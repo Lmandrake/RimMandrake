@@ -1,0 +1,1 @@
+Canon pages: write every pointer from a fresh numbered read of the source and print each cited line before pinning; pointers written from memory of an earlier read were one line off on about 10 statements of factions.md. A key name in the Keys table takes letters only: a key with a digit (PASS3) reads as 'cites nothing'.
