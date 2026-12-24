@@ -23,6 +23,8 @@ def problems_of(race, gender):
     return [p for p in probs if "every Jawa is male" in p]
 
 check("generator refuses a female Jawa", bool(problems_of("Jawa", "f")))
+check("generator refuses an uppercase-F Jawa", bool(problems_of("Jawa", "F")))
+check("generator refuses an unknown-gender Jawa", bool(problems_of("Jawa", "unknown")))
 check("generator accepts a male Jawa", not problems_of("Jawa", "m"))
 check("generator accepts a female Rodian", not problems_of("Rodian", "f"))
 
@@ -31,7 +33,7 @@ seen, bad = 0, []
 for f in notes:
     for i, l in enumerate(open(f, encoding="utf-8"), 1):
         m = c.ENTRY_RE.match(l.rstrip("\n"))
-        if m and m.group("race").strip() == "Jawa":
+        if m and m.group("race").strip().lower() == "jawa":
             seen += 1
             if m.group("gender").strip() != "m": bad.append("%s:%d" % (os.path.basename(f), i))
 check("the cast notes hold Jawa (the reading looked)", seen > 0, "0 Jawa in %d notes" % len(notes))
@@ -40,7 +42,7 @@ check("no Jawa in a cast note is anything but m", not bad, "%d of %d: %s" % (len
 seen, bad = 0, []
 for f in sorted(glob.glob(os.path.join(c.OUT_DIR, "CastRoster_*.xml"))):
     for p in ET.parse(f).getroot():
-        if (p.findtext("race") or "").strip() == "Jawa":
+        if (p.findtext("race") or "").strip().lower() == "jawa":
             seen += 1
             if p.findtext("gender") != "Male": bad.append(p.findtext("label"))
 check("the shipped rosters hold Jawa (the reading looked)", seen > 0)
@@ -51,7 +53,7 @@ for f in glob.glob(os.path.join(ROOT, "src", "RimStarWars", "StarWarsRaces", "De
     for x in ET.parse(f).getroot().iter("XenotypeDef"):
         if (x.findtext("label") or "").strip().lower() == "jawa":
             seen += 1
-            if "Outland_AllMale" not in [g.text for g in x.iter("li")]: bad.append(x.findtext("defName"))
+            if "Outland_AllMale" not in [g.text for g in x.findall("./genes/li")]: bad.append(x.findtext("defName"))
 check("the Jawa xenotypes were found (the reading looked)", seen > 0)
 check("every Jawa xenotype carries the all-male gene", not bad, str(bad))
 print("FAILED" if fails else "ok"); sys.exit(1 if fails else 0)

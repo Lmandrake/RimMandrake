@@ -557,6 +557,8 @@ def main():
     prefill = {r["id"]: {"d": "parked" if r["status"] == "parked" else "keep", "n": ""}
                for r in rows}
 
+    os.makedirs(OUT_DIR, exist_ok=True)
+
     # decisions file: refuse once the owner has touched it
     if os.path.exists(DEC_OUT):
         try:
@@ -577,7 +579,6 @@ def main():
         write_prefill(prefill)
 
     html = render_html(rows, prefill)
-    os.makedirs(OUT_DIR, exist_ok=True)
     open(HTML_OUT, "w", encoding="utf-8").write(html)
     print("wrote %s (%d rows)" % (HTML_OUT, len(rows)))
 
