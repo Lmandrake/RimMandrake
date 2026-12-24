@@ -1,0 +1,1 @@
+Claude Code 2.1.336 and later gives the status line used_percentage as a percentage of the auto-compact window, not of context_window_size: multiplying the two read 680k in a window that held 273k tokens. Take the count from total_input_tokens, and the compact window from count / percentage (statusline.py compact_point).
