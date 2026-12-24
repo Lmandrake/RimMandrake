@@ -1111,6 +1111,22 @@ class HeadlessGameError(RimBridgeError):
 _PICTURE_TOOL = re.compile(r"screenshot|artboard")
 
 
+def _hold_time_notice(port):
+    """Tell the holder of the game on `port`, on stderr, that its hold is over the time that it asked for, with the runs that
+    wait (game_lock.client_notice). A notice never stops a bridge call."""
+    try:
+        if not 0 <= port - DEFAULT_PORT < 26:
+            return
+        if _RIMFLOW_DIR not in sys.path:
+            sys.path.append(_RIMFLOW_DIR)
+        import game_lock
+        said = game_lock.client_notice(chr(ord("a") + port - DEFAULT_PORT))
+        if said:
+            sys.stderr.write(said + "\n")
+    except Exception:  # noqa: BLE001 - a lock that cannot be read has its own readers
+        pass
+
+
 def _far_game(port):
     """-> (name, machine) of the game on `port` whose process runs on another machine (NomadH1, Nomad), or None."""
     if _RIMFLOW_DIR not in sys.path:
@@ -1357,6 +1373,7 @@ class RimBridge:
                 sys.path.insert(0, rimflow)
             import test_process
             test_process.refuse_live_read("a live game (the bridge on port %d)" % self.port)
+        _hold_time_notice(self.port)
         try:
             self.sock = socket.create_connection((self.host, self.port),
                                                  timeout=self.connect_timeout)

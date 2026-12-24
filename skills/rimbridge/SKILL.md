@@ -85,6 +85,9 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
 
 Rules for a driver:
 
+- **Name the time that you need in `--for`** ("bars 1 to 13, about 50 min"). `query` and the queue show each hold's time left
+  or over. A hold past its time is told to its holder with the runs that wait. Then release the game, or state a new time:
+  `game_lock.py more-time <Game> --min <N> --why "<what is left>"`. Nothing ends a hold for its time.
 - 🔴 **A holder is a PROCESS.** A live holder holds the game, with or without events. The game is free at once when that
   process ends. The 20-minute rule covers only the user's OWNER hold (root `CLAUDE.md` §The bridge is passed through one file).
   Before you restart a game whose hold looks stale, cross-check `rimworld/get_game_info` and `Player.log`'s mtime.

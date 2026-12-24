@@ -134,7 +134,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release NomadH1                stop
 - NomadH1 has no Steam. A Workshop mod must be a folder in `instances/j/game/Mods`.
 - `./pipe off game:NomadH1 --why "..."` keeps the game off the laptop.
 
-**Readings of the first claims, 2026-12-23, 10:41 PM to 10:48 PM PST.**
+**Readings of the first claims, 2026-12-23, 10:41 PM to 10:59 PM PST.**
 
 | step | reading |
 |---|---|
@@ -145,3 +145,4 @@ python3 src/RimMandrake/rimflow/game_lock.py release NomadH1                stop
 | The ssh connection cut by hand | back by itself in less than 12 s, with the same map loaded |
 | Release to a stopped profile | 17 s |
 | A holder killed with SIGKILL to a stopped profile | 30 s |
+| The keeper killed at 10:49:02 PM, no sign of life | the guard on Nomad stopped the game and the profile at 10:59:19 PM |

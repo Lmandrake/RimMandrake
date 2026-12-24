@@ -24,6 +24,8 @@ an old-style release frees it.
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
+    game_lock.py more-time <Game> --min <N> --why "<what is left>"   the holder of a hold past the time of its --for words
+                         ("about 50 min") states a new one (page design/specs/2026-12-23-hold-past-its-time/boundary.md)
     game_lock.py give-back <Game> --mod <Mod> --why "<the offline batch>"   release this run's hold, kept for <Mod>
     game_lock.py take-back <Game> --mod <Mod> --for "<the rerun>"           take it again for <Mod>
                          (page design/specs/2026-12-13-held-game-use/boundary.md)
@@ -324,7 +326,8 @@ def query(g, pipe=True, path=None, fresh=True):
         r.update(seat=cur.get("seat"), purpose=cur.get("purpose"), since=cur.get("acquired"), since_local=since,
                  held_s=age, heartbeat=cur.get("heartbeat"), generation=cur.get("generation"),
                  holder=cur.get("identity"), how=how, alive=alive, mine=bool(alive) and (in_my_tree(cur.get("identity"), cur) or inherited_take(cur, g)),
-                 clone=cur.get("clone"), role_unit=cur.get("role_unit"))
+                 clone=cur.get("clone"), role_unit=cur.get("role_unit"), asked_min=driver_lock.asked_min(cur),
+                 over_min=driver_lock.over_min(cur), time=driver_lock.time_text(cur))
         if cur.get("seat") == "OWNER":
             # his rule is 45 min after his last INTERACTION, which a lock cannot see: his lock, live or not, is never
             # free from here (driver_lock.owner_held is only the floor of his rule)
@@ -402,6 +405,8 @@ def line(r):
             r.get("purpose") or "?", r.get("how"))
         if r.get("mine"):
             who += " (this process tree)"
+        if st == "HELD":
+            who += "; " + r["time"] if r.get("time") else ""
     n = game_names.show(g)
     if st == "UNKNOWN":
         out = "%s: COULD NOT LOOK: %s" % (n, r.get("cause"))
@@ -545,9 +550,10 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
         first = _wait().ahead(path, ticket) if os.path.isdir(path + driver_lock.QUEUE_SUFFIX) else None
         if first:
             return _res(False, EX_HELD, g, "QUEUED: %s has waited for it since %s (%s); the queue is first come first "
-                        "served (`game_lock.py wait %s --for \"...\"` takes a place)" % (
+                        "served (`game_lock.py wait %s --for \"...\"` takes a place)%s" % (
                             first.get("seat"), _local(first.get("since"))[0], first.get("purpose") or "?",
-                            game_names.show(g)))
+                            game_names.show(g), "; its hold now: %s, %s" % (cur.get("purpose"), driver_lock.time_text(cur))
+                            if cur and driver_lock._alive(cur)[0] else ""))
     if companion:
         despite_companion = despite_companion.strip() if isinstance(despite_companion, str) else None
         if despite_companion:
@@ -572,7 +578,8 @@ def claim(g, purpose, seat=None, force=None, identity=None, path=None, despite=N
             generation=r.get("generation"))
     code = _classify(r)
     word = {EX_HIS: "HIS HOLD", EX_BLIND: "COULD NOT LOOK"}.get(code, "HELD")
-    return _res(False, code, g, "%s: %s" % (word, r.get("why")), holder=r.get("holder"))
+    said = "; " + driver_lock.time_text(r["holder"]) if code == EX_HELD and r.get("holder") else ""
+    return _res(False, code, g, "%s: %s%s" % (word, r.get("why"), said), holder=r.get("holder"))
 
 
 def reserve(g, mod, purpose, unit=None, path=None):
@@ -947,6 +954,75 @@ def run(g, purpose, cmd, seat=None, force=None, with_owner=None, despite=None, c
                 signal.signal(s, h)
 
 
+# --- a hold past the time that it asked for (design/specs/2026-12-23-hold-past-its-time/boundary.md) -----------------
+TOLD_SUFFIX = ".told"
+# budget: danger=a script of a thousand bridge calls repeats one notice a thousand times and fills its reader's context; ends
+# budget: no work: the lock's own command always says it
+CLIENT_TELLS_EVERY_S = 600
+
+
+def over_notice(g, path=None):
+    """-> what the holder of game g reads when its hold is over the time that it asked for, else None. The caller has
+    checked that it is the holder. Nothing ends or takes the hold."""
+    path = path or lock_path(check_game(g))
+    cur, problem = _read_lock(path) if path else (None, None)
+    over = None if problem or not cur or cur.get("seat") == "OWNER" else driver_lock.over_min(cur)
+    if not over or over < 1:
+        return None
+    n, rows = game_names.show(g), _wait().waiting(path)
+    who = "; ".join("%s (since %s)" % (w.get("purpose") or "?", _local(w.get("since"))[0]) for w in rows)
+    return ("%s: YOUR HOLD IS %d min OVER the %d min that it asked for. %s. Your two acts: release the game (`python3 "
+            "src/RimMandrake/rimflow/game_lock.py release %s`), or state a new time (`python3 src/RimMandrake/rimflow/"
+            "game_lock.py more-time %s --min <N> --why \"<what is left>\"`). Nothing ends your hold: a long test can be right."
+            % (n, over, driver_lock.asked_min(cur), "%d run%s for it: %s" % (len(rows), " waits" if len(rows) == 1 else
+                                                                            "s wait", who) if rows else "No run waits for it", n, n))
+
+
+def _tell(g):
+    said = over_notice(g)
+    if said:
+        sys.stderr.write(said + "\n")
+
+
+def client_notice(letter):
+    """over_notice for a bridge call of this process to game `letter`, at most once in CLIENT_TELLS_EVERY_S -> the words or
+    None. The holder is whoever host_guard lets drive the game."""
+    path = lock_path(letter)
+    cur, problem = driver_lock._read(path) if path else (None, None)
+    if problem or not cur or (driver_lock.over_min(cur) or 0) < 1:
+        return None
+    try:
+        if time.time() - os.path.getmtime(path + TOLD_SUFFIX) < CLIENT_TELLS_EVERY_S:
+            return None
+    except OSError:
+        pass
+    if not driver_lock._alive(cur)[0] or _host_guard().crossing(path):
+        return None
+    said = over_notice(letter, path)
+    if said:
+        with open(path + TOLD_SUFFIX, "w", encoding="utf-8") as f:
+            f.write(said)
+    return said
+
+
+def more_time(g, minutes, why, identity=None, path=None):
+    """The holder of game g states a new time, `minutes` from now. -> {ok, code, line}."""
+    g = check_game(g)
+    path = path or lock_path(g)
+    cur, problem = _read_lock(path) if path else (None, "no lock path on this machine")
+    if problem:
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: %s; nothing changed" % problem)
+    if cur is None or not driver_lock._alive(cur)[0]:
+        return _res(False, EX_HELD, g, "nobody holds it, so there is no time to state; claim it")
+    if not (in_my_tree(cur.get("identity"), cur) or inherited_take(cur, g) or
+            (identity is not None and driver_lock.same_process(identity, cur.get("identity")))):
+        return _res(False, EX_HELD, g, "held by %s for %r, not this run; nothing changed" % (cur.get("seat"), cur.get("purpose")))
+    ask = driver_lock.more_time(path, cur["identity"], minutes, why)
+    if ask is None:
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock moved or stayed busy; nothing changed; ask again")
+    return _res(True, EX_FREE, g, "NEW TIME: %d min from now, %d min in all, for: %s" % (minutes, ask, why), asked_min=ask)
+
+
 # --- the command --------------------------------------------------------------------------------------------------
 def _emit(r, as_json):
     if as_json:
@@ -980,29 +1056,36 @@ def _query_main(args):
         else:
             for r in rs + headless:
                 print(r["line"])
+            for r in rs + headless:
+                if r.get("mine") and (r.get("over_min") or 0) > 0:
+                    _tell(r["game"])
             print("Games of the other machine (%s): not read from here; %s"
                   % (", ".join(game_names.show_key(h) for h in far), how))
         # a laptop that is away is no fault of the reading: its own row says so, and the exit stays the other games'
         return EX_BLIND if any(r["code"] == EX_BLIND and not r.get("away") for r in rs + headless) else 0
     r = query(game)
     _emit(r, as_json)
+    if r.get("mine") and (r.get("over_min") or 0) > 0:
+        _tell(r["game"])
     return r["code"]
 
 
 def far_verb(a):
-    """`claim <game>` or `release <game>` of a game of the other machine: run there by that machine's own game_lock.py,
+    """`claim <game>`, `release <game>` or `more-time <game>` of a game of the other machine: run there by that machine's own game_lock.py,
     naming this caller's identity. Danger it guards: a far take (game_wait.far_claims) has a holder that the far machine
     sees in no process tree, so its holder could neither refresh nor release it, and the queue behind it waited on the
     45-min heartbeat (ArchSmall, 2026-12-15). -> the far exit code; COULD NOT LOOK when ssh gives no answer."""
     import shlex
     mach, _letter = game_names.elsewhere(a.game)
     args = [a.cmd, a.game, "--identity-json", json.dumps(driver_lock.my_identity())]
-    if a.seat:
+    if getattr(a, "seat", None):
         args += ["--seat", a.seat]
-    if a.force:
+    if getattr(a, "force", None):
         args += ["--force", a.force]
     if a.json:
         args.append("--json")
+    if a.cmd == "more-time":
+        args += ["--min", str(a.min), "--why", a.why]
     if a.cmd == "claim":
         args += ["--for", a.purpose]
         if a.with_owner:
@@ -1049,6 +1132,12 @@ def main(argv=None):
     tb.add_argument("--for", dest="purpose", required=True)
     tb.add_argument("--seat", default=None)
     tb.add_argument("--json", action="store_true")
+    mt = sub.add_parser("more-time", help="the holder states a new time for its hold")
+    mt.add_argument("game")
+    mt.add_argument("--min", type=int, required=True, help="the minutes that it needs from now")
+    mt.add_argument("--why", required=True, help="what is left to do")
+    mt.add_argument("--json", action="store_true")
+    mt.add_argument("--identity-json", dest="identity_json", default=None, help=argparse.SUPPRESS)
     kp = sub.add_parser("keep", help="keep a game for a launch attempt until its run takes it (a launcher's act)")
     kp.add_argument("game")
     kp.add_argument("--attempt", required=True, help="the launch attempt (the run's RM_ATTEMPT_ID)")
@@ -1107,7 +1196,7 @@ def main(argv=None):
             except OSError:     # the caller's pipe is gone: the exit code still says whether a game was claimed (the
                 os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())      # BrokenPipe door below says 0)
             return r["code"]
-    if a.cmd in ("claim", "release") and game_names.elsewhere(a.game) and not a.identity_json:
+    if a.cmd in ("claim", "release", "more-time") and game_names.elsewhere(a.game) and not a.identity_json:
         return far_verb(a)
     try:
         check_game(a.game)
@@ -1117,12 +1206,20 @@ def main(argv=None):
     if a.cmd == "mine":
         code, text = mine(a.game)
         print(text)
+        if code == EX_FREE:
+            _tell(check_game(a.game))
         return code
+    if a.cmd == "more-time":
+        r = more_time(a.game, a.min, a.why, identity=json.loads(a.identity_json) if a.identity_json else None)
+        _emit(r, a.json)
+        return r["code"]
     if a.cmd == "claim":
         r = claim(a.game, a.purpose, seat=a.seat, force=a.force, despite=a.despite, with_owner=a.with_owner,
                   identity=json.loads(a.identity_json) if a.identity_json else None, companion=True,
                   despite_companion=a.despite_companion)
         _emit(r, a.json)
+        if r.get("reentrant"):
+            _tell(check_game(a.game))
         return r["code"]
     if a.cmd == "release":
         r = release(a.game, force=a.force, seat=a.seat, identity=json.loads(a.identity_json) if a.identity_json else None)

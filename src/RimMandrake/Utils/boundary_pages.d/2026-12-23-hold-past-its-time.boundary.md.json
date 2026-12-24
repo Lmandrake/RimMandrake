@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-23-hold-past-its-time/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_hold_time.py"
+}

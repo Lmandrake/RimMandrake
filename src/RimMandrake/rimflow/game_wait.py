@@ -221,6 +221,17 @@ def drop_places(job):
             _drop_if_empty(queue_dir(path))
 
 
+def waiting(lock_path):
+    """-> the records of the runs that wait for the game, first come first; reads only. A ticket whose process cannot be seen
+    from here (Windows Python looks at WSL) counts: live_tickets would set its place aside."""
+    try:
+        names = sorted(n for n in os.listdir(queue_dir(lock_path)) if n.endswith(".json") and not n.startswith("."))
+    except OSError:
+        return []
+    recs = [_read_ticket(os.path.join(queue_dir(lock_path), n)) for n in names]
+    return [r for r in recs if r and driver_lock.process_alive(r.get("identity") or {}) is not False]
+
+
 def ahead(lock_path, mine=None):
     """-> the record of the first live ticket that stands before `mine` (every live ticket, when `mine` is None), or None."""
     for tid, rec in live_tickets(lock_path):

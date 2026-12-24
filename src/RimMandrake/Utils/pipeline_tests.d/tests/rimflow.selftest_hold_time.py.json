@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_hold_time.py",
+  "seconds": 8,
+  "inputs": [
+    "design/specs/2026-12-23-hold-past-its-time/boundary.md"
+  ],
+  "_why": "a game hold past the time that it asked for"
+}

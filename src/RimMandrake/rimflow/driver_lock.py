@@ -27,6 +27,7 @@ import calendar
 import contextlib
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -1021,8 +1022,65 @@ def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=Non
         os.remove(aside)
     except OSError:
         pass
-    _history(path, "release", cur, held_s=_held_s(cur), forced=force or None)
+    _history(path, "release", cur, held_s=_held_s(cur), asked_min=asked_min(cur), forced=force or None)
     return {"ok": True, "why": "released" + (" (forced: %s)" % force if force else "")}
+
+
+# --- the time that a hold asked for (design/specs/2026-12-23-hold-past-its-time/boundary.md) -------------------------
+_ASK = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b", re.I)
+
+
+def asked_min(cur):
+    """-> the minutes that lock `cur`'s holder asked for: stated later (more_time), else the last time in the words of its
+    claim ("about 50 min", "2 h", "1 h 30 min"), else None: it named no time."""
+    if isinstance((cur or {}).get("asked_min"), (int, float)):
+        return cur["asked_min"]
+    words = ((cur or {}).get("purpose") or "").split(" [with the owner:")[0]    # the user's own words name no hold's time
+    got = list(_ASK.finditer(words))
+    if not got:
+        return None
+
+    def minutes(m):
+        return float(m.group(1)) * (60 if m.group(2)[0] in "hH" else 1)
+    n = minutes(got[-1])
+    if len(got) > 1 and got[-1].group(2)[0] in "mM" and got[-2].group(2)[0] in "hH" and \
+            words[got[-2].end():got[-1].start()].strip(" ,") in ("", "and"):
+        n += minutes(got[-2])
+    return round(n)
+
+
+def over_min(cur):
+    """-> the whole minutes that hold `cur` is past the time it asked for (negative: what is left), or None: no time
+    named, or no start that can be read."""
+    ask, held = asked_min(cur), _held_s(cur)
+    return None if ask is None or held is None else int(held / 60.0 - ask)
+
+
+def time_text(cur):
+    """-> "35 min over the 50 min it asked for", "15 min left of the 50 min it asked for", or "no time named"."""
+    ask, over = asked_min(cur), over_min(cur)
+    if ask is None:
+        return "no time named"
+    if over is None:
+        return "asked for %d min; COULD NOT LOOK at its start" % ask
+    return "%d min %s the %d min it asked for" % (abs(over), "over" if over > 0 else "left of", ask)
+
+
+def more_time(path, identity, minutes, why):
+    """The holder `identity` states a new time: `minutes` from now -> the minutes asked for in all, or None when the lock is
+    not its (any more) or the fence stayed busy. The words go on the lock; the release row has the last number."""
+    try:
+        with _fence(path):
+            cur, _problem = _read(path)
+            held = _held_s(cur)
+            if not cur or held is None or not same_process(cur["identity"], identity):
+                return None
+            cur["asked_min"] = int(held / 60.0 + minutes)
+            cur["more_time_why"] = why
+            _replace(path, cur)
+            return cur["asked_min"]
+    except FenceBusy:
+        return None
 
 
 def _held_s(cur):
