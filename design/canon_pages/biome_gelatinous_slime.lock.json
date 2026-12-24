@@ -1,0 +1,200 @@
+{
+ "page": "biome_gelatinous_slime.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are.\" [DESIGN:41-42]",
+   "sources": {
+    "DESIGN:41-42": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "> *\"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are.\"*",
+      "> (owner, by card, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]",
+   "sources": {
+    "DESIGN:463-464": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "   holds one signature that a normal stop is sure to see. *His card of 2026-11-20, about 5:45 AM PST:* the Slime's is",
+      "   the **Contact film**: *\"Why: every stop sees it, since the ship lands on the body and flesh converts in about a week. It fits your line"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gene hunt: a hand-held scanner tells where to go; placed on the slime there, it spends itself and draws up exactly the right parts, and becomes an injection. The person who injects it gains the chosen gene, falls into a coma, and turns into slime unless a friend near by gives the antidote in time. [WORDS:9-14]",
+   "sources": {
+    "WORDS:9-14": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-09-10, on the gene hunt (`design.md`): \"the machine that allows a player to select a target gene,",
+      "  identify it, extract some slime and inject it into their body, collapse into coma and then... turn into slime",
+      "  unless they have a friend nearby to administer the slime antidote in time.\"",
+      "- 2026-09-10, his card on the machine (`design.md`): \"It is a machine you hold that tells you WHERE you must go",
+      "  to extract (a scanner). Then you place it upon the slime, and it expends itself sucking up just the right",
+      "  parts of the slime, becoming an injectible. Then it is used up once used to inject.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A rescue uses the game's ordinary controls. At most, a message at the critical moment says how much time is left. [WORDS:19-20]",
+   "sources": {
+    "WORDS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on the rescue (`design.md`): \"We make it work in their existing ui... If you want to be",
+      "  nice just send a message at a certain critical moment of how much time left\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A titanic green slime lives here. It swallows whole a creature of almost any size. [WORDS:15-16]",
+   "sources": {
+    "WORDS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-09-20, on the giant (`design.md`): \"I am now enchanted by the idea of a titanic green slime... It should",
+      "  have the devoured ability to swallow pawns whole of nearly any size.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Natural slime is slippery. [WORDS:17]",
+   "sources": {
+    "WORDS:17": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-10-16, on the ground (`design.md`): \"Natural slime should also be slippery.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A piece of it, thrown, is a terrible weapon like a bomb. [WORDS:24]",
+   "sources": {
+    "WORDS:24": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- on the thrown piece (`design.md`): \"a terrible bomb like weapon... Bioweapon after all.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The archive vat brings a dead person back from the last time that they touched the slime. It needs costly Helix technology. Whether the one who comes back is the same is left open. [WORDS:21-23]",
+   "sources": {
+    "WORDS:21-23": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-10-02, on the archive vat (`design.md`): \"An ability to resurrect someone from the last time they touched",
+      "  the slime. Requires expensive helix tech.\"",
+      "- on those who come back (`design.md`): \"But are they the same?\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its animals are its own: none is borrowed from another mod. [WORDS:26-27]",
+   "sources": {
+    "WORDS:26-27": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-09-24, on borrowed animals (`design.md`): \"We absolutely don't want patched donor stuff in there, we",
+      "  would remake\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it was a weapon once; what it ate unmade it, and now it is a living registry that forever takes in, analyses, recombines, stores and multiplies. Its grass, trees and herds are its own flesh, and there is no rock and no soil. It does not hate and does not think; so far, it only reads. Dry country halts the change and slowly reverses it, and the salt sea leaches the film; so for desert people the way out of the Slime is to go home. [DESIGN:46-50] [DESIGN:61-65]",
+   "sources": {
+    "DESIGN:46-50": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "*\"It was a weapon once. It ate everything it was sent against, and what it ate unmade it — now it is a living",
+      "registry and database, forever seeking to ingest, analyze, recombine, store, and multiply, still faithfully serving",
+      "a master ages decayed.\"* Its grass, its trees and its herds are its own flesh. There is no rock and no soil. *\"Stand",
+      "on it for a week unprotected and it reads you so thoroughly that you become an entry and there is nothing left to",
+      "bury.\"* It does not hate anyone. It does not think. *\"So far, it only reads.\"*"
+     ]
+    },
+    "DESIGN:61-65": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "And the cure is the ship. The brief's law since 2026-09-10: *\"drying biomes: desert/arid halt slimification... walk",
+      "it dry.\"* A crew with a hull does not walk. For desert people the way out of the Slime is to go home. The brief is",
+      "exact about it: in dry country a late film does not just hold, it fades, in about four or five days, *\"slower than",
+      "it grew; the walk must be earned.\"* The salt sea counts too (*\"brine leaches the film\"*). In ordinary country it",
+      "only holds."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here, and both by his word (\"Both. We can afford both.\"): raw slime, the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. [VISIT:27] [WORDS:18]",
+   "sources": {
+    "VISIT:27": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Gelatinous Slime | Two draws, by his write-in on the card of 2026-11-22 (*\"Both. We can afford both.\"*): raw slime as the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. The design's earlier draw, the gene, is in 0.2.0 with the gene journey. | his card | 0.1.0 (the pit moved up from 0.2.0) | |"
+     ]
+    },
+    "WORDS:18": {
+     "file": "/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md",
+     "text": [
+      "- 2026-11-22, on the two reasons to come (`design.md`): \"Both. We can afford both.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): full tanks and a full larder of the least appetising food on the planet; and pressed block, stone from a place with no stone. [DESIGN:263-264] [DESIGN:273]",
+   "sources": {
+    "DESIGN:263-264": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Full tanks and a full larder,** of the least appetising food on the planet. *\"A place to fill your belly and",
+      "  your tanks.\"*"
+     ]
+    },
+    "DESIGN:273": {
+     "file": "design/concepts/GelatinousSlime/design.md",
+     "text": [
+      "- **Pressed block,** stone from a place with no stone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: all slime rites; the slime-cooks at the edge. [OFF:66]",
+   "sources": {
+    "OFF:66": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** all slime rites (the Joining Water, the Moving Grave, the Walked-Off Reading, the lacquer rite of debts); the slime-cooks at the edge."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: research into slime chemistry; slime poured down the Glowing Throat (an idea); the gene hunt with its coma; the archive vat; the slime-proof gene; the slime-marked; the wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the vault plugged with flesh. [OFF:67-68]",
+   "sources": {
+    "OFF:67-68": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** slime chemistry research; slime poured down the Glowing Throat (an idea).",
+      "- **Stays, with no tick on the other three questions:** the gene hunt with its coma; the archive vat; the slime-proof gene; slime-marked; wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the flesh-plugged vault."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+# The Contagion
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
+
+## The place
+
+- The user's line for it: "A mutation engine under a red lid, where nothing is finished, including you. When the sky clears, run." [DESIGN:41-42]
+- The red slime does not burn and is not an acid. It is violently alive: it infests a person at the level of the genes, mutates them, and steadily turns them into part of itself, at random. Over the ages it has drifted: it is far too active, mutates too fast, and is useless now as a weapon of war. [LORE:9-11]
+- Bright sunlight cleanses it. So it lives only in sealed containers or under the unending storm clouds of the Contagion's high mountain sites. [LORE:12-13]
+- Red waterfalls leave the Contagion and turn clear before they reach the jungle far below. [LORE:14-15]
+- Nothing that the player reads calls it a weapon. [LORE:5]
+- What changes a body is time under the Bloom, more strongly in a Burn, and contact. [WORDS:9]
+- The Sunbeam stops the mutations that a person has. It gives no protection against a later exposure. [WORDS:10-11]
+- Under a clear sky a person can make one dash, at a cost. [DESIGN:66]
+- Its creatures have names of one or two bizarre words for what is strange about them: Eyegore, Fleshsop, Bloody Mess. Really gross, fleshy, flapping things of skin fly here. [WORDS:12-14]
+- The ship's raised screen keeps the Bloom off the crew that stands inside its bubble. [WORDS:22]
+- The Helix offer to buy strange scans of the beasts here; the crew takes the risk. [WORDS:23-24]
+- The shambles belong to the Rot, not here. [WORDS:25]
+- PROPOSED (the design of 2026-11-18): a red valley on a scalded mountain is roofed by a thunderstorm that never stops. Under the cloud everything is wet, warm and unfinished: trees half-way to something else, animals with one design done and two abandoned. When the cloud tears, the sun comes through like a sterilizing lamp and everything alive dives for cover. The lid hides the ship and the fog ruins everyone's aim; the price is paid in the crew's bodies. [DESIGN:44-48] [DESIGN:60-63]
+
+## What a crew takes away
+
+- Only here: a changed body. Whatever changed leaves with the crew. [VISIT:24]
+- PROPOSED (the design): grown organs, to use or sell; and gallium from the shell of the Scorchpod. [DESIGN:249-252]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: bodyprints; Contagion mulch, mulched soil and seed-fist fertilizer (dead flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning and the Unfinished Laid Down rites. [OFF:82]
+- Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea); the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. [OFF:83-84]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/Contagion/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/Contagion/WORDS.md` |
+| LORE | `/home/mandrake/hansolo/concepts/Contagion/LORE.md` |

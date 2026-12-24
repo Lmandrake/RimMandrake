@@ -1,0 +1,35 @@
+# The Gelatinous Slime
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The place
+
+- The user's line for it: "Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are." [DESIGN:41-42]
+- The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]
+- The gene hunt: a hand-held scanner tells where to go; placed on the slime there, it spends itself and draws up exactly the right parts, and becomes an injection. The person who injects it gains the chosen gene, falls into a coma, and turns into slime unless a friend near by gives the antidote in time. [WORDS:9-14]
+- A rescue uses the game's ordinary controls. At most, a message at the critical moment says how much time is left. [WORDS:19-20]
+- A titanic green slime lives here. It swallows whole a creature of almost any size. [WORDS:15-16]
+- Natural slime is slippery. [WORDS:17]
+- A piece of it, thrown, is a terrible weapon like a bomb. [WORDS:24]
+- The archive vat brings a dead person back from the last time that they touched the slime. It needs costly Helix technology. Whether the one who comes back is the same is left open. [WORDS:21-23]
+- Its animals are its own: none is borrowed from another mod. [WORDS:26-27]
+- PROPOSED (the design of 2026-11-18): it was a weapon once; what it ate unmade it, and now it is a living registry that forever takes in, analyses, recombines, stores and multiplies. Its grass, trees and herds are its own flesh, and there is no rock and no soil. It does not hate and does not think; so far, it only reads. Dry country halts the change and slowly reverses it, and the salt sea leaches the film; so for desert people the way out of the Slime is to go home. [DESIGN:46-50] [DESIGN:61-65]
+
+## What a crew takes away
+
+- Only here, and both by his word ("Both. We can afford both."): raw slime, the planet's universal antitoxin, frozen and carried aboard; and the slime pit, which renders toxic and indigestible cargo into safe food. [VISIT:27] [WORDS:18]
+- PROPOSED (the design): full tanks and a full larder of the least appetising food on the planet; and pressed block, stone from a place with no stone. [DESIGN:263-264] [DESIGN:273]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: all slime rites; the slime-cooks at the edge. [OFF:66]
+- Stays: research into slime chemistry; slime poured down the Glowing Throat (an idea); the gene hunt with its coma; the archive vat; the slime-proof gene; the slime-marked; the wuum; oombs that grow and split; gappo lanes; the giant that leaks gelatids; footprints that fill in; fields that turn back into slime; the chunk that melts sealed doors; the vault plugged with flesh. [OFF:67-68]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/GelatinousSlime/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md` |
