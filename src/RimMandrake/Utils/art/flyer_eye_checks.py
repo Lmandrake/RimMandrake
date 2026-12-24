@@ -17,7 +17,7 @@ Verbs:
                  skips source rows and the wing breaks up. With area on, the pose is area-sampled and reads GREEN
         STATIC   the share of ink pixel-identical in every frame. --plate-out writes those pixels: look at it, it must
                  be a wingless body. It is a look, so it has no verdict
-        HOLD     the engine holds the last frame double: which pose that is, and whether it is a stroke extreme. Advice
+        HOLD     the engine holds the last frame about three steps: which pose that is, and whether it is a stroke extreme. Advice
   alias CONFIG [--src DIR] [--facing F]   each wing pose under |sy| 0.5 as the bake draws it against a reference that reads every
         source row (REF_ROWS sub-rows per output row, its own sampler): the mean premultiplied RGB error on the wing's
         ink. RED over ALIAS_MAX. The owner's FireHawk east ("static-like noise", 2026-11-07) read 34 here; frames he
@@ -157,7 +157,7 @@ def audit(a) -> int:
         print(f"STATIC  {facing}: {st.sum() / max(np.mean([(f[..., 3] > 128).sum() for f in frames]), 1):.2f} of ink")
         plate_rows.append((facing, frames[0], st))
         n, extreme, ink = hold_row(frames)
-        print(f"HOLD    {facing}: frame {n} holds double, {'a stroke extreme' if extreme else 'mid-stroke: move an extreme to last'}, "
+        print(f"HOLD    {facing}: frame {n} holds longest, {'a stroke extreme' if extreme else 'mid-stroke: move an extreme to last'}, "
               f"ink per frame {ink}")
     if a.config:
         rows = squash_rows(json.loads(Path(a.config).read_text()))

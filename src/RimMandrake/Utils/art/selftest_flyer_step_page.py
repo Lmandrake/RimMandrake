@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """selftest_flyer_step_page.py - the flyer step page carries what the owner asked for (2026-11-07): true rate and quarter
-speed, pause and frame step, the last frame held double, every facing full size and at true scale, west mirrored from
+speed, pause and frame step, the ticks each frame is on screen as the engine shows them, every facing full size and at true scale, west mirrored from
 east. A missing frame is refused by name rather than drawn as a gap."""
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def main() -> int:
             expect(f"page has control {label}", label in page)
         m = re.search(r"const DATA=(\[.*?\]);const TICK_MS", page, re.S)
         data = json.loads(m.group(1)) if m else []
-        expect("last frame held double, the rest at ticksPerFrame", bool(data) and data[0]["ticks"] == [2, 2, 2, 2, 4], str(data[:1])[:300])
+        expect("engine ticks: frame 1 one tick, the middle ticksPerFrame, the last 3 x ticksPerFrame - 1", bool(data) and data[0]["ticks"] == [1, 2, 2, 2, 5], str(data[:1])[:300])
         expect("tick clock is 60 a second", "TICK_MS=1000/60" in page)
         views = data[0]["views"] if data else {}
         expect("four facings, five frames each, full and true scale",

@@ -5,7 +5,7 @@ Owner 2026-11-07, of a flapping review page: "it goes by so quickly I just see s
 is." So every candidate plays at the true game rate and at quarter speed, pauses, and steps a frame at a time (buttons or
 arrow keys), with each facing shown full size beside a true-scale view next to a vanilla human at 64 px a cell. West is
 east mirrored, as the engine draws it (Pawn_FlightTracker.GetBestFlyAnimation returns the east animation for west).
-Timing copies the engine: ticksPerFrame per frame, the last frame held double. Exact PNGs, no GIF quantising.
+Timing copies the engine: engine_ticks: frame 1 one tick, the last frame 3 x ticksPerFrame - 1. Exact PNGs, no GIF quantising.
 
 It is a viewing page with no picks: his answer goes back through the Conductor. It never serves itself and never writes
 src/. Usage:
@@ -27,6 +27,13 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+
+
+def engine_ticks(n: int, t: int) -> list[int]:
+    """How many ticks each of n frames is on screen in one cycle. AnimationWorker_Keyframes.GetKeyframeForTick shows the
+    first key whose tick is at or after now, key i stands at i*t, and the cycle is (n+1)*t long (1.6 and 1.7 source)."""
+    return [2 * t] if n < 2 else [1] + [t] * (n - 2) + [3 * t - 1]
+
 sys.path.insert(0, str(HERE))
 import scale_panel as SP  # noqa: E402
 
@@ -83,7 +90,7 @@ def build(out: Path, title: str, intro: str, cands: list[dict]) -> None:
                 scene(png, c["cells"], human, hm, hoff, mirror).save(d / f2)
                 files.append([f"{c['name']}/{f1}", f"{c['name']}/{f2}"])
             views[facing] = files
-        ticks = [c["ticks"]] * (c["frames"] - 1) + [2 * c["ticks"]]
+        ticks = engine_ticks(c["frames"], c["ticks"])
         side = Image.open(src / f"{c['prefix']}1_east.png").width
         cross = {f: [50.0, 50.0] for f in FACINGS + ("west",)}
         for f, (x, y) in c.get("anchors", {}).items():

@@ -124,8 +124,14 @@ More traps for this section: [traps.md](traps.md) § Cut-out flip-books: what `f
 
 ### Beat timing
 
-**The engine holds the last frame for two steps.** `durationTicks` is `(frames + 1) * ticksPerFrame`, and the last key is
-at `(frames - 1) * ticksPerFrame`. So the eye gets the last frame the longest. **Put a stroke extreme last.**
+**The engine shows frame 1 for one tick and holds the last frame for almost three steps.** Key `i` (from 0) stands at
+`i * ticksPerFrame`, the cycle is `(frames + 1) * ticksPerFrame`, and `AnimationWorker_Keyframes.GetKeyframeForTick`
+shows the first key at or after the current tick. So frame 1 is on screen 1 tick, each middle frame `ticksPerFrame`
+ticks, and the last frame `3 * ticksPerFrame - 1` ticks.
+
+- **A pose that is only in frame 1 is not seen.** Make frame 1 a copy of the last frame. The soorrak's 4-frame book had
+  its full raise in frame 1: 1 tick of 30.
+- **Put the pose that the eye must read last:** a stroke extreme, or the open glide of a soaring bird.
 
 - The evidence is two sets of identical frames. Only the last frame differed. The user said that the set that held the
   full raise appeared "to beat more and that's better". The other set held a pose part way through the stroke.
@@ -158,7 +164,7 @@ size. Count what the judge catches, never what the judge passes.
 
 - The page has full-size frames and a true-scale view next to a vanilla human. At 5 beats a second a fault goes by too
   fast to diagnose: the user could only call it noise.
-- Honour the double-held last frame in the playback. If you do not, the page does not show what ships.
+- Honour the engine's frame times (above) in the playback. If you do not, the page does not show what ships.
 - `src/RimMandrake/Utils/art/flyer_step_page.py` builds such a page from frame folders. The page draws west as east
   mirrored, as the engine does.
 
