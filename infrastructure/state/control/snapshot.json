@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1798080016.202116,
+ "last_act_at": 1798080821.810182,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -109,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1332,
+ "rev": 1335,
  "schema": 1,
- "sent_at": 1798080092.6275806,
- "sent_at_utc": "2026-12-24T02:41:32Z",
+ "sent_at": 1798080993.0333734,
+ "sent_at_utc": "2026-12-24T02:56:33Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -707,7 +707,7 @@
   "role_schedule.seat_restart.bench.backstop_busy": true,
   "role_schedule.seat_restart.bench.backstop_ctx_tokens": 110000,
   "role_schedule.seat_restart.bench.backstop_hard_alarm_s": 3600,
-  "role_schedule.seat_restart.bench.backstop_hard_tokens": 400000,
+  "role_schedule.seat_restart.bench.backstop_hard_tokens": 900000,
   "role_schedule.seat_restart.bench.backstop_human_idle_s": 1200,
   "role_schedule.seat_restart.bench.backstop_idle_s": 1800,
   "role_schedule.seat_restart.bench.backstop_quiet_idle_s": 600,
@@ -716,7 +716,7 @@
   "role_schedule.seat_restart.bench.goodbye_quiet_s": 0,
   "role_schedule.seat_restart.bench.grace_s": 20,
   "role_schedule.seat_restart.bench.helper_stale_s": 1800,
-  "role_schedule.seat_restart.bench.hold_ceiling_tokens": 600000,
+  "role_schedule.seat_restart.bench.hold_ceiling_tokens": 900000,
   "role_schedule.seat_restart.bench.hold_max_s": 14400,
   "role_schedule.seat_restart.bench.quiet_s": 20,
   "role_schedule.seat_restart.dry": false,
@@ -1041,6 +1041,7 @@
   "ticket_lane.game_work_pause.reason": "Conductor, 10:59 PM PST 2026-12-14: he ordered the non-mod tickets processed; tickets that drive a live game stay parked while he debugs live testing and walks at ArchBig. Off again on his word.",
   "ticket_lane.game_work_pause.since": "2026-12-14T22:51:58-08:00",
   "ticket_lane.gemini_desktop_max_live": 4,
+  "ticket_lane.gemini_guardian_max_live": 4,
   "ticket_lane.gemini_max_live": 4,
   "ticket_lane.gemini_tries": 2,
   "ticket_lane.kind_bundles.N_INSTALL": 5,
