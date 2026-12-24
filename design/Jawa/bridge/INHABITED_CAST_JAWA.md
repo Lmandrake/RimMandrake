@@ -2,7 +2,7 @@
 # `Inhabited` — cast 03: the Jawa Trade Moot
 
 _Authored 2026-08-20. **Faith: The Salvation — shared with the player.** Moral climate per
-`INHABITED_DESIGN.md` §5.9: communal, clannish, sharp trade, ⭐ thieving as a virtue._
+`INHABITED_DESIGN.md` §5.9: communal, clannish, sharp trade, ⭐ thieving as a virtue. Every Jawa is male / androgynous (the user's ruling, 2026-12-24; our own invention)._
 
 **Age is in HEMS.** The robe is given when a child first walks and let down as it grows;
 five or six hems is an adult, nine is a very old Jawa indeed. Years in parentheses for the
@@ -75,7 +75,7 @@ adult: junior fitter, and the most wanted bachelor at the swap meet, in his own 
 
 **Kutt** · Jawa · m · eight hems (71)
 `traits: Gourmand, Delicate, GreatMemory`
-childhood: the storm year. He remembers the taste of the ration his mother did not eat.
+childhood: the storm year. He remembers the taste of the ration his father did not eat.
 adult: water-warden. Weighs every cup on a jeweller's balance.
 > He measures out the crawler's water to the grain, and he is a Gourmand — he wants it, visibly, hands shaking over the balance — and he has taken no share of his own for eleven days because the run is long. He does this every long run. Everyone knows. He gets furious if it is mentioned and furious if it is not.
 
@@ -104,10 +104,9 @@ adult: cries the auction, nine hours a day, without water.
 
 **Tekka Vor** · Jawa · m · six hems (49)
 `traits: TooSmart, Gourmand, Jealous`
-`apparel: Apparel_Bandolier`
 childhood: apprenticed to a broker who dealt in droids, and switched stock.
 adult: the meet's marriage-broker. Forty-one matches last season.
-> He wears a bandolier of stoppered scent-vials, one per marriageable kin of four clans, and he will let you smell the whole catalogue and then upsell you. His doctrine is the trade doctrine, said out loud, about people: *do not ask what use she is to you — imagine who else might find a use for her.* His own vial is at the end of the row. He has unstoppered it so often it has gone faint.
+> He wears a bandolier of stoppered scent-vials, one per marriageable kin of four clans, and he will let you smell the whole catalogue and then upsell you. His doctrine is the trade doctrine, said out loud, about people: *do not ask what use he is to you — imagine who else might find a use for him.* His own vial is at the end of the row. He has unstoppered it so often it has gone faint.
 
 **Nommo Grish** · Ugnaught · m · 118
 `traits: Abrasive, TooSmart, Ascetic`
@@ -144,33 +143,33 @@ adult: the meet's finest appraiser of drive systems. Has not used a word in nine
 
 ---
 
-## THE STILL HOUSE OF KARR — the rock the women hold, which does not move
+## THE STILL HOUSE OF KARR — the rock that does not move, held by those who never travel
 
-**Shaman Ikka Sur-Ateeka** · Jawa · f · nine hems (88)
+**Shaman Ikka Sur-Ateeka** · Jawa · m · nine hems (88)
 `traits: VoidFascination, GreatMemory, Ascetic`
 childhood: given to the House at two hems. Has never been more than a kilometre from this rock.
-adult: sixty years overseeing four sandcrawlers she has never once seen.
-> She knows her crawlers by the smell of the men who come off them, and she is never wrong about which one is dying. Her chamber is lined floor to ceiling with the vocabulators of nine hundred dead droids, and she plays them one at a time, all night, every night, and calls it listening to the Salvation. Chiefs return from a season away and she tells *them* what they did.
+adult: sixty years overseeing four sandcrawlers he has never once seen.
+> He knows his crawlers by the smell of the Jawa who come off them, and he is never wrong about which one is dying. His chamber is lined floor to ceiling with the vocabulators of nine hundred dead droids, and he plays them one at a time, all night, every night, and calls it listening to the Salvation. Chiefs return from a season away and he tells *them* what they did.
 
-**Tekki Nkik** · Jawa · f · seven hems (61)
+**Tekki Nkik** · Jawa · m · seven hems (61)
 `traits: Ascetic, Kind, GreatMemory`
-childhood: dug the pit for a machine she loved and never left the work.
+childhood: dug the pit for a machine he loved and never left the work.
 adult: performs the Interment of Scrap for every machine four clans cannot save.
-> A hole in the rock a kilometre deep, forty years of filling it, and she gives a broken hand-lamp the full rite at three in the morning if three in the morning is when it died. She can name every unit down there. She has no patience whatsoever for living people, tells them so, and has never been contradicted.
+> A hole in the rock a kilometre deep, forty years of filling it, and he gives a broken hand-lamp the full rite at three in the morning if three in the morning is when it died. He can name every unit down there. He has no patience whatsoever for living people, tells them so, and has never been contradicted.
 
-**Ubbi Sur** · Jawa · f · four hems (17)
+**Ubbi Sur** · Jawa · m · four hems (17)
 `traits: FastLearner, Brawler, Abrasive`
 `skills: Crafting 15`
-childhood: marked for the House at birth, like every girl born here.
-adult: not yet. She has strong feelings about that.
-> Four hems, two of which she let down herself, badly, to look taller at the crawler-yard fence. She can strip a repulsorlift faster than any man on the *Tukkat-Nur*, she is forbidden to set foot on it, and she has three times hidden in the tread housing and been carried nine kilometres before anyone smelled her. She has already worked out what went wrong the third time.
+childhood: marked for the House in the egg, like every Jawa hatched on this rock.
+adult: not yet. He has strong feelings about that.
+> Four hems, two of which he let down himself, badly, to look taller at the crawler-yard fence. He can strip a repulsorlift faster than anyone who rides the *Tukkat-Nur*, he is forbidden to set foot on it, and he has three times hidden in the tread housing and been carried nine kilometres before anyone smelled him. He has already worked out what went wrong the third time.
 
-**Grissa Ateeka** · Jawa · f · seven hems (63)
+**Grissa Ateeka** · Jawa · m · seven hems (63)
 `traits: GreatMemory, Gourmand, Abrasive`
 `skills: Cooking 17`
 childhood: a crawler with ninety-one souls aboard.
 adult: eleven years in the Still House kitchen, since it burned.
-> She cooks for ninety-one people every single night, out of stores the House cannot spare, and the House lets her, and eats what it can, and buries the rest at dawn. She is not sad and will not be treated as sad — she is brisk, loud, faintly contemptuous of your knife technique, and if you stand in her kitchen looking sympathetic she will put a bowl of roots in your hands and tell you to chop.
+> He cooks for ninety-one people every single night, out of stores the House cannot spare, and the House lets him, and eats what it can, and buries the rest at dawn. He is not sad and will not be treated as sad — he is brisk, loud, faintly contemptuous of your knife technique, and if you stand in his kitchen looking sympathetic he will put a bowl of roots in your hands and tell you to chop.
 
 **Hobb Tann** · Jawa · m · seven hems (58)
 `traits: Abrasive, GreatMemory, SlowLearner`

@@ -298,6 +298,11 @@ def parse_file(path, faction, traitdb, skilldb, problems):
             problems.append("%s:%d  race %r for %s is a CUT xenotype; pick a surviving race in the note"
                             % (os.path.basename(path), i + 1, person["race"], person["name"]))
 
+        # Every Jawa is male / androgynous: the user's ruling of 2026-12-24 (design/truestore/jawa_clan.md).
+        if person["race"] == "Jawa" and person["gender_text"] != "m":
+            problems.append("%s:%d  gender %r for %s: every Jawa is male; write `m` in the note"
+                            % (os.path.basename(path), i + 1, person["gender_text"], person["name"]))
+
         age_raw = m.group("age").strip()
         person["age_text"] = age_raw
         years, is_service = parse_age(age_raw)

@@ -203,8 +203,8 @@ and run a codependent circle with farmers who dislike them and have no better su
   encodes identity, health, clan lineage, last meal, maturity and mood. ⭐ **A Jawa can hold
   a full parallel conversation with kin in front of a customer**, in a simplified scent-free
   **Trade Talk** they let outsiders learn.
-- **Structure:** each sandcrawler is led by a male Clan-Chief, but the clan is overseen by a
-  female **Shaman** who does not travel — in an otherwise patriarchal society.
+- **Structure:** each sandcrawler is led by a Clan-Chief, but the clan is overseen by a
+  **Shaman** who does not travel. Every Jawa is male / androgynous (the user, 2026-12-24; ours, not Star Wars').
 - **The annual swap meet** before storm season: all clans trade salvage, exchange updated
   navigation data for the shifting desert, and arrange marriages as "marriage merchandise".
 - ⭐ **Robes are given when a child starts walking and worn for life**, hemmed to the armpit

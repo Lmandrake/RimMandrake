@@ -1,12 +1,13 @@
 # The Jawa clan: its people, its society, its faith
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The thefts and the story are in `the_story.md`, the ship in `the_ship.md`, the nine gods and the Narrator in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The people
 
 - The clan starts the campaign with six founders. [OWNER:13244]
 - They are Nekko Vok, Captain, the oldest; Tobb Nkik, Keeper of the Articles; Griz Utinn, the Hands, who builds; Yeku, First-Hatched, the youngest and the only good shot; Sekki Vosh, the Long Pot, who cooks; and Wim Ateeka, the Twice-Kin, the medic. [START:154] [START:170] [START:181] [START:192] [START:204] [START:233]
-- Every Jawa is male, small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]
+- Every Jawa is male / androgynous. His words of 2026-12-24: "We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok." The rules for the eggs, the free mating and the love stand as this page gives them. All of this is our own invention: never cite Star Wars canon for it. [SAID:1551]
+- A Jawa is small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]
 - Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]
 - The clan does not recruit. A member is hatched, or is a slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]
 - A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
@@ -45,7 +46,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - "Jawas love graffiti. All the various kinds." [LEDGER:3336]
 - The root of graffiti, which he approved on 2026-11-14: walls become a record of the colony's people. Tags and sigils of the faith take their quality from the painter's skill in art; marks about people (mockery, tribute, memorials, insults) move mood and opinion and now and then start a confrontation; raiders leave threats and marks for later attacks. All of it reads at play zoom. [GVISION:3-6]
 - A mark in luminous pigment by a skilled painter is "luminous, shimmering, and much more beautiful... and permanent". A raider's mark is never luminous or permanent. Crossing out a raider's lure does not stop it; scrubbing it or painting over it does. [GVISION:19-24]
-- PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:130]
+- PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:129]
 
 ## Keys
 
@@ -53,6 +54,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | key | file |
 |---|---|
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| SAID | `infrastructure/state/said/said.jsonl` |
 | LEDGER | `infrastructure/state/ledger/events.jsonl` |
 | RULED | `design/Jawa/worldbuilding/ideoligion/APPROVED.md` |
 | FAITH | `src/Jawa/ideoligion/The Salvation.rid` |

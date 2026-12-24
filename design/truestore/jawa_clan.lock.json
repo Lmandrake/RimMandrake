@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/05_the_clan.md"
    ]
+  },
+  {
+   "at": "2026-12-24T21:29:58Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/05_the_clan.md"
+   ]
   }
  ],
  "statements": [
@@ -62,7 +68,18 @@
    }
   },
   {
-   "statement": "Every Jawa is male, small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]",
+   "statement": "Every Jawa is male / androgynous. His words of 2026-12-24: \"We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok.\" The rules for the eggs, the free mating and the love stand as this page gives them. All of this is our own invention: never cite Star Wars canon for it. [SAID:1551]",
+   "sources": {
+    "SAID:1551": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T21:13:54Z\", \"eid\": \"S20261224T211354Z-c49f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T211354Z-c49f\", \"session\": \"11afbed7-34aa-4015-b2fb-36b71aa63bab\", \"source\": \"typed\", \"words\": \"We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Jawa is small and hooded, with ink-black skin. The glow under the hood is the gems that he wears before his eyes. [CLAN:5-8] [FACESANSWERS:16]",
    "sources": {
     "CLAN:5-8": {
      "file": "design/Jawa/reconciled_lore/05_the_clan.md",
@@ -70,7 +87,7 @@
       "**`MandrakeJawa` is the only active Jawa xenotype** [owner 2026-08-14; measured",
       "2026-08-19 — it strictly contains what the alternatives offered]. Small, hooded,",
       "ink-black skin, glowing gem goggles, heat-comfortable to 46 °C, dark-vision, weak in",
-      "melee, skittish, all-male."
+      "melee, skittish, all male / androgynous [owner 2026-12-24; our own invention, Star Wars canon is no source for it]."
      ]
     },
     "FACESANSWERS:16": {
@@ -476,7 +493,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:130]",
+   "statement": "PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:129]",
    "sources": {
     "MOOTCAST:7-8": {
      "file": "design/Jawa/bridge/INHABITED_CAST_JAWA.md",
@@ -485,7 +502,7 @@
       "five or six hems is an adult, nine is a very old Jawa indeed. Years in parentheses for the"
      ]
     },
-    "MOOTCAST:130": {
+    "MOOTCAST:129": {
      "file": "design/Jawa/bridge/INHABITED_CAST_JAWA.md",
      "text": [
       "> Antennae and a Rodian's nose — she is the only outsider alive who reads the hood-talk, the scent-layer under the Trade Talk, and the clans found out three seasons ago. Now every price spoken within four metres of her is honest and the whole ground resents it. She never says a word about it. She simply stands a little too close and lets the seller remember."

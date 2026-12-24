@@ -192,7 +192,7 @@ COMMON_SHIPPED = {"RUT_Jawa_SandcrawlerBorn", "RUT_Jawa_FarmFostered", "RUT_Jawa
 
 R6 = [  # (faction, layer, name, does[, contested])
  # Jawa Trade Moot
- ("Jawa Trade Moot", "childhood", "Still House-Bound", "Marked for the House at birth like every girl born there. <- Ubbi Sur"),
+ ("Jawa Trade Moot", "childhood", "Still House-Bound", "Marked for the House in the egg, like every Jawa hatched on that rock. <- Ubbi Sur"),
  ("Jawa Trade Moot", "adulthood", "COMMON: Fuel-Mixer", "Mixes to the ratio taught once, never varies, content. The boring default. <- Wupp"),
  ("Jawa Trade Moot", "adulthood", "Hem-Cutter", "Measures and logs every robe let down aboard; keeps the strips. <- Nurr"),
  ("Jawa Trade Moot", "adulthood", "Outrider Scout", "Forward runs into wrecks first; sleeps outside the hull. <- Ossik"),

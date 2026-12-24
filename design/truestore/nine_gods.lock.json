@@ -1,6 +1,13 @@
 {
  "page": "nine_gods.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T21:29:58Z",
+   "changed": [
+    "design/Jawa/divine_satiation_engine.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "Nine small, jealous, practical gods for a people who live by hiding, hauling, haggling, repairing and leaving. All nine are male, as all Jawa are. Their names are locked. [GODS:754] [GODS:748-749]",
@@ -309,7 +316,7 @@
     "GODS:914": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
-      "**No act is clean — the faith is a tug-of-war, not a reward menu.** Almost every meaningful player act pleases some gods and offends others; there is no move that satisfies the whole Council. Taking a single prisoner, for instance, gratifies three gods for three *incompatible* reasons (a future daughter, a unit of trade, a trophy of dominance) while offending two who want the clan small and unburdened. This is by design: the Council **argues, never announces**, and settles by forcing a *pair of poetically co-occurring events* rather than handing out a boon. The player is always losing gracefully. **The slave-argument has a name** (ruled 2026-08-30): it is the pantheon arguing *what kind of small the clan is* — small-and-hidden (Ishko, Ta'Baa) against small-but-growing (Oomo) — designed tension, not inconsistency."
+      "**No act is clean — the faith is a tug-of-war, not a reward menu.** Almost every meaningful player act pleases some gods and offends others; there is no move that satisfies the whole Council. Taking a single prisoner, for instance, gratifies three gods for three *incompatible* reasons (a future clansman, a unit of trade, a trophy of dominance) while offending two who want the clan small and unburdened. This is by design: the Council **argues, never announces**, and settles by forcing a *pair of poetically co-occurring events* rather than handing out a boon. The player is always losing gracefully. **The slave-argument has a name** (ruled 2026-08-30): it is the pantheon arguing *what kind of small the clan is* — small-and-hidden (Ishko, Ta'Baa) against small-but-growing (Oomo) — designed tension, not inconsistency."
      ]
     }
    }

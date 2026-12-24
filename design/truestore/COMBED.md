@@ -37,7 +37,7 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/bridge/INHABITED_CAST_HELIX.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/bridge/INHABITED_CAST_HOMESTEAD.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
 | `design/Jawa/bridge/INHABITED_CAST_HUTT.md` | added | head, format and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
-| `design/Jawa/bridge/INHABITED_CAST_JAWA.md` | added | read whole in the second run: the cast of the Trade Moot. Age in hems and the scent talk went to `jawa_clan.md` as PROPOSED; its female Jawa are a case in `OPEN_CONFLICTS.md` |
+| `design/Jawa/bridge/INHABITED_CAST_JAWA.md` | added | read whole in the second run: the cast of the Trade Moot. Age in hems and the scent talk went to `jawa_clan.md` as PROPOSED; its female Jawa were a case in `OPEN_CONFLICTS.md`, settled by his words of 2026-12-24: every Jawa is male / androgynous, and the cast is rewritten |
 | `design/Jawa/bridge/INHABITED_CAST_JUNKERS.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
 | `design/Jawa/bridge/INHABITED_CAST_TUSKEN.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
 | `design/Jawa/bridge/INHABITED_CAST_WILDSTEAM.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |

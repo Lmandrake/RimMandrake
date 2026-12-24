@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  🔴 DEMONSTRATION CONTENT, NOT CAMPAIGN CANON. Jawas do not lay eggs; this def
-  exists only to prove what CompHatcher can be pointed at, for
+  🔴 DEMONSTRATION CONTENT, NOT CAMPAIGN CANON. Jawa do lay eggs (design/truestore/jawa_clan.md), but this
+  is not the egg that they lay; this def exists only to prove what CompHatcher can be pointed at, for
   LIVE_BIRTH_AND_HATCH_DEMO_1 (owner, 2026-09-02: "hatch the egg into a baby Jawa").
 
   🔑 WHY THIS WORKS, read in the 1.6 source rather than assumed:
@@ -29,7 +29,7 @@
   <ThingDef ParentName="EggFertBase">
     <defName>RUT_DemoEggJawa</defName>
     <label>jawa egg (demo)</label>
-    <description>A demonstration object. Not a thing that exists on Ash'karr, and not
+    <description>A demonstration object. Not the egg that the clan lays, and not
 part of the campaign: it is here so someone can watch an egg hatch a newborn and prove
 the engine does what the source says it does. It hatches in a few hours rather than
 days, because nobody wants to wait for a proof.</description>
