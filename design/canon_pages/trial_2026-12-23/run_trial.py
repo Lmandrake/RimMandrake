@@ -95,8 +95,9 @@ def answer(room):
 
 def judge(room):
     answers, questions = load("answers.json"), load("questions.json")["questions"]
-    empty = os.path.join(room, "judge")
+    empty, raw = os.path.join(room, "judge"), os.path.join(room, "raw")
     os.makedirs(empty, exist_ok=True)
+    os.makedirs(raw, exist_ok=True)
 
     def one(n):
         rng, order, parts = random.Random(n), {}, []
@@ -106,7 +107,7 @@ def judge(room):
                 q["id"], q["ask"], q["answer"], "OLDER: %s\n" % q["outdated"] if q["outdated"] else "",
                 "\n".join("%d. %s" % (i, answers[s]["reply"].get(q["id"], "unknown"))
                           for i, s in enumerate(order[q["id"]], 1))))
-        got = run("judge_%d" % n, JUDGE % "\n\n".join(parts), empty, "", os.path.join(room, "raw"))
+        got = run("judge_%d" % n, JUDGE % "\n\n".join(parts), empty, "", raw)
         grades = {s: {} for s in sorted(answers)}
         for q in questions:
             for i, s in enumerate(order[q["id"]], 1):
