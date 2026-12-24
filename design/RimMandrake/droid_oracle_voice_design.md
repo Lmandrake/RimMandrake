@@ -44,7 +44,7 @@ The user, typed, 2026-09-25 (reversing the same evening's card): *"Letters shoul
 come from the Narrator. They will speak of the droid in third person."*
 
 - Every letter in this doc is the **Narrator's** (`canon.yml narrator`, ruled
-  2026-08-30): within-and-beyond, dry, "the short ones" humour, and **third
+  2026-08-30): within-and-beyond, dry humour, no fixed name for the Jawa, and **third
   person always**: about the droid, the crew and himself. He never says "you"
   (his card of 2026-12-23, `design/Jawa/narrator_corpus/narrator_frame.md` §1).
   The Narrator never speaks as the droid.

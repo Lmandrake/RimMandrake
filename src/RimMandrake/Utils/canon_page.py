@@ -6,7 +6,7 @@
     python3 src/RimMandrake/Utils/canon_page.py show <page>           each statement beside the text it cites
 
 A page is plain sentences in `- ` lines. Each ends with pointers `[KEY:line]` or `[KEY:first-last]`; the table under
-`## Keys` names the file of each key. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
+`## Keys` names the file of each key; a file in the folder with no such table and no lock is no page. `pin` writes `<name>.lock.json` beside the page: each statement of the page and
 the exact text of each line it cites. Pin only after reading the statement beside its source (`show`).
 
 Promises, each with its test in selftest_canon_page.py:
@@ -173,7 +173,7 @@ def main(argv=None):
     if not pages and args.verb == "check" and os.path.isdir(folder):
         entries = os.listdir(folder)
         names = ({f[:-len(".lock.json")] + ".md" for f in entries if f.endswith(".lock.json")}
-                 | {f for f in entries if f.endswith(".md")})
+                 | {f for f in entries if f.endswith(".md") and "## Keys" in read_lines(os.path.join(folder, f))})
         pages = [os.path.join(folder, f) for f in sorted(names)]
     if not pages:
         print("COULD NOT LOOK: no canon page named, and none pinned in %s" % folder)

@@ -2,9 +2,9 @@
 
 ## The campaign's designed player arcs
 
-1. **Get it off the ground** — the opening goal: flight hardware is a mid-game
-   earn (`06_the_ship.md`). The pursuit timers make motion mandatory before
-   flight makes it easy.
+1. **Get it off the ground** — the opening goal: steal the ship and launch it
+   within hours [owner 2026-12-20]. The second launch, after repair, is the
+   player's own choice [owner 2026-10-10].
 2. **The Rakata reversal** — sympathy via the sleeper backstories, revelation
    via the Assailant flesh dungeon; the twist is that the player's vessel is
    tyrant technology (`03_deep_history.md`). Register guard: pre-reveal content

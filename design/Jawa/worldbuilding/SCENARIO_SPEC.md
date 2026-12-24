@@ -161,7 +161,7 @@ pawn the player likes most.
 Social 9 (Major passion) · Intellectual 5 (Minor) · Crafting 1 · Shooting 1
 traits         Iron-Willed · Fast Walker
 workDisables   Mining
-gear           Jawa robe + hood · ion sidearm · "The First Fusioncutter" (relic)
+gear           Jawa robe + hood · ion sidearm · "The Founding Ion Blaster" (relic)
 ```
 ⚖️ **Disable Mining, not Violence.** The lore offers either. With so few pawns, a
 leader who cannot pick up a rifle in an emergency is a colony-ending liability;

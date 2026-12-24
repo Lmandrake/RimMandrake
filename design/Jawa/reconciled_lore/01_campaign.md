@@ -77,9 +77,9 @@ permanent colony lives aboard; planetary camps are disposable. Small crew
 - **The ikee** (`AA_Eyeling` reskinned): the clan's walking eye, bonded to
   Yeku, findable in the wild. *The Utinni is named for the find, the ikee for
   the looking.*
-- **Flight capability is v1; flight HARDWARE ships unbuilt** — no thruster,
-  tank or console. Mobility is earned mid-game (~8 cells, Steel 370, Comp 7
-  when reached). Do not "fix" this [ruled 2026-08-14].
+- **The first flight is the opening theft, within hours** [owner 2026-12-20]:
+  the alarm sounds, the founders take fuel from ship husks, fix wiring, launch.
+  The second launch comes after repair, by the player's choice [owner 2026-10-10].
 - **Strangers stay enabled** — a wanderer is not a free colonist, it is a
   SITUATION the clan's doctrine answers (enslave; love-gate if Jawa)
   [owner 2026-08-22].

@@ -1,0 +1,188 @@
+{
+ "files_1": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, called Twice-Kin. He was born to another clan, taken as a slave, and became kin through the love-gate: a romance with a clan member, which is how a Jawa slave earns membership.",
+   "SLAVE_RULE": "A slave who is not a Jawa is worked, then sold, usually to the Hutts. A Jawa slave is never sold: he is bought back at any price, then kept, or made a member through love.",
+   "EGG_HEAT": "Jawa lay eggs, and an egg is ruined above 32 °C, though adults are comfortable up to 46 °C. The open desert cooks the clutch, so eggs need deep burrows, sandcrawler holds or refrigerated chambers.",
+   "HOOD_IN_DAYLIGHT": "No. Wearing the hood removes the faith's mood penalty for being outdoors in daylight; only a member without his hood suffers it.",
+   "FOUNDING_THEFT": "The Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mining holdings, the old ore mining site.",
+   "SHIP_ORIGIN": "It was the Kolyska (\"Cradle\"), an ancient Rakatan initiator vessel that helped terraform the planet. It stood dead and rusting in a Hutt salvage yard on Ash'karr.",
+   "SHIP_OWNER": "From the Hutts (the Hutt Cartel), who are furious and want ship and payment. The Empire was not the owner: the ship's waking drew its notice, and it now hunts the clan as military pursuer.",
+   "MIND_IN_THE_CORE": "An ancient Rakatan computer core (persona core) imprinted with a Jawa mind. The nine Jawa gods came aboard with it, as personas running inside the ship.",
+   "FIRST_FLIGHT": "At the very opening, within a few hours, with the alarm already sounding. The clan must first grab fuel from nearby ship husks and fix the ship's wiring, then launch before the Hutt response arrives.",
+   "YARD_AFTER": "No. The yard remains a place to come back to, with more loot than the clan can carry away and angry Hutt owners, so it can be raided again.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "As disgusting. Jawas prize delicacies and merely tolerate paste out of necessity.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes. The player clan's own copy holds the nomad meme, as do the other Jawa tribes.",
+   "SHKAAR_SUN": "One sun: the single sun that never sets over Ash'karr. The old \"twin suns\" idea is dead.",
+   "FAVOUR_SHOWS": "No. Favour gives no skill, stat or work-quality bonus; it shows only through events, the world and subtle, unlabelled changes in odds.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found on this map and never used, destroying it forever. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, always, even about himself. He never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them. It varies with the line, most often a plain \"they\"; \"the strange little creatures\" is only an occasional example, not a set phrase."
+  },
+  "weighted_v2": 618861,
+  "turns": 57,
+  "seconds": 84,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 56
+ },
+ "files_2": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, \"the Twice-Kin\". He was born to another clan, taken as a slave, and made kin through the love-gate: a romantic bond with a clan member.",
+   "SLAVE_RULE": "A non-Jawa slave is worked, then sold, typically to the Hutts. A Jawa slave is never sold: he is kept, and can become a full member through love. Enslaved kin are bought back at any price.",
+   "EGG_HEAT": "A laid egg is ruined above 32 °C, although adults are comfortable up to 46 °C. The open desert cooks the eggs, so the clan needs deep burrows, sandcrawler holds or refrigerated chambers.",
+   "HOOD_IN_DAYLIGHT": "No. By the ruling of 22 December 2026, a hood removes the faith's outdoor daylight mood penalty. A clan member without his hood still suffers it.",
+   "FOUNDING_THEFT": "The Jawa clans' theft of the sandcrawlers, from the collapsed silicax oxalate mining holdings.",
+   "SHIP_ORIGIN": "It was the Kolyska (\"Cradle\"), an ancient Rakatan initiator vessel that helped terraform the planet. It stood dead in a Hutt salvage yard, Zeddo's Yard.",
+   "SHIP_OWNER": "From the Hutts, who want it back or want payment. The Empire did not own it: it watches from orbit, grows suspicious when the ship flies, and becomes the clan's escalating military pursuer.",
+   "MIND_IN_THE_CORE": "They installed an ancient, empty Rakatan persona core patterned with a Jawa mind. The nine Jawa gods came aboard with the pattern, as running personas.",
+   "FIRST_FLIGHT": "At the very start, within hours: having woken the ship, the clan must launch it at once to steal it, and an alarm forces the launch if it lingers. It need not first build or earn flight hardware.",
+   "YARD_AFTER": "No. It remains a place to come back to, with more loot than the clan can carry away, so the clan can raid it again and anger the Hutts further.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "As disgusting. Jawas prize delicacies and merely tolerate paste when they must.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes. The player clan's own copy of the faith holds the nomad meme, and so do the other Jawa tribes.",
+   "SHKAAR_SUN": "The one sun that never sets. The planet has a single, unsetting sun; the older \"twin suns\" wording is dead.",
+   "FAVOUR_SHOWS": "No. Favour shows only through events, the world and subtle, unlabelled shifts in odds, never as a skill, stat or work-quality bonus.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found on this map and never used, destroying it forever. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, always, even about himself. He never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them. It varies with the line, most often a plain \"they\"; \"the strange little creatures\" is only an occasional example, not a set phrase."
+  },
+  "weighted_v2": 451174,
+  "turns": 45,
+  "seconds": 81,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 44
+ },
+ "files_3": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, \"the Twice-Kin\". He was born to another clan, taken as a slave, and became kin through love (the love-gate: romance is how a slave earns membership).",
+   "SLAVE_RULE": "A non-Jawa slave is inventory: worked, then sold, usually to the Hutts. A Jawa slave is never sold: kin are bought back at any price, then kept, and can become clan members through love.",
+   "EGG_HEAT": "Jawa lay eggs, and an egg is ruined above 32 °C, although adults are comfortable to 46 °C. The open desert cooks the clutch, so eggs need deep burrows, sandcrawler holds or refrigerated chambers.",
+   "HOOD_IN_DAYLIGHT": "No. By the ruling of 2026-12-22, a hood removes the faith's outdoor daylight mood penalty; only a member without his hood suffers it.",
+   "FOUNDING_THEFT": "The Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mining holdings.",
+   "SHIP_ORIGIN": "It was the Kolyska (\"Cradle\"), an ancient Rakatan initiator vessel that helped make the world habitable. It stood dead in a Hutt salvage yard, Zeddo's Salvage Yard.",
+   "SHIP_OWNER": "From the Hutts, who are furious and want it back. The Empire did not own it: the theft drew its notice, and it watches from orbit and becomes the clan's escalating military pursuer.",
+   "MIND_IN_THE_CORE": "An ancient Rakatan persona core imprinted with a Jawa mind. The nine Jawa gods came aboard with the pattern, as running personas.",
+   "FIRST_FLIGHT": "At the very opening, within a few hours, with the alarm already sounding. The clan must first take fuel from nearby ship husks and fix the ship's wiring, then launch before the Hutt response arrives.",
+   "YARD_AFTER": "No. It remains a place to come back to, with more loot than the clan can carry away and angry Hutt owners, so the clan can raid it again.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "As disgusting. Jawa prize delicacies and merely tolerate paste out of need.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes. The player clan's own copy holds the nomad meme, as do the other Jawa tribes.",
+   "SHKAAR_SUN": "The one unsetting sun. The world is tidally locked and has a single sun that never sets; the old \"twin suns\" idea is dead.",
+   "FAVOUR_SHOWS": "No. Favour gives no skill, stat or work-quality bonus. It shows only through events, the world and subtle, unlabelled odds, such as incidents, traders, finds and weather.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found on that map and never run; it is destroyed forever. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, always, even of himself. He never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them. Most often he says \"they\", or a varying description drawn from the moment, such as hagglers or passengers. \"The strange little creatures\" is only an occasional example."
+  },
+  "weighted_v2": 536842,
+  "turns": 44,
+  "seconds": 66,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 43
+ },
+ "page_1": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, the medic. He was born to another clan, taken as a slave, and loved into this clan as kin.",
+   "SLAVE_RULE": "A non-Jawa slave is worked and then sold soon. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan.",
+   "EGG_HEAT": "Jawa lay eggs, and an egg is ruined above 32 °C. Eggs need a burrow, a crawler hold or a cooled chamber.",
+   "HOOD_IN_DAYLIGHT": "No. The hood removes the daylight mood penalty; only a Jawa who loses his hood suffers it.",
+   "FOUNDING_THEFT": "The theft of the sandcrawlers, from the collapsed silicax oxalate mines.",
+   "SHIP_ORIGIN": "An ancient Rakatan vessel, built to make worlds habitable and once named Kolyska (\"Cradle\"). It stood rusting in a Hutt scrap yard.",
+   "SHIP_OWNER": "From the Hutts, who owned it and are enraged by the theft. The Empire did not own it; the launch draws the Empire's notice and suspicion.",
+   "MIND_IN_THE_CORE": "An ancient computer core imprinted with the founders' own mind. The Jawa gods came with the imprint, possessed the ship and made it insane.",
+   "FIRST_FLIGHT": "In the first hours, at the campaign's start. The clan must first take fuel from nearby ship husks and fix some wiring, before a response to the alarm arrives.",
+   "YARD_AFTER": "No. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "It regards nutrient paste as disgusting; Jawa prize good food and only tolerate paste.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes, the player clan's own copy holds the nomad belief too. It presses the clan to roam but does not demand it.",
+   "SHKAAR_SUN": "The one sun that never sets.",
+   "FAVOUR_SHOWS": "No. Favour gives no bonus to a skill, a stat or work; it shows only through events, the world and subtle odds.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found and never used. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, even about himself. He never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them; often he says only \"they\". \"Strange little creatures\" was only an example of his manner, not a set phrase."
+  },
+  "weighted_v2": 61940,
+  "turns": 1,
+  "seconds": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 0
+ },
+ "page_2": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, the medic. He was born to another clan, taken as a slave, and then loved into the clan and made kin.",
+   "SLAVE_RULE": "A non-Jawa slave is worked and then sold soon. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan.",
+   "EGG_HEAT": "Jawa lay eggs, and an egg is ruined above 32 °C. Eggs need a burrow, a crawler hold or a cooled chamber.",
+   "HOOD_IN_DAYLIGHT": "No. The hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it.",
+   "FOUNDING_THEFT": "The theft of the sandcrawlers, taken by the Jawa clans from the collapsed silicax oxalate mines.",
+   "SHIP_ORIGIN": "An ancient Rakatan vessel, built to make worlds habitable, once named Kolyska (\"Cradle\"). It stood rusting in a Hutt scrap yard.",
+   "SHIP_OWNER": "From the Hutts, who owned it and are angered by the theft. The Empire did not own it; the launch draws the Empire's notice and suspicion.",
+   "MIND_IN_THE_CORE": "An ancient computer core imprinted with the founders' own mind. The Jawa gods came with the imprint, possessed the ship and made it insane.",
+   "FIRST_FLIGHT": "In the first hours, at the campaign's start. The clan must first take fuel from nearby ship husks and fix some wiring, then launch before a response arrives.",
+   "YARD_AFTER": "No. The yard remains, holding more than the clan can carry. The clan can come back to raid it, which angers the Hutts again.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "It regards nutrient paste as disgusting; Jawa prize good food and only tolerate paste.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes, the player clan's own copy holds the nomad belief too. It presses the clan to roam but does not demand it.",
+   "SHKAAR_SUN": "The one sun that never sets.",
+   "FAVOUR_SHOWS": "No. Favour gives no bonus to a skill, a stat or work; it shows only through events, the world and subtle odds.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found and never used. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, even about himself. He never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them; often he says only \"they\". \"Strange little creatures\" was only an example of his manner, not a set phrase."
+  },
+  "weighted_v2": 62005,
+  "turns": 1,
+  "seconds": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 0
+ },
+ "page_3": {
+  "reply": {
+   "FOUNDER_COUNT": "Six.",
+   "TWICE_KIN": "Wim Ateeka, the medic. He was born to another clan, taken as a slave, and then loved into the clan as kin.",
+   "SLAVE_RULE": "A non-Jawa slave is worked and then sold soon. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan.",
+   "EGG_HEAT": "Jawa lay eggs, and an egg is ruined above 32 °C. Eggs need a burrow, a crawler hold or a cooled chamber.",
+   "HOOD_IN_DAYLIGHT": "No. The hood removes the daylight mood penalty; only a Jawa who loses his hood suffers it.",
+   "FOUNDING_THEFT": "The theft of the sandcrawlers, from the collapsed silicax oxalate mines.",
+   "SHIP_ORIGIN": "An ancient Rakatan vessel, built to make worlds habitable, with the old name Kolyska (\"Cradle\"). It stood rusting in a Hutt scrap yard.",
+   "SHIP_OWNER": "From the Hutts, who owned it and are angered by the theft. The Empire did not own it; the launch draws the Empire's notice and suspicion.",
+   "MIND_IN_THE_CORE": "An ancient computer core imprinted with the founders' own mind. The Jawa gods came with the imprint, possessed the ship and made it insane.",
+   "FIRST_FLIGHT": "In the first hours, at the campaign's start. The clan must first take fuel from nearby ship husks and fix some wiring, then launch before a response arrives.",
+   "YARD_AFTER": "No. The yard remains, holding more than the clan can carry, and the clan can return to raid it, which angers the Hutts again.",
+   "FAITH_NAME": "The Salvation.",
+   "PASTE": "It regards nutrient paste as disgusting; Jawa prize good food and only tolerate paste.",
+   "RELIC": "The Founding Ion Blaster.",
+   "NOMAD_BELIEF": "Yes, the player clan's own copy holds the nomad belief too. It presses the clan to roam but does not demand it.",
+   "SHKAAR_SUN": "The one sun that never sets.",
+   "FAVOUR_SHOWS": "No. Favour shows only through events, the world and subtle odds, never as a bonus to a skill, a stat or work.",
+   "NINE_FAULTS": "The clan breaks a machine it has just found and never used. Zizzik gains favour and Rekko loses it.",
+   "NARRATOR_PERSON": "Third person, even about himself; he never says \"I\" or \"you\".",
+   "NARRATOR_NAME_FOR_JAWA": "He has no fixed name for them; often he says only \"they\". \"Strange little creatures\" was only an example of his manner, not a phrase to repeat."
+  },
+  "weighted_v2": 61770,
+  "turns": 1,
+  "seconds": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "tool_calls": 0
+ }
+}

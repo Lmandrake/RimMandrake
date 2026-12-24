@@ -101,6 +101,12 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("the source file is gone", out)
 
+    def test_a_report_beside_the_pages_is_not_a_page(self):
+        with open(os.path.join(self.root, canon_page.PAGES, "REPORT.md"), "w", encoding="utf-8") as f:
+            f.write("# A report\n\n- It cites nothing, and it has no key table.\n")
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 0, out)
+
     def test_a_missing_page_or_lock_is_could_not_look(self):
         lock = canon_page.lock_path(self.page)
         os.rename(self.page, self.page + ".away")

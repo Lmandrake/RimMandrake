@@ -60996,13 +60996,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[1]/description</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[1]</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </nomatch>
         </li>
@@ -61015,7 +61015,7 @@
         <value>
           <li>
             <label>too hot</label>
-            <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+            <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
           </li>
         </value>
       </match>
@@ -61025,7 +61025,7 @@
           <stages>
             <li>
               <label>too hot</label>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </li>
           </stages>
         </value>
@@ -61056,13 +61056,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[2]/description</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[2]</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </nomatch>
         </li>
@@ -61075,7 +61075,7 @@
         <value>
           <li>
             <label>too hot</label>
-            <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+            <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
           </li>
         </value>
       </match>
@@ -61085,7 +61085,7 @@
           <stages>
             <li>
               <label>too hot</label>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </li>
           </stages>
         </value>
@@ -61116,13 +61116,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[3]/description</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[3]</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </nomatch>
         </li>
@@ -61135,7 +61135,7 @@
         <value>
           <li>
             <label>too hot</label>
-            <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+            <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
           </li>
         </value>
       </match>
@@ -61145,7 +61145,7 @@
           <stages>
             <li>
               <label>too hot</label>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </li>
           </stages>
         </value>
@@ -61176,13 +61176,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[4]/description</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentHot"]/stages/li[4]</xpath>
             <value>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </value>
           </nomatch>
         </li>
@@ -61195,7 +61195,7 @@
         <value>
           <li>
             <label>too hot</label>
-            <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+            <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
           </li>
         </value>
       </match>
@@ -61205,7 +61205,7 @@
           <stages>
             <li>
               <label>too hot</label>
-              <description>Twin suns overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
+              <description>The sun overhead and no shade in sight, I'm cooking in my own skin. I'd give good credits for one breath of cool air.</description>
             </li>
           </stages>
         </value>
@@ -80796,13 +80796,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="SleptInCold"]/stages/li[1]/description</xpath>
             <value>
-              <description>I shivered through the night with no heater running. Ash'karr nights bite hard once the twin suns go down — we need coils in this nook.</description>
+              <description>I shivered through my sleep with no heater running. Ash'karr's cold bites hard where the sun does not reach — we need coils in this nook.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="SleptInCold"]/stages/li[1]</xpath>
             <value>
-              <description>I shivered through the night with no heater running. Ash'karr nights bite hard once the twin suns go down — we need coils in this nook.</description>
+              <description>I shivered through my sleep with no heater running. Ash'karr's cold bites hard where the sun does not reach — we need coils in this nook.</description>
             </value>
           </nomatch>
         </li>
@@ -80815,7 +80815,7 @@
         <value>
           <li>
             <label>slept in the cold</label>
-            <description>I shivered through the night with no heater running. Ash'karr nights bite hard once the twin suns go down — we need coils in this nook.</description>
+            <description>I shivered through my sleep with no heater running. Ash'karr's cold bites hard where the sun does not reach — we need coils in this nook.</description>
           </li>
         </value>
       </match>
@@ -80825,7 +80825,7 @@
           <stages>
             <li>
               <label>slept in the cold</label>
-              <description>I shivered through the night with no heater running. Ash'karr nights bite hard once the twin suns go down — we need coils in this nook.</description>
+              <description>I shivered through my sleep with no heater running. Ash'karr's cold bites hard where the sun does not reach — we need coils in this nook.</description>
             </li>
           </stages>
         </value>
@@ -82596,13 +82596,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="UndergrounderUnderground"]/stages/li[1]/description</xpath>
             <value>
-              <description>Deep in the rock, away from the twin suns and the wind — this is where I do my best work.</description>
+              <description>Deep in the rock, away from the sun and the wind — this is where I do my best work.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="UndergrounderUnderground"]/stages/li[1]</xpath>
             <value>
-              <description>Deep in the rock, away from the twin suns and the wind — this is where I do my best work.</description>
+              <description>Deep in the rock, away from the sun and the wind — this is where I do my best work.</description>
             </value>
           </nomatch>
         </li>
@@ -82615,7 +82615,7 @@
         <value>
           <li>
             <label>loves it underground</label>
-            <description>Deep in the rock, away from the twin suns and the wind — this is where I do my best work.</description>
+            <description>Deep in the rock, away from the sun and the wind — this is where I do my best work.</description>
           </li>
         </value>
       </match>
@@ -82625,7 +82625,7 @@
           <stages>
             <li>
               <label>loves it underground</label>
-              <description>Deep in the rock, away from the twin suns and the wind — this is where I do my best work.</description>
+              <description>Deep in the rock, away from the sun and the wind — this is where I do my best work.</description>
             </li>
           </stages>
         </value>
@@ -129983,13 +129983,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[1]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130016,7 +130016,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130026,7 +130026,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130046,13 +130046,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[2]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[2]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130079,7 +130079,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130089,7 +130089,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130109,13 +130109,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[3]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[3]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130142,7 +130142,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130152,7 +130152,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130172,13 +130172,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[4]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[4]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130205,7 +130205,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130215,7 +130215,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130235,13 +130235,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[5]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[5]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130268,7 +130268,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130278,7 +130278,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130298,13 +130298,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[6]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[6]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130331,7 +130331,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130341,7 +130341,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130361,13 +130361,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[7]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[7]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130394,7 +130394,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130404,7 +130404,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130424,13 +130424,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[8]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[8]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130457,7 +130457,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130467,7 +130467,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
@@ -130487,13 +130487,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[9]/label</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[9]</xpath>
                   <value>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                   </value>
                 </nomatch>
               </li>
@@ -130520,7 +130520,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages</xpath>
               <value>
                 <li>
-                  <label>the twin suns favor me</label>
+                  <label>the sun favors me</label>
                   <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
@@ -130530,7 +130530,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>the twin suns favor me</label>
+                    <label>the sun favors me</label>
                     <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>

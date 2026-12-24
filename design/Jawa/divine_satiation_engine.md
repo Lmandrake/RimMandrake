@@ -288,7 +288,7 @@ Proposed Ohm-specific inputs, in priority order:
 
 **The Oracle:** the ship's old mind — the **Narrator** (`canon.yml` `narrator`; "Ruling 2026-08-30 — the
 Narrator" below) — is the diegetic delivery vehicle for the whole satiation vector. It speaks OF the nine in
-the second/third person and reports their standing; it is no god and takes no side, so it can voice how
+the third person and reports their standing; it is no god and takes no side, so it can voice how
 pleased Oomo or Rekko or even *hostile* Sh'kaar is without any god's bias. This is why the health/state
 narration and G's satiation read-outs are not metagame UI: they are the Narrator. **It is still the angle
 that makes the Clan a weird, renegade, oddly-confident cult** — they live inside a voice that reports on
@@ -789,7 +789,7 @@ _Each god is given as a uniform block: **name & epithets** (every title he holds
 
 **How he regards the others:** he clashes head-on with **Ohm** over the ship's chambers (eggs against droids) — every droid rebuilt is a small apostasy. He and **Mob'Unloo** overlap on bonds (an accepted advance, a marriage, a conversion please both) yet he distrusts him deeply — a god who prices everything might price *anything* — so love and commerce quarrel through the lovers (jealousy stays ON, §4.3b). His grow-the-family slaving sets him against **Ishko** and **Ta'Baa**, who dislike extra bodies as un-hideable, un-carryable weight.
 
-**Mechanics:** → `design/Jawa/divine_satiation_engine.md` §3③ (body-waters channels, terrain coupling), §8b (birth/emancipation/food-out deltas); §2.2 (ration-as-sacred, nutrition-paste + low expectations); §4.3b (breeding-colony layer); §2.0c (Cooking).
+**Mechanics:** → `design/Jawa/divine_satiation_engine.md` §3③ (body-waters channels, terrain coupling), §8b (birth/emancipation/food-out deltas); §2.2 (nutrient paste is disgusting, low expectations); §4.3b (breeding-colony layer); §2.0c (Cooking).
 
 **④ Mob'Unloo the Ever-Owed** — _the god of the ledger; the accountant of all things._ (name from canon Jawaese *"Mob un loo?"* = "how much?")
 

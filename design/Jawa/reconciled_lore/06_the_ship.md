@@ -130,12 +130,12 @@ factory runs hot · the hull RESONATES with the gods' moods — ambient divine s
 the player learns to read before acting (on a water tile the ship dims for
 Ishko and turns blue for Oomo).
 
-## Flight [ruled 2026-08-14]
+## Flight [first flight ruled 2026-12-20]
 
-**The capability is v1; the hardware ships unbuilt.** No thruster, tank or
-console at start — zones are reserved, the route is proven unblocked, and the
-minimum flying config is ~8 cells / Steel 370 / Comp 7 when the player earns
-it (Phase 4: *mobility earned, not given*). Range is entirely thrusters
+**The ship flies in the first hours.** The alarm already sounds at the start;
+the founders take fuel from ship husks, fix wiring and launch before they are
+caught. The second launch comes after repair, by the player's choice
+[owner 2026-10-10, card 14b]. Range is entirely thrusters
 (+10/+16 world tiles each); fuel is astrofuel at 5/tile. Engine numbers and
 the launch-refusal list: `worldbuilding/gravship_flight_invariants.md`.
 

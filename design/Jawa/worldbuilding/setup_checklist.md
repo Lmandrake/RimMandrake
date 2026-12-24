@@ -121,13 +121,13 @@ decided-but-verify-in-game. A **DECIDED** line records the choice + where it's a
   ability); Moral Guide = "Keeper of the Articles". DECIDED. No Production/Combat specialist roles.
 - [~] **Scavenger role:** Ideology Scavenger Role (WS 3565039115) adopted — restrictive identity,
   not a multiplier. [ ] In-game: read its granted travel/grave-rob abilities for any hidden labor bypass.
-- [~] **Precepts:** ruins-as-pilgrimage; trade permissive/celebrated; ration-as-sacred (nutrition
-  paste acceptable + low expectations); organic cannibalism abhorrent / droid-salvage free; hooded
+- [~] **Precepts:** ruins-as-pilgrimage; trade permissive/celebrated; nutrient paste
+  disgusting (tolerated, never prized); organic cannibalism abhorrent / droid-salvage free; hooded
   apparel desired (`OuterRim_DesertGarb`/`_DesertHood`/`_Cloak`/`_Hood`); "repair the discarded,
   don't mass-produce new hands". DECIDED — set in the Ideology creator.
 - [~] **Rituals (cohesion only, no material payouts):** The Reckoning (salvage/launch rite),
   machine-retirement funeral, leader speeches. DECIDED.
-- [~] **Relic:** exactly ONE, modest — "The First Fusioncutter". DECIDED.
+- [~] **Relic:** exactly ONE, modest — "The Founding Ion Blaster" (`ideoligion/APPROVED.md`). DECIDED.
 
 ## 3. Races & xenotypes
 - [~] **Player crew xenotype = Jawa (`OuterRim_Jawa`)** from Outer Rim Galactic Diversity 1.6 —

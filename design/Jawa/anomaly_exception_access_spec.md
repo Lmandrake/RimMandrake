@@ -178,7 +178,7 @@ One `ChoiceLetter`, `LetterDefOf.PositiveEvent`, via
 (VERIFIED signature, `LetterMaker.cs` L32). `lookTargets` = the platform (or the
 bioferrite stack) that fired it; `hyperlinkThingDefs` = the six ThingDefs so the
 letter itself teaches the package. Narrator register (canon `narrator_voice`:
-the ship-mind's remnant, within and beyond the world, humour, "the short ones";
+the ship-mind's remnant, within and beyond the world, humour, no fixed name for the Jawa;
 "Kolyska" allowed in this register).
 
 **Label:** `She remembers the chains`

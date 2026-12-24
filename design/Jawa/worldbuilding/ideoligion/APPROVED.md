@@ -128,12 +128,8 @@ touched, because the file is the owner's approved artifact.
    **undone on the tribes**. ✅ The meme is on the Jawa tribes — `NOMAD_MEME_RESTORED_TRIBES_1`,
    closed `96f2012`, free there because `VME_PermanentBases_Despised` carries
    `enabledForNPCFactions: false`.
-   🔴 **BUT NOT ON THE PLAYER IDEO, AND THIS SENTENCE USED TO CLAIM IT WAS.** Corrected
-   2026-08-22: `src/Jawa/ideoligion/The Salvation.rid` still carries **four** memes and no
-   `VME_Nomad`. ⚠️ **That is not drift and must not be "fixed" by editing the `.rid`.** The
-   two files may legitimately differ: the precept is disabled for NPC factions and ENABLED
-   for a player one, so the hazard the owner weighed is real on his ideo and absent on the
-   tribes. The player side is a separate open decision under `DEPLOY_SALVATION_RID_1`. `Nomadic_Preferred` stays too; it is a precept and costs no meme slot, so the two
+   ✅ The player's `src/Jawa/ideoligion/The Salvation.rid` carries `VME_Nomad` too (since 563dd8f93b6, 2026-08-30).
+   `Nomadic_Preferred` stays too; it is a precept and costs no meme slot, so the two
    were never alternatives.
    ⛔ **Do not reopen this.** The evidence is preserved in
    `infrastructure/state/items/NOMAD_GRAVSHIP_RESET_PATCH_1.md`; the owner read it and ruled
