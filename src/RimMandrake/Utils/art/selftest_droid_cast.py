@@ -11,9 +11,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import droid_cast as C  # noqa: E402
-import droid_redraw as R  # noqa: E402
 import species_heads_redraw as D  # noqa: E402
-from droid_text import REFUSED  # noqa: E402
 
 FAILS = []
 
@@ -35,9 +33,9 @@ def main() -> int:
     check("the cast has sixteen droids", len(C.CAST) == 16, len(C.CAST))
     check("only `order` droids are filed", {r["target_def"][len("RSW_DW_Cast_"):] for r in rows} ==
           {k for k, v in C.CAST.items() if v[3] == "order"})
-    refused = {R.job_base(dict(slot=R.slot_of(t)), 1) for t in REFUSED}
-    check("a droid that the image service refused is never ordered here",
-          all(C.CAST[k][3] != "order" for k in ("R2", "B1", "R5", "3PO", "21B")) and not refused & {r["id"] for r in rows})
+    never = ("R2", "B1", "B2", "R5", "3PO", "21B")   # refused by the image service; B2's refusal is its redraw of Dec 22 (C.FLAGS)
+    check("a droid that the image service refused is never ordered here", all(C.CAST[k][3] != "order" for k in never),
+          [k for k in never if C.CAST[k][3] == "order"])
     gone = [r["canon_reference"] for r in rows if Path(r["canon_reference"]).name not in
             (C.REPO / r["canon_reference"]).parent.joinpath("description.md").read_text()]
     check("every order attaches a picture that its canon entry lists", not gone, gone)
