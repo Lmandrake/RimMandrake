@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1798069976.4272363,
+ "last_act_at": 1798070631.9278975,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -109,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1321,
+ "rev": 1323,
  "schema": 1,
- "sent_at": 1798070187.4630163,
- "sent_at_utc": "2026-12-23T23:56:27Z",
+ "sent_at": 1798071087.475996,
+ "sent_at_utc": "2026-12-24T00:11:27Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1193,6 +1193,17 @@
    "scope": "family:walk_look",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
+  },
+  {
+   "act": "ct_001323",
+   "at_pacific": "2026-12-23 04:03:51 PM PST",
+   "date": "2026-12-24",
+   "extra": "{\"temporary_stop\": {\"what\": \"new claims of ArchSmall by any run but the walk\", \"why\": \"his walk of the Rust Cathedral: he is at the desk and waits (his words 3:55 PM PST Dec 23: Yes, prepare the rust cathedral for Archmagi and tell me when it's here)\", \"expected_end\": \"his Rust Cathedral walk ends\", \"expected_end_at\": null, \"ages_out_at\": 1798157031.9278975, \"started_at\": 1798070631.9278975, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:b",
+   "until": 1798157031.9278975,
+   "why": "his walk of the Rust Cathedral: he is at the desk and waits (his words 3:55 PM PST Dec 23: Yes, prepare the rust cathedral for Archmagi and tell me when it's here)"
   },
   {
    "act": "ct_001172",
