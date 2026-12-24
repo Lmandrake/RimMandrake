@@ -149,12 +149,30 @@ def t_a_picture_call_to_a_headless_game_is_refused_by_name():
         check("SteveH2" in str(e), "the client's call refuses it", e)
 
 
+def t_headless_idle_frame_is_paced_and_busy_frame_is_not():
+    """The arithmetic runs in C# (UnitsHeadless.cs, by Utils/selftest_tps_record.py, which fails when a unit of CS_UNITS
+    does not run). Here: that unit is on the list, and the game's frame loop sleeps by the function it tests."""
+    tools = os.path.join(UTILS, "..", "bridgetools")
+    unit = "HeadlessIdleFrameIsPacedAndBusyFrameIsNot"
+    check('"%s"' % unit in _text(os.path.join(UTILS, "selftest_tps_record.py")), "the C# unit is on the list that must run")
+    src = _text(os.path.join(tools, "TpsMathSelfTest", "UnitsHeadless.cs"))
+    check("void T_%s(" % unit in src and "C.SleepMs(C.BusyMs) == 0" in src, "the C# unit tests SleepMs")
+    check("JawaBenchHeadlessCore.SleepMs(" in _text(os.path.join(tools, "JawaBench.BridgeTools", "JawaBenchHeadless.cs")),
+          "the frame loop of the game sleeps by SleepMs")
+
+
+def _text(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
 def main():
     for f in (t_a_headless_game_is_claimed_by_name_through_the_same_lock,
               t_no_asker_for_any_game_gets_a_headless_one,
               t_query_all_shows_the_headless_games_apart,
               t_a_headless_start_has_the_engine_switch_and_no_window_switch,
-              t_a_picture_call_to_a_headless_game_is_refused_by_name,):
+              t_a_picture_call_to_a_headless_game_is_refused_by_name,
+              t_headless_idle_frame_is_paced_and_busy_frame_is_not):
         print("== " + f.__name__[2:])
         try:
             f()
