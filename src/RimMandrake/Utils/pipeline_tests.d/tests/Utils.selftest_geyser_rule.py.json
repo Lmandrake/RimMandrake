@@ -3,12 +3,12 @@
   "seconds": 1,
   "inputs": [
     "src/RimMandrake/Utils/geyser_rule.py",
-    "design/canon_pages/geysers_and_vents.md",
+    "design/truestore/geysers_and_vents.md",
     "src/*/Defs/BiomeDefs/*.xml",
     "src/RimMandrake/LanternDeeps/Defs/Biomes/*.xml",
     "src/RimMandrake/DivingInteraction/Defs/PlanetLayerDefs/*.xml"
   ],
   "any_change": true,
-  "_why": "a biome def that states no geyser rule, or one the canon page forbids, brings the base game's even scatter of geysers back (the user saw one on the Stillsand, 2026-12-24)",
-  "whole_why": "the test compares every BiomeDef of the repo with the canon page's table; it takes 0.1 s"
+  "_why": "a biome def that states no geyser rule, or one the Truestore page forbids, brings the base game's even scatter of geysers back (the user saw one on the Stillsand, 2026-12-24)",
+  "whole_why": "the test compares every BiomeDef of the repo with the Truestore page's table; it takes 0.1 s"
 }

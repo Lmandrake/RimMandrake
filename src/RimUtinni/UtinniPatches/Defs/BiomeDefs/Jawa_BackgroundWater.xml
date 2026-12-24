@@ -29,7 +29,7 @@
 
   <BiomeDef>
     <defName>RUT_Jawa_BackgroundWater</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>mineral water</label>
     <description>Sediment-laden, mineral-saturated and faintly toxic. The water of Ash'karr carries more suspended rock than life.</description>

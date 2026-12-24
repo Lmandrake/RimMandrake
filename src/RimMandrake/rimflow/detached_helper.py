@@ -2534,25 +2534,25 @@ def direct_item(clone, item):
     return None
 
 
-def _canon_use():
+def _truestore():
     utils = os.path.join(os.path.dirname(HERE), "Utils")
     if utils not in sys.path:
         sys.path.insert(0, utils)
-    import canon_use
-    return canon_use
+    import truestore
+    return truestore
 
 
-def canon_text(brief, item, clone, title="", env=None):
-    """-> the canon pages of this job's subject, for the run to read first (Utils/canon_use.py; page
-    design/specs/2026-12-23-canon-pages-in-use/boundary.md), "" for none and for a role that starts fresh. A launch never
+def truestore_text(brief, item, clone, title="", env=None):
+    """-> the Truestore pages of this job's subject, for the run to read first (Utils/truestore.py; page
+    design/specs/2026-12-23-truestore-in-use/boundary.md), "" for none and for a role that starts fresh. A launch never
     fails on it: what raised is said in the text."""
     try:
         import item_packet
         if item_packet.role_of(brief, env):
             return ""
-        return _canon_use().brief_text(item, title, brief, clone)
+        return _truestore().brief_text(item, title, brief, clone)
     except Exception as e:  # noqa: BLE001
-        return "\n\n---\nCANON PAGES: could not look (%s: %s): read design/canon_pages/INDEX.md\n" % (type(e).__name__, e)
+        return "\n\n---\nTRUESTORE PAGES: could not look (%s: %s): read design/truestore/INDEX.md\n" % (type(e).__name__, e)
 
 
 def direct_message(brief, item, seat, clone, max_s=None, machine_text=""):
@@ -2561,7 +2561,7 @@ def direct_message(brief, item, seat, clone, max_s=None, machine_text=""):
     and close only)."""
     from steering_numbers import BRIEF_POINTER
     bound = ("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound"
-    return (brief.rstrip() + BRIEF_POINTER + canon_text(brief, item, clone, direct_item(clone, item) or "")
+    return (brief.rstrip() + BRIEF_POINTER + truestore_text(brief, item, clone, direct_item(clone, item) or "")
             + DIRECT_FOOTER.format(clone=clone, item=item, seat=seat, bound_text=bound)
             + slim_line(clone) + machine_text + card_footer(item))
 
@@ -2570,7 +2570,7 @@ def brief_message(brief, item, seat, clone, max_s=None, env=None, machine_text="
     """-> the whole text a detached run is given: the brief, the item's history (item_history: item_packet), the footer, its
     cards' owed work, its command lines."""
     from steering_numbers import BRIEF_POINTER
-    return (brief.rstrip() + BRIEF_POINTER + canon_text(brief, item, clone, env=env) + item_history(brief, item, clone, env)
+    return (brief.rstrip() + BRIEF_POINTER + truestore_text(brief, item, clone, env=env) + item_history(brief, item, clone, env)
             + FOOTER.format(clone=clone, item=item, seat=seat,
                             bound_text=("Wall-time bound: %d s" % max_s) if max_s else "no wall-time bound")
             + slim_line(clone) + machine_text + card_footer(item) + command_lines(item, seat))
@@ -4277,17 +4277,17 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     except Exception as e:  # noqa: BLE001  the end is never stopped by its own check
         rec["result_form"] = "RESULT FORM: NOT READ: the check did not load (%s)" % type(e).__name__
     steps.append(rec["result_form"])
-    try:        # what the run said of the canon pages its brief named (canon_use.py count); a run with no page keeps nothing
+    try:        # what the run said of the Truestore pages its brief named (truestore.py count); a run with no page keeps nothing
         with open(rec["brief_file"], encoding="utf-8") as fh:
             given = fh.read()
         said_file = ""
         if res_file:
             with open(res_file, encoding="utf-8", errors="replace") as fh:
                 said_file = fh.read()
-        _canon_use().keep_answer(unit, item, given, said_file + "\n" + rep_full)
+        _truestore().keep_answer(unit, item, given, said_file + "\n" + rep_full)
     except Exception as e:  # noqa: BLE001  a count never stops the end of a run
         if rec.get("brief_file"):
-            steps.append("canon pages: the run's answer was not kept (%s: %s)" % (type(e).__name__, e))
+            steps.append("Truestore pages: the run's answer was not kept (%s: %s)" % (type(e).__name__, e))
     # A faulty form of a run that ended by itself resumes its own session once, for the form only; a second faulty form
     # is logged and not resumed (result_form_repair.py: the Conductor's decision on census gap 6).
     form_fix = form_repair_plan(rec, st, res_file, rep_full, capped, restart)

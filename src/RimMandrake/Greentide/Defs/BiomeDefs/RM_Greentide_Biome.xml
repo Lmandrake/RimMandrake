@@ -12,7 +12,7 @@
 
   <BiomeDef>
     <defName>RM_Greentide</defName>
-    <!-- Rare geysers: heat below and water, placed by a step of this biome (canon page geysers_and_vents.md). -->
+    <!-- Rare geysers: heat below and water, placed by a step of this biome (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0.1</geyserCountFactor>
     <preventGenSteps>
       <li>SteamGeysers</li>

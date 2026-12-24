@@ -8,7 +8,7 @@ Ash'karr is locked to its star, so the light of a map is a fact of where its til
 under the sun, latitude 0 longitude 0). A test map stands on any tile of an ordinary planet; the companion's fixed sun
 (JawaBenchFixedSun.cs) gives it the light of a real tile of its biome. The tile is the one with the median sun height of that
 biome's tiles in world/ASHKARR_WORLDMAP_tiles.csv (the lowest tile number on a tie), so that a test sees the usual light of
-the biome and not its brightest corner. AT_HEIGHT holds the biomes whose canon page states the light.
+the biome and not its brightest corner. AT_HEIGHT holds the biomes whose Truestore page states the light.
 The map's old biome names become the shipping names through paint_inputs_remap.json; the retired names get no row, because no
 mod ships them. selftest_fixed_sun.py keeps the written
 file equal to this table."""
@@ -28,11 +28,11 @@ OUT = os.path.join(HERE, "JawaBench.BridgeTools", "JawaBenchFixedSunPlaces.cs")
 # The map's names that paint_inputs_remap.json holds only under their newer spelling.
 ALSO = {"RUT_NightsideIce": "RM_SleepingIce", "RUT_PoisonForest": "RM_Cauldron", "RUT_Wasteland": "RM_Wastes"}
 # A biome whose page states its light: the tile nearest that sun height. The Long Shade is "permanent golden hour" and its rocks
-# throw shadows four times their own height (design/canon_pages/biome_long_shade.md): atan(1/4) = 14 degrees. The median of its
+# throw shadows four times their own height (design/truestore/biome_long_shade.md): atan(1/4) = 14 degrees. The median of its
 # 2,390 tiles is the horizon itself, where there is no shadow at all.
 AT_HEIGHT = {"RM_LongShade": 14.0}
 # Biomes that have no tile of their own on the map: the biome whose place they share.
-#   the Lantern Deeps are a cave under a cold night-side biome (design/canon_pages/biomes_overview.md);
+#   the Lantern Deeps are a cave under a cold night-side biome (design/truestore/biomes_overview.md);
 #   the crater and the sea floors are parts of their sea.
 SHARES = {"RM_LanternDeeps": "RM_SleepingIce", "RM_ChillCrater": "RM_TheChill", "RM_SeabedFloor_TheChill": "RM_TheChill",
           "RM_SeabedFloor_GreySea": "RM_GreySea", "RM_SeabedFloor_TheScald": "RM_TheScald",

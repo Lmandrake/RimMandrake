@@ -15,7 +15,7 @@
 
   <BiomeDef ParentName="RM_SeabedBiomeBase">
     <defName>RM_SeabedFloor_TheScald</defName>
-    <!-- Heat below and water: steam geysers belong here (canon page geysers_and_vents.md). -->
+    <!-- Heat below and water: steam geysers belong here (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>1</geyserCountFactor>
     <label>the Scald floor</label>
     <description>The floor beneath the Scald: scalding vents and boiling mats under the water. Not yet surveyed in detail.</description>

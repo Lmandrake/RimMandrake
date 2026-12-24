@@ -70,7 +70,7 @@
 
   <BiomeDef>
     <defName>RM_TheSump</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Sump</label>
     <description>The planet's oil sump: the lowest basin on Ash'karr, filled by every slow black flow off the twilight slopes for geological time. Flat black pools and cooled glassy sheets under permanent dusk, ringed with low waxy plants that glow faintly where the Junker stations keep their lamp-gardens. Mice run the tar without a thought. Nothing else touches it -- because the tar takes slowly, keeps perfectly, and everything that ever blundered in is still in there.</description>

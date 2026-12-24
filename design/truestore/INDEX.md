@@ -1,4 +1,6 @@
-# The canon pages: what is true in the game now, one page for each subject
+# The Truestore: what is true in the game now, one page for each subject
+
+The Truestore is the kept, correct reference pages of this game: when the truth changes, its page is rewritten. To send a fact here, say: "this needs to be represented in the Truestore".
 
 Start here. Each page is short, says only what is true in the game, and cites the line it rests on. Read the page for your subject before you search the old design files; open an old file only when the page does not answer.
 
@@ -8,7 +10,7 @@ How to read a page:
 - A statement marked **DELEGATED** is a pick that the Conductor took for the user, with its date. Build on it. It is not the user's ruling, and the user may change it.
 - A section with no mark at its head is RULED; a PROPOSED or DELEGATED statement always carries its mark.
 - Each fact has one home. A page points to another page instead of repeating it.
-- `python3 src/RimMandrake/Utils/canon_page.py check` goes red when a cited line has changed. A red page is read again beside its source, corrected, and pinned again.
+- `python3 src/RimMandrake/Utils/truestore_page.py check` goes red when a cited line has changed. Read a red page beside its source, correct it, then run `truestore_page.py pin <page>`, which records what each cited line says now.
 - Where two sources disagree and no ruling settles it, the case is in `OPEN_CONFLICTS.md` with both sides and a pick. A page never chooses silently.
 - No page tells how the game is built, which mod holds what, or what state a build is in.
 

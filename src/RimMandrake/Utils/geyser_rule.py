@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""geyser_rule.py: every biome of ours says in its own def where steam stands, and says what the canon page rules.
+"""geyser_rule.py: every biome of ours says in its own def where steam stands, and says what the Truestore page rules.
 
     python3 src/RimMandrake/Utils/geyser_rule.py check [TREE...]   exit 0 green, 1 red, 2 could not look
     python3 src/RimMandrake/Utils/geyser_rule.py show              the page's verdict for each biome def
 
 TREE is a folder of mods (default: src of this clone; a HanSolo run gives its mod/ folder). The one decider is the table
-of design/canon_pages/geysers_and_vents.md: this program reads that table and holds no list of its own.
+of design/truestore/geysers_and_vents.md: this program reads that table and holds no list of its own.
 
 What a BiomeDef writes, so that its mod keeps the rule when it is played by itself:
   never   <geyserCountFactor>0</geyserCountFactor>. A tile feature that doubles the count then doubles nothing.
@@ -30,7 +30,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-PAGE = "design/canon_pages/geysers_and_vents.md"
+PAGE = "design/truestore/geysers_and_vents.md"
 COLUMNS = ("steam", "sulfur", "magma", "springs", "green", "ancient")
 VERDICT = re.compile(r"^(yes|rare|never|ruin) ([RP])$")
 SKIP = {"Source", "Assemblies", "Textures", "Sounds", "obj", "bin", "selftest_fixtures", ".git", "__pycache__"}
@@ -46,7 +46,7 @@ def read_page(path):
         with open(path, encoding="utf-8") as f:
             lines = f.read().split("\n")
     except OSError as error:
-        raise CouldNotLook("the canon page cannot be read: %s" % error) from error
+        raise CouldNotLook("the Truestore page cannot be read: %s" % error) from error
     rows = {}
     for number, line in enumerate(lines, 1):
         cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
@@ -63,7 +63,7 @@ def read_page(path):
                 raise CouldNotLook("%s line %d: %s has two rows" % (path, number, name))
             rows[name] = verdicts
     if not rows:
-        raise CouldNotLook("the canon page holds no table of biomes: %s" % path)
+        raise CouldNotLook("the Truestore page holds no table of biomes: %s" % path)
     return rows
 
 
@@ -118,7 +118,7 @@ def check(tree, rows):
         def red(text):
             reds.append("%s (%s): %s" % (name, os.path.relpath(path, tree), text))
         if name not in rows:
-            red("the canon page has no row for this biome. REPAIR: give it a row in " + PAGE)
+            red("the Truestore page has no row for this biome. REPAIR: give it a row in " + PAGE)
             continue
         steam = rows[name]["steam"]
         if factor is None:

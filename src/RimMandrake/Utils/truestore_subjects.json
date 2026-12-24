@@ -1,6 +1,6 @@
 {
   "_doc": [
-    "Which canon page belongs to which job (read by src/RimMandrake/Utils/canon_use.py; page design/specs/2026-12-23-canon-pages-in-use/boundary.md).",
+    "Which Truestore page belongs to which job (read by src/RimMandrake/Utils/truestore.py; page design/specs/2026-12-23-truestore-in-use/boundary.md).",
     "A page needs no row here: its own file name is a word for it (biome_long_shade.md answers to Long Shade, LongShade and LONG_SHADE).",
     "words: more names of a page's subject, as a person writes them. mods: a mod folder or a HanSolo concept, and the pages of its subject, the first to read first. A page named here that is not written yet is passed over.",
     "not_by_name: pages whose file name is a common phrase (a ticket says THE_GAME and means a program)."

@@ -1,0 +1,35 @@
+{
+ "_doc": "Where the old name of the Truestore (canon pages, design/canon_pages/, canon_use.py) may still stand. Read by truestore.py names, by its daily check and after each landing. One table for this repo and for ~/hansolo.",
+ "not_living": {
+  "conversations": "records of the past",
+  "chronicle": "records of the past",
+  "infrastructure": "the ledger, his words, handoffs, items, lessons as they were filed, art records",
+  "Transient": "output that nobody keeps",
+  "runs": "the folders of HanSolo's runs",
+  "recall": "HanSolo's lessons as they were filed",
+  "design/truestore/TRIAL_2026-12-23.md": "the record of the trial",
+  "design/truestore/trial_2026-12-23": "the record of the trial",
+  "design/INDEX.md": "made by doc_roster.py from the titles of the documents, the trial's title among them",
+  "design/specs/2026-11-*": "records of finished work",
+  "design/specs/2026-12-04-conductor-review": "the record of a review",
+  "design/RimStarWars": "canon there is the fiction's own: a page of the wiki, a reference of a creature",
+  "design/RimMandrake/donor_pack_port_tracker.md": "a page of the wiki",
+  "design/RimMandrake/canon_materials_design_2026-10-09.md": "a page of the wiki",
+  "design/RimMandrake/canon_metal_fabrication_2026-10-09.md": "a page of the wiki",
+  "design/concepts/*/version/judge_looks": "records of judge looks",
+  "concepts/Bestiary/DIGEST_Animals.md": "the reference page of a creature, a loose canon document",
+  "concepts/Bestiary/DIGEST_NewLairs.md": "the reference page of a creature, a loose canon document",
+  "concepts/Bestiary/WORDS.md": "the user's words as he said them",
+  "LEXICON.md": "it lists the retired name",
+  "src/RimMandrake/Utils/truestore_old_names.json": "this table",
+  "src/RimMandrake/Utils/selftest_truestore.py": "it plants the old name"
+ },
+ "until": {
+  "src/RimMandrake/Utils/canon_use.py": {"day": "2027-01-07", "what": "delete it: the runs launched before 2026-12-24 have ended"},
+  "src/RimMandrake/Utils/canon_page.py": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
+  "src/RimMandrake/Utils/canon_sweep.py": {"day": "2026-12-25", "what": "delete it: rm-canon-sweep.service names truestore_sweep.py"},
+  "design/canon_pages/MOVED.md": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
+  "src/RimMandrake/Utils/truestore.py": {"day": "2027-01-07", "what": "take out what reads an old brief, an old CANON PAGE line and the old state folder (OLD_HEAD, _ANSWER, answers), then this row"},
+  "harness/canon_note.py": {"day": "2027-01-07", "what": "delete it: the HanSolo loops started before 2026-12-24 have ended"}
+ }
+}

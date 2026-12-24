@@ -1,6 +1,6 @@
 # Open conflicts: where two sources disagree and no ruling of the user settles it
 
-Each case gives both sides with their sources, and the pick that the canon pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
+Each case gives both sides with their sources, and the pick that the Truestore pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
 
 The Conductor took the three picks below as delegated decisions. The user may still overrule each one.
 

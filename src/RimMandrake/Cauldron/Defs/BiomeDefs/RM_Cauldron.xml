@@ -64,7 +64,7 @@
 
   <BiomeDef>
     <defName>RM_Cauldron</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Cauldron</label>
     <description>A low, wet-black forest standing in permanent dusk over ground that breathes. The light never changes and casts nothing you could call a shadow; trunks weep a grey metallic sweat that hardens into scabs and crystal fans. Nearly everything alive here is either sealed against the vented metal-rich gas or has processed the load and become toxic itself -- and nothing is fast, because a chemosynthetic budget is thin.</description>

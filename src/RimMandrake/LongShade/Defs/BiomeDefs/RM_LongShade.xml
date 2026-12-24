@@ -81,7 +81,7 @@
 
   <BiomeDef>
     <defName>RM_LongShade</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Long Shade</label>
     <description>A dayside band of scattered rock at a sun so low every stone throws a shadow four times its own height. Nothing lives in the light and nothing survives leaving shelter, so life here is a sprint between islands of shade -- rest, dash, rest -- and the gaps between them are the only geography that matters. Cooler and steadier than the deep dune beyond it: the numbers are small, but they hold.</description>

@@ -54,8 +54,8 @@ HISTORIC = {
     "infrastructure/state/items/AURORAL_UMBRA_RENAME_BACK_TO_DARK.md": "the rename-back item",
     "infrastructure/state/items/CUT_FALLOUT_GENERATED_DATA_1.md": "dated run narrative",
 }
-# A canon page's lock file keeps his rulings word for word, so it may quote the retired name; the page itself may not.
-QUOTES = re.compile(r"design/canon_pages/[^/]+\.lock\.json$")
+# A Truestore page's lock file keeps his rulings word for word, so it may quote the retired name; the page itself may not.
+QUOTES = re.compile(r"design/truestore/[^/]+\.lock\.json$")
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "bin", "obj"}
 TEXT = {".md", ".py", ".xml", ".json", ".jsonl", ".csv", ".html", ".txt", ".cs", ".yaml", ".yml", ".sh"}
 

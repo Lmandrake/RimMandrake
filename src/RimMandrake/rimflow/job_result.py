@@ -1147,20 +1147,20 @@ def check_landed(text, repo=None):
     return faults, not_read
 
 
-def canon_errors(text, env=None):
-    """-> one repair line for each canon page that the worker's brief (the file $RM_BRIEF names) gave it and its result does
-    not answer (Utils/canon_use.py). No brief, no page, or a brief that cannot be read: nothing is asked."""
+def truestore_errors(text, env=None):
+    """-> one repair line for each Truestore page that the worker's brief (the file $RM_BRIEF names) gave it and its result does
+    not answer (Utils/truestore.py). No brief, no page, or a brief that cannot be read: nothing is asked."""
     path = (os.environ if env is None else env).get("RM_BRIEF")
     if not path:
         return []
     try:
         if UTILS not in sys.path:
             sys.path.insert(0, UTILS)
-        import canon_use
+        import truestore
         with open(path, encoding="utf-8") as fh:
-            pages = canon_use.pages_named(fh.read())
-        return ["MISSING CANON PAGE: add a line `CANON PAGE: %s | NOT THERE: <a fact you needed and did not find on the page>` "
-                "(or `| NOT THERE: nothing`)" % page for page in canon_use.read_answer(pages, text)["unanswered"]]
+            pages = truestore.pages_named(fh.read())
+        return ["MISSING TRUESTORE PAGE: add a line `TRUESTORE PAGE: %s | NOT THERE: <a fact you needed and did not find on the page>` "
+                "(or `| NOT THERE: nothing`)" % page for page in truestore.read_answer(pages, text)["unanswered"]]
     except (OSError, ImportError, ValueError):
         return []
 
@@ -1207,7 +1207,7 @@ def main(argv=None):
     try:
         with open(args.file, "r", encoding="utf-8", errors="replace") as fh:
             written = fh.read()
-        errors += canon_errors(written)
+        errors += truestore_errors(written)
         faults, not_read = check_landed(written, args.repo)
     except OSError:
         faults, not_read = [], []           # check_file already names the unreadable file

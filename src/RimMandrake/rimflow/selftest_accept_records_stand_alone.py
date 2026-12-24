@@ -20,7 +20,7 @@ import tempfile
 from unittest.mock import patch
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
-os.environ.pop("RM_BRIEF", None)     # a worker's own brief names canon pages, which this fixture's result does not answer
+os.environ.pop("RM_BRIEF", None)     # a worker's own brief names Truestore pages, which this fixture's result does not answer
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)

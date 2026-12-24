@@ -82,7 +82,7 @@
 
   <BiomeDef>
     <defName>RM_Miasma</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Miasma</label>
     <description>A salt-crusted, stilt-rooted mangal forest standing in brackish channels between a dying sea and the rivers that feed it, under a green-gold haze of its own breath. Walking is hard, the air hangs thick, and the water crowds with life -- because everything ends up here: the water, the sins it carries, and the life running from the salt. Threaded through the stink, improbably, beauty: rainbow-hued plants, young animals everywhere, and the stubborn sense the place is on the verge of something.</description>

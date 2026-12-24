@@ -4,7 +4,7 @@
 
 RIMMANDRAKE_EVERY_HANSOLO_TEST_AND_WALK_MAP_GETS_ASH_KARR. The C# units (FixedSunSelfTest) run the PRODUCTION rules and
 places; each plant breaks one rule of a copy and must turn its unit red. The Python checks read what no unit can: the written
-places equal the world map, every biome with a canon page has a place, the hooks are installed at the start of the game.
+places equal the world map, every biome with a Truestore page has a place, the hooks are installed at the start of the game.
 An offline test proves the rules, never the light in the game: prove_fixed_sun.py does that. Without a .NET SDK it FAILS as
 UNMEASURED. Run: python3 src/RimMandrake/bridgetools/selftest_fixed_sun.py [--no-plants]"""
 import contextlib
@@ -27,7 +27,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE, PLACES = "JawaBenchFixedSunCore.cs", "JawaBenchFixedSunPlaces.cs"
 CURVE = os.path.join(REPO, "src", "RimMandrake", "CreatureBehaviors", "Source", "RM_TidalSunGlowMath.cs")
 PROJ = os.path.join(HERE, "FixedSunSelfTest")
-# canon pages whose biome has no shipping def yet under a guessable name -> the def that carries it
+# Truestore pages whose biome has no shipping def yet under a guessable name -> the def that carries it
 PAGE_DEF = {"auroral_umbra": "RUT_Umbra", "cracked_lands": "RM_FloodedCanyon"}
 PLANTS = [
     ("the planet mod is ignored", "the_planet_mod_keeps_the_sun", "if (planetMod || !surface", "if (!surface"),
@@ -91,7 +91,7 @@ def t_the_written_places_are_the_world_maps():
 
 def t_every_biome_with_a_canon_page_has_a_place():
     table, miss = FP.places(), []
-    for p in glob.glob(os.path.join(REPO, "design", "canon_pages", "biome_*.md")):
+    for p in glob.glob(os.path.join(REPO, "design", "truestore", "biome_*.md")):
         n = os.path.basename(p)[6:-3]
         d = PAGE_DEF.get(n, "RM_" + "".join(w.capitalize() for w in n.split("_")))
         if d not in table:

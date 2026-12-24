@@ -12,7 +12,7 @@
     <!-- defName kept as the live alias until the world remake (CRACKEDLANDS_FULL_RENAME_1, question card
          2026-10-10): the canonical start save carries it. Everything else in this mod is CrackedLands. -->
     <defName>RM_FloodedCanyon</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Cracked Lands</label>
     <description>Dry, cracked, shadowed canyon country under a hard sun — most of the time. Rarely and without warning, the water comes down: a wall tearing through the canyon floor that drowns whatever stands in it and leaves real soil behind once it drains. Warning chimes ring ahead of the flood for anyone who knows to listen.</description>

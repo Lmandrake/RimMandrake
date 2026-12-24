@@ -1,7 +1,0 @@
-{
-  "test": "src/RimMandrake/Utils/selftest_canon_page.py",
-  "seconds": 1,
-  "inputs": [
-    "src/RimMandrake/Utils/canon_page.py"
-  ]
-}

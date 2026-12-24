@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_canon_use.py: each promise of design/specs/2026-12-23-canon-pages-in-use/boundary.md, by name.
+"""selftest_truestore.py: each promise of design/specs/2026-12-23-truestore-in-use/boundary.md, by name.
 
 Offline: a throwaway tree with a small Jawa page and its source, a throwaway state folder, a temp Conductor log."""
 import contextlib
@@ -21,13 +21,15 @@ for _p in (HERE, RIMFLOW):
         sys.path.insert(0, _p)
 sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
-TMP = tempfile.TemporaryDirectory(prefix="canon_use_")
+TMP = tempfile.TemporaryDirectory(prefix="truestore_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP.name, "state")
-import canon_page as CP  # noqa: E402
-import canon_use as CU  # noqa: E402
+import truestore_page as TP  # noqa: E402
+import truestore as TS  # noqa: E402
 
 FAILS = []
-JAWA = "design/canon_pages/jawa_clan.md"
+REAL_NAMES = TS.names_everywhere
+TS.names_everywhere = lambda root: ""       # the throwaway trees are no git repo; t_an_old_name_is_told uses the real one
+JAWA = "design/truestore/jawa_clan.md"
 IT = "RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"
 LORE = ["# Lore", "Six founders.", "Nine gods.", "The end."]
 
@@ -47,9 +49,9 @@ def write(root, rel, text):
 
 
 def page(root, name, statement="The clan has six founders. [LORE:2]"):
-    path = write(root, "%s/%s" % (CP.PAGES, name),
+    path = write(root, "%s/%s" % (TP.PAGES, name),
                  "# A page\n\n- %s\n\n## Keys\n\n| key | file |\n|---|---|\n| LORE | `design/lore.md` |\n" % statement)
-    CP.pin(path, root)
+    TP.pin(path, root)
     return path
 
 
@@ -82,9 +84,9 @@ def t_a_jawa_job_names_the_jawa_page():
     chk(JAWA in D.brief_message(brief, IT, "BENCH", root), "a detached run's brief names the page")
     for provider in ("gemini", "codex"):
         packet = {"item": IT, "title": "Jawa greetings", "effect": "", "brief": brief, "provider": provider}
-        with patch.object(WJ, "CANON_ROOT", root):
+        with patch.object(WJ, "TRUESTORE_ROOT", root):
             chk(JAWA in WJ.job_prompt(packet), "a %s whole job's prompt names the page" % provider)
-    chk(CU.pages_named(direct) == [JAWA], "the pages of a brief are read back from it")
+    chk(TS.pages_named(direct) == [JAWA], "the pages of a brief are read back from it")
 
 
 def t_a_job_with_no_page_gets_no_word():
@@ -92,33 +94,33 @@ def t_a_job_with_no_page_gets_no_word():
     root = tree()
     for item, brief in (("RIMMANDRAKE_REPAIR_THE_SEAT_STATUS_LINE", "The status line of the seat is late."),
                         ("RIMMANDRAKE_DRAW_THE_LONG_SHADE", "The Long Shade needs a picture.")):
-        chk(CU.brief_text(item, "", brief, root) == "" and "canon_pages" not in D.direct_message(brief, item, "BENCH", root),
+        chk(TS.brief_text(item, "", brief, root) == "" and "design/truestore" not in D.direct_message(brief, item, "BENCH", root),
             "no word about pages for %s" % item)
-    chk(CU.brief_text(IT, "", "", tempfile.mkdtemp(dir=TMP.name)) == "", "no word in a clone that holds no page")
+    chk(TS.brief_text(IT, "", "", tempfile.mkdtemp(dir=TMP.name)) == "", "no word in a clone that holds no page")
 
 
 def t_a_biome_is_found_by_its_mod():
     root = tree("biome_long_shade.md", "biomes_overview.md", "biome_warscar.md", "biome_the_rot.md")
-    shade = ["design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"]
+    shade = ["design/truestore/biome_long_shade.md", "design/truestore/biomes_overview.md"]
     for name in ("LongShade", "The Long Shade is dark", "RIMMANDRAKE_FIX_LONG_SHADE_LIGHT", "RIMMANDRAKE_FIX_LONGSHADE_LIGHT",
                  "LongShadeReview002"):
-        chk(CU.pages_for(name, "", root) == shade, "%s gives its page, then the page of all biomes" % name)
-    chk(CU.pages_for("Scarlands", "", root)[0].endswith("biome_warscar.md"), "the Scarlands mod gives the Warscar page")
-    chk(CU.pages_for("Meat that starts to rot", "", root) == [], "a common word is no biome")
+        chk(TS.pages_for(name, "", root) == shade, "%s gives its page, then the page of all biomes" % name)
+    chk(TS.pages_for("Scarlands", "", root)[0].endswith("biome_warscar.md"), "the Scarlands mod gives the Warscar page")
+    chk(TS.pages_for("Meat that starts to rot", "", root) == [], "a common word is no biome")
 
 
 def t_the_job_s_name_decides_before_the_brief():
     root = tree("jawa_clan.md", "biome_stillsand.md", "the_game.md")
-    chk(CU.pages_for(IT, "It is hot in the Stillsand. The Stillsand is wide.", root) == [JAWA],
+    chk(TS.pages_for(IT, "It is hot in the Stillsand. The Stillsand is wide.", root) == [JAWA],
         "a subject that only the brief names adds nothing to a named job")
-    chk(CU.pages_for("RIMMANDRAKE_KEEP_A_PLACE_IN_THE_GAME_QUEUE", "Keep its place.\nOne run of Stillsand waited.", root) == [],
+    chk(TS.pages_for("RIMMANDRAKE_KEEP_A_PLACE_IN_THE_GAME_QUEUE", "Keep its place.\nOne run of Stillsand waited.", root) == [],
         "THE_GAME in a ticket and one mention in a brief are no subject")
-    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry his answers into the Stillsand page.\nMore.", root)
-        == ["design/canon_pages/biome_stillsand.md"], "a nameless job takes the subject of its brief's first line")
-    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nEdit src/RimMandrake/Stillsand/a.cs\n"
-                     "and src/RimMandrake/Stillsand/b.cs", root) == ["design/canon_pages/biome_stillsand.md"],
+    chk(TS.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry his answers into the Stillsand page.\nMore.", root)
+        == ["design/truestore/biome_stillsand.md"], "a nameless job takes the subject of its brief's first line")
+    chk(TS.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nEdit src/RimMandrake/Stillsand/a.cs\n"
+                     "and src/RimMandrake/Stillsand/b.cs", root) == ["design/truestore/biome_stillsand.md"],
         "a nameless job takes the mod whose files its brief names")
-    chk(CU.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nRead design/Jawa/a.md and design/Jawa/b.md", root) == [],
+    chk(TS.pages_for("RIMMANDRAKE_CARRY_HIS_ANSWERS", "Carry them.\nRead design/Jawa/a.md and design/Jawa/b.md", root) == [],
         "the folder design/Jawa is no subject")
 
 
@@ -126,31 +128,31 @@ def t_a_fresh_start_role_gets_no_page():
     import detached_helper as D
     root = tree()
     brief = "You are a blind judge. Judge the Jawa crew."
-    chk("canon_pages" not in D.brief_message(brief, IT, "BENCH", root), "a blind judge gets no page")
-    chk("canon_pages" not in D.brief_message("Judge it.", IT, "BENCH", root, env={"RM_FRESH_ROLE": "fresh reader"}),
+    chk("design/truestore" not in D.brief_message(brief, IT, "BENCH", root), "a blind judge gets no page")
+    chk("design/truestore" not in D.brief_message("Judge it.", IT, "BENCH", root, env={"RM_FRESH_ROLE": "fresh reader"}),
         "a role named on the launch gets no page")
 
 
 def t_a_red_page_says_so_in_the_brief():
     root = tree()
-    chk("RED" not in CU.brief_text(IT, "", "", root), "a green page is only named")
+    chk("RED" not in TS.brief_text(IT, "", "", root), "a green page is only named")
     write(root, "design/lore.md", "# Lore\nFive founders.\n")
-    text = CU.brief_text(IT, "", "", root)
+    text = TS.brief_text(IT, "", "", root)
     chk(JAWA in text and "RED" in text and "design/lore.md:2" in text, "a red page is named with its changed source line")
 
 
 def t_a_launch_never_fails_on_the_pages():
     import detached_helper as D
     root = tree()
-    with patch.object(CU, "pages_for", side_effect=ValueError("broken")):
+    with patch.object(TS, "pages_for", side_effect=ValueError("broken")):
         text = D.direct_message("Write.", IT, "BENCH", root)
-    chk("CANON PAGES: could not look" in text and "broken" in text, "the brief goes out and says could not look")
+    chk("TRUESTORE PAGES: could not look" in text and "broken" in text, "the brief goes out and says could not look")
 
 
 def t_one_log_line_for_a_changed_source():
     root, out = tree(), tempfile.mkdtemp(dir=TMP.name)
     log, now = os.path.join(out, "log.md"), dt.datetime(2026, 12, 24, 15, 0, tzinfo=dt.timezone.utc)
-    daily = lambda t, **k: quiet(CU.daily, root, out, log, now=t, **k)  # noqa: E731
+    daily = lambda t, **k: quiet(TS.daily, root, out, log, now=t, **k)  # noqa: E731
     daily(now)
     chk(not os.path.exists(log), "a green day writes no line")
     write(root, "design/lore.md", "# Lore\nFive founders.\nNine gods.\nThe end.\n")
@@ -163,34 +165,34 @@ def t_one_log_line_for_a_changed_source():
     chk(len(lines) == 1, "one planted change gives one log line: %r" % lines)
     chk(all(x in lines[0] for x in (JAWA, "design/lore.md:2", "Five founders.")),
         "the line names the page, the source line and what it says now")
-    import canon_sweep as S
+    import truestore_sweep as S
     seen = []
-    with patch.object(CU, "daily", side_effect=lambda *a, **k: seen.append(a) or 0), \
+    with patch.object(TS, "daily", side_effect=lambda *a, **k: seen.append(a) or 0), \
             patch.object(S, "run", return_value=2):
         rc = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
     chk(rc == 2 and seen and seen[0][0] == root and seen[0][2] == log,
-        "canon_sweep.py run, the half-hour timer, runs the daily check and keeps its own exit code")
+        "truestore_sweep.py run, the half-hour timer, runs the daily check and keeps its own exit code")
     ran = []
-    with patch.object(CU, "daily", return_value=2), patch.object(S, "run", side_effect=lambda *a, **k: ran.append(a) or 0):
+    with patch.object(TS, "daily", return_value=2), patch.object(S, "run", side_effect=lambda *a, **k: ran.append(a) or 0):
         rc2 = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
-    chk(rc2 == 2 and len(ran) == 1, "canon_sweep.py run returns 2 when daily returns 2 even if sweep returns 0")
+    chk(rc2 == 2 and len(ran) == 1, "truestore_sweep.py run returns 2 when daily returns 2 even if sweep returns 0")
     err = io.StringIO()
     with contextlib.redirect_stderr(err), \
-            patch.object(CU, "daily", side_effect=RuntimeError("boom")), \
+            patch.object(TS, "daily", side_effect=RuntimeError("boom")), \
             patch.object(S, "run", side_effect=lambda *a, **k: ran.append(a) or 0):
         rc3 = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
     chk(rc3 == 2 and len(ran) == 2 and "COULD NOT LOOK" in err.getvalue(),
-        "canon_sweep.py run still runs the sweep and returns 2 when daily raises")
+        "truestore_sweep.py run still runs the sweep and returns 2 when daily raises")
 
 
 def t_a_page_that_cannot_be_read_is_told():
     root, out = tree(), tempfile.mkdtemp(dir=TMP.name)
     log = os.path.join(out, "log.md")
-    write(root, "design/canon_pages/jawa_clan.lock.json", "{")
-    rc, _ = quiet(CU.daily, root, out, log)
+    write(root, "design/truestore/jawa_clan.lock.json", "{")
+    rc, _ = quiet(TS.daily, root, out, log)
     with open(log, encoding="utf-8") as fh:
         text = fh.read()
-    with open(os.path.join(out, "canon_pages.json"), encoding="utf-8") as fh:
+    with open(os.path.join(out, "truestore.json"), encoding="utf-8") as fh:
         saved = json.load(fh)
     chk(rc == 2 and "COULD NOT LOOK" in text and "jawa_clan" in text, "an unreadable lock is told, exit 2")
     chk(saved.get("pages", {}).get(JAWA) == "could not look",
@@ -212,7 +214,7 @@ def t_a_source_in_another_repo_is_read_at_its_origin_main():
     full = write(root, JAWA, "# A page\n\n- The clan has six founders. [DEEP:2]\n\n## Keys\n\n| key | file |\n|---|---|\n"
                              "| DEEP | `%s` |\n" % cited)
     write(stale, "concepts/Jawa/DEEP.md", "\n".join(LORE) + "\n")
-    CP.pin(full, root)
+    TP.pin(full, root)
 
     def land(text):
         write(seed, "concepts/Jawa/DEEP.md", text)
@@ -223,17 +225,17 @@ def t_a_source_in_another_repo_is_read_at_its_origin_main():
 
     def day():
         out = tempfile.mkdtemp(dir=TMP.name)
-        rc, _ = quiet(CU.daily, root, out, os.path.join(out, "log.md"))
-        with open(os.path.join(out, "canon_pages.json"), encoding="utf-8") as fh:
+        rc, _ = quiet(TS.daily, root, out, os.path.join(out, "log.md"))
+        with open(os.path.join(out, "truestore.json"), encoding="utf-8") as fh:
             return rc, json.load(fh)["pages"][JAWA]
     chk(day() == (0, "green"), "a source that its repo has not landed yet is read from the disk")
     land("\n".join(LORE) + "\n")
     os.remove(cited)
-    chk(day() == (0, "green") and "RED" not in CU.brief_text(IT, "", "", root),
+    chk(day() == (0, "green") and "RED" not in TS.brief_text(IT, "", "", root),
         "a checkout behind its origin does not make a true page red")
     write(stale, "concepts/Jawa/DEEP.md", "\n".join(LORE) + "\n")
     land("# Lore\nFive founders.\n")
-    chk(day() == (0, "red") and "RED" in CU.brief_text(IT, "", "", root),
+    chk(day() == (0, "red") and "RED" in TS.brief_text(IT, "", "", root),
         "a source changed on origin/main is red in daily and brief, though the old checkout still holds the old text")
     shutil.rmtree(stale)
     chk(day() == (2, "could not look"), "a machine without the other repo could not look: neither green nor red")
@@ -251,7 +253,7 @@ def t_a_landing_that_changes_a_cited_line_warns():
     def after(a, b):
         P.PROSE_RANGE[:] = [a, b, b]
         try:
-            return quiet(P.canon_after, root)
+            return quiet(P.truestore_after, root)
         finally:
             P.PROSE_RANGE[:] = []
     write(root, "other.md", "b\n")
@@ -271,22 +273,22 @@ def t_a_landing_that_changes_a_cited_line_warns():
     rc_mv, text_mv = after(lore, moved)
     chk(rc_mv is None and "WARNING" in text_mv and JAWA in text_mv and "design/lore.md:2 is gone" in text_mv,
         "renaming a cited file still warns that the page is red: %r" % text_mv)
-    with patch.object(CU, "after_publish", side_effect=ValueError("broken")):
+    with patch.object(TS, "after_publish", side_effect=ValueError("broken")):
         chk("COULD NOT LOOK" in after(other, lore)[1], "a check that breaks says so and stops nothing")
     with open(P.__file__, encoding="utf-8") as fh:
-        chk("            canon_after(toplevel())" in fh.read(), "publish.main runs it after the landing")
+        chk("            truestore_after(toplevel())" in fh.read(), "publish.main runs it after the landing")
 
 
 def t_the_worker_s_answer_is_kept():
     state = tempfile.mkdtemp(dir=TMP.name)
-    brief = CU.brief_text(IT, "", "", tree())
-    result = "STATUS: DONE\nCANON PAGE: %s | NOT THERE: who may marry\nCANON PAGE: %s | NOT THERE: the clan's debt\n" % (JAWA, JAWA)
-    CU.keep_answer("u1", IT, brief, result, state)
-    CU.keep_answer("u2", IT, brief, "CANON PAGE: %s | NOT THERE: nothing\n" % JAWA, state)
-    CU.keep_answer("u3", IT, brief, "STATUS: DONE\n", state)
-    CU.keep_answer("u4", IT, "a brief with no page", "STATUS: DONE\n", state)
-    CU.keep_answer("u1", IT, brief, result, state)     # a finish that ran twice
-    rows = CU.answers(state)
+    brief = TS.brief_text(IT, "", "", tree())
+    result = "STATUS: DONE\nTRUESTORE PAGE: %s | NOT THERE: who may marry\nTRUESTORE PAGE: %s | NOT THERE: the clan's debt\n" % (JAWA, JAWA)
+    TS.keep_answer("u1", IT, brief, result, state)
+    TS.keep_answer("u2", IT, brief, "TRUESTORE PAGE: %s | NOT THERE: nothing\n" % JAWA, state)
+    TS.keep_answer("u3", IT, brief, "STATUS: DONE\n", state)
+    TS.keep_answer("u4", IT, "a brief with no page", "STATUS: DONE\n", state)
+    TS.keep_answer("u1", IT, brief, result, state)     # a finish that ran twice
+    rows = TS.answers(state)
     chk([r["unit"] for r in rows] == ["u1", "u2", "u3"], "one row for each run that was given a page: %r" % rows)
     chk(rows[0]["missing"] == [{"page": JAWA, "fact": "who may marry"}, {"page": JAWA, "fact": "the clan's debt"}],
         "each missing fact is kept with its page")
@@ -301,7 +303,7 @@ def t_the_worker_s_answer_is_kept():
     import whole_jobs as WJ
     write(state, "job/prompt.md", brief)
     write(state, "job/RESULT.md", result)
-    chk(WJ.local_result_reading(job_dir=os.path.join(state, "job")).get("canon_pages") == [JAWA],
+    chk(WJ.local_result_reading(job_dir=os.path.join(state, "job")).get("truestore_pages") == [JAWA],
         "a whole job's result is read with the pages its prompt named")
     with open(WJ.__file__, encoding="utf-8") as fh:
         chk("keep_answer(" in fh.read(), "whole_jobs.record_end keeps the answer")
@@ -310,26 +312,26 @@ def t_the_worker_s_answer_is_kept():
 END = """
 import json, sys
 import selftest_detached_end_record as E
-E.end("canon", report="STATUS: DONE\\nCANON PAGE: jawa_clan.md | NOT THERE: who may marry\\n", rec_over={"brief_file": sys.argv[1]})
-print(json.dumps([m for r in E.DH._canon_use().answers() for m in r["missing"]]))
+E.end("truestore", report="STATUS: DONE\\nTRUESTORE PAGE: jawa_clan.md | NOT THERE: who may marry\\n", rec_over={"brief_file": sys.argv[1]})
+print(json.dumps([m for r in E.DH._truestore().answers() for m in r["missing"]]))
 """
 
 
 def t_the_form_check_asks_for_the_line():
     import job_result as JR
     root = tree()
-    with_page = write(root, "b1.md", "Write.\n" + CU.brief_text(IT, "", "", root))
+    with_page = write(root, "b1.md", "Write.\n" + TS.brief_text(IT, "", "", root))
     without = write(root, "b2.md", "Write.\n")
-    asked = lambda text, b: JR.canon_errors(text, {"RM_BRIEF": b})  # noqa: E731
+    asked = lambda text, b: JR.truestore_errors(text, {"RM_BRIEF": b})  # noqa: E731
     got = asked("STATUS: DONE\n", with_page)
     chk(len(got) == 1 and JAWA in got[0] and "add a line" in got[0], "the check asks for the missing line: %r" % got)
-    chk(asked("CANON PAGE: %s | NOT THERE: nothing\n" % JAWA, with_page) == [], "an answered page is asked for nothing")
-    chk(asked("STATUS: DONE\n", without) == [] and JR.canon_errors("x", {}) == [], "no page, no question")
+    chk(asked("TRUESTORE PAGE: %s | NOT THERE: nothing\n" % JAWA, with_page) == [], "an answered page is asked for nothing")
+    chk(asked("STATUS: DONE\n", without) == [] and JR.truestore_errors("x", {}) == [], "no page, no question")
     # multi-page brief: answering one page still asks for the other
     two_root = tree("biome_long_shade.md", "biomes_overview.md")
-    shade, over = "design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"
-    two_brief = write(two_root, "b3.md", "Write.\n" + CU.brief_text("LongShade", "", "", two_root))
-    partial = asked("CANON PAGE: %s | NOT THERE: nothing\n" % shade, two_brief)
+    shade, over = "design/truestore/biome_long_shade.md", "design/truestore/biomes_overview.md"
+    two_brief = write(two_root, "b3.md", "Write.\n" + TS.brief_text("LongShade", "", "", two_root))
+    partial = asked("TRUESTORE PAGE: %s | NOT THERE: nothing\n" % shade, two_brief)
     chk(len(partial) == 1 and over in partial[0] and shade not in partial[0],
         "a multi-page brief asks for each unanswered page: %r" % partial)
     # end-to-end job_result.py check with RM_BRIEF
@@ -338,7 +340,7 @@ def t_the_form_check_asks_for_the_line():
         "STATUS: DONE",
         "SUMMARY: Wrote ten greetings for the Jawa crew.",
         "LANDED: none",
-        "ACCEPTANCE: python3 src/RimMandrake/Utils/selftest_canon_use.py | RED at before the change | GREEN at 1234567",
+        "ACCEPTANCE: python3 src/RimMandrake/Utils/selftest_truestore.py | RED at before the change | GREEN at 1234567",
         "UNIT: none",
         "STAYS GREEN: none",
         "PROMISE PAGE: none",
@@ -353,19 +355,19 @@ def t_the_form_check_asks_for_the_line():
         "NEXT: none",
     )) + "\n"
     plain_res = write(root, "r_plain.md", base)
-    jawa_res = write(root, "r_jawa.md", base + "CANON PAGE: %s | NOT THERE: nothing\n" % JAWA)
-    shade_res = write(two_root, "r_shade.md", base + "CANON PAGE: %s | NOT THERE: nothing\n" % shade)
+    jawa_res = write(root, "r_jawa.md", base + "TRUESTORE PAGE: %s | NOT THERE: nothing\n" % JAWA)
+    shade_res = write(two_root, "r_shade.md", base + "TRUESTORE PAGE: %s | NOT THERE: nothing\n" % shade)
 
     def run_check(res_path, brief_path):
         with patch.dict(os.environ, {"RM_BRIEF": brief_path}):
             return quiet(JR.main, ["check", res_path])
     rc, out = run_check(plain_res, with_page)
-    chk(rc == 1 and "MISSING CANON PAGE" in out and JAWA in out,
+    chk(rc == 1 and "MISSING TRUESTORE PAGE" in out and JAWA in out,
         "job_result.py check fails and names the missing page: rc=%s %r" % (rc, out))
     rc, out = run_check(jawa_res, with_page)
     chk(rc == 0, "job_result.py check passes when the named page is answered: rc=%s %r" % (rc, out))
     rc, out = run_check(shade_res, two_brief)
-    chk(rc == 1 and "MISSING CANON PAGE" in out and over in out and shade not in out,
+    chk(rc == 1 and "MISSING TRUESTORE PAGE" in out and over in out and shade not in out,
         "job_result.py check fails for the unanswered page of a two-page brief: rc=%s %r" % (rc, out))
     rc, out = run_check(plain_res, without)
     chk(rc == 0, "job_result.py check passes when the brief names no page: rc=%s %r" % (rc, out))
@@ -376,7 +378,7 @@ def t_a_repair_is_counted_when_a_red_page_is_pinned():
     path = os.path.join(root, JAWA)
 
     def repairs():
-        with open(CP.lock_path(path), encoding="utf-8") as fh:
+        with open(TP.lock_path(path), encoding="utf-8") as fh:
             return len(json.load(fh)["repairs"])
     chk(repairs() == 0, "a new page has no repair")
     page(root, "jawa_clan.md", "The clan began with six founders. [LORE:2]")
@@ -391,38 +393,112 @@ def t_a_repair_is_counted_when_a_red_page_is_pinned():
 
 def t_one_command_prints_both_counts():
     root, state, runs = tree(), tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
-    lock = os.path.join(root, "design/canon_pages/jawa_clan.lock.json")
+    lock = os.path.join(root, "design/truestore/jawa_clan.lock.json")
     with open(lock, encoding="utf-8") as fh:
         old = json.load(fh)
     old.pop("repairs")
-    write(root, "design/canon_pages/jawa_clan.lock.json", json.dumps(old))
-    rc, text = quiet(CU.count, root, state, runs, far=lambda: ("Archmagi", None, "no route"))
+    write(root, "design/truestore/jawa_clan.lock.json", json.dumps(old))
+    rc, text = quiet(TS.count, root, state, runs, far=lambda: ("Archmagi", None, "no route"))
     chk(rc == 0 and text.count("not measured") == 2, "with no reading both counts say not measured: %r" % text)
     chk("Archmagi" in text and "no route" in text, "a machine that did not answer is named")
     page(root, "jawa_clan.md")
     write(root, "design/lore.md", "# Lore\nFive founders.\n")
     page(root, "jawa_clan.md", "Five founders began it. [LORE:2]")
-    CU.keep_answer("u1", IT, CU.brief_text(IT, "", "", root), "CANON PAGE: %s | NOT THERE: who may marry\n" % JAWA, state)
+    TS.keep_answer("u1", IT, TS.brief_text(IT, "", "", root), "TRUESTORE PAGE: %s | NOT THERE: who may marry\n" % JAWA, state)
     far = [{"unit": "u9", "pages": [JAWA], "missing": [], "unanswered": [JAWA]}]
-    write(runs, "Stillsand-1/canon/PAGES.json", json.dumps([JAWA]))
-    write(runs, "Stillsand-1/outbox/canon_pages.md", "CANON PAGE: %s | NOT THERE: how deep the sand is\n" % JAWA)
-    write(runs, "Pyrelands-1/canon/PAGES.json", json.dumps([JAWA]))      # still at work: it owes no answer yet
-    _, text = quiet(CU.count, root, state, runs, far=lambda: ("Archmagi", far, ""))
+    write(runs, "Stillsand-1/truestore/PAGES.json", json.dumps([JAWA]))
+    write(runs, "Stillsand-1/outbox/truestore.md", "TRUESTORE PAGE: %s | NOT THERE: how deep the sand is\n" % JAWA)
+    write(runs, "Pyrelands-1/truestore/PAGES.json", json.dumps([JAWA]))      # still at work: it owes no answer yet
+    _, text = quiet(TS.count, root, state, runs, far=lambda: ("Archmagi", far, ""))
     chk("FACTS NOT FOUND ON A PAGE: 2" in text and "who may marry" in text and "how deep the sand is" in text,
         "the facts of helpers and of HanSolo runs are counted and shown: %r" % text)
     chk("3 runs were given a page" in text and "1 gave no answer" in text, "the runs and the silent ones are counted")
     chk("PAGE REPAIRS: 1" in text and "not measured" not in text, "the repairs are counted")
     # a multi-page run (e.g. a biome + overview) that answered one page is not "gave no answer" or "not measured"
-    two = ["design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"]
+    two = ["design/truestore/biome_long_shade.md", "design/truestore/biomes_overview.md"]
     empty_s, empty_r = tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
     part_nothing = [{"unit": "u10", "pages": two, "missing": [], "unanswered": [two[1]]}]
-    _, t_part0 = quiet(CU.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_nothing, ""))
+    _, t_part0 = quiet(TS.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_nothing, ""))
     chk("FACTS NOT FOUND ON A PAGE: 0 (1 runs were given a page; 0 gave no answer)" in t_part0,
         "a multi-page run answering one page with nothing is measured, not silent: %r" % t_part0)
     part_fact = [{"unit": "u11", "pages": two, "missing": [{"page": two[0], "fact": "canopy height"}], "unanswered": [two[1]]}]
-    _, t_part1 = quiet(CU.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_fact, ""))
+    _, t_part1 = quiet(TS.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_fact, ""))
     chk("FACTS NOT FOUND ON A PAGE: 1 (1 runs were given a page; 0 gave no answer)" in t_part1,
         "a multi-page run reporting a fact on one page is not counted as gave no answer: %r" % t_part1)
+
+
+def t_a_run_from_before_the_rename_is_still_heard():
+    root, state, runs = tree(), tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
+    new = "Write.\n" + TS.brief_text(IT, "", "", root)
+    old = new.replace(TS.HEAD, "CANON PAGES OF THIS JOB.").replace("design/truestore/", "design/canon_pages/").replace(
+        "TRUESTORE PAGE:", "CANON PAGE:")
+    line = "CANON PAGE: design/canon_pages/jawa_clan.md | NOT THERE: %s\n"
+    chk("canon_pages/" in old and TS.pages_named(old) == [JAWA], "an old brief's pages are read, in the folder they stand in now")
+    TS.keep_answer("u1", IT, old, line % "who may marry", state)
+    TS.keep_answer("u2", IT, new, line % "nothing", state)
+    write(state, "canon_pages/answers.jsonl", json.dumps({"unit": "u0", "item": IT, "pages": ["design/canon_pages/jawa_clan.md"],
+          "missing": [{"page": "design/canon_pages/jawa_clan.md", "fact": "the first camp"}], "unanswered": []}) + "\n")
+    rows = {r["unit"]: r for r in TS.answers(state)}
+    chk(rows["u1"]["missing"] == [{"page": JAWA, "fact": "who may marry"}] and not rows["u1"]["unanswered"],
+        "an old line answers an old brief: %r" % rows["u1"])
+    chk(not rows["u2"]["unanswered"] and "u0" in rows, "an old line answers a new brief, and the rows kept before are read")
+    write(runs, "Rot-1/canon/PAGES.json", json.dumps(["design/canon_pages/jawa_clan.md"]))
+    write(runs, "Rot-1/outbox/canon_pages.md", line % "what they drink")
+    write(runs, "Rot-1/truestore/PAGES.json", json.dumps([JAWA]))
+    write(runs, "Rot-1/outbox/truestore.md", "TRUESTORE PAGE: %s | NOT THERE: what they eat\n" % JAWA)
+    got = TS._solo_rows(runs)
+    chk(len(got) == 1 and [m["fact"] for m in got[0]["missing"]] == ["what they drink", "what they eat"],
+        "a HanSolo run that was at work on the day of the rename is one run with both its answers: %r" % got)
+    for name in ("canon_use", "canon_page"):
+        r = subprocess.run([sys.executable, os.path.join(HERE, name + ".py"), "--help"], capture_output=True, text=True)
+        chk(r.returncode == 0 and "Truestore" in r.stdout, "%s.py, the old name, still runs" % name)
+    r = subprocess.run([sys.executable, "-c", "import canon_use; print(canon_use.keep_answer.__module__)"], capture_output=True,
+                       text=True, cwd=HERE)
+    chk(r.stdout.strip() == "truestore", "a launcher that loaded its code before the rename finds keep_answer: %s" % r.stderr[-200:])
+
+
+def t_an_old_name_is_told():
+    root = tree()
+    write(root, "clean.md", "The Truestore says it, and so does canon. Canon paged through. canon_sweep\\latest.json, a noncanon page. Wookieepedia's canon page of the nexu.\n")
+    write(root, "conversations/a.md", "the canon pages\n")
+    git(root, "init", "-qb", "main")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "base")
+    base = git(root, "rev-parse", "HEAD")
+    chk(TS.old_names(root) == [], "canon alone, a wiki page and a record of the past are left alone: %r" % TS.old_names(root))
+    for text in ("See design/canon_pages/the_game.md.", "Read the canon pages.", "A Canon page says it.", "`CANON PAGE: x`",
+                 "run canon_use.py", "canon_page.py pin", "canon_subjects.json", "canon_sweep.py run", "canon_note.py", "def t_a_canon_page_has_a_place"):
+        write(root, "living.md", "one\n%s\n" % text)
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "x")
+        chk([(p, n) for p, n, _ in TS.old_names(root)] == [("living.md", 2)], "red: %s" % text)
+    write(root, "living.md", "two\n")
+    write(root, "design/canon_pages/new_page.md", "a page\n")
+    write(root, "src/RimMandrake/Utils/canon_use.py", "import canon_page\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "a page in the old folder")
+    chk([p for p, _, _ in TS.old_names(root, today="2026-12-25")] == ["design/canon_pages/new_page.md"],
+        "a page in the old folder is red by its path; an old file is quiet until its day")
+    late = [p for p, _, _ in TS.old_names(root, today="2027-01-08")]
+    chk("src/RimMandrake/Utils/canon_use.py" in late, "an old file past its day is red: %r" % late)
+    head = git(root, "rev-parse", "HEAD")
+    text = TS.after_publish(root, base, head, head)
+    chk("WARNING" in text and "new_page.md" in text and "REPAIR" in text, "a landing that says the old name is told: %r" % text)
+    write(root, "other.md", "x\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "other")
+    chk(TS.after_publish(root, head, git(root, "rev-parse", "HEAD"), git(root, "rev-parse", "HEAD")) == "",
+        "a landing that does not say it is told nothing")
+    out = tempfile.mkdtemp(dir=TMP.name)
+    log = os.path.join(out, "log.md")
+    with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": out}):
+        quiet(TS.daily, root, out, log)
+        rc, _ = quiet(TS.main, ["names", "--root", root])
+        far, _ = quiet(TS.main, ["names", "--root", out])
+    with open(log, encoding="utf-8") as fh:
+        text = fh.read()
+    chk("OLD NAME" in text and "new_page.md" in text, "the daily check writes it in the Conductor log: %r" % text)
+    chk((rc, far) == (1, 2), "names ends with 1 for a red and 2 when it could not look: %r" % ((rc, far),))
 
 
 def main():
@@ -433,14 +509,15 @@ def main():
                t_a_source_in_another_repo_is_read_at_its_origin_main,
                t_a_landing_that_changes_a_cited_line_warns, t_the_worker_s_answer_is_kept,
                t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
-               t_one_command_prints_both_counts):
+               t_one_command_prints_both_counts,
+               t_a_run_from_before_the_rename_is_still_heard, t_an_old_name_is_told):
         print("--", fn.__name__)
         try:
             fn()
         except Exception as e:  # noqa: BLE001
             chk(False, "%s raised %s: %s" % (fn.__name__, type(e).__name__, e))
     TMP.cleanup()
-    print("selftest_canon_use: %s" % ("PASS" if not FAILS else "%d FAILED: %s" % (len(FAILS), "; ".join(FAILS))))
+    print("selftest_truestore: %s" % ("PASS" if not FAILS else "%d FAILED: %s" % (len(FAILS), "; ".join(FAILS))))
     return 1 if FAILS else 0
 
 

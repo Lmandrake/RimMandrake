@@ -4,7 +4,7 @@ namespace RimMandrake.Utinni.UtinniPatches
 {
 	// The arithmetic of the geothermal field, with no game type in it (Source/SelfTest compiles this same file).
 	// Two rulings: how often, by the distance from the day side's mountain ranges, zero from the terminator on
-	// (2026-09-07); and only where that heat meets water (2026-12-24). Canon page: design/canon_pages/geysers_and_vents.md.
+	// (2026-09-07); and only where that heat meets water (2026-12-24). Truestore page: design/truestore/geysers_and_vents.md.
 	public static class GeothermalDensityKernel
 	{
 		public const float TerminatorArc = 90f;

@@ -64,7 +64,7 @@
   </PlanetLayerDef>
 
   <BiomeDef Name="RM_SeabedBiomeBase" Abstract="True">
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <generatesNaturally>false</generatesNaturally>
     <canAutoChoose>false</canAutoChoose>

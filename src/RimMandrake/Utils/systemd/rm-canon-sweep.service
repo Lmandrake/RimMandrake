@@ -1,4 +1,4 @@
-# rm-canon-sweep: canon_sweep.py, the Dispatcher's measuring arm for canon (CANON_BUILD_SWEEP_WHEN_CANON_MOVES;
+# rm-canon-sweep: truestore_sweep.py (it also checks the Truestore once a day), the Dispatcher's measuring arm for canon (CANON_BUILD_SWEEP_WHEN_CANON_MOVES;
 # listed in src/RimMandrake/rimflow/dispatcher_schedule.json "measure"). No AI. A FULL check_canon.py sweep of
 # design/ when canon.yml or check_canon.py moved or the last full sweep is 20 h old (the nightly backstop); otherwise
 # only the design docs changed since the last swept sha (commits that landed past the write/commit hooks).
@@ -13,7 +13,7 @@ Description=RimMandrake canon sweep (check_canon.py when canon moves, on commits
 [Service]
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
-ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/canon_sweep.py run
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/truestore_sweep.py run
 Nice=10
 MemoryMax=2G
 TimeoutStartSec=420s

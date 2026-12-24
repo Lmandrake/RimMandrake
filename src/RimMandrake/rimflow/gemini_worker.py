@@ -2807,10 +2807,10 @@ def build_brief(item, prose=None, rules_text=RULES_OF_WORK, hands_off_globs=(), 
         parts.extend([cmsg_block, ""])
     if prose and prose.strip():
         parts.extend(["## Item Prose", prose.strip(), ""])
-    from detached_helper import canon_text
-    canon = canon_text(prose or "", item.id, REPO, item.title or "")
-    if canon:
-        parts.extend([canon.strip(), ""])
+    from detached_helper import truestore_text
+    pages = truestore_text(prose or "", item.id, REPO, item.title or "")
+    if pages:
+        parts.extend([pages.strip(), ""])
     parts.extend([
         "## Outcome Check",
         "`%s`" % (getattr(item, "effect", None) or "(none)"),

@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_truestore.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/truestore.py",
+    "src/RimMandrake/Utils/truestore_page.py",
+    "src/RimMandrake/Utils/truestore_subjects.json",
+    "src/RimMandrake/Utils/truestore_old_names.json",
+    "src/RimMandrake/Utils/truestore_sweep.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/job_result.py",
+    "design/specs/2026-12-23-truestore-in-use/boundary.md"
+  ]
+}

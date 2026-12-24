@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Selftest for canon_sweep.py (CANON_BUILD_SWEEP_WHEN_CANON_MOVES).
+"""Selftest for truestore_sweep.py (CANON_BUILD_SWEEP_WHEN_CANON_MOVES).
 
 Drives every trigger on a throwaway git repo holding the REAL check_canon.py and canon.yml: the first full sweep, a
 commit that adds a contradicting doc (changed docs only, one Conductor line), a quiet rerun (no second line), the fix,
 a contradiction committed past the hooks that only a canon.yml change finds, the nightly backstop, a checker change,
 a lost base sha, and an UNMEASURED checker that must not advance the state. The Conductor log is a temp file.
 
-    python3 src/RimMandrake/Utils/selftest_canon_sweep.py
+    python3 src/RimMandrake/Utils/selftest_truestore_sweep.py
 """
 import datetime as dt
 import json
@@ -19,7 +19,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
-import canon_sweep as S  # noqa: E402
+import truestore_sweep as S  # noqa: E402
 
 FAILS = []
 
@@ -47,7 +47,7 @@ def commit(repo, msg, *rels):
     git(repo, "commit", "-q", "-m", msg)
 
 
-tmp = tempfile.mkdtemp(prefix="canon_sweep_")
+tmp = tempfile.mkdtemp(prefix="truestore_sweep_")
 try:
     repo, out = os.path.join(tmp, "repo"), os.path.join(tmp, "out")
     log = os.path.join(tmp, "conductor_log.md")

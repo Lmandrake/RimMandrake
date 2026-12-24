@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests of canon_page.py: one test for each promise in its docstring, on a small tree made for the test."""
+"""Offline tests of truestore_page.py: one test for each promise in its docstring, on a small tree made for the test."""
 import contextlib
 import io
 import os
@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import canon_page  # noqa: E402
+import truestore_page  # noqa: E402
 
 PAGE = """# A page
 
@@ -30,8 +30,8 @@ class CanonPage(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.root = folder.name
-        os.makedirs(os.path.join(self.root, canon_page.PAGES))
-        self.page = os.path.join(self.root, canon_page.PAGES, "clan.md")
+        os.makedirs(os.path.join(self.root, truestore_page.PAGES))
+        self.page = os.path.join(self.root, truestore_page.PAGES, "clan.md")
         self.write_page(PAGE)
         self.write_lore(LORE)
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
@@ -47,7 +47,7 @@ class CanonPage(unittest.TestCase):
     def run_tool(self, *args):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = canon_page.main([*args, "--root", self.root])
+            code = truestore_page.main([*args, "--root", self.root])
         return code, out.getvalue()
 
     def test_untouched_is_green(self):
@@ -88,12 +88,12 @@ class CanonPage(unittest.TestCase):
     def test_a_pin_of_a_line_that_moved_is_refused_and_names_its_new_place(self):
         # 2026-12-24: a pin after a two-word edit elsewhere on the page took the four lines above the moved text as the source
         self.write_lore(["New first line."] + LORE)
-        with open(canon_page.lock_path(self.page), encoding="utf-8") as f:
+        with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
             before = f.read()
         code, out = self.run_tool("pin", self.page)
         self.assertEqual(code, 2, out)
         self.assertIn("LORE:3", out)
-        with open(canon_page.lock_path(self.page), encoding="utf-8") as f:
+        with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
             self.assertEqual(f.read(), before)
         self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:4-5]").replace("[LORE:2]", "[LORE:3]"))
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
@@ -124,13 +124,13 @@ class CanonPage(unittest.TestCase):
         self.assertIn("the source file is gone", out)
 
     def test_a_report_beside_the_pages_is_not_a_page(self):
-        with open(os.path.join(self.root, canon_page.PAGES, "REPORT.md"), "w", encoding="utf-8") as f:
+        with open(os.path.join(self.root, truestore_page.PAGES, "REPORT.md"), "w", encoding="utf-8") as f:
             f.write("# A report\n\n- It cites nothing, and it has no key table.\n")
         code, out = self.run_tool("check")
         self.assertEqual(code, 0, out)
 
     def test_a_missing_page_or_lock_is_could_not_look(self):
-        lock = canon_page.lock_path(self.page)
+        lock = truestore_page.lock_path(self.page)
         os.rename(self.page, self.page + ".away")
         self.assertEqual(self.run_tool("check")[0], 2)
         os.rename(self.page + ".away", self.page)
@@ -139,7 +139,7 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("check")[0], 2)      # no page is pinned: never green
 
     def test_an_unpinned_page_beside_a_pinned_page_is_could_not_look(self):
-        other = os.path.join(self.root, canon_page.PAGES, "faith.md")
+        other = os.path.join(self.root, truestore_page.PAGES, "faith.md")
         with open(other, "w", encoding="utf-8") as f:
             f.write(PAGE)
         code, out = self.run_tool("check")
@@ -195,17 +195,17 @@ class CanonPage(unittest.TestCase):
     def test_a_source_in_this_repo_is_read_from_disk_even_with_origin_main(self):
         origin = os.path.join(self.root, "origin_this")
         work = os.path.join(self.root, "work_this")
-        os.makedirs(os.path.join(origin, canon_page.PAGES))
+        os.makedirs(os.path.join(origin, truestore_page.PAGES))
         with open(os.path.join(origin, "design", "lore.md"), "w", encoding="utf-8") as f:
             f.write("\n".join(LORE) + "\n")
-        with open(os.path.join(origin, canon_page.PAGES, "clan.md"), "w", encoding="utf-8") as f:
+        with open(os.path.join(origin, truestore_page.PAGES, "clan.md"), "w", encoding="utf-8") as f:
             f.write(PAGE)
         self.git(origin, "init", "-q", "-b", "main")
         self.git(origin, "add", ".")
         self.git(origin, "commit", "-q", "-m", "start")
         self.git(self.root, "clone", "-q", origin, work)
         self.root = work
-        self.page = os.path.join(work, canon_page.PAGES, "clan.md")
+        self.page = os.path.join(work, truestore_page.PAGES, "clan.md")
         code, out = self.run_tool("pin", self.page)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.run_tool("check")[0], 0)

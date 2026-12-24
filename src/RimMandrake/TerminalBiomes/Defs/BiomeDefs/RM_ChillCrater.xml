@@ -54,7 +54,7 @@
 
   <BiomeDef>
     <defName>RM_ChillCrater</defName>
-    <!-- No steam geysers here: they need heat below and water (canon page geysers_and_vents.md). -->
+    <!-- No steam geysers here: they need heat below and water (Truestore page geysers_and_vents.md). -->
     <geyserCountFactor>0</geyserCountFactor>
     <label>the Chill crater</label>
     <description>A basin of black glass where a lake of liquid fuel used to be. It went up all at once, and everything that lived on the floor went with it. The melt refroze into one cracked pane. Nothing grows here and nothing comes back.</description>
