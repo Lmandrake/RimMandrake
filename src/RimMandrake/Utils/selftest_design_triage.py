@@ -136,6 +136,14 @@ class Triage(unittest.TestCase):
                 self.add(bad)
         self.assertEqual(self.data.read_text(), before)
 
+    def test_a_picture_of_a_question_names_a_question_of_its_own_card(self):
+        self.assertIn("2 designs", self.add(entry("b", more=[{"picture": "p.png", "text": "x", "question": "b.q"}])))
+        before = self.data.read_text()
+        for bad in ("a.q", "b.gone"):
+            with self.assertRaises(SystemExit):
+                self.add(entry("b", more=[{"picture": "p.png", "text": "x", "question": bad}]))
+        self.assertEqual(self.data.read_text(), before)
+
     def test_img_and_byte_ranges_are_served(self):
         code, body, _ = self.http_full("/img/a.jpg")
         self.assertEqual(code, 200)
@@ -148,7 +156,8 @@ class Triage(unittest.TestCase):
     def test_dotted_design_id_paints_loads_and_saves(self):
         node = shutil.which("node") or os.path.expanduser("~/.local/bin/node")
         self.assertTrue(os.path.isfile(node), "node is required to run the page script test")
-        self.add(entry("plan.1"))
+        self.add(entry("plan.1", start_here="first of the old"))
+        self.add(entry("plan.new", new="read this", more=[{"picture": "p.png", "text": "of the question", "question": "plan.new.q"}]))
         self.add(entry("plan.a", more=[{"picture": "p.png", "text": "the second"}], lists=[{"title": "N", "rows": [["Ohm", "x"]]}],
                        links=[{"folder": "plan-a", "file": "look.html", "text": "Older"}],
                        questions=[dict(QS[0], id="plan.a.lore", no="It stays.", group="canon")]))
@@ -201,7 +210,7 @@ function matches(el, sel) {
   return el.tagName === sel.toUpperCase();
 }
 const root = makeEl('body');
-const staticIds = ['bar', 'start', 'cards', 'sd', 'srows', 'coll', 'big'];
+const staticIds = ['bar', 'start', 'cards', 'fresh', 'sd', 'srows', 'coll', 'big'];
 for (const id of staticIds) root.append(makeEl('div', id));
 root.children.find(c => c.id === 'big').append(makeEl('img'));
 root.children.find(c => c.id === 'sd').append(makeEl('summary'));
@@ -254,6 +263,10 @@ setTimeout(() => {
       donea: na && na.classList.contains('done'),
       lore: document.querySelectorAll('.btns').filter(b => b.dataset.key === 'plan.a.lore').length,
       pics: document.querySelectorAll('img').filter(i => i.src && i.src.startsWith('/img/plan.a')).map(i => i.src),
+      cards: document.getElementById('cards').children.map(c => c.id),
+      fresh: walkAll(document.getElementById('fresh')).filter(e => e.href).map(e => e.href),
+      inQuestion: document.querySelectorAll('.q').filter(q => q.querySelectorAll('.btns').some(b => b.dataset.key === 'plan.new.q'))
+        .flatMap(q => q.querySelectorAll('img').map(i => i.src)),
       fetches
     }));
   }, 20);
@@ -265,6 +278,8 @@ setTimeout(() => {
         self.assertTrue(out["done1"])
         self.assertTrue(out["donea"])
         self.assertEqual((out["lore"], out["pics"]), (1, ["/img/plan.a.jpg", "/img/plan.a+1.jpg"]))
+        self.assertEqual(out["cards"], ["plan.new", "plan.1", "a", "plan.a"])       # new, then start_here, then the rest
+        self.assertEqual((out["fresh"], out["inQuestion"]), (["#plan.new"], ["/img/plan.new+1.jpg"]))
         self.assertIn("/answers", [f["url"] for f in out["fetches"]])
         self.assertIn({"key": "plan.1.q", "value": "No"}, [f["body"] for f in out["fetches"] if f["url"] == "/answer"])
 

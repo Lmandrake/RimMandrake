@@ -8,10 +8,16 @@
 
 All content is in design/specs/2026-12-23-design-triage/designs.json; an entry is one object of its `designs` list. A
 question's `group` is `yours` (on the card), `canon` (folded on the card: a change to his lore, with `no`, what happens
-if he refuses) or `settled` (the list at the end). Optional: `more` (extra pictures, each with a line), `lists` (a title
-and [name, line] rows), `look` (the full page, else look.html), `links` (a page in another art folder). The page folder (PAGE) stands alone: `build` puts a copy of this file there and the server runs from that copy, so no clone
-is held. A reload of the page shows a new build; only a change of this program's server needs a restart. His answers are in PAGE/answers.json (the
-state now) and PAGE/answers.log.jsonl (each click). No build writes either file.
+if he refuses) or `settled` (the list at the end). Optional:
+  `new`    one line: the card stands at the top, marked New, before those with `start_here`; the key goes when he has seen it
+  `more`   extra pictures, each with a line; one with `question` (the id of a `yours` question of this card) stands at it
+  `lists`  a title and [name, line] rows
+  `look`   the full page, else look.html
+  `links`  a page in another art folder
+
+The page folder (PAGE) stands alone: `build` puts a copy of this file there and the server runs from that copy, so no
+clone is held. A reload of the page shows a new build; only a change of this program's server needs a restart. His
+answers are in PAGE/answers.json (the state now) and PAGE/answers.log.jsonl (each click). No build writes either file.
 """
 import argparse
 import datetime
@@ -65,6 +71,10 @@ def faults(doc, art):
                   [art / k["folder"] / k["file"] for k in e.get("links", [])]:
             if not at.is_file():
                 out.append(f"{n}: no file {at}")
+        asked = [q["id"] for q in e["questions"] if q.get("group") == "yours"]
+        for p in e.get("more", []):
+            if "question" in p and p["question"] not in asked:
+                out.append(f"{n}: a picture names {p['question']!r}, which is no question in `yours` of this card")
         if any(len(row) != 2 for part in e.get("lists", []) for row in part["rows"]):
             out.append(f"{n}: each row of a list is [name, line]")
         for key in [n] + [q["id"] for q in e["questions"]]:
@@ -233,12 +243,13 @@ HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,sans-serif}
 main{max-width:1500px;margin:0 auto;padding:18px 24px 80px}h1{font-size:28px;margin:0 0 4px}h2{font-size:23px;margin:34px 0 10px}
 p{margin:0 0 8px}a{color:#8fc1ff}.dim{color:var(--dim)}
-#bar{position:sticky;top:0;z-index:5;background:#101215;border-bottom:1px solid var(--line);padding:7px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+#bar{position:sticky;top:0;z-index:5;background:#101215;border-bottom:1px solid var(--line);padding:7px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;max-height:134px;overflow-y:auto}
 #bar a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:1px 10px}
-#bar a.done{background:#2b5a44;border-color:#2b5a44}#state{margin-left:auto;color:var(--ok)}#state.bad{color:#fff;background:#a32626;padding:3px 10px;border-radius:4px}
+#bar a.done{background:#2b5a44;border-color:#2b5a44}#state{margin-left:auto;position:sticky;top:0;color:var(--ok)}#state.bad{color:#fff;background:#a32626;padding:3px 10px;border-radius:4px}
 .start{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.start a{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--go);border-radius:6px;padding:10px 14px;color:var(--ink);text-decoration:none}
 .start b{display:block;font-size:19px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:18px 0;padding:14px;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:18px;scroll-margin-top:84px}
+#fresh .start a{border-left-color:var(--ok)}#bar a.new{border-color:var(--ok)}.mark.fresh{background:var(--ok)}.q .pic{margin:6px 0 2px}.q .pic img{max-height:440px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:18px 0;padding:14px;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:18px}.card,#settled{scroll-margin-top:142px}
 .card .pic{align-self:start;background:#0c0d0f;border:0;padding:0;cursor:zoom-in;width:100%}.pic img{display:block;width:100%;max-height:min(66vh,620px);object-fit:contain}
 .card h3{font-size:24px;margin:0 0 6px}.mark{font-size:14px;color:#15171b;background:var(--go);border-radius:4px;padding:1px 8px;margin-left:10px;font-weight:400;vertical-align:middle;display:inline-block}
 .lab{color:var(--dim);font-size:14px;display:block}
@@ -254,11 +265,12 @@ details{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 li{margin:0 0 7px}#big{position:fixed;inset:0;z-index:9;background:#000d;display:none;overflow:auto;cursor:zoom-out}#big.open{display:block}
 #big img{display:block;margin:auto;max-width:100vw;max-height:100vh}#big.real img{max-width:none;max-height:none}#big span{position:fixed;left:14px;top:10px;background:#000c;padding:3px 10px;border-radius:4px}
 #big button{position:fixed;right:18px;top:10px;font:inherit;padding:5px 14px;cursor:pointer}
-@media(max-width:900px){.card,.start,.s{grid-template-columns:minmax(0,1fr)}main{padding:12px}}
+@media(max-width:900px){.card,.start,.s{grid-template-columns:minmax(0,1fr)}main{padding:12px}#bar{max-height:98px;padding:7px 12px}#count,#state{order:-1}.card,#settled{scroll-margin-top:106px}}
 </style></head><body><div id="bar"></div><main>
 <h1>@@TITLE@@</h1>
 <p>Anything you do not touch stays on my pick. Every click and note saves by itself; click a button again to undo it.</p>
 <p class="dim">The pictures are drawn plans that show layout and ideas, not finished game art. None of these designs has run in the game yet.</p>
+<div id="fresh"></div>
 <h2>Start here</h2><div class="start" id="start"></div>
 <div id="cards"></div>
 <h2 id="settled">Settled without you</h2><details id="sd"><summary></summary><p class="dim">Each line stands as marked. Click another answer to reverse it.</p><div id="srows"></div></details>
@@ -291,23 +303,25 @@ function paint(){document.querySelectorAll('.btns').forEach(b=>{const v=val(b.da
 function zoom(src){$('#big img').src=src;$('#big').className='open'}
 $('#big').onclick=e=>{if(e.target.tagName==='IMG')$('#big').classList.toggle('real');else $('#big').className=''};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#big').className=''});
-const first=D.designs.filter(d=>d.start_here),order=[...first,...D.designs.filter(d=>!d.start_here)];
+const fresh=D.designs.filter(d=>d.new),old=D.designs.filter(d=>!d.new),order=[...fresh,...old.filter(d=>d.start_here),...old.filter(d=>!d.start_here)];
+if(fresh.length)$('#fresh').append(el('h2',{textContent:'New'}),el('div',{className:'start'},...fresh.map(d=>el('a',{href:'#'+d.id},el('b',{textContent:d.name}),d.new))));
 $('#bar').append(el('span',{id:'count'}));
 let ns=0;
 for(const d of order){const base='/art/'+d.folder+'/';
-  $('#bar').append(el('a',{id:'n-'+d.id,href:'#'+d.id,textContent:d.name.replace(/^The /,'')}));
-  if(d.start_here)$('#start').append(el('a',{href:'#'+d.id},el('b',{textContent:d.name}),d.start_here));
-  const left=el('div',{className:'left'});
+  $('#bar').append(el('a',{id:'n-'+d.id,className:d.new?'new':'',href:'#'+d.id,textContent:d.name.replace(/^The /,'')}));
+  if(d.start_here&&!d.new)$('#start').append(el('a',{href:'#'+d.id},el('b',{textContent:d.name}),d.start_here));
+  const left=el('div',{className:'left'}),at={};
   [d,...d.more||[]].forEach((p,i)=>{const b=el('button',{className:'pic',type:'button',title:'Click to enlarge'},el('img',{src:'/img/'+d.id+(i?'+'+i:'')+'.jpg',alt:p.text||d.name}));
-    b.onclick=()=>zoom(base+p.picture);left.append(b);if(i)left.append(el('p',{className:'dim',textContent:p.text}))});
+    b.onclick=()=>zoom(base+p.picture);const line=i?[b,el('p',{className:'dim',textContent:p.text})]:[b];
+    if(p.question)(at[p.question]||=[]).push(...line);else left.append(...line)});
   for(const part of d.lists||[]){const g=el('div',{className:'gods'});for(const [who,what] of part.rows)g.append(el('b',{textContent:who}),el('span',{textContent:what}));
     left.append(el('div',{},el('b',{textContent:part.title}),g))}
   const lore=d.questions.filter(q=>q.group==='canon'),fold=el('details',{className:'fold'},el('summary',{textContent:'What it changes in your lore: '+lore.length+(lore.length===1?' thing':' things')+'. Each stands unless you say no.'}));
-  const h=el('h3',{textContent:d.name});if(d.mark)h.append(el('span',{className:'mark',textContent:d.mark}));
+  const h=el('h3',{textContent:d.name});if(d.new)h.append(el('span',{className:'mark fresh',textContent:'New'}));if(d.mark)h.append(el('span',{className:'mark',textContent:d.mark}));
   const part=(l,t)=>el('p',{},el('span',{className:'lab',textContent:l}),t);
   const r=el('div',{},h,part('The idea',d.idea),part('What you do',d.play),part('Biggest risk or cost',d.risk),
     buttons(d.id+'.verdict',D.verdicts,-1),note(d.id+'.note','A note, if you want'));
-  for(const q of d.questions){if(q.group==='yours')r.append(el('div',{className:'q'},el('b',{className:'t',textContent:'Yours to decide'}),el('span',{textContent:q.text+(q.why?' '+q.why:'')}),buttons(q.id,q.options,q.pick)));
+  for(const q of d.questions){if(q.group==='yours')r.append(el('div',{className:'q'},el('b',{className:'t',textContent:'Yours to decide'}),el('span',{textContent:q.text+(q.why?' '+q.why:'')}),...at[q.id]||[],buttons(q.id,q.options,q.pick)));
     else if(q.group==='canon')fold.append(el('div',{className:'q'},el('span',{textContent:q.text+' If you say no: '+q.no}),buttons(q.id,q.options,q.pick)));
     else{ns++;$('#srows').append(el('div',{className:'s'},el('span',{className:'dim',textContent:d.name}),el('span',{textContent:q.text+(q.why?' '+q.why:'')+(q.agreed?' You agreed to this on December 23.':'')}),buttons(q.id,q.options,q.pick)))}}
   if(lore.length)r.append(fold);

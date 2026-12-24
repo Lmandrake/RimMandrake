@@ -1,5 +1,5 @@
 {
- "title": "The new designs, in about twenty-five minutes",
+ "title": "The new designs, in about thirty minutes",
  "designs": [
   {
    "id": "droids",
@@ -2557,10 +2557,264 @@
      ]
     }
    ]
+  },
+  {
+   "id": "vaults",
+   "name": "The six Forsaken vaults",
+   "folder": "forsaken-vaults-deep-pass-2026-12-24",
+   "picture": "mockups/the_six_under_one_sun.png",
+   "new": "Six strongholds of the old builders with one rule: stay in the light, or the guns fire.",
+   "idea": "The guns of a vault fire at whatever stays in the dark and at nothing that stands in the light: the three vaults in the sun held, the two lit by mirrors and lamps fell, and the sixth chose the dark.",
+   "play": "Walk in light, or carry light in.",
+   "risk": "A shadow must be plain to see at a glance.",
+   "more": [
+    {
+     "question": "vaults.sixth",
+     "picture": "mockups/the_unlit_vault_in_four_pictures.png",
+     "crop": [
+      0,
+      0.135,
+      1,
+      1
+     ],
+     "text": "The sixth vault, from the air. The switches light it one part at a time. In the last picture the sleepers you woke (pink) put out the lamps over your crew (blue)."
+    }
+   ],
+   "links": [
+    {
+     "folder": "forsaken-vaults-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists three smaller changes to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "vaults.light",
+     "group": "yours",
+     "pick": 0,
+     "text": "Is light why three vaults held and two fell? Your map already puts them so, and your lore gives no reason.",
+     "why": "\"Only a rule\" keeps guns that fire into the dark but tells no history. \"As built\" means guns that ignore light.",
+     "options": [
+      "Yes, light kept them",
+      "Only a rule for the guns",
+      "No, keep the vaults as built"
+     ]
+    },
+    {
+     "id": "vaults.sixth",
+     "group": "yours",
+     "pick": 0,
+     "text": "In the sixth vault builders lie frozen, asleep. Today there are four: you wake, rob or leave all of them at once, and the woken fight you there. My plan has six families of four and a choice for each, and the woken go up and put out the lamps over your crew, so that the vault's guns fire on you. Which shall it be?",
+     "why": "Late in the game the builders that you woke attack your ship together. Ten are enough to start it: with families, the third family that you wake.",
+     "options": [
+      "My plan: families, and they put out the lamps",
+      "Families, but they fight where they wake",
+      "As built: four sleepers, one choice"
+     ]
+    },
+    {
+     "id": "vaults.jar",
+     "group": "yours",
+     "pick": 0,
+     "text": "May one room in one vault hold a sealed jar of the red slime, the old enemy's living flesh? Sunlight destroys it, so you must carry it out through the dark, where the guns fire.",
+     "why": "The Helix, who are breeding the slime to be stronger, would pay more for it than for anything else in the game. To sell it is to arm them; you may also leave it where it lies.",
+     "options": [
+      "Yes, one jar in the world",
+      "No, a fine weapon instead"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spire",
+   "name": "The Spire and the War Lab",
+   "folder": "spire-and-war-lab-deep-pass-2026-12-24",
+   "picture": "mockups/spire_cut_four_times.png",
+   "new": "Two dungeons on one road: the codes from the tower of light open the frozen battle under the ice.",
+   "idea": "The Spire is a needle filling with red from the bottom, one floor short of the open sun; the crew carries the noon down it, floor by floor, to the foot, where the codes are.",
+   "play": "Open each iris and leave a Jawa to guard it; the codes open the War Lab.",
+   "risk": "Not checked: real sunlight on indoor floors.",
+   "more": [
+    {
+     "question": "spire.light",
+     "picture": "mockups/spire_close_one_floor_dark_and_lit.png",
+     "text": "One floor of the Spire from above, dark and then with three leaves of the iris open, so that sunlight falls in. The blue dots are your crew, the white dots are the Helix."
+    },
+    {
+     "question": "spire.sleepers",
+     "picture": "mockups/war_lab_from_the_air.png",
+     "crop": [
+      0,
+      0.09,
+      1,
+      0.66
+     ],
+     "text": "The War Lab from above. Everything stands still, white with frost. The rooms round the outside are the wings; blue marks a door that shut in time."
+    }
+   ],
+   "links": [
+    {
+     "folder": "spire-and-war-lab-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists three smaller changes to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "spire.light",
+     "group": "yours",
+     "pick": 0,
+     "text": "The Helix have moved into the Spire and breed the red slime there in the dark. The old builders' guard machines, the sentries, still stand on every floor. Where sunlight falls, do the sentries spare your crew and shoot only the Helix?",
+     "why": "With yes, light is your safe ground. With no, the tower is harder: you turn the light on the Helix and stay at the edge of the dark yourself.",
+     "options": [
+      "Yes, light is safe for your crew",
+      "No, they shoot anyone in the light"
+     ]
+    },
+    {
+     "id": "spire.changed",
+     "group": "yours",
+     "pick": 0,
+     "text": "If light is safe for your crew: the red slime can give a Jawa a changed body with new limbs. Do the sentries shoot such a Jawa in the light?",
+     "why": "With yes, a changed Jawa must keep to the dark or walk under a parasol. Until now a changed body costs nothing anywhere.",
+     "options": [
+      "Yes, here the change has a price",
+      "No, a changed Jawa counts as crew"
+     ]
+    },
+    {
+     "id": "spire.sleepers",
+     "group": "yours",
+     "pick": 0,
+     "text": "The War Lab is a battle between the builders and their enemy, frozen in one instant. Behind shut doors some builders sleep, alive, the last witnesses of their empire. At the end you choose what becomes of the enemy; to burn it is the choice that lets the fewest of its beasts break out. Does that fire also kill the sleepers?",
+     "why": "The riskier choices do not reach them. With no, nothing that you choose can hurt them.",
+     "options": [
+      "Yes, the safe choice kills them too",
+      "No, the fire cannot reach them"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stone",
+   "name": "The stone below: two dungeons",
+   "folder": "stone-below-deep-pass-2026-12-24",
+   "picture": "mockups/two_lights.png",
+   "new": "A factory where your lamp wakes an army, and a walk under the Rust Cathedral in the only light there is.",
+   "idea": "In the sentry factory the crew is the light and a lamp wakes every sleeping soldier that the light falls on; under the Rust Cathedral the only light is the attention of the place, and the crew walks inside that light and takes nothing.",
+   "play": "Cross one place dark, the other empty-handed.",
+   "risk": "Unchecked: hundreds of sleepers reading light, without lag.",
+   "more": [
+    {
+     "question": "stone.wall",
+     "picture": "mockups/descent_close_the_skin.png",
+     "crop": [
+      0,
+      0.09,
+      1,
+      1
+     ],
+     "text": "The last floor from above, with your crew in green. Top: the wall made of hearts in cups. Bottom: the plain wall."
+    }
+   ],
+   "links": [
+    {
+     "folder": "stone-below-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists four smaller changes to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "stone.wall",
+     "group": "yours",
+     "pick": 0,
+     "text": "Some stones here are alive and think. The builders cut out their hearts, set them in cups and grew soldiers from them in the sentry factory. Under the Rust Cathedral your walk ends at the wall of one enormous stone mind. Is that wall made of the same cups, each with a stolen heart in it?",
+     "why": "Your ruling so far: the walk shows only that the mind is alive and huge.",
+     "options": [
+      "Yes, a wall of stolen hearts",
+      "No, a plain wall of living stone"
+     ]
+    },
+    {
+     "id": "stone.seedling",
+     "group": "yours",
+     "pick": 0,
+     "text": "A mindstone is a small living mind that you can put in a droid's head to make a new person. When your crew frees the last five seedlings in the factory's lowest hall, the wild stones give the crew its first mindstone. Is that gift one of the five, planted to become a soldier, or a wild stone from outside, as your lore says?",
+     "why": "One of the five: the player has seen where that person came from. Against it: a crew that robs the hall instead leaves with five mindstones, and your lore wants three to five in a whole campaign.",
+     "options": [
+      "One of the five seedlings",
+      "A wild stone, as your lore says"
+     ]
+    },
+    {
+     "id": "stone.ship",
+     "group": "yours",
+     "pick": 0,
+     "text": "Under the Rust Cathedral the place lights your crew's way. When the crew steals, that light goes out, and it is most of a day's walk back by its own lamps. Does the place also hold your ship: the landing pad clamps her, sinks with her, and rises again only when everything taken is put back?",
+     "why": "Against it: a place acts on your landed ship, and you have refused such ideas before. With no, the dark walk is the only penalty.",
+     "options": [
+      "Yes, it takes the ship down and holds her",
+      "No, the ship waits above"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "name": "Heat gear, from every people",
+   "folder": "heat-gear-deep-pass-2026-12-24",
+   "picture": "lineup_true_size.png",
+   "new": "What you asked for on the Stillsand walk. Its first question matters most of these twelve.",
+   "idea": "Heat is never beaten. It is only sent somewhere, and every place fills.",
+   "play": "Read the gear on a stranger, as in the picture: a blue bag, ice, smoke. It says where their heat goes and how long they have.",
+   "risk": "The new law below changes the game's own heatstroke clock.",
+   "links": [
+    {
+     "folder": "heat-gear-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists one smaller change to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "heat.law",
+     "group": "yours",
+     "pick": 0,
+     "text": "Today a looted Tusken mask and robe make anybody safe on every tile, for ever. So does the hazard warcasket, the Junkers' armoured suit (the next question). Shall one law end that for clothes? Clothes help up to a limit; past it they only slow the heatstroke, and only things that run out (water, ice, a battery, fuel) take heat away.",
+     "why": "This one matters most. With no, I lower the numbers of the clothes that are too good today, and any new mod can bring clothes that are too good again.",
+     "options": [
+      "Yes, one law for all clothes",
+      "No, only lower the numbers"
+     ]
+    },
+    {
+     "id": "heat.tank",
+     "group": "yours",
+     "pick": 0,
+     "text": "Does the hazard warcasket get a fuel tank? With fuel it is as safe as now. Dry, it is a steel box in the sun, worse than bare skin.",
+     "why": "This reverses your ruling of August 12, which left the suit alone. With no, it stays safe for ever, whatever you answer above.",
+     "options": [
+      "Yes, give it a tank",
+      "No, leave the suit alone"
+     ]
+    },
+    {
+     "id": "heat.tusken",
+     "group": "yours",
+     "pick": 0,
+     "text": "If the law stands: Tuskens are born to bear more heat, and they stay safe for ever in the deep desert where they live. At the very hottest place on the planet, does even a Tusken in the best robes last only about a day?",
+     "why": "With no, one Tusken in your crew is your answer to the sun.",
+     "options": [
+      "Yes, about a day there",
+      "No, Tuskens are safe everywhere"
+     ]
+    }
+   ]
   }
  ],
  "collisions": [
-  "Read against your lore on Dec 23, every plan on this page. The four that your words corrected are the Warscar, the Rust Cathedral, the droids and the Wildsteam. Where a plan still goes past your lore, its card says so and you can say no there.",
+  "Read against your lore on Dec 23, every plan of that day. The four that your words corrected are the Warscar, the Rust Cathedral, the droids and the Wildsteam. Where a plan still goes past your lore, its card says so and you can say no there. The new plans of Dec 24 name their own changes to your lore, in the plan in words that each card opens.",
   "Two answers for one place: the Cauldron. My pick: the line, with the first design's vents on it. The Greentide's two designs are now one plan in two parts: you answered that the tree stands still, the first design was written again for that, and the second gives the ground in the light.",
   "Every plan teaches its rules by looking, with no words in the game. One silent place is a mystery; nearly thirty may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
   "Same trick: in the Contagion and the Weeping Stones the sun that never moves puts all shade on one side of things. In one you hide from the sun, in the other you find water. My pick: keep both; they lie far apart and look nothing alike.",
@@ -2574,6 +2828,7 @@
   "Eight places remember you at a later landing: the Fever Wood, the Lantern Deeps, the Rust Cathedral, the Sleeping Ice, the Wildsteam, the Gelatinous Slime, the Moving Dunes and the sea floors. My pick: build that memory once and share it.",
   "Opposite signals: gold means fed and generous in the Rot, guarded in the Rust Cathedral, and fever in the pools of the Miasma. My pick: keep them, and let a walk show whether anybody mixes them up.",
   "Two words to keep apart: the Weeping Stones and the Pyrelands both call their meeting place a court. No player ever reads the word.",
-  "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, and you allowed both on Dec 23."
+  "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, and you allowed both on Dec 23.",
+  "Same trick: light is the rule in all four places of the new dungeons that you walk in the dark. In the vaults the dark is what kills; in the Spire the light shows who is false; in the sentry factory your own lamp wakes the enemy; under the Rust Cathedral you stay in a light that is not yours. The War Lab does the same with warmth. My pick: keep them all; each asks for a different act, and a player who learned one place reads the next."
  ]
 }
