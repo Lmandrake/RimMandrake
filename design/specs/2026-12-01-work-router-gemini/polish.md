@@ -1,0 +1,1 @@
+- `boundary.md` (LIMITS `GEMINI_MAX_LIVE`, and the promise "the gemini cap is set from the measurement") says the Archmagi cap is 4 in `codex_lane.py` and that no settings key overrides it. `codex_lane.gemini_room` reads the control store row `ticket_lane.gemini_max_live` (shipped seed 4), and `./pipe set` changes it.
