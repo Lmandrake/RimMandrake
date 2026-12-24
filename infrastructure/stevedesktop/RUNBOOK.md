@@ -424,7 +424,7 @@ room: `design/RimMandrake/stevedesktop_fourth_game_2026-12-14.md`. After a third
 `instances\h\game` and `instances\i\game` (`game_instance.py prepare SteveH1`, about 8 minutes of the hard disk), ports 5181 and
 5182, logs `instances\h\Logs` and `instances\i\Logs`. They take no lane job and no `--any` claim: a run names them
 (`game_lock.py claim SteveH1 --for "..."`, then `RM_GAME_INSTANCE=h rw_game.sh up --wait`). `game_names.HEADLESS` holds
-them, apart from `GAMES`. The companion must be a build of 2026-12-23 or later, which gives the game a screen size
+them, apart from `GAMES`. The companion must be a build of 2026-12-23 or later, which gives a screen size to the game
 (without it FlowWorks floods the log) and paces an idle game: `bridgetools/build.py --gm --apply --instance SteveH1`.
 Page: `design/specs/2026-12-23-more-test-games/boundary.md`; readings: `README.md` beside it.
 

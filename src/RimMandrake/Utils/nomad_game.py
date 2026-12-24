@@ -187,10 +187,23 @@ def answers(fresh=True):
     return why is None, why
 
 
+def _keeper_lives(k):
+    """Does the keeper that link record `k` names still run? One that is this process's own child ends as a zombie, which
+    still has its pid and start time."""
+    ident = (k or {}).get("keeper") or {}
+    if ident.get("pid") and os.name != "nt":
+        with contextlib.suppress(OSError):
+            os.waitpid(ident["pid"], os.WNOHANG)
+    return driver_lock.process_alive(ident) is True
+
+
 def link_down():
-    """-> since when (epoch) the keeper of the running start has no connection to Nomad, or None."""
+    """-> since when (epoch) the keeper of the running start has no connection to Nomad, or None. A keeper that ended has
+    none: its last record says when it was up."""
     s, k = _load(SESSION), _load(LINK)
-    return k["since"] if s and k and k.get("session") == s.get("session") and k.get("link") == "down" else None
+    if not s or not k or k.get("session") != s.get("session"):
+        return None
+    return k["since"] if k.get("link") == "down" or not _keeper_lives(k) else None
 
 
 def _state_text():
@@ -240,7 +253,7 @@ def local_files():
     """-> {path on the volume: (size, time in s, path here)}: the game's folder as game/..., the data folder as save/...
     `find` lists 8,500 files on the Windows drive in 2 s; os.walk with os.stat took 51 s (2026-12-23)."""
     d = game_instance.data_dir(LETTER)
-    p = subprocess.run(["find", d, "-type", "f", "-printf", "%s %T@ %P\\0"], capture_output=True)
+    p = subprocess.run(["find", d, "-type", "f", "-printf", "%s %T@ %P\\0"], capture_output=True, timeout=CALL_S)
     if p.returncode:                    # a short list would delete the rest on Nomad
         raise Fault("the files of %s could not be listed: %s" % (d, p.stderr.decode("utf-8", "replace").strip()))
     out = {}
@@ -392,9 +405,11 @@ def holder():
 
 
 def started_under(gen):
-    """Does the game that lock generation `gen` started run now? A game that an earlier holder left is started again."""
+    """Does the game that lock generation `gen` started run now, with its keeper? Any other one is started again: a game that
+    an earlier holder left, and a game with no keeper, which has no bridge here."""
     ses = _load(SESSION)
-    return bool(ses) and ses.get("gen") == gen and not ses.get("fetched") and bool(procs())
+    return (bool(ses) and ses.get("gen") == gen and not ses.get("fetched") and
+            _keeper_lives(_load(LINK)) and bool(procs()))
 
 
 def version_refusal():
@@ -460,7 +475,7 @@ def _spawn_keeper(sid):
         keys = ["RM_INSTANCES_ROOT", "PATH", "HOME", "RM_DATA_ROOT", "RM_HOST"]
         unit = ["systemd-run", "--user", "--collect", "--quiet", "--unit", "rm-nomadh1-keeper-" + sid]
         r = subprocess.run(unit + ["--setenv=%s=%s" % (k, env[k]) for k in keys if env.get(k)] + argv, capture_output=True,
-                           text=True, env=env)
+                           text=True, env=env, timeout=CALL_S)
         if r.returncode == 0:
             return
         sys.stderr.write("nomad_game: no unit for the keeper (%s); it runs beside this process\n" % r.stderr.strip())
@@ -508,12 +523,10 @@ def _end_keeper():
     if not ident.get("pid") or ident["pid"] == os.getpid():
         return
     with contextlib.suppress(OSError):
-        if driver_lock.process_alive(ident):
+        if _keeper_lives(k):
             os.kill(ident["pid"], signal.SIGTERM)
             for _ in range(100):
-                with contextlib.suppress(ChildProcessError):    # a keeper that is this process's child ends as a zombie
-                    os.waitpid(ident["pid"], os.WNOHANG)
-                if not driver_lock.process_alive(ident):
+                if not _keeper_lives(k):
                     break
                 time.sleep(0.1)
 
@@ -673,20 +686,23 @@ def keep(sid):
 
 
 def main(argv=None):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    if argv[:1] == ["keep"] and len(argv) == 2:
-        keep(argv[1])
+    import argparse
+    ap = argparse.ArgumentParser(prog="nomad_game.py", description="NomadH1's far half. Start and stop the game with "
+                                 "game_instance.py launch|stop.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("state", help="the profile, the container and the connection")
+    sub.add_parser("keep", help="the keeper of one start (a start runs it)").add_argument("session")
+    a = ap.parse_args(argv)
+    if a.cmd == "keep":
+        keep(a.session)
         return 0
-    if argv != ["state"]:
-        sys.stderr.write("usage: nomad_game.py state   (start and stop: game_instance.py launch|stop)\n")
-        return 2
     try:
         s = state()
     except NoAnswer as e:
         print("%s: COULD NOT LOOK: %s" % (NAME, e))
         return 2
-    print("%s: profile %s %s, container %s, connection %s" % (NAME, PROFILE, s["profile"], s["container"],
-                                                              (_load(LINK) or {}).get("link") or "none"))
+    link = "down" if link_down() else (_load(LINK) or {}).get("link") or "none"
+    print("%s: profile %s %s, container %s, connection %s" % (NAME, PROFILE, s["profile"], s["container"], link))
     return 0
 
 

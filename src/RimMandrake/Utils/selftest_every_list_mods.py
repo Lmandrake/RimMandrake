@@ -129,7 +129,8 @@ def main():
         check("the command rw_game.sh runs does the same", r.returncode == 0 and south in active(cfg), r.stdout + r.stderr)
     launch = open(os.path.join(HERE, "game_instance.py"), encoding="utf-8").read()
     body = launch[launch.index("\ndef launch("):launch.index("\ndef launch_stamp(")]
-    check("both starts of game_instance.launch pass that step", body.count("launch_stamp(name)") == 2)
+    check("each start of game_instance.launch (ArchBig, a named game, a game on another machine) passes that step",
+          body.count("launch_stamp(name)") == 3)
     rw = open(os.path.join(REPO, "infrastructure", "stevedesktop", "rw_game.sh"), encoding="utf-8").read()
     up = rw[rw.index("\nup() {"):rw.index("\n# A fresh or reset save-data folder")]
     check("rw_game.sh runs it before it starts game a", 0 < up.find("every_list_mods.py") < up.find("Start-Process -FilePath"))

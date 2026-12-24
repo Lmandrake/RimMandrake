@@ -137,6 +137,8 @@
   "src/RimUtinni/PawnFlavor/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimUtinni/ResearchRetag/selftest_researchretag.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimUtinni/ResearchRetag/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
+  "src/RimMandrake/Utils/nomad_game.py": "names the dump's folder only to leave it out of the copy to Nomad; it reads no dump",
+  "src/RimMandrake/rimflow/selftest_nomad_game.py": "makes a file in a throwaway folder of the dump's name and checks that it is not copied",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_nonsw.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_spawnsets.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
   "src/RimUtinni/UtinniPatches/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes"

@@ -284,6 +284,8 @@ NOT_STARTERS = {
     "Utils/game_instance.py": "the game door itself (`game_instance.py launch <name>`): a person or a starter calls it",
     "Utils/metronome_chores.py": "it starts the oneshot units of timed chores on their clock and decides nothing; a "
                                  "chore that starts work is on this list by its own program",
+    "Utils/nomad_game.py": "it starts the keeper of NomadH1, the test game on Nomad, for the run that holds the game: the "
+                            "keeper carries the connection and stops the game, and starts no run",
     "Utils/northstar_driver/live_session.py": "a tool that a live driver run or a person runs to bring a game up for its "
                                               "own session; a starter on this list started that run",
     "Utils/run_selftests.py": "it runs tests in a memory scope for its caller (./publish, a person, the nightly)",

@@ -326,6 +326,8 @@ def t_the_log_is_a_file_on_archmagi():
     away(True)
     until(N.link_down)
     away(False)
+    until(lambda: not N.link_down())
+    check("already running" in GI.launch("NomadH1")[1], "a second start under the same hold starts nothing")
     n = read(log).count("\n")
     check(until(lambda: read(log).count("\n") > n + 5), "it goes on after a lost connection", read(log)[-200:])
     GI.stop(name="j")
@@ -380,6 +382,7 @@ def t_the_guard_stops_the_game_when_archmagi_is_gone():
     up()
     ses = N._load(N.SESSION)
     os.kill(N._load(N.LINK)["keeper"]["pid"], signal.SIGKILL)
+    check(until(lambda: "does not answer" in GL.query("j")["line"], 3), "a dead keeper reads as no connection", GL.query("j")["line"])
     check(until(lambda: mac() == (False, False), 20), "no sign of life: the guard stops both", mac())
     check(until(lambda: ses["session"] in read(os.path.join(BOX, "home/guard.log"))), "it writes what it did")
     # a later start: the old guard sees another session in the lease and ends, and the game goes on
