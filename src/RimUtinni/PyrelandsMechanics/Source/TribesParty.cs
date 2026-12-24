@@ -20,6 +20,7 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
         /// <summary>The hook the fire clock calls with a lawful origin for the front.</summary>
         internal static bool TrySendRite(Map map, IntVec3 riteOrigin)
         {
+            if (!PyrelandsMechanicsGate.On) return false;
             if (!RM_BurnKernel.RiteRoll(PyrelandsMechanicsSettings.fireRiteEnabled, Rand.Value, PyrelandsMechanicsSettings.fireRiteFraction))
             {
                 return false;
@@ -52,7 +53,7 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
         internal static bool Send(Map map, IntVec3 origin, bool lightsFire, out List<Pawn> party)
         {
             party = null;
-            if (Refusal(map) != null || !origin.IsValid) return false;
+            if (Refusal(map) != null || !origin.IsValid || !origin.InBounds(map)) return false;
             Faction truce = PyrelandsFactions.TruceBoundOrCreate();
             if (truce == null) return false;
 

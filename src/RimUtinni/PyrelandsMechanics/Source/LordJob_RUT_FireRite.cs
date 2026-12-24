@@ -285,6 +285,16 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
             return forgivenUntil.TryGetValue(id, out int until) && until > Find.TickManager.TicksGame;
         }
 
+        /// <summary>A deliberate player act (arrest attempt or capturing a member as a prisoner): always breaks the
+        /// truce, regardless of whether any other colonist is currently forgiven from the fruit defence or in a mental
+        /// state.</summary>
+        internal void NotePlayerOffence(Thing attacker)
+        {
+            if (pendingBreak) return;
+            pendingBreak = true;
+            pendingAttacker = attacker;
+        }
+
         /// <summary>A burn cairn was thrown down by the colony while this party stood on the map: that is an open attack.</summary>
         internal void NoteSacrilege(Thing attacker)
         {
@@ -598,14 +608,21 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
                     job.NoteHarm(signal.Pawn, signal.dinfo.Instigator);
                 }
             }
+            else if (signal.type == TriggerSignalType.PawnLost && signal.condition == PawnLostCondition.MadePrisoner)
+            {
+                if (signal.Pawn != null && signal.Pawn.HostFaction == Faction.OfPlayer)
+                {
+                    job.NotePlayerOffence(signal.dinfo.Instigator ?? Faction.OfPlayer.leader ?? (Thing)PawnsFinder.AllMaps_FreeColonistsSpawned.FirstOrFallback());
+                }
+            }
             else if (signal.type == TriggerSignalType.PawnLost && signal.dinfo.Instigator != null
-                && (signal.condition == PawnLostCondition.Killed || signal.condition == PawnLostCondition.Incapped || signal.condition == PawnLostCondition.MadePrisoner))
+                && (signal.condition == PawnLostCondition.Killed || signal.condition == PawnLostCondition.Incapped))
             {
                 job.NoteHarm(signal.Pawn, signal.dinfo.Instigator);
             }
             else if (signal.type == TriggerSignalType.PawnArrestAttempted)
             {
-                job.NoteHarm(signal.Pawn, Faction.OfPlayer.leader ?? (Thing)PawnsFinder.AllMaps_FreeColonistsSpawned.FirstOrFallback());
+                job.NotePlayerOffence(Faction.OfPlayer.leader ?? (Thing)PawnsFinder.AllMaps_FreeColonistsSpawned.FirstOrFallback());
             }
             return false;
         }

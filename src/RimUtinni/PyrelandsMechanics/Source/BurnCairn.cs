@@ -169,7 +169,7 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
         /// <summary>Called when a rite party lights its line at `at`. Returns the cairn that now counts this burn.</summary>
         internal static Building_RUT_BurnCairn RaiseOrAddStone(Map map, IntVec3 at, bool tell)
         {
-            if (!PyrelandsMechanicsSettings.burnCairnEnabled || map == null || !at.IsValid) return null;
+            if (!PyrelandsMechanicsSettings.burnCairnEnabled || !PyrelandsMechanicsGate.On || PyrelandsMechanicsDefOf.RUT_BurnCairn == null || map == null || !at.IsValid) return null;
             Faction tribes = PyrelandsFactions.TribesOrNull();
             List<Building_RUT_BurnCairn> cairns = On(map);
 
@@ -259,7 +259,7 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
                 return;
             }
             // The switch went off: the brand is put out in the hand, it does not fall.
-            if (pawn.IsHashIntervalTick(60) && !PyrelandsMechanicsSettings.sacredFireEnabled)
+            if (pawn.IsHashIntervalTick(60) && (!PyrelandsMechanicsSettings.sacredFireEnabled || !PyrelandsMechanicsGate.On))
             {
                 fallen = true;
                 return;
@@ -298,7 +298,7 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
         /// <summary>Give the brand to one of a party (the first on its feet). Returns the bearer.</summary>
         internal static Pawn GiveTo(Lord lord)
         {
-            if (!PyrelandsMechanicsSettings.sacredFireEnabled || lord == null || PyrelandsMechanicsDefOf.RUT_DaughterFlame == null) return null;
+            if (!PyrelandsMechanicsSettings.sacredFireEnabled || !PyrelandsMechanicsGate.On || lord == null || PyrelandsMechanicsDefOf.RUT_DaughterFlame == null) return null;
             List<Pawn> pawns = lord.ownedPawns;
             for (int i = 0; i < pawns.Count; i++)
             {

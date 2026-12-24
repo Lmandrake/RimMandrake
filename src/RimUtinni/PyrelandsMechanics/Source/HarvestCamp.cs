@@ -82,6 +82,17 @@ namespace RimMandrake.Utinni.PyrelandsMechanics
             }
         }
 
+        public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
+        {
+            for (int i = 0; i < hides.Count; i++)
+            {
+                Thing h = hides[i];
+                if (h != null && h.Spawned) h.Destroy(DestroyMode.Vanish);
+            }
+            hides.Clear();
+            base.Destroy(mode);
+        }
+
         public override string GetInspectString()
         {
             StringBuilder sb = new StringBuilder();
