@@ -467,6 +467,50 @@
    }
   },
   {
+   "statement": "Refurbishing needs Ancient Components, \"a truly scarce and valuable resource\", and the technology for it, which comes from the ship. Ancient Components are \"Only found in ruins or via plot\". At first only refurbishing by hand is possible; later the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38]",
+   "sources": {
+    "SACRED:31-32": {
+     "file": "design/concepts/SacredRepair/design.md",
+     "text": [
+      "- **2026-09-15 (`OWNER:1795749476635482102`):**",
+      "  > \"introduce the concept that refurbishment requires Ancient Components, a truly scarce and valuable resource as well as the tech to do so (from the ship). At first manual refurbishing is all that's possible, but eventually the ship's auto-repair systems will turn back on that slowly repair ship structure and refurbish ever-larger machines onboard automatically.\""
+     ]
+    },
+    "SACRED:37-38": {
+     "file": "design/concepts/SacredRepair/design.md",
+     "text": [
+      "- **2026-11-26 10:39 PM PST (`OWNER:1795761550785045693`, on Ancient Components):**",
+      "  > \"Only found in ruins or via plot\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the Sacred Repair design of 2026-12-15, after his word that the Utinni \"would bring in the holy aspects of repairing\"): aboard the Utinni, waking a wrecked machine and restoring it are sacraments that please Rekko and Ohm. [SACRED:27-28] [SACRED:113-120]",
+   "sources": {
+    "SACRED:27-28": {
+     "file": "design/concepts/SacredRepair/design.md",
+     "text": [
+      "- **2026-11-19 ~8:35 AM PST (`OWNER:1795106694655684530`, on `RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST`):**",
+      "  > \"Ok, Wrecked Machines it is. It has a generic possible implementation and then the Utinni-specific weaving it into the god-ship concept. First decision would be whether we even bother with the generic version. I suspect it's a good, strong concept save for the much larger lift in terms of art generation, but we're pretty good at that. Then the Utinni specialization would bring in the holy aspects of repairing the work. Could even be extended to ship components and things. Needs a LOT of work using our modern Design passes of course, we didn't have anything like that before.\""
+     ]
+    },
+    "SACRED:113-120": {
+     "file": "design/concepts/SacredRepair/design.md",
+     "text": [
+      "### 5.1 Sacrament of restoration (`RM_WM_LevelChanged` -> Ninefold)",
+      "",
+      "`SacredRepair` subscribes to `Find.SignalManager` (via a lightweight `ISignalReceiver` on `GameComponent_SacredRepair`) for `CompWreckedMachine.LevelChangedSignal` (`\"RM_WM_LevelChanged\"`), reading `SUBJECT`, `FROM`, and `TO`:",
+      "",
+      "| Transition (`FROM` -> `TO`) | Ninefold deltas (`GameComponent_Ninefold.ApplyDelta`) | Colonist & diegetic response |",
+      "|---|---|---|",
+      "| `Wrecked` -> `Kludged` | `Rekko +Medium` (waking dead metal; triggers `TryFirstContact(God.Rekko)` if veiled), `Ohm +Small` (machine voice returns) | Colony-wide brief thought `RUT_SR_WokeMachine` (\"Woke a dead machine\"); Narrator message line in Rekko's register (no numbers, obeying diegesis ruling F8). |",
+      "| `Kludged` -> `Refurbished` | `Rekko +Large` (highest restoration sacrament), `Ohm +Medium` (full vessel organ restored); optional `Ozzik +Small` open fork (§10.4) | Stronger thought `RUT_SR_RestoredMachine` (\"Restored an ancient machine\"); Narrator message/letter in Rekko's register + warm rust-red flash/sound sign on the restored machine. |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Factories and grav technology are researched only through quests. [ARCS:149-150]",
    "sources": {
     "ARCS:149-150": {

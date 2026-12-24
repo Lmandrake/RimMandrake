@@ -27,6 +27,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
 - Rivers that run under the sea belong to all four seas: "All four seas get a bottom river. It is no sea's special thing." Each sea also has a special thing of its own. [SEAS:16] [RIVER:8]
 - On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
+- His seed for the sea floors (2026-08-31): a place entered in vacuum suits as space is, "Dark and foggy for a whole new reason", with alien plants and animals and attack from above as real and constant as drop pods. The crew is immersed in a conducting fluid, so electrical attacks over an area are very powerful; most weapons malfunction and new ones work; movement is slow; air is needed; and some peoples are wholly at home there, never the Jawa. It is to be taken seriously, never cartoonish. [DEPTHS:4-7] [DEPTHS:10-18]
+- What each sea gives to a line or a net, by his brief of 2026-09-24: the Grey Sea, timorous, sickly creatures of extreme salt, often with crusty bits and shell; the Twilight Sea, glowing bits and somewhat elegant shapes; the Chill, crystalline life. Each sea holds at least seven varied catches: some fish, some eels, some crustaceans, "Some alien who knows what". [CATCH:8]
 
 ## What he switched off
 
@@ -51,3 +53,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | SAID | `infrastructure/state/said/said.jsonl` |
 | RIVER | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md` |
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
+| DEPTHS | `design/Jawa/worldbuilding/depths_concept.md` |
+| CATCH | `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` |

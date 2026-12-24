@@ -153,6 +153,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The names Tallmere Combs, Sacrileg Hunters and Space Exchange are not wanted in the game. [FWORDS:44-45]
 - The Deepwater Compact can give the clan an underwater base, guarded by trained creatures of the deep sea. [FWORDS:174-175]
 
+## Who holds which technology (his ruling of 2026-09-26; found by the second comb of 2026-12-24)
+
+- The Free Droid Enclaves hold the building of droids; the Junkers warcaskets, and flame and sump gas technology; the Hive sonic and hive technology; the Helix genetics. The Homestead holds the technology to repair and make vaporators. The Deepwater hold rebreathers. The Empire holds true vacuum suits, drop pods, smaller shuttles and true hyperspace. [TECH:10-17]
+- The Hutts fence the technology of the others and may have black-market things of their own. The Wildsteam may hold something of their jungle home, and the Tusken perhaps suits to survive heat. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. [TECH:10-17]
+- His method: connect each local technology to a faction that is its source, beside the chance to see it in the land, and ask what technology each people needs in order to live where it lives. [TECH:17-19]
+- Price is the gate, and likely the only road to Imperial goods, which are marked up. Drugs, chemfuel and infrastructure come from the Empire or the Junkers, by how advanced they are. [TECH:21-22]
+- A long courtship of a faction is not always on the critical path: "you don't HAVE to have bowcasters, let the player go after it if they really want it. Only the critical path should be normalized. Side-questing is a good thing." [TECH:24-26]
+
 ## Keys
 
 | key | file |
@@ -168,3 +176,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | TUSKEN | `design/RimStarWars/canon_references/tusken_raider/description.md` |
 | FVISION | `/home/mandrake/hansolo/concepts/Factions/VISION.md` |
 | PWORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
+| TECH | `design/Jawa/worldbuilding/faction_tech_alignment.md` |

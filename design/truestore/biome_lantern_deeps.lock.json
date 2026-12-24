@@ -293,6 +293,95 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Deep under the Lantern Deeps the stone listens: the miners call it mindstone. Droids will not go near it: a machine sent down a mindstone gallery slows, stutters and stops, or refuses at the mouth of the shaft. [LEGENDS:16-33]",
+   "sources": {
+    "LEGENDS:16-33": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "",
+      "> Dig deep enough under the Lantern Deeps and the stone begins to listen. The",
+      "> miners' word for it is *mindstone*, and every one of them will tell you it",
+      "> hums a half-beat after you speak — never with you, always after, like",
+      "> something learning the shape of your voice.",
+      ">",
+      "> It is believed the first was cut around ten thousand years ago, though in",
+      "> truth little is known; the Deeps keep their own records, and they are",
+      "> written in facets no one reads twice the same way.",
+      ">",
+      "> What is certain is this: droids will not go near it. A machine sent down a",
+      "> mindstone gallery slows, then stutters, then simply stops — some stand mute",
+      "> until they are dragged back into honest dark, others turn at the shaft",
+      "> mouth and refuse in every language they own. Ask a droid why and you get",
+      "> static, or silence, or a polite change of subject. Whatever the stone is",
+      "> listening for, the machines seem to fear it might be them.",
+      ">",
+      "> The crystals speak of cousins. Vast ones. And of one that is hungry."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the mindstone galleries dead droid bodies work of their own accord. A droid that leaves comes out with its mind wiped, goes its own way, and drifts to the neutral factions. This goes on today. [LEGENDS:146-148]",
+   "sources": {
+    "LEGENDS:146-148": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "2. **Zombie droids**: in the mindstone galleries, dead droid chassis work of",
+      "   their own accord. Droids that leave come out effectively mind-wiped, go",
+      "   rogue, and drift to the neutral factions — ongoing today."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody mines the crystals today, except \"maybe a very rare Junker with a death wish\". [LEGENDS:128-130]",
+   "sources": {
+    "LEGENDS:128-130": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "- **Nobody mines the crystals today** — except \"maybe a very rare Junker with",
+      "  a death wish\" (owner verbatim). Entries I and IV are ages-past voices",
+      "  preserved, not living testimony."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in a tower's computer, and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]",
+   "sources": {
+    "LEGENDS:4-7": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "owner line by line at a phone sitting; tone ruled (\"speak like a traveler, not",
+      "like Claude\"). Core lore is voice-neutral here — **re-voiced per teller when",
+      "wired into the game** (owner: \"We would want it into whoever's voice is",
+      "speaking later\"). Sources and knowledge gates are canon, in §Scoping."
+     ]
+    },
+    "LEGENDS:118-126": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "## Scoping — who knows what, and how the player gets each entry",
+      "",
+      "| Entry | Held by | Acquisition |",
+      "|---|---|---|",
+      "| V — The Making War | everyone; the ruins are the landscape | ambient/common lore |",
+      "| III — The Sentinels | travelers, traders, anyone who moves | common lore among the mobile |",
+      "| II — The Working Dead | free-droid camps + the neutral factions that take the wiped ones in (inference by receivers — leavers remember nothing) | those communities |",
+      "| I — The Mindstone | ancient record + Junkers fragments | tower computer; Junkers at goodwill |",
+      "| IV — The Enslaved One | ancient record ONLY, plus a Junkers fragment | **two sources (owner-ruled)**: the data entry in the tall tower's computer in the forge dungeon, or the Junkers at faction positivity |"
+     ]
+    },
+    "LEGENDS:136-137": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "- **The True Children / the factory: NO legend exists.** Cut by the owner —",
+      "  pure in-play discovery."
+     ]
+    }
+   }
   }
  ]
 }

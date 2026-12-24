@@ -26,6 +26,18 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the design digest): a map holds 3 to 6 light wells, and a well lives 5 to 9 days. [WELLS:26-27]
 
+## His words of 2026-09-26 (found by the second comb of 2026-12-24)
+
+- Its creatures carry luminous balls, bladders or patches of glowing organisms, so the place is dim and well populated by local light, beside the moving patches from the shafts of gold. [DROP:98]
+- Its seaweeds are many, each wild and alien to look at. Many little creatures cling to the plants, and there are many fish. Fishing here is "prolific and unlimited", and the catch is of the same kinds, names and looks as what lives on the floor. [DROP:98]
+- The only weather on the sea floor is a change of light: how clear the water is, and clouds or large creatures above. [DROP:98]
+- When the shadow of the great whale passes there are eerie booming sounds and little light, and the animals take fright. Then it rains detritus, parasites and things like barnacles "with glowing bits in them like gems", and the whole sea goes into overdrive to eat them. [DROP:1274]
+- The Deepwater have settled this sea and cleaned up most of the scavenge and the open mineral wealth, so what is special here is in the plants and animals more than in minerals. [DROP:98]
+- A crew can farm down here: in ordinary growing zones on the sea floor, or in floating cube and sphere cages on a chain, which use up no floor. Luminous vines can be laid out as decoration once grown and cut: an underwater plant stays alive after it is picked. [DROP:1136] [DROP:1142]
+- The rivers on the floor are channels in the ground, like riverbeds on land, and they still carry a person who steps in. [DROP:98] [DROP:170]
+- Fishing is done from the shore: "you don't fish at the bottom of the ocean". On the floor the fish are hunted and the beds are gathered. [RIVERPASS:245]
+- A lamp draws no attack here, where everything is lit; that belongs to the dark floors of the Grey Sea and the Scald. [GDANGER:166-168]
+
 ## Keys
 
 | key | file |
@@ -36,3 +48,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | RIVER | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md` |
 | WELLS | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Twilight.md` |
+| DROP | `design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md` |
+| RIVERPASS | `design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` |
+| GDANGER | `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` |

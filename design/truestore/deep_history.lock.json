@@ -444,6 +444,152 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; \"Forgotten Sentries\" and \"Forsaken Sentinels\" are only how people in the world say it. [ORIGIN:258-264]",
+   "sources": {
+    "ORIGIN:258-264": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **N3 — \"Forgotten Sentinels\" is official canon.** Owner-verbatim: *\"While",
+      "  (1) should be the official canon, all of them should easily map to the same",
+      "  thing\"* — canon docs and defs say Forgotten Sentinels; \"Forgotten Sentries\"",
+      "  and \"Forsaken Sentinels\" survive ONLY as in-world speech variants in",
+      "  dialogue/flavor text, never in doc voice or def tokens. Doc-voice",
+      "  occurrences corrected in this propagation.",
+      "- **N4 — ACCEPT the seam.** `RSW_DW_Head_Mindstone` stands as the platform"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three kinds of made being exist, in his words: \"Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind.\" The third would be a mechanical body of parts with a crystal mind wired in by hand: \"New life form.\" [ORIGIN:245-249]",
+   "sources": {
+    "ORIGIN:245-249": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  Owner-verbatim: *\"Droids are parts-based mechanical body + mechanical mind.",
+      "  Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts",
+      "  fused with a crystal mind. The new creation would be parts-based mechanical",
+      "  body + crystal-operating-neural-circuits manually. New life form.\"* So:",
+      "  the mechanoids/Sentinels are ALREADY crystal-mind-fused constructs (this is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So the mechanoids and the Rust Cathedral are \"a very different form of AI, not so artificial after all\", and the crystal minds of the Lantern Deeps are their \"wild cousins\". [ORIGIN:8-11]",
+   "sources": {
+    "ORIGIN:8-11": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "from the mindstone *\"is not really a droid any more — a new race,\"* and that",
+      "**\"explains what the mechanoids and the Rust Cathedral are: a very different",
+      "form of AI, not so artificial after all, and the Deeps' crystal minds are their",
+      "'wild cousins.'\"**_"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crystal that thinks is the mindstone. A droid head made with it is a new kind of person, the Kindled. None has ever been made, and no lore or rumour speaks of one: the first making happens in play. A wipe or a data spike fails on a mindstone head. [ORIGIN:255-257] [ORIGIN:269-271] [ORIGIN:285-286]",
+   "sources": {
+    "ORIGIN:255-257": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **N1 — KEEP \"mindstone.\"** Def token `RUT_Mindstone`.",
+      "- **N2 — the race is THE KINDLED.** Def token `RUT_Kindled`. (Per-speaker",
+      "  variant names remain available as flavor; \"the Kindled\" is the primary.)"
+     ]
+    },
+    "ORIGIN:269-271": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **Wipe/spike immunity (§2b) — RATIFIED.** Wipes and spikes fail with text",
+      "  on a mindstone head; the mineral mind cannot be erased. The §2b invention",
+      "  is now ruled mechanics."
+     ]
+    },
+    "ORIGIN:285-286": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **The Kindled: never made** (see §2b knowledge scoping) — no lore, no",
+      "  rumor; first making is an in-play event."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The old factory still runs at a trickle on its last orders: \"the slow trickle shows that there ARE still automated mining facilities working, automated supply lines slowly delivering, automated manufacturing.\" Most was found and destroyed; it survives by sleeping, is slowly winding down, and can likely only slow the decay. The trickle restocks hidden reserves, never the surface. [ORIGIN:224-232] [ORIGIN:276-278]",
+   "sources": {
+    "ORIGIN:224-232": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  *\"the slow trickle shows that there ARE still automated mining facilities",
+      "  working, automated supply lines slowly delivering, automated manufacturing.",
+      "  But most was found and destroyed, and only by sleeping most of them",
+      "  religiously has it maintained them. To use them is to risk them, so it's",
+      "  kept at the most basic level that actually is slowly winding down.",
+      "  Especially now that the Empire is so close. There has ALWAYS been someone",
+      "  dangerous too close... it doesn't even know if it could ever start to",
+      "  spiral up again. Likely not, just slow the decay.\"* Supersedes the",
+      "  working-vs-slumbering open fork in Deeps §8's phrasing; does NOT change the"
+     ]
+    },
+    "ORIGIN:276-278": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **C1+C4 surface reading corrected.** The trickle restocks the hidden",
+      "  reserve — secret caches (ancient-danger-like), the Cathedral's few store",
+      "  vaults and supply lines — NEVER the surface. Surface Sentinels are SPARSE"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sentinels on the surface are few. They are units that the Cathedral has lost and cannot recall, and nobody replaces them: they repair themselves and slowly devolve. A stray may hide in plain sight as harmless old junk and be fully working. [ORIGIN:278-284]",
+   "sources": {
+    "ORIGIN:278-284": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  vaults and supply lines — NEVER the surface. Surface Sentinels are SPARSE",
+      "  (battle-signs and battlements ubiquitous, standing warriors uncommon), are",
+      "  units the Cathedral has LOST control of and cannot recall, and are NOT",
+      "  replenished: they SELF-REPAIR and slowly devolve — that technology being",
+      "  lost is why it looks like replenishment. Surface strays malfunction and",
+      "  hide in plain sight; a night-wanderer reads as harmless old junk while",
+      "  some are fully operational."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crystals are among the scarcest things that the Cathedral needs to build more Sentinels, and more of itself. The crystal minds have little sense of time, so what they remember is the voracious hunger of the factory when it ran. [ORIGIN:235-239]",
+   "sources": {
+    "ORIGIN:235-239": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  threat IS the restore. Owner-verbatim: *\"the crystal entities have little",
+      "  concept of time, so their memory is of the voracious hunger that WAS when",
+      "  it was operating and growing. The crystals are one of the most limited",
+      "  resources the Cathedral needs to build more of its sentinel (and self).",
+      "  Very rare and difficult to get access to.\"* Both frozen registers stand;"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]",
+   "sources": {
+    "ORIGIN:287-289": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "- **Knowledge gate (hard).** Nobody in-world — the Junkers included — knows",
+      "  the Cathedral is alive or wants the crystals; that is late-game lore only.",
+      "  The Junkers hold fragments of the Deeps stories; the ancient miner's"
+     ]
+    }
+   }
   }
  ]
 }

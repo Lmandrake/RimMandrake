@@ -53,6 +53,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Repair comes first: "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]
 - The clan may steal big things from colonies with powerful, strong droids: "A hauler droid that can steal buildings is a fantastic idea! Use that too." Not in the game now. [RESUR:34-36]
 - PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]
+- Refurbishing needs Ancient Components, "a truly scarce and valuable resource", and the technology for it, which comes from the ship. Ancient Components are "Only found in ruins or via plot". At first only refurbishing by hand is possible; later the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38]
+- PROPOSED (the Sacred Repair design of 2026-12-15, after his word that the Utinni "would bring in the holy aspects of repairing"): aboard the Utinni, waking a wrecked machine and restoring it are sacraments that please Rekko and Ohm. [SACRED:27-28] [SACRED:113-120]
 
 ## Research and what a tribe may build
 
@@ -97,3 +99,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | RESUR | `design/Jawa/wrecked_machines_resurrection.md` |
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
 | CARBON | `design/Jawa/carbonite_trophy_mod.md` |
+| SACRED | `design/concepts/SacredRepair/design.md` |

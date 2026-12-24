@@ -188,6 +188,51 @@
    }
   },
   {
+   "statement": "The test for a creature, the \"no stegosaurs\" rule: \"Generally you can ask yourself if you recognize what the creature is supposed to be. If it's obvious and easy, we shouldn't use it.\" A huge creature that is not alien is the worse offence: \"I am very serious about making truly huge creatures everywhere\". [RECOG:5-9] [RECOG:66-67]",
+   "sources": {
+    "RECOG:5-9": {
+     "file": "design/Jawa/worldbuilding/creature_recognizability_rule.md",
+     "text": [
+      "> \"We should be careful letting cut things back in as one of the main reasons to",
+      "> cut was familiarity in terrestrial forms. The 'no stegosaurs' rule. But many",
+      "> dinos are so strange that they work well. We should keep to that rule.",
+      "> **Generally you can ask yourself if you recognize what the creature is supposed",
+      "> to be. If it's obvious and easy, we shouldn't use it.**\""
+     ]
+    },
+    "RECOG:66-67": {
+     "file": "design/Jawa/worldbuilding/creature_recognizability_rule.md",
+     "text": [
+      "> \"I am very serious about making truly huge creatures everywhere, so even more",
+      "> risk if they aren't alien.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rule is about animals of Earth only: \"Iconic Star Wars status protects completely.\" [RECOG:145]",
+   "sources": {
+    "RECOG:145": {
+     "file": "design/Jawa/worldbuilding/creature_recognizability_rule.md",
+     "text": [
+      "> \"Iconic Star Wars status protects completely.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Colours differ inside one biome: \"Your color palette is too uniform per biome. Needs more variety.\" [STILLCAST:48-49]",
+   "sources": {
+    "STILLCAST:48-49": {
+     "file": "design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md",
+     "text": [
+      "- 🔴 **Palette diversity is law.** Owner, verbatim, carried in every `style_notes`: *\"Your color",
+      "  palette is too uniform per biome. Needs more variety.\"* Each subject has its own anchor (§6), no"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Watchers are small creatures that sit and watch, poke out, and jerk away and hide when anyone comes near. Every biome has its own. [VWORDS:20] [VWORDS:22]",
    "sources": {
     "VWORDS:20": {

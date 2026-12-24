@@ -55,10 +55,14 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
-- PROPOSED (quoted as his in the quest's own file; not found in the record of his words): the cask holds the guts of the dead sarlacc, and no fire burns down at the lake by itself. [QWORDS:76-78]
+- The cask holds some of "the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers". [ROUTES:16-18]
+- PROPOSED (quoted as his in the quest's own file; not found in the record of his words): no fire burns down at the lake by itself. [QWORDS:76-78]
 - When the lake opens, the ship feels it on the old Rakatan band and reacts, the Narrator says it, and a feature appears on the map. The scene shows the whole planet reacting, region by region, and then the crater. [CARDS:262] [CARDS:249]
 - In that event the great creature under the Fever Wood, the sekkulaath, rises in rage. It harms Wildsteam sites and closes some places of the world. It shows that the whole world is now upset and more dangerous, and it is only the shadow of the Assailants' return. [CARDS:281]
 - If the Empire fully discovers the Cathedral, the Cathedral fights and slowly falls, the planet becomes a war zone again, and the Hutts may still get the clan off the world for the right price. Something ancient is gone for ever, and the ship mourns. [QWORDS:35-37]
+- There are several ways into the War Lab, by the course the player's plot took (his route map of 2026-09-27). Violent ones: the reactive guts of the dead sarlacc, carried there, blow the lake into a crater of world scale; an archotech bomb from the mind of the Rust Cathedral blasts in; the Helix have a compressed oxygen bomb, "the inverse of a fuel air bomb". Peaceful ones, for a player who tries harder: a drill of the Junkers that makes an approach shaft in one tile, or a like answer from the Deepwater. [ROUTES:15-25]
+- "Nothing the player does bypasses the door, but the Empire fallback does." Every route of the player opens only the ground, and the codes of the Spire open the door. [ROUTES:547-548]
+- If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:541-544]
 
 ## Places with a job in the story
 
@@ -86,3 +90,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
+| ROUTES | `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |

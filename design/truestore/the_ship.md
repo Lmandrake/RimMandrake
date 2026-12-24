@@ -72,6 +72,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]
 - The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
+- Laser weapons are the ship's own: "custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files." Salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:6-9] [LASERS:53]
 
 ## Keys
 
@@ -89,3 +90,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | SAID | `infrastructure/state/said/said.jsonl` |
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
+| LASERS | `design/Jawa/worldbuilding/ship_legacy_armoury.md` |

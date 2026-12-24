@@ -1522,6 +1522,80 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The Free Droid Enclaves hold the building of droids; the Junkers warcaskets, and flame and sump gas technology; the Hive sonic and hive technology; the Helix genetics. The Homestead holds the technology to repair and make vaporators. The Deepwater hold rebreathers. The Empire holds true vacuum suits, drop pods, smaller shuttles and true hyperspace. [TECH:10-17]",
+   "sources": {
+    "TECH:10-17": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "> \"Those four make sense, plus Homestead has the unique vaporator tech for repairing and creating",
+      "> them. Wildsteam may have some unique tech related to their jungle home. Hutts fencing them makes",
+      "> sense, but they may have some black market unique items too. Galactic Empire loot could have",
+      "> 'plans you need to steal' for industrial materials to manufacture in your factories (possible,",
+      "> TBD) plus things like drop pods, smaller shuttles, and true hyperspace capabilities. Junkers had",
+      "> originally been thought to hold flame-based tech, sump gas tech, all warcasket tech. Tusken might",
+      "> have some environmental suit tech to survive heat. Empire holds true vacsuit ability. Deepwater",
+      "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Wildsteam may hold something of their jungle home, and the Tusken perhaps suits to survive heat. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. [TECH:10-17]",
+   "sources": {
+    "TECH:10-17": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "> \"Those four make sense, plus Homestead has the unique vaporator tech for repairing and creating",
+      "> them. Wildsteam may have some unique tech related to their jungle home. Hutts fencing them makes",
+      "> sense, but they may have some black market unique items too. Galactic Empire loot could have",
+      "> 'plans you need to steal' for industrial materials to manufacture in your factories (possible,",
+      "> TBD) plus things like drop pods, smaller shuttles, and true hyperspace capabilities. Junkers had",
+      "> originally been thought to hold flame-based tech, sump gas tech, all warcasket tech. Tusken might",
+      "> have some environmental suit tech to survive heat. Empire holds true vacsuit ability. Deepwater",
+      "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His method: connect each local technology to a faction that is its source, beside the chance to see it in the land, and ask what technology each people needs in order to live where it lives. [TECH:17-19]",
+   "sources": {
+    "TECH:17-19": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them",
+      "> together with faction sources in addition to the chance observation in the environment, plus",
+      "> thinking what tech they themselves need to survive.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Price is the gate, and likely the only road to Imperial goods, which are marked up. Drugs, chemfuel and infrastructure come from the Empire or the Junkers, by how advanced they are. [TECH:21-22]",
+   "sources": {
+    "TECH:21-22": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "> \"Yes, price is the gate, and likely the only route to marked-up imperial goods. For the drugs,",
+      "> chemfuel, infrastructure that's a mix between Imperial and Junker depending on how advanced it is.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A long courtship of a faction is not always on the critical path: \"you don't HAVE to have bowcasters, let the player go after it if they really want it. Only the critical path should be normalized. Side-questing is a good thing.\" [TECH:24-26]",
+   "sources": {
+    "TECH:24-26": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "> \"long-courting isn't all critical path: you don't HAVE to have bowcasters, let the player go",
+      "> after it if they really want it. Only the critical path should be normalized. Side-questing is a",
+      "> good thing.\""
+     ]
+    }
+   }
   }
  ]
 }

@@ -148,23 +148,23 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/biome_review_comments.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biome_terrain_palette.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/README_BIOME_GRAMMAR.md` | in the pages already | its 16 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/_assignment_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/_assignment_prep.md` | no lore | its head was read in the second run: menus for a sitting of 2026-09-06 |
 | `design/Jawa/worldbuilding/biomes/_def_bindings_2026-09-09.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/_freeze_review_2026-09-07.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/_freeze_review_2026-09-07.md` | no lore | its head was read in the second run: the record of a review process |
 | `design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` | in the pages already | its 23 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/_openers_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/_openers_prep.md` | no lore | its head was read in the second run: measured tables for sheets that exist now |
 | `design/Jawa/worldbuilding/biomes/abyss_cast_bible_2026-10-01.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/abyss_free_cryptid_2026-10-01.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/abyss_free_cryptid_2026-10-01.md` | superseded by his switch-off of 2026-12-22 | its head was read in the second run: the file already says SWITCHED OFF |
 | `design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/bluedesert_bedazzle_cast_2026-09-28.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/bluedesert_carbon_garden_2026-09-30.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read ("Only hydrocarbon plants please": `biome_blue_desert.md` holds that its life runs on fuel) |
 | `design/Jawa/worldbuilding/biomes/bluedesert_flora_expansion_pitch_2026-10-02.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/cauldron_trunk_deposits_design_2026-11-02.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/cauldron_trunk_deposits_design_2026-11-02.md` | no lore | its head was read in the second run: an art design for deposits on tree trunks |
 | `design/Jawa/worldbuilding/biomes/caverns_replacement_scoping.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/contagion_grown_limbs_2026-09-30.md` | no lore | its head was read in the second run: a draft sheet of five limbs for his review, not ruled in the file |
 | `design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.judge.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/contagion_rawshade_2026-11-02.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/edible_genepack_native_mechanism.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/edible_genepack_native_mechanism.md` | no lore | its head was read in the second run: how a mechanism of a donor mod works |
 | `design/Jawa/worldbuilding/biomes/fall_line.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/forge_bedazzle_cast_2026-09-29.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/grandfathered_bedazzle_scores_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
@@ -178,59 +178,59 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/biomes/kits/scald_kit_spec.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/kits/shokkweave_sole_source_spec.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/leaningscrub_sweetline_name_register_2026-10-03.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/worldbuilding/biomes/leaningscrub_sweetline_name_register_2026-10-03.md` | no lore | its head was read in the second run: a draft of name words, not ruled |
 | `design/Jawa/worldbuilding/biomes/longshade_bedazzle_cast_2026-09-29.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/miasma_flora_roster_2026-09-23.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/nightside_ice_roster_draft_2026-10-05.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/noncanon_beast_names_crags_nightside_contagion_slime.md` | in the pages already | its 18 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md` | in the pages already | its 16 dated ruling lines were read, not the whole file |
 | `design/Jawa/worldbuilding/biomes/noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md` | in the pages already | its 25 dated ruling lines were read, not the whole file |
-| `design/Jawa/worldbuilding/biomes/pyrelands_bedazzle_review_2026-10-01.md` | not read | its 9 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/rosters/_SCHEMA.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/rosters/_fish_assignment_proposal.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md` | not read | its 50 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md` | not read | its 6 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/biomes/sweetline_guardian_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` | not read | its 5 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/terminator_sea.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` | not read | its 7 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/pyrelands_bedazzle_review_2026-10-01.md` | superseded by his word of 2026-12-19 | the lines that quote him were extracted and read in the second run: lightning breakers and the Struck Glass rite are technology and a rite of one biome, which wait; listed as a forgotten idea |
+| `design/Jawa/worldbuilding/biomes/rosters/_SCHEMA.md` | no lore | its head was read in the second run: the form of the roster files |
+| `design/Jawa/worldbuilding/biomes/rosters/_fish_assignment_proposal.md` | no lore | its head was read in the second run: a proposal of fish tables |
+| `design/Jawa/worldbuilding/biomes/rosters/lantern_deeps_repopulation_proposals.md` | in the pages already | its head was read in the second run: twelve hydrocarbon animals that he admitted on 2026-10-01; `biome_lantern_deeps.md` holds the kinds that stay |
+| `design/Jawa/worldbuilding/biomes/rot_flora_fauna_names.md` | no lore | its head was read in the second run: names and art briefs, applied provisionally |
+| `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` | added | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read. His word on colour went to `creatures.md`; the rest is on `biome_stillsand.md` |
+| `design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (no normal life survives the tar; the tar belch: `biome_the_sump.md`) |
+| `design/Jawa/worldbuilding/biomes/sump_flora_roster_2026-09-24.md` | no lore | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read: a proposal of plants with no ruling in the file |
+| `design/Jawa/worldbuilding/biomes/sweetline_guardian_spec.md` | in the pages already | its head was read in the second run (the sweetline tree: `biome_leaning_scrub.md`); the specification was not read |
+| `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` | added | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read. That the Chill is one biome went to `biome_the_chill.md` |
+| `design/Jawa/worldbuilding/biomes/terminator_sea.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (no sea surface) |
+| `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` | added | his route map, the rulings at the end and the head of one route were read in the second run; the six route designs were not read. Three statements went to `the_story.md` |
 | `design/Jawa/worldbuilding/biomes/the_grey_deep.md` | in the pages already | its 35 dated ruling lines were extracted and not read; the lines that a page cites were read |
-| `design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` | not read | its 30 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_propane_lake_floor_sitting_agenda_2026-10-02.md` | not read | its 4 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` | added | every line that quotes him, the brine pool section and the whole Brine Elder paragraph were read in the second run; the build notes were not read. Eleven statements went to `biome_grey_sea.md` |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` | added | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read. The card rulings on lamps and the salted ship went to `biome_grey_sea.md` |
+| `design/Jawa/worldbuilding/biomes/the_grey_deep_flora_pass_2026-09-27.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: a draft that he did not rule; his own plants are on `biome_grey_sea.md` |
+| `design/Jawa/worldbuilding/biomes/the_propane_lake_floor_sitting_agenda_2026-10-02.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (no place on the surface of a sea: `biomes_overview.md`) |
+| `design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` | added | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read. Fuel from the floor's plants and stonewater went to `biome_the_chill.md` |
 | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` | in the pages already | its 22 dated ruling lines were extracted and not read; the lines that a page cites were read |
 | `design/Jawa/worldbuilding/biomes/the_pyrelands.md` | added | its 7 dated ruling lines were extracted and not read; the lines that a page cites were read |
 | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` | added | its 24 dated ruling lines were extracted and not read; the lines that a page cites were read |
-| `design/Jawa/worldbuilding/biomes/the_rust_cathedral_SCALD_HISTORY_amendment_draft.md` | not read | its 8 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_scald.md` | not read | its 13 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_scald_floor_gpt_consult_2026-10-02.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md` | not read | its 4 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep.md` | not read | its 6 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_bedazzle_2026-09-26.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md` | not read | its 16 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md` | not read | its 8 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_light_economy_pass_2026-09-27.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/twilight_bottom_cast_draft_2026-10-29.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/biomes/warscar_bedazzle_cast_2026-09-30.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` | not read | its 5 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md` | not read | its 9 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md` | not read | its 12 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md` | not read | its 10 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/biomes/wreck_fields.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/biomes/the_rust_cathedral_SCALD_HISTORY_amendment_draft.md` | in the pages already | his five resolutions of 2026-09-10 were read in the second run; they stand in `the_rust_cathedral.md` and `03_deep_history.md`, which the pages cite |
+| `design/Jawa/worldbuilding/biomes/the_scald.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: no quoted line was found; the frozen sheet of 2026-09-07 is the source of the design that `biome_the_scald.md` cites |
+| `design/Jawa/worldbuilding/biomes/the_scald_floor_gpt_consult_2026-10-02.md` | no lore | its head was read in the second run: raw output of a consult |
+| `design/Jawa/worldbuilding/biomes/the_scald_floor_sitting_agenda_2026-10-02.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (the name saal and two fish moved to the Twilight Sea: names of single creatures) |
+| `design/Jawa/worldbuilding/biomes/the_scald_margin_bath_rite_2026-10-03.md` | superseded by his switch-off of 2026-12-22 | its head was read in the second run: the file already says OFF |
+| `design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read |
+| `design/Jawa/worldbuilding/biomes/the_slime_gene_lists.md` | no lore | its head was read in the second run: lists of genes for a machine |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_bedazzle_2026-09-26.md` | no lore | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: an agent's proposals for his ask, with no ruling in the file |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md` | added | his verbatim section, the rulings of section 2, the table against the frozen sheet and his quotes of section 13 were read in the second run; the proposals (sections 3 to 9) were not read. Nine statements went to `biome_twilight_sea.md` |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_danger_pass_2026-09-27.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (panes on the ship: `biome_twilight_sea.md`) |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_flora_pass_2026-09-27.md` | no lore | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: card rulings on single plants, which are how the biome is built |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_light_economy_pass_2026-09-27.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read ("Nobody sells light here") |
+| `design/Jawa/worldbuilding/biomes/the_twilight_deep_river_pass_2026-09-27.md` | added | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read. That nobody fishes on the sea floor went to `biome_twilight_sea.md` |
+| `design/Jawa/worldbuilding/biomes/twilight_bottom_cast_draft_2026-10-29.md` | superseded by his switch-off of 2026-12-22 | its head was read in the second run: the file already says OFF |
+| `design/Jawa/worldbuilding/biomes/warscar_bedazzle_cast_2026-09-30.md` | superseded by his switch-off of 2026-12-22 | its head was read in the second run: the file names what was switched off |
+| `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` | superseded by his switch-off of 2026-12-22 | its head was read in the second run: the file names what was switched off |
+| `design/Jawa/worldbuilding/biomes/wasteland_survivor_cast_2026-09-28.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (ugly warty survivors: `biome_wastes.md`) |
+| `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read: a proposal built on his words for a black market trader, which `the_story.md` holds as the eggs |
+| `design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (each biome's own invented plants and animals: `creatures.md`) |
+| `design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (the egg trade: `the_story.md`, `biome_webwork.md`) |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_fauna_roster_2026-09-24.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read: card rulings on single animals |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (the dewgourd: `biome_weeping_stones.md`) |
+| `design/Jawa/worldbuilding/biomes/weeping_stones_stocked_pool_2026-09-24.md` | in the pages already | its head and the lines that quote him or record a ruling were read in the second run; the rest was not read (the pen and its nasty stock: `biome_weeping_stones.md`) |
+| `design/Jawa/worldbuilding/biomes/wreck_fields.md` | superseded by his ruling of 2026-09-05 for the Fall Line | its head was read in the second run: the file already says SUPERSEDED |
 | `design/Jawa/worldbuilding/cherrypick_inbox.md` | not read | its 3 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/cherrypick_resolved.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/colony_visibility_stat.md` | not read | its 2 dated ruling lines were extracted and not read |
@@ -238,16 +238,16 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/contagion_placement_candidates.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/creature_abilities_inventory.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/creature_names_ashkarr.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/creature_normalization_doctrine.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/creature_recognizability_rule.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creature_normalization_doctrine.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: his words of 2026-09-05 on size, mass and armour; `technology_and_arms.md` says that all of it is set again in one pass that he ordered on 2026-12-19 |
+| `design/Jawa/worldbuilding/creature_recognizability_rule.md` | added | the lines that quote him were extracted and read in the second run; the rest was not read. The test went to `creatures.md` |
 | `design/Jawa/worldbuilding/creature_size_model.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/creatures/RUT_hydrocarbon_ecology_commission.md` | not read | its 11 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` | not read | its 14 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` | added | its head, section 1 and the ruled section 5 to the end were read in the second run; sections 2 to 4 were not read. Eight statements went to `deep_history.md` |
 | `design/Jawa/worldbuilding/creatures/RUT_ruled_commissions_wave2.md` | not read | its 24 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/creatures/RUT_slime_transformation_system.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/creatures/goo_boom_commission.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/depths_build_spec_v1.md` | not read | its 4 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/depths_concept.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/depths_build_spec_v1.md` | no lore | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: a build specification |
+| `design/Jawa/worldbuilding/depths_concept.md` | added | its two seeds in his words were read in the second run and went to `biomes_overview.md`; the concept that follows was not read |
 | `design/Jawa/worldbuilding/desert_ecology_feasibility.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/desert_shade_plants_design.md` | not read | its 3 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/desert_world_design.md` | not read | the extract found no dated ruling line; the file itself was not read |
@@ -262,9 +262,9 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/faction_religions_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/faction_roster_v2.md` | not read | its 17 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/faction_stage3_buildable_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/faction_tech_alignment.md` | not read | its 19 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/faction_tech_alignment.md` | added | its first 34 lines (his ruling, word for word) were read in the second run; the tables that work it out were not read. Five statements went to `factions.md` |
 | `design/Jawa/worldbuilding/faction_world_spec.md` | not read | its 9 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/fall_line_major_region_label.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/fall_line_major_region_label.md` | added | his directive was read in the second run: the Fall Line as a named region went to `the_world.md` |
 | `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/README.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/judge_prompt.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/fauna_lore_divergence_2026-11-02/judge_verdict.md` | not read | the extract found no dated ruling line; the file itself was not read |
@@ -278,8 +278,8 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/graphics_pipeline_recommendation.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/gravship_flight_invariants.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/gravship_landing_relaxation.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/gravship_pursuer_mechanism.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/hiding_the_gravship.md` | not read | its 3 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/gravship_pursuer_mechanism.md` | in the pages already | his ruling of 2026-08-13 was read in the second run (one Empire pursues: `factions.md`); the mechanism was not read |
+| `design/Jawa/worldbuilding/hiding_the_gravship.md` | in the pages already | the lines that quote him were extracted and read in the second run (hiding the ship: `the_game.md`, `biome_abyss.md`); the rest was not read |
 | `design/Jawa/worldbuilding/horrorwastes_dissolve_execution.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/hydrology_and_fire_ecology.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/ideoligion/APPROVED.md` | in the pages already | its 3 dated ruling lines were extracted and not read; the lines that a page cites were read |
@@ -289,9 +289,9 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/landmark_art_direction.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/mass_consumer_audit.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` | in the pages already | its 6 dated ruling lines were extracted and not read; the lines that a page cites were read |
-| `design/Jawa/worldbuilding/mindstone_arc_legends.md` | not read | its 4 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/mindstone_arc_legends.md` | added | read whole in the second run: the five legends and who knows them went to `biome_lantern_deeps.md` |
 | `design/Jawa/worldbuilding/mod_retirement_audit.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/mountain_system_2026-10-20.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/mountain_system_2026-10-20.md` | no lore | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: how the ranges of the painted world were edited |
 | `design/Jawa/worldbuilding/mutation_modifiers_survey.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/named_places_draft.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/orbital_towers_and_the_sky_ladder.md` | not read | the extract found no dated ruling line; the file itself was not read |
@@ -300,32 +300,32 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/planet_state_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/propane_lands_name_candidates_2026-10-03.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/rakatan_legacy_index.md` | not read | its 4 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/restraining_bolt_doctrine.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/restraining_bolt_technical.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/restraining_bolt_doctrine.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (every bolt costs the Enclaves' goodwill: `droids.md`) |
+| `design/Jawa/worldbuilding/restraining_bolt_technical.md` | no lore | its head was read in the second run: how the bolt's goodwill is computed |
 | `design/Jawa/worldbuilding/rimworld_worldmap_loadsavecreate.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/row8_build_order.md` | not read | its 3 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sacred_sites_pass_1.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sarlacc_discussion_pack.md` | not read | its 8 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` | not read | its 16 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sarlacc_spec.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sea_beasts_def_spec.md` | not read | its 4 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sea_beasts_family_review_grid_key.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/sea_beasts_roster.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` | not read | its 7 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/sekkulaath_rising_crater_event_2026-11-01.md` | not read | its 2 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/setting_physics.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/sacred_sites_pass_1.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: a specification of sacred tiles for each god; the country of each god is on `nine_gods.md` as PROPOSED |
+| `design/Jawa/worldbuilding/sarlacc_discussion_pack.md` | no lore | its head was read in the second run: questions for a sitting, ruled since in the draft beside it |
+| `design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (the sarlacc as a cistern of living flesh: `creatures.md`) |
+| `design/Jawa/worldbuilding/sarlacc_spec.md` | superseded by his acceptance of 2026-09-12 | its head was read in the second run: the file says which parts were struck |
+| `design/Jawa/worldbuilding/sea_beasts_def_spec.md` | no lore | its head was read in the second run: numbers for the Defs of the sea beasts |
+| `design/Jawa/worldbuilding/sea_beasts_family_review_grid_key.md` | no lore | its head was read in the second run: the grid key of a review save |
+| `design/Jawa/worldbuilding/sea_beasts_roster.md` | no lore | its head was read in the second run: a list of 18 kept art mock-ups |
+| `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` | added | his brief and the lines that quote him were read in the second run; the catch rows were not read. The register of each sea's catch went to `biomes_overview.md` |
+| `design/Jawa/worldbuilding/sekkulaath_rising_crater_event_2026-11-01.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (`the_story.md`) |
+| `design/Jawa/worldbuilding/setting_physics.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read: the laws of harm, which `07_physics_and_arms.md` restates and `technology_and_arms.md` cites |
 | `design/Jawa/worldbuilding/setup_checklist.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/ship_build/ship_build.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/ship_deck_plan.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/ship_designs.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/ship_distinctive_features.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/worldbuilding/ship_legacy_armoury.md` | not read | its 1 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/ship_legacy_armoury.md` | added | its ruling and its rule of two tiers were read in the second run: the ship's lasers went to `the_ship.md` |
 | `design/Jawa/worldbuilding/starwars_iconic_creatures.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/structure_injection_roster.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/structure_procedural_spec.md` | not read | its 2 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/the_forgotten_war.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/the_one_map.md` | not read | its 5 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/the_seas.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/the_seas.md` | in the pages already | its head was read in the second run: a short synthesis of 2026-08-31 that the seas must be filled, which the sea pages now state |
 | `design/Jawa/worldbuilding/tidally_locked_world.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/tile_augmentation_catalogue.md` | not read | its 3 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/tile_augmentation_matrix.md` | not read | its 2 dated ruling lines were extracted and not read |
@@ -337,7 +337,7 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md` | in the pages already | its 2 dated ruling lines were extracted and not read; the lines that a page cites were read |
 | `design/Jawa/worldbuilding/vault_siting_prep.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/vault_thaw_quest_family.md` | not read | its 8 dated ruling lines were extracted and not read |
-| `design/Jawa/worldbuilding/warlab_garrison_early_blast_2026-11-01.md` | not read | its 5 dated ruling lines were extracted and not read |
+| `design/Jawa/worldbuilding/warlab_garrison_early_blast_2026-11-01.md` | in the pages already | the lines that quote him or record a ruling were extracted and read in the second run; the rest was not read (`the_story.md`) |
 | `design/Jawa/worldbuilding/water_doctrine.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/water_taxonomy.md` | not read | the extract found no dated ruling line; the file itself was not read |
 | `design/Jawa/worldbuilding/what_the_machines_are.md` | not read | the extract found no dated ruling line; the file itself was not read |
@@ -362,16 +362,16 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/concepts/Contagion/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/CrackedLands/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/FeverWood/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
-| `design/concepts/FlowWorks/version/next_version/fountain_design_2026-11-30.md` | not read | not read |
+| `design/concepts/FlowWorks/version/next_version/fountain_design_2026-11-30.md` | no lore | its first 40 lines (his words) were read in the second run: the design of a fountain for an earthworks mod; how a mod works, no fact of the world |
 | `design/concepts/GelatinousSlime/design.md` | added | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/Greentide/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
-| `design/concepts/Ignition/design_eval_knockback_merge_2026-12-21.md` | not read | not read |
+| `design/concepts/Ignition/design_eval_knockback_merge_2026-12-21.md` | no lore | its first 900 characters were read in the second run: an evaluation of whether two mods are one |
 | `design/concepts/LanternDeeps/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/LeaningScrub/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/LongShade/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/Miasma/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/RustCathedral/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
-| `design/concepts/SacredRepair/design.md` | not read | not read |
+| `design/concepts/SacredRepair/design.md` | added | its head, his quoted words (section 2) and section 5 were read in the second run: Ancient Components and the ship's own repair went to `technology_and_arms.md`; sections 3, 4 and 6 to 10 were not read |
 | `design/concepts/SleepingIce/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/Stillsand/design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |
 | `design/concepts/TerminalBiomes/GreySea_design.md` | in the pages already | the lines that a page cites or that a builder named were read, not the whole file |

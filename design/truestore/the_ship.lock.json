@@ -681,6 +681,26 @@
      ]
     }
    }
+  },
+  {
+   "statement": "Laser weapons are the ship's own: \"custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files.\" Salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:6-9] [LASERS:53]",
+   "sources": {
+    "LASERS:6-9": {
+     "file": "design/Jawa/worldbuilding/ship_legacy_armoury.md",
+     "text": [
+      "> *\"The lasers are uniquely interesting: they represent custom weaponry from our",
+      "> old, powerful spaceship that we can start to build at a certain point of tech",
+      "> growth from onboard files. In v2 we will earn that right; in v1 we'll just have",
+      "> it available in the research tree as usual.\"*"
+     ]
+    },
+    "LASERS:53": {
+     "file": "design/Jawa/worldbuilding/ship_legacy_armoury.md",
+     "text": [
+      "> **The salvaged tier may circulate freely. The full tier is ours alone.**"
+     ]
+    }
+   }
   }
  ]
 }

@@ -23,6 +23,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: the cryoponics vat and floor bed; the euphoric drug from the tarspool (the plant gives only fuel); aurora surge power, the collector mast and the electrojet tap. [OFF:92]
 
+## His words of 2026-09-27 (found by the second comb of 2026-12-24)
+
+- The fatty plants of the floor may be harvested for fuel, very late in the game: the harvest gives hydrocarbon flesh, which a refinery turns into fuel. [CFLORA:554-557]
+- The ice of the Chill, stonewater, is real water: an input for cooking, and with power a true source of water. It is never fuel. [CFLORA:558-560]
+- He named the biome: "Let's call it the Chill". The propane lake is the body of liquid; there is one biome, not two. [CFLORA:572] [CAST:9]
+
 ## Keys
 
 | key | file |
@@ -32,3 +38,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
+| CFLORA | `design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md` |
+| CAST | `design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md` |

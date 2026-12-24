@@ -164,6 +164,50 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The fatty plants of the floor may be harvested for fuel, very late in the game: the harvest gives hydrocarbon flesh, which a refinery turns into fuel. [CFLORA:554-557]",
+   "sources": {
+    "CFLORA:554-557": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "2. **The no-chemfuel hard law — REVERSED.** Owner typed, verbatim: *\"it's ok to",
+      "   harvest them for fuel. This is very late gme\"* and, on shape: *\"Just have it result",
+      "   at the harvest bench (hydrocarbon flesh) that can then be converted at the",
+      "   refinery.\"* The fuel-chain section above is the ruled design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ice of the Chill, stonewater, is real water: an input for cooking, and with power a true source of water. It is never fuel. [CFLORA:558-560]",
+   "sources": {
+    "CFLORA:558-560": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "3. **Stonewater — RULED.** Owner typed: *\"Cooking + real water source w/ power\"*. The",
+      "   ice is a real harvest item (generic cooking/hydration input) and a powered",
+      "   extractor on a brake is a genuine water source; melting costs watts. Never fuel."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He named the biome: \"Let's call it the Chill\". The propane lake is the body of liquid; there is one biome, not two. [CFLORA:572] [CAST:9]",
+   "sources": {
+    "CFLORA:572": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lake_flora_pass_2026-09-27.md",
+     "text": [
+      "- **The biome is renamed the Chill** (owner typed: *\"Let's call it the Chill\"*); the"
+     ]
+    },
+    "CAST:9": {
+     "file": "design/Jawa/worldbuilding/biomes/terminal_seas_cast_proposal_2026-09-25.md",
+     "text": [
+      "4. **There is NO two-biome Propane structure — no new shelf def, no change.** Owner, typed, verbatim: *\"No. There is body of liquid called the propane lake. Then there was an alpha biome called propane lakes that we are redoing. That's not. No change. Just confusing words.\"* The section below is kept only as the record of a dissolved question; hoolen lives on `RM_TheChill`'s `wildAnimals` beside the existing flyer placements. The donor-terrain replacement (`RM_TheChillDeep`/`RM_SolidPropane` for the `AB_*` terrains) remains BENCH's standing reading of the donor rulings — unconfirmed by this sitting, applied as build detail."
+     ]
+    }
+   }
   }
  ]
 }

@@ -222,6 +222,45 @@
    }
   },
   {
+   "statement": "His seed for the sea floors (2026-08-31): a place entered in vacuum suits as space is, \"Dark and foggy for a whole new reason\", with alien plants and animals and attack from above as real and constant as drop pods. The crew is immersed in a conducting fluid, so electrical attacks over an area are very powerful; most weapons malfunction and new ones work; movement is slow; air is needed; and some peoples are wholly at home there, never the Jawa. It is to be taken seriously, never cartoonish. [DEPTHS:4-7] [DEPTHS:10-18]",
+   "sources": {
+    "DEPTHS:4-7": {
+     "file": "design/Jawa/worldbuilding/depths_concept.md",
+     "text": [
+      "_Owner's seed, verbatim anchor: \"a mod that goes underwater using vacsuits",
+      "just like space does only for water. Dark and foggy for a whole new reason.",
+      "Alien plants and animals. Makes attack from above very real and constant like",
+      "drop pod raids.\" Answers EMPTY_SEAS_FAUNA_1 — the three seas hold nothing"
+     ]
+    },
+    "DEPTHS:10-18": {
+     "file": "design/Jawa/worldbuilding/depths_concept.md",
+     "text": [
+      "_Owner's second seed, 2026-08-31, verbatim anchor: \"New resources, the concept",
+      "of being immersed in a massive conductive fluid (electrical area attacks are",
+      "very powerful), most weapons malfunctioning, new weapons that work, slow",
+      "movement similar to vacuum dynamics, the need for oxygen, and some races being",
+      "totally adapted and comfortable (NOT Jawa). Ultimately it would be excellent if",
+      "we could have the Deepwater faction have settlements beneath the waves even.",
+      "And a great place to hide from the Empire.\" And on the donor mods (GravTide,",
+      "Electrofishing, Gerrymon's Nautian Style): \"they tend to be too cartoonish. I",
+      "would like to take the underwater biome much more seriously than this.\" —"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What each sea gives to a line or a net, by his brief of 2026-09-24: the Grey Sea, timorous, sickly creatures of extreme salt, often with crusty bits and shell; the Twilight Sea, glowing bits and somewhat elegant shapes; the Chill, crystalline life. Each sea holds at least seven varied catches: some fish, some eels, some crustaceans, \"Some alien who knows what\". [CATCH:8]",
+   "sources": {
+    "CATCH:8": {
+     "file": "design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md",
+     "text": [
+      "> \"Let's do them now. Grey sea should be timorous, sickly, extrkophile, or alien saline creatures often with crusty bits and shell. Twilight sea tends towards glowing bits and somewhat elegant designs. Propane lake has some documented crystalline life already mentioned. If not, make some. Scald has some defined. Please flesh all of these out to make each of them hold at least seven varied and interesting catches that make sense. Some fish. Some eels. Some crustaceans. Some alien who knows what. Revisit all fishing tables of the seas at this time.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "On 2026-12-22 the user went through each biome and switched off some of its smaller, stranger elements. Off means that the element leaves the biome; an element that he did not tick stays; an element that was on no card is not ruled. No biome was merged or retired. Each biome's page says what left it. [OFF:3-4]",
    "sources": {
     "OFF:3-4": {

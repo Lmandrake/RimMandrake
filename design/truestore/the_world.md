@@ -55,6 +55,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]
 - Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]
 - Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
+- The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: "I would prefer not to have yet another biome but just inject such things with inhabited as needed." He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]
 
 ## The start
 
@@ -95,3 +96,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | CARDE | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261224T045943Z_owner_card_wind.md` |
 | CARDF | `/home/mandrake/hansolo/runs/MovingDunes-20261219T094706Z/inbox/20261223T230709Z_owner_card_monolith.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| FALL | `design/Jawa/worldbuilding/biomes/fall_line.md` |
+| FALLLABEL | `design/Jawa/worldbuilding/fall_line_major_region_label.md` |

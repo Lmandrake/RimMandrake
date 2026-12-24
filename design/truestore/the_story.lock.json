@@ -544,7 +544,20 @@
    }
   },
   {
-   "statement": "PROPOSED (quoted as his in the quest's own file; not found in the record of his words): the cask holds the guts of the dead sarlacc, and no fire burns down at the lake by itself. [QWORDS:76-78]",
+   "statement": "The cask holds some of \"the terribly reactive guts of the dead sarlacc used for trash disposal by the Junkers\". [ROUTES:16-18]",
+   "sources": {
+    "ROUTES:16-18": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
+      "> for trash disposal by the Junkers can be carried there to trigger a massive",
+      "> explosion with the lake, turing it into a world-scale crater. An archotech"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (quoted as his in the quest's own file; not found in the record of his words): no fire burns down at the lake by itself. [QWORDS:76-78]",
    "sources": {
     "QWORDS:76-78": {
      "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
@@ -593,6 +606,53 @@
       "- 2026-09-12, card A6 (same file, §6.1): \"The rust cathedral fights the Empire and slowly falls, the planet becomes a",
       "  warzone again, and in the confusion the Hutts might still be able to get the players offworld... for the right",
       "  price. But it won't feel very good. Something ancient and wondrous is gone forever, and the ship mourns.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are several ways into the War Lab, by the course the player's plot took (his route map of 2026-09-27). Violent ones: the reactive guts of the dead sarlacc, carried there, blow the lake into a crater of world scale; an archotech bomb from the mind of the Rust Cathedral blasts in; the Helix have a compressed oxygen bomb, \"the inverse of a fuel air bomb\". Peaceful ones, for a player who tries harder: a drill of the Junkers that makes an approach shaft in one tile, or a like answer from the Deepwater. [ROUTES:15-25]",
+   "sources": {
+    "ROUTES:15-25": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "> \"There are several ways already established depending on the plot trajectory",
+      "> of the player. Some of the terribly reactive guts of the dead sarlacc used",
+      "> for trash disposal by the Junkers can be carried there to trigger a massive",
+      "> explosion with the lake, turing it into a world-scale crater. An archotech",
+      "> bomb can be provided by the rust cathedral intelligence to blast into the",
+      "> place. The Helix faction should have another option, perhaps a compressed",
+      "> oxygen bomb (air fuel bomb, the inverse of a fuel air bomb). But there",
+      "> should be more peaceful ways too if the player tries harder. Maybe the",
+      "> Junkers would have a drill-based solution that could be installed to make an",
+      "> approach shaft in one of the tiles, or similar solution from the Deepwater",
+      "> faction.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Nothing the player does bypasses the door, but the Empire fallback does.\" Every route of the player opens only the ground, and the codes of the Spire open the door. [ROUTES:547-548]",
+   "sources": {
+    "ROUTES:547-548": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "   verbatim: *\"Nothing the player does bypasses the door, but the Empire",
+      "   fallback does.\"* Two-key rule intact on all five player routes; Route 6 is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:541-544]",
+   "sources": {
+    "ROUTES:541-544": {
+     "file": "design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md",
+     "text": [
+      "1. **The fallback survives, as Route 6.** Owner typed, verbatim: *\"If the",
+      "   Empire finds out about the place, they bomb their way into it and then get",
+      "   overrun, exposing the War Lab for player entrance without action. Most",
+      "   violent and escalates the Empire maximally against the player too.\"* The"
      ]
     }
    }

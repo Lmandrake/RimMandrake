@@ -152,6 +152,262 @@
      ]
     }
    }
+  },
+  {
+   "statement": "On the floor stand salt chimneys that shoot out murky white super-brine, salt domes that grow like mushrooms, and huge salt crystals that can be harvested and are rather valuable. Every shore of the Grey Sea carries a crusty whiteness. The coloured salts are ingredients for cooking. [GDROP:110-111] [GDROP:126] [GDROP:140] [GDROP:154] [GDROP:173] [GDROP:199]",
+   "sources": {
+    "GDROP:110-111": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> *\"real 'salt chimneys' shooting up from the sea floor, shooting out murky white",
+      "> super-brine\"*"
+     ]
+    },
+    "GDROP:126": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Salt chimneys** on the sea floor, venting murky white super-brine."
+     ]
+    },
+    "GDROP:140": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Huge salt crystals on the sea floor, harvestable and rather valuable.**"
+     ]
+    },
+    "GDROP:154": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Different colours of salt make great RimCuisine ingredients.**"
+     ]
+    },
+    "GDROP:173": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Salt domes like mushrooms growing, strange shapes everywhere.**"
+     ]
+    },
+    "GDROP:199": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Every Grey Sea shoreline carries the crusty whiteness** of image 02."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Shrimp, clam and mussel equivalents are abundant among the formations, and pick through what rains down from above. Salt crystals fall on the sea floor like snow: that is its weather. [GDROP:214-215] [GDROP:381]",
+   "sources": {
+    "GDROP:214-215": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Abundant shrimp, clam and mussel equivalents lurk among the formations, picking",
+      "> through what organic matter rains down from the surface.**"
+     ]
+    },
+    "GDROP:381": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> On the sea floor, a special weather event: **precipitating salt crystals, like snow.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its plants are crystal: green plants that grow inside cubes of salt as armour, pink, violet and amber solids, sphere plants on thin spines \"like a huge version of a microscopic creature\", glass veil kelp, brine crowns, mosaic fan palms, salt chimney vines and crucible pods. Each is \"marred slightly, don't make them too perfect or they look manufactured.\" [GDROP:267-275] [GDROP:285] [GDROP:304] [GDROP:324] [GDROP:340] [GDROP:362]",
+   "sources": {
+    "GDROP:267-275": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Beautiful crystalline cubic sculptures**: green plants growing INSIDE the crystal,",
+      "> using proteins to force-align the salt outside them as armour. **Pink, violet and amber",
+      "> geometric solids** sitting on the sea floor with striking natural beauty — *\"marred",
+      "> slightly, don't make them too perfect or they look manufactured.\"*",
+      "",
+      "**Sphere plants** — his words:",
+      "",
+      "> **Sphere plants** propped up by radial thin spines surrounding them, both armour and",
+      "> weaponry — *\"like a huge version of a microscopic creature.\"*"
+     ]
+    },
+    "GDROP:285": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Glass Veil Kelp** — A plant-equivalent that grows in tall curtain-like stands over"
+     ]
+    },
+    "GDROP:304": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Brine Crown Anemoflora** — A plant-animal ambiguous organism that resembles an anemone"
+     ]
+    },
+    "GDROP:324": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Mosaic Fan Palms** — Broad fan-shaped bottom flora that open toward weak filtered"
+     ]
+    },
+    "GDROP:340": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Salt Chimney Vines** — These grow only around warm mineral seeps or chemical vents in"
+     ]
+    },
+    "GDROP:362": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> **Crucible Pods** — Round bottom-dwelling plants that use salt architecture as"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The brine pools are \"the center of the weird mechanisms\". A pool, and the creatures near it, squirt a shower that crystallises at once round a person, who is frozen in place and may smother; touching a pool does the same. So loot in the pools is locked away until the player finds out how to reach it. [GDROP:410-419]",
+   "sources": {
+    "GDROP:410-419": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "He called the brine pools *\"the center of the weird mechanisms.\"* Three sentences, his:",
+      "",
+      "> **Brine pools and the creatures near them have a unique defence: they squirt out a",
+      "> protein shower causing ultra-rapid crystallisation around the player, freezing them in",
+      "> place and possibly smothering them** — *\"just like being frozen in ice already exists in",
+      "> the game.\"*",
+      "",
+      "> **Touching a brine pool directly does the same thing.**",
+      "",
+      "> ⇒ **Loot within the pools is ultra-protected until the player figures out how to get"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Brine Elders are impossibly ancient, colossal branching organisms of salt crystal. Each rises from one of the deepest brine pools as a trunk five to ten cells wide and divides into cubic, faceted limbs. They cannot leave their pools. [GDROP:477-486]",
+   "sources": {
+    "GDROP:477-486": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> The Brine Elders are an impossibly ancient native species of colossal branching",
+      "> salt-crystal organisms, each rising from the deepest ultra-dense brine pools as a trunk",
+      "> five to ten cells wide before dividing into massive cubic and faceted limbs that climb",
+      "> upward into the lighter saline ocean. Their bodies are living ionic lattices: they",
+      "> accumulate charge directly from the chemically extreme brine that sustains them and can",
+      "> release it in blinding area-wide discharges powerful enough to stun living creatures,",
+      "> disable droids, collapse shields, and cripple nearby ships. They cannot leave these",
+      "> abyssal pools—the ultra-brine is both their habitat and their metabolic substrate—which",
+      "> has confined them to scattered deep basins for geological ages and preserved them",
+      "> through catastrophes that erased younger civilizations. Their awareness is equally"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An Elder gathers charge from the brine and can release it in a blinding discharge over an area, strong enough to stun the living, disable droids, collapse shields and cripple a ship that is near. [GDROP:480-483]",
+   "sources": {
+    "GDROP:480-483": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> upward into the lighter saline ocean. Their bodies are living ionic lattices: they",
+      "> accumulate charge directly from the chemically extreme brine that sustains them and can",
+      "> release it in blinding area-wide discharges powerful enough to stun living creatures,",
+      "> disable droids, collapse shields, and cripple nearby ships. They cannot leave these"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Elders remember \"the arrival of the Reshapers\" and events older than nearly every living culture, and they read history as chemistry, pressure, charge and disturbance, never as names, politics or technology. [GDROP:486-491]",
+   "sources": {
+    "GDROP:486-491": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> through catastrophes that erased younger civilizations. Their awareness is equally",
+      "> ancient but profoundly nonhuman: they remember the arrival of the Reshapers, the changes",
+      "> wrought on the world, and events predating nearly every extant culture, yet they",
+      "> interpret history through chemistry, pressure, charge, mineral deposition, biological",
+      "> composition, and disturbance rather than names, politics, or technology. They can",
+      "> deliberately alter the mineralization of their pools, dissolving entire blocks of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What an Elder values above all is novelty: a life form, corpse, tissue, mineral or material that it has never met is worth a great deal once, and almost nothing after. It can dissolve blocks of crystallised sea floor or throw up things long entombed as its side of an exchange. [GDROP:491-497]",
+   "sources": {
+    "GDROP:491-497": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> deliberately alter the mineralization of their pools, dissolving entire blocks of",
+      "> crystallized seafloor to uncover ancient mummified bodies, wreckage, or artifacts, or",
+      "> violently ejecting long-entombed objects upward from the brine as part of an exchange.",
+      "> What they value above all is novelty: a newly encountered life form, corpse, xenotype,",
+      "> tissue, mineral, or unfamiliar material may be extraordinarily valuable once, then",
+      "> nearly worthless thereafter because the Elder has already incorporated its chemistry",
+      "> into memory. Technology fascinates them but is conceptually opaque; they recognize"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An Elder can change matter as no craftsman can (a resonant crystal that raises what all batteries near it hold), and it may release single treasures, one of each: a working lightsaber sealed since the Rakatan era, an intact navigation core older than the Republic, an unknown droid brain kept in salt. Trade with it is \"negotiating with a geological intelligence\". [GDROP:499-509]",
+   "sources": {
+    "GDROP:499-509": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md",
+     "text": [
+      "> In return, they can sometimes modify matter in ways no conventional craftsman can—for",
+      "> example growing a resonant storage crystal that passively increases the effective",
+      "> capacity or charge retention of all nearby batteries—and they may release singular",
+      "> treasures accumulated over millennia, typically only one example of each because",
+      "> duplication held no value to them: a functional lightsaber sealed since the Rakatan",
+      "> era, an intact pre-Republic navigation core, an unknown droid brain preserved in salt,",
+      "> a one-of-a-kind alien weapon whose operating principle is no longer understood, a sealed",
+      "> biological relic from an extinct species, or some beautifully useless artifact whose",
+      "> significance only becomes apparent much later. Their trade therefore feels less like",
+      "> commerce than negotiating with a geological intelligence that has spent tens of",
+      "> thousands of years quietly collecting one specimen of anything genuinely new."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On this dark floor a strong, steady lamp of the crew reads as a rival's mark: the crusted giant comes to break the light, not the ship and not the people. Lit cells give more to gather. [GDANGER:166-168] [GDANGER:366-369]",
+   "sources": {
+    "GDANGER:166-168": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md",
+     "text": [
+      "cut it there and sent it here — typed, 2026-09-26: *\"Actually attacking light makes",
+      "more sense in the Grey and Scald (dark on the bottom) than it does on the beautiful",
+      "lighted Twilight floor with lots of lighted everything.\"* On a floor full of living"
+     ]
+    },
+    "GDANGER:366-369": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md",
+     "text": [
+      "   mate-mark; the crusted giant comes to break the light — not the ship, not the pawns.",
+      "5. **Lit cells yield more.** The fishing/gathering bonus on lit cells is in — the bribe",
+      "   half of the lure made mechanical; danger and reward share one dial.",
+      "7. **The fessk watcher is in.** It stands at the edge of lamplight and watches — never"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The salted ship is never a tomb: doors salt shut from the outside only and always force open from the inside. Heat inside does nothing to the crust; chipping it and leaving are the only answers, and the chipped crust is salt that the crew keeps. [GDANGER:359-365]",
+   "sources": {
+    "GDANGER:359-365": {
+     "file": "design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md",
+     "text": [
+      "1. **Hull salt: the sea pays you.** Chipped crust yields the same salt-crystal item as",
+      "   the floor jacket, in small amounts — D8's bribe grammar stands.",
+      "2. **Never a tomb.** Doors salt shut from the outside only and always force open from",
+      "   the inside. The danger is the ship's readiness, never the crew's air.",
+      "3. **No fuel-for-time trade.** Crust pace is time alone; the counters are chipping and",
+      "   leaving. Interior heat does nothing to it.",
+      "4. **The giant breaks lamps.** A strong steady player light reads as a rival's"
+     ]
+    }
+   }
   }
  ]
 }

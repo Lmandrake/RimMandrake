@@ -48,6 +48,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:118-121]
 - No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]
 - Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:123-125]
+- The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; "Forgotten Sentries" and "Forsaken Sentinels" are only how people in the world say it. [ORIGIN:258-264]
+- Three kinds of made being exist, in his words: "Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind." The third would be a mechanical body of parts with a crystal mind wired in by hand: "New life form." [ORIGIN:245-249]
+- So the mechanoids and the Rust Cathedral are "a very different form of AI, not so artificial after all", and the crystal minds of the Lantern Deeps are their "wild cousins". [ORIGIN:8-11]
+- The crystal that thinks is the mindstone. A droid head made with it is a new kind of person, the Kindled. None has ever been made, and no lore or rumour speaks of one: the first making happens in play. A wipe or a data spike fails on a mindstone head. [ORIGIN:255-257] [ORIGIN:269-271] [ORIGIN:285-286]
+- The old factory still runs at a trickle on its last orders: "the slow trickle shows that there ARE still automated mining facilities working, automated supply lines slowly delivering, automated manufacturing." Most was found and destroyed; it survives by sleeping, is slowly winding down, and can likely only slow the decay. The trickle restocks hidden reserves, never the surface. [ORIGIN:224-232] [ORIGIN:276-278]
+- Sentinels on the surface are few. They are units that the Cathedral has lost and cannot recall, and nobody replaces them: they repair themselves and slowly devolve. A stray may hide in plain sight as harmless old junk and be fully working. [ORIGIN:278-284]
+- The crystals are among the scarcest things that the Cathedral needs to build more Sentinels, and more of itself. The crystal minds have little sense of time, so what they remember is the voracious hunger of the factory when it ran. [ORIGIN:235-239]
+- Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]
 
 ## Keys
 
@@ -56,3 +64,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
 | MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |
+| ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |

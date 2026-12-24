@@ -510,6 +510,28 @@
    }
   },
   {
+   "statement": "The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: \"I would prefer not to have yet another biome but just inject such things with inhabited as needed.\" He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]",
+   "sources": {
+    "FALL:12-16": {
+     "file": "design/Jawa/worldbuilding/biomes/fall_line.md",
+     "text": [
+      "🔴 **NOT A NEW BIOME** (owner, 2026-09-05: *\"I would prefer not to have yet another",
+      "biome but just inject such things with inhabited as needed.\"*). The Fall Line is a",
+      "**named region painted on existing arid biomes**, given its identity by an",
+      "**injection layer** — wreckage, shade, and feral inhabitants — not by a `BiomeDef`.",
+      "Everything below is an admission test for what gets injected, not a def to author."
+     ]
+    },
+    "FALLLABEL:3-4": {
+     "file": "design/Jawa/worldbuilding/fall_line_major_region_label.md",
+     "text": [
+      "Owner directive, 2026-09-20, verbatim: *\"Definite put fall line as a major world",
+      "region with beautiful clear label on worldmap.\"*"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]",
    "sources": {
     "OWNER:13244": {

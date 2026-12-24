@@ -22,6 +22,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:121]
 - A creature that flies in the fiction really flies in the game. [RULINGS:1109]
 - No animal ever vanishes without a sign that the player can read. [RULINGS:81]
+- The test for a creature, the "no stegosaurs" rule: "Generally you can ask yourself if you recognize what the creature is supposed to be. If it's obvious and easy, we shouldn't use it." A huge creature that is not alien is the worse offence: "I am very serious about making truly huge creatures everywhere". [RECOG:5-9] [RECOG:66-67]
+- The rule is about animals of Earth only: "Iconic Star Wars status protects completely." [RECOG:145]
+- Colours differ inside one biome: "Your color palette is too uniform per biome. Needs more variety." [STILLCAST:48-49]
 
 ## Watchers
 
@@ -78,3 +81,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | BESTIARYANSWERS | `/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md` |
 | WATCHERSANSWERS | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` |
+| RECOG | `design/Jawa/worldbuilding/creature_recognizability_rule.md` |
+| STILLCAST | `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` |
