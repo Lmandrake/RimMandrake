@@ -712,8 +712,15 @@
    }
   },
   {
-   "statement": "Droid families carry neutral names, such as a dome tech droid. The familiar Star Wars words are an optional layer. [CARDF:1]",
+   "statement": "The droid mod has one set of names, the Star Wars ones: \"I don't think we should make a \"non-star-wars\" version of Droidworks. It's Star Wars. Period.\" \"Droidworks sits at the Star Wars layer.\" This ends his card answer of 2026-12-23 for neutral family names with the familiar words as an optional layer. [WALKA:3-4] [CARDF:1]",
    "sources": {
+    "WALKA:3-4": {
+     "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md",
+     "text": [
+      "1. \"I don't think we should make a \"non-star-wars\" version of Droidworks. It's Star Wars. Period. I think that's what this S5 is about, isn't it?\"",
+      "2. \"The Utinni scenario cannot be played without the full Star Wars layer. Droidworks sits at the Star Wars layer.\""
+     ]
+    },
     "CARDF:1": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md",
      "text": [

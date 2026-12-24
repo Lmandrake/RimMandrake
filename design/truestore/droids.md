@@ -79,7 +79,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - No mechanoid part ever fits a droid. A swappable processor sets how many mind chips a droid runs. [CARDD:3-5]
 - With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. [CARDE:3-4]
 - A found droid that still has its memory wakes as a full person, with moods, wishes and relationships. It can refuse, sulk or leave. [DROIDWORKSANSWERS:12]
-- Droid families carry neutral names, such as a dome tech droid. The familiar Star Wars words are an optional layer. [CARDF:1]
+- The droid mod has one set of names, the Star Wars ones: "I don't think we should make a "non-star-wars" version of Droidworks. It's Star Wars. Period." "Droidworks sits at the Star Wars layer." This ends his card answer of 2026-12-23 for neutral family names with the familiar words as an optional layer. [WALKA:3-4] [CARDF:1]
 - Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
@@ -100,5 +100,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDE | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md` |
 | DROIDWORKSANSWERS | `/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md` |
 | CARDF | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T045943Z_owner_card_names.md` |
+| WALKA | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192212Z_owner_walk_words.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
