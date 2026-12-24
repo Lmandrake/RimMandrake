@@ -101,6 +101,8 @@ class CanonPage(unittest.TestCase):
 
     def test_a_reworded_statement_may_cite_the_line_that_now_stands_there(self):
         self.write_lore(["New first line.", "Seven founders."] + LORE)
+        self.write_page(PAGE.replace("six founders", "seven founders"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 2)
         self.write_page(PAGE.replace("six founders", "seven founders").replace("[LORE:3-4] [LORE:2]", "[LORE:5-6]"))
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
 
