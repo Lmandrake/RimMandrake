@@ -50,29 +50,17 @@ class VisitReads(unittest.TestCase):
         self.assertFalse(jobs[0].get('impact', {}).get('live_holders'))
 
     def test_recording_returns_while_filing_waits(self):
-        import threading
         import visit_fix_reads as V
         root = F.visit('visit_async_filing', F.mod_fixed())
-        released, returned = threading.Event(), threading.Event()
-        def blocked(*args, **kwargs):
-            released.wait(6)  # technical guard for the planted synchronous call; longer than the return deadline below
-            return []
-        def record():
-            M.record_visit_row(root, F.MOD, 1, F.mod_fixed()[1])
-            returned.set()
-        from types import SimpleNamespace
+        # The promise is that the recording call never runs the filing, which may wait on a publish for hours; the helper
+        # service does. So count the filing calls. A return deadline on the wall clock measured the load of the machine
+        # (red at 3 s, 2026-12-15 and 2026-12-24), and its late thread queued a second read into the next test.
         with patch.object(M, '_not_own_repo', return_value=None), \
-             patch.object(V, 'enqueue', side_effect=blocked), \
+             patch.object(V, 'enqueue', return_value=[]) as filing, \
              patch.object(V, 'launch_helper', return_value='rm-visit-read-queue-fixture') as launched:
-            worker = threading.Thread(target=record)
-            worker.start()
-            try:
-                # the row's own site gate reads the findings log (0.6 s at 883 findings); a planted synchronous filing would hold 6 s
-                self.assertTrue(returned.wait(3), 'record_visit_row waited for blocked filing')
-                self.assertEqual(launched.call_count, 1)
-            finally:
-                released.set()
-                worker.join(3)
+            M.record_visit_row(root, F.MOD, 1, F.mod_fixed()[1])
+        filing.assert_not_called()
+        self.assertEqual(launched.call_count, 1)
 
     def test_inflight_helper_coalesces_requests(self):
         import fcntl
