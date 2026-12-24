@@ -122,10 +122,11 @@ def load_over(read=None):
         except ImportError as e:
             return None, "machine_line.py could not be imported: %s" % e
     if not _LANE_CFG:
+        import control as C                 # machine_line put rimflow on the path; SettingUnreadable/Missing subclass these
         try:
             _LANE_CFG.append(ML.lane_cfg())
-        except (OSError, ValueError) as e:
-            return None, "list_dispatch.json could not be read: %s" % e
+        except (OSError, ValueError, C.Unreadable, C.Refused) as e:
+            return None, "the machine line's settings could not be read: %s" % e
     return ML.over_line((read or ML.read_local)(), _LANE_CFG[0])
 
 
