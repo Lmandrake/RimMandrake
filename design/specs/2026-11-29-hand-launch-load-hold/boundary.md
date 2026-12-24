@@ -47,6 +47,7 @@ Offline simulation: yes. The test runs the real `detached_helper.main` with the 
   its item in the run's clone and does not publish the note; the run's next ledger landing carries it to origin/main, and
   the finish step lands the seat's shard at the latest. Danger: on 2026-12-24 that publish took 3.5 min on a loaded
   Guardian for each of two queued launches, after their runs had started, and the list tick waited for both. Enforced by:
+  `selftest_detached_load_hold.py::t_the_load_note_waits_for_no_publish` and
   `selftest_detached_helper.py::t_a_despite_load_launch_notes_the_item_in_the_ledger`.
 - **a-programs-launch-is-never-held.** A launch with `--by-program` starts at the same load.
 - **the-mod-ticks-own-launch-is-a-programs-launch.** The Maturation tick's launch

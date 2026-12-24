@@ -84,6 +84,22 @@ def t_a_named_reason_starts_it_and_the_record_keeps_it():
     check(rc == 2 and not calls, "reason: a blank reason is no reason: still held (rc %s)" % rc)
 
 
+def t_the_load_note_waits_for_no_publish():
+    """The launch writes the note and starts no publish. That the run's next ledger landing carries the note to
+    origin/main is shown by selftest_detached_helper.t_a_despite_load_launch_notes_the_item_in_the_ledger."""
+    calls = []
+
+    def runner(argv, **kw):
+        calls.append(argv)
+        return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+    rec = {"unit": "rm-stub", "item": "SOME_ITEM_TO_BUILD", "seat": "BENCH", "despite_load": "a broken publish",
+           "load_at_launch": reading(LINE + 4, LINE + 5)()}
+    warn = DH.record_despite_load_note(rec, "rm-stub", TMP, None, runner)
+    check(warn is None and len(calls) == 1 and calls[0][2:4] == ["note", "SOME_ITEM_TO_BUILD"]
+          and "--publish" not in calls[0] and "a broken publish" in " ".join(calls[0]),
+          "note: the launch writes one note and waits for no publish of it (%r, %r)" % (warn, calls))
+
+
 def t_a_programs_launch_is_never_held():
     rc, text, calls = cli(["--by-program", "list_dispatch"], reading(LINE + 20, LINE + 20))
     check(rc == 0 and len(calls) == 1 and "HELD" not in text,
@@ -181,6 +197,7 @@ def t_a_host_launch_carries_the_reason_to_the_host():
 def main():
     t_a_hand_launch_over_the_line_is_held_with_its_path_to_pass()
     t_a_named_reason_starts_it_and_the_record_keeps_it()
+    t_the_load_note_waits_for_no_publish()
     t_a_programs_launch_is_never_held()
     t_the_mod_ticks_own_launch_is_a_programs_launch()
     t_under_the_line_a_hand_launch_starts()
