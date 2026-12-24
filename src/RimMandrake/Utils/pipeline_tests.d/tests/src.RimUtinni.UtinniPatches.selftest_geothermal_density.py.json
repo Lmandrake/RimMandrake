@@ -1,0 +1,10 @@
+{
+  "test": "src/RimUtinni/UtinniPatches/selftest_geothermal_density.py",
+  "seconds": 8,
+  "inputs": [
+    "src/RimUtinni/UtinniPatches/Source/GeothermalDensityKernel.cs",
+    "src/RimUtinni/UtinniPatches/Source/SelfTest/Program.cs",
+    "src/RimUtinni/UtinniPatches/Patches/GeothermalDensityField.xml"
+  ],
+  "any_change": true
+}
