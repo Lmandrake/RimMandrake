@@ -71,6 +71,8 @@ plan with no trigger line). Each promise has a test of its name in `src/RimMandr
   than the incident's `acked_t` is held as "read before the ack, not yet read again", never crossed: the ack already
   planned around that reading. The same value observed after the ack crosses as usual. A point with no `observed_at`
   counts as read now.
+- **an-acked-incident-buys-no-alarm-run.** An open rung-0 incident that carries an ack has no alarm-run key: the ack
+  says who plans it, and an ack that expires moves it up a rung. Unacked, it has its key.
 - **the-daily-deep-read-launches-once-a-day-on-opus.** From `deep_read_local` each local day, the first tick revisits
   every open untamed incident at his rung that is not recovering, as one batch of `deep` rings (`revisited` rows with
   `deep: true`), whatever their triggers say; a later tick that day adds none; the next day it comes again. The

@@ -393,6 +393,14 @@ def default_readers(metric, ops_dir=None, repo=REPO, routes_path=None):
     }
 
 
+def incident_metric(aid, ops_dir=None):
+    """`incident:<id>#<reopens>` -> the metric that incident opened on (told.jsonl), or None."""
+    import incident as IN
+    rows = IN.read_rows(IN.told_path(ops_dir))
+    inc = IN.fold(rows or [])[0].get(aid[len("incident:"):].split("#", 1)[0])
+    return inc.get("metric") if inc else None
+
+
 def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadline_s=DEFAULT_DEADLINE_S):
     """Build incident packet texts for alarm `keys` from `status`; never raises on missing/unreadable sources."""
     if not isinstance(status, dict) or not keys:
@@ -409,6 +417,11 @@ def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadl
         worse = row.get("worse_n")
         full_key = "%s#w%d" % (base_key, worse) if isinstance(worse, int) and worse > 0 else base_key
         metric = str(aid).split(":", 1)[1] if ":" in str(aid) else str(aid)
+        if str(aid).startswith("incident:"):      # an incident's key names its ring, not a metric
+            try:
+                metric = incident_metric(str(aid), ops_dir) or metric
+            except Exception:  # noqa: BLE001 - a packet failure never blocks an alarm launch
+                pass
         key_to_metric[base_key] = metric
         key_to_metric[full_key] = metric
     out = []

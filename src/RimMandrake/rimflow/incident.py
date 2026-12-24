@@ -867,7 +867,7 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None, handoff
         if x.get("tamed") and x.get("structural") and not x.get("structural_filed"):
             rings.append(structural_ring(x))
     keys = sorted("incident:%s#%d" % (x["id"], x.get("reopens", 0)) for x in live
-                  if x["rung"] == 0 and x["reader"] == "Operations" and not x.get("tamed"))
+                  if x["rung"] == 0 and x["reader"] == "Operations" and not x.get("tamed") and not x.get("acked_t"))
     owner = [dict(id=x["id"], line=x.get("line") or template(x), unread=not x.get("line"), since=x["told_t"],
                   **{"class": x["class"]}) for x in live if x["rung"] >= OWNER_RUNG]
     snap = {"t": now, "at": iso(now), "fresh": fresh, "open": sorted(

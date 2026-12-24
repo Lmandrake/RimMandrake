@@ -259,6 +259,19 @@ def t_a_reading_made_before_the_ack_crosses_nothing():
           "at a due revisit the pre-ack reading is named as not yet re-read, and no run", (res3["rows"], res3["rings"]))
 
 
+def t_an_acked_incident_buys_no_alarm_run():
+    """work_belt-20261224032700: an Operations run acked it with a plan at 03:35Z, its alarm-run key stayed, and a
+    second run was launched at 04:05Z for work already planned."""
+    p = "an-acked-incident-buys-no-alarm-run"
+    tb = table()
+    now = T0 + 5 * M
+    st = status(now, c_1=5)
+    res = IN.step(tb, inc_rows(rung=0, told_t=now - M, rung_t=now - M, acked_t=None, ack_by=None, plan=None), st, now)
+    check(p, res["keys"] == ["incident:c-1#0"], "control: unacked at rung 0 has its key (the check can fail)", res["keys"])
+    res = IN.step(tb, inc_rows(rung=0, told_t=now - M, rung_t=now - M), st, now)
+    check(p, res["keys"] == [], "acked at rung 0 has none", res["keys"])
+
+
 def rig():
     real = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     return dict(real, seats={}, ledger_notes=False, publish=False,
@@ -361,7 +374,8 @@ def main():
     t_a_reading_made_before_the_ack_crosses_nothing()
     t_a_cleared_nightly_group_reads_zero()
     t_an_event_metric_reads_its_signals()
-    n = 10
+    t_an_acked_incident_buys_no_alarm_run()
+    n = 11
     print("selftest_incident_clerk: %d of %d promises pass%s" % (n - len(FAILED), n,
                                                                  "" if not FAILED else " (FAIL: %s)" % ", ".join(sorted(FAILED))))
     return 1 if FAILED else 0

@@ -217,6 +217,20 @@ def t_alarm_launch_brief_carries_packet():
     assert "Plan:" in msg and "Trigger:" in msg, msg
 
 
+def t_an_incident_key_packets_its_metric():
+    """work_belt-20261224032700: the packet for key incident:<id>#0 looked up the id as a metric and held nothing."""
+    import json
+    key = "incident:work_belt-1#0"
+    status = {"t": NOW, "points": {"disk.pool_breach": {"v": 1, "m": "MEASURED"}},
+              "alarms": {key: {"state": "OPEN", "for": "Operations"}}}
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, "told.jsonl"), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ev": "opened", "id": "work_belt-1", "state": "open", "rung": 0,
+                                 "metric": "disk.pool_breach"}) + "\n")
+        pkts = IP.alarm_packets(status, ["alarm:" + key], ops_dir=tmp, repo=tmp)  # role_launch prefixes an itemless key
+    assert len(pkts) == 1 and pkts[0].startswith("INCIDENT PACKET: disk.pool_breach"), pkts
+
+
 def main():
     tests = [
         t_a_slow_rise_calls_the_agent,
@@ -228,6 +242,7 @@ def main():
         t_no_spend_reaches_the_agent,
         t_reader_deadline_returns_none_on_hang_or_error,
         t_alarm_launch_brief_carries_packet,
+        t_an_incident_key_packets_its_metric,
     ]
     for fn in tests:
         fn()
