@@ -1989,7 +1989,7 @@
    "picture": "mockups/one_tile_four_landings.png",
    "crop": [
     0,
-    0.045,
+    0,
     1,
     1
    ],
