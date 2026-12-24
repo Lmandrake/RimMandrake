@@ -47,7 +47,7 @@ Column meanings:
 | `JawaBenchMapCompTiming.cs` | 1 | armed | off | rejected | Pre[c,th] Fin[vf,c,or] | static audit (armed per run, never always-on) |
 | `JawaBenchThingTickTiming.cs` | 1 | armed | off | rejected | Pre[c,th] Fin[vf,c,or] | static audit (armed per run, never always-on) |
 | `JawaBenchAllocProbe.cs` | 2 | armed | off | main only (Live() checks IsInMainThread, foreign calls counted) | Pre[c] Fin[vf,c,or] TickPre[c] TickFin[vf,c,or] FrameFin[vf,c] CollectPre[c] | static audit (armed per run by `jawa/alloc_probe start`, TEST profile only, never always-on) |
-| `JawaBenchNullTextureProbe.cs` | 2 | startup | on, but inert until armed | main only (GUI funnel; Game.FinalizeInit) | Prefix[c] WorldLoaded[c] | static audit (an unarmed prefix returns before any work) |
+| `JawaBenchNullTextureProbe.cs` | 1 | startup | on, but inert until armed | main only (Game.FinalizeInit); the null draws come from a log listener, not a hook | WorldLoaded[c] | static audit (an unarmed hook returns before any work) |
 | `JawaBenchReviewLabels.cs` | 3 | startup | on | main only (GUI and save/load) | Postfix[c] SavePrefix[c] SavePostfix[c,ro] LoadPrefix[c] | static audit |
 | `JawaBenchHudLease.cs` | 1 | lazy | off | main only (GUI) | Postfix[c] | static audit |
 | `JawaBenchArtboardTools.cs` | 1 | armed | off | main only (camera) | ViewRectPostfix[c] | static audit |

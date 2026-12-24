@@ -55,8 +55,8 @@ class DiagnosticBoundaries(unittest.TestCase):
         self.assertIn('_pendingLoad.TryGetTarget(out var pending)', probe)
 
     def test_null_texture_flood_is_counted_without_walking_each_stack(self):
-        prefix = section('NullTextureProbe', 'private static bool Prefix(', 'internal static object Selftest(')
-        self.assertIn('if (!Active) return true;', prefix)
+        listener = section('NullTextureProbe', 'private static void OnLog(', 'internal static object Selftest(')
+        self.assertIn('else if (Active) Record();', listener)
         self.assertIn('CurrentPolicy.DenyCampaignFamilies', source('NullTextureProbe'))
         record = section('NullTextureProbe', 'private static void Record()', 'internal static object Snapshot(')
         self.assertIn('if (now < _nextStackAt)', record)

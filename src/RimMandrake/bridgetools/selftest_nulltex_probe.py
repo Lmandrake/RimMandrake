@@ -73,6 +73,8 @@ fake_bridge([{"installed": True, "armed": True, "captured": False, "frames": Non
 check("selftest not captured -> FAIL", P.live("selftest") == 1)
 fake_bridge([{"installed": True, "armed": False, "captured": True, "frames": [OWN]}])
 check("selftest while disarmed -> FAIL: nothing real would be recorded", P.live("selftest") == 1)
+fake_bridge([{"installed": True, "armed": True, "muted": True, "captured": False, "frames": None, "error": "message cap"}])
+check("selftest under the message cap -> exit 2: no warning is written", P.live("selftest") == 2)
 fake_bridge([{"installed": False, "captured": False}])
 check("selftest, probe not installed -> FAIL", P.live("selftest") == 1)
 fake_bridge([{"content": None}])
@@ -134,6 +136,8 @@ check("dropped stacks are never reported as a world load with no null: exit 2",
       code == 2 and "drew no null" not in text and "could not read 4 call(s)" in text)
 check("no load watched since install -> exit 2: a later reading says nothing about the load",
       world([MAP, dict(no_calls, worldLoadsSeen=0)], ([LOADER], 100)) == 2)
+code, text = world_line([MAP, dict(no_calls, muted=True)], ([LOADER], 4))
+check("a muted zero is never reported as a world load with no null: exit 2", code == 2 and "drew no null" not in text)
 code, text = world_line([MAP, dict(world_hit, droppedStacks=2)], ([], 9))
 check("a world top culprit with dropped stacks says so", code == 0 and "among the stacks kept (2 call(s) unread)" in text)
 fake_bridge([dict(hit, droppedStacks=2)])

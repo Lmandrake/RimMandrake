@@ -135,7 +135,6 @@ None of them tells an agent to use, restore or expect 1.6. Whether each fact sti
 - `modset_builder.py --restore-full` copies `FULL.LATEST` (1.6 stamp) unstamped. Full-list testing is retired until integration.
 - `modaudit/defscan.py` writes "1.6" when FULL.LATEST has no version. This is the full-list audit, retired until integration.
 - `rimflow/build_match.py` `_read_deps` reads `modDependenciesByVersion/v1.6`. No repo About.xml uses `ByVersion`.
-- `bridgetools/nulltex_probe.py --offline` reads Steam's 1.6 `UnityEngine.IMGUIModule.dll` and two Workshop `1.6/Assemblies` paths. It is a hunt tool of 2026-11-02.
 - `bridgetools/crash_watch.sh` watches `RimWorldWin64.exe` only. It is a hunt tool of 2026-09-05.
 - `coldstart_crashes.py` reads WER reports for `RimWorldWin64.exe` only. Its only caller is `prove_tps_startup_no_bg_jit.py`.
 - `belt_watchdog.py` falls back to a `RimWorldWin64.exe` tasklist only when PowerShell fails. The main path uses `game_instance` pids.
