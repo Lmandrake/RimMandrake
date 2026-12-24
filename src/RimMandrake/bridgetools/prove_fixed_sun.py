@@ -55,7 +55,21 @@ def main(argv):
         r = need("jawa/fixed_sun")
         return r, next((m for m in r["maps"] if m["current"]), None)
 
+    def advance(ticks):
+        """Exactly this many ticks. A hurt or fallen colonist stops the game's advance; the light does not ask who is hurt, so the
+        rest is run on. An advance that steps no tick ends the proof."""
+        left = ticks
+        while True:
+            s = call(g, "jawa/safe_advance", timeout=300, ticks=left, timeoutMs=240000)
+            left -= s.get("executed") or 0
+            if s.get("state") == "done" or (s.get("state") == "stopped" and left <= 0):
+                return s
+            if s.get("state") != "stopped" or not s.get("executed"):
+                raise RuntimeError("the advance ended %s with %d ticks left: %s" % (s.get("state"), left, s.get("stopBy") or s.get("_error") or s.get("refused")))
+            stops.append((s.get("stopBy") or {}).get("kind"))
+
     doc = {"game": g}
+    stops = doc["stops"] = []
     try:
         r, m = sun()
         doc["start"] = r
@@ -76,9 +90,7 @@ def main(argv):
             need("jawa/fixed_sun", action="mode", mode=mode)
             rows = doc[mode] = []
             for i in range(DAY // STEP + 1):
-                s = need("jawa/safe_advance", ticks=STEP if i else 60, timeoutMs=240000, _timeout=300)
-                if s.get("state") != "done":
-                    raise RuntimeError("the advance ended %s: %s" % (s.get("state"), s.get("stopBy")))
+                s = advance(STEP if i else 60)
                 _, m = sun()
                 gl = need("jawa/glow_at", cells=cell)
                 rows.append({"tick": s.get("tickTo"), "hour": gl["hour"], "glow": m["glowNow"], "sky": gl["skyGlow"],

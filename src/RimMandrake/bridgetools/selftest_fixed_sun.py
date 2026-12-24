@@ -115,7 +115,8 @@ def t_the_live_proof_wants_one_light_and_then_a_day_and_a_night():
 
 
 def t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields():
-    """The bridge drops each null: a game with every hook on sends no installError, and a turning sun sends no light."""
+    """The bridge drops each null: a game with every hook on sends no installError, and a turning sun sends no light.
+    A colonist who falls stops one advance short; the proof runs the rest and the readings stay 5,000 ticks apart."""
     st = {"mode": "planet", "tick": 0}
 
     def fake_call(_game, tool, **p):
@@ -130,8 +131,11 @@ def t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields():
             return {"success": True}
         if tool == "jawa/glow_at":
             return {"success": True, "hour": 12, "skyGlow": glow, "cells": [{"roofed": False, "groundGlow": glow}]}
-        st["tick"] += p["ticks"]
-        return {"success": True, "state": "done", "tickTo": st["tick"]}
+        n = min(p["ticks"], 600) if st["tick"] == 10060 else p["ticks"]     # one advance is cut short by a fallen colonist
+        st["tick"] += n
+        done = n == p["ticks"]
+        return dict({"success": done, "state": "done" if done else "stopped", "executed": n, "tickTo": st["tick"]},
+                    **({} if done else {"stopBy": {"kind": "downed"}}))
 
     orig, buf = PF.call, io.StringIO()
     PF.call = fake_call
@@ -140,7 +144,7 @@ def t_the_live_proof_reads_a_reply_that_leaves_out_empty_fields():
             rc = PF.main(["FakeGame"])
     finally:
         PF.call = orig
-    return "ok" if rc == 0 and st["mode"] == "planet" else "FAIL exit %s: %s" % (rc, buf.getvalue()[-300:])
+    return "ok" if rc == 0 and st["mode"] == "planet" and st["tick"] == 2 * 60060 else "FAIL exit %s: %s" % (rc, buf.getvalue()[-300:])
 
 
 def t_the_live_proof_refuses_no_sky_maps_as_unmeasured():
@@ -164,7 +168,7 @@ def t_the_live_proof_refuses_no_sky_maps_as_unmeasured():
         if tool == "jawa/safe_advance":
             state["step"] += 1
             state["advances"] += 1
-            return {"success": True, "state": "done", "tickTo": state["step"] * 5000}
+            return {"success": True, "state": "done", "executed": _p["ticks"], "tickTo": state["step"] * 5000}
         return {"_error": "unexpected tool " + tool}
 
     orig, buf = PF.call, io.StringIO()

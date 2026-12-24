@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
 WINDOWSAPPS = "/mnt/c/Users/Mandrake/AppData/Local/Microsoft/WindowsApps"
 DRIVER = "prove_quiet_arrivals"
+LOST_WAIT_S = 3
 ARRIVALS = ("TraderCaravanArrival", "VisitorGroup", "TravelerGroup")
 THREAT = "ManhunterPack"        # a ThreatBig incident that is no raid: the client refuses every raid in a test (raid_pause.py)
 THREATS_ON = {"profile": "standard", "minutes": 240, "except": "storyteller",
@@ -35,11 +36,17 @@ def call(game, tool, timeout=120, **p):
     """One bridge call through Windows python (the bridge binds Windows loopback) -> the reply dict, or {"_error": why}."""
     sh = ('eval "$(python3 game_instance.py env %s)" && export PATH="$PATH:%s" && python.exe rimbridge_client.py '
           '--call "$1" --json "$2" --yes-i-know-this-is-live --timeout %d' % (game, WINDOWSAPPS, timeout))
-    try:
-        r = subprocess.run(["bash", "-c", sh, "call", tool, json.dumps(p)], capture_output=True, text=True, errors="replace",
-                           timeout=timeout + 60, cwd=UTILS)
-    except (OSError, subprocess.SubprocessError) as e:
-        return {"_error": "%s: %s" % (tool, e.__class__.__name__)}
+    for again in (True, True, True, False):
+        try:
+            r = subprocess.run(["bash", "-c", sh, "call", tool, json.dumps(p)], capture_output=True, text=True, errors="replace",
+                               timeout=timeout + 60, cwd=UTILS)
+        except (OSError, subprocess.SubprocessError) as e:
+            return {"_error": "%s: %s" % (tool, e.__class__.__name__)}
+        # WSL lost this call before python.exe began (its own words, no output): it never reached the game, so it is made again.
+        # A call that answered anything is never made again: the game may have done it.
+        if not (again and r.returncode and not r.stdout.strip() and "UtilAcceptVsock" in r.stderr):
+            break
+        time.sleep(LOST_WAIT_S)
     out = r.stdout + r.stderr
     m = re.search(r"(?m)^\{", out)
     if m:
