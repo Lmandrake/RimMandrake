@@ -246,7 +246,7 @@ def procs():
 # --- the copy, both ways --------------------------------------------------------------------------------------------
 def _kept_here(rel):
     top = rel.split("/", 1)
-    return (len(top) > 1 and top[0] in SKIP_DIRS) or (len(top) == 1 and top[0].startswith(SKIP_FILES))
+    return (len(top) > 1 and top[0] in SKIP_DIRS) or top[0].startswith(SKIP_FILES)
 
 
 def local_files():

@@ -188,7 +188,7 @@ def fresh():
             os.kill(k["keeper"]["pid"], signal.SIGKILL)
         except OSError:
             pass
-    for f in ("up", "calls.log", "home/lease"):
+    for f in ("up", "calls.log", "home/lease", "home/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -297,7 +297,10 @@ def t_a_start_of_another_rimworld_version_is_refused():
 
 def t_a_start_copies_only_what_changed():
     fresh()
-    text = up()
+    claim()
+    write(os.path.join(J, "DRIVER_LOCK.json.queue", "waiter.json"), "{}")
+    rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+    check(rc == 0 and "bridge up" in text, "NomadH1 starts", text)
     rw = os.path.join(BOX, "rw")
     check(read(os.path.join(rw, "game/Mods/Mine/a.xml")) == "one" and "copied" in text, "the first start copies the game", text)
     have = {os.path.relpath(os.path.join(d, f), rw) for d, _s, fs in os.walk(rw) for f in fs}
@@ -366,7 +369,10 @@ def t_no_hold_no_game_on_the_mac():
     check(until(lambda: os.path.exists(held), 40) and mac() == (True, True), "a run holds and starts it", mac())
     os.killpg(p.pid, signal.SIGKILL)
     p.wait()
-    check(until(lambda: mac() == (False, False)), "a holder that is killed leaves nothing running", mac())
+    check(until(lambda: mac() == (False, False) and N._load(N.SESSION) is None)
+          and not os.path.exists(os.path.join(BOX, "home/guard.log")),
+          "a holder that is killed leaves nothing running (stopped by the keeper, not the guard)",
+          (mac(), N._load(N.SESSION), read(os.path.join(BOX, "home/guard.log"))))
     fresh()
     up()
     away(True)
@@ -374,7 +380,10 @@ def t_no_hold_no_game_on_the_mac():
     check(r["ok"] and "COULD NOT LOOK" in r["line"] and "guard" in r["line"] and not os.path.exists(GI.lock_path("j")),
           "an away Nomad does not hold the lock", r["line"])
     away(False)
-    check(until(lambda: mac() == (False, False)), "and the game ends when Nomad is back", mac())
+    check(until(lambda: mac() == (False, False) and N._load(N.SESSION) is None)
+          and not os.path.exists(os.path.join(BOX, "home/guard.log")),
+          "and the game ends when Nomad is back (stopped by the keeper, not the guard)",
+          (mac(), N._load(N.SESSION), read(os.path.join(BOX, "home/guard.log"))))
 
 
 def t_the_guard_stops_the_game_when_archmagi_is_gone():
