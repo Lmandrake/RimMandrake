@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1798084771.8147142,
+ "last_act_at": 1798132463.8448653,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -109,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1338,
+ "rev": 1340,
  "schema": 1,
- "sent_at": 1798085493.870475,
- "sent_at_utc": "2026-12-24T04:11:33Z",
+ "sent_at": 1798133214.34855,
+ "sent_at_utc": "2026-12-24T17:26:54Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1194,6 +1194,28 @@
    "scope": "family:walk_look",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
+  },
+  {
+   "act": "ct_001339",
+   "at_pacific": "2026-12-24 09:14:20 AM PST",
+   "date": "2026-12-24",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a\", \"why\": \"the user's walk, about 9:45 AM PST Dec 24\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1798218860.3961506, \"started_at\": 1798132460.3961506, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:a\"], \"missing\": [\"what\", \"expected_end\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:a",
+   "until": 1798218860.3961506,
+   "why": "the user's walk, about 9:45 AM PST Dec 24"
+  },
+  {
+   "act": "ct_001340",
+   "at_pacific": "2026-12-24 09:14:23 AM PST",
+   "date": "2026-12-24",
+   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user's walk, about 9:45 AM PST Dec 24\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1798218863.8448653, \"started_at\": 1798132463.8448653, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\", \"expected_end\", \"ages_out\"]}}",
+   "layer": "control",
+   "said": null,
+   "scope": "game:b",
+   "until": 1798218863.8448653,
+   "why": "the user's walk, about 9:45 AM PST Dec 24"
   },
   {
    "act": "ct_001172",
