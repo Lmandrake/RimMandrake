@@ -344,6 +344,8 @@ def t_shadow_names_the_gemini_whole_job_destination():
 
 
 def t_gemini_room_does_not_reopen_steve_claude_route():
+    import control as C
+    import control_snapshot
     import gemini_lane
     import test_process
     import whole_jobs
@@ -358,8 +360,12 @@ def t_gemini_room_does_not_reopen_steve_claude_route():
             patch.object(R.LD, "host_load", return_value=R.PR.value({"load": 20, "cores": 18})), \
             patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
             patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+            patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+            patch.object(R.CL, "desktop_landed", return_value={}), \
             patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")), \
             patch.object(test_process, "under_test", return_value=False), \
+            patch.object(C, "test_process", return_value=True), \
+            patch.object(control_snapshot, "use_snapshot", return_value=False), \
             patch.object(whole_jobs, "read_room", return_value=dict(load=2, cores=18)):
         s["machines"] = R.machines_of(dispatch, dict(machine_load_per_core=1), None, None, NOW, s["errors"])
     claude, gemini = R.plan(s)
@@ -758,6 +764,8 @@ def t_gemini_overflow_goes_to_guardian_up_to_its_own_slots():
             return {r["item"]: r for r in R.plan(s)}["LIST"], s["machines"]
 
         row, _ = plan_for([])
+        check.assertEqual(row["machine"], R.ARCH, row)
+        row, _ = plan_for([R.STEVE, R.STEVE])
         check.assertEqual(row["machine"], R.ARCH, row)
         row, _ = plan_for([None])
         check.assertEqual((row["provider"], row["machine"], row["account"]), ("Gemini", R.STEVE, "agy"), row)
@@ -1582,6 +1590,8 @@ def t_reachable_machine_carries_load_and_line():
     """RIMMANDRAKE_FIND_WHY_ROUTER_READS_NO_LOAD_ON_STEVEDESKTOP: SteveDesktop's machine row carries numeric load and
     load_line (from live host_load when not under test, or from dispatch machine_reading / codex fallback), so a pinned
     hand launch under waiting_policy is admitted rather than refused 'COULD NOT LOOK: machine load or machine line'."""
+    import control as C
+    import control_snapshot
     import gemini_lane
     import test_process
     import whole_jobs
@@ -1626,6 +1636,8 @@ def t_reachable_machine_carries_load_and_line():
             patch.object(R.CL, "desktop_landed", return_value={}), \
             patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")), \
             patch.object(test_process, "under_test", return_value=False), \
+            patch.object(C, "test_process", return_value=True), \
+            patch.object(control_snapshot, "use_snapshot", return_value=False), \
             patch.object(whole_jobs, "read_room", return_value=dict(why="Gemini CLI or sign-in marker is missing")):
         machines_live = R.machines_of(stale_dispatch, cfg, {"live": "steven"}, None, NOW, errors_live)
     check.assertEqual(machines_live[R.STEVE]["load"], 6.25, machines_live[R.STEVE])

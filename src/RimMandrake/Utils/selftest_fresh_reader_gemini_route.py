@@ -128,6 +128,14 @@ class RouteCases(Fixture):
         record, = self.sealed()
         self.assertEqual(record["reader"], {"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
 
+    def test_the_sealed_record_omits_machine_when_the_route_names_this_machine(self):
+        import machine_route as MR
+        self.machine = MR.ARCH
+        with patch.object(MR, "this_machine", return_value=MR.ARCH):
+            self.read(closed={"codex": CODEX_SPENT})
+        record, = self.sealed()
+        self.assertEqual(record["reader"], {"provider": "Gemini", "model": "gemini-4-neon-high"})
+
     def test_with_gemini_spent_the_read_takes_the_codex_route(self):
         out, asked, ran = self.read(closed={"gemini": GEMINI_SPENT})
         self.assertEqual(out, 0)
@@ -394,7 +402,9 @@ class GeminiTransport(Fixture):
         self.assertEqual(argv[0], "ssh")
         self.assertIn(MR.PROBE_TARGET[MR.STEVE], argv)
         self.assertIn(G.GUARDIAN_ROOM_BASE + "/rm-gemini-room-", argv[-1], "never on Guardian's hard disk")
-        self.assertIn(MR.PROBE_TARGET[MR.ARCH], read(MR.STEVE, MR.ARCH))
+        arch_argv = read(MR.STEVE, MR.ARCH)
+        self.assertIn(MR.PROBE_TARGET[MR.ARCH], arch_argv)
+        self.assertNotIn(G.GUARDIAN_ROOM_BASE, arch_argv[-1], "Archmagi uses its own room base, not Guardian's")
         for here, machine in ((MR.ARCH, MR.ARCH), (MR.STEVE, MR.STEVE), (MR.ARCH, None), (MR.STEVE, None),
                               (MR.ARCH, "Work Desktop")):
             self.assertEqual(read(here, machine)[0], "/x/agy", (here, machine))
@@ -520,6 +530,21 @@ class GeminiRepair(unittest.TestCase):
         with self.assertRaises(B.CouldNotLook) as raised:
             G.parse_reply(subprocess.CompletedProcess([], 0, reply, ""))
         self.assertIn("quota", str(raised.exception))
+
+    def test_a_record_naming_this_machine_repairs_locally_when_agy_is_here(self):
+        import machine_route as MR
+        self.RECORD = dict(self.RECORD, reader={"provider": "Gemini", "model": "gemini-4-neon-high", "machine": MR.STEVE})
+        seen = []
+
+        def runner(argv, **kw):
+            seen.append(argv)
+            reply = json.dumps({"conversation_id": "conv-7", "status": "SUCCESS", "response": "b" * 40})
+            return subprocess.CompletedProcess(argv, 0, reply, "")
+
+        with patch.object(MR, "this_machine", return_value=MR.STEVE):
+            out, _ = self.repair(runner, agy="/x/agy")
+        self.assertEqual(out, "REPAIRED")
+        self.assertEqual(seen[0][0], "/x/agy")
 
 
 class GeminiPatchBack(unittest.TestCase):

@@ -116,11 +116,17 @@ class SteeringRetries(unittest.TestCase):
 
     def test_gemini_arch_slots_read_store(self):
         import list_dispatch as LD
+        from gemini_lane import WORK_DESKTOP
+        from whole_jobs import STEVE
         cfg = {"codex_lane": {"gemini_max_live": 9}}
         state = {"items": {"held": {"state": "sent", "kind": "gemini", "host": None}}}
         fx = {"desktop_landed": lambda: {}}
         self.value("ticket_lane.gemini_max_live", 1)
         self.assertIn("full", LD.gemini_slots_full(state, "Archmagi", fx) or "")
+        self.assertIsNone(LD.gemini_slots_full(
+            {"items": {"g": {"state": "sent", "kind": "gemini", "host": STEVE},
+                       "w": {"state": "sent", "kind": "gemini", "host": WORK_DESKTOP}}},
+            "Archmagi", fx))
         self.value("ticket_lane.gemini_max_live", 2)
         self.assertIsNone(LD.gemini_slots_full(state, "Archmagi", fx))
         self.value("ticket_lane.gemini_max_live", 0)
