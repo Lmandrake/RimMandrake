@@ -51,8 +51,8 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_the_scald.md` | The Scald, the boiling sea | written |
 | `biome_greentide.md` | The Greentide | written |
 | `biome_fever_wood.md` | The Fever Wood | written |
-| `biome_miasma.md` | The Miasma | owed |
-| `biome_the_sump.md` | The Sump | owed |
+| `biome_miasma.md` | The Miasma | written |
+| `biome_the_sump.md` | The Sump | written |
 | `biome_webwork.md` | The Webwork | owed |
 | `biome_cauldron.md` | The Cauldron | owed |
 | `biome_contagion.md` | The Contagion | owed |

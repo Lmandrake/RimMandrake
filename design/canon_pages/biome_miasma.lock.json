@@ -1,0 +1,153 @@
+{
+ "page": "biome_miasma.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A stinking, beautiful nursery where the sea dumps everything. Rot is power, and every surge brings orphans.\" [DESIGN:32-33]",
+   "sources": {
+    "DESIGN:32-33": {
+     "file": "design/concepts/Miasma/design.md",
+     "text": [
+      "> *\"A stinking, beautiful nursery where the sea dumps everything. Rot is power, and every surge brings orphans.\"*",
+      "> (owner, by card, 2026-10-20)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Out of darkness, possibility. Out of muck and stink, rebirth... maybe.\" [DESIGN:35-36]",
+   "sources": {
+    "DESIGN:35-36": {
+     "file": "design/concepts/Miasma/design.md",
+     "text": [
+      "> *\"Out of darkness, possibility. Out of muck and stink, rebirth... maybe. It's being worked out.\"*",
+      "> (owner, `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) header)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its plants are all strangely beautiful and a little sick to look at. The rainbow blooms are very beautiful and hopeful. [WORDS:10-12]",
+   "sources": {
+    "WORDS:10-12": {
+     "file": "/home/mandrake/hansolo/concepts/Miasma/WORDS.md",
+     "text": [
+      "- 2026-09-23, on the plants (`design.md`): \"These plants should all be strangely beautiful but also a little",
+      "  sick looking.\"",
+      "- 2026-09-23, on the rainbow blooms (`design.md`): \"VERY beautiful and hopeful\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Abundance forces hard choices: there is more of worth than a crew can take. [WORDS:15]",
+   "sources": {
+    "WORDS:15": {
+     "file": "/home/mandrake/hansolo/concepts/Miasma/WORDS.md",
+     "text": [
+      "- 2026-11-10 (`design.md`): \"Abundance forces difficult choices: there are competing worthwhile opportunities.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The stranded young are an event, not the centre of the biome. A crew does not have to rescue them. [WORDS:13-14]",
+   "sources": {
+    "WORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/Miasma/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the orphans (`design.md`): \"the colony doesn't HAVE to rescue them, this was supposed to just",
+      "  be an event, not the center of the whole biome.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a salt-crusted forest of mangal trees on stilt roots stands in brackish channels between a dying sea and the rivers that feed it, under a green-gold haze of its own breath. It has never rained here. The sea's whole cast has crowded into this fringe to breed, so the water boils with young; the mud is the planet's compost heap at fever heat, and the air makes people sick. Something vast lives in the shallows, and its children wash up at the crew's feet. [DESIGN:38-43] [DESIGN:52-53]",
+   "sources": {
+    "DESIGN:38-43": {
+     "file": "design/concepts/Miasma/design.md",
+     "text": [
+      "A salt-crusted forest of mangal trees on stilt-roots, standing in brackish channels between a dying sea and the",
+      "rivers that feed it, *\"under a green-gold haze of its own breath.\"* It has never once rained here. *\"Everything",
+      "ends up here: the water, the sins it carries, and the life running from the salt.\"* The sea is being pickled in",
+      "its own basin and its whole roster has crowded into this fringe to breed, so the water boils with young. *\"The",
+      "record density is not abundance. It is refugee crowding.\"* The ground *\"crawls with little armoured scuttlers that",
+      "everything eats.\"* The mud is *\"the planet's compost heap at fever heat\"*, and the air makes people sick."
+     ]
+    },
+    "DESIGN:52-53": {
+     "file": "design/concepts/Miasma/design.md",
+     "text": [
+      "know what a salvage beach is. What they do not know is mud, brine, fever, a food chain that clicks, or the size of",
+      "the thing in the shallows whose children keep washing up at their feet with a price on them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: flotsam after every surge: timber, brined frames and tanks, loose goods. [VISIT:32]",
+   "sources": {
+    "VISIT:32": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Miasma | Flotsam after every surge: *\"timber, brined frames and tanks, loose goods. The reason to come.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): silver for a stranded young, and what that cost; scuttler meat, clean delta loam, salt and silt; thessamor wood; liliana silk; sarrash cloth; sharpshrimp chitin. [DESIGN:252-255]",
+   "sources": {
+    "DESIGN:252-255": {
+     "file": "design/concepts/Miasma/design.md",
+     "text": [
+      "- **Silver for a stranded young,** and what it cost.",
+      "- **Scuttler meat, delta loam** (clean, fertile soil from the sickest ground), **delta salt, delta silt.**",
+      "- **Thessamor wood** from the mangals; **liliana silk** (his moth of 2026-10-08, which *\"never stops\"* spinning)",
+      "  and eggs; **sarrash cloth**; **sharpshrimp chitin**."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: special buyers who come for a baby; rage over the whole map when a mother dies; tame babies that work; power from rotting food, and with it the marsh fungus for cooking; the five strange traits; the Recall rite. [OFF:23-24]",
+   "sources": {
+    "OFF:23-24": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** special buyers who come for a baby; map-wide rage when a mother dies; tame babies that work; power from rotting food (the decay cell, its research, and the bed a spent cell becomes); the five strange traits; the Recall rite.",
+      "- **Falls with the decay cell:** marsh fungus for cooking. He left it unticked, but the card said that it needs the rot power."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the mother never forgives a sale; the perfume still, balm and glaze; karrobel compost; fever that changes a person; fever from the swarm (an idea); siezer and lockjaw; the acid spit of the lastvine; healing by sharpshrimp; and the bed that turns bodies to bones and a named skull. [OFF:25-26]",
+   "sources": {
+    "OFF:25-26": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** mother never forgives a sale; perfume still, balm and glaze; karrobel compost; fever that changes you; fever from the swarm (an idea, not built); siezer and lockjaw; lastvine acid spit; sharpshrimp healing.",
+      "- **Stays, needs a new home:** the bed that turns bodies to bones and a named skull. He left it unticked, but its bed came from the spent decay cell."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): every tree stands where the sea once stopped. A surge comes in, stands and goes home, and leaves its drift along the edge: wrack, goods, salt and seed. Blooms come up on the drift in days, and in years the edge is a row of trees. [DEEP:50-54]",
+   "sources": {
+    "DEEP:50-54": {
+     "file": "/home/mandrake/hansolo/concepts/Miasma/DEEP_PASS.md",
+     "text": [
+      "**Every tree stands where the sea once stopped.**",
+      "",
+      "The sea sows its own high-water mark (`how_the_sea_plants_a_line.png`). A surge comes in, stands, and goes home.",
+      "Along the edge where it stood it leaves its drift: wrack, goods, salt and seed. The rainbow blooms come up on that",
+      "drift within days. Some of the seed is tree seed, and in years the edge is a row of trees. The roots hold silt, so"
+     ]
+    }
+   }
+  }
+ ]
+}

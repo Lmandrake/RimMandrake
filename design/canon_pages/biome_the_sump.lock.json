@@ -1,0 +1,262 @@
+{
+ "page": "biome_the_sump.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every action.\" [DESIGN:39-40]",
+   "sources": {
+    "DESIGN:39-40": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "> *\"Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every",
+      "> action.\"* (owner, typed, 2026-10-20: the experience line)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It rewards players who enjoy a dirty, messy, idiosyncratic camp and frustrates those who want things neat. The peoples that fit it are the Junkers, the Jawa, the deep tribes and Blackstar. [WORDS:9-11]",
+   "sources": {
+    "WORDS:9-11": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-24, on who feels at home here (`design.md`): \"should reward players who enjoy their colony being",
+      "  dirty, messy, idiosyncratic. It should frustrate players who want neat, tidy, controlled. The world factions",
+      "  that align with that are junkers, Jawa, deep tribes, black star.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Jawa are immune to mess. The others live with it and suffer. [WORDS:12-13]",
+   "sources": {
+    "WORDS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-24 (typed), on mess (`design.md`): \"Jawa should be immune from messes. The others just live with it",
+      "  and suffer.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No rain and no snow fall here. [WASTEWORDS:10]",
+   "sources": {
+    "WASTEWORDS:10": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-17 03:35Z (ledger, EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS): \"Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Fuel can be made from tar, but slowly and foully: tar oozes from the joints of the pipes. [WORDS:20-21]",
+   "sources": {
+    "WORDS:20-21": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-02, on fuel from tar (`design.md`): \"Yes, but it's slow and gross. Tar oozes out of the pipe joints.",
+      "  Only slowly produces chemfuel.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dig gives fossils, old technology, dead bodies with their gear whole, and objects rich in story, and things of the Assailants and the Forgotten Arsenal. Only truly ancient machines or Assailants are found alive in it; no normal life survives the tar. [WORDS:22-26]",
+   "sources": {
+    "WORDS:22-26": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-02, on the dig (`design.md`): \"Superb! The loot table is the fun part. Draw from fossils but also",
+      "  sealed alien eggs, technology, dead bodies with equipment intact, and story-rich objects. And of course",
+      "  Assailant and Forgotten Arsenal aspects.\"",
+      "- 2026-09-24 (typed), which limits the line above (`design.md`): \"Only truly ancient machines or assailants. No",
+      "  normal life can survive otherwise.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Now and then the Sump belches a huge mass of tar over the ground near it. Creatures that eat tar run toward the belch. [WORDS:27-30]",
+   "sources": {
+    "WORDS:27-30": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-24 (typed), on the belch (`design.md`): \"just belches a huge amount of tar out all over the local",
+      "  terrain\"",
+      "- 2026-09-02, on the same event (`design.md`): \"Superb vile shock. Add creatures that consume tar too and run",
+      "  towards these events/moments.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Solvent thrown into the pit wakes the beast at once, in a killing rage. One raid on the hives gives plenty of solvent. [WORDS:31-32] [WORDS:18-19]",
+   "sources": {
+    "WORDS:31-32": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-02, on solvent in the pit (`design.md`): \"Throwing solvent into the pit should INSTANTLY wake the",
+      "  beast in Manhunter.\""
+     ]
+    },
+    "WORDS:18-19": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- on solvent from the hives (`design.md`): \"one raid should give you a lot. Not meant as a starvation",
+      "  mechanism.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Burning tar burns like ordinary fire, with thick toxic smoke that hides, stinks, and stings eyes and lungs. [WORDS:37-38]",
+   "sources": {
+    "WORDS:37-38": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-09-02, on burning tar (`design.md`): \"Not kill outright, just burns like normal fire. But yes, toxic",
+      "  thick smoke that obscures and produces coughing and stinging eyes and stink.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When a camp must be left, the people escape with the goods that the player chooses; the buildings are lost. [WORDS:33-34]",
+   "sources": {
+    "WORDS:33-34": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on what an evacuation saves (`design.md`): \"People and chosen goods: everyone escapes",
+      "  and he picks which valuable stores to carry; buildings are lost.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Glasswalk resists tar and never needs cleaning, but it is slippery: nobody walks on it at full speed. [WORDS:16-17]",
+   "sources": {
+    "WORDS:16-17": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- typed, on glasswalk (`design.md`): \"resistant to the tar but ... slippery so you can't walk full speed ever",
+      "  but don't have to clean them anymore.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sump mouse has huge paws and is more alien than a mouse. [WORDS:35-36]",
+   "sources": {
+    "WORDS:35-36": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/WORDS.md",
+     "text": [
+      "- 2026-10-05, on the mouse's art (`design.md`): \"Great idea and I love the huge paws, but make it less",
+      "  mouse-like and more alien please. Can still call it a sump mouse.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]",
+   "sources": {
+    "DESIGN:34-37": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "The planet's oil sump: the lowest basin on Ash'karr, just past the terminator on the night side, filled by every",
+      "slow black flow off the twilight slopes for geological time. Flat black pools and cooled glassy sheets under",
+      "permanent dusk, ringed with low waxy plants that feed on the tar instead of a sun that never comes up. It is cold,",
+      "it is dry (no rain, no water of any kind: *\"the only liquid is tar\"*), and it reeks for miles."
+     ]
+    },
+    "DESIGN:42-43": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "The sheet's handle for it is **the trap that remembers**: *\"The tar takes slowly, keeps perfectly, and sells it all",
+      "back to whoever digs.\"* Its rule of thumb is five words long: *\"Mice run the black; where they won't, you don't.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: fuel cracked from tar at the refinery that the crew finds, a richer source; with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]",
+   "sources": {
+    "VISIT:38": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Sump | Fuel cracked from tar at the found refinery, the richer source; with bitumen, pitch and glasswalk for the ship's decks. | design | 0.1.0 | richer (tar) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A barrel of tar is cargo like any other: the ship should be full of strange goods. [DESIGN:391-393]",
+   "sources": {
+    "DESIGN:391-393": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "- **A barrel of tar.** His note on the cuisine proposal's preservation row: *\"now we know why we want to go to the",
+      "  salt flats, or the tar pits, or sand dunes. Let's make everything salvageable commodities! The ship should be",
+      "  absolutely full of weird stuff. I love the idea of piles of sand in a box, or a barrel of tar.\"* Tar by the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): solvent and seepwax; tar-cured hide and glassy black leather; a cage of sump mice, a living detector of tar; and a disarmed trap of the old wars. [DESIGN:385-390]",
+   "sources": {
+    "DESIGN:385-390": {
+     "file": "design/concepts/TheSump/design.md",
+     "text": [
+      "- **Solvent and seepwax.** The acid that cleans tar also cleans it anywhere else the crew meets it.",
+      "- **Tar-cured hide and glassy black leather,** thrummel chitin, skellarn leg-spines *\"prized for awls\"*.",
+      "- **A cage of sump-mice.** The owner ruled them tameable, cheap and easy: *\"a living tar-detector a caravan",
+      "  carries.\"*",
+      "- **Whatever the kethrel was wearing.**",
+      "- **A disarmed trap** of the old wars, intact."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: natural flames that teach the craft of tar gas (it is learned by ordinary research); random slips on tar glass; duckboards; two Jawa stuck in one hole (the simple false floor stays); the rites Mob'Unloo's Price and the Sinking; the re-paving of the Ashfall Road. [OFF:51]",
+   "sources": {
+    "OFF:51": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** natural flames that teach the tar gas craft (normal research only); random slips on tar glass; duckboards; two Jawa stuck in one hole (the simple false floor stays); the rites Mob'Unloo's Price and the Sinking; re-paving the Ashfall Road."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: food sealed in tar; tar gas and its chemistry; the warbling lamp; solvent that wakes the beast; extra habits of the animals; a visiting giant; the tar moat with its fuse post; the capstan turret and the study of its joint; the salvage winch; the capstan rescue tow. [OFF:52-53]",
+   "sources": {
+    "OFF:52-53": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** food sealed in tar; tar gas and its chemistry; warbling lamp; solvent wakes the beast; extra animal habits; visiting giant.",
+      "- **Stays, with no tick on the question:** tar moat with fuse post; capstan turret and its joint study; salvage winch; capstan rescue tow."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): tar that moves stays liquid, and tar that stands still sets. The whole basin creeps round and inward to the Deep Black, a hand's breadth a year. So the black is banded like stirred ink: a band that moves is a current of wet tar, and a band that has stood still is set ground that bears a person, a wall and a ship. [DEEP:55-60]",
+   "sources": {
+    "DEEP:55-60": {
+     "file": "/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md",
+     "text": [
+      "Tar that moves stays liquid. Tar that stands still sets. The whole basin creeps round and inward to the Deep",
+      "Black, a hand's breadth a year, and always the same way round.",
+      "",
+      "So the black is banded like stirred ink. A band that still moves is **a current**: wet tar, shallow at its edges",
+      "and in the outer turns, with a deep middle in the inner turns. A band that has stood still is **a reach**: set",
+      "ground that bears a person, a wall and a ship. All the bands wind in to the eye, and every current ends in it."
+     ]
+    }
+   }
+  }
+ ]
+}
