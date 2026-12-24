@@ -370,12 +370,20 @@
    }
   },
   {
-   "statement": "Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest. [GODS:925]",
+   "statement": "Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. No authored ending is in the game now. [GODS:925] [CAMPAIGN:92-94]",
    "sources": {
     "GODS:925": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    },
+    "CAMPAIGN:92-94": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape; authored endings (the god-map roads) are v2."
      ]
     }
    }

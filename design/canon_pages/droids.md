@@ -36,7 +36,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The found droid
 
 - The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then the repair shop; then the build bench; then droids as a working crew. [DWORDS:11-15]
-- A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. A wipe is forced only by heavy damage to memory. [DWORDS:18]
+- A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. Only manners are left when its memory is so damaged that it needs a wipe. [DWORDS:18]
 - A droid can be as rich as a colonist and richer: real skills, leanings and perks that can be had no other way, hooks into odd turns of plot, deep knowledge of trade with one faction or of one technology. [DWORDS:18]
 - Most finds are parts. Many droids are dead, and about one in four can wake. [DWORDS:21]
 - The first droid of the game is a labour droid that nobody wants. [DWORDS:23]

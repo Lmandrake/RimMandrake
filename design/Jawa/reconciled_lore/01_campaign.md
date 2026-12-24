@@ -28,7 +28,7 @@ expedition crossing an unexplored world.
 Land → choose objectives → temporary camp → explore → gather → improve the ship
 → enemy pressure rises → **decide what to leave behind** → launch → repeat. The
 permanent colony lives aboard; planetary camps are disposable. Small crew
-(~3–8). No tile is self-sufficient (the four-axis terrain schema, `02_world.md`)
+(about 5 to 7: picked by the Conductor, 2026-12-23). No tile is self-sufficient (the four-axis terrain schema, `02_world.md`)
 — the slices only add up if you keep moving, *which is the campaign*.
 
 ## The pillars

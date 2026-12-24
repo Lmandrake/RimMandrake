@@ -18,7 +18,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, true hardwood, from a felled greatbole only; and food, more than at any other stop. [VISIT:28]
 - PROPOSED (the design): greenwood, weak and smoky and beyond counting, which the desert buys by the crawler-load; resin for sealing and lacquer; the stellock lace, as knowledge; and tame grazers. [DESIGN:309-316]
 
 ## What he switched off, and what stays

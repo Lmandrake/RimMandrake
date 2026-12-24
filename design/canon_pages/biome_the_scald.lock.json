@@ -126,7 +126,18 @@
    }
   },
   {
-   "statement": "Only here: pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. The herd is also the Scald's signature. [VISIT:45]",
+   "statement": "The signature is the herd. [VISIT:45]",
+   "sources": {
+    "VISIT:45": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Scald | Pigment mat, gathered behind the herd: the raw stuff of deepfire, the luminous pigment. The herd is also the Scald's signature (his card of 2026-11-20). | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]",
    "sources": {
     "VISIT:45": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

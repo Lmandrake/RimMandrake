@@ -18,7 +18,8 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 
 ## What a crew takes away
 
-- Only here: pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. The herd is also the Scald's signature. [VISIT:45]
+- The signature is the herd. [VISIT:45]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, pigment mat, gathered behind the herd, the raw stuff of deepfire, the luminous pigment. [VISIT:45]
 - PROPOSED (the design): steel from the thurlsponge; wrecks cooked clean; a catch that comes up cooked; and small keepsakes (kettlewick collars, glass spires, karrash shell, ekkel knots). [DESIGN:341-346]
 
 ## What he switched off, and what stays

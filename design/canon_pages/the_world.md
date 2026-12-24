@@ -14,7 +14,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
-- A low sun is weaker and throws long shadows. A high sun is stronger, and only a roof or a parasol gives shade under it. [RULINGS:77]
+- A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:77] [BIOMES:147]
 - Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never cools the air. [RULINGS:79]
 - Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]
 - Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
@@ -49,9 +49,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## The start
 
-- The opening map is the Hutt scrap yard where the ship lies. From there the player flies to any tile. [OWNER:13244] [OWNER:13246]
+- The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]
 - The opening map must be accurate to the lore. [OWNER:13246]
-Where the yard is, and whether the game has a fixed first landing, is not settled: `OPEN_CONFLICTS.md`, "The start site".
+Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "The start site"): the yard is Zeddo's Yard on tile 17007, and the game has no fixed first landing.
 
 ## Keys
 

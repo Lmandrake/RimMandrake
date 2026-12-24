@@ -12,7 +12,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Each faction holds its own technology, and its gates open on goods from that faction. Beside those are common technology, the Jawa's own specialities, and things that only the ship can release. [FWORDS:12-14]
 - Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]
 - Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
-- Feuds between factions that their stories name are fiction only; the game has no mechanism for them. [FACTIONS:208-210]
+- Feuds between factions that their stories name are fiction only: the game has no mechanism for them, and none is to be invented. [FACTIONS:208-210]
 - No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
 - The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
@@ -30,9 +30,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## The Hutt Cartel
 
-- Wealthy, decentralised, transactional; a cutthroat place. The eight palaces of the greater Hutts each stand beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]
-- Each palace is named for its lord: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Mokka's palace has no well. [FACTIONS:44-48] [FWORDS:90]
-- The eleven lesser holdings hold no water and sell a service: tolls, markets, kennels, waystations, vaults, the casino, the spicehouse. [FACTIONS:47-50]
+- Wealthy, decentralised, transactional; a cutthroat place. A palace of a greater Hutt stands beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]
+- The greater Hutts are eight: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Four of them have a palace on the frozen world, named for its lord: Gorga, Hurgo, Rulla and Mokka. Mokka's palace has no well. [FACTIONS:43-47] [FWORDS:90] [SEATS:27] [SEATS:29-30] [SEATS:80]
+- The other eight Hutt holdings hold no water and sell a service: Vexxa's Casino and Spicehouse, Hurgo's Kennels and Waystation, Zeddo's Toll and Station, Bloatu's Market, Norba's Vault. [FACTIONS:47-50] [SEATS:28] [SEATS:73-79]
 - They own the only door off the world that is not Imperial. [FACTIONS:50-52]
 - The clan stole the ship from their yard. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54]
 - They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]
@@ -61,7 +61,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The Free Droid Enclaves
 
 - Battle droids who woke and decided that they belong to themselves. All are escaped droids. They repair each other and cannot build more. [FACTIONS:89-90] [FWORDS:181-183]
-- One group lives in the Rust Cathedral: fouling it, worshipping it, building more, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]
+- One group lives in the Rust Cathedral: fouling it, worshipping it, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]
 - The other fled into the cold dark of the night side. They make fuel and sell it to the Junkers through long pipes that they must keep running, and it feels to them like having a master again. [FWORDS:151-154]
 - A restraining bolt is slavery to them: every bolt the clan uses, on any droid, costs their goodwill. Wiping a memory is worse to them than killing. [FWORDS:146-147] [FACTIONS:92-93]
 - They do not raid the clan unless it is in their territory and already their enemy. [FWORDS:26]
@@ -91,7 +91,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The Ascendant Helix
 
 - A small, very rich gene cult: the body is a rough draft. It does not raid; it retrieves. It sits on the weapon's biomes because the living residue there is the only specimen left of the Assailant's craft. [FACTIONS:139-143]
-- Refused by the woken Rakata, they turn to what destroyed them: "If you will not share your wisdom and power, then I will learn from what destroyed you." [FACTIONS:150-153]
+- Refused by the woken Rakata, they turn, after the Reclamation fails, to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." [FACTIONS:150-153]
 - Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
 - At the Ashfall Research Base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
@@ -132,3 +132,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
+| SEATS | `world/_final/live_settlements.csv` |

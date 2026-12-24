@@ -9,7 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Every Jawa is male, small and hooded, with ink-black skin and glowing eyes. [CLAN:5-8]
 - Jawa lay eggs. An egg is ruined above 32 °C, and an adult is comfortable to 46 °C, so the clan cannot raise young in the open desert. Eggs need a burrow, a crawler hold or a cooled chamber. [CLAN:17-21]
 - The clan does not recruit. A member is hatched, or is a slave who is loved into the clan. Wim Ateeka was born to another clan, taken as a slave, and made kin that way. [CLAN:26-28] [START:241-242]
-- A slave who is not a Jawa is worked and then sold soon. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
+- A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
 - The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]
 - They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]
 - They keep the body covered. A hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it. [CLAN:49] [OWNER:13341]
@@ -36,7 +36,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Its one relic is the Founding Ion Blaster. [FAITH:3656] [RULED:80]
 - It has no throne speech and no anima tree rite. [LEDGER:4260]
 
-How many live aboard is not settled: `OPEN_CONFLICTS.md`, "How many live aboard".
+Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "How many live aboard"): about 5 to 7 live aboard, and the overflow is fostered out.
 
 ## Keys
 

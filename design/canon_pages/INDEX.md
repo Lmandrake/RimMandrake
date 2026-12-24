@@ -33,7 +33,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 
 ## The biomes
 
-One page for each of the 27 biomes of the painted world, and one for Warscar. Each gives the user's line for the experience, where the biome sits, what a crew meets there, why the ship comes, what he switched off, and what is only proposed.
+One page for each of the 27 biomes of the painted world, and one for the Lantern Deeps, which lie underground and are not on the painted world. Each gives the user's line for the experience, where the biome sits, what a crew meets there, why the ship comes, what he switched off, and what is only proposed.
 
 | page | biome | state |
 |---|---|---|

@@ -16,7 +16,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. Tholin is a richer fuel here. [VISIT:21]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]
+- Tholin is a richer fuel here. [RULES:139]
 - PROPOSED (the design): the fold lamp, as knowledge; a lamp tree dug up and carried, and glowberries; etchcap, a slow and scarce delicacy; and animals: a pack beast, a milker, and a sorter that tidies. [DESIGN:389-392]
 
 ## What he switched off, and what stays
@@ -38,3 +39,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Abyss/WORDS.md` |
 | UMBRA | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Abyss/DEEP_PASS.md` |
+| RULES | `design/RimMandrake/biome_rulings.md` |

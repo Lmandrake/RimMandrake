@@ -298,7 +298,7 @@
    }
   },
   {
-   "statement": "A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. A wipe is forced only by heavy damage to memory. [DWORDS:18]",
+   "statement": "A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. Only manners are left when its memory is so damaged that it needs a wipe. [DWORDS:18]",
    "sources": {
     "DWORDS:18": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",

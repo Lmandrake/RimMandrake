@@ -20,7 +20,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: fuel cracked from tar at the refinery that the crew finds, a richer source; with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]
+- Fuel cracked from tar, at the refinery that the crew finds, is a richer source of fuel. [RULES:139]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, that fuel, with bitumen, pitch and glasswalk for the ship's decks. [VISIT:38]
 - A barrel of tar is cargo like any other: the ship should be full of strange goods. [DESIGN:391-393]
 - PROPOSED (the design): solvent and seepwax; tar-cured hide and glassy black leather; a cage of sump mice, a living detector of tar; and a disarmed trap of the old wars. [DESIGN:385-390]
 
@@ -43,3 +44,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/TheSump/WORDS.md` |
 | WASTEWORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/TheSump/DEEP_PASS.md` |
+| RULES | `design/RimMandrake/biome_rulings.md` |

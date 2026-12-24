@@ -51,18 +51,12 @@
    }
   },
   {
-   "statement": "The first flood is tied to what the player does, not to the calendar. A crew meets the flood on its first stop. [WORDS:15] [VISIT:25]",
+   "statement": "The first flood is tied to what the player does, not to the calendar. [WORDS:15]",
    "sources": {
     "WORDS:15": {
      "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
      "text": [
       "- 2026-09-10, on the first flood (`design.md`): \"tied to player motion, not the calendar\""
-     ]
-    },
-    "VISIT:25": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
-     "text": [
-      "| The Cracked Lands | The flood itself, met on the first stop, and the mud it leaves: *\"Listen for the chimes and farm the mud it leaves.\"* | design | 0.1.0 | |"
      ]
     }
    }
@@ -123,7 +117,7 @@
    }
   },
   {
-   "statement": "Only here: the flood itself, and the fertile mud that it leaves. [VISIT:25]",
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]",
    "sources": {
     "VISIT:25": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

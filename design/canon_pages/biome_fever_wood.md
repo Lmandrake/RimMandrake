@@ -15,7 +15,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: seep-oil, a richer fuel, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]
+- Seep-oil is a richer fuel here. [RULES:139]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, seep-oil, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]
 - PROPOSED (the design): severed tentacle, meat from the one animal that cannot be hunted; nectar; resin medicine, ribbon plumage and potter's clay; and a tame chellow, a bird that goes quiet for water wherever the ship lands. [DESIGN:325-331]
 
 ## What he switched off, and what stays
@@ -36,3 +37,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/FeverWood/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/FeverWood/DEEP_PASS.md` |
+| RULES | `design/RimMandrake/biome_rulings.md` |

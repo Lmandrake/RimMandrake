@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: blue ice, the top grade of water on the planet, which also keeps the hold cold while it lasts. [VISIT:22]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, blue ice, the top grade of water on the planet, which also keeps the hold cold while it lasts. [VISIT:22]
 - PROPOSED (the design): salvage (meteoric metal, wreckage, the gear at the old workings); wax as cargo for as long as the hold stays cold; and a cold-blooded pet, for a crew that can keep a room below freezing. [DESIGN:266-270]
 
 ## What he switched off, and what stays

@@ -1,11 +1,46 @@
 {
  "page": "biome_lantern_deeps.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T06:31:40Z",
+   "changed": [
+    "design/concepts/LanternDeeps/design.md"
+   ]
+  }
+ ],
  "statements": [
   {
-   "statement": "The user's line for it: \"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent.\" [DESIGN:40-41]",
+   "statement": "The ship cannot fly to this biome: it is underground. [WORDS:8-9]",
    "sources": {
-    "DESIGN:40-41": {
+    "WORDS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-12-22 (typed on the card) (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"This is a biome that",
+      "  cannot have the ship fly to it: it's underground\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]",
+   "sources": {
+    "DESIGN:14-19": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *\"Not a",
+      "worldmap biome (owner: 'that was a mistake')\"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot fly to this",
+      "biome, because it is underground** (owner, 2026-12-22: *\"This is a biome that cannot have the ship fly to it: it's",
+      "underground\"*). The ship lands in another biome, a cold nightside **host** with a mouth on its map, and the crew goes",
+      "down from there on foot and on a cable. The landing, the Empire's search and the cold on the hull all belong to that host. In this",
+      "file a *stop* is the crew's visit from the host's map, never a landing in the Deeps. (Forty below is the rule. As built the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The user's line for it: \"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent.\" [DESIGN:43-44]",
+   "sources": {
+    "DESIGN:43-44": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "> *\"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you",
@@ -51,16 +86,16 @@
    }
   },
   {
-   "statement": "The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:53-54] [DESIGN:56-59]",
+   "statement": "The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:56-57] [DESIGN:59-62]",
    "sources": {
-    "DESIGN:53-54": {
+    "DESIGN:56-57": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "Junkers *\"occasionally try and usually fail to get far enough\"*, and today nobody mines here *\"except maybe a very",
-      "rare Junker with a death wish\"* (owner). The crew is that Junker, with a stolen ship idling overhead."
+      "rare Junker with a death wish\"* (owner). The crew is that Junker, and its ship cannot come down to help."
      ]
     },
-    "DESIGN:56-59": {
+    "DESIGN:59-62": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "They are not the first well-equipped party, and not all the dead are miners. His ruling of 2026-09-11 lays the",
@@ -84,9 +119,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:35-38] [DESIGN:43] [DESIGN:49-50]",
+   "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]",
    "sources": {
-    "DESIGN:35-38": {
+    "DESIGN:38-41": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it",
@@ -95,23 +130,23 @@
       "The oldest minds in the caverns cannot move at all, and so they wear what the dead brought down with them.\"*"
      ]
     },
-    "DESIGN:43": {
+    "DESIGN:46": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "> *\"Nobody reaches this place without excellent technology; that is why the caverns are full of it, walking.\"*"
      ]
     },
-    "DESIGN:49-50": {
+    "DESIGN:52-53": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
-      "**Seen from the ship, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down",
+      "**Seen by the crew, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down",
       "here was superbly equipped: exo-suits, droids, power cells, cutting gear. A crew that has spent its life stripping"
      ]
     }
    }
   },
   {
-   "statement": "Only here: lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]",
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]",
    "sources": {
     "VISIT:29": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
@@ -122,9 +157,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:281-283] [DESIGN:287-288]",
+   "statement": "PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]",
    "sources": {
-    "DESIGN:281-283": {
+    "DESIGN:284-286": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "- **Fuel:** cold wax by the crate, kept below freezing all the way home, and the galuush's harvest if the crew",
@@ -132,7 +167,7 @@
       "- **Prenna lace** (the Deep's one cloth) and **puffer tendrils**. No timber, and no other table food as built."
      ]
     },
-    "DESIGN:287-288": {
+    "DESIGN:290-291": {
      "file": "design/concepts/LanternDeeps/design.md",
      "text": [
       "- **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,",

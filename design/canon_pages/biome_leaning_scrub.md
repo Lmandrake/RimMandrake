@@ -17,7 +17,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: free power. A full charge, and whatever the crew builds with a week of power that nobody paid for. It is the power stop. [VISIT:30]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, free power. A full charge, and whatever the crew builds with a week of power that nobody paid for. It is the power stop. [VISIT:30]
 - PROPOSED (the design): scrap from the hoard stands and the nests; raw venom from the dripping stands; sweetline felt; cane, the dead venomvine; pelts and meat; the shed arms of the vissler. [DESIGN:306-321]
 
 ## What he switched off, and what stays

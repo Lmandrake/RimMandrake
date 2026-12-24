@@ -6,7 +6,7 @@
 This is an index, not doctrine — the tier rule and the promotion test live in
 `design/README.md` and are written by hand.
 
-⚠️ **3954 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
+⚠️ **3998 doc(s) carry no `<!-- status: -->` line and show `—` below.** Unmarked is not the same as live: it means nobody has said.
 
 ### `design/`
 
@@ -4005,8 +4005,49 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
+| `OPEN_CONFLICTS.md` | Open conflicts: where two sources disagree and no ruling of the user settles it | — |
 | `TRIAL_2026-12-23.md` | The canon page trial, 2026-12-23: the page did not win | — |
-| `jawa_clan.md` | The Jawa clan: its people, its history, its gods | — |
+| `biome_abyss.md` | The Abyss | — |
+| `biome_auroral_umbra.md` | The Auroral Umbra | — |
+| `biome_blue_desert.md` | The Blue Desert | — |
+| `biome_cauldron.md` | The Cauldron | — |
+| `biome_contagion.md` | The Contagion | — |
+| `biome_cracked_lands.md` | The Cracked Lands | — |
+| `biome_fever_wood.md` | The Fever Wood | — |
+| `biome_gelatinous_slime.md` | The Gelatinous Slime | — |
+| `biome_greentide.md` | The Greentide | — |
+| `biome_grey_sea.md` | The Grey Sea | — |
+| `biome_lantern_deeps.md` | The Lantern Deeps | — |
+| `biome_leaning_scrub.md` | The Leaning Scrub | — |
+| `biome_long_shade.md` | The Long Shade | — |
+| `biome_miasma.md` | The Miasma | — |
+| `biome_pyrelands.md` | The Pyrelands | — |
+| `biome_rust_cathedral.md` | The Rust Cathedral: the place and the mind in it | — |
+| `biome_sleeping_ice.md` | The Sleeping Ice | — |
+| `biome_stillsand.md` | The Stillsand | — |
+| `biome_the_chill.md` | The Chill, the sea of fuel | — |
+| `biome_the_forge.md` | The Forge | — |
+| `biome_the_rot.md` | The Rot | — |
+| `biome_the_scald.md` | The Scald, the boiling sea | — |
+| `biome_the_sump.md` | The Sump | — |
+| `biome_twilight_sea.md` | The Twilight Sea | — |
+| `biome_warscar.md` | Warscar | — |
+| `biome_wastes.md` | The Wastes | — |
+| `biome_webwork.md` | The Webwork | — |
+| `biome_weeping_stones.md` | The Weeping Stones | — |
+| `biomes_overview.md` | Biomes: what is true of all of them | — |
+| `creatures.md` | Creatures: what is true of all of them | — |
+| `deep_history.md` | Deep history: the Rakata, the Assailant, and what still runs | — |
+| `droids.md` | Droids | — |
+| `factions.md` | The thirteen factions | — |
+| `jawa_clan.md` | The Jawa clan: its people, its society, its faith | — |
+| `nine_gods.md` | The nine gods and the Narrator | — |
+| `technology_and_arms.md` | Technology and arms | — |
+| `the_game.md` | The game: what the player plays | — |
+| `the_ship.md` | The ship: The Utinni, born Kolyska | — |
+| `the_story.md` | The story, from the theft on | — |
+| `the_world.md` | The world: Ash'karr and its one sun | — |
+| `trade_fuel_and_water.md` | Trade, fuel, water and food: what the clan lives on | — |
 
 ### `design/concepts/`
 
@@ -5546,7 +5587,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 
 | doc | title | status |
 |---|---|---|
-| `design.md` | The Lantern Deeps: the design, seen from the ship | — |
+| `design.md` | The Lantern Deeps: the design, seen by the crew that goes down | — |
 | `rewrite_choices.md` | The Lantern Deeps: what the rewrite chose, what it lost, and why | — |
 
 ### `design/concepts/LanternDeeps/cleanse/`
@@ -11732,6 +11773,12 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 |---|---|---|
 | `boundary.md` | BOUNDARY: one look at all five games, and a starved HanSolo run moved to the machine with a free one, Design Version 0.1.0 | — |
 
+### `design/specs/2026-12-23-canon-pages-in-use/`
+
+| doc | title | status |
+|---|---|---|
+| `boundary.md` | BOUNDARY: the canon pages reach the workers and stay true (canon_use.py), Design Version 0.1.0 | — |
+
 ### `design/specs/2026-12-23-join-any-big-mod/`
 
 | doc | title | status |
@@ -11743,6 +11790,13 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | doc | title | status |
 |---|---|---|
 | `boundary.md` | BOUNDARY: every MCP server of `.mcp.json` starts where runs start, Design Version 0.1.0 | — |
+
+### `design/specs/2026-12-23-more-test-games/`
+
+| doc | title | status |
+|---|---|---|
+| `NOMAD_TRIAL.md` | Can Nomad run one headless RimWorld 1.7 test game in a container? | — |
+| `boundary.md` | BOUNDARY: the headless games, Design Version 0.1.0 | — |
 
 ### `design/specs/annotated-facing-elevation/`
 

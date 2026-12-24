@@ -1,5 +1,6 @@
 {
  "page": "the_world.md",
+ "repairs": [],
  "statements": [
   {
    "statement": "Ash'karr, \"The Sundered\", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]",
@@ -99,12 +100,24 @@
    }
   },
   {
-   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger, and only a roof or a parasol gives shade under it. [RULINGS:77]",
+   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:77] [BIOMES:147]",
    "sources": {
+    "RULINGS:75": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Model Direct Sun as one planet-wide heat load feeding vanilla felt temperature and vanilla Heatstroke (no new hediff): `felt heat = 55 °C * sin(sun elevation) * weather sun factor * strength dial`."
+     ]
+    },
     "RULINGS:77": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`."
+     ]
+    },
+    "BIOMES:147": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone."
      ]
     }
    }
@@ -389,7 +402,7 @@
    }
   },
   {
-   "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to any tile. [OWNER:13244] [OWNER:13246]",
+   "statement": "The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]",
    "sources": {
     "OWNER:13244": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",

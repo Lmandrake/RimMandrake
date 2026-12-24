@@ -2,22 +2,23 @@
 
 What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
-The ship cannot fly to this biome: it is underground [WORDS:8-9]. The older design describes a stop of the landed ship; that part of it is superseded.
+- The ship cannot fly to this biome: it is underground. [WORDS:8-9]
+- PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]
 
 ## The place
 
-- The user's line for it: "A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent." [DESIGN:40-41]
+- The user's line for it: "A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent." [DESIGN:43-44]
 - A crew brings light because it needs light, in such abundance beside the creatures of the place that its people are blazing beacons that beg to be troubled. [WORDS:14-15]
 - When the crew recognises the crystals as minds, the relationship changes; the more so as the crystals begin to defend themselves with the bodies of droids that they steer from afar. [WORDS:16-17]
 - A friendly suit shows that it is peaceful by a greeting, a harmless presence and curiosity. [WORDS:18-19]
-- The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:53-54] [DESIGN:56-59]
+- The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:56-57] [DESIGN:59-62]
 - The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:191-192]
-- PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:35-38] [DESIGN:43] [DESIGN:49-50]
+- PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:38-41] [DESIGN:46] [DESIGN:52-53]
 
 ## What a crew takes away
 
-- Only here: lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]
-- PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:281-283] [DESIGN:287-288]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]
+- PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:284-286] [DESIGN:290-291]
 
 ## What he switched off, and what stays
 

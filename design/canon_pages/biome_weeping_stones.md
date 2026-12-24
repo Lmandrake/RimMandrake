@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]
 - PROPOSED (the design): iaala paste, a ration that keeps; huldu fur; medicine and food that keeps (salvecomb, bladder-fruit, dewgourd); and a tirbak, a pack animal that carries its own water for days. [DESIGN:301-306]
 
 ## What he switched off, and what stays

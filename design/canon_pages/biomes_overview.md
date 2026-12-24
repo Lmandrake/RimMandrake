@@ -4,7 +4,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## How many, and what counts as one
 
-- The planet holds 27 biomes: 26 of our own, and the Auroral Umbra, the land of unending aurora. [BIOMES:30]
+- The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]
 - A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]
 - The player can switch each biome on or off. [BIOMES:11]
 
@@ -24,7 +24,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
 - Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
-- Rivers that run under the sea are common in all four seas. Each sea also has a special thing of its own. [SEAS:16]
+- Rivers that run under the sea belong to all four seas; in the game now only the Twilight Sea has them. Each sea also has a special thing of its own. [SEAS:16] [TWILIGHT:588-590]
 - On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
 
 ## What he switched off
@@ -39,3 +39,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | SEAS | `/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md` |
+| DEEPS | `design/concepts/LanternDeeps/design.md` |
+| LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
+| TWILIGHT | `design/concepts/TerminalBiomes/TwilightSea_design.md` |

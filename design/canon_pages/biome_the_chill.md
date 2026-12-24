@@ -15,7 +15,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: full tanks. It is the only place on the planet where the tank fills from a hose. [VISIT:44]
+- Its frozen beach has fuel without end. [RULES:139]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, full tanks. It is the only place on the planet where the tank fills from a hose. [VISIT:44]
 - PROPOSED (the design): fuel rendered from the catch; dead filter sheets; cut wax, the sea's only timber; lamp jelly and oddu shells; pitch pearls; salvage that never spoils; and nothing alive. [DESIGN:411-425]
 
 ## What he switched off

@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: salvage in mint condition, the best on the planet for its weight. [VISIT:34]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, salvage in mint condition, the best on the planet for its weight. [VISIT:34]
 - PROPOSED (the design): whatever was in the cylinders; catalyst crust, a building stock; hexplate from the shell of the tellurox, a deck floor both sterile and beautiful; tame zhissa for milk; and a larder that kept. [DESIGN:309-320]
 
 ## What he switched off, and what stays

@@ -20,7 +20,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: a changed body. Whatever changed leaves with the crew. [VISIT:24]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, a changed body. Whatever changed leaves with the crew. [VISIT:24]
 - PROPOSED (the design): grown organs, to use or sell; and gallium from the shell of the Scorchpod. [DESIGN:249-252]
 
 ## What he switched off, and what stays

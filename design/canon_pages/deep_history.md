@@ -39,7 +39,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:102-106]
 - Everything the Forsaken left is still carrying out its last instruction: the machines, the sleepers and the ship. That is the theme. [HIST:107-109]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
-- A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:215-219]
+- A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The vaults and the Forgotten Arsenal

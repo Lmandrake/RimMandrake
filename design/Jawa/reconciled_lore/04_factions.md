@@ -40,13 +40,13 @@ the subsolar ground. Ion EMPLACEMENTS are Imperial anti-ship tech
 [owner 2026-08-29]. Capture economy: no ransom — retrieves or erases.
 Stormtroopers spawn close to Broken.
 
-**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: the 8 palaces of the greater Hutts
-(Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo
-the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) each sit
+**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: of the eight greater Hutts (Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient,
+Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) four have a palace
+on the frozen world: Gorga, Hurgo, Rulla and Mokka. A palace sits
 BESIDE an oasis, never on it, so the player can always reach the water — Mokka
-the Unpaid is the one palace with no well; the 11 lesser holdings hold no water
-and sell a service (tolls, markets, kennels, waystations, vaults, the casino,
-the spicehouse, the skimhouse) — so Hutt rank reads from the map [owner
+the Unpaid is the one palace with no well; the 8 lesser holdings hold no water
+and sell a service (a toll, a market, kennels, a waystation, a station, a vault, the casino,
+the spicehouse) — so Hutt rank reads from the map [owner
 2026-08-24]. They also own and the only non-Imperial orbital
 node — the door off-world. The Jawa stole the Utinni from their salvage yard:
 strongly negative, recoverable — they want the ship back and they want paying.

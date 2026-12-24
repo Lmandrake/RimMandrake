@@ -7,7 +7,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The hull was Kolyska, "Cradle": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]
 - The Jawa name it The Utinni the moment they take it: the cry raised when salvage is found. Every text that the player reads says The Utinni. [SHIP:7-11]
 - The old name lives on only inside the hull. The one voice aboard that still says Kolyska is the Narrator, with no feeling about it. [SHIP:12-14]
-- Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:203-205]
+- Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:210-212]
 
 ## The mind
 
@@ -55,7 +55,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The ship's works (the mine, the hoist) stand alongside the ship. A mine shaft is a real hole with crew inside. [XWORDS:13-14]
 - The noise of the works has a price: the ground answers, and raiders come sooner. The ship can always take off; at worst a cable needs a small repair. [XWORDS:16]
 - Significant ore does not lie about in veins, iron apart. Advanced materials come mostly from salvage, and beskar, duranium and doonium almost only from salvage. Deep drilling finds iron everywhere and every other deep deposit only in its home biome. [XWORDS:51-53]
-- In each biome the landed ship meets three shared things: cover from orbit, wear on the hull, and fuel. [BIOMES:135]
+- In each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. The ship cannot fly to the Lantern Deeps, which lie underground. [BIOMES:135] [LWORDS:8-9]
 - A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]
 
 ## Keys
@@ -67,3 +67,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | BIOMES | `design/RimMandrake/biome_rulings.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
+| LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |

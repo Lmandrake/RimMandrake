@@ -117,7 +117,18 @@
    }
   },
   {
-   "statement": "Only here: seep-oil, a richer fuel, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]",
+   "statement": "Seep-oil is a richer fuel here. [RULES:139]",
+   "sources": {
+    "RULES:139": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, seep-oil, skimmed from under the water's nose; and the bait, the gear of everyone that the water ever took. [VISIT:26]",
    "sources": {
     "VISIT:26": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

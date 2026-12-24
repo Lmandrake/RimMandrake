@@ -20,7 +20,8 @@ His word of 2026-10-22 asked for the spiders to raid neighbouring biomes. His ca
 
 ## What a crew takes away
 
-- Only here: thrixweave. Nothing else on the planet makes it, and the rare traders who resell it ask a steep price. [VISIT:41] [DESIGN:328-329]
+- The rare traders who resell thrixweave ask a steep price. [DESIGN:328-329]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, thrixweave. Nothing else on the planet makes it. [VISIT:41]
 - PROPOSED (the design): eggs, very valuable if sold before they spoil; mandibles and fangs; tavrosk liquor; and the knowledge that sunlight is a wall. [DESIGN:330-338]
 
 ## What he switched off, and what stays

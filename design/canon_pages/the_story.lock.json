@@ -1,5 +1,6 @@
 {
  "page": "the_story.md",
+ "repairs": [],
  "statements": [
   {
    "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-145]",
@@ -368,7 +369,7 @@
    }
   },
   {
-   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. [ARCS:58-61]",
+   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: no authored ending is in the game now. [ARCS:58-61] [CAMPAIGN:92-94]",
    "sources": {
     "ARCS:58-61": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -377,6 +378,14 @@
       "   grand-coalition statecraft (Mob'Unloo+Ozzik) · the Hutt-ledger dominion road",
       "   (the path Ozzik covets and always fails). No ambitious victory avoids the",
       "   pride-crisis; that is the design."
+     ]
+    },
+    "CAMPAIGN:92-94": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape; authored endings (the god-map roads) are v2."
      ]
     }
    }

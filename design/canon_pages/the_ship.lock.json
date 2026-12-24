@@ -44,9 +44,9 @@
    }
   },
   {
-   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:203-205]",
+   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:210-212]",
    "sources": {
-    "HIST:203-205": {
+    "HIST:210-212": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The ship is a Forsaken **initiator** — one of the vessels that started this",
@@ -553,12 +553,19 @@
    }
   },
   {
-   "statement": "In each biome the landed ship meets three shared things: cover from orbit, wear on the hull, and fuel. [BIOMES:135]",
+   "statement": "In each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. The ship cannot fly to the Lantern Deeps, which lie underground. [BIOMES:135] [LWORDS:8-9]",
    "sources": {
     "BIOMES:135": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
+     ]
+    },
+    "LWORDS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-12-22 (typed on the card) (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"This is a biome that",
+      "  cannot have the ship fly to it: it's underground\""
      ]
     }
    }

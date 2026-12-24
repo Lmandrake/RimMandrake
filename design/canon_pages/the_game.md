@@ -6,17 +6,17 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - A Jawa scavenger clan on the desert world Ash'karr breaks into the oldest hulk in a Hutt discard yard, an ancient Rakatan vessel, and wakes it by pressing a Jawa mind into its empty core. [CAMPAIGN:11-14]
 - The game opens in the theft itself. The alarm already sounds, and the founders have a few hours to take fuel from nearby husks, fix wiring and launch. [CAMPAIGN:17-19] [OWNER:13246]
-- After the launch the player sets the ship down on any tile of the planet that the player chooses. [OWNER:13244]
+- After the launch the player chooses where the ship sets down, inside the reach of the first flight: 40 tiles of the world map. Seven biomes lie in that ring: the Stillsand, the Cracked Lands, the Leaning Scrub, the Contagion, Warscar, the Greentide and the Miasma. Farther places are earned with better engines. [OWNER:13244] [OWNER:13341]
 - From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]
 - The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]
-- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-109]
+- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-110]
 
 ## The loop
 
 - Land, choose objectives, make a temporary camp, explore, gather, improve the ship; enemy pressure rises; decide what to leave behind; launch; do it again. [CAMPAIGN:28-29]
 - The permanent colony lives aboard the ship. Camps on the planet are thrown away. [CAMPAIGN:29-30]
 - No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]
-- Each biome is a stop that the ship visits for one thing found nowhere else. [OWNER:8919]
+- Each biome must be worth a visit for something that the player can get, see or do nowhere else. [OWNER:8919]
 - A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]
 
 ## The pillars
@@ -50,7 +50,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The game is open-ended. The arcs give climaxes and nothing rolls credits; no authored ending is in the game now. [CAMPAIGN:92-94]
 - The game grants no Force ability. [CAMPAIGN:88]
 - Past decisions that put a thing off to "version two" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says "not in the game now" of such a thing. [QWORDS:14-15]
-- The test for all of it: would a player care? [SAID:70]
+- The standard for a judgment of the game is: would a player care? [SAID:70]
 
 ## Keys
 

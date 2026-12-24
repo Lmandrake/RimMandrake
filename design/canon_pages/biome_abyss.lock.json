@@ -123,12 +123,23 @@
    }
   },
   {
-   "statement": "Only here: time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. Tholin is a richer fuel here. [VISIT:21]",
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. [VISIT:21]",
    "sources": {
     "VISIT:21": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Abyss | Time: *\"The weeks the Empire spent not finding them. It is the real product of the stop.\"* | design | 0.1.0 | richer (tholin) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Tholin is a richer fuel here. [RULES:139]",
+   "sources": {
+    "RULES:139": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Richer fuel sources in 0.1.0 are the Abyss (tholin), Fever Wood (seep-oil) and The Sump (tar at the found refinery); the Chill's frozen beach is replete."
      ]
     }
    }

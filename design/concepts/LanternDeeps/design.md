@@ -1,4 +1,4 @@
-# The Lantern Deeps: the design, seen from the ship
+# The Lantern Deeps: the design, seen by the crew that goes down
 
 **Status:** the one design document for the Lantern Deeps (`RM_LanternDeeps`, source `src/RimMandrake/LanternDeeps/`),
 rewritten 2026-11-18 on the owner's instruction to see every biome "through the lens of Utinni". It replaces the
@@ -12,8 +12,11 @@ so nothing here waits on a later Designer run to reconcile.
 
 **What kind of place this is (checked against the sheet's own header):** not a world-map biome and not a sea. It is
 an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *"Not a
-worldmap biome (owner: 'that was a mistake')"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot go down.** It parks on
-the frozen surface above, and the crew goes down on foot and on a cable. (Forty below is the rule. As built the
+worldmap biome (owner: 'that was a mistake')"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot fly to this
+biome, because it is underground** (owner, 2026-12-22: *"This is a biome that cannot have the ship fly to it: it's
+underground"*). The ship lands in another biome, a cold nightside **host** with a mouth on its map, and the crew goes
+down from there on foot and on a cable. The landing, the Empire's search and the cold on the hull all belong to that host. In this
+file a *stop* is the crew's visit from the host's map, never a landing in the Deeps. (Forty below is the rule. As built the
 test is a list of host biome names in the mod's settings, defaulting to the three cold hosts; the temperature test
 itself is owed.)
 
@@ -46,12 +49,12 @@ The oldest minds in the caverns cannot move at all, and so they wear what the de
 > never with you, always after, like something learning the shape of your voice."* (legends entry written with the
 > owner, 2026-09-11, `mindstone_arc_legends.md`)
 
-**Seen from the ship, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down
+**Seen by the crew, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down
 here was superbly equipped: exo-suits, droids, power cells, cutting gear. A crew that has spent its life stripping
 wrecks along desert roads is standing over a shaft full of the finest salvage on the planet, in the dark, with the
 light they carry telling everything alive exactly where they are. The sheet says who has tried this before: the
 Junkers *"occasionally try and usually fail to get far enough"*, and today nobody mines here *"except maybe a very
-rare Junker with a death wish"* (owner). The crew is that Junker, with a stolen ship idling overhead.
+rare Junker with a death wish"* (owner). The crew is that Junker, and its ship cannot come down to help.
 
 They are not the first well-equipped party, and not all the dead are miners. His ruling of 2026-09-11 lays the
 dead down across *"empires rising and falling"*: *"a Helix expedition vessel could easily have explored it, and
@@ -68,7 +71,7 @@ gather round at night; here, in his words of 2026-09-02, *"Light is what we brin
 to the local creatures we are like blazing beacons begging to be messed with."* And at home a dead droid is stock.
 Here it stands up and looks at the lamp.
 
-## The clock on any stop
+## The clock on the host map
 
 The Empire's search restarts at every landing (`src/RimUtinni/EmpirePursuit/`, cadence ruled by the owner
 2026-08-28; ladder in `design/Jawa/proposals/empire_escalation_ladder_design_2026-10-02.md`, its numbers marked
@@ -76,12 +79,12 @@ provisional): a probe droid five to eight days after landing, then scouts with a
 cordon on the ship, a breaching assault, and an orbital bombardment that cannot be fought. Each step comes only if
 the one before succeeded; a loud crew halves every wait and a hidden one doubles it.
 
-**How long a stop here can last (the outer edge of a stay, not the usual one; owner's ruling of 2026-11-18).** The
-ship is landed on a nightside host, so the clock is the host's, and the host is in full dark. By his card of
+**How long the crew can stay below (the outer edge of a stay, not the usual one; owner's ruling of 2026-11-18).** The
+ship waits on a nightside host, so the clock is the host's, and the host is in full dark. By his card of
 2026-11-19 full dark is one step of cover, like fog, and nothing pauses the search for good: each wait is about 1.4
 times the open-ground figure, a probe on day 7 to 11, a first fight in the third or fourth week, and *"about six
 weeks"* (his card's figure for a night-side stop) at the outside. **As built it is not yet:** only the Abyss is on
-the pursuit mod's slowed list, so until the cold hosts are given their step a Deeps stop runs the ordinary ladder,
+the pursuit mod's slowed list, so until the cold hosts are given their step a stop on one runs the ordinary ladder,
 nothing past about a month. The host's step is the shared partial-cover entry; the host designs own the fix.
 
 **What cover this place gives, and which kind (same card).** Two different things, and the design keeps them apart:
@@ -100,12 +103,12 @@ one thing the Empire is actually looking for.
 
 ## The first minutes
 
-The ship comes down in the dark onto ice or blue sand at forty below. From the air a natural mouth is the only
+The ship lands on the host biome, in the dark, on ice or blue sand at forty below. From the air a natural mouth is the only
 light for miles: *"a geode open to the aurora, glowing from below."* The other kind of mouth is a shaft head inside
 the wreck of somebody's mining works, and the wreck is the first thing a Jawa notices, because it is full of good
 metal nobody came back for.
 
-The ship lands **beside the mouth, not on it**, and that choice is the stop. A ship that carries the **keel hoist**
+The ship stands on the host's map **beside the mouth, not on it**, and comes no nearer to the Deeps. A ship that carries the **keel hoist**
 (built: `src/RimMandrake/KeelHoist/`, a gravship part) can hang its cable down the shaft, send cargo and downed
 animals up and down without anyone carrying them, and haul the whole haul straight into the hold. While the cable
 is down the pilot's console refuses to launch: *"Reel in the keel hoist first."* A crew without the hoist walks
@@ -181,8 +184,8 @@ of a gallery; and a chassis that was lying down when the party walked past, stan
 - **The floating herd.** Drifters graze the voids, harmless to a blade, and each one bursts into flame if it is
   killed by fire or spark. A crew that hunts by lamp and blaster is hunting with explosives.
 - **It is the same cave every time.** The Deep is a saved place. The excavated face, the shell the crew shot, the
-  stores left at the shaft bottom and the suit that knows them are all there on the next descent, and on the next
-  landing.
+  stores left at the shaft bottom and the suit that knows them are all there on the next descent, and the next
+  time the ship lands on that host tile.
 
 ## "OMG did you see that?"
 
@@ -265,7 +268,7 @@ divide the crew:
 - A robbed gallery with its defenders up, between the party and the rest of the cave.
 - A galuush chamber or a drifter herd met with fire.
 - A route closed by a roof nobody propped.
-- A full hold. This is the one stop where the crew may leave because it cannot carry any more.
+- A full hold. This is the one place that the crew may leave because it cannot carry any more.
 
 **Stay, longer than the Empire would like:**
 - A whole warm cave with food, cloth, fuel and no sky, under a surface nobody can live on.
@@ -287,7 +290,7 @@ divide the crew:
 - **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,
   and survives the stop.
 
-## Fuel, and what this place does to the ship
+## Fuel, and what the host's cold does to the ship
 
 **Fuel: the slow route, and buying.** (Owner's ruling of 2026-11-18: most biomes only render biomass, *"a few
 biomes have richer sources."*) His fuel answer of 2026-11-19 names the few, and the Deeps are not one of them. The
@@ -306,7 +309,7 @@ keep it colder than they keep themselves.
 **What wears on the ship.** (Owner's ruling of 2026-11-18: in 0.1.0, from what the sources already say: *"Heat or
 cold. Different kinds of shields or armor. It's in there."*) The Deep itself never touches the hull: the review's
 own scorecard reads *"Gravship touch: MISS... a ship cannot go down; nothing down here reaches up to it."* This
-design does not invent a reach. The wear at a Deeps stop is **cold**, and the frame for it is built:
+design does not invent a reach. What wears on the waiting ship is the host's **cold**, and the frame for it is built:
 `src/RimUtinni/ShipShields/`, from his shield rulings of 2026-09-02
 (`design/Jawa/proposals/ship_shields_deep_design.md`; its hazard tests and header comments were read, and nothing
 here says it has passed anything). A ship sitting unshielded on a map at forty below or colder takes steady wear on
@@ -316,7 +319,7 @@ map by the injection rule; the rule's forty below is the tracker's own cold line
 envelope**: *"Pulls in heat in both directions... holding severe cold at bay. But slowly decreases the temperature
 within the ship... still better than the extreme cold of the night-side atmosphere."*
 
-Three things follow for this stop, all from sources. The generator holds one field at a time, so the cold-proofed
+Three things follow for a ship that waits on a cold host, all from sources. The generator holds one field at a time, so the cold-proofed
 ship has no heavy field up. The envelope's slow inside chill is a cost to the crew and, by accident, a help to a
 hold full of wax. And by his words the envelope glows *"red-orange"* (the glow is not built) on a host where
 darkness is the ship's only cover (`Answered on 2026-11-19` 5). The host's design owns the rest. The Deep adds two things of
@@ -353,7 +356,7 @@ plants and plain animals (standing rule, every mod). Existing Deeps and their mo
 **Featured here** (the Deeps are where each is vital and should be proven):
 - **Light as exposure** (`MapComponent_LanternDeepDarkness`, with the shared light ledger): carried light is counted
   and answered. The Abyss features darkness; the Deeps feature what light costs inside it.
-- **A second, persistent map under a landed ship** (vanilla pocket maps and portals; the two mouths). The seas go
+- **A second, persistent map under a host map** (vanilla pocket maps and portals; the two mouths). The seas go
   down by ship; this is the one place the crew goes down without it.
 - **The keel hoist** (`src/RimMandrake/KeelHoist/`): active wherever there is a portal or a pit, and first pictured
   here. The tether lock is the Deep's whole relationship with the ship.
@@ -395,7 +398,7 @@ runner-up); the Lantern stays only as the safe light the signature needs.
 - Orun-Ghal's rounds, real study and the remembered greeting. (rounds and study built; the greeting is not)
 - Roof warnings. (built, unproven)
 - The fungus pasture, food and cloth, and its regrowth. (built; no timber)
-- The cold on the landed ship, and the cryo envelope that answers it. (built in the campaign's `ShipShields`,
+- The cold on the ship that waits on the host, and the cryo envelope that answers it. (built in the campaign's `ShipShields`,
   unproven; it happens on the host's map)
 - The plain hydrocarbon animals as bodies with their own light; the candler's wax on the slow route; the galuush
   as a lit chamber and a harvest. (built)
@@ -452,7 +455,7 @@ see); each line goes back by one move:*
   mine"*). A legend of the Kindled and one of the True Children (both cut by him, 2026-09-11).
 - Dulcis here (*"It makes no sense that the rot has something growing in the lantern deeps as well"*).
 - Any Force route through kyber or mindstone; any Deep under a host warmer than the rule; regenerating Deeps.
-- A ship that goes underground.
+- A ship that goes underground, or that flies to the Deeps (owner, 2026-12-22).
 - **Recommended for dropping, not yet his:** the old donor renaming and eviction compatibility patches.
 
 ## NEEDS HIM
@@ -485,5 +488,5 @@ can undo any one by name.
 
 2. **Is the host's dark enough to pause the search here, as built?** *His card of 2026-11-19 (cover):* no pause
    anywhere; full dark is one step. The cold night-side hosts get one step on the shared partial-cover list, and a
-   Deeps stop runs about six weeks at the outside. **This changes the design's default in part.** Was: add the
+   stop on such a host runs about six weeks at the outside. **This changes the design's default in part.** Was: add the
    hosts to the paused list.

@@ -3,12 +3,30 @@
  "repairs": [],
  "statements": [
   {
-   "statement": "The planet holds 27 biomes: 26 of our own, and the Auroral Umbra, the land of unending aurora. [BIOMES:30]",
+   "statement": "The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]",
    "sources": {
     "BIOMES:30": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- The painted worldmap holds **27 biomes**: 26 `RM_` defs and `RUT_Umbra` (the **Auroral Umbra**, perpetual aurora; sheet `the_propane_lakes.md` §0)."
+     ]
+    },
+    "DEEPS:14-19": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *\"Not a",
+      "worldmap biome (owner: 'that was a mistake')\"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot fly to this",
+      "biome, because it is underground** (owner, 2026-12-22: *\"This is a biome that cannot have the ship fly to it: it's",
+      "underground\"*). The ship lands in another biome, a cold nightside **host** with a mouth on its map, and the crew goes",
+      "down from there on foot and on a cable. The landing, the Empire's search and the cold on the hull all belong to that host. In this",
+      "file a *stop* is the crew's visit from the host's map, never a landing in the Deeps. (Forty below is the rule. As built the"
+     ]
+    },
+    "LWORDS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-12-22 (typed on the card) (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"This is a biome that",
+      "  cannot have the ship fly to it: it's underground\""
      ]
     }
    }
@@ -165,12 +183,20 @@
    }
   },
   {
-   "statement": "Rivers that run under the sea are common in all four seas. Each sea also has a special thing of its own. [SEAS:16]",
+   "statement": "Rivers that run under the sea belong to all four seas; in the game now only the Twilight Sea has them. Each sea also has a special thing of its own. [SEAS:16] [TWILIGHT:588-590]",
    "sources": {
     "SEAS:16": {
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
      "text": [
       "- 2026-11-20 14:03Z (ledger, RIMMANDRAKE_PICK_SEVEN_BIOME_SIGNATURES_LISTED_NOT_GUESSED): \"Actually having underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight. EACH of them should get an actual special.\""
+     ]
+    },
+    "TWILIGHT:588-590": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "8. **Do the other three seas get the river in 0.1.0 or at 0.2.0?** *His card, about 2:19 AM PST:* \"Twilight now,",
+      "   others 0.2.0\". The Twilight keeps its built river in 0.1.0; the Grey Sea, the Chill and the Scald get it at",
+      "   0.2.0."
      ]
     }
    }

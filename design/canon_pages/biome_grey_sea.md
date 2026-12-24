@@ -12,7 +12,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: crystal salt in four colours: white, pink, violet and amber. [VISIT:43]
+- Its crystal salt has four colours: white, pink, violet and amber. [VISIT:43]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, that crystal salt. [VISIT:43]
 - PROPOSED (the design): raw salt by the sack; wrecks mined out of crystal; a rare catch (a salt cameo, a ring in its jacket); and nothing alive. [DESIGN:332] [DESIGN:336] [DESIGN:340-341]
 
 ## What stays

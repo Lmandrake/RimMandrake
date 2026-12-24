@@ -167,12 +167,18 @@
    }
   },
   {
-   "statement": "Only here: floatstone, a building stone that weighs little in the hold and that, once studied, gives the ship a hull and a door. [VISIT:36]",
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]",
    "sources": {
     "VISIT:36": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Forge | Floatstone: building stone that weighs little in the hold, and, studied, a hull and a door for the ship. | design | 0.1.0 | |"
+     ]
+    },
+    "OFF:61": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the dhokkur's polished trails and its wall shoving; the jossur's preference for prey near the vent columns; the garden study before floatstone building (build once you have the stone); the heatsink fungus cooling promise (the plant stays, correct its text); the Anvil Gift and Flawed Masterwork rites."
      ]
     }
    }

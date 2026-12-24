@@ -162,19 +162,24 @@
    }
   },
   {
-   "statement": "Only here: thrixweave. Nothing else on the planet makes it, and the rare traders who resell it ask a steep price. [VISIT:41] [DESIGN:328-329]",
+   "statement": "The rare traders who resell thrixweave ask a steep price. [DESIGN:328-329]",
    "sources": {
-    "VISIT:41": {
-     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
-     "text": [
-      "| The Webwork | Thrixweave: *\"Nothing else on the planet makes it.\"* | design | 0.1.0 | lost |"
-     ]
-    },
     "DESIGN:328-329": {
      "file": "design/concepts/Webwork/design.md",
      "text": [
       "- **Thrixweave.** Nothing else on the planet makes it, and by his card of 2026-10-22 the rare traders who resell it",
       "  do so *\"at a steep price\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, thrixweave. Nothing else on the planet makes it. [VISIT:41]",
+   "sources": {
+    "VISIT:41": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Webwork | Thrixweave: *\"Nothing else on the planet makes it.\"* | design | 0.1.0 | lost |"
      ]
     }
    }

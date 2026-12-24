@@ -19,7 +19,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: floatstone, a building stone that weighs little in the hold and that, once studied, gives the ship a hull and a door. [VISIT:36]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, floatstone, a building stone that weighs little in the hold and gives the ship a hull and a door. A crew that has the stone can build with it; no study comes first. [VISIT:36] [OFF:61]
 - PROPOSED (the design): dhokkur hide, which shields from heat; tame julmox; firevine wood; and salvage from the broken works. [DESIGN:284-287]
 
 ## What he switched off, and what stays

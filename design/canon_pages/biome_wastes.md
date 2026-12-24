@@ -20,7 +20,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: war salvage that nobody has stripped, and whatever each storm turned up. [VISIT:40]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, war salvage that nobody has stripped, and whatever each storm turned up. [VISIT:40]
 - PROPOSED (the design): warcasket sarcophagi and what is in them; a sloghog or a sootgrazer with its bezoars and soot bricks; salt, glass and brine minerals; a tamed gripper, which never steals from its own crew; a kroffa for clean milk and a frethik for the galley; and the dose that each of the crew carries away, which leaving stops and does not cure. [DESIGN:354-362]
 
 ## What he switched off, and what stays

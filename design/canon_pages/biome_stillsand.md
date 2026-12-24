@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: biosilica, from the glass nubs and the walls of the grottoes, the only natural glass on the planet that is not volcanic. [VISIT:35]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, biosilica, from the glass nubs and the walls of the grottoes, the only natural glass on the planet that is not volcanic. [VISIT:35]
 - PROPOSED (the design): bright salvage that never rusted; eggs and water sacs, drink that travels; ollim wood, which heat and flame barely touch; glass pearls and dune crawlers fished from the deep sand; the hide, plate and bone of a giant that died in reach; and a cave that the crew knows, a harbour for the next landing. [DESIGN:322-330]
 
 ## The sand swimmers

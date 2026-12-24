@@ -1,6 +1,13 @@
 {
  "page": "factions.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T06:31:41Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/04_factions.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "There are thirteen factions. Twelve hold settlements; the thirteenth, the Forgotten Arsenal, is hidden and holds none. The Unbound Hive was cut as a faction, and its insects remain in the world. [FACTIONS:3-7]",
@@ -133,7 +140,7 @@
    }
   },
   {
-   "statement": "Feuds between factions that their stories name are fiction only; the game has no mechanism for them. [FACTIONS:208-210]",
+   "statement": "Feuds between factions that their stories name are fiction only: the game has no mechanism for them, and none is to be invented. [FACTIONS:208-210]",
    "sources": {
     "FACTIONS:208-210": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
@@ -299,16 +306,16 @@
    }
   },
   {
-   "statement": "Wealthy, decentralised, transactional; a cutthroat place. The eight palaces of the greater Hutts each stand beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]",
+   "statement": "Wealthy, decentralised, transactional; a cutthroat place. A palace of a greater Hutt stands beside an oasis, never on it, so a raider can reach the well without besieging the town. [FACTIONS:43-47] [FWORDS:94]",
    "sources": {
     "FACTIONS:43-47": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
-      "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: the 8 palaces of the greater Hutts",
-      "(Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo",
-      "the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) each sit",
+      "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: of the eight greater Hutts (Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient,",
+      "Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) four have a palace",
+      "on the frozen world: Gorga, Hurgo, Rulla and Mokka. A palace sits",
       "BESIDE an oasis, never on it, so the player can always reach the water — Mokka",
-      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water"
+      "the Unpaid is the one palace with no well; the 8 lesser holdings hold no water"
      ]
     },
     "FWORDS:94": {
@@ -320,16 +327,16 @@
    }
   },
   {
-   "statement": "Each palace is named for its lord: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Mokka's palace has no well. [FACTIONS:44-48] [FWORDS:90]",
+   "statement": "The greater Hutts are eight: Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid. Four of them have a palace on the frozen world, named for its lord: Gorga, Hurgo, Rulla and Mokka. Mokka's palace has no well. [FACTIONS:43-47] [FWORDS:90] [SEATS:27] [SEATS:29-30] [SEATS:80]",
    "sources": {
-    "FACTIONS:44-48": {
+    "FACTIONS:43-47": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
-      "(Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient, Norba the Wet, Hurgo",
-      "the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) each sit",
+      "**2 · Hutt Cartel.** Wealthy, decentralised, transactional; owns the oases: of the eight greater Hutts (Vexxa the Unblinking, Rulla the Deep, Zeddo the Patient,",
+      "Norba the Wet, Hurgo the Vast, Bloatu the Ninth, Gorga the Immense, Mokka the Unpaid) four have a palace",
+      "on the frozen world: Gorga, Hurgo, Rulla and Mokka. A palace sits",
       "BESIDE an oasis, never on it, so the player can always reach the water — Mokka",
-      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water",
-      "and sell a service (tolls, markets, kennels, waystations, vaults, the casino,"
+      "the Unpaid is the one palace with no well; the 8 lesser holdings hold no water"
      ]
     },
     "FWORDS:90": {
@@ -337,19 +344,56 @@
      "text": [
       "- 2026-08-22: \"The Hutt settlements that are on oasis should all be named (Hutt Lord's name)'s Palace.\" (ledger, `HUTT_LORDS_AND_POSTS_1`)"
      ]
+    },
+    "SEATS:27": {
+     "file": "world/_final/live_settlements.csv",
+     "text": [
+      "163,Jawa_HuttCartel,Hutt Cartel,Gorga the Immense's Palace,3638,"
+     ]
+    },
+    "SEATS:29-30": {
+     "file": "world/_final/live_settlements.csv",
+     "text": [
+      "166,Jawa_HuttCartel,Hutt Cartel,Hurgo the Vast's Palace,7003,",
+      "168,Jawa_HuttCartel,Hutt Cartel,Rulla the Deep's Palace,15076,"
+     ]
+    },
+    "SEATS:80": {
+     "file": "world/_final/live_settlements.csv",
+     "text": [
+      "241,Jawa_HuttCartel,Hutt Cartel,Mokka the Unpaid's Palace,19187,"
+     ]
     }
    }
   },
   {
-   "statement": "The eleven lesser holdings hold no water and sell a service: tolls, markets, kennels, waystations, vaults, the casino, the spicehouse. [FACTIONS:47-50]",
+   "statement": "The other eight Hutt holdings hold no water and sell a service: Vexxa's Casino and Spicehouse, Hurgo's Kennels and Waystation, Zeddo's Toll and Station, Bloatu's Market, Norba's Vault. [FACTIONS:47-50] [SEATS:28] [SEATS:73-79]",
    "sources": {
     "FACTIONS:47-50": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",
      "text": [
-      "the Unpaid is the one palace with no well; the 11 lesser holdings hold no water",
-      "and sell a service (tolls, markets, kennels, waystations, vaults, the casino,",
-      "the spicehouse, the skimhouse) — so Hutt rank reads from the map [owner",
+      "the Unpaid is the one palace with no well; the 8 lesser holdings hold no water",
+      "and sell a service (a toll, a market, kennels, a waystation, a station, a vault, the casino,",
+      "the spicehouse) — so Hutt rank reads from the map [owner",
       "2026-08-24]. They also own and the only non-Imperial orbital"
+     ]
+    },
+    "SEATS:28": {
+     "file": "world/_final/live_settlements.csv",
+     "text": [
+      "164,Jawa_HuttCartel,Hutt Cartel,Vexxa's Casino,18061,"
+     ]
+    },
+    "SEATS:73-79": {
+     "file": "world/_final/live_settlements.csv",
+     "text": [
+      "232,Jawa_HuttCartel,Hutt Cartel,Hurgo's Kennels,21230,",
+      "233,Jawa_HuttCartel,Hutt Cartel,Hurgo's Waystation,11880,",
+      "234,Jawa_HuttCartel,Hutt Cartel,Zeddo's Toll,17006,",
+      "235,Jawa_HuttCartel,Hutt Cartel,Bloatu's Market,5105,",
+      "236,Jawa_HuttCartel,Hutt Cartel,Norba's Vault,1821,",
+      "238,Jawa_HuttCartel,Hutt Cartel,Zeddo's Station,9727,",
+      "240,Jawa_HuttCartel,Hutt Cartel,Vexxa's Spicehouse,2186,"
      ]
     }
    }
@@ -642,7 +686,7 @@
    }
   },
   {
-   "statement": "One group lives in the Rust Cathedral: fouling it, worshipping it, building more, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]",
+   "statement": "One group lives in the Rust Cathedral: fouling it, worshipping it, and learning ancient technology from voices that whisper deep in the old machinery. [FWORDS:150-151]",
    "sources": {
     "FWORDS:150-151": {
      "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
@@ -892,7 +936,7 @@
    }
   },
   {
-   "statement": "Refused by the woken Rakata, they turn to what destroyed them: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" [FACTIONS:150-153]",
+   "statement": "Refused by the woken Rakata, they turn, after the Reclamation fails, to what destroyed the Rakata: \"If you will not share your wisdom and power, then I will learn from what destroyed you.\" [FACTIONS:150-153]",
    "sources": {
     "FACTIONS:150-153": {
      "file": "design/Jawa/reconciled_lore/04_factions.md",

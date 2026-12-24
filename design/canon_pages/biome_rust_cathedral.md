@@ -43,7 +43,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]
 - PROPOSED (the design): salvage from the wrecks; eels to sell; roach shell; hull bolts, which come unchosen and do not leave; and a standing with the Free Droid Enclaves that goes with the ship to every other stop. [DESIGN:286-291]
 
 ## What he switched off, and what stays

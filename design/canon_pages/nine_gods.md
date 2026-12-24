@@ -31,7 +31,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:920]
 - Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:862]
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
-- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest. [GODS:925]
+- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. No authored ending is in the game now. [GODS:925] [CAMPAIGN:92-94]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
 
 ## Rites and the Council
@@ -67,3 +67,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | GODS | `design/Jawa/divine_satiation_engine.md` |
 | SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
+| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |

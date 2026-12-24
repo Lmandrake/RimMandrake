@@ -15,7 +15,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, light that is alive, lamp-bladders by the sackful, good for days. It is the only light on the planet that grows. [VISIT:46]
 - PROPOSED (the design): pane; timber, fibre and food from the kelp; meat and catch in quantity; cores of ledger coral. Not salvage. [DESIGN:332-336] [DESIGN:342]
 
 ## What he switched off

@@ -82,7 +82,18 @@
    }
   },
   {
-   "statement": "Only here: crystal salt in four colours: white, pink, violet and amber. [VISIT:43]",
+   "statement": "Its crystal salt has four colours: white, pink, violet and amber. [VISIT:43]",
+   "sources": {
+    "VISIT:43": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Grey Sea | Crystal salt in four colours (white, pink, violet, amber; ratified by his card of 2026-09-27). | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design's reason to visit; no card of his picked it): only here, that crystal salt. [VISIT:43]",
    "sources": {
     "VISIT:43": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

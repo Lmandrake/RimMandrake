@@ -399,7 +399,7 @@
    }
   },
   {
-   "statement": "The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. Only food limits them. [YWORDS:79-80] [YWORDS:88-89] [YWORDS:154]",
+   "statement": "The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]",
    "sources": {
     "YWORDS:79-80": {
      "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
@@ -414,7 +414,12 @@
       "- 2026-09-18 03:46Z (same item): \"Build it now as you say. But also ensure that the gizka creature itself does have that",
       "  crazy reproduction rate everywhere in the world.\""
      ]
-    },
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the Conductor's order of 2026-12-23, not the user's words): the gizka have no hidden ceiling; food is their limit. [YWORDS:154]",
+   "sources": {
     "YWORDS:154": {
      "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
      "text": [

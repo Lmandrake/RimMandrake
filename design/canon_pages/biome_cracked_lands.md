@@ -8,7 +8,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The floods are violent, downward floods of hot water full of crud: fertilizer, life, death, disaster and damage in one. [WORDS:10-11]
 - The river can kill, by drowning and by impact: death is not certain, but damage that may kill is. The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61]
 - Nobody builds on the bottom of a canyon: "NEVER the bottom. NEVER." [WORDS:16]
-- The first flood is tied to what the player does, not to the calendar. A crew meets the flood on its first stop. [WORDS:15] [VISIT:25]
+- The first flood is tied to what the player does, not to the calendar. [WORDS:15]
 - No shield holds out water: slow, pressing things pass through every shield. [WORDS:17-19]
 - No rain and no snow fall here. [WASTEWORDS:10]
 - The talus clasp grows explosively when water reaches it, which shortens mining. [OFF:37]
@@ -16,7 +16,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## What a crew takes away
 
-- Only here: the flood itself, and the fertile mud that it leaves. [VISIT:25]
+- PROPOSED (the design's reason to visit; no card of his picked it): only here, the flood itself, met on the first stop, and the fertile mud that it leaves. [VISIT:25]
 - PROPOSED (the design): salvage fresh from the flood line; crack-wax; the harvest of the bloom; and fossils cut from seams that the flood lays bare. [DESIGN:259-264]
 
 ## What he switched off, and what stays

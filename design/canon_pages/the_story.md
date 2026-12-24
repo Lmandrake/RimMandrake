@@ -16,6 +16,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The yard is not gone after the launch. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again. [OWNER:13341]
 - The second launch comes after real repair, by the player's own choice, likely after a probe comes looking. It feels weighty and a little exciting: the clan knows that it is now on the run. [CARDS:271]
 
+Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "Was the first launch meant"): the launch in the first hours is what the player does, and the shock is what the Jawa feel. Whether the clan planned to fly the ship before it broke in is left unsaid.
+
 ## The shape of the story
 
 - The first aim was a fascinating scenario to wander through, and that experience is still primary. The campaign story came later and lies on top of it. [QWORDS:21-23]
@@ -38,7 +40,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - **The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]
 - **The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
-- **The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. [ARCS:58-61]
+- **The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: no authored ending is in the game now. [ARCS:58-61] [CAMPAIGN:92-94]
 
 ## The Cathedral, the Spire and the War Lab
 
