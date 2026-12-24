@@ -93,6 +93,7 @@ def main():
                          "(GAMEENV_FIX_HARNESS_EEE35FD9_ITEMS_WAIT)")
     a = ap.parse_args()
     deadline = time.time() + a.max_seconds if a.max_seconds > 0 else None
+    DRY, RESERVE = pane_words()     # first: a changed keyed file stops the run before it costs any game time
     import proof_hose as PH  # noqa: E402
     V = PH.V
     B = PH.PB()
@@ -212,7 +213,6 @@ def main():
         row("GLOWTANK_SALT_DRAWN_ONE_UNIT", "UNMEASURED", "HARNESS", {"why": "a tank's units were unreadable", "scenes": sc})
         return 2
     drawS = S["units0"] - S["units1"]
-    DRY, RESERVE = pane_words()
     salt_line = any(ln.startswith(RESERVE) for ln in S["inspect1"]) and DRY not in S["inspect1"]   # the pane names no kind of water: the drawn units do
     dry_f = DRY in F["inspect1"] and F["units0"] == F["units1"]
     dry_b = DRY in Bb["inspect1"] and Bb["units0"] == Bb["units1"]
@@ -252,7 +252,10 @@ def main():
     finally:      # `w0 or "True"` turned an original False into True
         B.call("jawa/mod_settings_field", typeName=LPS, action="set", field="tankNeedsWater", value="True" if w0 is None else str(w0))
     has_line = any(ln.startswith(RESERVE) or ln == DRY for ln in off)
-    row("GLOWTANK_SETTING_OFF_NO_LINE", "PASS" if not has_line else "FAIL", "MOD", {"inspectOff": off, "restoredTo": w0})
+    if not off:       # a powered tank's pane is never empty: no read is not a pane without a water line
+        row("GLOWTANK_SETTING_OFF_NO_LINE", "UNMEASURED", "HARNESS", {"why": "the pane read came back empty", "restoredTo": w0})
+    else:
+        row("GLOWTANK_SETTING_OFF_NO_LINE", "PASS" if not has_line else "FAIL", "MOD", {"inspectOff": off, "restoredTo": w0})
     res["scenes"] = sc
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     save()

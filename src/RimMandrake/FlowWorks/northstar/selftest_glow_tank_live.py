@@ -35,8 +35,10 @@ class Fake:
     AMBIENT = -15.0
 
     def __init__(self, room_ok=True, inspect_style="grown", salt_drinks=True, start_tick=50000, ambient=-15.0, leak=0.0002,
-                 off_keeps_line=False, pane="shipped"):
+                 off_keeps_line=False, pane="shipped", say=None, lose=None, off_blank=False):
         self.off_keeps_line, self.pane = off_keeps_line, pane
+        self.say, self.lose = say or {}, dict(lose or {})      # by liquid: the water lines read / extra units lost, once
+        self.off_blank = off_blank                             # the pane read comes back empty with the setting off
         self.AMBIENT, self.leak = ambient, leak
         self.calls = []
         self.tick = start_tick
@@ -88,6 +90,9 @@ class Fake:
                 for gid, g in self.things.items():
                     if g["d"] != "RM_GlowTank":
                         continue
+                    near = self.tanks.get((g["x"] + 2, g["z"]))
+                    if near:
+                        near[1] -= self.lose.pop(near[0], 0)
                     self.reserve[gid] = max(0, self.reserve.get(gid, 0) - 250)
                     if self.reserve[gid] <= 0:
                         t = self.tanks.get((g["x"] + 2, g["z"]))
@@ -150,6 +155,8 @@ class Fake:
                     self.new(d, cx, cz, growth=float(kw["growth"]))
             return {"success": True, "planted": w * h}
         if tool == "jawa/inspect_string":
+            if self.off_blank and not G_SETTING["tankNeedsWater"]:
+                return {"success": False, "message": "refused"}
             out = []
             for tid in kw["thingIds"].split(","):
                 t = self.things[tid]
@@ -160,7 +167,8 @@ class Fake:
                     if self.pane == "old":      # the words before 2026-12-24: the proof must not read them as a pass
                         dry, reserve = "Dry: growth paused.", "Ocean water: 5.9 h in reserve (salt water)."
                     if G_SETTING["tankNeedsWater"] or self.off_keeps_line:
-                        ln.append(dry if self.parched(tid) else reserve + "five hours more.")
+                        liquid = self.tanks[(t["x"] + 2, t["z"])][0]
+                        ln += self.say.get(liquid, [dry if self.parched(tid) else reserve + "five hours more."])
                 else:
                     pct = int((t["growth"] + 0.0001) * 100)
                     ln = (["%d%% grown" % pct] if self.style == "grown" else ["Growth: %d%%" % pct]) + ["Growth rate: 71%"]
@@ -272,6 +280,24 @@ def main():
     rc, rows, _ = run(Fake(pane="old"))
     drawn = rows.get("GLOWTANK_SALT_DRAWN_ONE_UNIT", {})
     check("a pane in the words of before 2026-12-24 is no PASS of the drawn row", drawn.get("status") == "FAIL", drawn)
+    rc, rows, _ = run(Fake(off_blank=True))
+    off = rows.get("GLOWTANK_SETTING_OFF_NO_LINE", {})
+    check("an empty pane read with the setting off is UNMEASURED HARNESS, never a PASS",
+          off.get("status") == "UNMEASURED" and off.get("class") == "HARNESS", off)
+    # the drawn row holds seven conditions; each fake below breaks exactly one, so each condition must decide alone
+    dry, reserve = G.pane_words()
+    salt, fresh, brine = G.LIQ["S"], G.LIQ["F"], G.LIQ["B"]
+    wet = reserve + "five hours more."
+    for name, kw in (("the salt tank draws, but its pane has no reserve line", {"say": {salt: []}}),
+                     ("the salt tank's pane has the reserve line and the dry line", {"say": {salt: [wet, dry]}}),
+                     ("the salt tank loses two draws", {"lose": {salt: G.DRAW}}),
+                     ("the fresh tank's pane has no dry line", {"say": {fresh: [wet]}}),
+                     ("the brine tank's pane has no dry line", {"say": {brine: [wet]}}),
+                     ("the fresh tank loses a draw", {"lose": {fresh: G.DRAW}}),
+                     ("the brine tank loses a draw", {"lose": {brine: G.DRAW}})):
+        rc, rows, _ = run(Fake(**kw), ["--ticks", "0"])
+        drawn = rows.get("GLOWTANK_SALT_DRAWN_ONE_UNIT", {})
+        check("drawn row FAIL: %s" % name, drawn.get("status") == "FAIL", drawn)
 
     rc, rows, _ = run(Fake(salt_drinks=False))
     crop = rows.get("GLOWTANK_SALT_CROP_GROWS", {})
