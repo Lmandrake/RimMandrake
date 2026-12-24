@@ -150,13 +150,16 @@ def t_a_picture_call_to_a_headless_game_is_refused_by_name():
 
 
 def main():
-    for n, f in sorted(globals().items()):
-        if n.startswith("t_"):
-            print("== " + n[2:])
-            try:
-                f()
-            except Exception as e:      # noqa: BLE001
-                check(False, n, "%s: %s" % (type(e).__name__, e))
+    for f in (t_a_headless_game_is_claimed_by_name_through_the_same_lock,
+              t_no_asker_for_any_game_gets_a_headless_one,
+              t_query_all_shows_the_headless_games_apart,
+              t_a_headless_start_has_the_engine_switch_and_no_window_switch,
+              t_a_picture_call_to_a_headless_game_is_refused_by_name,):
+        print("== " + f.__name__[2:])
+        try:
+            f()
+        except Exception as e:      # noqa: BLE001
+            check(False, f.__name__, "%s: %s" % (type(e).__name__, e))
     print("%d failed" % len(FAILS))
     return 1 if FAILS else 0
 
