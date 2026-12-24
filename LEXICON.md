@@ -109,6 +109,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Account lines** | The order of the accounts and the leave line of each one in the account plan (`./acct plan` prints them; `src/RimMandrake/Utils/account_plan.py`). |
 | **Load line of a machine** | The load average per core at which a machine starts no new run: `ticket_lane.machine_load_per_core` in `./pipe settings`, read by `src/RimMandrake/Utils/maturation_restricted.py`. |
 | **Spend stop of a run** | The dollar cap at which `src/RimMandrake/rimflow/spend_watchdog.py` stops a launched run from outside. The launch states it; the run is never told it (`CLAUDE.md` §No launched agent is told its spend). |
+| **Truestore** | The one place that says what is true in the end: one kept page for each subject, short, each statement with the line it rests on, rewritten when the truth changes. Look there before you search the design documents. The user named it on 2026-12-24. The pages: `design/truestore/`, first `INDEX.md`. |
 
 ## Retired names
 
@@ -116,4 +117,5 @@ A rule file never uses these names. `src/RimMandrake/Utils/guiding_prose.py` ret
 
 | Name | Write instead |
 |---|---|
+| **canon pages** | The Truestore. The words also meant the loose canon documents. |
 | **the belt** | The queue of builders of the retired Relentless era. Name the step that does the work now, for example the clone's return step at the end of a run. |
