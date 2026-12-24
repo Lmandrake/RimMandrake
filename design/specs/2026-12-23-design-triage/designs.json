@@ -18,14 +18,14 @@
    "start_here": "You called them the heart of the game beside the Jawa, and this plan decides how every droid looks and behaves.",
    "questions": [
     {
-     "id": "droids.stopping",
-     "text": "Should there be one hidden place where dying droids go, which is both the richest salvage on the planet and holy to every droid?",
+     "id": "droids.ground",
+     "text": "Corrected after your words of Dec 23: the place where failing droids go is a hall inside the Rust Cathedral, guarded by the hum. You see it only by walking one of your own droids there, when both the droid and the city trust you.",
      "options": [
-      "Yes, one, and only a trusting droid leads you there",
-      "No such place"
+      "Good",
+      "Still not right"
      ],
      "pick": 0,
-     "group": "yours"
+     "group": "settled"
     },
     {
      "id": "droids.turn",
@@ -65,16 +65,6 @@
    "risk": "The map must be redrawn, and today's landing place may not hold your ship.",
    "start_here": "The most original idea of the set, and its first step needs no new pictures.",
    "questions": [
-    {
-     "id": "fever.chain",
-     "text": "May one rare pool hold a caught person as bait and then grab whoever comes to help? Rescue stays fair at every other pool.",
-     "options": [
-      "Yes, rare, with clues you can see from afar",
-      "No, rescue is always fair"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
     {
      "id": "fever.memory",
      "text": "People you lose to the water are still laid out there when you come back.",
@@ -143,26 +133,6 @@
    "risk": "Caves grow about three times bigger, and walls that light up for each person may slow the game.",
    "questions": [
     {
-     "id": "lantern.prize",
-     "text": "What is the treasure down here: the living crystal, so that getting rich means cutting up somebody, or ordinary metal and jade?",
-     "options": [
-      "The living crystal",
-      "Gold, jade and metal"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
-    {
-     "id": "lantern.light",
-     "text": "Every lamp here draws a hunter, and you banned light without that price. May someone who fed a mind and stole nothing earn one small light that the hunter ignores, lost again at the first theft?",
-     "options": [
-      "Yes, if it is earned",
-      "No, the ban stays whole"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
-    {
      "id": "lantern.friend",
      "text": "The friendly crystal mind that greets you, Orun-Ghal, is the same person in every cave.",
      "options": [
@@ -191,15 +161,14 @@
    "mark": "This adds to the version you agreed to on December 23",
    "questions": [
     {
-     "id": "cathedral.debt",
-     "text": "If you carry off one of the city's great machines, does the city already know when you next land in another part of it?",
+     "id": "cathedral.mind",
+     "text": "Corrected after your words of Dec 23: the city is one mind that grieves and hides. It knows you in every part of it, answers a wrong by shutting itself and never by striking, and acts only where nothing can see it. No text says so.",
      "options": [
-      "Yes: it is one city, and it knows you",
-      "No: each part minds its own"
+      "Good",
+      "Still not right"
      ],
      "pick": 0,
-     "group": "yours",
-     "why": "A yes hints early in the story that the whole city is one thing."
+     "group": "settled"
     },
     {
      "id": "cathedral.map",
@@ -340,16 +309,6 @@
    "risk": "Far more fire on screen than today, which could slow the game or look ragged.",
    "questions": [
     {
-     "id": "forge.yard",
-     "text": "May one place on this mountain show the shapes that the Rust Cathedral's machines and your own ship were cast from, hinting that all of them were made here?",
-     "options": [
-      "Yes, with no word said",
-      "No, the Forge stands alone"
-     ],
-     "pick": 0,
-     "group": "yours"
-    },
-    {
      "id": "forge.tools",
      "text": "The gods' tools: is a giant anvil on every map, with huge tongs or a ladle on some, right or too literal?",
      "options": [
@@ -376,26 +335,26 @@
    "id": "wildsteam",
    "name": "The Wildsteam great trees",
    "folder": "wildsteam-deep-pass-2026-12-23",
-   "picture": "mockups/close_blade_and_ember.png",
+   "picture": "mockups/close_blade_and_seal.png",
    "crop": [
     0,
     0.085,
     0.777,
     1
    ],
-   "idea": "Trees so big that people live inside them: a room cut with blades closes again, and a room burnt in stays open.",
-   "play": "Take hardwood and anger the forest clan, or earn their trust and their fire.",
+   "idea": "Trees so big that people live inside them: a bare cut closes again, and a cut painted with the toxin stays open.",
+   "play": "Take hardwood fast and anger the forest clan, or learn their measure: the heart only, every face painted, never more than a third.",
    "risk": "Trunks that size, and a second level up in the branches, could slow the game.",
    "questions": [
     {
-     "id": "wildsteam.ember",
-     "text": "Does the forest clan burn its homes into living trees, and hold that cutting one is a sin?",
+     "id": "wildsteam.paint",
+     "text": "Corrected after your words of Dec 23: the clan cuts its rooms and paints them with the toxin. Theirs are round, deep in the heart, and rimmed in a glaze that glows. A stranger's are square, pale, and start at the bark.",
      "options": [
-      "Yes, they burn and never cut",
-      "No, they carve like anyone"
+      "Good",
+      "Still not right"
      ],
      "pick": 0,
-     "group": "yours"
+     "group": "settled"
     },
     {
      "id": "wildsteam.boughs",
@@ -420,20 +379,19 @@
     0.755,
     1
    ],
-   "idea": "The battlefield of one last day: defenders built in a strict pattern, and something never shown tore it apart, blow by blow.",
+   "idea": "The battlefield of one last day: the defenders built in a strict pattern, then burnt their own line blow by blow against something that left no trace.",
    "play": "Spot where the pattern breaks. That is where sealed stores and unexploded shells lie.",
    "risk": "It is subtle: a player who misses the pattern sees only grey ground and pits.",
    "questions": [
     {
-     "id": "warscar.turn",
-     "text": "In the battle's last hours, did the defenders turn their guns round to face the Rust Cathedral behind them? No text would explain it.",
+     "id": "warscar.out",
+     "text": "Corrected after your words of Dec 23: nothing ever faces the Rust Cathedral. The garrison walled its own doors and faced out to the end, and every shot on the ground was the defence's own.",
      "options": [
-      "Yes, turned right round",
-      "Only sideways",
-      "No, they all face out"
+      "Good",
+      "Still not right"
      ],
      "pick": 0,
-     "group": "yours"
+     "group": "settled"
     },
     {
      "id": "warscar.hunter",
@@ -647,11 +605,12 @@
   }
  ],
  "collisions": [
+  "Read against your lore on Dec 23. The Warscar, the Rust Cathedral, the droids and the Wildsteam are corrected after your words. Five more plans had one thing repaired each: the Lantern Deeps, the Fever Wood, the Abyss, the Rot and the Forge. Each plan names its repairs.",
   "All thirteen teach their rules by looking, with no words in the game. One silent place is a mystery; thirteen may shut a player out. My pick: build them, then add a hint in the two or three that puzzle you most on a walk.",
   "Same trick: the Abyss and the Sleeping Ice both punish a warm ship that stays. My pick: the Abyss leans on light and noise, the Ice on heat alone.",
   "Same trick: hunters in the Fever Wood, the Webwork and the Stillsand all notice your steps. They play differently (read the pose, read the lines, read the sand), so I keep all three.",
   "Five places remember you at a later landing: the Fever Wood, the Lantern Deeps, the Rust Cathedral, the Sleeping Ice and the Wildsteam. My pick: build that memory once and share it.",
   "Opposite signals: gold means fed and generous in the Rot, but guarded in the Rust Cathedral. My pick: the Rot's gold is a glow and the Cathedral's is polished metal, and a walk must show that nobody mixes them up.",
-  "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, so they are asked above."
+  "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, and you allowed both on Dec 23."
  ]
 }
