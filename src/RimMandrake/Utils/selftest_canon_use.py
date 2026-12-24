@@ -169,6 +169,17 @@ def t_one_log_line_for_a_changed_source():
         rc = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
     chk(rc == 2 and seen and seen[0][0] == root and seen[0][2] == log,
         "canon_sweep.py run, the half-hour timer, runs the daily check and keeps its own exit code")
+    ran = []
+    with patch.object(CU, "daily", return_value=2), patch.object(S, "run", side_effect=lambda *a, **k: ran.append(a) or 0):
+        rc2 = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
+    chk(rc2 == 2 and len(ran) == 1, "canon_sweep.py run returns 2 when daily returns 2 even if sweep returns 0")
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err), \
+            patch.object(CU, "daily", side_effect=RuntimeError("boom")), \
+            patch.object(S, "run", side_effect=lambda *a, **k: ran.append(a) or 0):
+        rc3 = S.main(["run", "--repo", root, "--out", out, "--conductor-log", log])
+    chk(rc3 == 2 and len(ran) == 2 and "COULD NOT LOOK" in err.getvalue(),
+        "canon_sweep.py run still runs the sweep and returns 2 when daily raises")
 
 
 def t_a_page_that_cannot_be_read_is_told():
@@ -178,7 +189,11 @@ def t_a_page_that_cannot_be_read_is_told():
     rc, _ = quiet(CU.daily, root, out, log)
     with open(log, encoding="utf-8") as fh:
         text = fh.read()
+    with open(os.path.join(out, "canon_pages.json"), encoding="utf-8") as fh:
+        saved = json.load(fh)
     chk(rc == 2 and "COULD NOT LOOK" in text and "jawa_clan" in text, "an unreadable lock is told, exit 2")
+    chk(saved.get("pages", {}).get(JAWA) == "could not look",
+        "the daily reading records could not look, never green: %r" % saved)
 
 
 def t_a_landing_that_changes_a_cited_line_warns():
@@ -206,6 +221,13 @@ def t_a_landing_that_changes_a_cited_line_warns():
     write(root, "design/lore.md", "\n".join(LORE) + "\n")      # the landed text decides, not the working tree
     rc, text = after(other, lore)
     chk(rc is None and "WARNING" in text and JAWA in text and "design/lore.md:2" in text, "the red page is shown: %r" % text)
+    git(root, "checkout", "--", "design/lore.md")
+    git(root, "mv", "design/lore.md", "design/lore_moved.md")
+    git(root, "commit", "-qm", "move lore")
+    moved = git(root, "rev-parse", "HEAD")
+    rc_mv, text_mv = after(lore, moved)
+    chk(rc_mv is None and "WARNING" in text_mv and JAWA in text_mv and "design/lore.md:2 is gone" in text_mv,
+        "renaming a cited file still warns that the page is red: %r" % text_mv)
     with patch.object(CU, "after_publish", side_effect=ValueError("broken")):
         chk("COULD NOT LOOK" in after(other, lore)[1], "a check that breaks says so and stops nothing")
     with open(P.__file__, encoding="utf-8") as fh:
@@ -303,6 +325,17 @@ def t_one_command_prints_both_counts():
         "the facts of helpers and of HanSolo runs are counted and shown: %r" % text)
     chk("3 runs were given a page" in text and "1 gave no answer" in text, "the runs and the silent ones are counted")
     chk("PAGE REPAIRS: 1" in text and "not measured" not in text, "the repairs are counted")
+    # a multi-page run (e.g. a biome + overview) that answered one page is not "gave no answer" or "not measured"
+    two = ["design/canon_pages/biome_long_shade.md", "design/canon_pages/biomes_overview.md"]
+    empty_s, empty_r = tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
+    part_nothing = [{"unit": "u10", "pages": two, "missing": [], "unanswered": [two[1]]}]
+    _, t_part0 = quiet(CU.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_nothing, ""))
+    chk("FACTS NOT FOUND ON A PAGE: 0 (1 runs were given a page; 0 gave no answer)" in t_part0,
+        "a multi-page run answering one page with nothing is measured, not silent: %r" % t_part0)
+    part_fact = [{"unit": "u11", "pages": two, "missing": [{"page": two[0], "fact": "canopy height"}], "unanswered": [two[1]]}]
+    _, t_part1 = quiet(CU.count, root, empty_s, empty_r, far=lambda: ("Archmagi", part_fact, ""))
+    chk("FACTS NOT FOUND ON A PAGE: 1 (1 runs were given a page; 0 gave no answer)" in t_part1,
+        "a multi-page run reporting a fact on one page is not counted as gave no answer: %r" % t_part1)
 
 
 def main():

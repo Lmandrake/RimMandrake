@@ -244,7 +244,7 @@ def count(root=REPO, state=None, runs=None, far=_far_rows):
         for m in row["missing"]:
             if (row.get("item"), m) not in facts:
                 facts.append((row.get("item"), m))
-    silent = sum(bool(r["unanswered"]) for r in rows)
+    silent = sum(len(r["unanswered"]) == len(r["pages"]) and not r["missing"] for r in rows)
     if len(rows) == silent and not facts:
         print("FACTS NOT FOUND ON A PAGE: not measured (%s)" % (
             "%d runs were given a page and none answered" % len(rows) if rows else "no finished run was given a page"))
@@ -356,7 +356,7 @@ def after_publish(top, base, head, sha):
         r = subprocess.run(["git", "-C", top, *args], capture_output=True, timeout=120)     # budget: danger=a hung git holds the end of a landing; longest=1s
         return r.returncode, r.stdout.decode("utf-8", "replace")
 
-    rc, names = git("diff", "--name-only", "-z", base, head)
+    rc, names = git("diff", "--name-only", "--no-renames", "-z", base, head)
     if rc:
         raise CP.CouldNotLook("git could not compare %s and %s" % (base[:12], head[:12]))
     changed = set(names.split("\0"))
