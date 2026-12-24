@@ -1,0 +1,3 @@
+On Archmagi a HanSolo clone on the Windows drive (/mnt/d) took 9 minutes to make and 4 minutes for each pull --rebase, so every push lost the race against the 5-minute sync merges on HanSolo main. A sparse clone on ext4 that borrows the local objects is ready in 1 second and pushes in 16: git clone --sparse --no-checkout --reference ~/hansolo git@github.com:Lmandrake/HanSolo.git <dir under ~/rm/runs/clones>; git sparse-checkout set --cone concepts/<Mod>; git checkout main. Add files there with git add --sparse.
+distinct: That lesson is about the Guardian remote alias; this one is about the slow Windows drive on Archmagi and the race with sync merges.
+home: NONE
