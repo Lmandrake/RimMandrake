@@ -309,6 +309,27 @@ def test_direct_handoff_record_write_acknowledges_on_next_tick():
           (what2, rec2, x2))
 
 
+def test_the_runs_own_ack_stands_over_the_ticks_copy_of_it():
+    """2026-12-24T03:12Z, accounts-20261123022952: a tick that read told.jsonl between the run's record and the run's ack
+    wrote its own ack of that record after it, and the default hour replaced the run's day."""
+    r = Rig("ack_race")
+    r.tick(T0, seats__idle_with_work_min=40)
+    iid = r.inc()[0]["id"]
+    before = IN.read_rows()
+    res = IN.record_read(iid, outcome="done", plan="wait for the reset", trigger="seats.idle_with_work_min > 180",
+                         recover_min=1500, unit="rm-role-operations-3001", now=T0 + 5 * M_SEC, journal=r.journal,
+                         conductor_log=r.log)
+    late = IN.step(IN.load_table(), before, None, T0 + 5 * M_SEC, handoffs=H.read_events(r.journal))["rows"]
+    late = [x for x in late if x.get("ev") == "acked"]
+    check("the tick that raced the run did write a copy of its ack", len(late) == 1, late)
+    IN.append(late)
+    x = r.inc()[0]
+    check("the run's own recover_by stands over the tick's later copy",
+          x.get("recover_by_t") == res["ack"]["recover_by_t"] == T0 + 1505 * M_SEC, x)
+    IN.append([dict(res["ack"], recover_by_t=T0 + 9 * H_SEC)])
+    check("a run's own ack after a tick's copy is applied", r.inc()[0].get("recover_by_t") == T0 + 9 * H_SEC, r.inc()[0])
+
+
 def test_refused_operations_run_gives_one_conductor_record():
     r = Rig("ops_refused")
     r.tick(T0, seats__idle_with_work_min=40)
@@ -454,6 +475,7 @@ def main():
             test_self_healing_incident_closes_with_no_record_to_anyone,
             test_ops_run_end_record_acknowledges_and_clerk_watches_trigger,
             test_direct_handoff_record_write_acknowledges_on_next_tick,
+            test_the_runs_own_ack_stands_over_the_ticks_copy_of_it,
             test_refused_operations_run_gives_one_conductor_record,
             test_launcher_refused_ops_run_also_writes_conductor_record,
             test_cli_incident_read_works_end_to_end,

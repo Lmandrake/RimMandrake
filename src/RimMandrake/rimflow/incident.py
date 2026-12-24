@@ -123,12 +123,19 @@ def read_rows(path=None):
 
 
 def fold(rows):
-    """-> ({id: incident}, [(line, signal row)])."""
-    incs, signals = {}, []
+    """-> ({id: incident}, [(line, signal row)]). A tick's copy of a run's ack (`from_record`, step) is not applied over an
+    ack of the same record: a tick that read the file between the run's record and the run's ack writes its copy last,
+    and its default recover_min would replace the run's own."""
+    incs, signals, acked = {}, [], set()
     for i, r in enumerate(rows):
         if "ev" not in r:
             signals.append((i, r))
         else:
+            if r.get("handoff_key"):
+                k = (r["id"], r["handoff_key"], r.get("handoff_at"))
+                if r.get("from_record") and k in acked:
+                    continue
+                acked.add(k)
             incs.setdefault(r["id"], {"id": r["id"]}).update(
                 {k: v for k, v in r.items() if k not in ("ev", "id", "at", "t")})
     return incs, signals
@@ -764,7 +771,7 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None, handoff
                 ev = str(hr.get("evidence") or "")
                 unit = ev[4:] if ev.startswith("run:") else None
                 emit("acked", inc, acked_t=now, ack_by="Operations", ack_unit=unit, handoff_key=hr["key"],
-                     handoff_at=hr.get("at"), plan=plan, auto_ack=False, trigger=trig,
+                     handoff_at=hr.get("at"), plan=plan, auto_ack=False, trigger=trig, from_record=True,
                      recover_by_t=now + pol["recover_min"] * 60, recover_by=iso(now + pol["recover_min"] * 60))
                 applied_keys.add((hr["key"], hr.get("at")))
         if inc["items"] and not inc.get("acked_t") and events is not None:
