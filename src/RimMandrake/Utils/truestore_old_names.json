@@ -29,7 +29,7 @@
   "src/RimMandrake/Utils/canon_use.py": {"day": "2027-01-07", "what": "delete it: the runs launched before 2026-12-24 have ended"},
   "src/RimMandrake/Utils/canon_page.py": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
   "design/canon_pages/MOVED.md": {"day": "2027-01-07", "what": "delete it: the briefs of runs launched before 2026-12-24 are done"},
-  "src/RimMandrake/Utils/truestore.py": {"day": "2027-01-07", "what": "take out what reads an old brief, an old CANON PAGE line and the old state folder (OLD_HEAD, _ANSWER, answers), then this row"},
+  "src/RimMandrake/Utils/truestore.py": {"day": "2027-01-07", "what": "take out what reads an old brief, an old CANON PAGE line, an old run folder and the old state folder (OLD_HEAD, _ANSWER, _solo_rows, answers, _norm_row). First move rows left in canon_pages/answers.jsonl of each machine's state folder to truestore/answers.jsonl (done once on 2026-12-24)"},
   "harness/canon_note.py": {"day": "2027-01-07", "what": "delete it: the HanSolo loops started before 2026-12-24 have ended"}
  }
 }
