@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-23-more-test-games/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_headless_games.py"
+}

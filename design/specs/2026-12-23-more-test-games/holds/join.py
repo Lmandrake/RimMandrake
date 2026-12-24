@@ -6,6 +6,7 @@ status poll left out) and g.jsonl / a.jsonl (extract.py on Guardian and on Archm
 
 A stretch is SILENT when more than 5 minutes pass with no bridge call (clipped to the hold). Every silent minute gets one
 cause, from what the holder's own transcripts were doing in that minute, the first that is true:
+  hung     the same step, after its first 10 minutes: a start that did not come up (a good one took 46 to 300 s)
   load     a deploy or a start of the game ran (deploy.sh, fresh.sh, game.sh up, rw_game.sh up, game_instance launch, up.sh, re.sh)
   build    a compile ran
   script   a python/bash step of the run's own ran (offline tests, picture work, a script waiting on something)
@@ -13,6 +14,7 @@ cause, from what the holder's own transcripts were doing in that minute, the fir
   code     the run read, wrote or thought (records in its transcript within 3 minutes, none of the above)
   nobody   no record of any transcript of the run within 3 minutes: it slept, waited, or had ended
 """
+import argparse
 import bisect
 import calendar
 import collections
@@ -20,17 +22,21 @@ import glob
 import json
 import os
 import re
-import sys
 import time
 
-D = sys.argv[1]
-UNTIL = float(sys.argv[sys.argv.index("--until") + 1]) if "--until" in sys.argv else time.time()
+ap = argparse.ArgumentParser(description="how each game hold of the last 24 h was used")
+ap.add_argument("dir")
+ap.add_argument("--until", type=float, default=time.time())
+ap.add_argument("--json")
+ARGS = ap.parse_args()
+D, UNTIL = ARGS.dir, ARGS.until
 SINCE = UNTIL - 86400
 SILENT_MIN = 5
 GAMES = ("ArchBig", "ArchSmall", "Steve1", "Steve2", "Steve3", "Steve4")
 LOAD = re.compile(r"deploy\.sh|fresh\.sh|game\.sh[\"' ]+up|rw_game\.sh[\"' ]+up|game_instance\.py[\"' ]+launch|\bup\.sh|\bre\.sh|launch_ready|modset_builder")
 BUILD = re.compile(r"build\.sh|winbuild|dotnet|msbuild|\bcsc\b")
-CAUSES = ("load", "build", "script", "helper", "code", "nobody")
+HUNG_S = 600
+CAUSES = ("hung", "load", "build", "script", "helper", "code", "nobody")
 
 
 def ep(s):
@@ -119,10 +125,10 @@ def cause(t, rs):
             if (t1 or t0 + 60) < t - 30:
                 continue
             if n == "Bash":
-                now.add("load" if LOAD.search(c) else "build" if BUILD.search(c) else
+                now.add(("hung" if t - t0 > HUNG_S else "load") if LOAD.search(c) else "build" if BUILD.search(c) else
                         "script" if re.search(r"python|\bsleep\b|\.sh\b|\.py\b", c) and (t1 or t0) - t0 > 45 else "code")
         helper = helper or near(r.sub, t, 180)
-    for k in ("load", "build", "script"):
+    for k in ("hung", "load", "build", "script"):
         if k in now:
             return k
     if "code" in now or any(near(r.say, t, 60) for r in rs):
@@ -168,8 +174,9 @@ def main():
             rows.append({"game": g, "start": time.strftime("%m-%d %H:%M", time.localtime(real)), "min": len(mins),
                          "silent": silent, "longest": longest, "first_call": first, "kind": kind(p), "released": rel,
                          "causes": dict(c), "runs": len(slugs), "purpose": p})
-    if "--json" in sys.argv:
-        json.dump(rows, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=0)
+    if ARGS.json:
+        with open(ARGS.json, "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, indent=0)
     names = CAUSES + ("unmatched",)
 
     def table(title, key):
@@ -187,6 +194,9 @@ def main():
                                                     " ".join("%9d" % x[3][n] for n in names)))
     table("game", lambda r: r["game"])
     table("kind", lambda r: r["kind"])
+    over = [(r["min"], r["min"] - int(m.group(1))) for r in rows for m in [re.search(r"(\d+) min", r["purpose"])] if m]
+    print("\nholds that asked for a time in their purpose: %d; %d held past it, %d minutes in all" % (
+        len(over), sum(o > 0 for _m, o in over), sum(o for _m, o in over if o > 0)))
     print("\nthe 25 holds with the most silent minutes")
     for r in sorted(rows, key=lambda r: -r["silent"])[:25]:
         print("%-9s %s %4d min, silent %4d (longest %3d), first call at %s  %-7s %s  %s" % (
