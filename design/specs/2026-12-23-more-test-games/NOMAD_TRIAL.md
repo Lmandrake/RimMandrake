@@ -4,9 +4,9 @@ Trial of 2026-12-23, 8:30 PM to 8:45 PM PST. Line: `RIMMANDRAKE_NOMAD_TRIAL_OF_O
 
 ## Answer
 
-Nomad is the user's work laptop, a Mac with an Apple arm64 processor and 64 GB of memory. SteveH1 is the first headless test game on Guardian. The verdict
-rule of the brief: Nomad is worth keeping if a test sitting that reads game state and takes no pictures needs no more than three times its time on SteveH1, and
-the Mac stays usable.
+Nomad is the user's work laptop, a Mac with an Apple arm64 processor and 64 GB of memory. SteveH1 is the first headless test game on Guardian. The brief
+gives the verdict rule. A test sitting that takes no pictures may need three times its time on SteveH1, and no more. The
+Mac must also stay usable.
 
 **No game ran on Nomad, so "worth keeping" is not decided.** One thing blocks the trial: we do not hold the Linux
 build of RimWorld 1.7, and only a signed-in Steam account that owns the game supplies it.
@@ -126,6 +126,9 @@ delete is needed.
    publish the bridge port on 127.0.0.1 only.
 3. Take the readings of §Not measured beside SteveH1 on the same save, then apply the verdict rule (§Answer).
 4. Remove the trial with `colima delete -p rimtest --force --data`.
+
+Use the parts of the headless lane on Guardian (`boundary.md` beside this page). Its bridge tool paces an idle headless
+game; without the pacing, SteveH1 used one whole processor core at the menu. On Nomad that matters for the Mac's load.
 
 Open risks: whether `-Headless` on Linux starts without a graphics driver, which system libraries the arm64 build wants,
 and whether our bridge DLLs carry a Windows-only call. The name NomadH1 in the game lock
