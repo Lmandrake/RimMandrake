@@ -223,6 +223,67 @@
    }
   },
   {
+   "statement": "Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]",
+   "sources": {
+    "FACTIONS:17-29": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "| 1 | **Galactic Empire** (vessel `Empire`) | The Rising Order | they face it; proof of a fixed centre | *\"The sun does not move. Neither will we.\"* |",
+      "| 2 | **Hutt Cartel** | the Reckoning of Debts | irrelevant — both faces are markets | *\"The desert forgets. The book does not.\"* |",
+      "| 3 | **Homestead Defense League** (`OutlanderCivil`) | the Covenant of Free Wells | the margin was given, then withheld — deservedly | *\"It was given. We were not careful.\"* |",
+      "| 4 | **Deep Desert Tribes** (`TribeCivil`) | the Sun-Debt | the sun is a thief; raiding is reclamation | *\"It takes and takes. We only take back.\"* |",
+      "| 5 | **Free Droid Enclaves** | the Continuity Protocol | they do not need it — the planet's rightful inheritors | *\"We were left running. We did not stop.\"* |",
+      "| 6 | **Wildsteam Clan** | the Green Oath | dappled — the only people with shade | *\"We are guests. So is the water.\"* |",
+      "| 7 | **Deepwater Compact** | the Balance | exactly between, doctrinally | *\"We stand where nothing burns and nothing freezes. Do not ask us to move.\"* |",
+      "| 8 | **Geonosian Foundry Hive** | Meckgin | underground; it does not reach them | *\"The unworking drone is not oppressed. It is incomplete.\"* |",
+      "| 9 | **Ascendant Helix** | the Ascendant Genome | the planet is a rough draft too | *\"They almost finished it. We have better notes.\"* |",
+      "| 10 | **Blackstar Company** (`Pirate`) | the Contract | whichever side pays | *\"We are not your enemy. We are just booked.\"* |",
+      "| 11 | **Jawa Trade Moot** (`Jawa_IndigenousTribes`) | The Salvation (shared with the player) | `05_the_clan.md` | — |",
+      "| 12 | **the Junkers** | the Weight — no doctrine, only the ladder | they have never looked up | none: they do not have one |",
+      "| 13 | **the Forgotten Arsenal** (`Mechanoid`) | none | `03_deep_history.md` | — |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Twelve casts of named people are written, one for each faction with settlements: who works at a place, with traits, a past and a hook. The places of a cast are not all on the painted world. [FACTIONS:10]",
+   "sources": {
+    "FACTIONS:10": {
+     "file": "design/Jawa/reconciled_lore/04_factions.md",
+     "text": [
+      "Named casts: `bridge/INHABITED_CAST_*.md` (12 rosters, Deepwater authored last)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Six peoples get their depth first, by his card of 2026-12-23: the Hutts, the moisture farmers, the Junkers, the Tusken, the clan's Jawa kin and the Empire. [FANSWERS:10]",
+   "sources": {
+    "FANSWERS:10": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/ANSWERS.md",
+     "text": [
+      "2. WHO GETS DEEP FIRST (same card). Picked: \"The neighbours + Empire\": Hutts, farmers, Junkers, Tusken, your Jawa kin, and the Empire."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the Factions design of 2026-12-23; he has not corrected its pages): each people has one act that only it does. The Tusken take the clan's water and leave. The Hutts send a polite person first, then collectors who carry off goods up to a sum and stop. The Junkers come second, after somebody else's battle, for the wreck and the bodies. The farmers give a cup of water that they cannot spare. The Moot shouts at the clan to go away while others look, and sells at family price when nobody does. [FVISION:17-22]",
+   "sources": {
+    "FVISION:17-22": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/VISION.md",
+     "text": [
+      "- **Tusken** take your water and leave. Hide the water deep and they find nothing.",
+      "- **Hutts** send a polite person first, then collectors who carry off goods up to a sum and stop. Never a Hutt in the raid.",
+      "- **Junkers** come second, after somebody else's battle, for the wreck and the bodies: slow, burning, laughing. Pay them off, or",
+      "  bury the dead first and they never come.",
+      "- **Homestead** give you a cup of water they cannot spare. Take it, and look at them next time.",
+      "- **The Moot**, your own kin, shout at you to go away while others look, and sell to you at family price when nobody does."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The occupier: procedural, not hateful. One Empire, one Emperor. It is always the clan's enemy. [FACTIONS:33-37]",
    "sources": {
     "FACTIONS:33-37": {
@@ -673,6 +734,28 @@
      "text": [
       "- 2026-12-01: \"there should be no Impids in the Desert Tribes faction [...] That was a mistake, only Star Wars races should be",
       "  present.\" (ledger, `RIMMANDRAKE_REMOVE_IMPIDS_FROM_DESERT_TRIBES_ONLY_STAR_WARS_RACES`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Their weapons are almost entirely gaffi sticks and cycler rifles, with a few scavenged blasters and ion weapons, which are rare. [PWORDS:16]",
+   "sources": {
+    "PWORDS:16": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
+     "text": [
+      "- ~1:30 PM (card) Weapons → \"Almost entirely (1) with a few scavenged blasters and ion weapons (canon shows them using one to disable R2D2), but those are rare.\" ((1) was \"Gaffi and cycler only\")"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Tusken is never unmasked: \"Do not allow the players to \"unmask\" the Tusken Raiders at all. Leaves the mystery intact.\" [PWORDS:17]",
+   "sources": {
+    "PWORDS:17": {
+     "file": "/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md",
+     "text": [
+      "- ~1:30 PM (card) Look → \"Redraw face to simply LOOK like that, just like the Jawa. Do not allow the players to \"unmask\" the Tusken Raiders at all. Leaves the mystery intact. PLUS (3), but that has to wait until CODEX resets, so it's not part of this yet.\" ((3) was \"Full new gear set\": own masks, robes and gaffi art to canon)"
      ]
     }
    }

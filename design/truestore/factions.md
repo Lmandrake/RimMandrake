@@ -17,6 +17,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
 - The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]
+- Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]
+- Twelve casts of named people are written, one for each faction with settlements: who works at a place, with traits, a past and a hook. The places of a cast are not all on the painted world. [FACTIONS:10]
+- Six peoples get their depth first, by his card of 2026-12-23: the Hutts, the moisture farmers, the Junkers, the Tusken, the clan's Jawa kin and the Empire. [FANSWERS:10]
+- PROPOSED (the Factions design of 2026-12-23; he has not corrected its pages): each people has one act that only it does. The Tusken take the clan's water and leave. The Hutts send a polite person first, then collectors who carry off goods up to a sum and stop. The Junkers come second, after somebody else's battle, for the wreck and the bodies. The farmers give a cup of water that they cannot spare. The Moot shouts at the clan to go away while others look, and sells at family price when nobody does. [FVISION:17-22]
 
 ## The Galactic Empire
 
@@ -57,6 +61,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - When they come, they line up and start a wall of fire toward the camp, hostile or not. A crew that puts the fire out becomes their enemy; a crew that shares the harvest and lets it burn is tolerated. [FWORDS:139-141]
 - Offworld technology is abhorrent to them: they destroy it and do not use it. They descend from people who flew between stars. [FACTIONS:74-75]
 - Only Star Wars peoples are among them. [FWORDS:133-134]
+- Their weapons are almost entirely gaffi sticks and cycler rifles, with a few scavenged blasters and ion weapons, which are rare. [PWORDS:16]
+- A Tusken is never unmasked: "Do not allow the players to "unmask" the Tusken Raiders at all. Leaves the mystery intact." [PWORDS:17]
 
 ## The Free Droid Enclaves
 
@@ -160,3 +166,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | FANSWERS | `/home/mandrake/hansolo/concepts/Factions/ANSWERS.md` |
 | INHABITEDANSWERS | `/home/mandrake/hansolo/concepts/Inhabited/ANSWERS.md` |
 | TUSKEN | `design/RimStarWars/canon_references/tusken_raider/description.md` |
+| FVISION | `/home/mandrake/hansolo/concepts/Factions/VISION.md` |
+| PWORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |

@@ -529,6 +529,107 @@
    }
   },
   {
+   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:119-120]",
+   "sources": {
+    "SVISION:119-120": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. It is",
+      "never owed by the calendar. **Never more than one rite is owed:** each new occasion is added to the one owed Council,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:104]",
+   "sources": {
+    "SVISION:104": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "All nine start unknown. A god wakes when the clan first does the thing that is his (the nine triggers are built)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:108]",
+   "sources": {
+    "SVISION:108": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "- **The god in front** is chosen at each landing from what the clan did on the last map, and can change at once on a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:123] [SVISION:140]",
+   "sources": {
+    "SVISION:123": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "- **The Scrap Shrine** is the first of the five rites: a thing the clan builds at the heart of the ship. Without it"
+     ]
+    },
+    "SVISION:140": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "- **The other four rites** (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open as the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:36-75]",
+   "sources": {
+    "JUDGE:36-75": {
+     "file": "design/Jawa/narrator_corpus/judgement_and_council.md",
+     "text": [
+      "- **Oomo's country** (water, oasis, lakeshore): *\"There is water under this",
+      "  ground — real water, patient water — and the ship settles onto it like a body",
+      "  into a warm bath. The land is the Unspilled's, and the household is expected",
+      "  to grow here.\"*",
+      "- **Ohm's country** (machine-haunted ground, the Rust Cathedral's reach):",
+      "  *\"Beneath the sand here, metal answers metal. Old current sleeps shallow in",
+      "  this ground, and every wire aboard hums half a note higher. This is the",
+      "  All-Current's country; it is well to mind what is woken here, and to mind",
+      "  more what is not.\"*",
+      "- **Rekko's country** (ruin fields, the discarded places): *\"Wreckage to the",
+      "  horizon — roofs that held, once; engines that turned, once. The ship has set",
+      "  down in a graveyard that does not think of itself as one, and the Second Hand",
+      "  walks such places naming everything softly. What is taken here should be",
+      "  taken gently.\"*",
+      "- **Mob'Unloo's country** (the living roads): *\"A road runs past the berth, and",
+      "  a road is a promise that someone will come along it. The Ever-Owed keeps this",
+      "  country the way he keeps everything: open for business, and on file.\"*",
+      "- **Ta'Baa's country** (the open Dune Sea, nothing to hide behind): *\"Open sand",
+      "  in every direction, and a sky with no memory. Nothing here will hold anyone —",
+      "  no wall, no root, no reason — and the god named farewell calls that the finest",
+      "  hospitality there is.\"*",
+      "- **Zizzik's country** (wasteland, the contamination halo): *\"The ground here",
+      "  is wrong in a way the instruments agree not to discuss. Something was used on",
+      "  this place, and left, and never swept up. The ship has come down where the",
+      "  wrong spark goes to feel understood. Its people would do well to keep their",
+      "  machines close and their tempers closer.\"*",
+      "- **Sh'kaar's country** (the deep dayside): *\"The light here has weight. It",
+      "  lies on the hull like a hand, and it will not lift — on this world the sun",
+      "  does not set, and a people who sew their own shade have chosen to sleep inside",
+      "  its stare. This is his country, all of it, and he knows they have arrived.\"*",
+      "- **Ishko's country** (the nightside stack, the cold dark): *\"Dark, and cold,",
+      "  and quiet enough to hear a small heart apologize for beating. Things live in",
+      "  this dark that the maps refuse to name — and even so, of all the countries on",
+      "  this world, this is the safe one. The eyes that own it are on the side of the",
+      "  newly landed. Mostly.\"*",
+      "- **Ozzik's country** (the dead highway, the grand ruins): *\"The road beside",
+      "  the berth was laid by people who did not care about shade, which is why it is",
+      "  dead, and why it is straight, and why it is still the grandest thing for a",
+      "  hundred dunes. The Shamed keeps this country. He would say it keeps him.\"*",
+      "- **The terminator band — the contested ground** (no single god; the Council"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Narrator is what is left of the ship's first mind. He is hidden, has no ego, and is no god. [SWORDS:15-18] [GODS:989-992]",
    "sources": {
     "SWORDS:15-18": {
@@ -690,6 +791,36 @@
       "a revelation, not a retcon. The ghosts aboard are the core's holographic",
       "hallucinations of its old crew — the clan reads them as Mob'Unloo's unsettled",
       "debtors; both readings coexist."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He varies what he calls the Jawa: \"strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time.\" [NAMES:3-4]",
+   "sources": {
+    "NAMES:3-4": {
+     "file": "design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md",
+     "text": [
+      "Your words of Dec 23, 12:55 PM: \"please vary what it calls the Jawa. strange little creatures was an example of how he",
+      "talks about them, not a locked in phrasae he uses every time.\" The question for you: are these the right names?"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:74-75]",
+   "sources": {
+    "SANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **HIS VOICE:** how do his lines reach you? He wrote: \"1 then 3 later\". (1 = a band of his own: the speakers crackle, the lamps rise to a still white, the line writes itself across the bottom of the screen and fades, a book aboard keeps every line; 3 = spoken aloud, a sound file for each line.)"
+     ]
+    },
+    "SVISION:74-75": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
+     "text": [
+      "**The band** (his answer: \"1 then 3 later\"). A line arrives as text along the lower edge of the screen, one sentence",
+      "after another at reading speed. While it runs, the lamps of the ship's own map hold his white: the one white aboard,"
      ]
     }
    }

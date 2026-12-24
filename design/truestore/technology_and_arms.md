@@ -50,6 +50,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A wrecked machine draws in pipes and conduit as its repaired forms do. [WWORDS:3]
 - Each machine has its own recipes and rates for each state of repair. [WWORDS:5]
 - Wrecked machines are their own thing, apart from the favour of the gods. [WWORDS:5]
+- Repair comes first: "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]
+- The clan may steal big things from colonies with powerful, strong droids: "A hauler droid that can steal buildings is a fantastic idea! Use that too." Not in the game now. [RESUR:34-36]
+- PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]
 
 ## Research and what a tribe may build
 
@@ -64,6 +67,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
+
+## Carbonite
+
+- Not in the game now; his design of 2026-08-06, which he approved and gave the numbers for. The carbonite of the donor mod is only a freezing weapon, "so much lamer than the carbonite I thought we might have". [CARBON:4]
+- A Class 3 Carbon Freezing Chamber freezes a downed person or a prisoner, or a full stack of any material, into a carbonite slab. What is frozen does not decay, and volatile things stay frozen in time. [CARBON:158-159] [CARBON:173]
+- The slab is a black monolith. It needs no power once frozen, shows what is inside, can be carried, sold and stood against a wall as a trophy, and is nearly indestructible: a slab that is destroyed gives burning debris and never its contents. [CARBON:166] [CARBON:176-179]
+- A thawed person is blind, disoriented and weak for about half a day. [CARBON:180]
+- PROPOSED (the design, not his words): slabs are a good for the Hutt market, which buys a frozen captive whatever the clan's standing. [CARBON:46]
 
 ## Keys
 
@@ -83,3 +94,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |
+| RESUR | `design/Jawa/wrecked_machines_resurrection.md` |
+| WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
+| CARBON | `design/Jawa/carbonite_trophy_mod.md` |

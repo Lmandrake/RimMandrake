@@ -132,6 +132,17 @@
    }
   },
   {
+   "statement": "Anyone who fights near the water, raiders who attack the crew too, gets the retribution of the animals: \"Don't fight back and the creatures will fight for you.\" [WORDS:8]",
+   "sources": {
+    "WORDS:8": {
+     "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
+     "text": [
+      "- 2026-09-24, on the truce (design): \"I like that anyone fighting including raiders attacking you near the water get animal retribution. That's cool ... Don't fight back and the creatures will fight for you.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, full water tanks on the hot side of the world, and a hold of fish. [VISIT:42]",
    "sources": {
     "VISIT:42": {

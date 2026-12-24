@@ -444,6 +444,54 @@
      ]
     }
    }
+  },
+  {
+   "statement": "The root of graffiti, which he approved on 2026-11-14: walls become a record of the colony's people. Tags and sigils of the faith take their quality from the painter's skill in art; marks about people (mockery, tribute, memorials, insults) move mood and opinion and now and then start a confrontation; raiders leave threats and marks for later attacks. All of it reads at play zoom. [GVISION:3-6]",
+   "sources": {
+    "GVISION:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/Graffiti/VISION.md",
+     "text": [
+      "**The root, verbatim (his approval, OWNER:1794721657820999692):** \"Graffiti turns a colony's walls into a record of its",
+      "people: punk tags and ideoligion sigils whose quality comes from the painter's art skill; marks about people (mockery,",
+      "tribute, memorials, insults) that move mood, opinion and now and then a confrontation; and raiders who oppress the",
+      "colony with threats and marks they leave behind for future attacks; all readable at play zoom in any RimWorld game.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A mark in luminous pigment by a skilled painter is \"luminous, shimmering, and much more beautiful... and permanent\". A raider's mark is never luminous or permanent. Crossing out a raider's lure does not stop it; scrubbing it or painting over it does. [GVISION:19-24]",
+   "sources": {
+    "GVISION:19-24": {
+     "file": "/home/mandrake/hansolo/concepts/Graffiti/VISION.md",
+     "text": [
+      "   - **Raiders paint lures.** Raiders leave their own taunt or lure on the colony's walls; the next raid of that faction",
+      "     is drawn to that wall. The colony answers it: scrub it, cross it out (which does not stop it, by his ruling of",
+      "     2026-11-07), or paint over it.",
+      "   - **Luminous marks.** With luminous pigment (the Luminous Pigments mod's material, when present; a plain luminous",
+      "     paint otherwise), a skilled painter's mark shimmers, is much more beautiful, and lasts: his words of 2026-11-07,",
+      "     \"luminous, shimmering, and much more beautiful... and permanent\". Raider marks are never luminous or permanent."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:130]",
+   "sources": {
+    "MOOTCAST:7-8": {
+     "file": "design/Jawa/bridge/INHABITED_CAST_JAWA.md",
+     "text": [
+      "**Age is in HEMS.** The robe is given when a child first walks and let down as it grows;",
+      "five or six hems is an adult, nine is a very old Jawa indeed. Years in parentheses for the"
+     ]
+    },
+    "MOOTCAST:130": {
+     "file": "design/Jawa/bridge/INHABITED_CAST_JAWA.md",
+     "text": [
+      "> Antennae and a Rodian's nose — she is the only outsider alive who reads the hood-talk, the scent-layer under the Trade Talk, and the clans found out three seasons ago. Now every price spoken within four metres of her is honest and the whole ground resents it. She never says a word about it. She simply stands a little too close and lets the seller remember."
+     ]
+    }
+   }
   }
  ]
 }

@@ -40,6 +40,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **One side.** His words of 2026-09-02: "The Jawa don't enter the settlements with their massive ship, they walk in from afar" (`/home/mandrake/hansolo/concepts/Factions/WORDS.md`, lines 83 to 84).
 - **The other side.** His words of 2026-10-02: "We need a way for gravship to land properly in settlement and not be seen as attacking. That remains to be proven." (`infrastructure/state/ledger/events/OWNER.jsonl`, line 169). His card of 2026-12-23 on trade has loader droids that carry goods to the ship and pipes that move liquids bought and sold (`/home/mandrake/hansolo/concepts/Bazaar/ANSWERS.md`, line 6), and both need the ship close.
 - **Why they conflict.** The later word is the newer one, but it asks for a proof and states no rule; the earlier word is a rule that he called great.
+- **A third reading**, found by the second comb: the Inhabited design has the ship land on another tile on the first visit and walk in, and land on the town's guest pad on a later visit (`/home/mandrake/hansolo/concepts/Inhabited/VISION.md`, "The town on the map").
 - **Pick** (picked by the comb, 2026-12-24). Both, of different distances. The ship sets down beside the town, outside its walls, and the town does not take the landing for an attack. The Jawa walk in through the gate. Loaders and pipes run from the town's edge to the ship. `factions.md` keeps "The clan does not fly its ship into a settlement".
 
 ## Is a droid's skill in a module or in a hand
@@ -60,6 +61,13 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **One side.** "Eight of the twelve Free Droid enclaves stand on Cathedral ground" (`design/Jawa/worldbuilding/biomes/the_rust_cathedral.md`, line 143).
 - **The other side.** The frozen world holds seven Free Droid settlements (`infrastructure/state/canon.yml`, the settlement counts that `factions.md` cites).
 - **Pick** (picked by the comb, 2026-12-24). Seven, the frozen world. `droids.md` says that enclaves stand on Cathedral ground and gives no count.
+
+## Is every Jawa male
+
+- **One side.** "Reproduction: all-male, homosexual, egg-laying" (`design/Jawa/reconciled_lore/05_the_clan.md`, lines 5 to 10, the audited lore of 2026-11-26), and "the clan is all-male by lore" (`design/Jawa/worldbuilding/SCENARIO_SPEC.md`, line 150). `jawa_clan.md` says that every Jawa is male.
+- **The other side.** The written cast of the Trade Moot has a place called "The Still House of Karr: the rock the women hold", with female Jawa: a shaman, a keeper of the rite for dead machines, a girl who is "marked for the House at birth, like every girl born here", and a cook (`design/Jawa/bridge/INHABITED_CAST_JAWA.md`, 2026-08-20). The cast that ships holds them as female (`src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_JAWA.xml`).
+- **Why they conflict.** No word of the user's on the sex of the Jawa was found by the comb; both sides are agents' text. A player who visits the Moot meets Jawa women, and the player's own clan has none and lays eggs between males.
+- **Pick** (picked by the comb, 2026-12-24). All Jawa are male, since the whole design of the clan rests on it: eggs, free mating, and the love-gate. The Still House stays as a place, and its keepers are Jawa who do not travel: the cast's five are read as male until he rules. The pages say only that every Jawa is male. The cast file is not altered, since the change is his to make.
 
 ## Corrected where they stood (settled by a later ruling; not open)
 

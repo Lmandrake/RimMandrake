@@ -27,39 +27,39 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/anomaly_exception_access_spec.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/antiquities_design.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
 | `design/Jawa/biome_rites_pass_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
-| `design/Jawa/bridge/INHABITED_CAST_BLACKSTAR.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_DEEPWATER.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_DROIDS.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_EMPIRE.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_GEONOSIAN.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_BLACKSTAR.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_DEEPWATER.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_DROIDS.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_EMPIRE.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_GEONOSIAN.md` | added | head and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
 | `design/Jawa/bridge/INHABITED_CAST_HELIX.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
-| `design/Jawa/bridge/INHABITED_CAST_HOMESTEAD.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_HUTT.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_JAWA.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_JUNKERS.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_TUSKEN.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/bridge/INHABITED_CAST_WILDSTEAM.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_CAST_HOMESTEAD.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_HUTT.md` | added | head, format and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_JAWA.md` | added | read whole in the second run: the cast of the Trade Moot. Age in hems and the scent talk went to `jawa_clan.md` as PROPOSED; its female Jawa are a case in `OPEN_CONFLICTS.md` |
+| `design/Jawa/bridge/INHABITED_CAST_JUNKERS.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_TUSKEN.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
+| `design/Jawa/bridge/INHABITED_CAST_WILDSTEAM.md` | added | head, editorial pass and site headings read in the second run; the character entries were not read. The faith name went to `factions.md` |
 | `design/Jawa/bridge/INHABITED_DESIGN.md` | in the pages already | its 12 dated ruling lines were read, not the whole file |
-| `design/Jawa/bridge/INHABITED_SPECIES_TEXTURE.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/build_plan.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/bridge/INHABITED_SPECIES_TEXTURE.md` | no lore | its first 1.5 KB were read in the second run: research notes from Wookieepedia on how each species works; no fact of our world |
+| `design/Jawa/build_plan.md` | no lore | read whole in the second run: the build plan of August (tiers, milestones); his cut of 2026-08-12 of sacred-scrap wrecks is ended by his word of 2026-08-31 |
 | `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` | in the pages already | its 28 dated ruling lines were read, not the whole file |
 | `design/Jawa/campaign/fever_wood_tenant_digest_2026-10-10.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
 | `design/Jawa/canon_reintegration_plan.md` | in the pages already | its 24 dated ruling lines were read, not the whole file |
 | `design/Jawa/cantina_kitchen_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/carbonite_trophy_mod.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/carbonite_trophy_mod.md` | added | read whole in the second run: the carbonite slab went to `technology_and_arms.md`, marked as not in the game now |
 | `design/Jawa/cathedral_concealment_arc_spec.md` | in the pages already | its 10 dated ruling lines were read, not the whole file |
-| `design/Jawa/concept.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/concept.md` | no lore | read whole in the second run: a 5-line pointer to `reconciled_lore/01_campaign.md` |
 | `design/Jawa/covered_pit_traps_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
 | `design/Jawa/desert_wraps_design_capture.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/devotional_sacrifice_catalog.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/divine_dilemma_events.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/divine_satiation_engine.md` | in the pages already | its 12 dated ruling lines were read, not the whole file |
-| `design/Jawa/donor_proper_noun_backlog.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/donor_proper_noun_backlog.md` | no lore | its first 3 KB were read in the second run: a list of donor-mod names to rename; no fact of our world |
 | `design/Jawa/droid_census_2026-08-29.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/droid_ruling.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droid_ruling.md` | no lore | read whole in the second run: a pointer to `reconciled_lore/07` and `08` |
 | `design/Jawa/droid_system_build_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
-| `design/Jawa/droid_system_spec.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/droids/D1_donor_reference_grep.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/droid_system_spec.md` | no lore | read whole in the second run: a pointer to `reconciled_lore/08_droids.md` |
+| `design/Jawa/droids/D1_donor_reference_grep.md` | no lore | its first 2 KB were read in the second run: a count of references to retired donor mods |
 | `design/Jawa/droids/DROID_PROGRAM_STATE_2026-09-06.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/droids/DROID_UNIFIED_FRAMEWORK_DESIGN.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
 | `design/Jawa/droidworks_assumptions.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
@@ -67,22 +67,22 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/faction_semipermanent_bases_seed.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
 | `design/Jawa/fauna/CREATURE_RESIZE_LIST.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/first_contact_chains.md` | in the pages already | its 2 dated ruling lines were read, not the whole file |
-| `design/Jawa/first_live_access.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/folk_gesture_mechanics.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/force_system_inventory.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/first_live_access.md` | no lore | read whole in the second run: a runbook of August for the first live game |
+| `design/Jawa/folk_gesture_mechanics.md` | no lore | read whole in the second run: a draft of four small gestures of the gods; listed as a forgotten idea |
+| `design/Jawa/force_system_inventory.md` | no lore | read by its first 120 lines in the second run: a code map of a donor lightsaber mod |
 | `design/Jawa/force_users_build_spec.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
 | `design/Jawa/god_intercession_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/graffiti_spec.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
 | `design/Jawa/ideoligion_precept_removals.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/kyber_trade_plot_spec.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
-| `design/Jawa/narrator_corpus/judgement_and_council.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/judgement_and_council.md` | added | its first 5 KB were read in the second run (the landing letters and the country of each god); the rest is letter text. The countries went to `nine_gods.md` as PROPOSED |
+| `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` | added | read whole in the second run: his word of 2026-12-23 to vary what the Narrator calls the Jawa went to `nine_gods.md` |
 | `design/Jawa/narrator_corpus/narrator_frame.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
-| `design/Jawa/narrator_corpus/rewrite_for_his_read_2026-12-23.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/rewrite_for_his_read_2026-12-23.md` | in the pages already | read whole in the second run: the Narrator never says "you" (`nine_gods.md`) |
 | `design/Jawa/narrator_corpus/the_knowing.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/narrator_corpus/triad_body.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/triad_body.md` | in the pages already | its head and first voice bible were read in the second run: letter text in the voices that `nine_gods.md` states; the letters were not read |
 | `design/Jawa/narrator_corpus/triad_fall.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/narrator_corpus/triad_path.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/narrator_corpus/triad_path.md` | in the pages already | its head and first voice bible were read in the second run: letter text in the voices that `nine_gods.md` states; the letters were not read |
 | `design/Jawa/nine_faults_permanent_rite_2026-10-01.md` | in the pages already | its 5 dated ruling lines were read, not the whole file |
 | `design/Jawa/ownership_settlement_spec.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/parked_mod_concepts.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
@@ -95,7 +95,7 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/proposals/high_cuisine_deep_design.md` | in the pages already | its 8 dated ruling lines were read, not the whole file |
 | `design/Jawa/proposals/llm_driven_mods_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/proposals/ludicrous_livestock_deep_design.md` | in the pages already | its 9 dated ruling lines were read, not the whole file |
-| `design/Jawa/proposals/plot_mechanisms_wave.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/proposals/plot_mechanisms_wave.md` | no lore | its outline and Part 3 were read in the second run: a draft proposal of 2026-09-05 that he did not rule, and a list of what was not built then |
 | `design/Jawa/proposals/propane_gas_deep_design.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
 | `design/Jawa/proposals/sarlacc_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
 | `design/Jawa/proposals/ship_shields_deep_design.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
@@ -106,8 +106,8 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/proposals/weather_suite_deep_design.md` | in the pages already | its 6 dated ruling lines were read, not the whole file |
 | `design/Jawa/quests/cathedral_surveyor_misdirection_quest.md` | in the pages already | its 4 dated ruling lines were read, not the whole file |
 | `design/Jawa/quests/flood_witness_invitation_quest.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
-| `design/Jawa/race_regen_architecture.md` | not read | the extract found no dated ruling line; the file itself was not read |
-| `design/Jawa/research_normalization_principles.md` | not read | the extract found no dated ruling line; the file itself was not read |
+| `design/Jawa/race_regen_architecture.md` | no lore | read whole in the second run: how the species generator is built |
+| `design/Jawa/research_normalization_principles.md` | no lore | read whole in the second run: a draft plan for the research tree; its theology mapping is a proposal that he did not rule |
 | `design/Jawa/research_tree_prep.md` | in the pages already | its 1 dated ruling lines were read, not the whole file |
 | `design/Jawa/research_tree_taxonomy.md` | in the pages already | its 7 dated ruling lines were read, not the whole file |
 | `design/Jawa/salvation_engine_build_spec.md` | in the pages already | its 3 dated ruling lines were read, not the whole file |
@@ -350,7 +350,7 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `design/Jawa/worldbuilding/worldgen_interactive_def.md` | not read | its 12 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/worldmap_in_game_audit_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
 | `design/Jawa/worldbuilding/worldmap_mods_study_2026-10-20.md` | not read | its 1 dated ruling lines were extracted and not read |
-| `design/Jawa/wrecked_machines_resurrection.md` | not read | its 2 dated ruling lines were extracted and not read |
+| `design/Jawa/wrecked_machines_resurrection.md` | added | read whole in the second run: his words of 2026-08-31 on repair and on the droid that steals buildings went to `technology_and_arms.md` |
 
 ## Design sheets of design/concepts
 
@@ -493,51 +493,51 @@ How the old tree was read: a script took every line of `design/Jawa` that carrie
 | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` | added | whole |
 | `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` | added | whole |
 | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` | added | whole |
-| `/home/mandrake/hansolo/concepts/Abyss/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Arms/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Balance/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Bazaar/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Bestiary/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/BlueDesert/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/CampaignQuests/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Cauldron/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Contagion/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/CrackedLands/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Cuisine/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Droidworks/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/ExplosiveKnockback/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Faces/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Factions/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/FeverWood/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/FirstLanding/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/FlowWorks/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/GelatinousSlime/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Greentide/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Inhabited/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/LanternDeeps/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/LeaningScrub/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/LongShade/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Miasma/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/MovingDunes/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/Abyss/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Arms/VISION.md` | no lore | read whole in the second run: a brief for a builder |
+| `/home/mandrake/hansolo/concepts/Balance/VISION.md` | no lore | read whole in the second run: a brief for a builder |
+| `/home/mandrake/hansolo/concepts/Bazaar/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/Bestiary/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/BlueDesert/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/CampaignQuests/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/Cauldron/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Contagion/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/CrackedLands/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Cuisine/VISION.md` | in the pages already | its first 60 lines were read in the second run; the rest was not read |
+| `/home/mandrake/hansolo/concepts/Droidworks/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/ExplosiveKnockback/VISION.md` | in the pages already | read whole in the second run (`technology_and_arms.md`, Explosions) |
+| `/home/mandrake/hansolo/concepts/Faces/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/Factions/VISION.md` | added | read whole in the second run: the six peoples that get depth first and the act of each went to `factions.md` |
+| `/home/mandrake/hansolo/concepts/FeverWood/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/FirstLanding/VISION.md` | no lore | read whole in the second run: a brief for a builder |
+| `/home/mandrake/hansolo/concepts/FlowWorks/VISION.md` | no lore | its first 26 lines were read in the second run: the approved root of an earthworks mod, which is how the game is built, not a fact of the world |
+| `/home/mandrake/hansolo/concepts/GelatinousSlime/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` | added | read whole in the second run: the approved root of graffiti and the luminous mark went to `jawa_clan.md` |
+| `/home/mandrake/hansolo/concepts/Greentide/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Inhabited/VISION.md` | in the pages already | its first 60 lines and the lines that quote his answers were read in the second run; its reading of where the ship lands at a town went into that case of `OPEN_CONFLICTS.md` |
+| `/home/mandrake/hansolo/concepts/LanternDeeps/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/LeaningScrub/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/LongShade/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Miasma/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/MovingDunes/VISION.md` | in the pages already | read whole in the second run (`the_world.md`) |
 | `/home/mandrake/hansolo/concepts/Pyrelands/VISION.md` | in the pages already | the lines that a page cites were read, not the whole file |
-| `/home/mandrake/hansolo/concepts/RustCathedral/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/SharedWorkSpots/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Shipworks/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/SleepingIce/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Stillsand/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/TerminalBiomes/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/TheForge/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/TheRot/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/TheSump/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Warscar/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Wastes/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Watchers/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/Webwork/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/WeepingStones/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/WholeGame/VISION.md` | not read | not read |
-| `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` | not read | not read |
+| `/home/mandrake/hansolo/concepts/RustCathedral/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/SharedWorkSpots/VISION.md` | no lore | read whole in the second run: a placement mod |
+| `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` | added | lines 1 to 157 were read in the second run: when a rite is owed, how the gods wake, the god in front and the five rites went to `nine_gods.md` |
+| `/home/mandrake/hansolo/concepts/Shipworks/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/SleepingIce/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Stillsand/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/TerminalBiomes/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/TheForge/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/TheRot/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/TheSump/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Warscar/VISION.md` | in the pages already | its head (his line, the experience, the first minutes) and its lines that quote him were read in the second run; the lists and build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Wastes/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/Watchers/VISION.md` | in the pages already | its first 26 lines (his words, the experience) were read in the second run; the pages rest on this concept's WORDS.md and ANSWERS.md, which the first run read whole; the rest was not read |
+| `/home/mandrake/hansolo/concepts/Webwork/VISION.md` | in the pages already | read in the second run: the experience, the list of what is in, the cover from orbit and the writer's defaults, checked against the biome's page; the build instructions were not read |
+| `/home/mandrake/hansolo/concepts/WeepingStones/VISION.md` | added | read in the second run as the other biome visions; his word of 2026-09-24 on the truce went to `biome_weeping_stones.md` |
+| `/home/mandrake/hansolo/concepts/WholeGame/VISION.md` | no lore | read whole in the second run: a brief for the run that directs the others |
+| `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` | added | read whole in the second run: repair before building went to `technology_and_arms.md` |
 | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md` | added | the lines that a builder named were read, not the whole file |
 | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_River.md` | added | the lines that a builder named were read, not the whole file |
 | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Twilight.md` | added | the lines that a builder named were read, not the whole file |

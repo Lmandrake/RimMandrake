@@ -13,6 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A stocked pool is cared for without orders and harvested only on orders, with the game's ordinary animal tools. The player must notice when it is crowded. [WORDS:12]
 - Near a volcano, on open flat ground, its pool is a hot seep oasis: water warmed below comes up through the rock, and steam geysers may stand by it. No other water here steams. `geysers_and_vents.md` has the rule. [SHEET:73-81] [SAID:1444]
 - PROPOSED (the design of 2026-11-18): high pale stone stands in the path of a wet sea wind on the hot side of the world. Most of it is bright, dry and scoured, but every cold shaded face weeps, and where the catch is good there is a true pool with a green ring and a crowd. Water here is combed from moving air, never rained, by thin upright surfaces: plants grow as blades, animals carry crests and combs, and so do the ancient condenser machines. [DESIGN:35-41]
+- Anyone who fights near the water, raiders who attack the crew too, gets the retribution of the animals: "Don't fight back and the creatures will fight for you." [WORDS:8]
 
 ## What a crew takes away
 

@@ -43,6 +43,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - The glowing lights of a Jawa are gems worn before the eyes, which the sun hurts. They behave as goggles do: they never blink, slide, narrow or widen. [FACESANSWERS:16-17]
 - The robe and hood let a Jawa bear direct sunlight. Hot air, fire and steam still hurt him. [CARDA:3]
 - "Jawas love graffiti. All the various kinds." [LEDGER:3336]
+- The root of graffiti, which he approved on 2026-11-14: walls become a record of the colony's people. Tags and sigils of the faith take their quality from the painter's skill in art; marks about people (mockery, tribute, memorials, insults) move mood and opinion and now and then start a confrontation; raiders leave threats and marks for later attacks. All of it reads at play zoom. [GVISION:3-6]
+- A mark in luminous pigment by a skilled painter is "luminous, shimmering, and much more beautiful... and permanent". A raider's mark is never luminous or permanent. Crossing out a raider's lure does not stop it; scrubbing it or painting over it does. [GVISION:19-24]
+- PROPOSED (the cast of the Trade Moot, 2026-08-20; not his words): a Jawa's age is counted in hems. The robe is given when a child first walks and is let down as he grows: five or six hems is an adult, nine is very old. Under the Trade Talk the Jawa speak by scent, the hood-talk, which outsiders cannot read. [MOOTCAST:7-8] [MOOTCAST:130]
 
 ## Keys
 
@@ -59,3 +62,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | START | `design/Jawa/worldbuilding/SCENARIO_SPEC.md` |
 | FACESANSWERS | `/home/mandrake/hansolo/concepts/Faces/ANSWERS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |
+| GVISION | `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` |
+| MOOTCAST | `design/Jawa/bridge/INHABITED_CAST_JAWA.md` |

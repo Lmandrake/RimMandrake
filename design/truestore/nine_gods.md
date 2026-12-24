@@ -45,6 +45,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
 - Leaving a broken thing behind as an offering is allowed, and then it is lost for ever. [SWORDS:107]
 - The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]
+- A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:119-120]
+- All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:104]
+- The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:108]
+- The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:123] [SVISION:140]
+- PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:36-75]
 
 ## The Narrator
 
@@ -58,6 +63,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]
 - The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
+- He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
+- His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:74-75]
 
 ## Keys
 
@@ -68,3 +75,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| SVISION | `/home/mandrake/hansolo/concepts/ShipStory/VISION.md` |
+| JUDGE | `design/Jawa/narrator_corpus/judgement_and_council.md` |
+| NAMES | `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
+| SANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |

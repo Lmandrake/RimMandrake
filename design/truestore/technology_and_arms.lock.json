@@ -430,6 +430,43 @@
    }
   },
   {
+   "statement": "Repair comes first: \"Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.\" A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]",
+   "sources": {
+    "RESUR:23-25": {
+     "file": "design/Jawa/wrecked_machines_resurrection.md",
+     "text": [
+      "> \"Learning the tech from the ship not to just build but to repair existing",
+      "> broken machinery to its glory is MUCH easier than building from scratch, and",
+      "> about all the Jawa can do.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan may steal big things from colonies with powerful, strong droids: \"A hauler droid that can steal buildings is a fantastic idea! Use that too.\" Not in the game now. [RESUR:34-36]",
+   "sources": {
+    "RESUR:34-36": {
+     "file": "design/Jawa/wrecked_machines_resurrection.md",
+     "text": [
+      "> \"Maybe they steal big things from colonies to have them, using powerful,",
+      "> strong droids to do so. A hauler droid that can steal buildings is a",
+      "> fantastic idea! Use that too.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]",
+   "sources": {
+    "WVISION:34": {
+     "file": "/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md",
+     "text": [
+      "5. **A relic brings no raids:** a hauled-home wreck's value is not colony wealth."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Factories and grav technology are researched only through quests. [ARCS:149-150]",
    "sources": {
     "ARCS:149-150": {
@@ -518,6 +555,77 @@
      "text": [
       "  \"Very simple rule: colonists and guesdts should NEVER step into colony traps, only traps belonging to other factions. And other factions should never step onto traps owned by their faction, but colonists can (say in dungeons or in a town)\"",
       "  So: your own traps are never stepped on by colonists or guests; a trap of another faction is avoided by that faction's people but not by colonists. Check the snap traps follow this by owner faction, not by a flat path cost."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Not in the game now; his design of 2026-08-06, which he approved and gave the numbers for. The carbonite of the donor mod is only a freezing weapon, \"so much lamer than the carbonite I thought we might have\". [CARBON:4]",
+   "sources": {
+    "CARBON:4": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "**Status:** ⭐ GREENLIT concept, PARKED for authoring. User 2026-08-06: the donor Outer Rim carbonite is \"so much lamer than the carbonite I thought we might have… make our own that would be SO MUCH COOLER.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Class 3 Carbon Freezing Chamber freezes a downed person or a prisoner, or a full stack of any material, into a carbonite slab. What is frozen does not decay, and volatile things stay frozen in time. [CARBON:158-159] [CARBON:173]",
+   "sources": {
+    "CARBON:158-159": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "## Station: **Class 3 Carbon Freezing Chamber** (`SWC_CarboniteChamber`)",
+      "- Diegetic name is now fixed: **\"Class 3 Carbon Freezing Chamber.\"**"
+     ]
+    },
+    "CARBON:173": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "2. **Stack freeze** (NEW): freeze **a full stack of ANY material** into a single slab object. Frozen contents **do not decay** with time or weather, and **volatile items stay frozen in time** — e.g. explosives/chemfuel/rotting food are suspended, not merely stored. A preservation + hazard-safing vault, not just a captive sink."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The slab is a black monolith. It needs no power once frozen, shows what is inside, can be carried, sold and stood against a wall as a trophy, and is nearly indestructible: a slab that is destroyed gives burning debris and never its contents. [CARBON:166] [CARBON:176-179]",
+   "sources": {
+    "CARBON:166": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "- Once a slab is frozen, **the slab itself needs no power thereafter** (passive-permanent is the DECIDED default — no standing-power-to-stay-frozen requirement). The duty-cycle above is the *chamber's* draw, distinct from the slab."
+     ]
+    },
+    "CARBON:176-179": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "- **Appearance:** a **black monolith** (\"Carbonite Slab\").",
+      "- **Value:** ≈ **occupant/contents value + one hypersleep (cryptosleep) casket's worth** (the stasis apparatus premium). Restates the anti-exponential conversion: contents value passes through, plus a fixed apparatus value, not minted wealth.",
+      "- **Contents shown:** the slab's **label + description/inspect string display what's frozen inside** (which pawn, or what item×count).",
+      "- **Near-indestructible:** very high HitPoints. **Does NOT release its contents when destroyed** — a broken slab yields only **burning debris** (contents are lost/incinerated, so smashing is not a free extraction route; use the control panel to thaw)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thawed person is blind, disoriented and weak for about half a day. [CARBON:180]",
+   "sources": {
+    "CARBON:180": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "- **Debuff on thawed pawns (`SWC_HibernationSickness`):** reduces functionality for **~half a day**, **blinds** them, and causes **disorientation** for the duration. Self-healing. Blocks thaw-for-instant-combat cheese; canon Han-Solo nod."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design, not his words): slabs are a good for the Hutt market, which buys a frozen captive whatever the clan's standing. [CARBON:46]",
+   "sources": {
+    "CARBON:46": {
+     "file": "design/Jawa/carbonite_trophy_mod.md",
+     "text": [
+      "Slabs are the ideal **Hutt-market good**: the Hutt Cartel's \"tradeable-regardless-of-standing\" verb means you can always fence a frozen captive to them even when hostile. Carbonite trophies become a **signature Jawa→Hutt revenue stream** — the Jawa scavenge/capture, freeze, and sell bodies-as-goods to the slugs. Thematically and economically coherent with the desert-scavenger identity."
      ]
     }
    }
