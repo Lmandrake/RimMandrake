@@ -26,7 +26,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 | `the_ship.md` | The Utinni: its two names, its mind and memory, its features, its factory, its flight, what a landing costs | written |
 | `factions.md` | The thirteen factions and the peoples in them: who they are, what they hold, how they treat the clan and each other | written |
 | `droids.md` | Droids: the five states, the shop, the brain, capture, the restraining bolt | written |
-| `technology_and_arms.md` | The laws of harm, ion, weapons, turrets, explosions, the Force, research, wrecked machines | owed |
+| `technology_and_arms.md` | The laws of harm, ion, weapons, turrets, explosions, the Force, research, wrecked machines | written |
 | `trade_fuel_and_water.md` | What the clan lives on: trade, slaves as goods, fuel and its paths, water, food | owed |
 | `creatures.md` | What is true of every creature: one home, true size, flight, what can be eaten, names, watchers | owed |
 | `biomes_overview.md` | What is true of every biome, and where each of the 27 sits on the planet | owed |

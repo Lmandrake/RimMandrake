@@ -1,0 +1,76 @@
+# Technology and arms
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
+
+## The laws of harm
+
+- Harm has seven forms: kinetic, thermal, cutting plasma, ionic, neural, chemical, gravitic. None is best everywhere: each decides somewhere and is useless somewhere else. [ARMS:9-11]
+- Blasters wear a target away: supreme against people, poor against material. [ARMS:15-16]
+- Slugs punch through energy armour. They are the poor man's answer, and they never grow stronger. [ARMS:16-17]
+- A lightsaber melts. It beats anything that can be worn and stalls against a vehicle. [ARMS:17-18]
+- A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
+- Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]
+- The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]
+- The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]
+- Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
+- The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:82-84]
+- Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]
+
+## Ion
+
+- Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]
+- Ion leaves its target fit to salvage. That is why a clan carries a weapon that does no damage: it wants the thing afterwards. [ARMS:40-41]
+- Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]
+- The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:113-115]
+
+## Weapons
+
+- Personal weapons kill an unarmoured person in one or two shots. Blasters do 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:50-53]
+- The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:53-55]
+- A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:59-61]
+- The thump cannons are unusually cool. [AWORDS:9]
+- All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]
+- A passing bar for a mod is an experience, never a tuning number. [AWORDS:13-14]
+
+## Explosions
+
+- Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:72-74]
+- A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:75-76]
+- An explosion throws things. If a thing can be seen, it goes flying: containers spill their contents, shelves lose their goods. [KWORDS:6] [KWORDS:9]
+- A thing that a thrown person carries flies on its own arc. A thrown body that lands on another bruises both, in proportion to size. [KWORDS:11]
+- Lighting chemfuel is an explosion. A moat of fuel set alight pushes air out farther than the moat itself, and a blast larger than one cell has a very large range of push. [KWORDS:13]
+- Soot, smoke and what lingers in the air after a blast belong to fire, as does setting things alight when a hot blast washes past. [KWORDS:14]
+
+## Wrecked machines
+
+- A salvaged machine has four states: Wrecked, Kludged, Refurbished, Pristine. [WWORDS:8]
+- Each state reads loudly as what it is, and none passes for the pristine machine. They look like one machine in different states of ruin and odd repair. [WWORDS:6]
+- A kludged machine looks plainly wrong, with troubles left over: it barely works. A refurbished machine is repaired well with the wrong technology, and does not look like the original. [WWORDS:9]
+- Lights come on when power is connected. They flicker and shine by fits in a kludged machine and hold steady in a refurbished one, with a pulse of power now and then. [WWORDS:7]
+- A wrecked machine draws in pipes and conduit as its repaired forms do. [WWORDS:3]
+- Each machine has its own recipes and rates for each state of repair. [WWORDS:5]
+- Wrecked machines are their own thing, apart from the favour of the gods. [WWORDS:5]
+
+## Research and what a tribe may build
+
+- Factories and grav technology are researched only through quests. [ARCS:149-150]
+- Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
+- Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
+- One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]
+- Nobody digs with bare hands: digging needs a shovel, a trained digging animal, a droid or a machine. [DWORDS:84]
+
+## Keys
+
+| key | file |
+|---|---|
+| ARMS | `design/Jawa/reconciled_lore/07_physics_and_arms.md` |
+| CLAN | `design/Jawa/reconciled_lore/05_the_clan.md` |
+| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| BIOMES | `design/RimMandrake/biome_rulings.md` |
+| AWORDS | `/home/mandrake/hansolo/concepts/Arms/WORDS.md` |
+| BWORDS | `/home/mandrake/hansolo/concepts/Balance/WORDS.md` |
+| KWORDS | `/home/mandrake/hansolo/concepts/ExplosiveKnockback/WORDS.md` |
+| WWORDS | `/home/mandrake/hansolo/concepts/WreckedMachines/WORDS.md` |
+| FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
+| QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
+| DWORDS | `/home/mandrake/hansolo/concepts/Droidworks/WORDS.md` |
