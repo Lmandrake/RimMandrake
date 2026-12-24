@@ -1,6 +1,6 @@
 # The campaign — Flight of the Utinni
 
-**RimWorld 1.6 + Odyssey, all DLC enabled** (Anomaly's *storyline content at
+**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at
 zero* — its creatures and abilities remain a reskin library [owner 2026-08-13]).
 Players receive **one fixed mod list and one hand-made frozen world as a
 savegame**; never design for other mod lists or for a game without every DLC.
@@ -15,9 +15,10 @@ its empty ancient core. The ship was the **Kolyska**, "Cradle", one of the
 initiator vessels that terraformed this world toward the terramanufacture —
 the planet-factory begun and never finished; the clan paints **The Utinni**
 on its flank and the machine has never once answered to it. The campaign opens
-the moment the stolen ship sets down and the hatch opens: the ship is home, the
-Hutts are furious, the Empire watches from orbit, and the flight hardware is
-missing. **Getting it off the ground is the campaign.**
+in the theft itself [owner 2026-12-20]: the alarm already sounds, and the
+founders have a few hours to take fuel from nearby husks, fix wiring and launch.
+From then on the ship is home, the Hutts are furious and the Empire watches
+from orbit. **Keeping it flying is the campaign.**
 
 Feel: Firefly / Battlestar Galactica / Oregon-Trail-in-space / a scientific
 expedition crossing an unexplored world.

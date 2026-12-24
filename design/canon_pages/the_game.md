@@ -1,0 +1,63 @@
+# The game: what the player plays
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Other pages: `INDEX.md`.
+
+## The premise
+
+- A Jawa scavenger clan on the desert world Ash'karr breaks into the oldest hulk in a Hutt discard yard, an ancient Rakatan vessel, and wakes it by pressing a Jawa mind into its empty core. [CAMPAIGN:11-14]
+- The game opens in the theft itself. The alarm already sounds, and the founders have a few hours to take fuel from nearby husks, fix wiring and launch. [CAMPAIGN:17-19] [OWNER:13246]
+- After the launch the player sets the ship down on any tile of the planet that the player chooses. [OWNER:13244]
+- From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]
+- The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]
+- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-109]
+
+## The loop
+
+- Land, choose objectives, make a temporary camp, explore, gather, improve the ship; enemy pressure rises; decide what to leave behind; launch; do it again. [CAMPAIGN:28-29]
+- The permanent colony lives aboard the ship. Camps on the planet are thrown away. [CAMPAIGN:29-30]
+- No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]
+- Each biome is a stop that the ship visits for one thing found nowhere else. [OWNER:8919]
+- A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]
+
+## The pillars
+
+- Anti-exponential: the ship and the industry aboard it are the only things that grow without end. Everything else is a fixed identity, a finite or quest-gated reward, or flavour. [CAMPAIGN:36-38]
+- For that reason psycasting, gene shopping, the mechanitor ladder, fluid ideology and royal permits are forbidden as systems of the player. [CAMPAIGN:38-40]
+- No arms race: enemies grow more dangerous by what they can do (smarter, coherent tactics, distinct rosters), never by bigger numbers. [CAMPAIGN:41-42]
+- Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]
+- A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]
+- A mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof, food), not by the biome it is in. [PRINCIPLES:14]
+- A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]
+- Whatever spreads, grows or piles up is held back by things the player can fight, never by a hidden limit. A transplant that thrives is good play. [PRINCIPLES:44]
+- The start is hard and stays hard. [CAMPAIGN:76-77]
+
+## The three pressures that keep the clan moving
+
+- The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]
+- After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:127]
+- Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:131]
+- One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:128-130]
+- Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:131]
+- The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]
+- Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]
+
+## How it ships and how it ends
+
+- The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:89-90]
+- Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]
+- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]
+- The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
+- Version one is open-ended. The arcs give climaxes and nothing rolls credits; authored endings are for version two. [CAMPAIGN:92-94]
+- Version one grants no Force ability. [CAMPAIGN:88]
+- The test for all of it: would a player care? [SAID:70]
+
+## Keys
+
+| key | file |
+|---|---|
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| CAMPAIGN | `design/Jawa/reconciled_lore/01_campaign.md` |
+| PRINCIPLES | `GUIDING_PRINCIPLES.md` |
+| BIOMES | `design/RimMandrake/biome_rulings.md` |
+| RULINGS | `design/RimMandrake/standing_rulings.md` |

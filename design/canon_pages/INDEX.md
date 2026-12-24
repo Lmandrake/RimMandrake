@@ -17,7 +17,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 
 | page | subject | state |
 |---|---|---|
-| `the_game.md` | What the player plays: the premise, the loop, the pillars, the three pressures, how the game ships, how it ends | owed |
+| `the_game.md` | What the player plays: the premise, the loop, the pillars, the three pressures, how the game ships, how it ends | written |
 | `the_world.md` | Ash'karr and its one sun: the lock, heat and cold, water, fire, the day side, the terminator, the night side, the start site | owed |
 | `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the quests | owed |
 | `deep_history.md` | The Rakata, the Assailant, the war, the sleepers, the vaults, the Forgotten Arsenal, the urns | owed |

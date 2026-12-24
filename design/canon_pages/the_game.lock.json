@@ -1,0 +1,445 @@
+{
+ "page": "the_game.md",
+ "statements": [
+  {
+   "statement": "A Jawa scavenger clan on the desert world Ash'karr breaks into the oldest hulk in a Hutt discard yard, an ancient Rakatan vessel, and wakes it by pressing a Jawa mind into its empty core. [CAMPAIGN:11-14]",
+   "sources": {
+    "CAMPAIGN:11-14": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "A Jawa scavenger clan on the desert world **Ash'karr** breaks into the oldest",
+      "hulk in a Hutt discard yard — a Rakatan vessel, dead since before the Cartel",
+      "had a name for the sand — and wakes it by pressing a Jawa-patterned mind into",
+      "its empty ancient core. The ship was the **Kolyska**, \"Cradle\", one of the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The game opens in the theft itself. The alarm already sounds, and the founders have a few hours to take fuel from nearby husks, fix wiring and launch. [CAMPAIGN:17-19] [OWNER:13246]",
+   "sources": {
+    "CAMPAIGN:17-19": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "on its flank and the machine has never once answered to it. The campaign opens",
+      "in the theft itself [owner 2026-12-20]: the alarm already sounds, and the",
+      "founders have a few hours to take fuel from nearby husks, fix wiring and launch."
+     ]
+    },
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "After the launch the player sets the ship down on any tile of the planet that the player chooses. [OWNER:13244]",
+   "sources": {
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]",
+   "sources": {
+    "CAMPAIGN:20-21": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "From then on the ship is home, the Hutts are furious and the Empire watches",
+      "from orbit. **Keeping it flying is the campaign.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]",
+   "sources": {
+    "CAMPAIGN:23-24": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "Feel: Firefly / Battlestar Galactica / Oregon-Trail-in-space / a scientific",
+      "expedition crossing an unexplored world."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-109]",
+   "sources": {
+    "CAMPAIGN:107-109": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "|---|---|",
+      "| planet | **Ash'karr** — \"The Sundered\" |",
+      "| scenario | **Flight of the Utinni** |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Land, choose objectives, make a temporary camp, explore, gather, improve the ship; enemy pressure rises; decide what to leave behind; launch; do it again. [CAMPAIGN:28-29]",
+   "sources": {
+    "CAMPAIGN:28-29": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "Land → choose objectives → temporary camp → explore → gather → improve the ship",
+      "→ enemy pressure rises → **decide what to leave behind** → launch → repeat. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The permanent colony lives aboard the ship. Camps on the planet are thrown away. [CAMPAIGN:29-30]",
+   "sources": {
+    "CAMPAIGN:29-30": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "→ enemy pressure rises → **decide what to leave behind** → launch → repeat. The",
+      "permanent colony lives aboard; planetary camps are disposable. Small crew"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]",
+   "sources": {
+    "CAMPAIGN:31-32": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "(~3–8). No tile is self-sufficient (the four-axis terrain schema, `02_world.md`)",
+      "— the slices only add up if you keep moving, *which is the campaign*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each biome is a stop that the ship visits for one thing found nowhere else. [OWNER:8919]",
+   "sources": {
+    "OWNER:8919": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_GROUP_BIOME_QUESTIONS_BY_THEME_FOR_ONE_SITTING\",\"text\":\"OWNER 2026-11-18 about 4:05 PM PST, two inputs for the consolidation pass after the second readers: (1) DARK is measured, not ruled: from the tidally locked planet and the canonical map (sun angle per tile); the Abyss's supernatural dark is its own thing. HIDDEN is a separate property (canopy, steam, fog, rock, water). Conductor's proposed default, to confirm at the theme sitting: ordinary measured dark = one step, each kind of cover = one step, only the Abyss's dark pauses the search. So every 'does X count as full dark' question in the designs is answered by measurement plus this rule. (2) EVERY BIOME MUST BE UNIQUELY WORTH VISITING FOR SOMETHING: build one table across all biomes (the one thing you can only get, see or do here: take-away, encounter, hiding, fuel), flag overlaps and any biome with no unique draw, and fix those designs.\",\"ownerSaid\":\"You can measure what counts as full dark (not supernatural dark like the Abyss, just dark) using the Tidally locked planet + canonical map of course. But maybe you're referring to how hidden something is, not just how night-time it is? You raise a good point though. We should force each biome to be worth it to uniquely visit it for SOMETHING, or some will just kind of suck compared to others... something to keep in mind.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-19T00:02:50Z\",\"tsn\":1795046570358002786}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]",
+   "sources": {
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Anti-exponential: the ship and the industry aboard it are the only things that grow without end. Everything else is a fixed identity, a finite or quest-gated reward, or flavour. [CAMPAIGN:36-38]",
+   "sources": {
+    "CAMPAIGN:36-38": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "1. **Anti-exponential.** The gravship + its onboard industry are the ONLY",
+      "   sanctioned scalable trees. Everything else is a fixed identity, a finite or",
+      "   quest-gated reward, or flavor — never a parallel ladder. This is why"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "For that reason psycasting, gene shopping, the mechanitor ladder, fluid ideology and royal permits are forbidden as systems of the player. [CAMPAIGN:38-40]",
+   "sources": {
+    "CAMPAIGN:38-40": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "   quest-gated reward, or flavor — never a parallel ladder. This is why",
+      "   psycasting, gene-shopping, the mechanitor ladder, fluid ideology and royal",
+      "   permits are forbidden as *player* systems."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No arms race: enemies grow more dangerous by what they can do (smarter, coherent tactics, distinct rosters), never by bigger numbers. [CAMPAIGN:41-42]",
+   "sources": {
+    "CAMPAIGN:41-42": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "2. **No arms race (§19.5).** Enemy danger is qualitative capability — smarter",
+      "   AI, coherent tactics, distinct rosters — never stat inflation."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]",
+   "sources": {
+    "CAMPAIGN:43-46": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "3. **The 7-question test** gates every mod/subsystem/reward: parallel ladder?",
+      "   removes a limitation or imposes a dependency? scales indefinitely? weakens",
+      "   crew composition? bypasses fuel/space/risk/time/mood/scarcity? reducible to",
+      "   one authored exception? makes the ship more or less necessary?"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]",
+   "sources": {
+    "CAMPAIGN:47-49": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "4. **Mod count is not the constraint — the capability ceiling is.** A large",
+      "   cosmetic/flavor library is endorsed; only ceiling-raisers get scrutiny.",
+      "   Curation is by Cherry Picker surface-trimming, not uninstalling."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof, food), not by the biome it is in. [PRINCIPLES:14]",
+   "sources": {
+    "PRINCIPLES:14": {
+     "file": "GUIDING_PRINCIPLES.md",
+     "text": [
+      "- **The sentence.** By default, make a mechanic work by the physical conditions where it acts, not by the biome it is in. Sun angle, heat, water, fire, ground, roof and food are examples of such conditions."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]",
+   "sources": {
+    "PRINCIPLES:34": {
+     "file": "GUIDING_PRINCIPLES.md",
+     "text": [
+      "- **The sentence.** Remove every visible effect of every mod that has no meaning in play (a mark, ring, tint, glow or overlay); never keep it and confine it to one biome. Decorative atmosphere is allowed (the swirling steam over a geyser stays)."
+     ]
+    },
+    "PRINCIPLES:54": {
+     "file": "GUIDING_PRINCIPLES.md",
+     "text": [
+      "- **The sentence.** An overlay, tint, ring, mark, sound or glow that suggests a consequence (danger, heat or a zone) must match a real consequence that the player can read. Decoration that suggests no consequence stays free."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Whatever spreads, grows or piles up is held back by things the player can fight, never by a hidden limit. A transplant that thrives is good play. [PRINCIPLES:44]",
+   "sources": {
+    "PRINCIPLES:44": {
+     "file": "GUIDING_PRINCIPLES.md",
+     "text": [
+      "- **The sentence.** Hold back every mechanic that spreads, grows or accumulates by things the player can fight, never by a hidden code limit, even when this costs design work. Treat a thriving transplant as good play."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The start is hard and stays hard. [CAMPAIGN:76-77]",
+   "sources": {
+    "CAMPAIGN:76-77": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "  `worldbuilding/SCENARIO_SPEC.md`. The start is HARD and stays hard",
+      "  [owner 2026-08-15]."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Empire is the one military pursuer that escalates, and it searches from orbit. Its detection timer forces the ship off any open-sky tile in under one growing season. [CAMPAIGN:53-55]",
+   "sources": {
+    "CAMPAIGN:53-55": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "- **The Empire** — the singular escalating military pursuer, orbital-first. Its",
+      "  detection timer forces exit from any open-sky tile **in under one growing",
+      "  season** [owner 2026-08-06]. The nightside and dark/covered tiles greatly EXTEND"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "After each landing the Empire searches for the ship up a ladder: probe droid, scouts, strike team. [BIOMES:127]",
+   "sources": {
+    "BIOMES:127": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- After each landing, the Empire searches for the ship from orbit up a ladder (probe droid, scouts, strike team) across five visibility levels."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cover slows the search and never stops it: the player can always buy time, never safety. No biome is a free hideout. [CAMPAIGN:55-57] [BIOMES:131]",
+   "sources": {
+    "CAMPAIGN:55-57": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "  season** [owner 2026-08-06]. The nightside and dark/covered tiles greatly EXTEND",
+      "  the orbital clock and never stop it — *the player can always buy time, never",
+      "  safety* [owner 2026-08-14] — and substitute their own dangers and scarcities"
+     ]
+    },
+    "BIOMES:131": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Nothing pauses the search permanently; no biome is a free hideout. Cover reflects what is on the tile at that moment: a blast, Burn, Unveiling or lit ship removes dark or cover while it lasts."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One step of cover makes each search wait about 1.4 times longer. Full dark, canopy, steam, fog and rock walls are one step each, and steps on one tile add up. The Abyss's Dark and the sea floor are the top level. [BIOMES:128-130]",
+   "sources": {
+    "BIOMES:128-130": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- One step of cover adds one level and makes each search wait about 1.4 times longer.",
+      "- Ordinary full dark (measured from the sun angle at the tile), canopy, steam, fog and rock walls are one step each; steps on the same tile add up.",
+      "- The Abyss's Dark and the sea floor are the top level; no sum of ordinary steps goes past it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cover is what is on the tile at that moment: a blast, a burn or a lit ship removes it while it lasts. [BIOMES:131]",
+   "sources": {
+    "BIOMES:131": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Nothing pauses the search permanently; no biome is a free hideout. Cover reflects what is on the tile at that moment: a blast, Burn, Unveiling or lit ship removes dark or cover while it lasts."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Hutt ledger is the pressure of money and crime: the Hutts want the ship back and they want paying. Their anger is strong and can be recovered. [CAMPAIGN:59-60]",
+   "sources": {
+    "CAMPAIGN:59-60": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "- **The Hutt ledger** — economic/criminal pressure; they want the ship back and",
+      "  they want paying, which is very Hutt. Strongly negative but recoverable."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ta'Baa's clock is the pressure of the faith to move on (`nine_gods.md`). [CAMPAIGN:61]",
+   "sources": {
+    "CAMPAIGN:61": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "- **Ta'Baa's clock** — the theological pressure to move (`05_the_clan.md`)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:89-90]",
+   "sources": {
+    "CAMPAIGN:3": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at"
+     ]
+    },
+    "RULINGS:89-90": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Treat all five RimWorld DLCs (Royalty, Ideology, Biotech, Anomaly, Odyssey) as hard prerequisites of design, shipping, and testing, equal to the base game.",
+      "- Never design, build, file, review, or test a DLC-absent fallback or degradation path, and never raise a missing DLC as a defect, risk, or open question."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]",
+   "sources": {
+    "CAMPAIGN:5-6": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "Players receive **one fixed mod list and one hand-made frozen world as a",
+      "savegame**; never design for other mod lists or for a game without every DLC."
+     ]
+    },
+    "CAMPAIGN:70": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "- **Fixed pawns, fixed ship, fixed map.** Six founders (xenotype `MandrakeJawa`,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]",
+   "sources": {
+    "RULINGS:1070-1071": {
+     "file": "design/RimMandrake/standing_rulings.md",
+     "text": [
+      "- Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.",
+      "- Ship one fixed, hand-authored world as a savegame: any faction, ideoligion, or setting absent when the world freezes is absent from every player's game."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]",
+   "sources": {
+    "CAMPAIGN:3-4": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at",
+      "zero* — its creatures and abilities remain a reskin library [owner 2026-08-13])."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Version one is open-ended. The arcs give climaxes and nothing rolls credits; authored endings are for version two. [CAMPAIGN:92-94]",
+   "sources": {
+    "CAMPAIGN:92-94": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape; authored endings (the god-map roads) are v2."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Version one grants no Force ability. [CAMPAIGN:88]",
+   "sources": {
+    "CAMPAIGN:88": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "Campaign version one grants no Force ability, including from the pale tree (owner, 2026-12-01)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The test for all of it: would a player care? [SAID:70]",
+   "sources": {
+    "SAID:70": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-15T00:45:00Z\", \"audit_row\": \"D14-25-b\", \"audit_state\": \"FILED AND WAITING (ruling in NO rule file, memory or program)\", \"eid\": \"S20261215T004500Z-7102\", \"ev\": \"said\", \"host\": \"SteveDesktop\", \"key\": \"S20261215T004500Z-7102\", \"session\": \"backfill:rulings_audit_2026-12-14.tables.md\", \"source\": \"backfill\", \"words\": \"Our judging! It's ridiculously specific and isn't living up to the standards of 'would a player care?'\"}"
+     ]
+    }
+   }
+  }
+ ]
+}
