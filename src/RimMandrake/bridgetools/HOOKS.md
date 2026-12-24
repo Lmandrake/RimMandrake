@@ -54,6 +54,7 @@ Column meanings:
 | `JawaBenchFlowWorksPlaytest.cs` | 1 | armed | off | main only (Root_Play.Update) | PlaytestRootPostfix[c] | static audit |
 | `JawaBenchLogAutoOpenSuppress.cs` | 1 | startup | on | any (Interlocked counter) | Prefix[c] | static audit |
 | `JawaBenchShotSettleTools.cs` | 1 | startup | on | accepted: no state of its own, Interlocked counters | TweenPrefix[c] | live `prove_drawn_positions.py` |
+| `JawaBenchFixedSun.cs` | 5 | startup | on, but inert while the planet mod is on the mod list | accepted: no state of its own but an Interlocked fault count; it reads the map list | LongLatPostfix[c] GlowPostfix[c] LightPostfix[c] SeasonPostfix[c] AirPrefix[c] | `selftest_fixed_sun.py`, live `prove_fixed_sun.py` |
 | `JawaBenchRenderGuard.cs` | 1 | startup | on | accepted: Interlocked counters, main/window thread | OcclusionPrefix[c] OcclusionFinalizer[vf,c,or] | `RenderGuardSelfTest/Program.cs`, live `prove_render_guard.py` |
 | `JawaBenchArgGuard.cs` | 1 | startup | on | bridge binder thread | Prefix[gate] | static audit (wraps bridge tool binding, not a game method) |
 | `JawaBenchCompanionSafety.cs` | 2 | startup | on | bridge tool threads | GateTask[gate] GateObject[gate] | static audit (wraps bridge tools, not game methods) |

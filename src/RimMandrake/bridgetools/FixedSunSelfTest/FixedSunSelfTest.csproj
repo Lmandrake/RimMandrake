@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The rules of the fixed sun without the game: the PRODUCTION core and places (or a planted core, -p:CoreDir=) and the
+       campaign's own curve. Run: python3 src/RimMandrake/bridgetools/selftest_fixed_sun.py -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>FixedSunSelfTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CoreDir Condition="'$(CoreDir)' == ''">..\JawaBench.BridgeTools\</CoreDir>
+    <CurveDir Condition="'$(CurveDir)' == ''">..\..\CreatureBehaviors\Source\</CurveDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CoreDir)JawaBenchFixedSunCore.cs" />
+    <Compile Include="$(CoreDir)JawaBenchFixedSunPlaces.cs" />
+    <Compile Include="$(CurveDir)RM_TidalSunGlowMath.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

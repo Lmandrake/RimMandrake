@@ -965,6 +965,14 @@
    "parameters": [],
    "required": []
   },
+  "jawa/fixed_sun": {
+   "parameters": [
+    "action",
+    "mode"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/flowworks_body_report": {
    "parameters": [
     "classify",

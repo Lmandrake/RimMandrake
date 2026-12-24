@@ -942,6 +942,10 @@ namespace JawaBench.BridgeTools
             // RIMMANDRAKE_TRACE_ARCHBIG_STOPS_DRAWING_FRAMES_BRIDGE_STILL_ANSWERS: keep Waylith 1.7 presenting when Windows powers off the display.
             try { JawaBenchRenderGuard.Install(); }
             catch { }
+            // RIMMANDRAKE_EVERY_HANSOLO_TEST_AND_WALK_MAP_GETS_ASH_KARR: a test map has the fixed sun of its place on Ash'karr
+            // before any save is loaded and with no bridge call. Never throws.
+            try { JawaBenchFixedSun.Install(); }
+            catch { }
             // the first-exception tap (jawa/first_exception): armed before any call can arrive. Never throws.
             try { JawaBenchFirstException.Install("bridge-registration"); }
             catch { }
