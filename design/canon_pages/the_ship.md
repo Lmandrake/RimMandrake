@@ -1,6 +1,6 @@
 # The ship: The Utinni, born Kolyska
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. How the ship was stolen is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. How the ship was stolen is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
 
 ## Two names
 
@@ -58,6 +58,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - In each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. The ship cannot fly to the Lantern Deeps, which lie underground. [BIOMES:135] [LWORDS:8-9]
 - A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]
 
+## Her sister
+
+- One other ship of her make exists, under the ice of the Blue Desert. The crew can win her whole, and she doubles the Utinni. [OWNER:13390]
+- The sister's computer was never corrupted by Jawa minds. Her computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]
+- PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what she costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]
+
 ## Keys
 
 | key | file |
@@ -68,3 +74,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | XWORDS | `/home/mandrake/hansolo/concepts/Shipworks/WORDS.md` |
 | LWORDS | `/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |

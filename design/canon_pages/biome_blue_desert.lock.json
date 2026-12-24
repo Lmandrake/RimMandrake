@@ -156,6 +156,40 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A second ship of the Utinni's make lies here, once in the world. The crew can dig her out whole, and she doubles the player's ship: \"The whole ship, doubling yours\". [OWNER:13390]",
+   "sources": {
+    "OWNER:13390": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Sister ship → The whole ship, doubling yours\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your question has been answered: doubling was not the intention] The buried sister ship in the Blue Desert: the design offered only weeks of digging for matching plate and fittings, with her main drive long gone. You pointed out that a player would want to dig her out and double their own ship. What should the player be able to get from her?\",\"header\":\"Sister ship\",\"answer\":\"The whole ship, doubling yours\",\"picked\":[{\"label\":\"The whole ship, doubling yours\",\"description\":\"Why: the grandest reward in the game, as a huge late project. Costs the most: every landing map, fight and ship system must cope with a ship twice the size, and the ship's fixed shape changes.\"}],\"his_words\":\"\",\"others\":[\"One whole section, joined once (Recommended)\",\"Only plate and fittings\",\"No sister ship\"]}]},\"ts\":\"2026-12-24T09:38:23Z\",\"tsn\":1798105103683392994}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "She is a very complex moment. Her computer was never corrupted by Jawa minds, so it wants nothing to do with the modern ship, and it has to be fought to overcome it. The gods like that; the Narrator likes it less. [OWNER:13392]",
+   "sources": {
+    "OWNER:13392": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_REDESIGN_THE_BLUE_DESERT_SISTER_SHIP_SO_THAT_SHE\",\"text\":\"His words on what the sister ship is; they are in the run's brief\",\"ownerSaid\":\"The sister ship should be a very complex moment. Its computer wouldn't be corrupted by Jawa minds, so it wouldn't want anything to do with the modern ship and would effectively have to be fought to overcome it. The gods would like that. The narrator less so.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-12-24T09:47:26Z\",\"tsn\":1798105646773500231}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-24): everything else about her. That covers her name, her words, the dig by parts, what she does to the Utinni, the crew that leaves her alone, the shape of the join, and what the doubled ship costs. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:17-18]",
+   "sources": {
+    "SISTER:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
+     "text": [
+      "Everything else here is **PROPOSED**: her name, her words, every line of a god or of the Narrator, every rule and",
+      "every number that carries no source. A number marked [1.7 source] was read in the source of RimWorld 1.7; one marked"
+     ]
+    }
+   }
   }
  ]
 }

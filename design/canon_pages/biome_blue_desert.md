@@ -1,6 +1,6 @@
 # The Blue Desert
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -25,6 +25,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - PROPOSED (the deep pass of 2026-12-23): empty ice carries only a dusting of pale floss. Real growth needs metal and old fuel, which come up only from things that the ice buried. So a garden of glass plants stands exactly over each buried thing, in the shape of that thing: the garden is the map of what is below, the lock on it, and the bomb. [DEEP:30-32]
 
+## The sister ship under the ice
+
+- A second ship of the Utinni's make lies here, once in the world. The crew can dig her out whole, and she doubles the player's ship: "The whole ship, doubling yours". [OWNER:13390]
+- She is a very complex moment. Her computer was never corrupted by Jawa minds, so it wants nothing to do with the modern ship, and it has to be fought to overcome it. The gods like that; the Narrator likes it less. [OWNER:13392]
+- PROPOSED (the design of 2026-12-24): everything else about her. That covers her name, her words, the dig by parts, what she does to the Utinni, the crew that leaves her alone, the shape of the join, and what the doubled ship costs. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:17-18]
+
 ## Keys
 
 | key | file |
@@ -34,3 +40,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/BlueDesert/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/BlueDesert/DEEP_PASS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |
