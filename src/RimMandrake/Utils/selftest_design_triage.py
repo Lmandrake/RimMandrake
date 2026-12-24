@@ -118,6 +118,7 @@ class Triage(unittest.TestCase):
         for p in ("/art/private/look.html", "/art/plan-a/../private/look.html", "/art/plan-a/%2e%2e/designs.json", "/answers.json"):
             self.assertEqual(self.http(p)[0], 404, p)
         self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"}, Origin="http://evil.example")[0], 403)
+        self.assertEqual(json.loads(self.http("/answers")[1]), {})
         self.assertEqual(self.http("/answer", {"key": "a.q", "value": "No"}, Origin=self.url)[0], 200)
         self.assertEqual(json.loads(self.http("/answers")[1])["a.q"]["value"], "No")
 
@@ -131,6 +132,9 @@ class Triage(unittest.TestCase):
         self.assertIn("1 lore changes", self.add(e))
         for path in ("/img/b.jpg", "/img/b+1.jpg", "/art/older/look2.html", "/art/plan-a/other.html"):
             self.assertEqual(self.http(path)[0], 200, path)
+        page = self.http("/")[1]
+        for needle in (b"The nine", b"Ohm", b"First plan", b"other.html"):
+            self.assertIn(needle, page)
         self.http("/answer", {"key": "b.lore", "value": "Keep it"})
         self.assertIn("CHANGED Trees walk.", self.run_tool("answers"))
         before = self.data.read_text()
@@ -272,6 +276,8 @@ setTimeout(() => {
       fresh: walkAll(document.getElementById('fresh')).filter(e => e.href).map(e => e.href),
       inQuestion: document.querySelectorAll('.q').filter(q => q.querySelectorAll('.btns').some(b => b.dataset.key === 'plan.new.q'))
         .flatMap(q => q.querySelectorAll('img').map(i => i.src)),
+      planATexts: walkAll(document.getElementById('plan.a')).map(e => e.textContent).filter(Boolean),
+      planALinks: walkAll(document.getElementById('plan.a')).filter(e => e.href).map(e => [e.textContent, e.href]),
       fetches
     }));
   }, 20);
@@ -285,6 +291,9 @@ setTimeout(() => {
         self.assertEqual((out["lore"], out["pics"]), (1, ["/img/plan.a.jpg", "/img/plan.a+1.jpg"]))
         self.assertEqual(out["cards"], ["plan.new", "plan.1", "a", "plan.a"])       # new, then start_here, then the rest
         self.assertEqual((out["fresh"], out["inQuestion"]), (["#plan.new"], ["/img/plan.new+1.jpg"]))
+        self.assertIn("N", out["planATexts"])
+        self.assertIn("Ohm", out["planATexts"])
+        self.assertIn(["Older", "/art/plan-a/look.html"], out["planALinks"])
         self.assertIn("/answers", [f["url"] for f in out["fetches"]])
         self.assertIn({"key": "plan.1.q", "value": "No"}, [f["body"] for f in out["fetches"] if f["url"] == "/answer"])
 
