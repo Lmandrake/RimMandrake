@@ -30,7 +30,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Proposed: the Last Day, written on a drill
 
-- PROPOSED (the deep pass of 2026-12-23): two hands made this ground. The defenders built to a drill: one plan, repeated at even steps, all of it facing out. Something tore it in an order, stroke after stroke, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:37-40] [DEEP:33]
+- PROPOSED (the deep pass of 2026-12-23): two hands made this ground, and both were the defence's. The garrison built to a drill: one plan, repeated at even steps, all of it facing out. The great guns far behind the line struck to a rule: stroke after stroke on their own works, as each was lost, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:44-48] [DEEP:40]
 
 ## Keys
 

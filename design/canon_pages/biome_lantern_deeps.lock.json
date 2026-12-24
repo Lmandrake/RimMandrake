@@ -1,0 +1,186 @@
+{
+ "page": "biome_lantern_deeps.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you realize they are both alive and intelligent.\" [DESIGN:40-41]",
+   "sources": {
+    "DESIGN:40-41": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "> *\"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you",
+      "> realize they are both alive and intelligent.\"* (owner, typed, `biome_experiences_2026-10-20.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew brings light because it needs light, in such abundance beside the creatures of the place that its people are blazing beacons that beg to be troubled. [WORDS:14-15]",
+   "sources": {
+    "WORDS:14-15": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-09-02 (`design.md`): \"Light is what we bring because we need it, but in such great abundance compared to",
+      "  the local creatures we are like blazing beacons begging to be messed with.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the crew recognises the crystals as minds, the relationship changes; the more so as the crystals begin to defend themselves with the bodies of droids that they steer from afar. [WORDS:16-17]",
+   "sources": {
+    "WORDS:16-17": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the gallery (`design.md`): \"Recognition changes the relationship, especially as the crystals",
+      "  start to defend themselves with droid bodies remote controlled.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A friendly suit shows that it is peaceful by a greeting, a harmless presence and curiosity. [WORDS:18-19]",
+   "sources": {
+    "WORDS:18-19": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the friendly suit (`design.md`): \"Peacefulness indicated through a greeting and harmless",
+      "  presence and curiosity.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dead lie here from the rise and fall of empires: a Helix expedition may have explored it, the Empire knows of it and may have mined it, and a rare Junker expedition may even have survived. Today nobody mines here, except perhaps a very rare Junker with a death wish. [DESIGN:53-54] [DESIGN:56-59]",
+   "sources": {
+    "DESIGN:53-54": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "Junkers *\"occasionally try and usually fail to get far enough\"*, and today nobody mines here *\"except maybe a very",
+      "rare Junker with a death wish\"* (owner). The crew is that Junker, with a stolen ship idling overhead."
+     ]
+    },
+    "DESIGN:56-59": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "They are not the first well-equipped party, and not all the dead are miners. His ruling of 2026-09-11 lays the",
+      "dead down across *\"empires rising and falling\"*: *\"a Helix expedition vessel could easily have explored it, and",
+      "certainly the Empire is aware of it and could have mined some on an expedition. A rare Junker expedition might",
+      "actually survive too.\"* Some of the best-equipped corpses in the cave are Imperial."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:191-192]",
+   "sources": {
+    "HISTORY:191-192": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "downstream of that. Its two unspent reserves: the Lantern Deeps' sentry",
+      "factory on the night side (`MECHANOID_ORIGIN_CANON_1`), and the sealed"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): under the coldest mountains on the planet, slow cold crystal grew large, and the voids in which it grew are the Deeps: closed, still, humming, warm beside the land above, lit from within by lanternstone, the blue crystal that carries light, and pastured by glowing fungus. Nothing here has a body in the ordinary sense. The oldest minds cannot move at all, and so they wear what the dead brought down. Every corpse was superbly equipped, because nobody reaches this place without excellent technology. [DESIGN:35-38] [DESIGN:43] [DESIGN:49-50]",
+   "sources": {
+    "DESIGN:35-38": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it",
+      "grew in are the Deeps: enclosed, still, humming, *\"warm-by-comparison\"*, lit from inside by **lanternstone**, the",
+      "blue crystal that carries light, and pastured by glowing fungus. *\"Nothing here has a body in the ordinary sense.",
+      "The oldest minds in the caverns cannot move at all, and so they wear what the dead brought down with them.\"*"
+     ]
+    },
+    "DESIGN:43": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "> *\"Nobody reaches this place without excellent technology; that is why the caverns are full of it, walking.\"*"
+     ]
+    },
+    "DESIGN:49-50": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "**Seen from the ship, this is the best scrapyard the crew has ever heard of, and it is occupied.** Every corpse down",
+      "here was superbly equipped: exo-suits, droids, power cells, cutting gear. A crew that has spent its life stripping"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]",
+   "sources": {
+    "VISIT:29": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Lantern Deeps | Lanternstone, *\"the trade crystal\"*, and the dead's gear, *\"the best salvage on the planet.\"* | design | 0.1.0 | lost |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): cold wax; prenna lace, the one cloth of the Deeps; puffer tendrils; and a place that remembers the crew. [DESIGN:281-283] [DESIGN:287-288]",
+   "sources": {
+    "DESIGN:281-283": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **Fuel:** cold wax by the crate, kept below freezing all the way home, and the galuush's harvest if the crew",
+      "  dared. Also what a killed drinker had drained, a small fluid to sell (built).",
+      "- **Prenna lace** (the Deep's one cloth) and **puffer tendrils**. No timber, and no other table food as built."
+     ]
+    },
+    "DESIGN:287-288": {
+     "file": "design/concepts/LanternDeeps/design.md",
+     "text": [
+      "- **A place that remembers them.** The acquaintance with Orun-Ghal belongs to the crew, not to the one who studied,",
+      "  and survives the stop."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the sipper that dims lamps; the shared wounds of the shoal (the Rot has them); the knocker that drums before a cave-in; blue stone that can be sown; the aurora night; crystals that bud new hunters; the Nine Faults ceremony; the cave-in as a weapon (natural cave-ins stay). The slick's burning slime trail moved to the Cauldron. [OFF:7-8]",
+   "sources": {
+    "OFF:7-8": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** sipper dims lamps; shoal shared wounds (\"already present in the Rot biome, so this is duplicative here\"); knocker drums before a cave-in; sowable blue stone; aurora night; crystals that bud new hunters; Nine Faults ceremony; cave-in as a weapon (natural cave-ins stay).",
+      "- **Move:** the slick's burning slime trail goes to the Cauldron (\"Move Burning slime trail trick to Cauldron\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the pooler that smothers fires; the tapper that drains batteries; the soulchime; the hunter poisoned by bad blood; the Creep over sleepers; droids that stop and listen; skill and lore for the study of the suit. [OFF:9]",
+   "sources": {
+    "OFF:9": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** pooler smothers fires; tapper drains batteries; soulchime; hunter poisoned by bad blood; the Creep over sleepers; droids stop and listen; skill and lore for studying the suit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): light is the only food under the mountain, and everything in the cave has a part in moving it. The fungus makes light where there is water; the blue stone carries it, and a vein is a road for light through rock; a mind keeps it, and a mind is the heart of a geode. The miners followed lit veins to the geodes and took the vein as ore, so every straight way in the cave is a vein that somebody dug out: the mine is a chart of the minds' own roads. [DEEP:46-53]",
+   "sources": {
+    "DEEP:46-53": {
+     "file": "/home/mandrake/hansolo/concepts/LanternDeeps/DEEP_PASS.md",
+     "text": [
+      "**Light is the only food under the mountain, and everything in the cave has a part in moving it.**",
+      "",
+      "- The fungus makes light, where there is water.",
+      "- The blue stone carries light. A vein of it is a road for light through solid rock.",
+      "- A mind keeps light. A mind is the heart of a geode: a round closed room that the crystal lined for itself.",
+      "- The miners came for the stone. The easy way to find a geode is to follow a lit vein away from a meadow, so that",
+      "  is what they did, and they took the vein for ore as they went. **Every straight way in the cave is a vein that",
+      "  somebody dug out.** The mine is a chart of the minds' own roads, because the miners mined along them."
+     ]
+    }
+   }
+  }
+ ]
+}

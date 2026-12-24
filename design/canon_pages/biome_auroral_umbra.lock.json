@@ -1,0 +1,81 @@
+{
+ "page": "biome_auroral_umbra.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "It is totally dark, except for an utterly beautiful and wildly active aurora, which never stops. The user named it the Auroral Umbra. [RULED:35]",
+   "sources": {
+    "RULED:35": {
+     "file": "design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md",
+     "text": [
+      "| 18 | How should this frozen biome be settled? (the Fuel Snows / Umbra land) | \"Back to Umbra, dark\": \"(2) it's totally dark except for the utterly beautiful and wildly active aurora. Let's call it the Auroral Umbra then. And look back at the original concept sheet to find out about precipitation. It ruled what's solid, liquid, gas at various temperatures.\" Then: \"Yes, there should be a perpetual Auroral activity in that biome. Put that in its def now. Auroral Umbra is the new name, better than Rimefall. And yes, it should NOT snow, it should rain propane (equivalent with chemfuel).\" | item `AURORAL_UMBRA_RENAME_BACK_TO_DARK`: `RUT_FuelSnows` renamed back to `RUT_Umbra`, label \"Auroral Umbra\"; perpetual aurora (Weather Suite, tunable); propane rain, no snow (concept sheet `worldgen_interactive_def.md:151-155,177-179`: propane liquid −188…−42 °C); the RUT_Umbra→RUT_FuelSnows paint remap is cancelled (the save already holds RUT_Umbra on 2,531 tiles) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It does not snow here. It rains propane, which is the same as chemfuel. [RULED:35]",
+   "sources": {
+    "RULED:35": {
+     "file": "design/RimMandrake/world_remake_2026-10-19/13_owner_rulings_2026-10-19.md",
+     "text": [
+      "| 18 | How should this frozen biome be settled? (the Fuel Snows / Umbra land) | \"Back to Umbra, dark\": \"(2) it's totally dark except for the utterly beautiful and wildly active aurora. Let's call it the Auroral Umbra then. And look back at the original concept sheet to find out about precipitation. It ruled what's solid, liquid, gas at various temperatures.\" Then: \"Yes, there should be a perpetual Auroral activity in that biome. Put that in its def now. Auroral Umbra is the new name, better than Rimefall. And yes, it should NOT snow, it should rain propane (equivalent with chemfuel).\" | item `AURORAL_UMBRA_RENAME_BACK_TO_DARK`: `RUT_FuelSnows` renamed back to `RUT_Umbra`, label \"Auroral Umbra\"; perpetual aurora (Weather Suite, tunable); propane rain, no snow (concept sheet `worldgen_interactive_def.md:151-155,177-179`: propane liquid −188…−42 °C); the RUT_Umbra→RUT_FuelSnows paint remap is cancelled (the save already holds RUT_Umbra on 2,531 tiles) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It lies at the point of the planet farthest from the sun. The field that the sun drapes round the planet collapses over that point, so the aurora here is the strongest and brightest on the planet, and radiation is curiously high. The aurora works on minds and on bodies, and it makes surges in electrical circuits. [SHEET:85-91]",
+   "sources": {
+    "SHEET:85-91": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "🔴 **The substellar point is the planet's north magnetic pole** — unusual, and it speaks to",
+      "planet-level engineering (§8). Consequences: the day face takes the sun's radiation with",
+      "minimal shielding; the field the sun drapes along the planet **collapses in reconnection",
+      "over the antipode** — Umbra sits under the precipitation footprint of the whole",
+      "magnetosphere. Hence **the strongest, brightest aurora on the planet**, most of the clear",
+      "time, and **curiously high radiation** at both poles. Effects, ruled: **psychological and",
+      "physical** — surges in electrical circuits, and ⭐ **the electrojet tap** (§7)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The aurora's chemistry in this air makes the dark stuff that fills the Abyss: the Dark is ash of the aurora, blown toward the terminator. [SHEET:93-95]",
+   "sources": {
+    "SHEET:93-95": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "🔴 **Umbra is the crags' tholin factory** (owner-ratified cross-flow): auroral and particle",
+      "chemistry in a hydrocarbon atmosphere manufactures the fractal organics that fill the",
+      "Abyss with the Dark. The Dark is aurora-ash, blown toward the terminator"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In clear aurora, the common state, nothing blocks sight: there is starlight and curtain light, and ranged fire works. The sky is the most beautiful on the planet. [SHEET:146-147]",
+   "sources": {
+    "SHEET:146-147": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "- **Aurora-clear** — the common state. 🔴 **No visibility blockage** (owner): starlight",
+      "  and curtain-light; ranged fire works; the sky is the most beautiful on the planet."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Roads cross it. [SHEET:185]",
+   "sources": {
+    "SHEET:185": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "10. 🔴 **Roads are allowed in the Umbra** (owner, 2026-10-20, by card: \"Roads hidden on 34 Umbra tiles and 9 Gelatinous Slime tiles because the biome specs ban roads\" -> \"Allow roads on both\"; also \"For now just replicate where we had roads before\") — the hand-made world record has road links there. `RUT_Umbra` sets `allowRoads=true`."
+     ]
+    }
+   }
+  }
+ ]
+}

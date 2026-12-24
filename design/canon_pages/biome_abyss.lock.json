@@ -1,0 +1,204 @@
+{
+ "page": "biome_abyss.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"The dark is a palpable tide that protects you yet conceals terrors close by. Wonders emerge just as often for moments of transcendent beauty, only to twist into nightmares just as swiftly. You fear staying here too long will find the source of the nightmares themselves.\" [DESIGN:59-61]",
+   "sources": {
+    "DESIGN:59-61": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "> *\"The dark is a palpable tide that protects you yet conceals terrors close by. Wonders emerge just as often for",
+      "> moments of transcendent beauty, only to twist into nightmares just as swiftly. You fear staying here too long will",
+      "> find the source of the nightmares themselves.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To hide the ship from pursuit is a big matter in this game, and the Abyss is the place for it. The Dark conceals very well, but nothing stops the search for good. [WORDS:9-11]",
+   "sources": {
+    "WORDS:9-11": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+     "text": [
+      "- 2026-08-13 (`design.md`): \"'Hiding' your gravship from pursuit is a big deal in this campaign.\"",
+      "- 2026-11-18 4:09 PM PST, his last word on how long (`design.md`): \"Going under the ocean is like the Dark...",
+      "  VERY concealed. But nowhere pauses it indefinitely.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Probe droids still come, and must be avoided. Ordinary work is safe between searches; work in the open is dangerous while a probe passes. [WORDS:12-14]",
+   "sources": {
+    "WORDS:12-14": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+     "text": [
+      "- 2026-09-30 (typed), on probes (`design.md`): \"Yes but probe droids will still come that must be avoided.\"",
+      "- 2026-11-10, on probes (`design.md`): \"ordinary work is safe between searches, but exposed activity becomes",
+      "  dangerous while a search probe passes.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wonder draws the crew out: beauty offers something worth the approach, and then leaves them exposed when the darkness returns. Shelter stays worth choosing. [DESIGN:79-80]",
+   "sources": {
+    "DESIGN:79-80": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "> *When shelter turns frightening:* \"Wonder draws you out: beauty offers something worth approaching, then leaves you",
+      "> exposed when darkness returns. Shelter remains worth choosing, while wonder tempts the crew beyond it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The longer a crew stays, the more often danger comes: close threats and frightening reversals leave fewer peaceful stretches, which is the practical reason to leave. [WORDS:17-18]",
+   "sources": {
+    "WORDS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+     "text": [
+      "- 2026-11-10, on staying (`design.md`): \"Danger becomes more frequent: close threats and frightening reversals",
+      "  gradually leave fewer peaceful stretches, giving a practical reason to depart at the cost of breathing room.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its pools hold fish: weird creatures. [WORDS:19]",
+   "sources": {
+    "WORDS:19": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+     "text": [
+      "- undated there, on the pools (`design.md`): \"YES TO FISH (WEIRD CREATURES)!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. She likes what she is, and wants repair, not a deep redesign. [WORDS:20-22]",
+   "sources": {
+    "WORDS:20-22": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
+     "text": [
+      "- undated there, on the wreck (`design.md`): \"You can't have two ships but you can cannibalize that one to",
+      "  improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes",
+      "  what it is and doesn't want deep redesign. Just repair.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Dark is ash of the aurora, made over the Auroral Umbra and blown toward the terminator. [UMBRA:93-95]",
+   "sources": {
+    "UMBRA:93-95": {
+     "file": "design/Jawa/worldbuilding/biomes/the_propane_lakes.md",
+     "text": [
+      "🔴 **Umbra is the crags' tholin factory** (owner-ratified cross-flow): auroral and particle",
+      "chemistry in a hydrocarbon atmosphere manufactures the fractal organics that fill the",
+      "Abyss with the Dark. The Dark is aurora-ash, blown toward the terminator"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): a country of obsidian-black stone, twisted into shapes that no wind carved, is drowned in a darkness that behaves like a substance: it fills the air, pools, parts without warning into pockets of impossibly clear air, and closes again. Light is eaten on its way. The hiding place must be poor, and it must not be permanent. [DESIGN:53-55] [DESIGN:74-75]",
+   "sources": {
+    "DESIGN:53-55": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "> *\"A country of obsidian-black stone twisted into shapes no wind carved, drowned in a darkness that behaves like a",
+      "> substance: it fills the air, it pools, it parts without warning into pockets of impossibly clear air, and it",
+      "> closes again. Light does not fail here for lack of a sun — light is eaten in transit.\"* (`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §1)"
+     ]
+    },
+    "DESIGN:74-75": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "question is how long they dare stay. The design note that first worked his hiding idea out set the two rules this",
+      "document keeps: *\"The hiding place must be poor\"*, and *\"it must not be permanent.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: time, the weeks that the Empire spent not finding the ship. It is the real product of the stop. Tholin is a richer fuel here. [VISIT:21]",
+   "sources": {
+    "VISIT:21": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Abyss | Time: *\"The weeks the Empire spent not finding them. It is the real product of the stop.\"* | design | 0.1.0 | richer (tholin) |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): the fold lamp, as knowledge; a lamp tree dug up and carried, and glowberries; etchcap, a slow and scarce delicacy; and animals: a pack beast, a milker, and a sorter that tidies. [DESIGN:389-392]",
+   "sources": {
+    "DESIGN:389-392": {
+     "file": "design/concepts/Abyss/design.md",
+     "text": [
+      "- **The fold lamp,** as knowledge: *\"useful as a cold-night lamp anywhere.\"*",
+      "- **A lamp tree** dug up and carried; **glowberries**, a light in the hand.",
+      "- **Etchcap,** a delicacy and a trade good, slow and scarce.",
+      "- **Animals:** a pack beast, a milker, a sorter that tidies."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the five rites of darkness; the stolen egg that calls storms; chemical seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp is ordinary research); and the unseen visitors with all their signs (\"drop visitors keep beast\"). [OFF:29] [OFF:31]",
+   "sources": {
+    "OFF:29": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the five darkness rites; a stolen egg calls storms; chemistry seeps that explode; fuel from gill ash; learning the lamp from warm air (the lamp becomes ordinary research)."
+     ]
+    },
+    "OFF:31": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off (his later word, 8:20 AM PST, \"drop visitors keep beast\"):** the unseen visitors and all their signs (rumour sites, empty clear pocket, dream, tales)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: raising the stolen giant's egg; wreck fittings that mend the ship; the junk sorter beast; olumetha, moravatha, sesserith and ysvaltha; the sickly mushroom and its spores; the poisonous glow globe; etchcap; the nevarithia's own Dark. [OFF:30] [OFF:32-33]",
+   "sources": {
+    "OFF:30": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** raising the stolen giant's egg; wreck fittings mend your ship."
+     ]
+    },
+    "OFF:32-33": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** the junk sorter beast.",
+      "- **Stays, with no tick on either question:** olumetha; moravatha; sesserith; ysvaltha; sickly mushroom and spores; poisonous glow globe; etchcap; nevarithia's own Dark."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): stillness and dark are the law of this country, and everything that lives here keeps it. Between gusts nothing moves, sounds or shines more than it must; in the gust everything feeds, moves and shines at once. Whatever breaks the law between gusts is found: by the hunters at the edge of a light, by the hunters that follow a tremor, by the Empire's probe, and at last by the reason for the law, one animal as large as a ridge, asleep at the bottom of the deepest place. [DEEP:38-45]",
+   "sources": {
+    "DEEP:38-45": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/DEEP_PASS.md",
+     "text": [
+      "**Stillness and dark are the law of this country, and everything that lives here keeps it.**",
+      "",
+      "Between gusts nothing moves, nothing sounds, and nothing shines more than it must. In the gust everything feeds,",
+      "moves and shines at once. Whatever breaks the law between gusts is found. The hunters that wait at the edge of a",
+      "light find it. The hunters that follow a tremor find it. The Empire's probe finds it. If it goes on long enough, the",
+      "reason for the law finds it.",
+      "",
+      "The reason is one animal, as large as a ridge, asleep at the bottom of the deepest place in the country. Light and"
+     ]
+    }
+   }
+  }
+ ]
+}

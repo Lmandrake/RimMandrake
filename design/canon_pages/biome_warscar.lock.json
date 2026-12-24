@@ -1,6 +1,13 @@
 {
  "page": "biome_warscar.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-24T06:13:04Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns why.\" [DESIGN:49-50]",
@@ -228,18 +235,19 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): two hands made this ground. The defenders built to a drill: one plan, repeated at even steps, all of it facing out. Something tore it in an order, stroke after stroke, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:37-40] [DEEP:33]",
+   "statement": "PROPOSED (the deep pass of 2026-12-23): two hands made this ground, and both were the defence's. The garrison built to a drill: one plan, repeated at even steps, all of it facing out. The great guns far behind the line struck to a rule: stroke after stroke on their own works, as each was lost, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:44-48] [DEEP:40]",
    "sources": {
-    "DEEP:37-40": {
+    "DEEP:44-48": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md",
      "text": [
-      "**Two hands made this ground. The defenders built to a drill: one plan, repeated at even steps, all of it facing",
-      "out. Something tore it in an order: stroke after stroke, each laid over the last, for one day. Learn the drill and",
-      "you know what should stand at any step. Learn the strokes and you know what happened there, and when. Where the two",
-      "disagree, something is in the ground.**"
+      "**Two hands made this ground, and both were the defence's. The garrison built to a drill: one plan, repeated at even",
+      "steps, all of it facing out. The great guns far behind the line struck to a rule: stroke after stroke on their own",
+      "works, as each was lost, each laid over the last, for one day. Learn the drill and you know what should stand at any",
+      "step. Learn the strokes and you know what was lost there, and when. Where the two disagree, something is in the",
+      "ground. Of whatever they fought, nothing is left at all.**"
      ]
     },
-    "DEEP:33": {
+    "DEEP:40": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md",
      "text": [
       "No text in the game says any of this. The plan gives the player rules to read and never a name for the enemy."

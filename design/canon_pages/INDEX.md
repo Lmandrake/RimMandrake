@@ -60,11 +60,11 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_grey_sea.md` | The Grey Sea | written |
 | `biome_the_rot.md` | The Rot | written |
 | `biome_gelatinous_slime.md` | The Slime | written |
-| `biome_lantern_deeps.md` | The Lantern Deeps | owed |
+| `biome_lantern_deeps.md` | The Lantern Deeps | written |
 | `biome_the_chill.md` | The Chill, the hydrocarbon sea, and its crater | written |
-| `biome_sleeping_ice.md` | The Sleeping Ice | owed |
-| `biome_abyss.md` | The Abyss | owed |
-| `biome_auroral_umbra.md` | The Auroral Umbra | owed |
+| `biome_sleeping_ice.md` | The Sleeping Ice | written |
+| `biome_abyss.md` | The Abyss | written |
+| `biome_auroral_umbra.md` | The Auroral Umbra | written |
 
 ## Beside the pages
 

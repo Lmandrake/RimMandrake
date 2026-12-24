@@ -56,7 +56,7 @@ paraceramuffalo — and **the Frostling moves back to the crags** (owner, 2026-0
 The far end of the world: a black sea of liquid fuel under the brightest sky on the
 planet. Not dark — starlit and curtain-lit, the aurora strongest here of anywhere,
 because this is where the magnetosphere slams back together after its rude shock
-upstream. It snows fuel. The plants are crystal and grow overnight from what falls. The
+upstream. It rains fuel [owner 2026-10-19: no snow, propane rain]. The plants are crystal and grow overnight from what falls. The
 fast things run in blue flame because nothing moves fluidly here without burning. And
 beneath the sea, over the crater where the first infection struck, is a war lab that was
 never supposed to exist — built to study a weapon that was already loose, by people who
@@ -145,7 +145,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
 
 - **Aurora-clear** — the common state. 🔴 **No visibility blockage** (owner): starlight
   and curtain-light; ranged fire works; the sky is the most beautiful on the planet.
-- **Fuel snow** — hydrocarbon and ammonia precipitation; the crystal flora's feed.
+- **Propane rain** [owner 2026-10-19: *"it should NOT snow, it should rain propane (equivalent with chemfuel)"*; this line said fuel snow] — the crystal flora's feed.
 - **Dry lightning** — over a fuel field.
 - **Reconnection storms** — the aurora's violent nights: radiation up, circuits surging,
   the tap over-producing; mood two-sided (awe and dread).

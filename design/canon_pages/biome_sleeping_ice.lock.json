@@ -1,0 +1,177 @@
+{
+ "page": "biome_sleeping_ice.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A frozen highway that nobody stays on. You cross it, dig into it, or go under it.\" [DESIGN:42]",
+   "sources": {
+    "DESIGN:42": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "> *\"A frozen highway that nobody stays on. You cross it, dig into it, or go under it.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A burst from under the ice never comes through a built floor or the hull of the ship. [WORDS:9-10]",
+   "sources": {
+    "WORDS:9-10": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
+     "text": [
+      "- 2026-09-24, on the floor and the hull (`design.md`): \"A burst can NEVER come through constructed floor or the",
+      "  gravship hull.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shivven seeks warmth. A source of heat that it cannot reach loses its pull, and it turns toward warmth that it can reach. [WORDS:11-12]",
+   "sources": {
+    "WORDS:11-12": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on heat they cannot reach (`design.md`): \"an inaccessible heat source loses its appeal,",
+      "  and the shivven redirects toward warmth it can reach.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only the hunters under the ice follow heat. Raiders and packs are not drawn by warmth. [OFF:56]",
+   "sources": {
+    "OFF:56": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** ice that hardens as you cut (oolm lobes); the Abyss's Dark drifting in; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power tap); raiders and packs drawn by warmth (only the hunters under the ice follow heat)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ridge is only a landform. [WORDS:13]",
+   "sources": {
+    "WORDS:13": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
+     "text": [
+      "- 2026-10-01, on the ridge (`design.md`): \"only a landform\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]",
+   "sources": {
+    "DESIGN:35-38": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "Ice as hard as quartzite, white because it is full of everything the sky ever dropped, under stars and aurora, with",
+      "no wind at all. *\"The ground rings when you strike it and fractures in slabs.\"* Nothing grows. There is no water in",
+      "any form. *\"Life here does not grow. It catalyses, and it waits.\"* What looks like a ridge is one animal. What looks",
+      "like nothing is a blind thing inside the ice, turning toward the nearest warmth."
+     ]
+    },
+    "DESIGN:46-47": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "> *\"Sensing is thermal, and the player is the loudest thing on the hemisphere... Insulate, run cold, and nothing",
+      "> comes. Heat the base to a comfortable temperature and you have lit a flare on a dark plain.\"*"
+     ]
+    },
+    "DESIGN:58-59": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "*\"Everything that ever landed here is still exactly where it landed\"*, and *\"nothing on the nightside rusts and",
+      "nobody comes out here to strip it, so whatever was bolted inside is still bolted inside.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: salvage in mint condition, the best on the planet for its weight. [VISIT:34]",
+   "sources": {
+    "VISIT:34": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Sleeping Ice | *\"Salvage in mint condition, the best on the planet for its weight.\"* | design | 0.1.0 | |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): whatever was in the cylinders; catalyst crust, a building stock; hexplate from the shell of the tellurox, a deck floor both sterile and beautiful; tame zhissa for milk; and a larder that kept. [DESIGN:309-320]",
+   "sources": {
+    "DESIGN:309-320": {
+     "file": "design/concepts/SleepingIce/design.md",
+     "text": [
+      "- **Whatever was in the cylinders.**",
+      "- **Catalyst crust** from the ridge: a building stock, nothing more promised.",
+      "- **Tellurox hexplate, the ice's gift to the ship.** His instruction of 2026-09-24 for every biome: *\"how can this",
+      "  biome uniquely add something to the ship? ... What can they take and improve their ships environment with?\"* The",
+      "  answer on record for the Sleeping Ice (`BIOME_SHIP_CONTRIBUTIONS_1`, an agent's pick, built) is a deck floor",
+      "  laid from the permanent shell plates of the tellurox: *\"banded, pitted, harder than any tile a forge can cast\"*,",
+      "  the one floor both sterile and beautiful, for the ship's infirmary or galley, and it will not burn. One beast's",
+      "  shell lays six tiles. The item's own bar: *\"the gravship becomes a scrapbook of everywhere it has been.\"*",
+      "- **Zhissa,** tame, for milk; and their shock, for anyone who earns it. (`UNSETTLED`: R-H10 says nightside",
+      "  creatures *\"die crossing the terminator\"* and that this makes them valuable; whether a zhissa or a tellurox",
+      "  carried to the day side lives is not ruled for these two, which were refashioned for the night, not born to it.)",
+      "- **A larder that kept.** Anything stored on the ice left exactly as it arrived."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: ice that hardens as it is cut; the Abyss's Dark drifting in; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power tap); raiders and packs drawn by warmth. [OFF:56]",
+   "sources": {
+    "OFF:56": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** ice that hardens as you cut (oolm lobes); the Abyss's Dark drifting in; the Cold Ledger rite; machines that run on cold (superconductors, heat dumping, the aurora power tap); raiders and packs drawn by warmth (only the hunters under the ice follow heat)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: the blistering crust (saallen); frost that points at leaks (neshkoll); crevasses that open and collapse; the radiation storm in the aurora; rime weather at the edges; insects that fall from the sky; the floor from a tellurox shell; frissim bugs; the dhorrumak and its nest; wyrmlets; the zhissa's shock. [OFF:57-58]",
+   "sources": {
+    "OFF:57-58": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** blistering crust (saallen); frost that points at leaks (neshkoll); crevasses that open and collapse; radiation storm in the aurora; rime weather at the edges; insects falling from the sky; floor from a tellurox shell.",
+      "- **Stays, with no tick on the question:** frissim bugs; dhorrumak and its nest; wyrmlets; zhissa's shock."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some ideas for this place were refused on 2026-10-01: \"I don't like any of these. We should likely just pass this.\" [WORDS:14-15]",
+   "sources": {
+    "WORDS:14-15": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
+     "text": [
+      "- 2026-10-01, on ideas that are dropped (`design.md`): \"I don't like any of these. We should likely just pass",
+      "  this.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): nothing here is ever erased; it is only covered, and warmth is the one thing that uncovers it. Frost keeps the years: it grows a little each year on all that is left alone, so its height says how long ago a place was disturbed. Lines keep the journeys: every traveller left one, and each kind left a different one. [DEEP:40-47]",
+   "sources": {
+    "DEEP:40-47": {
+     "file": "/home/mandrake/hansolo/concepts/SleepingIce/DEEP_PASS.md",
+     "text": [
+      "**Nothing here is ever erased. It is only covered. Warmth is the one thing that uncovers it.**",
+      "",
+      "The air is still, the sky drops nothing, and nothing rots. So the plain keeps a record at three scales, and a",
+      "crew learns to read each one.",
+      "",
+      "- **Frost keeps the years.** It grows a little each year on everything that is left alone. Its height says how",
+      "  long ago a place was disturbed.",
+      "- **Lines keep the journeys.** Every traveller left a line, and each kind of traveller left a different one."
+     ]
+    }
+   }
+  }
+ ]
+}
