@@ -33,8 +33,8 @@ device and no sound. Its simulation, its saves, its log and its bridge work. It 
 - **no-asker-for-any-game-gets-a-headless-one.** `game_names.GAMES`, `letters_on`, `names_on`, `keys_on`,
   `game_instance.instances()`, `game_wait.wanted()` and `game_lock.query_all()` hold the windowed games only. Danger: a
   run that needs a picture is given a game that draws nothing.
-- **query-all-shows-the-headless-games-apart.** `game_lock.py query all` prints each headless game of this machine that
-  has an install, marked `no pictures`; `--json` gives them under the key `headless`, never under `games`.
+- **query-all-shows-the-headless-games-apart.** `game_lock.py query all` prints each headless game of this machine whose
+  install is complete (`prepare` ended), marked `no pictures`; `--json` gives them under the key `headless`, never under `games`.
 - **a-headless-start-has-the-engine-switch-and-no-window-switch.** The start of `h` and `i` carries `-Headless` and
   `-NoCrashDialog` and no `-screen-` switch, and starts no window guard; the start of every other game is unchanged.
 - **a-picture-call-to-a-headless-game-is-refused-by-name.** `rimbridge_client` refuses a screenshot or a render call to

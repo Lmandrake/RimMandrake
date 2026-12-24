@@ -84,6 +84,11 @@ def t_query_all_shows_the_headless_games_apart():
     shutil.rmtree(GI.game_dir("i"), True)           # another test planted it
     os.makedirs(GI.game_dir("h"), exist_ok=True)
     open(os.path.join(GI.game_dir("h"), "RimWorld.exe"), "w").close()
+    ready = os.path.join(GI.data_dir("h"), "JawaBench", "companion_profile.json")      # `prepare` writes it last
+    shutil.rmtree(os.path.dirname(ready), True)
+    check("SteveH" not in cli("query", "all")[1], "an install that is still being copied is not offered")
+    os.makedirs(os.path.dirname(ready))
+    open(ready, "w").close()
     _rc, out = cli("query", "all")
     lines = [ln for ln in out.splitlines() if ln.startswith("SteveH")]
     check(len(lines) == 1 and "SteveH1" in lines[0] and "no pictures" in lines[0],

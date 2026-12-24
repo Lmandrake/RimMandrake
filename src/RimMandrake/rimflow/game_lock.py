@@ -354,12 +354,13 @@ def query_all(pipe=True):
 
 
 def query_headless(pipe=True):
-    """-> [query(g)] for each headless game of this machine that has an install (game_names.HEADLESS), each marked
+    """-> [query(g)] for each headless game of this machine whose install is complete (game_names.HEADLESS), each marked
     headless. Apart from query_all: its readers pick a free game for a run, and that run may need a picture."""
     import game_instance
     out = []
     for g in game_names.headless_on(game_names.machine()):
-        if game_instance._has_game(game_instance.game_dir(g)):
+        # `prepare` writes this file last: a game whose copy still runs is not there yet (SteveH2 read FREE, 2026-12-23)
+        if os.path.isfile(os.path.join(game_instance.data_dir(g), "JawaBench", "companion_profile.json")):
             r = query(g, pipe=pipe)
             r["headless"] = True
             r["line"] += "; headless: no pictures"
