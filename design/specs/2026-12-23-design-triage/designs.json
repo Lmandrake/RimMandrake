@@ -2,6 +2,203 @@
  "title": "The new designs, in about thirty minutes",
  "designs": [
   {
+   "id": "willful",
+   "name": "The willful ship",
+   "folder": "ships-will-deep-pass-2026-12-24",
+   "picture": "mockups/one_room_six_ways.png",
+   "new": "She feels what you add to her. All four questions of the plan are here.",
+   "idea": "The ship feels only where she is healed. A healed part gives cool air and free power, and judges what you put there. She loves her builders' old parts. She never speaks and never stops a launch.",
+   "play": "Heal her with old parts; read her lamps, doors and air.",
+   "risk": "Not tested: a Jawa stuck at a door that she holds shut.",
+   "more": [
+    {
+     "picture": "mockups/whole_two_ways.png",
+     "crop": [
+      0,
+      0.115,
+      1,
+      0.82
+     ],
+     "text": "The whole ship from above. Left: every part is healed and glad to have the clan. Right: the crew overruled her everywhere, so she has turned away: she still flies, and she gives nothing."
+    },
+    {
+     "question": "willful.carry",
+     "picture": "mockups/how_she_speaks.png",
+     "crop": [
+      0.505,
+      0.105,
+      0.746,
+      0.51
+     ],
+     "text": "A plain sign, from the first weeks: her door opens before a load that she likes (left) and stays shut before one that she refuses (right). The Jawa may always pass."
+    },
+    {
+     "question": "willful.stump",
+     "picture": "mockups/what_a_walker_sees.png",
+     "crop": [
+      0.505,
+      0.535,
+      0.742,
+      0.915
+     ],
+     "text": "The stump from above, on a morning after your crew worked on it."
+    },
+    {
+     "question": "willful.mind",
+     "picture": "mockups/what_a_walker_sees.png",
+     "crop": [
+      0.752,
+      0.535,
+      0.988,
+      0.935
+     ],
+     "text": "The middle of the ship: the clan's core sits on the seat of her own. Each coloured lamp is one of the nine gods."
+    }
+   ],
+   "links": [
+    {
+     "folder": "ships-will-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists five more changes to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "willful.carry",
+     "group": "yours",
+     "pick": 0,
+     "text": "Later in the game you can give the ship hands: a machine from the Rust Cathedral that makes small living bolts, which mend her hull. May those hands also carry a thing of yours out of the ship, when she has refused it for about five days, a stove in the wrong room for example?",
+     "why": "You find it on the ramp in the morning, whole; she moves nothing else that you built. If you carry it back in, that part of the ship goes dark and gives nothing until you take the thing out, or make peace by building in one of her builders' old parts. With no, she can only sulk, and giving her hands has no risk.",
+     "options": [
+      "Yes, and players can turn it off in the settings",
+      "No, she never moves your things"
+     ]
+    },
+    {
+     "id": "willful.stump",
+     "group": "yours",
+     "pick": 0,
+     "text": "One tip of the ship is a broken stump: there stood the mast with which she called to other works of her builders. Your lore says that it stays broken for ever. May a crew ever force it to be mended?",
+     "why": "With no, a mast that would fit lies in the Spire, one of the dungeons, only to tempt you: each night she undoes the work that you did on the stump. With yes, she calls, and the machines and sleepers that her builders left all hear that strangers are flying her. What they then do is not designed yet, and I see no gain in it for the player.",
+     "options": [
+      "No, she keeps this wound",
+      "Yes, and then she calls"
+     ]
+    },
+    {
+     "id": "willful.doors",
+     "group": "yours",
+     "pick": 0,
+     "text": "Late in the game all the old builders that you woke from their frozen sleep attack together to take the ship back. Do the doors in every healed part of her open for them, because she knows them as her makers?",
+     "why": "With yes, this is the one large price of healing her: you fight in open corridors, while a ship that you left unhealed fights behind shut doors. With no, healing has no such price. Either way she keeps the room where the clan keeps its eggs shut to them.",
+     "options": [
+      "Yes, healed parts open for them",
+      "No, her doors stay shut"
+     ]
+    },
+    {
+     "id": "willful.mind",
+     "group": "yours",
+     "pick": 0,
+     "text": "The computer core that the clan put in, where the nine gods live, sits on top of what is left of the ship's own mind. May the clan ever give her that mind back?",
+     "why": "With yes, it is one more ending of the game: each god wants the ship for himself, none of them gets her, and a ship with her own mind has no place for the clan. How that ending plays is not designed yet. My pick is to show only the wish: three times the story brings an old core of the builders aboard, every lamp on the way to that seat lights early, and all nine gods are afraid. You cannot put it in.",
+     "options": [
+      "No, only show that she wishes it",
+      "Yes, make it an ending"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dangers",
+   "name": "The ancient dangers",
+   "folder": "ancient-dangers-deep-pass-2026-12-24",
+   "picture": "mockups/one_place_three_times.png",
+   "new": "Your question of this morning: repaint the game's own ancient ruins, or shut them off and make ours?",
+   "idea": "Every small ruin of the old builders still holds one thing in place, in a circle: cold, a dune, water, a herd. Take its heart, the machine part in the middle, for your ship, and it lets go.",
+   "play": "Live beside it, or rob it.",
+   "risk": "Work: about as much as two biome mods, by my guess.",
+   "more": [
+    {
+     "question": "dangers.road",
+     "picture": "mockups/two_roads_on_one_ground.png",
+     "crop": [
+      0,
+      0.09,
+      1,
+      0.79
+     ],
+     "text": "The same ground twice. Left: what the game puts there today. Right: ours, a circle of frost in the desert with beasts living on its rim. The red posts round it shoot whatever crosses their line; bones show where the line still works."
+    },
+    {
+     "question": "dangers.road",
+     "picture": "mockups/fourteen_from_the_air.png",
+     "crop": [
+      0,
+      0.075,
+      1,
+      1
+     ],
+     "text": "The fourteen kinds of our own from the air, each in the land that suits it, and last the game's own vent, which stays."
+    },
+    {
+     "question": "dangers.gave",
+     "picture": "mockups/where_a_heart_goes.png",
+     "crop": [
+      0.01,
+      0.045,
+      0.692,
+      0.985
+     ],
+     "text": "Your ship on the ground with four hearts aboard. Each does round her, in small, what its old place did: still sand, shade, frost, a line of guard posts. It ends when she lifts off."
+    }
+   ],
+   "links": [
+    {
+     "folder": "ancient-dangers-deep-pass-2026-12-24",
+     "file": "DEEP_PASS.md",
+     "text": "The plan in words: near its end, \"Canon I would change\" lists one smaller change to your lore beside these questions"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dangers.road",
+     "group": "yours",
+     "pick": 0,
+     "text": "Today the game scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, scraps of wall, junk from an Earth, crashed ship parts. Shall we shut those off on our lands and make small places of our own, only repaint them, or shut them off and put nothing there?",
+     "why": "Ours: fourteen kinds, each made for its land, each with a heart for your ship. This changes your ruling of September 10, which was to repaint. Repainted: little work, but it stays the same box in every land; there are no hearts, and a part for the ship is only loot in the box. Nothing: the least work; most landings show nothing of the builders, and parts for the ship come only from the great dungeons.",
+     "options": [
+      "Shut them off and make our own",
+      "Only repaint them",
+      "Shut them off, nothing instead"
+     ]
+    },
+    {
+     "id": "dangers.gave",
+     "group": "yours",
+     "pick": 0,
+     "text": "If we make our own: your lore says that your ship is one of the vessels that made this world fit to live on. Did they do it by planting pieces of themselves in the ground, so that every heart you find is a piece that such a ship gave away?",
+     "why": "This changes the story, not the play: either way a heart works aboard as the picture shows, and its old place lets go. With yes, she lay dead in the scrapyard because she had given everything, and you take the world apart to make her whole; no text says it, a player can only work it out. With no, a heart is only an old part that she is glad of.",
+     "options": [
+      "Yes, she gave herself away",
+      "No, a heart is only an old part"
+     ]
+    },
+    {
+     "id": "dangers.price",
+     "group": "yours",
+     "pick": 0,
+     "text": "If we make our own: when you take a heart, does that place fail for ever? The circle of frost, for example, is a ring of dry salt whenever you come back.",
+     "why": "With my pick the game never warns you; you learn the price from places that failed long before you came. If the planet keeps count, each heart taken also makes the whole world harsher (storms, dunes, dry wells), and that is a second system to build. If the place mends, it holds again after a season or grows a new heart, and robbing it costs nothing that lasts.",
+     "options": [
+      "Yes, for ever, on that one tile",
+      "Yes, and the planet keeps count",
+      "No, the place mends"
+     ]
+    }
+   ]
+  },
+  {
    "id": "droids",
    "name": "The droids",
    "folder": "droids-deep-pass-2026-12-23",
@@ -2765,7 +2962,7 @@
    "name": "Heat gear, from every people",
    "folder": "heat-gear-deep-pass-2026-12-24",
    "picture": "lineup_true_size.png",
-   "new": "What you asked for on the Stillsand walk. Its first question matters most of these twelve.",
+   "new": "What you asked for on the Stillsand walk. Its first question, one law for all clothes, matters most.",
    "idea": "Heat is never beaten. It is only sent somewhere, and every place fills.",
    "play": "Read the gear on a stranger, as in the picture: a blue bag, ice, smoke. It says where their heat goes and how long they have.",
    "risk": "The new law below changes the game's own heatstroke clock.",
@@ -2829,6 +3026,7 @@
   "Opposite signals: gold means fed and generous in the Rot, guarded in the Rust Cathedral, and fever in the pools of the Miasma. My pick: keep them, and let a walk show whether anybody mixes them up.",
   "Two words to keep apart: the Weeping Stones and the Pyrelands both call their meeting place a court. No player ever reads the word.",
   "Against your own rules: the Cathedral's eclipse (dropped). The Lantern Deeps' safe light and the Fever Wood's bait pool both bend a rule of yours, and you allowed both on Dec 23.",
-  "Same trick: light is the rule in all four places of the new dungeons that you walk in the dark. In the vaults the dark is what kills; in the Spire the light shows who is false; in the sentry factory your own lamp wakes the enemy; under the Rust Cathedral you stay in a light that is not yours. The War Lab does the same with warmth. My pick: keep them all; each asks for a different act, and a player who learned one place reads the next."
+  "Same trick: light is the rule in all four places of the new dungeons that you walk in the dark. In the vaults the dark is what kills; in the Spire the light shows who is false; in the sentry factory your own lamp wakes the enemy; under the Rust Cathedral you stay in a light that is not yours. The War Lab does the same with warmth. My pick: keep them all; each asks for a different act, and a player who learned one place reads the next.",
+  "Two plans give the ship parts from the same small ruins: the willful ship finds a length of old wire there, which wakes one part of her, and the ancient dangers give a heart. My pick: both. The wire lies in the ruin's store and is free to take; the heart is the choice."
  ]
 }

@@ -99,6 +99,11 @@ class Triage(unittest.TestCase):
         self.assertIn("2 designs", self.add(entry("b", name="Newer")))
         self.assertIn(b"Newer", self.http("/")[1])
 
+    def test_the_last_new_card_added_stands_first_and_a_replaced_card_keeps_its_place(self):
+        for e in (entry("b", new="x"), entry("c", new="y"), entry("d"), entry("b", new="z")):
+            self.add(e)
+        self.assertEqual([e["id"] for e in json.loads(self.data.read_text())["designs"]], ["c", "b", "a", "d"])
+
     def test_a_faulty_entry_changes_nothing(self):
         before = self.data.read_text()
         two = [dict(QS[0], id="b.q", pick=2)]

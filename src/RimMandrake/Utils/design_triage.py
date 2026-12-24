@@ -9,7 +9,8 @@
 All content is in design/specs/2026-12-23-design-triage/designs.json; an entry is one object of its `designs` list. A
 question's `group` is `yours` (on the card), `canon` (folded on the card: a change to his lore, with `no`, what happens
 if he refuses) or `settled` (the list at the end). Optional:
-  `new`    one line: the card stands at the top, marked New, before those with `start_here`; the key goes when he has seen it
+  `new`    one line: the card stands at the top, marked New, before those with `start_here`; the last one added stands first;
+           the key goes when he has seen it
   `more`   extra pictures, each with a line; one with `question` (the id of a `yours` question of this card) stands at it
   `lists`  a title and [name, line] rows
   `look`   the full page, else look.html
@@ -363,8 +364,8 @@ def main(argv=None):
         ids = [e["id"] for e in doc["designs"]]
         if new.get("id") in ids:
             doc["designs"][ids.index(new["id"])] = new
-        else:
-            doc["designs"].append(new)
+        else:       # a new card stands before the older new ones; the page keeps the order of the data file
+            doc["designs"].insert(0 if new.get("new") else len(ids), new)
     build(doc, page, page.parent)       # refuses a faulty entry before the data file changes
     if a.cmd == "add":
         a.data.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
