@@ -830,8 +830,8 @@ _FHASH: dict = {}        # memo: file -> sha256 of its bytes (one read per file 
 
 
 def _direct_deps(f: Path, root: Path, missing=(), *, strict=False) -> set:
-    key = f, strict
-    if not missing and key in _DIRECT:
+    key = f, root, strict, frozenset(missing)       # the answer reads `missing`: a key without it could not be kept for it
+    if key in _DIRECT:
         return _DIRECT[key]
     import ast
     deps = set()
@@ -841,8 +841,7 @@ def _direct_deps(f: Path, root: Path, missing=(), *, strict=False) -> set:
     except (OSError, SyntaxError, ValueError):
         if strict:
             raise
-        if not missing:
-            _DIRECT[key] = deps
+        _DIRECT[key] = deps
         return deps
     names, rel_cands = set(), []
     for n in ast.walk(tree):
@@ -879,8 +878,7 @@ def _direct_deps(f: Path, root: Path, missing=(), *, strict=False) -> set:
             continue
         if c.suffix == ".py" and c.is_relative_to(root) and (c.is_file() or c.relative_to(root).as_posix() in missing):
             deps.add(c)
-    if not missing:
-        _DIRECT[key] = deps
+    _DIRECT[key] = deps
     return deps
 
 
