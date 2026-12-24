@@ -272,8 +272,8 @@ def _copy_tree(src, dst, files=None):
     argv = ["timeout", "-k", "10", str(COPY_TIMEOUT_S), _exe("robocopy.exe"), win_path(src), win_path(dst)]
     argv += list(files) if files else ["/E"]
     argv += ["/R:2", "/W:5", "/NFL", "/NDL", "/NP", "/NJH"]
-    r = _run(argv, timeout=COPY_TIMEOUT_S + 30)
-    if r.returncode >= 8:
+    r = _run_again(argv, timeout=COPY_TIMEOUT_S + 30)
+    if r.returncode >= 8 or lost_start(r):
         raise InstanceError("robocopy %s -> %s failed (exit %d): %s" % (
             src, dst, r.returncode, ((r.stdout or "") + (r.stderr or ""))[-600:]))  # cut-ok: the tail of a copy log
     return r.returncode
@@ -464,8 +464,38 @@ def _run(argv, timeout=60):
                           stdin=subprocess.DEVNULL)
 
 
+LOST_START_TRIES = 3
+# budget: danger=a WSL too busy to start a Windows program gets the same request again at once; ends no work
+LOST_START_WAIT_S = 5
+
+
+def lost_start(r):
+    """True when WSL started no Windows program at all (exit 1, "UtilAcceptVsock ... accept4 failed", no output): under
+    load that exit 1 reads as robocopy's own "files were copied" (2026-12-23, SteveH1's install without its Mods)."""
+    return "UtilAcceptVsock" in (r.stderr or "") and not (r.stdout or "").strip()
+
+
+def _run_again(argv, timeout=60):
+    """_run for a request that is safe to ask again (a read, a copy that overwrites): a lost start is asked again, up to
+    LOST_START_TRIES in all. Never for a start or a stop of a game: Windows may still act on the first request."""
+    for n in range(LOST_START_TRIES):
+        r = _run(argv, timeout=timeout)
+        if not lost_start(r) or n + 1 == LOST_START_TRIES:
+            return r
+        time.sleep(LOST_START_WAIT_S)
+
+
+def _ps_read(script, timeout=60):
+    r = _ps(script, timeout)
+    return _run_again(_ps_argv(script), timeout) if lost_start(r) else r
+
+
+def _ps_argv(script):
+    return [_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script]
+
+
 def _ps(script, timeout=60):
-    return _run([_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script], timeout)
+    return _run(_ps_argv(script), timeout)
 
 
 # The game process list in a process that lists often: scene.py lists before each s.run (game_watcher, about 690 runs in
@@ -620,7 +650,7 @@ def games(exe=GAME_EXES):
     empty list here is a measured "no game"."""
     try:
         script = _list_script(exe)
-        r = _warm_ps(script) or _ps(script)
+        r = _warm_ps(script) or _ps_read(script)
     except (OSError, subprocess.SubprocessError) as e:
         raise Blind("the process list did not answer: %s: %s" % (type(e).__name__, e))
     lines = (r.stdout or "").replace("\r", "").splitlines()
@@ -1410,6 +1440,12 @@ def _fresh_text(paths, since):
     return "\n".join(parts)
 
 
+# The 1.7 engine's switches for a game with no window (RimWorldWaylith Program.cs reads -Headless: no graphics device, no
+# sound, the game loop runs) and with no crash dialog, which nobody could close. The 1.6 switches -batchmode -nographics
+# mean nothing to it. Page: design/specs/2026-12-23-more-test-games/boundary.md.
+HEADLESS_ARGS = ("-Headless", "-NoCrashDialog")
+
+
 def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
     log = log_path(name)
     started = time.time()
@@ -1417,15 +1453,18 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
         os.replace(log, log + ".prev")
     wd = win_path(d)
     gdir = win_path(game_dir(name))
-    args = ["-savedatafolder=%s" % wd, "-logfile", "%s\\Player.log" % wd, "-screen-fullscreen", "0",
-            "-screen-width", str(WINDOW[0]), "-screen-height", str(WINDOW[1])]
+    headless = game_names.is_headless(name)
+    args = ["-savedatafolder=%s" % wd, "-logfile", "%s\\Player.log" % wd]
+    args += list(HEADLESS_ARGS) if headless else ["-screen-fullscreen", "0", "-screen-width", str(WINDOW[0]),
+                                                  "-screen-height", str(WINDOW[1])]
     args += inherited_flags()
     import launch_behind
     script = launch_behind.start_script("%s\\%s" % (gdir, exe_in(game_dir(name))), gdir, args,
                                         env_set=(("GABP_SERVER_PORT", port(name)), ("GABP_TOKEN", ensure_token(name))),
                                         front=front)
     with _log_window(name, "the start of %s" % _n(name), sleep, clock) as w:
-        r, behind = launch_behind.guarded(lambda: _ps(script), w.log or log, front, game=name)   # 1.7: its own Logs\Player.log
+        # 1.7: its own Logs\Player.log
+        r, behind = launch_behind.guarded(lambda: _ps(script), w.log or log, front, game=name, windowless=headless)
         if r.returncode == 0:
             w.wait_open(lambda: pid(name), sleep=sleep, clock=clock)
     behind = "; ".join(x for x in (behind, w.text()) if x)

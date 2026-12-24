@@ -438,6 +438,7 @@ namespace JawaBench.BridgeTools
         {
             __state = default(JawaBenchHookGuard.Scope);
             bool main = OnMain();
+            if (main) { try { JawaBenchHeadless.FrameStart(); } catch (Exception e) { try { GRoot.Fault("headless", e); } catch { } } }
             // The heartbeat runs even when the sampler body is disabled (a disabled sampler must not read as a silent
             // main thread), in its OWN boundary: a throwing Beat is a visible fault, never an exception in Root.Update.
             if (main) { try { WD.Beat(); } catch (Exception e) { try { GRoot.Fault("heartbeat", e); } catch { } } }

@@ -714,6 +714,44 @@ def kept_copy_outlives_a():
         G.game_dir = keep
 
 
+def lost_wsl_start_is_no_copy_and_no_list():
+    """Under load WSL starts no Windows program at all and answers exit 1 with "UtilAcceptVsock" (Guardian, 2026-12-23 7:37 PM
+    PST: a robocopy that never ran read as its own exit 1, "files were copied", and SteveH1's install had no Mods folder).
+    A copy and a process list, which are safe to ask again, are asked again; a copy that never ran is a failure."""
+    class R:
+        def __init__(self, rc, out="", err=""):
+            self.returncode, self.stdout, self.stderr = rc, out, err
+    lost = R(1, err="<3>WSL (343484 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110\n")
+    calls = []
+
+    def runs(*answers):
+        left = list(answers)
+        calls.clear()
+
+        def run(argv, timeout=60):
+            calls.append(argv)
+            return left.pop(0) if len(left) > 1 else left[0]
+        return run
+    keep, keep_s = G._run, getattr(G, "LOST_START_WAIT_S", 0)
+    G.LOST_START_WAIT_S = 0
+    try:
+        G._run = runs(lost, R(1, out="   Files :  3  3  0  0  0  0\n"))
+        check(G._copy_tree("/mnt/d/a", "/mnt/d/b") == 1 and len(calls) == 2, "a copy that WSL never started runs again (%d calls)" % len(calls))
+        G._run = runs(lost)
+        try:
+            G._copy_tree("/mnt/d/a", "/mnt/d/b")
+            check(False, "a copy that never ran is no success")
+        except G.InstanceError as e:
+            check("UtilAcceptVsock" in str(e), "a copy that never ran is a failure that names its cause: %s" % e)
+        G._run = runs(lost, R(0, out=G.LIST_OK + "\n"))
+        try:
+            check(G.games() == [] and len(calls) == 2, "a process list that WSL never started is asked again (%d calls)" % len(calls))
+        except G.Blind as e:
+            check(False, "a process list that WSL never started is asked again: %s" % e)
+    finally:
+        G._run, G.LOST_START_WAIT_S = keep, keep_s
+
+
 def one_seven_exe_seen():
     """RimWorld 1.7 (Waylith; ArchBig reads 1.7.5028 since 2026-12-03 13:38 PST) runs as RimWorld.exe, and its folder
     holds no RimWorldWin64.exe. A list of RimWorldWin64.exe alone never saw the 1.7 game, so a launch read "no game a
@@ -759,6 +797,8 @@ def main():
         whole_repo()
     if not only or "kept_copy" in only:
         kept_copy_outlives_a()
+    if not only or "lost_start" in only:
+        lost_wsl_start_is_no_copy_and_no_list()
     if not only or "one_seven" in only:
         one_seven_exe_seen()
     if not only or "sizes" in only:

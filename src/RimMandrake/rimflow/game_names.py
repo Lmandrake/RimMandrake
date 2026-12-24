@@ -28,6 +28,15 @@ GAMES = (
     ("Steve3", "stevedesktop.c", "stevedesktop", "c"),   # SteveDesktop's third game (instances/c/game)
     ("Steve4", "stevedesktop.d", "stevedesktop", "d"),   # the fourth game, a trial since 2026-12-22 (instances/d/game)
 )
+# The headless games: RimWorld 1.7 started with the engine's own switch -Headless, so no window, no graphics device and no
+# picture; state, numbers, saves and the log work. They are apart from GAMES: a caller that asks for any game, or that
+# lists the games, may need a picture and never gets one of these. A caller names one (SteveH1) to take it.
+# Page: design/specs/2026-12-23-more-test-games/boundary.md.
+HEADLESS = (
+    ("SteveH1", "stevedesktop.h", "stevedesktop", "h"),  # instances/h/game, bridge port 5181
+    ("SteveH2", "stevedesktop.i", "stevedesktop", "i"),  # instances/i/game, bridge port 5182
+)
+ALL = GAMES + HEADLESS                  # every game a name can reach; the lists below stay GAMES
 MACHINES = ("archmagi", "stevedesktop")
 # Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
 # machines (2026-12-22; ~/dev/Lodestar/machines.md §Fleet names). The stored name of Guardian is its old name,
@@ -82,7 +91,17 @@ def show_machine(text):
 
 
 def known():
-    return ", ".join(n for n, _k, _m, _l in GAMES)
+    return ", ".join(n for n, _k, _m, _l in ALL)
+
+
+def is_headless(g, mach=None):
+    """True when letter `g` on machine `mach` (default: this one), or the name or key `g`, is a headless game."""
+    return show(g, mach) in [n for n, _k, _m, _l in HEADLESS]
+
+
+def headless_on(mach):
+    """-> the letters of machine `mach`'s headless games, in order ('h', 'i' on stevedesktop; none on archmagi)."""
+    return tuple(l for _n, _k, m, l in HEADLESS if m == mach)
 
 
 def machine(m=None):
@@ -104,7 +123,7 @@ def name_key(text):
     """-> the bridge key of a game NAME (any case), or None when `text` is not one of the four names. Old keys are not
     read here: their own parser (model.bridge_host_key) keeps its one rule for them."""
     t = str(text or "").strip().lower()
-    for n, k, _m, _l in GAMES:
+    for n, k, _m, _l in ALL:
         if t == n.lower():
             return k
     return None
@@ -118,7 +137,7 @@ def key(text):
     t = str(text).strip()
     if t.lower().startswith("game:"):
         t = t[5:].strip()
-    for n, k, _m, _l in GAMES:
+    for n, k, _m, _l in ALL:
         if t.lower() == n.lower():
             return k
     k = _norm_key(t)
@@ -185,7 +204,7 @@ def show_key(k):
     """-> the name of bridge key `k` ('archmagi.b' -> 'ArchSmall'); None -> ArchBig (the default host). A key the
     owner has not named (a third game) reads as itself, never as another game's name."""
     k = _norm_key(k or DEFAULT_MACHINE)
-    for n, kk, _m, _l in GAMES:
+    for n, kk, _m, _l in ALL:
         if k == kk:
             return n
     return k
@@ -213,7 +232,7 @@ def show_scope(scope):
 
 # "game a", "Game b's", "game:a" in a message our own code formatted -> the game's name. Not "game a run" / "game a live
 # run" (English: "the first game a run may take"), which name no game.
-_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([%s])\b(?! (?:live )?run\b)" % "".join(sorted({g[3] for g in GAMES})))
+_LETTER_TEXT = re.compile(r"\b([Gg])ame(:| )([%s])\b(?! (?:live )?run\b)" % "".join(sorted({g[3] for g in ALL})))
 
 
 def name_text(text, mach=None):
@@ -231,6 +250,8 @@ def name_text(text, mach=None):
 def main(argv=None):
     for n, k, m, l in GAMES:
         print("%-10s  bridge key %-15s  letter %s on %s" % (n, k, l, m))
+    for n, k, m, l in HEADLESS:
+        print("%-10s  bridge key %-15s  letter %s on %s  (headless: no pictures)" % (n, k, l, m))
     print("(type any of these names, any letter case; the old keys and letters still work)")
     return 0
 

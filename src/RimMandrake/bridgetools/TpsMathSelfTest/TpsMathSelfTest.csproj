@@ -35,6 +35,7 @@
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchHookGuard.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchTpsTierCore.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchCompTimingCore.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchHeadlessCore.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Units*.cs" />
     <Compile Include="$(SamplerSeamFile)" Condition="'$(SamplerSeamFile)' != ''" />

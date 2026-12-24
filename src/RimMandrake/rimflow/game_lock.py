@@ -353,6 +353,20 @@ def query_all(pipe=True):
     return [query(g, pipe=pipe) for g in games()]
 
 
+def query_headless(pipe=True):
+    """-> [query(g)] for each headless game of this machine that has an install (game_names.HEADLESS), each marked
+    headless. Apart from query_all: its readers pick a free game for a run, and that run may need a picture."""
+    import game_instance
+    out = []
+    for g in game_names.headless_on(game_names.machine()):
+        if game_instance._has_game(game_instance.game_dir(g)):
+            r = query(g, pipe=pipe)
+            r["headless"] = True
+            r["line"] += "; headless: no pictures"
+            out.append(r)
+    return out
+
+
 def _done(r, t0):
     r["ms"] = round((time.perf_counter() - t0) * 1000, 1)
     r["line"] = line(r)
@@ -915,19 +929,19 @@ def _query_main(args):
             sys.stderr.write("REFUSED: %s\n" % e)
             return EX_BLIND
     if game.lower() == "all":
-        rs = query_all()
+        rs, headless = query_all(), query_headless()
         here = game_names.machine()
         far = [k for _n, k, m, _l in game_names.GAMES if m != here]
         how = ("through the Guardian test lane (infrastructure/stevedesktop/RUNBOOK.md)" if here == "archmagi"
                else "on Archmagi (ssh mandrake@archmagi-wsl)")
         if as_json:
-            print(json.dumps({"games": rs, "remote": {h: how for h in far}}, default=str))
+            print(json.dumps({"games": rs, "headless": headless, "remote": {h: how for h in far}}, default=str))
         else:
-            for r in rs:
+            for r in rs + headless:
                 print(r["line"])
             print("Games of the other machine (%s): not read from here; %s"
                   % (", ".join(game_names.show_key(h) for h in far), how))
-        return EX_BLIND if any(r["code"] == EX_BLIND for r in rs) else 0
+        return EX_BLIND if any(r["code"] == EX_BLIND for r in rs + headless) else 0
     r = query(game)
     _emit(r, as_json)
     return r["code"]

@@ -208,7 +208,7 @@ def drop_places(job):
     if not job:
         return
     gl = _gl()
-    for _name, _k, m, letter in game_names.GAMES:
+    for _name, _k, m, letter in game_names.ALL:
         if m != game_names.machine():
             continue
         try:
@@ -279,7 +279,7 @@ def resolve(text):
     k = game_names.key(text) if not (len(str(text).strip()) == 1 and str(text).strip().isalpha()) else \
         "%s.%s" % (game_names.machine(), str(text).strip().lower())
     k = game_names._norm_key(k)
-    for n, kk, m, letter in game_names.GAMES:
+    for n, kk, m, letter in game_names.ALL:
         if kk == k:
             return n, m, letter
     raise game_names.GameNameError("no game %r (games: %s)" % (text, game_names.known()))
@@ -446,7 +446,7 @@ class _Stopped(Exception):
 def _held_by_job(gl, job, but):
     """-> {game name: its lock} of this machine's games, `but` those named, that a live hold of `job` drives."""
     out = {}
-    for name, _k, m, letter in game_names.GAMES:
+    for name, _k, m, letter in game_names.ALL:
         if m != game_names.machine() or name in but:
             continue
         try:

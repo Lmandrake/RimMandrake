@@ -1104,6 +1104,26 @@ class RetiredToolError(RimBridgeError):
     """The tool exists on the bridge and the owner has retired it. See RETIRED_TOOLS."""
 
 
+class HeadlessGameError(RimBridgeError):
+    """A picture call to a headless game, which draws nothing (game_names.HEADLESS)."""
+
+
+_PICTURE_TOOL = re.compile(r"screenshot|artboard")
+
+
+def _picture_refusal(tool, port):
+    """-> why a picture call to `port` is refused, or None. Danger: a headless game has no graphics device, so the call
+    gives no picture and its error does not say why (design/specs/2026-12-23-more-test-games/boundary.md)."""
+    if not _PICTURE_TOOL.search(str(tool)):
+        return None
+    if _RIMFLOW_DIR not in sys.path:
+        sys.path.append(_RIMFLOW_DIR)
+    import game_names
+    name = next((n for n, _k, _m, l in game_names.HEADLESS if DEFAULT_PORT + ord(l) - ord("a") == int(port)), None)
+    return name and ("%s is headless and draws no picture, so %s is not sent.\n  REPAIR: take a windowed game for the "
+                     "picture bars (%s)" % (name, tool, ", ".join(game_names.names_on("stevedesktop"))))
+
+
 class RaidPausedError(RimBridgeError):
     """A call that stages a raid, while raid tests are paused (rimflow/raid_pause.py; owner, 2026-11-23)."""
 
@@ -1783,6 +1803,9 @@ class RimBridge:
         raid = _raid_refusal(tool, params)
         if raid is not None:
             raise RaidPausedError(raid)
+        blind = _picture_refusal(tool, self.port)
+        if blind:
+            raise HeadlessGameError(blind)
         if check:
             unchecked = self.check_params(tool, params)
             if unchecked:

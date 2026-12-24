@@ -1182,14 +1182,17 @@ def front_reason(front=None):
     return (front or os.environ.get(FRONT_ENV, "") or "").strip()
 
 
-def guarded(fire, player_log=None, front=None, game=None, hold_state=None):
+def guarded(fire, player_log=None, front=None, game=None, hold_state=None, windowless=False):
     """THE shared function: every start of a game calls this with the start as `fire` -> (fire()'s result, note).
 
     With no front reason, the guard is up before fire() runs, so the game's first window already meets it. With
     front="<reason>" (or RM_LAUNCH_FRONT), no guard starts and the note names the reason. When `game` itself is held
     for his look (`pipe off game:<g>` or his OWNER hold), no new guard starts and every already-running live guard is
     paused for `game` (walk.md: a held game has no background launch guard). When only ANOTHER game is held, the guard
-    starts and keeps `game` behind, and leaves the held one alone (start_guard)."""
+    starts and keeps `game` behind, and leaves the held one alone (start_guard). A windowless start (a headless game,
+    game_names.HEADLESS) has no window to keep behind, so it starts no guard and pauses none."""
+    if windowless:
+        return fire(), "headless: no window, no pictures"
     why = front_reason(front)
     if why:
         return fire(), "in front on purpose: %s" % why
