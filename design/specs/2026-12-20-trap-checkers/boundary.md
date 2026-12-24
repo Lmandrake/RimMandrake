@@ -36,6 +36,7 @@ imports it.
 | `wslenv-missing`: a variable set for a Windows `.exe` but not named in WSLENV is silently ignored | 6 (tool_traps.md; 5 lessons) | hook |
 | `tail-mnt`: `tail -f/-F` or `inotifywait` on `/mnt/` never sees a Windows process's appends | 3 (tool_traps.md; 2 lessons) | hook |
 | `hansolo-full-clone`: a full checkout of the HanSolo repo is about 11 GB (10.6 GB tracked under `runs/`) | 7 clones on 2026-12-22, root under its alarm line | hook |
+| `pool-hand-clone`: a `git clone` straight into a clone pool root skips the pool's cap (only `scratch_clone.py` makes a pool clone) | 4 HanSolo clones on 2026-12-24: 16 of 16 places full, 3 launches refused, pool read 17 | hook |
 | `find-disk-root`: `find /` with no `-xdev` and no `-maxdepth` of 3 or less, here or as the command of an `ssh`, walks every drive and starves the machine | 5 searches of 11 to 73 min on stevedesktop, 2026-12-23, load 44 to 90; 2 of 113 min there, 2026-12-24, one `-maxdepth 9` over ssh | hook |
 | `mktime-timezone`: `time.mktime(...) - time.timezone` is an hour off under DST | 2 (tool_traps.md; a live instance) | lint |
 | `twice-defined`: a module defines one top-level name twice; the second silently wins | 2 lessons | lint |

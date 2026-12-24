@@ -16,6 +16,9 @@ Refuses (exit 2, reason on stderr):
   hansolo-full-clone
                   `git clone` of the HanSolo repo with a full checkout. It tracks 10.6 GB under runs/, so each clone is
                   about 11 GB on the root disk (seven clones on 2026-12-22 took root free under its alarm line).
+  pool-hand-clone `git clone` whose new folder is a direct child of a clone pool root (~/rm/runs/clones). Only
+                  scratch_clone.py may make one: a hand clone skips the pool's cap, so on 2026-12-24 four HanSolo clones
+                  held four of the 16 places, three launches were refused and the pool read 17.
   find-disk-root  `find /` with no -xdev and no -maxdepth of 3 or less, here or as the command of an `ssh`: it walks every
                   drive, /mnt ones too. On 2026-12-23 five such searches ran 11 to 73 minutes on stevedesktop at load 44
                   to 90, and the account probe there starved. On 2026-12-24 `find / -maxdepth 9` sent over ssh and one
@@ -47,6 +50,8 @@ ROUTE = {
     "hansolo-full-clone": "clone without runs/: git clone --sparse <same arguments>, then git -C <dir> sparse-checkout "
                           "set .claude agents concepts console design field_guide harness recall (one run too: "
                           "sparse-checkout add runs/<name>)",
+    "pool-hand-clone": "clone into ~/rm/scratch/<seat>/<name> instead (a RimMandrake clone: python3 "
+                       "src/RimMandrake/Utils/scratch_clone.py clone); only scratch_clone.py puts a clone in the pool",
     "find-disk-root": "name the folder the file can be in (find ~/rm /mnt/d/<folder> ...), or bound it: -xdev (stays "
                       "off /mnt drives) or -maxdepth 3 or less",
 }
@@ -133,27 +138,91 @@ def tail_on_mnt(command):
     return False
 
 
-def hansolo_full_clone(command):
+def git_words(words):
+    """-> (the `git -C` folder or None, the words from the verb on) of one segment's words; (None, []) if not git."""
+    if not words or os.path.basename(words[0]) != "git":
+        return None, []
+    rest, at = words[1:], None
+    while rest and rest[0].startswith("-"):                     # git -C <dir> / -c <k=v> before the verb
+        if rest[0] == "-C" and rest[1:]:
+            at = rest[1]
+        rest = rest[2:] if rest[0] in ("-C", "-c") else rest[1:]
+    return at, rest
+
+
+def clone_plain(args):
+    """-> the plain words of `git clone <args>`: the source, then the new folder when named. Option values and shell
+    redirections are not plain words."""
+    out, args = [], iter(args)
+    for word in args:
+        if word in CLONE_VALUE or re.fullmatch(r"\d*(>>?|<)", word):
+            next(args, None)
+        elif not word.startswith("-") and ">" not in word and "<" not in word:
+            out.append(word)
+    return out
+
+
+def segments(command):
+    """The shell words of each command segment, from its command word on."""
     for seg in trap_lint.SEG_SPLIT.split(trap_lint.strip_heredocs(command)):
         try:
-            words = trap_lint.head_words(shlex.split(seg, comments=True))
+            yield trap_lint.head_words(shlex.split(seg, comments=True))
         except ValueError:
             continue
-        if not words or os.path.basename(words[0]) != "git":
+
+
+def hansolo_full_clone(command):
+    for words in segments(command):
+        _at, rest = git_words(words)
+        if rest[:1] != ["clone"] or NO_FULL_CHECKOUT & set(rest):
             continue
-        rest = words[1:]
-        while rest and rest[0].startswith("-"):                     # git -C <dir> / -c <k=v> before the verb
-            rest = rest[2:] if rest[0] in ("-C", "-c") else rest[1:]
-        if not rest or rest[0] != "clone" or NO_FULL_CHECKOUT & set(rest):
+        source = clone_plain(rest[1:])[:1]
+        if source and re.search(r"(?i)(^|[/:])hansolo(\.git)?/?$", source[0]):
+            return True
+    return False
+
+
+def folder(path, base):
+    """-> `path` as an absolute folder seen from `base`, or None when the text alone cannot say (a variable in front, or
+    a relative path with no known base)."""
+    home = os.path.expanduser("~")
+    path = re.sub(r"^(~|\$HOME|\$\{HOME\})(?=/|$)", lambda _m: home, path)
+    if path.startswith("$") and ("/" in path or base is None):
+        return None
+    if not os.path.isabs(path):
+        if base is None:
+            return None
+        path = os.path.join(base, path)
+    return os.path.normpath(path)
+
+
+def in_pool(path):
+    """True when `path` is a direct child of a clone pool root: exactly what the pool's count counts."""
+    import scratch_clone                                        # only a `git clone` pays for this import
+    parent = os.path.dirname(path)
+    for root in scratch_clone.pool_roots():
+        if parent == str(root) or (os.path.isdir(parent) and os.path.isdir(root) and os.path.samefile(parent, root)):
+            return True
+    return False
+
+
+def pool_hand_clone(command, cwd=None):
+    if "clone" not in command:
+        return False
+    for words in segments(command):
+        if words[:1] == ["cd"] and words[1:]:
+            cwd = None if words[1].startswith("$") and not words[1].startswith("$HOME") else folder(words[1], cwd)
             continue
-        args = iter(rest[1:])
-        for word in args:
-            if word in CLONE_VALUE:
-                next(args, None)
-            elif not word.startswith("-"):                          # the first plain word is the source
-                if re.search(r"(?i)(^|[/:])hansolo(\.git)?/?$", word):
-                    return True
-                break
+        at, rest = git_words(words)
+        if rest[:1] != ["clone"]:
+            continue
+        plain = clone_plain(rest[1:])
+        if not plain:
+            continue
+        name = plain[1] if plain[1:] else re.sub(r"\.git$", "", re.split(r"[/:]", plain[0].rstrip("/"))[-1])
+        dest = folder(name, folder(at, cwd) if at else cwd)
+        if dest and in_pool(dest):
+            return True
     return False
 
 
@@ -212,7 +281,7 @@ def find_disk_root(command):
     return False
 
 
-def problems(command):
+def problems(command, cwd=None):
     if not command or OK_MARK in command:
         return []
     out = list(dict.fromkeys(trap_lint.command_hits(command)))
@@ -223,6 +292,8 @@ def problems(command):
         out.append("tail-mnt")
     if hansolo_full_clone(command):
         out.append("hansolo-full-clone")
+    if pool_hand_clone(command, cwd):
+        out.append("pool-hand-clone")
     if find_disk_root(command):
         out.append("find-disk-root")
     return [(r, ", ".join(miss) if r == "wslenv-missing" else "") for r in out]
@@ -235,7 +306,7 @@ def main():
         return 0
     if (data.get("tool_name") or "") != "Bash":
         return 0
-    bad = problems((data.get("tool_input") or {}).get("command") or "")
+    bad = problems((data.get("tool_input") or {}).get("command") or "", data.get("cwd"))
     if not bad:
         return 0
     lines = ["Blocked: this command repeats a recorded trap (design/specs/2026-12-20-trap-checkers/boundary.md)."]

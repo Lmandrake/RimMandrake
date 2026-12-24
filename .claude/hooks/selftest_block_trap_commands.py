@@ -18,7 +18,9 @@ ROUTES = {
     "tail-mnt": "stat -c %s",
     "hansolo-full-clone": "git clone --sparse",
     "find-disk-root": "-xdev",
+    "pool-hand-clone": "~/rm/scratch/",
 }
+POOL = "/home/mandrake/rm/runs/clones"      # the hook reads the pool roots from scratch_clone, as the pool count does
 
 RED = [
     ("wslenv-missing", "RM_GAME_INSTANCE=b python.exe cli.py; echo WSLENV=RM_GAME_INSTANCE"),
@@ -48,6 +50,12 @@ RED = [
     ("find-disk-root", "timeout 60 ssh -o BatchMode=yes u@host 'ls -d /mnt/d/*rim* 2>/dev/null; find / -name A.dll | head -5'"),
     ("find-disk-root", "cd /x\nssh host \"grep -h 'M=' ~/a/*.sh | head -5; find / -maxdepth 9 -name A.dll -ipath '*r*'\""),
     ("find-disk-root", "ssh -p 22 host find / -name x"),
+    ("pool-hand-clone", "git clone --sparse ~/hansolo " + POOL + "/hansolo_minds"),
+    ("pool-hand-clone", "rm -rf ~/rm/runs/clones/h; time git clone -q --no-checkout --reference ~/hansolo u $HOME/rm/runs/clones/h"),
+    ("pool-hand-clone", "cd " + POOL + " && (git clone -q --sparse url hansolo_minds_clone --depth 50 2>&1 | tail -2)"),
+    ("pool-hand-clone", "cd ~/rm/runs && cd clones && H=x && { [ -d $H ] || git clone -q --sparse url $H; }"),
+    ("pool-hand-clone", "cd " + POOL + " && git clone -q --sparse git@github.com:o/Repo.git > /tmp/log 2>&1"),
+    ("pool-hand-clone", "git -C " + POOL + " clone --sparse url mine"),
 ]
 GREEN = [
     "pgrep -A -f my_probe.py",
@@ -84,6 +92,13 @@ GREEN = [
     "find /home/mandrake /mnt/d/ClaudeWork -maxdepth 3 -name x",
     "find . -name '*.py' -path '*/x/*'",
     "echo 'find / -name x'; grep -rn 'find /' notes.md",
+    "git clone --sparse url ~/rm/scratch/BENCH/hs",
+    "cd " + POOL + "/RUN.det && git clone --sparse url Transient/hs",
+    "cd " + POOL + "/RUN.det/Transient && git clone --sparse url hs",
+    "cd " + POOL + " && git clone --sparse url $R/scratch/hs",
+    "cd " + POOL + " && cd \"$R\" && git clone --sparse url hs",
+    "cd " + POOL + " && ls && git log --oneline | grep clone",
+    "echo 'git clone url " + POOL + "/x'",
 ]
 
 
@@ -107,6 +122,11 @@ def main():
         ok = rc == 0
         bad += not ok
         print("%s allow  %s%s" % ("PASS" if ok else "FAIL", cmd, "" if ok else "  -> rc=%s %s" % (rc, err)))
+    for cwd, want in ((POOL, 2), (POOL + "/RUN.det", 0)):          # the folder comes from the call's own cwd
+        payload = {"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": "git clone --sparse url mine"}}
+        r = subprocess.run([sys.executable, HOOK], input=json.dumps(payload), capture_output=True, text=True, timeout=60)
+        bad += r.returncode != want
+        print("%s cwd %s -> %d" % ("PASS" if r.returncode == want else "FAIL", cwd, r.returncode))
     rc, _ = run(RED[0][1], tool="Read")
     bad += rc != 0
     print("%s another tool is never read" % ("PASS" if rc == 0 else "FAIL"))
