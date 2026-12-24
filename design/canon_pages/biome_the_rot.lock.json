@@ -1,0 +1,216 @@
+{
+ "page": "biome_the_rot.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you.\" [DESIGN:45]",
+   "sources": {
+    "DESIGN:45": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "> *\"A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its giant is like a huge, slow maggot covered in small wriggling tentacles and eye spots. An old ship pings from inside it, and begs the player to find a way to kill it. [WORDS:9-11]",
+   "sources": {
+    "WORDS:9-11": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-10-02 (typed), on the giant (`design.md`): \"Like a huge maggot slow maggot covered in small wriggling",
+      "  tentacles and eye spots, I love the old ship that's pinging from within begging the players to figure out how",
+      "  to kill it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The warm floor helps a lot. [WORDS:12]",
+   "sources": {
+    "WORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-09-17, on the warm floor (`design.md`): \"It just helps a lot.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew that understands the Rot and lays out its base well earns peaceful ordinary days and dependable comfort. The hunger of the place gathers in exceptional events. [WORDS:15-17]",
+   "sources": {
+    "WORDS:15-17": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on ordinary days (`design.md`): \"Understanding the Rot and arranging the base well",
+      "  earns peaceful ordinary days and dependable comfort between outings; its hungry character can concentrate in",
+      "  exceptional events.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When a person is swallowed, a prompt and committed response can still save them. Delay makes it worse. [WORDS:13-14]",
+   "sources": {
+    "WORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-11-10, his answer on a swallowed person (`design.md`): \"A prompt, committed response can still succeed...",
+      "  delay worsens the outcome.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Spores are not magic. They are particulates, and the ship's light screen handles them. [WORDS:22]",
+   "sources": {
+    "WORDS:22": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-09-02, on spores and the ship (`design.md`): \"spores aren't magical, just particulates\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wounds are shared here. [WORDS:23-24]",
+   "sources": {
+    "WORDS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-12-22, on shared wounds (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"already present in the",
+      "  Rot biome, so this is duplicative here\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is a pale continent of fungus on the night shoulder of the storm wall: towers of bone-white and lilac under a black sky, a floor of glowing moss that is warm to lie on while the air above would kill, and milky ponds that are not water. Nothing is a plant and nothing is quite an animal; everything is connected, warm from inside, and still alive after it is taken. It is the planet's gut: it digests whatever is set down in it. Its giant digests all but metal and passes the salvage polished. [DESIGN:34-36] [DESIGN:39-41] [DESIGN:48-54]",
+   "sources": {
+    "DESIGN:34-36": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "> *\"A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky,",
+      "> a glow-moss floor that is warm to lie on while the air above it would kill you, milky ponds that are not water,",
+      "> and a fine wet gloss on every surface that is the jungle deciding whether you belong to it yet.\"*"
+     ]
+    },
+    "DESIGN:39-41": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "*\"Nothing here is a plant. Nothing here is quite an animal. Everything here is connected, everything is warm from",
+      "the inside, and everything — including what you take away with you — is still alive.\"* The sheet's name for it is",
+      "*\"the planet's gut\"*: the dayside is the leaf, the storm wall the throat, and this is where what falls is digested."
+     ]
+    },
+    "DESIGN:48-54": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "side: the floor is warm, food stands in towers, the light is soft. And *\"the gut digests whatever is set down in",
+      "it.\"* Meat left out is *\"gone within a day, for certain.\"* What the crew harvests *\"keeps metabolizing after",
+      "harvest, pushing heat — it will wreck any freezer that is not overbuilt.\"* And something the size of a house crawls",
+      "the forest floor eating *\"whatever lies down.\"*",
+      "",
+      "For a crew of scavengers there is one clause in all this that changes everything. The giant *\"digests all but",
+      "metal and passes polished salvage.\"* The Rot will take their food, their dead and, if they are careless, their"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: native food that warms its own store. Carried aboard, it is a hold that keeps itself warm on the cold side of the world. [VISIT:37] [WORDS:18]",
+   "sources": {
+    "VISIT:37": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Rot | Native food that warms its own store: carried aboard, a hold that keeps itself warm on the cold side of the world (his card of 2026-11-22). The signature and the draw are one thing. The design's other draws (*\"their own scrap, mended\"* from the giant's castings, the drive core, the pleasure cup) are in 0.2.0 with the hwelgrue. | his card | 0.1.0 | |"
+     ]
+    },
+    "WORDS:18": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-11-22, the card he picked for the reason to come (`design.md`): \"Food that warms its store\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A root of the living mat can be fitted to the ship to help heat it in cold places. It needs food. [WORDS:19-20]",
+   "sources": {
+    "WORDS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-10-22, on the living mat root (`design.md`): \"Can be installed on the gravship to help with heating in",
+      "  cold places as a reward. Needs food.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): fungal timber, fibre, mushroom leather and fungal medicine; milk and silk, and the animals that give them; and nothing brewed. [DESIGN:298-300]",
+   "sources": {
+    "DESIGN:298-300": {
+     "file": "design/concepts/TheRot/design.md",
+     "text": [
+      "- **Fungal timber, fibre, mushroom leather, fungal medicine;** food for as long as the cold room holds.",
+      "- **Milk and silk,** and the animals that give them.",
+      "- **Nothing brewed.** *\"No stockpilable teas or symbionts.\"* What the cup gave stays in the drinker."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile. [OFF:46]",
+   "sources": {
+    "OFF:46": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: guilt for selling the Rot's treasures; the three symbionts; study of the gut-mother and the implant vat; the ageless cup; the regenerant cup with its grove and alarm; the pekk false fruit; the pale tree; the chittik's implanting bite; thrumbungus; Rot genes; the fungus growing basin; spore allergy; the spore cloud in other places. [OFF:47-48]",
+   "sources": {
+    "OFF:47-48": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** guilt for selling Rot treasures.",
+      "- **Stays, with no tick on the other three questions:** the three symbionts; gut-mother study and implant vat; ageless cup; regenerant cup with its grove and alarm; pekk false fruit; the pale tree; chittik implanting bite; thrumbungus; Rot genes; fungus growing basin; spore allergy; spore cloud in other places."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plants that were purged on 2026-09-20 get no new versions. [WORDS:21]",
+   "sources": {
+    "WORDS:21": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
+     "text": [
+      "- 2026-09-20, on replacing purged plants (`design.md`): \"I don't want new versions of these silly plants.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the Rot builds where it eats. Everything that stands in it stands on a meal and has the meal's shape: one body leaves a small grave of pale caps with its metal clean beside it, a heap leaves a pillar, a giant beast or a fallen ship leaves a hall. The slow giant feeds the ground where it crawls, so the tallest caps stand in two rows along its road, the nave of the cathedral. [DEEP:20-27]",
+   "sources": {
+    "DEEP:20-27": {
+     "file": "/home/mandrake/hansolo/concepts/TheRot/DEEP_PASS.md",
+     "text": [
+      "**It builds where it eats.** Everything that stands in the Rot stands on a meal, and has the meal's shape.",
+      "",
+      "- One body eaten by the floor leaves a small grave of pale caps, and the metal the body carried, clean, beside it.",
+      "- A heap of bodies, or one great one, leaves a pillar.",
+      "- A giant beast leaves a hall with a long middle, four arms and a round end. A fallen ship leaves a hall in the plan",
+      "  of its hull, with its frames still standing inside.",
+      "- The slow giant (the hwelgrue) feeds the ground wherever it crawls, so the tallest caps on every map stand in two",
+      "  rows along its road. That road is the nave of this cathedral."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -53,12 +53,12 @@ One page for each of the 27 biomes of the painted world, and one for Warscar. Ea
 | `biome_fever_wood.md` | The Fever Wood | written |
 | `biome_miasma.md` | The Miasma | written |
 | `biome_the_sump.md` | The Sump | written |
-| `biome_webwork.md` | The Webwork | owed |
+| `biome_webwork.md` | The Webwork | written |
 | `biome_cauldron.md` | The Cauldron | owed |
 | `biome_contagion.md` | The Contagion | owed |
 | `biome_twilight_sea.md` | The Twilight Sea | written |
 | `biome_grey_sea.md` | The Grey Sea | written |
-| `biome_the_rot.md` | The Rot | owed |
+| `biome_the_rot.md` | The Rot | written |
 | `biome_gelatinous_slime.md` | The Slime | owed |
 | `biome_lantern_deeps.md` | The Lantern Deeps | owed |
 | `biome_the_chill.md` | The Chill, the hydrocarbon sea, and its crater | written |

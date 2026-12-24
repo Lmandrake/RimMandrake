@@ -1,0 +1,40 @@
+# The Rot
+
+What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+
+## The place
+
+- The user's line for it: "A cathedral of mushrooms in the dark, generous and hungry. The Rot shares everything, including you." [DESIGN:45]
+- Its giant is like a huge, slow maggot covered in small wriggling tentacles and eye spots. An old ship pings from inside it, and begs the player to find a way to kill it. [WORDS:9-11]
+- The warm floor helps a lot. [WORDS:12]
+- A crew that understands the Rot and lays out its base well earns peaceful ordinary days and dependable comfort. The hunger of the place gathers in exceptional events. [WORDS:15-17]
+- When a person is swallowed, a prompt and committed response can still save them. Delay makes it worse. [WORDS:13-14]
+- Spores are not magic. They are particulates, and the ship's light screen handles them. [WORDS:22]
+- Wounds are shared here. [WORDS:23-24]
+- PROPOSED (the design of 2026-11-18): it is a pale continent of fungus on the night shoulder of the storm wall: towers of bone-white and lilac under a black sky, a floor of glowing moss that is warm to lie on while the air above would kill, and milky ponds that are not water. Nothing is a plant and nothing is quite an animal; everything is connected, warm from inside, and still alive after it is taken. It is the planet's gut: it digests whatever is set down in it. Its giant digests all but metal and passes the salvage polished. [DESIGN:34-36] [DESIGN:39-41] [DESIGN:48-54]
+
+## What a crew takes away
+
+- Only here: native food that warms its own store. Carried aboard, it is a hold that keeps itself warm on the cold side of the world. [VISIT:37] [WORDS:18]
+- A root of the living mat can be fitted to the ship to help heat it in cold places. It needs food. [WORDS:19-20]
+- PROPOSED (the design): fungal timber, fibre, mushroom leather and fungal medicine; milk and silk, and the animals that give them; and nothing brewed. [DESIGN:298-300]
+
+## What he switched off, and what stays
+
+- Off since 2026-12-22: the Unjoining rite with its purging draught, and the Wildsteam sacred groves; the dead crew's navigator log and its salvage sites; the lone great mushroom on a far tile. [OFF:46]
+- Stays: guilt for selling the Rot's treasures; the three symbionts; study of the gut-mother and the implant vat; the ageless cup; the regenerant cup with its grove and alarm; the pekk false fruit; the pale tree; the chittik's implanting bite; thrumbungus; Rot genes; the fungus growing basin; spore allergy; the spore cloud in other places. [OFF:47-48]
+- The plants that were purged on 2026-09-20 get no new versions. [WORDS:21]
+
+## Proposed: a cathedral built of meals
+
+- PROPOSED (the deep pass of 2026-12-23): the Rot builds where it eats. Everything that stands in it stands on a meal and has the meal's shape: one body leaves a small grave of pale caps with its metal clean beside it, a heap leaves a pillar, a giant beast or a fallen ship leaves a hall. The slow giant feeds the ground where it crawls, so the tallest caps stand in two rows along its road, the nave of the cathedral. [DEEP:20-27]
+
+## Keys
+
+| key | file |
+|---|---|
+| DESIGN | `design/concepts/TheRot/design.md` |
+| VISIT | `design/RimMandrake/biome_reason_to_visit_2026-11-19.md` |
+| OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/TheRot/WORDS.md` |
+| DEEP | `/home/mandrake/hansolo/concepts/TheRot/DEEP_PASS.md` |

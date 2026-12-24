@@ -1,0 +1,241 @@
+{
+ "page": "biome_webwork.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The user's line for it: \"So quiet that you know you're in terrible danger. It makes treasure, it eats all, and it's coming for you.\" [DESIGN:46-47]",
+   "sources": {
+    "DESIGN:46-47": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "> *\"So quiet that you know you're in terrible danger. It makes treasure, it eats all, and it's coming for you.\"*",
+      "> (owner, typed, 2026-10-20: the experience line)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It still looks like a jungle, with web shot through it: thick, powerful cables are the main lines, with thinner local webs, and a finer carpet at the sites that the spiders use. [WORDS:10-12]",
+   "sources": {
+    "WORDS:10-12": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-10-12, on the look (`design.md`): \"it should still look like a jungle with web shit through it. Thick",
+      "  powerful cables running through are the main portions with thinner local webs and the finer carpet where the",
+      "  spiders have 'sites' they use.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Webs do not creep. Spiders make them. [WORDS:25]",
+   "sources": {
+    "WORDS:25": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-10-22, on webs (`design.md`): \"Webs don't creep they are made by spiders.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Big patches of shade lie under the trees, and the sunlit ground between shines and is plain to see. [WORDS:13-14]",
+   "sources": {
+    "WORDS:13-14": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-10-12, on the sun (`design.md`): \"Big shade patches. A bright sunlit regions should shine and be clearly",
+      "  visible.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no night here, and no light that a player can make does what this planet's terrible sun does. [WORDS:15-16]",
+   "sources": {
+    "WORDS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-09-11, on lamps (`design.md`): \"There is no night here, and no light a player can make has the effect of",
+      "  this planet's terrible sun.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hunters are the ollathrix: spiders as wide as an elephant that hunt together, and their coordination is convincing. [WORDS:17-18]",
+   "sources": {
+    "WORDS:17-18": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the hunters (`design.md`): \"The existing ollathrix are enough. Ordinary elephant-wide spiders",
+      "  hunting together ... coordination must be convincing.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is quiet only for those who walk in. A ship that lands in it surely gets a response. [WORDS:8-9]",
+   "sources": {
+    "WORDS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-10-22, on landing (`design.md`): \"Landing a ship into a webwork will surely get a response it's only",
+      "  quiet if you walk into it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A prepared way of escape is essential: the path back must be cleared and guarded. A retreat made up on the spot fails once the crew is noticed. [WORDS:19-20]",
+   "sources": {
+    "WORDS:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-11-10, on getting away (`design.md`): \"A prepared escape route is essential. Clearing and guarding the",
+      "  return path matters; improvised retreat is unreliable once noticed.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pay is a major windfall: a crew that survives the jungle finances real progress and earns a reward to remember. [WORDS:21-22]",
+   "sources": {
+    "WORDS:21-22": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-11-10, on the pay (`design.md`): \"A major windfall: surviving the jungle should finance substantial",
+      "  progress and earn a memorable reward for serious danger.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. [WORDS:23-24] [OFF:42]",
+   "sources": {
+    "WORDS:23-24": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
+     "text": [
+      "- 2026-10-22, on the siege (`design.md`): \"Make a webwork event into neighboring biomes where spiders come in",
+      "  and start spinning webs as a map attack. Their version of a raid. Siege\""
+     ]
+    },
+    "OFF:42": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-11-18): it is a jungle with no river, because the plants drank it; a sealed canopy, and under it a dim green gloom threaded with white silk. It is a plantation, and every living thing in it is stock in the owners' ledger. The owners are helpless in direct sunlight, so a clearing is the fortress: here the hungry sun protects. But the sun also cooks: the clearing that keeps the owners out is where the crew overheats, and the cool canopy is never safe. [DESIGN:41-44] [DESIGN:56-60] [DESIGN:62-65]",
+   "sources": {
+    "DESIGN:41-44": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "A jungle with no river on the map, because the plants *\"drank their entire river\"*: *\"the water is inside.\"* Above",
+      "it a sealed canopy; under it a dim green gloom threaded with white silk, laid *\"through the entire ecosystem\"* by",
+      "the things that own it. *\"This is not an infested jungle. It is a plantation, and every living thing in it is stock",
+      "in the owner's ledger.\"*"
+     ]
+    },
+    "DESIGN:56-60": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "One law runs the whole place: *\"the entire biome is a single organism of shadow.\"* The owners are as big as an",
+      "elephant on *\"too many sharp legs\"* and they are **helpless in direct sunlight**. *\"Direct sunlight is lethal to",
+      "the owners; clearings are the only safe ground.\"* The sheet's summary of how to live here is five words: *\"a",
+      "clearing is the fortress.\"* A later item says the same thing in eleven words: *\"the Webwork is the one place on",
+      "the planet where the hungry sun protects you.\"*"
+     ]
+    },
+    "DESIGN:62-65": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "The sun protects and it also cooks. This is an extreme-heat biome (the old sheet measured 38.6, 49.2 and 58.2 °C",
+      "at its tenth, middle and ninetieth tile, under an overhead sun), and the bedazzle review drew the consequence:",
+      "*\"the sunlit clearing that keeps the owners out is also where colonists overheat, while the canopy that is cool is",
+      "never safe.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only here: thrixweave. Nothing else on the planet makes it, and the rare traders who resell it ask a steep price. [VISIT:41] [DESIGN:328-329]",
+   "sources": {
+    "VISIT:41": {
+     "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
+     "text": [
+      "| The Webwork | Thrixweave: *\"Nothing else on the planet makes it.\"* | design | 0.1.0 | lost |"
+     ]
+    },
+    "DESIGN:328-329": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "- **Thrixweave.** Nothing else on the planet makes it, and by his card of 2026-10-22 the rare traders who resell it",
+      "  do so *\"at a steep price\"*."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): eggs, very valuable if sold before they spoil; mandibles and fangs; tavrosk liquor; and the knowledge that sunlight is a wall. [DESIGN:330-338]",
+   "sources": {
+    "DESIGN:330-338": {
+     "file": "design/concepts/Webwork/design.md",
+     "text": [
+      "- **Eggs,** if they are sold before they spoil. In the free biome they are simply very valuable; the campaign adds",
+      "  who buys them.",
+      "- **Mandibles,** which the Wildsteam pay for, and **fangs.** His words of 2026-09-13: *\"Wyyyschokk fangs on a",
+      "  tribal pendant showing the bravery of the person. These should have social consequences for being worn by",
+      "  implying the person is quite brave (with those factions), and be a trade good elsewhere on planet regardless.\"*",
+      "  (Campaign layer; the item is open.)",
+      "- **Tavrosk liquor,** a drink and a trade good today.",
+      "- **Fuel** from the still-trees (0.2.0), and water from the brimlocks.",
+      "- **The knowledge that sunlight is a wall,** which is worth something at the next green place."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Off since 2026-12-22: herding beetles through webs (beetles still make gaps by themselves); falling silk that spoils aim; the lesson of dulloth shade-cloth; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction; the Webwork's spiders on other biomes' maps. [OFF:41]",
+   "sources": {
+    "OFF:41": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Off:** herding beetles through webs (beetles still make gaps on their own); falling silk spoils aim; dulloth shade-cloth lesson; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction (the lance needs another way to be learned); the Webwork's spiders on other biomes' maps."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stays: sivvern that circle above nests; the spider siege of a home; tavrosk moonshine as fuel; the sorrivel bait-bell; norrveth needles; the snap-traps of kessaroth and glasmaw; pellareth flowers that read the web. [OFF:42-43]",
+   "sources": {
+    "OFF:42-43": {
+     "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
+     "text": [
+      "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel.",
+      "- **Stays, with no tick on the question:** sorrivel bait-bell; norrveth needles; kessaroth and glasmaw snap-traps; pellareth web-reading flowers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the deep pass of 2026-12-23): the spider is blind. It sits on one seat and holds eight lines, one under each foot, and each line runs out through the great trees to one thing that it wants to feel. The whole Webwork is that habit repeated: a seat, eight lines, eight feet. From the air each reach looks like the animal that made it. [DEEP:37-42]",
+   "sources": {
+    "DEEP:37-42": {
+     "file": "/home/mandrake/hansolo/concepts/Webwork/DEEP_PASS.md",
+     "text": [
+      "**Every cable is a leg.**",
+      "",
+      "The spider is blind. It sits on one seat and holds eight lines, one under each foot. Each line runs out through",
+      "the great trees to one thing that the spider wants to feel. The whole Webwork is that one habit, repeated by each",
+      "animal: a seat, eight lines, eight feet. Nothing else is built. From the air each reach looks like the animal that",
+      "made it, and a player who sees that once can read the whole map."
+     ]
+    }
+   }
+  }
+ ]
+}
