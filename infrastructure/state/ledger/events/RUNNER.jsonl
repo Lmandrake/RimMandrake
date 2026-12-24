@@ -17991,3 +17991,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-24T21:04:58Z","tsn":1798146298104473573}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"broken","detail":"Ops alarm CLONE_POOL_BREACH: disk.pool_breach = 1 pool breaches: over count, under the disk floor, stranded unpushed clones (MEASURED), line > 0","ts":"2026-12-24T21:05:37Z","tsn":1798146337562523448}
 {"seat":"RUNNER","event":"raise","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-24T21:06:15Z","tsn":1798146375286024503}
+{"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-24T21:19:41Z","tsn":1798147181380823936}
