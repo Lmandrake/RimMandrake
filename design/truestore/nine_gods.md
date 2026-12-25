@@ -25,13 +25,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## How they pull against each other
 
+- The gods are terrified of the road to the gate: "this trust of an outsider" (`the_story.md`, "The gate"). [GWORDS:5]
 - No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:914]
 - Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. [GODS:916]
 - How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:918]
 - The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:920]
 - Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:862]
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
-- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. No authored ending is in the game now. [GODS:925] [CAMPAIGN:92-94]
+- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. None of these roads has an authored ending; the one ending that he has given is the gate (`the_story.md`, "The gate"), and it is not in the game now. [GODS:925] [CAMPAIGN:92-94] [GWORDS:5]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
 
 ## Rites and the Council
@@ -63,6 +64,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]
 - The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
+- As the ship nears the gate he seems to grow more confident, which makes even the player doubt that road, only after it is too late (`the_story.md`, "The gate"). [GWORDS:5]
 - He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
 - His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:74-75]
 
@@ -79,3 +81,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | JUDGE | `design/Jawa/narrator_corpus/judgement_and_council.md` |
 | NAMES | `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
 | SANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
+| GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |

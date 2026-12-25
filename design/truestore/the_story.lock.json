@@ -369,7 +369,7 @@
    }
   },
   {
-   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: no authored ending is in the game now. [ARCS:58-61] [CAMPAIGN:92-94]",
+   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: none of them has an authored ending. The one ending that he has given is the gate (below), and it is not in the game now. [ARCS:58-61] [CAMPAIGN:92-94] [GWORDS:5]",
    "sources": {
     "ARCS:58-61": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -386,6 +386,12 @@
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
       "shape; authored endings (the god-map roads) are v2."
+     ]
+    },
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
      ]
     }
    }
@@ -489,7 +495,7 @@
    }
   },
   {
-   "statement": "The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni: the one way for the ship to leave the planet. [ARCS:76-79] [OWNER:410]",
+   "statement": "The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of two ways for the ship to leave the planet; the other is the gate (below). [ARCS:76-79] [OWNER:410] [GWORDS:5]",
    "sources": {
     "ARCS:76-79": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -504,6 +510,12 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    },
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
      ]
     }
    }
@@ -653,6 +665,98 @@
       "   Empire finds out about the place, they bomb their way into it and then get",
       "   overrun, exposing the War Lab for player entrance without action. Most",
       "   violent and escalates the Empire maximally against the player too.\"* The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won at the Forge's Tall Tower: \"They are the same.\" [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The call activates old forgotten technology hidden in the asteroids. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "That gives a different way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is a fast exit. It needs no hyperdrive. It needs spaceworthiness and thrusters, because the ship must survive vacuum long enough to reach the gate in the asteroid. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gods are terrified \"at this trust of an outsider\". The Narrator seems to grow more confident as the ship nears the gate, which makes even the player doubt the wisdom of this path, only after it is too late. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is an ending of the kind of Anomaly's: the clan surrenders to an ancient mega-culture, long dead, \"to do as it wishes with you\". [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The last images are a station filled to the brim with working machines that stand at attention all round the Utinni as it nears the activating gate, and the Empire opening fire on the outside of the asteroid to stop whatever is happening. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
+   "sources": {
+    "GDEEP:1-5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
+     "text": [
+      "# The Gate, the long design: a way out that nobody understands",
+      "",
+      "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
+      "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",
+      "`WORDS.md` beats this page. `VISION.md` is the short form. Your five choices are in `QUESTIONS_DEEP.md`."
      ]
     }
    }

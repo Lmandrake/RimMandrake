@@ -422,7 +422,7 @@
    }
   },
   {
-   "statement": "The game is open-ended. The arcs give climaxes and nothing rolls credits; no authored ending is in the game now. [CAMPAIGN:92-94]",
+   "statement": "The game is open-ended. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -430,6 +430,17 @@
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
       "shape; authored endings (the god-map roads) are v2."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One ending is authored by his words of 2026-12-24 and is not in the game now: the flight through the gate, with its last images (`the_story.md`, \"The gate\"). [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
      ]
     }
    }

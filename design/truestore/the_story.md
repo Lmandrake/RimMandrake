@@ -40,7 +40,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - **The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]
 - **The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
-- **The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: no authored ending is in the game now. [ARCS:58-61] [CAMPAIGN:92-94]
+- **The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: none of them has an authored ending. The one ending that he has given is the gate (below), and it is not in the game now. [ARCS:58-61] [CAMPAIGN:92-94] [GWORDS:5]
 
 ## The Cathedral, the Spire and the War Lab
 
@@ -51,7 +51,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]
 - Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]
 - Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]
-- The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni: the one way for the ship to leave the planet. [ARCS:76-79] [OWNER:410]
+- The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of two ways for the ship to leave the planet; the other is the gate (below). [ARCS:76-79] [OWNER:410] [GWORDS:5]
 - In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
@@ -63,6 +63,17 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - There are several ways into the War Lab, by the course the player's plot took (his route map of 2026-09-27). Violent ones: the reactive guts of the dead sarlacc, carried there, blow the lake into a crater of world scale; an archotech bomb from the mind of the Rust Cathedral blasts in; the Helix have a compressed oxygen bomb, "the inverse of a fuel air bomb". Peaceful ones, for a player who tries harder: a drill of the Junkers that makes an approach shaft in one tile, or a like answer from the Deepwater. [ROUTES:15-25]
 - "Nothing the player does bypasses the door, but the Empire fallback does." Every route of the player opens only the ground, and the codes of the Spire open the door. [ROUTES:547-548]
 - If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:541-544]
+
+## The gate: the other way out (his answer of 2026-12-24)
+
+- The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won at the Forge's Tall Tower: "They are the same." [GWORDS:5]
+- The call activates old forgotten technology hidden in the asteroids. [GWORDS:5]
+- That gives a different way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]
+- It is a fast exit. It needs no hyperdrive. It needs spaceworthiness and thrusters, because the ship must survive vacuum long enough to reach the gate in the asteroid. [GWORDS:5]
+- The gods are terrified "at this trust of an outsider". The Narrator seems to grow more confident as the ship nears the gate, which makes even the player doubt the wisdom of this path, only after it is too late. [GWORDS:5]
+- It is an ending of the kind of Anomaly's: the clan surrenders to an ancient mega-culture, long dead, "to do as it wishes with you". [GWORDS:5]
+- The last images are a station filled to the brim with working machines that stand at attention all round the Utinni as it nears the activating gate, and the Empire opening fire on the outside of the asteroid to stop whatever is happening. [GWORDS:5]
+- PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]
 
 ## Places with a job in the story
 
@@ -91,3 +102,5 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | SWORDS | `/home/mandrake/hansolo/concepts/ShipStory/WORDS.md` |
 | ROUTES | `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
+| GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
+| GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
