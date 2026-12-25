@@ -415,6 +415,41 @@ def t_standing_conductor_log_watcher():
           "standing-conductor-log-watcher: hook_main wires default_conductor_log() automatically")
 
 
+def t_one_run_end_makes_one_wake():
+    """A run-end log line wakes the window only when no wake carries that end: a wake already delivered, or one still
+    pending, takes its line out. The line of another unit whose name starts the same, of a later end of the same unit,
+    of a clone return, and of a run whose pending file cannot be read all still wake it."""
+    log, root = os.path.join(TMP, "one_wake_log.md"), os.path.join(TMP, "one_wake")
+    open(log, "w").close()
+    RW.init_log_cursor(log, root)
+    now = time.time()
+
+    def put(sub, unit, at):
+        RW.doorbell._write_json_atomic(os.path.join(RW.wake_dir(root), sub, unit + ".json"), {"unit": unit, "at": at})
+
+    def shown(text, at=now):
+        with open(log, "a", encoding="utf-8") as f:
+            f.write("\n%s \u2014 DETACHED RUN ENDED: %s\n" % (DH.iso(at), text))
+        waits = RW._log_waiting(log, root)
+        got = RW._log_take(log, root)
+        check(waits == bool(got), "one-run-end-makes-one-wake: the poll and the delivery agree (%r, %r)" % (waits, got[:90]))
+        return got
+    put("delivered", "rm-x", now + 5)
+    put("pending", "rm-y", now + 5)
+    check(shown("rm-x on IT_X (BENCH seat): success") == "", "one-run-end-makes-one-wake: a delivered end wakes no more")
+    check(shown("rm-y on IT_Y (BENCH seat): success") == "", "one-run-end-makes-one-wake: a pending end wakes by its own")
+    check("rm-x-2" in shown("rm-x-2 on IT_X (BENCH seat): success"),
+          "one-run-end-makes-one-wake: a unit whose name starts the same is another run")
+    check("second end" in shown("rm-x on IT_X (BENCH seat): second end", now + 60),
+          "one-run-end-makes-one-wake: a later end of the same unit still wakes")
+    check("leftovers" in shown("rm-x on IT_X: clone /c/x returned; leftovers bundled"),
+          "one-run-end-makes-one-wake: a clone return is not the run's end")
+    with open(os.path.join(RW.wake_dir(root), "pending", "rm-z.json"), "w") as f:
+        f.write("{torn")
+    check("rm-z" in shown("rm-z on IT_Z (BENCH seat): success"),
+          "one-run-end-makes-one-wake: a pending file that cannot be read hides no end")
+
+
 def t_an_idle_poll_reads_no_unchanged_door():
     """Each 3 s poll of an idle waiter asked the owner door whole (inbox.jsonl and marks.jsonl replayed, 2 reads a poll)
     though neither file had changed. The door is read again only when one of its files changed; a line written mid-wait
@@ -465,6 +500,7 @@ def main():
     t_the_window_reads_it_whole()
     t_a_wake_is_never_lost()
     t_standing_conductor_log_watcher()
+    t_one_run_end_makes_one_wake()
     t_an_idle_poll_reads_no_unchanged_door()
     passed = sum(ok for ok, _ in RESULTS)
     for ok, what in RESULTS:

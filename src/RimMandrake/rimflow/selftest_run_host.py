@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import run_host as R
 
+os.environ.pop("RM_PICKED_ACCOUNT", None)      # a detached run that runs this test hands on its own account; the fixtures name theirs
+
 GOOD = {"reachable": True, "claude": "2", "account": "a", "picked_account": "a", "push": True, "launcher": True,
         "clone": "~/rm/runs/clones/X.det", "free_gb": 9}
 
@@ -448,6 +450,95 @@ def t_host_end_wakes_the_conductor_here_once():
         assert rc == 0 and os.listdir(pend) == ["rm-b.json"], (text, os.listdir(pend))
         shown = RW.render([json.load(open(os.path.join(pend, "rm-b.json")))], state_block="")
         assert "COULD NOT LOOK" in shown and "Guardian:/h/rm-a.out.json" in shown, shown[:600]
+
+
+def _window(d, log):
+    """A Conductor window whose Stop hook is armed at every moment: look() is one poll of its waiter, with the real code.
+    -> (look, wakes, post)."""
+    import run_end_wake as RW
+    state, wakes = os.path.join(d, "state"), []
+    open(log, "a").close()
+    RW.init_log_cursor(log, state)
+
+    def look():
+        ticks = iter((0.0, 0.0, 0.0, 0.0, 9.0, 9.0, 9.0)).__next__
+        code, text = RW.wait("S", 2, root=state, me=1, clock=ticks, sleep=lambda s: None, max_wait=5,  # budget: fixture
+                             alive=lambda pid: True, log_path=log)
+        if code == 2:
+            wakes.append(text)
+
+    def post(unit, st, out, item, owed, report=None):
+        RW.doorbell._write_json_atomic(RW.armed_path(state), {"pid": 1, "window_pid": 2})
+        got = RW.post(unit, st, out, item, owed, root=state, alive=lambda pid: True, report=report)
+        look()                  # the window takes the wake before the relay does anything more
+        return got
+    return look, wakes, post
+
+
+def _host_end(unit, item, now, **kw):
+    return dict({"unit": unit, "item": item, "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
+                 "result": "success (exited 0)", "out": "/h/%s.out.json" % unit,
+                 "conductor_text": "%s on %s (BENCH seat): success (exited 0), 840 s, 5 weighted tokens. cut head" % (unit, item),
+                 "wake_step": "wake none: no live Conductor window (the log line stands)"}, **kw)
+
+
+def t_one_host_run_end_makes_one_wake():
+    """One run end on the host makes ONE wake here, with the whole last message, wherever the window's poll falls: while
+    the report is read over ssh, between the wake and the log line, and after the relay. Seen four times on 2026-12-25,
+    2:14 AM to 3:15 AM PST: the log line was written first, so the window woke for the cut line and again for the message
+    (RIMMANDRAKE_WAKE_THE_CONDUCTOR_ONCE_NOT_TWICE_FOR_THE_END)."""
+    import tempfile
+    import time
+    now = time.time()
+    whole = "LAST MESSAGE " + "x" * 5000 + " END OF IT"
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_HANDOFF_JOURNAL": os.path.join(d, "journal.jsonl")}):
+        log = os.path.join(d, "log.md")
+        look, wakes, post = _window(d, log)
+        host = Fake([(r"report_of", json.dumps({"rm-a": {"status": "value", "text": whole, "why": ""}})),
+                     (r"all_records", json.dumps([_host_end("rm-a", "IT_A", now)]))])
+
+        def runner(argv, **kw):
+            look()
+            return host(argv, **kw)
+        rc, text = R.relay_ends("stevedesktop", now=now, runner=runner, log_path=log, waker=post)
+        look()
+        look()
+        assert rc == 0 and "DETACHED RUN ENDED: rm-a on IT_A" in open(log).read(), (rc, text)
+        assert len(wakes) == 1 and whole in wakes[0], [w[:200] for w in wakes]
+        # stays: a line that is not about that run end wakes the window as before
+        with open(log, "a") as f:
+            f.write("\n2026-12-25T10:00:00Z \u2014 NEEDS CONDUCTOR (door): SOMETHING_ELSE\n")
+        look()
+        assert len(wakes) == 2 and "SOMETHING_ELSE" in wakes[1] and "rm-a" not in wakes[1], wakes[1:]
+
+
+def t_a_host_message_not_fetched_still_wakes_once():
+    """The host cannot be read for the whole message: ONE wake still comes. It holds the short log line, names the
+    machine, and says that the fetch failed. A wake that cannot be posted leaves the log line, which wakes the window and
+    names the machine in the part that the window shows."""
+    import tempfile
+    import time
+    now = time.time()
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_HANDOFF_JOURNAL": os.path.join(d, "journal.jsonl")}):
+        log = os.path.join(d, "log.md")
+        look, wakes, post = _window(d, log)
+        blind = Fake([(r"report_of", (255, "")), (r"all_records", json.dumps([_host_end("rm-b", "IT_B", now)]))])
+        rc, text = R.relay_ends("stevedesktop", now=now, runner=blind, log_path=log, waker=post)
+        look()
+        look()
+        assert rc == 0 and len(wakes) == 1, (text, [w[:200] for w in wakes])
+        for want in ("COULD NOT LOOK", "could not be read over ssh", "rm-b on IT_B (BENCH seat) on Guardian: success", "cut head"):
+            assert want in wakes[0], (want, wakes[0])
+
+        def broken(*a, **k):
+            raise OSError("no room")
+        long_end = _host_end("rm-c", "IT_C", now, conductor_text="rm-c on IT_C (BENCH seat): success (exited 0), " + "y" * 2000)
+        rc, text = R.relay_ends("stevedesktop", now=now, log_path=log, waker=broken, runner=Fake(
+            [(r"report_of", json.dumps({})), (r"all_records", json.dumps([long_end]))]))
+        look()
+        look()
+        assert rc == 0 and "wake rm-c FAILED" in text and len(wakes) == 2, (text, [w[:200] for w in wakes])
+        assert "DETACHED RUN ENDED: rm-c on IT_C (BENCH seat) on Guardian: success" in wakes[1], wakes[1]
 
 
 def _one_run_world(recs):
@@ -948,7 +1039,8 @@ def main():
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
-             t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines,
+             t_host_end_wakes_the_conductor_here_once, t_one_host_run_end_makes_one_wake,
+             t_a_host_message_not_fetched_still_wakes_once, t_one_item_one_live_run_across_machines,
              t_a_scope_stop_reaches_each_host_run, t_a_refused_remote_launch_leaves_the_item_free,
              t_a_stop_by_attempt_id_reaches_the_hosts_unit, t_a_kill_by_unit_name_asks_the_hosts_when_nothing_here_held_it,
              t_status_reconciles_an_old_attempt_with_no_host_receipt, t_a_failed_host_clone_ends_launch_failed)

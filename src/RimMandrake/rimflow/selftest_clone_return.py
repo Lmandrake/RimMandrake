@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.abspath(os.path.join(HERE, ".."))
@@ -245,11 +246,18 @@ def t_unlanded_work_is_never_quiet():
     lines = [ln for ln in log.read_text(encoding="utf-8").splitlines() if "DETACHED RUN ENDED" in ln]
     assert len(lines) == 1 and "src/alpha.py" in lines[0] and str(b_patch / "real.patch") in lines[0], lines
 
-    # 4. run_end_wake._log_take does not drop a clone-return leftovers line even when its unit is in skip_units.
+    # 4. run_end_wake._log_take does not drop a clone-return leftovers line even when a wake carried its unit's end.
     RW.init_log_cursor(str(log), root=str(state_dir), clock=lambda: T0)
     RW.advance_log_cursor(str(log), 0, inode=os.stat(str(log)).st_ino, root=str(state_dir), at=T0)
-    taken = RW._log_take(str(log), root=str(state_dir), skip_units=[unit])
+    _delivered(RW, state_dir, unit)
+    taken = RW._log_take(str(log), root=str(state_dir))
     assert "src/alpha.py" in taken and "leftovers bundled" in taken, taken
+
+
+def _delivered(RW, state_dir, unit):
+    """A run-end wake of this unit that the window took, posted after every line of the fixture."""
+    RW.doorbell._write_json_atomic(os.path.join(RW.wake_dir(str(state_dir)), "delivered", unit + ".json"),
+                                   {"unit": unit, "at": time.time() + 86400 * 365})
 
 
 def t_unreadable_bundle_is_never_quiet():
@@ -334,10 +342,11 @@ def t_kept_clone_and_plain_run_end_dedup_stay_unchanged():
     recs = [r for r in HR.state(HR.read_events(str(journal))).values() if r.get("about") == "clone:" + str(clone)]
     assert len(recs) == 1 and recs[0]["to"] == "detached_helper" and recs[0]["reason"] == "clone-kept", recs
 
-    # Plain DETACHED RUN ENDED line (not clone return) is still deduped by run_end_wake._log_take when unit is in skip_units.
+    # Plain DETACHED RUN ENDED line (not clone return) is still deduped by run_end_wake._log_take when a wake carried the end.
     log.write_text("2026-12-07T10:00:00Z — DETACHED RUN ENDED: %s ended success\n" % unit, encoding="utf-8")
     RW.advance_log_cursor(str(log), 0, inode=os.stat(str(log)).st_ino, root=str(state_dir), at=T0)
-    taken = RW._log_take(str(log), root=str(state_dir), skip_units=[unit])
+    _delivered(RW, state_dir, unit)
+    taken = RW._log_take(str(log), root=str(state_dir))
     assert taken == "", "plain DETACHED RUN ENDED line should still be deduped, got %r" % taken
 
 
