@@ -7,7 +7,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The hull was Kolyska, "Cradle": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]
 - The Jawa name it The Utinni the moment they take it: the cry raised when salvage is found. Every text that the player reads says The Utinni. [SHIP:7-11]
 - The old name lives on only inside the hull. The one voice aboard that still says Kolyska is the Narrator, with no feeling about it. [SHIP:12-14]
-- Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:210-212]
+- Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees it sees an initiator with the wrong crew aboard. [HIST:210-212]
 
 ## The mind
 
@@ -18,21 +18,30 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Each god wants to grow into the ship as his own body, in the presence of the other eight: one hull, nine claimants. [SHIP:44-45]
 - Under the nine, the Cradle's first purpose still runs: make a planet habitable. Nine gods want the ship; the ship wants the planet. [SHIP:48-51]
 - Near Rakatan vaults or salvage, something under the gods relaxes, as in comfort, and it draws the ship toward the vaults. [SHIP:51-54]
-- She still receives on dead Rakatan frequencies that nobody else listens on. On them she hears the mind under the Rust Cathedral at work. She alone in the world knows that it is alive, and her word is what lets the clan onto its ground. [SHIP:56-63]
-- That knowledge shows only in what she does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]
+- The ship still receives on dead Rakatan frequencies that nobody else listens on. On them it hears the mind under the Rust Cathedral at work. The ship alone in the world knows that this mind is alive, and the ship's word is what lets the clan onto its ground. [SHIP:56-63]
+- That knowledge shows only in what the ship does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]
 
-## What she remembers
+## Whose will it is
+
+- "The gods judge, the Narrator remembers." The nine gods judge what the clan adds to the ship, each by his own taste, so they disagree over one stove. [WILL:12]
+- Old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]
+- Every sign that the ship gives has an owner whom the player knows: one of the nine gods, or the Narrator. There is no "she": no page and no text shows the ship as a third person beside the Nine and the Narrator. [WILL:12]
+- The wish for the ship's old core is the Narrator's, and all nine gods fear it. The game shows only that he wishes it; the clan cannot give the old mind back. [WILL:8] [WILL:13]
+- The ship's hands carry a thing that is refused out to the ramp. No setting turns this off. [WILL:5]
+- When the woken builders attack, the healed parts of the ship do not open for them. [WILL:7]
+
+## What the ship remembers
 
 - The ship is a temple that remembers being whole. The crew learn the ancient story from the ship as events unfold. [SHIP:74-77] [SHIP:80-81]
-- Her store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. She remembers that she was whole, not what she held. [SHIP:85-88]
-- Each urn read into her lets a small part be rebuilt. The urns never hold her operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]
-- She forgets in two ways. Rooms sealed by trauma open when she recognises something: show her a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]
-- What returns only repairs her factory modules. It never builds new ones: "Can't scale beyond ship... just restore it." [SHIP:102-104]
+- The ship's store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. It remembers that it was whole, not what it held. [SHIP:85-88]
+- Each urn read into the ship lets a small part be rebuilt. The urns never hold the ship's operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]
+- The ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]
+- What returns only repairs the ship's factory modules. It never builds new ones: "Can't scale beyond ship... just restore it." [SHIP:102-104]
 - The modules wake in one fixed order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [SHIP:104-106]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:147-149]
 
-## What marks her
+## What marks the ship
 
 - The honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]
 - The engine is the god: the shrine at the core is no figure of speech. [SHIP:122]
@@ -59,17 +68,17 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - In each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. The ship cannot fly to the Lantern Deeps, which lie underground. [BIOMES:135] [LWORDS:8-9]
 - A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]
 
-## Her sister
+## The sister ship
 
-- One other ship of her make exists, under the ice of the Blue Desert. The crew can win her whole, and she doubles the Utinni. [OWNER:13390]
-- The sister's computer was never corrupted by Jawa minds. Her computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]
-- PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what she costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]
+- One other ship of the same make exists, under the ice of the Blue Desert. The crew can win it whole, and it doubles the Utinni. [OWNER:13390]
+- The sister's computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]
+- PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]
 - The ship repairs itself a little. For that reason a flight after the first costs it less than a flight costs an ordinary ship. [CARDA:4-5]
-- The Ship is WILLFUL and cares deeply when things are added to it. Old Rakatan technology is welcome: it restores the ship's wounds. The Rust Cathedral is one source of it. [SAID:1471]
+- The ship is willful: it cares deeply when things are added to it. Old Rakatan technology is welcome and restores the ship's wounds. The Rust Cathedral is one source of it. Whose will this is stands under "Whose will it is". [SAID:1471]
 - The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]
 - The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
@@ -92,4 +101,5 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | OLDLEDGER | `infrastructure/state/ledger/events.jsonl` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | LASERS | `design/Jawa/worldbuilding/ship_legacy_armoury.md` |
+| WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |

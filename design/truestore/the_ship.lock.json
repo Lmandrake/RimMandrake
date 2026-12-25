@@ -51,7 +51,7 @@
    }
   },
   {
-   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees her sees an initiator with the wrong crew aboard. [HIST:210-212]",
+   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees it sees an initiator with the wrong crew aboard. [HIST:210-212]",
    "sources": {
     "HIST:210-212": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -170,7 +170,7 @@
    }
   },
   {
-   "statement": "She still receives on dead Rakatan frequencies that nobody else listens on. On them she hears the mind under the Rust Cathedral at work. She alone in the world knows that it is alive, and her word is what lets the clan onto its ground. [SHIP:56-63]",
+   "statement": "The ship still receives on dead Rakatan frequencies that nobody else listens on. On them it hears the mind under the Rust Cathedral at work. The ship alone in the world knows that this mind is alive, and the ship's word is what lets the clan onto its ground. [SHIP:56-63]",
    "sources": {
     "SHIP:56-63": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -188,7 +188,7 @@
    }
   },
   {
-   "statement": "That knowledge shows only in what she does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]",
+   "statement": "That knowledge shows only in what the ship does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]",
    "sources": {
     "SHIP:65-67": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -196,6 +196,78 @@
       "hardware answering Rakatan hardware. In v1 it surfaces only as what she",
       "DOES — receivers turned to a frequency the crew cannot hear, a mark put on",
       "every screen, hatches left open — never as a ship-voice (v1 has no talking"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The gods judge, the Narrator remembers.\" The nine gods judge what the clan adds to the ship, each by his own taste, so they disagree over one stove. [WILL:12]",
+   "sources": {
+    "WILL:12": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]",
+   "sources": {
+    "WILL:12": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every sign that the ship gives has an owner whom the player knows: one of the nine gods, or the Narrator. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator. [WILL:12]",
+   "sources": {
+    "WILL:12": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wish for the ship's old core is the Narrator's, and all nine gods fear it. The game shows only that he wishes it; the clan cannot give the old mind back. [WILL:8] [WILL:13]",
+   "sources": {
+    "WILL:8": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "4. THE SHIP'S OWN MIND BACK. Picked: \"No, only show that she wishes it\". Whose wish it is follows the answer to 2."
+     ]
+    },
+    "WILL:13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "So answer 4 above reads: the wish for the old core is the Narrator's (what is left of the first mind), and all nine gods fear it."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's hands carry a thing that is refused out to the ramp. No setting turns this off. [WILL:5]",
+   "sources": {
+    "WILL:5": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "1. HER HANDS CARRY A THING OUT. His own words: \"Yes without the switch. I also think there should be a mod that lets colonists move things around already, take spare items and put them in their quarters, and essentially design their own space. That sounds so fun!\" So: the hands carry a refused thing to the ramp, and no setting turns it off."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the woken builders attack, the healed parts of the ship do not open for them. [WILL:7]",
+   "sources": {
+    "WILL:7": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "3. THE DOORS WHEN THE WOKEN BUILDERS ATTACK. Picked: \"No, her doors stay shut\" (NOT the plan's pick): healed parts do not open for them."
      ]
     }
    }
@@ -222,7 +294,7 @@
    }
   },
   {
-   "statement": "Her store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. She remembers that she was whole, not what she held. [SHIP:85-88]",
+   "statement": "The ship's store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. It remembers that it was whole, not what it held. [SHIP:85-88]",
    "sources": {
     "SHIP:85-88": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -236,7 +308,7 @@
    }
   },
   {
-   "statement": "Each urn read into her lets a small part be rebuilt. The urns never hold her operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]",
+   "statement": "Each urn read into the ship lets a small part be rebuilt. The urns never hold the ship's operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]",
    "sources": {
     "SHIP:88-92": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -251,7 +323,7 @@
    }
   },
   {
-   "statement": "She forgets in two ways. Rooms sealed by trauma open when she recognises something: show her a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
+   "statement": "The ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
    "sources": {
     "SHIP:96-100": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -266,7 +338,7 @@
    }
   },
   {
-   "statement": "What returns only repairs her factory modules. It never builds new ones: \"Can't scale beyond ship... just restore it.\" [SHIP:102-104]",
+   "statement": "What returns only repairs the ship's factory modules. It never builds new ones: \"Can't scale beyond ship... just restore it.\" [SHIP:102-104]",
    "sources": {
     "SHIP:102-104": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -600,7 +672,7 @@
    }
   },
   {
-   "statement": "One other ship of her make exists, under the ice of the Blue Desert. The crew can win her whole, and she doubles the Utinni. [OWNER:13390]",
+   "statement": "One other ship of the same make exists, under the ice of the Blue Desert. The crew can win it whole, and it doubles the Utinni. [OWNER:13390]",
    "sources": {
     "OWNER:13390": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -611,7 +683,7 @@
    }
   },
   {
-   "statement": "The sister's computer was never corrupted by Jawa minds. Her computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]",
+   "statement": "The sister's computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]",
    "sources": {
     "OWNER:13392": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -622,7 +694,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what she costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]",
+   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]",
    "sources": {
     "SISTER:17-18": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
@@ -657,7 +729,7 @@
    }
   },
   {
-   "statement": "The Ship is WILLFUL and cares deeply when things are added to it. Old Rakatan technology is welcome: it restores the ship's wounds. The Rust Cathedral is one source of it. [SAID:1471]",
+   "statement": "The ship is willful: it cares deeply when things are added to it. Old Rakatan technology is welcome and restores the ship's wounds. The Rust Cathedral is one source of it. Whose will this is stands under \"Whose will it is\". [SAID:1471]",
    "sources": {
     "SAID:1471": {
      "file": "infrastructure/state/said/said.jsonl",

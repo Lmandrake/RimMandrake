@@ -37,7 +37,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Its canals are the cooling of a greater mind-factory that was never finished, and cool nothing. A second circuit, cut through the Scald, cools the mind that survives, and a boiling sea hides the heat. [HISTORY:183-188]
 - It hates the Helix and despises the Empire. It waits for the Assailants. [HISTORY:160-163] [HISTORY:188-190]
 - It never told anyone the secret of the urns. [HISTORY:158-160]
-- It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that it is there: she hears it on Rakatan frequencies that nobody else listens to. It mistrusts her too. [HISTORY:164-171]
+- It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:164-171]
 - Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 

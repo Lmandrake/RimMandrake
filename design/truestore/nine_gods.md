@@ -34,6 +34,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
 - The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:925]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
+- The nine judge what the clan adds to the ship, each by his own taste, so they disagree over one stove (`the_ship.md`, "Whose will it is"). [WILL:12]
+- All nine fear the return of the ship's old core. [WILL:13]
 
 ## Rites and the Council
 
@@ -63,6 +65,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - When the game itself states a fact to the player, it is direct and plain, with no atmosphere. [SWORDS:30-32]
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]
+- The ship is his body. Old builder parts heal it, and then he remembers more. He wishes for the old core back, and the game shows only the wish. [WILL:8] [WILL:12-13]
 - The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
 - As the ship nears the gate he seems to grow more confident, which makes even the player doubt that road, only after it is too late (`the_story.md`, "The gate"). [GWORDS:5]
 - He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
@@ -81,5 +84,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | JUDGE | `design/Jawa/narrator_corpus/judgement_and_council.md` |
 | NAMES | `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
 | SANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
+| WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |

@@ -422,6 +422,28 @@
    }
   },
   {
+   "statement": "The nine judge what the clan adds to the ship, each by his own taste, so they disagree over one stove (`the_ship.md`, \"Whose will it is\"). [WILL:12]",
+   "sources": {
+    "WILL:12": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All nine fear the return of the ship's old core. [WILL:13]",
+   "sources": {
+    "WILL:13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "So answer 4 above reads: the wish for the old core is the Narrator's (what is left of the first mind), and all nine gods fear it."
+     ]
+    }
+   }
+  },
+  {
    "statement": "A rite is an open floor, and each god decides alone whether he speaks. Pleased gods speak often, angry gods rarely, neutral gods never. [SWORDS:87-88]",
    "sources": {
     "SWORDS:87-88": {
@@ -800,6 +822,24 @@
       "- **WHAT HE GIVES AWAY** (how does he tell you what to do next): he picked the answer \"Sideways, and written down\"",
       "  (the card's words, not typed by him): the sideways hints, and a page of what the ship still lacks, in the Narrator's",
       "  words, to open at any time."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship is his body. Old builder parts heal it, and then he remembers more. He wishes for the old core back, and the game shows only the wish. [WILL:8] [WILL:12-13]",
+   "sources": {
+    "WILL:8": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "4. THE SHIP'S OWN MIND BACK. Picked: \"No, only show that she wishes it\". Whose wish it is follows the answer to 2."
+     ]
+    },
+    "WILL:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator.",
+      "So answer 4 above reads: the wish for the old core is the Narrator's (what is left of the first mind), and all nine gods fear it."
      ]
     }
    }
