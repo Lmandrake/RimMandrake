@@ -36,10 +36,11 @@ hold at one line.
   passes. The 15 minute average is what says that the 5 minute load has stayed over the line: a burst of builds lifts
   the 5 minute average and not yet the 15 minute one.
 - A hand launch (`detached_helper.py launch` with no `--by-program`) on this machine holds while the larger of the 1 and
-  5 minute load averages is at or over the line (the lane gate's reading). The hold exits 2 and names its paths to pass:
-  later, another machine (`--host`), or `--despite-load "<why>"`, which starts the run and keeps the reason and the
-  reading on its run record. A `--host` launch passes the reason to the host's own launcher, which holds at the host's
-  own line.
+  5 minute load averages is at or over the line (the lane gate's reading). Where no list-tick drain runs, the hold exits
+  2 and names its paths to pass: later, another machine (`--host`), or `--despite-load "<why>"`, which starts the run
+  and keeps the reason and the reading on its run record; where the list tick's drain runs, a held hand launch is queued
+  instead (exit 3) and started when the load falls (`design/specs/2026-12-15-hand-launch-queue/boundary.md`). A `--host`
+  launch passes the reason to the host's own launcher, which holds at the host's own line.
 
 Offline simulation: yes. The ops watch test runs the real `ops_watch.py run --family disk` CLI into a temporary store
 with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms file. The launch test runs the real
@@ -47,8 +48,13 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 
 ## ACCEPTS
 
-- `machine_line.parse(text)`: the output of `cat /proc/loadavg; nproc`.
-- `machine_line.read_local()`: this machine's `os.getloadavg()` and `os.cpu_count()`.
+- `machine_line.parse(text)`: `REMOTE_CMD`'s output (optional `WIN` mark and Windows busy/queue/CPUs line, then
+  `/proc/loadavg`, `nproc`, and optional `/proc/pressure/cpu` and `/proc/pressure/io` lines; also accepts the plain
+  two-line `cat /proc/loadavg; nproc` output as a WSL-only reading).
+- `machine_line.read_local()`: this machine's whole-machine load (`machine_line.loadavg()`, which smooths Windows' CPU
+  counters plus WSL CPU pressure and weighted disk stall and falls back to `os.getloadavg()` with 1-minute load floored
+  by `stand_in_load1` when Windows cannot be read; a stubbed `os.getloadavg` passes through for tests) and
+  `os.cpu_count()`.
 - `machine_line.line_of(cores, cfg)`, `alarm_line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`,
   `over_line(reading, cfg)`: `cfg` is `list_dispatch.json` as a dict, read from disk when absent. `over_line` is the
   reading of `hand_hold` (the larger of the 1 and 5 minute loads at or over the line) as a verdict, read by `./publish`'s
@@ -62,8 +68,10 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 
 - **a-host-without-proc-loadavg.** A host whose shell has no `/proc/loadavg` or `nproc` (not Linux) reads UNMEASURED on
   every pass.
-- **a-load-from-outside-wsl.** The load averages are WSL's own. Windows work outside WSL (a game, a Windows build) is
-  not in them.
+- **a-load-from-outside-wsl-when-windows-cannot-be-read.** When Windows' CPU counters cannot be read (timeout, missing
+  PowerShell, or an older host that sends no `WIN` line), the reading falls back to WSL's own load averages and
+  `stand_in_load1` (`source: "wsl"`), so Windows work outside WSL (a game, a Windows build) is not in that stand-in
+  reading.
 
 ## PROMISES (each one is owed a test of the same name)
 
