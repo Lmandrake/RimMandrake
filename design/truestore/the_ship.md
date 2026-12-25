@@ -23,12 +23,14 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## Whose will it is
 
+The user halted the "she" ship on 2026-12-24, about 8:06 PM PST: "This is part of the false history you keep making!" The four PROPOSED lines here come from cards of that afternoon, before the halt. Build nothing on them until the audit of the ship's history has ruled on each.
+
 - "The gods judge, the Narrator remembers." The nine gods judge what the clan adds to the ship, each by his own taste, so they disagree over one stove. [WILL:12]
-- Old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]
+- PROPOSED: old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]
 - Every sign that the ship gives has an owner whom the player knows: one of the nine gods, or the Narrator. There is no "she": no page and no text shows the ship as a third person beside the Nine and the Narrator. [WILL:12]
-- The wish for the ship's old core is the Narrator's, and all nine gods fear it. The game shows only that he wishes it; the clan cannot give the old mind back. [WILL:8] [WILL:13]
-- The ship's hands carry a thing that is refused out to the ramp. No setting turns this off. [WILL:5]
-- When the woken builders attack, the healed parts of the ship do not open for them. [WILL:7]
+- PROPOSED: the wish for the ship's old core is the Narrator's, and all nine gods fear it. The game shows only that he wishes it; the clan cannot give the old mind back. [WILL:8] [WILL:13]
+- PROPOSED: the ship's hands carry a thing that is refused out to the ramp. No setting turns this off. [WILL:5]
+- PROPOSED: when the woken builders attack, the healed parts of the ship do not open for them. [WILL:7]
 
 ## What the ship remembers
 
