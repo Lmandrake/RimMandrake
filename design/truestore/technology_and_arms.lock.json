@@ -1,6 +1,13 @@
 {
  "page": "technology_and_arms.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-25T00:07:14Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/07_physics_and_arms.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "Harm has seven forms: kinetic, thermal, cutting plasma, ionic, neural, chemical, gravitic. None is best everywhere: each decides somewhere and is useless somewhere else. [ARMS:9-11]",
@@ -113,7 +120,7 @@
    }
   },
   {
-   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:82-84]",
+   "statement": "The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:84-86]",
    "sources": {
     "ARMS:25": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
@@ -121,7 +128,7 @@
       "counter and are balanced by scarcity ALONE (L13); the Force is verbs, never"
      ]
     },
-    "ARMS:82-84": {
+    "ARMS:84-86": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "Powers are **v2 entirely** (VPE out of the list); lightsabers are v1 weapons.",
@@ -198,26 +205,44 @@
    }
   },
   {
-   "statement": "Personal weapons kill an unarmoured person in one or two shots. Blasters do 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:50-53]",
+   "statement": "Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]",
    "sources": {
-    "ARMS:50-53": {
+    "ARMS:50-51": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
-      "`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]:",
-      "blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro",
-      "35–52 — one-to-two-shot lethality against the unarmoured restored as physical",
-      "consequence. **The vanilla industrial firearm line stays CUT** — theme beat"
+      "`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]",
+      "so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at"
+     ]
+    },
+    "ARMS:53-54": {
+     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "text": [
+      "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
+      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52."
      ]
     }
    }
   },
   {
-   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:53-55]",
+   "statement": "PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:52-54]",
    "sources": {
-    "ARMS:53-55": {
+    "ARMS:52-54": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
-      "consequence. **The vanilla industrial firearm line stays CUT** — theme beat",
+      "blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro 35–52. Those bands are an",
+      "agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of",
+      "2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:55-57]",
+   "sources": {
+    "ARMS:55-57": {
+     "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
+     "text": [
+      "**The vanilla industrial firearm line stays CUT** — theme beat",
       "balance, knowingly; v1's floor is neolithic + cheap blasters",
       "[owner 2026-08-22]. Mech weapons alone keep industrial firearms."
      ]
@@ -225,9 +250,9 @@
    }
   },
   {
-   "statement": "A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:59-61]",
+   "statement": "A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:61-63]",
    "sources": {
-    "ARMS:59-61": {
+    "ARMS:61-63": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**A turret's damage is (# squares)² × the largest similar personal weapon** —",
@@ -278,9 +303,9 @@
    }
   },
   {
-   "statement": "Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:72-74]",
+   "statement": "Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:74-76]",
    "sources": {
-    "ARMS:72-74": {
+    "ARMS:74-76": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "**\"POWER DENSITY explodes, not the fact it's a machine\"** [owner 2026-08-12]:",
@@ -291,9 +316,9 @@
    }
   },
   {
-   "statement": "A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:75-76]",
+   "statement": "A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:77-78]",
    "sources": {
-    "ARMS:75-76": {
+    "ARMS:77-78": {
      "file": "design/Jawa/reconciled_lore/07_physics_and_arms.md",
      "text": [
       "deconstruct). Downed is not dead — ion-captured machines never detonate, which",

@@ -8,7 +8,7 @@ namespace RimMandrake.Utinni.ScavengerEvents
     /// RUT_SCAVENGEREVENTS_BUILD_1, mechanism 2 of 8 (mechanism reference:
     /// infrastructure/state/items/RUT_SCAVENGEREVENTS_BUILD_1.md). Unconditional:
     /// one drop pod holding a Hyperweave survival outfit, four survival meals
-    /// and an autopistol. Ported behavior-not-bugs from
+    /// and the floor blaster pistol (see PodGun). Ported behavior-not-bugs from
     /// MoreIncidents.MOIncidentWorker_SurvivalPod -- same fixed contents, same
     /// GetNamedSilentFail degrade-quietly pattern for the stuff def (Hyperweave
     /// is Royalty content and may not always be active).
@@ -40,6 +40,11 @@ namespace RimMandrake.Utinni.ScavengerEvents
             }
         }
 
+        // Vanilla industrial guns are cut from this game; the floor is a cheap blaster. The pod used to carry an autopistol by name,
+        // which Cherry Picker's cut cannot reach. The autopistol stays only for a list without the Armoury.
+        private static ThingDef PodGun =>
+            DefDatabase<ThingDef>.GetNamedSilentFail("guy762_bpistol") ?? ThingDef.Named("Gun_Autopistol");
+
         protected override bool CanFireNowSub(IncidentParms parms)
         {
             return ScavengerEventsSettings.survivalPodEnabled && base.CanFireNowSub(parms);
@@ -60,7 +65,7 @@ namespace RimMandrake.Utinni.ScavengerEvents
                 ThingMaker.MakeThing(ThingDef.Named("MealSurvivalPack")),
                 ThingMaker.MakeThing(ThingDef.Named("MealSurvivalPack")),
                 ThingMaker.MakeThing(ThingDef.Named("MealSurvivalPack")),
-                ThingMaker.MakeThing(ThingDef.Named("Gun_Autopistol")),
+                ThingMaker.MakeThing(PodGun),
             };
 
             IntVec3 dropSpot = DropCellFinder.RandomDropSpot(map);

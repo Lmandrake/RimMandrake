@@ -13,7 +13,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]
 - The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
-- The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:82-84]
+- The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:84-86]
 - Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]
 
 ## Ion
@@ -25,17 +25,18 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Weapons
 
-- Personal weapons kill an unarmoured person in one or two shots. Blasters do 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:50-53]
-- The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:53-55]
-- A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:59-61]
+- Personal weapons are meant to kill an unarmoured person in one or two shots. In the running game of 2026-12-20 a blaster bolt did 8 to 58 damage (the middle one 33), a lightsaber cut 24 to 35, a vibro weapon 22 to 52. [ARMS:50-51] [ARMS:53-54]
+- PROPOSED (an agent's targets of August 2026, never ruled by the user): blasters 24 to 34, heavy blasters 52 to 72, slugthrowers 18 to 36, vibro weapons 35 to 52, lightsabers 80 to 120. [ARMS:52-54]
+- The industrial firearms of the base game are cut, for the sake of the theme. The floor of the game is neolithic weapons and cheap blasters. Mechanoids alone keep such guns. [ARMS:55-57]
+- A turret does the damage of the largest like personal weapon, times the square of its count of cells: a turret on 2 by 2 cells does 16 times, 3 by 3 does 81 times, 5 by 5 does 625 times. The scale is meant to awe. [ARMS:61-63]
 - The thump cannons are unusually cool. [AWORDS:9]
 - All weapons, armour, beasts, people, droids, mechanoids and vehicles are to be set against each other in one pass: damage against size against health against armour, with the count of standard shots to kill each animal, and the rules for thick armour. The numbers of today are a draft until that pass. [BWORDS:3] [BWORDS:6]
 - A passing bar for a mod is an experience, never a tuning number. [AWORDS:13-14]
 
 ## Explosions
 
-- Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:72-74]
-- A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:75-76]
+- Power density explodes, not the fact that a thing is a machine. A drained wreck cannot explode; a charged one does, by what it holds. [ARMS:74-76]
+- A machine that is downed is not dead. A machine taken by ion never detonates, and that is the whole reason to use ion. [ARMS:77-78]
 - An explosion throws things. If a thing can be seen, it goes flying: containers spill their contents, shelves lose their goods. [KWORDS:6] [KWORDS:9]
 - A thing that a thrown person carries flies on its own arc. A thrown body that lands on another bruises both, in proportion to size. [KWORDS:11]
 - Lighting chemfuel is an explosion. A moat of fuel set alight pushes air out farther than the moat itself, and a blast larger than one cell has a very large range of push. [KWORDS:13]

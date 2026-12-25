@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The absorbed crystal formations and the junk pile call themselves resource rocks but name no ore (they drop their yield by their
+     own comps). The game's meteorite picks a rock by the price of its ore (ThingSetMaker_Meteorite.FindRandomMineableDef) and
+     throws on a rock with none, so about six meteorites in ten came to nothing. They leave the meteorite's list; nothing else
+     about them changes. A patch, because the def files are written by Source/gen_kotorcore_absorption.py.
+     Check: python3 src/RimStarWars/Armoury/selftest_meteorite_rocks_have_ore.py -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@Name="KOTOR_CrystalFormation_Base"]/building</xpath>
+    <value><mineablePreventMeteorite>true</mineablePreventMeteorite></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="KOTOR_MineableJunk"]/building</xpath>
+    <value><mineablePreventMeteorite>true</mineablePreventMeteorite></value>
+  </Operation>
+</Patch>

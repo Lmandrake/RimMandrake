@@ -47,10 +47,12 @@ stealing droids and stunning people.
 
 ## The weapon normalization (v1 level, shipped)
 
-`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]:
-blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro
-35–52 — one-to-two-shot lethality against the unarmoured restored as physical
-consequence. **The vanilla industrial firearm line stays CUT** — theme beat
+`Jawa_Armoury` restretched the compressed ladder [built 2026-08-10/11, live]
+so that a personal weapon kills an unarmoured person in one or two shots. Its generator aimed at
+blasters 24–34, heavy 52–72, slugthrowers 18–36, lightsabers 80–120, vibro 35–52. Those bands are an
+agent's targets, not a ruling of the user, and they did not all land. Measured in the running game of
+2026-12-20: blaster bolts 8–58 (median 33), lightsabers 24–35, vibro 22–52.
+**The vanilla industrial firearm line stays CUT** — theme beat
 balance, knowingly; v1's floor is neolithic + cheap blasters
 [owner 2026-08-22]. Mech weapons alone keep industrial firearms.
 

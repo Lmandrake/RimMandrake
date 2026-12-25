@@ -24,7 +24,8 @@
 
   <!-- RUT_SCAVENGEREVENTS_BUILD_1, mechanism 2 of 8: SurvivalPod.
        Unconditional drop pod: Hyperweave survival outfit + 4 survival meals
-       + an autopistol. Ported from MoreIncidents.MOIncidentWorker_SurvivalPod. -->
+       + the floor blaster pistol (an autopistol on a list without the
+       Armoury). Ported from MoreIncidents.MOIncidentWorker_SurvivalPod. -->
   <IncidentDef>
     <defName>RUT_SurvivalPod</defName>
     <label>survival pod</label>
