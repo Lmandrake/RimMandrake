@@ -648,7 +648,7 @@
           <value>
             <beginLetter>{0} has fixed on a killing.
 
-[PAWN_pronoun] has decided {1} doesn't get to see the next sunrise.</beginLetter>
+[PAWN_pronoun] has decided {1} doesn't get to see another day.</beginLetter>
           </value>
         </match>
         <nomatch Class="PatchOperationAdd">
@@ -656,7 +656,7 @@
           <value>
             <beginLetter>{0} has fixed on a killing.
 
-[PAWN_pronoun] has decided {1} doesn't get to see the next sunrise.</beginLetter>
+[PAWN_pronoun] has decided {1} doesn't get to see another day.</beginLetter>
           </value>
         </nomatch>
       </li>

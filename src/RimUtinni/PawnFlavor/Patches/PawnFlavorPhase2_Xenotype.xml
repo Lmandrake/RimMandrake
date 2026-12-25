@@ -556,13 +556,13 @@
               <match Class="PatchOperationReplace">
                 <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeDefel"]/description</xpath>
                 <value>
-                  <description>Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a night salvage run better than any tool we own. Post one on a dark watch and sleep easier.</description>
+                  <description>Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a salvage run in the dark better than any tool we own. Post one on a dark watch and sleep easier.</description>
                 </value>
               </match>
               <nomatch Class="PatchOperationAdd">
                 <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeDefel"]</xpath>
                 <value>
-                  <description>Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a night salvage run better than any tool we own. Post one on a dark watch and sleep easier.</description>
+                  <description>Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a salvage run in the dark better than any tool we own. Post one on a dark watch and sleep easier.</description>
                 </value>
               </nomatch>
             </li>
@@ -1814,13 +1814,13 @@
               <match Class="PatchOperationReplace">
                 <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeRodian"]/description</xpath>
                 <value>
-                  <description>Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a night haul. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one.</description>
+                  <description>Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a haul in the dark. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one.</description>
                 </value>
               </match>
               <nomatch Class="PatchOperationAdd">
                 <xpath>Defs/XenotypeDef[defName="RSW_RimMandrakeRodian"]</xpath>
                 <value>
-                  <description>Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a night haul. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one.</description>
+                  <description>Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a haul in the dark. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one.</description>
                 </value>
               </nomatch>
             </li>

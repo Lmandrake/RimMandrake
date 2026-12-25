@@ -70,7 +70,7 @@
               <li Class="QuestNode_Letter">
                 <label TKey="L_WasteDest_DropOnEmpire">Dropped on the Empire</label>
                 <letterDef>NegativeEvent</letterDef>
-                <text TKey="T_WasteDest_DropOnEmpire">The casks fell on Imperial ground in the grey of the morning. It was called sanitation in the manifest. The Empire will not read it that way, and no one on the ship will pretend to be surprised.</text>
+                <text TKey="T_WasteDest_DropOnEmpire">The casks fell on Imperial ground. It was called sanitation in the manifest. The Empire will not read it that way, and no one on the ship will pretend to be surprised.</text>
               </li>
               <li Class="QuestNode_End">
                 <outcome>Success</outcome>

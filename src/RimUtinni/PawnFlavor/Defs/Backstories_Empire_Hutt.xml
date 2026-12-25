@@ -174,7 +174,7 @@
     <slot>Adulthood</slot>
     <title>spice-runner</title>
     <titleShort>runner</titleShort>
-    <description>[PAWN_nameDef] flew the routes that do not appear on charts, with cargo nobody declared, on schedules set by people nobody refuses. [PAWN_pronoun] is superb under pressure and allergic to questions — and there are nights, still, when the old cargo whispers that one taste would settle [PAWN_possessive] nerves right down.</description>
+    <description>[PAWN_nameDef] flew the routes that do not appear on charts, with cargo nobody declared, on schedules set by people nobody refuses. [PAWN_pronoun] is superb under pressure and allergic to questions — and there are times, still, when the old cargo whispers that one taste would settle [PAWN_possessive] nerves right down.</description>
     <skillGains>
       <Shooting>3</Shooting>
       <Crafting>3</Crafting>

@@ -105,7 +105,7 @@
           <inSignal>PackDown</inSignal>
           <label TKey="LetterLabelRUTUtinniCullDone">The screens go quiet</label>
           <letterDef>PositiveEvent</letterDef>
-          <text TKey="LetterTextRUTUtinniCullDone">The pack is dead and the Utinni clears her screens without a word.\n\nThat night the drone from the old works runs low and even, the calmest anyone has heard it.</text>
+          <text TKey="LetterTextRUTUtinniCullDone">The pack is dead and the Utinni clears her screens without a word.\n\nIn the hours that follow, the drone from the old works runs low and even, the calmest anyone has heard it.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>PackDown</inSignal>
@@ -133,7 +133,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->A Free Droid runner came in at dusk with a request it had plainly been made to learn word for word. The animals that range out past the old works have gone wrong, the way things go wrong near the breached vaults, and the enclaves want them put down before the rot in them spreads.\n\nThe runner would not say who asked the enclaves. It did not wait for an answer.\n\nAccept, and the pack will come to you. Kill every one of them.</li>
+        <li>questDescription->A Free Droid runner came in from the flats with a request it had plainly been made to learn word for word. The animals that range out past the old works have gone wrong, the way things go wrong near the breached vaults, and the enclaves want them put down before the rot in them spreads.\n\nThe runner would not say who asked the enclaves. It did not wait for an answer.\n\nAccept, and the pack will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>
@@ -147,7 +147,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->The Utinni will not let it go. For three nights her receivers have followed something moving out past the old works, and this morning she put it on every screen aboard: a pack of animals gone wrong, with the same rot in them that there is in the breached vaults, drifting closer to the ship.\n\nThe crew clears the screens. By morning the mark is back.\n\nAccept, and they will come to you. Kill every one of them.</li>
+        <li>questDescription->The Utinni will not let it go. For three days its receivers have followed something moving out past the old works, and now the same picture is on every screen aboard: a pack of animals gone wrong, with the same rot in them that there is in the breached vaults, drifting closer to the ship.\n\nThe crew clears the screens. Within the hour the mark is back.\n\nAccept, and they will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>
@@ -184,12 +184,12 @@
     <defName>RUT_CathedralAssailantMission_EnclaveBeacon</defName>
     <questNameRules>
       <rulesStrings>
-        <li>questName->A beacon in the night</li>
+        <li>questName->A beacon in the dark</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->An enclave beacon lit up on the ship's board overnight, repeating one short request in trade-cant until the deck crew answered it: animals gone wrong out past the old works, the rot in their blood, close enough now to smell. The enclaves have no fighters to send.\n\nThe beacon went dark the moment the crew acknowledged it.\n\nAccept, and the pack will come to you. Kill every one of them.</li>
+        <li>questDescription->An enclave beacon lit up on the ship's board while most of the crew slept, repeating one short request in trade-cant until the deck crew answered it: animals gone wrong out past the old works, the rot in their blood, close enough now to smell. The enclaves have no fighters to send.\n\nThe beacon went dark the moment the crew acknowledged it.\n\nAccept, and the pack will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>
@@ -203,7 +203,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->For the third morning running the Utinni has woken the crew early with the same picture on every screen: a pack of animals gone wrong, the rot from the vaults in them, ranging nearer the ship each day. She is not frightened of them. She is impatient.\n\nAccept, and they will come to you. Kill every one of them.</li>
+        <li>questDescription->For the third day running the Utinni has woken the crew early with the same picture on every screen: a pack of animals gone wrong, the rot from the vaults in them, ranging nearer the ship each day. She is not frightened of them. She is impatient.\n\nAccept, and they will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>

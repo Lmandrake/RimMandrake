@@ -175,7 +175,7 @@
     <slot>Adulthood</slot>
     <title>escaped asset</title>
     <titleShort>escapee</titleShort>
-    <description>[PAWN_nameDef] was made by the Helix, owned by the Helix, and one night simply left — the first decision that was ever entirely [PAWN_possessive]. The catalogue lists [PAWN_objective] as a recall item, and retrieval teams do not stop. Whoever shelters [PAWN_objective] should know: [PAWN_pronoun] is excellent, and [PAWN_pronoun] is expensive to keep.</description>
+    <description>[PAWN_nameDef] was made by the Helix, owned by the Helix, and one day simply left — the first decision that was ever entirely [PAWN_possessive]. The catalogue lists [PAWN_objective] as a recall item, and retrieval teams do not stop. Whoever shelters [PAWN_objective] should know: [PAWN_pronoun] is excellent, and [PAWN_pronoun] is expensive to keep.</description>
     <skillGains>
       <Melee>3</Melee>
       <Crafting>3</Crafting>

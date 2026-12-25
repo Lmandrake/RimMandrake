@@ -165,7 +165,7 @@
  },
  "ThoughtDef::EnvironmentCold": {
   "label": "cold",
-  "description": "The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater."
+  "description": "The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater."
  },
  "ThoughtDef::EnvironmentDark": {
   "label": "in the dark",
@@ -237,7 +237,7 @@
  },
  "ThoughtDef::Hungover": {
   "label": "hungover",
-  "description": "My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this."
+  "description": "My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this."
  },
  "ThoughtDef::Inebriated": {
   "label": "feeling the drink",
@@ -545,7 +545,7 @@
  },
  "ThoughtDef::AgeReversalDemanded": {
   "label": "creaking with age",
-  "description": "My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started."
+  "description": "My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started."
  },
  "ThoughtDef::AgeReversalReceived": {
   "label": "sculpted young again",
@@ -609,7 +609,7 @@
  },
  "ThoughtDef::AteInsectMeat_Loved": {
   "label": "ate insect meat",
-  "description": "Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every night if the hive-catchers kept up."
+  "description": "Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every day if the hive-catchers kept up."
  },
  "ThoughtDef::AteMeat_Abhorrent": {
   "label": "ate meat",
@@ -1425,7 +1425,7 @@
  },
  "ThoughtDef::SleptInHeat": {
   "label": "slept in the heat",
-  "description": "I baked in my own bunk all night, the air thick as an engine bay at noon. Can't we scrounge up a cooling unit?"
+  "description": "I baked in my own bunk the whole time I slept, the air thick as an engine bay. Can't we scrounge up a cooling unit?"
  },
  "ThoughtDef::SleptOnGround": {
   "label": "slept on the ground",
@@ -1433,7 +1433,7 @@
  },
  "ThoughtDef::SleptOutside": {
   "label": "slept outside",
-  "description": "I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth by morning."
+  "description": "I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth when I woke."
  },
  "ThoughtDef::Slighted": {
   "label": "slighted",
@@ -1477,7 +1477,7 @@
  },
  "ThoughtDef::WantToSleepWithSpouseOrLover": {
   "label": "sleeping alone",
-  "description": "I should be curled up next to my spouse or lover tonight, not staring at an empty bunk."
+  "description": "I should be curled up next to my spouse or lover, not staring at an empty bunk."
  },
  "ThoughtDef::WasImprisoned": {
   "label": "was imprisoned",
@@ -1673,7 +1673,7 @@
  },
  "XenotypeDef::RimMandrakeDefel": {
   "label": "Defel",
-  "description": "Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a night salvage run better than any tool we own. Post one on a dark watch and sleep easier."
+  "description": "Fur that eats the light instead of reflecting it — step into shadow and they're near gone. Nocturnal by nature, which suits a salvage run in the dark better than any tool we own. Post one on a dark watch and sleep easier."
  },
  "XenotypeDef::RimMandrakeDevaronian": {
   "label": "Devaronian",
@@ -1821,7 +1821,7 @@
  },
  "XenotypeDef::RimMandrakeRodian": {
   "label": "Rodian",
-  "description": "Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a night haul. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one."
+  "description": "Big infrared eyes, twitchy antennae that pick up a footstep before your own ears do — good watch on a haul in the dark. Rodia turns out hunters and trackers more than traders; pay the bounty, don't become one."
  },
  "XenotypeDef::RimMandrakeSelkath": {
   "label": "Selkath",
@@ -1956,7 +1956,7 @@
  },
  "MentalBreakDef::MurderousRage": {
   "label": "marked for killing",
-  "beginLetter": "{0} has fixed on a killing.\n\n[PAWN_pronoun] has decided {1} doesn't get to see the next sunrise.",
+  "beginLetter": "{0} has fixed on a killing.\n\n[PAWN_pronoun] has decided {1} doesn't get to see another day.",
   "recoveryMessage": "{0} has let go of the killing rage."
  },
  "MentalBreakDef::RunWild": {
@@ -2743,11 +2743,11 @@
  },
  "ThoughtDef::Lovin_Know_Approved": {
   "label": "lovin' afterglow",
-  "description": "Word's gotten around about last night, and good for them. My faith says there's nothing to be ashamed of in that."
+  "description": "Word's gotten around about the two of them, and good for them. My faith says there's nothing to be ashamed of in that."
  },
  "ThoughtDef::Lovin_Know_Disapproved": {
   "label": "an act of desire, nearby",
-  "description": "I know what they got up to last night. Not my business, but it's not exactly to my taste either."
+  "description": "I know what they got up to while the rest of us slept. Not my business, but it's not exactly to my taste either."
  },
  "ThoughtDef::Lovin_Know_Horrible": {
   "label": "a lustful act, right here",
@@ -3014,7 +3014,7 @@
   "description": "That party was perfect start to finish - the music, the mood, all of it. I haven't felt that good in a long time."
  },
  "ThoughtDef::UnforgettableSkyLanterns": {
-  "label": "lanterns against the dusk",
+  "label": "lanterns against the dark",
   "description": "Building those lanterns together, then watching them go up and drift off into the dark - it felt like my worries went with them. I won't forget that."
  },
  "ThoughtDef::UnimpressiveSkyLanterns": {
@@ -3083,7 +3083,7 @@
  },
  "ThoughtDef::VME_Alcohol_MildAbstinence": {
   "label": "had a little drink",
-  "description": "Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch."
+  "description": "Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch."
  },
  "ThoughtDef::VME_AmazingSlaveEmancipation": {
   "label": "an emancipation for the ages",
@@ -3123,7 +3123,7 @@
  },
  "ThoughtDef::VME_Aurora_Amazing": {
   "label": "the sky lit up",
-  "description": "Color bled clear across the whole night sky, green and violet over the dunes. I stood out there longer than I should have, just watching."
+  "description": "Color bled clear across the whole dark sky, green and violet over the dunes. I stood out there longer than I should have, just watching."
  },
  "ThoughtDef::VME_Aurora_Despised": {
   "label": "that awful sky-glow",
@@ -3238,7 +3238,7 @@
   "description": "The chant is still looping in my head, like a thousand little legs moving in rhythm across my arms. I can't tell if it's beautiful or just unsettling, but I want to hear it again."
  },
  "ThoughtDef::VME_ExhilaratingOrgy": {
-  "label": "unforgettable night together",
+  "label": "unforgettable hours together",
   "description": "Masks on, nothing else, the whole camp lost itself for a while. My body's still humming from it."
  },
  "ThoughtDef::VME_Fire_Desired": {
@@ -3263,7 +3263,7 @@
  },
  "ThoughtDef::VME_GloriousBonfire": {
   "label": "glorious bonfire",
-  "description": "The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a night."
+  "description": "The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a while."
  },
  "ThoughtDef::VME_GloriousWickerManBurning": {
   "label": "the wicker man burned bright",
@@ -3271,7 +3271,7 @@
  },
  "ThoughtDef::VME_GoodBonfire": {
   "label": "good bonfire",
-  "description": "Flames climbed high over the camp and it lifted everyone's mood a notch. Good night, simple as that."
+  "description": "Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that."
  },
  "ThoughtDef::VME_GoodLeadershipChallenge": {
   "label": "solid leadership fight",
@@ -3282,12 +3282,12 @@
   "description": "The screaming stuck with me, another soul fed to the flames. It'll linger a while."
  },
  "ThoughtDef::VME_GotSomeLovin": {
-  "label": "got some company last night",
+  "label": "got some company",
   "description": "Nothing clears the head like sharing a bunk for an hour. Feeling better for it today."
  },
  "ThoughtDef::VME_GrotesqueOrgy": {
   "label": "that gathering was rough to look at",
-  "description": "You picture something else entirely when people talk about a night like that. This was the opposite, and I can't unsee it."
+  "description": "You picture something else entirely when people talk about a time like that. This was the opposite, and I can't unsee it."
  },
  "ThoughtDef::VME_HasProsthetic_OnlyBiological": {
   "label": "carrying non-flesh parts",
@@ -3383,7 +3383,7 @@
  },
  "ThoughtDef::VME_Mood_DictatedByStars": {
   "label": "the twin suns favor me",
-  "description": "Whatever's written in the sky tonight, it's written for me. I can feel my luck holding."
+  "description": "Whatever's written in the sky, it's written for me. I can feel my luck holding."
  },
  "ThoughtDef::VME_Mood_HighExpectations": {
   "label": "just feeling good",
@@ -3502,7 +3502,7 @@
   "description": "Lost a fight for the second time now. My name's not worth much after that."
  },
  "ThoughtDef::VME_SexyOrgy": {
-  "label": "a night to remember",
+  "label": "a time to remember",
   "description": "We gave ourselves over to each other, no pretense about it. Feels good just thinking back on it."
  },
  "ThoughtDef::VME_Slavery_Forbidden_HasBeenASlave": {
@@ -3631,11 +3631,11 @@
  },
  "ThoughtDef::AttendedConcert": {
   "label": "watched a performance",
-  "description": "Someone actually played for us tonight, and it was good. Out here that counts as a real treat."
+  "description": "Someone actually played for us today, and it was good. Out here that counts as a real treat."
  },
  "ThoughtDef::AttendedParty": {
   "label": "went to a gathering",
-  "description": "We put the work down for a night and just talked and drank together. I needed that more than I realized."
+  "description": "We put the work down for a few hours and just talked and drank together. I needed that more than I realized."
  },
  "ThoughtDef::AttendedWedding": {
   "label": "saw two bond",
@@ -3762,7 +3762,7 @@
   "description": "Nobody owns me anymore. I still can't quite believe it, and I'm not wasting the feeling."
  },
  "ThoughtDef::GotSomeLovin": {
-  "label": "had a good night",
+  "label": "had good company",
   "description": "Sometimes the best cure for a hard day out here is another warm body next to yours. I'm not complaining."
  },
  "ThoughtDef::HarmedMe": {
@@ -4023,7 +4023,7 @@
  },
  "ThoughtDef::PsychiteTeaHigh": {
   "label": "buzzing off the tea",
-  "description": "That brew hit me faster than I expected, and now I've got energy to spare. I could work through the night on this."
+  "description": "That brew hit me faster than I expected, and now I've got energy to spare. I could work two shifts on this."
  },
  "ThoughtDef::PsychiteWithdrawal": {
   "label": "coming down hard",
@@ -4171,7 +4171,7 @@
  },
  "ThoughtDef::AM_AnimalDespised_Died_Despised": {
   "label": "good, one less monster",
-  "description": "That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer tonight."
+  "description": "That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer now."
  },
  "ThoughtDef::AM_AnimalDespised_Died_Normal": {
   "label": "another vat-thing gone",
@@ -4275,7 +4275,7 @@
  },
  "ThoughtDef::AM_ExquisiteBanquet": {
   "label": "best meal in memory",
-  "description": "The company, the food, the whole night - none of it put a foot wrong. I'll be thinking about this one for a long while."
+  "description": "The company, the food, all of it - none of it put a foot wrong. I'll be thinking about this one for a long while."
  },
  "ThoughtDef::AM_FunBaptism": {
   "label": "the water rite landed",
@@ -4419,7 +4419,7 @@
  },
  "ThoughtDef::AM_RationalMaddeningChant": {
   "label": "that chant was just noise",
-  "description": "Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of an evening."
+  "description": "Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of good hours."
  },
  "ThoughtDef::AM_Recreation_Abhorrent": {
   "label": "recreation is wasted time",
@@ -5419,7 +5419,7 @@
  },
  "ThoughtDef::AteChrysalideHeart": {
   "label": "ate rancor heart",
-  "description": "There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load tonight."
+  "description": "There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load today."
  },
  "ThoughtDef::AteCrustapodRoe": {
   "label": "ate crustapod roe",
@@ -6175,7 +6175,7 @@
  },
  "ThoughtDef::RotR_OLHostedMood": {
   "label": "brief shelter",
-  "description": "A roof and a quiet night, even if it's not ours to keep. Good while it lasted."
+  "description": "A roof and a quiet sleep, even if it's not ours to keep. Good while it lasted."
  },
  "ThoughtDef::RotR_OLRecruitedMood": {
   "label": "taken in",
@@ -6219,7 +6219,7 @@
  },
  "ThoughtDef::FailedHookupAttemptOnMe": {
   "label": "turned down a hookup",
-  "description": "Wasn't interested tonight and had to say so plain. Hope it doesn't sour things between us."
+  "description": "Wasn't interested and had to say so plain. Hope it doesn't sour things between us."
  },
  "ThoughtDef::GotSomeLovinAsexual": {
   "label": "had sex, felt little",
@@ -6695,7 +6695,7 @@
  },
  "ThoughtDef::BMT_GlintThought": {
   "label": "glint-charged",
-  "description": "That glint's got my blood moving. I feel like I could strip a whole wreck down before sundown."
+  "description": "That glint's got my blood moving. I feel like I could strip a whole wreck down before I sleep."
  },
  "ThoughtDef::BMT_GlitterThought": {
   "label": "glitter-strange",
@@ -6815,7 +6815,7 @@
  },
  "ThoughtDef::VFET_Encouraging": {
   "label": "good talk around the fire",
-  "description": "A few ideas actually landed tonight. I think we're onto something worth trying."
+  "description": "A few ideas actually landed today. I think we're onto something worth trying."
  },
  "ThoughtDef::VFET_Ineffective": {
   "label": "gathering went nowhere",
@@ -6823,7 +6823,7 @@
  },
  "ThoughtDef::VFET_Inspiring": {
   "label": "close to something big",
-  "description": "The talk around the fire tonight had real weight to it. I can feel we're right on the edge of a breakthrough."
+  "description": "The talk around the fire had real weight to it. I can feel we're right on the edge of a breakthrough."
  },
  "ThoughtDef::VFET_NoExpectations": {
   "label": "expecting nothing from anyone",
@@ -6831,7 +6831,7 @@
  },
  "ThoughtDef::VFET_Uninspiring": {
   "label": "gathering had no spark",
-  "description": "A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the evening."
+  "description": "A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the time."
  },
  "ThoughtDef::VVE_Driving_Approved": {
   "label": "good day behind the wheel",
@@ -7014,7 +7014,7 @@
   "description": "Whatever that old relic did to me, it left me certain I'm meant for more than scavenging scrap. I can feel it waiting out there."
  },
  "ThoughtDef::CACamping": {
-  "label": "good night under open sky",
+  "label": "good sleep under open sky",
   "description": "Bedded down out on the sand with the crew around me, no walls, no roof, just the stars and the fire. Can't remember the last time I felt this free."
  },
  "ThoughtDef::TravelCompanions": {

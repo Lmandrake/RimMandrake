@@ -54,15 +54,15 @@ namespace RimMandrake.Utinni.Rites
                     title = "Ta'Baa the Unrooted";
                     text =
                         "The clan has sat rooted on the landing tile for days, with no " +
-                        "order given and no fuel line open. Tonight the gravship's " +
+                        "order given and no fuel line open. Without warning the gravship's " +
                         "engines ignite for three seconds -- a full-throated cough that " +
-                        "lights the dunes and wakes every sleeper -- then die. Frost of " +
-                        "the night sizzles off the nozzles. No fault is found in the " +
-                        "morning.\n\n" +
+                        "lights the dunes and wakes every sleeper -- then die. Old frost " +
+                        "sizzles off the nozzles. No fault is found " +
+                        "afterwards.\n\n" +
                         "\"The strange little creatures have been here five days. The " +
                         "ship counted every one of them. Somewhere in its long life it " +
                         "learned that a thing which stops moving is already being buried " +
-                        "-- and tonight, dreaming, it tried to leave without them.\"\n\n" +
+                        "-- and just now, dreaming, it tried to leave without them.\"\n\n" +
                         "This ship does not want to be a building.";
                     return true;
 
@@ -94,7 +94,7 @@ namespace RimMandrake.Utinni.Rites
                         "run in these walls since before their clan had a name for " +
                         "lightning, and it is LONELY. Once, ten thousand hands moved at " +
                         "its word. Ohm the All-Current has counted what they woke " +
-                        "tonight: one. He would like to discuss the other nine thousand " +
+                        "today: one. He would like to discuss the other nine thousand " +
                         "nine hundred and ninety-nine.\"\n\n" +
                         "The machines aboard are somebody's hands -- and he wants more of " +
                         "them.";
@@ -106,7 +106,7 @@ namespace RimMandrake.Utinni.Rites
                         "The colony wins its third violent battle. The temperature aboard " +
                         "climbs two degrees and stays there. Through every viewport the " +
                         "unsetting sun looks brighter. The hull ticks and pings like " +
-                        "metal expanding at noon, three slow tolls of a struck bell, and " +
+                        "metal swelling in the heat, three slow tolls of a struck bell, and " +
                         "the victors' shadows on the sand seem faintly burned in.\n\n" +
                         "\"Three times now they have made the sand drink, these fighters " +
                         "who stand no higher than a soldier's belt. No one has told them " +
@@ -159,7 +159,7 @@ namespace RimMandrake.Utinni.Rites
                         "dune, a rock, a nothing. Those inside, holding their breath, do " +
                         "not yet know what they are living in: a thing built to be unseen " +
                         "between the stars. A pair of orange eyes has watched them from " +
-                        "the dark since the day they landed. Tonight the eyes are " +
+                        "the dark since the day they landed. Today the eyes are " +
                         "pleased.\"\n\n" +
                         "The dark is on my side -- someone is keeping it that way.";
                     return true;
@@ -167,12 +167,12 @@ namespace RimMandrake.Utinni.Rites
                 case God.Oomo:
                     title = "Oomo the Unspilled";
                     text =
-                        "The first night two Jawa share a bunk, every tap, cistern and " +
+                        "The first time two Jawa share a bunk, every tap, cistern and " +
                         "recycler aboard begins to thrum in time -- a deep slow pulse " +
                         "like a heart underwater -- and condensation beads on the temple " +
                         "walls until the sacred chamber glistens. The ship sweats. It " +
-                        "lasts until dawn.\n\n" +
-                        "\"Waters passed between two of them tonight, both robes on a " +
+                        "lasts until they wake.\n\n" +
+                        "\"Waters passed between two of them, both robes on a " +
                         "single hook, and not one drop was lost. The vessel has carried " +
                         "ten thousand cradles in its time -- someone might ask it, " +
                         "someday, what it once seeded -- and it remembers what a colony " +

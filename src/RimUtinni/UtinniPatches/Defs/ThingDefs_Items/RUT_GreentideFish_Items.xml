@@ -28,7 +28,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Zeev</defName>
     <label>zeev</label>
-    <description>A hand-long river squid, green-gold, that lives in the fast clean reaches and moves the way the river does -- one hard pulse and gone. Shoals of them ride the current down through the root causeways and pulse back up at night. Fast to catch, faster to spoil; the Wildsteam eat them off the line. Its ink is nothing special. Its cousin's is.</description>
+    <description>A hand-long river squid, green-gold, that lives in the fast clean reaches and moves the way the river does -- one hard pulse and gone. Shoals of them ride the current down through the root causeways and pulse back up when it slackens. Fast to catch, faster to spoil; the Wildsteam eat them off the line. Its ink is nothing special. Its cousin's is.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RUT_Zeev</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -120,7 +120,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Lozh</defName>
     <label>lozh</label>
-    <description>Lives inside the drowned root causeways, in the channels the roots leave when they rot from within -- an eel the colour of wet bark, thick as a wrist, that hunts along the root-roads at night and ambushes from the same holes travelers step over by day. It is why the causeways are contested by everything that prefers dry footing, and why nobody sleeps with a hand in the water.</description>
+    <description>Lives inside the drowned root causeways, in the channels the roots leave when they rot from within -- an eel the colour of wet bark, thick as a wrist, that hunts along the shaded root-roads and ambushes from the same holes travelers step over. It is why the causeways are contested by everything that prefers dry footing, and why nobody sleeps with a hand in the water.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RUT_Lozh</texPath>
       <graphicClass>Graphic_Single</graphicClass>

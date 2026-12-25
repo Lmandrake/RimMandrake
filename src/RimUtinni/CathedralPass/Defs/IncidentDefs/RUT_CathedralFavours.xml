@@ -75,7 +75,7 @@
 
   <IncidentDef ParentName="GiveQuestBase">
     <defName>RUT_GiveQuest_CathedralAssailantMission_EnclaveBeacon</defName>
-    <label>a beacon in the night</label>
+    <label>a beacon in the dark</label>
     <letterLabel>Quest available</letterLabel>
     <targetTags Inherit="False">
       <li>Map_PlayerHome</li>
@@ -107,7 +107,7 @@
     <workerClass>RimMandrake.Utinni.CathedralPass.IncidentWorker_CathedralBoon</workerClass>
     <baseChance>0</baseChance>
     <letterLabel>Panels on the ramp</letterLabel>
-    <letterText>At first light the deck crew found a stack of gravlite panels on the cargo ramp, squared off neatly and still cold from the night. No tracks led to them and none led away.\n\nNobody aboard claims them, and nobody wants to ask too loudly. The night crew swears nothing crossed the perimeter.</letterText>
+    <letterText>At the change of watch the deck crew found a stack of gravlite panels on the cargo ramp, squared off neatly and still cold to the touch. No tracks led to them and none led away.\n\nNobody aboard claims them, and nobody wants to ask too loudly. The last watch swears nothing crossed the perimeter.</letterText>
     <letterDef>PositiveEvent</letterDef>
     <modExtensions>
       <li Class="RimMandrake.Utinni.CathedralPass.RUT_CathedralBoonExtension">
@@ -130,7 +130,7 @@
     <workerClass>RimMandrake.Utinni.CathedralPass.IncidentWorker_CathedralBoon</workerClass>
     <baseChance>0</baseChance>
     <letterLabel>A gravcore in the sand</letterLabel>
-    <letterText>The perimeter lights caught it an hour before dawn: a gravcore, whole and faintly warm, set upright in the sand just outside the ship's shadow. It is older than anything in your stores, and it fits the Utinni's sockets as if it had been cut for them.\n\nThe sky has been empty of Imperial traffic for days.</letterText>
+    <letterText>The perimeter lights caught it while most of the crew slept: a gravcore, whole and faintly warm, set upright in the sand just outside the ship's shadow. It is older than anything in your stores, and it fits the Utinni's sockets as if it had been cut for them.\n\nThe sky has been empty of Imperial traffic for days.</letterText>
     <letterDef>PositiveEvent</letterDef>
     <modExtensions>
       <li Class="RimMandrake.Utinni.CathedralPass.RUT_CathedralBoonExtension">

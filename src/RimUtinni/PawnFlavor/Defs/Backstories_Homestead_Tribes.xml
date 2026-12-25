@@ -9,7 +9,7 @@
     <slot>Childhood</slot>
     <title>farm-fostered</title>
     <titleShort>fostered</titleShort>
-    <description>[PAWN_nameDef] was raised on a moisture farm by an aunt and uncle who were not [PAWN_possessive] parents, and who never fully explained why. [PAWN_pronoun] did chores at dawn, argued about going to the academy, and spent every dusk staring at the horizon as if it owed [PAWN_objective] something.</description>
+    <description>[PAWN_nameDef] was raised on a moisture farm by an aunt and uncle who were not [PAWN_possessive] parents, and who never fully explained why. [PAWN_pronoun] did chores before anyone else woke, argued about going to the academy, and spent every rest staring at the horizon as if it owed [PAWN_objective] something.</description>
     <skillGains>
       <Plants>3</Plants>
       <Crafting>2</Crafting>
@@ -27,7 +27,7 @@
     <slot>Childhood</slot>
     <title>raider-orphaned</title>
     <titleShort>orphan</titleShort>
-    <description>Sand people came at night and by morning [PAWN_nameDef] had no family and one working rifle. The homesteads raised [PAWN_objective] in shifts after that, and every household taught the same two lessons: how to shoot, and how to keep watch while others sleep.</description>
+    <description>Sand people came while the farm slept, and when they left [PAWN_nameDef] had no family and one working rifle. The homesteads raised [PAWN_objective] in shifts after that, and every household taught the same two lessons: how to shoot, and how to keep watch while others sleep.</description>
     <skillGains>
       <Shooting>3</Shooting>
       <Melee>2</Melee>
@@ -48,7 +48,7 @@
     <slot>Adulthood</slot>
     <title>moisture baron</title>
     <titleShort>baron</titleShort>
-    <description>[PAWN_nameDef] ran a homestead of thirty vaporators and defended every one of them from raiders, cartels and drought. [PAWN_pronoun] believes in early mornings, honest ledgers and minding one's own business, and has said no to stronger people than you.</description>
+    <description>[PAWN_nameDef] ran a homestead of thirty vaporators and defended every one of them from raiders, cartels and drought. [PAWN_pronoun] believes in early starts, honest ledgers and minding one's own business, and has said no to stronger people than you.</description>
     <skillGains>
       <Plants>6</Plants>
       <Animals>3</Animals>

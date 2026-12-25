@@ -101,7 +101,7 @@
     <defName>RUT_Gene_B5_GlowFreckles</defName>
     <label>glow freckles</label>
     <labelShortAdj>freckle-glowing</labelShortAdj>
-    <description>Faint bioluminescent freckling, genuinely pretty in low light. It also means the carrier is the first thing any night-time watcher sees.</description>
+    <description>Faint bioluminescent freckling, genuinely pretty in low light. It also means the carrier is the first thing any watcher in the dark sees.</description>
     <iconPath>UI/Icons/Genes/Gene_TotalToxicityResistance</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>1</biostatMet>
@@ -404,7 +404,7 @@
     <defName>RUT_Gene_B23_SomnambulantHoming</defName>
     <label>somnambulant homing</label>
     <labelShortAdj>sleepwalking</labelShortAdj>
-    <description>Rarely, this one sleepwalks toward the nearest slime terrain and wakes far from bed, exhausted. Even the nights it does not happen, rest never quite settles right.</description>
+    <description>Rarely, this one sleepwalks toward the nearest slime terrain and wakes far from bed, exhausted. Even when it does not happen, rest never quite settles right.</description>
     <iconPath>UI/Icons/Genes/Gene_TotalToxicityResistance</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>1</biostatMet>

@@ -83,7 +83,7 @@
     <slot>Adulthood</slot>
     <title>compact factor</title>
     <titleShort>factor</titleShort>
-    <description>[PAWN_nameDef] sold water to the Empire in the morning and to the people the Empire was hunting that afternoon, and slept soundly. A factor of the Compact serves the Balance: every side pays, no side is favored, and the ledger does not care who wins. It is not cynicism, [PAWN_pronoun] will tell you — it is the only peace this planet has ever managed.</description>
+    <description>[PAWN_nameDef] sold water to the Empire and, a few hours later, to the people the Empire was hunting, and slept soundly. A factor of the Compact serves the Balance: every side pays, no side is favored, and the ledger does not care who wins. It is not cynicism, [PAWN_pronoun] will tell you — it is the only peace this planet has ever managed.</description>
     <skillGains>
       <Social>6</Social>
       <Intellectual>2</Intellectual>

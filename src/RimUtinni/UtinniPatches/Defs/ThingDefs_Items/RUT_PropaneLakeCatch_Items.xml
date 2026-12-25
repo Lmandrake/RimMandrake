@@ -70,7 +70,7 @@
   <ThingDef ParentName="RUT_PropaneCatchBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Fessu</defName>
     <label>fessu</label>
-    <description>A hand-wide, paper-thin fish-thing that is more crystal than flesh: a translucent lattice of frozen hydrocarbon grown around a thread of something alive, flat as a snowflake, drifting edge-on through the fuel where the snow falls thickest. It feeds by growing — each night's fall adds a rim to it, and an old fessu is a plate. Landed it steams in the cold, and it is so light it can be held up to the aurora and read through. Thrown on a fire it curls into a thin wafer that burns blue.</description>
+    <description>A hand-wide, paper-thin fish-thing that is more crystal than flesh: a translucent lattice of frozen hydrocarbon grown around a thread of something alive, flat as a snowflake, drifting edge-on through the fuel where the snow falls thickest. It feeds by growing — each day's fall adds a rim to it, and an old fessu is a plate. Landed it steams in the cold, and it is so light it can be held up to the aurora and read through. Thrown on a fire it curls into a thin wafer that burns blue.</description>
     <graphicData>
       <!-- TEMPORARY: vanilla small-meat sprite until the RM_FessuCatch catch painting (phfix_RM_FessuCatch_a/_b) is installed here as Things/Item/Fish/RUT_Fessu; was borrowing Things/Plant/SweetheartPlant/SweetheartPlantA. -->
       <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
@@ -93,7 +93,7 @@
   <ThingDef ParentName="RUT_PropaneCatchBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Krellik</defName>
     <label>krellik</label>
-    <description>A crab-thing plated in hydrocarbon frost, each plate a clear crystal grown from the fuel snow and shed and regrown nightly, so a krellik is always half new. It walks the solid propane at the lake's edge and the floor beneath, picking at the crystal flora's fallen fragments, and it is the one thing on the shore the Frostmite will not eat — the shell is too cold even for that. Cracked, the plates ring like glass. The flesh inside is dense and oily and takes fire the moment it dries.</description>
+    <description>A crab-thing plated in hydrocarbon frost, each plate a clear crystal grown from the fuel snow and shed and regrown daily, so a krellik is always half new. It walks the solid propane at the lake's edge and the floor beneath, picking at the crystal flora's fallen fragments, and it is the one thing on the shore the Frostmite will not eat — the shell is too cold even for that. Cracked, the plates ring like glass. The flesh inside is dense and oily and takes fire the moment it dries.</description>
     <graphicData>
       <!-- TEMPORARY: vanilla small-meat sprite until the RM_KrellikCatch catch painting (phfix_RM_KrellikCatch_a/_b) is installed here as Things/Item/Fish/RUT_Krellik; was borrowing Things/Plant/PincushionPlant/PincushionPlantC. -->
       <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
@@ -166,7 +166,7 @@
   <ThingDef ParentName="RUT_PropaneCatchBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Iliss</defName>
     <label>iliss</label>
-    <description>A wire-thin eel the length of a forearm, black, with a spine of conductive mineral that the auroral ground currents run through — it lives along the bed of the lake where the electrojet's currents cross, and on a reconnection night the whole floor of a bay hums with them. It hunts nothing; it feeds on the charge, or on what the charge kills. Landed on a wet line it bites with a shock that has knocked scrapers down. Dried, the oily body burns like a candle. Raw, it is still live in a sense that matters.</description>
+    <description>A wire-thin eel the length of a forearm, black, with a spine of conductive mineral that the auroral ground currents run through — it lives along the bed of the lake where the electrojet's currents cross, and when the aurora surges the whole floor of a bay hums with them. It hunts nothing; it feeds on the charge, or on what the charge kills. Landed on a wet line it bites with a shock that has knocked scrapers down. Dried, the oily body burns like a candle. Raw, it is still live in a sense that matters.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RUT_Iliss</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -191,7 +191,7 @@
   <ThingDef ParentName="RUT_PropaneCatchBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Tarnn</defName>
     <label>tarnn</label>
-    <description>A colony, not a creature — or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every night from the fuel snow and fracturing back when the aurora is weak. It is the sea's version of the crystal flora on the shore, and nobody has decided which side of the line it stands on. A net brings up a piece of it. The piece keeps growing on the shore for a day, then stops. Nobody eats it; dried, it is the best kindling on the nightside.</description>
+    <description>A colony, not a creature — or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every day from the fuel snow and fracturing back when the aurora is weak. It is the sea's version of the crystal flora on the shore, and nobody has decided which side of the line it stands on. A net brings up a piece of it. The piece keeps growing on the shore for a day, then stops. Nobody eats it; dried, it is the best kindling on the nightside.</description>
     <graphicData>
       <!-- TEMPORARY: vanilla small-meat sprite until the RM_TarnnCatch catch painting (phfix_RM_TarnnCatch_a/_b) is installed here as Things/Item/Fish/RUT_Tarnn; was borrowing Things/Plant/Echeveria/EcheveriaC. -->
       <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>

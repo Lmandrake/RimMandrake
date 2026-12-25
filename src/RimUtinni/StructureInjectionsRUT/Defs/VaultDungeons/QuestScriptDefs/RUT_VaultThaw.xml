@@ -334,7 +334,7 @@ Still powered. Still held.</li>
         <!-- Accepted: the ship remembers where it is. No inSignal = fires on accept. -->
         <li Class="QuestNode_Letter">
           <label>The ship remembers</label>
-          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the Empire's Ashgarrison road, and the map has been marked, neatly, in the night.</text>
+          <text>The reading gave a place. The ship gave a name it has not said aloud in an age. There is a Forsaken vault on the Empire's Ashgarrison road, and the map has been marked, neatly, while the crew slept.</text>
         </li>
 
         <!-- Arrival. -->

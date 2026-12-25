@@ -57,7 +57,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Tarrik</defName>
     <label>tarrik</label>
-    <description>A thumb-length shrimp-thing with antennae grown into two fine combs that it holds up into the current and licks clean. Kin to the mirrik above the water, and it shows: the same chitin, the same fringed silhouette, the same habit of mist-dancing at wind-hour, only underwater. It breeds in the shallows during the truce, in the open, in crowds -- which is why nobody who has sat at a pool at dusk can eat one without a small pang.</description>
+    <description>A thumb-length shrimp-thing with antennae grown into two fine combs that it holds up into the current and licks clean. Kin to the mirrik above the water, and it shows: the same chitin, the same fringed silhouette, the same habit of mist-dancing at wind-hour, only underwater. It breeds in the shallows during the truce, in the open, in crowds -- which is why nobody who has sat at a pool and watched can eat one without a small pang.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RUT_Tarrik</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -102,7 +102,7 @@
   <ThingDef ParentName="FishBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>RUT_Ullo</defName>
     <label>ullo</label>
-    <description>A soft bell the size of two cupped hands, near-invisible by day, that lights a slow blue pulse from dusk. Ullo rise together and drift as a lit crowd while the fan-dancers display on the bank; the pools are places of romance and the ullo have never been told otherwise. Netted, it is a sting and a disappointment -- mostly water, a little meat, and the light goes out in your hands.</description>
+    <description>A soft bell the size of two cupped hands, near-invisible in full light, that glows with a slow blue pulse in the shade. Ullo rise together and drift as a lit crowd while the fan-dancers display on the bank; the pools are places of romance and the ullo have never been told otherwise. Netted, it is a sting and a disappointment -- mostly water, a little meat, and the light goes out in your hands.</description>
     <graphicData>
       <texPath>Things/Item/Fish/RUT_Ullo</texPath>
       <graphicClass>Graphic_Single</graphicClass>

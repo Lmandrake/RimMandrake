@@ -6218,13 +6218,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AM_AnimalDespised_Died_Despised"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer tonight.</description>
+                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer now.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AM_AnimalDespised_Died_Despised"]/stages/li[1]</xpath>
                   <value>
-                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer tonight.</description>
+                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer now.</description>
                   </value>
                 </nomatch>
               </li>
@@ -6237,7 +6237,7 @@
               <value>
                 <li>
                   <label>good, one less monster</label>
-                  <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer tonight.</description>
+                  <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer now.</description>
                 </li>
               </value>
             </match>
@@ -6247,7 +6247,7 @@
                 <stages>
                   <li>
                     <label>good, one less monster</label>
-                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer tonight.</description>
+                    <description>That twisted thing finally died and I'm not going to pretend to mourn it. The desert's a little safer now.</description>
                   </li>
                 </stages>
               </value>
@@ -8612,13 +8612,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AM_ExquisiteBanquet"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>The company, the food, the whole night - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
+                    <description>The company, the food, all of it - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AM_ExquisiteBanquet"]/stages/li[1]</xpath>
                   <value>
-                    <description>The company, the food, the whole night - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
+                    <description>The company, the food, all of it - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
                   </value>
                 </nomatch>
               </li>
@@ -8631,7 +8631,7 @@
               <value>
                 <li>
                   <label>best meal in memory</label>
-                  <description>The company, the food, the whole night - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
+                  <description>The company, the food, all of it - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
                 </li>
               </value>
             </match>
@@ -8641,7 +8641,7 @@
                 <stages>
                   <li>
                     <label>best meal in memory</label>
-                    <description>The company, the food, the whole night - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
+                    <description>The company, the food, all of it - none of it put a foot wrong. I'll be thinking about this one for a long while.</description>
                   </li>
                 </stages>
               </value>
@@ -12077,13 +12077,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AM_RationalMaddeningChant"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of an evening.</description>
+                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of good hours.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AM_RationalMaddeningChant"]/stages/li[1]</xpath>
                   <value>
-                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of an evening.</description>
+                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of good hours.</description>
                   </value>
                 </nomatch>
               </li>
@@ -12096,7 +12096,7 @@
               <value>
                 <li>
                   <label>that chant was just noise</label>
-                  <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of an evening.</description>
+                  <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of good hours.</description>
                 </li>
               </value>
             </match>
@@ -12106,7 +12106,7 @@
                 <stages>
                   <li>
                     <label>that chant was just noise</label>
-                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of an evening.</description>
+                    <description>Everyone else lost themselves in it and I just stood there watching people babble at nothing. Waste of good hours.</description>
                   </li>
                 </stages>
               </value>
@@ -18575,13 +18575,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[1]</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </nomatch>
               </li>
@@ -18594,7 +18594,7 @@
               <value>
                 <li>
                   <label>creaking with age</label>
-                  <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                  <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                 </li>
               </value>
             </match>
@@ -18604,7 +18604,7 @@
                 <stages>
                   <li>
                     <label>creaking with age</label>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </li>
                 </stages>
               </value>
@@ -18638,13 +18638,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[2]/description</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[2]</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </nomatch>
               </li>
@@ -18657,7 +18657,7 @@
               <value>
                 <li>
                   <label>creaking with age</label>
-                  <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                  <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                 </li>
               </value>
             </match>
@@ -18667,7 +18667,7 @@
                 <stages>
                   <li>
                     <label>creaking with age</label>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </li>
                 </stages>
               </value>
@@ -18701,13 +18701,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[3]/description</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[3]</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </nomatch>
               </li>
@@ -18720,7 +18720,7 @@
               <value>
                 <li>
                   <label>creaking with age</label>
-                  <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                  <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                 </li>
               </value>
             </match>
@@ -18730,7 +18730,7 @@
                 <stages>
                   <li>
                     <label>creaking with age</label>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </li>
                 </stages>
               </value>
@@ -18764,13 +18764,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[4]/description</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AgeReversalDemanded"]/stages/li[4]</xpath>
                   <value>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </value>
                 </nomatch>
               </li>
@@ -18783,7 +18783,7 @@
               <value>
                 <li>
                   <label>creaking with age</label>
-                  <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                  <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                 </li>
               </value>
             </match>
@@ -18793,7 +18793,7 @@
                 <stages>
                   <li>
                     <label>creaking with age</label>
-                    <description>My grip's going and my joints ache through the cold nights now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
+                    <description>My grip's going and my joints ache through the cold hours now. Time for a turn in the sculpting pod before the desert finishes what age started.</description>
                   </li>
                 </stages>
               </value>
@@ -20654,13 +20654,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="AteInsectMeat_Loved"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every night if the hive-catchers kept up.</description>
+                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every day if the hive-catchers kept up.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="AteInsectMeat_Loved"]/stages/li[1]</xpath>
                   <value>
-                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every night if the hive-catchers kept up.</description>
+                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every day if the hive-catchers kept up.</description>
                   </value>
                 </nomatch>
               </li>
@@ -20673,7 +20673,7 @@
               <value>
                 <li>
                   <label>ate insect meat</label>
-                  <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every night if the hive-catchers kept up.</description>
+                  <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every day if the hive-catchers kept up.</description>
                 </li>
               </value>
             </match>
@@ -20683,7 +20683,7 @@
                 <stages>
                   <li>
                     <label>ate insect meat</label>
-                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every night if the hive-catchers kept up.</description>
+                    <description>Plain insect meat, and it went down smooth as oiled chrome. I'd eat it every day if the hive-catchers kept up.</description>
                   </li>
                 </stages>
               </value>
@@ -42326,13 +42326,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="Lovin_Know_Approved"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Word's gotten around about last night, and good for them. My faith says there's nothing to be ashamed of in that.</description>
+                    <description>Word's gotten around about the two of them, and good for them. My faith says there's nothing to be ashamed of in that.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="Lovin_Know_Approved"]/stages/li[1]</xpath>
                   <value>
-                    <description>Word's gotten around about last night, and good for them. My faith says there's nothing to be ashamed of in that.</description>
+                    <description>Word's gotten around about the two of them, and good for them. My faith says there's nothing to be ashamed of in that.</description>
                   </value>
                 </nomatch>
               </li>
@@ -42345,7 +42345,7 @@
               <value>
                 <li>
                   <label>lovin' afterglow</label>
-                  <description>Word's gotten around about last night, and good for them. My faith says there's nothing to be ashamed of in that.</description>
+                  <description>Word's gotten around about the two of them, and good for them. My faith says there's nothing to be ashamed of in that.</description>
                 </li>
               </value>
             </match>
@@ -42355,7 +42355,7 @@
                 <stages>
                   <li>
                     <label>lovin' afterglow</label>
-                    <description>Word's gotten around about last night, and good for them. My faith says there's nothing to be ashamed of in that.</description>
+                    <description>Word's gotten around about the two of them, and good for them. My faith says there's nothing to be ashamed of in that.</description>
                   </li>
                 </stages>
               </value>
@@ -42389,13 +42389,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="Lovin_Know_Disapproved"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>I know what they got up to last night. Not my business, but it's not exactly to my taste either.</description>
+                    <description>I know what they got up to while the rest of us slept. Not my business, but it's not exactly to my taste either.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="Lovin_Know_Disapproved"]/stages/li[1]</xpath>
                   <value>
-                    <description>I know what they got up to last night. Not my business, but it's not exactly to my taste either.</description>
+                    <description>I know what they got up to while the rest of us slept. Not my business, but it's not exactly to my taste either.</description>
                   </value>
                 </nomatch>
               </li>
@@ -42408,7 +42408,7 @@
               <value>
                 <li>
                   <label>an act of desire, nearby</label>
-                  <description>I know what they got up to last night. Not my business, but it's not exactly to my taste either.</description>
+                  <description>I know what they got up to while the rest of us slept. Not my business, but it's not exactly to my taste either.</description>
                 </li>
               </value>
             </match>
@@ -42418,7 +42418,7 @@
                 <stages>
                   <li>
                     <label>an act of desire, nearby</label>
-                    <description>I know what they got up to last night. Not my business, but it's not exactly to my taste either.</description>
+                    <description>I know what they got up to while the rest of us slept. Not my business, but it's not exactly to my taste either.</description>
                   </li>
                 </stages>
               </value>
@@ -52832,13 +52832,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="UnforgettableSkyLanterns"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>lanterns against the dusk</label>
+                    <label>lanterns against the dark</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="UnforgettableSkyLanterns"]/stages/li[1]</xpath>
                   <value>
-                    <label>lanterns against the dusk</label>
+                    <label>lanterns against the dark</label>
                   </value>
                 </nomatch>
               </li>
@@ -52865,7 +52865,7 @@
               <xpath>Defs/ThoughtDef[defName="UnforgettableSkyLanterns"]/stages</xpath>
               <value>
                 <li>
-                  <label>lanterns against the dusk</label>
+                  <label>lanterns against the dark</label>
                   <description>Building those lanterns together, then watching them go up and drift off into the dark - it felt like my worries went with them. I won't forget that.</description>
                 </li>
               </value>
@@ -52875,7 +52875,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>lanterns against the dusk</label>
+                    <label>lanterns against the dark</label>
                     <description>Building those lanterns together, then watching them go up and drift off into the dark - it felt like my worries went with them. I won't forget that.</description>
                   </li>
                 </stages>
@@ -56856,13 +56856,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="AttendedConcert"]/stages/li[1]/description</xpath>
             <value>
-              <description>Someone actually played for us tonight, and it was good. Out here that counts as a real treat.</description>
+              <description>Someone actually played for us today, and it was good. Out here that counts as a real treat.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="AttendedConcert"]/stages/li[1]</xpath>
             <value>
-              <description>Someone actually played for us tonight, and it was good. Out here that counts as a real treat.</description>
+              <description>Someone actually played for us today, and it was good. Out here that counts as a real treat.</description>
             </value>
           </nomatch>
         </li>
@@ -56875,7 +56875,7 @@
         <value>
           <li>
             <label>watched a performance</label>
-            <description>Someone actually played for us tonight, and it was good. Out here that counts as a real treat.</description>
+            <description>Someone actually played for us today, and it was good. Out here that counts as a real treat.</description>
           </li>
         </value>
       </match>
@@ -56885,7 +56885,7 @@
           <stages>
             <li>
               <label>watched a performance</label>
-              <description>Someone actually played for us tonight, and it was good. Out here that counts as a real treat.</description>
+              <description>Someone actually played for us today, and it was good. Out here that counts as a real treat.</description>
             </li>
           </stages>
         </value>
@@ -56916,13 +56916,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="AttendedParty"]/stages/li[1]/description</xpath>
             <value>
-              <description>We put the work down for a night and just talked and drank together. I needed that more than I realized.</description>
+              <description>We put the work down for a few hours and just talked and drank together. I needed that more than I realized.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="AttendedParty"]/stages/li[1]</xpath>
             <value>
-              <description>We put the work down for a night and just talked and drank together. I needed that more than I realized.</description>
+              <description>We put the work down for a few hours and just talked and drank together. I needed that more than I realized.</description>
             </value>
           </nomatch>
         </li>
@@ -56935,7 +56935,7 @@
         <value>
           <li>
             <label>went to a gathering</label>
-            <description>We put the work down for a night and just talked and drank together. I needed that more than I realized.</description>
+            <description>We put the work down for a few hours and just talked and drank together. I needed that more than I realized.</description>
           </li>
         </value>
       </match>
@@ -56945,7 +56945,7 @@
           <stages>
             <li>
               <label>went to a gathering</label>
-              <description>We put the work down for a night and just talked and drank together. I needed that more than I realized.</description>
+              <description>We put the work down for a few hours and just talked and drank together. I needed that more than I realized.</description>
             </li>
           </stages>
         </value>
@@ -60696,13 +60696,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[1]/description</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[1]</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </nomatch>
         </li>
@@ -60715,7 +60715,7 @@
         <value>
           <li>
             <label>cold</label>
-            <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+            <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
           </li>
         </value>
       </match>
@@ -60725,7 +60725,7 @@
           <stages>
             <li>
               <label>cold</label>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </li>
           </stages>
         </value>
@@ -60756,13 +60756,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[2]/description</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[2]</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </nomatch>
         </li>
@@ -60775,7 +60775,7 @@
         <value>
           <li>
             <label>cold</label>
-            <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+            <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
           </li>
         </value>
       </match>
@@ -60785,7 +60785,7 @@
           <stages>
             <li>
               <label>cold</label>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </li>
           </stages>
         </value>
@@ -60816,13 +60816,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[3]/description</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[3]</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </nomatch>
         </li>
@@ -60835,7 +60835,7 @@
         <value>
           <li>
             <label>cold</label>
-            <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+            <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
           </li>
         </value>
       </match>
@@ -60845,7 +60845,7 @@
           <stages>
             <li>
               <label>cold</label>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </li>
           </stages>
         </value>
@@ -60876,13 +60876,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[4]/description</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="EnvironmentCold"]/stages/li[4]</xpath>
             <value>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </value>
           </nomatch>
         </li>
@@ -60895,7 +60895,7 @@
         <value>
           <li>
             <label>cold</label>
-            <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+            <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
           </li>
         </value>
       </match>
@@ -60905,7 +60905,7 @@
           <stages>
             <li>
               <label>cold</label>
-              <description>The desert nights cut right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
+              <description>The cold cuts right through whatever I'm wearing. I can't stop shivering, and all I can think about is getting near a heater.</description>
             </li>
           </stages>
         </value>
@@ -62661,13 +62661,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="GotSomeLovin"]/stages/li[1]/label</xpath>
             <value>
-              <label>had a good night</label>
+              <label>had good company</label>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="GotSomeLovin"]/stages/li[1]</xpath>
             <value>
-              <label>had a good night</label>
+              <label>had good company</label>
             </value>
           </nomatch>
         </li>
@@ -62694,7 +62694,7 @@
         <xpath>Defs/ThoughtDef[defName="GotSomeLovin"]/stages</xpath>
         <value>
           <li>
-            <label>had a good night</label>
+            <label>had good company</label>
             <description>Sometimes the best cure for a hard day out here is another warm body next to yours. I'm not complaining.</description>
           </li>
         </value>
@@ -62704,7 +62704,7 @@
         <value>
           <stages>
             <li>
-              <label>had a good night</label>
+              <label>had good company</label>
               <description>Sometimes the best cure for a hard day out here is another warm body next to yours. I'm not complaining.</description>
             </li>
           </stages>
@@ -65016,13 +65016,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[1]/description</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[1]</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </nomatch>
         </li>
@@ -65035,7 +65035,7 @@
         <value>
           <li>
             <label>hungover</label>
-            <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+            <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
           </li>
         </value>
       </match>
@@ -65045,7 +65045,7 @@
           <stages>
             <li>
               <label>hungover</label>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </li>
           </stages>
         </value>
@@ -65076,13 +65076,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[2]/description</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[2]</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </nomatch>
         </li>
@@ -65095,7 +65095,7 @@
         <value>
           <li>
             <label>hungover</label>
-            <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+            <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
           </li>
         </value>
       </match>
@@ -65105,7 +65105,7 @@
           <stages>
             <li>
               <label>hungover</label>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </li>
           </stages>
         </value>
@@ -65136,13 +65136,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[3]/description</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[3]</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </nomatch>
         </li>
@@ -65155,7 +65155,7 @@
         <value>
           <li>
             <label>hungover</label>
-            <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+            <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
           </li>
         </value>
       </match>
@@ -65165,7 +65165,7 @@
           <stages>
             <li>
               <label>hungover</label>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </li>
           </stages>
         </value>
@@ -65196,13 +65196,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[4]/description</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="Hungover"]/stages/li[4]</xpath>
             <value>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </value>
           </nomatch>
         </li>
@@ -65215,7 +65215,7 @@
         <value>
           <li>
             <label>hungover</label>
-            <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+            <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
           </li>
         </value>
       </match>
@@ -65225,7 +65225,7 @@
           <stages>
             <li>
               <label>hungover</label>
-              <description>My skull is pounding like someone's hammering dents out of it. Whatever I drank last night, it wasn't worth this.</description>
+              <description>My skull is pounding like someone's hammering dents out of it. Whatever it was I drank, it wasn't worth this.</description>
             </li>
           </stages>
         </value>
@@ -78096,13 +78096,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="PsychiteTeaHigh"]/stages/li[1]/description</xpath>
             <value>
-              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work through the night on this.</description>
+              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work two shifts on this.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="PsychiteTeaHigh"]/stages/li[1]</xpath>
             <value>
-              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work through the night on this.</description>
+              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work two shifts on this.</description>
             </value>
           </nomatch>
         </li>
@@ -78115,7 +78115,7 @@
         <value>
           <li>
             <label>buzzing off the tea</label>
-            <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work through the night on this.</description>
+            <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work two shifts on this.</description>
           </li>
         </value>
       </match>
@@ -78125,7 +78125,7 @@
           <stages>
             <li>
               <label>buzzing off the tea</label>
-              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work through the night on this.</description>
+              <description>That brew hit me faster than I expected, and now I've got energy to spare. I could work two shifts on this.</description>
             </li>
           </stages>
         </value>
@@ -80856,13 +80856,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="SleptInHeat"]/stages/li[1]/description</xpath>
             <value>
-              <description>I baked in my own bunk all night, the air thick as an engine bay at noon. Can't we scrounge up a cooling unit?</description>
+              <description>I baked in my own bunk the whole time I slept, the air thick as an engine bay. Can't we scrounge up a cooling unit?</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="SleptInHeat"]/stages/li[1]</xpath>
             <value>
-              <description>I baked in my own bunk all night, the air thick as an engine bay at noon. Can't we scrounge up a cooling unit?</description>
+              <description>I baked in my own bunk the whole time I slept, the air thick as an engine bay. Can't we scrounge up a cooling unit?</description>
             </value>
           </nomatch>
         </li>
@@ -80875,7 +80875,7 @@
         <value>
           <li>
             <label>slept in the heat</label>
-            <description>I baked in my own bunk all night, the air thick as an engine bay at noon. Can't we scrounge up a cooling unit?</description>
+            <description>I baked in my own bunk the whole time I slept, the air thick as an engine bay. Can't we scrounge up a cooling unit?</description>
           </li>
         </value>
       </match>
@@ -80885,7 +80885,7 @@
           <stages>
             <li>
               <label>slept in the heat</label>
-              <description>I baked in my own bunk all night, the air thick as an engine bay at noon. Can't we scrounge up a cooling unit?</description>
+              <description>I baked in my own bunk the whole time I slept, the air thick as an engine bay. Can't we scrounge up a cooling unit?</description>
             </li>
           </stages>
         </value>
@@ -80976,13 +80976,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="SleptOutside"]/stages/li[1]/description</xpath>
             <value>
-              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth by morning.</description>
+              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth when I woke.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="SleptOutside"]/stages/li[1]</xpath>
             <value>
-              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth by morning.</description>
+              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth when I woke.</description>
             </value>
           </nomatch>
         </li>
@@ -80995,7 +80995,7 @@
         <value>
           <li>
             <label>slept outside</label>
-            <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth by morning.</description>
+            <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth when I woke.</description>
           </li>
         </value>
       </match>
@@ -81005,7 +81005,7 @@
           <stages>
             <li>
               <label>slept outside</label>
-              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth by morning.</description>
+              <description>I slept out under the open sky with nothing between me and the sand wind. No canopy, no walls — just grit in my teeth when I woke.</description>
             </li>
           </stages>
         </value>
@@ -82836,13 +82836,13 @@
           <match Class="PatchOperationReplace">
             <xpath>Defs/ThoughtDef[defName="WantToSleepWithSpouseOrLover"]/stages/li[1]/description</xpath>
             <value>
-              <description>I should be curled up next to my spouse or lover tonight, not staring at an empty bunk.</description>
+              <description>I should be curled up next to my spouse or lover, not staring at an empty bunk.</description>
             </value>
           </match>
           <nomatch Class="PatchOperationAdd">
             <xpath>Defs/ThoughtDef[defName="WantToSleepWithSpouseOrLover"]/stages/li[1]</xpath>
             <value>
-              <description>I should be curled up next to my spouse or lover tonight, not staring at an empty bunk.</description>
+              <description>I should be curled up next to my spouse or lover, not staring at an empty bunk.</description>
             </value>
           </nomatch>
         </li>
@@ -82855,7 +82855,7 @@
         <value>
           <li>
             <label>sleeping alone</label>
-            <description>I should be curled up next to my spouse or lover tonight, not staring at an empty bunk.</description>
+            <description>I should be curled up next to my spouse or lover, not staring at an empty bunk.</description>
           </li>
         </value>
       </match>
@@ -82865,7 +82865,7 @@
           <stages>
             <li>
               <label>sleeping alone</label>
-              <description>I should be curled up next to my spouse or lover tonight, not staring at an empty bunk.</description>
+              <description>I should be curled up next to my spouse or lover, not staring at an empty bunk.</description>
             </li>
           </stages>
         </value>
@@ -87386,13 +87386,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="RSW_AteChrysalideHeart"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load tonight.</description>
+                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load today.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="RSW_AteChrysalideHeart"]/stages/li[1]</xpath>
                   <value>
-                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load tonight.</description>
+                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load today.</description>
                   </value>
                 </nomatch>
               </li>
@@ -87405,7 +87405,7 @@
               <value>
                 <li>
                   <label>ate rancor heart</label>
-                  <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load tonight.</description>
+                  <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load today.</description>
                 </li>
               </value>
             </match>
@@ -87415,7 +87415,7 @@
                 <stages>
                   <li>
                     <label>ate rancor heart</label>
-                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load tonight.</description>
+                    <description>There's something in that meat working through me now — my hands feel steadier, my grip feels stronger. I could haul twice the load today.</description>
                   </li>
                 </stages>
               </value>
@@ -96873,13 +96873,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="BMT_GlintThought"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before sundown.</description>
+                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before I sleep.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="BMT_GlintThought"]/stages/li[1]</xpath>
                   <value>
-                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before sundown.</description>
+                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before I sleep.</description>
                   </value>
                 </nomatch>
               </li>
@@ -96892,7 +96892,7 @@
               <value>
                 <li>
                   <label>glint-charged</label>
-                  <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before sundown.</description>
+                  <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before I sleep.</description>
                 </li>
               </value>
             </match>
@@ -96902,7 +96902,7 @@
                 <stages>
                   <li>
                     <label>glint-charged</label>
-                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before sundown.</description>
+                    <description>That glint's got my blood moving. I feel like I could strip a whole wreck down before I sleep.</description>
                   </li>
                 </stages>
               </value>
@@ -105666,13 +105666,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="RotR_OLHostedMood"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>A roof and a quiet night, even if it's not ours to keep. Good while it lasted.</description>
+                    <description>A roof and a quiet sleep, even if it's not ours to keep. Good while it lasted.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="RotR_OLHostedMood"]/stages/li[1]</xpath>
                   <value>
-                    <description>A roof and a quiet night, even if it's not ours to keep. Good while it lasted.</description>
+                    <description>A roof and a quiet sleep, even if it's not ours to keep. Good while it lasted.</description>
                   </value>
                 </nomatch>
               </li>
@@ -105685,7 +105685,7 @@
               <value>
                 <li>
                   <label>brief shelter</label>
-                  <description>A roof and a quiet night, even if it's not ours to keep. Good while it lasted.</description>
+                  <description>A roof and a quiet sleep, even if it's not ours to keep. Good while it lasted.</description>
                 </li>
               </value>
             </match>
@@ -105695,7 +105695,7 @@
                 <stages>
                   <li>
                     <label>brief shelter</label>
-                    <description>A roof and a quiet night, even if it's not ours to keep. Good while it lasted.</description>
+                    <description>A roof and a quiet sleep, even if it's not ours to keep. Good while it lasted.</description>
                   </li>
                 </stages>
               </value>
@@ -108450,13 +108450,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="CACamping"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>good night under open sky</label>
+                    <label>good sleep under open sky</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="CACamping"]/stages/li[1]</xpath>
                   <value>
-                    <label>good night under open sky</label>
+                    <label>good sleep under open sky</label>
                   </value>
                 </nomatch>
               </li>
@@ -108483,7 +108483,7 @@
               <xpath>Defs/ThoughtDef[defName="CACamping"]/stages</xpath>
               <value>
                 <li>
-                  <label>good night under open sky</label>
+                  <label>good sleep under open sky</label>
                   <description>Bedded down out on the sand with the crew around me, no walls, no roof, just the stars and the fire. Can't remember the last time I felt this free.</description>
                 </li>
               </value>
@@ -108493,7 +108493,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>good night under open sky</label>
+                    <label>good sleep under open sky</label>
                     <description>Bedded down out on the sand with the crew around me, no walls, no roof, just the stars and the fire. Can't remember the last time I felt this free.</description>
                   </li>
                 </stages>
@@ -111606,13 +111606,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="FailedHookupAttemptOnMe"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Wasn't interested tonight and had to say so plain. Hope it doesn't sour things between us.</description>
+                    <description>Wasn't interested and had to say so plain. Hope it doesn't sour things between us.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="FailedHookupAttemptOnMe"]/stages/li[1]</xpath>
                   <value>
-                    <description>Wasn't interested tonight and had to say so plain. Hope it doesn't sour things between us.</description>
+                    <description>Wasn't interested and had to say so plain. Hope it doesn't sour things between us.</description>
                   </value>
                 </nomatch>
               </li>
@@ -111625,7 +111625,7 @@
               <value>
                 <li>
                   <label>turned down a hookup</label>
-                  <description>Wasn't interested tonight and had to say so plain. Hope it doesn't sour things between us.</description>
+                  <description>Wasn't interested and had to say so plain. Hope it doesn't sour things between us.</description>
                 </li>
               </value>
             </match>
@@ -111635,7 +111635,7 @@
                 <stages>
                   <li>
                     <label>turned down a hookup</label>
-                    <description>Wasn't interested tonight and had to say so plain. Hope it doesn't sour things between us.</description>
+                    <description>Wasn't interested and had to say so plain. Hope it doesn't sour things between us.</description>
                   </li>
                 </stages>
               </value>
@@ -122501,13 +122501,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Alcohol_MildAbstinence"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Alcohol_MildAbstinence"]/stages/li[1]</xpath>
                   <value>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </value>
                 </nomatch>
               </li>
@@ -122520,7 +122520,7 @@
               <value>
                 <li>
                   <label>had a little drink</label>
-                  <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                  <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                 </li>
               </value>
             </match>
@@ -122530,7 +122530,7 @@
                 <stages>
                   <li>
                     <label>had a little drink</label>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </li>
                 </stages>
               </value>
@@ -122564,13 +122564,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Alcohol_MildAbstinence"]/stages/li[2]/description</xpath>
                   <value>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Alcohol_MildAbstinence"]/stages/li[2]</xpath>
                   <value>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </value>
                 </nomatch>
               </li>
@@ -122583,7 +122583,7 @@
               <value>
                 <li>
                   <label>had a little drink</label>
-                  <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                  <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                 </li>
               </value>
             </match>
@@ -122593,7 +122593,7 @@
                 <stages>
                   <li>
                     <label>had a little drink</label>
-                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come dawn watch.</description>
+                    <description>Just a swallow of the still-brew, nothing serious. Still, my head's a bit soft and I know I'll pay for it come next watch.</description>
                   </li>
                 </stages>
               </value>
@@ -123194,13 +123194,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Aurora_Amazing"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Color bled clear across the whole night sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
+                    <description>Color bled clear across the whole dark sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Aurora_Amazing"]/stages/li[1]</xpath>
                   <value>
-                    <description>Color bled clear across the whole night sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
+                    <description>Color bled clear across the whole dark sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
                   </value>
                 </nomatch>
               </li>
@@ -123213,7 +123213,7 @@
               <value>
                 <li>
                   <label>the sky lit up</label>
-                  <description>Color bled clear across the whole night sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
+                  <description>Color bled clear across the whole dark sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
                 </li>
               </value>
             </match>
@@ -123223,7 +123223,7 @@
                 <stages>
                   <li>
                     <label>the sky lit up</label>
-                    <description>Color bled clear across the whole night sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
+                    <description>Color bled clear across the whole dark sky, green and violet over the dunes. I stood out there longer than I should have, just watching.</description>
                   </li>
                 </stages>
               </value>
@@ -125321,13 +125321,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_ExhilaratingOrgy"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>unforgettable night together</label>
+                    <label>unforgettable hours together</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_ExhilaratingOrgy"]/stages/li[1]</xpath>
                   <value>
-                    <label>unforgettable night together</label>
+                    <label>unforgettable hours together</label>
                   </value>
                 </nomatch>
               </li>
@@ -125354,7 +125354,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_ExhilaratingOrgy"]/stages</xpath>
               <value>
                 <li>
-                  <label>unforgettable night together</label>
+                  <label>unforgettable hours together</label>
                   <description>Masks on, nothing else, the whole camp lost itself for a while. My body's still humming from it.</description>
                 </li>
               </value>
@@ -125364,7 +125364,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>unforgettable night together</label>
+                    <label>unforgettable hours together</label>
                     <description>Masks on, nothing else, the whole camp lost itself for a while. My body's still humming from it.</description>
                   </li>
                 </stages>
@@ -126344,13 +126344,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_GloriousBonfire"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a night.</description>
+                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a while.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_GloriousBonfire"]/stages/li[1]</xpath>
                   <value>
-                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a night.</description>
+                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a while.</description>
                   </value>
                 </nomatch>
               </li>
@@ -126363,7 +126363,7 @@
               <value>
                 <li>
                   <label>glorious bonfire</label>
-                  <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a night.</description>
+                  <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a while.</description>
                 </li>
               </value>
             </match>
@@ -126373,7 +126373,7 @@
                 <stages>
                   <li>
                     <label>glorious bonfire</label>
-                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a night.</description>
+                    <description>The whole crew crowded round that fire and for once nobody was watching the horizon. We were just people, together, for a while.</description>
                   </li>
                 </stages>
               </value>
@@ -126470,13 +126470,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_GoodBonfire"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good night, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_GoodBonfire"]/stages/li[1]</xpath>
                   <value>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good night, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
                   </value>
                 </nomatch>
               </li>
@@ -126489,7 +126489,7 @@
               <value>
                 <li>
                   <label>good bonfire</label>
-                  <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good night, simple as that.</description>
+                  <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
                 </li>
               </value>
             </match>
@@ -126499,7 +126499,7 @@
                 <stages>
                   <li>
                     <label>good bonfire</label>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good night, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
                   </li>
                 </stages>
               </value>
@@ -126644,13 +126644,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_GotSomeLovin"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>got some company last night</label>
+                    <label>got some company</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_GotSomeLovin"]/stages/li[1]</xpath>
                   <value>
-                    <label>got some company last night</label>
+                    <label>got some company</label>
                   </value>
                 </nomatch>
               </li>
@@ -126677,7 +126677,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_GotSomeLovin"]/stages</xpath>
               <value>
                 <li>
-                  <label>got some company last night</label>
+                  <label>got some company</label>
                   <description>Nothing clears the head like sharing a bunk for an hour. Feeling better for it today.</description>
                 </li>
               </value>
@@ -126687,7 +126687,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>got some company last night</label>
+                    <label>got some company</label>
                     <description>Nothing clears the head like sharing a bunk for an hour. Feeling better for it today.</description>
                   </li>
                 </stages>
@@ -126722,13 +126722,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_GrotesqueOrgy"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>You picture something else entirely when people talk about a night like that. This was the opposite, and I can't unsee it.</description>
+                    <description>You picture something else entirely when people talk about a time like that. This was the opposite, and I can't unsee it.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_GrotesqueOrgy"]/stages/li[1]</xpath>
                   <value>
-                    <description>You picture something else entirely when people talk about a night like that. This was the opposite, and I can't unsee it.</description>
+                    <description>You picture something else entirely when people talk about a time like that. This was the opposite, and I can't unsee it.</description>
                   </value>
                 </nomatch>
               </li>
@@ -126741,7 +126741,7 @@
               <value>
                 <li>
                   <label>that gathering was rough to look at</label>
-                  <description>You picture something else entirely when people talk about a night like that. This was the opposite, and I can't unsee it.</description>
+                  <description>You picture something else entirely when people talk about a time like that. This was the opposite, and I can't unsee it.</description>
                 </li>
               </value>
             </match>
@@ -126751,7 +126751,7 @@
                 <stages>
                   <li>
                     <label>that gathering was rough to look at</label>
-                    <description>You picture something else entirely when people talk about a night like that. This was the opposite, and I can't unsee it.</description>
+                    <description>You picture something else entirely when people talk about a time like that. This was the opposite, and I can't unsee it.</description>
                   </li>
                 </stages>
               </value>
@@ -129998,13 +129998,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[1]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130017,7 +130017,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130027,7 +130027,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130061,13 +130061,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[2]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[2]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130080,7 +130080,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130090,7 +130090,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130124,13 +130124,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[3]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[3]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130143,7 +130143,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130153,7 +130153,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130187,13 +130187,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[4]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[4]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130206,7 +130206,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130216,7 +130216,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130250,13 +130250,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[5]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[5]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130269,7 +130269,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130279,7 +130279,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130313,13 +130313,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[6]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[6]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130332,7 +130332,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130342,7 +130342,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130376,13 +130376,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[7]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[7]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130395,7 +130395,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130405,7 +130405,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130439,13 +130439,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[8]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[8]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130458,7 +130458,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130468,7 +130468,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -130502,13 +130502,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[9]/description</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_Mood_DictatedByStars"]/stages/li[9]</xpath>
                   <value>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </value>
                 </nomatch>
               </li>
@@ -130521,7 +130521,7 @@
               <value>
                 <li>
                   <label>the sun favors me</label>
-                  <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                  <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                 </li>
               </value>
             </match>
@@ -130531,7 +130531,7 @@
                 <stages>
                   <li>
                     <label>the sun favors me</label>
-                    <description>Whatever's written in the sky tonight, it's written for me. I can feel my luck holding.</description>
+                    <description>Whatever's written in the sky, it's written for me. I can feel my luck holding.</description>
                   </li>
                 </stages>
               </value>
@@ -136157,13 +136157,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_SexyOrgy"]/stages/li[1]/label</xpath>
                   <value>
-                    <label>a night to remember</label>
+                    <label>a time to remember</label>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_SexyOrgy"]/stages/li[1]</xpath>
                   <value>
-                    <label>a night to remember</label>
+                    <label>a time to remember</label>
                   </value>
                 </nomatch>
               </li>
@@ -136190,7 +136190,7 @@
               <xpath>Defs/ThoughtDef[defName="VME_SexyOrgy"]/stages</xpath>
               <value>
                 <li>
-                  <label>a night to remember</label>
+                  <label>a time to remember</label>
                   <description>We gave ourselves over to each other, no pretense about it. Feels good just thinking back on it.</description>
                 </li>
               </value>
@@ -136200,7 +136200,7 @@
               <value>
                 <stages>
                   <li>
-                    <label>a night to remember</label>
+                    <label>a time to remember</label>
                     <description>We gave ourselves over to each other, no pretense about it. Feels good just thinking back on it.</description>
                   </li>
                 </stages>
@@ -140285,13 +140285,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VFET_Encouraging"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>A few ideas actually landed tonight. I think we're onto something worth trying.</description>
+                    <description>A few ideas actually landed today. I think we're onto something worth trying.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VFET_Encouraging"]/stages/li[1]</xpath>
                   <value>
-                    <description>A few ideas actually landed tonight. I think we're onto something worth trying.</description>
+                    <description>A few ideas actually landed today. I think we're onto something worth trying.</description>
                   </value>
                 </nomatch>
               </li>
@@ -140304,7 +140304,7 @@
               <value>
                 <li>
                   <label>good talk around the fire</label>
-                  <description>A few ideas actually landed tonight. I think we're onto something worth trying.</description>
+                  <description>A few ideas actually landed today. I think we're onto something worth trying.</description>
                 </li>
               </value>
             </match>
@@ -140314,7 +140314,7 @@
                 <stages>
                   <li>
                     <label>good talk around the fire</label>
-                    <description>A few ideas actually landed tonight. I think we're onto something worth trying.</description>
+                    <description>A few ideas actually landed today. I think we're onto something worth trying.</description>
                   </li>
                 </stages>
               </value>
@@ -140411,13 +140411,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VFET_Inspiring"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>The talk around the fire tonight had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
+                    <description>The talk around the fire had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VFET_Inspiring"]/stages/li[1]</xpath>
                   <value>
-                    <description>The talk around the fire tonight had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
+                    <description>The talk around the fire had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
                   </value>
                 </nomatch>
               </li>
@@ -140430,7 +140430,7 @@
               <value>
                 <li>
                   <label>close to something big</label>
-                  <description>The talk around the fire tonight had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
+                  <description>The talk around the fire had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
                 </li>
               </value>
             </match>
@@ -140440,7 +140440,7 @@
                 <stages>
                   <li>
                     <label>close to something big</label>
-                    <description>The talk around the fire tonight had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
+                    <description>The talk around the fire had real weight to it. I can feel we're right on the edge of a breakthrough.</description>
                   </li>
                 </stages>
               </value>
@@ -140537,13 +140537,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VFET_Uninspiring"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the evening.</description>
+                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the time.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VFET_Uninspiring"]/stages/li[1]</xpath>
                   <value>
-                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the evening.</description>
+                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the time.</description>
                   </value>
                 </nomatch>
               </li>
@@ -140556,7 +140556,7 @@
               <value>
                 <li>
                   <label>gathering had no spark</label>
-                  <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the evening.</description>
+                  <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the time.</description>
                 </li>
               </value>
             </match>
@@ -140566,7 +140566,7 @@
                 <stages>
                   <li>
                     <label>gathering had no spark</label>
-                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the evening.</description>
+                    <description>A few new ideas got tossed around the fire, but none of them had real weight. At least it passed the time.</description>
                   </li>
                 </stages>
               </value>

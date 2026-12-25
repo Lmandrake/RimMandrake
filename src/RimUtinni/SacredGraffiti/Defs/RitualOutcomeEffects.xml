@@ -42,7 +42,7 @@
       <li>
         <label>Watched Over</label>
         <chance>0.6</chance>
-        <description>The rite pleased the Unmaskable. His mark is found on a wall come morning.</description>
+        <description>The rite pleased the Unmaskable. His mark is found on a wall when the clan wakes.</description>
         <positivityIndex>1</positivityIndex>
       </li>
     </outcomeChances>

@@ -96,7 +96,7 @@
           <inSignal>krayt.Destroyed</inSignal>
           <map>$map</map>
           <letterLabel TKey="LetterLabelKraytDenCleared">The den is cleared</letterLabel>
-          <letterText TKey="LetterTextKraytDenCleared">The greater krayt is dead and the stone is quiet. The den is a cave now: cool, dry, with a drip somewhere in the dark. Nothing in it will spoil.\n\nThe tribes and the Jawa crew will hear by nightfall.</letterText>
+          <letterText TKey="LetterTextKraytDenCleared">The greater krayt is dead and the stone is quiet. The den is a cave now: cool, dry, with a drip somewhere in the dark. Nothing in it will spoil.\n\nThe tribes and the Jawa crew will hear before the day is out.</letterText>
         </li>
         <li Class="QuestNode_GiveRewards">
           <inSignal>krayt.Destroyed</inSignal>

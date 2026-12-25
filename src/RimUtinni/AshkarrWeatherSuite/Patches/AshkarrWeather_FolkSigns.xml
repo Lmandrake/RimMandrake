@@ -41,7 +41,7 @@
     <match Class="PatchOperationReplace">
       <xpath>Defs/WeatherDef[defName="Clear"]/description</xpath>
       <value>
-        <description>A clear day. No penalties or modifiers. Folk sign: a still, colorless sky this close to the terminator rarely holds past nightfall — the old scavengers call a clear dayside sky "borrowed."</description>
+        <description>A clear day. No penalties or modifiers. Folk sign: a still, colorless sky this close to the terminator rarely holds for long — the old scavengers call a clear dayside sky "borrowed."</description>
       </value>
     </match>
   </Operation>

@@ -105,7 +105,7 @@
     <questDescriptionRules>
       <rulesStrings>
         <li>questDescription->[cartelFaction_name] controls the door off-world and the water on the way to it. [target_nameDef], of [siteFaction_name], owes them a debt and will not pay. The Cartel wants it closed — how is your business.
-\n\nThree ways to close it: hand the Cartel the silver yourself (roughly [payAmount_money]); go to [target_pronoun]'s outpost and settle it in the open, at the cost of [siteFaction_name]'s goodwill; or carry an ollathrix egg in and leave it somewhere undetected. It hatches in the night. No one need ever know how [target_nameDef] died — except you.</li>
+\n\nThree ways to close it: hand the Cartel the silver yourself (roughly [payAmount_money]); go to [target_pronoun]'s outpost and settle it in the open, at the cost of [siteFaction_name]'s goodwill; or carry an ollathrix egg in and leave it somewhere undetected. It hatches while the house sleeps. No one need ever know how [target_nameDef] died — except you.</li>
       </rulesStrings>
     </questDescriptionRules>
 

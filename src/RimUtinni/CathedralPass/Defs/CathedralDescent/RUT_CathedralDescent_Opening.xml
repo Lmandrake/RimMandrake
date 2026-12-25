@@ -40,7 +40,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Since the choice in the deep was made, the Utinni has kept one receiver turned to a frequency no one aboard can hear. This morning she put a mark on the map, out on the flats: a seam in the plates where the ground has opened onto a stair.\n\nNothing on the surface opened it. It is wide enough to drive a crawler down, and it goes down a long way. Every screen aboard carries the same mark now, and the hatches nearest the ramp have stood open since dawn.\n\nThe machines down there walk their own rounds. Let them. Walk the stair to the bottom.</li>
+        <li>questDescription->Since the choice in the deep was made, the Utinni has kept one receiver turned to a frequency no one aboard can hear. Today it put a mark on the map, out on the flats: a seam in the plates where the ground has opened onto a stair.\n\nNothing on the surface opened it. It is wide enough to drive a crawler down, and it goes down a long way. Every screen aboard carries the same mark now, and the hatches nearest the ramp have stood open ever since.\n\nThe machines down there walk their own rounds. Let them. Walk the stair to the bottom.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

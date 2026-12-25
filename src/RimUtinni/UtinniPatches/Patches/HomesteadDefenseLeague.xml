@@ -77,7 +77,7 @@
         <li Class="PatchOperationReplace">
           <xpath>/Defs/FactionDef[defName="OutlanderCivil"]/description</xpath>
           <value>
-            <description>The most numerous and least centralised faction on the world — farmers on the dry flats, living off whatever their vaporators pull out of the night air.\n\nDecent, tired, and badly armed. They defend wells and they do not come looking for anyone.</description>
+            <description>The most numerous and least centralised faction on the world — farmers on the dry flats, living off whatever their vaporators pull out of the air.\n\nDecent, tired, and badly armed. They defend wells and they do not come looking for anyone.</description>
           </value>
         </li>
 
