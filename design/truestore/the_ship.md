@@ -11,9 +11,12 @@ What is true now, on 2026-12-24, after his words of 8:06 PM PST that day: "This 
 - The clan stole it as "an ancient vessel rusting" in a Hutt scrap yard. [OWNER:13246]
 - Its old masters called it the Cradle, "Kolyska in their long dead tongue". The Narrator knows that name. [CANON:1832-1841]
 - To the Rakatans it is one of their colonizer ships. A woken war child, once he can be spoken with, asks "why are you flying around one of our ancient colonizer ships?" The original makers would say: "Thieves who have stolen our vessel, surrender as slaves or be destroyed." [SAID:1636]
+- The woken war children come back at last to take the Utinni "as a vestige of their former power in this new world", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, "The Reclamation", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]
 - OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were "The SHIP was terraforming". His words of 2026-12-24 are "factory ship" (8:06 PM) and "ancient colonizer ships" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]
 - BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]
 - PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]
+- BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:57-61] [CANON:107]
+- PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:60-61]
 
 ## The mind
 
@@ -21,7 +24,7 @@ What is true now, on 2026-12-24, after his words of 8:06 PM PST that day: "This 
 - "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1930-1936]
 - The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1832-1837]
 - The ship can "feel" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]
-- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2164-2169]
+- The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2174-2179]
 - PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]
 - PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. "The Cradle-Mind" is the crew's name for the thing in the walls. [SHIP:35-41]
 - PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]
@@ -43,7 +46,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 
 ## The factory, its pieces and their repair
 
-- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2096-2098]
+- The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2106-2108]
 - To repair broken machinery "to its glory" is "MUCH easier than building from scratch, and about all the Jawa can do". [OWNER:10289]
 - A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]
 - Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283]
@@ -51,15 +54,15 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]
 - The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first; how the two meet is open. [OWNER:140] [OWNER:13403]
 - The factory ship can perhaps forge some of the great metals itself. [OWNER:252]
-- The order in which the modules wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." [CANON:2101-2103]
-- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2104-2105]
+- The order in which the modules wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." [CANON:2111-2113]
+- PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2114-2115]
 - OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
 
 ## What the ship remembers
 
 - The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1930-1936]
-- The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, "much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold". [CANON:2074-2080]
-- The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is "an incomplete record that must be restored through trial, error, and testing". [CANON:2080-2085]
+- The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, "much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold". [CANON:2084-2090]
+- The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is "an incomplete record that must be restored through trial, error, and testing". [CANON:2090-2095]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - OPEN, his to design: what the ship or the Narrator remembers when a factory piece comes home. [OWNER:13403]
 - PROPOSED: the ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]
@@ -71,6 +74,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]
 - The lights can go fully black with a small writhing motion left, so that it reads as meant and not as a power cut. [XWORDS:72]
 - A landing is a moment of reset: of thought on what was left behind and where the clan now is. [XWORDS:74]
+- Some living bolts of the Rust Cathedral may stay on the ship, where its Rakatan systems keep them alive: "almost like external hull pets", proof against all weather and many kinds of damage. In secret the Cathedral hears through them, and the ship realizes it. One of the gods in time tells the Jawa, who then have a dilemma: "remove it (and anger the Cathedral) or leave it (and be spied upon)." [OWNER:192]
 - PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]
 - PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:122]
 - PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:123-124]
@@ -126,3 +130,4 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | LASERS | `design/Jawa/worldbuilding/ship_legacy_armoury.md` |
 | WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
+| RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |

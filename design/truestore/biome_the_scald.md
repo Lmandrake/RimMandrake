@@ -1,6 +1,6 @@
 # The Scald, the boiling sea
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -34,6 +34,8 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 - The Scald is the floor of a whole boiling ocean, and the crew is immersed in it: outside the ship or a sealed room, everything burns. On every sea floor the crew stands under a sea, in its liquid, never in open air. [TERMINALBIOMESANSWERS:4-5]
 - A sealed suit with a helmet gives air on the sea floors. Without one a person drowns in minutes. Peoples who breathe water need none. [TERMINALBIOMESANSWERS:6]
 - Pools of boiling water belong to the Scald's shore. Each of the four seas has a shore with rules of its own. [TERMINALBIOMESANSWERS:7-8]
+- On the shore the steam sets the clock and the pools are the prize (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]
+- PROPOSED (the design of the shores): about every fourth day the steam lifts for half a day to a day. Each boiling pool has a cool ring and is of one kind that can be told by eye: one cooks food, the ring of one eases sore and wounded bodies, one gives pigment, one hides a wreck. The water burns worse than the steam. [SHORES:13-21]
 - Alien macro life lives in the boil itself. [OWNER:4328]
 
 ## Keys
@@ -47,3 +49,4 @@ The mind of the Rust Cathedral is cooled through this sea; see `biome_rust_cathe
 | TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
+| SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |

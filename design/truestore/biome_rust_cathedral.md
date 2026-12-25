@@ -1,6 +1,6 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
@@ -24,6 +24,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The Keeper has no explanation: only rules and strange behaviour that can be learned and bargained with, more hostile as the hum grows worse. The user praised it. [WALK:17] [WALK:20]
 - The living bolts dance on the ground in strange patterns. On the ship they are almost like pets of the outer hull, each the size of a little button. [WALK:17] [WORDS:19-20]
+- "living bolts tend to gravitate around what they don't like." So a crew can read from the bolts what offends the place. A bolt that stays on the ship is an ear of the Cathedral (`the_ship.md`, "What marks the ship"). [OWNER:7358]
 - The giant is a massive mining droid, the Borehulk: more a digging tank with drill and scoop. It is not very intelligent, absurdly armoured and strong, and peaceful. [WORDS:17-18] [WALK:17]
 - Interlock doors are a puzzle element. [WALK:24]
 
@@ -39,6 +40,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - It never told anyone the secret of the urns. [HISTORY:158-160]
 - It tolerates the player's Jawa only because their ship vouches for them. The ship alone knows that the mind is there: the ship hears it on Rakatan frequencies that nobody else listens to. The mind mistrusts the ship too. [HISTORY:164-171]
 - Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]
+- The descent is "a plot point not a true dungeon. A setting." It leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]
+- A crew gains its pleasure "by helping the free droids that have become its favored pets." [SAID:1630]
+- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1910-1926]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 
 ## What a crew takes away
@@ -69,3 +73,6 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | THIRD | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md` |
 | HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| CANON | `infrastructure/state/canon.yml` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

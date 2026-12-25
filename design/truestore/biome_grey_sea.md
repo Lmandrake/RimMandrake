@@ -1,6 +1,6 @@
 # The Grey Sea
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What is true of all four seas is in `biomes_overview.md`.
 
 ## The place
 
@@ -8,6 +8,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Its floor is a wonderland of odd pillars and formations. [DESIGN:53-54]
 - The Grey Sea crystallizes the hull of the landed ship and freezes its doors shut. [WORDS:36]
 - Brine Elders live only in the Grey Sea, one on each tile of it. [WORDS:37]
+- On its shore salt grows on everything, and the domes hold things (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]
+- PROPOSED (the design of the shores): salt grows on whatever stands still in the wind, a sleeper too, who wakes stiff and never dead; a person who works or walks does not crust. Each dome grew round something: a crate, a beast, a person, a machine. [SHORES:33-38]
 - PROPOSED (the design of 2026-11-18): it is a salt sea with no way out, shrinking, and all that it holds settles to the bottom. Salt falls through the water like snow, and pools of heavier brine lie in the hollows with their own surfaces and shores. Everything that enters dies, and everything that dies there keeps: what holds still is jacketed in crystal and stands for good, the losses of the war among it. Stillness is death. Two animals own the place: something enormous and crusted that moves between the pillars in a temper, and a skeletal thing the size of a person that watches. [DESIGN:53-60] [DESIGN:63-65] [DESIGN:67-68]
 
 ## What a crew takes away
@@ -49,3 +51,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | GREYDIGEST | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Grey.md` |
 | GDROP | `design/Jawa/worldbuilding/biomes/the_grey_deep_content_2026-09-26.md` |
 | GDANGER | `design/Jawa/worldbuilding/biomes/the_grey_deep_danger_floor_pass_2026-09-27.md` |
+| TERMINALBIOMESANSWERS | `/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md` |
+| SHORES | `/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md` |

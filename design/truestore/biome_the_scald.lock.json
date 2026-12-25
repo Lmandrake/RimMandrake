@@ -252,6 +252,36 @@
    }
   },
   {
+   "statement": "On the shore the steam sets the clock and the pools are the prize (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:8": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "   Then on the card of about 11:25 AM PST: the Scald shore \"Both\" (the steam sets the clock; the pools are the prize); the Twilight shore \"Both of the first two.\" (the wind brings gifts; the glowing tide); the Grey shore \"Both\" (salt grows on everything; the domes hold things). The Chill shore keeps its pump and its listener. Design page: `DIGEST_Shores.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of the shores): about every fourth day the steam lifts for half a day to a day. Each boiling pool has a cool ring and is of one kind that can be told by eye: one cooks food, the ring of one eases sore and wounded bodies, one gives pigment, one hides a wreck. The water burns worse than the steam. [SHORES:13-21]",
+   "sources": {
+    "SHORES:13-21": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md",
+     "text": [
+      "- **When.** Steam sickens whoever is out without protection. About every fourth day it lifts for half a day to a day: then the crew",
+      "  races out. The numbers and the gear are on `DIGEST_Scald.md`, \"Steam on the beach\". Say in plain sight that it is thinning, before it lifts.",
+      "- **Where.** Boiling pools stand on the shore, each with its cool ring (`RM_ScaldMargin`). Each pool is one of four kinds, and a player",
+      "  can tell them apart by eye [pick for the idea; details default]:",
+      "  - a cooking pool: raw food lowered in comes out cooked, with no fuel;",
+      "  - a healing pool: its ring eases sore and wounded bodies (\"it hurts nicely\"); it is not the bathing rite, which stays off;",
+      "  - a pigment pool: a rim of crowncarpet to scrape;",
+      "  - a wreck pool: something of metal under thurlsponge, to be hauled out of water that burns.",
+      "- Nobody drinks it. The water burns worse than the steam. Three to five pools on a map, at least two kinds [default]."
+     ]
+    }
+   }
+  },
+  {
    "statement": "Alien macro life lives in the boil itself. [OWNER:4328]",
    "sources": {
     "OWNER:4328": {

@@ -421,9 +421,9 @@
    }
   },
   {
-   "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:206-211]",
+   "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:207-212]",
    "sources": {
-    "CONCEAL:206-211": {
+    "CONCEAL:207-212": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
@@ -437,9 +437,9 @@
    }
   },
   {
-   "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:210-211]",
+   "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:211-212]",
    "sources": {
-    "CONCEAL:210-211": {
+    "CONCEAL:211-212": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  offworld... for the right price. But it won't feel very good. Something",
@@ -449,9 +449,9 @@
    }
   },
   {
-   "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:206-210] [CONCEAL:214]",
+   "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:207-211] [CONCEAL:215]",
    "sources": {
-    "CONCEAL:206-210": {
+    "CONCEAL:207-211": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
@@ -461,7 +461,7 @@
       "  offworld... for the right price. But it won't feel very good. Something"
      ]
     },
-    "CONCEAL:214": {
+    "CONCEAL:215": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  posture, a **priced Hutt extraction window** that is a real campaign ending,"
@@ -602,7 +602,7 @@
    }
   },
   {
-   "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:206-210]",
+   "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:207-211]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
@@ -616,7 +616,7 @@
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
      ]
     },
-    "CONCEAL:206-210": {
+    "CONCEAL:207-211": {
      "file": "design/Jawa/cathedral_concealment_arc_spec.md",
      "text": [
       "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",

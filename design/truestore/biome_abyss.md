@@ -1,11 +1,13 @@
 # The Abyss
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. How the Dark hides a ship from the search is in `the_game.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. How the Dark hides a ship from the search is in `the_game.md`.
 
 ## The place
 
 - The user's line for it: "The dark is a palpable tide that protects you yet conceals terrors close by. Wonders emerge just as often for moments of transcendent beauty, only to twist into nightmares just as swiftly. You fear staying here too long will find the source of the nightmares themselves." [DESIGN:59-61]
 - To hide the ship from pursuit is a big matter in this game, and the Abyss is the place for it. The Dark conceals very well, but nothing stops the search for good. [WORDS:9-11]
+- At the landing the country is black far away and dim near the ship: the crew can settle in at once and still has a dark country to explore (his card of 2026-12-24). [ANSWERS:7]
+- PROPOSED (the design that follows his card): the dim ground reaches 14 cells from the hull at first and frays into the black over several cells, never as a circle. Ground that the crew has come to know stays dim. [BARS:48-55]
 - Probe droids still come, and must be avoided. Ordinary work is safe between searches; work in the open is dangerous while a probe passes. [WORDS:12-14]
 - Wonder draws the crew out: beauty offers something worth the approach, and then leaves them exposed when the darkness returns. Shelter stays worth choosing. [DESIGN:79-80]
 - The longer a crew stays, the more often danger comes: close threats and frightening reversals leave fewer peaceful stretches, which is the practical reason to leave. [WORDS:17-18]
@@ -40,3 +42,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | UMBRA | `design/Jawa/worldbuilding/biomes/the_propane_lakes.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Abyss/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Abyss/ANSWERS.md` |
+| BARS | `/home/mandrake/hansolo/concepts/Abyss/BARS.md` |

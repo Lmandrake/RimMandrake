@@ -48,6 +48,17 @@
    }
   },
   {
+   "statement": "The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, \"The wind\", has the rule. [OWNER:13391]",
+   "sources": {
+    "OWNER:13391": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Wind → The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"event\":\"note\",\"text\":\"card question 4 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"Wind direction, for the whole planet. No lore page says which way the wind blows. The wind study you ordered on Dec 22 finds that on the day side it blows toward the point under the sun. If that becomes lore, every dune walks sunward, and the kind of dune tells a crew how near the sun they are. Should the ground wind blow toward the sun?\",\"header\":\"Wind\",\"answer\":\"The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"picked\":[],\"his_words\":\"The winds point inward on average but there are gusty variations and storms that change it temporarily.\",\"others\":[\"Yes, everywhere on the day side (Recommended)\",\"No, each map keeps its own direction\",\"Only in the dune country\"]}]},\"ts\":\"2026-12-24T09:38:25Z\",\"tsn\":1798105105252880069}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]",
    "sources": {
     "WORDS:9": {

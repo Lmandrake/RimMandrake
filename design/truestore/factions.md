@@ -1,6 +1,6 @@
 # The thirteen factions
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The player's own clan is in `jawa_clan.md`; the Rakata and the Forgotten Arsenal are in `deep_history.md`; the Rust Cathedral is in `biome_rust_cathedral.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The player's own clan is in `jawa_clan.md`; the Rakata and the Forgotten Arsenal are in `deep_history.md`; the Rust Cathedral is in `biome_rust_cathedral.md`. Other pages: `INDEX.md`.
 
 ## All of them
 
@@ -102,6 +102,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
 - At the Ashfall Research Base, which is inside the Spire, they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
 - They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]
+- Their head is Director Ko Saiyan. The Director's species is an open case (`OPEN_CONFLICTS.md`, "The species of the Director of the Helix"). [ROSTER:126]
+- What they sell to a clan in their favour is changes to the body, a ladder of eight steps called the Ascendant Ladder: growth vats, xenogermination, fertility procedures, biosculpting, the neural supercharger, gene processing, archogenetics, bioregeneration. [TECH:188] [LADDER:98-104]
+- On 2026-11-16 he put the trade of the Helix off: "Defer Helix trade to next version." His words of 2026-12-23, for every mod, are newer and end such a wait: "Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now." [OWNER:8523] [QANSWERS:10]
 
 ## The Blackstar Company
 
@@ -179,3 +182,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | PWORDS | `/home/mandrake/hansolo/concepts/Pyrelands/WORDS.md` |
 | TECH | `design/Jawa/worldbuilding/faction_tech_alignment.md` |
 | UNWANTED | `design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md` |
+| ROSTER | `design/Jawa/worldbuilding/faction_world_spec.md` |
+| LADDER | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |

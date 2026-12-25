@@ -86,6 +86,52 @@
    }
   },
   {
+   "statement": "On its shore the pump has a listener: the loud pumping stirs a creature of the lake, \"seen moving around the lake as a submerged V-shaped wake trailing around, just to add suspense\". [TERMINALBIOMESANSWERS:8] [DESIGN:339-342]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:8": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "   Then on the card of about 11:25 AM PST: the Scald shore \"Both\" (the steam sets the clock; the pools are the prize); the Twilight shore \"Both of the first two.\" (the wind brings gifts; the glowing tide); the Grey shore \"Both\" (salt grows on everything; the domes hold things). The Chill shore keeps its pump and its listener. Design page: `DIGEST_Shores.md`."
+     ]
+    },
+    "DESIGN:339-342": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "12. **The wake** (beach). *On screen:* hoses run across black ice, pumps thudding, and a V of parted fuel coming",
+      "    over the mirror toward the hose. His ruling: *\"it should be seen moving around the lake as a submerged V-shaped",
+      "    wake trailing around, just to add suspense... the loud pumping agitates them.\"* The crew kills the pump and",
+      "    runs; the pipe is what gets bitten."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It comes \"Not guaranteed, but often\", and only while a pump runs loud. \"Stop pumping and withdraw\": its approach can be seen in time for the crew to get clear, while the pipe and the gear left out stay at risk. [DESIGN:377-378] [DESIGN:285-287] [DESIGN:446]",
+   "sources": {
+    "DESIGN:377-378": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- **The lake creature,** at the beach, when the pumps run. *\"Not guaranteed, but often... NOT the reason the",
+      "  propane lake is there, they just dwell within it.\"* Its home in today's build is `UNSETTLED`: it was taken off"
+     ]
+    },
+    "DESIGN:285-287": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "- *The price.* His three answers of 2026-11-10 for the shore are the three things a fuel stop here has to be.",
+      "  The stop itself: *\"A dangerous place worth exploring.\"* The lake creature: *\"Stop pumping and withdraw. Noticing",
+      "  its approach offers a useful withdrawal window for the crew, while exposed equipment and pipe remain at risk.\"*"
+     ]
+    },
+    "DESIGN:446": {
+     "file": "design/concepts/TerminalBiomes/TheChill_design.md",
+     "text": [
+      "| Pumping draws the lake creature, with warning enough to stop and get people clear; the pipe may be lost. | A pump left running and a pump stopped at the first sign of the wake. | A silent pump on the same lake draws nothing. |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): at the point of the planet farthest from the sun, the haze of hydrocarbons has pooled into one lake of liquid propane, the planet's fuel tank. From the beach it is a black mirror under the strongest aurora in the world; from inside it is clear as water. Water here is a mineral: ice is the bedrock, wax is flesh, and fuel is the water. [DESIGN:56-60] [DESIGN:66-67]",
    "sources": {
     "DESIGN:56-60": {

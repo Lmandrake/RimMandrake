@@ -196,6 +196,19 @@
    }
   },
   {
+   "statement": "PROPOSED (the build's own pick of 2026-12-24; the question waits for him): the hull is every wall and door in the outer line of the ship. The hunters go round it to bare deck, and a ship with hull or doors on every outer cell is never touched. [SIQ:8-10]",
+   "sources": {
+    "SIQ:8-10": {
+     "file": "/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/outbox/questions.md",
+     "text": [
+      "3. **Should the hunters also claw a ship whose hull stands on the rim of its deck?** You picked \"They slowly claw the deck\". Since 0.2.7 they",
+      "   go round the ship to any bare plate and tear there, and they bite away a fence. A ship with hull or doors on every outer cell is never",
+      "   touched. (a) Leave it: the hull is the answer to them. (b) They tear at the hull too, slower still."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]",
    "sources": {
     "CARDB:5": {

@@ -1,6 +1,6 @@
 # Biomes: what is true of all of them
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome has its own page, named in `INDEX.md`. The planet, its sun and the run from day to night are in `the_world.md`; the search from orbit and what hides a ship are in `the_game.md`; fuel is in `trade_fuel_and_water.md`; creatures are in `creatures.md`.
 
 ## How many, and what counts as one
 
@@ -38,6 +38,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Rivers end where they end. Many branches die in a dead salt plain, or in a tiny pool of brine if the branch was big when it died. Even the Grey Sea has begun to turn into a salt flat. [DEFINITION:294-297]
 - Nothing that a bottom river takes is lost: everything ends at the sink. The edge of the river is a warning that a person can walk out of; the middle takes him. [RIVER:11-12]
+- When someone is trapped by the land itself (mire, tar, the sink of a sea's river), the rescue is complete on firm ground near by, with a way back for the victim and the helper (his card of 2026-11-11). [OWNER:7354]
+- PROPOSED (the design of the Twilight Sea): a person whom the river took lies in its sink alive and marked, and gets worse until somebody carries them out. A roof over the sink saves nobody. [TWILIGHT:122-126]
 
 ## Keys
 
@@ -55,3 +57,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEFINITION | `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` |
 | DEPTHS | `design/Jawa/worldbuilding/depths_concept.md` |
 | CATCH | `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

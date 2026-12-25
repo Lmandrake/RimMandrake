@@ -1,6 +1,6 @@
 # The Stillsand
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`; the start of the game is in `the_world.md` and `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`; the start of the game is in `the_world.md` and `the_story.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -9,6 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The Stillsand is open sand on the deep day side. The Dune Sea is a region of it, not a biome. [DESIGN:10-11]
 - A few old roads cross it; everything between them is open sand. [DESIGN:61-63]
 - The glare that blinds others does nothing to a Jawa. Slaves may need goggles. [DESIGN:57-58]
+- The white shade plant, the kneel ollim, is there for its shade. He ordered it twice as large, "so it makes more shade" (2026-12-24). [SAID:1620]
 - No steam geyser, sulfur spout, hot spring or green gas vent stands here: no heat below, and no water. `geysers_and_vents.md` has the rule. [SAID:1444] [OWNER:11034]
 - PROPOSED (the design of 2026-11-18): every dune runs the same way and every shadow is the same length, so the whole land is a compass that points at the sun. It looks dead and is not: what lives here lives under the sand, feels every footfall, and wakes when something large arrives. [DESIGN:39-42] [DESIGN:64-65]
 - PROPOSED (the design): the signature is the rock island and its cave: shade, cool, a seep of water and one door. [DESIGN:481-482] [DESIGN:254]

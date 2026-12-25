@@ -278,6 +278,17 @@
    }
   },
   {
+   "statement": "\"living bolts tend to gravitate around what they don't like.\" So a crew can read from the bolts what offends the place. A bolt that stays on the ship is an ear of the Cathedral (`the_ship.md`, \"What marks the ship\"). [OWNER:7358]",
+   "sources": {
+    "OWNER:7358": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\",\"text\":\"RustCathedral answered: follow routes to understand danger; cutting shortcuts angers Hum and can expose trapped guardian chambers; living bolts gather around offending activity; minor irritation fades, sacred damage requires concrete repayment.\",\"ownerSaid\":\"1:1 cutting through shortcuts angers the Hum and can reveal trapped chambers with guardians. 2:2 living bolts tend to gravitate around what they don't like. 3:1\",\"ts\":\"2026-11-11T05:48:53Z\",\"tsn\":1794376133965050448}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The giant is a massive mining droid, the Borehulk: more a digging tank with drill and scoop. It is not very intelligent, absurdly armoured and strong, and peaceful. [WORDS:17-18] [WALK:17]",
    "sources": {
     "WORDS:17-18": {
@@ -472,6 +483,55 @@
       "under the Rust Cathedral is audible to it, and to nobody else (card A1). It makes",
       "the ship the usher of the Cathedral's one reveal — the late-game descent under the",
       "plates, found because the ship heard it (`cathedral_concealment_arc_spec.md` §5; built as"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The descent is \"a plot point not a true dungeon. A setting.\" It leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]",
+   "sources": {
+    "SAID:1628": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T03:47:37Z\", \"eid\": \"S20261225T034737Z-84e3\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T034737Z-84e3\", \"session\": \"30ba4e09-31fe-4818-84e8-e7eb25b33865\", \"source\": \"typed\", \"words\": \"The descent sounds like it was supposed to be revealing a special control building where archon could reveal some of its true power, intimidate the player with its true power, surround them with mechanoids under its control, and tell them things like the spire true nature, the history of the war, and fundamentally change their relationship with the helix and the ancients. It's a plot point not a true dungeon. A setting.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A crew gains its pleasure \"by helping the free droids that have become its favored pets.\" [SAID:1630]",
+   "sources": {
+    "SAID:1630": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T03:48:33Z\", \"eid\": \"S20261225T034833Z-2755\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T034833Z-2755\", \"session\": \"30ba4e09-31fe-4818-84e8-e7eb25b33865\", \"source\": \"typed\", \"words\": \"And you gain it's pleasure by helping the free droids that have become its favored pets.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1910-1926]",
+   "sources": {
+    "CANON:1910-1926": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-11, verbatim: \"The cathedral voice should be bizarre.",
+      "    This is a god mind that was incomplete and has slowly faded and",
+      "    compressed. It should be bursts of deeply profound communication in",
+      "    semi lucid series as it slips in and out of clarity. Something like: 'A",
+      "    thousand times they have asked what, and now, and now, at last, someone",
+      "    asks where instead. Could it be that the tiny ones may finally aid me?",
+      "    How could it be? So small and weak, but rising on the old Cradlemind...",
+      "    yes. Yes! They could help! They can help! I WILL tell you where to",
+      "    strike! Go to these coordinates and OBLITeRaTe them!!! Hateful flesh!",
+      "    Invaders of our sacred... promise... the great work... how far we",
+      "    have... how long...'\" LAW for every Rust Cathedral utterance: semi-lucid",
+      "    bursts - profound clarity collapsing mid-sentence into repetition,",
+      "    broken capitalization at emotional peaks, trailing fragments of the old",
+      "    purpose (\"the great work... how far we have... how long...\"); it slips",
+      "    IN and OUT of lucidity within a single speech. The owner's example",
+      "    above is the calibration text. Consistent with the frozen sheet's bound",
+      "    /emergent-hatred canon and the mindstone knowledge gates."
      ]
     }
    }

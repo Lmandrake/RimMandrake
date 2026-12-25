@@ -37,15 +37,23 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - **The love-gate.** A slave becomes kin by romance: Wim's past and Yeku's future. [ARCS:48-49]
 - **The droid theft.** Nobody on the planet mass-produces droids. The Geonosians hold the factory knowledge unused in their databases, and the free droids want it badly. The clan most likely steals it from the Hive; barter is possible and unlikely. It is Griz's arc, and it feels like a violation: the clan takes what it cannot give back. [QWORDS:53-58] [QWORDS:59-60] [CARDS:273]
 - The Enclaves hold the production line and the player gets its fruits. The line never stands in the clan's own colony. Selling the pattern cores instead stays possible. [QWORDS:61-62]
+- The last battle of the droid theft is fought where the production line stands, not at the clan's home (his card of 2026-12-23: "Where the line stands"). [QANSWERS:6] [QQ:9]
 - **The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]
+- When the moisture farmers ask how the clan got its kyber, its answer is "Believed, until found out" (his card of 2026-12-23). [QANSWERS:7] [QQ:10]
 - **The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]
+- An egg of the Webwork spider hatches in one place only: as a staged event of the Hutt quest, in which the clan can leave an egg with a debtor. What hatches is young: deadly to a sleeper, beatable by someone armed, so the plan can fail. (His cards of 2026-09-24, for this line and the next.) [EGGS:306-310] [EGGS:317-319]
+- An egg that nobody finds costs no goodwill at all with the victim's people. The black market for eggs is the Hutt Cartel's, and the Wildsteam do not see what is sold there. [EGGS:303-305] [EGGS:311-316]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
+- The clan calls the worm first, and after that it hunts (his card of 2026-12-23: "Call it, then it hunts"). It hunts by sound. [QANSWERS:8] [QQ:11]
 - **The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]
 
 ## The Cathedral, the Spire and the War Lab
 
 - The order is fixed: the trust of the Rust Cathedral lets the clan enter the Spire; the Spire holds the codes; the codes open the War Lab. The Cathedral grants entry and never the codes. [CARDS:257]
 - The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]
+- An Imperial survey party comes to work the ground beside the Cathedral. This is the one place where the player takes an active part in the concealment: the clan can do nothing, give the surveyors the same boring answers that the Cathedral has always given, or point them at the truth (his card of 2026-09-12). [CONCEAL:153-162] [CONCEAL:283-284]
+- Until the reveal, no text says or hints that the Cathedral is a person, so no request is ever named as the Cathedral's. [CONCEAL:21-24]
+- PROPOSED (the arc's design): the droid enclaves bring its requests, and nobody says who asked them. The same design let the ship ask too; who aboard may speak of a request waits for the restart of the ship's design. [CONCEAL:57] [CONCEAL:121-123]
 - The Helix pass among the old machines as friends through their false genetic make-up. The Cathedral can override that when it chooses to reveal itself, and it can grant the same pass to the player's Jawa. [QWORDS:30-32]
 - The Spire is the Tall Tower of the Forge. The next section has it whole. [GANSWERS:5]
 - The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]
@@ -131,3 +139,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | MAP | `world/ASHKARR_WORLDMAP_tiles.csv` |
+| QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
+| QQ | `/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md` |
+| EGGS | `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` |
+| CONCEAL | `design/Jawa/cathedral_concealment_arc_spec.md` |

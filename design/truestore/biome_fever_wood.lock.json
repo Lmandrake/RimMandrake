@@ -92,6 +92,33 @@
    }
   },
   {
+   "statement": "The ship is 92 cells by 86 (`the_ship.md`), so the ground where it lands must be at least that large, free of trunks and pools. [RESTO:57-59]",
+   "sources": {
+    "RESTO:57-59": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
+     "text": [
+      "From `mockups/ship_outline.txt`, the footprint of the ship as built (92 by 86 cells):",
+      "",
+      "- The hull is 3,275 cells of deck: a ring, a hub, and one spoke on the west side."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-23): that ground is a table of about 120 by 110 cells. [DEEP:129-132]",
+   "sources": {
+    "DEEP:129-132": {
+     "file": "/home/mandrake/hansolo/concepts/FeverWood/DEEP_PASS.md",
+     "text": [
+      "**The table.** The build's landing glade is 30 cells across [measured, the build's layout code]. The ship is 92 by",
+      "86 cells. The build's own landing test flew a small test hull that a script built [measured, the build's test tool],",
+      "so nobody has yet seen that the ship does not fit. In the mock-ups the table is about 120 by 110 cells, a sixth of",
+      "the map, and the ship's whole footprint lies on it in 40 of 40 generated maps [measured, the mock-up]. It is the"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): trunks wider than houses grew their limbs together into roads of living wood, high above shallow, perfectly black pools that never ripple. The crown is the loudest place on the planet; the floor is dim, wet and nearly empty. Every pool is a window onto one water table, and under it lives one animal, the sekkulaath. The horror is its scale, not a mystery. The sound that nobody forgets is the whole crown falling silent at once. [DESIGN:44-49] [DESIGN:62-65]",
    "sources": {
     "DESIGN:44-49": {

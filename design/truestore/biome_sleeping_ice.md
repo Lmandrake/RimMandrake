@@ -1,6 +1,6 @@
 # The Sleeping Ice
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -30,6 +30,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Hunters held at the edge of a built floor slowly break the outermost floor tile, in plain view. The crew guards and mends the line. Nothing comes up through whole floor. [CARDA:3]
 - The hunters also claw at the edge of the ship's deck, more slowly than at a floor. [CARDB:3]
+- PROPOSED (the build's own pick of 2026-12-24; the question waits for him): the hull is every wall and door in the outer line of the ship. The hunters go round it to bare deck, and a ship with hull or doors on every outer cell is never touched. [SIQ:8-10]
 - The Empire's search sees the heat of the ship on the ice, and only the Empire's: a hot engine shortens the stay. [CARDB:5]
 
 ## Keys
@@ -43,3 +44,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | DEEP | `/home/mandrake/hansolo/concepts/SleepingIce/DEEP_PASS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md` |
 | CARDB | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md` |
+| SIQ | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/outbox/questions.md` |

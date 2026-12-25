@@ -1,6 +1,6 @@
 # The Fever Wood
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -11,6 +11,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - When someone is taken, a companion close by has a fair chance to save them. Work at the shore rewards a crew that brings help; someone across the camp may come too late. [WORDS:14-15]
 - Water fouled with certain poisons or radioactive material quiets a pool for several days, until the stuff diffuses away. [WORDS:16-17]
 - The noise of the crown is the sum of its animals: each makes its own noise. [WORDS:18]
+- The ship is 92 cells by 86 (`the_ship.md`), so the ground where it lands must be at least that large, free of trunks and pools. [RESTO:57-59]
+- PROPOSED (the design of 2026-12-23): that ground is a table of about 120 by 110 cells. [DEEP:129-132]
 - PROPOSED (the design of 2026-11-18): trunks wider than houses grew their limbs together into roads of living wood, high above shallow, perfectly black pools that never ripple. The crown is the loudest place on the planet; the floor is dim, wet and nearly empty. Every pool is a window onto one water table, and under it lives one animal, the sekkulaath. The horror is its scale, not a mystery. The sound that nobody forgets is the whole crown falling silent at once. [DESIGN:44-49] [DESIGN:62-65]
 
 ## What a crew takes away
@@ -38,3 +40,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/FeverWood/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/FeverWood/DEEP_PASS.md` |
 | RULES | `design/RimMandrake/biome_rulings.md` |
+| RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |

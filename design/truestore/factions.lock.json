@@ -1110,6 +1110,57 @@
    }
   },
   {
+   "statement": "Their head is Director Ko Saiyan. The Director's species is an open case (`OPEN_CONFLICTS.md`, \"The species of the Director of the Helix\"). [ROSTER:126]",
+   "sources": {
+    "ROSTER:126": {
+     "file": "design/Jawa/worldbuilding/faction_world_spec.md",
+     "text": [
+      "| **Ascendant Helix** | **Director** | **Director Ko Saiyan** | Kaminoan |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What they sell to a clan in their favour is changes to the body, a ladder of eight steps called the Ascendant Ladder: growth vats, xenogermination, fertility procedures, biosculpting, the neural supercharger, gene processing, archogenetics, bioregeneration. [TECH:188] [LADDER:98-104]",
+   "sources": {
+    "TECH:188": {
+     "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
+     "text": [
+      "| **The gene ladder** — growth vats, xenogermination, gene processing, biosculpting, archogenetics, bioregeneration, neural supercharger, fertility procedures | manifest today: 8 rows held by `Helix`; *\"the Ascendant Genome\"*; *\"complete gene extraction and implantation\"* (`faction_roster_v2.md` §9) | SOURCED — one of \"those four\". v3's argument stands: pricing the temptation in *who you had to befriend* beats pricing it in points |"
+     ]
+    },
+    "LADDER:98-104": {
+     "file": "src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml",
+     "text": [
+      "  <!-- The Ascendant Ladder - 8 rows -->",
+      "  <ResearchTabDef>",
+      "    <defName>RUT_Tree_AscendantLadder</defName>",
+      "    <label>the ascendant ladder</label>",
+      "    <generalTitle>The Ascendant Ladder</generalTitle>",
+      "    <generalDescription>The Helix's gift, rung by rung, for a Jawa willing to climb it.</generalDescription>",
+      "  </ResearchTabDef>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On 2026-11-16 he put the trade of the Helix off: \"Defer Helix trade to next version.\" His words of 2026-12-23, for every mod, are newer and end such a wait: \"Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\" [OWNER:8523] [QANSWERS:10]",
+   "sources": {
+    "OWNER:8523": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_APPLY_CONTAGION_JUDGE_FIXES_EIGHT_REFUSALS_HALTED\",\"text\":\"OWNER 7:2x AM PST 2026-11-16 (true time is this event's stamp), after reading the 25 judge refusals. Conductor's reading: (1) Contagion current Design Version loses the Coalescence, the Grown Limbs and the Helix trade: each is filed for the next version, with its scenes and bars, and never moves the current bars; (2) ALL MODS: a passing bar never specifies flora or fauna yield rates or other tuning numbers that a renormalization changes; (3) asset-variant counts (the Halfmade Tree's graphics) are not bars; (4) the judges must stop demanding this kind of detail: fix the judge's brief. The first builder run on this item was stopped unfinished and relaunched with this scope.\",\"ownerSaid\":\"Official ruling: Everything about the Coalescence is next version. Everything about the Grown Limbs is next version. The mod passing bars should not specify flora and fauna yield rates! That would mean every time we renormalize every mod must repass its bars... drop that! How do we get the Judges to not demand pendantic stuff like this? Who cares the halfmade tree has more than one graphic? There's variants all the time. Defer Helix trade to next version.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-16T15:14:15Z\",\"tsn\":1794842055508243067}"
+     ]
+    },
+    "QANSWERS:10": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md",
+     "text": [
+      "**For every mod (his words on the Ship's Story card):** \"There is no \"version 2\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "One outfit, never a word for all pirates: professionals under a Code, hostile when someone paid them and never otherwise. [FACTIONS:165-170]",
    "sources": {
     "FACTIONS:165-170": {

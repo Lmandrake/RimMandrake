@@ -633,6 +633,28 @@
    }
   },
   {
+   "statement": "What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2120-2131]",
+   "sources": {
+    "CANON:2120-2131": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    forged ancestry ADOPTED and the tragedy kept, braided. Some Rakata",
+      "    genuinely adapted by merging with other races; their diluted line",
+      "    persists in the Helix - cast-off, denied, distant grandchildren whom",
+      "    the woken ancestors \"no longer respect and value.\" The Helix forged",
+      "    MORE ancestry than they have precisely because the little they have was",
+      "    refused (splicing recovered Rakatan sequence into their germline and",
+      "    calling it descent - their theology performed on themselves; kinship in",
+      "    the Rakatan canon was carried in literacy, not base pairs, which is why",
+      "    the ship can tell). Rejection turns them to the Assailants' residue for",
+      "    knowledge/power; the set-piece line, owner verbatim: \"If you will not",
+      "    share your wisdom and power, then I will learn from what destroyed you\"",
+      "    - \"and the outrage and disgust from the Rakata radiated powerfully.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2132-2135] [CANON:1999-2004]",
    "sources": {
     "CANON:2132-2135": {

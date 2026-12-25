@@ -124,6 +124,29 @@
    }
   },
   {
+   "statement": "The woken war children come back at last to take the Utinni \"as a vestige of their former power in this new world\", with the Helix as temporary allies. It is a four-way conflict, and it comes after the Rust Cathedral has learned to talk through the Utinni. `deep_history.md`, \"The Reclamation\", has the whole. [SAID:1638] [SAID:1640] [SAID:1642]",
+   "sources": {
+    "SAID:1638": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T04:45:59Z\", \"eid\": \"S20261225T044559Z-d96f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T044559Z-d96f\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"And please make sure you search the lore for what happens from all those woken war children when they decide to finally come back and try to take the utinni back as a vestige of their former power in this new world. And the face off with the helixians who are there temporary allies in this. All of this should be put into the true store.\"}"
+     ]
+    },
+    "SAID:1640": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T04:55:05Z\", \"eid\": \"S20261225T045505Z-376f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T045505Z-376f\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"Of course it should be a four way conflict on the map with the players choosing sides.\"}"
+     ]
+    },
+    "SAID:1642": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T04:56:18Z\", \"eid\": \"S20261225T045618Z-7014\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T045618Z-7014\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"Yes. This should happen after the rust cathedral learns to talk through the utinni so its sentinels are not needed physically there to participate.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\". His words of 2026-12-24 are \"factory ship\" (8:06 PM) and \"ancient colonizer ships\" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]",
    "sources": {
     "TERRA:37-38": {
@@ -175,6 +198,39 @@
       "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
       "nursery, and the Cradle-Mind, *which never accepted the rename*: the only voice aboard that still says Kolyska is the Narrator, the old",
       "mind's remnant — with no mood about it, the old name simply kept."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: the ship is 92 cells by 86: a ring of deck, a hub in the middle and one spoke that joins them. Its deck is 3,275 cells. The ring closes in 2,527 cells of open ground, almost all of it one court, and the largest clear square in the court is 18 by 18. [RESTO:57-61] [CANON:107]",
+   "sources": {
+    "RESTO:57-61": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
+     "text": [
+      "From `mockups/ship_outline.txt`, the footprint of the ship as built (92 by 86 cells):",
+      "",
+      "- The hull is 3,275 cells of deck: a ring, a hub, and one spoke on the west side.",
+      "- The court inside the ring is 2,527 cells of open ground. The spoke and the hub cut it into three bays: north",
+      "  (788 cells), south (787) and east (445). The largest clear square is 18 by 18, in the north bay."
+     ]
+    },
+    "CANON:107": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    gravship \"The Utinni\" (v2 ring, 3,275 substructure cells, booms removed)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the court is read as three bays: north 788 cells, south 787, east 445. [RESTO:60-61]",
+   "sources": {
+    "RESTO:60-61": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
+     "text": [
+      "- The court inside the ring is 2,527 cells of open ground. The spoke and the hub cut it into three bays: north",
+      "  (788 cells), south (787) and east (445). The largest clear square is 18 by 18, in the north bay."
      ]
     }
    }
@@ -244,9 +300,9 @@
    }
   },
   {
-   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2164-2169]",
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2174-2179]",
    "sources": {
-    "CANON:2164-2169": {
+    "CANON:2174-2179": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
@@ -437,9 +493,9 @@
    }
   },
   {
-   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2096-2098]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2106-2108]",
    "sources": {
-    "CANON:2096-2098": {
+    "CANON:2106-2108": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -533,9 +589,9 @@
    }
   },
   {
-   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2101-2103]",
+   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2111-2113]",
    "sources": {
-    "CANON:2101-2103": {
+    "CANON:2111-2113": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -546,9 +602,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2104-2105]",
+   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2114-2115]",
    "sources": {
-    "CANON:2104-2105": {
+    "CANON:2114-2115": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
@@ -586,9 +642,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2074-2080]",
+   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2084-2090]",
    "sources": {
-    "CANON:2074-2080": {
+    "CANON:2084-2090": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
@@ -603,9 +659,9 @@
    }
   },
   {
-   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2080-2085]",
+   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2090-2095]",
    "sources": {
-    "CANON:2080-2085": {
+    "CANON:2090-2095": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
@@ -716,6 +772,17 @@
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
      "text": [
       "- \"landing is a moment of RESET and contemplation of how/what was left and where they are now\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some living bolts of the Rust Cathedral may stay on the ship, where its Rakatan systems keep them alive: \"almost like external hull pets\", proof against all weather and many kinds of damage. In secret the Cathedral hears through them, and the ship realizes it. One of the gods in time tells the Jawa, who then have a dilemma: \"remove it (and anger the Cathedral) or leave it (and be spied upon).\" [OWNER:192]",
+   "sources": {
+    "OWNER:192": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RUSTCATHEDRAL_SCORING_SITTING_1\",\"text\":\"New mark: stowaway bolts that REMAIN on the ship, kept alive by its Rakatan internals: hull pets, resistant to weather and many damage types, secretly the Cathedral's listening posts; the ship knows; a god eventually reveals it; dilemma remove (anger the Cathedral) vs keep (be spied on). Remnant rebuilding and sun bars NOT chosen.\",\"ownerSaid\":\"Would it be possible for some stowaway bolts to REMAIN on the ship and continue to function due to the internal systems of the Rakatan nature of the ship? These would be almost like external hull pets. Resistant to all weather and many damage types. Would also secretly be spies for the Cathedral to hear through, and the ship would realize that. One of the gods would eventually reveal this to the Jawa, and then they have a dilemma: remove it (and anger the Cathedral) or leave it (and be spied upon).\",\"ts\":\"2026-10-02T17:02:41Z\",\"tsn\":1790960561901719816}"
      ]
     }
    }

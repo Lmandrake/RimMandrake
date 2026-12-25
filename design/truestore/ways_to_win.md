@@ -49,9 +49,9 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## The Hutts' passage after the Cathedral falls
 
-- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:206-211]
-- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:210-211]
-- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:206-210] [CONCEAL:214]
+- What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion "the Hutts might still be able to get the players offworld... for the right price". [CONCEAL:207-212]
+- What it costs: the price of the Hutts, and the Cathedral. "Something ancient and wondrous is gone forever, and the ship mourns." [CONCEAL:211-212]
+- How it ends: it is a real ending, a win that "won't feel very good". [CONCEAL:207-211] [CONCEAL:215]
 
 ## No god wins the hull
 
@@ -77,7 +77,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## How his word stands on each way
 
-- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:206-210]
+- His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:207-211]
 - His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]
 - His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:925]
 - An approved design, with no ending written: humble survival. [GODS:925]

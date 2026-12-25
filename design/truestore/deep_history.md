@@ -1,6 +1,6 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
@@ -58,6 +58,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:1979-1987]
 - The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:1984-1990]
 - The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2120-2126]
+- What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2120-2131]
 - The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2132-2135] [CANON:1999-2004]
 - Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2128-2131]
 - If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]

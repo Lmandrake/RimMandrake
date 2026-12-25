@@ -499,6 +499,17 @@
    }
   },
   {
+   "statement": "Most of the time it is the Narrator who tells of the gods. \"The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level\" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, newer than the lines on the rites here.) [SAID:1694]",
+   "sources": {
+    "SAID:1694": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T05:59:12Z\", \"eid\": \"S20261225T055912Z-27f1\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T055912Z-27f1\", \"session\": \"010a6de8-b4c5-4aec-96e2-b930a448279b\", \"source\": \"typed\", \"words\": \"I choose (A) for things the Jawa would have \\\"heard about\\\" on the world. (B) for anything the Jawa commonly would interact with, buy, sell, or that dwell in Jawa territory or on the roads or other Faction descriptions. (C) for anything ancient, bizarre, unexpected, Rakatan, mysterious. But C needs to be made more first-person instead of a post-adventure day's log narration: what does it look like RIGHT NOW, what are the questions it poses RIGHT NOW? Likewise A should be in the tone of \\\"what is known\\\" or \\\"what's been said.\\\" And B should be very straightforward: what is simply true. 1) Letters will be spoken eventually, we practice now with letters. 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now. He is mournful when he describes the whole of the planet's ancient past and ruins. He is unamused ranging to disdainful when he considers the various planetary factions, clearly seeing them as lacking in sophistication, influence, ethics, morality, influence, currency... always something. He is like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through. 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]",
    "sources": {
     "SWORDS:104": {
@@ -725,6 +736,17 @@
      "text": [
       "  simple description. The narrator is Not a Jawa. Imagine him to be a somewhat mournful but bemused butler ghost",
       "  narrating the odd little aliens that have moved into his home.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He is impartial about the Jawa: amused or perplexed by them when they prosper, frustrated when the colony does badly or is badly run. Of the ship and the strange gods on its decks he is philosophical, wistful and existential; of the planet's past and its ruins, mournful; of the other factions, unamused to disdainful, for each lacks something. He is \"like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through.\" (His words of 2026-12-24.) [SAID:1694]",
+   "sources": {
+    "SAID:1694": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T05:59:12Z\", \"eid\": \"S20261225T055912Z-27f1\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T055912Z-27f1\", \"session\": \"010a6de8-b4c5-4aec-96e2-b930a448279b\", \"source\": \"typed\", \"words\": \"I choose (A) for things the Jawa would have \\\"heard about\\\" on the world. (B) for anything the Jawa commonly would interact with, buy, sell, or that dwell in Jawa territory or on the roads or other Faction descriptions. (C) for anything ancient, bizarre, unexpected, Rakatan, mysterious. But C needs to be made more first-person instead of a post-adventure day's log narration: what does it look like RIGHT NOW, what are the questions it poses RIGHT NOW? Likewise A should be in the tone of \\\"what is known\\\" or \\\"what's been said.\\\" And B should be very straightforward: what is simply true. 1) Letters will be spoken eventually, we practice now with letters. 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now. He is mournful when he describes the whole of the planet's ancient past and ruins. He is unamused ranging to disdainful when he considers the various planetary factions, clearly seeing them as lacking in sophistication, influence, ethics, morality, influence, currency... always something. He is like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through. 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"}"
      ]
     }
    }

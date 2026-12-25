@@ -1,6 +1,6 @@
 # The Wastes
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -8,6 +8,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]
 - The poison of the land is radiation and pollution together. [WORDS:8]
 - No rain and no snow fall here. [WORDS:10]
+- The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, "The wind", has the rule. [OWNER:13391]
 - The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]
 - The gripper is a beast that steals: it is always carrying something. [WORDS:25]
 - A warcasket is a primitive tank round a person. Junker society makes two kinds of wearer: passive scavengers, sealed in against their will when they fall on hard times, usually for good; and elite hostiles, who are celebrated and a little mad. [WORDS:24] [WORDS:30]
@@ -49,3 +50,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | WASTESANSWERS | `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |

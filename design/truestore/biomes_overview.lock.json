@@ -297,6 +297,32 @@
      ]
     }
    }
+  },
+  {
+   "statement": "When someone is trapped by the land itself (mire, tar, the sink of a sea's river), the rescue is complete on firm ground near by, with a way back for the victim and the helper (his card of 2026-11-11). [OWNER:7354]",
+   "sources": {
+    "OWNER:7354": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\",\"text\":\"Greentide answered: defend inhabited foothold; recover access before prolonged neglect forces abandonment; general trapping-terrain rescue ends on nearby firm ground for victim and helper.\",\"byCard\":\"Greentide: What leads the daily struggle -> 1, Defend an inhabited foothold; What neglect costs -> 1, Recovery first, abandonment after prolonged neglect; When a rescue is complete (general trapping-terrain rule) -> 1, On nearby firm ground\",\"ts\":\"2026-11-11T05:26:12Z\",\"tsn\":1794374772200797028}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of the Twilight Sea): a person whom the river took lies in its sink alive and marked, and gets worse until somebody carries them out. A roof over the sink saves nobody. [TWILIGHT:122-126]",
+   "sources": {
+    "TWILIGHT:122-126": {
+     "file": "design/concepts/TerminalBiomes/TwilightSea_design.md",
+     "text": [
+      "  no stun... the current itself only takes you somewhere.\"*",
+      "- **The sink.** Where every channel ends: *\"alive, cold, half-buried in silt, in the dark — in the loohn's parish,",
+      "  at the end of the map from home.\"* The carried worker lies there marked and findable, getting worse, until",
+      "  somebody fetches them out of the water and into the hull. A roof over the sink saves nobody. By his rescue ruling",
+      "  of 2026-11-10 the rescue is complete on safe ground with a usable way back for both."
+     ]
+    }
+   }
   }
  ]
 }

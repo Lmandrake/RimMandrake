@@ -29,6 +29,35 @@
    }
   },
   {
+   "statement": "At the landing the country is black far away and dim near the ship: the crew can settle in at once and still has a dark country to explore (his card of 2026-12-24). [ANSWERS:7]",
+   "sources": {
+    "ANSWERS:7": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/ANSWERS.md",
+     "text": [
+      "HOW DOES THE ABYSS START (question 1 of QUESTIONS_DEEP.md). Picked: \"Black far away, dim near the ship\", NOT the design's pick (all black). The option he read: \"you can settle in at once and still have a dark country to explore. Cost: the same untested fog, plus an edge between the two that has to look natural. The first landing is less frightening.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design that follows his card): the dim ground reaches 14 cells from the hull at first and frays into the black over several cells, never as a circle. Ground that the crew has come to know stays dim. [BARS:48-55]",
+   "sources": {
+    "BARS:48-55": {
+     "file": "/home/mandrake/hansolo/concepts/Abyss/BARS.md",
+     "text": [
+      "18. **Black far away, dim near the ship.** (The owner's card answer, 2026-12-24.) From the first second the ground",
+      "    round the landed ship is dim with its outlines, and the crew can build, store and haul on it. Beyond it the country",
+      "    is black but for the land's own lamps. Lamps, walking, a gust and the Unveiling make black ground known, and known",
+      "    ground stays dim. The radius is a setting (14 cells from the hull at first), and so is the black (off: dim",
+      "    everywhere). Fails if: the whole country is dim or the whole country is black at landing; breaking a rock or opening",
+      "    a door uncovers the country; known ground goes black with no cause to be seen; or raids and visitors stop coming.",
+      "19. **The edge looks natural.** The dim ground frays into the black over several cells. It follows the ship and the",
+      "    rocks, not a circle, and the black of the edge is the black beyond it. Fails if: he sees a circle, a straight"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Probe droids still come, and must be avoided. Ordinary work is safe between searches; work in the open is dangerous while a probe passes. [WORDS:12-14]",
    "sources": {
     "WORDS:12-14": {

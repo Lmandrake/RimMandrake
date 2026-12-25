@@ -1,6 +1,6 @@
 # The nine gods and the Narrator
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The faith that worships the nine is in `jawa_clan.md`; the hull they live in is in `the_ship.md`. Other pages: `INDEX.md`.
 
 ## What the nine are
 
@@ -43,6 +43,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Rites are owed after events, never by the calendar. A skipped rite sours every god but Ishko. [SWORDS:88-89]
 - In the Council of Voices the gods speak from the ship's speakers, argue, and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]
 - The gods speak in their own voices only in a rite. The Narrator speaks between them. [SWORDS:92-93]
+- Most of the time it is the Narrator who tells of the gods. "The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, newer than the lines on the rites here.) [SAID:1694]
 - All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
 - Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]
 - A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
@@ -58,6 +59,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The Narrator is what is left of the ship's first mind. He is hidden, has no ego, and is no god. [SWORDS:15-18] [GODS:989-992]
 - He is male, somewhat mournful, and has some memory of what happened before and of what happens now: a sad, bemused butler ghost who narrates the odd little aliens that moved into his home. He is not a Jawa. [SWORDS:41] [SWORDS:37-40] [SWORDS:28-29]
+- He is impartial about the Jawa: amused or perplexed by them when they prosper, frustrated when the colony does badly or is badly run. Of the ship and the strange gods on its decks he is philosophical, wistful and existential; of the planet's past and its ruins, mournful; of the other factions, unamused to disdainful, for each lacks something. He is "like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through." (His words of 2026-12-24.) [SAID:1694]
 - He speaks of everything in the third person, himself too. He never says "I" or "you". [SWORDS:37-38] [SWORDS:42]
 - He speaks of the gods in full colour and seems closer to them than to the creatures in the vessel. [SWORDS:35-36]
 - He sometimes mentions lore that the player does not know yet, as one who is inside the world and beyond it at once. [SWORDS:18-22]
@@ -87,3 +89,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WILL | `/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |

@@ -153,6 +153,170 @@
    }
   },
   {
+   "statement": "Damage, armour and health follow mass. Bites, scratches and stomps grow with the size of the body, and so does health; an acid attack may not, though the area that it covers might. \"A whale sincerely never notices a human with a dagger. Never.\" (His ruling of 2026-09-05.) [MASS:20-24]",
+   "sources": {
+    "MASS:20-24": {
+     "file": "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
+     "text": [
+      "3. **Damage/armour/health DO follow mass — intelligently.**",
+      "   > \"An acid attack from a huge creature might not scale with body size but",
+      "   > area of effect might. But physical bites and scratches and stomps would",
+      "   > absolutely. Same with their armor absorption and health. A whale sincerely",
+      "   > never notices a human with a dagger. Never.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. \"Whale skin is way thicker with blubber than a cow but it's not that much thicker\". A rhino as large as a whale would be impervious. [MASS:58-63]",
+   "sources": {
+    "MASS:58-63": {
+     "file": "design/Jawa/worldbuilding/creature_normalization_doctrine.md",
+     "text": [
+      "### 🔴 Armour is a material property, not a size property (owner correction)",
+      "",
+      "> \"I should have been less cavalier about armor absorption. Whale skin is way",
+      "> thicker with blubber than a cow but it's not that much thicker so that's an",
+      "> actual parameter that varies by beast depending on what they are. A rhino as",
+      "> large as a whale would scale just like that and be impervious.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The best single blow of a beast does about 12 to 15 times its body size in damage, for every beast of body size 1 and up: one hit of a bull downs a person with no armour. Beasts are no more eager to attack for it. (His cards of 2026-08-31 and 2026-09-11.) [BEASTS:52-60] [BEASTS:128-134]",
+   "sources": {
+    "BEASTS:52-60": {
+     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "text": [
+      "**Law 3 — casual lethality, with counterplay** (arm-3 curve, adopted as",
+      "draft): for bs ≥ 1, **best-hit damage goes linear: ≈ 12–15 × bodySize**",
+      "(muffalo/bull 2.4 → ~30: one hit downs an unarmored pawn; thrumbo-class 4.0",
+      "→ 50–60: maims or kills) while **DPS stays sublinear (≈ 8–12·√bs) via 3–4 s",
+      "cooldowns on the big hits** — burst lethality, not shredding; fights are",
+      "survived by not being hit. **Aggression does NOT rise**: the \"casual\" half",
+      "lives in the revenge knobs (`manhunterOnDamageChance`,",
+      "`manhunterOnTameFailChance`) raised on big herbivores — docile until",
+      "provoked, catastrophic when provoked. Counterweights that keep the early"
+     ]
+    },
+    "BEASTS:128-134": {
+     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "text": [
+      "## 2e. Law 3 scope extension + Law 6 products (✅ RULED, same sitting 2026-09-11)",
+      "",
+      "- **Law 3 now covers the FULL rostered set** (~297 biome-assigned animals as of",
+      "  the 2026-09-11 census), not just the 161 SW beasts `BeastNorm_Law3.xml`",
+      "  shipped: one K = 12–15 × bodySize band, grazers rise too, AA_/BMT_/GR_/DA_/",
+      "  vanilla kinds in play. Above-band outliers come INTO the band — no exemption",
+      "  list now; per-beast diversification is a later art+lore round"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Twenty-eight beasts leave that band on purpose, as his later pass on lore decided. [BEASTS:134-137]",
+   "sources": {
+    "BEASTS:134-137": {
+     "file": "design/Jawa/worldbuilding/beast_normalization_spec.md",
+     "text": [
+      "  list now; per-beast diversification is a later art+lore round",
+      "  (FAUNA_LORE_DIVERSIFICATION_1, done 2026-11-02: 28 ruled divergences in",
+      "  `data/fauna_lore_divergence_manifest.csv`, record in",
+      "  `fauna_lore_divergence_2026-11-02/README.md`). bodySize itself does not change (ceiling-"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the balance paradigm of 2026-08-10; no words of his were found): advanced armour takes about five shots of a standard blaster, and a heavy weapon breaks that rule on purpose. [PARADIGM:191-193] [PARADIGM:517-521]",
+   "sources": {
+    "PARADIGM:191-193": {
+     "file": "design/RimMandrake/balance_paradigm.md",
+     "text": [
+      "- **Advanced armour ≈ 5 shots to kill** from a standard blaster. That is a",
+      "  contract, and it is what makes armour worth the industry to make.",
+      "- This gives materials *identity*: you dress for the wildlife or you dress for"
+     ]
+    },
+    "PARADIGM:517-521": {
+     "file": "design/RimMandrake/balance_paradigm.md",
+     "text": [
+      "**3.2 \"Blasters are lethal\" vs \"advanced armour takes ~5 shots.\"**",
+      "These are the same number pulling opposite ways. → **Resolution:** the 5-shot",
+      "contract is *standard blaster vs advanced armour*. Unarmoured is 1–2. A **heavy**",
+      "weapon deliberately breaks the contract — which is precisely why heavy weapons",
+      "exist and why armour is not an \"I win\" purchase."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Peoples differ in true size, and size sets their health, their blows in melee, what they carry and what they eat: \"Big aliens should feel big, small ones small.\" A human is 1.0. Wookiee, Herglic, Feeorin, Lasat, Massassi, Kaminoan and Hutt are 1.75. Rakata, Gamorrean, Trandoshan, Ithorian, Gungan, Kel Dor, Muun and others are 1.40. Jawa, Ewok, Chadra-Fan and Ugnaught are 0.65. Yoda's people are 0.40. [SIZES:7-12] [SIZES:52-61]",
+   "sources": {
+    "SIZES:7-12": {
+     "file": "src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml",
+     "text": [
+      "  OWNER, 2026-08-22: \"It would be very appropriate for Wookiee to TOWER over Jawa",
+      "  and even humans, by the lore. That's pretty important actually. And the same the",
+      "  other way for smallness.\" Then, on the first draft of this file:",
+      "  \"Err on the side of greater size differentials than reduced size differential.",
+      "  We want great storytelling. Big aliens should feel big, small ones small.",
+      "  RabbitFrame sounds great for Yoda, for example.\""
+     ]
+    },
+    "SIZES:52-61": {
+     "file": "src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml",
+     "text": [
+      "    1.75  tall AND massive   Wookiee (2.1-2.3 m, heavily muscled) · Herglic (2.2 m,",
+      "          whale-descended, canonically too bulky for human corridors) · Feeorin",
+      "          (2.2 m / 125 kg) · Lasat (>2 m, muscular) · Sith Massassi (1.9-3.0 m, and",
+      "          our own def says \"much larger, hulking forms\") · Kaminoan (2.7 m, the",
+      "          tallest species on the roster) · Hutt",
+      "    1.40  tall, or heavy without the height   Gamorrean x2 (1.8 m but >100 kg -",
+      "          mass, not height) · Taung · Trandoshan · Togorian · Klatoonian · Rakata ·",
+      "          Cerean · Gungan · Ithorian · Kaleesh · Kel Dor · Nagai · Pyke · Muun",
+      "    0.65  Jawa (~1.0 m) · Ewok · Chadra-Fan · Ugnaught",
+      "    0.40  Yoda's species (~0.66 m in lore)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. Whether that mod stays is his open card. [BALANCE:36] [YAYO:122-139]",
+   "sources": {
+    "BALANCE:36": {
+     "file": "/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md",
+     "text": [
+      "- [x] review_002 G1: Natural armour does nothing against ordinary hits in the counted game, and no page says so — fixed in pass 3: (a) cause established three ways: the decompiled `applyArmor` of the installed Yayo's Combat 1.7 build returns when no worn piece covers the part (`if (armorThing == null) return;`, absent from the 1.6 build; the decompiled file's md5 equals the workshop file both games load, and neither game has a local copy); the raw trials (23,513 ordinary hits where own armour beats piercing by 0.3+, 29 stopped, vanilla's rule would stop about 15,195; ArchSmall alone: 3 of 1,017 blaster hits on mechanoids); and a live recount on the same list WITHOUT Yayo's (`data/live/trials_r3_noyayo.jsonl`), where a krayt, oommok, vexxiss, militor and diabolus that fall in 2 to 26 rifle hits with Yayo's take 40 to over 400 without it (320 trials, 6 a cell on nine targets and five weapons) and the bantha (no armour) does not change. (b) said in a red box on the first screen of `index.html` and again at the head of section 4, with a with-and-without table; new anchor 6 asks it; anchor 7 (Yayo's) now comes before the thick-hide anchor 8; `g5`, `g5b`, `g2` panel c and `g9` say in title, footer and caption that their natural armour is not what the game applies; `g9` is redrawn in two panels (paper with and without own armour: 23% against 54% for armoured beasts, 6% against 73% for mechanoids) and its explanation no longer rests on destroyed heads alone; the saber's \"no damage in 60 hits\" is explained beside it. Checked: `table.json natArmour` reproduces the review's 29 of 23,513 and 1.19 / 1.25 / 1.28 / 1.32; the page head screenshot at 1366 px read."
+     ]
+    },
+    "YAYO:122-139": {
+     "file": "design/RimMandrake/mod_audit/OWNER_CARDS.md",
+     "text": [
+      "### C14. Yayo's Combat 3, given that Combat Extended is banned",
+      "**The decision.** The ban covers \"equivalent total combat overhauls\". Yayo's balance XML is small (3 projectiles; the",
+      "register moves 10 rows, 9 already cut), and its ammunition is **off** in our game. What runs is engine replacement:",
+      "its own armour formula (armour blocks up to 90% of hits while in repair and weakens as it wears; a one-sided tech",
+      "rule that cuts animal, tribal and mech-melee AP against worn apparel), its own shot code (skill counted twice;",
+      "vanilla gun recoil animation lost), x3 bullet speed, +43% melee-weapon speed, mechs x1.3, hand/foot coverage. It also",
+      "skips every damage type's own hit-part rule (melee stabs no longer reach organs) and silences other mods' code on",
+      "the same methods (Vanilla Traits Expanded's Drunken Master, VRE Archon's armour strip, part of GiddyUp's mount armour). Our Armoury armour retune was designed",
+      "on the vanilla formula, which is not the one running.",
+      "**Mods:** `mlie.yayoscombat3`; Stronger Scaling (`kas.strongerscaling`): with Yayo's engine a masterwork flak jacket",
+      "lets 4% of rifle damage through (clean vanilla: 53%).",
+      "- **A. Keep Yayo's with a pinned settings file** (ammo off, melee bug off). Keeps its armour feel and all its side effects; the Armoury retune must be re-derived for Yayo's formula.",
+      "- **B. Keep Yayo's with its engine switched off** (only hand/foot coverage and the 3 projectile numbers stay). One settings file; stops the side effects today.",
+      "- **C. Remove Yayo's and port the ideas into our own mod:** hand/foot coverage and skill-weighted accuracy now (small, mostly XML); armour that wears in protection as a designed stat part against the Armoury contract.",
+      "- **D. Remove Yayo's only.** Costs: one calibration constant, 4 projectile numbers (10 register rows, 9 cut), 1 row removed; armour, accuracy, melee speed and mech armour return to vanilla.",
+      "**Recommendation:** C, with Stronger Scaling ruled in the same sitting (`design/RimMandrake/mod_deepdive_yayo_full.md` §0, §10). B if you want to keep feeling Yayo's armour before deciding.",
+      "**Evidence:** `design/RimMandrake/mod_deepdive_yayo_full.md` (supersedes `mod_deepdive_yayo.md` in depth); `forbidden_mods.md` \"Combat overhauls\"; `checks/check_group_3.md` \"Ruling conflicts\".",
+      ""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]",
    "sources": {
     "ARMS:33-35": {

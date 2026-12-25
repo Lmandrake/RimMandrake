@@ -84,6 +84,29 @@
    }
   },
   {
+   "statement": "On its shore the wind brings gifts in from the sea, and there is a glowing tide (his card of 2026-12-23). [TERMINALBIOMESANSWERS:8]",
+   "sources": {
+    "TERMINALBIOMESANSWERS:8": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
+     "text": [
+      "   Then on the card of about 11:25 AM PST: the Scald shore \"Both\" (the steam sets the clock; the pools are the prize); the Twilight shore \"Both of the first two.\" (the wind brings gifts; the glowing tide); the Grey shore \"Both\" (salt grows on everything; the domes hold things). The Chill shore keeps its pump and its listener. Design page: `DIGEST_Shores.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of the shores): the tide lights up the shallows for about an hour of the game's clock and brings rare catches close. It shows first as a line of light far out, so that a crew can run to the lines. [SHORES:27-28]",
+   "sources": {
+    "SHORES:27-28": {
+     "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/DIGEST_Shores.md",
+     "text": [
+      "- **The glowing tide.** Now and then the shallows light up for about an hour of the game's clock, and rare catches come close. It shows first as a line",
+      "  of light far out, so that a crew can run to the lines. The world has a fixed sunset: never write \"at night\" or \"at dawn\"."
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): it is the last ordinary sea on the planet, under a lid that is one organism from shore to shore, a living stained-glass ceiling, a sky and not a surface. Kelp towers stand in each shaft of gold, and everything alive carries its own lamp. Rivers that look dry run along the bottom, channels of heavier water. The banks are the wealth, the columns are the light, and the dark between belongs to the hunters. This sea kills with biology: with its own abundance. [DESIGN:42-45] [DESIGN:49-56] [DESIGN:60-62]",
    "sources": {
     "DESIGN:42-45": {

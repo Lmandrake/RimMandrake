@@ -1,6 +1,6 @@
 # Technology and arms
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
 
 ## The laws of harm
 
@@ -15,6 +15,16 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
 - The Force is verbs, never damage. No Force power is in the game; lightsabers are in, as weapons. [ARMS:25] [ARMS:84-86]
 - Everything explodes: enormous power, little safety. How big the blast is follows how much energy is packed in, not size. A lightsaber is the most violent thing a person can carry, and a blade recovered whole is a prize. [ARMS:26-29]
+
+## Size and harm (asked for by the design runs of 2026-12-24)
+
+- Damage, armour and health follow mass. Bites, scratches and stomps grow with the size of the body, and so does health; an acid attack may not, though the area that it covers might. "A whale sincerely never notices a human with a dagger. Never." (His ruling of 2026-09-05.) [MASS:20-24]
+- He corrected the part about armour the same day: how well a hide protects is a property of what the hide is made of, and differs from beast to beast; size only adds to it. "Whale skin is way thicker with blubber than a cow but it's not that much thicker". A rhino as large as a whale would be impervious. [MASS:58-63]
+- The best single blow of a beast does about 12 to 15 times its body size in damage, for every beast of body size 1 and up: one hit of a bull downs a person with no armour. Beasts are no more eager to attack for it. (His cards of 2026-08-31 and 2026-09-11.) [BEASTS:52-60] [BEASTS:128-134]
+- Twenty-eight beasts leave that band on purpose, as his later pass on lore decided. [BEASTS:134-137]
+- PROPOSED (the balance paradigm of 2026-08-10; no words of his were found): advanced armour takes about five shots of a standard blaster, and a heavy weapon breaks that rule on purpose. [PARADIGM:191-193] [PARADIGM:517-521]
+- Peoples differ in true size, and size sets their health, their blows in melee, what they carry and what they eat: "Big aliens should feel big, small ones small." A human is 1.0. Wookiee, Herglic, Feeorin, Lasat, Massassi, Kaminoan and Hutt are 1.75. Rakata, Gamorrean, Trandoshan, Ithorian, Gungan, Kel Dor, Muun and others are 1.40. Jawa, Ewok, Chadra-Fan and Ugnaught are 0.65. Yoda's people are 0.40. [SIZES:7-12] [SIZES:52-61]
+- In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. Whether that mod stays is his open card. [BALANCE:36] [YAYO:122-139]
 
 ## Ion
 
@@ -101,3 +111,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
 | CARBON | `design/Jawa/carbonite_trophy_mod.md` |
 | SACRED | `design/concepts/SacredRepair/design.md` |
+| MASS | `design/Jawa/worldbuilding/creature_normalization_doctrine.md` |
+| BEASTS | `design/Jawa/worldbuilding/beast_normalization_spec.md` |
+| PARADIGM | `design/RimMandrake/balance_paradigm.md` |
+| SIZES | `src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml` |
+| BALANCE | `/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md` |
+| YAYO | `design/RimMandrake/mod_audit/OWNER_CARDS.md` |
