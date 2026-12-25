@@ -92,19 +92,61 @@ def lift_radius(source: str) -> float:
     return float(re.search(r"NumCellsInRadius\(([\d.]+)f\)", body).group(1))
 
 
+def _brace_span(text: str, start: int) -> tuple[int, int] | None:
+    open_brace = text.find("{", start)
+    if open_brace < 0:
+        return None
+    depth = 0
+    for j in range(open_brace, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return open_brace, j + 1
+    return None
+
+
+def _method_body(source: str, signature: str) -> str:
+    m = re.search(signature, source)
+    if not m:
+        return ""
+    head = re.search(r"\{|=>", source[m.end():])
+    if not head:
+        return ""
+    if head.group(0) == "=>":
+        end = source.find(";", m.end() + head.end())
+        return source[m.start():end + 1] if end >= 0 else ""
+    span = _brace_span(source, m.end() + head.start())
+    return source[m.start():span[1]] if span else ""
+
+
 def facing_faults(source: str) -> list[str]:
     fly = source[source.index('ToilMaker.MakeToil("RM_SoarFly")'):]
     fly = fly[:fly.index("yield return fly")]
     sets = [m.start() for m in re.finditer(r"pawn\.Rotation\s*=", fly)]
     if len(sets) != 1:
         return [f"the soar sets the facing in {len(sets)} places, not one"]
-    return [] if sets[0] < fly.index("while (lineIndex < line.Count)") else ["the soar sets the facing at each cell"]
+    pos = sets[0]
+    if pos >= fly.index("while (lineIndex < line.Count)"):
+        return ["the soar sets the facing at each cell"]
+    tick = re.search(r"\btick(?:Interval)?Action\b", fly)
+    if tick and pos > tick.start():
+        init = re.search(r"\bif\s*\(\s*line\s*==\s*null\s*\)", fly[tick.start():])
+        span = _brace_span(fly, tick.start() + init.end()) if init else None
+        if not span or not (span[0] < pos < span[1]):
+            return ["the soar sets the facing on every tick"]
+    return []
 
 
 def fog_faults(source: str) -> list[str]:
     body = source[source.index("public static void CullPrefix"):source.index("public static void CullPostfix")]
-    return [] if "DrawnOverFog(p, map)" in body and re.search(
-        r"bool DrawnOverFog\(.*?DrawPos\.ToIntVec3\(\).*?Fogged", source, re.S) else ["CullPrefix does not ask the drawn cell"]
+    helper = _method_body(source, r"bool DrawnOverFog\([^)]*\)")
+    has_standing = bool(re.search(r"Position\.Fogged\(", helper))
+    has_drawn = bool(re.search(r"DrawPos\.ToIntVec3\(\).*?(?<!Position)\.Fogged\(", helper, re.S))
+    return [] if "DrawnOverFog(p, map)" in body and has_standing and has_drawn else [
+        "CullPrefix does not ask both standing and drawn cells"
+    ]
 
 
 def def_faults(race: ET.Element, kind: ET.Element) -> list[str]:
@@ -148,9 +190,20 @@ def main() -> int:
     want(not facing_faults(source), "facing: " + ("; ".join(facing_faults(source)) or "set once, along the whole soar"))
     old = 'ToilMaker.MakeToil("RM_SoarFly") while (lineIndex < line.Count) { pawn.Rotation = x; } yield return fly'
     want(bool(facing_faults(old)), "planted: a facing set at each cell is red")
+    per_tick = ('ToilMaker.MakeToil("RM_SoarFly") fly.tickAction = () => { if (line == null) { line = L(); } '
+                'pawn.Rotation = x; while (lineIndex < line.Count) { } }; yield return fly')
+    want(bool(facing_faults(per_tick)), "planted: a facing set every tick before the cell loop is red")
     want(not fog_faults(source), "fog: " + ("; ".join(fog_faults(source)) or "the over-fog switch asks the drawn cell too"))
     old = "public static void CullPrefix p.Position.Fogged(map) public static void CullPostfix"
     want(bool(fog_faults(old)), "planted: an over-fog switch that asks only the standing cell is red")
+    standing_only = ("public static void CullPrefix DrawnOverFog(p, map) "
+                     "private static bool DrawnOverFog(Pawn p, Map map) { return p.Position.Fogged(map); } "
+                     "public static void CullPostfix void Other(Pawn p, Map map) { var c = p.DrawPos.ToIntVec3(); c.Fogged(map); }")
+    want(bool(fog_faults(standing_only)), "planted: a DrawnOverFog that asks only the standing cell is red")
+    drawn_only = ("public static void CullPrefix DrawnOverFog(p, map) "
+                  "private static bool DrawnOverFog(Pawn p, Map map) { IntVec3 d = p.DrawPos.ToIntVec3(); return d.InBounds(map) && d.Fogged(map); } "
+                  "public static void CullPostfix")
+    want(bool(fog_faults(drawn_only)), "planted: a DrawnOverFog that asks only the drawn cell is red")
     if len(views) == len(FACINGS):
         size = max(parse_size(s.findtext("bodyGraphicData/drawSize")) for s in kind.findall("lifeStages/li"))
         size *= float(kind.findtext("flyingAnimationDrawSize"))

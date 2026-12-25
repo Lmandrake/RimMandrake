@@ -163,7 +163,7 @@ def sheet_cases(d: Path):
     ok("a passing set's lane is on the built sheet", '"res": "_flip:swanimals/Uvak/Uvak_Flying_"' in t)
     ok("a failing set's frames are not", ('_flip:swanimals/Sketto/Sketto_Flying_"' not in t) == fails_now)
     ok("and the row says why", ("flip-book withheld: Sketto" in t) == fails_now)
-    ok("the serve door passes the real sheet", G.sheet_refusal(t) == "" or not fails_now)
+    ok("the serve door passes the real sheet", G.sheet_refusal(t) == "")
     planted = d / "planted.html"
     planted.write_text(t + '"res": "_flip:swanimals/Sketto/Sketto_Flying_"')
     keep = dict(G._rc)
