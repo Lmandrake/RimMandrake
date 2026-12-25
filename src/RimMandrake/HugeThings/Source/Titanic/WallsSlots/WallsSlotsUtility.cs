@@ -377,6 +377,9 @@ namespace RimMandrake.TitanicCreatures
             RoofDef r = c.GetRoof(map);
             if (r != null && r.isThickRoof) return false;
             Building ed = c.GetEdifice(map);
+            // An open door blocks nobody by BlocksPawn; whether THIS body may go through it the door says itself (a low door says no
+            // to a giant, a door held open says yes), as the game's own regions and paths ask it.
+            if (ed is Building_Door door && !door.CanPhysicallyPass(p)) return false;
             return ed == null || !ed.BlocksPawn(p);
         }
 
