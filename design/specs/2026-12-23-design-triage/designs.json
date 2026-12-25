@@ -578,32 +578,15 @@
    "id": "willful",
    "name": "The willful ship",
    "folder": "ships-will-deep-pass-2026-12-24",
-   "picture": "mockups/one_room_six_ways.png",
-   "new": "She feels what you add to her. All four questions of the plan are here.",
-   "idea": "The ship feels only where she is healed. A healed part gives cool air and free power, and judges what you put there. She loves her builders' old parts. She never speaks and never stops a launch.",
-   "play": "Heal her with old parts; read her lamps, doors and air.",
-   "risk": "Not tested: a Jawa stuck at a door that she holds shut.",
+   "picture": "mockups/one_stove_six_places.png",
+   "new": "Written again after your card of Dec 24: no \"she\". The nine gods judge, the Narrator remembers. One question is open again, the broken mast, and four changes to your lore are folded on the card.",
+   "idea": "Each of the nine gods has one kind of thing that is his, and one kind that he will not have in a wing that he holds. Old builders' parts heal the Narrator's body: he remembers, and the gods see more.",
+   "play": "Read a wing's lamp colour before you build there.",
+   "risk": "Not tested: forty lamps changing colour at triple speed.",
    "more": [
     {
-     "picture": "mockups/whole_two_ways.png",
-     "crop": [
-      0,
-      0.115,
-      1,
-      0.82
-     ],
-     "text": "The whole ship from above. Left: every part is healed and glad to have the clan. Right: the crew overruled her everywhere, so she has turned away: she still flies, and she gives nothing."
-    },
-    {
-     "question": "willful.carry",
-     "picture": "mockups/how_she_speaks.png",
-     "crop": [
-      0.505,
-      0.105,
-      0.746,
-      0.51
-     ],
-     "text": "A plain sign, from the first weeks: her door opens before a load that she likes (left) and stays shut before one that she refuses (right). The Jawa may always pass."
+     "picture": "mockups/whose_sign_is_whose.png",
+     "text": "Whose sign is whose. A colour is a god. White is the Narrator. The pale lamps only show that a line carries current: no god and no word of the Narrator is in them. Nobody else is aboard. In the pictures a wing is a \"section\"; a healed one is \"live\", one patched with wire is \"spliced\", an unhealed one is \"dead\"; and the middle of the ship is \"the heart\"."
     },
     {
      "question": "willful.stump",
@@ -612,12 +595,21 @@
       0.505,
       0.535,
       0.742,
-      0.915
+      0.94
      ],
-     "text": "The stump from above, on a morning after your crew worked on it."
+     "text": "The stump from above: a mast foot, and the torn stub of the pipe that fed it."
     },
     {
-     "question": "willful.mind",
+     "picture": "mockups/whole_two_ways.png",
+     "crop": [
+      0,
+      0.115,
+      1,
+      0.93
+     ],
+     "text": "The whole ship from above. Left: every wing is healed, and each is held by a god. Right: nothing was healed; the ship flies as well, and no god sees what you build outside the middle and the one arm that leads to it."
+    },
+    {
      "picture": "mockups/what_a_walker_sees.png",
      "crop": [
       0.752,
@@ -625,58 +617,192 @@
       0.988,
       0.935
      ],
-     "text": "The middle of the ship: the clan's core sits on the seat of her own. Each coloured lamp is one of the nine gods."
+     "text": "The middle of the ship: the clan's core sits on the seat of the first mind, which is the Narrator's. Each coloured lamp is one of the nine gods."
+    }
+   ],
+   "lists": [
+    {
+     "title": "Nine kinds of thing. Each has one god for it, and one god who will not have it in a wing that he holds",
+     "rows": [
+      [
+       "The hearth: a bed, a stove, eggs",
+       "For it: Oomo. Against it: Ohm. (Yours: droids or eggs.)"
+      ],
+      [
+       "The thinking works: a research bench, a droid bay",
+       "For it: Ohm. Against it: Zizzik, his mirror."
+      ],
+      [
+       "The mended: old salvage put right, any builders' part",
+       "For it: Rekko. Against it: Ozzik. (Yours: restore against surpass.)"
+      ],
+      [
+       "The grand and new: the clan's own art, a fine new work",
+       "For it: Ozzik. Against it: Rekko."
+      ],
+      [
+       "The cover: a barred door, a barricade",
+       "For it: Ishko. Against it: Sh'kaar: nothing hides from the sun."
+      ],
+      [
+       "The weapon: a turret, a mortar",
+       "For it: Sh'kaar. Against it: Oomo: not in the household."
+      ],
+      [
+       "The trade: a comms console, a trade beacon",
+       "For it: Mob'Unloo. Against it: Ishko: it tells the world where the clan is."
+      ],
+      [
+       "The flight: a thruster, a fuel tank, explosives",
+       "For it: Ta'Baa. Against it: Mob'Unloo: flight walks out on every debt."
+      ],
+      [
+       "The kludge: a kludged machine, a thing left broken",
+       "For it: Zizzik. Against it: Ta'Baa: a launch that may fail."
+      ]
+     ]
+    },
+    {
+     "title": "Three ways to end a quarrel, each seen in the lamps",
+     "rows": [
+      [
+       "Move the thing",
+       "Into an unhealed wing, into the middle of the ship, or into any wing that the god against it does not hold."
+      ],
+      [
+       "Give the wing away",
+       "Build more things of the other god there until he has the most. The whole wing changes colour."
+      ],
+      [
+       "Hold the Council",
+       "The two gods argue it at the rite that you owe. After it that one thing is granted."
+      ]
+     ]
+    },
+    {
+     "title": "What the Narrator gets back with each old part. You see white lamps, one line of his, and a new page in his book",
+     "rows": [
+      [
+       "Old line, where a wing's pipes meet",
+       "The wing comes to life. He remembers the old work that stood there: a mill, a loom, a galley."
+      ],
+      [
+       "The cold heart, a cooling part from the Rust Cathedral",
+       "One cool room in each healed wing. He remembers what the ship carried cold when it was named Cradle."
+      ],
+      [
+       "The bolt press, from the Rust Cathedral",
+       "The hull mends fast. He remembers the yards where such hulls were begun. And the gods now have hands."
+      ],
+      [
+       "Three lid gears, from the vaults",
+       "Roofs that you open to the sun. A memory that trauma sealed."
+      ],
+      [
+       "The field engine, from the Tall Tower",
+       "The 25 small lamps round the open ground inside the ring go out at last. He remembers what the vessel was built to do."
+      ]
+     ]
     }
    ],
    "links": [
     {
      "folder": "ships-will-deep-pass-2026-12-24",
+     "file": "VISION.md",
+     "text": "The short plan in words: the three rules, the signs, the ways to peace, what the ship does with no gods"
+    },
+    {
+     "folder": "ships-will-deep-pass-2026-12-24",
      "file": "DEEP_PASS.md",
-     "text": "The plan in words: near its end, \"Canon I would change\" lists five more changes to your lore beside these questions"
+     "text": "The long plan in words: near its end, \"Canon I would change or add\""
     }
    ],
    "questions": [
     {
-     "id": "willful.carry",
-     "group": "yours",
-     "pick": 0,
-     "text": "Later in the game you can give the ship hands: a machine from the Rust Cathedral that makes small living bolts, which mend her hull. May those hands also carry a thing of yours out of the ship, when she has refused it for about five days, a stove in the wrong room for example?",
-     "why": "You find it on the ramp in the morning, whole; she moves nothing else that you built. If you carry it back in, that part of the ship goes dark and gives nothing until you take the thing out, or make peace by building in one of her builders' old parts. With no, she can only sulk, and giving her hands has no risk.",
-     "options": [
-      "Yes, and players can turn it off in the settings",
-      "No, she never moves your things"
-     ]
-    },
-    {
      "id": "willful.stump",
      "group": "yours",
      "pick": 0,
-     "text": "One tip of the ship is a broken stump: there stood the mast with which she called to other works of her builders. Your lore says that it stays broken for ever. May a crew ever force it to be mended?",
-     "why": "With no, a mast that would fit lies in the Spire, one of the dungeons, only to tempt you: each night she undoes the work that you did on the stump. With yes, she calls, and the machines and sleepers that her builders left all hear that strangers are flying her. What they then do is not designed yet, and I see no gain in it for the player.",
+     "text": "One tip of the ship is a broken stump: there stood the mast through which the vessel called to the other works of its builders, and heard them. Your lore says that it stays broken for ever. A mast that fits lies in the Spire, and you can carry it aboard. May the clan ever raise it?",
+     "why": "With no, the mast never seats: the line to that tip is torn out. Aboard, it gives the Narrator one memory, the last words that the vessel sent, and then the gods quarrel over it: Rekko wants it kept, Mob'Unloo sold, Ozzik stood up as a trophy, Ishko off the ship. You settle it by a sale, by leaving it behind at a launch, by breaking it in the rite of Nine Faults, or at a Council.\nWith yes, raising it is a matter for a Council, and you can take it down again. While it stands the mast calls and hears by itself, with nobody deciding it: the Narrator remembers the most that he ever will, Ishko is wrathful, and every machine and sleeper of the builders hears that strangers fly their ship. What they then do is not designed.\nI pick no: yes brings a kind of trouble that nobody has designed, and it changes your lore. No loses the Narrator's largest memory.",
      "options": [
-      "No, she keeps this wound",
-      "Yes, and then she calls"
+      "No, the stump stays; the gods quarrel over the mast",
+      "Yes, and then the mast calls by itself"
+     ]
+    },
+    {
+     "id": "willful.sight",
+     "group": "canon",
+     "pick": 0,
+     "text": "A god sees and judges what you build only in a wing that is healed with the builders' old line or was never cut, and in the heart, the middle of the ship. Your lore says that the gods live in the core; it does not say how far they reach.",
+     "no": "the gods judge everywhere aboard from the first day, and healing a wing brings no new quarrels.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "willful.holder",
+     "group": "canon",
+     "pick": 0,
+     "text": "A healed wing belongs to the god with the most things of his kind in it (two at least). Its lamps burn his colour, and he refuses a thing only there. Your lore says: one hull, nine claimants.",
+     "no": "every god answers in every wing, and no lamp tells you beforehand who will mind.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "willful.pairs",
+     "group": "canon",
+     "pick": 0,
+     "text": "Each kind in the list above has one god against it. You wrote two: Ohm against the hearth, and Ozzik against the mended. I chose the other seven. Keep my seven?",
+     "no": "you name the god against each kind. The list is data, and a new one costs minutes.",
+     "options": [
+      "Yes, keep your seven",
+      "No, I will name them"
+     ]
+    },
+    {
+     "id": "willful.body",
+     "group": "canon",
+     "pick": 0,
+     "text": "Your lore has two events that nobody owns: something in the hull stirs, as in comfort, near an old vault; and the hull picks up the mind under the Rust Cathedral on dead frequencies. I make both the Narrator's body reacting by itself: he decides nothing and asks for nothing.",
+     "no": "nobody owns those two events, so the plan leaves them out.",
+     "options": [
+      "Yes, change my lore",
+      "No, keep my lore"
+     ]
+    },
+    {
+     "id": "willful.carry",
+     "group": "settled",
+     "pick": 0,
+     "text": "Later you can give the hull hands: a machine from the Rust Cathedral that makes small bolts, which mend the hull. The gods use those hands. A thing that a god has refused in his own wing for five days is found on the ramp in the morning, whole.",
+     "why": "You said on Dec 24: \"Yes without the switch.\" The lamps along the way to the ramp burn the colour of the god who had it carried. If you carry it back in, that god leaves the wing: its lamps go black, and all nine gods sour a little each day. He returns three days after the thing is gone, or at once after a Council.",
+     "options": [
+      "Yes, and no setting turns it off",
+      "No, nothing moves your things"
      ]
     },
     {
      "id": "willful.doors",
-     "group": "yours",
+     "group": "settled",
      "pick": 0,
-     "text": "Late in the game all the old builders that you woke from their frozen sleep attack together to take the ship back. Do the doors in every healed part of her open for them, because she knows them as her makers?",
-     "why": "With yes, this is the one large price of healing her: you fight in open corridors, while a ship that you left unhealed fights behind shut doors. With no, healing has no such price. Either way she keeps the room where the clan keeps its eggs shut to them.",
+     "text": "Late in the game the old builders that you woke attack together to take the ship back. Does any door open for them?",
+     "why": "You picked on Dec 24: the doors stay shut. Where they walk in a healed wing the old lamps hold the Narrator's white, because his body knows its makers, and his book gains a page. Nothing else happens.",
      "options": [
-      "Yes, healed parts open for them",
-      "No, her doors stay shut"
+      "No door opens for them",
+      "Yes, healed wings open for them"
      ]
     },
     {
      "id": "willful.mind",
-     "group": "yours",
+     "group": "settled",
      "pick": 0,
-     "text": "The computer core that the clan put in, where the nine gods live, sits on top of what is left of the ship's own mind. May the clan ever give her that mind back?",
-     "why": "With yes, it is one more ending of the game: each god wants the ship for himself, none of them gets her, and a ship with her own mind has no place for the clan. How that ending plays is not designed yet. My pick is to show only the wish: three times the story brings an old core of the builders aboard, every lamp on the way to that seat lights early, and all nine gods are afraid. You cannot put it in.",
+     "text": "The clan's core, where the nine gods live, sits on the seat of the ship's first mind. May the clan ever give that mind back?",
+     "why": "You picked on Dec 24: no, only the wish is shown. The wish is the Narrator's, and he never says it. When an old core of the builders comes aboard, the lamps on the way to that seat hold his white, all nine gods fear the same thing, and he has one line that recalls the seat. You cannot put it in.",
      "options": [
-      "No, only show that she wishes it",
+      "No, only show the Narrator's wish",
       "Yes, make it an ending"
      ]
     }
