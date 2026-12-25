@@ -359,6 +359,7 @@ namespace RimMandrake.HugeThings.SelfTest
         {
             var r = new Random(seed);
             Check(!GiantPane.Fits(OldOommokPane), "the line the user refused on 2026-12-24 fits the pane");
+            Check(GiantPane.Fits(null) && GiantPane.Fits(""), "a null or empty pane text (IsNoLine) fits the pane");
             Check(GiantPane.Lines(OldOommokPane) == 2 && GiantPane.Numbers(OldOommokPane) == 7, "the old line counts " + GiantPane.Lines(OldOommokPane) + " lines, " + GiantPane.Numbers(OldOommokPane) + " figures");
             var k = Keyed();
             int seen = 0;

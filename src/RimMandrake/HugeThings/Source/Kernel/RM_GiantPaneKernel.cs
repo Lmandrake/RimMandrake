@@ -84,7 +84,8 @@ namespace RimMandrake.HugeThings
         /// <summary>True when a text may stand in the pane: at most MaxLines lines, at most MaxNumbers figures, no rule in brackets,
         /// no dot between facts, no exclamation mark.</summary>
         public static bool Fits(string text)
-            => Lines(text) <= MaxLines && Numbers(text) <= MaxNumbers && text.IndexOf('·') < 0 && text.IndexOf('(') < 0
-               && text.IndexOf('!') < 0;
+            => string.IsNullOrEmpty(text)
+               || (Lines(text) <= MaxLines && Numbers(text) <= MaxNumbers && text.IndexOf('·') < 0 && text.IndexOf('(') < 0
+                   && text.IndexOf('!') < 0);
     }
 }
