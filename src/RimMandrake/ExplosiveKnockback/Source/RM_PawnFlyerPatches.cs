@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -341,6 +342,7 @@ namespace RimMandrake.ExplosiveKnockback
         public static void Postfix(Pawn __state)
         {
             RM_Patch_PawnFlyer_KnockbackLanding.BreakCoverUnderLanding(__state);
+            RM_Patch_PawnFlyer_KnockbackFacing.Reselect(__state);
         }
     }
 
@@ -352,6 +354,108 @@ namespace RimMandrake.ExplosiveKnockback
     {
         private static readonly AccessTools.FieldRef<PawnFlyer, Vector3> StartVec =
             AccessTools.FieldRefAccess<PawnFlyer, Vector3>("startVec");
+
+        /// <summary>Pawns that were selected when a blast threw them (thing id -> tick of the throw): taking off clears the
+        /// selection, so the landing selects them again (review 001 EKR-6: a drafted squad stays picked through a blast).
+        /// Not saved.</summary>
+        internal static readonly Dictionary<int, int> SelectedAtLaunch = new Dictionary<int, int>();
+
+        /// <summary>Tick of a throw -> the ids of everything that was selected when that blast threw. A landing selects its
+        /// pawn again only while the selection is empty or holds nothing but things of that same snapshot (review 002
+        /// EKR2-4: a player who picked someone else during the flight keeps his choice).</summary>
+        internal static readonly Dictionary<int, HashSet<int>> SelectionAtTick = new Dictionary<int, HashSet<int>>();
+
+        public static void Prefix(ThingDef flyingDef, Pawn pawn)
+        {
+            try
+            {
+                if (flyingDef == RM_KnockbackDefOf.RM_PawnFlyer_Knockback && pawn != null && Find.Selector != null
+                    && Find.Selector.IsSelected(pawn))
+                {
+                    int now = Find.TickManager.TicksGame;
+                    SelectedAtLaunch[pawn.thingIDNumber] = now;
+                    if (!SelectionAtTick.TryGetValue(now, out HashSet<int> snap))
+                    {
+                        snap = new HashSet<int>();
+                        SelectionAtTick[now] = snap;
+                        PruneSnapshots(now);
+                    }
+                    foreach (object o in Find.Selector.SelectedObjects)
+                    {
+                        if (o is Thing t)
+                        {
+                            snap.Add(t.thingIDNumber);
+                        }
+                    }
+                }
+            }
+            catch (System.Exception)
+            {
+                // selection is a nicety: never stop a throw for it
+            }
+        }
+
+        private static void PruneSnapshots(int now)
+        {
+            List<int> old = null;
+            foreach (int k in SelectionAtTick.Keys)
+            {
+                if (now - k > 2500)
+                {
+                    (old ?? (old = new List<int>())).Add(k);
+                }
+            }
+            if (old != null)
+            {
+                foreach (int k in old)
+                {
+                    SelectionAtTick.Remove(k);
+                }
+            }
+        }
+
+        /// <summary>True when the selection is empty or holds only things that were selected with the throw at `tick`.</summary>
+        internal static bool SelectionIsOursOrEmpty(int tick)
+        {
+            List<object> sel = Find.Selector.SelectedObjects;
+            if (sel.Count == 0)
+            {
+                return true;
+            }
+            if (!SelectionAtTick.TryGetValue(tick, out HashSet<int> snap))
+            {
+                return false;
+            }
+            foreach (object o in sel)
+            {
+                if (!(o is Thing t) || !snap.Contains(t.thingIDNumber))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>Called once the landing has put the pawn back on the map.</summary>
+        internal static void Reselect(Pawn p)
+        {
+            if (p == null || !SelectedAtLaunch.TryGetValue(p.thingIDNumber, out int tick))
+            {
+                return;
+            }
+            SelectedAtLaunch.Remove(p.thingIDNumber);
+            try
+            {
+                if (p.Spawned && p.Map == Find.CurrentMap && !p.Dead && Find.Selector != null && !Find.Selector.IsSelected(p)
+                    && SelectionIsOursOrEmpty(tick))
+                {
+                    Find.Selector.Select(p, playSound: false, forceDesignatorDeselect: false);
+                }
+            }
+            catch (System.Exception)
+            {
+            }
+        }
 
         public static void Postfix(ThingDef flyingDef, Pawn pawn, IntVec3 destCell, PawnFlyer __result)
         {

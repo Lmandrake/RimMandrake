@@ -3,8 +3,10 @@
   <packageId>mandrake.rm.explosiveknockback</packageId>
   <name>RimMandrake: Explosive Knockback</name>
   <author>mandrake</author>
+  <modVersion>0.4.6</modVersion>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <modDependencies>
     <li>
@@ -21,15 +23,19 @@
   </loadAfter>
   <description>Every blast throws everything light near it - people, animals, mechanoids, items and corpses - straight away from its centre. A mortar shell beside a person throws them three cells; lighter things fly farther, heavier things less, and a living creature heavier than 150 kg or an item or corpse over 75 kg stays put. A bigger blast throws harder: the push scales with the blast's damage over its type's normal damage, so vanilla grenades, mortars and IEDs (all 50) throw as they always did.
 
-Thrown pawns fly over sandbags and barricades, stop early against walls, closed doors and other pawns (taking impact damage for the distance they did not travel), and land stunned. Items on shelves stay on the shelf.
+Thrown pawns fly over sandbags and barricades, stop early against walls, closed doors and other pawns (taking impact damage for the distance they did not travel), and land stunned. What a thrown person carries leaves their hands and flies on its own arc. A body that lands on another bruises both, by size: a big creature really hurts a small one.
 
-With FlowWorks: anything thrown into an open pit lands on the pit floor, and a person thrown in takes the fall and is held like anyone else who falls in. People already in a pit are never thrown out. (Blasts breaking pit covers is FlowWorks' own setting.)
+If you can see it, it flies: goods on shelves and tables are thrown like goods on the floor. A closed container (a sealed crate, storage that hides its contents) keeps its goods safe and is thrown whole when it is small enough.
 
-With Gimme Some Slack: a colonist carrying a hose end drops it where they stood.
+The blast itself is a show: a flash, a fireball, sparks and thrown dirt, a screen shake, a ripple of bent air and a crater scar, each sized by the blast's damage and each with its own switch.
+
+With FlowWorks: anything thrown into an open pit lands on the pit floor, and a person thrown in takes the fall and is held like anyone else who falls in. People already in a pit are never thrown out. A colonist carrying a hose end drops it where they stood.
+
+With Ignition: blasts leave Ignition's smoke and soot. Without it there is none.
 
 A thrown pawn cannot be thrown again until its landing stun ends plus a recovery window (120 ticks by default), so no blast can juggle someone. A shield belt that absorbs a blast absorbs the throw too, and pays extra charge for it: a strong throw can pop the belt.
 
-Explosions only: Bomb (grenades, mortars, IEDs) throws; fire throws at half strength; EMP, smoke, firefoam and tox gas do not. Explosions from other mods throw if patched with RimMandrake.ExplosiveKnockback.RM_KnockbackExtension (force; optionally maxThrowCells - its own maximum throw, impactFactor - scales impact damage, creatureMassLimitOverride - its own creature mass limit in kg, refDamage - on a DamageDef, the damage that throws at plain force). The extension is read from the explosion's projectile ThingDef first, then its weapon ThingDef, then its DamageDef; the first one found supplies the whole configuration, or, unpatched, any harmful explosion throws at the "unpatched explosions" setting (default 100%).
+Bomb blasts (grenades, mortars, IEDs) throw; fire throws at half strength; EMP, smoke, firefoam and tox gas do not. Explosions from other mods throw if patched with RimMandrake.ExplosiveKnockback.RM_KnockbackExtension (force; optionally maxThrowCells, impactFactor, creatureMassLimitOverride, refDamage). The extension is read from the explosion's projectile ThingDef first, then its weapon ThingDef, then its DamageDef; unpatched, any harmful explosion throws at the "unpatched explosions" setting (default 100%).
 
-Every part has a Mod Settings toggle; all off is vanilla. Design: design/RimMandrake/explosive_knockback_design_2026-10-06.md.</description>
+Every part has a Mod Settings switch; all off is vanilla.</description>
 </ModMetaData>

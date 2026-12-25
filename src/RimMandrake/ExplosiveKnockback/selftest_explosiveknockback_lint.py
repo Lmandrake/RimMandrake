@@ -38,7 +38,7 @@ PLANTS = [
     ("flyer stun inverted", F, "<stunDurationTicksRange>60~120</stunDurationTicksRange>", "<stunDurationTicksRange>120~60</stunDurationTicksRange>", "ek-flyer"),
     ("reset writes another default", M, "RimMandrakeExplosiveKnockbackSettings.strength = 1f;\n            RimMandrakeExplosiveKnockbackSettings.maxThrowCells = 6;", "RimMandrakeExplosiveKnockbackSettings.strength = 2f;\n            RimMandrakeExplosiveKnockbackSettings.maxThrowCells = 6;", "ek-reset"),
     # the last line of ResetToDefaults (the blast show's 0.2.0 settings now end it)
-    ("reset forgets a setting", M, "            RimMandrakeExplosiveKnockbackSettings.showMarksLast = 1;\n        }\n    }", "        }\n    }", "ek-reset"),
+    ("reset forgets a setting", M, "            RimMandrakeExplosiveKnockbackSettings.whooshKnockdownTicks = 90;\n        }\n    }", "        }\n    }", "ek-reset"),
     ("slider excludes the default", M, "creatureMassLimit = Mathf.Round(list.Slider(creatureMassLimit, 20f, 500f))", "creatureMassLimit = Mathf.Round(list.Slider(creatureMassLimit, 200f, 500f))", "ek-reset"),
     ("kernel imports Verse", "Source/RM_KnockbackMath.cs", "using System;", "using System;\nusing Verse;", "ek-kernel"),
     ("harmony id differs", M, 'new Harmony("mandrake.rm.explosiveknockback")', 'new Harmony("mandrake.rm.explosiveknockbac")', "ek-kernel"),

@@ -42,9 +42,9 @@ def main(extra=()):
         os.makedirs(os.path.join(STAGE, "SelfTest"), exist_ok=True)
         # shutil.copy, never copy2: a fresh mtime makes dotnet rebuild; an old one ran a stale binary, the last planted
         # fault or another clone's build (RIMMANDRAKE_RESTAGE_CSHARP_SUITES_FRESH_MTIME_STALE_FAULT_BINARY)
-        for f in ("RM_KnockbackMath.cs", "RM_KnockbackPlan.cs", "RM_KnockbackVerdicts.cs"):
+        for f in ("RM_KnockbackMath.cs", "RM_KnockbackPlan.cs", "RM_KnockbackVerdicts.cs", "RM_KnockbackWhoosh.cs"):
             shutil.copy(os.path.join(HERE, "Source", f), os.path.join(STAGE, f))
-        for f in ("Program.cs", "KnockbackFuzz.cs", "KnockbackSweep.cs", "KnockbackMap.cs", "RimMandrakeExplosiveKnockback.SelfTest.csproj"):
+        for f in ("Program.cs", "KnockbackFuzz.cs", "KnockbackSweep.cs", "KnockbackMap.cs", "KnockbackWhoosh.cs", "RimMandrakeExplosiveKnockback.SelfTest.csproj"):
             shutil.copy(os.path.join(HERE, "Source", "SelfTest", f), os.path.join(STAGE, "SelfTest", f))
         r = run_interop_captured([dotnet, "run", "--project", win(os.path.join(STAGE, "SelfTest",
                             "RimMandrakeExplosiveKnockback.SelfTest.csproj")), "-c", "Release"] + (["--"] + list(extra) if extra else []),

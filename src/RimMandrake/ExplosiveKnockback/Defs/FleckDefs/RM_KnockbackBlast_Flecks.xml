@@ -107,4 +107,27 @@
     </graphicData>
   </FleckDef>
 
+  <!-- the air wave's front (0.4.0): a patch of bent air on a cell the front is crossing; many of them, cell by cell, draw
+       the band running out to the wave's reach. Same shader as the ripple, slower and wider. -->
+  <FleckDef ParentName="FleckBase">
+    <defName>RM_KnockbackWhooshGust</defName>
+    <altitudeLayer>MoteLow</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.06</solidTime>
+    <fadeOutTime>0.22</fadeOutTime>
+    <growthRate>5</growthRate>
+    <graphicData>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <texPath>Things/Mote/Black</texPath>
+      <shaderType>MoteLargeDistortionWave</shaderType>
+      <shaderParameters>
+        <_DistortionTex>/Things/Mote/PsychicDistortionCurrents</_DistortionTex>
+        <_NoiseTex>/Things/Mote/PsycastNoise</_NoiseTex>
+        <_distortionIntensity>0.09</_distortionIntensity>
+        <_brightnessMultiplier>1.15</_brightnessMultiplier>
+      </shaderParameters>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+  </FleckDef>
+
 </Defs>

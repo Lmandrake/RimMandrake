@@ -317,7 +317,8 @@ namespace RimMandrake.ExplosiveKnockback
             // the plan rules whether it bounces on (KbPlanner.Rebound: a solid hit, cells left after the loss, bounces left, a
             // face to reflect off, a reflected walk of a cell or more)
             if (KbPlanner.Rebound(new RM_MapKbGrid(map, inner, false), stop, cellsLeft, bounces, hit, destCell.x, destCell.z, dirX, dirZ, kind, mass,
-                    RimMandrakeExplosiveKnockbackSettings.Kernel(), RimMandrakeExplosiveKnockbackSettings.Rules(), out KbLeg next))
+                    RimMandrakeExplosiveKnockbackSettings.Kernel(), RimMandrakeExplosiveKnockbackSettings.Rules(), out KbLeg next,
+                    (x, z) => RM_WhooshState.HotCell(map, x, z)))
             {
                 IntVec3 at = destCell;
                 // the hit happens here, in flight: the stack takes it before it bounces on

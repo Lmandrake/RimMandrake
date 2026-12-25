@@ -321,6 +321,73 @@ namespace RimMandrake.ExplosiveKnockback
 
         public RM_MapComponent_Knockback(Map map) : base(map)
         {
+            Whoosh = new RM_WhooshState(map, this);
+        }
+
+        /// <summary>This map's air waves (0.4.0): source cells in, fronts out. Not saved (RM_WhooshState).</summary>
+        public readonly RM_WhooshState Whoosh;
+
+        private readonly Dictionary<int, int> pushedAt = new Dictionary<int, int>();   // thing id -> tick of its last request; not saved
+
+        /// <summary>Did a blast or a wave ask to throw this thing at or after the tick?</summary>
+        public bool PushedSince(Thing t, int tick)
+        {
+            return pushedAt.TryGetValue(t.thingIDNumber, out int at) && at >= tick;
+        }
+
+        private int windThrows;   // not saved: ids only need to differ within a flight
+        private const int WindIdBase = 1900000000;   // far above any thing id: a wind throw never shares a blast's ledger key
+
+        /// <summary>A directed throw for another mod (0.4.6, the Conductor's ruling: one thrower in the family). Windswept's
+        /// haboob binds it by reflection: throw `thing` along the unit vector (dirX, dirZ) about `cells` cells for a 70 kg
+        /// pawn at strength 1; this mod's weight limits, mass scale, cap, landing rules (never into a wall, fire stops,
+        /// pits) and impact damage hold. No instigator and no launch damage: the planner reads it as a blast from a far
+        /// centre upwind. True when it left the ground. False: the mod switched off, not spawned, too heavy, recovering from
+        /// a landing, shielded, blocked where it stands (then unharmed), or no cell to fly to. The strength setting scales
+        /// it as any throw. A wind landing never breaks a pit cover (a storm drops nobody into the deep).</summary>
+        public static bool ThrowDirected(Thing thing, float dirX, float dirZ, float cells, string source)
+        {
+            if (!RimMandrakeExplosiveKnockbackSettings.enabled || thing == null || !thing.Spawned || thing.Destroyed || thing is Building)
+            {
+                return false;
+            }
+            float len = Mathf.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (!(len > 0.0001f) || !(cells > 0f) || float.IsNaN(len) || float.IsInfinity(len))
+            {
+                return false;
+            }
+            Map map = thing.Map;
+            RM_MapComponent_Knockback comp = map?.GetComponent<RM_MapComponent_Knockback>();
+            if (comp == null)
+            {
+                return false;
+            }
+            float ux = dirX / len, uz = dirZ / len;
+            cells = Mathf.Min(cells, 1000f);   // the cap clips it anyway; a vast number must not overflow the kernel's rounding
+            IntVec3 at = thing.Position;
+            KbBlast wb = KbWind.Blast(0, at.x, at.z, ux, uz, cells, RimMandrakeExplosiveKnockbackSettings.Kernel().baseCells);
+            var centre = new IntVec3(wb.cx, 0, wb.cz);
+            float radius = wb.radius, force = wb.force;
+            int id = WindIdBase + (++comp.windThrows % 100000000);
+            int now = Find.TickManager.TicksGame;
+            var cfg = new KbConfig { force = force, ownCap = 0, impactFactor = 1f, source = "wind", typeForce = force, damage = -1f, damageRatio = 1f };
+            var r = new KnockbackRequest
+            {
+                explosionId = id, centre = centre, radius = radius, damType = null, force = force, ownCap = 0, config = cfg, shield = null,
+                instigator = null, thing = thing, takeoff = at, tick = now, wind = true,
+            };
+            comp.pushedAt[thing.thingIDNumber] = now;   // a blast or wave in the same moment does not throw it again
+            RM_KnockbackJournal.Add("wind_request", id, thing, "from", at, "dir", new Vector2(ux, uz), "cells", cells, "source", source ?? "?",
+                "centre", centre, "force", force);
+            try
+            {
+                return comp.Execute(r);
+            }
+            catch (Exception ex)
+            {
+                Log.ErrorOnce("[RM Explosive Knockback] directed throw failed: " + ex, 0x4b4e5744);
+                return false;
+            }
         }
 
         public void Enqueue(KnockbackRequest r)
@@ -332,6 +399,11 @@ namespace RimMandrake.ExplosiveKnockback
                 return;
             }
             queue.Add(r);
+            if (pushedAt.Count > 4000)
+            {
+                pushedAt.Clear();   // only the last two seconds matter (RM_WhooshState.RepushTicks)
+            }
+            pushedAt[r.thing.thingIDNumber] = now;
             RM_KnockbackJournal.Add("request", r.explosionId, r.thing, "from", r.takeoff, "centre", r.centre,
                 "radius", r.radius, "force", r.force, "damType", r.damType?.defName, "source", r.config?.source ?? "damageDef",
                 "shieldAbsorbed", r.shield != null, "typeForce", r.config?.typeForce ?? r.force, "damage", r.config?.damage ?? -1f,
@@ -372,6 +444,10 @@ namespace RimMandrake.ExplosiveKnockback
                 }
             }
 #endif
+            if (!Whoosh.Idle)
+            {
+                Whoosh.Tick();   // a front that reaches things this tick queues them here, flushed just below
+            }
             if (queue.Count == 0)
             {
                 return;
@@ -1090,6 +1166,14 @@ namespace RimMandrake.ExplosiveKnockback
         private bool ThrowPawn(KnockbackRequest r, Pawn p, IntVec3 start, IntVec3 dest, KbResult res, float mass, KbFacts f, KbSettings ks,
             Pawn met, float metMass)
         {
+            // a wind throw that cannot leave its cell is the wind pressing on a pawn at a wall, not a hit: no harm, so a
+            // storm calling every few ticks never grinds a pawn against a wall (Windswept bar W7: the wind alone must not kill)
+            if (r.wind && !res.Moved)
+            {
+                RM_KnockbackJournal.Add("blocked", r.explosionId, p, "from", start, "planned", res.cellsPlanned, "stop", res.stop.ToString(),
+                    "impact", 0f, "wind", true);
+                return false;
+            }
             // impact at LAUNCH (GPT #7/#11), then re-check before the flyer
             if (res.impact > 0f)
             {
@@ -1121,7 +1205,10 @@ namespace RimMandrake.ExplosiveKnockback
             int lo = Mathf.Max(0, RimMandrakeExplosiveKnockbackSettings.landingStunMin);
             def.pawnFlyer.stunDurationTicksRange = new IntRange(lo, Mathf.Max(lo, RimMandrakeExplosiveKnockbackSettings.landingStunMax));
             RM_Patch_PawnFlyer_KnockbackLanding.RememberHaul(p);    // back to its haul after landing (bar pawn_flight_arc)
-            RM_Patch_PawnFlyer_KnockbackLanding.RememberThrow(p, r.explosionId); // a blast-thrown landing breaks a cover (sc_pit_fall)
+            if (!r.wind)
+            {
+                RM_Patch_PawnFlyer_KnockbackLanding.RememberThrow(p, r.explosionId); // a blast-thrown landing breaks a cover (sc_pit_fall)
+            }
             RememberImpactFactor(p, ks?.impactFactor ?? 1f);                      // a landing on a pawn bruises by this blast's factor
 #if RM_PROOFS
             long takeoffT0 = System.Diagnostics.Stopwatch.GetTimestamp();

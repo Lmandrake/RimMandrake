@@ -99,6 +99,8 @@ def main():
     # F: the sweep list, the saved keys, the scene's action text
     saved = re.findall(r'Scribe_Values\.Look\(ref (\w+), "(\w+)"', mod)
     keys = {k for _, k in saved}
+    # the air wave's settings (0.4.0) are swept by Source/SelfTest/KnockbackWhoosh.cs, not by this Stage 3 scene
+    keys = {k for k in keys if not k.startswith("whoosh")}
     lst = re.search(r"SweepFields\s*=\s*\{(.*?)\};", three, re.S)
     sweep = set(re.findall(r'"(\w+)"', lst.group(1))) if lst else set()
     check("F0", len(keys) >= 40, "Scribe keys parsed (%d)" % len(keys))

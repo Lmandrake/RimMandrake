@@ -34,8 +34,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STAGE_ROOT = os.path.abspath(os.environ.get("WINBUILD_ROOT", rm_str("build")))
 STAGE = os.path.join(STAGE_ROOT, "ExplosiveKnockbackMapSelfTest")
 DOTNET = ["/mnt/c/Users/Mandrake/.dotnet/dotnet.exe", "/mnt/c/Program Files/dotnet/dotnet.exe"]
-SOURCE = ("RM_KnockbackMath.cs", "RM_KnockbackPlan.cs", "RM_KnockbackVerdicts.cs")
-SELFTEST = ("Program.cs", "KnockbackFuzz.cs", "KnockbackSweep.cs", "KnockbackMap.cs", "RimMandrakeExplosiveKnockback.SelfTest.csproj")
+SOURCE = ("RM_KnockbackMath.cs", "RM_KnockbackPlan.cs", "RM_KnockbackVerdicts.cs", "RM_KnockbackWhoosh.cs")
+SELFTEST = ("Program.cs", "KnockbackFuzz.cs", "KnockbackSweep.cs", "KnockbackMap.cs", "KnockbackWhoosh.cs",
+            "RimMandrakeExplosiveKnockback.SelfTest.csproj")
 
 # (label, file, old text, new text): each breaks one rule of the decision; the map must see every one.
 # The first block are the rules that lived in Verse code until 2026-11-17, where blind cycle 5 planted ten faults and every

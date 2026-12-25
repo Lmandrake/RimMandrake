@@ -33,7 +33,10 @@
   "MovingDunes": {"20261222T031729Z": "fix asked", "20261222T061107Z": "fix asked", "20261222T183517Z": "fix asked"},
   "FlowWorks": {"20261222T082323Z": "fix asked"},
   "RustCathedral": {"20261224T005043Z": "fix asked"},
-  "Pyrelands": {"20261221T065119Z": "passed", "20261222T010248Z": "passed"}
+  "Pyrelands": {"20261221T065119Z": "passed", "20261222T010248Z": "passed"},
+  "Droidworks": {"20261224T194254Z": "fix asked"},
+  "Warscar": {"20261224T185348Z": "fix asked"},
+  "Stillsand": {"20261224T180826Z": "passed"}
  },
  "runs_of_no_mod": {"WholeGame": "the whole game run", "DroidVoices": "droid voices", "GeminiAudio": "a sound trial"},
  "groups": [

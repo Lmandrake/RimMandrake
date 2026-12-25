@@ -482,6 +482,25 @@ internal static class Program
             Check("K-17 chain is finite", n == 0 && legs == 5, "legs " + legs);
             KbResult pit = RM_KnockbackMath.Resolve(new Grid(12, 3).Set(4, 1, KbCell.Pit), 2, 1, 1f, 0f, 6, KbKind.Item, 10f, kg);
             Check("K-17 a pit landing is no block", pit.stop == KbStop.Pit && !pit.hasBlock);
+            // K-17h (review 003 EKR3-4): a bounce never ends on a burning cell; it is cut short to its last cool cell, or the
+            // good stays at the foot of the wall
+            {
+                var wg = new Grid(14, 14);
+                for (int wx = 0; wx < 14; wx++) wg.Set(wx, 9, KbCell.Wall);
+                KbResult hit = RM_KnockbackMath.Resolve(wg, 2, 5, 1f, 1f, 8, KbKind.Item, 10f, kg);
+                var rq = new KbRules();
+                int left = hit.cellsPlanned - hit.cellsTravelled;
+                bool b0 = KbPlanner.Rebound(wg, hit.stop, left, 0, hit, hit.destX, hit.destZ, 1f, 1f, KbKind.Item, 10f, kg, rq, out KbLeg free);
+                int fx = free.res.destX, fz = free.res.destZ;
+                bool b1 = KbPlanner.Rebound(wg, hit.stop, left, 0, hit, hit.destX, hit.destZ, 1f, 1f, KbKind.Item, 10f, kg, rq, out KbLeg cut,
+                    (x, z) => x == fx && z == fz);
+                bool b2 = KbPlanner.Rebound(wg, hit.stop, left, 0, hit, hit.destX, hit.destZ, 1f, 1f, KbKind.Item, 10f, kg, rq, out KbLeg none,
+                    (x, z) => !(x == hit.destX && z == hit.destZ));
+                Check("K-17h a bounce is cut short of a burning cell", b0 && b1 && !(cut.res.destX == fx && cut.res.destZ == fz)
+                    && cut.res.cellsPlanned < free.res.cellsPlanned,
+                    "hit " + hit.stop + " at " + hit.destX + "," + hit.destZ + " left " + left + " free->" + fx + "," + fz + " cut->" + cut.res.destX + "," + cut.res.destZ);
+                Check("K-17h every cell past the wall foot burning: no bounce, it stays at the foot", !b2);
+            }
         }
 
         // K-18 creature mass limit (owner card 2026-11-13, "Cutoff -> A mass limit"; DEFAULTS.md rule 1): a living pawn heavier
@@ -784,6 +803,45 @@ internal static class Program
         var q0 = new KbRules();
         Func<float, float, KbFacts> pawnAt = (x, m) => new KbFacts { kind = KbKind.Pawn, thingId = 11, x = (int)x, z = 2, mass = m };
 
+        // K_WIND (0.4.6, ThrowDirected for Windswept's haboob): a directed throw read as a far-upwind blast goes the wind's way,
+        // 4 cells for a 70 kg colonist, farther for a light one, nearer for a heavy one, never for one above the limit, and stops
+        // before a wall downwind. Every compass and in-between direction from the middle of a 61x61 map.
+        {
+            var w = new MWorld(61, 61);
+            float worstCos = 1f; int wrongCells = 0, n = 0;
+            for (int deg = 0; deg < 360; deg += 5)
+            {
+                double a = deg * Math.PI / 180.0;
+                float ux = (float)Math.Cos(a), uz = (float)Math.Sin(a);
+                KbBlast wb = KbWind.Blast(900, 30, 30, ux, uz, 4f, new KbSettings().baseCells);
+                KbPlan p = KbPlanner.Decide(new KbFacts { kind = KbKind.Pawn, thingId = 21, x = 30, z = 30, mass = 70f, spawned = true }, wb, q0, new KbSettings(), w);
+                float l = (float)Math.Sqrt(p.dx * p.dx + p.dz * p.dz);
+                float cos = l > 0f ? (p.dx * ux + p.dz * uz) / l : -1f;
+                worstCos = Math.Min(worstCos, cos);
+                if (p.act != KbAct.LaunchPawn || p.cells != 4) wrongCells++;
+                n++;
+            }
+            Check("K_WIND a directed throw goes the wind's way, every 5 degrees (cos >= 0.9999)", worstCos >= 0.9999f, "worst cos " + worstCos.ToString("0.000000", inv) + " of " + n);
+            Check("K_WIND a 70 kg colonist is launched 4 cells in every direction", wrongCells == 0, wrongCells + " of " + n + " not 4");
+            KbBlast east = KbWind.Blast(901, 30, 30, 1f, 0f, 4f, new KbSettings().baseCells);
+            Func<float, KbPlan> at = m => KbPlanner.Decide(new KbFacts { kind = KbKind.Pawn, thingId = 22, x = 30, z = 30, mass = m, spawned = true }, east, q0, new KbSettings(), w);
+            KbPlan light = at(30f), heavyW = at(150f), huge = at(5000f);
+            Check("K_WIND the weight rules hold: a light one flies farther, a heavy one nearer, a huge one not at all",
+                light.cells > 4 && heavyW.act == KbAct.LaunchPawn && heavyW.cells < 4 && huge.act == KbAct.Skip && huge.reason == "too_heavy_creature",
+                "30 kg " + light.cells + ", 150 kg " + heavyW.act + " " + heavyW.cells + ", 5000 kg " + huge.act + " " + huge.reason);
+            KbPlan capped = KbPlanner.Decide(new KbFacts { kind = KbKind.Pawn, thingId = 23, x = 30, z = 30, mass = 70f, spawned = true },
+                KbWind.Blast(902, 30, 30, 1f, 0f, 40f, new KbSettings().baseCells), q0, new KbSettings { maxCells = 6 }, w);
+            Check("K_WIND the throw cap holds (40 cells asked, cap 6)", capped.cells == 6, capped.cells.ToString());
+            w.terr[33, 30] = KbCell.Wall;
+            KbPlan wall = at(70f);
+            Check("K_WIND a wall 3 cells downwind: the flight ends before it, with an impact", wall.act == KbAct.LaunchPawn && wall.res.destX == 32 && wall.res.destZ == 30
+                && wall.res.impact > 0f, wall.act + " to " + wall.res.destX + "," + wall.res.destZ + " impact " + wall.res.impact);
+            w.terr[31, 30] = KbCell.Wall;
+            KbPlan pinned = at(70f);
+            Check("K_WIND a wall right downwind: no cell to fly (ThrowDirected then harms nothing and returns false)", !pinned.res.Moved && pinned.act == KbAct.Blocked,
+                pinned.act + " moved " + pinned.res.Moved);
+        }
+
         // K_CARRY_OWN_PLAN (bar carried_thing_own_arc): the carried thing gets a plan of its own, for its own mass, from the
         // carrier's cell; one too heavy to fly comes to rest on the carrier's start cell; the carrier's own plan is unchanged.
         {
@@ -1009,6 +1067,7 @@ internal static class Program
             Check("LI-6 a negative factor is read as 0", neg.Take(3) == 0f);
         }
 
+        KnockbackWhooshTests.Run(Check);
         Console.WriteLine("explosive knockback kernel: " + pass + "/" + (pass + fail) + " passed");
         return fail == 0 ? 0 : 1;
     }

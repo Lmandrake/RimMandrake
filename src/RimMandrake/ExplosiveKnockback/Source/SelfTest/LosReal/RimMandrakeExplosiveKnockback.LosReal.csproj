@@ -23,6 +23,8 @@
     <Compile Include="..\..\RM_KnockbackMath.cs" />
     <Compile Include="..\..\RM_KnockbackPlan.cs" />
     <Compile Include="..\..\RM_KnockbackVerdicts.cs" />
+    <Compile Include="..\..\RM_KnockbackWhoosh.cs" />
+    <Compile Include="..\KnockbackWhoosh.cs" />
     <Compile Include="..\KnockbackFuzz.cs" />
     <Compile Include="..\KnockbackSweep.cs" />
     <Compile Include="..\KnockbackMap.cs" />

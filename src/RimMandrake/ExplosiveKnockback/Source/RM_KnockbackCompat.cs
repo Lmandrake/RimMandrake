@@ -93,6 +93,7 @@ namespace RimMandrake.ExplosiveKnockback
                     VentGasHooked = true;
                     VentGasRegistered = true;
                 }
+                InitWhooshSources();
                 hosesCompType = AccessTools.TypeByName("RimMandrake.FlowWorks.Hose.RM_MapComponent_Hoses");   // the hose moved to FlowWorks (hose port, 2026-10-11)
                 Type reel = AccessTools.TypeByName("RimMandrake.FlowWorks.Hose.CompHoseReel");
                 if (hosesCompType != null && reel != null)
@@ -121,6 +122,151 @@ namespace RimMandrake.ExplosiveKnockback
             if (__result && VentGasRegistered && __instance?.map != null)
             {
                 RM_MapComponent_Knockback.GasBurst(__instance.map, c, instigator, "cauldron_vent_gas");
+                NoteWhoosh(__instance.map, c, 0.5f, KbWhooshKind.Gas);   // a big cloud catching at once is also an air wave
+            }
+        }
+
+        // ── the air wave's sources in other mods (0.4.0), by name: nothing is patched when the mod is absent ──
+        /// <summary>FlowWorks' liquid fire is hooked (a channel or pit cell that lights), its spill sheet, Ignition's flash.</summary>
+        public static bool LiquidFireHooked, SheetFireHooked, IgnitionFlashHooked;
+        private static MethodInfo liquidBurnOf;
+        private static MethodInfo burnableFluidAt;
+
+        /// <summary>FlowWorks fuel that can burn stands on the cell (RM_LiquidFire.BurnableFluidAt); false without FlowWorks.</summary>
+        public static bool BurnableFluidAt(Map map, IntVec3 c)
+        {
+            if (burnableFluidAt == null || map == null)
+            {
+                return false;
+            }
+            object ex = Excavation(map);
+            if (ex == null)
+            {
+                return false;
+            }
+            try
+            {
+                return burnableFluidAt.Invoke(null, new object[] { map, ex, c }) != null;
+            }
+            catch (Exception)
+            {
+                burnableFluidAt = null;   // a FlowWorks that changed shape: fall back to fire and lit cells
+                return false;
+            }
+        }
+        private static FieldInfo flashCells, flashKind;
+
+        private static void InitWhooshSources()
+        {
+            var h = new Harmony("mandrake.rm.explosiveknockback.whoosh");
+            try
+            {
+                // RM_LiquidFire.Ignite(Map map, IntVec3 c, int i, int hops, FluidDef fluid, int now): one channel cell lights
+                Type lf = AccessTools.TypeByName("RimMandrake.FlowWorks.RM_LiquidFire");
+                MethodInfo ignite = null;
+                if (lf != null)
+                {
+                    foreach (MethodInfo m in AccessTools.GetDeclaredMethods(lf))
+                    {
+                        ParameterInfo[] ps = m.GetParameters();
+                        if (m.Name == "Ignite" && ps.Length >= 5 && ps[0].ParameterType == typeof(Map) && ps[1].ParameterType == typeof(IntVec3)
+                            && ps[0].Name == "map" && ps[1].Name == "c" && ps[4].Name == "fluid")
+                        {
+                            ignite = m;
+                        }
+                    }
+                    liquidBurnOf = AccessTools.Method(lf, "BurnOf");
+                    burnableFluidAt = AccessTools.Method(lf, "BurnableFluidAt");
+                }
+                if (ignite != null)
+                {
+                    h.Patch(ignite, postfix: new HarmonyMethod(typeof(RM_KnockbackCompat), nameof(LiquidIgnitePostfix)));
+                    LiquidFireHooked = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[RM Explosive Knockback] FlowWorks liquid fire not hooked (no air wave from lit liquid): " + ex.Message);
+            }
+            try
+            {
+                // Sheet.RM_MapComponent_Sheet.TryLight(IntVec3 c) : bool, one spill cell lights
+                Type sheet = AccessTools.TypeByName("RimMandrake.FlowWorks.Sheet.RM_MapComponent_Sheet");
+                MethodInfo light = sheet == null ? null : AccessTools.Method(sheet, "TryLight", new[] { typeof(IntVec3) });
+                if (light != null && light.ReturnType == typeof(bool))
+                {
+                    h.Patch(light, postfix: new HarmonyMethod(typeof(RM_KnockbackCompat), nameof(SheetLightPostfix)));
+                    SheetFireHooked = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[RM Explosive Knockback] FlowWorks spill fire not hooked (no air wave from a lit spill): " + ex.Message);
+            }
+            try
+            {
+                // Ignition: public static event Action<Map, FlashNotice> RM_IgnitionAirWave.Flash; FlashNotice.Cells, .Kind
+                Type aw = AccessTools.TypeByName("RimMandrake.Ignition.RM_IgnitionAirWave");
+                EventInfo ev = aw?.GetEvent("Flash", BindingFlags.Public | BindingFlags.Static);
+                Type notice = AccessTools.TypeByName("RimMandrake.Ignition.FlashNotice");
+                if (ev != null && notice != null)
+                {
+                    flashCells = AccessTools.Field(notice, "Cells");
+                    flashKind = AccessTools.Field(notice, "Kind");
+                    if (flashCells != null)
+                    {
+                        ev.AddEventHandler(null, Delegate.CreateDelegate(ev.EventHandlerType,
+                            typeof(RM_KnockbackCompat).GetMethod(nameof(OnIgnitionFlash), BindingFlags.Public | BindingFlags.Static)));
+                        IgnitionFlashHooked = true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[RM Explosive Knockback] Ignition's flash signal not hooked (no air wave from its flashes): " + ex.Message);
+            }
+        }
+
+        private static void NoteWhoosh(Map map, IntVec3 c, float charge, KbWhooshKind kind)
+        {
+            map?.GetComponent<RM_MapComponent_Knockback>()?.Whoosh.Note(c, charge, 0f, kind);
+        }
+
+        /// <summary>A cell of burning liquid counts by how it burns (FlowWorks' own BurnOf): chemfuel and propane 1, astrofuel
+        /// 1.5 (it also detonates on its own), tar and oil 0.5.</summary>
+        public static void LiquidIgnitePostfix(Map map, IntVec3 c, object fluid)
+        {
+            float charge = 1f;
+            try
+            {
+                string kind = liquidBurnOf?.Invoke(null, new[] { fluid })?.ToString();
+                charge = kind == "Detonation" ? 1.5f : kind == "Ordinary" ? 0.5f : 1f;
+            }
+            catch (Exception)
+            {
+                charge = 1f;
+            }
+            NoteWhoosh(map, c, charge, KbWhooshKind.Liquid);
+        }
+
+        public static void SheetLightPostfix(MapComponent __instance, IntVec3 c, bool __result)
+        {
+            if (__result)
+            {
+                NoteWhoosh(__instance?.map, c, 1f, KbWhooshKind.Liquid);
+            }
+        }
+
+        public static void OnIgnitionFlash(Map map, object notice)
+        {
+            if (map == null || notice == null || !(flashCells.GetValue(notice) is List<IntVec3> cells))
+            {
+                return;
+            }
+            bool gas = (flashKind?.GetValue(notice)?.ToString() ?? "").IndexOf("Gas", StringComparison.Ordinal) >= 0;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                NoteWhoosh(map, cells[i], gas ? 0.5f : 1f, gas ? KbWhooshKind.Gas : KbWhooshKind.Flash);
             }
         }
 

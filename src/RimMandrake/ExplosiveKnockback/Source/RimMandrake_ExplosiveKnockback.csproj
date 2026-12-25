@@ -12,7 +12,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrakeExplosiveKnockback</AssemblyName>
     <RootNamespace>RimMandrake.ExplosiveKnockback</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>0.4.6</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -64,6 +64,8 @@
     <Compile Include="RM_ThingFlyer_Knockback.cs" />
     <Compile Include="RM_PawnFlyerPatches.cs" />
     <Compile Include="RM_KnockbackShow.cs" />
+    <Compile Include="RM_KnockbackWhoosh.cs" />
+    <Compile Include="RM_KnockbackWhooshGame.cs" />
     <Compile Include="RM_KnockbackProof.cs" />
     <Compile Include="RM_KnockbackProof_StageThree.cs" />
     <Compile Include="RM_KnockbackProof_GoodsObstacles.cs" />
@@ -71,6 +73,8 @@
     <Compile Include="RM_KnockbackProof_PitProbe.cs" />
     <Compile Include="RM_KnockbackProof_PitFall.cs" />
     <Compile Include="RM_KnockbackProof_MapCase.cs" />
+    <Compile Include="RM_KnockbackProof_Whoosh.cs" />
+    <Compile Include="RM_KnockbackProof_Wind.cs" />
     <Compile Include="RM_PatchApplierProbe.cs" />
     <Compile Include="RM_KnockbackScenes.cs" />
     <Compile Include="..\..\_Shared\SceneRunner\RMTestAttribute.cs" Link="Shared\SceneRunner\RMTestAttribute.cs" />

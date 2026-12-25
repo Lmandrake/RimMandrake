@@ -149,6 +149,18 @@ namespace RimMandrake.ExplosiveKnockback
         public static bool showCraterScars = true;
         public static float showShakeStrength = 1f;       // 0 = none, 2 = double; inside the player's own Screen shake preference
         public static int showMarksLast = 1;              // how long scars last: 0 short, 1 normal, 2 long (scars made after the change)
+        /// <summary>The air wave (0.4.0, owner 2026-11-26): a source bigger than one square (a lit moat or spill of fuel, a
+        /// declared flash, three or more charges going off side by side) pushes a whoosh of air far past its own cells.
+        /// Off = every blast throws only inside its own radius, as before 0.4.0.</summary>
+        public static bool whooshEnabled = true;
+        public static float whooshStrength = 1f;          // 0 = no push, 2 = double
+        public static float whooshReachLimit = 24f;       // cells past the source a wave may reach at most
+        /// <summary>The wave's own harm (0.4.5, the owner at the 0.4.4 walk): light burn and bruise and a short knock-down
+        /// for each pawn it reaches, most at the fire, none at the rim (KbWhoosh.Harm). Off = the wave only pushes.</summary>
+        public static bool whooshHarmEnabled = true;
+        public static float whooshBurnDamage = 3f;        // burn at the fire's edge for a big fire; falls to 0 at the rim
+        public static float whooshBruiseDamage = 2f;      // blunt, the same way
+        public static int whooshKnockdownTicks = 90;      // the stun at the fire's edge (60 ticks = 1 second)
 
         /// <summary>Per-request kernel settings for one blast's configuration (never mutates the shared settings).</summary>
         public static KbSettings Kernel(KbConfig c)
@@ -243,6 +255,13 @@ namespace RimMandrake.ExplosiveKnockback
             Scribe_Values.Look(ref showCraterScars, "showCraterScars", true);
             Scribe_Values.Look(ref showShakeStrength, "showShakeStrength", 1f);
             Scribe_Values.Look(ref showMarksLast, "showMarksLast", 1);
+            Scribe_Values.Look(ref whooshEnabled, "whooshEnabled", true);
+            Scribe_Values.Look(ref whooshStrength, "whooshStrength", 1f);
+            Scribe_Values.Look(ref whooshReachLimit, "whooshReachLimit", 24f);
+            Scribe_Values.Look(ref whooshHarmEnabled, "whooshHarmEnabled", true);
+            Scribe_Values.Look(ref whooshBurnDamage, "whooshBurnDamage", 3f);
+            Scribe_Values.Look(ref whooshBruiseDamage, "whooshBruiseDamage", 2f);
+            Scribe_Values.Look(ref whooshKnockdownTicks, "whooshKnockdownTicks", 90);
             RimMandrake.Shared.PatchApplier.AfterExpose();
         }
 
@@ -408,6 +427,31 @@ namespace RimMandrake.ExplosiveKnockback
                 list.GapLine();
             }
 
+            if (Group(list, "Air wave", RimMandrake.Shared.SettingScope.Now, new[] { "whooshEnabled", "whooshStrength", "whooshReachLimit", "whooshHarmEnabled", "whooshBurnDamage", "whooshBruiseDamage", "whooshKnockdownTicks" }))
+            {
+                list.CheckboxLabeled("Big fires and joined blasts push an air wave", ref whooshEnabled,
+                    "On (the default): when something bigger than one square goes up at once (a lit moat or spill of fuel, a cloud of gas, three or more charges side by side) a wave of air runs out far past it, round corners and through open doors, and throws what it reaches away from the nearest burning cell. Off: each blast throws only inside its own radius.");
+                if (whooshEnabled)
+                {
+                    list.Label("Air wave strength: " + whooshStrength.ToString("0.00") + "x");
+                    whooshStrength = Mathf.Round(list.Slider(whooshStrength, 0f, 2f) * 20f) / 20f;
+                    list.Label("Air wave reach limit: " + whooshReachLimit.ToString("0") + " cells past the fire  (the reach grows with the size of the fire up to this)");
+                    whooshReachLimit = Mathf.Round(list.Slider(whooshReachLimit, 4f, 40f));
+                    list.CheckboxLabeled("The air wave burns, bruises and knocks people down", ref whooshHarmEnabled,
+                        "On (the default): the hot air singes and bruises each person and animal it reaches and knocks them down for a moment, most beside the fire and nothing at the edge of its reach; always far less than being thrown into a wall. Armour protects as usual. Off: the wave only pushes.");
+                    if (whooshHarmEnabled)
+                    {
+                        list.Label("Air wave burn beside a big fire: " + whooshBurnDamage.ToString("0.0") + "  (less farther out; under 0.5 none)");
+                        whooshBurnDamage = Mathf.Round(list.Slider(whooshBurnDamage, 0f, 10f) * 2f) / 2f;
+                        list.Label("Air wave bruise beside a big fire: " + whooshBruiseDamage.ToString("0.0"));
+                        whooshBruiseDamage = Mathf.Round(list.Slider(whooshBruiseDamage, 0f, 10f) * 2f) / 2f;
+                        list.Label("Air wave knock-down beside a big fire: " + (whooshKnockdownTicks / 60f).ToString("0.0") + " seconds  (0 = none)");
+                        whooshKnockdownTicks = Mathf.RoundToInt(list.Slider(whooshKnockdownTicks, 0f, 300f) / 15f) * 15;
+                    }
+                }
+                list.GapLine();
+            }
+
             if (Prefs.DevMode && Group(list, "Debug", RimMandrake.Shared.SettingScope.Now, new[] { "debugDrawVectors" }))
             {
                 list.CheckboxLabeled("Debug: draw throw vectors", ref debugDrawVectors);
@@ -482,7 +526,17 @@ namespace RimMandrake.ExplosiveKnockback
             Settings = GetSettings<RimMandrakeExplosiveKnockbackSettings>();
             RimMandrake.Shared.PatchApplier.Apply(new Harmony("mandrake.rm.explosiveknockback"), typeof(RimMandrakeExplosiveKnockbackMod).Assembly, "RimMandrake.ExplosiveKnockback", "RimMandrake.ExplosiveKnockback");
             LongEventHandler.ExecuteWhenFinished(RM_KnockbackCompat.Init);
+            LongEventHandler.ExecuteWhenFinished(() => Log.Message("[Explosive Knockback] " + Version + " loaded"
+#if RM_PROOFS
+                + " (proof build)"
+#endif
+                + "; FlowWorks pits " + (RM_KnockbackCompat.FlowWorks ? "yes" : "no") + ", liquid fire " + (RM_KnockbackCompat.LiquidFireHooked ? "yes" : "no")
+                + ", spill fire " + (RM_KnockbackCompat.SheetFireHooked ? "yes" : "no") + ", Ignition flash " + (RM_KnockbackCompat.IgnitionFlashHooked ? "yes" : "no")
+                + ", Cauldron gas " + (RM_KnockbackCompat.VentGasHooked ? "yes" : "no")));
         }
+
+        /// <summary>The mod's version, as the start-up line in the log names it (About.xml's modVersion says the same).</summary>
+        public const string Version = "0.4.6";
 
         public override string SettingsCategory() => "RimMandrake: Explosive Knockback";
 
@@ -544,6 +598,13 @@ namespace RimMandrake.ExplosiveKnockback
             RimMandrakeExplosiveKnockbackSettings.showCraterScars = true;
             RimMandrakeExplosiveKnockbackSettings.showShakeStrength = 1f;
             RimMandrakeExplosiveKnockbackSettings.showMarksLast = 1;
+            RimMandrakeExplosiveKnockbackSettings.whooshEnabled = true;
+            RimMandrakeExplosiveKnockbackSettings.whooshStrength = 1f;
+            RimMandrakeExplosiveKnockbackSettings.whooshReachLimit = 24f;
+            RimMandrakeExplosiveKnockbackSettings.whooshHarmEnabled = true;
+            RimMandrakeExplosiveKnockbackSettings.whooshBurnDamage = 3f;
+            RimMandrakeExplosiveKnockbackSettings.whooshBruiseDamage = 2f;
+            RimMandrakeExplosiveKnockbackSettings.whooshKnockdownTicks = 90;
         }
     }
 }

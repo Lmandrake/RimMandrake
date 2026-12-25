@@ -105,6 +105,10 @@ def switches(mod, src):
         faults.append("flyingGoods off still falls through to the instant move (no flying_off skip)")
     return faults
 SWEPT_ELSEWHERE = {"enabled": "sc_settings_off", "shieldsAbsorbThrow": "sc_shield"}
+# the air wave (0.4.0): its numbers go through KbWhoosh in Source/SelfTest/KnockbackWhoosh.cs, its two switches are read only in
+# RM_KnockbackWhooshGame.cs
+SWEPT_ELSEWHERE.update({k: "KnockbackWhoosh.cs" for k in ("whooshEnabled", "whooshStrength", "whooshReachLimit", "whooshHarmEnabled",
+                                                          "whooshBurnDamage", "whooshBruiseDamage", "whooshKnockdownTicks")})
 BANNED = re.compile(r"maxThrowsPerExplosion|maxItemThrowsPerMapTick|immuneBodySize|Throws\w*Per|BodySize", re.I)  # throw caps, body size
 # Kernel(): mod setting -> KbSettings field, as KnockbackSweep.Kernel mirrors it
 MAPPING = {"globalMultiplier": "strength", "creatureMassLimit": "creatureMassLimit", "lightMassLimit": "lightMassLimit",
@@ -403,6 +407,9 @@ def show_static(mod, src):
         if f in SHOW_FILES or f == "RM_KnockbackMod.cs" or TEST_SOURCE.match(f):
             continue
         c = nocomment(code)
+        if f == "RM_KnockbackWhooshGame.cs":    # its look and sound live in one class beside the wave; the rest is throw code
+            c = re.sub(r"public static class RM_KnockbackWhooshShow\b.*?\n    \}", "", c, flags=re.S)
+            c = re.sub(r"\bRM_KnockbackWhooshShow\.(Begin|Front)\(", "", c)
         hit = vocab.search(c) or re.search(r"\b(%s)\b" % "|".join(EXPLOSION_WRITES), c)
         if hit:
             faults.append("throw file %s reads the show: %s" % (f, hit.group(0)))
@@ -425,8 +432,9 @@ def show_static(mod, src):
     sh = nocomment(src.get("RM_KnockbackShow.cs", ""))
     sw = body(sh, r"public static KbShowSwitches Switches\(\)") or ""
     reads = [n for n in re.findall(SETTINGS + r"\.(\w+)", sh.replace(sw, ""))]
-    if [n for n in reads if n != "showMarksLast"]:
-        faults.append("RM_KnockbackShow.cs reads settings outside Switches(): %s" % ",".join(sorted(set(reads) - {"showMarksLast"})))
+    known = {"showMarksLast", "enabled"}      # the scar's lifetime; the mod switch off leaves vanilla's blast untouched (0.4.x)
+    if set(reads) - known:
+        faults.append("RM_KnockbackShow.cs reads settings outside Switches(): %s" % ",".join(sorted(set(reads) - known)))
     for f in SHOW_FILES:
         c = nocomment(src.get(f, ""))
         if THROW_API.search(c):

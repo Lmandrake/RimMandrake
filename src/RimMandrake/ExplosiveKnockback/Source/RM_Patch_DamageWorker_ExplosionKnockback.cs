@@ -242,6 +242,8 @@ namespace RimMandrake.ExplosiveKnockback
         public IntVec3 takeoff;
         public int tick;
         public bool gas;            // a burning-gas clump burst (GasBurst), not an explosion
+        public bool whoosh;         // an air wave's push (RM_WhooshState), not an explosion
+        public bool wind;           // a directed throw asked by another mod (ThrowDirected: Windswept's haboob)
     }
 }
 

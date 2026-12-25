@@ -533,6 +533,7 @@ MODS = {
         "Burning gas": "Now",
         "Shield belts": "Now",
         "Blast show": "Now",
+        "Air wave": "Now",
         "Debug": "Now",
     }, ()),
     "AcousticScanner": ("RM_AcousticScannerMod.cs", "RM_AcousticScanner.csproj", {

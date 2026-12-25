@@ -58,6 +58,26 @@ namespace RimMandrake.ExplosiveKnockback
         public bool gas;
     }
 
+    /// <summary>A directed throw (0.4.6, RM_MapComponent_Knockback.ThrowDirected, Windswept's haboob) read as a blast: its
+    /// centre lies Upwind cells behind the thing, so the planner's direction (thing minus centre) is the wind's to under half a
+    /// degree; the radius is so large the falloff is ~1, and the force is set so a refMass thing at strength 1 is thrown
+    /// `cells`. Mass scale, the cap, the weight limits and landing all stay the planner's.</summary>
+    public static class KbWind
+    {
+        public const float Upwind = 64f;
+
+        public static KbBlast Blast(int id, int x, int z, float ux, float uz, float cells, float baseCells)
+        {
+            int cx = x - (int)Math.Round(ux * Upwind, MidpointRounding.AwayFromZero);
+            int cz = z - (int)Math.Round(uz * Upwind, MidpointRounding.AwayFromZero);
+            float ex = x - cx, ez = z - cz;
+            float dist = (float)Math.Sqrt(ex * ex + ez * ez);
+            float radius = dist * 1000f;
+            float force = cells / (Math.Max(0.01f, baseCells) * (1f - dist / radius)) + 1e-4f;
+            return new KbBlast { id = id, cx = cx, cz = cz, radius = radius, force = force };
+        }
+    }
+
     /// <summary>The Mod Settings the decision reads beyond the kernel's KbSettings.</summary>
     public sealed class KbRules
     {
@@ -604,7 +624,7 @@ namespace RimMandrake.ExplosiveKnockback
         /// the next leg when the rebound is on, bounces remain, the cells left keep at least one after the loss, there is a
         /// face to reflect off and the reflected walk moves at least a cell.</summary>
         public static bool Rebound(IKbGrid grid, KbStop stop, int cellsLeft, int bounces, KbResult hit, int atX, int atZ, float dirX, float dirZ,
-            KbKind kind, float mass, KbSettings s, KbRules q, out KbLeg next)
+            KbKind kind, float mass, KbSettings s, KbRules q, out KbLeg next, Func<int, int, bool> hot = null)
         {
             next = default(KbLeg);
             bool solid = stop == KbStop.Wall || stop == KbStop.Door || stop == KbStop.OutOfBounds;
@@ -625,6 +645,25 @@ namespace RimMandrake.ExplosiveKnockback
             if (s.intoPits)
             {
                 nr = StopAtCrossedPit(grid, atX, atZ, nr);
+            }
+            // review 003 EKR3-4: a bounce never ends on a burning cell (a pile the air wave slams into a wall must not
+            // spring back into the fire it was blown from). The leg is cut short to its last cool cell; if none, the good
+            // stays at the foot of what it hit.
+            while (hot != null && nr.Moved && hot(nr.destX, nr.destZ))
+            {
+                if (--cells <= 0)
+                {
+                    return false;
+                }
+                nr = RM_KnockbackMath.Resolve(grid, atX, atZ, rx, rz, cells, kind, mass, s);
+                if (s.intoPits && nr.Moved)
+                {
+                    nr = StopAtCrossedPit(grid, atX, atZ, nr);
+                }
+            }
+            if (!nr.Moved)
+            {
+                return false;
             }
             next = new KbLeg { fromX = atX, fromZ = atZ, dx = rx, dz = rz, res = nr };
             return true;

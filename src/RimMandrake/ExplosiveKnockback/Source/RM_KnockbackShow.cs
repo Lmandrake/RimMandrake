@@ -395,6 +395,10 @@ namespace RimMandrake.ExplosiveKnockback
         public static void Prefix(Explosion __instance, out State __state)
         {
             __state = default;
+            if (!RimMandrakeExplosiveKnockbackSettings.enabled)
+            {
+                return;   // the mod switched off: vanilla draws its own blast, untouched
+            }
             try
             {
                 KbShowPlan p = RM_KnockbackShowPlan.Plan(RM_KnockbackShow.BlastOf(__instance), RM_KnockbackShow.Switches());

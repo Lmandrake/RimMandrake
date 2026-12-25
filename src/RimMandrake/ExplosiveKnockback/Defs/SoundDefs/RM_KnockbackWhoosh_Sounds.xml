@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The air wave's one sound (0.4.0): a deep thump under a rush of air, from the game's own clips (a low-pitched dry
+       mortar blast and the giant explosion, both Core's), so the mod ships no audio file. One per wave. -->
+  <SoundDef>
+    <defName>RM_KnockbackWhoosh</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Explosion/GiantExplosion</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>42~48</volumeRange>
+        <pitchRange>0.72~0.82</pitchRange>
+      </li>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Folder">
+            <clipFolderPath>Weapon/Artillery/Mortar_Explode_Dry</clipFolderPath>
+          </li>
+        </grains>
+        <volumeRange>38~44</volumeRange>
+        <pitchRange>0.3~0.38</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

@@ -3,7 +3,8 @@
 
 Only explosions throw: the one Harmony patch that queues a throw is on the explosion's damage step
 (DamageWorker.ExplosionDamageThing); the only other queue site is the gas-clump burst (GasBurst), reached only from a gas
-ignition. No melee, bullet, projectile-impact or generic damage method is patched to queue a throw. Static read of
+ignition, and the air wave (0.4.0): RM_WhooshState.Release, fed only by a started explosion and by fuel, spill, flash or
+gas cells that light (WHOOSH_FEEDERS). No melee, bullet, projectile-impact or generic damage method is patched to queue a throw. Static read of
 Source/*.cs (the release sources; the proof file is skipped, it is not in the release DLL). Planted faults are run on
 copies and must go red.
 
@@ -19,6 +20,7 @@ SRC = os.path.join(HERE, "Source")
 QUEUE_TARGET = ("DamageWorker", "ExplosionDamageThing")
 BANNED_TYPES = re.compile(r"Verb_Melee|Verb_Shoot|Bullet|Projectile|DamageWorker_AddInjury|DamageWorker_Blunt|DamageWorker_Cut|"
                           r"DamageWorker_Stab|Pawn_HealthTracker|MeleeAttack", re.I)
+WHOOSH_FEEDERS = {"RM_Patch_Explosion_WhooshSource", "RM_KnockbackCompat"}   # the only classes that hand the air wave a source cell
 GAS_CALLERS = {"VentGasIgnitePostfix"}   # the Cauldron vent-gas ignition postfix (RM_KnockbackCompat)
 
 
@@ -66,6 +68,8 @@ def judge(srcs):
             enq = methods_calling(body, ".Enqueue(new KnockbackRequest")
             if enq:
                 queue_classes.append((fname, name, ttype, tmeth, enq))
+            if "Whoosh.Note(" in body and name not in WHOOSH_FEEDERS:
+                faults.append("%s: %s feeds the air wave; only an explosion or a lit cell may" % (fname, name))
             burst_callers |= {(fname, name, mth) for mth in methods_calling(body, "GasBurst(")}
         for m in re.finditer(r"\.Patch\(\s*(\w+)", text):  # manual Harmony.Patch(original, ...): name the original's lookup
             decl = re.search(r"%s\s*=\s*[^;]*AccessTools\.Method\(\s*(\w+)\s*,\s*\"(\w+)\"" % re.escape(m.group(1)), text)
@@ -75,6 +79,8 @@ def judge(srcs):
         if (ttype, tmeth) == QUEUE_TARGET:
             continue
         if name == "RM_MapComponent_Knockback" and set(enq) <= {"GasBurst"}:
+            continue
+        if name == "RM_WhooshState" and set(enq) <= {"Release"}:
             continue
         faults.append("%s: %s queues a throw from %s but is not the explosion damage-step patch (target %s.%s)"
                       % (fname, name, ",".join(enq), ttype, tmeth))
@@ -104,6 +110,9 @@ def main():
         "a melee verb calling the gas burst": (patch, "namespace RimMandrake.ExplosiveKnockback\n{",
             "namespace RimMandrake.ExplosiveKnockback\n{\n    public static class RM_MeleeShove\n    {\n        public static void Hit(Map m)\n"
             "        {\n            RM_MapComponent_Knockback.GasBurst(m, IntVec3.Zero, null, \"melee\");\n        }\n    }\n"),
+        "a melee verb feeding the air wave": (patch, "namespace RimMandrake.ExplosiveKnockback\n{",
+            "namespace RimMandrake.ExplosiveKnockback\n{\n    public static class RM_MeleeGust\n    {\n        public static void Hit(Map m)\n"
+            "        {\n            m.GetComponent<RM_MapComponent_Knockback>().Whoosh.Note(IntVec3.Zero, 9f, 0f, KbWhooshKind.Fuel);\n        }\n    }\n"),
     }
     missed = 0
     for label, (f, old, new) in mutants.items():
