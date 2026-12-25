@@ -1284,7 +1284,11 @@ def resolve_tier(name, installed):
     # no_zoom (Codex cd905b re-review): the zoom mod is added only after the closure is known to hold no Camera+
     pids, missing = close_over(want, installed)
     if not t.get("no_zoom") and ZOOM in installed and "brrainz.cameraplus" not in {p.lower() for p in pids}:
-        pids, missing = close_over(want + [ZOOM], installed)
+        want.append(ZOOM)
+        pids, missing = close_over(want, installed)
+    # every tier that loads a biome of ours (owner 2026-12-25): Huge Things (every_list_mods.BIOME)
+    if every_list_mods.list_holds_biome(pids, lambda p: (installed.get(p) or {}).get("dir")):
+        pids, missing = close_over(want + [p for p in every_list_mods.missing_from(pids, biome=True) if p in installed], installed)
     ordered = order(pids, installed)
     return ordered, missing, tier_guard(t, ordered)
 

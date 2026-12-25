@@ -6,6 +6,10 @@ Owner, 2026-12-22: "Make sure for all plants and animals in our entire game with
 sorted order so south draws before north for overlap purposes". The sort is a mod (src/RimMandrake/SouthDrawsFront). On that
 day no small list and no HanSolo run's list named the mod that held it, so nothing was sorted in any game being tested.
 
+Owner, 2026-12-25: "I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque
+Biomes." BIOME is that list: a list that loads a mod of ours with a BiomeDef in it (holds_biome) loads Huge Things too, in front of
+our other mods, and the launch step puts the source's current build into the game with it.
+
 EVERY is the one list. Who reads it, so that a new list has it with nothing to remember:
   modset_builder.resolve_tier      every tier, so every small_list.json and every joint walk
   small_list.judge                 `small_list.py check` fails a list without it
@@ -19,21 +23,94 @@ backup still names them, so the launch is where they are kept out. A save that n
     python3 src/RimMandrake/Utils/every_list_mods.py ensure <ModsConfig.xml> <game folder>    exit 0 it is there or was added,
                                                                                             1 it could not be added
 """
+import functools
 import glob
 import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 
 SOUTH = "mandrake.rm.southdrawsfront"
 EVERY = {SOUTH: "SouthDrawsFront"}          # packageId -> its folder in the game's Mods
+HUGE = "mandrake.rm.hugethings"
+BIOME = {HUGE: "HugeThings"}                # the same, for a list that loads a biome of ours
+ADDED = {**EVERY, **BIOME}                  # what the launch may add: a list or a save from before it came still stands
 HARMONY = "brrainz.harmony"                 # each of them patches with Harmony
+OURS = "mandrake."
+AFTER = (HARMONY, "neku.largepawns")        # what Huge Things' About.xml asks to load after, besides the game's own
+SOURCE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+SHIPPED = ("About", "Assemblies", "Defs", "Languages", "Patches", "Textures", "Sounds", "LoadFolders.xml")
 
 
-def missing_from(pids):
+def missing_from(pids, biome=False):
+    """The mods that a list lacks. biome: the list loads a biome of ours."""
     have = {_norm(p) for p in pids}
-    return [p for p in EVERY if p not in have]
+    return [p for p in ADDED if p not in have and (biome or p in EVERY)]
+
+
+@functools.lru_cache(maxsize=None)
+def holds_biome(folder):
+    """Does the mod folder hold a BiomeDef, in any Defs folder of it (a composed mod keeps one for each part)?"""
+    for base, _dirs, files in os.walk(folder or ""):
+        if "Defs" in os.path.relpath(base, folder).split(os.sep):
+            for name in files:
+                if name.endswith(".xml"):
+                    with open(os.path.join(base, name), "rb") as f:
+                        if re.search(rb"<BiomeDef[\s>]", f.read()):
+                            return True
+    return False
+
+
+def list_holds_biome(pids, folder_of):
+    """folder_of: packageId -> the folder of that mod, or None."""
+    return any(p.startswith(OURS) and holds_biome(folder_of(p)) for p in map(_norm, pids) if folder_of(p))
+
+
+def _installed(install_dir, pids):
+    """-> {packageId: folder} of those mods in the game's Mods."""
+    mods, want, out = os.path.join(install_dir, "Mods"), set(pids), {}
+    for name in sorted(os.listdir(mods)) if os.path.isdir(mods) else ():
+        if len(out) == len(want):
+            break
+        try:
+            pid = _package_id(os.path.join(mods, name))
+        except Exception:       # noqa: BLE001 - a stranger's broken About.xml says nothing about our mods
+            continue
+        if pid in want:
+            out.setdefault(pid, os.path.join(mods, name))
+    return out
+
+
+def _copy_build(pid, install_dir, source):
+    """Put the source's build of the mod into the game when the game's DLL is another one -> text. The step runs only while the
+    game is down, and only for a mod that the step itself adds: a run that names the mod brought its own build."""
+    src, dest = os.path.join(source or "", BIOME[pid]), os.path.join(install_dir, "Mods", BIOME[pid])
+
+    def dlls(d):
+        out = {}
+        for p in glob.glob(os.path.join(d, "Assemblies", "*.dll")):
+            with open(p, "rb") as f:
+                out[os.path.basename(p)] = hashlib.md5(f.read()).hexdigest()
+        return out
+    if not source or not dlls(src) or dlls(src) == dlls(dest):
+        return ""
+    new, old = dest + ".new", dest + ".old"
+    for p in (new, old):
+        shutil.rmtree(p, ignore_errors=True)
+    os.makedirs(new)
+    for name in SHIPPED:
+        p = os.path.join(src, name)
+        if os.path.isdir(p):
+            shutil.copytree(p, os.path.join(new, name))
+        elif os.path.isfile(p):
+            shutil.copy2(p, new)
+    if os.path.isdir(dest):
+        os.rename(dest, old)
+    os.rename(new, dest)
+    shutil.rmtree(old, ignore_errors=True)
+    return "; copied the current build of %s into the game" % BIOME[pid]
 
 
 def _norm(p):
@@ -110,15 +187,23 @@ def drop_retired(config, books=None):
         return "; retired mods COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
 
 
-def ensure(config, install_dir, books=None):
+def ensure(config, install_dir, books=None, source=SOURCE):
     """The step of each launch: drop_retired, then _add_missing -> (ok, text). text is "" when nothing changed."""
     dropped = drop_retired(config, books)
-    ok, said = _add_missing(config, install_dir, books)
+    ok, said = _add_missing(config, install_dir, books, source)
     return ok, dropped + said
 
 
-def _add_missing(config, install_dir, books=None):
-    """Add each EVERY mod the list lacks to the end of its activeMods -> (ok, text). text is "" when nothing changed.
+def _place(active, pid):
+    """-> the index in the list for a BIOME mod: in front of our first mod, and after the game's own and AFTER."""
+    ids = [_norm(p) for p in active]
+    first = next((i for i, p in enumerate(ids) if p.startswith(OURS)), len(ids))
+    return max([first] + [i + 1 for i, p in enumerate(ids) if p in AFTER or p.startswith("ludeon.")])
+
+
+def _add_missing(config, install_dir, books=None, source=None):
+    """Add each EVERY mod the list lacks to the end of its activeMods, and each BIOME mod to its _place when the list holds a biome
+    of ours -> (ok, text). text is "" when nothing changed.
     A list without Harmony (Core alone) is left as it is, and a mod that is not installed is named, never listed: RimWorld
     drops an absent mod with a warning. Never raises: a launch never fails on this step."""
     try:
@@ -130,24 +215,34 @@ def _add_missing(config, install_dir, books=None):
             return False, "; South Draws Front COULD NOT LOOK (%s has no activeMods)" % config
         active = re.findall(r"<li>\s*([^<\s]+)\s*</li>", re.sub(r"<!--.*?-->", "", block.group(1), flags=re.S))
         lack = missing_from(active)
+        maybe = [p for p in missing_from(active, biome=True) if p not in lack]
+        if maybe:
+            folders = _installed(install_dir, [p for p in map(_norm, active) if p.startswith(OURS)])
+            if list_holds_biome(active, folders.get):
+                lack = maybe + lack
         if not lack:
             return True, ""
         if HARMONY not in {_norm(p) for p in active}:
             return True, "; %s not added: the list has no Harmony" % ", ".join(lack)
-        absent = [p for p in lack if _package_id(os.path.join(install_dir, "Mods", EVERY[p])) != p]
+        copied = "".join(_copy_build(p, install_dir, source) for p in lack if p in BIOME)
+        absent = [p for p in lack if _package_id(os.path.join(install_dir, "Mods", ADDED[p])) != p]
         add = [p for p in lack if p not in absent]
         if add:
-            at = block.end(1)
-            tail = re.search(r"\s*$", block.group(1)).group(0)
-            new = text[:at - len(tail)] + "".join("\n    <li>%s</li>" % p for p in add) + (tail or "\n  ") + text[at:]
-            _write(config, raw, new, books)
-        said = "; added %s to the list" % ", ".join(add) if add else ""
-        if absent:
-            said += "; %s NOT INSTALLED in %s, so large plants and animals load unsorted: deploy_custom_mods.py --mod %s --apply" % (
-                ", ".join(absent), os.path.join(install_dir, "Mods"), EVERY[absent[0]])
+            body = block.group(1)
+            for p in add:
+                spots = list(re.finditer(r"<li>\s*[^<\s]+\s*</li>", body))
+                i = _place([re.sub(r"</?li>", "", m.group(0)) for m in spots], p) if p in BIOME else len(spots)
+                at = spots[i - 1].end() if i else 0
+                body = body[:at] + "\n    <li>%s</li>" % p + (body[at:] or "\n  ")
+            _write(config, raw, text[:block.start(1)] + body + text[block.end(1):], books)
+        said = ("; added %s to the list" % ", ".join(add) if add else "") + copied
+        for p in absent:
+            said += "; %s NOT INSTALLED in %s, so %s: deploy_custom_mods.py --mod %s --apply" % (
+                p, os.path.join(install_dir, "Mods"), "a click on a large plant's picture misses it" if p in BIOME else
+                "large plants and animals load unsorted", ADDED[p])
         return not absent, said
     except Exception as e:      # noqa: BLE001
-        return False, "; South Draws Front COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+        return False, "; the mods of every list COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
 
 
 def main():
@@ -158,7 +253,7 @@ def main():
     ap.add_argument("game", help="that game's folder (holds Mods)")
     a = ap.parse_args()
     ok, said = ensure(a.config, a.game)
-    print("list: " + (said[2:] if said else "holds %s" % ", ".join(EVERY)))
+    print("list: " + (said[2:] if said else "holds %s, and Huge Things when it holds a biome" % ", ".join(EVERY)))
     return 0 if ok else 1
 
 

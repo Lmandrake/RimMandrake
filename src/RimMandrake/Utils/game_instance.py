@@ -1439,7 +1439,7 @@ def launch_stamp(name):
         import every_list_mods
         said = every_list_mods.ensure(mods_config(name), game_dir(name))[1]
     except Exception as e:      # noqa: BLE001 - a launch never fails on this step
-        said = "; South Draws Front COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
+        said = "; the mods of every list COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
     return said + stamp_list(mods_config(name), game_dir(name))
 
 

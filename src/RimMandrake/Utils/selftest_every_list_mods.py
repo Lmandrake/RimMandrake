@@ -45,6 +45,85 @@ def active(path):
         li.text.strip().lower() for li in __import__("xml.etree.ElementTree", fromlist=["x"]).parse(path).getroot().find("activeMods")]
 
 
+def mod(root, folder, pid, xml="<Defs/>", dll=b"D"):
+    d = os.path.join(root, folder)
+    about(d, pid)
+    os.makedirs(os.path.join(d, "Content", "Defs"), exist_ok=True)
+    os.makedirs(os.path.join(d, "Assemblies"), exist_ok=True)
+    with open(os.path.join(d, "Content", "Defs", "a.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    with open(os.path.join(d, "Assemblies", folder + ".dll"), "wb") as f:
+        f.write(dll)
+    return d
+
+
+def biome_lists():
+    """Owner, 2026-12-25: "I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque
+    Biomes." A list that loads a mod of ours with a BiomeDef loads Huge Things, whoever wrote the list."""
+    huge, biome = E.HUGE, "<Defs><BiomeDef><defName>B</defName></BiomeDef></Defs>"
+    with tempfile.TemporaryDirectory() as d:
+        game, cfg, mods = os.path.join(d, "game"), os.path.join(d, "ModsConfig.xml"), os.path.join(d, "game", "Mods")
+        mod(mods, "SouthDrawsFront", E.SOUTH)
+        mod(mods, "HugeThings", "Mandrake.RM.HugeThings", dll=b"OLD")
+        mod(mods, "Swamp", "mandrake.rm.swamp", biome)
+        mod(mods, "Kit", "mandrake.rm.kit", "<Defs><ThingDef/></Defs>")
+        mod(mods, "Theirs", "other.biome", biome)
+        head = ["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.odyssey", "brrainz.rimbridgeserver"]
+        listing(cfg, head + ["mandrake.rm.kit", "mandrake.rm.swamp"])
+        ok, said = E.ensure(cfg, game, source=None)
+        check("a run's list with a biome gets Huge Things before our mods, after the game's own",
+              ok and active(cfg) == head + [huge, "mandrake.rm.kit", "mandrake.rm.swamp", E.SOUTH] and huge in said, (said, active(cfg)))
+        before = os.stat(cfg).st_mtime_ns
+        check("...and the next start changes nothing", E.ensure(cfg, game, source=None) == (True, "") and os.stat(cfg).st_mtime_ns == before)
+        listing(cfg, head + ["mandrake.rm.swamp", "neku.largepawns"])
+        E.ensure(cfg, game, source=None)
+        check("Huge Things stands after Large Pawns, which its About.xml asks for",
+              active(cfg)[-3:] == ["neku.largepawns", huge, E.SOUTH], active(cfg))
+        listing(cfg, head + ["mandrake.rm.swamp", huge, E.SOUTH])
+        E.ensure(cfg, game, source=None)
+        check("a list whose run placed it keeps the run's place", active(cfg) == head + ["mandrake.rm.swamp", huge, E.SOUTH], active(cfg))
+        for pids, what in ((["mandrake.rm.kit"], "a list with no biome of ours"), (["other.biome"], "a list with a stranger's biome")):
+            listing(cfg, head + pids)
+            E.ensure(cfg, game, source=None)
+            check("%s stays without it" % what, huge not in active(cfg), active(cfg))
+
+        # the current build goes with it: on 2026-12-25 every game held an older Huge Things than the source
+        repo = os.path.join(d, "repo")
+        src = mod(repo, "HugeThings", huge, dll=b"NEW")
+        os.makedirs(os.path.join(src, "Source"))
+        dll = os.path.join(mods, "HugeThings", "Assemblies", "HugeThings.dll")
+        listing(cfg, head + ["mandrake.rm.swamp"])
+        ok, said = E.ensure(cfg, game, source=repo)
+        check("the build that the step adds is the source's, without its Source folder", ok and open(dll, "rb").read() == b"NEW"
+              and "build" in said and not os.path.exists(os.path.join(mods, "HugeThings", "Source")), said)
+        with open(dll, "wb") as f:
+            f.write(b"A RUN'S OWN")
+        listing(cfg, head + [huge, "mandrake.rm.swamp"])
+        E.ensure(cfg, game, source=repo)
+        check("a build whose list names it was put there by the run: it stays", open(dll, "rb").read() == b"A RUN'S OWN")
+        import shutil
+        shutil.rmtree(os.path.join(mods, "HugeThings"))
+        listing(cfg, head + ["mandrake.rm.swamp"])
+        ok, said = E.ensure(cfg, game, source=None)
+        check("a biome list in a game without Huge Things says so with the repair", not ok and "HugeThings" in said and "deploy_custom_mods.py" in said, said)
+
+        inst = {p: {"packageId": p, "name": p, "deps": [], "after": [], "before": ["mandrake.rm.swamp"] if p == huge else [],
+                    "dir": os.path.join(mods, f)} for p, f in (
+            (MB.CORE, "x"), (MB.HARMONY, "x"), (MB.BRIDGE, "x"), (MB.ZOOM, "x"), ("mandrake.rm.gimmesomeslack", "x"), (E.SOUTH, "SouthDrawsFront"),
+            (huge, "HugeThings"), ("mandrake.rm.swamp", "Swamp"), ("mandrake.rm.kit", "Kit"))}
+        got = MB.resolve_tier("mods__mandrake_rm_swamp", inst)[0]
+        check("a tier with a biome holds Huge Things, in front of the biome", huge in got and got.index(huge) < got.index("mandrake.rm.swamp"), got)
+        check("a tier with no biome does not", huge not in MB.resolve_tier("mods__mandrake_rm_kit", inst)[0])
+        good = ["ludeon.rimworld", *SL.DLC, SL.ZOOMS[0], SL.CHARACTER_EDITOR, SL.CHERRY, E.SOUTH, "mandrake.rm.swamp"]
+        f = SL.judge({}, None, good, inst, set(), frozenset())[0]
+        check("small_list.py fails a biome's list without it, with the repair", len(f) == 1 and huge in f[0] and "--mod HugeThings" in f[0], f)
+        check("...and passes it with it", not SL.judge({}, None, good + [huge], inst, set(), frozenset())[0])
+    src = os.path.join(REPO, "src", "RimMandrake", "HugeThings")
+    check("Huge Things is in the source, with its built DLL", E._package_id(src) == huge and os.path.isfile(os.path.join(src, "Assemblies", "RM_HugeThings.dll")))
+    check("the real biome folders read as biomes, the engine folder does not",
+          E.holds_biome(os.path.join(REPO, "src", "RimMandrake", "Greentide")) and not E.holds_biome(src))
+
+
 def main():
     south = E.SOUTH
     # the mod itself
@@ -156,6 +235,7 @@ def main():
         MR.compose_test_list([toy], config_path=cfg, zoom_installed=False, install_dir=game)
         check("modcheck compose_test_list drops retired mods to match launch",
               "nals.facialanimation" not in active(cfg) and south in active(cfg) and toy in active(cfg), active(cfg))
+    biome_lists()
     launch = open(os.path.join(HERE, "game_instance.py"), encoding="utf-8").read()
     body = launch[launch.index("\ndef launch("):launch.index("\ndef launch_stamp(")]
     check("each start of game_instance.launch (ArchBig, a named game, a game on another machine) passes that step",
@@ -176,7 +256,7 @@ def main():
     finally:
         SL.resolve = old_scan
     check("no tier names it by hand", not re.search(r'"mandrake\.rm\.southdrawsfront"', open(os.path.join(HERE, "modset_builder.py"), encoding="utf-8").read()))
-    print(("FAIL: %d check(s)" % len(fails)) if fails else "PASS: every list holds South Draws Front")
+    print(("FAIL: %d check(s)" % len(fails)) if fails else "PASS: every list holds South Draws Front, and a biome's list Huge Things")
     return 1 if fails else 0
 
 

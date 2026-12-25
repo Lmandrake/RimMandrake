@@ -83,7 +83,7 @@ import time_budget  # noqa: E402
 
 EX_OK, EX_FAULT, EX_BLIND, EX_HELD = 0, 1, 2, 75
 HARNESS = ("brrainz.rimbridgeserver", "ray1203.simplecamerasetting", "brrainz.cameraplus", "void.charactereditor",
-           every_list_mods.SOUTH)     # South Draws Front: draw order only, nothing in a save
+           *every_list_mods.ADDED)    # the launch adds them; a save from before them loads and is saved again with them
 HELD_ENV = "RM_WALK_STAGE_HELD"
 DESPITE_ENV = "RM_DESPITE_HOLD"   # the --despite-hold WHY, given to each rebuild child (scene.Session passes the pipe hold with it)
 # budget: danger=a hung deploy or modset write holds the game's lock for ever; measured need 180 s (deploy, 2026-11-24
