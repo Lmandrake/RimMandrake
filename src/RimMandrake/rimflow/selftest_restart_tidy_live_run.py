@@ -137,9 +137,16 @@ def t_live_run_that_works_there_from_its_own_clone_does_not_ring():
               "a clone that a live detached run works in by %s does not ring, and the record names it" % what,
               (alarms, rs))
     call = used("Bash", command="cd {base}/BENCH/willful && git status")
+    prose_only = {"type": "assistant", "message": {"content": [
+        {"type": "text", "text": "saw {base}/BENCH/willful"},
+        {"type": "tool_use", "name": "Bash", "input": {"command": "ls"}},
+    ]}}
+    other_seat = used("Bash", command="cd {base}/OTHER/willful && git status")
     for clone, cgroup, rows, what in (
         ("willful", WINDOW, [call], "only a window's own session names"),
         ("willful", DETACHED, [told("{base}/BENCH/willful (1 dirty file(s))")], "a live run only read about"),
+        ("willful", DETACHED, [prose_only], "a live run only named in assistant text, not in a tool call"),
+        ("willful", DETACHED, [other_seat], "shares its name only with another seat's clone"),
         ("will", DETACHED, [call], "shares only the start of its name with a live run's clone"),
         ("willful", DETACHED, None, "a live run with no transcript cannot vouch for"),
     ):
@@ -147,6 +154,13 @@ def t_live_run_that_works_there_from_its_own_clone_does_not_ring():
         check(len(alarms) == 1 and "/%s (" % clone in alarms[0]["why"], "a clone that %s rings" % what, alarms)
     _, alarms = tidy({"willful": ["unreadable: git failed"]}, [], [(DETACHED, [call])])
     check(len(alarms) == 1, "an unreadable clone rings even when a live run works in it", alarms)
+    ad_call = used("Bash", command="cd {base}/BENCH/ad_source && git status")
+    rs, alarms = tidy({"willful": WORK, "ad_source": WORK, "left": WORK}, [],
+                      [(DETACHED, [call]), (DETACHED, [ad_call])])
+    why = alarms[0]["why"] if len(alarms) == 1 else ""
+    check(len(alarms) == 1 and "/left (" in why and "/willful" not in why and "/ad_source" not in why
+          and set(map(os.path.basename, rs["clones"])) == {"willful", "ad_source", "left"},
+          "among several clones and live runs, only the unworked clone rings and the record names all", (alarms, rs))
 
 
 def t_every_other_unlanded_clone_rings():
