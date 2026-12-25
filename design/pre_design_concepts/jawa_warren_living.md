@@ -18,6 +18,10 @@ His three pictures: `design/RimStarWars/canon_references/jawa/his_home_1_plank_a
 ## His second message (Dec 25 2026, 12:35 PM PST)
 "They seem to actually like rusted brown/patina metal as their native decor, and they also seem to use a lot of native desert stucco to smooth over some surfaces when they make nooks for art objects or storage."
 
+## His third message (Dec 25 2026, 12:37 PM PST)
+"from this image I take the concept of storage as actual piles: sorted piles that graphically show what's in them but are otherwise just mounds or piles. Good concept."
+The picture: `design/pre_design_concepts/pictures/jawa_sorted_pile_fan_ai_picture.png`. It is AI-made fan art from a video: his source for the idea of piles, never a canon reference.
+
 ## Lore found the same day (web search; the book itself was not read)
 - "Only a small amount of the crawler was used for the crew, and Jawas often slept six in a cabin the size of an average humanoid's closet": the article Digger crawler of Wookieepedia, as a search gave it. The article's footnotes cite the book *Star Wars: Complete Cross-Sections*. Legends, not current canon.
 - The same article: half of a clan stays in its village or desert fortress, and half lives in the sandcrawler.
@@ -37,3 +41,4 @@ His three pictures: `design/RimStarWars/canon_references/jawa/his_home_1_plank_a
 - Cables: they hang from wall to wall over the walkers and carry real power; they spark more when the grid is strained.
 - Living: one good chair that all fight over; a stew pot that is never empty; robe hooks; a hem post that records a child's growth; a drip pipe; a haggling mat; a scent post.
 - Working: one-tile tinker nook; wall of drawers; ceiling nets for storage; a throw-chute from room to room; speaking tubes; a droid crib; a lookout slit.
+- Piles, the Conductor's proposal: one pile takes one kind of goods; its picture is built from what lies in it and grows from a scatter to a mound; the finest piece sits on top; a pile holds more than a shelf and costs nothing to build, but the deep goods take longer to dig out; Jawas re-sort and argue where a thing belongs; a slide of parts when a pile is too full.
