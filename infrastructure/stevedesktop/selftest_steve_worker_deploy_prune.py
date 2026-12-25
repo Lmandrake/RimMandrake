@@ -237,6 +237,30 @@ def t_deploy_memo_misses_pre_prune_entries():
         a2 = _make_attempt(home, home, sha, jid="J20261225T161000Z-abcdef")
         check(a2.memo_hit(["FlowWorks"]),
               "STAYS GREEN: post-prune deploy_memo.json hits Attempt.memo_hit on unchanged repeat")
+
+        # Changing src/DEPLOY_HOLD.txt without touching FlowWorks, deploy_custom_mods.py, or game_mods must miss
+        # the memo, so adding or removing a hold on a game-only file forces a pruned deploy.
+        write(os.path.join(repo, "src", "DEPLOY_HOLD.txt"), "FlowWorks/Defs/DigRig/RM_DigRig.xml # held for test\n")
+        git(repo, "add", "src/DEPLOY_HOLD.txt")
+        git(repo, "commit", "-qm", "hold FlowWorks/Defs/DigRig/RM_DigRig.xml")
+        sha_held = git(repo, "rev-parse", "HEAD")
+
+        a3 = _make_attempt(home, home, sha_held, jid="J20261225T161500Z-abcdef")
+        check(not a3.memo_hit(["FlowWorks"]),
+              "adding src/DEPLOY_HOLD.txt misses Attempt.memo_hit")
+        a3.memo_save({"FlowWorks": {"dll_sha256": "d", "defs_sha256": "e", "files": 3}})
+        a3b = _make_attempt(home, home, sha_held, jid="J20261225T161600Z-abcdef")
+        check(a3b.memo_hit(["FlowWorks"]),
+              "STAYS GREEN: unchanged src/DEPLOY_HOLD.txt hits Attempt.memo_hit")
+
+        write(os.path.join(repo, "src", "DEPLOY_HOLD.txt"), "# hold lifted\n")
+        git(repo, "add", "src/DEPLOY_HOLD.txt")
+        git(repo, "commit", "-qm", "lift FlowWorks/Defs/DigRig/RM_DigRig.xml hold")
+        sha_unheld = git(repo, "rev-parse", "HEAD")
+
+        a4 = _make_attempt(home, home, sha_unheld, jid="J20261225T162000Z-abcdef")
+        check(not a4.memo_hit(["FlowWorks"]),
+              "removing a hold in src/DEPLOY_HOLD.txt misses Attempt.memo_hit (forces pruned deploy)")
     finally:
         W.RUNNER, W.CLONE, W.HOME = old_runner, old_clone, old_home
         for k, v in old_env.items():
