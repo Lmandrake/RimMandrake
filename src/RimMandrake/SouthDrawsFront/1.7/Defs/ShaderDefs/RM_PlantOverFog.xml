@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CrownsOverFog.cs and SouthernPlantsOverAnimals.cs. In the 1.7 folder because RimWorld 1.6 has no ShaderDef and no GLSL shaders of a mod. -->
+<Defs>
+  <!-- Draws nothing: it takes the place of the fog of war in the outline of a plant. The fog's queue (3175); within one queue the
+       engine draws from far to near, so the mesh lies just under the fog and the vertex shader lifts it over the fog. -->
+  <ShaderDef>
+    <defName>RM_PlantFogMask</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_PlantPart.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_PlantFogMask.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>true</depthWrite>
+      <colorWrite>false</colorWrite>
+      <renderQueue>3175</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <!-- Straight after the light overlay (3100), with its blend: gives the part of a crown over a mountain the light of the open
+       ground. Stencil bit 32 (no vanilla shader writes it): two crowns of one row tie in depth, and a pixel is corrected once. -->
+  <ShaderDef>
+    <defName>RM_PlantRelight</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_PlantPart.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_PlantRelight.frag.glsl</fragmentShaderFileName>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>DstColor</blendSrcFactor>
+      <blendDstFactor>SrcColor</blendDstFactor>
+      <depthWrite>false</depthWrite>
+      <stencilEnabled>true</stencilEnabled>
+      <stencilCompare>NotEqual</stencilCompare>
+      <stencilPassOp>Replace</stencilPassOp>
+      <stencilRef>32</stencilRef>
+      <stencilReadMask>32</stencilReadMask>
+      <stencilWriteMask>32</stencilWriteMask>
+      <renderQueue>3101</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <!-- The part of a plant that is drawn again over an animal, moved by the wind as the plant is: the game's own plant shader on
+       a smaller quad moves by the smaller quad's corners, and the copy stood beside its plant (owner, 2026-12-25: "a strange
+       square following them around"). -->
+  <ShaderDef>
+    <defName>RM_PlantCopy</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_PlantCopy.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>CutoutPlant.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>true</depthWrite>
+      <renderQueue>2900</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>RM_PlantCopyVeil</defName>
+    <shaderProgram>
+      <vertexShaderFileName>RM_PlantPart.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>RM_PlantCopyVeil.frag.glsl</fragmentShaderFileName>
+      <transparent>true</transparent>
+      <depthWrite>false</depthWrite>
+      <renderQueue>2901</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+</Defs>

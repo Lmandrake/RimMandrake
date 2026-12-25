@@ -17,6 +17,21 @@ A height is the y of a mesh. BuildingOnTop is y 6.2195. The Item layer is y 6.58
 A mesh below BuildingOnTop is hidden by every plant and building over it. Keep two meshes of your own at least 0.001 apart. Two
 flat pictures at one height, or closer than 0.000009, show horizontal stripes where they overlap.
 
+## Large plants beside unexplored rock (RimWorld 1.7)
+
+A plant larger than one cell on explored ground shows its whole picture over the fog of war. A plant in the fog shows nothing.
+`Source/CrownsOverFog.cs` does it with two meshes per map section, made again only when the plants, the fog or the light near
+them change:
+
+- The fog mask paints nothing. It lies 0.02 under the fog's height and its shader lifts it to 0.04 over the fog, in the fog's own
+  render queue (3175). So the plant on the screen is the printed one, with every dark layer that another mod laid over it.
+- The light correction gives the part of a plant over a mountain the light of the open ground, in render queue 3101.
+
+What your mod draws over a plant, on a cell that is in the fog, shows inside the outline of that plant. Do not draw a solid picture
+over fogged cells. A dark layer in a render queue up to 3175 and under the fog's height is right.
+
+Pictures and cost in a game: `stage_fog_live.py` (staged scenes) and `save_fog_live.py` (a saved map).
+
 ## The order inside one row
 
 Two plants in one row have no "south". Each one gets a fixed height from its column, so the order stays the same after a reload

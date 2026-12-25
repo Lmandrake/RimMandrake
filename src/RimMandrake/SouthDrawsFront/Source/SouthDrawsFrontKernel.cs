@@ -55,6 +55,20 @@ namespace RimMandrake.SouthDrawsFront
         // the half widths of our two widest plants together (20 cells each).
         public const int MostPlantColumns = 24;
 
+        // Rock and walls lay a dark patch on each inner corner of their picture, AltInc over it (Graphic_LinkedCornerFiller): 30 rows of
+        // this order, so the patches of a mountain's rim lay over the crown of every tree south of it, as a black band half a cell
+        // wide along unexplored rock (owner, 2026-12-25). A patch only has to lie over its own thing and the row north of it.
+        public const float FillerTie = LayerTie * 0.5f;
+        // The same where vanilla's order is kept: there a cell's picture is tilted by 0.01, 0.0059 of it at the upper patches.
+        public const float VanillaFillerLift = 0.0075f;
+
+        /// <summary>What a corner patch keeps of the height it prints over its thing; any other height is kept whole.</summary>
+        public static float CornerPatchLift(float carried, bool ordered)
+        {
+            if (carried < AltInc - 0.0001f || carried > AltInc + 0.0001f) return carried;
+            return ordered ? FillerTie : VanillaFillerLift;
+        }
+
         // Large plants and animals (owner, 2026-12-22: "for all plants and animals in our entire game with size > 1 ...
         // proper sorted order so south draws before north for overlap purposes"). A plant that grows larger than one cell joins
         // the common layer from ANY layer in this range (ground mats of 1.1 cells sat on FloorEmplacement, a 20-cell

@@ -12,6 +12,7 @@ With --biomes also `mats` (ground mats and roses) and `prime` (our largest plant
 Exit 0 every scene holds, 1 one does not, 2 UNMEASURED. The map is not saved.
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -35,8 +36,12 @@ class Game:
         self.name = name
 
     def call(self, tool, _timeout=90, **args):
-        for _try in range(3):
-            p = subprocess.run(["bash", "-c", 'eval "$(python3 "$1/game_instance.py" env "$2")"; exec python.exe "$(wslpath -w "$1/rimbridge_client.py")" '
+        # WSL on Guardian drops some starts of a Windows program (`accept4 failed 110`): nothing ran, and another socket often works.
+        doors = sorted(d for d in glob.glob("/run/WSL/*_interop") if not d.endswith("/1_interop"))
+        for _try in range(10):
+            if _try and doors:
+                os.environ["WSL_INTEROP"] = doors[_try % len(doors)]
+            p = subprocess.run(["bash", "-c", 'eval "$(python3 "$1/game_instance.py" env "$2")"; cd "$1"; exec python.exe rimbridge_client.py '
                                 '--call "$3" --json "$4" --yes-i-know-this-is-live --timeout "$5"', "_", UTILS, self.name, tool, json.dumps(args), str(_timeout)],
                                capture_output=True, text=True, timeout=_timeout + 90)
             i = p.stdout.find("{")
@@ -44,7 +49,7 @@ class Game:
                 d = json.JSONDecoder().raw_decode(p.stdout[i:])[0]
                 inner = d.get("result")
                 return inner if isinstance(inner, dict) else d
-            time.sleep(3)          # wait-for: a bridge that answered no JSON, before the next of three tries
+            time.sleep(3)          # wait-for: a bridge that answered no JSON, before the next of ten tries
         raise RuntimeError("%s: no JSON: %s %s" % (tool, p.stdout[-300:], p.stderr[-300:]))
 
     def setting(self, on):

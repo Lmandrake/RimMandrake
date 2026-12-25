@@ -38,7 +38,7 @@ namespace RimMandrake.SouthDrawsFront
         public const string LogTag = "[RimMandrake South Draws Front]";
 
         private static bool installed;
-        private static bool pawnRouted, printRouted, realtimeRouted, partsRouted, animalsRouted, plantsOverRouted;
+        private static bool pawnRouted, printRouted, realtimeRouted, partsRouted, animalsRouted, plantsOverRouted, fogRouted;
         // The Harmony id under which RimMandrake Patches carried this rule until 2026-12-22. An older RimMandrakePatches.dll still
         // installed beside this mod would lift every building twice.
         private const string FormerHarmonyId = "mandrake.rm.patches.southdrawsfront";
@@ -47,6 +47,7 @@ namespace RimMandrake.SouthDrawsFront
         // thread never reads this one's thing.
         [ThreadStatic] private static Thing printing;
         [ThreadStatic] private static bool printingPlant;
+        [ThreadStatic] private static bool printingPatched;   // rock or a wall: it lays dark patches on its inner corners
         [ThreadStatic] private static float printingLift;
         [ThreadStatic] private static int printingMapZ;
         [ThreadStatic] private static int printingLayer;
@@ -62,14 +63,16 @@ namespace RimMandrake.SouthDrawsFront
         {
             get
             {
+                string fog = " Large plants over unexplored rock: " + (!SouthDrawsFrontSettings.crownsOverFog ? "off." : !CrownsOverFog.Available
+                    ? "needs RimWorld 1.7." : fogRouted ? "whole." : "NOT patched.");
                 if (!SouthDrawsFrontSettings.southDrawsFront)
-                    return "Off: vanilla draw order (pawns by a random seed, printed things by their size).";
+                    return "Off: vanilla draw order (pawns by a random seed, printed things by their size)." + fog;
                 return "Pawns " + (pawnRouted ? "ordered" : "NOT patched") + "; buildings and plants "
                     + (printRouted ? "ordered" : "NOT patched") + "; real-time parts "
                     + (realtimeRouted ? "lifted with their body" : "NOT patched") + "; band node bar "
                     + (partsRouted ? "lifted" : "NOT patched") + "; large animals lying or dead "
                     + (animalsRouted ? "ordered" : "NOT patched") + "; large plants over large animals "
-                    + (plantsOverRouted ? "drawn" : "NOT patched") + ".";
+                    + (plantsOverRouted ? "drawn" : "NOT patched") + "." + fog;
             }
         }
 
@@ -153,6 +156,22 @@ namespace RimMandrake.SouthDrawsFront
             {
                 Log.Error(LogTag + " could not patch the plant redraw: " + e.Message + ". A large animal draws over a large plant south of it.");
             }
+            try
+            {
+                harmony.Patch(AccessTools.Method(typeof(SectionLayer_FogOfWar), nameof(SectionLayer_FogOfWar.Regenerate)),
+                    postfix: new HarmonyMethod(typeof(CrownsOverFog), nameof(CrownsOverFog.FogPostfix)));
+                harmony.Patch(AccessTools.Method(typeof(SectionLayer_LightingOverlay), nameof(SectionLayer_LightingOverlay.Regenerate)),
+                    postfix: new HarmonyMethod(typeof(CrownsOverFog), nameof(CrownsOverFog.LightPostfix)));
+                harmony.Patch(AccessTools.Method(typeof(DynamicDrawManager), nameof(DynamicDrawManager.DrawDynamicThings)),
+                    postfix: new HarmonyMethod(typeof(CrownsOverFog), nameof(CrownsOverFog.DrawPostfix)));
+                harmony.Patch(AccessTools.Method(typeof(MapDrawer), nameof(MapDrawer.Dispose)),
+                    postfix: new HarmonyMethod(typeof(CrownsOverFog), nameof(CrownsOverFog.MapDrawerDisposePostfix)));
+                fogRouted = true;
+            }
+            catch (Exception e)
+            {
+                Log.Error(LogTag + " could not patch the fog's drawing: " + e.Message + ". Unexplored rock cuts the crown of a large plant beside it.");
+            }
             LongEventHandler.ExecuteWhenFinished(RemoveFormerCopy);
             Log.Message(LogTag + " " + Status);
         }
@@ -196,7 +215,11 @@ namespace RimMandrake.SouthDrawsFront
         public static void TakePrintFromPrefix(Thing t)
         {
             printing = null;
-            if (!SouthDrawsFrontSettings.southDrawsFront || t?.def == null)
+            if (t?.def == null)
+                return;
+            bool order = SouthDrawsFrontSettings.southDrawsFront;
+            printingPatched = t.def.graphicData != null && t.def.graphicData.linkType == LinkDrawerType.CornerFiller;
+            if (!order && !(SouthDrawsFrontSettings.crownsOverFog && (printingPatched || t is Plant)))
                 return;
             Map map = t.Map;
             if (map == null)
@@ -239,6 +262,16 @@ namespace RimMandrake.SouthDrawsFront
             Thing t = printing;
             if (t == null)
                 return;
+            bool large = rot == 0f && (size.x > SouthDrawsFrontKernel.LargeSize || size.y > SouthDrawsFrontKernel.LargeSize);
+            if (!SouthDrawsFrontSettings.southDrawsFront)
+            {
+                // Vanilla order: the quad prints as it is, and is only put on record for CrownsOverFog.
+                if (!printingPlant)
+                    center.y = t.def.Altitude + SouthDrawsFrontKernel.CornerPatchLift(center.y - t.def.Altitude, ordered: false);
+                else if (large)
+                    SouthernPlantsOverAnimals.Record(t, center, size, mat, flipUv, uvs, colors, uvzPayload, center.y > t.def.Altitude, topVerticesAltitudeBias);
+                return;
+            }
             if (printingPlant)
             {
                 // Each picture of a plant prints flat on the common layer, in its cell's row and in a slot of its own there,
@@ -249,11 +282,13 @@ namespace RimMandrake.SouthDrawsFront
                 IntVec3 cell = t.Position;
                 center.y = SouthDrawsFrontKernel.PlantAltitude(printingLayer, t.def.plant.maxMeshCount, cell.x, cell.z,
                     center.x - cell.x, center.z - cell.z, carried > 0f, printingMapZ);
-                if (rot == 0f && (size.x > SouthDrawsFrontKernel.LargeSize || size.y > SouthDrawsFrontKernel.LargeSize))
+                if (large)
                     SouthernPlantsOverAnimals.Record(t, center, size, mat, flipUv, uvs, colors, uvzPayload, carried > 0f);
             }
             else
             {
+                if (printingPatched)
+                    center.y = t.def.Altitude + SouthDrawsFrontKernel.CornerPatchLift(center.y - t.def.Altitude, ordered: true);
                 center.y += printingLift;
             }
             topVerticesAltitudeBias = 0f;

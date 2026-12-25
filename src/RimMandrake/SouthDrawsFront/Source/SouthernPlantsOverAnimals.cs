@@ -18,6 +18,7 @@ namespace RimMandrake.SouthDrawsFront
     //     level above the plants that it covers there (Covering), in the order the map mesh gives them;
     //   * Flush sends one mesh per material when the map's moving things are done.
     // Everything here runs on the main thread (MapDrawer's regeneration, DrawPhase.Draw).
+    [StaticConstructorOnStartup]
     public static class SouthernPlantsOverAnimals
     {
         /// <summary>For a mod that lays a veil of its own over the printed plants and under the pawns (the Dark of the Abyss):
@@ -42,11 +43,12 @@ namespace RimMandrake.SouthDrawsFront
         private static readonly List<VeilRect> veilPending = new List<VeilRect>(), veilNext = new List<VeilRect>();
         private static readonly Stack<List<VeilRect>> veilListPool = new Stack<List<VeilRect>>();
 
-        private struct Quad
+        internal struct Quad
         {
             public float x0, x1, z0, z1;      // the quad's sides
             public float plantZ;              // the plant's cell centre: where it stands
-            public float printedY;            // the altitude it printed at (Probe)
+            public float printedY;            // the altitude it printed at
+            public float tilt;                // how much higher its north edge printed (0 while this mod orders the plants)
             public bool overlay;              // the snow quad over the plant's own
             public Material mat;
             public Vector2 uvBL, uvTL, uvTR, uvBR;
@@ -81,10 +83,11 @@ namespace RimMandrake.SouthDrawsFront
         private static readonly List<Cover> covers = new List<Cover>();
         private static readonly PrintOrder printOrder = new PrintOrder();
 
-        private class SectionQuads
+        internal class SectionQuads
         {
             public readonly List<Quad> quads = new List<Quad>();
             public float x0, x1, z0, z1, southmost;
+            public readonly CrownsOverFog.Parts parts = new CrownsOverFog.Parts();
         }
 
         private class MapQuads
@@ -99,6 +102,7 @@ namespace RimMandrake.SouthDrawsFront
             public readonly List<Vector3> uvs = new List<Vector3>();
             public readonly List<Color32> colors = new List<Color32>();
             public readonly List<int> tris = new List<int>();
+            public PlantParts parts;          // instead of the lists above where this mod's own shaders draw it (RimWorld 1.7)
             // One mesh per flush of a frame: Graphics.DrawMesh reads the mesh when the frame renders.
             public readonly List<Mesh> meshes = new List<Mesh>();
         }
@@ -106,6 +110,12 @@ namespace RimMandrake.SouthDrawsFront
         private static readonly ConditionalWeakTable<Map, MapQuads> byMap = new ConditionalWeakTable<Map, MapQuads>();
         private static readonly Dictionary<Material, Batch> batches = new Dictionary<Material, Batch>();
         private static int flushFrame = -1, flushIndex;
+        // The copy and its veil in this mod's own shaders, which move a part of a plant as the wind moves the whole plant. Null on
+        // RimWorld 1.6 and for a plant with a shader of its own: there a copy moves by its own corners.
+        private static Shader copyShader, copyVeilShader;
+        private static bool looked;
+        private static readonly Dictionary<Material, Material> copyMats = new Dictionary<Material, Material>();
+        private static readonly List<CrownsOverFogKernel.Pt> poly = new List<CrownsOverFogKernel.Pt>(), polyHalf = new List<CrownsOverFogKernel.Pt>();
         private static readonly Color32 White = new Color32(255, 255, 255, 255);
 
         private static MapQuads For(Map map)
@@ -123,12 +133,23 @@ namespace RimMandrake.SouthDrawsFront
         {
             if (!(__instance is SectionLayer_ThingsGeneral) || ___section?.map == null || !byMap.TryGetValue(___section.map, out MapQuads m))
                 return;
-            m.sections[___section.botLeft.z / Section.Size * m.across + ___section.botLeft.x / Section.Size]?.quads.Clear();
+            SectionQuads s = m.sections[___section.botLeft.z / Section.Size * m.across + ___section.botLeft.x / Section.Size];
+            if (s == null)
+                return;
+            s.quads.Clear();
+            s.parts.maskStale = s.parts.lightStale = true;
+        }
+
+        /// <summary>The recorded sections of a map (null where nothing large was printed); false when it has none.</summary>
+        internal static bool TryFor(Map map, out SectionQuads[] sections)
+        {
+            sections = byMap.TryGetValue(map, out MapQuads m) ? m.sections : null;
+            return sections != null;
         }
 
         /// <summary>From the print hook: one quad of a plant that is larger than one cell, as it goes into the map mesh.</summary>
         public static void Record(Thing plant, Vector3 center, Vector2 size, Material mat, bool flipUv, Vector2[] uvs, Color32[] colors,
-            float payload, bool overlay)
+            float payload, bool overlay, float tilt = 0f)
         {
             Map map = plant.Map;
             if (map == null || mat == null)
@@ -140,7 +161,7 @@ namespace RimMandrake.SouthDrawsFront
             var q = new Quad
             {
                 x0 = center.x - 0.5f * size.x, x1 = center.x + 0.5f * size.x, z0 = center.z - 0.5f * size.y, z1 = center.z + 0.5f * size.y,
-                plantZ = pos.z + 0.5f, printedY = center.y, overlay = overlay, mat = mat, payload = payload, plant = plant,
+                plantZ = pos.z + 0.5f, printedY = center.y, tilt = tilt, overlay = overlay, mat = mat, payload = payload, plant = plant,
                 cBL = White, cTL = White, cTR = White, cBR = White,
             };
             if (uvs != null)
@@ -199,17 +220,16 @@ namespace RimMandrake.SouthDrawsFront
                 Cover c = covers[i];
                 if (c.block < 0)
                     continue;
-                // A veiled copy stands still: the veil has no sway, and a copy blown a hair aside showed a bright line.
+                // A veiled copy stands still where the veil cannot sway with it: a copy blown a hair aside showed a bright line.
                 bool veiled = VeilAt != null && EmitVeilUnique(c, map, veilLift);
-                Emit(c.q, c.u0, c.u1, c.v0, c.v1, c.y, still: veiled);
+                Emit(c.q, c.u0, c.u1, c.v0, c.v1, c.y, still: veiled && !Exact(c.q.mat));
             }
         }
 
         /// <summary>Fills covers with the southern plants inside this animal's picture, back to front, and gives each its
         /// altitude. A copy lies one block above the highest copy under it, so no two that overlap share a height; a block holds
         /// the plant, then its snow, then another mod's veil. When the animal's row has no room for so many blocks, plant and
-        /// snow share a height, and then the
-        /// rearmost plants are left out: the ones before them hide most of them.</summary>
+        /// snow share a height, and then the rearmost plants are left out: the ones before them hide most of them.</summary>
         private static bool Covering(Pawn pawn, out Map map, out float veilLift)
         {
             covers.Clear();
@@ -274,8 +294,40 @@ namespace RimMandrake.SouthDrawsFront
             return true;
         }
 
+        private static bool Exact(Material mat)
+        {
+            if (!looked)
+            {
+                looked = true;
+                copyShader = PlantParts.Ours("RM_PlantCopy");
+                copyVeilShader = PlantParts.Ours("RM_PlantCopyVeil");
+            }
+            return copyShader != null && copyVeilShader != null && mat.shader == ShaderDatabase.CutoutPlant;
+        }
+
+        private static PlantParts PartsFor(Material mat)
+        {
+            if (!batches.TryGetValue(mat, out Batch b))
+                batches[mat] = b = new Batch();
+            return b.parts ?? (b.parts = new PlantParts());
+        }
+
         private static void Emit(in Quad q, float u0, float u1, float v0, float v1, float y, bool still)
         {
+            if (Exact(q.mat))
+            {
+                if (!copyMats.TryGetValue(q.mat, out Material copy))
+                {
+                    copyMats[q.mat] = copy = new Material(q.mat) { name = q.mat.name + " copy" };
+                    copy.shader = copyShader;
+                    copy.renderQueue = q.mat.renderQueue;
+                    WindManager.Notify_PlantMaterialCreated(copy);
+                }
+                float w = q.x1 - q.x0, h = q.z1 - q.z0;
+                PlantParts.Rectangle(poly, q.x0 + w * u0, q.x0 + w * u1, q.z0 + h * v0, q.z0 + h * v1);
+                PartsFor(copy).Add(q, poly, polyHalf, y, 0f, 0f, null);
+                return;
+            }
             if (!batches.TryGetValue(q.mat, out Batch b))
                 batches[q.mat] = b = new Batch();
             int n = b.verts.Count;
@@ -371,12 +423,35 @@ namespace RimMandrake.SouthDrawsFront
             // After every plant copy: in one queue Unity orders whole meshes by their middles, and a veil drawn before its copy is
             // lost (bright squares that came and went, Steve4 2026-12-23). The copies write depth, so no veil reaches a plant in front.
             Rect uv = Rect.MinMaxRect(Mathf.Min(q.uvBL.x, q.uvTR.x), Mathf.Min(q.uvBL.y, q.uvTR.y), Mathf.Max(q.uvBL.x, q.uvTR.x), Mathf.Max(q.uvBL.y, q.uvTR.y));
+            bool exact = Exact(q.mat);
             if (!veilMats.TryGetValue((tex, uv), out Material mat))
-                veilMats[(tex, uv)] = mat = new Material(ShaderDatabase.Transparent)
+            {
+                veilMats[(tex, uv)] = mat = new Material(exact ? copyVeilShader : ShaderDatabase.Transparent)
                 {
                     name = "SouthernPlantsOverAnimals veil", mainTexture = Outline(tex, uv), color = Color.white,
                     renderQueue = Mathf.Max(VeilQueue, q.mat.renderQueue + 1),
                 };
+                if (exact)
+                {
+                    mat.SetFloat(ShaderPropertyIDs.SwayHead, q.mat.GetFloat(ShaderPropertyIDs.SwayHead));   // till the wind's next tick
+                    WindManager.Notify_PlantMaterialCreated(mat);
+                }
+            }
+            if (exact)
+            {
+                PlantParts parts = PartsFor(mat);
+                int wide = cutsX.Count;
+                for (int j = 0; j + 1 < cutsZ.Count; j++)
+                    for (int i = 0; i + 1 < wide; i++)
+                    {
+                        veilX0 = cutsX[i]; veilX1 = cutsX[i + 1]; veilZ0 = cutsZ[j]; veilZ1 = cutsZ[j + 1];
+                        veilSW = veilColors[j * wide + i]; veilSE = veilColors[j * wide + i + 1];
+                        veilNW = veilColors[(j + 1) * wide + i]; veilNE = veilColors[(j + 1) * wide + i + 1];
+                        PlantParts.Rectangle(poly, veilX0, veilX1, veilZ0, veilZ1);
+                        parts.Add(q, poly, polyHalf, y, 0f, 0f, VeilOfPoly, uv);
+                    }
+                return true;
+            }
             if (!batches.TryGetValue(mat, out Batch b))
                 batches[mat] = b = new Batch();
             int n = b.verts.Count, across = cutsX.Count;
@@ -397,6 +472,19 @@ namespace RimMandrake.SouthDrawsFront
                     b.tris.Add(k); b.tris.Add(k + across + 1); b.tris.Add(k + 1);
                 }
             return true;
+        }
+
+        private static float veilX0, veilX1, veilZ0, veilZ1;       // the piece of the veil being cut, and the veil at its corners
+        private static Color32 veilSW, veilSE, veilNW, veilNE;
+        private static readonly PlantParts.Light VeilOfPoly = VeilIn;
+
+        private static void VeilIn(float x, float z, out Vector4 none, out Color veil)
+        {
+            float u = (x - veilX0) / (veilX1 - veilX0), v = (z - veilZ0) / (veilZ1 - veilZ0);
+            float sw = (1f - u) * (1f - v) / 255f, se = u * (1f - v) / 255f, nw = (1f - u) * v / 255f, ne = u * v / 255f;
+            none = default;
+            veil = new Color(veilSW.r * sw + veilSE.r * se + veilNW.r * nw + veilNE.r * ne, veilSW.g * sw + veilSE.g * se + veilNW.g * nw + veilNE.g * ne,
+                veilSW.b * sw + veilSE.b * se + veilNW.b * nw + veilNE.b * ne, veilSW.a * sw + veilSE.a * se + veilNW.a * nw + veilNE.a * ne);
         }
 
         // A white picture with the plant's outline (part uv of its texture, which may be an atlas): the Transparent shader multiplies
@@ -420,7 +508,7 @@ namespace RimMandrake.SouthDrawsFront
             return made;
         }
 
-        private static Vector2 UvAt(in Quad q, float u, float v)
+        internal static Vector2 UvAt(in Quad q, float u, float v)
         {
             return Vector2.LerpUnclamped(Vector2.LerpUnclamped(q.uvBL, q.uvBR, u), Vector2.LerpUnclamped(q.uvTL, q.uvTR, u), v);
         }
@@ -460,7 +548,7 @@ namespace RimMandrake.SouthDrawsFront
             foreach (KeyValuePair<Material, Batch> kv in batches)
             {
                 Batch b = kv.Value;
-                if (b.verts.Count == 0)
+                if (b.verts.Count == 0 && (b.parts == null || b.parts.verts.Count == 0))
                     continue;
                 if (kv.Key != null)
                 {
@@ -472,13 +560,19 @@ namespace RimMandrake.SouthDrawsFront
                     }
                     Mesh mesh = b.meshes[flushIndex];
                     mesh.Clear();
-                    mesh.SetVertices(b.verts);
-                    mesh.SetUVs(0, b.uvs);
-                    mesh.SetColors(b.colors);
-                    mesh.SetTriangles(b.tris, 0);
+                    if (b.parts != null)
+                        b.parts.Fill(mesh);
+                    else
+                    {
+                        mesh.SetVertices(b.verts);
+                        mesh.SetUVs(0, b.uvs);
+                        mesh.SetColors(b.colors);
+                        mesh.SetTriangles(b.tris, 0);
+                    }
                     Graphics.DrawMesh(mesh, Matrix4x4.identity, kv.Key, 0);
                 }
                 b.verts.Clear(); b.uvs.Clear(); b.colors.Clear(); b.tris.Clear();
+                b.parts?.Clear();
             }
         }
 

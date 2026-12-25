@@ -11,7 +11,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>SouthDrawsFront</AssemblyName>
     <RootNamespace>RimMandrake.SouthDrawsFront</RootNamespace>
-    <Version>0.1.2</Version>
+    <Version>0.2.0</Version>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblySearchPaths>$(AssemblySearchPaths);$(RimWorldManaged)</AssemblySearchPaths>

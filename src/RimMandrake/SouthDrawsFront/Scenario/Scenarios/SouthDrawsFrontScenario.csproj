@@ -26,6 +26,10 @@
     <Compile Include="..\..\Source\LargeAnimals.cs" />
     <Compile Include="..\..\Source\SouthernPlantsOverAnimals.cs" />
     <Compile Include="..\..\Source\SouthDrawsFrontProbe.cs" />
+    <Compile Include="..\..\Source\CrownsOverFogKernel.cs" />
+    <Compile Include="..\..\Source\CrownsOverFog.cs" />
+    <Compile Include="..\..\Source\PlantParts.cs" />
+    <Compile Include="FogScenarios.cs" />
     <Compile Include="Stubs.cs" />
     <Compile Include="Scenarios.cs" />
   </ItemGroup>

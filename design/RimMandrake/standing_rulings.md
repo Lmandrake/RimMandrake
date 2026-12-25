@@ -125,6 +125,7 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - It orders pawns among pawns, buildings and plants among themselves, large animals that sleep or are dead, and a plant larger than one cell in front of a large animal that stands north of it. People and small animals stay in front of plants and buildings, as in vanilla, so that the player sees them.
 - Every game that we play or test loads it. `src/RimMandrake/Utils/every_list_mods.py` is the one list of such mods: the mod-list builder, `small_list.py check` and each game launch read it, so a new list needs no line of its own.
 - Give a large plant any altitude layer from TerrainEdges to Skyfaller, and leave a race on the Pawn layer. `python3 src/RimMandrake/SouthDrawsFront/draw_order_census.py` lists every plant and animal larger than one cell and names one that the sort does not reach.
+- Unexplored rock does not cut a large plant: a plant larger than one cell that stands on explored ground shows its whole picture over the fog, in the light it stands in, and a plant that stands in the fog shows nothing. The same mod does this (`CrownsOverFog.cs`, setting "Big plants stay whole beside unexplored rock", RimWorld 1.7).
 - Scope: large pawns, buildings, and plants game-wide.
 
 Enforced by: `src/RimMandrake/SouthDrawsFront/selftest_south_draws_front.py` (the C#, at the publish door), `src/RimMandrake/SouthDrawsFront/selftest_draw_order_census.py` (our defs), `src/RimMandrake/Utils/selftest_every_list_mods.py` (the lists).

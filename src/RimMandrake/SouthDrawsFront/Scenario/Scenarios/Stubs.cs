@@ -23,6 +23,13 @@ namespace UnityEngine
         public Vector2(float x, float y) { this.x = x; this.y = y; }
         public static Vector2 LerpUnclamped(Vector2 a, Vector2 b, float t) => new Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
     }
+    public struct Vector4
+    {
+        public float x, y, z, w;
+        public Vector4(float x, float y, float z, float w) { this.x = x; this.y = y; this.z = z; this.w = w; }
+    }
+    public struct Bounds { public Vector3 center; }
+    public class Object { public static void Destroy(object o) { } }
     public struct Color
     {
         public float r, g, b, a;
@@ -80,7 +87,11 @@ namespace UnityEngine
         public Texture mainTexture;
         public Color color;
         public int renderQueue = 2450;
-        public Material(Shader s = null) { }
+        public Shader shader;
+        public Material(Shader s = null) { shader = s; }
+        public float GetFloat(int id) => 0f;
+        public void SetFloat(int id, float v) { }
+        public Material(Material of) { name = of.name; mainTexture = of.mainTexture; color = of.color; renderQueue = of.renderQueue; shader = of.shader; }
     }
     public class Mesh
     {
@@ -90,8 +101,13 @@ namespace UnityEngine
         public readonly List<Vector3> Uvs = new List<Vector3>();
         public readonly List<Color32> Colors = new List<Color32>();
         public readonly List<int> Tris = new List<int>();
+        public readonly Dictionary<int, List<Vector4>> Uv4 = new Dictionary<int, List<Vector4>>();
         public void MarkDynamic() { }
-        public void Clear() { Verts.Clear(); Uvs.Clear(); Colors.Clear(); Tris.Clear(); }
+        public void RecalculateBounds() { }
+        public Bounds bounds;
+        public int vertexCount => Verts.Count;
+        public void SetUVs(int channel, List<Vector4> u) => Uv4[channel] = new List<Vector4>(u);
+        public void Clear() { Verts.Clear(); Uvs.Clear(); Colors.Clear(); Tris.Clear(); Uv4.Clear(); }
         public void SetVertices(List<Vector3> v) { Verts.Clear(); Verts.AddRange(v); }
         public void SetUVs(int channel, List<Vector3> u) { Uvs.Clear(); Uvs.AddRange(u); }
         public void SetColors(List<Color32> c) { Colors.Clear(); Colors.AddRange(c); }
@@ -116,6 +132,9 @@ namespace UnityEngine
         public static int Min(int a, int b) => a < b ? a : b;
         public static int Max(int a, int b) => a > b ? a : b;
         public static int RoundToInt(float a) => (int)Math.Round(a);
+        public static int Clamp(int v, int a, int b) => v < a ? a : v > b ? b : v;
+        public static int FloorToInt(float a) => (int)Math.Floor(a);
+        public static int CeilToInt(float a) => (int)Math.Ceiling(a);
         public static float Abs(float a) => a < 0f ? -a : a;
     }
 }
@@ -127,6 +146,7 @@ namespace RimMandrake.SouthDrawsFront
     public static class SouthDrawsFrontSettings
     {
         public static bool southDrawsFront = true;
+        public static bool crownsOverFog = true;
     }
 
     public static partial class SouthDrawsFrontPatches
@@ -138,6 +158,7 @@ namespace RimMandrake.SouthDrawsFront
 
 namespace RimWorld
 {
+    public static class VersionControl { public static int CurrentMajor = 1, CurrentMinor = 7; }
     public enum PawnPosture { Standing, LayingOnGroundNormal }
     public class Pawn_FlightTracker
     {
@@ -172,7 +193,34 @@ namespace Verse
         public static CameraDriver CameraDriver = new CameraDriver();
     }
 
-    public static class ShaderDatabase { public static readonly Shader Transparent = new Shader(); }
+    public static class ShaderDatabase
+    {
+        public static readonly Shader Transparent = new Shader(), CutoutPlant = new Shader(), TransparentPlant = new Shader();
+        public static Shader LoadShader(string path) => new Shader();
+    }
+    public class StaticConstructorOnStartupAttribute : System.Attribute { }
+    public static class ShaderPropertyIDs { public static readonly int SwayHead = 1; }
+    public static class DebugViewSettings { public static bool drawFog = true, drawLightingOverlay = true; }
+    public static class WindManager { public static void Notify_PlantMaterialCreated(Material m) { } }
+    public static class MatBases
+    {
+        public static readonly Material FogOfWar = new Material { name = "FogOfWar", renderQueue = 3175 };
+        public static readonly Material LightOverlay = new Material { name = "LightOverlay", renderQueue = 3100, color = new Color(1f, 1f, 1f, 1f) };
+    }
+    public class BuildingProperties { public bool isNaturalRock; }
+    public class RoofDef { public bool isNatural, isThickRoof; }
+    public class Building : Thing { }
+    public class EdificeGrid { public Building[] InnerArray; }
+    public class RoofGrid
+    {
+        public RoofDef[] roofs;
+        public RoofDef RoofAt(int i) => roofs[i];
+    }
+    public class GlowGrid
+    {
+        public Color32[] glow;
+        public Color32 VisualGlowAt(int i) => glow[i];
+    }
     public enum DrawPhase { ParallelPreDraw, Draw }
     public class Section { public const int Size = 17; public Map map; public IntVec3 botLeft; }
     public class SectionLayer_Things { }
@@ -180,7 +228,13 @@ namespace Verse
 
     public enum ThingRequestGroup { Corpse, Plant }
 
-    public class ThingDef { public string defName = "Thing"; }
+    public class ThingDef
+    {
+        public string defName = "Thing";
+        public BuildingProperties building;
+        public bool holdsRoof, blockLight;
+        public AltitudeLayer altitudeLayer;
+    }
 
     public class Thing
     {
@@ -202,7 +256,10 @@ namespace Verse
     public class FogGrid
     {
         private readonly HashSet<(int, int)> fogged = new HashSet<(int, int)>();
+        public int across;
         public void SetFogged(IntVec3 c) => fogged.Add((c.x, c.z));
+        public void Clear(IntVec3 c) => fogged.Remove((c.x, c.z));
+        public bool IsFogged(int i) => fogged.Contains((i % across, i / across));
         public bool IsFogged(IntVec3 c) => fogged.Contains((c.x, c.z));
     }
 
@@ -212,7 +269,17 @@ namespace Verse
         public MapPawns mapPawns = new MapPawns();
         public ListerThings listerThings = new ListerThings();
         public FogGrid fogGrid = new FogGrid();
-        public Map(int sizeZ) { Size = new IntVec3(sizeZ, 1, sizeZ); }
+        public EdificeGrid edificeGrid = new EdificeGrid();
+        public RoofGrid roofGrid = new RoofGrid();
+        public GlowGrid glowGrid = new GlowGrid();
+        public Map(int sizeZ)
+        {
+            Size = new IntVec3(sizeZ, 1, sizeZ);
+            fogGrid.across = sizeZ;
+            edificeGrid.InnerArray = new Building[sizeZ * sizeZ];
+            roofGrid.roofs = new RoofDef[sizeZ * sizeZ];
+            glowGrid.glow = new Color32[sizeZ * sizeZ];
+        }
     }
 
     public class PawnTweener
@@ -270,7 +337,7 @@ namespace Verse
     public class PawnKindDef { public System.Collections.Generic.List<PawnKindLifeStage> lifeStages = new System.Collections.Generic.List<PawnKindLifeStage> { null }; }
     public class AgeTracker { public PawnKindLifeStage CurKindLifeStage; }
     public class Corpse : Thing { public bool Spawned = true; public Pawn InnerPawn; }
-    public enum AltitudeLayer { LayingPawn = 20, Pawn = 23 }
+    public enum AltitudeLayer { DoorMoveable = 14, LayingPawn = 20, Pawn = 23, FogOfWar = 34 }
     public struct PawnDrawParms { public UnityEngine.Matrix4x4 matrix; public bool Portrait, DrawNow; }
     public struct PawnGraphicDrawRequest { public UnityEngine.Matrix4x4 preDrawnComputedMatrix; }
     public static class Extensions

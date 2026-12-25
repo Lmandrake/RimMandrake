@@ -22,11 +22,15 @@ Larger y = nearer the camera = in front (pawn and plant materials are cutout, de
   WIRING
   8. The patch reads the setting, routes SeededYOffset, and the setting defaults on in field, Scribe and UI.
   9. Each hook of the large animals and of the plants over them is installed; no other mod still carries the rule.
+  FOG (a large plant beside unexplored rock, owner 2026-12-25)
+  10. The setting defaults on, the hooks are installed, and each shader stands in the 1.7 folder with the queue, blend and
+      depth that CrownsOverFog.cs counts on; the parts of a plant sway by the numbers of the game's plant shader.
 Lying, dead, the plant layers and the plants over animals run as C#: selftest_south_draws_front_scenarios.py.
 """
 import random
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +50,10 @@ MEASURED = {
     "RM_GlowingAgarilux": (15, 4.0), "RM_PaleTree": (15, 6.0), "RM_GiantAgarilux": (17, 6.0),
     "RM_DribblingCap": (17, 12.0), "RM_SlimyPholiota": (17, 5.0), "RM_AgelessCap": (11, 1.6),
 }
+SHADERS = HERE / "1.7" / "Shaders"
+# RimWorld 1.7, Data/Core/Defs/ShaderDefs/Shaders.Map.xml and Shaders/Map/PlantWindSway.vert.glsl.
+VANILLA_QUEUE = {"CutoutPlant": 2900, "LightOverlay": 3100, "FogOfWar": 3175}
+VANILLA_SWAY = {"Freq": "0.15", "Amp": "0.1"}
 fails = []
 
 
@@ -205,6 +213,29 @@ def main():
         at = patches.find(target)
         check("wiring: %s is hooked by %s" % (target, hook), at >= 0 and "nameof(%s)" % hook in patches[at:at + 260])
     check("wiring: the printer records every large plant quad", "SouthernPlantsOverAnimals.Record(" in patches)
+    # 10 the fog
+    check("fog: setting defaults on (field, Scribe, UI)", "public static bool crownsOverFog = true;" in mod
+          and 'Scribe_Values.Look(ref crownsOverFog, "crownsOverFog", true);' in mod and "crownsOverFog != fogBefore" in mod)
+    for target, hook in (("nameof(SectionLayer_FogOfWar.Regenerate)", "CrownsOverFog.FogPostfix"),
+                         ("nameof(SectionLayer_LightingOverlay.Regenerate)", "CrownsOverFog.LightPostfix"),
+                         ("nameof(MapDrawer.Dispose)", "CrownsOverFog.MapDrawerDisposePostfix")):
+        at = patches.find(target)
+        check("wiring: %s is hooked by %s" % (target, hook), at >= 0 and "nameof(%s)" % hook in patches[at:at + 260])
+    check("wiring: the fog mask is drawn each frame", "nameof(CrownsOverFog.DrawPostfix)" in patches)
+    defs = {d.findtext("defName"): d.find("shaderProgram") for d in ET.parse(HERE / "1.7/Defs/ShaderDefs/RM_PlantOverFog.xml").getroot()}
+    asked = set(re.findall(r'PlantParts\.Ours\("(\w+)"\)', "".join(p.read_text(encoding="utf-8") for p in (HERE / "Source").glob("*.cs"))))
+    check("shaders: each one the code asks for has a def", asked and asked == set(defs), (asked, set(defs)))
+    files = {d.findtext(k) for d in defs.values() for k in ("vertexShaderFileName", "fragmentShaderFileName")} - {"CutoutPlant.frag.glsl"}
+    check("shaders: each file a def names is there", all((SHADERS / f).is_file() for f in files), files)
+    mask, light = defs.get("RM_PlantFogMask"), defs.get("RM_PlantRelight")
+    check("shaders: the mask paints nothing, writes depth and shares the fog's queue", mask is not None and mask.findtext("colorWrite") == "false"
+          and mask.findtext("depthWrite") == "true" and int(mask.findtext("renderQueue")) == VANILLA_QUEUE["FogOfWar"])
+    check("shaders: the light correction multiplies like the light overlay, right after it", light is not None
+          and (light.findtext("blendSrcFactor"), light.findtext("blendDstFactor")) == ("DstColor", "SrcColor")
+          and int(light.findtext("renderQueue")) == VANILLA_QUEUE["LightOverlay"] + 1)
+    sway = (SHADERS / "RM_PlantSway.glsl").read_text(encoding="utf-8")
+    check("shaders: a part sways by the plant shader's numbers", all("const float %s = %s;" % kv in sway for kv in VANILLA_SWAY.items())
+          and sway.count("* 4.0") == 4)
     others = [str(p) for p in HERE.parent.glob("*/Source/**/*.cs") if HERE not in p.parents and "/obj/" not in str(p)
               and "class SouthDrawsFrontPatches" in p.read_text(encoding="utf-8", errors="replace")]
     check("one home: no other mod carries the patches", not others, others)
