@@ -4370,7 +4370,8 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     # from there by Archmagi's run_alive beat (run_host.relay_ends; RIMMANDRAKE_LOG_STEVE_RUN_ENDS_FOR_CONDUCTOR_EIGHT_UNREAD)
     rec["conductor_text"] = None if hush else conductor_text
     if not hush:      # the wake first: the window's log watcher leaves out the line of an end that a wake carries
-        steps.append(wake_skip(rec, said) or wake_conductor(unit, st, rec["out"], item, seat, waker, said))
+        quiet = wake_skip(rec, said)
+        steps.append(quiet or wake_conductor(unit, st, rec["out"], item, seat, waker, said))
         try:
             path = conductor_line(rec["conductor_text"], now, log_path, record=end_rec)
             steps.append("conductor log " + path)

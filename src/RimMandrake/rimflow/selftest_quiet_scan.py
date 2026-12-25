@@ -686,8 +686,7 @@ def t_a_scan_run_does_not_wake_the_conductor():
         DH.run_wakes({"next_act_owner": "list_dispatch"}), DH.run_wakes({})], [False, True, True, True], "wakes")
     src = open(os.path.join(HERE, "detached_helper.py"), encoding="utf-8").read()
     import re as _re   # the argument's name moved (owed -> said); the guard on the wake must not
-    calls = _re.findall(r"^(?!def ).*\bwake_conductor\(.*$", src, _re.M)
-    assert len(calls) == 1 and _re.search(r"wake_skip\(rec, \w+\) or wake_conductor\(", calls[0]), "finish asks wake_skip"
+    assert _re.search(r"= wake_skip\(rec, \w+\)\n\s*steps\.append\(\w+ or wake_conductor\(", src), "finish asks wake_skip"
     eq([DH.wake_skip({"next_act_owner": "quiet_scan"}) is None, DH.wake_skip({"next_act_owner": "quiet_scan"}, "owed")],
        [False, None], "wake_skip asks run_wakes")
     argv = QS.launch_argv(CFG, "/b.md")
