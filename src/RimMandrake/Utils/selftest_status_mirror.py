@@ -11,6 +11,7 @@ Promises, on a temporary source folder and a temporary target folder (no Drive, 
 5 a target whose parent folder is absent (the Drive is not mounted) says "drive not reachable" and exits 3
 6 an unset config variable fails by its name (exit 2), never a fallback path
 7 the PowerShell route: Windows-path dispatch, target reading with names, unreachable handling, and copy success/failure (fake powershell + wslpath)
+8 one failed PowerShell call (a WSL interop fault) is run again in the same run; a second failure fails the run and says why
 """
 import contextlib
 import io
@@ -174,6 +175,33 @@ with tempfile.TemporaryDirectory() as td:
                    "RM_STATUS_MIRROR_POWERSHELL": str(fake_ok)}, cwd=str(td))
     check(rc == 1 and "copy failed" in out and "wslpath" in out and "bad path" in out and not put_log.exists(),
           "7g wslpath non-zero exit fails cleanly with exit 1 without invoking Copy-Item")
+
+    # 8: a PowerShell that fails its first call of a kind, then answers
+    def flaky(name, fail_on, fails):
+        count = td / (name + ".count")
+        script = td / (name + ".sh")
+        script.write_text(
+            "#!/bin/sh\n"
+            "case \"$4\" in *Copy-Item*) kind=put ;; *) kind=read ;; esac\n"
+            f"if [ $kind = {fail_on} ]; then echo x >> {shlex.quote(str(count))}; "
+            f"if [ $(wc -l < {shlex.quote(str(count))}) -le {fails} ]; then echo 'UtilAcceptVsock: accept4 failed 110' >&2; exit 1; fi; fi\n"
+            "[ $kind = read ] && printf 'REACHABLE\\nABSENT A.md\\n'\n"
+            "exit 0\n"
+        )
+        script.chmod(0o755)
+        got = run({**ps_env, "RM_STATUS_MIRROR_POWERSHELL": str(script)}, cwd=str(td))
+        return got + (len(count.read_text().splitlines()),)
+
+    rc, out, n = flaky("flaky_put", "put", 1)
+    check(rc == 0 and "copied A.md" in out and n == 2, "8a a copy that fails once is run again and the run succeeds")
+    rc, out, n = flaky("flaky_read", "read", 1)
+    check(rc == 0 and "copied A.md" in out and n == 2, "8b a read that fails once is run again and the run succeeds")
+    rc, out, n = flaky("dead_put", "put", 9)
+    check(rc == 1 and "copy failed" in out and "accept4 failed 110" in out and n == 2,
+          "8c a copy that fails twice exits 1 after two calls")
+    rc, out, n = flaky("dead_read", "read", 9)
+    check(rc == 3 and "drive not reachable" in out and "accept4 failed 110" in out.split("drive not reachable")[1] and n == 2,
+          "8d a read that fails twice exits 3 and names PowerShell's error")
 
 print("FAILED: %d" % len(FAILS) if FAILS else "ALL PASS")
 sys.exit(1 if FAILS else 0)

@@ -18,16 +18,22 @@ One line per page, four different answers:
     unchanged <name>                   the target holds the same content; nothing was written
     source missing <name> (<path>)     the source page is absent: exit 1, the other pages still copy
     drive not reachable: <target>      the target's parent folder is absent or PowerShell failed: exit 3, nothing copied
+A PowerShell call that exits non-zero is run once more: WSL interop drops a call now and then (accept4 failed 110).
 Exit 0 when every page is copied or unchanged; 1 when a source is missing or a copy failed; 2 for config; 3 for the Drive.
 """
 import hashlib
 import os
 import subprocess
 import sys
+import time
 
 DEFAULT_PS = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 # danger: a hung PowerShell call stops this timer for good (a oneshot that never ends never fires again).
 PS_TIMEOUT_S = 300
+# danger: one dropped WSL interop call fails the unit, and three such in 24 h opens an incident and starts an Operations run
+# (timers-20261225140143). Both calls (hash read, Copy-Item -Force) are safe to repeat. A timeout is not repeated.
+PS_TRIES = 2
+PS_RETRY_WAIT_S = 2
 
 
 class DriveNotReachable(Exception):
@@ -61,6 +67,10 @@ class LocalTarget:
             shutil.copyfile(src, os.path.join(self.folder, name))
 
 
+def _detail(r):
+    return " ".join((r.stderr or r.stdout or "").split())
+
+
 def _q(s):
     return "'" + s.replace("'", "''") + "'"
 
@@ -74,12 +84,16 @@ class PowershellTarget:
         self.ps = ps or os.environ.get("RM_STATUS_MIRROR_POWERSHELL") or DEFAULT_PS
 
     def _run(self, script):
-        try:
-            r = subprocess.run([self.ps, "-NoProfile", "-NonInteractive", "-Command", script],
-                               capture_output=True, text=True, timeout=PS_TIMEOUT_S, stdin=subprocess.DEVNULL)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            raise DriveNotReachable("%s (%s)" % (self.folder, e))
-        return r
+        for attempt in range(1, PS_TRIES + 1):
+            try:
+                r = subprocess.run([self.ps, "-NoProfile", "-NonInteractive", "-Command", script],
+                                   capture_output=True, text=True, timeout=PS_TIMEOUT_S, stdin=subprocess.DEVNULL)
+            except (OSError, subprocess.TimeoutExpired) as e:
+                raise DriveNotReachable("%s (%s)" % (self.folder, e))
+            if r.returncode == 0 or attempt == PS_TRIES:
+                return r
+            print("powershell call failed, running it again (exit %s): %s" % (r.returncode, _detail(r)))
+            time.sleep(PS_RETRY_WAIT_S)
 
     def read(self, names=()):
         parts = ["$ErrorActionPreference='Stop'", "$t=%s" % _q(self.folder),
@@ -91,7 +105,7 @@ class PowershellTarget:
         r = self._run("; ".join(parts))
         lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
         if r.returncode != 0 or "REACHABLE" not in lines:
-            raise DriveNotReachable(self.folder)
+            raise DriveNotReachable("%s (powershell exit %s: %s)" % (self.folder, r.returncode, _detail(r)))
         out = {}
         for ln in lines:
             w = ln.split()
@@ -116,7 +130,7 @@ class PowershellTarget:
             parts.append("Copy-Item -LiteralPath %s -Destination (Join-Path $t %s) -Force" % (_q(w), _q(name)))
         r = self._run("; ".join(parts))
         if r.returncode != 0:
-            raise OSError("powershell copy failed: " + " ".join((r.stderr or r.stdout).split()))
+            raise OSError("powershell copy failed: " + _detail(r))
 
 
 def make_target(path):
