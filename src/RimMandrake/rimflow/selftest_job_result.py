@@ -121,6 +121,27 @@ def t_check_accepts_none_as_a_value():
     errors = JR.check_text("\n".join(lines) + "\n")
     check(errors == [], f"expected none values to pass check, got errors: {errors!r}")
 
+    for status in ("LEFT OPEN", "BLOCKED"):
+        acc_none = [
+            f"STATUS: {status}" if ln.startswith("STATUS:")
+            else ("ACCEPTANCE: none" if ln.startswith("ACCEPTANCE:")
+                  else ("NEXT: Re-run acceptance" if ln.startswith("NEXT:") else ln))
+            for ln in BASE_LINES
+        ]
+        errors = JR.check_text("\n".join(acc_none) + "\n")
+        check(errors == [], f"{status} must accept bare ACCEPTANCE: none, got {errors!r}")
+
+        next_none = [f"STATUS: {status}" if ln.startswith("STATUS:") else ln for ln in BASE_LINES]
+        errors = JR.check_text("\n".join(next_none) + "\n")
+        check(any(e.startswith("MALFORMED NEXT") for e in errors),
+              f"{status} must reject NEXT: none, got {errors!r}")
+
+    for key in ("RESULT", "STATUS", "SUMMARY", "FRESH READ"):
+        bad = [f"{key}: none" if ln.startswith(key + ":") else ln for ln in BASE_LINES]
+        errors = JR.check_text("\n".join(bad) + "\n")
+        check(any(e.startswith(f"MALFORMED {key}") for e in errors),
+              f"{key} must reject none, got {errors!r}")
+
 
 def t_read_never_raises_on_bad_input():
     import job_result as JR
@@ -638,6 +659,9 @@ def t_acceptance_none_needs_a_reason_and_no_code_change():
         for landed in (f"LANDED: {ledger}\nLANDED: {code}", f"LANDED: {ledger} and {code}"):
             rc, out = _cli(clone, _none_lines(landed))
             check(rc == 1 and "tool.py" in out, f"every landed commit is read, not only the first: rc={rc} {out!r}")
+        rc, out = _cli(clone, _none_lines(f"LANDED: {ledger}", changed="CHANGED: src/RimMandrake/rimflow/tool.py | edit"))
+        check(rc == 1 and "MALFORMED ACCEPTANCE" in out and "tool.py" in out,
+              f"a CHANGED code file beside a clean landed commit keeps the refusal: rc={rc} {out!r}")
 
         # a bare none: the writer gets the valid form; the end step settles the form alone when the commits read clean
         bare = _none_lines(f"LANDED: {ledger}", "none")
@@ -660,6 +684,11 @@ def t_acceptance_none_needs_a_reason_and_no_code_change():
               f"an unread commit is named in the OK line: {unread!r}")
         check(JR.end_faults(result_text=_none_lines("LANDED: deadbee1deadbee1", "none")) != [],
               "a bare none with an unread commit is not settled by the program")
+        check(JR.end_faults(result_text=_none_lines("LANDED: none", "none")) != [],
+              "a bare none with LANDED: none (zero commits read) is not settled by the program")
+        Path(res).write_text(_none_lines(f"LANDED: {ledger}\nLANDED: deadbee1deadbee1", "none"), encoding="utf-8")
+        check(JR.end_faults(result_path=res) != [],
+              "a bare none with a clean commit beside an unread commit is not settled by the program")
 
     for bad in ("none, <why a job that changed no code has no test>", "none,", "none, -"):
         errors = JR.check_text(_none_lines("LANDED: none", bad))
@@ -718,6 +747,7 @@ def t_a_fault_that_a_rewrite_only_rewords_needs_no_writer():
                       ("LANDED", "LANDED: COULD NOT LOOK: the clone is behind origin"),
                       ("LANDED", "LANDED: NOT READ: fatal: not a git repository"),
                       ("DIFFERENT FROM THE TICKET", "DIFFERENT FROM THE TICKET:"), ("CHANGED", "CHANGED: a.py"),
+                      ("STAYS GREEN", "STAYS GREEN: a.py::t_x"),
                       ("PROMISE PAGE", "PROMISE PAGE: design/a.md")):
         for f in faults(key, line):
             check(not JR.needs_the_writer(f), f"a rewording needs no model run: {f!r}")
