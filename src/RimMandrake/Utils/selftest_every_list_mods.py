@@ -127,6 +127,35 @@ def main():
         listing(cfg, run_list)
         r = subprocess.run([sys.executable, os.path.join(HERE, "every_list_mods.py"), "ensure", cfg, game], capture_output=True, text=True)
         check("the command rw_game.sh runs does the same", r.returncode == 0 and south in active(cfg), r.stdout + r.stderr)
+
+        # HARNESS_REPAIR_CAUSE_3A38C661_4: modcheck compose_test_list runs every_list_mods.ensure so its composed
+        # list matches what game_instance.launch / rw_game.sh loads (no stale_load on mandrake.rm.southdrawsfront).
+        sys.path.insert(0, os.path.join(HERE, "modcheck"))
+        import runner as MR  # noqa: E402
+        toy = "mandrake.rm.toy"
+        listing(cfg, run_list)
+        added = MR.compose_test_list([toy], config_path=cfg, zoom_installed=False, install_dir=game)
+        check("modcheck compose_test_list adds South Draws Front when installed",
+              south in active(cfg) and toy in active(cfg) and added == [toy], (added, active(cfg)))
+        before = os.stat(cfg).st_mtime_ns
+        check("...and launch every_list_mods.ensure is then a no-op (exact match with composed list)",
+              E.ensure(cfg, game) == (True, "") and os.stat(cfg).st_mtime_ns == before)
+        listing(cfg, run_list)
+        added_existing = MR.compose_test_list(["mandrake.rm.greentide"], config_path=cfg, zoom_installed=False, install_dir=game)
+        check("modcheck compose_test_list still adds South Draws Front when requested mod is already on the list",
+              south in active(cfg) and added_existing == [], (added_existing, active(cfg)))
+        listing(cfg, run_list)
+        MR.compose_test_list([toy], config_path=cfg, zoom_installed=False, install_dir=os.path.join(d, "bare"))
+        check("modcheck compose_test_list omits South Draws Front when not installed on that game",
+              south not in active(cfg) and toy in active(cfg), active(cfg))
+        listing(cfg, ["ludeon.rimworld"])
+        MR.compose_test_list([toy], config_path=cfg, zoom_installed=False, install_dir=game)
+        check("modcheck compose_test_list leaves a list without Harmony alone",
+              south not in active(cfg) and toy in active(cfg), active(cfg))
+        listing(cfg, ["brrainz.harmony", "ludeon.rimworld", "nals.facialanimation"])
+        MR.compose_test_list([toy], config_path=cfg, zoom_installed=False, install_dir=game)
+        check("modcheck compose_test_list drops retired mods to match launch",
+              "nals.facialanimation" not in active(cfg) and south in active(cfg) and toy in active(cfg), active(cfg))
     launch = open(os.path.join(HERE, "game_instance.py"), encoding="utf-8").read()
     body = launch[launch.index("\ndef launch("):launch.index("\ndef launch_stamp(")]
     check("each start of game_instance.launch (ArchBig, a named game, a game on another machine) passes that step",

@@ -766,18 +766,22 @@ def stamp_list_version(xml):
                   xml, count=1)
 
 
-def compose_test_list(package_ids, config_path=None, zoom_installed=None):
+def compose_test_list(package_ids, config_path=None, zoom_installed=None, install_dir=None):
     """Append `package_ids` (the mods under test) to the live ModsConfig's
     <activeMods>, after `modlist_swap.py --minimal --apply` has made MINIMAL
     live. Appending at the END is deliberate: our mods patch/extend the
     mechanism list, never the other way round, so they load after all of it
     (rimworld-start-prep: a patch belongs after what it patches). Ids already
-    present are not duplicated. ⚠️ ModsConfig names the NEXT load only -- an
-    id whose mod folder is not deployed is silently dropped by RimWorld, so
-    `run()` deploys before composing."""
+    present are not duplicated. Runs `every_list_mods.ensure` on the composed
+    list so it matches what `game_instance.launch` and `rw_game.sh` load (e.g.
+    `mandrake.rm.southdrawsfront` when installed and Harmony is active, and no
+    retired mod). ⚠️ ModsConfig names the NEXT load only -- an id whose mod
+    folder is not deployed is silently dropped by RimWorld, so `run()` deploys
+    before composing."""
     import re
-    if config_path is None:
+    if _UTILS not in sys.path:
         sys.path.insert(0, _UTILS)
+    if config_path is None:
         from game_paths import MODS_CONFIG
         config_path = MODS_CONFIG
     MODS_CONFIG = config_path
@@ -793,7 +797,6 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None):
             live.add(p.lower())
             add.append(p.lower())
     import zoom_guard
-    sys.path.insert(0, _UTILS)
     if not zoom_guard.has_zoom(list(live) + add):
         # STEVE_STALE_LOAD_DIAGNOSE_CAMERA_MOD_GONE: name the zoom mod only when its folder is on THIS host. RimWorld
         # drops an id with no folder, so an unconditional add made the run's own list fail its load check (SteveDesktop
@@ -815,6 +818,15 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None):
         with open(tmp, "w", encoding="utf-8") as f:
             f.write(xml)
         os.replace(tmp, MODS_CONFIG)
+    # HARNESS_REPAIR_CAUSE_3A38C661_4: every game launch runs every_list_mods.ensure (adds South Draws Front when
+    # installed and Harmony is active; drops retired mods). Without this step, a composed list lacked
+    # mandrake.rm.southdrawsfront while the game loaded it, so verify_loaded_list refused every run stale_load
+    # (`loaded but not composed: mandrake.rm.southdrawsfront`) and no restart could clear it.
+    import every_list_mods
+    if install_dir is None:
+        import game_paths
+        install_dir = game_paths.GAME_DIR
+    every_list_mods.ensure(MODS_CONFIG, install_dir)
     # read back -- ModsConfig is the instrument for the NEXT load
     with open(MODS_CONFIG, encoding="utf-8") as f:
         now = {p.strip().lower() for p in re.findall(r"<li>([^<]+)</li>", f.read())}

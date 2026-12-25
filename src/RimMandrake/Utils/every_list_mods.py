@@ -7,10 +7,11 @@ sorted order so south draws before north for overlap purposes". The sort is a mo
 day no small list and no HanSolo run's list named the mod that held it, so nothing was sorted in any game being tested.
 
 EVERY is the one list. Who reads it, so that a new list has it with nothing to remember:
-  modset_builder.resolve_tier   every tier, so every small_list.json, every joint walk and every testq job
-  small_list.judge              `small_list.py check` fails a list without it
-  game_instance.launch_stamp    the list of the coming load, whoever wrote it (a HanSolo run writes its own list by its own
-                                script); rw_game.sh runs the same step for game a of Guardian
+  modset_builder.resolve_tier      every tier, so every small_list.json and every joint walk
+  small_list.judge                 `small_list.py check` fails a list without it
+  modcheck.runner.compose_test_list every composed modcheck/testq list, so it matches what launch loads
+  game_instance.launch_stamp       the list of the coming load, whoever wrote it (a HanSolo run writes its own list by its own
+                                   script); rw_game.sh runs the same step for game a of Guardian
 
 User card, 2026-12-23, on when the ten old face mods leave: "Now". A list that a run copies from a savegame or from an old
 backup still names them, so the launch is where they are kept out. A save that names an absent mod only warns at load.
