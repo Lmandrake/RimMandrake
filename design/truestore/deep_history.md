@@ -40,9 +40,25 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:102-106]
 - PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
-- A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226] [CANON:1950-1954]
-- The sleepers of the War Lab are not these: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." What a crew may do with one is open, his to design. [OWNER:13405]
+- The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:230-232]
+- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1950-1954]
+- Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:233-235]
+- The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one is open, his to design. [OWNER:13405] [HIST:235-236]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
+
+## The Reclamation: the war children come back for the ship
+
+- Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:1982-1988] [CANON:1996-2002]
+- It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2007-2011] [THAW:27]
+- If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:1979-1987]
+- The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:1984-1990]
+- The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2110-2116]
+- The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2122-2125] [CANON:1999-2004]
+- Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2118-2121]
+- If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]
+- Afterwards the woken go to the Rust Cathedral, and it refuses them: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [ARCS:37-42]
+- Built now: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
+- PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]
 
 ## The vaults and the Forgotten Arsenal
 
@@ -78,6 +94,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
+| THAW | `design/Jawa/worldbuilding/vault_thaw_quest_family.md` |
 | CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |

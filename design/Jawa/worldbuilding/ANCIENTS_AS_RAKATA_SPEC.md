@@ -95,6 +95,10 @@ TOOK and flesh-shaped, and they are the reason the survivors hate it. Authored
 expression: `Jawa_PawnFlavor` Rakata backstories (weapon skills + Intellectual
 high, scars in the text), see `pawn_flavor_design.md`.
 
+**Refined by the owner 2026-12-24** (`canon.yml` `rakata.two_generations_src`): the war children's pride is
+crushed but they stay self-centered and callous; they respect no modern race and try to simply leave. The first
+generation, the makers, is far more hostile. See `../reconciled_lore/03_deep_history.md` §Two generations, two tempers.
+
 ### 🔴 RULED — the names, owner 2026-08-20
 
 > *"**Rakata** is the ancient's name for themselves. Modern people on this planet just call

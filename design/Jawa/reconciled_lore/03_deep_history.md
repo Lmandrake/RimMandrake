@@ -224,3 +224,19 @@ rescuers, Jawa are lesser beings to them — and they recognize the Utinni as
 their own colonizer vessel and challenge its possession ("And hey... isn't
 that a colonizer ship you're riding in?! What are you doing with that?").
 Waking the war generation opens a claim-conflict over the ship itself.
+
+### Two generations, two tempers [owner 2026-12-24]
+
+> His words: *The original Rakatan are already in Star Wars canon as a violent and conquering race
+> of cruelty. The war children's trauma of losing and losing and losing have crushed their pride
+> but not their self centered callous nature. They do not respect the Jawa or any modern race, but
+> they are pragmatic and will try to simply leave and strike out on their own. But eventually when
+> communicating them is possible, then some of their own questions come out about "why are you
+> flying around one of our ancient colonizer ships?" But the original rakatan makers would be far
+> more hostile. "Thieves who have stolen our vessel, surrender as slaves or be destroyed."*
+
+- **The war children** (the sleepers of the ancient dangers and vaults): pride crushed, still
+  self-centered and callous. They respect no modern race. They are pragmatic: they try to
+  leave and strike out on their own. The question about the ship comes only when they can be spoken with.
+- **The first generation** (the makers, in the War Lab): *"Hostile. Powerful. Hateful."* Pride whole.
+  They call the clan thieves and demand surrender into slavery, or destruction.

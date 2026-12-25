@@ -386,16 +386,26 @@
    }
   },
   {
-   "statement": "A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226] [CANON:1950-1954]",
+   "statement": "The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:230-232]",
    "sources": {
-    "HIST:222-226": {
+    "HIST:230-232": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "A woken Rakata sleeper is the tyranny made present: no gratitude toward their",
-      "rescuers, Jawa are lesser beings to them — and they recognize the Utinni as",
-      "their own colonizer vessel and challenge its possession (\"And hey... isn't",
-      "that a colonizer ship you're riding in?! What are you doing with that?\").",
-      "Waking the war generation opens a claim-conflict over the ship itself."
+      "> His words: *The original Rakatan are already in Star Wars canon as a violent and conquering race",
+      "> of cruelty. The war children's trauma of losing and losing and losing have crushed their pride",
+      "> but not their self centered callous nature. They do not respect the Jawa or any modern race, but"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1950-1954]",
+   "sources": {
+    "HIST:232-233": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "> but not their self centered callous nature. They do not respect the Jawa or any modern race, but",
+      "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when"
      ]
     },
     "CANON:1950-1954": {
@@ -411,12 +421,32 @@
    }
   },
   {
-   "statement": "The sleepers of the War Lab are not these: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" What a crew may do with one is open, his to design. [OWNER:13405]",
+   "statement": "Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:233-235]",
+   "sources": {
+    "HIST:233-235": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when",
+      "> communicating them is possible, then some of their own questions come out about \"why are you",
+      "> flying around one of our ancient colonizer ships?\" But the original rakatan makers would be far"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The makers, in the War Lab, are the first generation and far more hostile: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" To them the clan are thieves of their vessel: \"surrender as slaves or be destroyed.\" What a crew may do with one is open, his to design. [OWNER:13405] [HIST:235-236]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
+     ]
+    },
+    "HIST:235-236": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "> flying around one of our ancient colonizer ships?\" But the original rakatan makers would be far",
+      "> more hostile. \"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\"*"
      ]
     }
    }
@@ -434,6 +464,217 @@
       "Rakatan sequence into their germline to claim the rest, calling it descent",
       "(their theology performed on themselves; Rakatan kinship was carried in",
       "literacy, not base pairs, which is why the ship can tell). **Cast-off,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:1982-1988] [CANON:1996-2002]",
+   "sources": {
+    "CANON:1982-1988": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    relinquish and leave) - \"It seems to settle it, but late game there can",
+      "    be a single event where all those Ancients who woke up got together and",
+      "    try to take the Utinni back in a concentrated effort, with local",
+      "    collaboration with the Helix, who then turn hostile. After surviving",
+      "    that, the ancients become permanently neutral so as not to further",
+      "    anger them (dominated).\" THE RECLAMATION: every ancient the player",
+      "    ever woke, united, with the Helix - both beaten; ancients permanently"
+     ]
+    },
+    "CANON:1996-2002": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-12-24, typed, verbatim: \"And please make sure you search the",
+      "    lore for what happens from all those woken war children when they decide",
+      "    to finally come back and try to take the utinni back as a vestige of their",
+      "    former power in this new world. And the face off with the helixians who",
+      "    are there temporary allies in this. All of this should be put into the",
+      "    true store.\" Agent reading: the woken war children want the ship as a",
+      "    vestige of their former power; the Helix are temporary allies, and a"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2007-2011] [THAW:27]",
+   "sources": {
+    "CANON:2007-2011": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-10-10 story sitting card 13, decision taken by question card:",
+      "    the Reclamation starts when enough ancients are woken — a count, the",
+      "    number owed tuning. Card 12 (by question card): it is fully independent",
+      "    of the crater event, either order. Built as GameComponent_WokenAncients",
+      "    (StructureInjectionsRUT; threshold in Mod Settings, RECLAMATION_TRIGGER_REWIRE_WOKEN_COUNT)."
+     ]
+    },
+    "THAW:27": {
+     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "text": [
+      "| **BUILT this pass (XML, validated offline)** | six vault quests on FIXED tiles; site content through `SitePartDef` → `GenStepDef` → KCSG; the V6 thaw as a real vanilla mechanism (a dead power plant fed one `AIPersonaCore`); V6's three branches wired to named signals; the Claim-Conflict quest; the Reclamation quest with the Helix flip and both scenes, fired by `GameComponent_WokenAncients` when the woken-ancients count reaches a Mod Settings threshold (default 10, provisional; `RECLAMATION_TRIGGER_REWIRE_WOKEN_COUNT`); eight `HistoryEventDef`s as the memory substrate; a GiveQuest incident per quest for deterministic firing |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:1979-1987]",
+   "sources": {
+    "CANON:1979-1987": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, card G4, choosing BOTH offered options: the VOICE",
+      "    Call-Out SEEMS to settle the colonizer-ship claim (a literate custodian",
+      "    outranks an illiterate heir under the ancients' own law - they",
+      "    relinquish and leave) - \"It seems to settle it, but late game there can",
+      "    be a single event where all those Ancients who woke up got together and",
+      "    try to take the Utinni back in a concentrated effort, with local",
+      "    collaboration with the Helix, who then turn hostile. After surviving",
+      "    that, the ancients become permanently neutral so as not to further",
+      "    anger them (dominated).\" THE RECLAMATION: every ancient the player"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:1984-1990]",
+   "sources": {
+    "CANON:1984-1990": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    try to take the Utinni back in a concentrated effort, with local",
+      "    collaboration with the Helix, who then turn hostile. After surviving",
+      "    that, the ancients become permanently neutral so as not to further",
+      "    anger them (dominated).\" THE RECLAMATION: every ancient the player",
+      "    ever woke, united, with the Helix - both beaten; ancients permanently",
+      "    dominated-neutral after. The Helix hostility switch ends the Ascendant",
+      "    Ladder boon economy - a real price the player should see coming."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2110-2116]",
+   "sources": {
+    "CANON:2110-2116": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    forged ancestry ADOPTED and the tragedy kept, braided. Some Rakata",
+      "    genuinely adapted by merging with other races; their diluted line",
+      "    persists in the Helix - cast-off, denied, distant grandchildren whom",
+      "    the woken ancestors \"no longer respect and value.\" The Helix forged",
+      "    MORE ancestry than they have precisely because the little they have was",
+      "    refused (splicing recovered Rakatan sequence into their germline and",
+      "    calling it descent - their theology performed on themselves; kinship in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2122-2125] [CANON:1999-2004]",
+   "sources": {
+    "CANON:2122-2125": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    SEQUENCED AFTER the Reclamation (see rakata.reclamation below): the",
+      "    Rakata-Helix alliance fails first, revealing the Rakata as merciless",
+      "    and their alliances untrustworthy, THEN the Helix's true heart shows.",
+      "    \"Shades of grey and black everywhere, bleak morality, and hurt emotions"
+     ]
+    },
+    "CANON:1999-2004": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    former power in this new world. And the face off with the helixians who",
+      "    are there temporary allies in this. All of this should be put into the",
+      "    true store.\" Agent reading: the woken war children want the ship as a",
+      "    vestige of their former power; the Helix are temporary allies, and a",
+      "    face-off between the two follows (helix_lineage: the alliance fails first,",
+      "    then the true heart of the Helix shows)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Then comes the face-off. Refused, the Helix say: \"If you will not share your wisdom and power, then I will learn from what destroyed you\", and \"the outrage and disgust from the Rakata radiated powerfully.\" So the Helix turn to the residue of the Assailant. [CANON:2118-2121]",
+   "sources": {
+    "CANON:2118-2121": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    the ship can tell). Rejection turns them to the Assailants' residue for",
+      "    knowledge/power; the set-piece line, owner verbatim: \"If you will not",
+      "    share your wisdom and power, then I will learn from what destroyed you\"",
+      "    - \"and the outrage and disgust from the Rakata radiated powerfully.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]",
+   "sources": {
+    "CANON:1985-1989": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    collaboration with the Helix, who then turn hostile. After surviving",
+      "    that, the ancients become permanently neutral so as not to further",
+      "    anger them (dominated).\" THE RECLAMATION: every ancient the player",
+      "    ever woke, united, with the Helix - both beaten; ancients permanently",
+      "    dominated-neutral after. The Helix hostility switch ends the Ascendant"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Afterwards the woken go to the Rust Cathedral, and it refuses them: \"I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me.\" [ARCS:37-42]",
+   "sources": {
+    "ARCS:37-42": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "   AFTER it, two scenes: the Helix's true",
+      "   heart (*\"If you will not share your wisdom and power, then I will learn",
+      "   from what destroyed you\"* — the Rakata's outrage radiating), and the",
+      "   Rakatans refused by the Rust Cathedral (*\"I am bound to an Empire that no",
+      "   longer reigns, not their mongrel offspring who managed to lose the war",
+      "   that broke me\"*)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Built now: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]",
+   "sources": {
+    "THAW:222-229": {
+     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "text": [
+      "3. **Two waves** — the woken (`AncientsHostile`, points floored at 2500,",
+      "   `canTimeoutOrFlee false`: a concentrated effort), then the Helix a day and",
+      "   a half behind (their own group makers; *local collaboration*, not one",
+      "   column).",
+      "4. **Survived** — `QuestNode_AllSignals` on both `AllEnemiesDefeated` → the",
+      "   ruled Helix true-heart line, verbatim, and *dominated* named as the word →",
+      "   `RUT_ReclamationSurvived` → one day → the Cathedral's ruled refusal line →",
+      "   Success. Colony map lost → Fail."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]",
+   "sources": {
+    "THAW:231-240": {
+     "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
+     "text": [
+      "**What \"permanently neutral / dominated\" cannot be in XML, and is proposed",
+      "instead:** `AncientsHostile` is a permanent enemy and future casket contents",
+      "are assigned by vanilla; nothing in XML can make *later* woken sleepers",
+      "neutral. The honest options for the owner: (a) a C# post-Reclamation flag the",
+      "casket sender in §5 reads — contents of any casket opened after",
+      "`RUT_ReclamationSurvived` spawn as `Ancients` (the neutral hidden faction that",
+      "already exists) instead of `AncientsHostile`; or (b) accept that \"dominated\"",
+      "means *no further claim quests* (already true: the chain has no re-entry) and",
+      "leave individual sleepers as they are. This pass recommends (a) and builds",
+      "neither."
      ]
     }
    }

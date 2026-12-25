@@ -1991,6 +1991,17 @@ rakata:
     Sequencing: the Helix's true-heart reveal (helix_lineage) fires AFTER
     this event; the Cathedral's hatred of the Helix (rust_cathedral) dates
     from their siding with the Assailants here.
+  reclamation_motive_ruled: true
+  reclamation_motive_src: >
+    Owner, 2026-12-24, typed, verbatim: "And please make sure you search the
+    lore for what happens from all those woken war children when they decide
+    to finally come back and try to take the utinni back as a vestige of their
+    former power in this new world. And the face off with the helixians who
+    are there temporary allies in this. All of this should be put into the
+    true store." Agent reading: the woken war children want the ship as a
+    vestige of their former power; the Helix are temporary allies, and a
+    face-off between the two follows (helix_lineage: the alliance fails first,
+    then the true heart of the Helix shows).
   reclamation_trigger_ruled: true
   reclamation_trigger_src: >
     Owner, 2026-10-10 story sitting card 13, decision taken by question card:
@@ -1998,6 +2009,22 @@ rakata:
     number owed tuning. Card 12 (by question card): it is fully independent
     of the crater event, either order. Built as GameComponent_WokenAncients
     (StructureInjectionsRUT; threshold in Mod Settings, RECLAMATION_TRIGGER_REWIRE_WOKEN_COUNT).
+  two_generations_ruled: true
+  two_generations_src: >
+    Owner, 2026-12-24, typed, verbatim: The original Rakatan are already in
+    Star Wars canon as a violent and conquering race of cruelty. The war
+    children's trauma of losing and losing and losing have crushed their pride
+    but not their self centered callous nature. They do not respect the Jawa
+    or any modern race, but they are pragmatic and will try to simply leave
+    and strike out on their own. But eventually when communicating them is
+    possible, then some of their own questions come out about "why are you
+    flying around one of our ancient colonizer ships?" But the original
+    rakatan makers would be far more hostile. "Thieves who have stolen our
+    vessel, surrender as slaves or be destroyed." Agent reading: this refines
+    woken_brutality_src, whose ship question is the war children's and comes
+    once they can be spoken with. Earlier the same day, by card, on the War
+    Lab: "first generation Rakatans not the sad war children in the ancient
+    dangers. Hostile. Powerful. Hateful."
 antiquities:
   ruled: true
   src: >

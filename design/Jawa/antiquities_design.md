@@ -383,8 +383,9 @@ way, and this is one more).
 
 ## 7. The living ancients — from targets to strangers
 
-- Pre-VOICE: war children wake hostile, fight, and (per existing canon) want
-  nothing but out. CULTURE lets the player *see who they are*; that alone
+- Pre-VOICE: war children wake callous, not grateful, and try to simply leave
+  and strike out on their own (owner 2026-12-24, `canon.yml`
+  `rakata.two_generations_src`). CULTURE lets the player *see who they are*; that alone
   reframes every fight the player has already had.
 - **VOICE enables the Call-Out**: a targeted interaction (ability on the
   station-trained reader, or a lord-toggle incident) usable on a waking
