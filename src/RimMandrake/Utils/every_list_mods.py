@@ -174,11 +174,11 @@ def drop_retired(config, books=None):
         gone = []
 
         def keep(m):
-            if not retired_mods.out_of_every_list(_norm(m.group(1))):
+            if not m.group(1) or not retired_mods.out_of_every_list(_norm(m.group(1))):
                 return m.group(0)
             gone.append(_norm(m.group(1)))
             return ""
-        body = re.sub(r"[ \t]*<li>\s*([^<\s]+)\s*</li>[ \t]*(?:\r?\n)?", keep, block.group(1))
+        body = re.sub(r"<!--.*?-->|[ \t]*<li>\s*([^<\s]+)\s*</li>[ \t]*(?:\r?\n)?", keep, block.group(1), flags=re.S)
         if not gone:
             return ""
         _write(config, raw, text[:block.start(1)] + body + text[block.end(1):], books)
@@ -230,7 +230,7 @@ def _add_missing(config, install_dir, books=None, source=None):
         if add:
             body = block.group(1)
             for p in add:
-                spots = list(re.finditer(r"<li>\s*[^<\s]+\s*</li>", body))
+                spots = [m for m in re.finditer(r"<!--.*?-->|(<li>\s*[^<\s]+\s*</li>)", body, re.S) if m.group(1)]
                 i = _place([re.sub(r"</?li>", "", m.group(0)) for m in spots], p) if p in BIOME else len(spots)
                 at = spots[i - 1].end() if i else 0
                 body = body[:at] + "\n    <li>%s</li>" % p + (body[at:] or "\n  ")

@@ -86,6 +86,19 @@ def biome_lists():
             listing(cfg, head + pids)
             E.ensure(cfg, game, source=None)
             check("%s stays without it" % what, huge not in active(cfg), active(cfg))
+        commented = ("\n    <!-- <li>nals.facialanimation</li> -->"
+                     "\n    <!-- <li>neku.largepawns</li> -->\n  ")
+        listing(cfg, head + ["mandrake.rm.swamp"], tail=commented)
+        ok, said = E.ensure(cfg, game, source=None)
+        body_text = open(cfg, encoding="utf-8").read()
+        check("commented-out mods in activeMods stay comments; Huge Things and South Draws Front land active outside them",
+              ok and active(cfg) == head + [huge, "mandrake.rm.swamp", E.SOUTH]
+              and "nals.facialanimation" not in said
+              and "<!-- <li>nals.facialanimation</li> -->" in body_text
+              and "<!-- <li>neku.largepawns</li> -->" in body_text, (said, active(cfg), body_text))
+        before = os.stat(cfg).st_mtime_ns
+        check("...and a list with trailing comments is unchanged on the next start",
+              E.ensure(cfg, game, source=None) == (True, "") and os.stat(cfg).st_mtime_ns == before)
 
         # the current build goes with it: on 2026-12-25 every game held an older Huge Things than the source
         repo = os.path.join(d, "repo")
@@ -106,6 +119,11 @@ def biome_lists():
         listing(cfg, head + ["mandrake.rm.swamp"])
         ok, said = E.ensure(cfg, game, source=None)
         check("a biome list in a game without Huge Things says so with the repair", not ok and "HugeThings" in said and "deploy_custom_mods.py" in said, said)
+        listing(cfg, head + ["mandrake.rm.swamp"])
+        ok, said = E.ensure(cfg, game, source=repo)
+        check("when Huge Things is absent from the game, the step installs the source's build and activates it",
+              ok and active(cfg) == head + [huge, "mandrake.rm.swamp", E.SOUTH]
+              and open(dll, "rb").read() == b"NEW" and "build" in said, (said, active(cfg)))
 
         inst = {p: {"packageId": p, "name": p, "deps": [], "after": [], "before": ["mandrake.rm.swamp"] if p == huge else [],
                     "dir": os.path.join(mods, f)} for p, f in (
@@ -252,6 +270,8 @@ def main():
             os.makedirs(os.path.dirname(SL.spec_path(root, "A")))
             json.dump({"tier": "x"}, open(SL.spec_path(root, "A"), "w"))
             check("a walk save staged before the mod still fits its small list", SL.walk_save_why(root, "A", good, installed={}) is None)
+            SL.resolve = lambda *_a: (good + [south, E.HUGE], [])
+            check("a biome walk save staged before Huge Things still fits its small list", SL.walk_save_why(root, "A", good, installed={}) is None)
             check("...and a save that lacks another mod does not", SL.walk_save_why(root, "A", good[:-1], installed={}) is not None)
     finally:
         SL.resolve = old_scan
