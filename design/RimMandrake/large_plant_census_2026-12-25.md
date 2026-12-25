@@ -1,20 +1,20 @@
 # Plants drawn larger than one cell, by biome (2026-12-25)
 
-Read 2026-12-25 07:53 PST with `python3 src/RimMandrake/HugeThings/large_plant_census.py --names`, from the newest builder run of each biome in HanSolo's
+Read 2026-12-25 10:28 PST with `python3 src/RimMandrake/HugeThings/large_plant_census.py --names`, from the newest builder run of each biome in HanSolo's
 `runs/` (from `src/` where no run exists). The user on Greentide that morning: "Virtually all of these plants need Huge Things to click on properly."
 
 - **Drawn side** is the largest side the plant can have on the map: `graphicData.drawSize.x` times the top of `plant.visualSizeRange`, through its parents.
 - **Opted in** means that its def or a patch carries `RM_HugePlantExtension`: its picture is measured and its trunk is solid.
 - **Not opted in** means that nothing of it is solid. Huge Things finds a click on its picture by itself (`src/RimMandrake/HugeThings/Source/LargePlantClicks.cs`).
 - A plant named by two biomes counts in both rows. A plant row that another mod adds to a biome by a patch is not seen.
-- Builds move while runs work: at 07:30 the same tool read 32 opted in. Contagion's run opted 11 plants in after that.
+- Builds move while runs work. At 07:30 the same tool read 32 plants opted in; Contagion's run then opted in 13 of its own.
 
 | biome mod | build read | plants | larger than 1 cell | of these 2 cells or more | largest | opted in | not opted in | size not read |
 |---|---|---|---|---|---|---|---|---|
 | Abyss | Abyss-20261222T175920Z | 10 | 8 | 7 | RM_TreeMushroom, 15.2 | 0 | 8 | 0 |
 | BlueDesert | BlueDesert-20261222T175906Z | 13 | 2 | 0 | RM_Chimeglobe, 1.1 | 0 | 2 | 0 |
 | Cauldron | Cauldron-20261222T175924Z | 16 | 12 | 4 | RM_GiantAgariTox, 9.0 | 0 | 12 | 0 |
-| Contagion | Contagion-20261222T180407Z | 22 | 15 | 11 | RM_TentacularPlant, 7.0 | 11 | 4 | 0 |
+| Contagion | Contagion-20261222T180407Z | 23 | 17 | 13 | RM_TentacularPlant, 7.0 | 13 | 4 | 0 |
 | CrackedLands | CrackedLands-20261222T180354Z | 14 | 5 | 2 | RM_CrackedThornwood, 4.0 | 0 | 5 | 0 |
 | DivingInteraction | src | 2 | 1 | 0 | RM_Glasskelle, 1.2 | 0 | 1 | 0 |
 | FeverWood | FeverWood-20261222T180345Z | 22 | 13 | 7 | RM_CorriskTree, 11.5 | 0 | 13 | 0 |
@@ -37,7 +37,7 @@ Read 2026-12-25 07:53 PST with `python3 src/RimMandrake/HugeThings/large_plant_c
 | Wastes | Wastes-20261223T220424Z | 9 | 5 | 1 | RM_VaultRoot, 5.0 | 0 | 5 | 0 |
 | Webwork | Webwork-20261222T180358Z | 21 | 14 | 8 | RM_JungleTree, 10.0 | 0 | 14 | 0 |
 | WeepingStones | WeepingStones-20261222T180402Z | 12 | 4 | 2 | RM_Rockfinger, 4.5 | 0 | 4 | 0 |
-| all | | 398 | 236 | 126 | | 43 | 193 | 0 |
+| all | | 399 | 238 | 128 | | 45 | 193 | 0 |
 
 ## Plants of two cells or more that no mod opted in
 
