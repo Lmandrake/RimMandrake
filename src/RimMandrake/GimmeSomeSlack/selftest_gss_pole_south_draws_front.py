@@ -5,7 +5,7 @@
 Reads the SHIPPED decision: each standing mast's altitudeLayer from Defs/Aerial/RM_AerialAnchors.xml (inheritance resolved), and the
 SouthDrawsFront rule's constants from SouthDrawsFront/Source/SouthDrawsFrontKernel.cs (through SouthDrawsFront's
 own selftest parser, so neither can drift). The printed y of each thing is the patch's (SouthDrawsFrontPatches.cs): a plant prints
-flat on the common layer at its quad's foot; a building on Building..BuildingOnTop prints on the common layer too, lifted by its
+flat on the common layer in its cell's row, above that row's buildings; a building on Building..BuildingOnTop prints on the common layer too, lifted by its
 footprint's minZ, its own layer only breaking the tie inside one row (SouthDrawsFrontKernel.BuildingAltitude);
 the mast head overlay draws real-time at TopAltitude (PawnState, RM_MapComponent_Aerial.cs:840). Larger y is in front.
 
@@ -18,7 +18,7 @@ The range of situations (what the game varies for this bar):
             buildings on the Building (15), 16 and BuildingOnTop (17) layers: 1x1 and 2x2 footprints, drawn to their footprint
             or reaching north (drawOffset z 0.3..1.1 as in vanilla's obelisks and condition causers, drawSize up to 1x3); another mast
   pairs     every pair of mast part (body, head) and neighbour picture whose rectangles overlap, with feet on different rows
-Left out, with the reason: two things on the same row (neither is south; the print order decides); a pawn (vanilla draws pawns over
+Left out, with the reason: two things on the same row, a plant's row being its cell's (neither is south); a pawn (vanilla draws pawns over
 every building and plant, SouthDrawsFront NOT covered); the mast's wires (they hang from the head).
 Two regions the mast's own layer cannot reach are counted apart and are questions to the Conductor (not passes, not fails here):
   BUILDING_LAYER_REACH  a picture on the Building (15) or 16 layer south of a mast that reaches north into it, drawn behind the mast:
@@ -130,12 +130,12 @@ def neighbours():
 
 
 def printed_y(m, c, kind, layer, foot, map_z):
-    """The y SouthDrawsFrontPatches prints a thing at (foot: a plant quad's foot, a building's footprint minZ). A copy of
-    SouthDrawsFrontKernel.PlantAltitude / BuildingAltitude in Python; selftest_gss_mast_behind_tall_south_picture.py holds this
+    """The y SouthDrawsFrontPatches prints a building at (foot: its footprint's minZ); for a plant (foot: its cell's z) the
+    (lowest, highest) of its row. A copy of SouthDrawsFrontKernel.PlantAltitude / BuildingAltitude in Python; selftest_gss_mast_behind_tall_south_picture.py holds this
     copy to the compiled kernel."""
     L = c["LayerSpacing"]
     if kind == "plant":
-        return m.plant_base(foot, c, map_z)
+        return m.plant_band(foot, c, map_z)
     if c["BuildingMinLayer"] <= layer <= c["CommonLayer"]:
         return c["CommonLayer"] * L + c["PrintBand"] * m.southness(foot, map_z) - (c["CommonLayer"] - layer) * c["LayerTie"]
     return layer * L
@@ -176,9 +176,9 @@ def main(argv):
                             fw = int(round(r[1] - r[0])) if kind == "building" and name != "another mast" else 1
                             if x <= X < x + fw and z <= Z < z + fw:
                                 continue                      # a footprint on the mast's own cell: nothing can stand there
-                            foot = z + foot_off
+                            foot = z if kind == "plant" else z + foot_off
                             rect = (x + r[0], x + r[1], z + r[2], z + r[3])
-                            yn = printed(kind, nl, foot, map_z)
+                            yn = band = printed(kind, nl, foot, map_z)
                             seen = set()
                             for pname, pr, yp in parts:
                                 if pname in seen:
@@ -191,6 +191,8 @@ def main(argv):
                                     continue
                                 cases += 1
                                 mast_south = Z < foot
+                                if kind == "plant":
+                                    yn = band[1] if mast_south else band[0]
                                 margin = (yp - yn) if mast_south else (yn - yp)
                                 where = "%s map%d z%d %s at (%+d,%+d) %s: mast %s, y %.5f vs %.5f" % (
                                     dn, map_z, Z, name, dx, dz, pname, "south" if mast_south else "north", yp, yn)
@@ -217,8 +219,8 @@ def main(argv):
           "on the mast's row), %d by a picture reaching north past its footprint" % (beside, len(apart["BUILDING_LAYER_REACH"]) - beside))
     head_plants = sorted({float(n.split(" v")[1].split()[0]) for _, n in apart["HEAD_OVER_SOUTHERN_PICTURE"] if n.startswith("tree")})
     print("  HEAD_OVER_SOUTHERN_PICTURE: smallest plant reaching the head %s cells (vanilla's largest is 3.0)" % (head_plants[0] if head_plants else "none"))
-    print("note: the margin between two rows is PrintBand / (map depth + 2) per cell of foot difference (SouthDrawsFrontKernel."
-          "Southness), so a sub-cell grass foot ordered against the mast foot passes by that resolution, not by a seed")
+    print("note: the margin between two rows is PrintBand / (map depth + 2) per row (SouthDrawsFrontKernel."
+          "Southness), less the slots of one row, not a seed")
     if cases < 1000:
         print("FAIL could not look: only %d overlapping pairs" % cases)
         return 1

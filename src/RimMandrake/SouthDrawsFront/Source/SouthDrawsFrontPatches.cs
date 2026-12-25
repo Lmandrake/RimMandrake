@@ -209,9 +209,15 @@ namespace RimMandrake.SouthDrawsFront
             printingLayer = layer;
             if (!plant)
                 // Every quad of one building gets one lift, so its own parts keep their order.
-                printingLift = SouthDrawsFrontKernel.BuildingLift(layer, t.OccupiedRect().minZ, map.Size.z);
+                printingLift = Lift(t, layer, map.Size.z);
             printingMapZ = map.Size.z;
             printing = t;
+        }
+
+        private static float Lift(Thing t, int layer, int mapSizeZ)
+        {
+            CellRect foot = t.OccupiedRect();
+            return SouthDrawsFrontKernel.BuildingLift(layer, foot.minZ, mapSizeZ) + SouthDrawsFrontKernel.BuildingColumn(layer, foot.minX, mapSizeZ);
         }
 
         /// <summary>How many cells a full-grown plant of this def is drawn across (its larger side).</summary>
@@ -235,13 +241,14 @@ namespace RimMandrake.SouthDrawsFront
                 return;
             if (printingPlant)
             {
-                // A plant prints each quad on the common layer at the depth of that quad's own foot, whatever its
-                // donor layer and size (the 2026-10-16 plant rule, now game-wide).
+                // Each picture of a plant prints flat on the common layer, in its cell's row and in a slot of its own there,
+                // whatever its donor layer and size (the 2026-10-16 plant rule, now game-wide).
                 float carried = center.y - t.def.Altitude;
                 if (carried > SouthDrawsFrontKernel.MaxCarriedOffset || carried < -SouthDrawsFrontKernel.MaxCarriedOffset)
-                    carried = 0f;
-                float foot = SouthDrawsFrontKernel.PlantFoot(center.z, size.y, t.def.graphicData?.drawSize.x ?? 1f);
-                center.y = SouthDrawsFrontKernel.PlantAltitude(printingLayer, foot, t.Position.z, printingMapZ) + carried;
+                    carried = 0f;   // above it: the plant's snow
+                IntVec3 cell = t.Position;
+                center.y = SouthDrawsFrontKernel.PlantAltitude(printingLayer, t.def.plant.maxMeshCount, cell.x, cell.z,
+                    center.x - cell.x, center.z - cell.z, carried > 0f, printingMapZ);
                 if (rot == 0f && (size.x > SouthDrawsFrontKernel.LargeSize || size.y > SouthDrawsFrontKernel.LargeSize))
                     SouthernPlantsOverAnimals.Record(t, center, size, mat, flipUv, uvs, colors, uvzPayload, carried > 0f);
             }
@@ -266,7 +273,7 @@ namespace RimMandrake.SouthDrawsFront
             Map map = __instance.Map;
             if (map == null)
                 return;
-            drawingLift = SouthDrawsFrontKernel.BuildingLift(layer, __instance.OccupiedRect().minZ, map.Size.z);
+            drawingLift = Lift(__instance, layer, map.Size.z);
             drawingThing = __instance;
             drawingHere = true;
         }

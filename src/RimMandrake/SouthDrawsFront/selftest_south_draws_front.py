@@ -8,8 +8,10 @@ Larger y = nearer the camera = in front (pawn and plant materials are cutout, de
 
   PLANTS (moved from BiomesShell's selftest_plant_draw_order.py with the C#)
   1. VANILLA reproduces the reported bug on measured Rot pairs (different layers, different sizes).
-  2. The FIX puts the more southern foot in front at every overlapping pixel, for random pairs.
-  3. The band never reaches the next layer (Item), snow lift included; 4. rows stay further apart than the snow lift.
+  2. The FIX puts the plant of the more southern row in front at every overlapping pixel, for random pairs.
+  3. The band never reaches the next layer (Item).
+  The order inside one row, and that no two overlapping pictures lie so close that they show stripes, run as C#:
+  selftest_south_draws_front_scenarios.py.
   PAWNS
   5. VANILLA (Pawn_DrawTracker.cs:60, SeededYOffset by thing id) puts a northern Dalgo-sized pawn in front of a
      southern one for some id pairs; the FIX puts the southern body in front for every z gap, and a mutant with the
@@ -34,7 +36,7 @@ PAWN = HERE / "Source" / "SouthDrawsFrontPawn.cs"
 MOD = HERE / "Source" / "SouthDrawsFrontMod.cs"
 LAYER = 0.36585367           # Altitudes.LayerSpacing (decompiled 1.6, Altitudes.cs:11)
 NODE = 0.0003658537          # PawnRenderUtility.AltitudeForLayer per layer (PawnRenderUtility.cs:334)
-SNOW = 0.0003658537          # Plant.Print snow overlay WithYOffset
+DEPTH_STEP = 65 / 2 ** 24     # one step of the depth buffer (SouthDrawsFrontKernel.DepthStep)
 VANILLA_TILT = 0.1           # Plant.Print topVerticesAltitudeBias
 PAWN_LAYER = 23              # AltitudeLayer.Pawn
 
@@ -62,6 +64,10 @@ def constants():
         if not m:
             sys.exit(f"FAIL: constant {name} not found in {SRC}")
         out[name] = float(m.group(1))
+    m = re.search(r"public const float MinGap = ([0-9.]+)f \* DepthStep;", text)
+    if not m:
+        sys.exit(f"FAIL: constant MinGap not found in {SRC}")
+    out["MinGap"] = float(m.group(1)) * DEPTH_STEP
     return out
 
 
@@ -89,8 +95,11 @@ def front(a, b, base_a, base_b, tilt_a, tilt_b):
     return seen.pop() if len(seen) == 1 else "mixed"
 
 
-def plant_base(foot, c, map_z):
-    return c["CommonLayer"] * LAYER + c["PrintBand"] * southness(foot, map_z)
+def plant_band(cell_z, c, map_z):
+    """(lowest, bound on the highest) altitude of the plants of one row: from a quarter tie over its Building things to under
+    the next row's (SouthDrawsFrontKernel.PlantAltitude; its slots run in C#)."""
+    on_top = c["CommonLayer"] * LAYER + c["PrintBand"] * southness(cell_z, map_z)
+    return on_top - 1.75 * c["LayerTie"], on_top + c["PrintBand"] / (map_z + 2) - 2 * c["LayerTie"] - c["MinGap"]
 
 
 def pawn_offset(z, map_z, flight, c, sign=1):
@@ -125,20 +134,19 @@ def main():
     for _ in range(20000):
         map_z = rng.choice([75, 200, 250, 325, 500])
         sa, sb = rng.choice(sizes), rng.choice(sizes)
-        fa = rng.uniform(0, map_z - 1)
-        fb = fa + rng.uniform(0.05, max(sa, sb))
-        r = front((fa, sa), (fb, sb), plant_base(fa, c, map_z), plant_base(fb, c, map_z), 0.0, 0.0)
+        fa = rng.randrange(0, map_z - 1)
+        fb = fa + rng.randint(1, max(1, int(max(sa, sb))))
+        r = front((fa, sa), (fb, sb), plant_band(fa, c, map_z)[0], plant_band(fb, c, map_z)[1], 0.0, 0.0)
         if r is None:
             continue
         checked += 1
         if r != "a":
             lost = (fa, sa, fb, sb, map_z, r)
             break
-    check(f"plants: the southern foot wins on {checked} overlapping random pairs", lost is None and checked >= 5000, lost)
-    top = c["CommonLayer"] * LAYER + c["PrintBand"] + max(SNOW, c["MaxCarriedOffset"])
+    check(f"plants: the southern row wins on {checked} overlapping random pairs", lost is None and checked >= 5000, lost)
+    top = c["CommonLayer"] * LAYER + c["PrintBand"] + c["MaxCarriedOffset"]
     check("plants: band top stays under the Item layer", top < (c["CommonLayer"] + 1) * LAYER, top)
     check("plants: PlantMinLayer <= CommonLayer", c["PlantMinLayer"] <= c["CommonLayer"])
-    check("plants: row step beats the snow lift on a 500-cell map", c["PrintBand"] / 502 > SNOW)
 
     # 5 pawns: vanilla seeded order is a coin flip; the fix is south-first; a flipped mutant is caught
     north_wins = 0

@@ -40,10 +40,20 @@ namespace RimMandrake.SouthDrawsFront
         public const float PrintBand = 0.30f;    // of the 0.366 to the next layer; an overlay's +AltInc still fits
         public const float MaxCarriedOffset = 0.01f;   // vanilla's snow-overlay lift (0.000366) rides along; more is foreign
         // Inside one row, things on Building..BuildingOnTop keep vanilla's layer order: LayerTie per layer below the common one.
-        // About 10 steps of a 24-bit depth buffer over the camera's 0.5..65.5 clip range (CameraDriver.cs:283, 65/2^24 =
-        // 3.9e-6), so the order is resolvable; small beside one row (PrintBand / 1002 = 3.0e-4 on a 1000-deep map), so a plant
-        // whose foot is under 2 * LayerTie / row of a cell north of a Building-layer thing is the only pair it turns.
+        // Another mod reads this number and BuildingAltitude (Gimme Some Slack, WallFaceLift.cs): it prints half a tie under a
+        // row's BuildingOnTop thing.
         public const float LayerTie = 0.00004f;
+
+        // Two flat pictures at one height show horizontal stripes where they overlap: the graphics card rounds each picture's
+        // depth by itself, so which one wins changes every four screen rows (the owner's walk of Greentide, 2026-12-25). One step
+        // of the depth buffer is 65 / 2^24 of a cell (the camera's 0.5..65.5 over 24 bits). MEASURED on an RTX 2080 Ti with the
+        // camera's own numbers, 24-bit and 32-bit depth, 1,500 pairs or more each: stripes at 0 to 2 steps, none from 2.05 up.
+        public const float DepthStep = 65f / 16777216f;
+        public const float MinGap = 2.25f * DepthStep;
+        // So every picture of a row has a slot of its own, given by its column alone: the same after a reload, after a section is
+        // printed again and across section borders (Plan, PlantAltitude). Columns repeat after this many cells at most, more than
+        // the half widths of our two widest plants together (20 cells each).
+        public const int MostPlantColumns = 24;
 
         // Large plants and animals (owner, 2026-12-22: "for all plants and animals in our entire game with size > 1 ...
         // proper sorted order so south draws before north for overlap purposes"). A plant that grows larger than one cell joins
@@ -58,11 +68,7 @@ namespace RimMandrake.SouthDrawsFront
         public const float StackShare = 0.4f;
         public const float PawnMeshLift = 0.0018292684f;   // MeshMakerPlanes.BackLiftAmount: a pawn mesh's north edge
         public const float OverPlantFloor = 0.45f;  // of one row above the animal
-        public const float OverPlantBand = 0.5f;    // spread over OverPlantRows rows, so two such plants keep their order
-        public const float OverPlantRows = 20f;
-        // A row of that spread holds the plant's copy, its snow and another mod's veil over both, in this order. On a 250-deep
-        // map a third of it is 1e-5: 2.5 steps of the depth buffer (3.9e-6, above). Under one step the order would be chance.
-        public const float SnowRows = 1f / 3f, VeilRows = 2f / 3f;
+        public const float OverPlantBand = 0.5f;    // of that row: the levels of those copies, MinGap apart or more (OverPlantAltitude)
         public const float OverPlantMinRows = 0.5f; // the plant's cell centre must lie at least this far south of the animal
 
         /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
@@ -109,24 +115,91 @@ namespace RimMandrake.SouthDrawsFront
                 || (matureCells > LargeSize && layer >= LargePlantMinLayer && layer <= LargePlantMaxLayer);
         }
 
-        /// <summary>Inside one row a plant from below LowPlant stays under the row's other plants, and one from above
-        /// BuildingOnTop (a flower in its pot) stays over the row's buildings.</summary>
-        public static float PlantTie(int layer)
-        {
-            if (layer < PlantMinLayer) return -(CommonLayer - layer) * LayerTie;
-            return layer > CommonLayer ? LayerTie : 0f;
-        }
-
         /// <summary>How much higher one row further south prints: PrintBand spread over the map's rows.</summary>
         public static float RowStep(int mapSizeZ)
         {
             return PrintBand / (mapSizeZ + 2f);
         }
 
-        /// <summary>The altitude a plant quad prints at: the common layer, lifted by its own foot.</summary>
-        public static float PlantAltitude(float foot, int mapSizeZ)
+        /// <summary>How one row's height is shared out. From the bottom: buildings on Building (one slot per column, down from
+        /// two ties under the row's BuildingOnTop slot), ground mats, BuildingBelowTop, BuildingOnTop (one slot per column, up),
+        /// tufts of grass, then the plants of one picture per cell, each with its snow. A deeper map has less height per row, so
+        /// it shares one height between a plant and its snow first (the same picture outline: no stripes), then takes fewer
+        /// columns.</summary>
+        public struct RowPlan
         {
-            return LayerAltitude(CommonLayer) + PrintOffset(foot, mapSizeZ);
+            public float gap;               // between two neighbouring slots
+            public int buildingColumns;
+            public bool fineTufts, snowSlot;
+            public int plantColumns;
+            public int Tufts => fineTufts ? 42 : 12;
+        }
+
+        public static RowPlan Plan(int mapSizeZ)
+        {
+            float room = RowStep(mapSizeZ) - 2f * LayerTie;
+            int fits = (int)(room / MinGap);
+            var p = new RowPlan { buildingColumns = 4, fineTufts = true, snowSlot = true };
+            int left = fits - (2 * p.buildingColumns - 1) - p.Tufts;
+            if (left >= 32)                       // to about 379 rows
+                left /= 2;
+            else if (left >= 16)                  // to about 461 rows
+                p.snowSlot = false;
+            else
+            {
+                p.snowSlot = p.fineTufts = false;
+                p.buildingColumns = 1;
+                left = fits - 1 - p.Tufts;        // 12 columns on a map of 1000 rows
+            }
+            p.plantColumns = left < 1 ? 1 : left > MostPlantColumns ? MostPlantColumns : left;
+            p.gap = room / (2 * p.buildingColumns - 1 + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1));
+            return p;
+        }
+
+        /// <summary>The altitude one picture of a plant prints at: its cell's row, then its slot in that row. meshes is the def's
+        /// maxMeshCount (1, 4, 9, 16 or 25 pictures per cell); atX, atZ the picture's centre inside its cell, 0..1. A plant from
+        /// below LowPlant lies under the row's other plants; every plant lies over the row's buildings, so a flower stays over its
+        /// pot.</summary>
+        public static float PlantAltitude(int layer, int meshes, int cellX, int cellZ, float atX, float atZ, bool snow, int mapSizeZ)
+        {
+            float onTop = LayerAltitude(CommonLayer) + PrintOffset(cellZ, mapSizeZ);
+            if (meshes <= 1 && layer < PlantMinLayer)
+                return onTop - 2f * LayerTie + (1 + cellX % 3) * 0.25f * LayerTie;
+            RowPlan p = Plan(mapSizeZ);
+            int slot;
+            if (meshes > 1)
+                slot = TuftSlot(p, meshes, cellX, atX, atZ);   // its snow shares its height
+            else
+                slot = p.Tufts + cellX % p.plantColumns * (p.snowSlot ? 2 : 1) + (snow && p.snowSlot ? 1 : 0);
+            return onTop + (p.buildingColumns + slot) * p.gap;
+        }
+
+        // The pictures of a tuft stand on a square grid of their cell. South rows of the grid are in front; along the row the slots
+        // repeat after 3 cells (2 x 2 pictures: brambles are 1.5 cells wide), 1.2 cells (the finer grids), or 1.33 on a deep map.
+        private static int TuftSlot(in RowPlan p, int meshes, int cellX, float atX, float atZ)
+        {
+            int side = meshes <= 4 ? 2 : meshes <= 9 ? 3 : meshes <= 16 ? 4 : 5;
+            int gx = Cell(atX, side), gz = Cell(atZ, side);
+            if (p.fineTufts && side == 2)
+                return (1 - gz) * 6 + (2 * cellX + gx) % 6;
+            int grid = p.fineTufts ? 5 : 3, columns = p.fineTufts ? 6 : 4;
+            gx = (2 * gx + 1) * grid / (2 * side);
+            gz = (2 * gz + 1) * grid / (2 * side);
+            return (p.fineTufts ? 12 : 0) + (grid - 1 - gz) * columns + (grid * cellX + gx) % columns;
+        }
+
+        private static int Cell(float at, int side)
+        {
+            int i = (int)(at * side);
+            return at <= 0f ? 0 : i >= side ? side - 1 : i;
+        }
+
+        /// <summary>The highest altitude any plant of this row prints at.</summary>
+        public static float HighestPlant(int cellZ, int mapSizeZ)
+        {
+            RowPlan p = Plan(mapSizeZ);
+            return LayerAltitude(CommonLayer) + PrintOffset(cellZ, mapSizeZ)
+                + (p.buildingColumns + p.Tufts + p.plantColumns * (p.snowSlot ? 2 : 1) - 1) * p.gap;
         }
 
         /// <summary>The altitude a non-plant thing on Building..BuildingOnTop prints and draws at, from its donor
@@ -146,12 +219,14 @@ namespace RimMandrake.SouthDrawsFront
             return BuildingAltitude(layer, footMinZ, mapSizeZ) - LayerAltitude(layer);
         }
 
-        /// <summary>The altitude a plant quad prints at from its donor layer: a plant from above the common layer is
-        /// ordered by its cell's south edge at most, so a potted flower whose quad sits higher stays over its pot.</summary>
-        public static float PlantAltitude(int layer, float foot, int cellZ, int mapSizeZ)
+        /// <summary>Added to that lift: two buildings of one layer and one row, side by side with pictures wider than their
+        /// footprints, keep apart. Building goes down by its column and BuildingOnTop up, away from what another mod prints
+        /// between them; BuildingBelowTop has no room.</summary>
+        public static float BuildingColumn(int layer, int footMinX, int mapSizeZ)
         {
-            if (layer > CommonLayer && foot > cellZ) foot = cellZ;
-            return PlantAltitude(foot, mapSizeZ) + PlantTie(layer);
+            RowPlan p = Plan(mapSizeZ);
+            float up = footMinX % p.buildingColumns * p.gap;
+            return layer == CommonLayer ? up : layer == BuildingMinLayer ? -up : 0f;
         }
 
         /// <summary>The scale of an animal's own lifts (render nodes and mesh tilt) whose largest is highestNode: at most StackShare of a
@@ -168,21 +243,19 @@ namespace RimMandrake.SouthDrawsFront
             return animalZ - plantZ >= OverPlantMinRows;
         }
 
-        /// <summary>The altitude at which a southern plant is drawn again over an animal drawn at animalY: above every node
-        /// of that animal, under the next row's animal, and the more southern of two such plants higher.</summary>
-        public static float OverPlantAltitude(float animalY, float plantZ, float animalZ, bool overlay, int mapSizeZ)
+        /// <summary>How many copies of southern plants fit one over the other above one animal, MinGap apart.</summary>
+        public static int OverPlantLevels(int mapSizeZ)
         {
-            float rows = animalZ - plantZ + (overlay ? SnowRows : 0f);
-            if (rows < 0f) rows = 0f;
-            else if (rows > OverPlantRows) rows = OverPlantRows;
-            return animalY + RowStep(mapSizeZ) * (OverPlantFloor + OverPlantBand * rows / OverPlantRows);
+            int n = (int)(OverPlantBand * RowStep(mapSizeZ) / MinGap);
+            return n < 1 ? 1 : n;
         }
 
-        /// <summary>The altitude of the veil over such a copy (SouthernPlantsOverAnimals.VeilAt): over the copy and over the
-        /// plant's own snow, under the next southern plant's copy.</summary>
-        public static float VeilAltitude(float copyY, int mapSizeZ)
+        /// <summary>The altitude at which a southern plant is drawn again over an animal drawn at animalY: above every node
+        /// of that animal, under the next row's animal, level 0 the lowest of OverPlantLevels.</summary>
+        public static float OverPlantAltitude(float animalY, int level, int mapSizeZ)
         {
-            return copyY + RowStep(mapSizeZ) * OverPlantBand * VeilRows / OverPlantRows;
+            float row = RowStep(mapSizeZ);
+            return animalY + row * OverPlantFloor + level * (row * OverPlantBand / OverPlantLevels(mapSizeZ));
         }
 
         /// <summary>Where the side [lo, hi] is cut so that a veil given per cell is drawn as smoothly as a map mesh draws it:
@@ -208,13 +281,6 @@ namespace RimMandrake.SouthDrawsFront
             if (cropMin > min) lo = (cropMin - min) / side;
             if (cropMax < max) hi = (cropMax - min) / side;
             return hi > lo;
-        }
-
-        /// <summary>The foot of a printed plant quad: where Plant.Print plants the bottom of the plant
-        /// (center.z - visualSize/2, with visualSize = quad side / drawSize.x).</summary>
-        public static float PlantFoot(float centerZ, float quadSide, float drawSizeX)
-        {
-            return centerZ - 0.5f * quadSide / (drawSizeX > 0.01f ? drawSizeX : 1f);
         }
     }
 }

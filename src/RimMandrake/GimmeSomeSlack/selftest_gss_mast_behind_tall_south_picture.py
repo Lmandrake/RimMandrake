@@ -15,8 +15,10 @@ The range of situations (what the game can vary for this bar):
                   footprint's width and depth, dx and its drawer type do not enter the altitude: the print path and the real-time
                   path give one altitude per thing from (layer, footprint minZ, map depth) alone (SouthDrawsFrontPatches.cs). So
                   every picture that reaches the mast, inside its footprint or north past it, is one of these cases
-  plants          the other users of the rule (BiomesShell RM_Canopy's trees, every vanilla plant) against those buildings: a
-                  plant foot at a cell's south edge or a quarter-cell inside it (multi-mesh grass), a whole row or more apart
+  plants          the other users of the rule (BiomesShell RM_Canopy's trees, every vanilla plant) against those buildings, a row or
+                  more apart: the lowest and the highest slot a plant of that row can have
+  the column      side by side in one row, two buildings of one layer keep apart by their column (BuildingColumn): every pair is
+                  read with the southern thing at its lowest column and the northern one at its highest
   the map         depth 25, 50, 75, 100, 150, 200, 225 .. 400 by 25, 500, 750, 1000 (pocket and quest maps up to modded giants)
   seeds, time     nothing: the kernel has no random or clock input, and a map-mesh print is rebuilt only when a cell changes
 Regimes read: BAR (neighbour south of a mast), MIRROR (mast south of a neighbour), ALL_PAIRS (any two ordered non-plant things on
@@ -49,7 +51,6 @@ MAPS = (25, 50, 75, 100, 150) + tuple(range(200, 401, 25)) + (500, 750, 1000)
 ORDERED = (15, 16, 17)                 # Building, BuildingBelowTop, BuildingOnTop (AltitudeLayer indices)
 ITEM = 18                              # AltitudeLayer.Item, the next layer anything prints on above BuildingOnTop
 MODEL_LIMIT = 2e-6                     # 4 float32 ulps at y ~ 6.6 (ulp 4.8e-7): the compiled kernel is float32, the copy float64
-PLANT_FEET = tuple(j / 8 for j in range(8))   # a cell's south edge (Plant.Print, one mesh) and sub-cell grass feet, every 1/8 cell
 
 
 def load(name, path):
@@ -111,24 +112,23 @@ def main():
     for mz in MAPS:
         for z in range(mz):
             q += ["B %d %d %d" % (l, z, mz) for l in ORDERED] + ["L %d %d %d" % (l, z, mz) for l in ORDERED]
-            q += ["P %r %d" % (z + f, mz) for f in PLANT_FEET]
+            q += ["P %d %d" % (z, mz), "H %d %d" % (z, mz)]
+        q += ["C %d %d %d" % (l, x, mz) for l in ORDERED for x in range(8)]
     q += ["O %d %d" % (p, l) for p in (0, 1) for l in range(0, 40)] + ["A %d" % l for l in range(0, 40)]
     ans, err = ask(q)
     if err:
         print("FAIL could not look: " + err)
         return 1
     A = {l: float(ans["A %d" % l]) for l in range(40)}
-    tie = c["LayerTie"]
-    # the one pair the layer tie turns (SouthDrawsFrontKernel.LayerTie): a plant north of an L-thing's foot by at most
-    # (CommonLayer - L) * LayerTie / row step of a cell
-    window = {l: {mz: (c["CommonLayer"] - l) * tie / (c["PrintBand"] / (mz + 2)) for mz in MAPS} for l in ORDERED}
 
     bar, mirror, allp, roword = Check("BAR", "> 0"), Check("MIRROR", "> 0"), Check("ALL_PAIRS", "> 0"), Check("ROW_ORDER", "> 0")
     plants, band_top, band_low = Check("PLANTS", "> 0"), Check("BAND_TOP", "> 0"), Check("BAND_LOW", "> 0")
-    tiewin = Check("TIE_WIN", "inside the documented window")
     lift, orders, model = Check("LIFT", "<= 1e-6 off"), Check("ORDERS", "= vanilla range"), Check("MODEL", "<= %g off" % MODEL_LIMIT)
     for mz in MAPS:
         yb = {l: [float(ans["B %d %d %d" % (l, z, mz)]) for z in range(mz)] for l in ORDERED}
+        col = {l: [float(ans["C %d %d %d" % (l, x, mz)]) for x in range(8)] for l in ORDERED}
+        low = {l: [y + min(col[l]) for y in yb[l]] for l in ORDERED}
+        high = {l: [y + max(col[l]) for y in yb[l]] for l in ORDERED}
         # prefix max / suffix max of every ordered layer's y over rows, so each pair (south row < north row) is read exactly
         south_min = {l: [None] * mz for l in ORDERED}          # min over rows < z of y(l, row): the lowest southern neighbour
         north_max = {l: [None] * mz for l in ORDERED}          # max over rows > z of y(l, row): the highest northern neighbour
@@ -136,31 +136,31 @@ def main():
             run = None
             for z in range(mz):
                 south_min[l][z] = run
-                run = yb[l][z] if run is None else min(run, yb[l][z])
+                run = low[l][z] if run is None else min(run, low[l][z])
             run = None
             for z in range(mz - 1, -1, -1):
                 north_max[l][z] = run
-                run = yb[l][z] if run is None else max(run, yb[l][z])
+                run = high[l][z] if run is None else max(run, high[l][z])
         for z in range(mz):
             for ln in ORDERED:                                  # the northern / southern thing of a pair, here at row z
                 for l in ORDERED:
                     if south_min[l][z] is not None:            # every l-thing on any row south of an ln-thing on row z
-                        d = south_min[l][z] - yb[ln][z]
+                        d = south_min[l][z] - high[ln][z]
                         where = "map%d L%d at z<%d vs L%d at z%d" % (mz, l, z, ln, z)
                         allp.read(d, d > 0, where)
                         for dn, ml in mast_layers.items():
                             if ml == ln:
                                 bar.read(d, d > 0, dn + " " + where)
                     if north_max[l][z] is not None:            # every l-thing on any row north of an ln-thing on row z
-                        d = yb[ln][z] - north_max[l][z]
+                        d = low[ln][z] - north_max[l][z]
                         for dn, ml in mast_layers.items():
                             if ml == ln:
                                 mirror.read(d, d > 0, "%s map%d at z%d vs L%d north of it" % (dn, mz, z, l))
             for lo, hi in zip(ORDERED, ORDERED[1:]):
-                d = yb[hi][z] - yb[lo][z]
+                d = low[hi][z] - high[lo][z]
                 roword.read(d, d > 0, "map%d z%d L%d over L%d" % (mz, z, hi, lo))
             for l in ORDERED:
-                d = A[ITEM] - (yb[l][z] + c["AltInc"])
+                d = A[ITEM] - (high[l][z] + c["AltInc"])
                 band_top.read(d, d > 0, "map%d z%d L%d" % (mz, z, l))
                 d = yb[l][z] - (A[c["CommonLayer"] - 1] + c["PrintBand"] + c["AltInc"])
                 band_low.read(d, d > 0, "map%d z%d L%d" % (mz, z, l))
@@ -169,29 +169,17 @@ def main():
                 lift.read(-d, d <= 1e-6, "map%d z%d L%d lift %.6f" % (mz, z, l, lf))
                 d = abs(pole.printed_y(m, c, "building", l, z, mz) - yb[l][z])
                 model.read(-d, d <= MODEL_LIMIT, "building map%d z%d L%d" % (mz, z, l))
-            for f in PLANT_FEET:
-                foot = z + f
-                yp = float(ans["P %r %d" % (foot, mz)])
-                d = abs(pole.printed_y(m, c, "plant", None, foot, mz) - yp)
-                model.read(-d, d <= MODEL_LIMIT, "plant map%d foot %g" % (mz, foot))
-                for l in ORDERED:
-                    # near rows (within 3 cells of the foot) pair by pair; farther rows through the prefix / suffix extremes
-                    for row in range(max(0, z - 3), min(mz, z + 4)):
-                        g = foot - row                          # > 0: the plant stands north of the building's foot
-                        if abs(g) < 1e-9:
-                            continue                            # one foot: neither is south
-                        d = (yb[l][row] - yp) if g > 0 else (yp - yb[l][row])
-                        where = "map%d L%d row %d vs plant foot %g" % (mz, l, row, foot)
-                        if g > 0 and d <= 0 and g <= window[l][mz] + 1e-9:
-                            tiewin.read(g, True, where)         # inside the layer tie's documented window: counted apart
-                            continue
-                        plants.read(d, d > 0, where)
-                    if z - 4 >= 0:
-                        d = south_min[l][z - 3] - yp            # every row < z-3
-                        plants.read(d, d > 0, "map%d L%d rows < %d vs plant foot %g" % (mz, l, z - 3, foot))
-                    if z + 4 < mz:
-                        d = yp - north_max[l][z + 3]            # every row > z+3
-                        plants.read(d, d > 0, "map%d plant foot %g vs L%d rows > %d" % (mz, foot, l, z + 3))
+            p_low, p_high = float(ans["P %d %d" % (z, mz)]), float(ans["H %d %d" % (z, mz)])
+            m_low, m_high = pole.printed_y(m, c, "plant", None, z, mz)
+            d = max(abs(m_low - p_low), p_high - m_high)
+            model.read(-d, d <= MODEL_LIMIT, "plant map%d row %d" % (mz, z))
+            for l in ORDERED:
+                if south_min[l][z] is not None:
+                    d = south_min[l][z] - p_high                # every l-thing on any row south of a plant on row z
+                    plants.read(d, d > 0, "map%d L%d rows < %d vs plant row %d" % (mz, l, z, z))
+                if north_max[l][z] is not None:
+                    d = p_low - north_max[l][z]                 # every l-thing on any row north of it
+                    plants.read(d, d > 0, "map%d plant row %d vs L%d rows > %d" % (mz, z, l, z))
     for p in (0, 1):
         for l in range(40):
             want = (11 if p else 15) <= l <= 17
@@ -201,10 +189,12 @@ def main():
     src = open(PATCHES, encoding="utf-8").read()
     wiring = [
         ("print path decides with the kernel", "SouthDrawsFrontKernel.Orders(plant, layer)" in src),
-        ("print lift is the kernel's BuildingLift", re.search(r"printingLift = SouthDrawsFrontKernel\.BuildingLift\(layer, t\.OccupiedRect\(\)\.minZ, map\.Size\.z\)", src) is not None),
+        ("the lift is the kernel's BuildingLift and BuildingColumn", re.search(r"CellRect foot = t\.OccupiedRect\(\);\s+return SouthDrawsFrontKernel\.BuildingLift"
+         r"\(layer, foot\.minZ, mapSizeZ\) \+ SouthDrawsFrontKernel\.BuildingColumn\(layer, foot\.minX, mapSizeZ\);", src) is not None),
+        ("the print path takes that lift", "printingLift = Lift(t, layer, map.Size.z);" in src),
         ("a building quad gets that one lift", "center.y += printingLift;" in src),
-        ("a plant quad prints at the kernel's PlantAltitude", "SouthDrawsFrontKernel.PlantAltitude(printingLayer, foot, t.Position.z, printingMapZ)" in src),
-        ("real-time lift is the same BuildingLift", re.search(r"drawingLift = SouthDrawsFrontKernel\.BuildingLift\(layer, __instance\.OccupiedRect\(\)\.minZ, map\.Size\.z\)", src) is not None),
+        ("a plant quad prints at the kernel's PlantAltitude", "SouthDrawsFrontKernel.PlantAltitude(printingLayer, t.def.plant.maxMeshCount, cell.x, cell.z," in src),
+        ("the real-time path takes the same lift", "drawingLift = Lift(__instance, layer, map.Size.z);" in src),
         ("Thing.DynamicDrawPhase and Thing.DrawPos are patched", "nameof(Thing.DynamicDrawPhase)" in src and "nameof(Thing.DrawPos)" in src),
         ("DrawPos carries the lift only for the thing being drawn", "__instance == drawingThing && drawingHere" in src and "__result.y += drawingLift;" in src),
         ("no own-layer lift left in the patch", "PrintOffset(" not in src),
@@ -219,8 +209,6 @@ def main():
           % (", ".join("%s L%d" % kv for kv in sorted(mast_layers.items())), MAPS[0], MAPS[-1], len(MAPS), len(q)))
     for ch in checks:
         print(ch.line())
-    print("TIE_WIN   apart: %d plant-building pairs inside the layer tie's window (widest %.4f cell, L15 on a %d-deep map); the "
-          "plant draws over the building there" % (tiewin.n, max(window[15].values()), MAPS[-1]))
     print("WIRING    %s: %d of %d" % ("PASS" if all(ok for _, ok in wiring) else "FAIL", sum(ok for _, ok in wiring), len(wiring)))
     for name, ok in wiring:
         if not ok:

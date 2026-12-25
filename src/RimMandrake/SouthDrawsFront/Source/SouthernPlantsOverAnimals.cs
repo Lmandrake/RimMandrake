@@ -14,7 +14,8 @@ namespace RimMandrake.SouthDrawsFront
     // and the part of it that lies inside the animal's picture is drawn once more, just above that one animal:
     //   * Record keeps every large plant quad the map mesh prints, per map section, and drops it when that section is printed
     //     again, so the copies are always the quads on screen;
-    //   * PawnDrawPostfix, after a large animal is drawn, copies the parts of the southern plants inside its picture;
+    //   * PawnDrawPostfix, after a large animal is drawn, copies the parts of the southern plants inside its picture, each a
+    //     level above the plants that it covers there (Covering), in the order the map mesh gives them;
     //   * Flush sends one mesh per material when the map's moving things are done.
     // Everything here runs on the main thread (MapDrawer's regeneration, DrawPhase.Draw).
     public static class SouthernPlantsOverAnimals
@@ -53,6 +54,32 @@ namespace RimMandrake.SouthDrawsFront
             public float payload;             // the plant's sway phase
             public Thing plant;
         }
+
+        // One quad to copy over the animal at hand: its part inside the animal's picture, and its level above the animal.
+        private struct Cover
+        {
+            public Quad q;
+            public SectionQuads section;
+            public int index;                 // in the section's list
+            public float u0, u1, v0, v1;
+            public float x0, x1, z0, z1;
+            public int block;                 // how many plants lie under it there; -1 when it is left out
+            public float y;
+        }
+
+        // Back to front, as printed; a plant's snow right after it.
+        private class PrintOrder : IComparer<Cover>
+        {
+            public int Compare(Cover a, Cover b)
+            {
+                int c = a.q.printedY.CompareTo(b.q.printedY);
+                if (c == 0) c = a.q.x0.CompareTo(b.q.x0);
+                return c != 0 ? c : a.q.overlay.CompareTo(b.q.overlay);
+            }
+        }
+
+        private static readonly List<Cover> covers = new List<Cover>();
+        private static readonly PrintOrder printOrder = new PrintOrder();
 
         private class SectionQuads
         {
@@ -165,11 +192,32 @@ namespace RimMandrake.SouthDrawsFront
 
         public static void PawnDrawPostfix(Pawn __instance, DrawPhase phase)
         {
-            if (phase != DrawPhase.Draw || !SouthDrawsFrontSettings.southDrawsFront
-                || !Stands(__instance, out Map map, out Vector3 body, out float standZ, out float half)
-                || !byMap.TryGetValue(map, out MapQuads m))
+            if (phase != DrawPhase.Draw || !SouthDrawsFrontSettings.southDrawsFront || !Covering(__instance, out Map map, out float veilLift))
                 return;
+            for (int i = 0; i < covers.Count; i++)
+            {
+                Cover c = covers[i];
+                if (c.block < 0)
+                    continue;
+                // A veiled copy stands still: the veil has no sway, and a copy blown a hair aside showed a bright line.
+                bool veiled = VeilAt != null && EmitVeilUnique(c, map, veilLift);
+                Emit(c.q, c.u0, c.u1, c.v0, c.v1, c.y, still: veiled);
+            }
+        }
+
+        /// <summary>Fills covers with the southern plants inside this animal's picture, back to front, and gives each its
+        /// altitude. A copy lies one block above the highest copy under it, so no two that overlap share a height; a block holds
+        /// the plant, then its snow, then another mod's veil. When the animal's row has no room for so many blocks, plant and
+        /// snow share a height, and then the
+        /// rearmost plants are left out: the ones before them hide most of them.</summary>
+        private static bool Covering(Pawn pawn, out Map map, out float veilLift)
+        {
+            covers.Clear();
+            veilLift = 0f;
+            if (!Stands(pawn, out map, out Vector3 body, out float standZ, out float half) || !byMap.TryGetValue(map, out MapQuads m))
+                return false;
             float x0 = body.x - half, x1 = body.x + half, z0 = body.z - half, z1 = body.z + half;
+            bool snow = false;
             foreach (SectionQuads s in m.sections)
             {
                 if (s == null || s.quads.Count == 0 || s.x0 >= x1 || s.x1 <= x0 || s.z0 >= z1 || s.z1 <= z0
@@ -183,12 +231,47 @@ namespace RimMandrake.SouthDrawsFront
                         || !SouthDrawsFrontKernel.Crop(q.x0, q.x1, x0, x1, out float u0, out float u1)
                         || !SouthDrawsFrontKernel.Crop(q.z0, q.z1, z0, z1, out float v0, out float v1))
                         continue;
-                    float y = SouthDrawsFrontKernel.OverPlantAltitude(body.y, q.plantZ, standZ, q.overlay, map.Size.z);
-                    // A veiled copy stands still: the veil has no sway, and a copy blown a hair aside showed a bright line.
-                    bool veiled = VeilAt != null && EmitVeilUnique(s, i, q, map, u0, u1, v0, v1, y);
-                    Emit(q, u0, u1, v0, v1, y, still: veiled);
+                    snow |= q.overlay;
+                    covers.Add(new Cover
+                    {
+                        q = q, section = s, index = i, u0 = u0, u1 = u1, v0 = v0, v1 = v1,
+                        x0 = Mathf.Max(q.x0, x0), x1 = Mathf.Min(q.x1, x1), z0 = Mathf.Max(q.z0, z0), z1 = Mathf.Min(q.z1, z1),
+                    });
                 }
             }
+            if (covers.Count == 0)
+                return false;
+            covers.Sort(printOrder);
+            int most = 0;
+            for (int i = 0; i < covers.Count; i++)
+            {
+                Cover c = covers[i];
+                if (c.q.overlay && i > 0 && covers[i - 1].q.plant == c.q.plant && covers[i - 1].q.x0 == c.q.x0 && covers[i - 1].q.z0 == c.q.z0)
+                    c.block = covers[i - 1].block;
+                else
+                    for (int j = 0; j < i; j++)
+                    {
+                        Cover under = covers[j];
+                        if (under.block >= c.block && under.x0 < c.x1 && under.x1 > c.x0 && under.z0 < c.z1 && under.z1 > c.z0)
+                            c.block = under.block + 1;
+                    }
+                most = Mathf.Max(most, c.block);
+                covers[i] = c;
+            }
+            int levels = SouthDrawsFrontKernel.OverPlantLevels(map.Size.z), veil = VeilAt != null ? 1 : 0;
+            snow &= (most + 1) * (2 + veil) <= levels;   // else a plant and its snow share a height, as one outline may
+            int perBlock = 1 + (snow ? 1 : 0) + veil, blocks = Mathf.Max(1, levels / perBlock);
+            int tooMany = Mathf.Max(0, most + 1 - blocks);
+            for (int i = 0; i < covers.Count; i++)
+            {
+                Cover c = covers[i];
+                c.block -= tooMany;
+                if (c.block >= 0)
+                    c.y = SouthDrawsFrontKernel.OverPlantAltitude(body.y, c.block * perBlock + (snow && c.q.overlay ? 1 : 0), map.Size.z);
+                covers[i] = c;
+            }
+            veilLift = SouthDrawsFrontKernel.OverPlantAltitude(0f, perBlock - 1, map.Size.z) - SouthDrawsFrontKernel.OverPlantAltitude(0f, 0, map.Size.z);
+            return true;
         }
 
         private static void Emit(in Quad q, float u0, float u1, float v0, float v1, float y, bool still)
@@ -207,17 +290,18 @@ namespace RimMandrake.SouthDrawsFront
         // Two animals at nearly the same depth (e.g. side by side in the same row) crop overlapping parts of one plant at
         // altitudes within the veil's lift, so depth testing cannot stop two transparent veils from blending twice. Subtract
         // any veiled region already emitted for this quad within the veil depth band before emitting new veil triangles.
-        private static bool EmitVeilUnique(SectionQuads s, int quadIndex, in Quad q, Map map, float u0, float u1, float v0, float v1, float y)
+        private static bool EmitVeilUnique(in Cover c, Map map, float veilLift)
         {
-            float veilY = SouthDrawsFrontKernel.VeilAltitude(y, map.Size.z);
+            Quad q = c.q;
+            float u0 = c.u0, u1 = c.u1, v0 = c.v0, v1 = c.v1, y = c.y;
+            float veilY = y + veilLift;
             if (q.overlay)
                 return EmitVeil(q, map, u0, u1, v0, v1, veilY);
-            float veilLift = SouthDrawsFrontKernel.VeilAltitude(0f, map.Size.z);
             const float eps = 1e-5f;
             veilPending.Clear();
             veilPending.Add(new VeilRect { u0 = u0, u1 = u1, v0 = v0, v1 = v1, y = y });
             bool covered = false;
-            var key = (s, quadIndex);
+            var key = (c.section, c.index);
             if (emittedVeils.TryGetValue(key, out List<VeilRect> prior))
             {
                 for (int p = 0; p < prior.Count && veilPending.Count > 0; p++)
@@ -423,14 +507,20 @@ namespace RimMandrake.SouthDrawsFront
             bool met = false;
             foreach (Quad q in QuadsOf(plant))
             {
-                if (q.overlay || !SouthDrawsFrontKernel.Crop(q.x0, q.x1, body.x - half, body.x + half, out _, out _)
+                if (q.overlay || SouthDrawsFrontKernel.PlantCovers(q.plantZ, animalZ)
+                    || !SouthDrawsFrontKernel.Crop(q.x0, q.x1, body.x - half, body.x + half, out _, out _)
                     || !SouthDrawsFrontKernel.Crop(q.z0, q.z1, body.z - half, body.z + half, out _, out _))
                     continue;
-                float y = SouthDrawsFrontKernel.PlantCovers(q.plantZ, animalZ)
-                    ? SouthDrawsFrontKernel.OverPlantAltitude(body.y, q.plantZ, animalZ, false, map.Size.z) : q.printedY;
-                plantY = met ? Mathf.Min(plantY, y) : y;
+                plantY = met ? Mathf.Min(plantY, q.printedY) : q.printedY;
                 met = true;
             }
+            if (Covering(animal, out _, out _))
+                foreach (Cover c in covers)
+                    if (c.q.plant == plant && !c.q.overlay && c.block >= 0)
+                    {
+                        plantY = met ? Mathf.Min(plantY, c.y) : c.y;
+                        met = true;
+                    }
             return met;
         }
 
