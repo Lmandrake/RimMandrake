@@ -1605,6 +1605,21 @@ def t_lane_off_does_not_close_a_host_to_a_hand_launch():
     check.assertIsNone(machines[R.STEVE]["gate"], machines[R.STEVE])
 
 
+def t_a_model_with_its_own_meter_goes_where_that_meter_has_room():
+    """The promise's own test in this file, on the router's plain offer; the launch itself and the launcher's binding are
+    in selftest_model_account.py. The readings of 2026-12-24 5:58 PM PST: steven live at 0% Fable, system at 81%."""
+    import selftest_model_account as MA
+
+    def placed(model, snap):
+        return R._route_offer({"item": "X", "needs": "offline", "model": model, "provider_order": "claude"}, snap)
+    got = placed("claude-fable-5-2", MA._world())
+    assert (got["provider"], got["account"]) == ("Claude", "system") and "steven 0%" in got["why"], got
+    assert placed("claude-opus-5-6", MA._world())["account"] == "steven"
+    assert placed("claude-fable-5-2", MA._world(fable={"steven": None}))["account"] == "steven"
+    none = placed("claude-fable-5-2", MA._world(fable={"system": 0.0, "lukas": 0.0}))
+    assert none["provider"] is None and all(a + " 0%" in none["why"] for a in ("steven", "system", "lukas")), none
+
+
 def t_hand_launch_is_offered_only_claude():
     """The promise's own test in this file; the launch itself (no --model, a router world that names Gemini) is in
     selftest_hand_launch_routes_claude_only.py. The request detached_helper sends orders Claude, so the router names
@@ -2075,6 +2090,7 @@ def main():
         t_whole_job_screen_shows_queue_start_and_end_evidence,
         t_dec1_morning_shows_why_codex_is_idle,
         t_a_preference_leaves_a_provider_that_is_out_over_a_day,
+        t_a_model_with_its_own_meter_goes_where_that_meter_has_room,
         t_hand_launch_is_offered_only_claude,
         t_a_codex_burst_goes_to_the_machine_with_more_room,
         t_routes_use_recorded_evidence_and_weighted_spend,
