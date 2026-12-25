@@ -13,6 +13,7 @@ The cases stand in rank: those that change what a player sees come first. The Co
 | 5 | How fast the burnt grass grows back | the look of the Pyrelands after a burn | picked by the comb, 2026-12-24; card |
 | 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
 | 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -62,6 +63,12 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** The frozen world holds seven Free Droid settlements (`infrastructure/state/canon.yml`, the settlement counts that `factions.md` cites).
 - **Pick** (picked by the comb, 2026-12-24). Seven, the frozen world. `droids.md` says that enclaves stand on Cathedral ground and gives no count.
 
+## Can the planet revolt
+
+- **One side.** His ruling of 2026-08-06, as an agent wrote it down: on the road of the grand coalition the clan leads "a planetary revolt" that drives the Empire off the surface (`design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md`, "PATH 3").
+- **The other side.** The plot of the Tibanna embargo says that arming the resistance "buys them time, never victory — no uprising, no Rebellion, no liberation event" (`design/Jawa/tibanna_embargo_plot_spec.md`, section 6), and his words on the kyber trade say of the Rebellion: "Still no way to help it here: they lost, that's it."
+- **Pick** (picked on 2026-12-24 by the run that merged the towers). Both hold, of different things. The Rebellion is lost, and neither of the two side plots starts a revolt. The revolt of the coalition is the end of a long road of its own, made of the clan's own allies. `ways_to_win.md` states it.
+
 ## Corrected where they stood (settled by a later ruling; not open)
 
 - `design/Jawa/reconciled_lore/01_campaign.md` said that the campaign opens when the stolen ship sets down with its flight hardware missing, and that getting it off the ground is the campaign. His ruling of 2026-12-20 puts the first flight in the opening hours. The lines now say so.
@@ -90,3 +97,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - His Twilight Sea drop of 2026-09-26 says that fishing there is "prolific and unlimited"; the same day he typed "you don't fish at the bottom of the ocean". Both hold: fishing is done from the shore, and on the floor the fish are hunted. `biome_twilight_sea.md` says so.
 - His Brine Elder paragraph speaks of "the Reshapers". They are no new people: the name is the Elders' own for the Rakata, ruled 2026-09-26 (`design/Jawa/worldbuilding/rakatan_legacy_index.md`, row 7). `deep_history.md` says so.
 - "Is every Jawa male" was an open case: the lore said that every Jawa is male, and the cast of the Trade Moot (`design/Jawa/bridge/INHABITED_CAST_JAWA.md`) had four female Jawa in the Still House of Karr, "the rock the women hold". His words of 2026-12-24 settle it: "We'll keep them all male / androgynous with the egg rules and freemating and love rules. Star Wars canon stays entirely out of this, conspicuously, so we're creating here, and that's ok." (`infrastructure/state/said/said.jsonl`, S20261224T211354Z-c49f). The Still House stays, and its keepers are male / androgynous Jawa who never travel. The cast file, the cast that ships (`src/RimMandrake/Inhabited/Defs/CastRosters/CastRoster_JAWA.xml`) and `jawa_clan.md` now say so.
+- The pages held the Forge's Tall Tower and the Spire as two towers. His words of 2026-12-24: "The tower in the forge is the same as the spire. Same thing. Fix the lore." `the_story.md`, "The tower", states the one tower, and the lore files now say so.
+- `the_story.md` and `the_game.md` called the gate the other way out and the one authored ending. His words of 2026-12-24: "And this is only one way off thenplaaanet. There are many others". `ways_to_win.md` lists the ways.
+- `the_story.md` said that the road of the Hutt ledger always fails. The source says that Ozzik "always seeks to enslave, always fails" (`design/Jawa/divine_satiation_engine.md`, line 246): the god fails, not the road. The statement is gone.
+- `design/Jawa/worldbuilding/ashfall_research_base.md` put the Helix's base on a peak of the Contagion. The base is inside the Spire, and the Spire stands on the Forge (the same words). Its section 3 now says so.

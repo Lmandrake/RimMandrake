@@ -175,11 +175,13 @@ the dung-and-mat economy.**
 - ⭐ **AMENDMENT, added detail, 2026-09-07 (owner ruling, `SCALD_DARK_TOWER_1`)**: a
   dark tower, the Rakatan's **ground-based high command**, carrying the control
   systems for the Rust Cathedral (`the_rust_cathedral.md`), fiercely defended, and now
-  infiltrated by **ocular warped Assailants that have pressed their way inside**.
+  infiltrated by **ocular warped Assailants that have pressed their way inside**. Later, by his card of
+  2026-12-24: no guards stand in it, the clock is the danger.
   🔑 **The dark tower IS the Spire** (owner, 2026-10-10, story sitting card 6, typed):
   *"They are the same building. It's in the mountains, visible from the huge sea/lake
   of the Scald"*. One building, the Spire of `../ashfall_research_base.md` §6: it stands
-  in the Scald's mountains and is seen from the lake, not in the lake. A different
+  in the Scald's mountains, on the Forge, and is seen from the lake, not in the lake: it is the
+  Forge's Tall Tower too (owner 2026-12-24). A different
   dungeon from `ANCIENT_WAR_LAB_1` (the war lab beneath the Chill). Does not touch the
   boil, the roster, or the two-faith shore.
 - ⭐ **AMENDMENT 2026-09-10 (`RUST_CATHEDRAL_SCALD_HISTORY_1`, owner-ratified)**: the

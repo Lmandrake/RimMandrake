@@ -21,8 +21,8 @@ shadow), `dungeons_arc_spec.md` (authoring route and dungeon doctrine).
 
 ## 1. What it is
 
-The Ascendant Helix's live study of the weapon at open throttle — a compound on a
-Contagion peak in the Ashfall Range, upslope of the observation posts at the valley
+The Ascendant Helix's live study of the weapon at open throttle — rooms inside the Spire, on the
+Forge's side of the Contagion's mountains, upslope of the observation posts at the valley
 mouths (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §8). Not a lab improvised in a panic like the war lab
 under the propane lake: this one is deliberate, funded, polite, and meticulously
 recorded, which is the Helix horror register (`INHABITED_CAST_HELIX.md` — "competent,
@@ -70,23 +70,14 @@ How it braids with standing canon:
 
 ## 3. Where
 
-- The Contagion now paints **24 Ashfall Range tiles** among its 179
-  (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §0); the base sits on one of them. The original filing's 3
-  donor tiles (lat −2.0/−0.7/−1.4, lon 63.1/63.2/64.3, elev 2,177 m, hilliness 4)
-  are superseded as biome tiles but fix the neighborhood: dayside high mountain,
-  ringed by ExtremeDesert/Desert/AridShrubland.
-- **Exact tile and the world-map landmark write ride `CONTAGION_BIOME_PLACEMENT_1`'s
-  final ruled list** — the landmark is placed live via the bridge and must read back
-  from the live world (this item's verify), which is a bridge sitting, not a doc.
-- Content stays a POINT: one tile's dungeon, never terrain-scale. The biome around
-  it is the Contagion's own (`design/concepts/Contagion/design.md` owns everything ambient; it replaced the old Contagion sheet, deleted 2026-11-28).
+- The base is inside the Spire, and the Spire is the Forge's Tall Tower (section 6). So the base stands on the
+  Forge, in the mountains above the Scald, where the Forge, the Scald and the Contagion's high mountain sites lie side
+  by side. The weather outside is the Forge's, not the Contagion's.
+- The tile is not chosen. The landmark is placed live via the bridge and must read back from the live world, which is a
+  bridge sitting, not a doc.
+- Content stays a POINT: one tile's dungeon, never terrain-scale.
 
 ## 4. Dungeon sketch (DRAFTED this pass — layout concept only)
-
-The environment does the heavy lifting: the Bloom's red fog (ranged accuracy ×0.4),
-the Burn's sterilizing lance, forage nil, water red — all inherited from
-`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §§3–6, none of it restated or modified here. The base is the one
-place on the peak that pretends none of that is happening.
 
 - **Concentric grammar** (dungeons doctrine, `dungeons_arc_spec.md`): outer
   **containment ring** — fences, tesla + railgun emplacements (turret register:
@@ -97,17 +88,13 @@ place on the peak that pretends none of that is happening.
   (`04_factions.md` §9); escaped Assets are hunted alive. The base does not raid;
   it **retrieves** — hostility here reads as recovery of specimens, the player
   included.
-- **The Burn is the way in** (the biome's own clock, `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §3): the fog
-  lifts, the natives hide, and the Helix's outdoor lines are exposed to the same
-  sky. Move in the Burn; hide in the Bloom — the base's assault window is the
-  biome's survival lesson, taught twice.
 - **Authoring route**: KCSG via the bridge, template-then-hand-finish, LARGE-map
   and `RUT_` defName rulings inherited from the dungeons arc (owner, 2026-09-01);
   the scene-composition skill applies. No defNames are minted in this doc.
 
 ## 5. Hard bans
 
-1. 🔴 The Contagion's §6 bans all apply on this tile — above all **no green squares,
+1. 🔴 The Contagion's §6 bans all apply in this building — above all **no green squares,
    no net-positive mutation, the war-legacy split holds**.
 2. 🔴 **Register guard** (canon.yml `rakata.victims_and_tyrants`,
    `dungeons_arc_spec.md` §1): the Rakata tyranny surfaces at the Assailant flesh
@@ -149,7 +136,9 @@ place on the peak that pretends none of that is happening.
   pad near the top, intermittently visible through the Scald's mountain
   turbulence. 🔑 **The Spire IS the Scald's dark tower** (`SCALD_DARK_TOWER_1`),
   owner 2026-10-10 (story sitting card 6, typed): *"They are the same building.
-  It's in the mountains, visible from the huge sea/lake of the Scald"*.
+  It's in the mountains, visible from the huge sea/lake of the Scald"*. 🔑 **It is also the
+  Forge's Tall Tower**, owner 2026-12-24: *"The tower in the forge is the same as the spire. Same
+  thing. Fix the lore."* What is true of the one tower: `design/truestore/the_story.md`, "The tower".
 - **Campaign function — RULED at the plot sitting, 2026-09-12. the Spire holds the codes.**
   > **REPLACED 2026-12-01** for exclusive entry (OR-02, “Empire breach lets them in”). Owner verbatim:
   > "This is the Key that opens the frozen War Base
@@ -223,5 +212,5 @@ inside the Spire, not a second place.
 - **Open:** the ocular warped Assailants are still only the breach trail (the strain
   question has not been put to the owner); the stage's live source is the GM blackboard,
   shadow-mode until `CATHEDRAL_REGARD_BLACKBOARD_1` goes live; the site and landmark are
-  not yet on a tile. That tile must be a mountain tile in sight of the Scald's lake and
-  still carry the Contagion peak of section 3.
+  not yet on a tile. That tile is a tile of the Forge, in the mountains and in sight of the Scald's
+  lake.

@@ -1,6 +1,15 @@
 {
  "page": "the_story.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-25T01:55:09Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
+    "design/Jawa/reconciled_lore/01_campaign.md",
+    "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-145]",
@@ -130,12 +139,20 @@
    }
   },
   {
-   "statement": "Nothing rolls credits. The arcs give the climaxes. [CAMPAIGN:92]",
+   "statement": "No arc rolls credits; the arcs give the climaxes. The game ends when the clan takes one of the ways in `ways_to_win.md`. [CAMPAIGN:92-94] [GANSWERS:5]",
    "sources": {
-    "CAMPAIGN:92": {
+    "CAMPAIGN:92-94": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
-      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The"
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape. The authored endings are the ways to win: many, each one listed in"
+     ]
+    },
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     }
    }
@@ -369,29 +386,16 @@
    }
   },
   {
-   "statement": "**The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: none of them has an authored ending. The one ending that he has given is the gate (below), and it is not in the game now. [ARCS:58-61] [CAMPAIGN:92-94] [GWORDS:5]",
+   "statement": "**The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]",
    "sources": {
-    "ARCS:58-61": {
+    "ARCS:58-62": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
-      "7. **The win paths**, god-mapped: droid-army-by-force (Ohm+Sh'kaar) ·",
-      "   grand-coalition statecraft (Mob'Unloo+Ozzik) · the Hutt-ledger dominion road",
-      "   (the path Ozzik covets and always fails). No ambitious victory avoids the",
-      "   pride-crisis; that is the design."
-     ]
-    },
-    "CAMPAIGN:92-94": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
-     "text": [
-      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
-      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
-      "shape; authored endings (the god-map roads) are v2."
-     ]
-    },
-    "GWORDS:5": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
-     "text": [
-      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+      "7. **The win paths**: many, and god-mapped; the whole list is",
+      "   `design/truestore/ways_to_win.md` [owner 2026-12-24]. Droid-army-by-force",
+      "   (Ohm+Sh'kaar) · grand-coalition statecraft (Mob'Unloo+Ozzik) · the",
+      "   Hutt-ledger dominion road, which Ozzik covets and which is not the Jawa",
+      "   gods' way (their steps and finales, owner 2026-08-06:"
      ]
     }
    }
@@ -434,29 +438,12 @@
    }
   },
   {
-   "statement": "The Spire is the Scald's dark tower: one building, in the mountains, seen from the Scald's great lake. The Helix study the Contagion there and call it the Overdrive. Taking the codes is cold: a machine that does not care who holds it. [CARDS:256] [ARCS:86-91] [CARDS:263]",
+   "statement": "The Spire is the Tall Tower of the Forge. The next section has it whole. [GANSWERS:5]",
    "sources": {
-    "CARDS:256": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "- **Card 6 (Spire vs the Scald's dark tower), typed:** *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"* ⇒ one building; `the_scald.md`'s \"tower in the crater lake\" wording is owed a correction to \"in the mountains, visible from the lake\"."
-     ]
-    },
-    "ARCS:86-91": {
-     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
-     "text": [
-      "- **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named",
-      "  2026-09-06) — the Helix's live study of the Contagion, on a Contagion peak in",
-      "  the Ashfall Range; its datafiles carry the Helix–Assailant reveal (the forged",
-      "  adoption into the Rakatan line to control the Cathedral's old technology, and",
-      "  the active attempt to make the Contagion more robust — at planet-scale risk).",
-      "  The Helix call it the Overdrive; the locals call the landmark The Spire."
-     ]
-    },
-    "CARDS:263": {
-     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
-     "text": [
-      "- **Card 10 (taking the Spire's codes):** \"Cold access\" — a machine that does not care who holds it. Decision taken by question card."
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
      ]
     }
    }
@@ -495,27 +482,21 @@
    }
   },
   {
-   "statement": "The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of two ways for the ship to leave the planet; the other is the gate (below). [ARCS:76-79] [OWNER:410] [GWORDS:5]",
+   "statement": "The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). [ARCS:82-85] [OWNER:410]",
    "sources": {
-    "ARCS:76-79": {
+    "ARCS:82-85": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
-      "  sitting card 5]. The original Assailants wait there, fully armed, frozen",
       "  mid-combat with the Rakatan experiments, and the Rust Cathedral wants the",
       "  Cradle to strike them. The strike and the player's dive are either/or; the",
-      "  reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner"
+      "  reason to go in is an ancient Rakatan hyperdrive that fits the Utinni [owner",
+      "  2026-10-12] (canon.yml `assailant_reveal_arc` `site_src`,"
      ]
     },
     "OWNER:410": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
-     ]
-    },
-    "GWORDS:5": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
-     "text": [
-      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
      ]
     }
    }
@@ -670,12 +651,246 @@
    }
   },
   {
-   "statement": "The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won at the Forge's Tall Tower: \"They are the same.\" [GWORDS:5]",
+   "statement": "There is one tower, and it has two names: \"The tower in the forge is the same as the spire. Same thing.\" The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald and the Ashfall Research Base are this building too. [GANSWERS:5] [ASHFALL:131-141] [LEGENDS:75-76]",
+   "sources": {
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
+     ]
+    },
+    "ASHFALL:131-141": {
+     "file": "design/Jawa/worldbuilding/ashfall_research_base.md",
+     "text": [
+      "- **The landmark — RULED, the owner verbatim:** \"The Spire, a mysterious",
+      "  thin black needle of a building with a disc landing near the top, visible",
+      "  only occasionally due to the atmospheric turbulence over the Scald's",
+      "  mountains. That's the local name for it.\" ⇒ Display name: **The Spire**",
+      "  (the local name). Art/placement register: thin black needle, disc landing",
+      "  pad near the top, intermittently visible through the Scald's mountain",
+      "  turbulence. 🔑 **The Spire IS the Scald's dark tower** (`SCALD_DARK_TOWER_1`),",
+      "  owner 2026-10-10 (story sitting card 6, typed): *\"They are the same building.",
+      "  It's in the mountains, visible from the huge sea/lake of the Scald\"*. 🔑 **It is also the",
+      "  Forge's Tall Tower**, owner 2026-12-24: *\"The tower in the forge is the same as the spire. Same",
+      "  thing. Fix the lore.\"* What is true of the one tower: `design/truestore/the_story.md`, \"The tower\"."
+     ]
+    },
+    "LEGENDS:75-76": {
+     "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",
+     "text": [
+      "*(An ancient miner's testimonial — a data entry preserved in the tall tower's",
+      "computer, not a living voice; see §Scoping.)*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It stands on the Forge, \"in the mountains, visible from the huge sea/lake of the Scald\". On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tower's own tile is not chosen. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203]",
+   "sources": {
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
+     ]
+    },
+    "CARDS:256": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 6 (Spire vs the Scald's dark tower), typed:** *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"* ⇒ one building; `the_scald.md`'s \"tower in the crater lake\" wording is owed a correction to \"in the mountains, visible from the lake\"."
+     ]
+    },
+    "MAP:7102": {
+     "file": "world/ASHKARR_WORLDMAP_tiles.csv",
+     "text": [
+      "7100,-14.6877,-37.1323,39.54,203.47,300,47.2,0,RUT_TheForge,0,0,Dune Sea,3,0.00"
+     ]
+    },
+    "MAP:15203": {
+     "file": "world/ASHKARR_WORLDMAP_tiles.csv",
+     "text": [
+      "15201,-13.3660,-37.7519,39.71,201.21,-350,43.8,0,RUT_TheScald,1,0,Scald,1,0.00"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It is \"a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains\". [ASHFALL:131-134]",
+   "sources": {
+    "ASHFALL:131-134": {
+     "file": "design/Jawa/worldbuilding/ashfall_research_base.md",
+     "text": [
+      "- **The landmark — RULED, the owner verbatim:** \"The Spire, a mysterious",
+      "  thin black needle of a building with a disc landing near the top, visible",
+      "  only occasionally due to the atmospheric turbulence over the Scald's",
+      "  mountains. That's the local name for it.\" ⇒ Display name: **The Spire**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It was the command centre of the builders' machine on the surface. [ARCS:96-97]",
+   "sources": {
+    "ARCS:96-97": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  Campaign function RULED 2026-09-12: the Spire was the command center of the",
+      "  Rakatan surface-level machine, and its isolated command codes — never ceded"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trust of the Rust Cathedral lets the clan enter. [CARDS:257]",
+   "sources": {
+    "CARDS:257": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 7 (Spire vs Cathedral order), typed:** *\"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab\"* ⇒ hard order: Cathedral trust → Spire entry → codes → War Lab. (The Cathedral still does not GRANT the codes; it grants entry to the Spire.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]",
+   "sources": {
+    "SAID:1359": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T06:14:49Z\", \"eid\": \"S20261224T061449Z-0dae\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T061449Z-0dae\", \"session\": \"59af3ec1-1b90-4122-84b0-837075674160\", \"source\": \"typed\", \"words\": \"The lore does state that archon can't grant the opening codes to the war lab because the rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower. If it truly is forging a next part for archon, it would be such a monumental task to install it it wouldn't even really matter anymore. That alone might be why archon doesn't care. As you say. Futility. Grief. And it wouldn't even matter anymore. Like finally receiving that new kidney you need long after all hospitals are gone.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]",
+   "sources": {
+    "ARCS:91-95": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "- **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named",
+      "  2026-09-06) — the Helix's live study of the Contagion, inside the Spire; its datafiles carry the Helix–Assailant reveal (the forged",
+      "  adoption into the Rakatan line to control the Cathedral's old technology, and",
+      "  the active attempt to make the Contagion more robust — at planet-scale risk).",
+      "  The Helix call it the Overdrive; the locals call the landmark The Spire."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It has no guards. The clock is the danger. [OWNER:13386]",
+   "sources": {
+    "OWNER:13386": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The command codes of the War Lab lie in it, on an isolated system that the Cathedral never held. Taking them is cold: a machine that does not care who holds them. [ARCS:96-98] [CARDS:263]",
+   "sources": {
+    "ARCS:96-98": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "  Campaign function RULED 2026-09-12: the Spire was the command center of the",
+      "  Rakatan surface-level machine, and its isolated command codes — never ceded",
+      "  to the Cathedral, ungrantable by it — open the intact door of the antipode War Lab after the propane lake's"
+     ]
+    },
+    "CARDS:263": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 10 (taking the Spire's codes):** \"Cold access\" — a machine that does not care who holds it. Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great magnetic engine is won here, and the engine is the ship's mast: \"They are the same.\" So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]",
+   "sources": {
+    "GANSWERS:5-6": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\"",
+      "   What follows (the Conductor's reading, not his words): one tower with two names. The mast is won there. The gate is one of many ways off the planet and must never be called \"the way\" or \"the second way\". \"The true state system\" is the Truestore (`design/truestore/` of RimMandrake)."
+     ]
+    },
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]",
+   "sources": {
+    "SAID:1357": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T06:09:12Z\", \"eid\": \"S20261224T060912Z-a80d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T060912Z-a80d\", \"session\": \"59af3ec1-1b90-4122-84b0-837075674160\", \"source\": \"typed\", \"words\": \"I am answering your question about the tower dungeon. The miners report was supposed to simply be in the computer core based on the records of the ancient past. It doesn't make much sense that the machinery would stupidly still be mining as the rust cathedral is intelligent enough to control it. Are you suggesting that the portions of the tower that are not under archons influence are still working to fill the order?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]",
+   "sources": {
+    "CARDS:257": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 7 (Spire vs Cathedral order), typed:** *\"Earning the Cathedral's trust allows you to enter the Spire to obtain the codes needed to get into the War Lab\"* ⇒ hard order: Cathedral trust → Spire entry → codes → War Lab. (The Cathedral still does not GRANT the codes; it grants entry to the Spire.)"
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    },
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-5]",
+   "sources": {
+    "MERGE:1-5": {
+     "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
+     "text": [
+      "# The Spire is the Forge's Tall Tower: what the design and the code must change",
+      "",
+      "Written 2026-12-24. His words of that day, 5:35 PM PST: \"The tower in the forge is the same as the spire. Same thing. Fix the lore.\"",
+      "Two designs were made for this one building: `../TheForge/TOWER_DUNGEON.md` and part one of `DEEP_PASS.md` and `SECOND_PASS.md` here.",
+      "This page says what is settled, how the two insides become one, and what the code must change. It beats both designs where they differ."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won in the tower: \"They are the same.\" [GWORDS:5]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
      "text": [
       "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The device has four powers, and \"Every use lets the empire know exactly where you are.\" [GANSWERS:7]",
+   "sources": {
+    "GANSWERS:7": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "2. IS THE WEAPON THE VOICE. He picked neither option. His own words: \"Every use lets the empire know exactly where you are.\""
      ]
     }
    }
@@ -692,7 +907,7 @@
    }
   },
   {
-   "statement": "That gives a different way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]",
+   "statement": "That gives one more way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
@@ -736,6 +951,28 @@
    }
   },
   {
+   "statement": "An ending screen follows, and the game is over. Nobody plays on with those who stayed on the planet. A clan that wants to go on must refuse the gate. [GANSWERS:9]",
+   "sources": {
+    "GANSWERS:9": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "3. AFTER THE WHITE. Picked: \"Ending screen; the game is over\". Why it was offered: one ending, complete. A clan that wants to go on must refuse the gate. Nobody plays on with those who stayed."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the gate road only, the four clocks of the gods may stop. They stand still from the moment when the way through the gate opens; if the clan takes the mast down, they start again. [GANSWERS:10]",
+   "sources": {
+    "GANSWERS:10": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "5. MAY THE FOUR CLOCKS STOP. Picked: \"Yes, on the gate road only\". From the step where the mouth opens, all four stand still; taking the mast down starts them again."
+     ]
+    }
+   }
+  },
+  {
    "statement": "The last images are a station filled to the brim with working machines that stand at attention all round the Utinni as it nears the activating gate, and the Empire opening fire on the outside of the asteroid to stop whatever is happening. [GWORDS:5]",
    "sources": {
     "GWORDS:5": {
@@ -747,7 +984,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
+   "statement": "PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
    "sources": {
     "GDEEP:1-5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
@@ -756,7 +993,7 @@
       "",
       "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
       "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",
-      "`WORDS.md` beats this page. `VISION.md` is the short form. Your five choices are in `QUESTIONS_DEEP.md`."
+      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. One question is open (`QUESTIONS_DEEP.md`). The page was"
      ]
     }
    }
@@ -806,9 +1043,9 @@
    }
   },
   {
-   "statement": "The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:110-113]",
+   "statement": "The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:117-120]",
    "sources": {
-    "ARCS:110-113": {
+    "ARCS:117-120": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "- **\"The Claim\"** — the v1 quest: something fell; Jawa law says it belongs to",
@@ -820,9 +1057,9 @@
    }
   },
   {
-   "statement": "The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:118-120]",
+   "statement": "The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:125-127]",
    "sources": {
-    "ARCS:118-120": {
+    "ARCS:125-127": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **The reward rule:** the haul holds exactly one item of a category the",
@@ -833,9 +1070,9 @@
    }
   },
   {
-   "statement": "A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:128-131]",
+   "statement": "A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:135-138]",
    "sources": {
-    "ARCS:128-131": {
+    "ARCS:135-138": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **The salvage rumour**: a scrap of plate with coordinates scratched on it;",
@@ -847,9 +1084,9 @@
    }
   },
   {
-   "statement": "Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:125-126]",
+   "statement": "Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:132-133]",
    "sources": {
-    "ARCS:125-126": {
+    "ARCS:132-133": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "  - **Every quest we author can be offered to a clan aboard the ship**",
@@ -859,9 +1096,9 @@
    }
   },
   {
-   "statement": "A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:132-133]",
+   "statement": "A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:139-140]",
    "sources": {
-    "ARCS:132-133": {
+    "ARCS:139-140": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "- **Strangers are situations** — vanilla joiner events stay ON; the clan",

@@ -9,7 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - After the launch the player chooses where the ship sets down, inside the reach of the first flight: 40 tiles of the world map. Seven biomes lie in that ring: the Stillsand, the Cracked Lands, the Leaning Scrub, the Contagion, Warscar, the Greentide and the Miasma. Farther places are earned with better engines. [OWNER:13244] [OWNER:13341]
 - From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]
 - The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]
-- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-110]
+- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:109-112]
 
 ## The loop
 
@@ -47,8 +47,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]
 - There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]
 - The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
-- The game is open-ended. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]
-- One ending is authored by his words of 2026-12-24 and is not in the game now: the flight through the gate, with its last images (`the_story.md`, "The gate"). [GWORDS:5]
+- The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]
+- There are many ways to win and many ways off the planet. `ways_to_win.md` lists them all; the flight through the gate is one, and it ends the game with an ending screen. None of them is in the game now. [GANSWERS:5] [GANSWERS:9]
 - The game grants no Force ability. [CAMPAIGN:88]
 - Past decisions that put a thing off to "version two" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says "not in the game now" of such a thing. [QWORDS:14-15]
 - The standard for a judgment of the game is: would a player care? [SAID:70]
@@ -71,4 +71,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | QWORDS | `/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
-| GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
+| GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |

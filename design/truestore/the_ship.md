@@ -37,7 +37,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]
 - The engine is the god: the shrine at the core is no figure of speech. [SHIP:122]
 - The ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump. [SHIP:123-124]
-- The stump is no longer for ever: by his answer of 2026-12-24 the clan may raise the mast there. The mast is the magnetic device of the Tall Tower, and with it the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
+- The stump is no longer for ever: by his answer of 2026-12-24 the clan may raise the mast there. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
 - Running lights show the progress of repair: only restored wings glow. [SHIP:125-126]
 - The crew sleep in hammocks among the machines. Each pod has a small altar to its trade. Glyphs and tallies of raids are painted by the airlocks. [SHIP:126-128]
 - Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]

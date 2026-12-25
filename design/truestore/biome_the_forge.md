@@ -37,9 +37,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - One silent kind of machine works in the melt: the tender. [CARDA:3]
 - Bring cooling or die: a crew with no cooler does not live through the first turn of the mountain. [CARDB:2-3]
 - A ring of dead red creep lies at the foot of the mountain. Nothing in it lives or spreads. [CARDC:3]
-- The Tall Tower has no guards. The clock is the danger. [OWNER:13386]
-- The part won from the Tall Tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]
+- The Tall Tower of the Forge is the Spire: one building with two names. Who may enter, what stands in it and what is won there is in `the_story.md`, "The tower". [GANSWERS:5]
+- The tower has no guards. The clock is the danger. [OWNER:13386]
+- The part won from the tower is a magnetic engine with three powers (Pulse, Reach, Twist), and it also pulls buried metal out of the ground. [OWNER:13389]
 - That part is also the mast of the ship's broken tip: "They are the same." With it raised, the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
+- "Every use lets the empire know exactly where you are": this is the price of each use of the engine's powers. [GANSWERS:7]
 - The part is distinctly odd for a ship: something made for a factory the size of a planet, oversized in the extreme. Fitting it is a real change to the ship, with strong religious meaning for each of the Nine. [SAID:1363]
 - Archon was the factory mind, unfinished, and not the war mind of the planet; its masters did not trust it with the codes of the war lab. So another intellect can run the tower. [SAID:1359]
 
@@ -58,3 +60,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDC | `/home/mandrake/hansolo/runs/TheForge-20261222T175824Z/inbox/20261223T193649Z_owner_card_answers.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
+| GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |

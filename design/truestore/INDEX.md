@@ -22,7 +22,8 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 |---|---|---|
 | `the_game.md` | What the player plays: the premise, the loop, the pillars, the three pressures, how the game ships, how it ends | written |
 | `the_world.md` | Ash'karr and its one sun: the lock, heat and cold, water, fire, the day side, the terminator, the night side, the start site | written |
-| `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the quests | written |
+| `the_story.md` | The story from the theft on: the opening, the arcs, the dungeons, the one tower (the Spire, which is the Forge's Tall Tower), the gate, the quests | written |
+| `ways_to_win.md` | Every way to win the game and every way off the planet: what the clan does, what it costs, how it ends, and how far his word stands behind it | written |
 | `deep_history.md` | The Rakata, the Assailant, the war, the sleepers, the vaults, the Forgotten Arsenal, the urns | written |
 | `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written |
 | `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | written |

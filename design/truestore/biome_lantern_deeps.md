@@ -42,7 +42,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Deep under the Lantern Deeps the stone listens: the miners call it mindstone. Droids will not go near it: a machine sent down a mindstone gallery slows, stutters and stops, or refuses at the mouth of the shaft. [LEGENDS:16-33]
 - In the mindstone galleries dead droid bodies work of their own accord. A droid that leaves comes out with its mind wiped, goes its own way, and drifts to the neutral factions. This goes on today. [LEGENDS:146-148]
 - Nobody mines the crystals today, except "maybe a very rare Junker with a death wish". [LEGENDS:128-130]
-- Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in a tower's computer, and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]
+- Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in the computer of the Spire, the one tower of the story (`the_story.md`, "The tower"), and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]
 
 ## Keys
 

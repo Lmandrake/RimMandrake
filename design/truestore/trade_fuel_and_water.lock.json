@@ -3,9 +3,9 @@
  "repairs": [],
  "statements": [
   {
-   "statement": "The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:98-102]",
+   "statement": "The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:100-104]",
    "sources": {
-    "CAMPAIGN:98-102": {
+    "CAMPAIGN:100-104": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "**Many paths to fuel, or the ship starves** [owner 2026-08-15]: helixien gas",

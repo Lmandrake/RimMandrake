@@ -2184,7 +2184,9 @@ rust_cathedral:
     into the War Lab". The Cathedral grants ENTRY to the Spire, never the
     codes. Card 6, typed: "They are the same building. It's in the
     mountains, visible from the huge sea/lake of the Scald" — the Spire IS
-    the Scald's dark tower (SCALD_DARK_TOWER_1).
+    the Scald's dark tower (SCALD_DARK_TOWER_1). Owner, 2026-12-24, typed on
+    a card: "The tower in the forge is the same as the spire. Same thing. Fix
+    the lore." — the Spire IS the Forge's Tall Tower.
 trade_moot_urns:
   ruled: true
   src: >

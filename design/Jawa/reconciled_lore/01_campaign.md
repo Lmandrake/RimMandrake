@@ -91,7 +91,9 @@ Campaign version one grants no Force ability, including from the pale tree (owne
 
 v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The
 pressure systems (pursuit cadence, the pride-crisis) give the late game its
-shape; authored endings (the god-map roads) are v2.
+shape. The authored endings are the ways to win: many, each one listed in
+`design/truestore/ways_to_win.md`. The old hold that put them off to a second
+version is lifted [owner 2026-12-23, 2026-12-24].
 
 ## Fuel is life
 

@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/01_campaign.md"
    ]
+  },
+  {
+   "at": "2026-12-25T01:55:09Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/01_campaign.md"
+   ]
   }
  ],
  "statements": [
@@ -84,9 +90,9 @@
    }
   },
   {
-   "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:107-110]",
+   "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:109-112]",
    "sources": {
-    "CAMPAIGN:107-110": {
+    "CAMPAIGN:109-112": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "|---|---|",
@@ -422,25 +428,31 @@
    }
   },
   {
-   "statement": "The game is open-ended. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]",
+   "statement": "The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]",
    "sources": {
     "CAMPAIGN:92-94": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
       "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
-      "shape; authored endings (the god-map roads) are v2."
+      "shape. The authored endings are the ways to win: many, each one listed in"
      ]
     }
    }
   },
   {
-   "statement": "One ending is authored by his words of 2026-12-24 and is not in the game now: the flight through the gate, with its last images (`the_story.md`, \"The gate\"). [GWORDS:5]",
+   "statement": "There are many ways to win and many ways off the planet. `ways_to_win.md` lists them all; the flight through the gate is one, and it ends the game with an ending screen. None of them is in the game now. [GANSWERS:5] [GANSWERS:9]",
    "sources": {
-    "GWORDS:5": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
      "text": [
-      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
+     ]
+    },
+    "GANSWERS:9": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "3. AFTER THE WHITE. Picked: \"Ending screen; the game is over\". Why it was offered: one ending, complete. A clan that wants to go on must refuse the gate. Nobody plays on with those who stayed."
      ]
     }
    }

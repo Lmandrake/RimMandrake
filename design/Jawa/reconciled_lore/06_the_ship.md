@@ -121,7 +121,7 @@ Carbonite reliquary heart — the honored dead frozen and enshrined around the
 grav-engine core, plus one frozen enemy trophy (the parked carbonite mod's
 funerary use) · the engine IS the god — the shrine-core is not a metaphor ·
 asymmetry as identity — the mandible arm visibly from a different wreck ·
-**the dead prong** — one mandible tip stays a broken, unrepaired stump forever
+**the dead prong** — one mandible tip is a broken stump until the clan raises its mast [owner 2026-12-24]
 · **running lights as the repair progress bar** — only restored wings glow;
 readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull
 graffiti and clan glyphs — territory marks and raid tallies by the airlocks · **hammocks among the machines** — the crew sleeps in the

@@ -4,7 +4,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Fuel
 
-- The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:98-102]
+- The ship has many paths to fuel, or it starves. The paths differ in what they cost to reach, never in whether they work. No quest and no faction may ever gate the last path that is left. [CAMPAIGN:100-104]
 - Every biome has a fuel source, but in most it is the hideously slow rendering of biomass into chemfuel: for emergencies only. A few biomes have richer sources. Fuel can also be bought, and buying it is the reason the clan must trade all the time. [ZWORDS:46-49]
 - The richer sources are the Abyss (tholin), the Fever Wood (seep-oil) and the Sump (tar, at the refinery found there). The Chill's frozen beach has fuel without end. [BIOMES:139]
 - Helixien gas (green gas; Sumpgas in the campaign) is found and finite only: no plant to extract it can be built. [WORLD:121-123]

@@ -100,7 +100,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Refused by the woken Rakata, they turn, after the Reclamation fails, to what destroyed the Rakata: "If you will not share your wisdom and power, then I will learn from what destroyed you." [FACTIONS:150-153]
 - Their forged descent did work in one way: they can walk past the mechanoids, or so it seems. [FWORDS:192]
 - They buy every antiquity offered and pay more for pieces that nobody has read. [FACTIONS:153-155]
-- At the Ashfall Research Base they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
+- At the Ashfall Research Base, which is inside the Spire, they change the Contagion to make it hardier, at the risk of loosing it on the whole planet. They call that programme the Overdrive. [FACTIONS:156-161]
 - They have no interest in droids but as research assistants to throw away. They sell the animus vox as a pet. [FWORDS:194-195] [FWORDS:67-68]
 
 ## The Blackstar Company

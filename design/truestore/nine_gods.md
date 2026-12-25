@@ -27,12 +27,12 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The gods are terrified of the road to the gate: "this trust of an outsider" (`the_story.md`, "The gate"). [GWORDS:5]
 - No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:914]
-- Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. [GODS:916]
+- Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. The one place where they may stop is the road to the gate (`the_story.md`, "The gate"). [GODS:916] [GANSWERS:10]
 - How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:918]
 - The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:920]
 - Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:862]
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
-- Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. None of these roads has an authored ending; the one ending that he has given is the gate (`the_story.md`, "The gate"), and it is not in the game now. [GODS:925] [CAMPAIGN:92-94] [GWORDS:5]
+- The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:925]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
 
 ## Rites and the Council
@@ -82,3 +82,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | NAMES | `design/Jawa/narrator_corpus/names_for_his_read_2026-12-23.md` |
 | SANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
+| GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |

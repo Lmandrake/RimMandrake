@@ -1,0 +1,681 @@
+{
+ "page": "ways_to_win.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "There are many ways to win and many ways off the planet. The gate is only one of them: \"And this is only one way off thenplaaanet. There are many others\". No text calls any way the only way, the way out or the second way. [GANSWERS:5]",
+   "sources": {
+    "GANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "1. WHERE THE CLAN WINS THE MAST. The card said that two towers could hold it, the Forge's Tall Tower and the Spire. His own words: \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Victory has no single track. There are several endings, and each is shut by standing, a quest or a threat, never by a growth of power. [PATHS:28] [PATHS:34]",
+   "sources": {
+    "PATHS:28": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**3. Alternate win path(s) — NOW A BRANCHING WEB (user, 2026-08-06 expansion).** Victory is explicitly *not* single-track. The Hutt-alliance route above is the fleshed-out primary; the full set of branches (Droid alliance, Droid-manufacture raid, Hutt debt-bondage repayment, Homestead/Jedi trading-rights) plus the shipyard-strike aspirational alternate are enumerated and given anti-exponential guardrails in the dedicated **\"SHIP ORIGIN + BRANCHING ENDGAME PATHS\"** section immediately below. That section supersedes this bullet's earlier \"still thinking / only the shipyard floated\" status. **Design intent captured:** multiple viable endings, each a threat/quest/standing gate, none a power ramp."
+     ]
+    },
+    "PATHS:34": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "Design goal: **several viable victory/escape routes**, each a standing/quest/threat gate, none a power ramp. The player commits to a path by their play (who they quest for, who they raid). Delivery leans on CQF quest-lines + Faction Territories & Vassalage + the accepted tribute/goodwill mods."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The player commits to a way by play: by whom the clan serves and whom it raids. [PATHS:34]",
+   "sources": {
+    "PATHS:34": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "Design goal: **several viable victory/escape routes**, each a standing/quest/threat gate, none a power ramp. The player commits to a path by their play (who they quest for, who they raid). Delivery leans on CQF quest-lines + Faction Territories & Vassalage + the accepted tribute/goodwill mods."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan leaves in the end. Even a clan that drives the Empire off the surface cannot stay: the win of the three paths of 2026-08-06 is always to leave. [PATHS:45]",
+   "sources": {
+    "PATHS:45": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "The user reorganized the six branches above into **three player-facing PATHS**, each now a *multi-stage sequence* rather than a single gate. The mechanical detail in C.1–6 (esp. the path-4 brain-gate anti-exponential reasoning) still stands; this subsection is the **canonical structure** the branches fold into. **Two new invariants apply to ALL paths:** (i) **the Empire holds only ONE outpost/station on the planet SURFACE** — so \"drive the Empire off the surface\" is a militarily achievable objective, not a fantasy; (ii) **you can never stay — even after driving the Empire off the surface, the win condition is always to LEAVE.** Escape, never settle. This is the fixed end-state of every path."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The game is open-ended until the clan takes a way. No arc rolls credits by itself. [CAMPAIGN:92-94]",
+   "sources": {
+    "CAMPAIGN:92-94": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape. The authored endings are the ways to win: many, each one listed in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The door of every way off the planet is the sky. The ship starts unfit for space and has to be made fit, and the Empire holds the space round the planet, except for one station of the Hutts. [PATHS:22] [PATHS:24]",
+   "sources": {
+    "PATHS:22": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "Sharpens the 3-act arc above with the concrete *why* and the primary path to victory. The through-line: **the ship needs to be repaired until it is space-worthy, then get off-world and away from the Empire — but it is NOT even space-worthy right now, and the orbital space is Imperial-controlled except for the single Hutt/pirate station.** So escaping is two gated problems, not one."
+     ]
+    },
+    "PATHS:24": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**1. Physical repair gate (the hulk arc).** The ship starts a non-spaceworthy derelict; the whole 7-phase repair-as-progression spine (`ship_deck_plan.md`) is now explicitly *in service of* eventually leaving orbit. Restoring the hull/factory wings is the *precondition* — a spaceworthy ship — not the finish line. The finish line is surviving what's *above* you once you can fly."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The word that put the authored endings off to a \"version two\" no longer binds: \"There is no \"version 2\" necessarily... Go as far as you can now.\" None of the endings is in the game now. [CAMPAIGN:92-96] [SHIPSTORYANSWERS:6]",
+   "sources": {
+    "CAMPAIGN:92-96": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape. The authored endings are the ways to win: many, each one listed in",
+      "`design/truestore/ways_to_win.md`. The old hold that put them off to a second",
+      "version is lifted [owner 2026-12-23, 2026-12-24]."
+     ]
+    },
+    "SHIPSTORYANSWERS:6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
+     "text": [
+      "- **A RITE:** what is a Council in the first version, with written lines only? He wrote: \"Go ahead and try to build it now! There is no \"version 2\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it takes on a debt as large as the worth of the stolen ship and pays it off. Then it earns the favour of the Hutts by quests. Then it does special jobs against the Empire. [PATHS:47-50]",
+   "sources": {
+    "PATHS:47-50": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 1 — The Hutt ledger (three sequenced stages; folds in C.1 + C.2).** Not \"favor OR debt\" as alternatives — it's a *sequence*:",
+      "1. **Debt-bondage first** — take on the massive debt equal to the assessed value of the stolen ship and **pay it off** (silver/goods sink; Debt Collector / Tribute Demand / Raid Protection Fee reskinned to a Hutt ledger). This clears the *theft grievance* and buys you back to workable standing.",
+      "2. **Then quests to earn faction pleasure** — CQF quest-line grinding Hutt goodwill from workable → genuine favor.",
+      "3. **Then special \"hits\" to earn the right to leave** — high-stakes jobs *against the Empire*. ⭐ **The clever twist (user):** doing these hits makes *you* \"legitimately, legally hot\" — you've now committed enough real crimes against the Empire that Imperial attention swings onto *you* and *away from the Hutts*. So the Hutts spring you off-world not out of warmth but because you've become a **useful heat-sink** — your notoriety gives them cover. Preserves the \"bought and conditional, never warm\" Hutt tone perfectly, and gives the Imperial Heat gauge a diegetic *payoff* (your accumulated Heat is the currency that buys the corridor)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: the debt in silver and goods, and the wrath of the Empire. The jobs make the clan so hunted that the Empire looks at the clan and away from the Hutts, and that is what the Hutts pay for with the passage. [PATHS:48] [PATHS:50]",
+   "sources": {
+    "PATHS:48": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "1. **Debt-bondage first** — take on the massive debt equal to the assessed value of the stolen ship and **pay it off** (silver/goods sink; Debt Collector / Tribute Demand / Raid Protection Fee reskinned to a Hutt ledger). This clears the *theft grievance* and buys you back to workable standing."
+     ]
+    },
+    "PATHS:50": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "3. **Then special \"hits\" to earn the right to leave** — high-stakes jobs *against the Empire*. ⭐ **The clever twist (user):** doing these hits makes *you* \"legitimately, legally hot\" — you've now committed enough real crimes against the Empire that Imperial attention swings onto *you* and *away from the Hutts*. So the Hutts spring you off-world not out of warmth but because you've become a **useful heat-sink** — your notoriety gives them cover. Preserves the \"bought and conditional, never warm\" Hutt tone perfectly, and gives the Imperial Heat gauge a diegetic *payoff* (your accumulated Heat is the currency that buys the corridor)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: the Hutts let the ship out past the one station that is not Imperial. It is a business deal and never warm. [PATHS:26] [PATHS:50]",
+   "sources": {
+    "PATHS:26": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**2. Orbital blockade gate — PRIMARY PATH = win the Hutts over as an ally (a long quest-line).** Because the Empire owns orbit except for the one Hutt \"pirate\" station (§4-Orbital), the sanctioned primary route off-world runs *through* the Hutts: **a long series of quests to slowly earn Hutt faction goodwill AND, separately, a favor of the magnitude required to get a ship through the blockade / dock at the one non-Imperial station.** Two distinct thresholds, both required: (a) grind standing from the −35 starting goodwill up through neutral into genuine alliance; (b) on top of that, complete a specific high-stakes favor big enough that the Hutts will spend real capital to open the corridor for you. This gives the Hutt Cartel dossier (`faction_roster_v2.md` §1 — already \"hostile enough to raid, pragmatic enough to become an ally\") its endgame purpose: the alliance is not flavor, it is *the way out*. Delivery = CQF quest-line + tribute/goodwill mods already accepted (Tribute Demand / Raid Protection Fee / More Slavery Stuff romance-and-trade hooks feed the \"pay your way into favor\" texture). **Tension to preserve:** the Hutts are neutral-treacherous, so the alliance should feel bought and conditional, never warm."
+     ]
+    },
+    "PATHS:50": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "3. **Then special \"hits\" to earn the right to leave** — high-stakes jobs *against the Empire*. ⭐ **The clever twist (user):** doing these hits makes *you* \"legitimately, legally hot\" — you've now committed enough real crimes against the Empire that Imperial attention swings onto *you* and *away from the Hutts*. So the Hutts spring you off-world not out of warmth but because you've become a **useful heat-sink** — your notoriety gives them cover. Preserves the \"bought and conditional, never warm\" Hutt tone perfectly, and gives the Imperial Heat gauge a diegetic *payoff* (your accumulated Heat is the currency that buys the corridor)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gods: this is the road of dominion. Ozzik covets it, and it is not the way of the Jawa gods. [GODS:244-246]",
+   "sources": {
+    "GODS:244-246": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "> - **Path 1 (Hutt ledger):** the *dominion* road — which Ozzik covets but which is explicitly **not the",
+      ">   Jawa gods' way** (§2.0b \"Not the Hutt\"). Playing the Hutt game to safety courts Ozzik's worst,",
+      ">   most-doomed impulse (he \"always seeks to enslave, always fails\")."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it raises an army of its own droids, drives the Empire off the surface with it, and then takes one of the Empire's stations in orbit. [PATHS:52]",
+   "sources": {
+    "PATHS:52": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The station is a weapon platform whose guns point outward for good, to kill whatever leaves. No ship stands behind it, because the platform was trusted to hold that direction. The clan takes the platform and leaves through its blind side. [PATHS:54]",
+   "sources": {
+    "PATHS:54": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "⭐ **The Path 2 finale set-piece (user, 2026-08-06):** the target is an **orbital weapon platform whose guns are aimed permanently OUTWARD, away from the planet** — an escape-denial battery meant to kill anything trying to leave. The clever geometry: because that platform *is* the Empire's exit-denial coverage for its vector, **there are no ships stationed behind it to intercept you** — the direction it guards was assumed already covered by the platform itself. So you **assault and take the platform first**, then run the exact corridor it was built to seal, straight out through the undefended vector behind it. Like Paths 1 and 3, this is an **authored assault map** (a boarding/siege of the platform), not an emergent orbital-combat layer — and it's the diegetic answer to the §4-Orbital \"can't fly up\" wall for the by-force route: you don't evade the blockade, you **capture the one gun that could stop you and leave through its own blind spot.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: it is the dark road. The clan makes droids its servants and takes brains from others. A droid brain is never made, only fought for or won. [PATHS:39] [PATHS:52]",
+   "sources": {
+    "PATHS:39": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "4. **Droid manufacture — raid them for the secret (DECIDED: we DO make droids; gated by DROID BRAINS).** **Attack the Droids to seize the secret of their manufacture** and **begin making their own droids to populate the vessel.** **User ruling 2026-08-06 (overrides the earlier \"acquisition/reskin only\" guardrail): we ARE making our own droids — but each droid requires a DROID BRAIN, a scarce component the crew must either *fight for* (raid droid forces, salvage battlefields) or *acquire through quests* (trade, faction rewards).** [inference — and a good one] this brain-gate is *itself* the anti-exponential mechanism, and a cleaner one than a chassis-roster cap: the crew can fabricate hulls freely from salvage, but population growth is hard-capped by an **externally-sourced, finite, non-craftable input** the player can never self-manufacture. There is **no self-replication** (a droid cannot make another droid's brain) and **no research shortcut** (you can't tech your way to brains) — so the growth curve is bounded by how many brains you can win off the map, exactly the flat, effort-priced scaling the pillar wants. Passes the `forbidden_mods.md` 7-question test *as configured*: the multiplier is gated on a scarce fought-for/quested resource, not on time or research. **Build implication:** brains must be modeled as a real item (a scarce quest/raid drop + rare trade good), and droid assembly must *consume* one per unit with no crafting recipe for the brain itself. *(This remains the morally darker mirror of path 3 — befriend droids vs. enslave/harvest them — which is good, on-theme branching, and it ties the \"droid brains\" hunt directly into the Free Droid Enclaves grievance.)*"
+     ]
+    },
+    "PATHS:52": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Later rulings changed two facts. The knowledge of making droids lies unused with the Geonosian Hive, and the clan most likely steals it there; and the Empire has three seats on the surface, where the ruling of August counted one. [QWORDS:53-60] [FWORDS:73]",
+   "sources": {
+    "QWORDS:53-60": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "- 2026-09-26 16:57Z (ledger, `DROID_MASS_PRODUCTION_QUEST_CHAIN_1`): \"NOBODY currently mass produces droids on this",
+      "  planet. And I'm now ruling a cool change. The Genosians know HOW To mass produce (the factory tech) and the droids",
+      "  NEED it (don't currently have it, are just repairing each other) but want it badly. They are all escaped droids. But",
+      "  the Genosians don't currently have the resources or capacity to use that tech at their current limited faction",
+      "  level (themselves left behind workers from a factory installation, not a full society), so it's latent in their",
+      "  databases. This should be the basis of an entire quest chain that could earn huge free droid faction reputation.\"",
+      "- 2026-10-03, typed on a card (X/`design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md` §7): \"Either",
+      "  it must be somehow bartered from the Hive (unlikely) or stolen from the Hive by the Jawa (likely).\""
+     ]
+    },
+    "FWORDS:73": {
+     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+     "text": [
+      "- 2026-08-23: \"Only three, as I requested, not a gap.\" (`design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` section 7)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: by force and alone, through the hole that the clan made. [PATHS:52] [PATHS:60]",
+   "sources": {
+    "PATHS:52": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 2 — Droid army by oppression (the dark-military route; folds in C.4 + a droid-powered version of C.6).** Amass a droid army by **oppressing the Droids and taking their brains + manufacturing tech** to build your own (brain-gated per C.4 — scarce fought-for/quested input, no self-replication, no research shortcut; the anti-exponential guardrail is intact). With that army you **drive the Empire off the surface** (their single outpost, invariant i), **then assault one of their orbital stations** to force your way out. This is the \"take it by force, alone\" ending — the morally darker mirror of Path 3."
+     ]
+    },
+    "PATHS:60": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**The clean moral geometry:** Path 1 = *transactional* (buy your way out, become the Hutts' heat-sink); Path 2 = *tyrannical* (enslave droids, take everything by force, leave alone); Path 3 = *solidary* (earn allies, free the droids as equal colonists, lead a revolt, leave as a people who lifted others). Paths 2 and 3 are deliberate mirrors on the *same* brain-gated droid-manufacture mechanic — **neither builds brains**; both source them externally (Path 2 steals from the oppressed, Path 3 is handed liberation quests by allies). All three terminate in the same forced departure — and Paths 1 and 3 each resolve the \"can't just fly up\" wall with an authored beat (Hutt heat-sink corridor / stuck-hull boarding duel) rather than an orbital-combat system."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gods: Ohm with Sh'kaar, and Ozzik's pride in the machine. [GODS:236-237] [GODS:925]",
+   "sources": {
+    "GODS:236-237": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "> - **Path 2 (droid-army-by-force):** ambition of the *machine* — bold tech, rebuilt droids. Feeds Ozzik",
+      ">   AND Ohm together (the tech face)."
+     ]
+    },
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it becomes the firm ally of the Deepwater Compact, the Homestead farmers and the Free Droids. The allies give it quests to win back droid brains or to free enslaved droids. Then it leads a revolt of the planet that drives the Empire off the surface. [PATHS:56]",
+   "sources": {
+    "PATHS:56": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: the droids aboard are equals of the clan, not servants, against all that the clan's trade rests on. [PATHS:56] [PATHS:38]",
+   "sources": {
+    "PATHS:56": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
+     ]
+    },
+    "PATHS:38": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "3. **Droid alliance — befriend the wildcard.** Do **quests for the Free Droid Enclaves**, earn faction, and be rewarded with their **alliance and military support to attack the Hutts and the Empire.** This is the \"common enemy overrides old grievance\" route — the Jawa must first prove they'll treat droids as people (thematic tension with Jawa slaver identity → a genuine roleplay choice / possible ideoligion strain). Payoff: droid muscle cracks a path the Jawa can't force alone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: lesser ships of the allies screen the flight. A hidden Imperial ship collides with the blockade, and the two hulls stick together. The crews fight aboard to settle who remains and who leaves. [PATHS:56] [PATHS:58]",
+   "sources": {
+    "PATHS:56": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "**PATH 3 — Grand coalition & planetary revolt (the light-alliance route; folds in C.3 + C.5 + the Aquifer League).** **Ally firmly with the Aquifer League + Moisture Farmers (Homestead) + Droids.** At the end of the Droid questline you **EARN the right to build droids legitimately** — but ⚠️ **NOT the right to build brains** (user, 2026-08-06). The \"earned right\" is concretely: **the coalition gives you QUESTS to retrieve droid brains from their enemies (or to liberate whole enslaved droids)**, and you may then use those recovered brains/droids to build more, *to help continue the noble work* — **on the moral condition that the droids are treated as equal colony members** (no enforcement *mechanic* for now — it's a role-played covenant, not a coded constraint). This keeps the brain-gate identical to Path 2: brains are always scarce, externally-sourced, never manufactured. The *only* difference between the two droid routes is **acquisition and consent** — Path 2 rips brains from the oppressed, Path 3 is *handed* brain-recovery quests by allies and builds droids as freed equals. Same guardrail, opposite morality. Secure genuine faction/alliance with all three, then **lead a planetary revolt** to drive the Empire off the surface **with their combined assistance**, and escape under the cover of **a blockade of lesser allied ships** screening your run. Even here — invariant ii — **you still can't stay**; the revolt buys the exit, not a home."
+     ]
+    },
+    "PATHS:58": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "⭐ **The Path 3 finale twist (user, 2026-08-06):** the allied blockade screening your lift **collides with a STEALTHED Imperial vessel lying in wait** — the two ships get physically **stuck together**, and the escape resolves as a **final boarding duel**: the crews (yours vs. the Imperials) **fight it out to see who remains — and thus who leaves.** This is the diegetic answer to the §4-Orbital \"you can't just fly up\" wall on Path 3: the exit isn't a clean flight, it's won by surviving one last forced engagement, ship-to-ship. Design-wise this is a **scripted set-piece map** (two locked hulls, an Imperial boarding party), not an emergent orbital-combat layer — keep it as authored content."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The gods: Mob'Unloo with Ozzik, whose pride has a face for statecraft too. The Jawa fear that face as much as the other. [GODS:238-243] [GODS:925]",
+   "sources": {
+    "GODS:238-243": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "> - **Path 3 (grand-coalition revolt):** ambition of *statecraft* — strategy, alliance, \"playing the game",
+      ">   of Empire itself.\" **This is a DIFFERENT face of Ozzik, feared by the Jawa as greatly as unrestrained",
+      ">   tech.** To scheme at empire, to build a coalition and reach for real power on the galactic board, is",
+      ">   the same pride that broke them — just wearing a diplomat's mask instead of an engineer's. So Path 3",
+      ">   raises Ozzik through his Social/statecraft/betrayal/alliance domains, and carries the *same*",
+      ">   Sh'kaar/Zizzik exposure cost."
+     ]
+    },
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it goes down into the War Lab, against the wish of the Rust Cathedral, and takes the ancient Rakatan hyperdrive that fits the Utinni. The road to the lab is in `the_story.md`, \"The Cathedral, the Spire and the War Lab\". [OWNER:410]",
+   "sources": {
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: the Cathedral's strike on the lab, because it is one or the other and never both; and a breakout, which the clan then recovers from or fails to stop. [OWNER:410] [CARDS:248]",
+   "sources": {
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    },
+    "CARDS:248": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 3 (specimens), typed:** *\"Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail.\"* By his word this overrides the card's \"no new mechanism\" recommendation: a containment decision, a breakout, and a recover-or-fail beat are now owed design."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: the ship can \"finally leave the planet\". What the player sees then is not ruled. [OWNER:410]",
+   "sources": {
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it raises the ship's mast, the ship calls, and the clan flies through vacuum to an ancient gate in an asteroid. `the_story.md`, \"The gate\", has the whole of it. [GWORDS:5]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: each use of the engine's four powers tells the Empire exactly where the clan is. The clan gives itself to an outsider, and the gods are terrified. [GANSWERS:7] [GWORDS:5]",
+   "sources": {
+    "GANSWERS:7": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "2. IS THE WEAPON THE VOICE. He picked neither option. His own words: \"Every use lets the empire know exactly where you are.\""
+     ]
+    },
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: an ending screen, and the game is over. Nobody plays on. Nobody knows where the gate leads. [GANSWERS:9] [GWORDS:5]",
+   "sources": {
+    "GANSWERS:9": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "3. AFTER THE WHITE. Picked: \"Ending screen; the game is over\". Why it was offered: one ending, complete. A clan that wants to go on must refuse the gate. Nobody plays on with those who stayed."
+     ]
+    },
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What happens: the Empire fully discovers the Rust Cathedral. The Cathedral fights and slowly falls, and the planet becomes a war zone again. In the confusion \"the Hutts might still be able to get the players offworld... for the right price\". [CONCEAL:206-211]",
+   "sources": {
+    "CONCEAL:206-211": {
+     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
+      "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",
+      "  fights the Empire and slowly falls, the planet becomes a warzone again, and",
+      "  in the confusion the Hutts might still be able to get the players",
+      "  offworld... for the right price. But it won't feel very good. Something",
+      "  ancient and wondrous is gone forever, and the ship mourns.\"* ⇒ v1 builds the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: the price of the Hutts, and the Cathedral. \"Something ancient and wondrous is gone forever, and the ship mourns.\" [CONCEAL:210-211]",
+   "sources": {
+    "CONCEAL:210-211": {
+     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "  offworld... for the right price. But it won't feel very good. Something",
+      "  ancient and wondrous is gone forever, and the ship mourns.\"* ⇒ v1 builds the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: it is a real ending, a win that \"won't feel very good\". [CONCEAL:206-210] [CONCEAL:214]",
+   "sources": {
+    "CONCEAL:206-210": {
+     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
+      "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",
+      "  fights the Empire and slowly falls, the planet becomes a warzone again, and",
+      "  in the confusion the Hutts might still be able to get the players",
+      "  offworld... for the right price. But it won't feel very good. Something"
+     ]
+    },
+    "CONCEAL:214": {
+     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "  posture, a **priced Hutt extraction window** that is a real campaign ending,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it lets no god's voice conquer the ship, and keeps the argument of the nine honest. Every god has led at least once, all four clocks were lived through in full, Zizzik was woken on purpose, and no challenge was left unanswered. [GODS:925]",
+   "sources": {
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What it costs: mastery of all nine. To avoid them does not earn it. [GODS:925]",
+   "sources": {
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends: a ship of many minds at peace with staying many. It is \"the most Jawa ending of all\". What the player sees then is not ruled. [GODS:925] [ARCS:43-45]",
+   "sources": {
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    },
+    "ARCS:43-45": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "3. **The nine-claimant ship** — feeding a god grows a tenant; the endgame is",
+      "   which program wins the Body, and \"keep all nine small\" is the most Jawa",
+      "   ending of all (`05_the_clan.md`, `06_the_ship.md`)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the clan does: it stays small, hidden, fed and mended, and always ready to flee. It is the road of Ishko, Ta'Baa, Oomo and Rekko, and it is no road of ambition. [GODS:925]",
+   "sources": {
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "How it ends is not written. Ishko's hope is to wait in the dark until the business of the Empire blows over and then to leave unnoticed; Ta'Baa's is another planet. [GODS:764] [GODS:824]",
+   "sources": {
+    "GODS:764": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he wants the ship to become:** the **eternal hidden lurker** — stay in the dark-obscured terrain *forever*, growing in power and quietly defending, waiting for \"this business with the Jedi and Sith and Empire\" to blow over so it may one day leave on its own unnoticed terms. Not pure stasis: sortie for the occasional resource raid, then fly back into the terrifying darkness — move rarely, invisibly, and always *return to the dark*. Over time, terraform the dark itself into a home. _(Flavor tail, not a mechanical branch of this campaign: eventually a new dark-adapted Jawa subspecies split from the rest — a nod toward a possible follow-on genetic-modification campaign.)_"
+     ]
+    },
+    "GODS:824": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "**What he wants the ship to become:** the **ultimate thief in the night** — the fastest engines, grab what's valuable and flee so quickly no one even knows what happened. Aspire to the asteroids as a still-more-hidden terrain to strike from; inspire the Empire to fight the other factions into mutual ruin, then strike unsuspected. The ultimate dream: **flee to another planet entirely — the ultimate horizon.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No ambitious victory leaves Ozzik asleep. The end of the game is the crisis of pride, and only how the clan carries it decides if the reach is redemption or the fall again. [GODS:248-250]",
+   "sources": {
+    "GODS:248-250": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "> **Net:** two of the three victories run straight through the Shamed by different domains (tech vs.",
+      "> statecraft), and the third apes the Hutt he most wants to be. There is **no ambitious victory that",
+      "> doesn't wake Ozzik** — the endgame IS the pride-crisis, by design. Only *how* you carry it (competently,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The nine compete for the ship's future to the last: which god's programme wins the hull is the other half of each way. [ARCS:43-45]",
+   "sources": {
+    "ARCS:43-45": {
+     "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
+     "text": [
+      "3. **The nine-claimant ship** — feeding a god grows a tenant; the endgame is",
+      "   which program wins the Body, and \"keep all nine small\" is the most Jawa",
+      "   ending of all (`05_the_clan.md`, `06_the_ship.md`)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Reclamation, the Cathedral's strike on the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]",
+   "sources": {
+    "CAMPAIGN:92-94": {
+     "file": "design/Jawa/reconciled_lore/01_campaign.md",
+     "text": [
+      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
+      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
+      "shape. The authored endings are the ways to win: many, each one listed in"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To help the Rebellion wins nothing here: \"they lost, that's it\". [QWORDS:45-46]",
+   "sources": {
+    "QWORDS:45-46": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/WORDS.md",
+     "text": [
+      "  selling kyber is \"extremely illegal to the Empire\"; some is \"donated to the cause\"; \"Still no way to help it here:",
+      "  they lost, that's it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sister ship doubles the clan's ship. She carries no drive that leaves the planet (`the_ship.md`, \"Her sister\"). [SISTER:5-6]",
+   "sources": {
+    "SISTER:5-6": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
+     "text": [
+      "fittings: she can be won whole and flown. The drive that takes a ship off this planet was never hers and is not",
+      "under this ice (section 8)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:206-210]",
+   "sources": {
+    "GWORDS:5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
+     "text": [
+      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    },
+    "CONCEAL:206-210": {
+     "file": "design/Jawa/cathedral_concealment_arc_spec.md",
+     "text": [
+      "  this spec's earlier pressure-and-withdrawal-only v1 scope): **there is a",
+      "  \"win\" route here, but a pyrrhic one.** Owner verbatim: *\"The rust cathedral",
+      "  fights the Empire and slowly falls, the planet becomes a warzone again, and",
+      "  in the confusion the Hutts might still be able to get the players",
+      "  offworld... for the right price. But it won't feel very good. Something"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]",
+   "sources": {
+    "PATHS:5-7": {
+     "file": "design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md",
+     "text": [
+      "This is the record of his ruling of 2026-08-06 on how the game is won. An agent wrote it down as he gave it; few of",
+      "the words are quotations. It stood in `infrastructure/archive/context.md`, which commit d3487d7b3fe removed on",
+      "2026-08-26, so no later lore page held it. The text below the line is copied from that file, unchanged."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:925]",
+   "sources": {
+    "REVIEW:33": {
+     "file": "design/Jawa/salvation_engine_review.md",
+     "text": [
+      "| F19 Tenth position | **Add the balance-keeper ending.** |"
+     ]
+    },
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An approved design, with no ending written: humble survival. [GODS:925]",
+   "sources": {
+    "GODS:925": {
+     "file": "design/Jawa/divine_satiation_engine.md",
+     "text": [
+      "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
+   "sources": {
+    "GDEEP:1-5": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
+     "text": [
+      "# The Gate, the long design: a way out that nobody understands",
+      "",
+      "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
+      "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",
+      "`WORDS.md` and `ANSWERS.md` beat this page. `VISION.md` is the short form. One question is open (`QUESTIONS_DEEP.md`). The page was"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -66,7 +66,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Quickgrass: an engineered forage crop gone feral, on which the fire of the Pyrelands is built (`biome_pyrelands.md`). [LEGACY:12]
 - Scaria: a madness that they wrote into the wildlife. Half the animals of the Scarlands carry it, and the Cathedral's strays die mad with it. [LEGACY:13]
 - Smart metal: the substance of the Rust Cathedral, metal that assembles itself and is still working toward something. [LEGACY:14]
-- The dark tower of the Scald: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]
+- The dark tower of the Scald, which is the Spire and the Forge's Tall Tower: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]
 - Terramanufacture: the planet was to be one factory, with the dynamo at the point under the sun, the Cathedral as what is left of it, and the unplanned war lab at the point farthest from the sun. [LEGACY:17]
 - The spiders of the Webwork are not their work: they are the wyyyschokk of Kashyyyk, somehow on Ash'karr. [LEGACY:16]
 - The Brine Elders of the Grey Sea are the one witness of the making. "The Reshapers" is the Elders' own name for the Rakata, and no new people. [LEGACY:18]

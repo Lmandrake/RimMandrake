@@ -1,6 +1,13 @@
 {
  "page": "the_ship.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-25T01:55:09Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/06_the_ship.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The hull was Kolyska, \"Cradle\": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]",
@@ -340,13 +347,13 @@
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "asymmetry as identity — the mandible arm visibly from a different wreck ·",
-      "**the dead prong** — one mandible tip stays a broken, unrepaired stump forever"
+      "**the dead prong** — one mandible tip is a broken stump until the clan raises its mast [owner 2026-12-24]"
      ]
     }
    }
   },
   {
-   "statement": "The stump is no longer for ever: by his answer of 2026-12-24 the clan may raise the mast there. The mast is the magnetic device of the Tall Tower, and with it the ship calls out (`the_story.md`, \"The gate\"). [GWORDS:5]",
+   "statement": "The stump is no longer for ever: by his answer of 2026-12-24 the clan may raise the mast there. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, \"The gate\"). [GWORDS:5]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",

@@ -357,7 +357,7 @@ These are agent-drafted questions. Nothing below is ruled unless marked RULED.
 
 1. **What does defying the Cathedral cost?** Trust lost, hostility, the droids' standing, the Hutt-knowledge deal (§2.6 chain)?
 2. ~~Where is the choice made?~~ **RULED 2026-11-02** (owner, by card: "Up to what point can the player still call the Cradle strike? → At the wake, gate 4"; `WARLAB_DIVE_DECIDE_JUDGES_STUCK_AT_THREE`). The point of no return is seating the core (gate 4, the wake). Before that, even after the codes open the door and even when Route 6 opened it, the crew may enter and scout the dormant approach band, leave, and still call the strike. Once the core is seated, no strike (§2.3, §2.10). Route 6 needs no special rule.
-3. **Is the hyperdrive the only way off the planet?** If so, the strike branch leaves the Utinni planet-bound for good. Does that stand?
+3. ~~Is the hyperdrive the only way off the planet?~~ **RULED 2026-12-24**: no. There are many ways (`design/truestore/ways_to_win.md`), so the strike branch keeps the others.
 4. **Does leaving the planet end the game?** v1 is ruled open-ended, nothing rolls credits (`design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md` G14). What happens after the hyperdrive is fitted is unruled. So is how it relates to the older "punch through the orbital blockade" endgame (`desert_world_design.md` §4-Orbital).
 5. ~~Does the breakout happen on the strike branch?~~ **RULED 2026-11-02** (owner, by card: "Does the Cradle strike skip the breakout? → Strike ends it, no breakout"; `WARLAB_STRIKE_DECIDE_JUDGES_SPLIT_TWO_ONE`). No: the strike ends the lab outright, and *"Breakout always starts"* applies to the dive. §2.10 carries it.
 

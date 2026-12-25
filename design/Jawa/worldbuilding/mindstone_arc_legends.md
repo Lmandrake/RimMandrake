@@ -135,8 +135,8 @@ computer, not a living voice; see §Scoping.)*
   passes because "a digger" is never located or named.
 - **The True Children / the factory: NO legend exists.** Cut by the owner —
   pure in-play discovery.
-- ❓ Site identifier: "the tall tower in the forge dungeon" recorded verbatim;
-  resolve the actual dungeon/structure def at wiring time — do not guess it.
+- Site identifier: "the tall tower in the forge dungeon" recorded verbatim. It is the Spire
+  (owner, 2026-12-24: "The tower in the forge is the same as the spire. Same thing."), built as `RUT_SpireSite`.
 
 ## Canon corrections ruled at this sitting (propagation owed — see item)
 

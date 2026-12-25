@@ -536,9 +536,9 @@
    }
   },
   {
-   "statement": "Factories and grav technology are researched only through quests. [ARCS:149-150]",
+   "statement": "Factories and grav technology are researched only through quests. [ARCS:156-157]",
    "sources": {
-    "ARCS:149-150": {
+    "ARCS:156-157": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "research unlocks nothing since the turret cuts. Configurable Techprints keeps",

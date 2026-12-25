@@ -349,7 +349,7 @@
    }
   },
   {
-   "statement": "Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in a tower's computer, and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]",
+   "statement": "Five legends are written with him, to be told in the voice of whoever speaks: the Mindstone, the Working Dead, the Forgotten Sentinels, the Enslaved One, the Making War. Everyone knows the last; travellers know the Sentinels; the free droid camps know the Working Dead; the Mindstone and the Enslaved One are an ancient record in the computer of the Spire, the one tower of the story (`the_story.md`, \"The tower\"), and the Junkers hold fragments. No legend tells of the factory or of the Kindled. [LEGENDS:4-7] [LEGENDS:118-126] [LEGENDS:136-137]",
    "sources": {
     "LEGENDS:4-7": {
      "file": "design/Jawa/worldbuilding/mindstone_arc_legends.md",

@@ -10,7 +10,8 @@
     "jawa_clan.md": ["Jawa", "Jawas"],
     "nine_gods.md": ["Narrator", "Salvation Rites"],
     "the_ship.md": ["Utinni", "Sandcrawler", "Gravship"],
-    "the_story.md": ["Campaign Quests"],
+    "the_story.md": ["Campaign Quests", "Spire", "Tall Tower", "War Lab", "TheGate"],
+    "ways_to_win.md": ["Endings", "Ending Screen", "Hutt Ledger", "Droid Army", "Grand Coalition", "TheGate"],
     "deep_history.md": ["Rakata", "Assailant", "Forgotten Arsenal"],
     "factions.md": ["Deep Desert Tribes", "Living Faces"],
     "droids.md": ["Droidworks"],
@@ -56,13 +57,16 @@
     "Inhabited": ["factions.md"],
     "PyrelandsMechanics": ["factions.md"],
     "EmpirePursuit": ["factions.md", "the_story.md"],
+    "SpireAndWarLab": ["the_story.md", "biome_the_forge.md", "deep_history.md"],
+    "TheForge": ["biome_the_forge.md", "the_story.md"],
+    "ShipsWill": ["the_ship.md", "the_story.md", "ways_to_win.md"],
     "Shipworks": ["the_ship.md"],
     "ShipMemory": ["the_ship.md"],
     "ShipShields": ["the_ship.md"],
     "GravshipLanding": ["the_ship.md"],
-    "ShipStory": ["the_ship.md", "the_story.md"],
+    "ShipStory": ["the_ship.md", "the_story.md", "ways_to_win.md"],
     "FirstLanding": ["the_story.md", "the_ship.md", "jawa_clan.md"],
-    "CampaignQuests": ["the_story.md"],
+    "CampaignQuests": ["the_story.md", "ways_to_win.md"],
     "Rites": ["nine_gods.md", "jawa_clan.md"],
     "Doctrine": ["nine_gods.md", "jawa_clan.md"],
     "PawnFlavor": ["jawa_clan.md"],
@@ -71,6 +75,6 @@
     "DirectSun": ["the_world.md"],
     "WeatherSuite": ["the_world.md"],
     "AshkarrWeatherSuite": ["the_world.md"],
-    "WholeGame": ["the_game.md", "the_story.md", "the_world.md"]
+    "WholeGame": ["the_game.md", "ways_to_win.md", "the_story.md", "the_world.md"]
   }
 }

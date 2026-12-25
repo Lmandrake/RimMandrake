@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/divine_satiation_engine.md"
    ]
+  },
+  {
+   "at": "2026-12-25T01:55:09Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/01_campaign.md"
+   ]
   }
  ],
  "statements": [
@@ -333,12 +339,18 @@
    }
   },
   {
-   "statement": "Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. [GODS:916]",
+   "statement": "Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. The one place where they may stop is the road to the gate (`the_story.md`, \"The gate\"). [GODS:916] [GANSWERS:10]",
    "sources": {
     "GODS:916": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**The four pressure-clocks (the anti-exponential pillar with no resource cap).** Four gods run on one-directional, unsolvable-only-manageable timers that together keep growth honest: **Zizzik's slumber** (starved he sleeps, waking is inevitable — manage *when*), **Sh'kaar's battle-escalation** (every violent fight wakes him hungrier), **Ta'Baa's rooted-erosion** (the clan must move or rot), and **Ozzik's pride-meter** (ambition itself draws fire). None can be zeroed out; the faith bills you through time and pressure instead of a cap. Numbers and wiring live in `divine_satiation_engine.md` §2/§3."
+     ]
+    },
+    "GANSWERS:10": {
+     "file": "/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md",
+     "text": [
+      "5. MAY THE FOUR CLOCKS STOP. Picked: \"Yes, on the gate road only\". From the step where the mouth opens, all four stand still; taking the mast down starts them again."
      ]
     }
    }
@@ -388,26 +400,12 @@
    }
   },
   {
-   "statement": "Three roads lead to an ending: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. A further road is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. None of these roads has an authored ending; the one ending that he has given is the gate (`the_story.md`, \"The gate\"), and it is not in the game now. [GODS:925] [CAMPAIGN:92-94] [GWORDS:5]",
+   "statement": "The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:925]",
    "sources": {
     "GODS:925": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
-     ]
-    },
-    "CAMPAIGN:92-94": {
-     "file": "design/Jawa/reconciled_lore/01_campaign.md",
-     "text": [
-      "v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The",
-      "pressure systems (pursuit cadence, the pride-crisis) give the late game its",
-      "shape; authored endings (the god-map roads) are v2."
-     ]
-    },
-    "GWORDS:5": {
-     "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
-     "text": [
-      "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
      ]
     }
    }

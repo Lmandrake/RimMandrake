@@ -288,8 +288,8 @@ no worldgen — reached through a Deep's mouth per the ruled map-chain.
   the Cathedral is alive or wants the crystals; that is late-game lore only.
   The Junkers hold fragments of the Deeps stories; the ancient miner's
   testimony survives as a data entry in the tall tower's computer in the
-  forge dungeon (site identifier unresolved — resolve at wiring, do not
-  guess) and as a Junkers goodwill unlock. Two sources, owner-ruled.
+  forge dungeon, which is the Spire (owner, 2026-12-24), and as a Junkers
+  goodwill unlock. Two sources, owner-ruled.
 
 ## Status after the 2026-09-11 propagation — nothing owed
 

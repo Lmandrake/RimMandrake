@@ -59,7 +59,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Research and what a tribe may build
 
-- Factories and grav technology are researched only through quests. [ARCS:149-150]
+- Factories and grav technology are researched only through quests. [ARCS:156-157]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
 - One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]

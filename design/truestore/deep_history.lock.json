@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/03_deep_history.md"
    ]
+  },
+  {
+   "at": "2026-12-25T01:55:09Z",
+   "changed": [
+    "design/Jawa/worldbuilding/rakatan_legacy_index.md"
+   ]
   }
  ],
  "statements": [
@@ -696,12 +702,12 @@
    }
   },
   {
-   "statement": "The dark tower of the Scald: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]",
+   "statement": "The dark tower of the Scald, which is the Spire and the Forge's Tall Tower: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]",
    "sources": {
     "LEGACY:15": {
      "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
-      "| 4 | **The Scald's makers** | The dark tower — the Rakatan ground-based high command, and the Scald's engineered geometry with it. The tower IS the Spire: one building, in the mountains, visible from the Scald's lake (owner 2026-10-10, story sitting card 6: *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"*). | ✅ RULED (tower); dungeon built, not yet placed | `biomes/the_scald.md` §the tower; `ashfall_research_base.md` §7 |"
+      "| 4 | **The Scald's makers** | The dark tower — the Rakatan ground-based high command, and the Scald's engineered geometry with it. The tower IS the Spire: one building, in the mountains, visible from the Scald's lake (owner 2026-10-10, story sitting card 6: *\"They are the same building. It's in the mountains, visible from the huge sea/lake of the Scald\"*). It is also the Forge's Tall Tower (owner 2026-12-24: *\"The tower in the forge is the same as the spire. Same thing.\"*). | ✅ RULED (tower); dungeon built, not yet placed | `biomes/the_scald.md` §the tower; `ashfall_research_base.md` §7 |"
      ]
     }
    }

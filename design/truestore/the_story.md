@@ -1,6 +1,6 @@
 # The story, from the theft on
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The old history behind the story is in `deep_history.md`; the ship's mind is in `the_ship.md`; the gods are in `nine_gods.md`. Other pages: `INDEX.md`.
 
 ## The two thefts
 
@@ -22,7 +22,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 - The first aim was a fascinating scenario to wander through, and that experience is still primary. The campaign story came later and lies on top of it. [QWORDS:21-23]
 - The quests are built as separate stories, each made good alone. Whether they should inform each other is looked at afterwards. [QWORDS:9-10]
-- Nothing rolls credits. The arcs give the climaxes. [CAMPAIGN:92]
+- No arc rolls credits; the arcs give the climaxes. The game ends when the clan takes one of the ways in `ways_to_win.md`. [CAMPAIGN:92-94] [GANSWERS:5]
 
 ## The arcs
 
@@ -40,18 +40,18 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - **The Kyber trade.** Selling kyber is extremely illegal to the Empire. Nobody teaches how to make a lightsaber; the future Jedi live among the moisture farmers and teach nothing. [QWORDS:44-48]
 - **The eggs.** The Wildsteam pay a bounty to destroy Webwork eggs. It is the legal outlet, and it pays less than the smugglers do: virtue pays less. [QWORDS:89-91]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
-- **The ways to win**, each tied to gods: a droid army by force (Ohm and Sh'kaar), a grand coalition by statecraft (Mob'Unloo and Ozzik), and dominion through the Hutt ledger, which Ozzik covets and which always fails. No ambitious victory avoids the crisis of pride. These are roads of the design: none of them has an authored ending. The one ending that he has given is the gate (below), and it is not in the game now. [ARCS:58-61] [CAMPAIGN:92-94] [GWORDS:5]
+- **The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]
 
 ## The Cathedral, the Spire and the War Lab
 
 - The order is fixed: the trust of the Rust Cathedral lets the clan enter the Spire; the Spire holds the codes; the codes open the War Lab. The Cathedral grants entry and never the codes. [CARDS:257]
 - The Cathedral's trust has four steps: wary, tolerated, vouched, revealed. No gauge ever shows it. The way down under the plates is a real place that the party walks. [QWORDS:38-40]
 - The Helix pass among the old machines as friends through their false genetic make-up. The Cathedral can override that when it chooses to reveal itself, and it can grant the same pass to the player's Jawa. [QWORDS:30-32]
-- The Spire is the Scald's dark tower: one building, in the mountains, seen from the Scald's great lake. The Helix study the Contagion there and call it the Overdrive. Taking the codes is cold: a machine that does not care who holds it. [CARDS:256] [ARCS:86-91] [CARDS:263]
+- The Spire is the Tall Tower of the Forge. The next section has it whole. [GANSWERS:5]
 - The War Lab lies under the Chill. The Assailant landed there in secret, and its scouts infected other regions at once. The Rakata built the lab over the landing and dug a great crater round it to study and contain it. A breach froze the whole place in stasis, and the propane sea filled in over it. [CARDS:255]
 - Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]
 - Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]
-- The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of two ways for the ship to leave the planet; the other is the gate (below). [ARCS:76-79] [OWNER:410] [GWORDS:5]
+- The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). [ARCS:82-85] [OWNER:410]
 - In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
@@ -64,16 +64,35 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - "Nothing the player does bypasses the door, but the Empire fallback does." Every route of the player opens only the ground, and the codes of the Spire open the door. [ROUTES:547-548]
 - If the Empire finds the place, it bombs its way in and is overrun, which lays the War Lab open to the player with no act of his. It is the most violent way, and it turns the Empire against the clan to the utmost. [ROUTES:541-544]
 
-## The gate: the other way out (his answer of 2026-12-24)
+## The tower: the Spire, which is the Tall Tower
 
-- The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won at the Forge's Tall Tower: "They are the same." [GWORDS:5]
+- There is one tower, and it has two names: "The tower in the forge is the same as the spire. Same thing." The Spire is the local name. The tall tower is its name in the old records. The dark tower of the Scald and the Ashfall Research Base are this building too. [GANSWERS:5] [ASHFALL:131-141] [LEGENDS:75-76]
+- It stands on the Forge, "in the mountains, visible from the huge sea/lake of the Scald". On the painted world the Forge lies beside the Scald: the lowest tile of the mountain touches the water. The tower's own tile is not chosen. [GANSWERS:5] [CARDS:256] [MAP:7102] [MAP:15203]
+- It is "a mysterious thin black needle of a building with a disc landing near the top, visible only occasionally due to the atmospheric turbulence over the Scald's mountains". [ASHFALL:131-134]
+- It was the command centre of the builders' machine on the surface. [ARCS:96-97]
+- The trust of the Rust Cathedral lets the clan enter. [CARDS:257]
+- A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]
+- The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]
+- It has no guards. The clock is the danger. [OWNER:13386]
+- The command codes of the War Lab lie in it, on an isolated system that the Cathedral never held. Taking them is cold: a machine that does not care who holds them. [ARCS:96-98] [CARDS:263]
+- The great magnetic engine is won here, and the engine is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
+- The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
+- So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]
+- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-5]
+
+## The gate: one of the ways off the planet (his answers of 2026-12-24)
+
+- The clan may raise the ship's broken mast, and then the ship calls out. The mast is the magnetic device won in the tower: "They are the same." [GWORDS:5]
+- The device has four powers, and "Every use lets the empire know exactly where you are." [GANSWERS:7]
 - The call activates old forgotten technology hidden in the asteroids. [GWORDS:5]
-- That gives a different way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]
+- That gives one more way to flee: an ancient Rakatan gate that leads out of this solar system. Nobody knows where it leads, not even the ship. [GWORDS:5]
 - It is a fast exit. It needs no hyperdrive. It needs spaceworthiness and thrusters, because the ship must survive vacuum long enough to reach the gate in the asteroid. [GWORDS:5]
 - The gods are terrified "at this trust of an outsider". The Narrator seems to grow more confident as the ship nears the gate, which makes even the player doubt the wisdom of this path, only after it is too late. [GWORDS:5]
 - It is an ending of the kind of Anomaly's: the clan surrenders to an ancient mega-culture, long dead, "to do as it wishes with you". [GWORDS:5]
+- An ending screen follows, and the game is over. Nobody plays on with those who stayed on the planet. A clan that wants to go on must refuse the gate. [GANSWERS:9]
+- On the gate road only, the four clocks of the gods may stop. They stand still from the moment when the way through the gate opens; if the clan takes the mast down, they start again. [GANSWERS:10]
 - The last images are a station filled to the brim with working machines that stand at attention all round the Utinni as it nears the activating gate, and the Empire opening fire on the outside of the asteroid to stop whatever is happening. [GWORDS:5]
-- PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]
+- PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]
 
 ## Places with a job in the story
 
@@ -84,11 +103,11 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 ## Quests
 
-- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:110-113]
-- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:118-120]
-- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:128-131]
-- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:125-126]
-- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:132-133]
+- The Claim: something fell, and Jawa law gives it to whoever plants a claim marker first, and someone else is already walking. A wreck, a timer and a race; the loser loses only the chance. It teaches that the clan gets rich by arriving first at something broken. [ARCS:117-120]
+- The haul of the Claim holds exactly one thing of a kind that the player cannot yet make. [ARCS:125-127]
+- A salvage rumour is a scrap of plate with coordinates scratched on it. Reading it uses it up and offers the job. It is bought from the Hutts or found in loot, never bought only. [ARCS:135-138]
+- Every quest of ours can be offered to a clan that is aboard the ship. [ARCS:132-133]
+- A stranger who wanders in is not a free colonist. The clan enslaves the outsider, or takes the Jawa in through the love-gate. [ARCS:139-140]
 
 ## Keys
 
@@ -104,3 +123,9 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | ROUTES | `design/Jawa/worldbuilding/biomes/the_chill_warlab_routes_spec_2026-09-27.md` |
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | GDEEP | `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md` |
+| GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
+| MERGE | `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` |
+| ASHFALL | `design/Jawa/worldbuilding/ashfall_research_base.md` |
+| LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| SAID | `infrastructure/state/said/said.jsonl` |
+| MAP | `world/ASHKARR_WORLDMAP_tiles.csv` |

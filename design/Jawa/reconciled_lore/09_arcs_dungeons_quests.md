@@ -55,10 +55,15 @@
    path (sell the pattern cores in beat 3) is this heist's moral fork. Chain:
    `design/Jawa/proposals/droid_mass_production_quest_chain_2026-10-02.md`.
    (Post-Droidworks this gates the reassembly harness rather than a pack's auto-factory.)
-7. **The win paths**, god-mapped: droid-army-by-force (Ohm+Sh'kaar) ·
-   grand-coalition statecraft (Mob'Unloo+Ozzik) · the Hutt-ledger dominion road
-   (the path Ozzik covets and always fails). No ambitious victory avoids the
-   pride-crisis; that is the design.
+7. **The win paths**: many, and god-mapped; the whole list is
+   `design/truestore/ways_to_win.md` [owner 2026-12-24]. Droid-army-by-force
+   (Ohm+Sh'kaar) · grand-coalition statecraft (Mob'Unloo+Ozzik) · the
+   Hutt-ledger dominion road, which Ozzik covets and which is not the Jawa
+   gods' way (their steps and finales, owner 2026-08-06:
+   `design/Jawa/campaign/three_paths_off_the_planet_2026-08-06.md`) · the
+   War Lab's hyperdrive · the gate · the Hutts' passage after the Cathedral
+   falls · no god wins the hull · humble survival. No ambitious victory avoids
+   the pride-crisis; that is the design.
 
 ## Dungeons
 
@@ -84,8 +89,7 @@
   Enclaves (~10 sacred structures, −15 each, hostility hysteresis;
   `03_deep_history.md`).
 - **The Ashfall Research Base** (`OCULAR_OVERDRIVE_SITE_1`; owner-named
-  2026-09-06) — the Helix's live study of the Contagion, on a Contagion peak in
-  the Ashfall Range; its datafiles carry the Helix–Assailant reveal (the forged
+  2026-09-06) — the Helix's live study of the Contagion, inside the Spire; its datafiles carry the Helix–Assailant reveal (the forged
   adoption into the Rakatan line to control the Cathedral's old technology, and
   the active attempt to make the Contagion more robust — at planet-scale risk).
   The Helix call it the Overdrive; the locals call the landmark The Spire.
@@ -94,7 +98,10 @@
   to the Cathedral, ungrantable by it — open the intact door of the antipode War Lab after the propane lake's
   crater event reveals it. If the Empire breaks in first, the crew can enter
   through the breach without the codes. The Spire IS the
-  Scald's dark tower, in the mountains, visible from the Scald's lake; the
+  Scald's dark tower, in the mountains, visible from the Scald's lake, and IS
+  the Forge's Tall Tower: one building [owner 2026-12-24]. No guards stand in
+  it, the clock is the danger, and the ship's mast is won there [owner
+  2026-12-24]; the
   Cathedral's trust grants ENTRY to the Spire, never the codes [owner
   2026-10-10, cards 6–7; canon.yml `rust_cathedral.spire_entry_src`]. Design:
   `worldbuilding/ashfall_research_base.md` §6.
