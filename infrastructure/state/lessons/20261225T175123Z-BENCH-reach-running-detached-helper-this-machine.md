@@ -1,0 +1,1 @@
+To reach a running detached helper on this machine, use ListAgents and SendMessage to its DETACHED BENCH <ITEM> name; a file dropped in its clone or a rimflow note on its item is not read (2026-12-25: a stop-after-five note lay 41 minutes unread and 13 more mods were written). A helper on Guardian is not in ListAgents: put the word in the brief, or wait for its end.
