@@ -12,6 +12,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/04_factions.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:16:28Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Factions/VISION.md"
+   ]
   }
  ],
  "statements": [
@@ -277,7 +283,7 @@
       "- **Hutts** send a polite person first, then collectors who carry off goods up to a sum and stop. Never a Hutt in the raid.",
       "- **Junkers** come second, after somebody else's battle, for the wreck and the bodies: slow, burning, laughing. Pay them off, or",
       "  bury the dead first and they never come.",
-      "- **Homestead** give you a cup of water they cannot spare. Take it, and look at them next time.",
+      "- **Homestead** give you a cup of water they cannot spare. Take it three times and give nothing back, and they stop (`ANSWERS.md`, last line).",
       "- **The Moot**, your own kin, shout at you to go away while others look, and sell to you at family price when nobody does."
      ]
     }

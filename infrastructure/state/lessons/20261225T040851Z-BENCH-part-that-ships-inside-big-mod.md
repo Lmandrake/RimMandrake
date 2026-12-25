@@ -1,0 +1,1 @@
+A part that ships inside a big mod (Webwork in RimMandrake.Biomes) runs the big mod's own older DLL when both are on the list, because the assembly that loads first wins: to test a repaired part in a game, put its DLL into the big mod's folder and leave the single mod off. Factions helper, 2026-12-24: 0 of 100 traders with the weave, then 22 of 60.

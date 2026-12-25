@@ -122,6 +122,21 @@
           </bodyTypes>
         </alienPartGenerator>
       </generalSettings>
+      <!-- No hair, beard or tattoo on any droid. -->
+      <styleSettings>
+        <li>
+          <key>HairDef</key>
+          <value><hasStyle>false</hasStyle></value>
+        </li>
+        <li>
+          <key>BeardDef</key>
+          <value><hasStyle>false</hasStyle></value>
+        </li>
+        <li>
+          <key>TattooDef</key>
+          <value><hasStyle>false</hasStyle></value>
+        </li>
+      </styleSettings>
       <graphicPaths>
         <skinShader>Cutout</skinShader>
       </graphicPaths>

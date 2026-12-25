@@ -1,0 +1,1 @@
+JobDriver_Wait.CheckForAutoAttack strikes any hostile that stands beside a waiting pawn and never asks LordJob.ValidateAttackTarget: a group that must spare people needs a patch on that method too, and its restraint must outlast the errand toil (a raider in Wait_Combat keeps shooting after the lord turns to leave). Read live on ArchBig, Factions 0.1.2, 2026-12-24.
