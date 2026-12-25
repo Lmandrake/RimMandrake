@@ -1,0 +1,1 @@
+A scheduled watch that asks WSL 'is the seat up?' must act only on a word WSL itself printed (seats_up, seat_missing), never on an exit code: on Guardian a call that died with accept4 failed 110 also exits 1, so the watch started the Fleet 216 times and left 32 dead terminal viewers, each with its own wsl.exe.

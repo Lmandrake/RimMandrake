@@ -1,0 +1,1 @@
+Accepted HanSolo builds are landed by hand, so an accepted mod can stand outside src/ unseen: big_mods.py check read 0 faults while Shared Work Spots, accepted 2026-12-21, still said 'planned'. After an accepted verdict compare the run's modVersion with src/<mod>/About/About.xml on origin/main.

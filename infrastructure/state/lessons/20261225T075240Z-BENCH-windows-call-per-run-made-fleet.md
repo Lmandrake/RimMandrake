@@ -1,0 +1,1 @@
+A page over many HanSolo runs is slow for the Windows calls it makes per run, not for its reading: harness/now.py asked Windows for the game's pid once for each run (about 1.2 s each) and fleet.py never showed the answer. Set HANSOLO_NOW_NO_PID=1 when the caller does not print the pid.
