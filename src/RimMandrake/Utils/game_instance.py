@@ -1138,8 +1138,12 @@ def prepare(name=None):
 
 
 def _steam_running():
-    r = _ps("(Get-Process steam -ErrorAction SilentlyContinue | Select-Object -First 1).Id")
-    return r.returncode == 0 and (r.stdout or "").strip().isdigit()
+    """Is Steam up? Raises Blind when Windows could not be asked (the WSL link drops for minutes): that is never "no"."""
+    r = _ps("(Get-Process steam -ErrorAction SilentlyContinue | Select-Object -First 1).Id; '%s'" % LIST_OK)
+    lines = (r.stdout or "").replace("\r", "").split()
+    if LIST_OK not in lines:
+        raise Blind("could not ask Windows whether Steam runs (rc %s): %s" % (r.returncode, (r.stderr or "").strip()))
+    return any(l.isdigit() for l in lines)
 
 
 def _need_appid(what, name=DEFAULT):

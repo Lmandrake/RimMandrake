@@ -1,0 +1,2 @@
+A cut line on a half-buried picture is scaled by the width that MEETS the powder, not by the picture's whole width (a cactus trunk under wide arms is a narrow thing), and any term read from the picture's mask is averaged over rows round the line: one row makes the edge jump as the powder passes a ledge. Code: HanSolo mod/_Shared/PowderEdge.
+item: RIMMANDRAKE_SAND_EDGE_SMALL_ITEMS_PLANTS_WALLS_AND_SWIMMERS

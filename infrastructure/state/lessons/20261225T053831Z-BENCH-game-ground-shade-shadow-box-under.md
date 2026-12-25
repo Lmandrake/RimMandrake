@@ -1,0 +1,2 @@
+RimWorld printing: MatBases.EdgeShadow with vertex colours gives a smooth ground shade but draws AFTER transparent parts, so a thin feather over it is darkened twice; Printer_Shadow draws its box solid black and relies on the picture to hide it, so the box shows through gaps when the picture is cut; TransparentPlant draws a copy of a plant solid.
+item: RIMMANDRAKE_SAND_EDGE_SMALL_ITEMS_PLANTS_WALLS_AND_SWIMMERS

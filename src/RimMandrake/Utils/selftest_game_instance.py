@@ -186,6 +186,9 @@ def launch(w):
     check(r.returncode == 0 and "already running" in r.stdout and w.log_lines("cmd") == [], "launch a with a up starts nothing")
     r = w.gi("launch", "b", FAKE_NO_STEAM="1")
     check(r.returncode == G.EX_REFUSED and "Steam is not running" in r.stderr, "no Steam: refused by name")
+    r = w.gi("launch", "b", FAKE_STEAM_BLIND="1")
+    check(r.returncode == G.EX_BLIND and "Steam is not running" not in r.stderr, "Steam could not be looked for: blind, never "
+          "\"not running\": rc %s %s" % (r.returncode, r.stderr[-200:]))
     appid = os.path.join(w.game_dir, "steam_appid.txt")
     os.rename(appid, appid + ".away")
     r = w.gi("launch", "b")

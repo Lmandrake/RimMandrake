@@ -153,8 +153,11 @@ elif "Get-NetTCPConnection" in script:
         if any(a.startswith("-savedatafolder=") for a in argv) == (wanted != "5174"):
             print(pid)
 elif "Get-Process steam" in script:
+    if os.environ.get("FAKE_STEAM_BLIND"):      # the WSL link is down: powershell.exe never ran
+        sys.exit(1)
     if not os.environ.get("FAKE_NO_STEAM"):
         print(4242)
+    print("GAME-LIST-OK")
 elif "Start-Process 'steam://" in script:
     log("START " + script)
     steam(re.search(r"'(steam://[^']*)'", script).group(1))
