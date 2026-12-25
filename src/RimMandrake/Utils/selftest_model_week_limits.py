@@ -23,6 +23,7 @@ os.environ["RM_LIVE_CLAUDE_JSON"] = str(ROOT / "live.claude.json")
 os.environ["RM_PULSE_STATE"] = str(ROOT / "pulse")
 os.environ["RM_CLAUDE_ACCOUNT"] = str(ROOT / "no-such-claude-account")
 os.environ["RM_SLOT_MACHINE"] = "testhost"
+os.environ["RM_SLOT_PROJECTS"] = str(ROOT / "no-transcripts")     # else gather(NOW) reads this machine's transcripts back to November
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))

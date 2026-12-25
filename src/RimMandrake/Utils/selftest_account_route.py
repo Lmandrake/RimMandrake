@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TMP = Path(tempfile.mkdtemp(prefix="selftest_account_route_"))
-for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE_FILE"):
+for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE_FILE", "RM_RUN_ACCOUNT"):
     os.environ.pop(k, None)
 os.environ.update(RM_SWITCH_PLAN_DIR=str(TMP / "out"), RM_ACCOUNTS_DIR=str(TMP / "accounts"),
                   RM_CLAUDE_HOME=str(TMP / "home" / ".claude"), RM_CLAUDE_JSON=str(TMP / "home" / ".claude.json"),
@@ -108,6 +108,27 @@ def t_a_direct_launch_gets_the_route_account():
         r = subprocess.run([str(HERE / "claude_routed.sh"), *args], capture_output=True, text=True, timeout=60,
                            env=dict(bare, RM_REAL_CLAUDE=str(fake), **extra))
         check(n + ": " + label, r.returncode == 0 and r.stdout.strip() == want, (r.returncode, r.stdout, r.stderr))
+
+
+def t_a_run_named_for_an_account_starts_there():
+    """A run whose launch chose another account (a Fable run, by the Fable meters) carries RM_RUN_ACCOUNT: that process
+    alone starts there; the route stays where the plan put it."""
+    n = "a-run-named-for-an-account-starts-there"
+    world()
+    fake = TMP / "claude-run"
+    fake.write_text('#!/bin/bash\necho "${CLAUDE_CONFIG_DIR:-login}"\n')
+    fake.chmod(0o755)
+
+    def run(account):
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+        return subprocess.run(["bash", str(HERE / "claude_routed.sh"), "-p", "x"], capture_output=True, text=True,
+                              timeout=60, env=dict(env, RM_REAL_CLAUDE=str(fake), RM_RUN_ACCOUNT=account)).stdout.strip()
+    check(n + ": no route, the run is named for lukas: lukas's vault", run("lukas") == str(ACC / "lukas"), run("lukas"))
+    AR.write_route("lukas", "test")
+    check(n + ": the route is lukas, the run is named for the login: the login", run("system") == "login", run("system"))
+    check(n + ": a run named for an account that cannot carry a process: the route", run("steven") == str(ACC / "lukas"),
+          run("steven"))
+    check(n + ": the route is not moved", (AR.read_route() or {}).get("account") == "lukas", AR.read_route())
 
 
 def t_the_login_account_gets_no_config_dir():
@@ -861,6 +882,7 @@ def bounded(extra, args=("-p", "x"), cwd=None):
 def main():
     t_a_new_process_gets_the_route_account()
     t_a_direct_launch_gets_the_route_account()
+    t_a_run_named_for_an_account_starts_there()
     t_the_login_account_gets_no_config_dir()
     t_a_caller_config_dir_is_kept()
     t_an_unusable_vault_falls_back_to_the_login()

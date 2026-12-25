@@ -10,6 +10,7 @@
 # Sourced (claude_bounded.sh): only exports it, from the sourcing script's own arguments.
 # account_route.py prints "<dir>\t<account>"; an empty dir is the machine login (the old launch). A caller's own
 # CLAUDE_CONFIG_DIR (HanSolo, a test) is kept. A route that cannot be read is the old launch, never a failed one.
+# RM_RUN_ACCOUNT=<acct> (detached_helper, a Fable run) names the account of this run alone; account_route.py reads it.
 # RM_ACCOUNT_ROUTE=off skips it for one launch. RM_REAL_CLAUDE names the claude binary (a test's fake).
 _rm_route_here="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 case "${1:-}" in

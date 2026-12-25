@@ -604,6 +604,10 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None,
                               claude_pause=claude_pause_of(cfg), pool_wait=pool_wait,
                               pool_more_mod=row.get("pool_more_mod"), pool_why_mod=row.get("pool_why_mod"))
+    if not under_test():        # the accounts whose login here can carry a run of their own (_model_account)
+        import account_route as AR
+        machines[ARCH]["vaults"] = read_value(errors, f"{ARCH} account vaults",
+                                              lambda: [a for a in AR.registry() if AR.usable(a)])
     room = desktop_room(LD.REPO, now)
     wait = room_refusal(cfg or {}, room)
     # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
@@ -1375,6 +1379,26 @@ def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     return None
 
 
+def _model_account(name, host, accounts, model, marks):
+    """The account of a Claude run of `model` on host `name`. -> (account, why, wait): the live account and no words for a
+    model with no weekly meter of its own, and while that meter has room there; else another account of the host whose
+    meter has room (account_route.for_model); none has: `wait` names each account's percent."""
+    import account_route as AR
+    live = host.get("live_account")
+    if not live or not model:
+        return live, "", None
+    levels = {a: dict(r, closed_until=(r.get("session") or {}).get("closed_until")) for a, r in accounts.items()
+              if r.get("provider") == "Claude" and not a.startswith(AP.AGY)}
+    vaults = host.get("vaults")     # None: another machine's logins, which its own launcher reads
+    got = AR.for_model(model, live, levels, usable=lambda a: (vaults is None or a in vaults)
+                       and not _route_mark_for(marks, name, "Claude", a))
+    if got is None:
+        return live, "", None
+    if got["refused"]:
+        return None, "", f"{_shown(name)}: {got['refused']}"
+    return got["account"], "; " + got["why"] if got["why"] else "", None
+
+
 def _resolve_offer_route_model(prov, offer, *, agy_claude=False):
     """Resolve `(model, effort)` for provider `prov` from `effort.py` without guessing unknown models."""
     import effort as EF
@@ -1667,13 +1691,15 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                 cmark = _route_mark_for(marks, name, "Claude", account)
                 quota = accounts.get(account) or {}
                 builders = _look_builder_units(offer, snapshot, name)
-                w = _claude_wait_reason(name, host, quota, offer, cmark, builders)
+                account, own, w = _model_account(name, host, accounts, p["model"], marks)
+                w = w or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                 if w is None:
                     route.update(machine=name, provider="Claude", account=account,
                                  model=p["model"], effort=p["effort"], climb_route=p["key"])
                     why = f"climb named {p['key']}; {_shown(name)} has a free Claude slot and account {account} has room"
                     if builders:
                         why = f"climb named {p['key']}; look rides on live builder {', '.join(builders)} slot; account {account} has room"
+                    why += own
                     break
                 waits.append(w)
             if route["provider"] is None:
@@ -1958,7 +1984,8 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                         continue
                     quota = accounts.get(account) or {}
                     builders = _look_builder_units(offer, snapshot, name)
-                    cwait = _claude_wait_reason(name, host, quota, offer, cmark, builders)
+                    account, own, cwait = _model_account(name, host, accounts, cl_model, marks)
+                    cwait = cwait or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                     if cwait is None:
                         route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)
                         if keep_model:
@@ -1969,6 +1996,7 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                             why = "the host has a free Claude slot and its live plan account has room"
                         if builders:
                             why = f"look rides on live builder {', '.join(builders)} slot under the machine load line; account {account} has room"
+                        why += own
                         if moved_from:
                             why = f"{claude_detail_waits[0]}; the look runs on {_shown(name)}: {why}"
                         break

@@ -2416,6 +2416,52 @@ def account_warning(now, path=None):
     return w if isinstance(w, str) and w.strip() else None
 
 
+def bind_run_account(model, picked, real=True, levels=None, usable=None):
+    """The account this launch binds to. -> (account, alone, why): `alone` is the account when the run starts on another one
+    than the live account (its unit then carries account_route.RUN_ACCOUNT), `why` the refusal. run_host.bind_account's
+    rule stands for every model but one with a weekly meter of its own (Fable): that run goes to an account whose meter
+    has room (account_route.for_model), with a router's pick or without one (SteveDesktop, a continuation, a resume).
+    A meter that cannot be read refuses nothing. real: False for a test's fake runner, which reads no live meter."""
+    import run_host
+    account, why = run_host.bind_account(picked) if real or picked else (None, None)
+    if not real:
+        return account, None, why
+    try:
+        _account_plan()         # puts Utils on the path
+        import account_route as AR
+        levels = AR.levels_for(model) if levels is None else levels
+        live = account or (run_host.bind_account(None)[0] if levels else None)
+        got = AR.for_model(model, live, levels, prefer=picked, usable=usable or AR.usable) if live else None
+    except Exception as e:  # noqa: BLE001
+        print("the model's own weekly meter: COULD NOT LOOK (%s: %s); it refuses nothing" % (type(e).__name__, e),
+              file=sys.stderr)
+        got = None
+    if got is None:
+        return account, None, why
+    if got["refused"]:
+        return None, None, got["refused"]
+    return got["account"], got["account"] if got["account"] != live else None, None
+
+
+def run_account_env(env, alone):
+    """-> the run's env naming the account it alone starts on; the name an earlier run carried is dropped."""
+    _account_plan()         # puts Utils on the path
+    from account_route import RUN_ACCOUNT
+    env = {k: v for k, v in env.items() if k != RUN_ACCOUNT}
+    return dict(env, **{RUN_ACCOUNT: alone}) if alone else env
+
+
+def own_meter(model):
+    """True when a Claude account has a weekly meter of `model`'s own, so the launch may bind an account that is not the
+    host's login. An unread meter is False: the login rule stands."""
+    try:
+        _account_plan()
+        import account_route as AR
+        return AR.levels_for(model) is not None
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def card_refusal(item, brief, events_dir=None):
     """-> None, or the text naming what a brief on a by-card item lacks: a picked option's description verbatim. The launch
     no longer refuses on it (card_repair adds the text);
@@ -2895,11 +2941,10 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
                                  judge=lambda r: _refusal(r[0]))
         if refused:
             return 2, refused + "\n(the Conductor's bypass: --skip-launch-checks \"<why>\")"
-    import run_host
-
     env = env or {}
     picked = env.get("RM_PICKED_ACCOUNT") or os.environ.get("RM_PICKED_ACCOUNT")
-    account, why = run_host.bind_account(picked) if runner is subprocess.run or picked else (None, None)
+    account, alone, why = bind_run_account(model, picked, real=runner is subprocess.run)
+    env = run_account_env(env, alone)
     if why:
         return 2, "REFUSED: " + why
     root = state_dir()
@@ -2965,7 +3010,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         msg = (direct_message(brief, item, seat, clone, max_s, machine_text=mtext) if rec.get("direct")
                else brief_message(brief, item, seat, clone, max_s, rec.get("env"), machine_text=mtext))
         if runner is subprocess.run:        # a test's fake runner never reads the live switching notice
-            warned = account_warning(now)
+            warned = None if alone else account_warning(now)
             if warned:                      # the live account is in its warning zone: this run starts warned
                 msg += "\n\n---\n" + warned + "\n"
         if runner is subprocess.run:        # its own TMPDIR, deleted by run_tmp.sweep when the unit is gone
@@ -4628,6 +4673,8 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", attempt):
         print("REFUSED: invalid launch attempt ID")
         return 2
+    if picked and facts.get("account") and facts["account"] != picked and own_meter(args.model):
+        facts = dict(facts, account=picked)     # the host's launcher binds the run to that account's vault there
     if account := facts.get("account"):
         env.setdefault("RM_PICKED_ACCOUNT", account)
     why_chosen = _clean_why(getattr(args, "why_chosen", None))

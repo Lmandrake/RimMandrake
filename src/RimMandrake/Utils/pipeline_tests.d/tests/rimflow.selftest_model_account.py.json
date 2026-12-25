@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_model_account.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/Utils/account_route.py",
+    "src/RimMandrake/Utils/account_usage.py",
+    "src/RimMandrake/Utils/account_plan.py"
+  ],
+  "_why": "a Fable start goes to an account with room on its Fable week; Opus stays; no room names each percent"
+}

@@ -77,6 +77,10 @@ as before."
   bare env; `claude auth` and `--version` read the login. 2026-12-21 on Archmagi [measured]: route lukas (48% left),
   login system (1% left), 21 such launch lines ran on system from timers. `every-direct-launcher-routes`
   in `src/RimMandrake/Utils/selftest_claude_routed.py` finds a launch line that bypasses it.
+- **a-run-named-for-an-account-starts-there.** With `RM_RUN_ACCOUNT=A` in the environment, `account_route.py dir` prints
+  A's vault (nothing when A is the login), so that process alone starts on A and the route is not moved. `detached_helper`
+  sets it for a run of a model whose own weekly meter is empty on the live account (Fable). An account that cannot carry
+  a process is left for the route.
 - **the-login-account-gets-no-config-dir.** With the route on the login account, or no route, `dir` prints nothing and
   the launch is the old launch.
 - **a-caller-config-dir-is-kept.** A launch that already has `CLAUDE_CONFIG_DIR` (HanSolo, a test) is never rerouted.

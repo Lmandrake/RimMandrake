@@ -3328,7 +3328,7 @@ def door_env():
     door's flag (rimflow/test_process.DOOR_MARK): a check that reads the live load, account or game is red at its first
     run, never only when the machine is busy (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
     env = {k: v for k, v in os.environ.items()
-           if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE + ("RM_PICKED_ACCOUNT",)}
+           if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE + ("RM_PICKED_ACCOUNT", "RM_RUN_ACCOUNT")}
     env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
     tmp = os.environ.get(CHECK_TMPDIR_ENV, "").strip()
     if tmp:     # a-check-writes-its-temp-files-on-the-fast-disk

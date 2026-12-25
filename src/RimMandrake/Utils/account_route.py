@@ -479,9 +479,93 @@ def share(account: str, users_fn=None) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- a model with a weekly meter of its own (Fable)
+RUN_ACCOUNT = "RM_RUN_ACCOUNT"      # the account of one run alone, in its environment: detached_helper sets it, `dir` reads it
+
+
+def levels_for(model, now=None) -> dict | None:
+    """-> {account: {"left", "line", "model_weeks", "closed_until"}}: each Claude account's week for the choice of
+    for_model, from the meters and the account plan of this machine; None when no account has a meter of `model`'s own.
+    Raises what a reader raises."""
+    import account_plan as AP
+    import account_usage as AU
+    now = time.time() if now is None else now
+    rows = AU.read_now(now).get("accounts") or {}
+    if not any(AU.scope_for(model, r.get("model_weeks") or ()) for r in rows.values()):
+        return None
+    plan, why = AP.load_plan()
+    if plan is None:
+        raise RuntimeError("the account plan: %s" % why)
+    rd = {a: AP.reading(r, now) for a, r in rows.items()}
+    env = AP.Env(now, lambda a: (rd.get(a) or {}).get("left"), lambda a: (rd.get(a) or {}).get("reset"))
+    return {a: {"left": (rd.get(a) or {}).get("left"), "line": (AP.rule_of(plan, a, env) or {}).get("line"),
+                "model_weeks": (rows.get(a) or {}).get("model_weeks"),
+                "closed_until": AP.closed_short_window(rows.get(a), now)} for a in AP.claude_accounts(plan)}
+
+
+def for_model(model, live, levels, prefer=None, usable=lambda a: True) -> dict | None:
+    """The account a run of `model` starts on, by that model's own weekly meter. -> None when no account has such a meter
+    (Opus today), else {"account", "why", "refused"}: `prefer` (a launch's earlier pick) or the live account while its
+    meter has room, else the other account with the most of that meter left. An unread meter is room, after every read
+    one. An account that is not live also needs its whole week over its line and a login that can carry a process
+    (usable). None has room: account None, and `refused` names each account's percent.
+    Danger it guards: a run on an empty model meter ends at its first request (2026-12-24: "You've hit your Fable
+    limit"). The floor is the plan's machine-safety floor; no line of the plan is read as another."""
+    import account_plan as AP
+    import account_usage as AU
+    own = {}        # account -> (the scope's name, percent left or None)
+    for a, r in (levels or {}).items():
+        weeks = r.get("model_weeks") or {}
+        scope = AU.scope_for(model, weeks)
+        own[a] = (scope, (weeks.get(scope) or {}).get("pct_left") if scope else None)
+    name = next((s for s, _ in own.values() if s), None)
+    if name is None:
+        return None
+
+    def left(a):
+        return own.get(a, (None, None))[1]
+
+    def text(a):
+        p = left(a)
+        return "%s %s" % (a, "UNMEASURED" if p is None else "%g%%" % p)
+
+    def shut(a):
+        """Why a run of `model` cannot start on `a`, else None."""
+        if left(a) is not None and left(a) <= AP.SAFETY_LEAVE_FLOOR_PCT:
+            return text(a)
+        if a == live:
+            return None         # the launch gate of the live account judges its whole week
+        r = levels.get(a) or {}
+        if r.get("left") is None or r.get("line") is None:
+            return "%s (its whole week or its line is not read)" % text(a)
+        if r["left"] <= r["line"]:
+            return "%s (its whole week is at its line: %g%% left)" % (text(a), r["left"])
+        if r.get("closed_until") is not None:
+            return "%s (%s)" % (text(a), AP.short_window_reason(a, r["closed_until"]))
+        return None if usable(a) else "%s (no usable login on this machine)" % text(a)
+
+    first = [a for a in dict.fromkeys((prefer, live)) if a and (a == live or a in own)]
+    rest = sorted((a for a in own if a not in first), key=lambda a: -1 if left(a) is None else left(a), reverse=True)
+    causes = []
+    for a in first + rest:
+        bad = shut(a)
+        if bad is None:
+            return {"account": a, "refused": None, "why": "" if a == live else "%s week: %s; live account %s" % (
+                name, text(a), text(live) if live else "none")}
+        causes.append(bad)
+    return {"account": None, "why": "", "refused": "no Claude account has %s room (%s week left: %s)" % (
+        name, name, ", ".join(causes))}
+
+
 # ---------------------------------------------------------------- the decision for a new process
-def pick() -> dict:
-    """-> {"account", "dir" ("" = the login's ~/.claude), "why"}: where a new process starts now."""
+def pick(run_account=None) -> dict:
+    """-> {"account", "dir" ("" = the login's ~/.claude), "why"}: where a new process starts now. run_account: the account
+    its launch chose for this process alone (RUN_ACCOUNT); one that cannot carry a process is left for the route."""
+    if run_account and usable(run_account):
+        if run_account == login():
+            return {"account": run_account, "dir": "", "why": "this run is on %s, the machine login" % run_account}
+        share(run_account)
+        return {"account": run_account, "dir": str(vault(run_account)), "why": "this run is on %s" % run_account}
     lg = login()
     said = lg or ("NONE (~/.claude holds no login: a process there cannot start)" if login_blank() else "UNKNOWN")
     r = read_route()
@@ -591,7 +675,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "dir":
         try:
-            p = pick()
+            p = pick(os.environ.get(RUN_ACCOUNT))
         except Exception as e:  # noqa: BLE001  a launch never fails for the route: the old launch
             print("account_route: %s: %s; the machine login" % (type(e).__name__, e), file=sys.stderr)
             print("")
