@@ -23,13 +23,13 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## Proposed: the garden is the map
 
-- PROPOSED (the deep pass of 2026-12-23): empty ice carries only a dusting of pale floss. Real growth needs metal and old fuel, which come up only from things that the ice buried. So a garden of glass plants stands exactly over each buried thing, in the shape of that thing: the garden is the map of what is below, the lock on it, and the bomb. [DEEP:30-32]
+- PROPOSED (the deep pass of 2026-12-23): empty ice carries only a dusting of pale floss. Real growth needs metal and old fuel, which come up only from things that the ice buried. So a garden of glass plants stands exactly over each buried thing, in the shape of that thing: the garden is the map of what is below, the lock on it, and the bomb. [DEEP:32-34]
 
 ## The sister ship under the ice
 
-- A second ship of the Utinni's make lies here, once in the world. The crew can dig her out whole, and she doubles the player's ship: "The whole ship, doubling yours". [OWNER:13390]
-- She is a very complex moment. Her computer was never corrupted by Jawa minds, so it wants nothing to do with the modern ship, and it has to be fought to overcome it. The gods like that; the Narrator likes it less. [OWNER:13392]
-- PROPOSED (the design of 2026-12-24): everything else about her. That covers her name, her words, the dig by parts, what she does to the Utinni, the crew that leaves her alone, the shape of the join, and what the doubled ship costs. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:17-18]
+- A second ship of the Utinni's make lies here, once in the world. The crew can dig it out whole, and it doubles the player's ship: "The whole ship, doubling yours". [OWNER:13390]
+- Finding it is a very complex moment. Its computer was never corrupted by Jawa minds, so it wants nothing to do with the modern ship, and it has to be fought to overcome it. The gods like that; the Narrator likes it less. [OWNER:13392]
+- PROPOSED (the design of 2026-12-24): everything else about it. That covers its name, its words, the dig by parts, what it does to the Utinni, the crew that leaves it alone, the shape of the join, and what the doubled ship costs. The design calls both ships "initiators" and "she"; those two claims are void. Read it in `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`. [SISTER:19-20]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 

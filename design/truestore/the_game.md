@@ -9,7 +9,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - After the launch the player chooses where the ship sets down, inside the reach of the first flight: 40 tiles of the world map. Seven biomes lie in that ring: the Stillsand, the Cracked Lands, the Leaning Scrub, the Contagion, Warscar, the Greentide and the Miasma. Farther places are earned with better engines. [OWNER:13244] [OWNER:13341]
 - From then on the ship is home, the Hutts are furious and the Empire watches from orbit. Keeping the ship flying is the campaign. [CAMPAIGN:20-21]
 - The feel is Firefly, Battlestar Galactica, the Oregon Trail in space, and a scientific expedition that crosses an unexplored world. [CAMPAIGN:23-24]
-- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:109-112]
+- The names of record: the planet is Ash'karr, "The Sundered"; the scenario is Flight of the Utinni; the ship is The Utinni, whose old name is Kolyska. [CAMPAIGN:109-112]
 
 ## The loop
 

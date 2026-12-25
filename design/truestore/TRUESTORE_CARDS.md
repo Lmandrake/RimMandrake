@@ -39,14 +39,14 @@ One old page says a small crew of about 3 to 8. Another, with your date of Augus
 
 **My pick: A** (the Conductor picked it on December 23). It carries your date and a mechanism.
 
-**Why you decide this better:** the size of the crew changes the whole feel of the game, and the cap was set before the ship could double with her sister. You may want a different number now.
+**Why you decide this better:** the size of the crew changes the whole feel of the game, and the cap was set before the ship could double with its sister ship. You may want a different number now.
 
 ## 4. Did the clan mean to fly the ship away?
 
 In October you said that it was meant to be a quiet heist, and that the ship was never supposed to power up and fly everyone away: a disaster with a silver lining of wonder. On December 20 you said that the Jawa were supposed to launch the ship at once to steal it, with an alarm that forces the launch.
 
 - **A. They did not mean it.** The ship wakes and launches by itself. The player must still launch within hours, because the alarm is real; the clan is shocked.
-- **B. They meant it.** Flying her out was the plan, and the shock is only at how old and alive she is.
+- **B. They meant it.** Flying it out was the plan, and the shock is only at how old and alive it is.
 - **C. Leave it unsaid.** The story never tells whether it was planned.
 
 **My pick: C** (the Conductor picked it on December 23). The player launches in the first hours either way, and the pages give the feeling from your October card.

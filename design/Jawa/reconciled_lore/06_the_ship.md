@@ -57,16 +57,16 @@ the vaults. The gods are Jawa; the floor they stand on is not.
 `cathedral_concealment_arc_spec.md`]: *"She knows, because she can 'feel'
 (receive) the Ratakan transponder working on frequencies no longer used."* The
 substrate under the nine still listens on the Rakatan transponder band nobody
-else alive listens on, and on it she hears the mind under the Rust Cathedral's
-plates working. That is HOW she alone, of everyone in-world, knows it is alive
-(the knowledge gate's sole exception), and why her vouching is what lets the
+else alive listens on, and on it the ship hears the mind under the Rust Cathedral's
+plates working. That is HOW the ship alone, of everyone in-world, knows it is alive
+(the knowledge gate's sole exception), and why its vouching is what lets the
 clan onto its ground (`03_deep_history.md` §The Rust Cathedral). It is the
 same kinship as the comfort near the vaults above, given a channel: Rakatan
-hardware answering Rakatan hardware. In v1 it surfaces only as what she
+hardware answering Rakatan hardware. In v1 it surfaces only as what it
 DOES — receivers turned to a frequency the crew cannot hear, a mark put on
 every screen, hatches left open — never as a ship-voice (v1 has no talking
-ship, below). She is the reveal's usher: the way down under the plates is
-found because she heard it, and the voice at its bottom names her as the one
+ship, below). It is the reveal's usher: the way down under the plates is
+found because the ship heard it, and the voice at its bottom names the ship as the one
 who heard it first (`CATHEDRAL_DESCENT_REVEAL_SITE_1`, CathedralPass
 `RUT_CathedralDescent_*`). Off-limits as ever: what the band carries beyond
 "it is working" — the purpose behind the plates stays §GM (card A2).
@@ -81,26 +81,26 @@ The reveal channel for the Rakatan history is therefore the ship itself,
 event-driven.
 
 **What the substrate actually holds** [owner 2026-09-04, canon.yml
-antiquities.ship_archive]: the mechanism under cradle_memory. Her knowledge
+antiquities.ship_archive]: the mechanism under cradle_memory. Its knowledge
 store is severely degraded — damaged and faded across the centuries, then
 rudely overwritten by the kludged Jawa-mind core — a massive archive of
-fragments and incomprehensible garbage. She remembers THAT she was whole,
-not WHAT she held. Each urn read into her (the Antiquities loop) offers
+fragments and incomprehensible garbage. It remembers THAT it was whole,
+not WHAT it held. Each urn read into it (the Antiquities loop) offers
 pattern-matching and a reconstruction scaffold for a small portion, the way
 random fragments of correct DNA reassemble on even a poor template. The urns
-never encode her operating system, so nothing restored can ever overwrite
+never encode its operating system, so nothing restored can ever overwrite
 the Jawa-born gods — only the Rakatan racial/faction database regenerates.
 The Rites AUTHORIZE the restoration and let the gods alter themselves into
 harmony with what returns; integrations are narrated only in the Knowing
 register (`narrator_corpus/the_knowing.md`), never in systems language.
 **Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the
-Memory-Core event (`ShipMemory` mod: show her a chained beast, or carry the
-enemy in from the frozen place, and she remembers the war-containment
-practice below her own decks); eroded archives open by RECONSTRUCTION —
+Memory-Core event (`ShipMemory` mod: show it a chained beast, or carry the
+enemy in from the frozen place, and it remembers the war-containment
+practice below its own decks); eroded archives open by RECONSTRUCTION —
 urns, one piece at a time.
 
 **Restoration, not manufacture** [owner 2026-09-04]: tech radiated from
-integrations only ever REPAIRS her factory modules — never builds new ones.
+integrations only ever REPAIRS its factory modules — never builds new ones.
 "Can't scale beyond ship... just restore it." The modules wake in a FIXED,
 fully authored order — Mill, Loom, Galley, Farm, Press, Machining Bay,
 Apothecary, Assembler — because the urns lock what they unlock; each stage

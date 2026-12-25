@@ -1,0 +1,3 @@
+A page's '[owner DATE]' tag, a '(user, DATE)' note or an 'Owner's ruling' heading is no proof that he said it: only a quotation of his words, or a ledger or said row that holds them, is. The false ship history (a Rakatan 'initiator' that made this world, 2026-08-15) stood under such a heading with no quote, was copied into the merged lore, was marked RULED in the Truestore, and three HanSolo concepts were built on it before he halted it on 2026-12-24. Before you mark a claim RULED or build on it, open the cited line and find his words; a page can enforce this with the sentence 'Each RULED line on this page cites his own words.' (truestore_page.py check).
+item: RIMMANDRAKE_REMOVE_THE_FALSE_SHIP_HISTORY_FROM_THE_TRUESTORE
+home: design/truestore/INDEX.md

@@ -9,8 +9,8 @@ There is **no worldgen in any version** [owner 2026-08-15/18].
 ## Premise
 
 A Jawa scavenger clan on the desert world **Ash'karr** breaks into the oldest
-hulk in a Hutt discard yard — a Rakatan vessel, dead since before the Cartel
-had a name for the sand — and wakes it by pressing a Jawa-patterned mind into
+hulk in a Hutt discard yard — an ancient Rakatan vessel, a wreck
+in a scrap yard — and wakes it by pressing a Jawa-patterned mind into
 its ancient core. The ship is a factory ship of Rakatan technology, a wreck
 (his words, 2026-12-24); its old name is **Kolyska**, "Cradle". The clan restores
 it with the wrecked pieces of its machine factory; the clan paints **The Utinni**

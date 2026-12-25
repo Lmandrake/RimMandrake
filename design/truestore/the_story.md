@@ -27,7 +27,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 ## The arcs
 
 - **The nine in the ship.** Feeding a god grows a tenant of the ship. The endgame is which god's programme wins the hull, and keeping all nine small is the most Jawa ending. [ARCS:43-45]
-- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10]
+- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1961-1970]
 - **Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. [ARCS:15-16] [CARDS:272] [ARCS:11-13]
 - Urns that the clan sold stay at a settlement of the buyer and can be raided back at great cost. At the step of voice the clan can call out woken ancients, who stand down and leave. [ARCS:18-22]
 - The Empire hunts urns and destroys what it cannot read. One vault is found already raided, with its shards partly readable. [ARCS:24-27]
@@ -52,6 +52,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - Inside are two terrible forces frozen in mid-fight: horrible Rakatan experiments, and hideous mutations the other way. [CARDS:247]
 - Time and the Rust Cathedral have worn down the Assailants everywhere else. Those in the lab are still fully armed and could infect the whole planet again. The Cathedral wants them destroyed, and there is the fear that the Empire could take them for a weapon. [CARDS:246]
 - The Cathedral wants the ship to strike the lab. The strike and the player's own descent are either one or the other, never both. The reason to go in is an ancient Rakatan hyperdrive that fits the Utinni. It is one of the ways off the planet (`ways_to_win.md`). [ARCS:82-85] [OWNER:410]
+- The Rakatans frozen in the lab are "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." What a crew may do with one that wakes is open: "We need to do design about this." [OWNER:13405]
 - In the lab the player decides what to do with the specimens. Then a breakout begins, and then comes a chance to recover or to fail. [CARDS:248]
 - Blowing up the lake early is hard and possible. It reveals the War Lab before it can be opened, raises the Empire's heat sharply, and puts a small Imperial garrison outside the lab, which must be beaten before the codes can be used. [CARDS:258]
 - The cask that can blow the lake gives off terrible radiation all the time. It is dangerous to be near even in a sealed chamber, the ship malfunctions again and again while it is aboard, and it feels like a slow doom. [QWORDS:68-70]
@@ -78,7 +79,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - The great magnetic engine is won here, and the engine is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
 - So two of the ways off the planet part at this tower: the codes lead to the War Lab and its drive, and the mast leads to the gate. [CARDS:257] [OWNER:410] [GANSWERS:5]
-- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-5]
+- PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-7]
 
 ## The gate: one of the ways off the planet (his answers of 2026-12-24)
 
@@ -92,7 +93,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - An ending screen follows, and the game is over. Nobody plays on with those who stayed on the planet. A clan that wants to go on must refuse the gate. [GANSWERS:9]
 - On the gate road only, the four clocks of the gods may stop. They stand still from the moment when the way through the gate opens; if the clan takes the mast down, they start again. [GANSWERS:10]
 - The last images are a station filled to the brim with working machines that stand at attention all round the Utinni as it nears the activating gate, and the Empire opening fire on the outside of the asteroid to stop whatever is happening. [GWORDS:5]
-- PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]
+- PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-7]
 
 ## Places with a job in the story
 
@@ -113,6 +114,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 
 | key | file |
 |---|---|
+| CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
 | ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |

@@ -65,7 +65,7 @@
       <li>(0.70,0.55,0.30)</li>
       <li>(0.52,0.40,0.20)</li>
     </colorSpectrum>
-    <description>Clans of the deep sand who never took a ship. They keep the same nine gods and the same ledger as the crew of the Kolyska, and they will trade with anyone who does not look down at them for long. What they cannot buy they scavenge; what they cannot scavenge they remember the location of, and sell.</description>
+    <description>Clans of the deep sand who never took a ship. They keep the same nine gods and the same ledger as the crew of The Utinni, and they will trade with anyone who does not look down at them for long. What they cannot buy they scavenge; what they cannot scavenge they remember the location of, and sell.</description>
     <pawnSingular>Jawa</pawnSingular>
     <pawnsPlural>Jawa</pawnsPlural>
     <!-- 🔴 WITHOUT THIS THE FACTION IS NOT ON THE CONFIGURE FACTIONS SCREEN, and a world

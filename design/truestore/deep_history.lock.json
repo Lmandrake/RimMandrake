@@ -12,6 +12,12 @@
    "changed": [
     "design/Jawa/worldbuilding/rakatan_legacy_index.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:32:59Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md"
+   ]
   }
  ],
  "statements": [
@@ -30,14 +36,33 @@
    }
   },
   {
-   "statement": "They were terraformers and great builders. They made this world habitable, brought metal down from the asteroids, and built the vaults, the great works and the ship. [HIST:13-15]",
+   "statement": "\"They were terraformers and mega builders.\" The ship is their technology. [HIST:13-15] [OWNER:13403]",
    "sources": {
     "HIST:13-15": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "**Terraformers and mega-builders**: they made this world habitable, brought",
-      "metal down from the asteroids, built the vaults, the works the Geonosians",
-      "worship, and the Utinni. **And they were tyrants**: *\"destructive,"
+      "**\"They were terraformers and mega builders\"** (his words, 2026-08-20). An agent",
+      "wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of",
+      "the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *\"destructive,"
+     ]
+    },
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, brought metal down from the asteroids, and built the vaults and the great works. [HIST:13-15]",
+   "sources": {
+    "HIST:13-15": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "**\"They were terraformers and mega builders\"** (his words, 2026-08-20). An agent",
+      "wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of",
+      "the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *\"destructive,"
      ]
     }
    }
@@ -48,7 +73,7 @@
     "HIST:15-18": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "worship, and the Utinni. **And they were tyrants**: *\"destructive,",
+      "the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *\"destructive,",
       "self-destroying, dark force wielding megastructure-building tyrants bent on",
       "conquest and domination. Until they met something so awful that it, in turn,",
       "ate them alive.\"* Victims AND tyrants; neither cancels the other."
@@ -335,14 +360,14 @@
    }
   },
   {
-   "statement": "Everything the Forsaken left is still carrying out its last instruction: the machines, the sleepers and the ship. That is the theme. [HIST:107-109]",
+   "statement": "PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]",
    "sources": {
     "HIST:107-109": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "ancients; the right ones exist only distributed, on the urns. **Everything",
-      "the Forsaken left behind is still executing its last instruction** —",
-      "machines, sleepers, and the ship alike. That is the theme."
+      "ancients; the right ones exist only distributed, on the urns. PROPOSED (an",
+      "agent's sentence): the machines and the sleepers that the Forsaken left behind",
+      "still carry out their last instruction. The ship is no part of that."
      ]
     }
    }
@@ -361,7 +386,7 @@
    }
   },
   {
-   "statement": "A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226]",
+   "statement": "A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226] [CANON:1950-1954]",
    "sources": {
     "HIST:222-226": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -371,6 +396,27 @@
       "their own colonizer vessel and challenge its possession (\"And hey... isn't",
       "that a colonizer ship you're riding in?! What are you doing with that?\").",
       "Waking the war generation opens a claim-conflict over the ship itself."
+     ]
+    },
+    "CANON:1950-1954": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-30, verbatim (the wake choice's consequence, vault-3 scene):",
+      "    \"The brutality of the Rakata should be very plainly visible when they",
+      "    wake... they have no gratitude for the Jawa and consider them lesser",
+      "    beings... 'And hey... isn't that a colonizer ship you're riding in?! What",
+      "    are you doing with that?'\" Woken sleepers are the tyranny made present:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sleepers of the War Lab are not these: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" What a crew may do with one is open, his to design. [OWNER:13405]",
+   "sources": {
+    "OWNER:13405": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
      ]
     }
    }

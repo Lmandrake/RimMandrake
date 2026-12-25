@@ -27,7 +27,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 | `deep_history.md` | The Rakata, the Assailant, the war, the sleepers, the vaults, the Forgotten Arsenal, the urns | written |
 | `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written |
 | `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | written |
-| `the_ship.md` | The Utinni: its two names, its mind and memory, its features, its factory, its flight, what a landing costs | written |
+| `the_ship.md` | The Utinni: what it is (a factory ship and a wreck), its mind, whose will it is, its factory pieces, what it remembers, its flight; each RULED line cites his own words | written |
 | `factions.md` | The thirteen factions and the peoples in them: who they are, what they hold, how they treat the clan and each other | written |
 | `droids.md` | Droids: the five states, the shop, the brain, capture, the restraining bolt | written |
 | `technology_and_arms.md` | The laws of harm, ion, weapons, turrets, explosions, the Force, research, wrecked machines | written |

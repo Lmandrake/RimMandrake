@@ -12,6 +12,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/01_campaign.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:33:11Z",
+   "changed": [
+    "design/Jawa/divine_satiation_engine.md"
+   ]
   }
  ],
  "statements": [
@@ -179,7 +185,7 @@
     "GODS:788": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
-      "**What he wants the ship to become:** a **safe breeding sanctuary** — take the Kolyska to a water-bearing tile near the desert and call *all* Jawa to a festival of life, filling its chambers with eggs to re-seed the world, exactly as the vessel did in the colonization age. His is the anti-Ishko vision: a big fixed fertile gathering, not a small hidden mobile clan."
+      "**What he wants the ship to become:** a **safe breeding sanctuary** — take the Kolyska to a water-bearing tile near the desert and call *all* Jawa to a festival of life, filling its chambers with eggs to re-seed the world. His is the anti-Ishko vision: a big fixed fertile gathering, not a small hidden mobile clan."
      ]
     }
    }
@@ -219,7 +225,7 @@
     "GODS:812": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
-      "**What he wants the ship to become:** the **fully restored original** — rewoken factories, salvage, and eventually the terraforming capability itself. Unlock the history of the ship's making, learn the secrets of its builders and commune with them to find the true Jawa place in the universe. His conviction: the whole Jawa future may already be aboard, awaiting repair somewhere on the vessel or buried in the AI's fragmented memories. **Full restoration is the only true path.**"
+      "**What he wants the ship to become:** the **fully restored original** — rewoken factories, salvage, and whatever else the wreck once held. Unlock the history of the ship's making, learn the secrets of its builders and commune with them to find the true Jawa place in the universe. His conviction: the whole Jawa future may already be aboard, awaiting repair somewhere on the vessel or buried in the AI's fragmented memories. **Full restoration is the only true path.**"
      ]
     }
    }
@@ -422,7 +428,7 @@
    }
   },
   {
-   "statement": "The nine judge what the clan adds to the ship, each by his own taste, so they disagree over one stove (`the_ship.md`, \"Whose will it is\"). [WILL:12]",
+   "statement": "\"The gods judge, the Narrator remembers\": the nine judge what the clan adds to the ship, each by his own taste. He picked it on 2026-12-24, 3:14 PM PST; the restart of the ship's design may change it (`the_ship.md`, \"Whose will it is\"). [WILL:12]",
    "sources": {
     "WILL:12": {
      "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
@@ -573,9 +579,9 @@
    }
   },
   {
-   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:119-120]",
+   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:121-122]",
    "sources": {
-    "SVISION:119-120": {
+    "SVISION:121-122": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. It is",
@@ -585,9 +591,9 @@
    }
   },
   {
-   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:104]",
+   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:106]",
    "sources": {
-    "SVISION:104": {
+    "SVISION:106": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "All nine start unknown. A god wakes when the clan first does the thing that is his (the nine triggers are built)."
@@ -596,9 +602,9 @@
    }
   },
   {
-   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:108]",
+   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:110]",
    "sources": {
-    "SVISION:108": {
+    "SVISION:110": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The god in front** is chosen at each landing from what the clan did on the last map, and can change at once on a"
@@ -607,9 +613,9 @@
    }
   },
   {
-   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:123] [SVISION:140]",
+   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:125] [SVISION:140]",
    "sources": {
-    "SVISION:123": {
+    "SVISION:125": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The Scrap Shrine** is the first of the five rites: a thing the clan builds at the heart of the ship. Without it"
@@ -618,7 +624,7 @@
     "SVISION:140": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
-      "- **The other four rites** (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open as the"
+      "- **The two offerings are built and stay:** Nine Faults (break a machine the clan has just found: Zizzik gains, Rekko"
      ]
     }
    }
@@ -845,7 +851,7 @@
    }
   },
   {
-   "statement": "The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]",
+   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]",
    "sources": {
     "SHIP:114-116": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -881,7 +887,7 @@
    }
   },
   {
-   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:74-75]",
+   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:76-77]",
    "sources": {
     "SANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
@@ -889,7 +895,7 @@
       "- **HIS VOICE:** how do his lines reach you? He wrote: \"1 then 3 later\". (1 = a band of his own: the speakers crackle, the lamps rise to a still white, the line writes itself across the bottom of the screen and fades, a book aboard keeps every line; 3 = spoken aloud, a sound file for each line.)"
      ]
     },
-    "SVISION:74-75": {
+    "SVISION:76-77": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "**The band** (his answer: \"1 then 3 later\"). A line arrives as text along the lower edge of the screen, one sentence",

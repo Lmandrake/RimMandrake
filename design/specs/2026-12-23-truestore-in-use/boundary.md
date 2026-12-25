@@ -57,6 +57,9 @@ In `~/hansolo`: `harness/truestore_note.py`, called by `harness/solo_loop.sh` an
   from the disk. A machine without that repo could not look.
 - **a-landing-that-changes-a-cited-line-warns.** `./publish` prints the red page after a landing that changed a file the
   page cites, prints nothing for another landing, and never changes its exit code.
+- **a-ruled-line-whose-source-holds-no-words-of-his-is-red.** On a page that carries the sentence "Each RULED line on this
+  page cites his own words.", a statement with no mark (PROPOSED, DELEGATED, BUILT, OPEN) is red when no cited line holds
+  quoted words of his. `the_ship.md` carries it. The danger: an agent's story that later agents read as his ruling.
 - **the-worker-s-answer-is-kept.** At the end of a run that was given a page, each `TRUESTORE PAGE:` line of its result is
   kept: the fact that was not there, or that nothing was missing, or that the run gave no answer.
 - **the-form-check-asks-for-the-line.** `job_result.py check`, run by a worker whose brief names pages, asks for the

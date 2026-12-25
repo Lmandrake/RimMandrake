@@ -12,6 +12,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/01_campaign.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:32:59Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/01_campaign.md"
+   ]
   }
  ],
  "statements": [
@@ -22,9 +28,9 @@
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
      "text": [
       "A Jawa scavenger clan on the desert world **Ash'karr** breaks into the oldest",
-      "hulk in a Hutt discard yard — a Rakatan vessel, dead since before the Cartel",
-      "had a name for the sand — and wakes it by pressing a Jawa-patterned mind into",
-      "its empty ancient core. The ship was the **Kolyska**, \"Cradle\", one of the"
+      "hulk in a Hutt discard yard — an ancient Rakatan vessel, a wreck",
+      "in a scrap yard — and wakes it by pressing a Jawa-patterned mind into",
+      "its ancient core. The ship is a factory ship of Rakatan technology, a wreck"
      ]
     }
    }
@@ -90,7 +96,7 @@
    }
   },
   {
-   "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, born Kolyska. [CAMPAIGN:109-112]",
+   "statement": "The names of record: the planet is Ash'karr, \"The Sundered\"; the scenario is Flight of the Utinni; the ship is The Utinni, whose old name is Kolyska. [CAMPAIGN:109-112]",
    "sources": {
     "CAMPAIGN:109-112": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",

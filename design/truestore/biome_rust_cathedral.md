@@ -10,7 +10,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
 - Its main form is standing buildings with open plazas between them: strange housing made for machines, with ancient ruined machines inside. Mazes may stay as one mystery among others. [WALK:7] [WALK:10-11]
 - Its whole surface is like the surface of the Death Star: old roads, landing pads, living places, factories, weapons installations. A landing pad is there because of what the place was, and the ship can land on one. [WALK:17] [WALK:22]
-- Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship, which the same people made. [WALK:7] [WALK:12-13]
+- Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship: "same culture / technology". [WALK:7] [WALK:12-13]
 - Rust flakes blow, drift and pile up. [WALK:17] [WALK:21]
 - The still sump looks like liquid and acts like liquid; its crust is crusty, not slimy. [WALK:17] [WALK:23]
 - No wall carries a mark that says "break here". A marking is a practical sign of the builders that something is inside. [WALK:25]

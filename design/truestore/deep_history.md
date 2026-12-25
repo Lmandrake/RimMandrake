@@ -5,7 +5,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## One people, two names
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
-- They were terraformers and great builders. They made this world habitable, brought metal down from the asteroids, and built the vaults, the great works and the ship. [HIST:13-15]
+- "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
+- PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, brought metal down from the asteroids, and built the vaults and the great works. [HIST:13-15]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
 - The tyranny is something the player finds out. Before that, no biography, label or tooltip shows it. [HIST:23-24]
 - Archotech is Rakatan technology. [FACTIONS:84-85]
@@ -37,9 +38,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:93-99]
 - They wake believing that the war is still on, because nobody told them it ended. [HIST:101-102]
 - They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:102-106]
-- Everything the Forsaken left is still carrying out its last instruction: the machines, the sleepers and the ship. That is the theme. [HIST:107-109]
+- PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
-- A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226]
+- A woken Rakata shows no thanks and holds Jawa to be lesser beings. It knows the Utinni as a ship of its own people and disputes that the clan may have it. [HIST:222-226] [CANON:1950-1954]
+- The sleepers of the War Lab are not these: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." What a crew may do with one is open, his to design. [OWNER:13405]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The vaults and the Forgotten Arsenal
@@ -76,6 +78,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | key | file |
 |---|---|
 | HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| CANON | `infrastructure/state/canon.yml` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
 | MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |
 | ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |

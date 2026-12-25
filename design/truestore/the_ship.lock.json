@@ -6,43 +6,152 @@
    "changed": [
     "design/Jawa/reconciled_lore/06_the_ship.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:32:25Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md",
+    "design/Jawa/reconciled_lore/06_the_ship.md"
+   ]
   }
  ],
  "statements": [
   {
-   "statement": "The hull was Kolyska, \"Cradle\": a Rakatan initiator, one of the vessels that made this world habitable. It lay dead in a Hutt discard yard since before the Cartel had a name for the sand. [SHIP:5-7]",
+   "statement": "The Utinni is a factory ship and a wreck. The clan restores it by \"finding the wrecked machine factory pieces to restore the factory ship utinni\". [OWNER:13403]",
    "sources": {
-    "SHIP:5-7": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
-      "The hull was **`Kolyska`** — \"Cradle\" — a Rakatan **initiator**, one of the",
-      "vessels that made this world habitable, squatting dead in a Hutt discard yard",
-      "since before the Cartel had a name for the sand. The Jawa rename it"
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
      ]
     }
    }
   },
   {
-   "statement": "The Jawa name it The Utinni the moment they take it: the cry raised when salvage is found. Every text that the player reads says The Utinni. [SHIP:7-11]",
+   "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1961-1970]",
    "sources": {
-    "SHIP:7-11": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
-      "since before the Cartel had a name for the sand. The Jawa rename it",
-      "**`The Utinni`** the moment they take it — the cry raised when salvage is",
-      "found; the grandest find there could ever be; a people who name a ship after",
-      "the noise they make on finding something have told you their whole theology in",
-      "one word. Every player-facing string uses *The Utinni*, already applied in the"
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    },
+    "SAID:1260": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T00:36:23Z\", \"eid\": \"S20261224T003623Z-a1e4\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T003623Z-a1e4\", \"session\": \"878e7c19-73dd-438a-b088-f8c03b4f4749\", \"source\": \"typed\", \"words\": \"I had originally envisioned more buildings standing with open plazas between them, strange machine-oriented housing with ancient ruined machines within, etc. It's fascinating you made giant mazes. You're very literal. They can stay in the sense that any mystery is appropriate in this place. I was hoping the art would be MUCH more rusted and ancient, like millenia-old metal, rather than mostly pretty modern-looking. It should have a similar ancient corroded bronze nature as the Utinni ship itself (same culture / technology). (continuing walk)\"}"
+     ]
+    },
+    "CANON:1961-1970": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
+      "    but they were themselves destructive, self-destroying, dark force wielding",
+      "    megastructure-building tyrants bent on conquest and domination. Until they",
+      "    met something so awful that it, in turn, ate them alive... and that",
+      "    assailant remains as yet unknown. Our goal isn't to make the assailant a",
+      "    sympathetic character, but rather to make it seem all the more disturbing",
+      "    and demonic that it was able to do anything back to the Rakata. But leading",
+      "    the player to first sympathize with the Rakata and then reverse the",
+      "    revelation should lead to good drama, especially since that is the",
+      "    technology of the player's own vessel.\" Both halves stand: victims"
      ]
     }
    }
   },
   {
-   "statement": "The old name lives on only inside the hull. The one voice aboard that still says Kolyska is the Narrator, with no feeling about it. [SHIP:12-14]",
+   "statement": "Perhaps the clan also adds \"some extra ancient guns and shields and other systems that may not have originally been there\". [OWNER:13403]",
    "sources": {
-    "SHIP:12-14": {
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pieces are \"Not held by random settlements. More like ancient ruins.\" [OWNER:13403]",
+   "sources": {
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan stole it as \"an ancient vessel rusting\" in a Hutt scrap yard. [OWNER:13246]",
+   "sources": {
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its old masters called it the Cradle, \"Kolyska in their long dead tongue\". The Narrator knows that name. [CANON:1832-1841]",
+   "sources": {
+    "CANON:1832-1841": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
+      "    ship-mind), because when the gods speak it will be in the second person.",
+      "    'The Hooded One looks down upon the ship with an unseen frown, eyes",
+      "    burning, and with a wave the ship launches of its own accord yet again,",
+      "    out of pilot control.' That is what is left of the original ship-mind: the",
+      "    narrator speaking of and to both the Jawa crew and their nine gods. The",
+      "    Narrator will occasionally reference lore the player doesn't even know",
+      "    yet. 'Unlike the old masters of the vessel, when it was once known as the",
+      "    Cradle (Kolyska in their long dead tongue), these young upstarts seek",
+      "    profit above proliferation of life.' That sort of thing, like the Narrator"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A Rakatan who wakes knows it at sight: \"isn't that a colonizer ship you're riding in?! What are you doing with that?\" [CANON:1950-1954]",
+   "sources": {
+    "CANON:1950-1954": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-30, verbatim (the wake choice's consequence, vault-3 scene):",
+      "    \"The brutality of the Rakata should be very plainly visible when they",
+      "    wake... they have no gratitude for the Jawa and consider them lesser",
+      "    beings... 'And hey... isn't that a colonizer ship you're riding in?! What",
+      "    are you doing with that?'\" Woken sleepers are the tyranny made present:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\"; his words of 2026-12-24 are \"factory ship\", and he calls the history that agents wrote round the older words false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403]",
+   "sources": {
+    "TERRA:37-38": {
+     "file": "infrastructure/state/items/closed/TERRAMANUFACTURE_CANON_1.md",
+     "text": [
+      "Owner, verbatim: **\"The SHIP was terraforming. The RACE was evolving the planet",
+      "towards terramanufacturing. This is consistent.\"** So `divine_satiation_engine.md`"
+     ]
+    },
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: in play the ship's name is The Utinni. The Narrator's lines still say Kolyska, and the clan's creed still says the Cradle. [SHIP:11-14]",
+   "sources": {
+    "SHIP:11-14": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
+      "one word. Every player-facing string uses *The Utinni*, already applied in the",
       "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
       "nursery, and the Cradle-Mind, *which never accepted the rename*: the only voice aboard that still says Kolyska is the Narrator, the old",
       "mind's remnant — with no mood about it, the old name simply kept."
@@ -51,20 +160,105 @@
    }
   },
   {
-   "statement": "Every ruin on the planet is the work of the ship's own makers. A woken sleeper who sees it sees an initiator with the wrong crew aboard. [HIST:210-212]",
+   "statement": "PROPOSED: the Jawa name it The Utinni the moment they take it, the cry raised when salvage is found, and the Narrator is the one voice aboard that still says Kolyska. [SHIP:7-14]",
    "sources": {
-    "HIST:210-212": {
-     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+    "SHIP:7-14": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "The ship is a Forsaken **initiator** — one of the vessels that started this",
-      "world (`06_the_ship.md`). Every ruin is her people's; a woken sleeper who sees",
-      "her sees an initiator with the wrong crew aboard."
+      "(`design/truestore/audit_2026-12-24_ship_history.md`). It lay in a Hutt yard. The Jawa rename it",
+      "**`The Utinni`** the moment they take it — the cry raised when salvage is",
+      "found; the grandest find there could ever be; a people who name a ship after",
+      "the noise they make on finding something have told you their whole theology in",
+      "one word. Every player-facing string uses *The Utinni*, already applied in the",
+      "starting save. **`Kolyska` survives only inside the hull** — the Cradle",
+      "nursery, and the Cradle-Mind, *which never accepted the rename*: the only voice aboard that still says Kolyska is the Narrator, the old",
+      "mind's remnant — with no mood about it, the old name simply kept."
      ]
     }
    }
   },
   {
-   "statement": "The Jawa got an ancient Rakatan persona core in trade, patterned a Jawa mind onto it so that it would obey Jawa, and installed it over the ship's own ancient computer. The Jawa gods came with the pattern and run there as persons. [SHIP:18-22]",
+   "statement": "The founders imprinted a Jawa mind on \"a truly ancient persona core\" and installed it aboard. [SWORDS:48-52]",
+   "sources": {
+    "SWORDS:48-52": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "- 2026-08-22 (`Scenario_Utinni.xml`), the opening scene: \"the Jawa have just snuck aboard the ancient vessel with a",
+      "  carefully imprinted Jawa mind upon a truly ancient persona core, installed it... and suddenly the ship is powering",
+      "  up engines and systems thought long since dead and loudly announcing its pre-flight sequence. All of this in a Hutt",
+      "  junkyard, and the squeals of angry Gamorreans can already be heard running to investigate. Time to get out of",
+      "  here!\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity\". No self stands above the nine. [CANON:1930-1936]",
+   "sources": {
+    "CANON:1930-1936": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
+      "    but they will be learning the ancient story from the ship as events",
+      "    unfold. And the ship will only remember when it was once whole and one as",
+      "    though that is a temple remembering when it was whole but now there are",
+      "    nine dwelling within it speaking and there is no unified voice remaining.",
+      "    Nor do any of them seek unity as much as any group of people wish to",
+      "    merge into one.\" Unpacked, consistent with the no-integrating-self ruling:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Narrator is \"what is left of the original ship-mind\": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1832-1837]",
+   "sources": {
+    "CANON:1832-1837": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    verbatim: \"There IS a hidden, non-egoic narrator present (the original",
+      "    ship-mind), because when the gods speak it will be in the second person.",
+      "    'The Hooded One looks down upon the ship with an unseen frown, eyes",
+      "    burning, and with a wave the ship launches of its own accord yet again,",
+      "    out of pilot control.' That is what is left of the original ship-mind: the",
+      "    narrator speaking of and to both the Jawa crew and their nine gods. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship can \"feel\" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]",
+   "sources": {
+    "SHIP:56-61": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**The ship is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,",
+      "`cathedral_concealment_arc_spec.md`]: *\"She knows, because she can 'feel'",
+      "(receive) the Ratakan transponder working on frequencies no longer used.\"* The",
+      "substrate under the nine still listens on the Rakatan transponder band nobody",
+      "else alive listens on, and on it the ship hears the mind under the Rust Cathedral's",
+      "plates working. That is HOW the ship alone, of everyone in-world, knows it is alive"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2137-2142]",
+   "sources": {
+    "CANON:2137-2142": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
+      "    ONLY because the Utinni vouches for them. It is somewhat mistrustful of",
+      "    the Utinni (\"what is WRONG with you?\") but cannot deny she is part of",
+      "    the same empire it once served - so the clan may perform missions for",
+      "    the Cathedral striking at the Assailant to prove its value, \"even if",
+      "    it's secretly hoping the Utinni perishes in a phyrric victory.\" The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]",
    "sources": {
     "SHIP:18-22": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -79,49 +273,15 @@
    }
   },
   {
-   "statement": "No self stands above the nine. Any one voice for the whole ship with moods, any description of itself, any \"my other selves\" is forbidden. [SHIP:26] [SHIP:38-39]",
+   "statement": "PROPOSED: a talk with the ship is a talk with whoever answered; ask twice and another god may answer. \"The Cradle-Mind\" is the crew's name for the thing in the walls. [SHIP:35-41]",
    "sources": {
-    "SHIP:26": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "**🔴 There is no \"and yet I am me.\"** No integrating self. What speaks above the"
-     ]
-    },
-    "SHIP:38-39": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "and neither will remember or accept that the other spoke. Forbidden: any",
-      "unified voice with moods, any self-description, any \"my other selves.\" The crew"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "A talk with the ship is a talk with whoever answered. Ask twice and another god may answer, and neither will accept that the other spoke. [SHIP:36-38]",
-   "sources": {
-    "SHIP:36-38": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "thing in the walls calls itself nothing. A conversation with the ship is a",
-      "conversation with whoever answered; ask twice and a different god may take it,",
-      "and neither will remember or accept that the other spoke. Forbidden: any"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "\"The Cradle-Mind\" is the crew's name for the thing in the walls. To the crew it is the temple where all nine can be heard. [SHIP:35-36] [SHIP:39-41]",
-   "sources": {
-    "SHIP:35-36": {
+    "SHIP:35-41": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "them. \"The Cradle-Mind\" is the CREW's name for the thing in the walls; the",
-      "thing in the walls calls itself nothing. A conversation with the ship is a"
-     ]
-    },
-    "SHIP:39-41": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
+      "thing in the walls calls itself nothing. A conversation with the ship is a",
+      "conversation with whoever answered; ask twice and a different god may take it,",
+      "and neither will remember or accept that the other spoke. Forbidden: any",
       "unified voice with moods, any self-description, any \"my other selves.\" The crew",
       "name no landlord: to them the Cradle-Mind is the temple where all nine are",
       "audible, and Ohm — the machine-god — is one tenant of nine, not the ship and"
@@ -130,7 +290,7 @@
    }
   },
   {
-   "statement": "Each god wants to grow into the ship as his own body, in the presence of the other eight: one hull, nine claimants. [SHIP:44-45]",
+   "statement": "PROPOSED: each god wants to grow into the ship as his own body: one hull, nine claimants. [SHIP:44-45]",
    "sources": {
     "SHIP:44-45": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -142,27 +302,13 @@
    }
   },
   {
-   "statement": "Under the nine, the Cradle's first purpose still runs: make a planet habitable. Nine gods want the ship; the ship wants the planet. [SHIP:48-51]",
-   "sources": {
-    "SHIP:48-51": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "security. Beneath",
-      "them runs the tenth strand: the Cradle's own initiator purpose, still",
-      "executing — *make a planet habitable* — pointed at the world outside the hull.",
-      "Nine gods want the ship; the ship wants the planet. And below even that, a"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Near Rakatan vaults or salvage, something under the gods relaxes, as in comfort, and it draws the ship toward the vaults. [SHIP:51-54]",
+   "statement": "PROPOSED: near Rakatan vaults or salvage something in the ship relaxes and draws it toward the vaults. [SHIP:51-54]",
    "sources": {
     "SHIP:51-54": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "Nine gods want the ship; the ship wants the planet. And below even that, a",
-      "kinship it cannot explain: near Rakatan vaults or salvage, something in the",
+      "PROPOSED, an agent's sentence with no quoted words of his: there is a",
+      "kinship it cannot explain; near Rakatan vaults or salvage, something in the",
       "substrate **relaxes** — not warning, comfort — and it draws the ship toward",
       "the vaults. The gods are Jawa; the floor they stand on is not."
      ]
@@ -170,30 +316,12 @@
    }
   },
   {
-   "statement": "The ship still receives on dead Rakatan frequencies that nobody else listens on. On them it hears the mind under the Rust Cathedral at work. The ship alone in the world knows that this mind is alive, and the ship's word is what lets the clan onto its ground. [SHIP:56-63]",
-   "sources": {
-    "SHIP:56-63": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "**She is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,",
-      "`cathedral_concealment_arc_spec.md`]: *\"She knows, because she can 'feel'",
-      "(receive) the Ratakan transponder working on frequencies no longer used.\"* The",
-      "substrate under the nine still listens on the Rakatan transponder band nobody",
-      "else alive listens on, and on it she hears the mind under the Rust Cathedral's",
-      "plates working. That is HOW she alone, of everyone in-world, knows it is alive",
-      "(the knowledge gate's sole exception), and why her vouching is what lets the",
-      "clan onto its ground (`03_deep_history.md` §The Rust Cathedral). It is the"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "That knowledge shows only in what the ship does: receivers turned to a frequency that the crew cannot hear, a mark put on every screen, hatches left open. [SHIP:65-67]",
+   "statement": "PROPOSED: what the ship hears shows only in what it does: receivers turned to a frequency that the crew cannot hear, a mark on every screen, hatches left open. [SHIP:65-67]",
    "sources": {
     "SHIP:65-67": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "hardware answering Rakatan hardware. In v1 it surfaces only as what she",
+      "hardware answering Rakatan hardware. In v1 it surfaces only as what it",
       "DOES — receivers turned to a frequency the crew cannot hear, a mark put on",
       "every screen, hatches left open — never as a ship-voice (v1 has no talking"
      ]
@@ -201,29 +329,63 @@
    }
   },
   {
-   "statement": "\"The gods judge, the Narrator remembers.\" The nine gods judge what the clan adds to the ship, each by his own taste, so they disagree over one stove. [WILL:12]",
+   "statement": "There is no \"she\". On the first design he wrote \"I'm worried you are saying her. That sounds like you're not using the narrator and the nine gods\", and then \"Please halt all \"she\" ship building and stories\". [WILL:6] [OWNER:13403]",
+   "sources": {
+    "WILL:6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
+     "text": [
+      "2. THE BROKEN MAST. Not answered. His words: \"I’m worried you are saying her. That sounds like you’re not using the narrator and the nine gods.\" So the premise of this whole design is in question: a ship who is a third person beside the Nine and the Narrator. WHOSE WILL IT IS waits for his next answer; build nothing that shows a person \"she\" until then."
+     ]
+    },
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The gods judge, the Narrator remembers\": the nine gods judge what the clan adds to the ship. [WILL:12]",
    "sources": {
     "WILL:12": {
      "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
      "text": [
       "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Ship is WILLFUL and will deeply care when you \"add things to it.\" Adding old Rakatan tech is seen as wonderful and helpful, restoring its \"wounds.\"\" The Rust Cathedral is one source of it, and so are the ancient dangers. [SAID:1471]",
+   "sources": {
+    "SAID:1471": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:24:38Z\", \"eid\": \"S20261224T182438Z-b428\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182438Z-b428\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you \\\"add things to it.\\\" Adding old Rakatan tech is seen as wonderful and helpful, restoring its \\\"wounds.\\\" The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: whose will that is, the gods', the Narrator's or the ship's. He wrote \"willful\" at 10:24 AM and halted the \"she\" ship at 8:06 PM of one day. [SAID:1471] [OWNER:13403]",
+   "sources": {
+    "SAID:1471": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:24:38Z\", \"eid\": \"S20261224T182438Z-b428\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182438Z-b428\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you \\\"add things to it.\\\" Adding old Rakatan tech is seen as wonderful and helpful, restoring its \\\"wounds.\\\" The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)\"}"
+     ]
+    },
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
      ]
     }
    }
   },
   {
    "statement": "PROPOSED: old builder parts heal the Narrator's own body, so he remembers more. [WILL:12]",
-   "sources": {
-    "WILL:12": {
-     "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
-     "text": [
-      "Picked: \"The gods judge, the Narrator remembers\". The nine gods judge what the clan adds, each by his own taste, so they disagree over one stove. Old builder parts heal the Narrator's own body, so he remembers more. Every sign has an owner whom the player knows. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Every sign that the ship gives has an owner whom the player knows: one of the nine gods, or the Narrator. There is no \"she\": no page and no text shows the ship as a third person beside the Nine and the Narrator. [WILL:12]",
    "sources": {
     "WILL:12": {
      "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
@@ -251,7 +413,7 @@
    }
   },
   {
-   "statement": "PROPOSED: the ship's hands carry a thing that is refused out to the ramp. No setting turns this off. [WILL:5]",
+   "statement": "PROPOSED: the ship's hands carry a thing that is refused out to the ramp, and no setting turns this off. [WILL:5]",
    "sources": {
     "WILL:5": {
      "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
@@ -262,7 +424,7 @@
    }
   },
   {
-   "statement": "PROPOSED: when the woken builders attack, the healed parts of the ship do not open for them. [WILL:7]",
+   "statement": "PROPOSED: when the woken builders attack, the ship's doors do not open for them. [WILL:7]",
    "sources": {
     "WILL:7": {
      "file": "/home/mandrake/hansolo/concepts/ShipsWill/ANSWERS.md",
@@ -273,92 +435,183 @@
    }
   },
   {
-   "statement": "The ship is a temple that remembers being whole. The crew learn the ancient story from the ship as events unfold. [SHIP:74-77] [SHIP:80-81]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2069-2071]",
    "sources": {
-    "SHIP:74-77": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "CANON:2069-2071": {
+     "file": "infrastructure/state/canon.yml",
      "text": [
-      "**The temple remembers being whole** [owner 2026-08-29, canon.yml",
-      "cradle_memory]: the crew know the vessel is ancient, and the ANCIENT STORY is",
-      "learned from the ship as events unfold — it surfaces from the substrate's own",
-      "memory of when it was whole and one, a temple remembering wholeness while nine"
+      "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
+      "    factory modules, not build new ones (can't scale beyond ship... just",
+      "    restore it).\" The VFEFactory machine roster becomes damaged installations"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To repair broken machinery \"to its glory\" is \"MUCH easier than building from scratch, and about all the Jawa can do\". [OWNER:10289]",
+   "sources": {
+    "OWNER:10289": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST\",\"text\":\"His words of 2026-08-31 on Wrecked Machines, copied from design/Jawa/wrecked_machines_resurrection.md, where the seat of that day kept them word for word; the ledger of that date holds no event with them; recorded now so the WreckedMachines design can cite them.\",\"role_unit\":\"rm-role-designer-1795748853\",\"ownerSaid\":\"Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-27T03:19:28Z\",\"tsn\":1795749568058023416}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]",
+   "sources": {
+    "OWNER:10296": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST\",\"text\":\"answers: a_root. His typed answer on the Conductor's card of 8:29 PM PST 2026-11-26 (question: Is that paragraph Wrecked Machines?). He picked neither option; he gave the statement above and asked for the paragraph to be revised to it. The Conductor's reading, not his words, of where the statement and the draft paragraph of turn_01.md differ, for the Designer to settle by his statement: (1) the mod changes named machines of other mods into ancient machines; its first version supports only the factory mod (Vanilla Factory Expanded; he wrote Enhanced) and some Vanilla Expanded items such as archotech power supplies and psychic emitters, so the word any goes; (2) a machine is found and retrieved to a safe location, where the draft repairs a big machine in place; (3) Wrecked is nonfunctional, where the draft gives a faint current; (4) Refurbished has full function but slower, where the draft says most of what it once did; (5) Original is a fourth level for comparison only; (6) each repair needs study of the machine, research bench time and considerable resources; (7) service to the Utinni campaign comes first.\",\"ownerSaid\":\"Add this (you may rephrase for efficiency or clarity) \\\"The mod changes specified furniture-installable machines such as Vanilla Factory Enhanced into advanced, ancient machines that can no longer simply be researched and built like normal. Instead, they must be found and retrieved to a safe location, studied to enable research, and then slowly repaired through several levels of functionality: wrecked (nonfunctional), Kludged (minimal), Refurbished (full functionality but slower than original), Original (no longer attainable through research or repair, used only for comparison). Each repair requires machine study, research bench time, and considerable resources. The final refurbishment requires a rare ancient component. While the concept may be applied to any game tree, the mod's initial version will only support Vanilla Factory Enhanced in this fashion.\\\" This is the original intention of this mod and remains true. Please revise with the current version's detail while maintaining the truth of this statement. remember: we must first prioritize Utinni service, and VFE plus some versions of vanilla expanded items like archotech power supplies and psychic emitters will be the only supported options.\",\"byCard\":\"Is that paragraph Wrecked Machines → (typed answer, no option picked)\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-27T05:00:22Z\",\"tsn\":1795755622961436106}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Refurbishment needs Ancient Components, \"a truly scarce and valuable resource\", and the technology from the ship. By hand at first; later the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283]",
+   "sources": {
+    "OWNER:10283": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST\",\"text\":\"His words of 2026-09-15 on Wrecked Machines, copied from infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md, where the seat of that day kept them word for word; the ledger of that date holds no event with them; recorded now so the WreckedMachines design can cite them.\",\"role_unit\":\"rm-role-designer-1795748853\",\"ownerSaid\":\"introduce the concept that refurbishment requires Ancient Components, a truly scarce and valuable resource as well as the tech to do so (from the ship). At first manual refurbishing is all that's possible, but eventually the ship's auto-repair systems will turn back on that slowly repair ship structure and refurbish ever-larger machines onboard automatically.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-27T03:17:56Z\",\"tsn\":1795749476635482102}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Defunct or weak Rakatan machines are found in the game and added to the ship as \"a form of sacred loot\". \"The ship LOVES these\". [OLDLEDGER:8527]",
+   "sources": {
+    "OLDLEDGER:8527": {
+     "file": "infrastructure/state/ledger/events.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RAKATAN_ARCHOTECH_MACHINES_1\",\"title\":\"Design session with the owner: extend Wrecked Machines into the core Rakatan tech trait - robust, survives, degrades gracefully; mobile structures included; archotech officially reinterpreted as Rakatan Ancient technology, found as sacred loot the ship loves and heals over time\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"owner\",\"for\":\"BENCH\",\"ownerSaid\":\"Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.\",\"ts\":\"2026-09-15T12:00:48Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]",
+   "sources": {
+    "SAID:1277": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T01:48:19Z\", \"eid\": \"S20261224T014819Z-8488\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T014819Z-8488\", \"session\": \"d133cbf7-52e1-41a4-ac30-f0230eef7522\", \"source\": \"typed\", \"words\": \"And we're going to need YET MORE content just like this... each tile should not be able to exhaustively show \\\"one of each idea\\\" somewhere on the map. There should be enough content that multiple landings would be required to see them all. Let's make this fantastic! We will later include Wrecked Machine versions of ancient factories that could be put on the player ship too as rare valuables that can be taken and installed, at the risk of angering the Hum.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship \"only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair.\" The words of 2026-12-24 add systems that were perhaps not there at first; how the two meet is open. [OWNER:140] [OWNER:13403]",
+   "sources": {
+    "OWNER:140": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"ABYSS_LIGHTFALL_BROOD_WRECK_1\",\"title\":\"Lightfall's bottom: the dragons' brood and the wreck that repairs your ship\",\"kind\":\"task\",\"target\":\"v1\",\"spec\":\"infrastructure/state/items/ABYSS_LIGHTFALL_BROOD_WRECK_1.md\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"Improve the crashed ship. You can’t have two ships but you can cannibalize that one to improve yours. A rich haul. But only then do they discover that their ship only wants certain parts. It likes what it is and doesn’t want deep redesign. Just repair. This is a chance to restore much of its glory. While the sleeping dragons threaten to pummel you.\",\"ts\":\"2026-10-01T14:55:06Z\"}"
      ]
     },
-    "SHIP:80-81": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
-      "The reveal channel for the Rakatan history is therefore the ship itself,",
-      "event-driven."
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
      ]
     }
    }
   },
   {
-   "statement": "The ship's store of knowledge is badly degraded: faded over centuries, then overwritten by the crude Jawa core. It remembers that it was whole, not what it held. [SHIP:85-88]",
+   "statement": "The factory ship can perhaps forge some of the great metals itself. [OWNER:252]",
    "sources": {
-    "SHIP:85-88": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "OWNER:252": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
-      "store is severely degraded — damaged and faded across the centuries, then",
-      "rudely overwritten by the kludged Jawa-mind core — a massive archive of",
-      "fragments and incomprehensible garbage. She remembers THAT she was whole,",
-      "not WHAT she held. Each urn read into her (the Antiquities loop) offers"
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CANON_MATERIALS_BUILD_1\",\"text\":\"Frame of material uses accepted; the six hard rules are HELD as preferences; build waits for the exotic materials census and the canon fabrication research (factory ship forging).\",\"ownerSaid\":\"Yes, hold hard rules, wait for census, AND look at how the factory ship is likely able to forge some of this stuff. Look up the canon requirements for making some of those metals, for example (other ores that might be added to the world or asteroids... look for the canon sources to check viability here)\",\"ts\":\"2026-10-09T15:57:34Z\",\"tsn\":1791561454089254317}"
      ]
     }
    }
   },
   {
-   "statement": "Each urn read into the ship lets a small part be rebuilt. The urns never hold the ship's operating system, so nothing restored can overwrite the gods; only the Rakatan knowledge of peoples and factions returns. [SHIP:88-92]",
+   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2074-2076]",
    "sources": {
-    "SHIP:88-92": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "CANON:2074-2076": {
+     "file": "infrastructure/state/canon.yml",
      "text": [
-      "not WHAT she held. Each urn read into her (the Antiquities loop) offers",
-      "pattern-matching and a reconstruction scaffold for a small portion, the way",
-      "random fragments of correct DNA reassemble on even a poor template. The urns",
-      "never encode her operating system, so nothing restored can ever overwrite",
-      "the Jawa-born gods — only the Rakatan racial/faction database regenerates."
+      "    ORDER RULED same day: FIXED and fully authored, no player choice -",
+      "    \"While I like the player choice, it simply makes no sense from the Urn",
+      "    source point of view... they lock what they unlock. Author it fully.\""
      ]
     }
    }
   },
   {
-   "statement": "The ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
+   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2077-2078]",
    "sources": {
-    "SHIP:96-100": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "CANON:2077-2078": {
+     "file": "infrastructure/state/canon.yml",
      "text": [
-      "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
-      "Memory-Core event (`ShipMemory` mod: show her a chained beast, or carry the",
-      "enemy in from the frozen place, and she remembers the war-containment",
-      "practice below her own decks); eroded archives open by RECONSTRUCTION —",
-      "urns, one piece at a time."
+      "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
+      "    Apothecary -> Assembler (conveyors/hoppers/factory floor ride the Mill)."
      ]
     }
    }
   },
   {
-   "statement": "What returns only repairs the ship's factory modules. It never builds new ones: \"Can't scale beyond ship... just restore it.\" [SHIP:102-104]",
+   "statement": "OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]",
    "sources": {
-    "SHIP:102-104": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
-      "**Restoration, not manufacture** [owner 2026-09-04]: tech radiated from",
-      "integrations only ever REPAIRS her factory modules — never builds new ones.",
-      "\"Can't scale beyond ship... just restore it.\" The modules wake in a FIXED,"
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
      ]
     }
    }
   },
   {
-   "statement": "The modules wake in one fixed order: Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [SHIP:104-106]",
+   "statement": "The ship is \"a temple remembering when it was whole\". The crew learn the ancient story from the ship as events unfold. [CANON:1930-1936]",
    "sources": {
-    "SHIP:104-106": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+    "CANON:1930-1936": {
+     "file": "infrastructure/state/canon.yml",
      "text": [
-      "\"Can't scale beyond ship... just restore it.\" The modules wake in a FIXED,",
-      "fully authored order — Mill, Loom, Galley, Farm, Press, Machining Bay,",
-      "Apothecary, Assembler — because the urns lock what they unlock; each stage"
+      "    Owner, 2026-08-29, verbatim: \"The ship is known to be an ancient vessel",
+      "    but they will be learning the ancient story from the ship as events",
+      "    unfold. And the ship will only remember when it was once whole and one as",
+      "    though that is a temple remembering when it was whole but now there are",
+      "    nine dwelling within it speaking and there is no unified voice remaining.",
+      "    Nor do any of them seek unity as much as any group of people wish to",
+      "    merge into one.\" Unpacked, consistent with the no-integrating-self ruling:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2047-2053]",
+   "sources": {
+    "CANON:2047-2053": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
+      "    store is SEVERELY DEGRADED - damaged and faded over time, then rudely",
+      "    overwritten by the damaged, kludged Jawa-mind persona core; a massive",
+      "    archive of fragments and incomprehensible garbage. Each urn offers",
+      "    pattern-matching and a reconstruction framework for a small portion,",
+      "    \"much like seemingly random fragments of correct DNA can start to",
+      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2053-2058]",
+   "sources": {
+    "CANON:2053-2058": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
+      "    encode the OS, so nothing restored can overwrite the Jawa-born gods",
+      "    (only the racial/faction database regenerates); and the record returns",
+      "    incomplete - real research with Jawa hands and minds is still required,",
+      "    \"not a simple Primer... but an incomplete record that must be restored",
+      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
      ]
     }
    }
@@ -371,6 +624,32 @@
      "text": [
       "- 2026-09-03 (`src/RimUtinni/ShipMemory/About/About.xml`): \"I did not cut the anomaly content. I only cut the players",
       "  ability to research that tech tree.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN, his to design: what the ship or the Narrator remembers when a factory piece comes home. [OWNER:13403]",
+   "sources": {
+    "OWNER:13403": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
+   "sources": {
+    "SHIP:96-100": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
+      "Memory-Core event (`ShipMemory` mod: show it a chained beast, or carry the",
+      "enemy in from the frozen place, and it remembers the war-containment",
+      "practice below its own decks); eroded archives open by RECONSTRUCTION —",
+      "urns, one piece at a time."
      ]
     }
    }
@@ -389,73 +668,12 @@
    }
   },
   {
-   "statement": "The honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]",
-   "sources": {
-    "SHIP:120-122": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
-      "grav-engine core, plus one frozen enemy trophy (the parked carbonite mod's",
-      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The engine is the god: the shrine at the core is no figure of speech. [SHIP:122]",
-   "sources": {
-    "SHIP:122": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump. [SHIP:123-124]",
-   "sources": {
-    "SHIP:123-124": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "asymmetry as identity — the mandible arm visibly from a different wreck ·",
-      "**the dead prong** — one mandible tip is a broken stump until the clan raises its mast [owner 2026-12-24]"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The stump is no longer for ever: by his answer of 2026-12-24 the clan may raise the mast there. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, \"The gate\"). [GWORDS:5]",
+   "statement": "The clan may raise the ship's mast. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, \"The gate\"). [GWORDS:5]",
    "sources": {
     "GWORDS:5": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/WORDS.md",
      "text": [
       "\"Yes, the ship calls out, this is also the magnetic weapon device we already spoke of. They are the same. Activates old forgotten tech hidden in the asteroids. Provides a different way to flee: an ancient rakatan gate that leads out of this solar system, but nobody not even the ship knows where. A fast exit that still requires the ship to survive vacuum long enough to get to that gate. The gods are terrified at this trust of an outsider. And the narrator seems to grow more confident ad they approach the gate making eve the player doubt the wisdom of this path, only after it's too late. A sort of \"anomaly\" style ending of surrendering to an ancient mega culture long dead to do as it wishes with you. Does not require a hyperdrive to leave this way. But spaceworthiness and thrusters to reach the asteroid. The last images will be of a station filled to the brim with functional mechanics standing at attention all around the utinni as it nears the activating gate, with the empire opening fire on the outside of the asteroid to stop whatever happening. (Take this inspiration and improve it integrate it into the games plot and lore)\""
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Running lights show the progress of repair: only restored wings glow. [SHIP:125-126]",
-   "sources": {
-    "SHIP:125-126": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "· **running lights as the repair progress bar** — only restored wings glow;",
-      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The crew sleep in hammocks among the machines. Each pod has a small altar to its trade. Glyphs and tallies of raids are painted by the airlocks. [SHIP:126-128]",
-   "sources": {
-    "SHIP:126-128": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
-      "graffiti and clan glyphs — territory marks and raid tallies by the airlocks · **hammocks among the machines** — the crew sleeps in the",
-      "working guts, machine-dwelling as doctrine · heat vents that glow when the"
      ]
     }
    }
@@ -501,43 +719,119 @@
    }
   },
   {
-   "statement": "The ship flies in the first hours of the game. [SHIP:135-137]",
+   "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:120-122]",
    "sources": {
-    "SHIP:135-137": {
+    "SHIP:120-122": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "**The ship flies in the first hours.** The alarm already sounds at the start;",
-      "the founders take fuel from ship husks, fix wiring and launch before they are",
-      "caught. The second launch comes after repair, by the player's choice"
+      "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
+      "grav-engine core, plus one frozen enemy trophy (the parked carbonite mod's",
+      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
      ]
     }
    }
   },
   {
-   "statement": "Thrusters give all of its range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:138-139]",
+   "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:122]",
    "sources": {
-    "SHIP:138-139": {
+    "SHIP:122": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "[owner 2026-10-10, card 14b]. Range is entirely thrusters",
-      "(+10/+16 world tiles each); fuel is astrofuel at 5/tile. Engine numbers and"
+      "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
      ]
     }
    }
   },
   {
-   "statement": "Only the ship carries the crew to a sea floor and back. No single person dives or returns. [BIOMES:49] [XWORDS:37]",
+   "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:123-124]",
    "sources": {
-    "BIOMES:49": {
-     "file": "design/RimMandrake/biome_rulings.md",
+    "SHIP:123-124": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "- **Only the gravship carries the player onto the sea floor and off it.** The ship flies to planet layer `RM_SeabedLayer`; no single pawn dives or returns. `RM_SeaDiveHatch` is retired and due for removal; do not build on it."
+      "asymmetry as identity — the mandible arm visibly from a different wreck ·",
+      "**the dead prong** — one mandible tip is a broken stump until the clan raises its mast [owner 2026-12-24]"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:125-126]",
+   "sources": {
+    "SHIP:125-126": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "· **running lights as the repair progress bar** — only restored wings glow;",
+      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:126-128]",
+   "sources": {
+    "SHIP:126-128": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
+      "graffiti and clan glyphs — territory marks and raid tallies by the airlocks · **hammocks among the machines** — the crew sleeps in the",
+      "working guts, machine-dwelling as doctrine · heat vents that glow when the"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship flies in the first hours of the game. [OWNER:13244] [OWNER:13246]",
+   "sources": {
+    "OWNER:13244": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"His card answers of 2026-12-20 12:35 AM PST on the FirstLanding opening: six founders; tile 17011 with firm camp ground; week one: the Jawa launch the ship at once to steal it and pick any tile, with an alarm that forces the launch if they stay a few hours.\",\"byCard\":\"How many Jawa does the opening start with? → Six founders; Which tile, and what ground, for the landing? → 17011, firm camp ground; What do the Jawa live on in week one? → They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"card\":{\"answered\":\"2026-12-20T08:36:17Z\",\"session\":\"fb1e1d02-c041-4bbf-8600-a7c945eb5a17\",\"key\":\"toolu_01PoKFFmKN8rvd8NuPfBNxra\",\"questions\":[{\"question\":\"WholeGame's first-week test: on the whole 318-mod list, every Jawa died before day 7. In a second start copy with fixes, all twelve lived to day 7. Its start save holds the 6 founders plus 6 more generated Jawa 80 cells away. The landing walk shows the 6. (Hard to read? Type STE, Binding or Both for a rewrite.) How many Jawa does the opening start with?\",\"header\":\"Jawa count\",\"answer\":\"Six founders (Recommended)\",\"picked\":[{\"label\":\"Six founders (Recommended)\",\"description\":\"Why: keeps your scenario spec as written. Remove the 6 extra Jawa. Smaller, tighter opening. Cost: less labour in week one, so food and the first camp are harder. Recommended: this matches your spec, and the extra six look like a save accident.\"}],\"his_words\":\"\",\"others\":[\"Twelve Jawa\",\"Six now, six arrive later\"]},{\"question\":\"The save stands on world tile 17011 (the Stillsand). Your card of 9-08 named tile 17007 (Zeddo's Yard). FirstLanding found the yard is a pond under the sand: it dries into a pit in two days and drowns anyone standing in it. That is a FlowWorks pond. Which tile, and what ground, for the landing?\",\"header\":\"Landing\",\"answer\":\"17011, firm camp ground (Recommended)\",\"picked\":[{\"label\":\"17011, firm camp ground (Recommended)\",\"description\":\"Why: it is the tested save, and it survives week one. Keep tile 17011 with the camp ground made firm (the current default). Cost: not the tile your 9-08 card named. Recommended: the twelve-alive result was measured on this setup.\"}],\"his_words\":\"\",\"others\":[\"17007 Zeddo's Yard, firm\",\"Ship sunk in drowning sand\"]},{\"question\":\"Your scenario spec gives 30 packaged meals for six Jawa, no water, a cook with nothing to cook, and no sowing. The map has nothing to hunt or gather. The second start's default adds 60 meals, 900 tubers and 200 water, and those run out on day 7. A cook also cannot cook at the campfire, because the Ignition mod walks the cook out of the smoke (FirstLanding has a stopgap). What do the Jawa live on in week one?\",\"header\":\"Week 1 food\",\"answer\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"picked\":[],\"his_words\":\"They were supposed to immediately launch the ship to steal it, thus selecting any other tile at will. There’s supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch.\",\"others\":[\"Stock plus a food source (Recommended)\",\"Stock only, as now\",\"Spec stock, hard mode\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T08:36:40Z\",\"tsn\":1797755800678569688}"
      ]
     },
+    "OWNER:13246": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]",
+   "sources": {
+    "CARDA:3": {
+     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
+     "text": [
+      "3. The open hull. His pick: \"Fully open, as built\": nothing is roofed; every room is earned by building it. The bar line about the ship's rooms means rooms the clan builds."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The ship is a little self-repairing of its own.\" For that reason a flight after the first costs it less than a flight costs an ordinary ship. [CARDA:4-5]",
+   "sources": {
+    "CARDA:4-5": {
+     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
+     "text": [
+      "11. The launch penalties. His words, no option picked: \"It's milder because the ship is a little self-repairing of its own. Who do I still got with me? Me.\" (The last two sentences look like dictation picked up from the room; do not build on them.)",
+      "   So: the theft flight stays free. Later flights keep a grounding and a mishap risk, but milder than the game's own numbers, and the reason the player is told is that the ship repairs itself a little."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only the ship carries the crew to a sea floor and back: \"Now the ship just flies to a new planetary layer called sea floor.\" [XWORDS:37] [BIOMES:49]",
+   "sources": {
     "XWORDS:37": {
      "file": "/home/mandrake/hansolo/concepts/Shipworks/WORDS.md",
      "text": [
       "- On the seas, the same day: \"the sea hatch might have been something from a previous build. Now the ship just flies to a new planetary layer called sea floor.\""
+     ]
+    },
+    "BIOMES:49": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- **Only the gravship carries the player onto the sea floor and off it.** The ship flies to planet layer `RM_SeabedLayer`; no single pawn dives or returns. `RM_SeaDiveHatch` is retired and due for removal; do not build on it."
      ]
     }
    }
@@ -643,98 +937,13 @@
    }
   },
   {
-   "statement": "In each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. The ship cannot fly to the Lantern Deeps, which lie underground. [BIOMES:135] [LWORDS:8-9]",
+   "statement": "The ship cannot fly to the Lantern Deeps: \"it's underground\". [LWORDS:8-9]",
    "sources": {
-    "BIOMES:135": {
-     "file": "design/RimMandrake/biome_rulings.md",
-     "text": [
-      "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
-     ]
-    },
     "LWORDS:8-9": {
      "file": "/home/mandrake/hansolo/concepts/LanternDeeps/WORDS.md",
      "text": [
       "- 2026-12-22 (typed on the card) (`design/RimMandrake/biome_switch_off_2026-12-22.md`): \"This is a biome that",
       "  cannot have the ship fly to it: it's underground\""
-     ]
-    }
-   }
-  },
-  {
-   "statement": "A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:144]",
-   "sources": {
-    "BIOMES:144": {
-     "file": "design/RimMandrake/biome_rulings.md",
-     "text": [
-      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "One other ship of the same make exists, under the ice of the Blue Desert. The crew can win it whole, and it doubles the Utinni. [OWNER:13390]",
-   "sources": {
-    "OWNER:13390": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
-     "text": [
-      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Sister ship → The whole ship, doubling yours\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your question has been answered: doubling was not the intention] The buried sister ship in the Blue Desert: the design offered only weeks of digging for matching plate and fittings, with her main drive long gone. You pointed out that a player would want to dig her out and double their own ship. What should the player be able to get from her?\",\"header\":\"Sister ship\",\"answer\":\"The whole ship, doubling yours\",\"picked\":[{\"label\":\"The whole ship, doubling yours\",\"description\":\"Why: the grandest reward in the game, as a huge late project. Costs the most: every landing map, fight and ship system must cope with a ship twice the size, and the ship's fixed shape changes.\"}],\"his_words\":\"\",\"others\":[\"One whole section, joined once (Recommended)\",\"Only plate and fittings\",\"No sister ship\"]}]},\"ts\":\"2026-12-24T09:38:23Z\",\"tsn\":1798105103683392994}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The sister's computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. The gods like that; the Narrator likes it less. [OWNER:13392]",
-   "sources": {
-    "OWNER:13392": {
-     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
-     "text": [
-      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_REDESIGN_THE_BLUE_DESERT_SISTER_SHIP_SO_THAT_SHE\",\"text\":\"His words on what the sister ship is; they are in the run's brief\",\"ownerSaid\":\"The sister ship should be a very complex moment. Its computer wouldn't be corrupted by Jawa minds, so it wouldn't want anything to do with the modern ship and would effectively have to be fought to overcome it. The gods would like that. The narrator less so.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-12-24T09:47:26Z\",\"tsn\":1798105646773500231}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:17-18]",
-   "sources": {
-    "SISTER:17-18": {
-     "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
-     "text": [
-      "Everything else here is **PROPOSED**: her name, her words, every line of a god or of the Narrator, every rule and",
-      "every number that carries no source. A number marked [1.7 source] was read in the source of RimWorld 1.7; one marked"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]",
-   "sources": {
-    "CARDA:3": {
-     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
-     "text": [
-      "3. The open hull. His pick: \"Fully open, as built\": nothing is roofed; every room is earned by building it. The bar line about the ship's rooms means rooms the clan builds."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The ship repairs itself a little. For that reason a flight after the first costs it less than a flight costs an ordinary ship. [CARDA:4-5]",
-   "sources": {
-    "CARDA:4-5": {
-     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
-     "text": [
-      "11. The launch penalties. His words, no option picked: \"It's milder because the ship is a little self-repairing of its own. Who do I still got with me? Me.\" (The last two sentences look like dictation picked up from the room; do not build on them.)",
-      "   So: the theft flight stays free. Later flights keep a grounding and a mishap risk, but milder than the game's own numbers, and the reason the player is told is that the ship repairs itself a little."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The ship is willful: it cares deeply when things are added to it. Old Rakatan technology is welcome and restores the ship's wounds. The Rust Cathedral is one source of it. Whose will this is stands under \"Whose will it is\". [SAID:1471]",
-   "sources": {
-    "SAID:1471": {
-     "file": "infrastructure/state/said/said.jsonl",
-     "text": [
-      "{\"at\": \"2026-12-24T18:24:38Z\", \"eid\": \"S20261224T182438Z-b428\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182438Z-b428\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"[Image #9] This is incredible! It's sad that you broke it by running a pipe thing right through it. You know, I think you can just use pipes in the game to get the effect you want. Make a severely corroded version of our existing pipes and use them as decoration over the ground, and they auto-join and have the properties you are trying to manually achieve. I should say this now, even though it's about the Ship rather than this place: The Ship is WILLFUL and will deeply care when you \\\"add things to it.\\\" Adding old Rakatan tech is seen as wonderful and helpful, restoring its \\\"wounds.\\\" The Rust Cathedral is one such source, so are the ancient dangers scattered around (our rebranding of what Vanilla sticks everywhere anyway, though I'd like a design pass on whether we should even bother reskinning those strange vanilla things, or just take over and shut them off and make our own). (continuing walk)\"}"
      ]
     }
    }
@@ -762,6 +971,31 @@
    }
   },
   {
+   "statement": "Laser weapons are the ship's own: \"custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files.\" [LASERS:6-9]",
+   "sources": {
+    "LASERS:6-9": {
+     "file": "design/Jawa/worldbuilding/ship_legacy_armoury.md",
+     "text": [
+      "> *\"The lasers are uniquely interesting: they represent custom weaponry from our",
+      "> old, powerful spaceship that we can start to build at a certain point of tech",
+      "> growth from onboard files. In v2 we will earn that right; in v1 we'll just have",
+      "> it available in the research tree as usual.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An ancient Rakatan hyperdrive \"that will fit the Utinni\" lies in the War Lab. [OWNER:410]",
+   "sources": {
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "When the Narrator is heard aloud, his voice is \"Dry, exact, and old\". [SHIPSTORYANSWERS:13]",
    "sources": {
     "SHIPSTORYANSWERS:13": {
@@ -773,21 +1007,75 @@
    }
   },
   {
-   "statement": "Laser weapons are the ship's own: \"custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files.\" Salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:6-9] [LASERS:53]",
+   "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:138-139]",
    "sources": {
-    "LASERS:6-9": {
-     "file": "design/Jawa/worldbuilding/ship_legacy_armoury.md",
+    "SHIP:138-139": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
-      "> *\"The lasers are uniquely interesting: they represent custom weaponry from our",
-      "> old, powerful spaceship that we can start to build at a certain point of tech",
-      "> growth from onboard files. In v2 we will earn that right; in v1 we'll just have",
-      "> it available in the research tree as usual.\"*"
+      "[owner 2026-10-10, card 14b]. Range is entirely thrusters",
+      "(+10/+16 world tiles each); fuel is astrofuel at 5/tile. Engine numbers and"
      ]
-    },
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]",
+   "sources": {
     "LASERS:53": {
      "file": "design/Jawa/worldbuilding/ship_legacy_armoury.md",
      "text": [
       "> **The salvaged tier may circulate freely. The full tier is ours alone.**"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: in each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:135] [BIOMES:144]",
+   "sources": {
+    "BIOMES:135": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
+     ]
+    },
+    "BIOMES:144": {
+     "file": "design/RimMandrake/biome_rulings.md",
+     "text": [
+      "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One other ship lies under the ice of the Blue Desert. The crew can win \"The whole ship, doubling yours\". [OWNER:13390]",
+   "sources": {
+    "OWNER:13390": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Sister ship → The whole ship, doubling yours\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your question has been answered: doubling was not the intention] The buried sister ship in the Blue Desert: the design offered only weeks of digging for matching plate and fittings, with her main drive long gone. You pointed out that a player would want to dig her out and double their own ship. What should the player be able to get from her?\",\"header\":\"Sister ship\",\"answer\":\"The whole ship, doubling yours\",\"picked\":[{\"label\":\"The whole ship, doubling yours\",\"description\":\"Why: the grandest reward in the game, as a huge late project. Costs the most: every landing map, fight and ship system must cope with a ship twice the size, and the ship's fixed shape changes.\"}],\"his_words\":\"\",\"others\":[\"One whole section, joined once (Recommended)\",\"Only plate and fittings\",\"No sister ship\"]}]},\"ts\":\"2026-12-24T09:38:23Z\",\"tsn\":1798105103683392994}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. \"The gods would like that. The narrator less so.\" [OWNER:13392]",
+   "sources": {
+    "OWNER:13392": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_REDESIGN_THE_BLUE_DESERT_SISTER_SHIP_SO_THAT_SHE\",\"text\":\"His words on what the sister ship is; they are in the run's brief\",\"ownerSaid\":\"The sister ship should be a very complex moment. Its computer wouldn't be corrupted by Jawa minds, so it wouldn't want anything to do with the modern ship and would effectively have to be fought to overcome it. The gods would like that. The narrator less so.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-12-24T09:47:26Z\",\"tsn\":1798105646773500231}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The design calls both ships \"initiators\" and \"she\"; those two claims are void. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]",
+   "sources": {
+    "SISTER:19-20": {
+     "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
+     "text": [
+      "Everything else here is **PROPOSED**: her name, her words, every line of a god or of the Narrator, every rule and",
+      "every number that carries no source. A number marked [1.7 source] was read in the source of RimWorld 1.7; one marked"
      ]
     }
    }

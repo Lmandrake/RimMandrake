@@ -77,7 +77,7 @@
    }
   },
   {
-   "statement": "A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. She likes what she is, and wants repair, not a deep redesign. [WORDS:20-22]",
+   "statement": "A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. \"It likes what it is and doesn't want deep redesign. Just repair.\" [WORDS:20-22]",
    "sources": {
     "WORDS:20-22": {
      "file": "/home/mandrake/hansolo/concepts/Abyss/WORDS.md",
@@ -194,9 +194,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the deep pass of 2026-12-23): stillness and dark are the law of this country, and everything that lives here keeps it. Between gusts nothing moves, sounds or shines more than it must; in the gust everything feeds, moves and shines at once. Whatever breaks the law between gusts is found: by the hunters at the edge of a light, by the hunters that follow a tremor, by the Empire's probe, and at last by the reason for the law, one animal as large as a ridge, asleep at the bottom of the deepest place. [DEEP:38-45]",
+   "statement": "PROPOSED (the deep pass of 2026-12-23): stillness and dark are the law of this country, and everything that lives here keeps it. Between gusts nothing moves, sounds or shines more than it must; in the gust everything feeds, moves and shines at once. Whatever breaks the law between gusts is found: by the hunters at the edge of a light, by the hunters that follow a tremor, by the Empire's probe, and at last by the reason for the law, one animal as large as a ridge, asleep at the bottom of the deepest place. [DEEP:46-53]",
    "sources": {
-    "DEEP:38-45": {
+    "DEEP:46-53": {
      "file": "/home/mandrake/hansolo/concepts/Abyss/DEEP_PASS.md",
      "text": [
       "**Stillness and dark are the law of this country, and everything that lives here keeps it.**",

@@ -8,6 +8,13 @@
     "design/Jawa/reconciled_lore/01_campaign.md",
     "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md"
    ]
+  },
+  {
+   "at": "2026-12-25T04:32:59Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
+    "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md"
+   ]
   }
  ],
  "statements": [
@@ -171,7 +178,7 @@
    }
   },
   {
-   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10]",
+   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1961-1970]",
    "sources": {
     "ARCS:8-10": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -179,6 +186,21 @@
       "2. **The Rakata reversal** — sympathy via the sleeper backstories, revelation",
       "   via the Assailant flesh dungeon; the twist is that the player's vessel is",
       "   tyrant technology (`03_deep_history.md`). Register guard: pre-reveal content"
+     ]
+    },
+    "CANON:1961-1970": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
+      "    but they were themselves destructive, self-destroying, dark force wielding",
+      "    megastructure-building tyrants bent on conquest and domination. Until they",
+      "    met something so awful that it, in turn, ate them alive... and that",
+      "    assailant remains as yet unknown. Our goal isn't to make the assailant a",
+      "    sympathetic character, but rather to make it seem all the more disturbing",
+      "    and demonic that it was able to do anything back to the Rakata. But leading",
+      "    the player to first sympathize with the Rakata and then reverse the",
+      "    revelation should lead to good drama, especially since that is the",
+      "    technology of the player's own vessel.\" Both halves stand: victims"
      ]
     }
    }
@@ -497,6 +519,17 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rakatans frozen in the lab are \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" What a crew may do with one that wakes is open: \"We need to do design about this.\" [OWNER:13405]",
+   "sources": {
+    "OWNER:13405": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
      ]
     }
    }
@@ -859,12 +892,14 @@
    }
   },
   {
-   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-5]",
+   "statement": "PROPOSED: how the two designs of its inside become one, with the noon that falls down the shaft and the hours of the mountain that climb it. The pages are `/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md` and `/home/mandrake/hansolo/concepts/TheGate/QUESTIONS_TOWER_MERGE.md`. [MERGE:1-7]",
    "sources": {
-    "MERGE:1-5": {
+    "MERGE:1-7": {
      "file": "/home/mandrake/hansolo/concepts/SpireAndWarLab/TOWER_MERGE.md",
      "text": [
       "# The Spire is the Forge's Tall Tower: what the design and the code must change",
+      "",
+      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`ANSWERS.md`):** War Lab builders whom the cold simply takes again (they are first-generation Rakatans: \"Hostile. Powerful. Hateful.\"). Read `../ShipRestoration/START.md` for what the ship is.",
       "",
       "Written 2026-12-24. His words of that day, 5:35 PM PST: \"The tower in the forge is the same as the spire. Same thing. Fix the lore.\"",
       "Two designs were made for this one building: `../TheForge/TOWER_DUNGEON.md` and part one of `DEEP_PASS.md` and `SECOND_PASS.md` here.",
@@ -984,12 +1019,14 @@
    }
   },
   {
-   "statement": "PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
+   "statement": "PROPOSED (the design pass of 2026-12-24, not read by him): how the answer comes in steps, the three flights, the plain warning before the flight with no return, the hall, the words of the ending screen, and what each of the nine does. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-7]",
    "sources": {
-    "GDEEP:1-5": {
+    "GDEEP:1-7": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
      "text": [
       "# The Gate, the long design: a way out that nobody understands",
+      "",
+      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`../AncientDangers/ANSWERS.md`):** the ship as an initiator that made this world habitable, came in by the gate, or was silenced by an order. Read `../ShipRestoration/START.md` for what the ship is.",
       "",
       "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
       "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",

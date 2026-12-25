@@ -1,6 +1,13 @@
 {
  "page": "ways_to_win.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-25T04:32:59Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "There are many ways to win and many ways off the planet. The gate is only one of them: \"And this is only one way off thenplaaanet. There are many others\". No text calls any way the only way, the way out or the second way. [GANSWERS:5]",
@@ -583,9 +590,9 @@
    }
   },
   {
-   "statement": "The sister ship doubles the clan's ship. She carries no drive that leaves the planet (`the_ship.md`, \"Her sister\"). [SISTER:5-6]",
+   "statement": "The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, \"The sister ship\"). [SISTER:7-8]",
    "sources": {
-    "SISTER:5-6": {
+    "SISTER:7-8": {
      "file": "/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md",
      "text": [
       "fittings: she can be won whole and flown. The drive that takes a ship off this planet was never hers and is not",
@@ -663,12 +670,14 @@
    }
   },
   {
-   "statement": "PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]",
+   "statement": "PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-7]",
    "sources": {
-    "GDEEP:1-5": {
+    "GDEEP:1-7": {
      "file": "/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md",
      "text": [
       "# The Gate, the long design: a way out that nobody understands",
+      "",
+      "> **VOID, his words of 2026-12-24, 8:06 PM PST (`../AncientDangers/ANSWERS.md`):** the ship as an initiator that made this world habitable, came in by the gate, or was silenced by an order. Read `../ShipRestoration/START.md` for what the ship is.",
       "",
       "A design, not a build. Written 2026-12-24 on your card answer of 4:39 PM PST (`WORDS.md`, whole). Nothing here is",
       "built, and no mod or game was changed. The pictures are in `mockups/`; the page to look at first is `look.html`.",

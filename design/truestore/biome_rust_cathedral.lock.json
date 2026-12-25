@@ -1,6 +1,13 @@
 {
  "page": "biome_rust_cathedral.md",
- "repairs": [],
+ "repairs": [
+  {
+   "at": "2026-12-25T04:32:59Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md"
+   ]
+  }
+ ],
  "statements": [
   {
    "statement": "The user's line for it: \"A maze built by minds you'll never meet, still guarded by their machines. Salvage paradise with a temper.\" [DESIGN:41-42]",
@@ -93,7 +100,7 @@
    }
   },
   {
-   "statement": "Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship, which the same people made. [WALK:7] [WALK:12-13]",
+   "statement": "Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship: \"same culture / technology\". [WALK:7] [WALK:12-13]",
    "sources": {
     "WALK:7": {
      "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
@@ -444,12 +451,12 @@
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The player Jawa are tolerated **only because the Utinni vouches for them**",
-      "— and she can vouch because she alone KNOWS it is there: she receives the",
+      "— and the ship can vouch because it alone KNOWS the mind is there: it receives the",
       "dead Rakatan transponder band nobody else listens on, and hears it working",
       "(owner card A1, 2026-09-12: *\"She knows, because she can 'feel' (receive) the",
       "Ratakan transponder working on frequencies no longer used.\"*; the receiver",
       "lore and its bond with the ship: `06_the_ship.md` §The mind);",
-      "it mistrusts even her (\"what is WRONG with you?\") but cannot deny she is of",
+      "it mistrusts even the ship (\"what is WRONG with you?\") but cannot deny that it is of",
       "the empire it once served — so the clan may run its missions against the"
      ]
     }
@@ -461,10 +468,10 @@
     "HISTORY:214-217": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
-      "Her receivers still hear the old Rakatan frequencies: on them the mind under",
-      "the Rust Cathedral is audible to her, and to nobody else (card A1). It makes",
-      "her the usher of the Cathedral's one reveal — the late-game descent under the",
-      "plates, found because she heard it (`cathedral_concealment_arc_spec.md` §5; built as"
+      "The ship's receivers still hear the old Rakatan frequencies: on them the mind",
+      "under the Rust Cathedral is audible to it, and to nobody else (card A1). It makes",
+      "the ship the usher of the Cathedral's one reveal — the late-game descent under the",
+      "plates, found because the ship heard it (`cathedral_concealment_arc_spec.md` §5; built as"
      ]
     }
    }

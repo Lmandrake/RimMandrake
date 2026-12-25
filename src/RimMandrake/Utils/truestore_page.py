@@ -16,10 +16,12 @@ Promises, each with its test in selftest_truestore_page.py:
   * a pin of an unchanged statement whose cited text moved is refused, and the refusal gives the pointer to write;
   * a statement that was added or reworded since the pin is red, and so is a statement that cites nothing;
   * a missing page, lock or source file is never green: a missing source is red, a missing page or lock is exit 2;
-  * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike.
+  * a source in another repo (~/hansolo) is read at that repo's origin/main by check, pin and show alike;
+  * on a page that holds the line HIS_WORDS_ONLY, a statement that does not start PROPOSED, DELEGATED, BUILT or OPEN is
+    red when no line that it cites holds his own words (a quotation, or a ledger or said row that records his words).
 
-What it cannot see: a new ruling written somewhere the page does not cite. It compares text; it does not judge whether
-the statement follows from the text.
+What it cannot see: a quotation that is not his, and a new ruling written somewhere the page does not cite. It compares
+text; it does not judge whether the statement follows from the text.
 """
 import argparse
 import datetime
@@ -32,6 +34,8 @@ import sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 PAGES = "design/truestore"
 POINTER = re.compile(r"\[([A-Z]+):(\d+)(?:-(\d+))?\]")
+HIS_WORDS_ONLY = "Each RULED line on this page cites his own words."
+NOT_RULED = re.compile(r"(PROPOSED|DELEGATED|BUILT|OPEN)\b")
 KEY_ROW = re.compile(r"^\|\s*([A-Z]+)\s*\|\s*`([^`]+)`\s*\|\s*$")
 
 
@@ -122,6 +126,20 @@ def cited(root, keys, pointer, cache, read=None):
     return source, source[first - 1:last]
 
 
+def holds_his_words(path, text):
+    """-> True when the cited `text` holds words of his: a row of a .jsonl store that records them, or a quotation."""
+    if not path.endswith(".jsonl"):
+        return any(mark in line for line in text for mark in '"\u201c')
+    for line in text:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if any(str(row.get(field) or "").strip() for field in ("ownerSaid", "byCard", "words")):
+            return True
+    return False
+
+
 def moved_to(source, text):
     """-> the line number where `text` now stands whole, or None."""
     return next((i + 1 for i in range(len(source) - len(text) + 1) if source[i:i + len(text)] == text), None)
@@ -204,6 +222,7 @@ def findings(page, root=REPO, read=None):
         raise CouldNotLook("the lock cannot be read (%s); pin the page after you read it: truestore_page.py pin %s"
                            % (error, page)) from error
     cache, reds, notes, count = {}, [], [], 0
+    his_words_only = HIS_WORDS_ONLY in "\n".join(read_lines(page))
     for number, text, pointers in statements:
         where = "page line %d" % number
         if not pointers:
@@ -212,6 +231,9 @@ def findings(page, root=REPO, read=None):
         if text not in locked:
             reds.append({"text": "%s was added or reworded since the pin: %s" % (where, text)})
             continue
+        if his_words_only and not NOT_RULED.match(text) and not any(
+                holds_his_words(source["file"], source["text"]) for source in locked[text].values()):
+            reds.append({"text": "%s is RULED, and no cited line holds his own words: %s" % (where, text)})
         for pointer in pointers:
             count += 1
             was = locked[text].get(name(pointer)) or {}

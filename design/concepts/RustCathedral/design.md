@@ -76,11 +76,11 @@ now it's up to neutral."* They have one piece of advice, and the sheet keeps it 
 
 > *"Why have you angered this place? We know what it feels. So will you if you just listen."*
 
-*(Not player-facing.)* The ship has been here before. His ruling of 2026-08-15: the Utinni is a Forsaken ship,
-*"one of the initiators"*, built by the people who built this, and *"the vaults, the Arsenal, the Rust Cathedral —
-these are not somebody's ruins. They are her people's."* Her systems would call the place by its makers' name,
-Archon. Nothing says any of this to a player (there is no talking ship in the first version, by his ruling of the
-same day); it is why bolts stay alive on this hull and on no other.
+*(Not player-facing.)* The ship is Rakatan work, and so is this place: *"same culture / technology"* (his words,
+2026-12-23). Its systems would call the place by its makers' name, Archon. Nothing says any of this to a player; it is why
+bolts stay alive on this hull and on no other. That the ship has been here before, that it was *"one of the initiators"*, and
+that the ruins are *"her people's"* stood here as his ruling of 2026-08-15; no words of his hold them, and they are void
+(`design/truestore/audit_2026-12-24_ship_history.md`).
 
 ## The clock on any stop
 

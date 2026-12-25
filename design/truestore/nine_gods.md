@@ -34,7 +34,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]
 - The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:925]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]
-- The nine judge what the clan adds to the ship, each by his own taste, so they disagree over one stove (`the_ship.md`, "Whose will it is"). [WILL:12]
+- "The gods judge, the Narrator remembers": the nine judge what the clan adds to the ship, each by his own taste. He picked it on 2026-12-24, 3:14 PM PST; the restart of the ship's design may change it (`the_ship.md`, "Whose will it is"). [WILL:12]
 - PROPOSED (halted 2026-12-24, 8:06 PM PST; `the_ship.md`, "Whose will it is"): all nine fear the return of the ship's old core. [WILL:13]
 
 ## Rites and the Council
@@ -48,10 +48,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
 - Leaving a broken thing behind as an offering is allowed, and then it is lost for ever. [SWORDS:107]
 - The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]
-- A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:119-120]
-- All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:104]
-- The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:108]
-- The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:123] [SVISION:140]
+- A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:121-122]
+- All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:106]
+- The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:110]
+- The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:125] [SVISION:140]
 - PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:36-75]
 
 ## The Narrator
@@ -66,10 +66,10 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - He also tells the player the plot, outside the view of the gods as they begin to wake. [SWORDS:43-44]
 - His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]
 - PROPOSED (halted, the same): the ship is his body. Old builder parts heal it, and then he remembers more. He wishes for the old core back, and the game shows only the wish. [WILL:8] [WILL:12-13]
-- The ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
+- PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]
 - As the ship nears the gate he seems to grow more confident, which makes even the player doubt that road, only after it is too late (`the_story.md`, "The gate"). [GWORDS:5]
 - He varies what he calls the Jawa: "strange little creatures was an example of how he talks about them, not a locked in phrasae he uses every time." [NAMES:3-4]
-- His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:74-75]
+- His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:76-77]
 
 ## Keys
 

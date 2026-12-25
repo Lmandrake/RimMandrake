@@ -117,6 +117,40 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("check")[0], 1)
         self.assertEqual(self.run_tool("pin", self.page)[0], 2)
 
+    def test_a_ruled_line_whose_source_holds_no_words_of_his_is_red(self):
+        # 2026-12-24: the ship "that made this world" stood RULED on an agent's paraphrase headed "Owner's ruling"
+        said = os.path.join(self.root, "design", "said.jsonl")
+        with open(said, "w", encoding="utf-8") as f:
+            f.write('{"words": "Six founders."}\n{"text": "an agent wrote this note", "ownerSaid": ""}\n')
+        self.write_lore(["# Lore", "Owner's ruling: six founders.", 'He said: "Nine gods."'])
+        page = """# A page
+
+%s
+
+- The clan has six founders. [LORE:2]
+- The faith has nine gods. [LORE:3]
+- The founders are six. [SAID:1]
+- An agent said so. [SAID:2]
+- One line of two holds his words. [LORE:2] [SAID:1]
+- PROPOSED: the clan has a flag. [LORE:2]
+- BUILT: the clan has a flag. [LORE:2]
+- OPEN, his to design: the flag. [LORE:2]
+
+## Keys
+
+| LORE | `design/lore.md` |
+| SAID | `design/said.jsonl` |
+"""
+        self.write_page(page % truestore_page.HIS_WORDS_ONLY)
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        code, out = self.run_tool("check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("8 statements, 9 pointers, 2 red", out)
+        self.assertIn("no cited line holds his own words: The clan has six founders.", out)
+        self.assertIn("no cited line holds his own words: An agent said so.", out)
+        self.write_page(page % "Each line is a statement.")     # a page that makes no such promise is not held to it
+        self.assertEqual(self.run_tool("check")[0], 0)
+
     def test_a_missing_source_file_is_red(self):
         os.remove(os.path.join(self.root, "design", "lore.md"))
         code, out = self.run_tool("check")

@@ -10,7 +10,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Wonder draws the crew out: beauty offers something worth the approach, and then leaves them exposed when the darkness returns. Shelter stays worth choosing. [DESIGN:79-80]
 - The longer a crew stays, the more often danger comes: close threats and frightening reversals leave fewer peaceful stretches, which is the practical reason to leave. [WORDS:17-18]
 - Its pools hold fish: weird creatures. [WORDS:19]
-- A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. She likes what she is, and wants repair, not a deep redesign. [WORDS:20-22]
+- A wrecked ship lies here. A crew cannot have two ships, but it can strip that one to improve its own, a rich haul; and then it learns that its ship wants only certain parts. "It likes what it is and doesn't want deep redesign. Just repair." [WORDS:20-22]
 - The Dark is ash of the aurora, made over the Auroral Umbra and blown toward the terminator. [UMBRA:93-95]
 - PROPOSED (the design of 2026-11-18): a country of obsidian-black stone, twisted into shapes that no wind carved, is drowned in a darkness that behaves like a substance: it fills the air, pools, parts without warning into pockets of impossibly clear air, and closes again. Light is eaten on its way. The hiding place must be poor, and it must not be permanent. [DESIGN:53-55] [DESIGN:74-75]
 
@@ -27,7 +27,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## Proposed: a country that holds its breath
 
-- PROPOSED (the deep pass of 2026-12-23): stillness and dark are the law of this country, and everything that lives here keeps it. Between gusts nothing moves, sounds or shines more than it must; in the gust everything feeds, moves and shines at once. Whatever breaks the law between gusts is found: by the hunters at the edge of a light, by the hunters that follow a tremor, by the Empire's probe, and at last by the reason for the law, one animal as large as a ridge, asleep at the bottom of the deepest place. [DEEP:38-45]
+- PROPOSED (the deep pass of 2026-12-23): stillness and dark are the law of this country, and everything that lives here keeps it. Between gusts nothing moves, sounds or shines more than it must; in the gust everything feeds, moves and shines at once. Whatever breaks the law between gusts is found: by the hunters at the edge of a light, by the hunters that follow a tremor, by the Empire's probe, and at last by the reason for the law, one animal as large as a ridge, asleep at the bottom of the deepest place. [DEEP:46-53]
 
 ## Keys
 

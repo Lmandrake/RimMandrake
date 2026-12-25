@@ -73,7 +73,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - The Reclamation, the Cathedral's strike on the War Lab, the crater of the lake and the end of the Tibanna plot are climaxes. The game goes on after each of them. [CAMPAIGN:92-94]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
-- The sister ship doubles the clan's ship. She carries no drive that leaves the planet (`the_ship.md`, "Her sister"). [SISTER:5-6]
+- The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, "The sister ship"). [SISTER:7-8]
 
 ## How his word stands on each way
 
@@ -81,7 +81,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - His ruling of 2026-08-06, written down by an agent, few words quoted: the Hutt ledger, the droid army, the grand coalition. The record was lost from the lore pages on 2026-08-26 and was found again on 2026-12-24. [PATHS:5-7]
 - His card of 2026-08-30: no god wins the hull. The conditions that earn it are the text that he ruled on. [REVIEW:33] [GODS:925]
 - An approved design, with no ending written: humble survival. [GODS:925]
-- PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-5]
+- PROPOSED: the steps of the gate road, its three flights and its hall. The design is `/home/mandrake/hansolo/concepts/TheGate/DEEP_PASS.md`. [GDEEP:1-7]
 
 ## Keys
 
