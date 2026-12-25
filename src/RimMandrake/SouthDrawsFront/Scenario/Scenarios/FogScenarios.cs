@@ -336,6 +336,21 @@ public static partial class Scenarios
             Check("the rock beside the tree is mined away: in the same frame its light correction is gone", before == 1 && after == 0, before + " before, " + after + " after");
         }
 
+        {   // Light changes in a neighbouring section outside the tree's picture (by more than one cell) but within its light reach.
+            var g = new Grove().Rock(40, 49, 50, 62, false);
+            g.Tree(50, 52, 9f);
+            g.Frame();
+            float before = GameLight(g.map, 46.31f, 52.17f) * g.Relit(46.31f, 52.17f, 1f);
+            for (int x = 40; x <= 49; x++)
+                for (int z = 45; z <= 49; z++)
+                    g.map.roofGrid.roofs[z * 100 + x] = new RoofDef();
+            CrownsOverFog.LightPostfix(new Section { map = g.map, botLeft = new IntVec3(34, 0, 34) });
+            g.Frame();
+            float after = GameLight(g.map, 46.31f, 52.17f) * g.Relit(46.31f, 52.17f, 1f);
+            Check("a roof built in a neighbouring section within reach shades the crown in the same frame",
+                before > 0.97f && Math.Abs(after - (1f - 100f / 255f)) < 0.03f, before + " before, " + after + " after");
+        }
+
         {   // A roof the player built is no mountain, and a tree under the mountain's own roof keeps its shade.
             var g = new Grove();
             for (int x = 45; x <= 55; x++) for (int z = 53; z <= 57; z++) g.map.roofGrid.roofs[z * 100 + x] = new RoofDef();

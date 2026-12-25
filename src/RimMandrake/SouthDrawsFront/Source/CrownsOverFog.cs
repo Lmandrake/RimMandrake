@@ -28,6 +28,7 @@ namespace RimMandrake.SouthDrawsFront
         internal class Parts
         {
             public bool maskStale = true, lightStale = true;
+            public int lightReach;
             public readonly Layer mask = new Layer(), light = new Layer();
         }
 
@@ -74,10 +75,13 @@ namespace RimMandrake.SouthDrawsFront
             float x0 = section.botLeft.x - 1f, z0 = section.botLeft.z - 1f, x1 = x0 + Section.Size + 2f, z1 = z0 + Section.Size + 2f;
             foreach (SectionQuads s in all)
             {
-                if (s == null || s.x0 >= x1 || s.x1 <= x0 || s.z0 >= z1 || s.z1 <= z0)
+                if (s == null)
+                    continue;
+                int m = s.parts.lightReach;
+                if (s.x0 - m >= x1 || s.x1 + m <= x0 || s.z0 - m >= z1 || s.z1 + m <= z0)
                     continue;
                 s.parts.lightStale = true;
-                if (fog)
+                if (fog && s.x0 < x1 && s.x1 > x0 && s.z0 < z1 && s.z1 > z0)
                     s.parts.maskStale = true;
             }
         }
@@ -315,7 +319,9 @@ namespace RimMandrake.SouthDrawsFront
 
         private static void BuildLight(Map map, SectionQuads s)
         {
-            if (Region(map, s, false, Reach(s)))
+            int reach = Reach(s);
+            s.parts.lightReach = reach;
+            if (Region(map, s, false, reach))
             {
                 bool corners = false;
                 foreach (Quad q in s.quads)
