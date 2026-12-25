@@ -376,13 +376,26 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
         f.read_published, f.time.sleep = real
 
 
+def t_a_read_with_wait_never_retries_a_mod_off_the_advancing_list():
+    """The danger: the same endless wait on the one-mod rule. On 2026-12-25 the read of f04cc095085a (Stillsand, not on the
+    advancing list) looped 55 minutes, every try refused by the same rule. A reader with no room beside it is still waited for."""
+    f = FR()
+    rule = "NOT ADVANCING: Stillsand is not on the advancing list"
+    every = f.no_reader(["Codex: " + rule, "Gemini: " + rule, "Claude: " + rule])
+    assert isinstance(every, f.beside.Stopped) and rule in str(every), "all three refused by the rule is a stop: %r" % every
+    room = f.no_reader(["Codex: no room above its line", "Gemini: " + rule, "Claude: " + rule])
+    assert not isinstance(room, f.beside.Stopped), "a reader with no room is waited for: %r" % room
+    assert not isinstance(f.no_reader([]), f.beside.Stopped), "no cause at all is no stop"
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
              t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
              t_a_read_with_wait_never_retries_a_packet_over_the_cap,
-             t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod]
+             t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod,
+             t_a_read_with_wait_never_retries_a_mod_off_the_advancing_list]
     for t in tests:
         try:
             t()

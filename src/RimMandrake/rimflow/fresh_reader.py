@@ -346,6 +346,13 @@ def completed_paths(root, sha, paths):
 
 
 NO_READER = "none of the three readers could look -- "
+
+
+def no_reader(reasons):
+    """The refusal that names every reader's cause. When the one-mod rule refuses all of them (the mod is not on the advancing
+    list), it is Stopped: no wait lifts that, so `read --wait` ends at once in place of asking every minute."""
+    kind = beside.Stopped if reasons and all("NOT ADVANCING:" in r for r in reasons) else beside.CouldNotLook
+    return kind(NO_READER + "; ".join(reasons))
 PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read; Claude
 #                                         when neither can (a read with no reader left is COULD NOT LOOK with three causes)
 
@@ -545,10 +552,10 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
                 if G.carried_host(route.get("machine")):
                     who["machine"] = route["machine"]
             return session, verdict, who
-        raise beside.CouldNotLook(NO_READER + "; ".join(reasons))
+        raise no_reader(reasons)
 
     if all(route is False for route in routes.values()) and len(routes) == len(PROVIDERS):
-        raise beside.CouldNotLook(NO_READER + "; ".join(reasons))
+        raise no_reader(reasons)
     repair_fn = rfx.get("repair") or (lambda records: repair_for(root, store, records, hand=hand))
     directory = beside.read_fix(root, store, full, owed, reader_fn, repair=repair_fn)
     print("Fresh read complete: %s" % directory)

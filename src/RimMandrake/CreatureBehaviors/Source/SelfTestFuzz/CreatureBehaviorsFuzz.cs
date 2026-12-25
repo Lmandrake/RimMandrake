@@ -580,6 +580,19 @@ namespace RimMandrake.CreatureBehaviors.FuzzSelfTest
         // RM_SandSwimKernel.WakeTroughOffsets (STILLSAND_SAND_SWIM_REMAINDER_1 §1). Every step in the
         // 7x7 neighbourhood is swept exhaustively at fixed sizes, then seeded random sizes.
         public static long WakeCells;
+        /// <summary>A cave's keeper on rock bites (71 blows were held back live, 2026-12-25); inside an act, under the sand or on
+        /// its swim ground the act decides.</summary>
+        static string WalkerTable()
+        {
+            for (int m = 0; m < 8; m++)
+            {
+                bool act = (m & 1) != 0, under = (m & 2) != 0, ground = (m & 4) != 0;
+                Cases++;
+                if (RM_SandSwimKernel.FightsAsWalker(act, under, ground) != (m == 0)) return $"FightsAsWalker(act {act}, submerged {under}, on swim ground {ground})";
+            }
+            return null;
+        }
+
         static string WakeCase(int dx, int dz, float size)
         {
             Cases++;
@@ -610,6 +623,8 @@ namespace RimMandrake.CreatureBehaviors.FuzzSelfTest
         {
             var fails = new List<string>();
             float[] sizes = { 0f, 0.2f, 0.49f, 0.5f, 1f, 2.49f, 2.5f, 4f, 12f };
+            string walker = WalkerTable();
+            if (walker != null) fails.Add("walker: " + walker);
             for (int dx = -3; dx <= 3; dx++)
                 for (int dz = -3; dz <= 3; dz++)
                     foreach (float sz in sizes)

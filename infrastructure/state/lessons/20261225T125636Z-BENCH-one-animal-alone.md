@@ -1,0 +1,2 @@
+A live check of one animal's bite must hold that animal alone. In the Stillsand cave check a colonist was bitten and the check passed, but the bites were the other tenants'; the drazzik itself held back 71 blows (RM_SandSwimMeleeGate.State meleeBlocked). Remove the other animals first and read the gate's own counter. Evidence: tools/live_037.py scene keeper, ArchSmall, 2026-12-25 4:45 AM PST.
+home: live-debugging-proof-harness
