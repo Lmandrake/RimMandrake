@@ -74,7 +74,7 @@ Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor 
 
 - Model Direct Sun as one planet-wide heat load feeding vanilla felt temperature and vanilla Heatstroke (no new hediff): `felt heat = 55 °C * sin(sun elevation) * weather sun factor * strength dial`.
 - Derive sun elevation solely from the map tile's position on the planet (fixed sun position on Utinni; on a day/night world, follow the clock or switch Direct Sun off). Never vary sun strength or shade by BiomeDef field, heat kind, or per-biome number.
-- The altitude of the map's tile makes Direct Sun a little stronger, by one formula for every tile of the planet. A cloud that opens (the Contagion's Burn) only lets Direct Sun through: it has no harm of its own. Enforcement: none yet, the Contagion build that makes this change brings the test (HanSolo run Contagion-20261222T180407Z).
+- The altitude of the map's tile makes Direct Sun a little stronger, by one formula for every tile of the planet. A cloud that opens (the Contagion's Burn) only lets Direct Sun through: it has no harm of its own.
 - Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`.
 - Shade gear is parasols and roof structures (a tent is any quick roof); the standing sun shield is not a shade item.
 - Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never reduces ambient air temperature.
@@ -84,6 +84,8 @@ Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor 
 - Scope: Direct Sun, Baroque Biomes, and all biome defs and patches under `src/`.
 - Checked by: no BiomeDef or patch under `src/` carries `heatKind`, `heatOffsetC`, or any per-biome sun field; equal-elevation selftest across biomes.
 - Root line: `CLAUDE.md` §Direct Sun — one model, a pure function of geometry.
+
+Enforcement: none, no program reads this whole section; the selftest that §Checked by names covers the biome fields, and the altitude test comes with the Contagion build of HanSolo run Contagion-20261222T180407Z
 
 ## Every DLC is assumed
 
