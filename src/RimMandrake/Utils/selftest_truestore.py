@@ -241,6 +241,23 @@ def t_a_source_in_another_repo_is_read_at_its_origin_main():
     chk(day() == (2, "could not look"), "a machine without the other repo could not look: neither green nor red")
 
 
+def t_a_ruled_line_whose_source_holds_no_words_of_his_is_red():
+    # 2026-12-24: an agent's history of the ship stood RULED for four months. This is the daily check's view of the rule;
+    # selftest_truestore_page.py holds the marks and the ledger rows
+    root, out = tempfile.mkdtemp(dir=TMP.name), tempfile.mkdtemp(dir=TMP.name)
+    write(root, "design/lore.md", "Owner's ruling: six founders.\nHe said: \"Nine gods.\"\n")
+    full = write(root, JAWA, "# A page\n\n%s\n\n- The clan has six founders. [LORE:1]\n- Nine gods. [LORE:2]\n\n## Keys\n\n"
+                             "| key | file |\n|---|---|\n| LORE | `design/lore.md` |\n" % TP.HIS_WORDS_ONLY)
+    TP.pin(full, root)
+    quiet(TS.daily, root, out, os.path.join(out, "log.md"))
+    with open(os.path.join(out, "log.md"), encoding="utf-8") as fh:
+        log = fh.read()
+    chk("no cited line holds his own words: The clan has six founders." in log, "the paraphrase is told: %s" % log)
+    chk("his own words: Nine gods" not in log, "the line with his quotation is not told")
+    chk(TP.HIS_WORDS_ONLY in "\n".join(TP.read_lines(os.path.join(TP.REPO, "design/truestore/the_ship.md"))),
+        "the ship's page is held to the rule")
+
+
 def t_a_landing_that_changes_a_cited_line_warns():
     import publish as P
     root = tree()
@@ -550,6 +567,7 @@ def main():
                t_a_red_page_says_so_in_the_brief, t_a_launch_never_fails_on_the_pages,
                t_one_log_line_for_a_changed_source, t_a_page_that_cannot_be_read_is_told,
                t_a_source_in_another_repo_is_read_at_its_origin_main,
+               t_a_ruled_line_whose_source_holds_no_words_of_his_is_red,
                t_a_landing_that_changes_a_cited_line_warns, t_the_worker_s_answer_is_kept,
                t_the_form_check_asks_for_the_line, t_a_repair_is_counted_when_a_red_page_is_pinned,
                t_one_command_prints_both_counts,
