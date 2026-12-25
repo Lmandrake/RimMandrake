@@ -22,6 +22,10 @@ His three pictures: `design/RimStarWars/canon_references/jawa/his_home_1_plank_a
 "from this image I take the concept of storage as actual piles: sorted piles that graphically show what's in them but are otherwise just mounds or piles. Good concept."
 The picture: `design/pre_design_concepts/pictures/jawa_sorted_pile_fan_ai_picture.png`. It is AI-made fan art from a video: his source for the idea of piles, never a canon reference.
 
+## His fourth message (Dec 25 2026, 12:38 PM PST)
+"Trading booths clearly are a thing. Cloth sprawled out with many possibilities laid out upon them, also an image for a workspace area. Dirty is not considered bad, clearly. [For that last idea, it's a whole mod storage concept: organized chaos, the art of storage piles!]"
+The picture: `design/pre_design_concepts/pictures/jawa_trading_cloth_fan_ai_picture.png` (AI-made fan art: a source of the idea, never a canon reference). The piles left this file for `design/pre_design_concepts/organized_chaos_storage_piles.md`.
+
 ## Lore found the same day (web search; the book itself was not read)
 - "Only a small amount of the crawler was used for the crew, and Jawas often slept six in a cabin the size of an average humanoid's closet": the article Digger crawler of Wookieepedia, as a search gave it. The article's footnotes cite the book *Star Wars: Complete Cross-Sections*. Legends, not current canon.
 - The same article: half of a clan stays in its village or desert fortress, and half lives in the sandcrawler.
@@ -42,3 +46,5 @@ The picture: `design/pre_design_concepts/pictures/jawa_sorted_pile_fan_ai_pictur
 - Living: one good chair that all fight over; a stew pot that is never empty; robe hooks; a hem post that records a child's growth; a drip pipe; a haggling mat; a scent post.
 - Working: one-tile tinker nook; wall of drawers; ceiling nets for storage; a throw-chute from room to room; speaking tubes; a droid crib; a lookout slit.
 - Piles, the Conductor's proposal: one pile takes one kind of goods; its picture is built from what lies in it and grows from a scatter to a mound; the finest piece sits on top; a pile holds more than a shelf and costs nothing to build, but the deep goods take longer to dig out; Jawas re-sort and argue where a thing belongs; a slide of parts when a pile is too full.
+- Trading cloth, the Conductor's proposal: a cloth is unrolled on the ground, real goods of the colony lie on it, a visitor walks up and haggles; it rolls up in a moment with everything in it when danger comes; hanging banners in Jawa writing name the wares. A work cloth is the same thing for a job: the parts of the thing being repaired lie spread out, so a half-done job can be seen.
+- Dirt: a Jawa minds no dirt of his own trade (dust, oil, rust, scraps); a scrubbed room feels like nobody lives there. Rot, blood and vomit still count as filth.
