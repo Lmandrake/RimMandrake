@@ -9,6 +9,7 @@ operations of its Patches on those rocks.   Exit 0 = clean.
 import glob
 import os
 import sys
+import tempfile
 
 from lxml import etree as E
 
@@ -24,8 +25,15 @@ def load(patches):
             if op.get("Class") not in ("PatchOperationAdd", "PatchOperationReplace") or op.find("value") is None:
                 continue
             for node in doc.getroottree().xpath("/" + op.findtext("xpath").strip().lstrip("/")):
+                val = E.fromstring(E.tostring(op.find("value")))
                 if op.get("Class") == "PatchOperationAdd":
-                    node.extend(E.fromstring(E.tostring(op.find("value"))))
+                    node.extend(val)
+                else:
+                    parent = node.getparent()
+                    if parent is not None:
+                        for child in list(val):
+                            node.addprevious(child)
+                        parent.remove(node)
     return doc
 
 
@@ -44,13 +52,47 @@ def bad(doc):
                          if not field(d, "building/mineableThing") and field(d, "building/mineablePreventMeteorite") != "true")
 
 
+def check_replace(patches):
+    """Regression check: PatchOperationReplace replaces matched nodes (both breaking and fixing)."""
+    def write(path, xpath, value):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(
+                '<Patch><Operation Class="PatchOperationReplace">'
+                "<xpath>%s</xpath><value>%s</value>"
+                "</Operation></Patch>\n" % (xpath, value)
+            )
+        return path
+
+    with tempfile.TemporaryDirectory() as tmp:
+        reopen = write(
+            os.path.join(tmp, "reopen.xml"),
+            'Defs/ThingDef[defName="KOTOR_MineableJunk"]/building/mineablePreventMeteorite',
+            "<mineablePreventMeteorite>false</mineablePreventMeteorite>",
+        )
+        reclose = write(
+            os.path.join(tmp, "reclose.xml"),
+            'Defs/ThingDef[defName="KOTOR_MineableJunk"]/building/mineablePreventMeteorite',
+            "<mineablePreventMeteorite>true</mineablePreventMeteorite>",
+        )
+        clear_ore = write(
+            os.path.join(tmp, "clear_ore.xml"),
+            'Defs/ThingDef[defName="KOTOR_MineableCortosis"]/building/mineableThing',
+            "<mineableThing/>",
+        )
+        _, reopened = bad(load(patches + [reopen]))
+        _, reclosed = bad(load(patches + [reopen, reclose]))
+        _, cleared = bad(load(patches + [clear_ore]))
+    return reopened == ["KOTOR_MineableJunk"] and not reclosed and cleared == ["KOTOR_MineableCortosis"]
+
+
 def main():
     patches = sorted(glob.glob(os.path.join(HERE, "Patches", "*.xml")))
     rocks, broken = bad(load(patches))
     _, planted = bad(load([p for p in patches if not p.endswith("RSW_OrelessRocksNoMeteorite.xml")]))
-    ok = len(rocks) >= 20 and not broken and len(planted) >= 10
-    print("%s  %d resource rocks; without an ore and still open to a meteorite: %s; without the patch the check names %d"
-          % ("ok  " if ok else "FAIL", len(rocks), broken or "none", len(planted)))
+    replace_ok = check_replace(patches)
+    ok = len(rocks) >= 20 and not broken and len(planted) >= 10 and replace_ok
+    print("%s  %d resource rocks; without an ore and still open to a meteorite: %s; without the patch the check names %d; replace check: %s"
+          % ("ok  " if ok else "FAIL", len(rocks), broken or "none", len(planted), "ok" if replace_ok else "FAIL"))
     return 0 if ok else 1
 
 
