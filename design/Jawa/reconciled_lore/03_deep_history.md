@@ -60,7 +60,7 @@ player-facing text shows what the slime does and never states that it is a weapo
 
 ## The Doctrine of the Unwritten [owner 2026-09-04]
 
-The Assailant did not defeat armies; it defeated *records* — it was built to
+The Assailant defeated armies, and it defeated *records* too — it was built to
 read, to infest datastores, replay authentication, speak in the voices of the
 dead. So the Rakata burned their own libraries and adopted the **Doctrine of
 the Unwritten**: nothing stored, nothing indexed, nothing machine-readable.

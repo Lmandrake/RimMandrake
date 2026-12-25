@@ -6,6 +6,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "Poisoned forever, mad beasts, silent guns. Everyone calls it cursed, and everyone who scavenges here learns why." [DESIGN:49-50]
 - Warscar is the last stand that defended the Rust Cathedral. What remains there still serves the Cathedral's mind and its Rakatan masters. [HISTORY:205-206]
+- It is a biome of many tiles on the world map, not one place. Whatever is made for it must hold on every tile. [SAID:1659]
+- The enemy here is known: the Assailants, a bioweapon that attacked the planet from the night side to the day side, took over all flesh, and made battle flesh as powerful as the mechanoids of the Rakatan defenders. It took their embankments and everything else. [SAID:1659]
 - The reason to come is the story of radiation that seeps in, and of fabulous technology too. [WORDS:9-10]
 - The colour of its pools is not life: it is reaction and acid. [WORDS:11]
 - The signature is the mark: the curse that everyone who scavenges here learns. It builds with the time spent here. [DESIGN:523-524]

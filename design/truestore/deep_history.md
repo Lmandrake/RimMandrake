@@ -17,6 +17,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Because the enemy's works rotted, the ancient salvage that can be found is Rakatan. [HIST:31-32]
 - The Assailant never becomes sympathetic. The point is that something could do this to the Rakata. [HIST:35-36]
 - Its weapon was flesh that copies itself, and the weapon still runs: held in breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]
+- The weapon attacked the planet from the night side to the day side. It took over all flesh and made battle flesh as powerful as the mechanoids of the Rakatan defenders. [SAID:1659]
+- The Assailants turned into the Contagion, the Rot and the horrors of the night side. [SAID:1662]
+- The flesh creatures that the Anomaly expansion brings are, in our game, weakened, pathetic versions of the Assailant, met in the ancient dangers. [SAID:1663]
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
@@ -26,7 +29,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## The Doctrine of the Unwritten
 
-- The Assailant did not beat armies; it beat records. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:63-66]
+- The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:63-66]
 - Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:67-72]
 - The world itself is therefore the archive, read back one piece at a time. [HIST:73-74]
 - All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:76-79]
@@ -99,6 +102,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | ARCS | `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` |
 | THAW | `design/Jawa/worldbuilding/vault_thaw_quest_family.md` |
 | CANON | `infrastructure/state/canon.yml` |
+| SAID | `infrastructure/state/said/said.jsonl` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | FACTIONS | `design/Jawa/reconciled_lore/04_factions.md` |
 | MECH | `design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md` |
