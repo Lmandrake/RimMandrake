@@ -79,6 +79,19 @@ def t_an_ok_form_starts_nothing():
     check(RFR.HEAD not in log, "no FORM REPAIR words on the line of an OK form")
 
 
+def t_a_form_whose_faults_are_all_wording_starts_nothing():
+    wording = GOOD.replace("SUMMARY: The census page", "SUMMARY: You should read the census page. The census page")
+    kicks = []
+    rec, log, unit, steps = finish_with("formwording", wording, kicks)
+    p = rec.get("form_repair") or {}
+    check(not kicks and p.get("act") == "none" and not p.get("second") and "LANGUAGE" in str(p.get("faults")),
+          "a RESULT whose only fault is wording starts no run (%s, %d kicks)" % (p, len(kicks)))
+    check("RESULT FORM: 1 fault" in log and "not resumed" in log, "the fault stays said on the line (%r)" % log[-400:])
+    kicks = []
+    rec, log, unit, steps = finish_with("formmixed", wording.replace("STATUS: DONE", "STATUS: FINISHED"), kicks)
+    check(len(kicks) == 1, "a missing fact beside a wording fault still resumes (%d kicks)" % len(kicks))
+
+
 def t_the_second_faulty_form_is_logged_and_not_resumed():
     kicks = []
     rec, log, unit, steps = finish_with("formsecond", BAD, kicks, rec_over={"form_repair_of": "rm-detached-first"})

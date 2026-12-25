@@ -13,6 +13,8 @@ Now detached_helper.finish asks `decide`:
     `<unit>-form` (`kick`); the step (`run`) resumes the run's own session with the fault list and the REPAIR command.
   - the resumed run (its record has `form_repair_of`) whose form is faulty again is logged on the Conductor's line
     and not resumed: there is no third run.
+  - a form of which no fault needs its writer (job_result.needs_the_writer: wording, an empty key) is not resumed: the
+    repair would add no fact, and the readers read the result as it stands.
   - an OK form, a form NOT READ (no template line at all, or the check broke) and a run that did not end by itself
     are not resumed.
 A run whose work a left-open continuation carries on is not resumed for its form: the continuation writes the RESULT
@@ -36,6 +38,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import detached_helper as DH  # noqa: E402
+import job_result as JR  # noqa: E402
 
 HEAD = "FORM REPAIR: "
 FAMILY = "result_form_repair"
@@ -58,6 +61,8 @@ def decide(rec, st, form_line, faults, capped=False, restart=""):
     if not faulty(form_line):
         return None
     plan = {"form": str(form_line), "faults": [str(f) for f in (faults or [])]}
+    if plan["faults"] and not any(JR.needs_the_writer(f) for f in plan["faults"]):
+        return dict(plan, act="none", why="a reader reads each fault as it stands: a repair adds no fact")
     if rec.get("form_repair_of"):
         return dict(plan, act="none", second=True,
                     why="the second faulty form: this run is the form repair of %s; logged, not resumed"
@@ -102,7 +107,8 @@ def brief(rec, plan):
         "Your clone may be a new clone: when `Transient/RESULT.md` is absent there, write it whole." % TEMPLATE,
         "- Run the REPAIR command until it prints no fault, then give the same text as your final message.",
         "- Change no code, data, art or ledger record, publish nothing and start no other work. A fact you do not know "
-        "now is written as the template says for a reading you could not take; never invent one.",
+        "now is written as the template says for a reading you could not take; never invent one, and never invent a test: a "
+        "job that changed no code writes `ACCEPTANCE: %s`." % JR.ACCEPTANCE_NONE,
         "- The launcher checks the form once more when this resume ends. A second faulty form goes to the Conductor's "
         "line and is not resumed.",
     ]) + "\n"

@@ -29,7 +29,8 @@ template by hand from this page.
 The job writes the block below as the file `RESULT.md` in its job folder. A Gemini job also copies the block
 into `DONE.md`. The same block is the job's last message. Each key is at the start of its line, in capitals,
 with a colon. A key that has several values repeats on several lines. A key with nothing to say has the value
-`none`; no key is left out.
+`none`, or `none, <reason>`; no key is left out. `ACCEPTANCE` of a `DONE` job is the one key whose `none` needs the
+reason and a job that changed no code (§What each line is for).
 
 ```
 RESULT: <ticket id>
@@ -37,6 +38,7 @@ STATUS: DONE | LEFT OPEN | BLOCKED
 SUMMARY: <one sentence: what is different now for the user of the pipeline>
 LANDED: <sha on origin/main> | none
 ACCEPTANCE: <the exact command> | RED at <sha or "before the change"> | GREEN at <sha>
+            or, for a job that changed no code: none, <why a job that changed no code has no test>
 UNIT: <test file>::<test name> | <the promise that the test decides> | RED FIRST: yes | no, <why>
 STAYS GREEN: <test file>::<test name> | <the correct case that must not go red>
 PROMISE PAGE: <path of the boundary page> | <count of promises added>
@@ -65,20 +67,26 @@ writes stands alone): a result stands alone, for another program and for a perso
 - The job runs the binding-language check on the free text of its result before the job ends:
   `python3 src/RimMandrake/Utils/guiding_prose.py check <file>`. `job_result.py check` runs the same check. The
   job repairs each fault that the check returns, in the same run.
-- No reader refuses a result for a fault of language.
+- No reader refuses a result for a fault of language, and no run is resumed for one.
 - A worker whose brief names Truestore pages adds one line for each fact that a page did not hold: `TRUESTORE PAGE: <page> | NOT
   THERE: <the fact>`, or `TRUESTORE PAGE: <page> | NOT THERE: nothing`. The line is no key of the template: a worker with no
   page writes none (`src/RimMandrake/Utils/truestore.py`).
 
 ## What each line is for
 
-- `STATUS` has three values and no others. `DONE`: the acceptance command is green on origin/main. `LEFT OPEN`:
+- `STATUS` has three values and no others. `DONE`: the acceptance command is green on origin/main, or the job changed no
+  code and `ACCEPTANCE` says `none, <reason>`. `LEFT OPEN`:
   the job set the work down; `NEXT` names the next step. `BLOCKED`: something outside the job stops the work;
   `NEXT` names what and who.
 - `LANDED` names a sha that stands on origin/main. `job_result.py check` fetches origin and fails a sha that is not
   on origin/main, or that a later revert takes back (a tip-check eject) when no later commit takes that revert back.
   After an eject, write the sha of the commit that landed the change again, or `LANDED: none` with `STATUS: LEFT OPEN`.
 - `ACCEPTANCE` carries both readings, red and green. One green reading alone shows nothing about the change.
+  A job that changed no code (it read bars in a game, wrote a page, or changed records, text, art or data) writes
+  `ACCEPTANCE: none, <reason>` and invents no test: a `git grep` of the job's own ledger line proves nothing.
+  `job_result.py` looks for code files in each `LANDED` commit and among the files that the `CHANGED` lines name. One code
+  file refuses the `none`. A job in another repository (HanSolo) names each changed file, with its
+  extension, on a `CHANGED` line: a `CHANGED` line that names no file refuses the `none` too.
 - `UNIT` has one line for each promise. The test has the same name as the promise on the boundary page.
 - `STAYS GREEN` names at least one correct case that the new check must leave alone. A check that only goes red
   is not yet a good check.

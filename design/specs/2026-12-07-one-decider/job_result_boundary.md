@@ -5,7 +5,8 @@ Design: `result_template.md`, `records_stand_alone_boundary.md`, and `tickets.md
 
 Code: `src/RimMandrake/rimflow/job_result.py` (`check_text`, `check_file`, `check_landed`, `read_text`, `read_file`,
 `read_for_end`, `classify_reading`, `_end_source`, `format_evidence`, `parse_evidence`, `end_reading`, `end_faults`,
-`main`), `src/RimMandrake/rimflow/whole_jobs.py` (`job_prompt`, `local_result_reading`, `result_reading`, `record_end`,
+`none_reason`, `no_code_reading`, `needs_the_writer`, `main`),
+`src/RimMandrake/rimflow/whole_jobs.py` (`job_prompt`, `local_result_reading`, `result_reading`, `record_end`,
 `main` `read-result`), `src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`, `DIRECT_FOOTER`, `write_end_record`,
 `finish`, `form_repair_plan`, `form_repair_line`, `form_repair_start`, `form_repair_carried`),
 `src/RimMandrake/rimflow/result_form_repair.py` (`decide`, `line`, `brief`, `step_argv`, `kick`, `run`, `main`),
@@ -23,7 +24,8 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
   repair, and exits 1. A complete, valid file exits 0. The check also fetches origin and reads each sha of a `LANDED`
   line against `origin/main`. `--repo <clone>` names the clone, defaulting to the clone that holds `job_result.py`.
   When the only fault is a reading that could not be taken (a failed fetch or git read), `check` prints
-  `NOT READ LANDED ...` and exits 3, never 0.
+  `NOT READ LANDED ...` and exits 3, never 0. For an `ACCEPTANCE: none` of a `DONE` job, the `OK` line also says what
+  `no_code_reading` read (`; ACCEPTANCE none: ...`).
 - `python3 src/RimMandrake/rimflow/job_result.py read <file> [--classify]`: prints the 17 template fields as one JSON
   object on stdout and exits 0. Missing or empty fields read `COULD NOT LOOK`. Repeated keys read as a JSON array of
   strings. With `--classify`, each field returns its reading class (`not-read` or `value`) and cause. `read` never
@@ -38,7 +40,9 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
   parsed fields to the hand-off record's `evidence` (`result_fields: <json>`). Neither end step ever refuses a hand-off
   record for missing or malformed template fields.
 - `job_result.end_reading` is the launcher's check of the result form at the joint. `end_reading` runs `check_text`
-  with no `LANDED` fetch and refuses nothing. The line reads `RESULT FORM: OK (<where>)`,
+  with no `LANDED` fetch and refuses nothing. The line reads `RESULT FORM: OK (<where>)` (and `; ACCEPTANCE none: <what
+  was read>` for an `ACCEPTANCE: none` of a `DONE` job; the commits are read in the clone that holds the result file, else
+  in the clone of `job_result.py`),
   `RESULT FORM: <n> fault[s] (<where>): <fault heads>[ and <m> more]; repair: <command>` (singular `1 fault`; up to
   `END_FORM_FAULTS_SHOWN = 3` fault heads), or `RESULT FORM: NOT READ: <plain cause>`.
   - `detached_helper.finish` checks `Transient/RESULT.md` or `RESULT.md` in the clone, else the run's last message
@@ -65,6 +69,11 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
   reports `NOT READ` instead of silently passing; readers (`read`, `record_end`, `write_end_record`) still proceed.
 - **Semantic or factual truth of free text.** `job_result.py check` verifies template shape, fixed lists,
   `origin/main` ancestry of `LANDED`, and binding language, not whether prose claims match actual code behavior.
+- **A code change that the result does not name.** `no_code_reading` reads the commits on the `LANDED` lines and the files
+  on the `CHANGED` lines. A job that changed code in another repository, or in a commit that no `LANDED` line names, and
+  names that code on no line, passes with `ACCEPTANCE: none, <reason>`. The `OK` line then says that the reading rests on
+  the job's word. Code is what `direct_line.code_paths` calls code, and a door script (`./publish`, a git hook); a def or
+  a patch (`.xml`) is data, by the owner's card "Code yes, the rest no".
 
 ## Switch
 
@@ -111,8 +120,30 @@ launchers, and forked overlapping steps. No separate simulator is needed.
 - **check_accepts_none_as_a_value.** Keys with nothing to say (`LANDED`, `SWITCH`, `LIVE`, `NOT SEEN LIVE`, `UNTESTED`,
   `DIFFERENT FROM THE TICKET`, `UNIT`, `STAYS GREEN`, `PROMISE PAGE`, `CHANGED`, `IF IT BREAKS`) accept the literal
   value `none` and stay green. `NEXT: none` is accepted when `STATUS` is `DONE` and rejected when `STATUS` is
-  `LEFT OPEN` or `BLOCKED`. `ACCEPTANCE: none` is accepted when `STATUS` is `LEFT OPEN` or `BLOCKED` and rejected when
-  `STATUS` is `DONE`. `RESULT`, `STATUS`, `SUMMARY`, and `FRESH READ` (`NEVER_NONE_KEYS`) never accept `none`.
+  `LEFT OPEN` or `BLOCKED`. `ACCEPTANCE: none` is accepted when `STATUS` is `LEFT OPEN` or `BLOCKED`; for `DONE`, see
+  acceptance_none_needs_a_reason_and_no_code_change. `RESULT`, `STATUS`,
+  `SUMMARY`, and `FRESH READ` (`NEVER_NONE_KEYS`) never accept `none`.
+- **acceptance_none_needs_a_reason_and_no_code_change.** For a `DONE` job, `ACCEPTANCE: none, <reason>` is valid when
+  every readable commit on the `LANDED` lines changes no code (a ledger, state, text, art or data commit) and no
+  `CHANGED` line names a code file. A commit that adds, changes or deletes a code file or a door script
+  (`./publish`, a git hook) keeps the refusal, with or without a reason, and the fault names the commit and the file. A bare `none`, or a reason that is a
+  placeholder, gets one repair that shows both valid forms. At the end step, a bare `none` is no fault when at least one
+  commit was read and none changes code: the program settles it, says so on the `OK` line, and starts no run. A commit
+  that the end step cannot read is named `NOT READ` on that line, and never settles a bare `none`. (Real record:
+  rm-detached-bench-rimmandrake-inhabited-review-001-its-scr-1798188290, 2026-12-25, resumed only to write a
+  `git grep` of its own ledger line as its test.)
+- **acceptance_none_outside_this_repository_is_said_not_silent.** The files of a job in another repository (HanSolo)
+  cannot be read here. Such a job's `none, <reason>` is valid only when each `CHANGED` line is `none` or names a file, and
+  no named file is code. A `CHANGED` line that names no file (`the Inhabited mod`) refuses the `none`. Where no commit was
+  read, the `OK` line says that "changed no code" rests on the job's word.
+- **none_with_a_reason_is_none_on_every_key_that_takes_none.** `none, <reason>`, `none (<reason>)` and `none: <reason>`
+  read as `none` on each key that accepts `none`. A sentence that starts with the word (`none of the tests ran`) does not.
+- **a_fault_that_a_rewrite_only_rewords_needs_no_writer.** `needs_the_writer` is False for a language fault, a spend
+  figure, `COULD NOT LOOK: <cause>`, a raw `fatal:` and a language check that could not run. `needs_the_writer`
+  is also False for an empty key that takes `none` (`LANDED` excepted). The same holds for a `STAYS GREEN`,
+  `PROMISE PAGE` or `CHANGED` line that names its test or path and lacks the words after `|`. A result whose faults are
+  all of these keeps its fault count on the `RESULT FORM:` line, and no session is resumed. A missing line, a coined
+  value or a reading with no cause is a missing fact and still resumes the session.
 - **read_never_raises_on_bad_input.** `read_file` and `read_text` never raise on missing paths, directories, binary
   garbage, empty input, malformed JSON, non-string values or plain prose. `job_result.py read` always exits 0 with
   valid JSON containing all 17 keys.
@@ -136,8 +167,9 @@ launchers, and forked overlapping steps. No separate simulator is needed.
   and `CLAIM_S`. The step resumes the run's own session once with the fault list, the REPAIR command and the rule
   "form only", and a second step changes nothing. The resumed run (`form_repair_of` on its record) starts no
   continuation; when the resumed run's form is faulty again, one `FORM REPAIR` line on the Conductor's log says so and
-  nothing is resumed. An OK form, a form NOT READ, a failed, killed or spend-stopped run and a run that a left-open
-  continuation carries on are not resumed. A step that finds no transcript resumes nothing and says why on the record
+  nothing is resumed. A form that is OK or NOT READ, or whose faults need no writer (`needs_the_writer`),
+  resumes nothing. A failed, killed or spend-stopped run is not resumed, nor is a run that a left-open
+  continuation carries on. A step that finds no transcript resumes nothing and says why on the record
   and the Conductor's line (`selftest_result_form_repair.py`, all cases; red on the code before the change: 19
   failures). Enforced by: `src/RimMandrake/rimflow/selftest_result_form_repair.py`
   (`src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_result_form_repair.py.json`).

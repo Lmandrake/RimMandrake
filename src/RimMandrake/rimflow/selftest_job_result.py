@@ -347,15 +347,15 @@ def t_read_classifies_not_read_and_could_not_look_equally():
 def t_missing_or_empty_repair_omits_none_when_forbidden():
     import job_result as JR
 
-    # STATUS: DONE forbids ACCEPTANCE: none -> missing/empty repair must not suggest `ACCEPTANCE: none`
+    # STATUS: DONE forbids a bare ACCEPTANCE: none -> missing/empty repair must offer none only with a reason
     missing_acc = "\n".join(ln for ln in BASE_LINES if not ln.startswith("ACCEPTANCE:"))
     errs = [e for e in JR.check_text(missing_acc) if "ACCEPTANCE" in e]
-    check(errs and all("none" not in e.lower() for e in errs),
-          f"DONE missing ACCEPTANCE repair must omit none: {errs!r}")
+    check(errs and all("ACCEPTANCE: none`" not in e and "ACCEPTANCE: none, <" in e for e in errs),
+          f"DONE missing ACCEPTANCE repair must offer none only with a reason: {errs!r}")
     empty_acc = "\n".join("ACCEPTANCE:" if ln.startswith("ACCEPTANCE:") else ln for ln in BASE_LINES)
     errs_e = [e for e in JR.check_text(empty_acc) if "ACCEPTANCE" in e]
-    check(errs_e and all("none" not in e.lower() for e in errs_e),
-          f"DONE empty ACCEPTANCE repair must omit none: {errs_e!r}")
+    check(errs_e and all("ACCEPTANCE: none`" not in e and "ACCEPTANCE: none, <" in e for e in errs_e),
+          f"DONE empty ACCEPTANCE repair must offer none only with a reason: {errs_e!r}")
 
     # STATUS: LEFT OPEN / BLOCKED forbids NEXT: none -> missing/empty repair must not suggest `NEXT: none`
     for st in ("LEFT OPEN", "BLOCKED"):
@@ -563,7 +563,7 @@ def t_end_step_checks_the_result_form():
               f"the result file is read before the last message, and its path is named ({got})")
     none = JR.end_reading(result_text="I fixed it.")
     check(none.startswith("RESULT FORM: NOT READ: "), f"no template line anywhere reads NOT READ, never OK ({none})")
-    with patch.object(JR, "check_text", side_effect=RuntimeError("boom")):
+    with patch.object(JR, "_check", side_effect=RuntimeError("boom")):
         broke = JR.end_reading(result_text=good_text)
     check(broke.startswith("RESULT FORM: NOT READ: the check broke"), f"a broken check reads NOT READ, never raises ({broke})")
 
@@ -577,6 +577,160 @@ def t_a_faulty_result_form_resumes_the_run_once_for_form_only():
                        stdin=subprocess.DEVNULL)
     last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
     check(r.returncode == 0 and last.startswith("ALL PASS"), f"the form repair selftest passes ({last})")
+
+
+# ---- `ACCEPTANCE: none, <reason>` of a job that changed no code ------------------------------------------------------
+
+NO_CODE = "none, the job read bars in a game and wrote a page"
+
+
+def _none_lines(landed, acceptance=NO_CODE, changed="CHANGED: outbox/helper_bars.md in the run folder X | new file"):
+    """BASE_LINES as a job that changed no code writes them; `landed` and `changed` may hold several lines."""
+    swap = {"LANDED": landed, "ACCEPTANCE": f"ACCEPTANCE: {acceptance}", "CHANGED": changed, "UNIT": "UNIT: none",
+            "STAYS GREEN": "STAYS GREEN: none", "PROMISE PAGE": "PROMISE PAGE: none"}
+    return "\n".join(swap.get(ln.split(":", 1)[0], ln) for ln in BASE_LINES) + "\n"
+
+
+def _push_files(clone, files, message):
+    """Commit {path: text or None (delete)} and push. -> sha."""
+    for name, text in files.items():
+        f = Path(clone, name)
+        if text is None:
+            _git(clone, "rm", "-q", name)
+            continue
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+        _git(clone, "add", name)
+    _git(clone, "commit", "-q", "-m", message)
+    _git(clone, "push", "-q", "origin", "main")
+    return _git(clone, "rev-parse", "HEAD")
+
+
+def _cli(clone, text):
+    path = Path(clone, "Transient", "RESULT.md")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    r = subprocess.run([sys.executable, TOOL, "check", str(path), "--repo", clone], capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, timeout=120)
+    return r.returncode, r.stdout + r.stderr
+
+
+def t_acceptance_none_needs_a_reason_and_no_code_change():
+    """Real record: rm-detached-bench-rimmandrake-inhabited-review-001-its-scr-1798188290 read bars, landed one ledger
+    commit, wrote `ACCEPTANCE: none`, and was resumed only to invent a test."""
+    import job_result as JR
+
+    with tempfile.TemporaryDirectory(prefix="jr_no_code_") as tmp:
+        clone, _ = _landed_fixture(tmp)
+        ledger = _push_files(clone, {"infrastructure/state/ledger/events/BENCH.jsonl": "{}\n", "design/a.md": "a\n",
+                                     "src/RimMandrake/X/Defs/a.xml": "<Defs/>\n"}, "ledger, text and data")
+        code = _push_files(clone, {"src/RimMandrake/rimflow/tool.py": "x = 1\n", "design/b.md": "b\n"}, "code")
+        gone = _push_files(clone, {"src/RimMandrake/rimflow/tool.py": None}, "code deleted")
+        door = _push_files(clone, {"publish": "#!/bin/sh\n"}, "a door script has no extension")
+
+        rc, out = _cli(clone, _none_lines(f"LANDED: {ledger}"))
+        check(rc == 0 and ledger[:12] in out and "changes no code" in out,
+              f"a ledger, text and data commit with a reason passes and says what was read: rc={rc} {out!r}")
+        for sha, what in ((code, "tool.py"), (gone, "tool.py"), (door, "publish")):
+            rc, out = _cli(clone, _none_lines(f"LANDED: {sha}"))
+            check(rc == 1 and "MALFORMED ACCEPTANCE" in out and what in out and sha[:12] in out and "GREEN at" in out,
+                  f"a commit that changed {what} keeps the refusal, reason or not: rc={rc} {out!r}")
+        for landed in (f"LANDED: {ledger}\nLANDED: {code}", f"LANDED: {ledger} and {code}"):
+            rc, out = _cli(clone, _none_lines(landed))
+            check(rc == 1 and "tool.py" in out, f"every landed commit is read, not only the first: rc={rc} {out!r}")
+
+        # a bare none: the writer gets the valid form; the end step settles the form alone when the commits read clean
+        bare = _none_lines(f"LANDED: {ledger}", "none")
+        rc, out = _cli(clone, bare)
+        check(rc == 1 and "no reason" in out and "ACCEPTANCE: none, <" in out,
+              f"a bare none gets a repair with the valid form: rc={rc} {out!r}")
+        res = os.path.join(clone, "Transient", "RESULT.md")
+        end = JR.end_reading(result_path=res)
+        check(end.startswith("RESULT FORM: OK (") and ledger[:12] in end and "no reason" in end
+              and JR.end_faults(result_path=res) == [],
+              f"the end step settles a bare none from the landed commits and says so: {end!r}")
+        _cli(clone, _none_lines(f"LANDED: {code}", "none"))
+        end = JR.end_reading(result_path=res)
+        check(end.startswith("RESULT FORM: ") and "MALFORMED ACCEPTANCE" in end and JR.end_faults(result_path=res),
+              f"a bare none beside a code commit stays a fault at the end step: {end!r}")
+
+        # a commit that the end step cannot read is said, never read as clean
+        unread = JR.end_reading(result_text=_none_lines("LANDED: deadbee1deadbee1"))
+        check(unread.startswith("RESULT FORM: OK (") and "NOT READ" in unread and "deadbee1deadbee1" in unread,
+              f"an unread commit is named in the OK line: {unread!r}")
+        check(JR.end_faults(result_text=_none_lines("LANDED: deadbee1deadbee1", "none")) != [],
+              "a bare none with an unread commit is not settled by the program")
+
+    for bad in ("none, <why a job that changed no code has no test>", "none,", "none, -"):
+        errors = JR.check_text(_none_lines("LANDED: none", bad))
+        check(any("no reason" in e for e in errors), f"{bad!r} holds no reason, got {errors!r}")
+
+
+def t_acceptance_none_outside_this_repository_is_said_not_silent():
+    """A HanSolo job lands nothing here: its CHANGED lines are the only evidence, so they must name files, a code file
+    keeps the refusal, and the OK line says that the reading rests on the job's word."""
+    import job_result as JR
+
+    for changed, want in (
+        ("CHANGED: ~/hansolo/Mods/Inhabited/Source/Gate.cs | the gate opens", "Gate.cs"),
+        ("CHANGED: `~/hansolo/harness/walk.py`, notes.md | the walk map", "walk.py"),
+        ("CHANGED: outbox/page.md | a page\nCHANGED: the Inhabited mod in ~/hansolo | the gate opens", "the Inhabited mod"),
+        ("CHANGED: NOT READ: the run folder is gone", "names no file"),
+    ):
+        errors = JR.check_text(_none_lines("LANDED: none", changed=changed))
+        check(len(errors) == 1 and errors[0].startswith("MALFORMED ACCEPTANCE") and want in errors[0]
+              and "repair:" in errors[0], f"{changed!r} must keep the refusal and name {want!r}, got {errors!r}")
+    for changed in ("CHANGED: outbox/helper_bars.md in the run folder X | the readings", "CHANGED: none"):
+        text = _none_lines("LANDED: none", changed=changed)
+        check(JR.check_text(text) == [], f"{changed!r} names no code: valid, got {JR.check_text(text)!r}")
+        end = JR.end_reading(result_text=text)
+        check(end.startswith("RESULT FORM: OK (") and "job's word" in end, f"the OK line says whose word it is: {end!r}")
+    plain = JR.end_reading(result_text="\n".join(BASE_LINES))
+    check(plain == "RESULT FORM: OK (the run's last message)", f"a result with a test says nothing more: {plain!r}")
+
+
+def t_none_with_a_reason_is_none_on_every_key_that_takes_none():
+    import job_result as JR
+
+    keys = ("LANDED", "UNIT", "STAYS GREEN", "PROMISE PAGE", "CHANGED", "SWITCH", "LIVE", "NOT SEEN LIVE",
+            "UNTESTED", "DIFFERENT FROM THE TICKET", "IF IT BREAKS", "NEXT")
+    for form in ("none, the job changed one text page", "none (the job changed one text page)",
+                 "none: the job changed one text page", "None."):
+        lines = [f"{ln.split(':', 1)[0]}: {form}" if ln.split(":", 1)[0] in keys else ln for ln in BASE_LINES]
+        errors = JR.check_text("\n".join(lines))
+        check(errors == [], f"{form!r} is a none on every key that takes none, got {errors!r}")
+    errors = JR.check_text("\n".join("UNIT: none of the tests ran" if ln.startswith("UNIT:") else ln for ln in BASE_LINES))
+    check(any(e.startswith("MALFORMED UNIT") for e in errors), f"a sentence that starts with none is no none, got {errors!r}")
+
+
+def t_a_fault_that_a_rewrite_only_rewords_needs_no_writer():
+    """The faults that check_text really writes: wording faults add no fact when repaired; a missing fact does."""
+    import job_result as JR
+
+    def faults(key, line):
+        got = JR.check_text("\n".join(line if ln.startswith(key + ":") else ln for ln in BASE_LINES if line or
+                                      not ln.startswith(key + ":")))
+        check(len(got) == 1, f"the fixture {line!r} must give one fault, got {got!r}")
+        return got
+
+    for key, line in (("SUMMARY", "SUMMARY: you should rerun the check"),
+                      ("UNTESTED", "UNTESTED: the run used $12 of work"),
+                      ("LANDED", "LANDED: COULD NOT LOOK: the clone is behind origin"),
+                      ("LANDED", "LANDED: NOT READ: fatal: not a git repository"),
+                      ("DIFFERENT FROM THE TICKET", "DIFFERENT FROM THE TICKET:"), ("CHANGED", "CHANGED: a.py"),
+                      ("PROMISE PAGE", "PROMISE PAGE: design/a.md")):
+        for f in faults(key, line):
+            check(not JR.needs_the_writer(f), f"a rewording needs no model run: {f!r}")
+    for key, line in (("STATUS", "STATUS: FINISHED"), ("UNTESTED", ""), ("LANDED", "LANDED: COULD NOT LOOK"),
+                      ("LANDED", "LANDED: NOT READ:"), ("CHANGED", "CHANGED: | the why"), ("LANDED", "LANDED:"),
+                      ("SUMMARY", "SUMMARY:"), ("ACCEPTANCE", "ACCEPTANCE:"), ("ACCEPTANCE", "ACCEPTANCE: none"),
+                      ("ACCEPTANCE", "ACCEPTANCE: none, no code changed")):
+        for f in faults(key, line):
+            check(JR.needs_the_writer(f), f"a missing fact needs the run that knows it: {f!r}")
+    with patch.object(JR, "_guiding_prose", side_effect=ImportError("clarify.py")):
+        broke = JR.check_text("\n".join(BASE_LINES))
+    check(broke and not any(JR.needs_the_writer(f) for f in broke),
+          f"a language check that broke is no fault of the job, got {broke!r}")
 
 
 def main():
@@ -600,6 +754,10 @@ def main():
         t_landed_sha_ejected_on_origin_main_fails,
         t_restored_eject_reads_landed,
         t_failed_fetch_reads_could_not_look,
+        t_acceptance_none_needs_a_reason_and_no_code_change,
+        t_acceptance_none_outside_this_repository_is_said_not_silent,
+        t_none_with_a_reason_is_none_on_every_key_that_takes_none,
+        t_a_fault_that_a_rewrite_only_rewords_needs_no_writer,
     ):
         try:
             fn()

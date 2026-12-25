@@ -16,7 +16,8 @@ design/specs/2026-12-07-one-decider/records_stand_alone_boundary.md.
   reading, and free text via `src/RimMandrake/Utils/guiding_prose.py`; prints every fault with its repair and exits 1;
   a complete, valid file exits 0. It also fetches origin and reads each `LANDED` sha against origin/main: a sha not on
   origin/main, or taken back by a later revert (a tip-check eject) that no later commit takes back, fails; a failed
-  fetch prints `NOT READ LANDED` and exits 3, never 0.
+  fetch prints `NOT READ LANDED` and exits 3, never 0. `ACCEPTANCE: none, <reason>` is valid for a DONE job that
+  changed no code: `check` reads the landed commits and the CHANGED lines (`no_code_reading`) and prints what it read.
 - `check-record` applies the same fixed-list, `NOT READ: <plain cause>`, and binding-language checks to a hand-off
   record, end record, lane status line, or wait reason.
 - `read <file>` never refuses and never raises: it prints all 17 template keys as JSON on stdout and exits 0.
@@ -174,6 +175,21 @@ GIT_REMOTE_RX = re.compile(r"(?:fatal:\s*)?could not read from remote repository
 RAW_FATAL_RX = re.compile(r"\bfatal:\s", re.IGNORECASE)
 
 
+# `none` alone, or `none` and its reason after a comma, a colon, a semicolon, a dash or a bracket.
+NONE_RX = re.compile(r"^none(?:\s*[,;:(–—]\s*(.*?)|\s+-\s+(.*?)|\.?)[\s)]*$", re.IGNORECASE)
+ACCEPTANCE_NONE = "none, <why a job that changed no code has no test>"
+NO_REASON = "`none` has no reason"
+
+
+def none_reason(value):
+    """-> None when `value` is no `none`, "" for a `none` with no reason, else the reason that follows it."""
+    m = NONE_RX.match(str(value or "").strip())
+    if not m:
+        return None
+    reason = (m.group(1) or m.group(2) or "").strip()
+    return "" if PLACEHOLDER_RX.match(reason) or not re.search(r"[A-Za-z]{2}", reason) else reason
+
+
 # ---- failed readings: NOT READ: <plain cause> and legacy COULD NOT LOOK --------------------------------------------
 
 def plain_cause(raw_cause):
@@ -297,14 +313,37 @@ def check_enum(field, value, allowed, *, line_no=None):
     return []
 
 
+OLD_WORDING = "uses retired failed-reading wording `COULD NOT LOOK`"
+RAW_GIT = "raw git error `fatal:`"
+SPEND = "contains spend figure"
+EMPTY = "empty value"
+ONE_FIELD = "missing `|` separator or field"
+
+
+def needs_the_writer(fault):
+    """-> False for a fault whose repair only rewords a fact that the result already holds (the language check, a spend
+    figure, the old words of a failed reading that has its cause, a raw git error), for a key left empty that takes
+    `none` (the job had nothing to say; an empty LANDED still hides a sha), for a STAYS GREEN, PROMISE PAGE or CHANGED line
+    that names its test or path and lacks the words after `|` (the test and the commit hold them), and for a language
+    check that could not run: a reader reads these as they stand, so no run is started for them
+    (result_form_repair.decide). True for every other fault: only the run that did the work knows the missing fact."""
+    if fault.startswith(("LANGUAGE ", "NOT READ (")):
+        return False
+    head = fault.split(": ", 1)[-1]
+    if head.startswith(EMPTY):
+        return ": none`)" not in fault or fault.startswith("MALFORMED LANDED ")
+    return not head.startswith((SPEND, OLD_WORDING, RAW_GIT, ONE_FIELD))
+
+
 def check_not_read_text(field, value, *, line_no=None, check_prose=True):
     """Validate failed-reading phrasing at a writer: require `NOT READ: <plain cause>`, reject `COULD NOT LOOK` and `fatal:`."""
     s = str(value or "").strip()
     loc = f" (line {line_no})" if line_no is not None else ""
     errors = []
     if COULD_NOT_LOOK in s:
+        what = "no plain cause, and " if CNL_RX.match(s) and not not_read_cause(s) else ""
         errors.append(
-            f"MALFORMED {field}{loc}: uses retired failed-reading wording `COULD NOT LOOK`; "
+            f"MALFORMED {field}{loc}: {what}{OLD_WORDING}; "
             "repair: write `NOT READ: <plain cause>`, for example `NOT READ: the clone is behind origin`"
         )
         return errors
@@ -319,14 +358,14 @@ def check_not_read_text(field, value, *, line_no=None, check_prose=True):
             return errors
         if RAW_FATAL_RX.search(cause):
             errors.append(
-                f"MALFORMED {field}{loc}: raw git error `fatal:` in NOT READ cause; "
+                f"MALFORMED {field}{loc}: {RAW_GIT} in NOT READ cause; "
                 "repair: state the plain cause in words about the git repository or file"
             )
         if check_prose:
             errors.extend(check_free_text(cause, label=field, line_no=line_no))
     elif RAW_FATAL_RX.search(s):
         errors.append(
-            f"MALFORMED {field}{loc}: raw git error `fatal:` in record text; "
+            f"MALFORMED {field}{loc}: {RAW_GIT} in record text; "
             "repair: write `NOT READ: <plain cause>` in plain words about the git repository or file"
         )
     return errors
@@ -463,23 +502,48 @@ END_FORM = "RESULT FORM"
 END_FORM_FAULTS_SHOWN = 3      # a representation bound of the one line: the rest are counted, and the command lists all
 
 
+def _repo_of(path):
+    """-> the clone that holds the result file `path` (its landed commits are there), else this file's clone."""
+    folder = os.path.dirname(os.path.abspath(path))
+    while folder != os.path.dirname(folder):
+        if os.path.exists(os.path.join(folder, ".git")):
+            return folder
+        folder = os.path.dirname(folder)
+    return REPO
+
+
+def _end_check(where, raw):
+    """-> (faults, note) of the end step. A bare `ACCEPTANCE: none` beside landed commits that change no code is settled
+    here: the commits are its reason, and no run is resumed to write that sentence."""
+    errors, reading = _check(raw, _repo_of(where) if os.path.isfile(where) else REPO)
+    if not reading:
+        return errors, ""
+    note = reading["note"]
+    if reading["clean"]:
+        kept = [e for e in errors if NO_REASON not in e]
+        if len(kept) < len(errors):
+            errors, note = kept, note + "; the line gives no reason, and the landed commits settle it"
+    return errors, note
+
+
 def end_reading(result_path=None, job_dir=None, result_text=None):
     """The end step's check of a job's result against the template: the same `check_text` that the job is told to run,
     run by the launcher at the joint (design/specs/2026-12-07-one-decider/job_result_boundary.md,
     end_step_checks_the_result_form). -> one line that refuses nothing:
-      `RESULT FORM: OK (<where>)`
+      `RESULT FORM: OK (<where>)`, and `; <what no_code_reading read>` for an `ACCEPTANCE: none`
       `RESULT FORM: <n> faults (<where>): <the heads of the first faults>; repair: python3 src/RimMandrake/rimflow/job_result.py check <file>`
       `RESULT FORM: NOT READ: <plain cause>`  (no result file and no last message holds a template line, or the check broke)
-    The LANDED fetch is not run here: it is the writer's check, and a hung fetch must not hold a run's end."""
+    The LANDED fetch is not run here: it is the writer's check, and a hung fetch must not hold a run's end. A bare
+    `ACCEPTANCE: none` that the landed commits settle is no fault here: the program knows the reason."""
     try:
         where, raw = _end_source(result_path, job_dir, result_text)
         if raw is None:
             return "%s: NOT READ: no result file and no last message holds a template line" % END_FORM
-        errors = check_text(raw)
+        errors, note = _end_check(where, raw)
     except Exception as exc:  # noqa: BLE001  the end is never stopped by its own check
         return "%s: NOT READ: the check broke (%s: %s)" % (END_FORM, type(exc).__name__, plain_cause(str(exc)))
     if not errors:
-        return "%s: OK (%s)" % (END_FORM, where)
+        return "%s: OK (%s)%s" % (END_FORM, where, "; " + note if note else "")
     shown = ", ".join(" ".join(e.split(":", 1)[0].split()) for e in errors[:END_FORM_FAULTS_SHOWN])
     rest = errors[END_FORM_FAULTS_SHOWN:]      # the faults the one line does not show by name
     more = " and %d more" % len(rest) if rest else ""
@@ -493,8 +557,8 @@ def end_faults(result_path=None, job_dir=None, result_text=None):
     read (no template line, or the check broke). Never raises. The form repair's brief carries this list
     (result_form_repair.py)."""
     try:
-        _, raw = _end_source(result_path, job_dir, result_text)
-        return list(check_text(raw)) if raw is not None else []
+        where, raw = _end_source(result_path, job_dir, result_text)
+        return _end_check(where, raw)[0] if raw is not None else []
     except Exception:  # noqa: BLE001  the end is never stopped by its own check
         return []
 
@@ -534,7 +598,7 @@ def _none_allowed(key, status_val):
     if key in NEVER_NONE_KEYS:
         return False
     if key == "ACCEPTANCE" and status_val not in ("LEFT OPEN", "BLOCKED"):
-        return False
+        return False        # `none` needs its reason there: _template_hint gives both forms
     if key == "NEXT" and status_val in ("LEFT OPEN", "BLOCKED"):
         return False
     return True
@@ -544,6 +608,8 @@ def _template_hint(key, status_val):
     tpl = TEMPLATES[key]
     if not _none_allowed(key, status_val) and tpl.endswith(" | none"):
         return tpl[:-len(" | none")]
+    if key == "ACCEPTANCE" and not _none_allowed(key, status_val):
+        return f"{tpl}` (when the job changed no code: `ACCEPTANCE: {ACCEPTANCE_NONE}"
     return tpl
 
 
@@ -553,17 +619,21 @@ def _check_value(key, line_no, val, status_val):
     if not val:
         tpl = _template_hint(key, status_val)
         repair = f"{key}: {tpl}" if not _none_allowed(key, status_val) else f"{key}: {tpl} (or `{key}: none`)"
-        errors.append(f"MALFORMED {key} (line {line_no}): empty value; repair: write `{repair}`")
+        errors.append(f"MALFORMED {key} (line {line_no}): {EMPTY}; repair: write `{repair}`")
         return errors
 
     spend = SPEND_RX.search(val)
     if spend:
         errors.append(
-            f"MALFORMED {key} (line {line_no}): contains spend figure {spend.group(0)!r}; "
+            f"MALFORMED {key} (line {line_no}): {SPEND} {spend.group(0)!r}; "
             "repair: remove spend, cap or remainder figures from the result block"
         )
 
-    is_none = val.lower() == "none"
+    reason = none_reason(val)
+    # NEXT, SUMMARY and the other keys that never take a none keep the bare word: their free text may start with it
+    is_none = val.lower() == "none" if key == "NEXT" or key in NEVER_NONE_KEYS else reason is not None
+    if is_none and reason and key not in NEVER_NONE_KEYS and key != "NEXT":
+        errors.extend(check_free_text(reason, label=key, line_no=line_no))
 
     # A failed reading on a reading-bearing key uses `NOT READ: <plain cause>` (never `COULD NOT LOOK`).
     # Only a value that STARTS with the old words is a failed reading written the old way. A tool output, a test name or a
@@ -606,10 +676,11 @@ def _check_value(key, line_no, val, status_val):
 
     if key == "ACCEPTANCE":
         if is_none:
-            if status_val not in ("LEFT OPEN", "BLOCKED"):
+            if not reason and status_val not in ("LEFT OPEN", "BLOCKED"):
                 errors.append(
-                    f"MALFORMED ACCEPTANCE (line {line_no}): `none` is not valid when STATUS is {status_val or 'DONE'}; "
-                    f"repair: write `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`"
+                    f"MALFORMED ACCEPTANCE (line {line_no}): {NO_REASON}, and STATUS is {status_val or 'DONE'}; "
+                    f"repair: when the job changed no code, write `ACCEPTANCE: {ACCEPTANCE_NONE}`; when the job changed "
+                    f"code, write `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`"
                 )
             return errors
         parts = [p.strip() for p in val.split("|")]
@@ -663,7 +734,7 @@ def _check_value(key, line_no, val, status_val):
         parts = [p.strip() for p in val.split("|")]
         if len(parts) < 2 or not parts[0] or not parts[1]:
             errors.append(
-                f"MALFORMED {key} (line {line_no}): missing `|` separator or field; "
+                f"MALFORMED {key} (line {line_no}): {'' if parts[0] else 'no first field, and '}{ONE_FIELD}; "
                 f"repair: write `{key}: {TEMPLATES[key]}` (or `{key}: none`)"
             )
             return errors
@@ -756,8 +827,79 @@ def _check_value(key, line_no, val, status_val):
     return errors
 
 
-def check_text(text):
-    """Validate `text` against result_template.md and guiding_prose.py. -> list of error lines (empty when valid)."""
+# ---- `ACCEPTANCE: none` of a DONE job: what the program reads of "changed no code" ---------------------------------
+
+SHA_IN_LINE_RX = re.compile(r"\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b")
+FILE_RX = re.compile(r"[^\s`'\"|,;()]*[^\s`'\"|,;().]\.[A-Za-z][A-Za-z0-9]{0,9}\b")     # a token with a file extension
+DOOR_RX = re.compile(r"^(?:infrastructure/githooks/)?[a-z][a-z_-]*$")     # ./publish, ./pipe, a git hook: no extension
+
+
+def _code_of(paths):
+    """The code paths of `paths`: direct_line.code_paths (which decides the one fresh read of a direct close), and the
+    door scripts of the repository's root, which have no extension."""
+    import direct_line as DL
+    return DL.code_paths(paths) + [p for p in paths if DOOR_RX.match(p)]
+
+
+def no_code_reading(entries, status_val, repo=None):
+    """-> None when no DONE result says `ACCEPTANCE: none`, else {"faults", "code", "clean", "note"}: did the job change code?
+    Two readings decide it. Each commit of a LANDED line is read in `repo` (None: no commit is read). Each CHANGED line is
+    read for the files that it names, because a job of another repository (HanSolo) lands nothing here: a code file
+    refuses the none, and so does a line that names no file. `clean` is True only when at least one commit was read and
+    none changes code. `note` says what was read and what rests on the job's word."""
+    rows = [(n, v) for n, v in entries.get("ACCEPTANCE", ()) if none_reason(v) is not None]
+    if not rows or status_val in ("LEFT OPEN", "BLOCKED"):
+        return None
+    import direct_line as DL
+    code, read, paths, unread = [], [], [], []
+    for _, val in entries.get("LANDED", ()):
+        for i, sha in enumerate(SHA_IN_LINE_RX.findall(val.lower()) if repo else ()):
+            try:
+                changed = DL.changed_paths(repo, sha)
+            except DL.CouldNotLook:
+                if i == 0:          # a later hex word of the line may be no commit
+                    unread.append(sha)
+                continue
+            read.append(sha[:12])
+            paths += changed
+            code += [f"commit {sha[:12]} changes {p}" for p in _code_of(changed)]
+    vague = []
+    for _, val in entries.get("CHANGED", ()):
+        if not val or none_reason(val) is not None:
+            continue
+        named = val.split("|")[0].strip()
+        files = [] if is_not_read(val) else FILE_RX.findall(named)
+        code += [f"the CHANGED line names {f}" for f in _code_of(files)]
+        folder = named.strip("`").rstrip("/")
+        if not files and not any(p == folder or p.startswith(folder + "/") for p in paths):
+            vague.append(named)
+    line_no, faults = rows[0][0], []
+    if code:
+        more = f" and {len(code) - 1} more" if len(code) > 1 else ""
+        faults.append(f"MALFORMED ACCEPTANCE (line {line_no}): `none` is not valid for a job that changed code: {code[0]}"
+                      f"{more}; repair: write `ACCEPTANCE: {TEMPLATES['ACCEPTANCE']}`")
+    elif vague:
+        faults.append(f"MALFORMED ACCEPTANCE (line {line_no}): `none` cannot be read as valid: the CHANGED line {vague[0]!r} "
+                      "names no file, so nothing shows that the job changed no code; repair: name each changed file with "
+                      "its extension on a CHANGED line, or write `CHANGED: none`")
+    if unread:
+        note = f"NOT READ: commit {', '.join(unread)} is not in {repo}, so no code change is excluded there"
+    elif read:
+        note = (f"commit {', '.join(read)} changes no code; a file outside the commits rests on the job's word (its CHANGED "
+                "lines)")
+    else:
+        note = "no commit was read; that the job changed no code rests on the job's word (its CHANGED lines)"
+    return {"faults": faults, "code": code, "clean": bool(read) and not (unread or faults), "note": "ACCEPTANCE none: " + note}
+
+
+def check_text(text, repo=None):
+    """Validate `text` against result_template.md and guiding_prose.py. -> list of error lines (empty when valid).
+    repo: the clone in which the landed commits of an `ACCEPTANCE: none` are read (None: only its CHANGED lines are)."""
+    return _check(text, repo)[0]
+
+
+def _check(text, repo=None):
+    """-> (error lines, no_code_reading's reading or None)."""
     entries = _extract_raw(text)
     status_entries = [v for _, v in entries.get("STATUS", ()) if v]
     status_val = status_entries[0] if status_entries else ""
@@ -779,7 +921,10 @@ def check_text(text):
             )
         for line_no, val in rows:
             errors.extend(_check_value(key, line_no, val, status_val))
-    return errors
+    reading = no_code_reading(entries, status_val, repo)
+    if reading and reading["code"]:     # one fault, not two: a reason would not make this none valid
+        errors = [e for e in errors if NO_REASON not in e]
+    return errors + (reading["faults"] if reading else []), reading
 
 
 def check_file(path):
@@ -1203,21 +1348,23 @@ def main(argv=None):
         print(f"OK: {args.kind}")
         return 0
 
-    errors = check_file(args.file)
+    reading, faults, not_read = None, [], []
     try:
         with open(args.file, "r", encoding="utf-8", errors="replace") as fh:
             written = fh.read()
-        errors += truestore_errors(written)
-        faults, not_read = check_landed(written, args.repo)
     except OSError:
-        faults, not_read = [], []           # check_file already names the unreadable file
+        errors = check_file(args.file)      # it names the unreadable file and its repair
+    else:
+        faults, not_read = check_landed(written, args.repo)     # first: its fetch brings the commits that _check reads
+        errors, reading = _check(written, args.repo)
+        errors += truestore_errors(written)
     for line in errors + faults + not_read:
         print(line)
     if errors or faults:
         return 1
     if not_read:
         return 3
-    print(f"OK: {args.file}")
+    print(f"OK: {args.file}" + (f"; {reading['note']}" if reading else ""))
     return 0
 
 
