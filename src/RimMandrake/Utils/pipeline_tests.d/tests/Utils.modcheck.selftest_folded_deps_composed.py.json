@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/modcheck/selftest_folded_deps_composed.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/Utils/modcheck/runner.py",
+    "src/RimMandrake/Utils/biomes_compose.py",
+    "src/RimMandrake/Biomes.compose.json",
+    "src/big_mods.json",
+    "src/RimMandrake/Utils/modcheck/selftest_folded_deps_composed.py"
+  ],
+  "_why": "HARNESS_REPAIR_CAUSE_42EFEB57: verify modcheck maps folded packageIds to their composed target and strips coexisting folded members from ModsConfig.xml"
+}

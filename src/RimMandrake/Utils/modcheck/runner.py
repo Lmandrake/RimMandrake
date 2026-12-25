@@ -657,15 +657,34 @@ def composed_target_dependency_ids(pid, root=None):
         return []
 
 
+def folded_id_map(root=None):
+    """-> {folded packageId (lower): composed target packageId (lower)} for every joined mod, or `{}` when no manifest
+    exists (e.g. a selftest with a synthetic src root)."""
+    src = os.path.join(root or ROOT, "src")
+    if _UTILS not in sys.path:
+        sys.path.insert(0, _UTILS)
+    import biomes_compose
+    try:
+        return {k.lower(): v.lower() for k, v in biomes_compose.folded_ids(src).items()}
+    except Exception:     # noqa: BLE001 - a broken manifest must not hide an ordinary mod
+        return {}
+
+
 def with_own_dependencies(ids):
-    """`ids` with the hard dependencies of every mod of OURS in it inserted before it, transitively. A tier closure
-    member brings its own dependencies: 2026-11-06 a Pyrelands job's closure deployed UtinniPatches without the
-    mandrake.rm.weathersuite it hard-depends on, RUT_Umbra's PerpetualAuroraExtension went missing, the launch gate
-    refused every later job on the kept game and braked the Steve lane (STEVE_LANE_UNSTICK_BRAKED_UNOWNED_D283)."""
+    """`ids` with every folded packageId rewritten to its composed target (`folded_id_map`) and the hard dependencies
+    of every mod of OURS in it inserted before it, transitively. A tier closure member brings its own dependencies:
+    2026-11-06 a Pyrelands job's closure deployed UtinniPatches without the mandrake.rm.weathersuite it hard-depends
+    on, RUT_Umbra's PerpetualAuroraExtension went missing, the launch gate refused every later job on the kept game
+    and braked the Steve lane (STEVE_LANE_UNSTICK_BRAKED_UNOWNED_D283). Rewriting folded ids to their composed target
+    keeps a folded member's standalone id out of ModsConfig alongside the composed mod (2026-12-25, LeaningScrub job
+    J20261225T152146Z-4794d6.a1 on Steve3: mandrake.rm.creaturebehaviors loaded a stale standalone DLL ahead of
+    RimMandrake.Biomes and hid RM_GaitExtension, HARNESS_REPAIR_CAUSE_42EFEB57)."""
     have = src_mods_by_id()
+    folded = folded_id_map()
     out = []
 
     def add(pid, seen):
+        pid = folded.get(pid.lower(), pid.lower())
         if pid in out or pid in seen:
             return
         name = have.get(pid)
@@ -791,11 +810,16 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None, instal
     # RimWorld's IsActive is case-sensitive on the file's ids, so a capitalised entry loads yet reads inactive
     # (MINIMALLIST_FIX_OUTERRIMCORE_CTOR_NRE; zoom_guard.lower_text)
     live = {p.strip().lower() for p in re.findall(r"<li>([^<]+)</li>", xml)}
+    folded = folded_id_map()
+    targets_present = {p for p in (live | {x.lower() for x in package_ids}) if p in set(folded.values())}
+    drop_folded = {p for p, t in folded.items() if t in targets_present}
     add = []
     for p in package_ids:
-        if p.lower() not in live:
-            live.add(p.lower())
-            add.append(p.lower())
+        pl = folded[p.lower()] if p.lower() in drop_folded else p.lower()
+        if pl not in live:
+            live.add(pl)
+            add.append(pl)
+    live -= drop_folded
     import zoom_guard
     if not zoom_guard.has_zoom(list(live) + add):
         # STEVE_STALE_LOAD_DIAGNOSE_CAMERA_MOD_GONE: name the zoom mod only when its folder is on THIS host. RimWorld
@@ -811,6 +835,13 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None, instal
             print("modcheck: %s is not installed on this host; composing without a zoom mod" % zoom_guard.ZOOM,
                   flush=True)
     fixed = stamp_list_version(zoom_guard.lower_text(xml))
+    if drop_folded:
+        m = re.search(r"<activeMods>.*?</activeMods>", fixed, re.S)
+        if m:
+            block = m.group(0)
+            for p in sorted(drop_folded):
+                block = re.sub(r"[ \t]*<li>\s*%s\s*</li>[ \t]*(?:\r?\n)?" % re.escape(p), "", block, flags=re.I)
+            fixed = fixed[:m.start()] + block + fixed[m.end():]
     if add or fixed != xml:
         lis = "".join("    <li>%s</li>\n" % p for p in add)
         xml = fixed.replace("</activeMods>", lis + "  </activeMods>")
@@ -830,7 +861,8 @@ def compose_test_list(package_ids, config_path=None, zoom_installed=None, instal
     # read back -- ModsConfig is the instrument for the NEXT load
     with open(MODS_CONFIG, encoding="utf-8") as f:
         now = {p.strip().lower() for p in re.findall(r"<li>([^<]+)</li>", f.read())}
-    missing = [p for p in package_ids if p.lower() not in now]
+    missing = [p for p in package_ids
+               if (folded[p.lower()] if p.lower() in drop_folded else p.lower()) not in now]
     if missing:
         raise RuntimeError("compose_test_list read-back missing %s" % missing)
     return add
