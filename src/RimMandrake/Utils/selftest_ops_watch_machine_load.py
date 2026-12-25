@@ -282,9 +282,26 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
         for t in (2200.0, 2800.0, 3400.0, 4000.0):
             k = at(t, 100.0, 22.0)
         check("spike: the same load held over several passes rings", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
-        # Guardian 2026-12-25: 25.9 at 15:40:28Z (15 min 25.87), then one sample of 47.0 at 15:51:53Z rang: a pass comes
-        # about every 11 minutes, so that one sample lifted the 5 minute load to 44.7 and the 15 minute load to 37.1
-        os.remove(TMP / "spike_ops" / "load_smooth.json")
+    finally:
+        if old_dir is None:
+            os.environ.pop("RM_OPS_WATCH_DIR", None)
+        else:
+            os.environ["RM_OPS_WATCH_DIR"] = old_dir
+
+
+def t_one_sample_over_the_line_rings_nothing():
+    """Guardian 2026-12-25: 25.9 at 15:40:28Z (15 min 25.87), then one sample of 47.0 at 15:51:53Z rang: a pass comes
+    about every 11 minutes, so that one sample lifted the 5 minute load to 44.7 and the 15 minute load to 37.1."""
+    if not HOSTS:
+        check("spike: a host exists", False, HOSTS)
+        return
+    h = HOSTS[0]
+    old_dir = os.environ.get("RM_OPS_WATCH_DIR")
+    os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "one_sample_ops")
+
+    def at(t, busy, queue):
+        return in_process_at(dict(all_quiet(), **{h: "WIN\n%.2f %.2f 18\n0.10 0.10 0.10 1/1 1\n18\n" % (busy, queue)}), t)
+    try:
         at(10000.0, 100.0, 8.0)
         at(10600.0, 100.0, 8.0)
         k = at(11285.0, 100.0, 29.0)
@@ -374,6 +391,7 @@ def main():
     t_each_host_is_read_at_its_own_line()
     t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does()
     t_one_sample_after_a_gap_rings_nothing()
+    t_one_sample_over_the_line_rings_nothing()
     t_a_jammed_disk_holds_launches_when_windows_cannot_be_read()
     t_a_pass_off_the_live_store_never_reaches_a_real_host()
     t_the_load_series_reaches_the_digest()
