@@ -521,8 +521,9 @@ def check_stops(paths, hand=None):
     """Refuse the read while his hold or a stop holds a mod of `paths`. An ordered fix (the order the reading run's
     launch carries, or the Conductor window's --ordered WHY: control.gate_order) passes the control off of those mods,
     of `all` and of family:role, and the pass is recorded as an ordered_fix act; his owner hold and every narrow off
-    still refuse. -> None, or {"order", "passed", "act"} when the order passed something (`act`: the id of the
-    ordered_fix act; repair_with_codex names it in the repair session's prompt). Item
+    still refuse. -> None with no order, else {"order", "passed", "act"}: `passed` the offs the order passed here
+    (empty when none stands; the order still goes on to the router), `act` the id of the ordered_fix act that recorded
+    them (repair_with_codex names it in the repair session's prompt). Item
     RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD."""
     import control
     import mod_owner_hold
@@ -558,6 +559,8 @@ def check_stops(paths, hand=None):
             print("NOTE: ordered fix (%s: %s) passes %s" % (order["by"], order["why"], "; ".join(passed)),
                   file=sys.stderr)
             return {"order": order, "passed": passed, "act": (act or {}).get("id")}
+        if order:
+            return {"order": order, "passed": [], "act": None}
     except (control.Unreadable, mod_owner_hold.Unreadable) as error:
         raise CouldNotLook(str(error)) from error
     return None
@@ -775,20 +778,26 @@ def read_answer(answer, findings):
     return sha, withdrawn, words
 
 
+READ_PASSES_ADVANCING = ("The advancing list does not stop this repair: a read of a published fix starts no game work, "
+                         "so a `NOT ADVANCING` line of `./pipe why` does not apply to it.")
+
+
 def stop_rule(stops):
     """-> the repair prompt's line on holds and stops. With an order that passed a stop (`stops`, check_stops's answer)
     the line carries that order: who gave it, why, what it passed and the act that recorded the pass. The repair session
     reads `pipe why` itself and sees the stop, which stays for all other work; without the order in its prompt it
     refused the ordered repair (2026-12-05, the read of 8c74c497b50e: "The repair session has no recorded ordered-fix
-    exception"). Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION. Pure."""
-    if not stops:
-        return "Respect owner holds and pipe stops."
+    exception"). Item RIMMANDRAKE_CARRY_ORDERED_FIX_INTO_FRESH_READER_REPAIR_SESSION. Every line also says that
+    the advancing list does not stop the repair (`pipe why` shows NOT ADVANCING for a waiting mod). Pure."""
+    if not (stops and stops["passed"]):
+        return "Respect owner holds and pipe stops. " + READ_PASSES_ADVANCING
     order = stops["order"]
     return ("%s %s ordered this fix, and so this repair, past the stop on %s (%s). Control recorded the pass of this "
             "repair as act %s (`./pipe log` shows it). That stop does not apply to this repair: repair, test and publish "
             "it. The stop stays for all other work, so `./pipe why` still shows it. His owner holds and every other "
-            "stop still bind." % (ORDER_HEAD, "the owner" if order.get("by") == "owner" else "The Conductor window",
-                                  "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)"))
+            "stop still bind. %s" % (ORDER_HEAD, "the owner" if order.get("by") == "owner" else "The Conductor window",
+                                  "; ".join(stops["passed"]), order["why"], stops.get("act") or "(unnumbered)",
+                                  READ_PASSES_ADVANCING))
 
 
 LAND_BY_PUBLISH = ("""Fetch again, then publish the repair and

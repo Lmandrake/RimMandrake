@@ -2651,7 +2651,10 @@ def t_a_refusal_still_malformed_after_the_reask_is_set_aside():
         except JB.Refused as exc:
             return {"refused": str(exc)}
     kept = look(1)
-    lone = look(0)
+    # `lone` is refused as malformed, which writes a judge stop: in its own store, or every later look of this kind on
+    # B1 and B2 in this file is refused
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(dir=_TMP)}):
+        lone = look(0)
     aside = kept.get("refusals_set_aside") or []
     return ok(kept.get("verdict") == "REFUSE" and len(kept.get("refusals") or []) == 1
               and len(aside) == 1 and aside[0]["refusal"]["clause"] == "B2"

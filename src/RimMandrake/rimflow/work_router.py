@@ -2092,6 +2092,8 @@ def _check_start_stop(request, pin_game=None, stops=None):
         spec["mods"] = list(request["mods"])
     if request.get("role"):
         spec["role"] = request["role"]
+    elif kind == "fresh_reader":
+        spec["role"] = "fresh_reader"   # control reads it: the one-mod rule passes a read, `pipe off role:` holds it
     if request.get("despite_off"):
         spec["despite_off"] = request["despite_off"]
     if request.get("despite_hold"):

@@ -86,6 +86,15 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   A refusal that an order would pass names the path (`control.ORDER_PATH`: `fresh_reader.py read --ordered "<why>"`).
   Found 2026-12-05: the read of the FlowWorks guard 8c74c497b50e that he ordered was refused "OFF by pipe". Item
   RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD.
+- **a-run-order-is-kept-when-no-switch-stands.** `check_stops` returns the reading run's order also when no off stands
+  to pass (`passed` empty, no act), so the router gets it, and the repair prompt then carries no `ORDERED FIX` line.
+  Found 2026-12-25: run 1798222959 was launched `--ordered-fix` on SouthDrawsFront, which no `pipe off` held; the
+  order was dropped and all three readers refused the read of d65b2dec3150 as `NOT ADVANCING`.
+- **a-published-fix-is-read-off-the-advancing-list-and-offs-still-refuse.** A fresh read needs a commit on origin/main,
+  so it starts no game work and changes no plan of a mod: the one-mod rule (`mod_pipeline.advancing`) does not stop it,
+  with or without an order, and the repair prompt says so. The router's spec names the role `fresh_reader` for it. His
+  owner hold, `pipe off <Mod>` (without an order) and `pipe off role:fresh_reader` still refuse, at `check_stops` or at
+  the router. Found 2026-12-25: three runs could not have their published fixes read because the mod waits.
 - **an-ordered-read-carries-its-order-into-the-repair-session.** When an order passed a stop before the reader's
   repair, the repair session's prompt carries that order on a line that starts `ORDERED FIX:`: who gave it, why, the
   stops it passed and the id of the `ordered_fix` act that recorded the pass. The line says that the stop does not apply

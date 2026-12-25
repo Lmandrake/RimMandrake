@@ -349,10 +349,8 @@ NO_READER = "none of the three readers could look -- "
 
 
 def no_reader(reasons):
-    """The refusal that names every reader's cause. When the one-mod rule refuses all of them (the mod is not on the advancing
-    list), it is Stopped: no wait lifts that, so `read --wait` ends at once in place of asking every minute."""
-    kind = beside.Stopped if reasons and all("NOT ADVANCING:" in r for r in reasons) else beside.CouldNotLook
-    return kind(NO_READER + "; ".join(reasons))
+    """The refusal that names every reader's cause."""
+    return beside.CouldNotLook(NO_READER + "; ".join(reasons))
 PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read; Claude
 #                                         when neither can (a read with no reader left is COULD NOT LOOK with three causes)
 

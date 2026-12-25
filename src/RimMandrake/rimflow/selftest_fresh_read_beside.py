@@ -1479,6 +1479,101 @@ class ReaderTests(unittest.TestCase):
         self.assertNotIn(self.module.ORDER_HEAD, prompts[0])
         self.assertIn("Respect owner holds and pipe stops", prompts[0])
 
+    def _off_the_advancing_list(self):
+        """A control store whose advancing list does not name FlowWorks, no switch and no hold. -> (db, env, path)."""
+        db = str(Path(self.temp.name, "control.db"))
+        holds = Path(self.temp.name, "holds.json")
+        holds.write_text('{"holds": []}')
+        env = {"RM_CONTROL_DB": db, "RM_CONTROL_UNSEEDED": "1", "RM_CONTROL_MODS": "FlowWorks,Ignition",
+               "RM_OWNER_HOLD_FILE": str(holds), "RM_CONTROL_ITEM": "", "RM_DETACHED_UNIT": "", "RM_ROLE_UNIT": "",
+               "RIMFLOW_SEAT": "", "AGENT_SEAT": "", "RM_CONTROL_SNAPSHOT_NO_AUTO": "1"}
+        return db, env, "src/RimMandrake/FlowWorks/Source/Swimming/RM_Swim.cs"
+
+    def _seed_advancing(self, db):
+        import control as C
+        import control_settings as CS
+        C.init(db)
+        CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
+        CS.set_values({"mod_pipeline.advancing": ["Ignition"]}, "test: FlowWorks waits", p=db)
+
+    def test_a_run_order_is_kept_when_no_switch_stands(self):
+        # 2026-12-25: run 1798222959 was launched --ordered-fix on SouthDrawsFront, which no pipe off held. check_stops
+        # passed no switch, so it dropped the order, and the router refused the read NOT ADVANCING on all three readers.
+        import control as C
+        db, env, path = self._off_the_advancing_list()
+        unit = "rm-detached-bench-fixer-1"
+        order = {"why": "Conductor order: repair of a visible fault", "by": "conductor"}
+        with patch.dict(os.environ, env):
+            self._seed_advancing(db)
+            self.assertTrue(C.admit({"family": "detached", "unit": unit, "mod": "FlowWorks", "ordered_fix": order},
+                                    p=db)["ok"])
+            with patch.dict(os.environ, {"RM_DETACHED_UNIT": unit}):
+                gate = self.module.check_stops([path])
+            self.assertIsNotNone(gate, "the run's order is lost when no switch row stands")
+            self.assertEqual((gate["order"]["why"], gate["passed"]), (order["why"], []))
+            prompt = self.module.repair_prompt(self.root, self.sha, {path: {"decision": "FIX"}}, gate)
+            self.assertNotIn(self.module.ORDER_HEAD, prompt)     # nothing was passed: no order line with no stop
+            self.assertIn("Respect owner holds and pipe stops", prompt)
+
+    def test_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse(self):
+        # The one-mod rule stops game work of a waiting mod. A read of a commit that is on origin/main starts none.
+        import control as C
+        import work_router as WR
+        db, env, path = self._off_the_advancing_list()
+        (self.root / path).parent.mkdir(parents=True)
+        (self.root / path).write_text("class Swim {}\n")
+        self.git("add", path)
+        self.git("commit", "-qm", "the published fix")
+        sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", sha)
+
+        def offered(offer, snap, **kw):
+            stop = offer.get("owner_hold") or offer.get("pipe_stop")
+            return {"provider": None, "why": stop} if stop else {
+                "provider": "Codex", "model": FR.provider_model("codex"), "why": "open", "machine": None}
+
+        fx = {"router_binds": True, "router_snapshot": {"waiting_policy": {"enabled": False}},
+              "reader": lambda packet, route: ("new-reader", {path: {"decision": "PASS"}})}
+        store = Path(self.temp.name, "sealed")
+
+        def read(records=store):
+            with patch.object(WR, "_route_offer", offered), \
+                    patch.object(FR, "flag_kind", return_value=None), \
+                    patch.object(FR, "covered_elsewhere", return_value=False), \
+                    patch.object(self.module, "record_store", return_value=records), \
+                    patch.object(self.module, "page_inputs", return_value={}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                return FR.read_published(self.root, sha, [path], router_fx=fx)
+
+        def router():
+            with patch.object(WR, "_route_offer", offered):
+                return FR.route_fresh_read(self.root, sha, [path], router_fx=fx)
+
+        with patch.dict(os.environ, env):
+            self._seed_advancing(db)
+            # planted: game work of the waiting mod is still refused, a judge's role too
+            for spec in ({"family": "detached", "mod": "FlowWorks"}, {"family": "role", "role": "judge",
+                                                                       "mods": ["FlowWorks"]}):
+                self.assertIn("NOT ADVANCING", C.blocked(spec, p=db) or "", spec)
+            self.assertEqual(read(), 0)
+            self.assertTrue(self.module.completed(store, sha, [path]))
+            self.assertIn("NOT ADVANCING", self.module.repair_prompt(self.root, sha, {}, None))
+            C.switch("mod:FlowWorks", True, "FlowWorks off", p=db)
+            with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
+                read(Path(self.temp.name, "off"))
+            with self.assertRaisesRegex(self.module.CouldNotLook, "OFF by pipe"):
+                router()                                    # the router's own check refuses too
+            C.switch("mod:FlowWorks", False, "FlowWorks on", p=db)
+            C.switch("role:fresh_reader", True, "no reads", p=db)
+            with self.assertRaisesRegex(self.module.CouldNotLook, "role:fresh_reader"):
+                router()
+            C.switch("role:fresh_reader", False, "reads on", p=db)
+            C.switch("mod:FlowWorks", True, "his hold", layer="owner", said="hold FlowWorks", p=db)
+            with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
+                read(Path(self.temp.name, "held"))
+            with self.assertRaisesRegex(self.module.CouldNotLook, "HELD BY OWNER"):
+                router()
+
     def test_check_stops_and_completed_normalize_dot_slash_and_abs_paths(self):
         import mod_owner_hold
 
@@ -1733,6 +1828,14 @@ def t_an_ordered_read_carries_its_order_into_the_repair_session():
     return ReaderTests("test_an_ordered_read_carries_its_order_into_the_repair_session")
 
 
+def t_a_run_order_is_kept_when_no_switch_stands():
+    return ReaderTests("test_a_run_order_is_kept_when_no_switch_stands")
+
+
+def t_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse():
+    return ReaderTests("test_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse")
+
+
 def t_packet_reuses_its_page_reads():
     return ReaderTests("test_packet_reuses_its_page_reads")
 
@@ -1793,6 +1896,8 @@ def main():
         ReaderTests("test_an_ordered_fix_passes_broad_stops_and_none_does_not"),
         t_an_ordered_read_carries_its_order_into_the_repair_session(),
         t_packet_reuses_its_page_reads(),
+        t_a_run_order_is_kept_when_no_switch_stands(),
+        t_a_published_fix_is_read_off_the_advancing_list_and_offs_still_refuse(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),
         ReaderTests("test_flag_kind_respects_supplied_root"),
         t_a_case_and_repair_given_as_lists_are_read_as_one_text(),

@@ -9,10 +9,12 @@ design/specs/2026-12-02-noon-holds-off/boundary.md, promise the-control-read-ref
 
 A run is game work of the mods its spec names (mod, mods) unless its spec says its work is art, design text or
 pipeline work (`work`, from RM_CONTROL_WORK), or it is the Designer or a designer cleanse (design text), or a selftest
-probe (family probe). Kept out of control.py's import:
+probe (family probe), or the fresh read of a fix (family role, role fresh_reader): the read's commit is already on
+origin/main, so it starts no game work and changes no plan of a mod. Kept out of control.py's import:
 `game_lock query` imports control.py on every call and counts its work (selftest_game_lock.py).
 """
 NOT_GAME_WORK = ("art", "design", "pipeline")
+READ_ROLE = "fresh_reader"      # the reader of a published fix; his hold and every switch still bind it
 ADVANCING_LIFT = "./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)"
 
 
@@ -21,7 +23,7 @@ def game_mods(spec):
     import control as C
     spec = spec or {}
     if spec.get("work") in NOT_GAME_WORK or spec.get("family") in ("designer_cleanse", "probe") or (
-            spec.get("family") == "role" and spec.get("role") in C.DESIGNER_ROLES):
+            spec.get("family") == "role" and spec.get("role") in C.DESIGNER_ROLES + (READ_ROLE,)):
         return []
     out = []
     for m in [spec.get("mod")] + list(spec.get("mods") or []):

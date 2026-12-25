@@ -116,7 +116,8 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   list and `./pipe set mod_pipeline.advancing` as the path to pass. So `judge_beside.py`'s card look read and
   `work_bundle.mod_gate` (`./pipe bundle mod:<Mod>`) refuse a waiting mod without a change of their own. A run over
   several mods waits while one of them waits. Art (`work: art`), design text, pipeline work, the Designer, a designer
-  cleanse, a probe, a run that names no mod and a run whose spec carries an ordered fix (`control.blocking_run`;
+  cleanse, a probe, the fresh reader of a published fix (role `fresh_reader`; page
+  `design/specs/2026-12-01-fresh-read-beside-run/boundary.md`), a run that names no mod and a run whose spec carries an ordered fix (`control.blocking_run`;
   page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`, promise
   an-ordered-fix-passes-its-mod-off-by-its-own-act) pass. A list that cannot be read refuses, could not look.
 - **a-resumed-run-of-a-waiting-mod-meets-the-one-read.** `stop_resume.resume` relaunches a run through
