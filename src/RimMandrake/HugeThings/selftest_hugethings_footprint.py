@@ -360,6 +360,53 @@ def settings_headers_use_the_keys():
     assert 'Group(list, "Giant plants"' not in src and 'Group(list, "Giant animals' not in src
 
 
+@test
+def opt_in_plant_opts_out_of_large_plant_clicks():
+    """A mod loading after HugeThings can call HugeThingsApi.OptInPlant(def) at startup after LargePlantClicks.Init()
+    has already cached defs; OptInPlant must remove def from LargePlantClicks so it keeps its own path."""
+    core = open(os.path.join(HERE, "Source", "HugeThingsCore.cs"), encoding="utf-8").read()
+    clicks = open(os.path.join(HERE, "Source", "LargePlantClicks.cs"), encoding="utf-8").read()
+    m = re.search(r"public static void OptInPlant\b.*?^\s{8}\}", core, re.S | re.M)
+    assert m and "LargePlantClicks.OptOut(def);" in m.group(0), "OptInPlant must call LargePlantClicks.OptOut(def)"
+    assert "public static void OptOut(ThingDef def)" in clicks and "defs.Remove(def)" in clicks, "LargePlantClicks.OptOut must remove def from defs"
+
+
+@test
+def large_plant_clicks_respects_fog_of_war():
+    """AddTo must never select hidden large plants on fogged click cells or in fogged root cells."""
+    clicks = open(os.path.join(HERE, "Source", "LargePlantClicks.cs"), encoding="utf-8").read()
+    m = re.search(r"public static void AddTo\b.*?^\s{8}\}", clicks, re.S | re.M)
+    assert m, "AddTo not found"
+    body = m.group(0)
+    assert "if (map == null) return;" in body, "AddTo must guard null CurrentMap"
+    assert "clicked.InBounds(map) && clicked.Fogged(map)" in body, "AddTo must skip fogged click cells"
+    assert "if (c.Fogged(map)) continue;" in body, "AddTo must skip fogged root cells"
+    pm = re.search(r"public static string Map\b.*?^\s{8}\}", clicks, re.S | re.M)
+    assert pm and "at.ToIntVec3().Fogged(map)" in pm.group(0), "LargePlantClickProbe.Map must skip fogged click points"
+
+
+@test
+def large_plant_census_reads_child_element_ranges():
+    """RimWorld XML accepts <visualSizeRange><min>...</min><max>...</max></visualSizeRange> (with or without whitespace)
+    and <drawSize><x>...</x><y>...</y></drawSize>; large_plant_census must not skip them and fall back to parent."""
+    import large_plant_census as census
+    parent = ET.fromstring('<ThingDef Name="SmallBase"><plant><visualSizeRange>0.5~0.9</visualSizeRange></plant></ThingDef>')
+    child_pretty = ET.fromstring(
+        '<ThingDef ParentName="SmallBase"><defName>BigPretty</defName>'
+        '<plant><visualSizeRange>\n  <min>1.2</min>\n  <max>2.4</max>\n</visualSizeRange></plant></ThingDef>'
+    )
+    child_compact = ET.fromstring(
+        '<ThingDef ParentName="SmallBase"><defName>BigCompact</defName>'
+        '<graphicData><drawSize><x>2</x><y>3</y></drawSize></graphicData>'
+        '<plant><visualSizeRange><min>1.2</min><max>2.4</max></visualSizeRange></plant></ThingDef>'
+    )
+    fake_mod = type("FakeMod", (), {"names": {"SmallBase": parent}, "patched": set()})()
+    side_pretty, way_pretty = census.judge("BigPretty", child_pretty, [fake_mod])
+    assert abs(side_pretty - 2.4) < 1e-6 and way_pretty == "not", (side_pretty, way_pretty)
+    side_compact, way_compact = census.judge("BigCompact", child_compact, [fake_mod])
+    assert abs(side_compact - 4.8) < 1e-6 and way_compact == "not", (side_compact, way_compact)
+
+
 def main():
     ok = 0
     for fn in TESTS:

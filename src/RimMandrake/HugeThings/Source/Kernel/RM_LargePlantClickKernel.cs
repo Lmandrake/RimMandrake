@@ -94,10 +94,22 @@ namespace RimMandrake.HugeThings
         /// <summary>The box that the selection draws: the root and each cell that the picture fills by more than the slack.</summary>
         public static CellBox SelectBox(int rootX, int rootZ, HugeQuad q, PictureMask m, bool flip)
         {
+            if (q.Size <= 0f || m.U1 <= m.U0 || m.V1 <= m.V0) return new CellBox(rootX, rootZ, rootX, rootZ);
             float u0 = flip ? 1f - m.U1 : m.U0, u1 = flip ? 1f - m.U0 : m.U1;
-            int x0 = (int)Math.Floor(q.MinX + u0 * q.Size + Slack), x1 = (int)Math.Ceiling(q.MinX + u1 * q.Size - Slack) - 1;
-            int z0 = (int)Math.Floor(q.MinZ + m.V0 * q.Size + Slack), z1 = (int)Math.Ceiling(q.MinZ + m.V1 * q.Size - Slack) - 1;
-            return new CellBox(Math.Min(rootX, x0), Math.Min(rootZ, z0), Math.Max(rootX, x1), Math.Max(rootZ, z1));
+            float ax = q.MinX + u0 * q.Size, bx = q.MinX + u1 * q.Size;
+            float az = q.MinZ + m.V0 * q.Size, bz = q.MinZ + m.V1 * q.Size;
+            int minX = rootX, maxX = rootX, minZ = rootZ, maxZ = rootZ;
+            if (bx - ax > Slack)
+            {
+                int x0 = (int)Math.Floor(ax + Slack), x1 = (int)Math.Ceiling(bx - Slack) - 1;
+                if (x0 <= x1) { minX = Math.Min(rootX, x0); maxX = Math.Max(rootX, x1); }
+            }
+            if (bz - az > Slack)
+            {
+                int z0 = (int)Math.Floor(az + Slack), z1 = (int)Math.Ceiling(bz - Slack) - 1;
+                if (z0 <= z1) { minZ = Math.Min(rootZ, z0); maxZ = Math.Max(rootZ, z1); }
+            }
+            return new CellBox(minX, minZ, maxX, maxZ);
         }
 
         /// <summary>The ids in the order that a click walks them. listed: what the game found, in its order (pawns under the pointer,

@@ -43,6 +43,11 @@ namespace RimMandrake.HugeThings
             return null;
         }
 
+        public static void OptOut(ThingDef def)
+        {
+            if (def != null) defs.Remove(def);
+        }
+
         public static void Init()
         {
             defs.Clear();
@@ -166,11 +171,15 @@ namespace RimMandrake.HugeThings
         public static void AddTo(List<Thing> found, Vector3 at, TargetingParameters clickParams, ITargetingSource source)
         {
             Map map = Find.CurrentMap;
+            if (map == null) return;
+            IntVec3 clicked = at.ToIntVec3();
+            if (clicked.InBounds(map) && clicked.Fogged(map)) return;
             CellBox b = RM_LargePlantClickKernel.SearchBox(at.x, at.z, maxSide, maxVisual);
             CellRect cells = CellRect.FromLimits(b.MinX, b.MinZ, b.MaxX, b.MaxZ).ClipInsideMap(map);
             List<Thing> hits = null;
             foreach (IntVec3 c in cells)
             {
+                if (c.Fogged(map)) continue;
                 List<Thing> here = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < here.Count; i++)
                 {
@@ -286,7 +295,7 @@ namespace RimMandrake.HugeThings
                 for (int i = 0; i < 16; i++)
                 {
                     Vector3 at = new Vector3(p.Position.x + 0.5f + ((i % 4 + 0.5f) / 4f - 0.5f) * side, 0f, p.Position.z + (i / 4 + 0.5f) / 4f * side);
-                    if (!at.ToIntVec3().InBounds(map)) continue;
+                    if (!at.ToIntVec3().InBounds(map) || at.ToIntVec3().Fogged(map)) continue;
                     bool on = LargePlantClicks.Hit(p, at, 0f);
                     watch.Restart();
                     total.Start();

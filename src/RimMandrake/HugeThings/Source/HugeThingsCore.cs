@@ -39,6 +39,7 @@ namespace RimMandrake.HugeThings
                 def.comps.Add(new CompProperties_HugeFootprint());
             }
             def.hasCustomRectForSelector = true;
+            LargePlantClicks.OptOut(def);
             ValidateRenderer(def);
         }
 

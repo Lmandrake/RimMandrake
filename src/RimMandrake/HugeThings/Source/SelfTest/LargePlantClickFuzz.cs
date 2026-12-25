@@ -65,6 +65,21 @@ namespace RimMandrake.HugeThings.SelfTest
                 Check(b.Contains(rx, rz), "the search box " + b.MinX + "," + b.MinZ + ".." + b.MaxX + "," + b.MaxZ + " misses the root " + rx + "," + rz + " of a plant that is hit at " + px + "," + pz);
             }
             // the slack is a distance on the ground, the same for a small and a large plant
+            int leftSx = n, leftY = 0;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    if (!art[x, y]) continue;
+                    int sx = flip ? n - 1 - x : x;
+                    if (sx < leftSx) { leftSx = sx; leftY = y; }
+                }
+            if (leftSx < n)
+            {
+                float nearX = q.MinX + leftSx * q.Size / n - 0.5f * K.Slack;
+                float nearZ = q.MinZ + (leftY + 0.5f) * q.Size / n;
+                Check(!K.Hit(q, m, flip, nearX, nearZ), "a point outside the leftmost visible texel hit without slack");
+                Check(K.Hit(q, m, flip, nearX, nearZ, K.Slack), "a point within Slack of a visible texel missed with slack");
+            }
             float left = q.MinX - K.Slack - q.Size / n - 0.01f;
             Check(!K.Hit(q, m, flip, left, q.MinZ + q.Size / 2f, K.Slack), "a click farther than the slack from the square hits");
             Check(!K.Hit(q, PictureMask.FromAlpha(new byte[n * n], n, n), flip, q.CentreX, q.MinZ + q.Size / 2f, K.Slack), "a clear picture is hit");
@@ -76,9 +91,21 @@ namespace RimMandrake.HugeThings.SelfTest
             var r = new Random(seed);
             PictureMask m = Picture(r, out bool[,] art);
             int n = art.GetLength(0), rx = r.Next(-60, 300), rz = r.Next(-60, 300);
-            float visual = R(r, 1.01f, 21f);
+            float drawX = r.Next(3) == 0 ? R(r, 0.6f, 3f) : 1f, visual = R(r, 0.2f, 21f);
             bool flip = r.Next(2) == 0;
-            HugeQuad q = F.Quad(rx, rz, 1f, visual, R(r, -0.05f, 0.05f), R(r, -0.05f, 0.05f));
+            HugeQuad q = F.Quad(rx, rz, drawX, visual, R(r, -0.05f, 0.05f), R(r, -0.05f, 0.05f));
+            CellBox emptyBox = K.SelectBox(rx, rz, q, PictureMask.FromAlpha(new byte[n * n], n, n), flip);
+            Check(emptyBox.MinX == rx && emptyBox.MaxX == rx && emptyBox.MinZ == rz && emptyBox.MaxZ == rz,
+                "empty mask widened selection box to " + emptyBox.MinX + "," + emptyBox.MinZ + ".." + emptyBox.MaxX + "," + emptyBox.MaxZ);
+            var straddle = new PictureMask { W = 1, H = 1, On = new[] { true }, U0 = 0.18f, U1 = 0.22f, V0 = 0.18f, V1 = 0.22f };
+            var inside = new PictureMask { W = 1, H = 1, On = new[] { true }, U0 = 0.12f, U1 = 0.16f, V0 = 0.12f, V1 = 0.16f };
+            var narrowQuad = new HugeQuad { MinX = 8f, MinZ = 8f, Size = 5f };
+            foreach (PictureMask nm in new[] { straddle, inside })
+            {
+                CellBox nb = K.SelectBox(10, 10, narrowQuad, nm, flip);
+                Check(nb.MinX == 10 && nb.MaxX == 10 && nb.MinZ == 10 && nb.MaxZ == 10,
+                    "narrow off-center mask widened selection box to " + nb.MinX + "," + nb.MinZ + ".." + nb.MaxX + "," + nb.MaxZ);
+            }
             CellBox b = K.SelectBox(rx, rz, q, m, flip);
             Check(b.Contains(rx, rz), "the box misses the root");
             float x0 = 1e9f, z0 = 1e9f, x1 = -1e9f, z1 = -1e9f;
@@ -91,18 +118,25 @@ namespace RimMandrake.HugeThings.SelfTest
                     z0 = Math.Min(z0, q.MinZ + y * q.Size / n); z1 = Math.Max(z1, q.MinZ + (y + 1) * q.Size / n);
                 }
             const float e = 1e-3f;
-            for (int c = rx - 25; c <= rx + 25; c++)
+            int maxSpan = (int)Math.Ceiling(Math.Max(q.Size, visual)) + 5;
+            int wantMinX = rx, wantMaxX = rx, allowMinX = rx, allowMaxX = rx;
+            for (int c = rx - maxSpan; c <= rx + maxSpan; c++)
             {
                 float part = Math.Min(x1, c + 1) - Math.Max(x0, c);
-                if (part > K.Slack + e) Check(c >= b.MinX && c <= b.MaxX, "column " + c + " holds " + part + " of the picture and is outside the box");
-                if (part < -e && c != rx) Check(c < b.MinX || c > b.MaxX || (c > Math.Min(rx, (int)Math.Floor(x0)) && c < Math.Max(rx, (int)Math.Floor(x1))), "column " + c + " holds none of the picture and is in the box");
+                if (part > K.Slack + e) { wantMinX = Math.Min(wantMinX, c); wantMaxX = Math.Max(wantMaxX, c); }
+                if (part > K.Slack - e) { allowMinX = Math.Min(allowMinX, c); allowMaxX = Math.Max(allowMaxX, c); }
             }
-            for (int c = rz - 2; c <= rz + 25; c++)
+            Check(b.MinX <= wantMinX && b.MaxX >= wantMaxX, "columns " + wantMinX + ".." + wantMaxX + " hold > Slack of the picture and are outside " + b.MinX + ".." + b.MaxX);
+            Check(b.MinX >= allowMinX && b.MaxX <= allowMaxX, "columns outside " + allowMinX + ".." + allowMaxX + " hold <= Slack and are inside " + b.MinX + ".." + b.MaxX);
+            int wantMinZ = rz, wantMaxZ = rz, allowMinZ = rz, allowMaxZ = rz;
+            for (int c = rz - maxSpan; c <= rz + maxSpan; c++)
             {
                 float part = Math.Min(z1, c + 1) - Math.Max(z0, c);
-                if (part > K.Slack + e) Check(c >= b.MinZ && c <= b.MaxZ, "row " + c + " holds " + part + " of the picture and is outside the box");
-                if (part < -e && c > Math.Max(rz, (int)Math.Floor(z1))) Check(c > b.MaxZ, "row " + c + " above the picture is in the box");
+                if (part > K.Slack + e) { wantMinZ = Math.Min(wantMinZ, c); wantMaxZ = Math.Max(wantMaxZ, c); }
+                if (part > K.Slack - e) { allowMinZ = Math.Min(allowMinZ, c); allowMaxZ = Math.Max(allowMaxZ, c); }
             }
+            Check(b.MinZ <= wantMinZ && b.MaxZ >= wantMaxZ, "rows " + wantMinZ + ".." + wantMaxZ + " hold > Slack of the picture and are outside " + b.MinZ + ".." + b.MaxZ);
+            Check(b.MinZ >= allowMinZ && b.MaxZ <= allowMaxZ, "rows outside " + allowMinZ + ".." + allowMaxZ + " hold <= Slack and are inside " + b.MinZ + ".." + b.MaxZ);
             return b.MinX + "," + b.MinZ + "," + b.MaxX + "," + b.MaxZ;
         }
 

@@ -66,7 +66,13 @@ def chain(d, mods):
 
 
 def first(d, mods, path):
-    return next((c.findtext(path).strip() for c in chain(d, mods) if (c.findtext(path) or "").strip()), None)
+    for c in chain(d, mods):
+        el = c.find(path)
+        if el is not None:
+            txt = " ".join(t.strip() for t in el.itertext() if t.strip())
+            if txt:
+                return txt
+    return None
 
 
 def numbers(s):
