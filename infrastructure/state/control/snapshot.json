@@ -25,7 +25,7 @@
    "why": "his order of 2026-12-20 10:57 PM PST (S20261221T065703Z-a67b): Codex is for art generation only; every non-art Codex start (code reviews, consults, fresh reads, lane/whole jobs, GPT scans) goes to Claude or Gemini"
   }
  ],
- "last_act_at": 1798180533.5692267,
+ "last_act_at": 1798181801.436481,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -109,10 +109,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1348,
+ "rev": 1350,
  "schema": 1,
- "sent_at": 1798180927.5952911,
- "sent_at_utc": "2026-12-25T06:42:07Z",
+ "sent_at": 1798181828.196561,
+ "sent_at_utc": "2026-12-25T06:57:08Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -218,9 +218,16 @@
     "now": true,
     "to": "system",
     "why": "no reason given"
+   },
+   {
+    "at": "2026-12-24T22:56:41-08:00",
+    "ends": "2026-12-25T22:56:41-08:00",
+    "now": false,
+    "to": "system",
+    "why": "Ok! We have a little Fable left on lukas account, and then some Opus work on lukas and steven. Go ahead and eat all that up. When you've reduced both accounts to near zero, switch everything to system, and we'll reset lukas and steven at that time."
    }
   ],
-  "account_plan.rev": 74,
+  "account_plan.rev": 76,
   "account_plan.steps": [
    {
     "ends": "2026-11-27T16:00:00-08:00",
@@ -294,13 +301,6 @@
     "name": "SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20.steven",
     "use": "steven",
     "why": "from switching_plan.json exception SYSTEM_THEN_STEVEN_TO_FLOOR_2026_11_20"
-   },
-   {
-    "ends": "2026-12-30 14:00",
-    "from": "2026-12-23T14:00",
-    "leave": 1,
-    "name": "steven_gift_burn",
-    "use": "steven"
    },
    {
     "leave": 52.0,
