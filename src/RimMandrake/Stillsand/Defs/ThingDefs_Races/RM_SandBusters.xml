@@ -76,14 +76,14 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Ruukka</defName>
     <label>ruukka</label>
-    <description>A driving wedge of plate and muscle that spends its entire life a metre under the dune crest, and only ever shows itself once: coming straight up through the sand, dorsal plate first, in the half-second before it hits something. What surfaces is armoured top to bottom in fused, sun-bright scale; what it turns toward its prey afterward, jaws and digging claws both, has never once seen the light before that moment. It does not chase. It does not need to.</description>
+    <description>A driving wedge of plate and muscle that spends its entire life a metre under the dune crest, and only ever shows itself once: coming straight up through the sand, dorsal plate first, in the half-second before it hits something. What surfaces is armoured top to bottom in fused, sun-bright scale; what it turns toward its prey afterward, jaws and digging claws both, has never once seen the light before that moment. It does not hurry. It does not need to.</description>
     <statBases>
       <MoveSpeed>2.6</MoveSpeed>
       <Mass>1400</Mass>
       <MarketValue>0</MarketValue>
       <Wildness>1.0</Wildness>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
       <ArmorRating_Heat>2.0</ArmorRating_Heat>
@@ -182,9 +182,7 @@
       <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
       <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
     </race>
-    <tradeTags>
-      <li>AnimalFighter</li>
-    </tradeTags>
+    <!-- SR-7: no trade tag until it is shown (0.2.0) -->
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -227,7 +225,7 @@
       <MarketValue>0</MarketValue>
       <Wildness>1.0</Wildness>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MeatAmount>0</MeatAmount>
       <Flammability>0</Flammability>
     </statBases>
@@ -279,9 +277,7 @@
       <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
       <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
     </race>
-    <tradeTags>
-      <li>AnimalFighter</li>
-    </tradeTags>
+    <!-- SR-7: no trade tag until it is shown (0.2.0) -->
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

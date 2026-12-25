@@ -90,6 +90,11 @@ namespace RimMandrake.Watchers
                 {
                     RM_WatcherUtility.Emerge(pawn, ext, ref sign, false);
                 }
+                RM_CompWatcher eye = pawn.GetComp<RM_CompWatcher>();
+                if (eye != null)
+                {
+                    eye.watched = null;
+                }
                 hidden = false;
             });
             yield return watch;
@@ -107,6 +112,7 @@ namespace RimMandrake.Watchers
             bool onMedium = RM_WatcherUtility.OnMedium(pawn, ext);
             // Short-circuit order kept: the scans only run once the watch is known to continue.
             Pawn nearest = null;
+            RM_CompWatcher eye = pawn.GetComp<RM_CompWatcher>();
             bool inFlinch = false, cue = false, huntMarked = false, hungry = false, alarmed = false;
             if (RM_WatchersSettings.watchersEnabled && onMedium)
             {
@@ -116,6 +122,10 @@ namespace RimMandrake.Watchers
                 hungry = pawn.needs?.food != null && pawn.needs.food.CurLevelPercentage < ext.emergeWhenFoodBelow;
                 RM_CompWatcher comp = pawn.GetComp<RM_CompWatcher>();
                 alarmed = RM_WatchersSettings.alarmRipple && comp != null && comp.Alarmed;
+            }
+            if (eye != null)
+            {
+                eye.watched = RM_WatchersSettings.turnToFace && !hidden ? nearest : null;
             }
             StepFlags f = RM_WatcherKernel.DecideStep(new StepIn
             {

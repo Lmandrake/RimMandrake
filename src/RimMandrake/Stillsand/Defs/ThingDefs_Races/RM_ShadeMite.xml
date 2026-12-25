@@ -129,6 +129,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_ShadeMite</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>eemmok</label>
     <labelPlural>eemmoks</labelPlural>
     <race>RM_ShadeMite</race>

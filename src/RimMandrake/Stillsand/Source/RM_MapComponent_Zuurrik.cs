@@ -124,8 +124,38 @@ namespace RimMandrake.Stillsand
 
         private static bool OnSand(IntVec3 c, Map m)
         {
-            TerrainDef t = c.GetTerrain(m);
-            return t != null && t.defName.Contains("Sand");
+            return RM_BusterGround.IsSand(c, m);     // firm or deep sand; never sandstone
+        }
+
+        private static bool FreshFlesh(Corpse c)
+        {
+            return c != null && c.Spawned && c.InnerPawn != null && c.InnerPawn.RaceProps.IsFlesh
+                   && c.InnerPawn.def.defName != "RM_Zuurrik" && c.GetRotStage() != RotStage.Dessicated;
+        }
+
+        /// <summary>What bleeds where no stain can lie: the deep sand takes no filth, so a bleeding body or a fresh
+        /// corpse there counts as so many stained cells (the cell repeated).</summary>
+        private void AddBleeders(List<IntVec3> cells)
+        {
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p.RaceProps.IsFlesh && RM_BusterGround.IsDeep(p.Position, map) && p.health?.hediffSet != null
+                    && p.health.hediffSet.BleedRateTotal > 0.1f && !p.IsPsychologicallyInvisible())
+                {
+                    for (int k = 0; k < 3; k++) cells.Add(p.Position);
+                }
+            }
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < corpses.Count; i++)
+            {
+                Corpse c = corpses[i] as Corpse;
+                if (FreshFlesh(c) && RM_BusterGround.IsDeep(c.Position, map) && c.Age < GenDate.TicksPerDay)
+                {
+                    for (int k = 0; k < 4; k++) cells.Add(c.Position);
+                }
+            }
         }
 
         private List<IntVec3> BloodCellsOnSand()
@@ -159,6 +189,7 @@ namespace RimMandrake.Stillsand
                 return;
             }
             List<IntVec3> cells = BloodCellsOnSand();
+            AddBleeders(cells);
             int threshold = Mathf.Max(1, RM_StillsandSettings.zuurrikBloodThreshold);
             if (cells.Count < threshold)
             {
@@ -187,7 +218,14 @@ namespace RimMandrake.Stillsand
             {
                 return;
             }
+            WakeAt(best, bestCount);
+        }
 
+        /// <summary>Wake the swarm round a cell (also the probe's way in).</summary>
+        public int WakeAt(IntVec3 best, int bestCount)
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("RM_Zuurrik");
+            if (kind == null) return 0;
             int count = Mathf.Clamp(3 + fatness / 2, 3, 10);
             int spawned = 0;
             for (int k = 0; k < count; k++)
@@ -204,22 +242,112 @@ namespace RimMandrake.Stillsand
             }
             if (spawned == 0)
             {
-                return;
+                return 0;
             }
             bloodAtWake = bestCount;
             filthEaten = 0;
             corpseNutritionEaten = 0f;
             quietPolls = 0;
-            Messages.Message("The blood-stained sand boils. Something in it has woken to strip the stain, and what lies beside it.",
-                new TargetInfo(best, map), MessageTypeDefOf.NeutralEvent, false);
+            stripProgress.Clear();
+            Messages.Message("The bloodied sand is boiling. Something in it has woken to the wet.",
+                new TargetInfo(best, map), MessageTypeDefOf.CautionInput, false);
+            return spawned;
         }
 
-        private void TryBury()
+        // corpse -> polls a swarm has been at it
+        private Dictionary<Corpse, int> stripProgress = new Dictionary<Corpse, int>();
+        private const int PollsToStrip = 4;
+        public int stripped;
+
+        /// <summary>The bodies beside the stain: the swarm gathers on the nearest fresh one and strips it to the
+        /// bone. The bones, and everything the dead wore and carried, stay where they lay.</summary>
+        private void StripCorpses()
         {
+            List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+            for (int i = 0; i < swarm.Count; i++)
+            {
+                Pawn z = swarm[i];
+                if (z == null || !z.Spawned || z.Downed) continue;
+                Corpse near = null;
+                float best = WatchRadius * WatchRadius;
+                for (int j = 0; j < corpses.Count; j++)
+                {
+                    Corpse c = corpses[j] as Corpse;
+                    if (!FreshFlesh(c)) continue;
+                    float d = c.Position.DistanceToSquared(z.Position);
+                    if (d < best) { best = d; near = c; }
+                }
+                if (near == null) continue;
+                if (best <= 2.9f)
+                {
+                    stripProgress.TryGetValue(near, out int n);
+                    stripProgress[near] = n + 1;
+                }
+                else if (z.CurJobDef != RimMandrake.CreatureBehaviors.RM_JobDefOf.RM_EatCleanable && z.CurJobDef != JobDefOf.Goto
+                         && !AnyBloodNear(z.Position, 6f))
+                {
+                    Verse.AI.Job go = JobMaker.MakeJob(JobDefOf.Goto, near.Position);
+                    go.locomotionUrgency = Verse.AI.LocomotionUrgency.Jog;
+                    z.jobs.StartJob(go, Verse.AI.JobCondition.InterruptForced);
+                }
+            }
+            foreach (Corpse c in new List<Corpse>(stripProgress.Keys))
+            {
+                if (!FreshFlesh(c)) { stripProgress.Remove(c); continue; }
+                // so many zuurrik-polls: three at a body strip it in about two polls each
+                if (stripProgress[c] < PollsToStrip * 2) continue;
+                stripProgress.Remove(c);
+                float nutrition = c.InnerPawn.BodySize * 2f;
+                c.GetComp<CompRottable>()?.RotImmediately(RotStage.Dessicated);
+                if (c.GetRotStage() != RotStage.Dessicated) continue;
+                corpseNutritionEaten += nutrition;
+                stripped++;
+                FleckMaker.ThrowDustPuff(c.Position.ToVector3Shifted(), map, 1.2f);
+                Messages.Message("The zuurrik have stripped " + c.InnerPawn.LabelShort + " to the bone.", c, MessageTypeDefOf.NeutralEvent, false);
+            }
+        }
+
+        private bool AnyBloodNear(IntVec3 centre, float radius)
+        {
+            foreach (ThingDef def in BloodFilthDefs)
+            {
+                List<Thing> things = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    if (things[i].Position.InHorDistOf(centre, radius)) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Probe: bury now.</summary>
+        public void BuryNow()
+        {
+            quietPolls = QuietPollsToBury;
+            TryBury(true);
+        }
+
+        public string StateLine()
+        {
+            int alive = 0;
+            for (int i = 0; i < swarm.Count; i++) if (swarm[i] != null && swarm[i].Spawned && !swarm[i].Dead) alive++;
+            List<IntVec3> cells = BloodCellsOnSand();
+            int stains = cells.Count;
+            AddBleeders(cells);
+            return "switch=" + RM_StillsandSettings.zuurrikEnabled + " swarm=" + alive + " fatness=" + fatness + " stains=" + stains
+                   + " bleedersWeight=" + (cells.Count - stains) + " threshold=" + RM_StillsandSettings.zuurrikBloodThreshold
+                   + " quietPolls=" + quietPolls + " filthEaten=" + filthEaten + " corpseNutrition=" + corpseNutritionEaten.ToString("0.0")
+                   + " stripped=" + stripped + " sinceBury=" + (Find.TickManager.TicksGame - lastBuryTick)
+                   + (swarm.Count > 0 && swarm[0] != null && swarm[0].Spawned ? " first@" + swarm[0].Position.x + "," + swarm[0].Position.z + " job=" + swarm[0].CurJobDef?.defName : "");
+        }
+
+        private void TryBury(bool forced = false)
+        {
+            if (!forced) StripCorpses();
             // Quiet means quiet around EVERY member, not just the first one.
             for (int i = 0; i < swarm.Count; i++)
             {
-                if (swarm[i] != null && swarm[i].Spawned && HasWorkNear(swarm[i].Position))
+                if (!forced && swarm[i] != null && swarm[i].Spawned && HasWorkNear(swarm[i].Position))
                 {
                     quietPolls = 0;
                     return;
@@ -230,17 +358,24 @@ namespace RimMandrake.Stillsand
             {
                 return;
             }
+            IntVec3 where = IntVec3.Invalid;
             for (int i = 0; i < swarm.Count; i++)
             {
                 Pawn p = swarm[i];
                 HarvestCorpseEating(p);
                 if (p != null && p.Spawned)
                 {
+                    where = p.Position;
                     FleckMaker.ThrowDustPuff(p.Position.ToVector3Shifted(), map, 1.4f);
                     p.Destroy();
                 }
             }
             swarm.Clear();
+            stripProgress.Clear();
+            if (where.IsValid)
+            {
+                Messages.Message("The sand has closed over the zuurrik. The stain is gone.", new TargetInfo(where, map), MessageTypeDefOf.NeutralEvent, false);
+            }
             int growth = RM_StillsandSettings.zuurrikGrowByFeeding
                 ? Mathf.FloorToInt((filthEaten + corpseNutritionEaten * StainsPerNutrition) / StainsPerFatness)
                 : Mathf.Max(1, bloodAtWake / 5);
@@ -294,7 +429,8 @@ namespace RimMandrake.Stillsand
             List<Thing> corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
             for (int i = 0; i < corpses.Count; i++)
             {
-                if (corpses[i].Position.InHorDistOf(centre, WatchRadius))
+                // bones and machines are no work: a stripped body does not hold the swarm up
+                if (FreshFlesh(corpses[i] as Corpse) && corpses[i].Position.InHorDistOf(centre, WatchRadius))
                 {
                     return true;
                 }
@@ -341,7 +477,7 @@ namespace RimMandrake.Stillsand
 
         public static void DestroyPrefix(Thing __instance)
         {
-            if (__instance == null || __instance.def.category != ThingCategory.Filth || !__instance.Spawned)
+            if (__instance == null || __instance.def.category != ThingCategory.Filth || !__instance.Spawned || !RM_StillsandScope.Zuurrik)
             {
                 return;
             }
@@ -350,6 +486,37 @@ namespace RimMandrake.Stillsand
             {
                 comp.Notify_FilthDestroyed(__instance);
             }
+        }
+    }
+
+    /// <summary>Bridge probes (jawa/static_call, one string each).</summary>
+    public static class RM_ZuurrikProbe
+    {
+        public static string State(string unused)
+        {
+            RM_MapComponent_Zuurrik z = Find.CurrentMap?.GetComponent<RM_MapComponent_Zuurrik>();
+            return z == null ? "no component" : z.StateLine();
+        }
+
+        /// <summary>"x,z": wake a swarm there now, whatever the blood.</summary>
+        public static string Wake(string arg)
+        {
+            Map map = Find.CurrentMap;
+            RM_MapComponent_Zuurrik z = map?.GetComponent<RM_MapComponent_Zuurrik>();
+            string[] a = (arg ?? "").Split(',');
+            if (z == null || a.Length < 2 || !int.TryParse(a[0], out int x) || !int.TryParse(a[1], out int zz)) return "usage: x,z";
+            if (!RM_StillsandScope.Zuurrik) return "switched off: none wake. " + z.StateLine();
+            if (z.HasSwarm && a.Length > 2 && a[2] == "here") z.BuryNow();   // a staged scene: the swarm that woke elsewhere goes under first
+            if (z.HasSwarm) return "a swarm is awake: " + z.StateLine();
+            return "woke " + z.WakeAt(new IntVec3(x, 0, zz), 8) + " " + z.StateLine();
+        }
+
+        public static string Bury(string unused)
+        {
+            RM_MapComponent_Zuurrik z = Find.CurrentMap?.GetComponent<RM_MapComponent_Zuurrik>();
+            if (z == null) return "no component";
+            z.BuryNow();
+            return z.StateLine();
         }
     }
 }

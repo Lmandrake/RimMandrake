@@ -7,7 +7,8 @@ comp (RM_CompDrumLure with a submersionHediff, the Sarlacc mod's CompSarlaccSwim
 ThingDef under src/ and every patch that adds an RM_SandSwimExtension, and checks:
 
   - no race carries the extension AND its own submersion comp (defs or patches);
-  - the decided owners: RM_Qorrax, RM_Vekka, RM_Muurrok -> RM_CompSandSwim; RM_Drazzik -> RM_CompDrumLure;
+  - the decided owners: RM_Qorrax, RM_Vekka, RM_Muurrok, RM_Drazzik -> RM_CompSandSwim (the drazzik's
+    drum is Stillsand's RM_CompSandDrum, which hides nothing);
     RSW_SarlaccSwimmer -> CompSarlaccSwimmer; RM_Duumma -> none (never hidden; RM_SandBuriedGraphicExtension);
   - the C# keeps both halves: RM_SandSwimStartup skips a race with another owner, and TickSubmerged lays the
     wake trough through RM_MapComponent_TrackGrid.RecordPrint from RM_SandSwimKernel.WakeTroughOffsets;
@@ -182,7 +183,7 @@ def main():
     expect("no race has two visibility owners", not bad, ", ".join(bad))
 
     decided = {"RM_Qorrax": ("ext", None), "RM_Vekka": ("ext", None), "RM_Muurrok": ("ext", None),
-               "RM_Drazzik": ("own", "RM_CompDrumLure"), "RSW_SarlaccSwimmer": ("own", "CompSarlaccSwimmer"),
+               "RM_Drazzik": ("ext", None), "RSW_SarlaccSwimmer": ("own", "CompSarlaccSwimmer"),
                "RM_Duumma": ("none", None)}
     for name, (kind, owner) in decided.items():
         d = defs.get(name)

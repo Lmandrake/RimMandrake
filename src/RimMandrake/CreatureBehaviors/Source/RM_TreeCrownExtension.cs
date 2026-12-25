@@ -24,6 +24,15 @@ namespace RimMandrake.CreatureBehaviors
         /// experiment on one large tree type (card 2026-10-19 Q3): the greatbole only.</summary>
         public bool renderedShadow;
 
+        /// <summary>The plant's true height over the height of its picture, for a shadow in its own shape.</summary>
+        public float heightPerPicture = RM_SilhouetteShade.HeightPerPicture;
+
+        public static float HeightPerPictureOf(ThingDef def)
+        {
+            RM_TreeCrownExtension e = def?.GetModExtension<RM_TreeCrownExtension>();
+            return e != null ? e.heightPerPicture : RM_SilhouetteShade.HeightPerPicture;
+        }
+
         public static float RadiusFactorOf(ThingDef def)
         {
             RM_TreeCrownExtension e = def?.GetModExtension<RM_TreeCrownExtension>();

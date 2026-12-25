@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ST-9 (review_001): the breach a player cannot miss. Read by RM_SandSwimExtension (breachSprayFleck, breachScar,
+     humpTexPath) on the Stillsand's swimmers. Textures are procedural (Textures/Things/Mote). -->
+<Defs>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>RM_Fleck_SandSpray</defName>
+    <graphicData>
+      <texPath>Things/Mote/RM_SandSpray</texPath>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+  </FleckDef>
+
+  <!-- the scar: a dark crater ring at the breach cell, about 1.3 game hours solid, then fading over about 0.7 hour
+       (mote seconds are game ticks / 60) -->
+  <ThingDef ParentName="MoteBase">
+    <defName>RM_Mote_BreachScar</defName>
+    <altitudeLayer>Filth</altitudeLayer>
+    <mote>
+      <fadeInTime>0.15</fadeInTime>
+      <solidTime>55</solidTime>
+      <fadeOutTime>30</fadeOutTime>
+    </mote>
+    <graphicData>
+      <texPath>Things/Mote/RM_BreachScar</texPath>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+  </ThingDef>
+
+</Defs>

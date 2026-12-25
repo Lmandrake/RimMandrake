@@ -14,13 +14,14 @@ namespace RimMandrake.Stillsand
     // its rock and its cave.
     public static class RM_PreciousCaveSettings
     {
-        public static bool genStepEnabled = true;
+        // 0.1.0 scope: the rock island and its cave, one switch on RM_StillsandScope (includes the master switch).
+        public static bool genStepEnabled => RM_StillsandScope.RockIsland;
         public static bool yardangShapingEnabled = true;
         public static bool torEnabled = true;
         public static float torChance = 0.25f;
 
         // STILLSAND_CAVE_AS_PLACE_1. Preservation acts live on every cave; the others on NEW maps.
-        public static bool preservationEnabled = true;
+        public static bool preservationEnabled => RM_StillsandScope.CaveKeeps;
         public static bool wallRingEnabled = true;
 
         // Per-row overrides keyed by RM_PreciousCaveDef.defName. A row absent
@@ -42,13 +43,12 @@ namespace RimMandrake.Stillsand
             return rowWeight.TryGetValue(def.defName, out float w) ? w : def.weight;
         }
 
+        /// <summary>No longer scribed by the 0.1.0 settings page (no cave rows on it); kept for tools.</summary>
         public static void Expose()
         {
-            Scribe_Values.Look(ref genStepEnabled, "preciousCaves_genStepEnabled", true);
             Scribe_Values.Look(ref yardangShapingEnabled, "preciousCaves_yardangShapingEnabled", true);
             Scribe_Values.Look(ref torEnabled, "preciousCaves_torEnabled", true);
             Scribe_Values.Look(ref torChance, "preciousCaves_torChance", 0.25f);
-            Scribe_Values.Look(ref preservationEnabled, "preciousCaves_preservationEnabled", true);
             Scribe_Values.Look(ref wallRingEnabled, "preciousCaves_wallRingEnabled", true);
             Scribe_Collections.Look(ref rowEnabled, "preciousCaves_rowEnabled", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref rowWeight, "preciousCaves_rowWeight", LookMode.Value, LookMode.Value);

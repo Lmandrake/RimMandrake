@@ -25,6 +25,7 @@
     <graphicData>
       <texPath>Things/Filth/RM_DragMark</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>Transparent</shaderType>
       <drawSize>1.6</drawSize>
     </graphicData>
     <filth>
@@ -54,6 +55,7 @@
     <graphicData>
       <texPath>Things/Filth/RM_DisturbedSand</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>Transparent</shaderType>
       <drawSize>2.2</drawSize>
     </graphicData>
     <filth>

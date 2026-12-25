@@ -50,7 +50,9 @@ namespace RimMandrake.CreatureBehaviors.FuzzSelfTest
 
         private static readonly string[] ShadeNames = { "Register", "Unregister", "Move", "Kill", "Refresh", "RefreshForce", "Sun", "ToggleOn" };
 
-        private sealed class Caster { public bool alive = true; public int x, z; public bool hasProps; public float height; public int radius; public float depth; }
+        private sealed class Caster { public bool alive = true; public int x, z; public bool hasProps; public float height; public int radius; public float depth;
+            public int pose;
+        }
 
         private sealed class ShadeWorld : IRM_MovingCasterSource<int>
         {
@@ -70,7 +72,7 @@ namespace RimMandrake.CreatureBehaviors.FuzzSelfTest
                 if (!model.TryGetValue(key, out c)) return false;
                 if (!c.alive) { info.alive = false; return key % 2 == 0; }     // a despawned pawn: some sources say "not alive", some say nothing
                 info.alive = true; info.x = c.x; info.z = c.z;
-                info.hasProps = c.hasProps; info.height = c.height; info.radius = c.radius; info.depth = c.depth;
+                info.hasProps = c.hasProps; info.height = c.height; info.radius = c.radius; info.depth = c.depth; info.pose = c.pose;
                 return true;
             }
 
@@ -137,6 +139,7 @@ namespace RimMandrake.CreatureBehaviors.FuzzSelfTest
                     {
                         Caster c;
                         if (!w.model.TryGetValue(id, out c)) break;
+                        if (a.arg % 7 == 6) { c.radius = (c.radius + 1) % 4; c.pose++; break; }     // it turned or grew on its own cell
                         int m = a.arg % 5;
                         c.x = m == 0 ? c.x + 1 : m == 1 ? c.x - 1 : (a.arg * 13) % (w.w + 6) - 3;
                         c.z = m == 2 ? c.z + 1 : m == 3 ? c.z - 1 : (a.arg * 29) % (w.h + 6) - 3;

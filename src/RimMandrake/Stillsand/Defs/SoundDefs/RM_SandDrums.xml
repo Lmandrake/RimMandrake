@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bar 7, the ground lies: one beat of each sand drum (RM_CompSandDrum, one-shot per beat, so nothing keeps
+  playing when a drum falls silent or the Drums switch is off). Stand-ins from core clips, pitched down and
+  muffled until the drums get their own recordings (needs sound):
+  - RM_DrumLureBeat: the drazzik's "fat and wounded" drum, a soft fleshy thud pitched very low.
+  - RM_DrumMaskBeat: the duumma's husk note, a faint dry tick while it stands still (0.2.1: was a loud knock).
+  - RM_DuummaSlosh: the duumma's step, a soft, full slosh, only while it walks.
+-->
+<Defs>
+
+  <SoundDef>
+    <defName>RM_DrumLureBeat</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>Impact/PunchHitPawn</clipFolderPath></li></grains>
+        <volumeRange>30~36</volumeRange>
+        <pitchRange>0.32~0.4</pitchRange>
+        <distRange>12~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RM_DrumMaskBeat</defName>
+    <context>MapOnly</context>
+    <maxVoices>4</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>Impact/PunchHitBuilding/Wood</clipFolderPath></li></grains>
+        <volumeRange>5~7</volumeRange>
+        <pitchRange>1.5~1.8</pitchRange>
+        <distRange>4~22</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>RM_DuummaSlosh</defName>
+    <context>MapOnly</context>
+    <maxVoices>3</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>Misc/EmergeFromWater</clipFolderPath></li></grains>
+        <volumeRange>9~12</volumeRange>
+        <pitchRange>0.55~0.7</pitchRange>
+        <distRange>6~30</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

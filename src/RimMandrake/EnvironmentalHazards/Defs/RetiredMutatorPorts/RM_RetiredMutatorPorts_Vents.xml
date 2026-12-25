@@ -53,7 +53,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_PortedAncientVentBase">
+  <ThingDef ParentName="RM_PortedAncientVentBase" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_AncientGrayPallVent</defName>
     <label>ancient gray pall vent</label>
     <description>A massive duct that drops endlessly into the ground. It regularly vents sickly smoke that plunges the area into a preternatural darkness.</description>
@@ -86,7 +86,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="RM_PortedAncientVentBase">
+  <ThingDef ParentName="RM_PortedAncientVentBase" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_AncientBloodRainVent</defName>
     <label>ancient blood rain vent</label>
     <description>A massive duct that drops endlessly into the ground. It regularly vents huge red clouds of a vaporized blood-like substance that coalesce into a disgusting blood rain.</description>

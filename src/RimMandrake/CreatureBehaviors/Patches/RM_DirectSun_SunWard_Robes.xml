@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Owner card 2026-12-23 (question 6, "Yes, while robed"): "the robe and hood do the work. A robed Jawa is barely hurt by
+  direct sunlight; one who lost the robe is not spared. Only sunlight is eased: hot air, fire and steam still hurt."
+  Direct Sun is one model for every biome, so the tolerance is a property of the garment (RM_SunWardExtension,
+  RM_ShadeGear.cs), read on every map Direct Sun heats, by whoever wears it. Robe 0.6 + hood 0.25 = 0.85, the cap
+  (RM_DirectSun.MaxSunWard): at the 35 deg sun of the Stillsand a robed person feels about 3 C of sun instead of 22.
+  First values, INVENTED; the owner tunes them. Conditional: the garments live in the Armoury (mandrake.rsw.armoury);
+  without it this file does nothing. Switch: Mod Settings, "Robes ward off the sun".
+-->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="guy762_Robes_jawa"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="guy762_Robes_jawa"]</xpath>
+      <value>
+        <li Class="RimMandrake.CreatureBehaviors.RM_SunWardExtension">
+          <sunWard>0.6</sunWard>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="guy762_JawaHood"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="guy762_JawaHood"]</xpath>
+      <value>
+        <li Class="RimMandrake.CreatureBehaviors.RM_SunWardExtension">
+          <sunWard>0.25</sunWard>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

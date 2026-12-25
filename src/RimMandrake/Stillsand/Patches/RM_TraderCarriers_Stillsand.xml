@@ -13,9 +13,8 @@
 
      Proof: python3 src/RimMandrake/Utils/vanilla_beast_carriers.py with the free-tier flag (simulates every free-tier carriers file). -->
 <Patch>
-  <Operation Class="RimMandrake.Biomes.RM_PatchOperationBiomesSettingGate">
-    <setting>ownedCaravanCarriers</setting>
-    <match Class="PatchOperationConditional">
+  <!-- HanSolo Stillsand run 2026-12-19: the gate class lived in the composed Biomes shell, which this mod no longer needs. -->
+  <Operation Class="PatchOperationConditional">
       <xpath>/Defs/FactionDef/pawnGroupMakers/li[kindDef="Trader"]/carriers[not(RM_Vaalok)]</xpath>
       <match Class="PatchOperationAdd">
         <xpath>/Defs/FactionDef/pawnGroupMakers/li[kindDef="Trader"]/carriers[not(RM_Vaalok)]</xpath>
@@ -23,6 +22,5 @@
           <RM_Vaalok>2</RM_Vaalok>
         </value>
       </match>
-    </match>
-  </Operation>
+    </Operation>
 </Patch>

@@ -60,15 +60,15 @@ namespace RimMandrake.Watchers.SelfTest
             // exhaustive truth table first (all booleans x the time relations)
             try
             {
-                for (int m = 0; m < (1 << 13); m++)
+                for (int m = 0; m < (1 << 12); m++)
                     for (int tc = 0; tc < 4; tc++)
                     {
                         var s = new StepIn
                         {
                             watchersEnabled = (m & 1) != 0, onMedium = (m & 2) != 0, hidden = (m & 4) != 0, hideAndFlinch = (m & 8) != 0,
                             turnToFace = (m & 16) != 0, hasNearest = (m & 32) != 0, inFlinch = (m & 64) != 0,
-                            huntMarked = (m & 256) != 0, signMissing = (m & 512) != 0, hungry = (m & 1024) != 0, cue = (m & 2048) != 0,
-                            alarmed = (m & 4096) != 0,
+                            huntMarked = (m & 128) != 0, signMissing = (m & 256) != 0, hungry = (m & 512) != 0, cue = (m & 1024) != 0,
+                            alarmed = (m & 2048) != 0,
                             now = 10000, hiddenUntil = tc == 0 ? 9999 : tc == 1 ? 10000 : 10001, watchStart = tc == 3 ? 10000 - 2500 : 10000 - 2499, maxWatchTicks = 2500,
                         };
                         Cases++; Steps++;

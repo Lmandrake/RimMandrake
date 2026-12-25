@@ -29,6 +29,10 @@ namespace RimMandrake.CreatureBehaviors
 		/// <summary>If true, ordinary map Filth is also a valid target.</summary>
 		public bool eatsFilth = true;
 
+		/// <summary>When set, only filth whose defName contains this (e.g. "Blood") is a target; other filth is left
+		/// where it lies (the Stillsand's zuurrik strips blood, never the marks a loss leaves in the sand).</summary>
+		public string filthDefNameContains;
+
 		public float searchRadius = 25f;
 
 		public float nutritionPerMeal = 0.2f;

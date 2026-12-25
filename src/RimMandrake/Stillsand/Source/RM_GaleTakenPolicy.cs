@@ -70,8 +70,8 @@ namespace RimMandrake.Stillsand
             string name = p.LabelShortCap;
             label = "Carried off: " + name;
             text = "The gale took " + name + " off the crest and carried them " + bearing + ", out past the edge of the map.\n\n"
-                 + "The wind gives back what it takes. The next gale, or a few days' drift, will bring "
-                 + (r.wasPlayer ? "them" : "it") + " back in from the " + bearing + " \u2014 alive, or not.";
+                 + "People the wind took have walked back in, days later, from the way it blew. Some were only found there. Watch the "
+                 + bearing + ".";
             def = r.wasPlayer ? LetterDefOf.NegativeEvent : LetterDefOf.NeutralEvent;
         }
 
@@ -97,7 +97,7 @@ namespace RimMandrake.Stillsand
         public override void DiedLetter(RM_TakenRecord r, Pawn p, out string label, out string text)
         {
             label = "Lost to the sand";
-            text = p.LabelShortCap + " died out past the edge. The wind kept the body.";
+            text = p.LabelShortCap + " died out past the edge. The drift has covered the body; nothing will come in on the wind.";
         }
     }
 

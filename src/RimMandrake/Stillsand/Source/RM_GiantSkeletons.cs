@@ -54,8 +54,7 @@ namespace RimMandrake.Stillsand
         /// only ever from a corpse.</summary>
         public float genstepWeight = 1f;
 
-        /// <summary>What deconstructing it leaves. Giant bone joins this list
-        /// once DESIGN_MATERIALS_REVIEW_1 names the one bone material.</summary>
+        /// <summary>What deconstructing it leaves (giant bone, RM_GiantBone, scaled by size; bar 10).</summary>
         public List<RM_SkeletonLeaving> leavings = new List<RM_SkeletonLeaving>();
     }
 
@@ -87,6 +86,8 @@ namespace RimMandrake.Stillsand
         /// is capped by the Mod Settings maximum).</summary>
         public float chanceNone = 0.3f;
         public float chanceOne = 0.5f;
+        /// <summary>STILLSAND_ONE_ISLAND_1: chance of exactly two; the rest is three (all capped by Mod Settings).</summary>
+        public float chanceTwo = 1f;
         public float chanceOllim = 0.6f;
     }
 
@@ -117,9 +118,16 @@ namespace RimMandrake.Stillsand
                 {
                     continue;
                 }
-                Thing t = ThingMaker.MakeThing(l.thing);
-                t.stackCount = Mathf.Min(l.count, l.thing.stackLimit);
-                GenPlace.TryPlaceThing(t, pos, map, ThingPlaceMode.Near);
+                // STILLSAND_ONE_ISLAND_1 (bar 10): a big leaving (giant bone by the tens) comes out in as many
+                // stacks as it needs, not clamped to one stack.
+                int left = l.count;
+                while (left > 0)
+                {
+                    Thing t = ThingMaker.MakeThing(l.thing);
+                    t.stackCount = Mathf.Min(left, Mathf.Max(1, l.thing.stackLimit));
+                    left -= t.stackCount;
+                    GenPlace.TryPlaceThing(t, pos, map, ThingPlaceMode.Near);
+                }
             }
         }
 
@@ -133,11 +141,21 @@ namespace RimMandrake.Stillsand
                 {
                     sb.AppendLine();
                 }
-                sb.Append("Deconstruct for: ");
-                sb.Append(string.Join(", ", ext.leavings.Where(l => l.thing != null)
-                    .Select(l => l.thing.label + (l.chance < 1f ? " (sometimes)" : ""))));
+                sb.Append("There is good bone in it yet, for whoever takes it apart.");
             }
             return sb.ToString();
+        }
+
+        /// <summary>The card (the i button): what taking it apart leaves. The pane names no count.</summary>
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry row in base.SpecialDisplayStats()) yield return row;
+            RM_GiantSkeletonExtension ext = Ext;
+            if (ext == null) yield break;
+            int priority = 2050;
+            foreach (RM_SkeletonLeaving l in ext.leavings.Where(l => l.thing != null))
+                yield return new StatDrawEntry(StatCategoryDefOf.Building, "deconstruction leaves", l.thing.label + " x" + l.count + (l.chance < 1f ? ", sometimes" : ""),
+                    "What is left when the skeleton is taken apart. A leaving marked \"sometimes\" is not found in every skeleton.", priority--);
         }
     }
 
@@ -311,14 +329,28 @@ namespace RimMandrake.Stillsand
         public IntRange kneelCount = new IntRange(3, 6);
         public IntRange tenantCount = new IntRange(0, 2);
         public int edgeMargin = 12;
-        public float minSpacing = 40f;
+
+        // STILLSAND_ONE_ISLAND_1 (bar 1 "a few great skeletons ... and room between them", bar 12 "the ribcage"
+        // seen on landing). Distances are for a 250-cell map and scale down on smaller maps.
+        /// <summary>Skeleton centres at least this far apart.</summary>
+        public float minSpacing = 60f;
+        /// <summary>At least this far from the rock island's centre ...</summary>
+        public float minIslandCentreDistance = 60f;
+        /// <summary>... and at least this far from any island cell.</summary>
+        public float minIslandCellDistance = 15f;
+        /// <summary>No skeleton this close to the map centre (the ship lands there).</summary>
+        public float minCentreDistance = 30f;
+        /// <summary>The landing ribcage: one large skeleton this far from the map centre, seen on landing.</summary>
+        public FloatRange landingRibcageDistance = new FloatRange(35f, 70f);
+        /// <summary>A "large" ribcage has at least this many footprint cells (the 7x3 giants).</summary>
+        public int largeFootprint = 15;
 
         public override int SeedPart => 518306741;
 
         public override void Generate(Map map, GenStepParams parms)
         {
             RM_SkeletonBiomeExtension biome = map.Biome?.GetModExtension<RM_SkeletonBiomeExtension>();
-            if (biome == null || !RM_SkeletonSettings.skeletonPlacementEnabled)
+            if (biome == null || !RM_SkeletonSettings.skeletonPlacementEnabled || !RM_StillsandScope.Skeletons)
             {
                 return;
             }
@@ -328,15 +360,27 @@ namespace RimMandrake.Stillsand
             {
                 return;
             }
+            List<ThingDef> large = pool.Where(d => d.size.x * d.size.z >= largeFootprint).ToList();
+            float scale = Mathf.Clamp(Mathf.Min(map.Size.x, map.Size.z) / 250f, 0.3f, 1f);
+            RM_MapComponent_PreciousCave cave = RM_MapComponent_PreciousCave.For(map);
+            List<IntVec3> islandCells = IslandCells(map, cave);
+            IntVec3 islandCentre = cave != null && cave.islandCentre.IsValid ? cave.islandCentre : IntVec3.Invalid;
+
             List<IntVec3> placed = new List<IntVec3>();
             for (int n = 0; n < count; n++)
             {
-                ThingDef def = pool.RandomElementByWeight(d => d.GetModExtension<RM_GiantSkeletonExtension>().genstepWeight);
-                if (!CellFinder.TryFindRandomCellNear(map.Center, map, Mathf.Max(map.Size.x, map.Size.z) / 2,
-                        c => placed.All(p => p.DistanceTo(c) >= minSpacing)
-                             && RM_SkeletonPlacer.Fits(def, c, Rot4.North, map, edgeMargin),
-                        out IntVec3 spot))
+                bool landing = n == 0;
+                List<ThingDef> from = landing && large.Count > 0 ? large : pool;
+                ThingDef def = from.RandomElementByWeight(d => d.GetModExtension<RM_GiantSkeletonExtension>().genstepWeight);
+                IntVec3 spot = IntVec3.Invalid;
+                // Relax the spacing a step at a time rather than leave a map with no ribcage at all.
+                for (float relax = 1f; relax >= 0.49f && !spot.IsValid; relax -= 0.25f)
                 {
+                    spot = FindSpot(map, def, placed, islandCells, islandCentre, scale * relax, landing);
+                }
+                if (!spot.IsValid)
+                {
+                    Log.Message("[Stillsand] giant skeletons: no room for " + def.defName + " (" + (landing ? "landing ribcage" : "extra") + ").");
                     continue;
                 }
                 Thing skeleton = RM_SkeletonPlacer.Place(def, spot, map);
@@ -346,10 +390,80 @@ namespace RimMandrake.Stillsand
                     Dress(skeleton, map);
                 }
             }
+            Log.Message("[Stillsand] giant skeletons: " + placed.Count + " of " + count + " placed at "
+                        + string.Join(", ", placed.Select(p => p.ToString() + " (" + p.DistanceTo(map.Center).ToString("0") + " from centre)")));
         }
 
-        /// <summary>Rolls 0, 1 or 2+ against the biome's chances, capped by
-        /// the settings maximum. Public for the selftest.</summary>
+        private IntVec3 FindSpot(Map map, ThingDef def, List<IntVec3> placed, List<IntVec3> island, IntVec3 islandCentre,
+            float scale, bool landing)
+        {
+            IntVec3 centre = map.Center;
+            float spacing = minSpacing * scale;
+            float islandC = minIslandCentreDistance * scale;
+            float islandCell = minIslandCellDistance * scale;
+            float minC = minCentreDistance * scale;
+            float ringMin = landingRibcageDistance.min * scale;
+            float ringMax = landingRibcageDistance.max * scale;
+            List<IntVec3> cands = new List<IntVec3>();
+            for (int z = 0; z < map.Size.z; z += 3)
+            {
+                for (int x = 0; x < map.Size.x; x += 3)
+                {
+                    IntVec3 c = new IntVec3(x, 0, z);
+                    float dc = c.DistanceTo(centre);
+                    if (dc < minC || (landing && (dc < ringMin || dc > ringMax)))
+                    {
+                        continue;
+                    }
+                    if (islandCentre.IsValid && c.DistanceTo(islandCentre) < islandC)
+                    {
+                        continue;
+                    }
+                    bool bad = false;
+                    for (int i = 0; i < placed.Count && !bad; i++)
+                    {
+                        bad = placed[i].DistanceTo(c) < spacing;
+                    }
+                    for (int i = 0; i < island.Count && !bad; i += 2)
+                    {
+                        bad = island[i].DistanceToSquared(c) < islandCell * islandCell;
+                    }
+                    if (!bad)
+                    {
+                        cands.Add(c);
+                    }
+                }
+            }
+            cands.Shuffle();
+            foreach (IntVec3 c in cands)
+            {
+                if (RM_SkeletonPlacer.Fits(def, c, Rot4.North, map, edgeMargin))
+                {
+                    return c;
+                }
+            }
+            return IntVec3.Invalid;
+        }
+
+        private static List<IntVec3> IslandCells(Map map, RM_MapComponent_PreciousCave cave)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            if (cave == null || cave.islandCellCount <= 0)
+            {
+                return cells;
+            }
+            foreach (IntVec3 c in cave.islandRect)
+            {
+                if (c.InBounds(map) && RM_RockIsland.IsNaturalRock(c.GetEdifice(map)))
+                {
+                    cells.Add(c);
+                }
+            }
+            return cells;
+        }
+
+        /// <summary>Rolls 0, 1, 2 or 3 against the biome's chances, capped by the settings maximum.
+        /// Public for the selftest.</summary>
         public static int RollCount(RM_SkeletonBiomeExtension biome, int max)
         {
             if (max <= 0)
@@ -357,7 +471,10 @@ namespace RimMandrake.Stillsand
                 return 0;
             }
             float r = Rand.Value;
-            int n = r < biome.chanceNone ? 0 : r < biome.chanceNone + biome.chanceOne ? 1 : 2;
+            int n = r < biome.chanceNone ? 0
+                : r < biome.chanceNone + biome.chanceOne ? 1
+                : r < biome.chanceNone + biome.chanceOne + biome.chanceTwo ? 2
+                : 3;
             return Mathf.Min(n, max);
         }
 

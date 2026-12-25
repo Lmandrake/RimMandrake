@@ -29,7 +29,7 @@ PLANTS = [
     ("hatcher comp renamed on the egg", "xml", BRAIN, '<li Class="CompProperties_Hatcher">', '<li Class="CompProperties_Hatchr">', "ph-hatcher"),
     ("patch targets an egg with no hatcher", "xml", PATCH, 'defName="RM_ProtovermesEggFertilized"', 'defName="RSW_NoSuchEgg"', "ph-hatcher"),
     ("patch loses its FindMod gate", "xml", PATCH, "RimMandrake: Proximity Hatch", "Some Other Mod", "ph-gate"),
-    ("def drops MayRequire", "xml", GUZ, 'CompProperties_ProximityHatch" MayRequire="mandrake.rm.proximityhatch">', 'CompProperties_ProximityHatch">', "ph-gate"),
+    ("def drops MayRequire", "xml", BRAIN, 'CompProperties_ProximityHatch" MayRequire="mandrake.rm.proximityhatch">', 'CompProperties_ProximityHatch">', "ph-gate"),
     ("two proximity comps on one egg", "xml", GUZ, '      <li Class="RimMandrake.ProximityHatch.CompProperties_ProximityHatch" MayRequire="mandrake.rm.proximityhatch">\n        <triggerRadius>2.2</triggerRadius>',
      '      <li Class="RimMandrake.ProximityHatch.CompProperties_ProximityHatch" MayRequire="mandrake.rm.proximityhatch"><triggerRadius>1</triggerRadius></li>\n      <li Class="RimMandrake.ProximityHatch.CompProperties_ProximityHatch" MayRequire="mandrake.rm.proximityhatch">\n        <triggerRadius>2.2</triggerRadius>', "ph-once"),
     ("kernel imports Verse", "cs", KERNEL, "using System;", "using System;\nusing Verse;", "ph-kernel"),

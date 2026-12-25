@@ -47,6 +47,61 @@ namespace RimMandrake.Watchers
             base.PostExposeData();
             Scribe_Values.Look(ref noMediumUntilTick, "rmWatcherNoMediumUntil", -1);
             Scribe_Values.Look(ref alarmUntilTick, "rmWatcherAlarmUntil", -1);
+            Scribe_Values.Look(ref hideTick, "rmWatcherHideTick", -100000);
+            Scribe_Values.Look(ref riseTick, "rmWatcherRiseTick", -100000);
+        }
+
+        /// <summary>Whom it watches now (set by the watch job; null while it watches nobody or hides).</summary>
+        public Pawn watched;
+
+        // --- the watching eye (members with RM_WatcherExtension.eyeTexPath; RM_WatcherEyeDraw). Not saved, but for the two ticks:
+        // after a load the eye starts at rest, and a hidden one is still a dimple.
+        /// <summary>The eye's moving state, stepped by RM_WatcherEyeDraw only while it is drawn.</summary>
+        public EyeState eye;
+        public int eyeTick = -100000;
+        /// <summary>When it last went under and when it last came up (RM_WatcherUtility.Hide / Emerge). They only time the two moving
+        /// pictures; whether it IS under is the hidden hediff's to say.</summary>
+        public int hideTick = -100000, riseTick = -100000;
+
+        /// <summary>The comp of a living eye member, or null.</summary>
+        public static RM_CompWatcher EyeOf(Pawn p)
+        {
+            RM_CompWatcher c = p.GetComp<RM_CompWatcher>();
+            return c != null && c.Ext != null && !c.Ext.eyeTexPath.NullOrEmpty() ? c : null;
+        }
+
+        // The engine keeps a pawn's list of pictures until something it compares changes, and "spawned" is not one of those things. An
+        // eye member's body picture is off only while it is spawned (RM_PawnRenderNodeWorker_WatcherEye), so the list is made again
+        // at each spawn and despawn: else a carried one showed nothing, and one set down showed its old body under the eye.
+        private void RedrawBody()
+        {
+            if (Ext != null && !Ext.eyeTexPath.NullOrEmpty() && parent is Pawn p)
+            {
+                p.Drawer?.renderer?.SetAllGraphicsDirty();
+            }
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            RedrawBody();
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            base.PostDeSpawn(map, mode);
+            RedrawBody();
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            RM_WatcherExtension e = Ext;
+            if (e == null || e.eyeTexPath.NullOrEmpty() || !(parent is Pawn p) || p.Dead || !p.Spawned)
+            {
+                return;
+            }
+            RM_WatcherEyeDraw.Draw(this, p, e);
         }
 
         public override void CompTick()

@@ -37,7 +37,7 @@
     <statBases>
       <MoveSpeed>4.6</MoveSpeed>
       <ComfyTemperatureMin>5</ComfyTemperatureMin>
-      <ComfyTemperatureMax>110</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MarketValue>2400</MarketValue>
       <Wildness>1</Wildness>
       <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
@@ -146,10 +146,49 @@
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>
-        <takeFilth>RM_Filth_DisturbedSand</takeFilth>
-        <dragFilth>RM_Filth_DragMark</dragFilth>
+        <takeFilth>RM_Filth_StillsandFunnel</takeFilth>
+        <confinedToSwimTerrain>true</confinedToSwimTerrain>
+        <dragFilth>RM_Filth_StillsandDrag</dragFilth>
+        <!-- ST-9: the breach a player cannot miss, and a moving tell while it swims -->
+        <breachColor>(0.40,0.33,0.25,0.95)</breachColor>
+        <breachSprayFleck>RM_Fleck_SandSpray</breachSprayFleck>
+        <breachSprayCount>12</breachSprayCount>
+        <breachScar>RM_Mote_BreachScar</breachScar>
+        <breachScarScale>3.0</breachScarScale>
+        <strikeRevealTicks>20</strikeRevealTicks>
+        <humpTexPath>Things/Mote/RM_SandHump</humpTexPath>
+        <humpDrawSize>4.5</humpDrawSize>
+        <wakeDarkColor>(0.46,0.38,0.29,0.75)</wakeDarkColor>
         <strikeRangeCells>2.9</strikeRangeCells>
         <surfacedTicks>240</surfacedTicks>
+        <!-- SAND_SWIMMING (0.2.0): the sail always shows; it comes all the way in; one arc, one victim, gone -->
+        <fightKind>OneArc</fightKind>
+        <warning>Arrive</warning>
+        <warnRangeCells>3.2</warnRangeCells>
+        <commitRangeCells>14</commitRangeCells>
+        <domeTicks>20</domeTicks>
+        <domeCells>1.3</domeCells>
+        <leapTicks>142</leapTicks>
+        <leapBeyondCells>3</leapBeyondCells>
+        <leapHeightCells>2.2</leapHeightCells>
+        <leapRestTicks>900</leapRestTicks>
+        <clodsOut>26</clodsOut>
+        <clodsIn>9</clodsIn>
+        <swellLength>9.0</swellLength>
+        <swellWidth>2.6</swellWidth>
+        <wakeHalfAngle>21</wakeHalfAngle>
+        <wakeHalfAngleCommitted>15</wakeHalfAngleCommitted>
+        <wakeBankTicks>110</wakeBankTicks>
+        <wakeIntervalTicks>14</wakeIntervalTicks>
+        <collarRadius>2.3</collarRadius>
+        <pitFillTicks>140</pitFillTicks>
+        <deepRingTicks>0</deepRingTicks>
+        <showTexPath>Things/Pawn/Animal/RM_Muurrok/RM_Muurrok_Sail_east</showTexPath>
+        <showTexPathNorth>Things/Pawn/Animal/RM_Muurrok/RM_Muurrok_Sail_north</showTexPathNorth>
+        <showSize>8.8</showSize>
+        <showShadow>3.2</showShadow>
+        <showAlways>true</showAlways>
+        <showFlashes>true</showFlashes>
       </li>
       <li Class="RimMandrake.Stillsand.RM_MirrorBeamExtension">
         <minSunGlow>0.5</minSunGlow>
@@ -165,6 +204,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Muurrok</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>muurrok</label>
     <race>RM_Muurrok</race>
     <combatPower>900</combatPower>

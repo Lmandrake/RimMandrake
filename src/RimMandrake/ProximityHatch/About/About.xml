@@ -5,6 +5,7 @@
   <author>mandrake</author>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>EGG_PROXIMITY_HATCH_TRIGGER_1, owner (2026-09-08, verbatim):
 "Still need to dev a trigger for eggs that hatch at you on proximity."

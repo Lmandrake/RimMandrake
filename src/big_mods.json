@@ -38,7 +38,7 @@
         {"folder": "RimMandrake/Pyrelands", "name": "Pyrelands", "walk": {"run": "Pyrelands", "verdict": "20261222T010248Z", "build": "1.0.5"}},
         {"folder": "RimMandrake/RustCathedral", "name": "The Rust Cathedral"},
         {"folder": "RimMandrake/SleepingIce", "name": "The Sleeping Ice"},
-        {"folder": "RimMandrake/Stillsand", "name": "Stillsand"},
+        {"folder": "RimMandrake/Stillsand", "name": "Stillsand", "walk": {"run": "Stillsand", "verdict": "20261224T180826Z", "build": "0.2.0"}},
         {"folder": "RimMandrake/TerminalBiomes", "name": "Terminal Biomes"},
         {"folder": "RimMandrake/TheForge", "name": "The Forge"},
         {"folder": "RimMandrake/TheRot", "name": "The Rot"},

@@ -1,5 +1,5 @@
 // Stillsand offline fuzz entry. Knobs (forwarded by selftest_stillsand_fuzz.py): --fuzz-scale F (multiplies every case count,
-// 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (leviathan|ledger|gale|sun|units).
+// 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (leviathan|gale|sun|units).
 using System;
 
 namespace RimMandrake.Stillsand.Fuzz

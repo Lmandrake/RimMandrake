@@ -156,7 +156,15 @@ namespace RimMandrake.CreatureBehaviors
         // (RM_SunHeatMath.StampCrownShadow keeps the max, so overlapping crowns cast one shadow, not a darker one) drawn
         // as one quad, rebuilt on GridVersion like the tint. The first try drew one alpha-blended quad per crown; in a
         // forest the overlaps stacked to near black (2026-11-27, ArchSmall, 138 greatboles).
-        private const float CrownShadowAlpha = 0.42f;
+        private const float CrownShadowAlpha = 0.42f, ShapedShadowAlpha = 0.48f;
+        /// <summary>Optional: the colour of the drawn standing shade on a map (null = the engine's neutral dark). Read once per map, when its shade is first drawn.</summary>
+        public static System.Func<Map, Color?> ShadowToneFor;
+        /// <summary>Optional: how soft the drawn edge of standing shade is on a map, in cells (null or 0 = the crisp edge of 0.x). The drawing only: the shade felt is unchanged.</summary>
+        public static System.Func<Map, float> ShadowSoftCellsFor;
+        private float[] softLayer;      // the blurred lee, kept until the lee itself changes
+        private float[] softScratch;
+        private ulong softHash;
+        private int softRadius;
         // Five texels a cell (RM_SunHeatMath.DrawnTexelsPerCell): the drawn real shade's slanted edges stay straight.
         private const int TexelsPerCell = RM_SunHeatMath.DrawnTexelsPerCell;
         private Texture2D shadowLayer;
@@ -164,6 +172,7 @@ namespace RimMandrake.CreatureBehaviors
         private Color32[] shadowPixels;
         private Mesh shadowQuad;
         private Material shadowMat;
+        private float shadowMatDark;
         private int shadowVersion = -1;
         private int shadowsBuilt;
         private int shadowsDrawnLastFrame;
@@ -220,12 +229,12 @@ namespace RimMandrake.CreatureBehaviors
         public string Report(bool reset)
         {
             string r = string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7} bandBuilt={8} bandDrawn={9} realShade={10} leeBuilt={11} leeDrawn={12} parasolsDrawn={13}",
+                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7} bandBuilt={8} bandDrawn={9} realShade={10} leeBuilt={11} leeDrawn={12} parasolsDrawn={13} movingShadesDrawn={14} shapes={15} {16}",
                 RM_CreatureBehaviorsSettings.renderedCrownShadows, shadowsBuilt, shadowsDrawnLastFrame, shadowMeshCount,
                 shadowRebuildMs, drawFrames > 0 ? drawUsSum / drawFrames : 0.0,
                 frameCount > 0 ? frameSecSum * 1000f / frameCount : 0f, frameCount,
                 bandCellsBuilt, bandCellsDrawnLastFrame, RealShadeOn(), leeCellsBuilt, leeCellsDrawnLastFrame,
-                parasolsDrawnLastFrame);
+                parasolsDrawnLastFrame, movingShadesDrawnLastFrame, grid.ShapesThrown, RM_SilhouetteMasks.Report());
             if (reset)
             {
                 drawUsSum = 0;
@@ -301,9 +310,12 @@ namespace RimMandrake.CreatureBehaviors
             bandCellsDrawnLastFrame = 0;
             leeCellsDrawnLastFrame = 0;
             parasolsDrawnLastFrame = 0;
+            movingShadesDrawnLastFrame = 0;
             bool layerOn = CrownLayerOn();
             bool realOn = RealShadeOn();
-            if (!layerOn && !realOn)
+            // each kind of shape answers to the switch that hid it as a disc or a lee
+            bool shapesOn = grid.ShapeTexels != null && (realOn || RM_CreatureBehaviorsSettings.renderedCrownShadows) || realOn && grid.GearTexels != null;
+            if (!layerOn && !realOn && !shapesOn)
             {
                 return;
             }
@@ -311,22 +323,31 @@ namespace RimMandrake.CreatureBehaviors
             // Rebuild when the grid changes or any source switches on/off (R_drawn_band_one_layer).
             bool crownsOn = layerOn && RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled;
             bool mountainOn = layerOn && RM_CreatureBehaviorsSettings.mountainShadeEnabled;
-            int key = grid.GridVersion * 8 + (crownsOn ? 4 : 0) + (mountainOn ? 2 : 0) + (realOn ? 1 : 0);
+            int key = grid.GridVersion * 16 + (shapesOn ? 8 : 0) + (crownsOn ? 4 : 0) + (mountainOn ? 2 : 0) + (realOn ? 1 : 0);
             if (shadowVersion != key)
             {
-                RebuildShadows(crownsOn, mountainOn, realOn);
+                RebuildShadows(crownsOn, mountainOn, realOn, shapesOn);
                 shadowVersion = key;
             }
             if (realOn && RM_CreatureBehaviorsSettings.parasolShadeEnabled)
             {
                 DrawParasolShade();
             }
+            if (realOn && RM_CreatureBehaviorsSettings.movingShadeEnabled)
+            {
+                DrawMovingShade();
+            }
             if (shadowsBuilt > 0 || bandCellsBuilt > 0 || leeCellsBuilt > 0)
             {
-                if (shadowMat == null)
+                float dark = grid.ShapedShade ? ShapedShadowAlpha : CrownShadowAlpha;
+                if (shadowMat == null || shadowMatDark != dark)
                 {
+                    shadowMatDark = dark;
+                    // A biome may give its standing shade its own tone (Stillsand 0.1.2: warm, to sit with its dunes' lee
+                    // on bone-pale sand; the neutral dark read as a flat grey disc there). Alpha stays the engine's.
+                    Color tone = ShadowToneFor != null ? (ShadowToneFor(map) ?? new Color(0f, 0.02f, 0.03f)) : new Color(0f, 0.02f, 0.03f);
                     shadowMat = MaterialPool.MatFrom(shadowLayer, ShaderDatabase.Transparent,
-                        new Color(0f, 0.02f, 0.03f, CrownShadowAlpha));
+                        new Color(tone.r, tone.g, tone.b, dark));
                 }
                 Graphics.DrawMesh(shadowQuad, Vector3.zero, Quaternion.identity, shadowMat, 0);
                 shadowsDrawnLastFrame = shadowsBuilt;
@@ -338,7 +359,7 @@ namespace RimMandrake.CreatureBehaviors
             drawFrames++;
         }
 
-        private void RebuildShadows(bool crownsOn, bool mountainOn, bool realOn)
+        private void RebuildShadows(bool crownsOn, bool mountainOn, bool realOn, bool shapesOn)
         {
             System.Diagnostics.Stopwatch w = System.Diagnostics.Stopwatch.StartNew();
             int tw = map.Size.x * TexelsPerCell;
@@ -411,18 +432,39 @@ namespace RimMandrake.CreatureBehaviors
                 leeCellCount = RM_SunHeatMath.StampDrawnShade(leeLayer, tw, th, TexelsPerCell, map.Size.x, map.Size.z,
                     grid.DrawnSolids.ToArray(), grid.DrawnGearLee.ToArray(), grid.DrawnGearRects.ToArray(), dir.x, dir.y, grid.CastTipShade,
                     grid.RoofShadeLayer, leeLengths, out int lx0, out int lz0, out int lx1, out int lz1);
+                float[] drawnLee = leeLayer;
+                float softCells = ShadowSoftCellsFor != null ? ShadowSoftCellsFor(map) : 0f;
+                if (softCells > 0f && lx1 >= lx0 && lz1 >= lz0)
+                {
+                    int r = Mathf.Clamp(Mathf.RoundToInt(softCells * TexelsPerCell * 0.5f), 1, 12);
+                    SoftenLee(tw, th, ref lx0, ref lz0, ref lx1, ref lz1, r);
+                    drawnLee = softLayer;
+                }
                 for (int tz = lz0; tz <= lz1; tz++)
                 {
                     int row = tz * tw;
                     for (int tx = lx0; tx <= lx1; tx++)
                     {
-                        float v = leeLayer[row + tx];
+                        float v = drawnLee[row + tx];
                         if (v > shadowAlpha[row + tx])
                         {
                             shadowAlpha[row + tx] = v;
                         }
                     }
                 }
+            }
+            // Shade in the shape of the thing that throws it: the very texels whose mean is the shade a cell feels.
+            if (shapesOn)
+            {
+                if (realOn || RM_CreatureBehaviorsSettings.renderedCrownShadows)
+                {
+                    MergeShapes(grid.ShapeTexels, tw);
+                }
+                if (realOn)
+                {
+                    MergeShapes(grid.GearTexels, tw);
+                }
+                leeCellCount += grid.ShapesThrown;
             }
             // An empty layer is uploaded too, so a forest or mountain band that is gone leaves no stale shadow.
             for (int i = 0; i < shadowAlpha.Length; i++)
@@ -438,6 +480,75 @@ namespace RimMandrake.CreatureBehaviors
             shadowRebuildMs = w.Elapsed.TotalMilliseconds;
         }
 
+        /// <summary>Shapes into the layer by max; none on a roofed cell, whose floor the sun does not reach.</summary>
+        private void MergeShapes(byte[] shapes, int tw)
+        {
+            if (shapes == null || shapes.Length != shadowAlpha.Length)
+            {
+                return;
+            }
+            float[] roof = grid.RoofShadeLayer;
+            for (int i = 0; i < shapes.Length; i++)
+            {
+                if (shapes[i] == 0)
+                {
+                    continue;
+                }
+                float v = shapes[i] / 255f;
+                if (v > shadowAlpha[i] && (roof == null || roof[i / tw / TexelsPerCell * map.Size.x + i % tw / TexelsPerCell] <= 0f))
+                {
+                    shadowAlpha[i] = v;
+                }
+            }
+        }
+
+        /// <summary>leeLayer blurred into softLayer (two box passes each way, radius r texels), and the rect grown by what the blur
+        /// spreads. Worked out again only when the lee has changed: under a pinned sun that is when something is built or falls.</summary>
+        private void SoftenLee(int tw, int th, ref int x0, ref int z0, ref int x1, ref int z1, int r)
+        {
+            ulong hash = 1469598103934665603UL;
+            for (int z = z0; z <= z1; z++)
+            {
+                int row = z * tw;
+                for (int x = x0; x <= x1; x++)
+                {
+                    float v = leeLayer[row + x];
+                    if (v > 0f) hash = (hash ^ (ulong)(uint)(row + x) ^ ((ulong)(v * 255f) << 32)) * 1099511628211UL;
+                }
+            }
+            int sx0 = x0, sz0 = z0, sx1 = x1, sz1 = z1;
+            x0 = Mathf.Max(0, x0 - 2 * r); z0 = Mathf.Max(0, z0 - 2 * r);
+            x1 = Mathf.Min(tw - 1, x1 + 2 * r); z1 = Mathf.Min(th - 1, z1 + 2 * r);
+            if (softLayer != null && softLayer.Length == leeLayer.Length && softHash == hash && softRadius == r) return;
+            if (softLayer == null || softLayer.Length != leeLayer.Length)
+            {
+                softLayer = new float[leeLayer.Length];
+                softScratch = new float[leeLayer.Length];
+            }
+            System.Array.Clear(softLayer, 0, softLayer.Length);
+            for (int z = sz0; z <= sz1; z++) System.Array.Copy(leeLayer, z * tw + sx0, softLayer, z * tw + sx0, sx1 - sx0 + 1);
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int z = z0; z <= z1; z++) BoxLine(softLayer, softScratch, z * tw + x0, 1, x1 - x0 + 1, r);
+                for (int x = x0; x <= x1; x++) BoxLine(softScratch, softLayer, z0 * tw + x, tw, z1 - z0 + 1, r);
+            }
+            softHash = hash;
+            softRadius = r;
+        }
+
+        private static void BoxLine(float[] from, float[] to, int start, int step, int n, int r)
+        {
+            float sum = 0f, inv = 1f / (2 * r + 1);
+            for (int i = 0; i <= r && i < n; i++) sum += from[start + i * step];
+            for (int i = 0; i < n; i++)
+            {
+                to[start + i * step] = sum < 1e-4f ? 0f : sum * inv;
+                int add = i + r + 1, sub = i - r;
+                if (add < n) sum += from[start + add * step];
+                if (sub >= 0) sum -= from[start + sub * step];
+            }
+        }
+
         /// <summary>ExposureFor follows the wearer's current cell. The adjacent cover stays where
         /// RefreshParasolLayer stamped it until the next refresh, even if the wearer moves.</summary>
         private void DrawParasolShade()
@@ -449,11 +560,18 @@ namespace RimMandrake.CreatureBehaviors
             }
             Vector2 dir = grid.SunShadowDirection;
             float y = AltitudeLayer.Filth.AltitudeFor() - 0.011f;
+            bool shaped = grid.ShapedShade;
             for (int k = 0; k < wearers.Count; k++)
             {
                 RM_ParasolWearer w = wearers[k];
                 if (w.pawn == null || !w.pawn.Spawned || w.pawn.Map != map)
                 {
+                    continue;
+                }
+                if (shaped)
+                {
+                    DrawParasolShape(w, new Vector3(dir.x, 0f, dir.y).normalized, y);
+                    parasolsDrawnLastFrame++;
                     continue;
                 }
                 if (!RM_SunHeatMath.ParasolDiscs(dir.x, dir.y, w.cover, w.adjacentFactor, out int sx, out int sz,
@@ -469,6 +587,188 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 parasolsDrawnLastFrame++;
             }
+        }
+
+        private readonly Dictionary<int, Texture2D> parasolShapes = new Dictionary<int, Texture2D>();
+
+        /// <summary>One shadow at the bearer's feet, going with them as they walk (the grid lays the next cell's shade again
+        /// every ParasolStampTicks): never two loose discs.</summary>
+        private void DrawParasolShape(RM_ParasolWearer w, Vector3 dir, float y)
+        {
+            int tip = Mathf.RoundToInt(Mathf.Clamp01(w.adjacentFactor) * 20f);
+            if (!parasolShapes.TryGetValue(tip, out Texture2D tex) || tex == null)
+            {
+                const int W = 48, H = 80;
+                tex = new Texture2D(W, H, TextureFormat.RGBA32, false) { name = "RM_ParasolShadow", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                for (int py = 0; py < H; py++)
+                {
+                    for (int px = 0; px < W; px++)
+                    {
+                        float along = ((py + 0.5f) / H - 0.5f) * RM_SilhouetteShade.ParasolLong + RM_SilhouetteShade.ParasolLead;
+                        float across = ((px + 0.5f) / W - 0.5f) * RM_SilhouetteShade.ParasolWide;
+                        tex.SetPixel(px, py, new Color(1f, 1f, 1f, RM_SilhouetteShade.ParasolShadeAt(along, across, tip / 20f)));
+                    }
+                }
+                tex.Apply(false);
+                parasolShapes[tip] = tex;
+            }
+            Color tone = ShadowToneFor != null ? (ShadowToneFor(map) ?? new Color(0f, 0.02f, 0.03f)) : new Color(0f, 0.02f, 0.03f);
+            float cover = Mathf.Round(Mathf.Clamp01(w.cover) * 20f) / 20f;      // a handful of materials
+            Vector3 at = w.pawn.DrawPos + dir * RM_SilhouetteShade.ParasolLead;
+            at.y = y;
+            at.z -= 0.25f;      // the feet
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.LookRotation(dir), new Vector3(RM_SilhouetteShade.ParasolWide, 1f, RM_SilhouetteShade.ParasolLong)),
+                MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, new Color(tone.r, tone.g, tone.b, ShapedShadowAlpha * cover)), 0);
+        }
+
+        // ST-3 (review_001, "the giant's shade cannot be seen"): every living shade caster (RM_Comp_ShadowCaster with
+        // castShadeHeight, registered in the grid's moving layer) draws its cast shade each frame at its drawn position:
+        // one soft oval covering the cells the rules shade (RM_MovingShadeMath.CastBody: the body footprint of
+        // half-width castShadeRadius swept castShadeHeight x cot(E) cells along the pinned sun), in the standing
+        // shadows' colour and alpha (CrownShadowAlpha x castShadeDepth), easing to the cast tip's shade at the far end.
+        private Texture2D movingShadeTex;
+        private readonly Dictionary<int, Material> movingShadeMats = new Dictionary<int, Material>();
+        private int movingShadesDrawnLastFrame;
+        public int MovingShadesDrawnLastFrame => movingShadesDrawnLastFrame;
+        private const float MovingShadeMargin = 1.4f;   // soft rim beyond the shaded cells' edge (cells)
+
+        private void DrawMovingShade()
+        {
+            movingShadesDrawnLastFrame = 0;
+            ICollection<Thing> casters = grid.MovingCasters;
+            if (casters == null || casters.Count == 0)
+            {
+                return;
+            }
+            Vector2 dir = grid.SunShadowDirection;
+            float norm = dir.magnitude;
+            if (norm < 1e-4f)
+            {
+                return;
+            }
+            dir /= norm;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            float y = AltitudeLayer.Filth.AltitudeFor() - 0.0115f;
+            Quaternion rot = Quaternion.AngleAxis(Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg, Vector3.up);
+            foreach (Thing t in casters)
+            {
+                if (t == null || !t.Spawned || t.Map != map)
+                {
+                    continue;
+                }
+                RM_CompProperties_ShadowCaster p = t.TryGetComp<RM_Comp_ShadowCaster>()?.Props;
+                if (p == null || p.castShadeHeight <= 0f || p.castShadeDepth <= 0f)
+                {
+                    continue;
+                }
+                int r = Mathf.Max(0, p.castShadeRadius);
+                float len = RM_SunHeatMath.ShadowLength(p.castShadeHeight, grid.SunLengthPerHeight, grid.MaxCastCellsPublic);
+                if (!view.ExpandedBy(r + Mathf.CeilToInt(len) + 24).Contains(t.Position))
+                {
+                    continue;
+                }
+                if (grid.TryMovingShape(t, p.castShadeHeight, p.castShadeDepth, out RM_SilCast shape))
+                {
+                    DrawMovingShape(shape, y);
+                    movingShadesDrawnLastFrame++;
+                    continue;
+                }
+                float width = 2 * r + 1 + MovingShadeMargin;
+                float length = 2 * r + 1 + len + MovingShadeMargin;
+                Vector3 at = t.DrawPos;
+                Vector3 centre = new Vector3(at.x + dir.x * len * 0.5f, y, at.z + dir.y * len * 0.5f);
+                int q = Mathf.Clamp(Mathf.RoundToInt(p.castShadeDepth * 20f), 1, 20);
+                if (!movingShadeMats.TryGetValue(q, out Material mat))
+                {
+                    mat = MaterialPool.MatFrom(MovingShadeTex(), ShaderDatabase.Transparent,
+                        new Color(0f, 0.02f, 0.03f, CrownShadowAlpha * q / 20f));
+                    movingShadeMats[q] = mat;
+                }
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(centre, rot, new Vector3(width, 1f, length)), mat, 0);
+                // Live check (fix pass 1): under a high sun the cast is short (1.8 cells at 60 degrees) and the quad above
+                // lay wholly under the giant's own drawing (about 10 cells), so nothing showed. A contact shadow at the
+                // drawn feet, as wide as the drawing and leaning down-sun, is what a player sees as "it carries shade".
+                Vector2 ds = t is Pawn pw && pw.ageTracker?.CurKindLifeStage?.bodyGraphicData != null
+                    ? pw.ageTracker.CurKindLifeStage.bodyGraphicData.drawSize : new Vector2(width, width);
+                if (ds.x > width * 0.9f)
+                {
+                    float fw = ds.x * 0.95f + Mathf.Abs(dir.x) * len;
+                    float fl = ds.y * 0.42f + Mathf.Abs(dir.y) * len;
+                    Vector3 feet = new Vector3(at.x + dir.x * len * 0.5f, y, at.z - ds.y * 0.30f + dir.y * len * 0.5f);
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(feet, Quaternion.identity, new Vector3(fw, 1f, fl)), mat, 0);
+                }
+                movingShadesDrawnLastFrame++;
+            }
+        }
+
+        private readonly List<Mesh> shapeMeshes = new List<Mesh>();
+
+        /// <summary>A giant's shadow this frame: its body's picture, sheared along the sun from its feet.</summary>
+        private void DrawMovingShape(RM_SilCast c, float y)
+        {
+            while (shapeMeshes.Count <= movingShadesDrawnLastFrame)
+            {
+                Mesh m = new Mesh { name = "RM_GiantShadow" };
+                m.MarkDynamic();
+                m.vertices = new Vector3[4];
+                m.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                shapeMeshes.Add(m);
+            }
+            Mesh mesh = shapeMeshes[movingShadesDrawnLastFrame];
+            float v0 = Mathf.Max(0f, c.mask.v0 - 0.04f), v1 = Mathf.Min(1f, c.mask.v1 + 0.04f);
+            float foot = c.quadZ + c.mask.v0 * c.sizeZ, h0 = (v0 - c.mask.v0) * c.sizeZ, h1 = (v1 - c.mask.v0) * c.sizeZ;
+            float ul = c.flip ? 1f : 0f;
+            bool south = c.kz < 0f;     // the shape turns over: keep its face to the camera
+            Vector3 a = new Vector3(c.quadX + c.kx * h0, y, foot + c.kz * h0), b = new Vector3(c.quadX + c.kx * h1, y, foot + c.kz * h1);
+            Vector3 w = new Vector3(c.sizeX, 0f, 0f);
+            mesh.vertices = south ? new[] { b, a, a + w, b + w } : new[] { a, b, b + w, a + w };
+            float va = south ? v1 : v0, vb = south ? v0 : v1;
+            mesh.uv = new[] { new Vector2(ul, va), new Vector2(ul, vb), new Vector2(1f - ul, vb), new Vector2(1f - ul, va) };
+            mesh.RecalculateBounds();
+            Color tone = ShadowToneFor != null ? (ShadowToneFor(map) ?? new Color(0f, 0.02f, 0.03f)) : new Color(0f, 0.02f, 0.03f);
+            Graphics.DrawMesh(mesh, Vector3.zero, Quaternion.identity,
+                RM_SilhouetteMasks.SoftMat(c.mask, new Color(tone.r, tone.g, tone.b, ShapedShadowAlpha * c.depth)), 0);
+        }
+
+        /// <summary>0 at <paramref name="a"/>, 1 at <paramref name="b"/>, smooth between (Mathf.SmoothStep eases between two values, it is not this).</summary>
+        private static float SoftStep(float a, float b, float x)
+        {
+            float q = Mathf.Clamp01((x - a) / (b - a));
+            return q * q * (3f - 2f * q);
+        }
+
+        /// <summary>The moving shade's soft oval: u across the sun, v along it (v=0 the body's sunward
+        /// edge, v=1 the cast tip). Full inside, a soft rim, and the far half easing to the grid's tip shade.</summary>
+        private Texture2D MovingShadeTex()
+        {
+            if (movingShadeTex != null)
+            {
+                return movingShadeTex;
+            }
+            const int W = 64, H = 128;
+            movingShadeTex = new Texture2D(W, H, TextureFormat.RGBA32, false)
+            {
+                name = "RM_MovingShadeTex",
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            float tip = grid.CastTipShade;
+            for (int py = 0; py < H; py++)
+            {
+                float v = (py + 0.5f) / H;
+                for (int px = 0; px < W; px++)
+                {
+                    float u = (px + 0.5f) / W;
+                    // Stillsand review_004 SR4-7: an oval, not a box: the box showed a straight edge under the beast and a corner
+                    // above its back. A little fuller than an ellipse, so that it still covers the cells the rules shade.
+                    float dx = Mathf.Pow(Mathf.Abs(u - 0.5f) * 2f, 2.3f), dz = Mathf.Pow(Mathf.Abs(v - 0.5f) * 2f, 2.3f);
+                    float edge = 1f - SoftStep(0.50f, 1f, Mathf.Pow(dx + dz, 1f / 2.3f));
+                    float taper = v <= 0.5f ? 1f : Mathf.Lerp(1f, tip, (v - 0.5f) / 0.5f);
+                    movingShadeTex.SetPixel(px, py, new Color(1f, 1f, 1f, Mathf.Clamp01(edge * taper)));
+                }
+            }
+            movingShadeTex.Apply(false);
+            return movingShadeTex;
         }
 
         /// <summary>A parasol's drawn disc is a little over one cell, so its soft rim covers the cell's edge.</summary>

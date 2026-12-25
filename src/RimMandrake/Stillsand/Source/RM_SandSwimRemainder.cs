@@ -48,7 +48,18 @@ namespace RimMandrake.Stillsand
             Building edifice = c.GetEdifice(map);
             if (edifice != null && edifice.def.passability == Traversability.Impassable) return false;
             TerrainDef t = c.GetTerrain(map);
-            return t != null && !t.IsWater;
+            return t != null && !t.IsWater && !HardGround(t);
+        }
+
+        // Bar 4: rock and gravel are safe ground. A dune that drifts over them buries them but does not
+        // make them swim ground: the swimmer cannot pass through the stone under the drift.
+        public static bool HardGround(TerrainDef t)
+        {
+            if (t.defName == "Gravel") return true;
+            if (t.IsFloor || t.layerable) return true;                     // a laid floor is as safe as rock
+            if (t.smoothedTerrain != null) return true;                    // rough natural stone
+            if (t.defName.EndsWith("_Smooth") || t.defName.EndsWith("_RoughHewn")) return true;
+            return false;
         }
 
         // Drift is deep sand, so it is swim ground only for a swimmer that swims sand: one with an explicit
@@ -139,20 +150,55 @@ namespace RimMandrake.Stillsand
                 return;
             }
             float wind = map.windManager.WindSpeed;
+            // the hush at the cave's mouth: looked at from close by, the cave takes the wind away and leaves a drip in the dark
+            if (Find.TickManager.TicksGame % 15 == 0) hushTarget = HushAtCamera();
+            hush = Mathf.MoveTowards(hush, hushTarget, 0.012f);
             Maintain(ref hiss, RM_StillsandListeningDefOf.RM_SandHiss, wind);
             Maintain(ref saltation, RM_StillsandListeningDefOf.RM_SandSaltation, wind);
+            if (hush > 0.5f && Find.TickManager.TicksGame >= nextDripTick)
+            {
+                if (nextDripTick >= 0) { RM_StillsandListeningDefOf.RM_CaveDrip?.PlayOneShot(SoundInfo.InMap(new TargetInfo(Find.CameraDriver.MapPosition, map))); drips++; }
+                nextDripTick = Find.TickManager.TicksGame + Rand.Range(140, 620);
+            }
         }
 
-        private static void Maintain(ref Sustainer s, SoundDef def, float wind)
+        private float hush, hushTarget;
+        private int nextDripTick = -1;
+        public int drips;
+        public float Hush => hush;
+
+        /// <summary>1 with the camera close over the opened cave, falling to 0 some eight cells outside it or from high up.</summary>
+        private float HushAtCamera()
+        {
+            RM_MapComponent_PreciousCave cave = RM_MapComponent_PreciousCave.For(map);
+            if (cave == null || !cave.hasCave || cave.caveCells.NullOrEmpty()) return 0f;
+            float close = Mathf.InverseLerp(26f, 14f, Find.CameraDriver.RootSize);
+            if (close <= 0f) return 0f;
+            IntVec3 at = Find.CameraDriver.MapPosition;
+            int best = int.MaxValue;
+            // the mouth, once the drift is dug out: the way in is not among the chamber's cells
+            if (cave.plugCell.IsValid && cave.plugCell.InBounds(map) && !cave.plugCell.Fogged(map)
+                && cave.plugCell.GetEdifice(map)?.def.defName != "RM_CaveDriftPlug") best = (cave.plugCell - at).LengthHorizontalSquared;
+            for (int i = 0; i < cave.caveCells.Count; i++)
+            {
+                IntVec3 c = cave.caveCells[i];
+                int d = (c - at).LengthHorizontalSquared;
+                if (d < best && c.InBounds(map) && !c.Fogged(map)) best = d;
+            }
+            return best == int.MaxValue ? 0f : close * Mathf.InverseLerp(8f, 2f, Mathf.Sqrt(best));
+        }
+
+        private void Maintain(ref Sustainer s, SoundDef def, float wind)
         {
             if (def == null) return;
             if (s == null || s.Ended) s = def.TrySpawnSustainer(SoundInfo.OnCamera(MaintenanceType.PerTick));
             if (s == null) return;
             s.Maintain();
             s.externalParams["Wind"] = wind;
+            s.externalParams["Hush"] = hush;
         }
 
-        private void End()
+        public void End()
         {
             if (hiss != null && !hiss.Ended) hiss.End();
             if (saltation != null && !saltation.Ended) saltation.End();
@@ -203,6 +249,7 @@ namespace RimMandrake.Stillsand
         public static SoundDef RM_SandHiss;
         public static SoundDef RM_SandSaltation;
         public static SoundDef RM_DuneSong;
+        [MayRequireAnomaly] public static SoundDef RM_CaveDrip;   // its clips are Anomaly's; null without it (played with ?.)
         public static SoundDef RM_SandSwimRumble;
         public static SoundDef RM_SandSwimBreach;
 
@@ -240,16 +287,26 @@ namespace RimMandrake.Stillsand
             }
             catch (Exception e) { Log.Warning(rule + "singing-dune hook failed: " + e.Message); }
 
-            if (RM_SandSwimRemSettings.listeningRumbleEnabled)
+            // The rumble is given to every swimmer whose extension names none; RM_StillsandScope.Rumble (and Master) can
+            // take it back and give it again at any time (ApplyRumble, from RM_StillsandScope.ApplyNow).
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
-                foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
-                {
-                    RM_SandSwimExtension ext = def.race == null ? null : def.GetModExtension<RM_SandSwimExtension>();
-                    if (ext == null) continue;
-                    if (ext.rumbleSound == null) ext.rumbleSound = RM_StillsandListeningDefOf.RM_SandSwimRumble;
-                    if (ext.breachSound == null) ext.breachSound = RM_StillsandListeningDefOf.RM_SandSwimBreach;
-                }
+                RM_SandSwimExtension ext = def.race == null ? null : def.GetModExtension<RM_SandSwimExtension>();
+                if (ext == null) continue;
+                if (ext.rumbleSound == null) rumbleGiven.Add(ext);
+                if (ext.breachSound == null) ext.breachSound = RM_StillsandListeningDefOf.RM_SandSwimBreach;
             }
+            ApplyRumble(RM_StillsandScope.Rumble);
+        }
+
+        private static readonly List<RM_SandSwimExtension> rumbleGiven = new List<RM_SandSwimExtension>();
+
+        /// <summary>Gives (on) or takes back (off) Stillsand's rumble on the swimmers that had none of their own; the
+        /// swimmer's comp ends a live rumble by itself on its next tick when the sound is gone.</summary>
+        public static void ApplyRumble(bool on)
+        {
+            SoundDef s = on ? RM_StillsandListeningDefOf.RM_SandSwimRumble : null;
+            foreach (RM_SandSwimExtension ext in rumbleGiven) ext.rumbleSound = s;
         }
     }
 

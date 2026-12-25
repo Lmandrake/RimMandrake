@@ -758,6 +758,40 @@ namespace RimMandrake.Stillsand.Fuzz
                 Check(!tl.Note(4, true, 0.05f) && tl.Note(3, true, 0.04f) && tl.Count == 1, "cells tally apart: 0.05 + 0.04 buries cell 3, cell 4 stays part-buried");
             }
             catch (Exception e) { fails.Add("units: " + e.Message); }
+            try
+            {
+                // the switch goes off with a visit under way: coming -> turns back, here -> goes down once, on or over -> nothing
+                foreach (RM_VisitClass w in Enum.GetValues(typeof(RM_VisitClass)))
+                    foreach (bool on in new[] { true, false })
+                        foreach (bool diving in new[] { true, false })
+                        {
+                            RM_SwitchedOff want = on || w == RM_VisitClass.Drop ? RM_SwitchedOff.Nothing
+                                : w == RM_VisitClass.Rumble || w == RM_VisitClass.Arrive ? RM_SwitchedOff.TurnBack
+                                : diving ? RM_SwitchedOff.Nothing : RM_SwitchedOff.GoDown;
+                            Cases++;
+                            Check(RM_LeviathanKernel.OnSwitch(on, w, diving) == want, $"OnSwitch({on},{w},{diving}) is not {want}");
+                        }
+                // a den's keeper is off the sand and under a roof, in fog or in den sleep; a swimmer on open firm sand is not one
+                for (int m = 0; m < 16; m++)
+                {
+                    bool sand = (m & 1) != 0, roof = (m & 2) != 0, fog = (m & 4) != 0, sleep = (m & 8) != 0;
+                    Cases++;
+                    Check(RM_GuardKernel.DenKeeper(sand, roof, fog, sleep) == (!sand && (m >> 1) != 0), $"DenKeeper case {m}");
+                }
+                // a remembered tick counts for its span and never when it lies ahead of the clock (a save loaded back)
+                Cases += 5;
+                Check(RM_GuardKernel.Fresh(100, 100, 60) && RM_GuardKernel.Fresh(159, 100, 60), "Fresh inside its span");
+                Check(!RM_GuardKernel.Fresh(160, 100, 60), "Fresh past its span");
+                Check(!RM_GuardKernel.Fresh(99, 100, 60) && !RM_GuardKernel.Fresh(1000, 60000, 60), "Fresh from the future");
+                // which load folder is ours: alone none (the whole pack is ours), joined the one under Biomes
+                Cases += 4;
+                string joined = @"D:\RimWorld\Mods\RimMandrake.Biomes\Biomes\Stillsand";
+                Check(RM_GuardKernel.MemberFolder(new[] { @"D:\RimWorld\Mods\RimMandrake.Biomes", @"D:\RimWorld\Mods\RimMandrake.Biomes\Biomes\SleepingIce", joined }, "Stillsand") == joined, "the joined folder is not found");
+                Check(RM_GuardKernel.MemberFolder(new[] { "/home/x/Mods/B/Biomes/Stillsand/" }, "Stillsand") != null, "a slash at the end hides the folder");
+                Check(RM_GuardKernel.MemberFolder(new[] { @"D:\RimWorld\Mods\Stillsand\1.7", @"D:\RimWorld\Mods\Stillsand" }, "Stillsand") == null, "the mod alone reads as joined");
+                Check(RM_GuardKernel.MemberFolder(null, "Stillsand") == null, "no folders");
+            }
+            catch (Exception e) { fails.Add("units (guards): " + e.Message); }
             return fails;
         }
 

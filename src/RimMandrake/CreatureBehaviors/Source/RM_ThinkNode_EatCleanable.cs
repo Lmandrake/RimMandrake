@@ -57,7 +57,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			return GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForGroup(ThingRequestGroup.Filth),
 				PathEndMode.Touch, TraverseParms.For(pawn), ext.searchRadius,
-				(Thing t) => !t.IsForbidden(pawn));
+				(Thing t) => !t.IsForbidden(pawn) && (ext.filthDefNameContains == null || t.def.defName.Contains(ext.filthDefNameContains)));
 		}
 	}
 }

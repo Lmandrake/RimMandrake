@@ -110,5 +110,81 @@ namespace RimMandrake.CreatureBehaviors
             }
             return n;
         }
+
+        // ════════════════════════════════════════════════════════════════════
+        // SAND_SWIMMING (Stillsand 0.2.0): the stage of a swimmer as one value, and the arithmetic of its attack.
+        // Pure: the stage table of concept/SAND_SWIMMING.md is tested with no game.
+        // ════════════════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// What a swimmer shows now. act: the attack act in progress (RM_SwimAct as int: 0 none, 1 still, 2 ring,
+        /// 3 dome, 4 air, 5 hold, 6 sink). An act decides alone; with none, a surfaced body is Out, a body under the
+        /// sand is Deep while it rests (deepUntil) or stands, Committed with a target inside commitRange, Showing
+        /// with a target farther off, else Cruising.
+        /// </summary>
+        public static RM_SwimStage Stage(int act, bool submerged, bool moving, bool hasTarget, int targetDistSq,
+            float commitRange, int now, int deepUntil)
+        {
+            switch (act)
+            {
+                case 1: return RM_SwimStage.Still;
+                case 2: return RM_SwimStage.Still;      // the ring rises round the victim: the body shows nothing yet
+                case 3: return RM_SwimStage.Breach;
+                case 4: return RM_SwimStage.Out;
+                case 5: return RM_SwimStage.Out;
+                case 6: return RM_SwimStage.GoingUnder;
+            }
+            if (!submerged) return RM_SwimStage.Out;
+            if (now < deepUntil || !moving) return RM_SwimStage.Deep;
+            if (hasTarget) return targetDistSq <= commitRange * commitRange ? RM_SwimStage.Committed : RM_SwimStage.Showing;
+            return RM_SwimStage.Cruising;
+        }
+
+        /// <summary>Height of a leaping body above the sand, in cells, at t in 0..1: a parabola, 0 at both ends.</summary>
+        public static float LeapHeight(float t, float peak)
+        {
+            if (t <= 0f || t >= 1f) return 0f;
+            return peak * 4f * t * (1f - t);
+        }
+
+        /// <summary>Where along a leap (0..1) the body passes closest to its aim: the moment of the strike.
+        /// fromToAim and fromToEnd are lengths in cells. Kept inside 0.15..0.85 so the strike is never at lift-off or landing.</summary>
+        public static float StrikeAt(float fromToAim, float fromToEnd)
+        {
+            if (fromToEnd <= 0.001f) return 0.5f;
+            float t = fromToAim / fromToEnd;
+            return t < 0.15f ? 0.15f : t > 0.85f ? 0.85f : t;
+        }
+
+        /// <summary>The drum's limp (drazzik): two beats beatGap apart, then rest, period ticks in all. True on a beat tick.</summary>
+        public static bool DrumBeat(int phaseTick, int period, int beatGap)
+        {
+            if (period <= 0) return false;
+            int k = ((phaseTick % period) + period) % period;
+            return k == 0 || k == beatGap;
+        }
+
+        /// <summary>How far a waist-deep body has sunk, 0 (as high as it stands in its hole) to 1 (gone), from the ticks
+        /// since it began to rise and the ticks left before it is under.</summary>
+        public static float SinkFraction(int sinceRise, int riseTicks, int untilUnder, int sinkTicks)
+        {
+            float up = riseTicks <= 0 ? 1f : sinceRise / (float)riseTicks;
+            if (up < 0f) up = 0f; else if (up > 1f) up = 1f;
+            float down = sinkTicks <= 0 ? 0f : 1f - untilUnder / (float)sinkTicks;
+            if (down < 0f) down = 0f; else if (down > 1f) down = 1f;
+            float gone = 1f - up;
+            return gone > down ? gone : down;
+        }
     }
+
+    /// <summary>What the player can read of a swimmer (concept/SAND_SWIMMING.md, "The stages, common to all").</summary>
+    public enum RM_SwimStage { Deep, Cruising, Showing, Committed, Still, Breach, Out, GoingUnder }
+
+    /// <summary>How a swimmer fights. Surface: as before 0.2.0 (it breaches and walks). WaistDeep: it stays in its hole
+    /// and holds. Leaps: out and under again, over the victim. OneArc: the same, once, for the very big.</summary>
+    public enum RM_SwimFight { Surface, WaistDeep, Leaps, OneArc }
+
+    /// <summary>The warning before the breach. Still: the sign stops dead and the sand lies smooth. Arrive: the part
+    /// that shows comes all the way in.</summary>
+    public enum RM_SwimWarning { None, Still, Arrive }
 }

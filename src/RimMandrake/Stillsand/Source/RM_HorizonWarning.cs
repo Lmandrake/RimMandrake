@@ -46,6 +46,7 @@ namespace RimMandrake.Stillsand
     {
         static RM_HorizonWarningPatches()
         {
+            if (!RM_StillsandScope.Horizon) return; // dropped from the design, compiled off: none of the four patches is applied
             const string rule = "[RimMandrake.Stillsand] horizon warning: ";
             var tryFire = AccessTools.Method(typeof(Storyteller), nameof(Storyteller.TryFire));
             var tryExecute = AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute));

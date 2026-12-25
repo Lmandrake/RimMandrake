@@ -28,11 +28,13 @@
       <MoveSpeed>4.2</MoveSpeed>
       <MarketValue>1800</MarketValue>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>70</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <FilthRate>10</FilthRate>
       <Wildness>0.9</Wildness>
-      <MaxFlightTime>30</MaxFlightTime>
-      <FlightCooldown>8</FlightCooldown>
+      <!-- Bar 11 "it flies": 60 s aloft (at 4.2 x 2.5 = 10.5 cells/s, 630 cells: no trip across a map lands
+           half way) and 1.5 s grounded after landing, so the next wander leg can take off again. -->
+      <MaxFlightTime>60</MaxFlightTime>
+      <FlightCooldown>1.5</FlightCooldown>
     </statBases>
     <tools>
       <li>
@@ -74,14 +76,35 @@
         <eggProgressUnfertilizedMax>0.5</eggProgressUnfertilizedMax>
         <eggCountRange>1~2</eggCountRange>
       </li>
+      <!-- Bar 11: home is the nest in the rock (RM_GenStep_SoorrakNest gives the pair their nest); it soars out to
+           feed or circle and soars home to sleep and lay (RM_CompSoorrakNest, Source/New/Nest). -->
+      <li Class="RimMandrake.Stillsand.RM_CompProperties_SoorrakNest" />
+      <!-- The pair defends the nest and the clutch on it: anyone tool-using within 6 cells of the nest, with a
+           soorrak within 80 cells, is attacked (CreatureBehaviors' item-guard mode of the parental rage). Eggs
+           carried away are not chased: the nest is what it guards. -->
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ParentalEnrage" />
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_ParentalEnrageExtension">
+        <enrageState>RM_ParentalEnrage</enrageState>
+        <triggerRadius>6</triggerRadius>
+        <guardianSearchRadius>80</guardianSearchRadius>
+        <enrageDurationTicks>2500</enrageDurationTicks>
+        <cooldownTicks>1250</cooldownTicks>
+        <guardedThingDefNames>
+          <li>RM_SoorrakNest</li>
+        </guardedThingDefNames>
+      </li>
+    </modExtensions>
     <race>
       <body>Bird</body>
       <herdAnimal>false</herdAnimal>
       <predator>false</predator>
       <baseBodySize>4.5</baseBodySize>
       <baseHealthScale>3.5</baseHealthScale>
-      <baseHungerRate>0.3</baseHungerRate>
+      <!-- 0.3 -> 0.1: a soorrak drinks and feeds far off the map; on the map it finds only carrion (no wild plant
+           here is fruit, and OmnivoreAnimal takes no Plant), so a full crop must last it weeks (4.5 / 0.16 a day). -->
+      <baseHungerRate>0.1</baseHungerRate>
       <foodType>OmnivoreAnimal</foodType>
       <leatherDef>Leather_Light</leatherDef>
       <useMeatFrom>Chicken</useMeatFrom>
@@ -93,7 +116,9 @@
       <!-- Real core flight, the Locust/Chicken shape. canLeaveMapFlying is the
            sheet's own mechanism: it drinks hundreds of kilometres away and
            leaves the map to do it. -->
-      <flightStartChanceOnJobStart>0.3</flightStartChanceOnJobStart>
+      <!-- Bar 11: 1, so every wander leg is flown when off cooldown (core only rolls this for jobs with
+           tryStartFlying: it still lands to eat, sleep, lay and stand). -->
+      <flightStartChanceOnJobStart>1</flightStartChanceOnJobStart>
       <flightSpeedFactor>2.5</flightSpeedFactor>
       <canFlyIntoMap>true</canFlyIntoMap>
       <canLeaveMapFlying>true</canLeaveMapFlying>
@@ -134,7 +159,7 @@
     <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
     <flyingAnimationTicksPerFrame>6</flyingAnimationTicksPerFrame>
     <flyingAnimationDrawSize>1.25</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>true</flyingAnimationDrawSizeIsMultiplier>
+    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier> <!-- 1.7: the frame is scaled ON TOP of the life-stage mesh, so a plain 1.25 is already stage size x 1.25 -->
     <!-- flyer_stage_colours.py: InheritColors true and one bodyGraphicData colour per life stage
          (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight
          frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by
@@ -242,7 +267,7 @@
       <MoveSpeed>2.6</MoveSpeed>
       <MarketValue>1500</MarketValue>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>80</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <FilthRate>2</FilthRate>
       <Wildness>0.95</Wildness>
     </statBases>
@@ -288,17 +313,31 @@
         <chanceFactor>0.5</chanceFactor>
       </li>
     </tools>
+    <comps>
+      <li Class="RimMandrake.Stillsand.RM_CompProperties_GaanokFollow">
+        <keepMin>18</keepMin>
+        <keepMax>28</keepMax>
+        <keepMinHurt>40</keepMinHurt>
+        <keepMaxHurt>50</keepMaxHurt>
+        <harmMemoryTicks>2500</harmMemoryTicks>
+        <shelterRadius>15</shelterRadius>
+        <fallenRadius>60</fallenRadius>
+      </li>
+    </comps>
     <race>
       <body>QuadrupedAnimalWithHooves</body>
       <herdAnimal>false</herdAnimal>
-      <!-- v1 ships on vanilla predator AI. The walking pace makes a chase
-           structurally impossible, so it takes only the downed and the slow,
-           which IS the design. It declines fights: manhunterOnDamageChance 0. -->
+      <!-- The follower (RM_CompGaanokFollow + RM_JobGiver_GaanokFollow, Source/New/Gaanok): it trails a party
+           out walking at 18-28 cells and goes in only for the fallen. Predation stays on but takes only the
+           downed unless it is urgently hungry (RM_GaanokPatches). It declines fights: manhunterOnDamageChance 0,
+           so when shot vanilla makes it flee, and it then keeps 40-50 cells for an hour. -->
       <predator>true</predator>
       <maxPreyBodySize>2.5</maxPreyBodySize>
       <baseBodySize>5.0</baseBodySize>
       <baseHealthScale>4.0</baseHealthScale>
-      <baseHungerRate>0.4</baseHungerRate>
+      <!-- 0.4 -> 0.2: "thin as famine" and patient. A full gaanok (5 nutrition) lasts about 15 days on 0.32 a day,
+           so it never needs to hunt the healthy on an empty map; carrion and the fallen keep it. -->
+      <baseHungerRate>0.2</baseHungerRate>
       <foodType>CarnivoreAnimal</foodType>
       <leatherDef>Leather_Light</leatherDef>
       <useMeatFrom>Megaspider</useMeatFrom>
@@ -367,7 +406,7 @@
       <MoveSpeed>1.6</MoveSpeed>
       <MarketValue>6</MarketValue>
       <ComfyTemperatureMin>0</ComfyTemperatureMin>
-      <ComfyTemperatureMax>90</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MeatAmount>1</MeatAmount>
       <LeatherAmount>0</LeatherAmount>
       <Wildness>0.9</Wildness>
@@ -466,12 +505,12 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Duumma</defName>
     <label>duumma</label>
-    <description>The fattest water-cask in the biome, and the ground's other liar. A barrel-bodied burrower, plated in matte dust-glaze, that ferries stored water between buried moisture pockets. Every subsurface hunter can feel a footfall, so when anything heavy moves nearby the duumma goes utterly still and its gait-drum shifts to the dry, hollow signature of a desiccated husk: nothing here worth a strike. A traveller who learns the tell, the sand that went quiet, is standing on more water than a whole clutch of eggs. Prey to the vekka, the drazzik and the krayt; prize to a Jawa.</description>
+    <description>The fattest water-cask in the biome, and the ground's other liar. A barrel-bodied burrower, plated in matte dust-glaze, that ferries stored water between buried moisture pockets. It wants only to cross the sand unnoticed, and it walks with a soft, full slosh.\n\nEvery hunter under the sand can feel a footfall. So when one comes near, or anything heavy walks close, the duumma stands stock-still. The slosh stops, and all that is left is a faint dry tick: the sound of an empty husk, nothing here worth a strike. A hunter already on its way slows, circles once and turns off. One that had already made up its mind takes it anyway, and a duumma cannot hold still for ever.\n\nA crew learns the tell: the sand that went quiet. A traveller who hears the slosh stop is standing beside more water than a whole clutch of eggs, and should ask what made it stop. Prey to the vekka, the drazzik and the krayt; prize to a Jawa.</description>
     <statBases>
       <MoveSpeed>1.2</MoveSpeed>
       <MarketValue>260</MarketValue>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>90</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <LeatherAmount>0</LeatherAmount>
       <Wildness>0.8</Wildness>
     </statBases>
@@ -489,8 +528,32 @@
     </tools>
     <!-- The prize: a fresh duumma butchers into carried drink, three RM_DuummaWaterSac (6 L each,
          Defs/ThingDefs_Items/RM_DuummaWaterSac.xml; STILLSAND_RETURN_REMAINDER_1), the eggs-as-water
-         economy without an egg. The signal falsification itself is description plus stats; no shipped
-         comp expresses "drums dry". -->
+         economy without an egg. -->
+    <!-- Bar 7, "the sand that went quiet" (the owner, 2026-12-24: "Why does the duumma drum loudly if it's a water
+         cask that doesn't want to be predated upon?"). It walks with a soft, full slosh. A hunter under the sand
+         within 12 cells, or a heavy foot walking within 7, and it stands stock-still: the slosh stops and only a
+         faint dry tick is left. After 60 ticks of stillness no sand swimmer takes it as prey, and one already
+         hunting it slows, circles once and turns away; one that had already committed takes it. It cannot hold
+         longer than 3,000 ticks. -->
+    <comps>
+      <li Class="RimMandrake.Stillsand.RM_CompProperties_SandDrum">
+        <mode>Mask</mode>
+        <radius>12</radius>
+        <pulseIntervalTicks>60</pulseIntervalTicks>
+        <heavyFootRadius>7</heavyFootRadius>
+        <heavyFootBodySize>0.9</heavyFootBodySize>
+        <settleTicks>60</settleTicks>
+        <lingerTicks>300</lingerTicks>
+        <maxFreezeTicks>3000</maxFreezeTicks>
+        <breatherTicks>500</breatherTicks>
+        <stepSound>RM_DuummaSlosh</stepSound>
+        <stepIntervalTicks>50</stepIntervalTicks>
+        <tickSound>RM_DrumMaskBeat</tickSound>
+        <tickIntervalTicks>140</tickIntervalTicks>
+        <drummingText>It has stopped dead. The sand round it has gone quiet, and something in it ticks, dry, like a husk cooling.</drummingText>
+        <silentText>Its step sloshes, soft and full.</silentText>
+      </li>
+    </comps>
     <butcherProducts>
       <RM_DuummaWaterSac>3</RM_DuummaWaterSac>
     </butcherProducts>
@@ -531,6 +594,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Duumma</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <wildGroupSize>1~2</wildGroupSize>
     <label>duumma</label>
     <race>RM_Duumma</race>
@@ -592,7 +662,7 @@
       <MoveSpeed>1.4</MoveSpeed>
       <MarketValue>5</MarketValue>
       <ComfyTemperatureMin>0</ComfyTemperatureMin>
-      <ComfyTemperatureMax>90</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MeatAmount>1</MeatAmount>
       <LeatherAmount>0</LeatherAmount>
       <Wildness>0.95</Wildness>
@@ -736,7 +806,7 @@
       <MoveSpeed>1.8</MoveSpeed>
       <MarketValue>90</MarketValue>
       <ComfyTemperatureMin>0</ComfyTemperatureMin>
-      <ComfyTemperatureMax>70</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <FilthRate>6</FilthRate>
       <LeatherAmount>0</LeatherAmount>
       <Wildness>0.5</Wildness>

@@ -45,6 +45,7 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
+    <tradeability>Sellable</tradeability>
     <techLevel>Neolithic</techLevel>
   </ThingDef>
 
@@ -71,10 +72,7 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
-    <tradeability>All</tradeability>
-    <tradeTags>
-      <li>ExoticMisc</li>
-    </tradeTags>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <techLevel>Neolithic</techLevel>
   </ThingDef>
 
@@ -104,7 +102,7 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-    <tradeability>All</tradeability>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <burnableByRecipe>false</burnableByRecipe>
     <smeltable>false</smeltable>
     <!-- Provisional single stat line (DESIGN_MATERIALS_REVIEW_1 rules the final one). -->
@@ -160,7 +158,7 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-    <tradeability>All</tradeability>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <burnableByRecipe>false</burnableByRecipe>
     <smeltable>false</smeltable>
     <techLevel>Neolithic</techLevel>
@@ -190,10 +188,7 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-    <tradeability>All</tradeability>
-    <tradeTags>
-      <li>ExoticMisc</li>
-    </tradeTags>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <techLevel>Medieval</techLevel>
   </ThingDef>
 
@@ -221,10 +216,7 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-    <tradeability>All</tradeability>
-    <tradeTags>
-      <li>ExoticMisc</li>
-    </tradeTags>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <techLevel>Medieval</techLevel>
   </ThingDef>
 

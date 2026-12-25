@@ -183,6 +183,22 @@ namespace RimMandrake.CreatureBehaviors
             return true;
         }
 
+        /// <summary>Calls <paramref name="onCell"/> for every live print whose drawn age step changed between two ticks.
+        /// One pass over the slots, no allocation.</summary>
+        public int AgedBetween(int before, int now, Action<int> onCell)
+        {
+            int n = 0;
+            for (int s = 0; s < slotCell.Length; s++)
+            {
+                int c = slotCell[s];
+                if (c < 0 || c >= cellToSlot.Length || cellToSlot[c] != s) continue;     // a free slot
+                if (RM_TrackLay.AgeStep(before - slotTick[s]) == RM_TrackLay.AgeStep(now - slotTick[s])) continue;
+                n++;
+                onCell?.Invoke(c);
+            }
+            return n;
+        }
+
         public int CountTier(int tier)
         {
             int n = 0;

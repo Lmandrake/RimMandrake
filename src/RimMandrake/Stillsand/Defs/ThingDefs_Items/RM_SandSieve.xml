@@ -38,10 +38,7 @@
       <Flammability>0.8</Flammability>
       <DeteriorationRate>1</DeteriorationRate>
     </statBases>
-    <tradeability>All</tradeability>
-    <tradeTags>
-      <li>ExoticMisc</li>
-    </tradeTags>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: no trader stocks it until the glass workshop returns (0.2.0) -->
     <costList>
       <WoodLog>12</WoodLog>
       <Steel>4</Steel>

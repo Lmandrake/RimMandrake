@@ -149,7 +149,12 @@ namespace RimMandrake.Stillsand
 
         public RM_DuneGaleExtension Ext => def.GetModExtension<RM_DuneGaleExtension>();
 
-        private int HeraldTicks => Permanent ? 0 : Mathf.RoundToInt(Duration * (Ext?.heraldFraction ?? 0f));
+        /// <summary>Set by the scope while it ends a gale because its switch went off: no aftermath then.</summary>
+        public static bool endQuietly;
+
+        public int Carried => carried;
+
+        public int HeraldTicks => Permanent ? 0 : Mathf.RoundToInt(Duration * (Ext?.heraldFraction ?? 0f));
 
         public bool InGalePhase => TicksPassed >= HeraldTicks;
 
@@ -201,6 +206,13 @@ namespace RimMandrake.Stillsand
             }
             try
             {
+                // the game's own weather clock would bring a forced weather only when the old one is 4000 ticks old:
+                // the herald and the gale come when the storm says so (also after a load)
+                WeatherDef want = ForcedWeather();
+                if (want != null && map.weatherManager.curWeather != want)
+                {
+                    map.weatherManager.TransitionTo(want);
+                }
                 CrestDust(map, ext);
                 if (!InGalePhase)
                 {
@@ -231,13 +243,28 @@ namespace RimMandrake.Stillsand
         {
             try
             {
-                Aftermath();
+                if (!endQuietly) Aftermath();
             }
             catch (Exception e)
             {
                 Log.Error("[Stillsand] dune gale aftermath failed: " + e);
             }
+            Map over = SingleMap;
             base.End();
+            try
+            {
+                // the wind drops with the storm, not some hours after it
+                RM_DuneGaleExtension x = Ext;
+                WeatherDef cur = over?.weatherManager?.curWeather;
+                if (cur != null && x != null && (cur == x.galeWeather || cur == x.heraldWeather))
+                {
+                    over.weatherDecider.StartNextWeather();
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Warning("[Stillsand] the gale's weather did not clear: " + e.Message);
+            }
         }
 
         // ------------------------------------------------------------ the wind
@@ -330,6 +357,11 @@ namespace RimMandrake.Stillsand
 
         private void TryCarry(Pawn p, Map map, RM_DuneGaleExtension ext, int interval)
         {
+            // what lives in the sand is not the wind's to take; nor is a machine too heavy for its size
+            if (p.TryGetComp<RimMandrake.CreatureBehaviors.RM_CompSandSwim>() != null || p.RaceProps.IsMechanoid)
+            {
+                return;
+            }
             if (!RM_GaleKernel.CarryEligible(p.BodySize, ext.carryMaxBodySize, p.Position.Roofed(map), IsCrest(p.Position, map, ext.crestDepth),
                     p.Dead))
             {
@@ -366,7 +398,7 @@ namespace RimMandrake.Stillsand
                 {
                     if (ext.dragFilth != null)
                     {
-                        FilthMaker.TryMakeFilth(new IntVec3(x, 0, z), map, ext.dragFilth, 1);
+                        RM_SandMarks.Place(map, new IntVec3(x, 0, z), ext.dragFilth);
                     }
                 });
             IntVec3 at = new IntVec3(walk.x, 0, walk.z);
@@ -383,7 +415,7 @@ namespace RimMandrake.Stillsand
             carried++;
             if (ext.dragFilth != null)
             {
-                FilthMaker.TryMakeFilth(at, map, ext.dragFilth, 1);
+                RM_SandMarks.Place(map, at, ext.dragFilth);
             }
             p.Position = at;
             p.Notify_Teleported();
@@ -461,7 +493,7 @@ namespace RimMandrake.Stillsand
                 {
                     wiped.Add(c);
                 }
-                if (-d > bestLoss && c.Standable(map) && !c.Roofed(map) && c.GetEdifice(map) == null)
+                if (-d > bestLoss && c.Standable(map) && !c.Roofed(map) && c.GetEdifice(map) == null && Firm(c, map))
                 {
                     bestLoss = -d;
                     best = c;
@@ -470,15 +502,32 @@ namespace RimMandrake.Stillsand
             return best;
         }
 
+        /// <summary>Not the deep sand: what the wind uncovers lies where a person can walk to it.</summary>
+        public static bool Firm(IntVec3 c, Map map)
+        {
+            return c.InBounds(map) && c.GetTerrain(map).defName != "RM_DeepSand";
+        }
+
+        /// <summary>The marks that say where somebody was lost: the wind does not take these.</summary>
+        private static bool LossMark(Thing t)
+        {
+            string n = t.def.defName;
+            return n == "RM_Filth_DragMark" || n == "RM_Filth_StillsandDrag" || n == "RM_Filth_StillsandFunnel";
+        }
+
         private static void WipeTracks(Map map, List<IntVec3> cells)
         {
+            if (!RM_StillsandScope.DunesEraseTracks)
+            {
+                return;
+            }
             List<Thing> doomed = new List<Thing>();
             for (int i = 0; i < cells.Count; i++)
             {
                 List<Thing> things = cells[i].GetThingList(map);
                 for (int j = 0; j < things.Count; j++)
                 {
-                    if (things[j] is Filth)
+                    if (things[j] is Filth && !LossMark(things[j]))
                     {
                         doomed.Add(things[j]);
                     }
@@ -542,7 +591,7 @@ namespace RimMandrake.Stillsand
                     for (int i = 0; i < pk.count; i++)
                     {
                         if (!CellFinder.TryFindRandomCellNear(face, map, pick.scatterRadius,
-                                c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 cell))
+                                c => c.Standable(map) && c.GetFirstItem(map) == null && Firm(c, map), out IntVec3 cell))
                         {
                             cell = face;
                         }
@@ -566,7 +615,7 @@ namespace RimMandrake.Stillsand
                     }
                     Thing t = ThingMaker.MakeThing(tc.thingDef, tc.thingDef.MadeFromStuff ? GenStuff.DefaultStuffFor(tc.thingDef) : null);
                     t.stackCount = Math.Max(1, Math.Min(tc.count, tc.thingDef.stackLimit));
-                    if (GenPlace.TryPlaceThing(t, face, map, ThingPlaceMode.Near, null, null, null, Math.Max(1, pick.scatterRadius)))
+                    if (GenPlace.TryPlaceThing(t, face, map, ThingPlaceMode.Near, null, c => Firm(c, map), null, Math.Max(1, pick.scatterRadius)))
                     {
                         t.SetForbidden(true, warnOnFail: false);
                         placed.Add(t);
@@ -665,16 +714,23 @@ namespace RimMandrake.Stillsand
             }
             // A glasscrust sheet on the fresh face.
             SowAround(map, ext.glasscrustPlant, face, ext.glasscrustCells.RandomInRange, 7);
-            // An hourbloom where the sand meets water.
+            // An hourbloom where the sand meets water (the deep sand is no water, whatever its tag says). Where the map
+            // has none, a few come up on the fresh face itself: the wind has laid bare sand that was never dry.
             if (ext.bloomPlant != null)
             {
+                bool atWater = false;
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(face, ext.waterSearchRadius, true))
                 {
-                    if (c.InBounds(map) && c.GetTerrain(map).IsWater)
+                    if (c.InBounds(map) && c.GetTerrain(map).IsWater && Firm(c, map))
                     {
                         SowAround(map, ext.bloomPlant, c, ext.bloomCells.RandomInRange, 5);
+                        atWater = true;
                         break;
                     }
+                }
+                if (!atWater)
+                {
+                    SowAround(map, ext.bloomPlant, face, Math.Max(2, ext.bloomCells.RandomInRange / 3), 5);
                 }
             }
         }

@@ -317,6 +317,8 @@ REVIEWED = {
     "RimMandrake/Scarlands/Source/RM_WarscarMod.cs": ("ef2660ca09641d81", "RM_Warscar only, settings-off species"),
     "RimMandrake/Scarlands/Source/RM_WarscarPatches.cs": ("b7e7cfb45db31290", "CommonalityOfAnimalNow postfix returns at once unless "
         "def is RM_Tetchik"),
+    "RimMandrake/Stillsand/Source/New/Scope/RM_StillsandScopePatches.cs": ("0947e02677bae84d", "RM_Stillsand only, its own animals and plants, "
+        "with the master switch off"),
     "RimMandrake/TheRot/Source/RM_TheRotMod.cs": ("76dd3f2accac218d", "RM_TheRot only, removes RM_Hwelgrue"),
     "RimMandrake/TheSump/Source/RM_KethrelStartup.cs": ("4ad9eba0dbfbf322", "RM_TheSump only, RM_Kethrel rows"),
     "RimMandrake/TileFeatures/Source/RM_TileFeatureApplier.cs": ("480a08ceb14ac4ec", "snapshots/restores TileMutatorDef factors; "

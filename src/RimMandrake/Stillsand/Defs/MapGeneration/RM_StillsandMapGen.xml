@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  STILLSAND_ONE_ISLAND_1: the defs the one-island map generation needs.
+  - RM_CaveDriftPlug: wind-packed sand drifted into the cave mouth. Mined open by the player. While it stands the
+    cave is an enclosed room under thick roof: vanilla's deep-rock equalisation holds it near 15 C (bar 9 "cool"),
+    and the tenant cannot walk out into the sun. Source/RM_PreciousCaves.cs (carve step, mouthPlug).
+  - RM_CaveDormant: the tenant's den sleep (no hunger, kept asleep where it lies, wakes when hurt or approached).
+    Source/New/MapGen/RM_CaveDormancy.cs.
+  - RM_LandingTrack: the track that stops (bar 12). Source/New/MapGen/RM_LandingTrack.cs. Wired onto RM_Stillsand
+    by Patches/RM_GiantSkeletons_Wiring.xml.
+-->
+<Defs>
+
+  <ThingDef ParentName="RockBase">
+    <defName>RM_CaveDriftPlug</defName>
+    <label>drifted cave mouth</label>
+    <description>Blown sand, packed hard into the mouth of a cave on the shaded side of the rock. There is a cave behind it, cool and dark, and almost never empty. Mine it to open the way in.</description>
+    <graphicData>
+      <!-- needs art: vanilla rock atlas tinted pale sand -->
+      <color>(214,190,148)</color>
+    </graphicData>
+    <saveCompressible>false</saveCompressible>
+    <filthLeaving>Filth_Sand</filthLeaving>   <!-- SR-7: plain sand, nothing to haul -->
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <building>
+      <isNaturalRock>false</isNaturalRock>
+    </building>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>RM_CaveDormant</defName>
+    <label>den sleep</label>
+    <description>Deep in its cave and undisturbed, this creature lies still and barely needs to eat. It wakes if someone comes close or hurts it, and a den's keeper wakes ready to defend it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.65, 0.65, 0.85)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <hungerRateFactor>0</hungerRateFactor>
+      </li>
+    </stages>
+    <comps>
+      <li Class="RimMandrake.Stillsand.RM_HediffCompProperties_CaveDormant">
+        <wakeRadius>7</wakeRadius>
+        <checkInterval>60</checkInterval>
+        <resleepInterval>120</resleepInterval>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <GenStepDef>
+    <defName>RM_LandingTrack</defName>
+    <!-- after everything that places things (wrecks 965, skeletons 970, rock chunks 970, animals 1200), before Fog 1500 -->
+    <order>1250</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_LandingTrack">
+      <length>80~120</length>
+      <passDistance>20~45</passDistance>
+      <startSpotClearance>15</startSpotClearance>
+      <clearance>3</clearance>
+      <swimmerBodySize>2</swimmerBodySize>
+      <swimmerRace>RM_Qorrax</swimmerRace>
+      <funnelFilth>RM_Filth_StillsandFunnel</funnelFilth>
+      <funnelRadius>0.5</funnelRadius>
+      <keepDays>2.5</keepDays>
+      <!-- what the swimmer did not take: a torn pack's goods, spilled at the funnel -->
+      <remains>
+        <Cloth>6~12</Cloth>
+        <Pemmican>8~16</Pemmican>
+      </remains>
+    </genStep>
+  </GenStepDef>
+
+  <!-- Bar 18: the landing is on firm sand: deep sand near the landing spot and under the ship becomes plain sand. -->
+  <GenStepDef>
+    <defName>RM_FirmLanding</defName>
+    <order>1240</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_FirmLanding" />
+  </GenStepDef>
+
+  <!-- Bar 1: a wreck that landed against the rock island is moved out onto open sand. Before the landing track (1250). -->
+  <GenStepDef>
+    <defName>RM_WreckTidy</defName>
+    <order>1245</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_WreckTidy" />
+  </GenStepDef>
+
+  <!-- Bar 12: one sure field of glass nubs within sight of the landing, piinnok among them. -->
+  <GenStepDef>
+    <defName>RM_NubField</defName>
+    <order>1255</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_NubField">
+      <nub>RM_LightPipeNub</nub>
+      <watcher MayRequire="mandrake.rm.watchers">RM_Piinnok</watcher>
+    </genStep>
+  </GenStepDef>
+
+  <!-- Bar 8: a few clutches out on the sand; water eggs (a drink) or trap eggs (hatch on approach). -->
+  <GenStepDef>
+    <defName>RM_Clutches</defName>
+    <order>1260</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_Clutches">
+      <waterEggs>
+        <li>RM_DrazzikEggUnfertilized</li>
+        <li>RM_GuzzkaEggUnfertilized</li>
+      </waterEggs>
+      <trapEggs>
+        <li>RM_DrazzikEggFertilized</li>
+      </trapEggs>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stillsand 0.1.0 scope (HanSolo Stillsand run, 2026-12-19).
+  The design (design/concepts/Stillsand/design.md, "Scope") puts each feature in one bucket. The source this mod
+  started from carried 0.1.0, 0.2.0 and "later" features all switched on. This one file keeps everything that is not
+  0.1.0 away from the player without deleting its defs or code: each block goes back by removing that block.
+  (The C# side: the matching switches ship off and have no row on the settings page; see RM_StillsandScope.cs.)
+-->
+<Patch>
+  <!-- 0.2.0 and later buildings: out of the Architect menu -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/ThingDef[defName="RM_Thumper" or defName="RM_SunFurnace" or defName="RM_LensBench" or defName="RM_SunLance" or @Name="RM_SolarOvenBase"]/designationCategory</xpath>
+  </Operation>
+  <!-- 0.2.0 and later items: no recipe to make them (the sun goggles have none in their own def: SR-7) -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/ThingDef[defName="RM_SandSieve"]/recipeMaker</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/RecipeDef[defName="RM_MeltSunGlass" or defName="RM_MeltLensGlass" or defName="RM_GrindPrecisionLens" or defName="RM_GrindPearlLens"]/recipeUsers</xpath>
+  </Operation>
+  <!-- later: giants' corpses turning into skeleton landmarks; dropped: arrivals delayed behind a dust plume -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/modExtensions/li[@Class="RimMandrake.Stillsand.RM_SkeletonBiomeExtension"]/corpsesBecomeSkeletons</xpath>
+    <value><corpsesBecomeSkeletons>false</corpsesBecomeSkeletons></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/modExtensions/li[@Class="RimMandrake.Stillsand.RM_SkeletonBiomeExtension"]/horizonWarnings</xpath>
+    <value><horizonWarnings>false</horizonWarnings></value>
+  </Operation>
+</Patch>

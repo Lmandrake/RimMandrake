@@ -15,6 +15,8 @@ namespace RimMandrake.Stillsand
 
     public enum RM_DiveStep { Dive, SeekSand, KeepSeeking }
 
+    public enum RM_SwitchedOff { Nothing, TurnBack, GoDown }
+
     public enum RM_VisitEnd { Killed, Gone, ArriveFailed, Dived }
 
     public static class RM_LeviathanKernel
@@ -44,6 +46,20 @@ namespace RimMandrake.Stillsand
                 return RM_VisitClass.Drop;
             }
             return RM_VisitClass.Tick;
+        }
+
+        /// <summary>The switch went off with a visit under way: one that has not arrived turns back, one that is here goes down.</summary>
+        public static RM_SwitchedOff OnSwitch(bool switchOn, RM_VisitClass what, bool diving)
+        {
+            if (switchOn || what == RM_VisitClass.Drop)
+            {
+                return RM_SwitchedOff.Nothing;
+            }
+            if (what != RM_VisitClass.Tick)
+            {
+                return RM_SwitchedOff.TurnBack;
+            }
+            return diving ? RM_SwitchedOff.Nothing : RM_SwitchedOff.GoDown;
         }
 
         /// <summary>The entry cell is used when valid and standable, else the loudest-cell fallback, else the visit fails.</summary>

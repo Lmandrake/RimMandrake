@@ -123,6 +123,11 @@
            ShadeGrid's CastsShade to cover pawns. -->
       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ShadowCaster">
         <commensalFollowRadius>5</commensalFollowRadius>
+        <!-- HanSolo Stillsand run 2026-12-19 (bar 3): the giant is a real moving shade caster. Height on the scale
+             where a wall is 1; radius 3 = a 7x7 body footprint (the adult is drawn 15 cells across). -->
+        <castShadeHeight>3</castShadeHeight>
+        <castShadeRadius>3</castShadeRadius>
+        <castShadeDepth>1</castShadeDepth>
       </li>
     </comps>
     <race>
@@ -172,6 +177,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Oommok</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>oommok</label>
     <labelPlural>oommoks</labelPlural>
     <race>RM_Oommok</race>

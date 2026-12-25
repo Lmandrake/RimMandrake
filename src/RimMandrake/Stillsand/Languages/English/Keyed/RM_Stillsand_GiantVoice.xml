@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- One click on a giant of the Stillsand: its own line for what it is doing (Huge Things' contract: the key is
+       RM_GiantVoice_<race defName>_<Calm|Uneasy|Restless|Breaking|Squeezing|Held>; {0} is the wall that turns it, as a word;
+       a mood with no key here shows Huge Things' own line; a line that is only "-" shows nothing).
+       The voice (the owner at the walk of 2026-12-24; field guide "The text of one click"): what a person standing there
+       sees it do. No figure, no cause, no rule; those are rows on its information card. -->
+  <RM_GiantVoice_RM_Oommok_Calm>It moves as a shadow moves on a sundial. It walks round your walls as round a stone.</RM_GiantVoice_RM_Oommok_Calm>
+  <RM_GiantVoice_RM_Oommok_Uneasy>It has stopped walking. You have not seen it stop before.</RM_GiantVoice_RM_Oommok_Uneasy>
+  <RM_GiantVoice_RM_Oommok_Restless>It walks in a straight line now, and your wall is on the line.
+A wall {0} deep might turn it.</RM_GiantVoice_RM_Oommok_Restless>
+  <RM_GiantVoice_RM_Oommok_Breaking>It is walking through the wall. It has not noticed the wall.</RM_GiantVoice_RM_Oommok_Breaking>
+  <RM_GiantVoice_RM_Oommok_Squeezing>It is pushing itself through the gap. The gap is getting wider.</RM_GiantVoice_RM_Oommok_Squeezing>
+  <RM_GiantVoice_RM_Oommok_Held>It leans on the wall and the wall holds. It does not seem to tire.</RM_GiantVoice_RM_Oommok_Held>
+
+  <RM_GiantVoice_RM_Aurrok_Calm>It stands side-on to the sun with its sail up, and chews.</RM_GiantVoice_RM_Aurrok_Calm>
+  <RM_GiantVoice_RM_Aurrok_Uneasy>Its sail is down. It walks along the wall, and back, and along it again.</RM_GiantVoice_RM_Aurrok_Uneasy>
+
+  <RM_GiantVoice_RM_Vozzik_Calm>It has not moved since you last looked. It has moved since yesterday.</RM_GiantVoice_RM_Vozzik_Calm>
+  <RM_GiantVoice_RM_Vozzik_Held>It has come up against the wall and stopped. It may still be here next year.</RM_GiantVoice_RM_Vozzik_Held>
+
+  <RM_GiantVoice_RM_Vaalok_Calm>It walks at one pace. You can hear the water move inside it.</RM_GiantVoice_RM_Vaalok_Calm>
+  <RM_GiantVoice_RM_Vaalok_Uneasy>It has stopped kneeling to be loaded. It shifts from foot to foot, and the water in it slaps.</RM_GiantVoice_RM_Vaalok_Uneasy>
+
+  <RM_GiantVoice_RM_Gaanok_Calm>It stands thin as a post, and still. It is in no hurry at all.</RM_GiantVoice_RM_Gaanok_Calm>
+
+  <RM_GiantVoice_RM_Guzzka_Calm>A drift of pale fur in the shade. It watches you and does not get up.</RM_GiantVoice_RM_Guzzka_Calm>
+  <RM_GiantVoice_RM_Guzzka_Restless>Every kilogram of it is up, and it is not going round anything.
+A wall {0} deep might turn it.</RM_GiantVoice_RM_Guzzka_Restless>
+
+  <RM_GiantVoice_RM_Soorrak_Calm>Sail-winged and mirror-backed. When it turns, the light off it crosses the ground.</RM_GiantVoice_RM_Soorrak_Calm>
+
+  <!-- The swimmers show no body: a line about walls would not fit what is on the screen. -->
+  <RM_GiantVoice_RM_Muurrok_Calm>-</RM_GiantVoice_RM_Muurrok_Calm>
+  <RM_GiantVoice_RM_Muurrok_Uneasy>-</RM_GiantVoice_RM_Muurrok_Uneasy>
+  <RM_GiantVoice_RM_Ruukka_Calm>-</RM_GiantVoice_RM_Ruukka_Calm>
+  <RM_GiantVoice_RM_Ruukka_Uneasy>-</RM_GiantVoice_RM_Ruukka_Uneasy>
+</LanguageData>

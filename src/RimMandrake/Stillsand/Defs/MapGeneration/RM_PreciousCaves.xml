@@ -22,7 +22,24 @@
     <!-- after RocksFromGrid 200 / Terrain 210 / RemoveTinyIslands 240,
          before every structure, ruin and start-spot step -->
     <order>245</order>
-    <genStep Class="RimMandrake.Stillsand.RM_GenStep_PreciousCaveCarve" />
+    <!-- STILLSAND_ONE_ISLAND_1: removes every natural rock and lays ONE yardang island (bar 1); numbers are
+         tuning fields, documented on RM_GenStep_PreciousCaveCarve. -->
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_PreciousCaveCarve">
+      <islandAreaFraction>0.025~0.035</islandAreaFraction>
+      <islandMinArea>420</islandMinArea>
+      <islandMaxArea>3400</islandMaxArea>
+      <yardangAspect>2.9</yardangAspect>
+      <yardangTaper>0.45</yardangTaper>
+      <yardangWobble>0.18</yardangWobble>
+      <islandEdgeMargin>25</islandEdgeMargin>
+      <islandCentreDistance>0.45~0.72</islandCentreDistance>
+      <roofInteriorDepth>4</roofInteriorDepth>
+      <minChamberRadius>2</minChamberRadius>
+      <maxChamberRadius>6</maxChamberRadius>
+      <mouthFanDegrees>70</mouthFanDegrees>
+      <mouthPlug>RM_CaveDriftPlug</mouthPlug>
+      <caveStartTemperature>15</caveStartTemperature>
+    </genStep>
   </GenStepDef>
 
   <GenStepDef>
@@ -39,7 +56,7 @@
   <RimMandrake.Stillsand.RM_PreciousCaveDef>
     <defName>RM_PreciousCave_Seep</defName>
     <label>seep cave</label>
-    <description>A brine and mineral-salt seep in the dark, and the small cavern food web that lives on it.</description>
+    <description>A brine and mineral-salt seep in the dark, and the small cavern food web that lives on it. A forager's pack lies where the drazzik took him.</description>
     <weight>5</weight>
     <elements>
       <li Class="RimMandrake.Stillsand.RM_CaveElement_Terrain">
@@ -51,8 +68,26 @@
         <kind>RM_Drazzik</kind>
         <count>1</count>
         <place>back</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>true</guard>
       </li>
       <!-- RM_Ikee element removed 2026-10-05: the RM_ ikee was cut as a duplicate of RSW_Ikee, itself renamed RM_Ikee and moved to this mod 2026-10-24 (owner, Stillsand sheet: "duplicate, remove"); this RM-tier def may not name the RSW_ one. -->
+      <!-- ST-13 (review_001): every cave holds something small and worth taking. The seep: the drazzik's own laid water eggs (a drink, no trap) and the pack of a forager it took at the brine. -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>RM_DrazzikEggUnfertilized</thing>
+        <stackCount>3~5</stackCount>
+        <place>back</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>Silver</thing>
+        <stackCount>25~45</stackCount>
+        <place>back</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>MedicineHerbal</thing>
+        <stackCount>3~5</stackCount>
+        <place>any</place>
+      </li>
     </elements>
   </RimMandrake.Stillsand.RM_PreciousCaveDef>
 
@@ -61,7 +96,7 @@
   <RimMandrake.Stillsand.RM_PreciousCaveDef>
     <defName>RM_PreciousCave_GuzzkaLair</defName>
     <label>guzzka lair</label>
-    <description>A guzzka asleep on its clutch at the back of the cave.</description>
+    <description>A guzzka asleep on its clutch at the back of the cave, among what its prey carried in.</description>
     <weight>2</weight>
     <elements>
       <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
@@ -73,6 +108,19 @@
         <kind>RM_Guzzka</kind>
         <count>1</count>
         <place>back</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>true</guard>
+      </li>
+      <!-- ST-13 (review_001): every cave holds something small and worth taking. The lair: what the guzzka's prey carried in, scattered at the back. -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>Silver</thing>
+        <stackCount>40~70</stackCount>
+        <place>back</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>ComponentIndustrial</thing>
+        <stackCount>2~3</stackCount>
+        <place>back</place>
       </li>
     </elements>
   </RimMandrake.Stillsand.RM_PreciousCaveDef>
@@ -82,11 +130,38 @@
   <RimMandrake.Stillsand.RM_PreciousCaveDef>
     <defName>RM_PreciousCave_LensGrotto</defName>
     <label>lens grotto</label>
-    <description>A geode of light-pipe glass: the richest biosilica on the map.</description>
+    <description>A geode of light-pipe glass: the richest biosilica on the map. A drazzik brood hatched in it, and light-eating mites crowd the glass. A glass-cutter left his kit here and did not come back for it.</description>
     <weight>1.5</weight>
     <elements>
+      <!-- STILLSAND_ONE_ISLAND_1 tenants: a nizzek brood (drazzik newborns, "hatches already hostile") is the
+           guard; likka likka, the one animal here that eats light, swarm the glass pipes (harmless, not a guard). -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Pawns">
+        <kind>RM_Nizzek</kind>
+        <count>3~4</count>
+        <place>back</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>true</guard>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Pawns">
+        <kind>RM_LikkaLikka</kind>
+        <count>4~7</count>
+        <place>any</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>false</guard>
+      </li>
       <li Class="RimMandrake.Stillsand.RM_CaveElement_WallRing">
         <wall>RM_GrownBiosilicaWall</wall>
+      </li>
+      <!-- ST-13 (review_001): every cave holds something small and worth taking. The grotto: a glass-cutter's abandoned kit beside the light-pipe wall. -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>ComponentIndustrial</thing>
+        <stackCount>2~4</stackCount>
+        <place>back</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>Silver</thing>
+        <stackCount>30~50</stackCount>
+        <place>any</place>
       </li>
     </elements>
   </RimMandrake.Stillsand.RM_PreciousCaveDef>
@@ -95,9 +170,17 @@
   <RimMandrake.Stillsand.RM_PreciousCaveDef>
     <defName>RM_PreciousCave_SealedCache</defName>
     <label>sealed cache</label>
-    <description>A dry, pristine cache sealed into the back of the cave.</description>
+    <description>A dry, pristine cache sealed into the back of the cave. A drazzik has made the cache its ambush.</description>
     <weight>1.5</weight>
     <elements>
+      <!-- STILLSAND_ONE_ISLAND_1 tenant: a drazzik lies in the cache's dust, the ambusher that moved in. -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Pawns">
+        <kind>RM_Drazzik</kind>
+        <count>1</count>
+        <place>centre</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>true</guard>
+      </li>
       <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
         <thing>AncientSealedCrate</thing>
         <stacks>1~2</stacks>
@@ -126,9 +209,26 @@
   <RimMandrake.Stillsand.RM_PreciousCaveDef>
     <defName>RM_PreciousCave_Taken</defName>
     <label>nothing, taken</label>
-    <description>The cave was emptied long ago. A mark on the wall and a cold hearth say by whom.</description>
+    <description>The cave was emptied long ago, all but its dead. A cold hearth, the dried dead of the camp and the last defender's gear say someone held it once; a guzzka holds it now.</description>
     <weight>0.5</weight>
     <elements>
+      <!-- STILLSAND_ONE_ISLAND_1: "a cave with nothing useful in it exists" (design), but it is not empty: the
+           dead camp (two desiccated people, the cold hearth below) and a guzzka that moved in since. -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Mummy">
+        <kind>Villager</kind>
+        <place>centre</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Mummy">
+        <kind>Villager</kind>
+        <place>any</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Pawns">
+        <kind>RM_Guzzka</kind>
+        <count>1</count>
+        <place>back</place>
+        <dormant>RM_CaveDormant</dormant>
+        <guard>true</guard>
+      </li>
       <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
         <rockChunk>true</rockChunk>
         <stacks>3~4</stacks>
@@ -138,6 +238,22 @@
         <thing>Filth_Ash</thing>
         <stackCount>2</stackCount>
         <stacks>4~6</stacks>
+        <place>centre</place>
+      </li>
+      <!-- ST-13 (review_001): every cave holds something small and worth taking. Taken: the gear of the camp's last defender lies with the dead (a revolver, his purse, a few medicine). -->
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>Gun_Revolver</thing>
+        <stackCount>1</stackCount>
+        <place>centre</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>Silver</thing>
+        <stackCount>50~90</stackCount>
+        <place>centre</place>
+      </li>
+      <li Class="RimMandrake.Stillsand.RM_CaveElement_Things">
+        <thing>MedicineIndustrial</thing>
+        <stackCount>2~3</stackCount>
         <place>centre</place>
       </li>
     </elements>

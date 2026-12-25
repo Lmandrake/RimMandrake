@@ -56,6 +56,19 @@ namespace RimMandrake.CreatureBehaviors
         {
             return RM_SunHeatMath.HeatOffset(exposure, offsetAtFullC, strength, BodyFactor(bodySize), MaxOffsetC);
         }
+
+        /// <summary>Owner card 2026-12-23 (question 6, "Yes, while robed"): the most of Direct Sun that worn sun-ward can take
+        /// off (a robe and hood together reach it: "barely hurt").</summary>
+        public const float MaxSunWard = 0.85f;
+
+        /// <summary>The Direct Sun offset felt by a wearer of this much sun-ward (the sum of the worn pieces, clamped to
+        /// 0..MaxSunWard). Only the sun's offset is cut: the air temperature, fire and steam are not in it.</summary>
+        public static float WardedOffsetC(float sunOffsetC, float ward)
+        {
+            if (sunOffsetC <= 0f || ward <= 0f) return sunOffsetC;
+            float w = ward > MaxSunWard ? MaxSunWard : ward;
+            return sunOffsetC * (1f - w);
+        }
     }
 
     public static class RM_SunHeatMath

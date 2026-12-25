@@ -66,8 +66,18 @@ namespace RimMandrake.Watchers
             if (!IsHidden(p, ext))
             {
                 p.health.AddHediff(HediffMaker.MakeHediff(ext.hiddenHediff, p));
+                RM_CompWatcher eye = p.GetComp<RM_CompWatcher>();
+                if (eye != null)
+                {
+                    // the eye's lid and sinking dome count from here; one that was still coming up goes down from where it is
+                    int now = Find.TickManager.TicksGame;
+                    eye.hideTick = now - RM_WatcherEyeKernel.HideFrom(eye.riseTick >= eye.hideTick ? now - eye.riseTick : -1);
+                }
             }
-            FleckMaker.ThrowDustPuff(p.Position, map, ext.puffScale);
+            if (ext.puffScale > 0f)
+            {
+                FleckMaker.ThrowDustPuff(p.Position, map, ext.puffScale);
+            }
             var sign = (RM_WatcherSign)ThingMaker.MakeThing(ext.signDef);
             sign.owner = p;
             GenSpawn.Spawn(sign, p.Position, map);
@@ -83,6 +93,13 @@ namespace RimMandrake.Watchers
                 if (h != null)
                 {
                     p.health.RemoveHediff(h);
+                    RM_CompWatcher eye = p.GetComp<RM_CompWatcher>();
+                    if (eye != null)
+                    {
+                        // the eye's rise counts from here; one that was still going down comes up from where it is
+                        int now = Find.TickManager.TicksGame;
+                        eye.riseTick = now - RM_WatcherEyeKernel.RiseFrom(eye.hideTick > eye.riseTick ? now - eye.hideTick : -1);
+                    }
                 }
             }
             if (sign != null && !sign.Destroyed)
@@ -91,7 +108,7 @@ namespace RimMandrake.Watchers
                 sign.Destroy();
             }
             sign = null;
-            if (puff && p != null && p.Spawned)
+            if (puff && p != null && p.Spawned && ext.puffScale > 0f)
             {
                 FleckMaker.ThrowDustPuff(p.Position, p.Map, ext.puffScale);
             }

@@ -308,6 +308,299 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Check(sw.ElapsedMilliseconds < 3000, "too slow: " + sw.ElapsedMilliseconds + " ms");
             });
 
+            Case("lay: the lit tile follows the sun for every heading, foot and sun (worst error printed)", () =>
+            {
+                var feet = new RM_TrackFoot[RM_TrackLay.MaxFeet];
+                float worst = 0f, worstTrough = 0f; int read = 0;
+                foreach (RM_TrackKind k in new[] { RM_TrackKind.Human, RM_TrackKind.Animal, RM_TrackKind.Large, RM_TrackKind.Drag })
+                for (int dir = 0; dir < 8; dir++)
+                for (int sun = -720; sun <= 720; sun += 7)
+                for (int s = 0; s < 6; s++)
+                {
+                    int x = 20 + s, z = 30 + s / 2;
+                    int n = RM_TrackLay.Feet(k, z * 250 + x, x, z, dir, -1, 0, 0.6f, 1000 + s * 41, sun, feet);
+                    for (int i = 0; i < n; i++)
+                    {
+                        // turn the tile's light back into the world: mirrored prints see it mirrored, a trough is turned back to front and its tiles stand half a step apart
+                        float world = k == RM_TrackKind.Drag ? feet[i].angle + (feet[i].mirror ? 180f : 0f) + feet[i].sun * RM_TrackLay.SunStep * 0.5f : feet[i].angle + (feet[i].mirror ? -1f : 1f) * feet[i].sun * RM_TrackLay.SunStep;
+                        float e = Math.Abs((float)Math.IEEERemainder(world - sun, 360.0));
+                        if (k == RM_TrackKind.Drag) worstTrough = Math.Max(worstTrough, e); else worst = Math.Max(worst, e);
+                        read++;
+                    }
+                }
+                Console.WriteLine("      light error worst " + worst + " deg, limit 11.25 (half a step); troughs " + worstTrough + ", limit 5.63; read " + read);
+                Check(worst <= 11.26f && worstTrough <= 5.63f, "light off by " + worst + ", troughs " + worstTrough);
+            });
+
+            Case("lay: feet stay near their cell, left lies left, right lies right, repeat gives the same", () =>
+            {
+                var a = new RM_TrackFoot[RM_TrackLay.MaxFeet]; var b = new RM_TrackFoot[RM_TrackLay.MaxFeet];
+                float worst = 0f, narrow = 9f; int read = 0;
+                foreach (RM_TrackKind k in new[] { RM_TrackKind.Human, RM_TrackKind.Animal, RM_TrackKind.Large })
+                foreach (float size in new[] { 0.36f, 0.6f, 0.9f, 1.32f })
+                for (int dir = 0; dir < 8; dir++)
+                for (int s = 0; s < 400; s++)
+                {
+                    int x = s % 20, z = s / 20, cell = z * 250 + x, tick = s * 977;
+                    int n = RM_TrackLay.Feet(k, cell, x, z, dir, -1, 0, size, tick, 310f, a);
+                    RM_TrackLay.Feet(k, cell, x, z, dir, -1, 0, size, tick, 310f, b);
+                    double r = dir * Math.PI / 4;
+                    for (int i = 0; i < n; i++)
+                    {
+                        Check(a[i].dx == b[i].dx && a[i].dz == b[i].dz && a[i].angle == b[i].angle && a[i].sun == b[i].sun, "not repeatable");
+                        float across = (float)(a[i].dx * Math.Cos(r) - a[i].dz * Math.Sin(r)) * (a[i].mirror ? 1f : -1f);
+                        narrow = Math.Min(narrow, across / size);
+                        worst = Math.Max(worst, (float)Math.Sqrt(a[i].dx * a[i].dx + a[i].dz * a[i].dz));
+                        read++;
+                    }
+                }
+                Console.WriteLine("      farthest foot " + worst + " cells, limit 0.71 (the cell's corner); least side offset " + narrow + " sizes, limit 0; read " + read);
+                Check(worst < 0.71f, "a foot " + worst + " cells away");
+                Check(narrow > 0f, "a left foot on the right side");
+            });
+
+            Case("lay: along real trails every foot faces the walker's way, stands across his line, and feet alternate at one stride", () =>
+            {
+                var rng = new Random(11); var ft = new RM_TrackFoot[RM_TrackLay.MaxFeet]; var tmp = new RM_TrackFoot[RM_TrackLay.MaxFeet];
+                foreach (RM_TrackKind k in new[] { RM_TrackKind.Human, RM_TrackKind.Animal, RM_TrackKind.Large })
+                {
+                    float size = k == RM_TrackKind.Large ? 0.9f : 0.6f;
+                    float worstFace = 0f, leastSide = 9f, longest = 0f, shortest = 9f, worstTurn = 0f; int same = 0, read = 0; var headings = new HashSet<int>();
+                    for (int trail = 0; trail < 400; trail++)
+                    {
+                        // a path that never turns more than 45 degrees a cell and never crosses itself
+                        var pool = new RM_TrackPool(250, 250, 6000); int x = 125, z = 125, d = trail % 8, tick = 1000 + trail; var at = new List<int[]>();
+                        for (int s = 0; s < 40; s++)
+                        {
+                            if (s > 0 && trail >= 8 && rng.Next(3) == 0) d = (d + (rng.Next(2) == 0 ? 1 : 7)) & 7;
+                            x += RM_TrackLay.StepX(d); z += RM_TrackLay.StepZ(d); if (pool.Has(z * 250 + x)) break;
+                            pool.Write(z * 250 + x, tick += 40, RM_TrackPool.PackBits(d, RM_TrackSize.Medium, RM_TrackSource.Humanlike, false), 3); at.Add(new[] { x, z, d });
+                        }
+                        RM_TrackFoot last = default(RM_TrackFoot); bool any = false; float lx = 0, lz = 0;
+                        for (int s = 0; s < at.Count; s++)
+                        {
+                            x = at[s][0]; z = at[s][1]; d = at[s][2]; pool.TryGet(z * 250 + x, out RM_TrackRecord rec);
+                            RM_TrackLay.Link(pool, rec, x, z, out int next, out int run);
+                            bool more = s + 1 < at.Count; int want = more ? at[s + 1][2] : -1;
+                            if (next != want) { bool close = false; for (int q = 0; q < at.Count; q++) if (q != s && q != s + 1 && Math.Abs(at[q][0] - x) < 2 && Math.Abs(at[q][1] - z) < 2 && Math.Abs(q - s) > 1) close = true; Check(close, "next " + next + " want " + want); if (close) break; }
+                            headings.Add(d);
+                            int n = RM_TrackLay.Feet(k, rec.cell, x, z, d, next, run, size, rec.tick, 310f, ft);
+                            int each = k == RM_TrackKind.Human ? 1 : 2;      // the fore foot stands for the step; its hind foot is read in the next case
+                            for (int i = 0; i < n; i += each)
+                            {
+                                RM_TrackFoot f = ft[i]; read++;
+                                double outDir = next < 0 ? d : d + Math.IEEERemainder(next - d, 8);
+                                double lo = Math.Min(d, outDir) * 45, hi = Math.Max(d, outDir) * 45, a = (lo + hi) / 2 + Math.IEEERemainder(f.angle - (lo + hi) / 2, 360);
+                                worstFace = Math.Max(worstFace, (float)Math.Max(lo - a, a - hi));
+                                // his line, walked in 200 small pieces and straight on past both ends; the foot's nearest point on it
+                                float ex = RM_TrackLay.StepX(next < 0 ? d : next), ez = RM_TrackLay.StepZ(next < 0 ? d : next), ix = RM_TrackLay.StepX(d), iz = RM_TrackLay.StepZ(d);
+                                float mx = 0, mz = 0, hx = 0, hz = 0, hn = 1, near = 1e9f;
+                                for (int q = -60; q <= 260; q++)
+                                {
+                                    float t = Math.Max(0f, Math.Min(1f, q / 200f)), over = q / 200f - t;
+                                    float gx = (1 - t) * ix + t * ex, gz = (1 - t) * iz + t * ez;
+                                    float cx = t * t / 2 * ex - (1 - t) * (1 - t) / 2 * ix + gx * over, cz = t * t / 2 * ez - (1 - t) * (1 - t) / 2 * iz + gz * over;
+                                    float far = (f.dx - cx) * (f.dx - cx) + (f.dz - cz) * (f.dz - cz);
+                                    if (far < near) { near = far; mx = cx; mz = cz; hx = gx; hz = gz; hn = (float)Math.Sqrt(gx * gx + gz * gz); }
+                                }
+                                float across = ((f.dx - mx) * hz - (f.dz - mz) * hx) / hn * (f.mirror ? 1 : -1);
+                                leastSide = Math.Min(leastSide, across / size);
+                                float wx = x + mx, wz = z + mz;
+                                if (any)
+                                {
+                                    if (f.mirror == last.mirror) same++;
+                                    float stride = (float)Math.Sqrt((wx - lx) * (wx - lx) + (wz - lz) * (wz - lz));
+                                    longest = Math.Max(longest, stride); shortest = Math.Min(shortest, stride);
+                                    worstTurn = Math.Max(worstTurn, (float)Math.Abs(Math.IEEERemainder(f.angle - (f.mirror ? 1 : -1) * 0 - last.angle, 360)));
+                                }
+                                last = f; lx = wx; lz = wz; any = true;
+                            }
+                        }
+                    }
+                    float strideLimit = k == RM_TrackKind.Large ? 1.42f : 0.71f;
+                    Console.WriteLine("      " + k + ": off the walker's way worst " + worstFace + " deg (limit 13: splay + wobble); least side offset " + leastSide + " sizes (limit 0.05); stride " + shortest + " to " + longest
+                        + " cells (limit " + strideLimit + "); two feet of one side in turn " + same + " (limit 0); biggest turn between steps " + worstTurn + " deg; headings " + headings.Count + "; read " + read);
+                    Check(worstFace <= 13.01f, k + " faces " + worstFace + " off"); Check(leastSide > 0.05f, k + " side " + leastSide);
+                    Check(same == 0, k + " repeats a side " + same); Check(longest <= strideLimit, k + " stride " + longest); Check(shortest >= 0.28f, k + " two steps on one spot " + shortest); Check(headings.Count == 8 && read > 5000, "too few read");
+                }
+            });
+
+            Case("lay: four-legged: each step is a fore foot and, behind it on the same side, a hind foot with its own picture", () =>
+            {
+                var ft = new RM_TrackFoot[RM_TrackLay.MaxFeet];
+                foreach (RM_TrackKind k in new[] { RM_TrackKind.Animal, RM_TrackKind.Large })
+                foreach (float size in new[] { 0.36f, 0.6f, 0.9f, 1.32f })
+                {
+                    float least = 9f, most = 0f; int read = 0; var pictures = new HashSet<int>();
+                    for (int dir = 0; dir < 8; dir++)
+                    for (int s = 0; s < 200; s++)
+                    {
+                        int n = RM_TrackLay.Feet(k, s * 251, s, s, dir, dir, s % 5, size, 977 * s, 310f, ft);
+                        Check(n % 2 == 0 && n > 0, "feet " + n);
+                        double r = dir * Math.PI / 4;
+                        for (int i = 0; i < n; i += 2)
+                        {
+                            float behind = (float)((ft[i].dx - ft[i + 1].dx) * Math.Sin(r) + (ft[i].dz - ft[i + 1].dz) * Math.Cos(r));
+                            least = Math.Min(least, behind / size); most = Math.Max(most, behind); read++;
+                            Check(ft[i].mirror == ft[i + 1].mirror, "hind foot on the other side");
+                            Check(ft[i].variant < 2 && ft[i + 1].variant >= 2, "fore and hind pictures mixed");
+                            pictures.Add(ft[i].variant); pictures.Add(ft[i + 1].variant);
+                        }
+                    }
+                    Console.WriteLine("      " + k + " size " + size + ": hind foot behind by " + least + " sizes at least (limit 0.15), " + most + " cells at most; pictures " + pictures.Count + " of 4; read " + read);
+                    Check(least > 0.15f, k + " hind foot on the fore foot"); Check(pictures.Count == 4, "a picture is never used");
+                }
+            });
+
+            Case("lay: a trough is one smooth curve, and a walker's cell on it does not cut it", () =>
+            {
+                var ft = new RM_TrackFoot[RM_TrackLay.MaxFeet];
+                float bend = 0f, gap = 0f, wall = 0f, moved = 0f, longest = 0f, least = 9f; int read = 0, crossed = 0;
+                for (int first = 0; first < 8; first++)
+                for (int s = 0; s < 300; s++)
+                {
+                    // a crawl of 9 cells that turns by at most one of the eight headings a cell
+                    var pool = new RM_TrackPool(40, 40, 2000); var rng = new Random(first * 1000 + s);
+                    int x = 20, z = 20, d = first, tick = 1000; var way = new List<int[]>(); var used = new HashSet<int>();
+                    for (int i = 0; i < 9; i++)
+                    {
+                        if (i > 0) d = (d + rng.Next(3) - 1) & 7;
+                        x += RM_TrackLay.StepX(d); z += RM_TrackLay.StepZ(d); tick += 200;
+                        if (!used.Add(pool.CellIndex(x, z))) break;
+                        pool.Write(pool.CellIndex(x, z), tick, RM_TrackPool.PackBits(d, RM_TrackSize.Medium, RM_TrackSource.Humanlike, true), 3); way.Add(new[] { x, z, d });
+                    }
+                    if (way.Count < 9) continue;
+                    List<float[]> Lay()
+                    {
+                        var all = new List<float[]>();
+                        foreach (var w in way)
+                        {
+                            pool.TryGet(pool.CellIndex(w[0], w[1]), out RM_TrackRecord r); int dir = r.Direction, next, run;
+                            if (r.Drag) RM_TrackLay.Link(pool, r, w[0], w[1], out next, out run);
+                            else { Check(RM_TrackLay.Crossed(pool, w[0], w[1], out _, out dir, out next), "the crossed trough is lost"); crossed++; }
+                            int n = RM_TrackLay.Feet(RM_TrackKind.Drag, r.cell, w[0], w[1], dir, next, 0, 0.6f, r.tick, 310f, ft);
+                            for (int i = 0; i < n; i++) all.Add(new[] { w[0] + ft[i].dx, w[1] + ft[i].dz, ft[i].angle, ft[i].length / RM_TrackLay.Span, ft[i].turn });
+                        }
+                        return all;
+                    }
+                    var whole = Lay();
+                    for (int i = 1; i < whole.Count; i++)
+                    {
+                        float[] a = whole[i - 1], b = whole[i];
+                        double ra = a[2] * Math.PI / 180, rb = b[2] * Math.PI / 180;
+                        float turn = Math.Abs(((b[2] - a[2]) % 360 + 540) % 360 - 180); bend = Math.Max(bend, turn);
+                        double ex = a[0] + Math.Sin(ra) * a[3] / 2 - b[0] + Math.Sin(rb) * b[3] / 2, ez = a[1] + Math.Cos(ra) * a[3] / 2 - b[1] + Math.Cos(rb) * b[3] / 2;
+                        gap = Math.Max(gap, (float)Math.Sqrt(ex * ex + ez * ez)); longest = Math.Max(longest, b[3]);
+                        // the same at the trough's two outer edges, a quarter cell either side: the wedge must close them
+                        double ta = ra + a[4] * Math.PI / 360, tb = rb - b[4] * Math.PI / 360;
+                        foreach (double w in new[] { -.25, .25 })
+                        {
+                            double wx = ex + w * (Math.Cos(ta) - Math.Cos(tb)), wz = ez - w * (Math.Sin(ta) - Math.Sin(tb));
+                            wall = Math.Max(wall, (float)Math.Sqrt(wx * wx + wz * wz));
+                        }
+                        least = Math.Min(least, b[3]); read++;
+                    }
+                    var mid = way[4];      // a later walker steps on the fifth cell
+                    pool.Write(pool.CellIndex(mid[0], mid[1]), tick + 5000, RM_TrackPool.PackBits((mid[2] + 2) & 7, RM_TrackSize.Medium, RM_TrackSource.Humanlike, false), 1);
+                    var cut = Lay(); Check(cut.Count == whole.Count, "pieces lost");
+                    for (int i = 0; i < cut.Count; i++) moved = Math.Max(moved, Math.Abs(cut[i][0] - whole[i][0]) + Math.Abs(cut[i][1] - whole[i][1]) + Math.Abs(cut[i][2] - whole[i][2]));
+                }
+                Console.WriteLine("      sharpest corner " + bend + " deg (limit 12); widest gap between pieces " + gap + " cells, at its edges " + wall + " (limit 0.02 both); piece " + least + " to " + longest + " cells; a crossing moves it by " + moved + " (limit 0); joints read " + read + ", crossings " + crossed);
+                Check(bend <= 12f, "corner " + bend); Check(gap < 0.02f, "gap " + gap); Check(wall < 0.02f, "edge gap " + wall); Check(moved == 0f, "moved " + moved); Check(read > 5000 && crossed > 500, "too few read");
+            });
+
+            Case("lay: a foot in a trough is known as one, a foot beside it is not", () =>
+            {
+                int read = 0, inside = 0;
+                foreach (var (kind, sole, broad) in new[] { (RM_TrackKind.Human, .36f, .34f), (RM_TrackKind.Animal, .228f, .64f), (RM_TrackKind.Large, .423f, .505f) })
+                {
+                    float nearest = 9f, farthest = 0f;
+                    for (int d = 0; d < 360; d += 15) for (int a = 0; a < 360; a += 15) for (int s = -60; s <= 60; s += 1) for (int l = -1; l <= 1; l++)
+                    {
+                        double r = d * Math.PI / 180; float side = s / 100f, on = l * .1f;
+                        var piece = new RM_TrackFoot { angle = d, width = RM_TrackLay.Span, length = .25f * RM_TrackLay.Span };
+                        var foot = new RM_TrackFoot { angle = a, width = sole * RM_TrackLay.Span, length = sole * RM_TrackLay.Span,
+                            dx = (float)(Math.Cos(r) * side + Math.Sin(r) * on), dz = (float)(-Math.Sin(r) * side + Math.Cos(r) * on) };
+                        bool hit = RM_TrackLay.InTrough(kind, foot, piece); read++;
+                        if (hit) { inside++; farthest = Math.Max(farthest, Math.Abs(side)); } else nearest = Math.Min(nearest, Math.Abs(side));
+                    }
+                    // the print's marks reach broad to the side and .64 to the ends: it must count as soon as its side can touch the rim's crest, and never beyond its ends' reach
+                    float lo = .19f + broad * sole, hi = .19f + .64f * sole + .01f;
+                    Console.WriteLine("      " + kind + ": nearest called outside " + nearest + " (limit " + lo + "), farthest called inside " + farthest + " (limit " + hi + ")");
+                    Check(nearest >= lo - .001f, "missed at " + nearest); Check(farthest <= hi, "too far " + farthest);
+                }
+                Console.WriteLine("      read " + read + ", inside " + inside);
+                Check(read > 100000 && inside > 10000, "too few read");
+            });
+
+            Case("lay: a foot in a trough has the darkest tone of the same foot on open ground, at every age and opacity", () =>
+            {
+                float worst = 0f; int read = 0;
+                float[][] shade = { new[] { 44f, 36f, 34f }, new[] { 68f, 86f, 118f } }, ground = { new[] { 196f, 170f, 125f }, new[] { 235f, 240f, 248f } };
+                float[,] most = { { .961f, .659f }, { .969f, .839f } };      // greatest dark alpha on the ordinary boot sheets, read from the pictures
+                for (int g = 0; g < 2; g++) for (int age = 0; age < 4; age++) for (int o = 0; o <= 20; o++)
+                {
+                    RM_TrackLay.SunkTint(g == 1, age, o / 20f, out float r, out float gr, out float b);
+                    float[] tint = { r, gr, b };
+                    for (int c = 0; c < 3; c++)
+                    {
+                        float al = most[g, age / 2] * o / 20f * RM_TrackLay.AgeOpacity[age], own = 1f - al + al * shade[g][c] / ground[g][c];
+                        Check(tint[c] >= own - .001f, "darker than the print itself: " + tint[c] + " < " + own);
+                        worst = Math.Max(worst, tint[c] - own); read++;
+                    }
+                }
+                Console.WriteLine("      lighter than the print's darkest by at most " + worst + " (limit .04), read " + read);
+                Check(worst <= .04f, "too light " + worst);
+            });
+
+            Case("lay: only the shared prints become relief; tiles cover the atlas once", () =>
+            {
+                Check(RM_TrackLay.KindOf("Things/Tracks/RM_TrackPrint_Human") == RM_TrackKind.Human, "human");
+                Check(RM_TrackLay.KindOf("Things/Tracks/RM_SandWake") == RM_TrackKind.None, "a biome's own sprite must stay");
+                Check(RM_TrackLay.KindOf(null) == RM_TrackKind.None, "null");
+                var seen = new HashSet<string>();
+                for (int v = 0; v < RM_TrackLay.Variants; v++) for (int k = 0; k < 16; k++)
+                {
+                    RM_TrackLay.Tile(k, v, out float u0, out float v0, out float u1, out float v1);
+                    Check(u0 >= 0 && v0 >= 0 && u1 <= 1 && v1 <= 1 && u1 > u0 && v1 > v0, "tile outside");
+                    Check(seen.Add(u0 + "," + v0), "two suns share a tile");
+                }
+            });
+
+            Case("age: hourly checks redraw each print exactly at its three steps", () =>
+            {
+                var pool = new RM_TrackPool(50, 50, 100);
+                for (int i = 0; i < 90; i++) pool.Write(i * 7, i * 313, Human, 0);
+                pool.Clear(7);
+                var hits = new Dictionary<int, int>();
+                for (int now = 30000; now <= 400000; now += 2500)
+                    pool.AgedBetween(now - 2500, now, c => { hits.TryGetValue(c, out int h); hits[c] = h + 1; });
+                Check(!hits.ContainsKey(7), "a cleared cell was redrawn");
+                int before = 0;     // prints already past the first step at 27500 were stepped before the loop
+                for (int i = 0; i < 90; i++) if (i != 1)
+                {
+                    int want = RM_TrackLay.AgeStep(27500 - i * 313) == 0 ? 3 : 2;
+                    if (want == 2) before++;
+                    Check(hits[i * 7] == want, "cell " + i * 7 + " redrawn " + hits[i * 7] + ", want " + want);
+                }
+                Console.WriteLine("      89 prints, " + before + " started one step old");
+            });
+
+            RollTests.Run(Case);
+
+            if (Environment.GetEnvironmentVariable("RM_TRACK_DUMP") == "1" || (Environment.GetCommandLineArgs().Length > 1 && Environment.GetCommandLineArgs()[1] == "dump"))
+            {
+                var ft = new RM_TrackFoot[RM_TrackLay.MaxFeet]; var inv = System.Globalization.CultureInfo.InvariantCulture;
+                for (int s = 0; s < 64; s++)
+                {
+                    int x = 3 + s, z = 9 + s % 5; var k = (RM_TrackKind)(s % 4);
+                    int n = RM_TrackLay.Feet(k, z * 250 + x, x, z, s % 8, s % 3 == 0 ? -1 : (s + s % 5 + 6) % 8, s % 4, 0.9f, 1000 + 41 * s, 310.5f, ft);
+                    for (int i = 0; i < n; i++)
+                        Console.WriteLine(string.Format(inv, "DUMP {0} {1:F4} {2:F4} {3:F4} {4:F4} {5:F3} {6} {7} {8} {9:F3}", s, x + .5f + ft[i].dx, z + .5f + ft[i].dz,
+                            ft[i].width, ft[i].length, ft[i].angle, ft[i].mirror ? 1 : 0, ft[i].sun, ft[i].variant, ft[i].turn));
+                }
+            }
+
             foreach (string p in Pass) Console.WriteLine("PASS  " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL  " + f);
             Console.WriteLine((Fail.Count == 0 ? "OK" : "FAILED") + " " + Pass.Count + "/" + (Pass.Count + Fail.Count));

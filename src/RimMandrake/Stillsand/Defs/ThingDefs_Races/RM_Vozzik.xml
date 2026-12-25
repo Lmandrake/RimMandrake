@@ -25,6 +25,7 @@
     <statBases>
       <MoveSpeed>0.6</MoveSpeed>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MarketValue>4000</MarketValue>
       <LeatherAmount>0</LeatherAmount>
       <Wildness>0.7</Wildness>

@@ -32,6 +32,10 @@
 
   <ItemGroup>
     <Compile Include="..\RM_TrackPool.cs" />
+    <Compile Include="..\RM_TrackLay.cs" />
+    <Compile Include="..\RM_RollPool.cs" />
+    <Compile Include="..\RM_RollLay.cs" />
+    <Compile Include="RollTests.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

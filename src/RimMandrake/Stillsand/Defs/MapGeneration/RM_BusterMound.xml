@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  0.3.0: one sleeping sand-buster mound on a shoal's rim (RM_GenStep_BusterMound, Source/New/Busters). Wired onto
+  RM_Stillsand by Patches/RM_BusterMound_Wiring.xml. Runs after the rock island, the skeletons and the nest (975).
+-->
+<Defs>
+  <GenStepDef>
+    <defName>RM_BusterMound</defName>
+    <order>980</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_BusterMound">
+      <minFromStart>45</minFromStart>
+    </genStep>
+  </GenStepDef>
+</Defs>

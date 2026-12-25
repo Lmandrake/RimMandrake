@@ -322,6 +322,8 @@ namespace RimMandrake.CreatureBehaviors
     //      already laid stay saved and reappear when it is turned back on).
     //      trackPoolCap — records kept per map (eviction: small animals first,
     //      then oldest; recent humanlike and large prints kept). trackPrintOpacity.
+    //      rollTracksEnabled — RM_Gait.cs, RM_RollPool.cs. Off: a droid or mechanoid on
+    //      wheels, treads or metal feet leaves the ordinary footprints again.
     //  47. sandBuriedGraphicEnabled — RM_SandBuriedGraphic.cs
     //      (LONGSHADE_SHEET_STRUCTURAL_RULINGS_1). Off: a race carrying
     //      RM_SandBuriedGraphicExtension draws its ordinary body on sand like any
@@ -473,6 +475,10 @@ namespace RimMandrake.CreatureBehaviors
         public static float canopyShadeStrength = 1f;
         public static bool shadeOverlayButton = true;
         public static bool canopyGroundTint = true;
+        /// <summary>His walk of 2026-12-24: shade in the shape of the thing that throws it (RM_SilhouetteShade.cs).</summary>
+        public static bool shapedShadeEnabled = true;
+        /// <summary>His walk of 2026-12-24: a big plant is clicked by any painted part of its picture (RM_PictureClick.cs).</summary>
+        public static bool pictureClickEnabled = true;
         // RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE: the greatbole's crown shadow drawn as a soft disc.
         public static bool renderedCrownShadows = true;
         // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR (his card, 2026-12-15): where the shade grid casts
@@ -483,6 +489,8 @@ namespace RimMandrake.CreatureBehaviors
         public static float sunPathCostMultiplier = 1f;
         public static bool sunLoadBarEnabled = true;
         public static bool parasolShadeEnabled = true;
+        /// <summary>Owner card 2026-12-23 (question 6): worn apparel with RM_SunWardExtension (a robe, a hood) eases Direct Sun.</summary>
+        public static bool sunWardEnabled = true;
         public static bool shadeTentEnabled = true;
         // DirectSun 0.1.0 (RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION): next version, off as shipped; off, the
         // tarp is out of the build menu (RM_DecoyTarpBuildMenu) and no shade-seeker reads a decoy.
@@ -509,7 +517,10 @@ namespace RimMandrake.CreatureBehaviors
         public static bool mirageEnabled = true;
         public static float mirageBreakChanceMultiplier = 1f;
         public static bool tracksEnabled = true;
+        public static bool rollTracksEnabled = true;
         public static bool sandBuriedGraphicEnabled = true;
+        // RM_CompSandSwimActs.cs (0.3.4). Off: a body in the sand ends in a level line with the heap in front, as before.
+        public static bool sandEdgeEnabled = true;
         // OLLOPOM_OUTDOOR_BEAUTY — RM_PerceivedBeautyPatches.cs. Off: creatures add nothing to perceived beauty (vanilla).
         public static bool perceivedBeautyEnabled = true;
         public static float perceivedBeautyMultiplier = 1f;
@@ -724,12 +735,15 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref canopyShadeStrength, "canopyShadeStrength", 1f);
             Scribe_Values.Look(ref shadeOverlayButton, "shadeOverlayButton", true);
             Scribe_Values.Look(ref canopyGroundTint, "canopyGroundTint", true);
+            Scribe_Values.Look(ref shapedShadeEnabled, "shapedShadeEnabled", true);
+            Scribe_Values.Look(ref pictureClickEnabled, "pictureClickEnabled", true);
             Scribe_Values.Look(ref renderedCrownShadows, "renderedCrownShadows", true);
             Scribe_Values.Look(ref drawnShadeEnabled, "drawnShadeEnabled", true);
             Scribe_Values.Look(ref sunPathingEnabled, "sunPathingEnabled", true);
             Scribe_Values.Look(ref sunPathCostMultiplier, "sunPathCostMultiplier", 1f);
             Scribe_Values.Look(ref sunLoadBarEnabled, "sunLoadBarEnabled", true);
             Scribe_Values.Look(ref parasolShadeEnabled, "parasolShadeEnabled", true);
+            Scribe_Values.Look(ref sunWardEnabled, "sunWardEnabled", true);
             Scribe_Values.Look(ref shadeTentEnabled, "shadeTentEnabled", true);
             Scribe_Values.Look(ref decoyShadeEnabled, "decoyShadeEnabled", false);
             Scribe_Values.Look(ref verminBreedingEatsFood, "verminBreedingEatsFood", true);
@@ -752,7 +766,9 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref mirageEnabled, "mirageEnabled", true);
             Scribe_Values.Look(ref mirageBreakChanceMultiplier, "mirageBreakChanceMultiplier", 1f);
             Scribe_Values.Look(ref tracksEnabled, "tracksEnabled", true);
+            Scribe_Values.Look(ref rollTracksEnabled, "rollTracksEnabled", true);
             Scribe_Values.Look(ref sandBuriedGraphicEnabled, "sandBuriedGraphicEnabled", true);
+            Scribe_Values.Look(ref sandEdgeEnabled, "sandEdgeEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyEnabled, "perceivedBeautyEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyMultiplier, "perceivedBeautyMultiplier", 1f);
             Scribe_Values.Look(ref wildLeaveNoticeEnabled, "wildLeaveNoticeEnabled", true);
@@ -1135,7 +1151,7 @@ namespace RimMandrake.CreatureBehaviors
                   + "creatures hostile to them, so wild prey is ignored.");
                 list.GapLine();
             }
-            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "mountainShadeSteepness", "mountainShadePeak", "shadeTakesLightEnabled", "lightShareDiffuseFloor", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "drawnShadeEnabled", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
+            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "mountainShadeSteepness", "mountainShadePeak", "shadeTakesLightEnabled", "lightShareDiffuseFloor", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "shapedShadeEnabled", "pictureClickEnabled", "renderedCrownShadows", "drawnShadeEnabled", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
             {
                 list.Label("Direct Sun — the same on every sunlit map: the higher the sun stands, the hotter it is, "
                          + "and the shorter the shadows. A roof or a parasol always protects.");
@@ -1163,6 +1179,13 @@ namespace RimMandrake.CreatureBehaviors
                       + "where the sun throws it, instead of the flat darkening. Off: the greatbole's shade is shown "
                       + "like every other tree's (the shade still counts either way).");
                 }
+                list.CheckboxLabeled("Shade takes the shape of the thing", ref shapedShadeEnabled,
+                    "On: under a fixed sun, a tree, a skeleton, a wreck or a tent throws the shadow of its own shape, away "
+                  + "from the sun and longer the lower the sun, and a colonist is cooler exactly where that shadow lies. "
+                  + "Off: a tree throws a round patch of shade, and the other things throw straight strips.");
+                list.CheckboxLabeled("Click a big plant by any part of it", ref pictureClickEnabled,
+                    "On: a click on any part of a big plant's picture, or of a skeleton or wreck drawn past its own squares, "
+                  + "selects it. Off: only a click on the one square it grows from does.");
                 list.CheckboxLabeled("Draw the real shade", ref drawnShadeEnabled,
                     "On: under a fixed sun, every shadow the game draws falls away from that sun, and the shade of "
                   + "every wall, rock, building, tent and parasol is drawn on the ground exactly where a colonist is "
@@ -1277,13 +1300,16 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 list.GapLine();
             }
-            if (Group(list, "Shade gear, vermin food and salvage winch", new[] { "parasolShadeEnabled", "shadeTentEnabled", "decoyShadeEnabled", "verminBreedingEatsFood", "verminLitterFoodUnits", "salvageWinchEnabled", "salvageWinchRange", "salvageWinchMaxMass", "salvageWinchReelSpeed", "sunShieldEnabled" }, new[] { "ShadeGear", "ShadeCloth", "SalvageWinch" }))
+            if (Group(list, "Shade gear, vermin food and salvage winch", new[] { "parasolShadeEnabled", "sunWardEnabled", "shadeTentEnabled", "decoyShadeEnabled", "verminBreedingEatsFood", "verminLitterFoodUnits", "salvageWinchEnabled", "salvageWinchRange", "salvageWinchMaxMass", "salvageWinchReelSpeed", "sunShieldEnabled" }, new[] { "ShadeGear", "ShadeCloth", "SalvageWinch" }))
             {
                 list.Label("Shade gear — each piece shades the same under any sun. Hot air (steam, volcanic heat) is "
                          + "the air temperature itself: no shade cools it.");
                 list.CheckboxLabeled("Parasols cast shade", ref parasolShadeEnabled,
                     "On: a parasol shades the colonist carrying it, and a little of the cell beside them, at any "
                     + "height of the sun. Off: it is just something to carry.");
+                list.CheckboxLabeled("Robes ward off the sun", ref sunWardEnabled,
+                    "On: clothing made against the sun (a desert robe and its hood) takes most of the direct sun off whoever wears it, "
+                    + "on every map. Hot air, fire and steam still hurt. Off: a robe is clothing like any other.");
                 list.CheckboxLabeled("Shade tents cast shade", ref shadeTentEnabled,
                     "On: a pitched shade tent is a quick roof: the ground under it is shaded at any height of the "
                     + "sun. Off: it casts no shade.");
@@ -1334,8 +1360,12 @@ namespace RimMandrake.CreatureBehaviors
                 }
                 list.GapLine();
             }
-            if (Group(list, "Half-buried graphics", new[] { "sandBuriedGraphicEnabled" }, new[] { "SandBuriedGraphic" }))
+            if (Group(list, "Half-buried graphics", new[] { "sandBuriedGraphicEnabled", "sandEdgeEnabled" }, new[] { "SandBuriedGraphic" }))
             {
+                list.CheckboxLabeled("Sand meets a body along an uneven edge", ref sandEdgeEnabled,
+                    "Where a sand swimmer stands waist-deep, leaps out or goes back under, the sand meets its body along an "
+                  + "uneven edge with a soft shadow, and only what stands out of the sand casts a shade; the edge churns and sheds a few grains "
+                  + "while the body moves. Off: the body ends in a level line behind a smooth heap. Purely visual.");
                 list.CheckboxLabeled("Half-buried-in-sand graphics", ref sandBuriedGraphicEnabled,
                     "Sand burrowers (thraia, drazzik) draw their half-buried art while resting on loose sand. "
                   + "Off: they draw their ordinary body there. Purely visual.");
@@ -1361,7 +1391,7 @@ namespace RimMandrake.CreatureBehaviors
                   + "there, a message says so (one per species per hour). Off: they leave silently, as in vanilla.");
                 list.GapLine();
             }
-            if (Group(list, "Footprints", new[] { "tracksEnabled", "trackPoolCap", "trackPrintOpacity" }, new[] { "TrackSurface" }))
+            if (Group(list, "Footprints", new[] { "tracksEnabled", "rollTracksEnabled", "trackPoolCap", "trackPrintOpacity" }, new[] { "TrackSurface" }))
             {
                 list.CheckboxLabeled("Footprints (performance switch)", ref tracksEnabled,
                     "On ground built to take prints (the Warscar's settled film, the Stillsand's sand), "
@@ -1370,8 +1400,12 @@ namespace RimMandrake.CreatureBehaviors
                   + "are recorded or drawn. This is the switch to flip if a big map runs slow.");
                 if (tracksEnabled)
                 {
+                    list.CheckboxLabeled("  Wheel tracks and treads", ref rollTracksEnabled,
+                        "Droids and mechanoids leave the mark of what touches the ground: wheel grooves, tread bands, "
+                      + "a rolling ball's furrow, a dragged trough, small pits under pointed legs. Whatever hovers leaves "
+                      + "nothing. Off: they leave ordinary footprints.");
                     list.Label("  Prints kept per map: " + trackPoolCap
-                             + " (when full, small animals' prints go first, then the oldest)");
+                             + " (when full, small animals' prints go first, then the oldest; wheel tracks have as many again)");
                     trackPoolCap = Mathf.RoundToInt(list.Slider(trackPoolCap, 1000f, 20000f) / 500f) * 500;
                     if (trackPoolCap < 1000) { trackPoolCap = 1000; }
                     list.Label("  Print opacity: " + trackPrintOpacity.ToStringPercent());

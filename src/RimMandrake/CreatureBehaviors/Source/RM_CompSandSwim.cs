@@ -31,9 +31,11 @@ namespace RimMandrake.CreatureBehaviors
     /// flesh is not organic: mechanoids, droids) — §4, droids are invisible to the food web.
     /// Same polling-comp shape as RM_CompAquaticAmbusher / RM_CompDrumLure in this assembly.
     /// </summary>
-    public class RM_CompSandSwim : ThingComp
+    [StaticConstructorOnStartup]
+    public partial class RM_CompSandSwim : ThingComp
     {
         private int surfacedUntilTick = -1;
+        private int lastBreachTick = -99999;
         private IntVec3 lastCell = IntVec3.Invalid;
         private Sustainer rumble;
         private float rumbleVolumeSetting = -1f;
@@ -57,12 +59,15 @@ namespace RimMandrake.CreatureBehaviors
         {
             base.PostSpawnSetup(respawningAfterLoad);
             EnsureMarker(parent as Pawn);
-        }
-
-        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
-        {
-            base.PostDeSpawn(map, mode);
-            EndRumble();
+            // Under the sand from the tick it appears, also in a paused game (the owner's walk of 2026-12-24: a
+            // drazzik staged while he was paused lay on top until its first poll). After a load the saved hediff
+            // already says where it is.
+            if (!respawningAfterLoad && parent is Pawn pawn && Ext != null && RM_CreatureBehaviorsSettings.sandSwimEnabled
+                && !pawn.Dead && !pawn.Downed && pawn.Map != null
+                && RM_SandSwimUtility.IsSwimTerrain(pawn.Position, pawn.Map, Ext))
+            {
+                Submerge(pawn);
+            }
         }
 
         public override void CompTick()
@@ -80,12 +85,25 @@ namespace RimMandrake.CreatureBehaviors
 
             if (pawn.Downed || !RM_CreatureBehaviorsSettings.sandSwimEnabled)
             {
+                ClearAct();
                 Surface(pawn, breach: false);
+                return;
+            }
+
+            // SAND_SWIMMING (0.2.0): an attack act in progress owns the tick
+            if ((NewFight || act != RM_SwimAct.None) && TickAct(pawn))
+            {
                 return;
             }
 
             if (pawn.IsHashIntervalTick(Math.Max(1, Ext.checkIntervalTicks)))
             {
+                Evaluate(pawn);
+            }
+            else if (Submerged && TargetInStrikeRange(pawn))
+            {
+                // ST-9: between the polls, a hunter that has closed to strike range breaches on that tick, so the
+                // body is up before its first blow (a 30-tick poll let the bite land first).
                 Evaluate(pawn);
             }
 
@@ -94,14 +112,65 @@ namespace RimMandrake.CreatureBehaviors
                 KeepToSwimTerrain(pawn);
             }
 
+            if (Ext.staysPut)
+            {
+                StayPut(pawn);
+            }
+
             if (Submerged)
             {
                 TickSubmerged(pawn);
+                if (Ext.NewSign)
+                {
+                    TickSign(pawn);
+                }
+                else if (act == RM_SwimAct.None)
+                {
+                    stage = RM_SwimStage.Deep;
+                }
             }
             else
             {
                 EndRumble();
+                stage = RM_SwimStage.Out;
             }
+        }
+
+        private bool TargetInStrikeRange(Pawn pawn)
+        {
+            Thing target = CurrentAttackTarget(pawn, Ext.breachForAnyTarget);
+            if (target == null || !target.Spawned)
+            {
+                return false;
+            }
+            float r = Ext.strikeRangeCells;
+            return (target.Position - pawn.Position).LengthHorizontalSquared <= r * r;
+        }
+
+        /// <summary>ST-9: true while this swimmer may not land a melee blow (RM_SandSwimMeleeGate). Submerged: it
+        /// breaches now and the blow waits; just breached: the blow waits strikeRevealTicks so the body shows first.</summary>
+        public bool BlocksMeleeNow()
+        {
+            if (!(parent is Pawn pawn) || Ext == null || !RM_CreatureBehaviorsSettings.sandSwimEnabled || !pawn.Spawned)
+            {
+                return false;
+            }
+            if (NewFight)
+            {
+                // SAND_SWIMMING: it strikes only as its act allows: the one blow of a leap, or risen in its hole
+                if (striking) return false;
+                if (Ext.fightKind == RM_SwimFight.WaistDeep)
+                {
+                    return act != RM_SwimAct.Hold || Find.TickManager.TicksGame < holdStart + Ext.riseTicks;
+                }
+                return true;
+            }
+            if (Submerged)
+            {
+                Surface(pawn, breach: true);
+                return true;
+            }
+            return Find.TickManager.TicksGame < lastBreachTick + Ext.strikeRevealTicks;
         }
 
         private void Evaluate(Pawn pawn)
@@ -117,7 +186,7 @@ namespace RimMandrake.CreatureBehaviors
             public Pawn pawn;
 
             public int Now => Find.TickManager.TicksGame;
-            public int SurfacedUntil => comp.surfacedUntilTick;
+            public int SurfacedUntil => comp.NewFight ? 0 : comp.surfacedUntilTick;
             public bool Submerged => comp.Submerged;
             public bool DroidImmunity => RM_CreatureBehaviorsSettings.sandSwimDroidImmunity;
             public float StrikeRange => comp.Ext.strikeRangeCells;
@@ -133,6 +202,10 @@ namespace RimMandrake.CreatureBehaviors
                 isPawn = target is Pawn;
                 hasWater = target is Pawn tp && RM_SandSwimUtility.HasWaterInIt(tp);
                 distSq = target == null ? 0 : (target.Position - pawn.Position).LengthHorizontalSquared;
+                if (comp.NewFight)
+                {
+                    distSq = int.MaxValue;   // SAND_SWIMMING: its act brings it up, never the old strike range
+                }
                 return target != null;
             }
 
@@ -145,7 +218,7 @@ namespace RimMandrake.CreatureBehaviors
 
             public bool MeleeThreat()
             {
-                return pawn.mindState?.meleeThreat != null;
+                return !comp.NewFight && pawn.mindState?.meleeThreat != null;
             }
 
             public void EndJob()
@@ -167,6 +240,17 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>NIGHTSIDEICE_SHIVVEN_BUILD_1: a confined swimmer about to step from swim terrain onto
         /// anything else stops and drops the job. Off swim terrain already (spawned or knocked there), it
         /// may walk back.</summary>
+        /// <summary>An animal that lies in its pit does not stroll: a wander walk becomes a wait where it lies.</summary>
+        private void StayPut(Pawn pawn)
+        {
+            if (pawn.Faction == Faction.OfPlayer || pawn.CurJobDef != JobDefOf.GotoWander || pawn.jobs == null) return;
+            if (!RM_SandSwimUtility.IsSwimTerrain(pawn.Position, pawn.Map, Ext)) return;   // off its ground it may go home
+            Job wait = JobMaker.MakeJob(JobDefOf.Wait_Wander);
+            wait.expiryInterval = 900;
+            pawn.pather?.StopDead();
+            pawn.jobs.StartJob(wait, JobCondition.InterruptForced);
+        }
+
         private void KeepToSwimTerrain(Pawn pawn)
         {
             Pawn_PathFollower pather = pawn.pather;
@@ -189,7 +273,21 @@ namespace RimMandrake.CreatureBehaviors
             // itself is invisible); the lasting half of the wake is the trough record below.
             if (pawn.IsHashIntervalTick(Math.Max(1, Ext.wakeIntervalTicks)) && pawn.pather != null && pawn.pather.Moving)
             {
-                FleckMaker.ThrowDustPuffThick(pawn.DrawPos, pawn.Map, 0.6f + 0.25f * pawn.BodySize, Ext.wakeColor);
+                if (Ext.NewSign)
+                {
+                    // the V and the swell are the sign: one thin pale puff, and no dark one (they lay over the V as a grey smear)
+                    FleckMaker.ThrowDustPuffThick(pawn.DrawPos, pawn.Map, 0.35f + 0.12f * pawn.BodySize, new Color(Ext.wakeColor.r, Ext.wakeColor.g, Ext.wakeColor.b, Ext.wakeColor.a * 0.35f));
+                }
+                else
+                {
+                    FleckMaker.ThrowDustPuffThick(pawn.DrawPos, pawn.Map, 0.6f + 0.25f * pawn.BodySize, Ext.wakeColor);
+                }
+                if (!Ext.NewSign && Ext.wakeDarkColor.a > 0f && pawn.IsHashIntervalTick(Math.Max(1, Ext.wakeIntervalTicks) * 2))
+                {
+                    // ST-9: a darker puff every second interval, a dust line that reads on pale sand
+                    FleckMaker.ThrowDustPuffThick(pawn.DrawPos + new Vector3(Rand.Range(-0.25f, 0.25f), 0f, Rand.Range(-0.25f, 0.25f)),
+                        pawn.Map, 0.8f + 0.3f * pawn.BodySize, Ext.wakeDarkColor);
+                }
                 if (Ext.wakeFleck != null)
                 {
                     FleckCreationData tell = FleckMaker.GetDataStatic(pawn.DrawPos, pawn.Map, Ext.wakeFleck, Ext.wakeFleckScale);
@@ -314,12 +412,15 @@ namespace RimMandrake.CreatureBehaviors
             {
                 return;
             }
+            lastBreachTick = Find.TickManager.TicksGame;
             Vector3 loc = pawn.DrawPos;
+            Color burst = Ext.breachColor.a > 0f ? Ext.breachColor : Ext.wakeColor;
             for (int i = 0; i < 3; i++)
             {
                 FleckMaker.ThrowDustPuffThick(loc + new Vector3(Rand.Range(-0.4f, 0.4f), 0f, Rand.Range(-0.4f, 0.4f)),
-                    pawn.Map, 1.2f + 0.3f * pawn.BodySize, new Color(Ext.wakeColor.r, Ext.wakeColor.g, Ext.wakeColor.b, 0.9f));
+                    pawn.Map, 1.2f + 0.3f * pawn.BodySize, new Color(burst.r, burst.g, burst.b, 0.9f));
             }
+            ThrowBreachRing(pawn, loc, burst);
             Ext.breachSound?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
             if (Ext.breachStaggerTicks > 0)
             {
@@ -327,9 +428,73 @@ namespace RimMandrake.CreatureBehaviors
             }
         }
 
+        /// <summary>ST-9: the ring of spray and the scar (both optional, from the extension).</summary>
+        private void ThrowBreachRing(Pawn pawn, Vector3 loc, Color burst)
+        {
+            Map map = pawn.Map;
+            if (Ext.breachScar != null && pawn.Position.ShouldSpawnMotesAt(map))
+            {
+                MoteMaker.MakeStaticMote(pawn.Position.ToVector3Shifted(), map, Ext.breachScar,
+                    Ext.breachScarScale * Mathf.Clamp(0.8f + 0.25f * pawn.BodySize, 0.8f, 2f));
+            }
+            if (Ext.breachSprayFleck == null || Ext.breachSprayCount <= 0 || !loc.ShouldSpawnMotesAt(map))
+            {
+                return;
+            }
+            int n = Ext.breachSprayCount;
+            float start = Rand.Range(0f, 360f);
+            for (int i = 0; i < n; i++)
+            {
+                float angle = start + i * 360f / n + Rand.Range(-10f, 10f);
+                Vector3 off = Quaternion.AngleAxis(angle, Vector3.up) * Vector3.forward * 0.35f;
+                FleckCreationData d = FleckMaker.GetDataStatic(loc + off, map, Ext.breachSprayFleck, Rand.Range(0.7f, 1.1f));
+                d.velocityAngle = angle;
+                d.velocitySpeed = Rand.Range(2.2f, 3.6f);
+                d.rotationRate = Rand.Range(-120f, 120f);
+                d.rotation = Rand.Range(0f, 360f);
+                d.instanceColor = new Color(burst.r, burst.g, burst.b, 1f);
+                map.flecks.CreateFleck(d);
+            }
+        }
+
+        private static readonly Dictionary<string, Material> humpMats = new Dictionary<string, Material>();
+
+        /// <summary>ST-9: a submerged swimmer on the move shows a raised hump of sand where it is (the pawn itself is
+        /// drawn invisible). Drawn only when the pawn is drawn (spawned, in view), only with humpTexPath set.</summary>
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            if (Ext != null && (Ext.NewSign || act != RM_SwimAct.None) && RM_CreatureBehaviorsSettings.sandSwimEnabled && parent is Pawn drawn)
+            {
+                DrawNewSign(drawn);
+                return;
+            }
+            if (Ext?.humpTexPath == null || !RM_CreatureBehaviorsSettings.sandSwimEnabled || !(parent is Pawn pawn)
+                || pawn.pather == null || !pawn.pather.Moving || !Submerged)
+            {
+                return;
+            }
+            if (!humpMats.TryGetValue(Ext.humpTexPath, out Material mat))
+            {
+                mat = MaterialPool.MatFrom(Ext.humpTexPath, ShaderDatabase.Transparent);
+                humpMats[Ext.humpTexPath] = mat;
+            }
+            Vector3 at = pawn.DrawPos;
+            at.y = AltitudeLayer.Filth.AltitudeFor() + 0.01f;
+            float pulse = 1f + 0.06f * Mathf.Sin((Find.TickManager.TicksGame + pawn.thingIDNumber) * 0.25f);
+            float size = Ext.humpDrawSize;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size * pulse, 1f, size / pulse)), mat, 0);
+        }
+
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
         {
             base.PostPostApplyDamage(dinfo, totalDamageDealt);
+            if (Ext != null && NewFight)
+            {
+                // SAND_SWIMMING: nothing drives it up; hurt enough while it holds, it lets go
+                if (act == RM_SwimAct.Hold) holdDamage += totalDamageDealt;
+                return;
+            }
             if (parent is Pawn pawn && pawn.Spawned && !pawn.Dead && Ext != null && Submerged)
             {
                 Surface(pawn, breach: true); // struck: driven up
@@ -406,7 +571,7 @@ namespace RimMandrake.CreatureBehaviors
             // (SANDSWIM_TAKE_FUNNEL_NEVER_PLACED_1).
             string medium = Ext.mediumLabel ?? "sand";
             string text = "Something under the " + medium + " came up beneath " + victim.LabelShort
-                + " and struck it down. A collapsed funnel of " + medium + " marks the place. It was a "
+                + " and struck " + (victim.RaceProps != null && victim.RaceProps.Humanlike ? "them" : "it") + " down. A collapsed funnel of " + medium + " marks the place. It was a "
                 + pawn.KindLabel + ".";
             bool playerConcern = victim.Faction == Faction.OfPlayer || victim.HostFaction == Faction.OfPlayer;
             if (playerConcern)

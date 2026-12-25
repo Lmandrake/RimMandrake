@@ -60,7 +60,11 @@ namespace RimMandrake.CreatureBehaviors
             {
                 Map map = pawn.Map;
                 RM_TrackSurfaceExtension surface = SurfaceAt(pawn.Position, map);
-                if (surface == null) return;
+                if (surface == null)
+                {
+                    RM_MapComponent_TrackGrid.For(map)?.RollOff(pawn);
+                    return;
+                }
                 RM_MapComponent_TrackGrid.For(map)?.RecordStep(pawn, surface);
             }
             catch (Exception e)

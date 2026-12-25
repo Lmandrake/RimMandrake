@@ -22,12 +22,7 @@ namespace RimMandrake.Stillsand
     // ════════════════════════════════════════════════════════════════════
     public static class RM_DuneTrackEraserSettings
     {
-        public static bool duneErasesTracks = true;
-
-        public static void Expose()
-        {
-            Scribe_Values.Look(ref duneErasesTracks, "duneErasesTracks", true);
-        }
+        public static bool duneErasesTracks => RM_StillsandScope.DunesEraseTracks;
 
     }
 

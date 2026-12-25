@@ -32,6 +32,8 @@
         <recoverFromDisruptedTicks>300</recoverFromDisruptedTicks> <!-- INVENTED, ~5s forced-visible after taking damage -->
         <affectedByDisruptor>false</affectedByDisruptor>
       </li>
+      <!-- a corpse must not keep it: a dead pawn has no mind state, and vanilla\'s invisibility reads it every frame (exception, map half drawn) -->
+      <li Class="HediffCompProperties_DisappearsOnDeath" />
     </comps>
     <initialSeverity>1</initialSeverity>
     <maxSeverity>1</maxSeverity>

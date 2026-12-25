@@ -225,11 +225,12 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Qorrax</defName>
     <label>qorrax</label>
-    <description>A deer-sized, squid-descended predator that runs on its tentacles. Its beak delivers a venomous bite, and an internal shell protects its vital organs.</description>
+    <description>A hunter the size of a deer, kin to the squid, that left the water and learned to run on its tentacles. It wants flesh, and its beak puts venom into whatever it bites. Loose sand hides it as deep water hid its ancestors, and it travels there until it is ready to strike. Its organs sit inside a hard inner shell, so a wound that ought to stop it often does not. A crew learns to look for sand that stirs, since there may be two of them, and to stand on ground it cannot swim through.</description>
     <statBases>
       <MoveSpeed>8.8</MoveSpeed>
       <MarketValue>250</MarketValue>
       <ComfyTemperatureMin>0</ComfyTemperatureMin>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <FilthRate>2</FilthRate>
       <Wildness>0.9</Wildness>
     </statBases>
@@ -351,7 +352,51 @@
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>
-        <dragFilth>RM_Filth_DragMark</dragFilth>
+        <takeFilth>RM_Filth_StillsandFunnel</takeFilth>
+        <confinedToSwimTerrain>true</confinedToSwimTerrain>
+        <dragFilth>RM_Filth_StillsandDrag</dragFilth>
+        <!-- ST-9: the breach a player cannot miss, and a moving tell while it swims -->
+        <breachColor>(0.40,0.33,0.25,0.95)</breachColor>
+        <breachSprayFleck>RM_Fleck_SandSpray</breachSprayFleck>
+        <breachSprayCount>12</breachSprayCount>
+        <breachScar>RM_Mote_BreachScar</breachScar>
+        <breachScarScale>1.8</breachScarScale>
+        <strikeRevealTicks>20</strikeRevealTicks>
+        <humpTexPath>Things/Mote/RM_SandHump</humpTexPath>
+        <humpDrawSize>1.4</humpDrawSize>
+        <wakeDarkColor>(0.46,0.38,0.29,0.75)</wakeDarkColor>
+        <strikeRangeCells>2.5</strikeRangeCells>
+        <!-- SAND_SWIMMING (0.2.0): a smooth back, a ring of tentacle tips round the victim, then a hold waist-deep -->
+        <fightKind>WaistDeep</fightKind>
+        <warning>Still</warning>
+        <warningTicks>70</warningTicks>
+        <warnRangeCells>3</warnRangeCells>
+        <commitRangeCells>9</commitRangeCells>
+        <domeTicks>14</domeTicks>
+        <domeCells>0.6</domeCells>
+        <clodsOut>12</clodsOut>
+        <clodsIn>6</clodsIn>
+        <swellLength>2.4</swellLength>
+        <swellWidth>0.95</swellWidth>
+        <wakeHalfAngle>13</wakeHalfAngle>
+        <wakeBankTicks>58</wakeBankTicks>
+        <wakeIntervalTicks>14</wakeIntervalTicks>
+        <collarRadius>1.0</collarRadius>
+        <pitFillTicks>140</pitFillTicks>
+        <deepRingTicks>50</deepRingTicks>
+        <showSwimmingGraphic>true</showSwimmingGraphic>
+        <ringTips>8</ringTips>
+        <ringTicks>44</ringTicks>
+        <ringRadius>1.15</ringRadius>
+        <tipTexPath>Things/Pawn/Animal/RM_Qorrax/RM_Qorrax_Tip</tipTexPath>
+        <tipSize>1.25</tipSize>
+        <waistSink>0.42</waistSink>
+        <riseTicks>16</riseTicks>
+        <sinkTicks>30</sinkTicks>
+        <surfacedTicks>300</surfacedTicks>
+        <leapRestTicks>160</leapRestTicks>
+        <holdBreakDamage>25</holdBreakDamage>
+        <holdsVictim>true</holdsVictim>
       </li>
     </modExtensions>
   </ThingDef>
@@ -368,7 +413,7 @@
     <moveSpeedFactorByTerrainTag>
       <li>
         <key>Water</key>
-        <value>4.0</value>
+        <value>10</value>
       </li>
     </moveSpeedFactorByTerrainTag>
     <lifeStages>

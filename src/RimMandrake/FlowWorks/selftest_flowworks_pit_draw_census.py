@@ -62,6 +62,12 @@ SITES = {
     "GimmeSomeSlack/Source/SwitchLightDraw.cs": "LISTED gap: the power switch lamp, a per-frame dot over the switch at BuildingOnTop; a "
         "switch standing under liquid keeps its lamp unfaded (player information: the switch state)",
     "BiomesShell/Source/RM_WorldDecals.cs": "LISTED: the world map, not a local map",
+    "CreatureBehaviors/Source/RM_CompSandSwim.cs": "LISTED: a sand swimmer's shown part, on deep sand only; no swimmer enters a pit",
+    "CreatureBehaviors/Source/RM_CompSandSwimActs.cs": "LISTED: a sand swimmer's leap, dome and hold, on deep sand only; no swimmer enters a pit",
+    "CreatureBehaviors/Source/RM_SandRelief.cs": "LISTED: the swells, wakes and funnels of the sand itself, on deep sand only",
+    "Stillsand/Source/New/Nest/RM_CompSoorrakNest.cs": "LISTED: the ground shadow of a flying soorrak, a darkening of the top like a crown's shadow",
+    "Watchers/Source/RM_CompWatcher.cs": "LISTED: a watcher's eye stands in sand (its medium), never on a pit floor",
+    "Watchers/Source/RM_WatcherEyeDraw.cs": "LISTED: the same eye's layers",
     "CreatureBehaviors/Source/RM_Mirage.cs": "LISTED: an air effect (mirage), not a thing standing on a floor",
     "CreatureBehaviors/Source/RM_ShadeOverlay.cs": "LISTED: the shade overlay and a crown's shadow, a darkening of the top "
     "surface (ground, or a liquid's surface over a pit), not a thing standing on a floor",

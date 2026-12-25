@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stillsand 0.1.0, bar 8: "Some clutches are canteens, some hatch as you come near."
+     Canteens: soorrak and guzzka eggs and the duumma's water sac are a drink (RM_IngestionOutcomeDoer_Drink).
+     The trap clutch is the drazzik's (ProximityHatch on its egg); the guzzka's eggs are a canteen by the design
+     ("the best drink of water a person could carry"), so the hatch-on-approach comes off them. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_SoorrakEggFertilized" or defName="RM_SoorrakEggUnfertilized" or defName="RM_GuzzkaEggFertilized" or defName="RM_GuzzkaEggUnfertilized" or defName="RM_DrazzikEggUnfertilized"]</xpath>
+    <value>
+      <ingestible>
+        <ingestCommandString>Drink {0}</ingestCommandString>
+        <ingestReportString>Drinking {0}.</ingestReportString>
+        <ingestSound>Ingest_Beer</ingestSound>
+        <outcomeDoers>
+          <li Class="RimMandrake.Stillsand.RM_IngestionOutcomeDoer_Drink">
+            <heatstrokeRelief>0.35</heatstrokeRelief>
+            <wateredHediff>RM_Watered</wateredHediff>
+          </li>
+        </outcomeDoers>
+      </ingestible>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_DuummaWaterSac"]/ingestible</xpath>
+    <value>
+      <outcomeDoers>
+        <li Class="RimMandrake.Stillsand.RM_IngestionOutcomeDoer_Drink">
+          <heatstrokeRelief>0.35</heatstrokeRelief>
+          <wateredHediff>RM_Watered</wateredHediff>
+        </li>
+      </outcomeDoers>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/ThingDef[defName="RM_GuzzkaEggFertilized"]/comps/li[@Class="RimMandrake.ProximityHatch.CompProperties_ProximityHatch"]</xpath>
+    <success>Always</success>
+  </Operation>
+  <!-- A canteen is clean water: no food poisoning from drinking one (raw eggs carry 2 percent by their base). -->
+  <Operation Class="PatchOperationRemove">
+    <success>Always</success>
+    <xpath>/Defs/ThingDef[defName="RM_SoorrakEggFertilized" or defName="RM_SoorrakEggUnfertilized" or defName="RM_GuzzkaEggFertilized" or defName="RM_GuzzkaEggUnfertilized" or defName="RM_DrazzikEggUnfertilized" or defName="RM_DuummaWaterSac"]/statBases/FoodPoisonChanceFixedHuman</xpath>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <success>Always</success>
+    <xpath>/Defs/ThingDef[defName="RM_SoorrakEggFertilized" or defName="RM_SoorrakEggUnfertilized" or defName="RM_GuzzkaEggFertilized" or defName="RM_GuzzkaEggUnfertilized" or defName="RM_DrazzikEggUnfertilized" or defName="RM_DuummaWaterSac"]/statBases</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="RM_SoorrakEggFertilized" or defName="RM_SoorrakEggUnfertilized" or defName="RM_GuzzkaEggFertilized" or defName="RM_GuzzkaEggUnfertilized" or defName="RM_DrazzikEggUnfertilized" or defName="RM_DuummaWaterSac"]/statBases</xpath>
+      <value><FoodPoisonChanceFixedHuman>0</FoodPoisonChanceFixedHuman></value>
+    </match>
+  </Operation>
+  <!-- FlowWorks thirst: a canteen is 1.5 litres of fresh water to a thirsty pawn (it drinks one where it lies). -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>/Defs/ThingDef[defName="RM_SoorrakEggFertilized" or defName="RM_SoorrakEggUnfertilized" or defName="RM_GuzzkaEggFertilized" or defName="RM_GuzzkaEggUnfertilized" or defName="RM_DrazzikEggUnfertilized" or defName="RM_DuummaWaterSac"]</xpath>
+    <value>
+      <li Class="RimMandrake.FlowWorks.Thirst.RM_WaterItemExtension">
+        <liquid>RM_Liquid_FreshWater</liquid>
+        <litres>1.5</litres>
+      </li>
+    </value>
+  </Operation>
+</Patch>

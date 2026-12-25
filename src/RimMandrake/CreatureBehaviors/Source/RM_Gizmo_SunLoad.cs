@@ -63,6 +63,13 @@ namespace RimMandrake.CreatureBehaviors
             string now = offset > 0.5f
                 ? "In sun: +" + offset.ToString("0") + "°C" + (cause != null ? " (part " + cause + ")" : "")
                 : "In shade" + (cause != null ? ": " + cause : "");
+            // Stillsand review 005 SR5-6: a worn robe is the best defence on a sun map and nothing named it
+            float ward = Mathf.Min(RM_SunWard.WornWard(pawn), RM_DirectSun.MaxSunWard);
+            string wardNames = ward > 0f ? RM_SunWard.WornWardNames(pawn) : null;
+            if (wardNames != null && offset > 0.5f)
+            {
+                now = "In sun: +" + offset.ToString("0") + "°C (" + wardNames + ")";
+            }
             Widgets.Label(new Rect(inner.x, inner.y + 42f, inner.width, 18f), now);
             Text.Font = GameFont.Small;
 
@@ -77,7 +84,8 @@ namespace RimMandrake.CreatureBehaviors
                             ? "Here roofs, parasols and the shadows of walls and rock protect."
                             : "Here the sun is low: it is weaker, and walls, rock and trees throw long shadows. A roof or a parasol also protects.";
                 TooltipHandler.TipRegion(rect, "Sun load is this creature's heatstroke. Standing in Direct Sun adds "
-                    + "to the temperature it feels, and the smaller it is, the faster it heats. " + sun);
+                    + "to the temperature it feels, and the smaller it is, the faster it heats. " + sun
+                    + (wardNames != null ? "\n\nWorn: " + wardNames + " ward off " + ward.ToStringPercent() + " of the sun's heat." : ""));
             }
             return new GizmoResult(GizmoState.Clear);
         }

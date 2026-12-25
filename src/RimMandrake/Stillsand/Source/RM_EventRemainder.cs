@@ -155,7 +155,8 @@ namespace RimMandrake.Stillsand
 
         public override string CompInspectStringExtra()
         {
-            return lastRoll.NullOrEmpty() ? null : "Last blow: " + lastRoll.Replace("[Stillsand] krayt horn ", "");
+            // the roll of the last blow is a developer's log: development mode only
+            return !Prefs.DevMode || lastRoll.NullOrEmpty() ? null : "Last blow: " + lastRoll.Replace("[Stillsand] krayt horn ", "");
         }
     }
 

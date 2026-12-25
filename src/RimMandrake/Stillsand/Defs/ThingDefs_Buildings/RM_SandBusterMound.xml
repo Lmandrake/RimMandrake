@@ -65,7 +65,7 @@
     <defName>RM_SandBusterMound</defName>
     <label>sand buster mound</label>
     <description>A dome of fused, sun-baked grit standing where a ruukka's brood has taken hold below — the one part of the whole nest that was ever meant to be seen. Everything living under it stays under the sand until something crosses too close; then the surface simply opens.</description>
-    <thingClass>Hive</thingClass>
+    <thingClass>RimMandrake.Stillsand.RM_SandBusterMoundThing</thingClass>
     <graphicData>
       <texPath>Things/Building/Natural/RM_SandBusterMound</texPath>
       <graphicClass>Graphic_Single</graphicClass>

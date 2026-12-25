@@ -44,8 +44,13 @@
     <Compile Include="RM_CreatureBehaviorsMod.cs" />
     <Compile Include="RM_AirHeat.cs" />
     <Compile Include="..\..\_Shared\DrawnExtent\DrawnExtentKernel.cs" Link="Shared\DrawnExtentKernel.cs" />
+    <Compile Include="..\..\_Shared\PowderEdge\RM_PowderEdgeKernel.cs" Link="Shared\RM_PowderEdgeKernel.cs" />
+    <Compile Include="..\..\_Shared\PowderEdge\RM_PowderEdgeDraw.cs" Link="Shared\RM_PowderEdgeDraw.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
+    <Compile Include="RM_SilhouetteShade.cs" />
+    <Compile Include="RM_SilhouetteMasks.cs" />
+    <Compile Include="RM_PictureClick.cs" />
     <Compile Include="RM_AmbushJobPolicy.cs" />
     <Compile Include="RM_WorldStarsMath.cs" />
     <Compile Include="RM_WorldStarsPatch.cs" />
@@ -144,6 +149,9 @@
     <Compile Include="RM_SandSwimExtension.cs" />
     <Compile Include="RM_SandSwimKernel.cs" />
     <Compile Include="RM_CompSandSwim.cs" />
+    <Compile Include="RM_CompSandSwimActs.cs" />
+    <Compile Include="RM_SandRelief.cs" />
+    <Compile Include="RM_SandSwimMeleeGate.cs" />
     <!-- STILLSAND_DUNE_GALE_1: what a weather does to sun exposure and the swimmers' senses -->
     <Compile Include="RM_WeatherSenseExtension.cs" />
     <Compile Include="RM_HediffCompProperties_ShadeStagger.cs" />
@@ -220,6 +228,12 @@
     <Compile Include="RM_FlightJobStartGuard.cs" />
     <!-- FOOTPRINT_TRACK_GRID_1: one footprint grid for the planet (Warscar film + Stillsand sand). -->
     <Compile Include="RM_TrackPool.cs" />
+    <Compile Include="RM_TrackLay.cs" />
+    <Compile Include="RM_RollLay.cs" />
+    <Compile Include="RM_RollPool.cs" />
+    <Compile Include="RM_Gait.cs" />
+    <Compile Include="RM_MapComponent_TrackGrid_Rolls.cs" />
+    <Compile Include="RM_SectionLayer_RollTracks.cs" />
     <Compile Include="RM_TrackSurfaceExtension.cs" />
     <Compile Include="RM_MapComponent_TrackGrid.cs" />
     <Compile Include="RM_TrackGridPatches.cs" />

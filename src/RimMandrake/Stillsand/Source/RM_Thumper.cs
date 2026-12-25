@@ -135,8 +135,17 @@ namespace RimMandrake.Stillsand
         public override string CompInspectStringExtra()
         {
             if (!RM_SandSwimRemSettings.thumperEnabled) return "Thumper switched off in Mod Settings.";
-            return Charged ? "Charged: it beats every " + Props.beatIntervalTicks.ToStringTicksToPeriod() + "."
-                           : "Uncharged: it needs stilled water.";
+            return Charged ? "It beats, slow and heavy. You feel each stroke in your feet."
+                           : "It stands silent. It wants stilled water.";
+        }
+
+        /// <summary>The card (the i button): the beat and its reach. The pane says only what a person there feels.</summary>
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            yield return new StatDrawEntry(StatCategoryDefOf.Building, "beats every", Props.beatIntervalTicks.ToStringTicksToPeriod(),
+                "While it is charged with stilled water the thumper strikes the ground at this interval. Each beat calls what swims under the sand toward it.", 2050);
+            yield return new StatDrawEntry(StatCategoryDefOf.Building, "heard under the sand to", RM_SandSwimRemSettings.thumperRadius.ToString("0") + " cells",
+                "How far a beat carries through the sand. A swimmer inside this distance may turn toward the thumper.", 2040);
         }
 
         public override void PostDrawExtraSelectionOverlays()
@@ -158,32 +167,17 @@ namespace RimMandrake.Stillsand
     // Mod Settings for the sand-swim remainder; Expose/Draw are called from RM_StillsandSettings.
     public static class RM_SandSwimRemSettings
     {
-        public static bool thumperEnabled = true;
+        // 0.1.0 scope: no row of its own; each reads its switch on RM_StillsandScope. The numbers are the code's own.
+        public static bool thumperEnabled => RM_StillsandScope.Thumper;                // 0.2.0
         public static float thumperRadius = 40f;
-        public static bool sandFishingWakeEnabled = true;
+        public static bool sandFishingWakeEnabled => RM_StillsandScope.FishingWake;    // 0.2.0
         public static float sandFishingWakeChance = 0.15f;
-        public static bool driftSwimEnabled = true;
+        public static bool driftSwimEnabled => RM_StillsandScope.Swimmers;
         public static float driftSwimDepth = 0.3f;
-        public static bool listeningHissEnabled = true;
-        public static bool listeningSingingEnabled = true;
-        public static bool listeningWarningEnabled = true;
-        public static bool listeningRumbleEnabled = true;
+        public static bool listeningHissEnabled => RM_StillsandScope.WindAndSand;
+        public static bool listeningSingingEnabled => RM_StillsandScope.SingingDunes;  // 0.2.0
+        public static bool listeningWarningEnabled => RM_StillsandScope.SingingDunes;  // 0.2.0
+        public static bool listeningRumbleEnabled => RM_StillsandScope.Rumble;
         public static float singingWarningCells = 12f;
-
-        public static void Expose()
-        {
-            Scribe_Values.Look(ref thumperEnabled, "sw_thumperEnabled", true);
-            Scribe_Values.Look(ref thumperRadius, "sw_thumperRadius", 40f);
-            Scribe_Values.Look(ref sandFishingWakeEnabled, "sw_sandFishingWakeEnabled", true);
-            Scribe_Values.Look(ref sandFishingWakeChance, "sw_sandFishingWakeChance", 0.15f);
-            Scribe_Values.Look(ref driftSwimEnabled, "sw_driftSwimEnabled", true);
-            Scribe_Values.Look(ref driftSwimDepth, "sw_driftSwimDepth", 0.3f);
-            Scribe_Values.Look(ref listeningHissEnabled, "sw_listeningHissEnabled", true);
-            Scribe_Values.Look(ref listeningSingingEnabled, "sw_listeningSingingEnabled", true);
-            Scribe_Values.Look(ref listeningWarningEnabled, "sw_listeningWarningEnabled", true);
-            Scribe_Values.Look(ref listeningRumbleEnabled, "sw_listeningRumbleEnabled", true);
-            Scribe_Values.Look(ref singingWarningCells, "sw_singingWarningCells", 12f);
-        }
-
     }
 }

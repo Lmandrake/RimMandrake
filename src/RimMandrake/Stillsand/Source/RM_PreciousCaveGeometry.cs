@@ -266,6 +266,49 @@ namespace RimMandrake.Stillsand
             return double.NaN;
         }
 
+        /// <summary>STILLSAND_ONE_ISLAND_1: the shade-side mouth with the SHORTEST tunnel. Tries every
+        /// fan angle within ±maxDeg of the shadow direction (step stepDeg) and keeps the ray that leaves
+        /// the rock soonest; ties go to the smaller angle. A long yardang lies along the shadow line, so
+        /// the straight shadow ray would run the whole length of its tail; a flank ray on the shade half
+        /// is a short tunnel that still opens away from the sun. Returns the angle used, or NaN.</summary>
+        public static double ShortestShadeMouth(bool[] rock, int w, int h, int cx, int cz, double sdx, double sdz,
+            double maxDeg, double stepDeg, List<int> tunnel, out int exit)
+        {
+            tunnel.Clear();
+            exit = -1;
+            double best = double.NaN;
+            List<int> cur = new List<int>();
+            stepDeg = Math.Max(1.0, stepDeg);
+            for (double mag = 0; mag <= maxDeg + 1e-9; mag += stepDeg)
+            {
+                for (int sign = 1; sign >= -1; sign -= 2)
+                {
+                    if (mag == 0 && sign < 0)
+                    {
+                        continue;
+                    }
+                    double deg = mag * sign;
+                    double r = deg * Math.PI / 180.0;
+                    double c = Math.Cos(r);
+                    double s = Math.Sin(r);
+                    double dx = sdx * c - sdz * s;
+                    double dz = sdx * s + sdz * c;
+                    if (!RayToOpen(rock, w, h, cx, cz, dx, dz, cur, out int e))
+                    {
+                        continue;
+                    }
+                    if (double.IsNaN(best) || cur.Count < tunnel.Count)
+                    {
+                        best = deg;
+                        exit = e;
+                        tunnel.Clear();
+                        tunnel.AddRange(cur);
+                    }
+                }
+            }
+            return best;
+        }
+
         /// <summary>Weighted pick: index whose cumulative weight first exceeds roll01·total.
         /// Non-positive weights never win. -1 when nothing has weight.</summary>
         public static int WeightedPick(IList<double> weights, double roll01)

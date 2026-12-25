@@ -55,6 +55,13 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>lee only: the panel's shadow height (a wall is 1.0).</summary>
         public float leeHeight = 1.5f;
 
+        /// <summary>footprint only: how high the cover stands (a wall is 1.0): its shadow falls that far down-sun.</summary>
+        public float coverHeight = 1f;
+
+        /// <summary>The darkness behind the thing's own picture when its shade takes its shape (0 = shadeDepth). A thing of ribs
+        /// sets 1: the gaps between the ribs are already in the picture.</summary>
+        public float shapedDepth = 0f;
+
         /// <summary>lee only: shadow length, in cells, on a map with no sun
         /// direction at all (thrown away from the panel's face).</summary>
         public float fallbackLeeCells = 2f;
@@ -101,6 +108,70 @@ namespace RimMandrake.CreatureBehaviors
         {
             base.PostDeSpawn(map, mode);
             RM_MapComponent_ShadeGrid.For(map)?.UnregisterGear(parent);
+        }
+    }
+
+    /// <summary>Owner card 2026-12-23 (question 6): apparel that wards its wearer from direct sunlight, as a robe and hood do.
+    /// sunWard is the share of Direct Sun's felt offset this piece takes off; the worn pieces add up, to at most
+    /// RM_DirectSun.MaxSunWard. It is a property of the garment, read on every map Direct Sun heats: whoever wears it is
+    /// eased, and whoever takes it off is not. Only sunlight: hot air, fire and steam reach the wearer as before (vanilla's
+    /// Insulation_Heat is the garment's answer to those).</summary>
+    public class RM_SunWardExtension : DefModExtension
+    {
+        public float sunWard = 0.5f;
+    }
+
+    public static class RM_SunWard
+    {
+        /// <summary>The sum of the worn pieces' sun-ward (unclamped; WardedOffsetC clamps).</summary>
+        public static float WornWard(Pawn pawn)
+        {
+            List<Apparel> worn = pawn?.apparel?.WornApparel;
+            if (worn == null || worn.Count == 0 || !RM_CreatureBehaviorsSettings.sunWardEnabled) return 0f;
+            float w = 0f;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                RM_SunWardExtension e = worn[i].def.GetModExtension<RM_SunWardExtension>();
+                if (e != null && e.sunWard > 0f) w += e.sunWard;
+            }
+            return w;
+        }
+
+        /// <summary>Stillsand review 005 SR5-6: the names of the worn pieces that ward off the sun ("robe, hood"), null if none.</summary>
+        public static string WornWardNames(Pawn pawn)
+        {
+            List<Apparel> worn = pawn?.apparel?.WornApparel;
+            if (worn == null || worn.Count == 0 || !RM_CreatureBehaviorsSettings.sunWardEnabled) return null;
+            string names = null;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                RM_SunWardExtension e = worn[i].def.GetModExtension<RM_SunWardExtension>();
+                if (e != null && e.sunWard > 0f) names = names == null ? worn[i].def.label : names + ", " + worn[i].def.label;
+            }
+            return names;
+        }
+
+        /// <summary>SR5-6: the garment's own card says what it does ("Wards off direct sun: 60 %"). Postfix on
+        /// ThingDef.SpecialDisplayStats (RM_SunHeatPatches).</summary>
+        public static IEnumerable<StatDrawEntry> WithWardLine(IEnumerable<StatDrawEntry> entries, ThingDef def)
+        {
+            if (entries != null)
+            {
+                foreach (StatDrawEntry e in entries) yield return e;
+            }
+            RM_SunWardExtension ext = def?.GetModExtension<RM_SunWardExtension>();
+            if (ext != null && ext.sunWard > 0f && RM_CreatureBehaviorsSettings.sunWardEnabled)
+            {
+                yield return new StatDrawEntry(StatCategoryDefOf.Apparel, "Wards off direct sun", ext.sunWard.ToStringPercent(),
+                    "Worn, it takes this share off the heat that direct sunlight adds to what the wearer feels. Worn pieces add up, to at most "
+                    + RM_DirectSun.MaxSunWard.ToStringPercent() + ". It does nothing against hot air, fire or steam.", 2750);
+            }
+        }
+
+        /// <summary>The Direct Sun offset this pawn feels, after its worn sun-ward.</summary>
+        public static float Felt(Pawn pawn, float sunOffsetC)
+        {
+            return sunOffsetC <= 0f ? sunOffsetC : RM_DirectSun.WardedOffsetC(sunOffsetC, WornWard(pawn));
         }
     }
 

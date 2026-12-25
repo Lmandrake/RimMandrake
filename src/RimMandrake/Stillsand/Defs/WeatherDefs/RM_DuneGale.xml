@@ -75,7 +75,7 @@
   <WeatherDef>
     <defName>RM_DuneGale</defName>
     <label>dune gale</label>
-    <description>A dune gale: a brown-gold dark at midday, sight cut to a few strides, and the dunes marching in hours. The sun is off you, and so are the swimmers, but the sand scours and the wind carries.</description>
+    <description>A dune gale: a brown-gold dark at midday, sight cut to a few strides, and the dunes marching in hours. The sun is off you, and nothing below can hear you; but the wind takes what is light.</description>
     <favorability>Bad</favorability>
     <perceivePriority>2</perceivePriority>
     <isBad>true</isBad>
@@ -140,12 +140,12 @@
   <GameConditionDef>
     <defName>RM_DuneGale</defName>
     <label>dune gale</label>
-    <description>A dune gale is blowing. The dunes are moving, the sun is off, and anything light standing on a crest can be carried downwind.</description>
+    <description>A dune gale is blowing: the sky brown-gold, every crest smoking, the dunes on the move.</description>
     <conditionClass>RimMandrake.Stillsand.RM_GameCondition_DuneGale</conditionClass>
     <canBePermanent>false</canBePermanent>
     <allowUnderground>false</allowUnderground>
     <letterDef>NegativeEvent</letterDef>
-    <letterText>The windward horizon has gone ochre and every crest is smoking. A dune gale is coming.\n\nFor a day or two the dunes will march, the sky will go brown-gold and dim, and the sun will be off you: the one natural relief from the heat out here. The swimmers cannot hear through it either.\n\nBut anything small standing on a crest can be carried away downwind. Keep the light ones off the crests. When it ends, the wind will have uncovered something.</letterText>
+    <letterText>The windward horizon has gone ochre and every crest is smoking. A dune gale is coming.\n\nSoon the sky will go brown-gold and dim, the sun will be off your back for once, and the dunes will walk. Nothing under the sand can pick a footstep out of that roar.\n\nThe wind takes light things off the crests. When it is spent, the sand will not lie where it lay.</letterText>
     <endMessage>The dune gale has blown itself out.</endMessage>
     <modExtensions>
       <li Class="RimMandrake.Stillsand.RM_DuneGaleExtension">
@@ -213,13 +213,6 @@
             <letterLabel>Bones in the drift</letterLabel>
             <letterText>The gale has stripped the sand off a giant's bones. Whatever it was died here long ago; the dunes have been burying and uncovering it ever since.</letterText>
             <skeleton>true</skeleton>
-          </li>
-          <li>
-            <key>caveMouth</key>
-            <weight>1</weight>
-            <letterLabel>A cave mouth</letterLabel>
-            <letterText>The gale has scoured the drift off the foot of the nearest rock and opened a cave mouth that the sand had sealed. Something older than the dunes may be inside.</letterText>
-            <caveMouth>true</caveMouth>
           </li>
         </emergences>
       </li>

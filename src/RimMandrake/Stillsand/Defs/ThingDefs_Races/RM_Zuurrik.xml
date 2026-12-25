@@ -24,7 +24,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Zuurrik</defName>
     <label>zuurrik</label>
-    <description>A swarm of filaments that lies dormant in the top hand of sand and is not woken by footfall, which is every other thing here. It is woken by blood on the sand: wet, salt, and the only free water a fight ever spills. Kill something in the Stillsand and within the hour the stain boils with zuurrik stripping it, then the bodies beside it. Then they go dormant again, fatter, and the sand is clean. Fighting here starts a clock. It never attacks the unwounded.</description>
+    <description>A swarm of filaments that lies dormant in the top hand of sand and is not woken by footfall, which is every other thing here. It is woken by blood on the sand: wet, salt, and the only free water a fight ever spills. Kill something out here and before long the stain boils with zuurrik stripping it, then the bodies beside it, down to clean bone. Then the sand closes over them, fatter, and is clean again.</description>
     <statBases>
       <MoveSpeed>2.4</MoveSpeed>
       <MarketValue>8</MarketValue>
@@ -59,6 +59,7 @@
       <!-- Strips the stain: filth is a first-class forage target, fast and eager. -->
       <li Class="RimMandrake.CreatureBehaviors.RM_EatCleanableExtension">
         <eatsFilth>true</eatsFilth>
+        <filthDefNameContains>Blood</filthDefNameContains>
         <searchRadius>20</searchRadius>
         <nutritionPerMeal>0.25</nutritionPerMeal>
         <eatDurationTicks>400</eatDurationTicks>
@@ -71,7 +72,7 @@
       <predator>false</predator>
       <baseBodySize>0.12</baseBodySize>
       <baseHealthScale>0.2</baseHealthScale>
-      <baseHungerRate>0.3</baseHungerRate>
+      <baseHungerRate>0.01</baseHungerRate> <!-- it never grows hungry enough to eat a body away: the swarm strips bodies to bone by its own rule (RM_MapComponent_Zuurrik.StripCorpses) -->
       <!-- A carrion diet: it takes the bodies beside the stain, never the living. -->
       <foodType>CarnivoreAnimal</foodType>
       <useMeatFrom>Megaspider</useMeatFrom>
@@ -89,9 +90,7 @@
       <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
       <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
     </race>
-    <tradeTags>
-      <li>AnimalUncommon</li>
-    </tradeTags>
+    <!-- SR-7: no trade tag until it is shown (0.2.0) -->
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

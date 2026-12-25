@@ -72,7 +72,7 @@ namespace RimMandrake.CreatureBehaviors
             RM_TrackSurfaceExtension surface = RM_TrackGridPatches.BuildupSurfaceOf(map);
             if (surface == null) return;
             RM_MapComponent_TrackGrid grid = RM_MapComponent_TrackGrid.For(map);
-            if (grid == null || grid.Pool == null || !grid.TryGetPrint(c, out _)) return;
+            if (grid == null || !grid.TryGetPrint(c, out _)) return;
             if (now >= surface.minSandDepth && !Rand.Chance(delta / surface.buryDepth)) return;
             // A terrain's or a filth's own surface on this cell keeps its print: its own biome's eraser owns it.
             if (RM_TrackGridPatches.OwnSurfaceAt(c, map) != null) return;

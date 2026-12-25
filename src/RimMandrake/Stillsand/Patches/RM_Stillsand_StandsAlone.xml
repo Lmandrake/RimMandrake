@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shared engines beside this biome (Wreckage, Environmental Hazards) name a few things that belong to OTHER
+     biomes of the composed pack (salts, a brine jacket, blue ice, cathedral deck plate). Without those biomes each
+     name is a load error. This mod stands without them, so the rows are dropped here, from Stillsand's side, when
+     the owning def is absent. Nothing of the Stillsand uses them. (First load on 1.7, 2026-12-19: 8 errors -> 0.) -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="RM_SaltWhite"]</xpath>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>/Defs/ThingSetMakerDef//thingDefs/li[text()="RM_SaltWhite" or text()="RM_SaltPink" or text()="RM_SaltViolet" or text()="RM_SaltAmber"]</xpath>
+      <success>Always</success>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="RM_BrineJacket"]</xpath>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>/Defs/RimMandrake.Wreckage.RM_WreckWeatheringDef/jacket[text()="RM_BrineJacket"]</xpath>
+      <success>Always</success>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="RM_BlueIceMineable"]</xpath>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>/Defs/RimMandrake.Wreckage.RM_WreckWeatheringDef/jacket[text()="RM_BlueIceMineable"]</xpath>
+      <success>Always</success>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="RM_CathedralDeckPlate"]</xpath>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>/Defs/*/modExtensions/li/stones/li[text()="RM_CathedralDeckPlate"]</xpath>
+      <success>Always</success>
+    </nomatch>
+  </Operation>
+</Patch>

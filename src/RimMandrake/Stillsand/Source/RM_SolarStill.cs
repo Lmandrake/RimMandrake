@@ -117,6 +117,8 @@ namespace RimMandrake.Stillsand
                 if (corpse != null)
                 {
                     if (!Props.allowCorpses || corpse.InnerPawn == null) continue;
+                    // nothing to wring out of a machine or out of bones
+                    if (!corpse.InnerPawn.RaceProps.IsFlesh || corpse.GetRotStage() == RotStage.Dessicated) continue;
                     stock = t; units = 1;
                     litres = RM_SunKernel.CorpseLitres(corpse.InnerPawn.BodySize, Props.litresPerBodySize);
                     return true;
@@ -159,16 +161,26 @@ namespace RimMandrake.Stillsand
             {
                 Thing w = ThingMaker.MakeThing(water);
                 w.stackCount = litres;
-                GenPlace.TryPlaceThing(w, parent.InteractionCell.IsValid ? parent.InteractionCell : at, map, ThingPlaceMode.Near);
+                // beside the still, never in its own tray (the flask would take a place of the feed)
+                CellRect own = parent.OccupiedRect();
+                if (!GenPlace.TryPlaceThing(w, at, map, ThingPlaceMode.Near, null, c => !own.Contains(c))
+                    && !GenPlace.TryPlaceThing(w, at, map, ThingPlaceMode.Near))
+                {
+                    return;     // nowhere at all to set the flask down
+                }
+                made += litres;
+                cycles++;
             }
         }
 
-        /// <summary>Dubs Bad Hygiene's bottle when live, else the mod's own water item.</summary>
+        /// <summary>The mod's own flask: FlowWorks' thirst drinks it (1 L of fresh water each).</summary>
         public static ThingDef WaterDef()
         {
-            return DefDatabase<ThingDef>.GetNamedSilentFail("DBH_WaterBottle")
-                ?? DefDatabase<ThingDef>.GetNamedSilentFail("RM_StilledWater");
+            return DefDatabase<ThingDef>.GetNamedSilentFail("RM_StilledWater");
         }
+
+        public int made, cycles;
+        public float Progress => progress;
 
         private void WitnessDeadDistilled(Map map)
         {
@@ -181,12 +193,20 @@ namespace RimMandrake.Stillsand
         public override string CompInspectStringExtra()
         {
             if (!parent.Spawned) return null;
-            if (!EnabledInSettings) return "Disabled in Mod Settings (Stillsand: glass and lenses).";
+            if (!EnabledInSettings) return "Switched off in the mod's settings.";
             if (!FindFeed(out Thing s, out int u, out int l))
-                return "Nothing to distil. Put " + (Props.allowCorpses ? "eggs, raw meat or a corpse" : "eggs or raw meat") + " in it.";
-            float r = RateFactor();
-            return "Distilling " + s.LabelNoCount + ": " + progress.ToStringPercent()
-                   + (r > 0f ? " (rate x" + r.ToString("0.00") + (HasPearlLens() ? ", pearl lens" : "") + ")" : " (no sun)");
+                return "The tray is dry and empty. It takes " + (Props.allowCorpses ? "eggs, raw meat or a corpse." : "eggs or raw meat.");
+            return RateFactor() > 0f
+                ? "Water beads under the glass, drawn out of the " + s.LabelNoCount + "."
+                : "The " + s.LabelNoCount + " lies in the tray. No sun reaches it, and nothing drips.";
+        }
+
+        /// <summary>The card (the i button): how far the flask has filled. The pane says it in words only.</summary>
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!parent.Spawned || !EnabledInSettings) yield break;
+            yield return new StatDrawEntry(StatCategoryDefOf.Building, "water drawn so far", progress.ToStringPercent(),
+                "How far the still has come toward its next measure of water. It rises only while the sun reaches the tray and there is something in it to distil.", 2050);
         }
     }
 }

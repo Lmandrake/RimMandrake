@@ -72,6 +72,12 @@ namespace RimMandrake.Stillsand
         /// <summary>Muurrok: appraises the wettest body and hunts only that one.</summary>
         public bool appraise;
 
+        /// <summary>0.2.0, a one-arc swimmer: it circles its mark at this distance before it commits (0 = no circling).</summary>
+        public float circleRadius = 0f;
+
+        /// <summary>How long it circles before the first pass.</summary>
+        public int circleTicks = 1500;
+
         /// <summary>Cells around a breach whose pawns stagger.</summary>
         public float breachRingRadius = 3.9f;
 
@@ -242,6 +248,24 @@ namespace RimMandrake.Stillsand
             entry = IntVec3.Invalid;
             float best = float.MaxValue;
             bool bestOnSand = false;
+            if (RM_StillsandScope.FirmSandSafe && RM_StillsandScope.DeepSand != null)
+            {
+                // 0.2.0: firm sand is safe from below, so it cannot swim in from the edge. It rises in the deep sand
+                // nearest the draw, a circle's width away where the pool is wide enough; with no deep sand it does not come.
+                TerrainDef deep = RM_StillsandScope.DeepSand;
+                float bestNear = float.MaxValue;
+                IntVec3 near = IntVec3.Invalid;
+                foreach (IntVec3 c in map.AllCells)
+                {
+                    if (map.terrainGrid.TerrainAt(c) != deep || !c.Standable(map) || c.Fogged(map)) continue;
+                    float d = (c - draw).LengthHorizontalSquared;
+                    if (d < bestNear) { bestNear = d; near = c; }
+                    if (d >= 100f && d < best) { best = d; entry = c; }
+                }
+                // a far pool is no entry when a near one exists: it could not cross the firm sand between
+                if (!entry.IsValid || best > bestNear + 30f * 30f) entry = near;
+                return entry.IsValid;
+            }
             for (int i = 0; i < 60; i++)
             {
                 if (!CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(map) && !c.Fogged(map), map, 0f, out IntVec3 c2))
@@ -262,6 +286,10 @@ namespace RimMandrake.Stillsand
 
         public static bool IsSand(IntVec3 c, Map map)
         {
+            if (RM_StillsandScope.FirmSandSafe && RM_StillsandScope.DeepSand != null)
+            {
+                return c.InBounds(map) && c.GetTerrain(map) == RM_StillsandScope.DeepSand;
+            }
             return RM_SandSwimUtility.IsSwimTerrain(c, map, null);
         }
 
@@ -295,12 +323,17 @@ namespace RimMandrake.Stillsand
             return RM_LeviathanKernel.WaterScore(p.BodySize, hasHydration, hydrationPercent);
         }
 
-        public static Pawn WettestBody(Pawn hunter)
+        /// <summary>The body it marks. 0.2.0, firm sand safe: a body that stands on its own sand comes before one that it
+        /// cannot reach (it marked a colonist 93 cells off on firm sand while three stood in its pool, walk of 2026-12-24).
+        /// Among equals it keeps the mark it has, else takes the nearest.</summary>
+        public static Pawn WettestBody(Pawn hunter, Pawn current = null)
         {
             Map map = hunter.Map;
             Pawn best = null;
             float bestScore = 0f;
             bool bestPlayer = false;
+            bool bestOnSand = false;
+            float bestDist = 0f;
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
             {
@@ -312,11 +345,26 @@ namespace RimMandrake.Stillsand
                 }
                 bool player = p.Faction == Faction.OfPlayer;
                 float s = WaterScore(p);
-                if (RM_LeviathanKernel.BeatsBest(player, bestPlayer, s, bestScore))
+                // on its sand AND in its own pool: a body in another pool of deep sand is as far out of reach as one on rock
+                bool onSand = IsSand(p.Position, map, hunter) && RM_MapComponent_SwimGroundPaths.SamePool(hunter, hunter.Position, p.Position);
+                float d = p == current ? -1f : (p.Position - hunter.Position).LengthHorizontalSquared;
+                bool better;
+                if (best == null || onSand == bestOnSand)
+                {
+                    better = RM_LeviathanKernel.BeatsBest(player, bestPlayer, s, bestScore)
+                             || (best != null && player == bestPlayer && Mathf.Abs(s - bestScore) < 0.0001f && d < bestDist);
+                }
+                else
+                {
+                    better = onSand && s > 0f;
+                }
+                if (better)
                 {
                     best = p;
                     bestScore = s;
                     bestPlayer = player;
+                    bestOnSand = onSand;
+                    bestDist = d;
                 }
             }
             return best;
@@ -363,6 +411,9 @@ namespace RimMandrake.Stillsand
         public bool arrived;
         public int lastBeamTick = -999999;
         public Pawn target;
+        // 0.2.0: the one-arc hunter circles its mark before it commits. 0 = not begun.
+        public int circleUntil;
+        public bool committed;
 
         public RM_SandLeviathanExtension Ext => incident?.GetModExtension<RM_SandLeviathanExtension>();
 
@@ -381,6 +432,8 @@ namespace RimMandrake.Stillsand
             Scribe_Values.Look(ref arrived, "arrived");
             Scribe_Values.Look(ref lastBeamTick, "lastBeamTick", -999999);
             Scribe_References.Look(ref target, "target");
+            Scribe_Values.Look(ref circleUntil, "circleUntil");
+            Scribe_Values.Look(ref committed, "committed");
         }
     }
 
@@ -423,6 +476,17 @@ namespace RimMandrake.Stillsand
                     visits.RemoveAt(i);
                     continue;
                 }
+                RM_SwitchedOff off = RM_LeviathanKernel.OnSwitch(RM_StillsandScope.Leviathans, what, v.diving);
+                if (off == RM_SwitchedOff.TurnBack)
+                {
+                    TurnedBack(v);
+                    visits.RemoveAt(i);
+                    continue;
+                }
+                if (off == RM_SwitchedOff.GoDown)
+                {
+                    StartDive(v, now, "switched off");
+                }
                 if (what == RM_VisitClass.Rumble)
                 {
                     Rumble(v, now);
@@ -458,6 +522,13 @@ namespace RimMandrake.Stillsand
             }
         }
 
+        /// <summary>The letter promised a muurrok; never let it vanish without a sign (RM_LeviathanKernel.EndNeedsSign).</summary>
+        private void TurnedBack(RM_LeviathanVisit v)
+        {
+            Messages.Message("The rumble under the sand dies away. Whatever was coming has turned back.",
+                new LookTargets(new TargetInfo(v.entryCell.IsValid ? v.entryCell : map.Center, map)), MessageTypeDefOf.NeutralEvent);
+        }
+
         /// <summary>Beat 2: it comes in under the sand at the entry cell.</summary>
         private bool Arrive(RM_LeviathanVisit v)
         {
@@ -468,9 +539,7 @@ namespace RimMandrake.Stillsand
                 bool found = RM_SandLeviathanUtility.TryFindEntryCell(map, RM_SandLeviathanUtility.LoudestCell(map), out cell);
                 if (RM_LeviathanKernel.ResolveArrival(false, false, found) == RM_ArriveCell.Fail)
                 {
-                    // The letter promised a muurrok; never let it vanish without a sign (RM_LeviathanKernel.EndNeedsSign).
-                    Messages.Message("The rumble under the sand dies away. Whatever was coming has turned back.",
-                        new LookTargets(new TargetInfo(v.entryCell.IsValid ? v.entryCell : map.Center, map)), MessageTypeDefOf.NeutralEvent);
+                    TurnedBack(v);
                     return false;
                 }
             }
@@ -505,6 +574,10 @@ namespace RimMandrake.Stillsand
             {
                 return false; // there for the killing
             }
+            if (swim != null && swim.ActRunning)
+            {
+                return false; // in its arc: it finishes it, then the visit decides
+            }
 
             bool onSand = RM_SandLeviathanUtility.IsSand(p.Position, map, p);
 
@@ -515,8 +588,10 @@ namespace RimMandrake.Stillsand
                 RM_DiveReason why = RM_LeviathanKernel.DecideDive(kills, v.killsAtArrival, p.IsBurning(), now, v.arriveTick,
                     ext.maxStayTicks, onSand, ext.hardGroundGiveUpTicks, ref hardGround);
                 v.hardGroundTicks = hardGround;
-                if (why == RM_DiveReason.Fed)
+                if (why == RM_DiveReason.Fed && !OneArc(swim))
                 {
+                    // The one-arc hunter lets the body fall: the swim rules drag it and leave it (canon: it takes
+                    // one victim and goes back under). The older take, where the body goes down, is the krayt's.
                     TakeTheBody(v);
                 }
                 if (why != RM_DiveReason.None)
@@ -564,11 +639,31 @@ namespace RimMandrake.Stillsand
             Pawn p = v.pawn;
             if (RM_LeviathanKernel.ShouldRetarget(v.target == null || v.target.Dead || !v.target.Spawned || v.target.Map != map, now))
             {
-                v.target = RM_SandLeviathanUtility.WettestBody(p);
+                Pawn had = v.target != null && !v.target.Dead && v.target.Spawned && v.target.Map == map ? v.target : null;
+                v.target = RM_SandLeviathanUtility.WettestBody(p, had);
             }
             if (v.target == null)
             {
                 return;
+            }
+            RM_CompSandSwim swim = p.GetComp<RM_CompSandSwim>();
+            bool oneArc = OneArc(swim) && v.Ext.circleRadius > 0f;
+            if (oneArc)
+            {
+                if (v.circleUntil == 0)
+                {
+                    v.circleUntil = now + v.Ext.circleTicks;
+                }
+                // It circles before the first pass, and again while it lies deep after an arc that took nobody.
+                // A mark that stands on firm ground is circled for as long as it stays there.
+                bool reachable = RM_SandLeviathanUtility.IsSand(v.target.Position, map, p);
+                if (now < v.circleUntil || swim.Resting || !reachable)
+                {
+                    v.committed = false;
+                    Circle(v, now);
+                    return;
+                }
+                v.committed = true;
             }
             RM_Verb_MirrorBeam beam = p.verbTracker?.AllVerbs?.OfType<RM_Verb_MirrorBeam>().FirstOrDefault();
             if (beam != null && (beam.CasterIsInCastJob || beam.state == VerbState.Bursting))
@@ -594,8 +689,60 @@ namespace RimMandrake.Stillsand
                 Job strike = JobMaker.MakeJob(JobDefOf.AttackMelee, v.target);
                 strike.killIncappedTarget = true;
                 strike.expiryInterval = 2000;
+                if (oneArc)
+                {
+                    strike.locomotionUrgency = LocomotionUrgency.Sprint; // committed: straight in, faster
+                }
                 p.jobs.StartJob(strike, JobCondition.InterruptForced);
             }
+        }
+
+        private static bool OneArc(RM_CompSandSwim swim)
+        {
+            return swim?.Ext != null && swim.Ext.fightKind == RM_SwimFight.OneArc && RM_StillsandScope.Swimmers;
+        }
+
+        public static int circleLegs, circleNoCell;
+
+        /// <summary>One leg of the circle: a walk to a point on the ring round the mark, a sixth of a turn on.
+        /// The ring shrinks or the step grows where the ring leaves the sand, so it turns along a rock's edge.</summary>
+        private void Circle(RM_LeviathanVisit v, int now)
+        {
+            Pawn p = v.pawn;
+            Job cur = p.CurJob;
+            if (cur != null && cur.def == JobDefOf.Goto && cur.targetA.Cell.IsValid
+                && (cur.targetA.Cell - p.Position).LengthHorizontalSquared > 9 && p.pather != null && p.pather.Moving)
+            {
+                return; // on its leg
+            }
+            RM_SandLeviathanExtension ext = v.Ext;
+            Vector3 c = v.target.Position.ToVector3Shifted();
+            Vector3 d = p.Position.ToVector3Shifted() - c;
+            float ang = d.sqrMagnitude < 0.01f ? 0f : Mathf.Atan2(d.z, d.x);
+            float sign = (v.arriveTick & 1) == 0 ? 1f : -1f;
+            for (int k = 0; k < 10; k++)
+            {
+                float a = ang + sign * (Mathf.PI / 3f) * (1f + 0.5f * (k / 2));
+                float r = ext.circleRadius * ((k & 1) == 0 ? 1f : 0.72f);
+                IntVec3 want = new IntVec3(Mathf.RoundToInt(c.x - 0.5f + Mathf.Cos(a) * r), 0, Mathf.RoundToInt(c.z - 0.5f + Mathf.Sin(a) * r));
+                if (!want.InBounds(map))
+                {
+                    continue;
+                }
+                if (CellFinder.TryFindRandomCellNear(want, map, 3,
+                        x => RM_SandLeviathanUtility.IsSand(x, map, p) && x.Standable(map)
+                             && (x - v.target.Position).LengthHorizontalSquared > 36
+                             && p.CanReach(x, PathEndMode.OnCell, Danger.Deadly), out IntVec3 leg))
+                {
+                    Job go = JobMaker.MakeJob(JobDefOf.Goto, leg);
+                    go.locomotionUrgency = LocomotionUrgency.Jog;
+                    go.expiryInterval = 1200;
+                    p.jobs.StartJob(go, JobCondition.InterruptForced);
+                    circleLegs++;
+                    return;
+                }
+            }
+            circleNoCell++;
         }
 
         /// <summary>Beat 5, the take: a drag line from the body to the leviathan, and the body
@@ -626,14 +773,15 @@ namespace RimMandrake.Stillsand
                 {
                     if (c.InBounds(map) && RM_SandLeviathanUtility.IsSand(c, map, p))
                     {
-                        FilthMaker.TryMakeFilth(c, map, drag, 1);
+                        RM_SandMarks.Place(map, c, drag);
                     }
                 }
             }
-            ThingDef funnel = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Filth_DisturbedSand");
+            ThingDef funnel = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Filth_StillsandFunnel")
+                              ?? DefDatabase<ThingDef>.GetNamedSilentFail("RM_Filth_DisturbedSand");
             if (funnel != null)
             {
-                FilthMaker.TryMakeFilth(corpse.Position, map, funnel, 2);
+                RM_SandMarks.Place(map, corpse.Position, funnel);
             }
             corpse.Destroy(DestroyMode.Vanish);
         }
@@ -652,15 +800,22 @@ namespace RimMandrake.Stillsand
         {
             Pawn p = v.pawn;
             IntVec3 at = p.Position;
+            // 0.2.0: this biome's own funnel mark, once (3.2 cells wide, sand-coloured). The shared one is drawn for orange
+            // sand: nine of them lay as an orange block on the pale sand where the muurrok went under (film of 2026-12-24).
+            ThingDef own = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Filth_StillsandFunnel");
             ThingDef funnel = DefDatabase<ThingDef>.GetNamedSilentFail("RM_Filth_DisturbedSand")
                               ?? DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Sand");
-            if (funnel != null)
+            if (own != null)
+            {
+                RM_SandMarks.Place(map, at, own);
+            }
+            else if (funnel != null)
             {
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(at, 1.5f, true))
                 {
                     if (c.InBounds(map))
                     {
-                        FilthMaker.TryMakeFilth(c, map, funnel, 1);
+                        RM_SandMarks.Place(map, c, funnel);
                     }
                 }
             }
@@ -686,6 +841,51 @@ namespace RimMandrake.Stillsand
                 visits = visits ?? new List<RM_LeviathanVisit>();
                 visits.RemoveAll(v => v == null);
             }
+        }
+    }
+}
+
+namespace RimMandrake.Stillsand
+{
+    /// <summary>Bridge probe (test and walk staging): bring the muurrok, read its visit.</summary>
+    public static class RM_LeviathanProbe
+    {
+        /// <summary>"x,z[,delayTicks]": a muurrok comes in at that cell after the delay (default 60), with no letter.</summary>
+        public static string Come(string arg)
+        {
+            Verse.Map map = Verse.Find.CurrentMap;
+            if (map == null) return "no map";
+            if (!RM_StillsandScope.Leviathans) return "ERR the muurrok switch is off";
+            string[] a = (arg ?? "").Split(',');
+            if (a.Length < 2 || !int.TryParse(a[0], out int x) || !int.TryParse(a[1], out int z)) return "ERR want x,z[,delay]";
+            int delay = a.Length > 2 && int.TryParse(a[2], out int d) ? d : 60;
+            RimWorld.IncidentDef inc = Verse.DefDatabase<RimWorld.IncidentDef>.GetNamedSilentFail("RM_MuurrokEmergence");
+            Verse.PawnKindDef kind = Verse.DefDatabase<Verse.PawnKindDef>.GetNamedSilentFail("RM_Muurrok");
+            RM_MapComponent_SandLeviathans comp = RM_MapComponent_SandLeviathans.For(map);
+            if (inc == null || kind == null || comp == null) return "ERR no incident, kind or component";
+            Verse.IntVec3 c = new Verse.IntVec3(x, 0, z);
+            if (!Verse.GenGrid.InBounds(c, map)) return "ERR out of bounds";
+            comp.Enqueue(inc, kind, c, Verse.Find.TickManager.TicksGame + delay);
+            return "coming at " + c + " in " + delay;
+        }
+
+        public static string State(string _)
+        {
+            Verse.Map map = Verse.Find.CurrentMap;
+            RM_MapComponent_SandLeviathans comp = RM_MapComponent_SandLeviathans.For(map);
+            if (comp == null) return "no map";
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            sb.Append("visits=").Append(comp.Visits.Count).Append(" legs=").Append(RM_MapComponent_SandLeviathans.circleLegs)
+                .Append(" noCell=").Append(RM_MapComponent_SandLeviathans.circleNoCell).Append(" tick=").Append(Verse.Find.TickManager.TicksGame);
+            foreach (RM_LeviathanVisit v in comp.Visits)
+            {
+                sb.Append("\n").Append(v.pawn == null ? "not arrived, due " + v.arriveTick : v.pawn.ThingID + " at " + v.pawn.Position
+                    + " job=" + (v.pawn.CurJobDef?.defName ?? "none") + " target=" + (v.target?.LabelShort ?? "none")
+                    + (v.target != null && v.target.Spawned ? " dist=" + (v.target.Position - v.pawn.Position).LengthHorizontal.ToString("0.0") : "")
+                    + " circleUntil=" + v.circleUntil + " committed=" + v.committed + " diving=" + v.diving
+                    + " lastBeam=" + v.lastBeamTick);
+            }
+            return sb.ToString();
         }
     }
 }

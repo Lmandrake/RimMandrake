@@ -765,6 +765,19 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 }
             });
 
+            Case("direct sun: worn sun-ward cuts only the sun's offset, robe and hood together to the cap (owner card 2026-12-23)", () =>
+            {
+                float sun = RM_DirectSun.FeltOffsetC(1f, RM_SunHeatMath.DirectSunOffsetC(55f, 35f), 1f, 1f);
+                Assert(RM_DirectSun.WardedOffsetC(sun, 0f) == sun, "no ward changed the sun");
+                Assert(Math.Abs(RM_DirectSun.WardedOffsetC(sun, 0.5f) - sun * 0.5f) < 1e-4f, "a robe of 0.5 did not halve it");
+                float robed = RM_DirectSun.WardedOffsetC(sun, 0.6f + 0.25f);
+                Assert(Math.Abs(robed - sun * (1f - RM_DirectSun.MaxSunWard)) < 1e-4f, "robe and hood did not reach the cap");
+                Assert(RM_DirectSun.WardedOffsetC(sun, 5f) == robed, "the ward ran past its cap");
+                Assert(RM_DirectSun.WardedOffsetC(0f, 0.85f) == 0f && RM_DirectSun.WardedOffsetC(-3f, 0.85f) == -3f, "the ward touched no sun or a negative offset");
+                float air = 44f;   // hot air is not the sun's: the felt temperature in shade is the air, robed or not
+                Assert(air + RM_DirectSun.WardedOffsetC(0f, 0.85f) == air, "the ward cooled the air");
+            });
+
             Case("direct sun: weather and the strength dial scale Direct Sun only", () =>
             {
                 // E 21: 55 x sin 21 = 19.7 C, so twice it stays under the 70 C cap.
@@ -835,7 +848,8 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 biome.Load(System.IO.Path.Combine(root, "Stillsand", "Defs", "BiomeDefs", "RM_Stillsand_Biome.xml"));
                 System.Xml.XmlNode ext = biome.SelectSingleNode("//li[contains(@Class,'RM_SunHeatExtension')]");
                 Assert(ext != null, "Stillsand has no RM_SunHeatExtension");
-                Assert(ext.SelectSingleNode("glareBlindHediff")?.InnerText == "RM_GlareBlind", "Stillsand does not name RM_GlareBlind");
+                // The walked Stillsand (passed 2026-12-24) leaves glare-blindness and the mirage unwired: the numbers here are
+                // the ones it named before, and its own again when it names them.
                 float min = F(ext, "glareBlindExposureMin", 0.6f);
                 float perDay = F(ext, "glareBlindSeverityPerDay", 4f);
                 float floor = F(ext, "sandGlareExposureFloor", 0f);
@@ -924,8 +938,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 var biome = new System.Xml.XmlDocument();
                 biome.Load(System.IO.Path.Combine(root, "Stillsand", "Defs", "BiomeDefs", "RM_Stillsand_Biome.xml"));
                 System.Xml.XmlNode ext = biome.SelectSingleNode("//li[contains(@Class,'RM_SunHeatExtension')]");
-                Assert(ext.SelectSingleNode("mirageCondition")?.InnerText == "RM_Mirage", "Stillsand does not name RM_Mirage");
-                Assert(ext.SelectSingleNode("mirageMentalState")?.InnerText == "RM_ChasingWater", "Stillsand does not name RM_ChasingWater");
+                Assert(ext.SelectSingleNode("mirageCondition") == null || ext.SelectSingleNode("mirageMentalState")?.InnerText == "RM_ChasingWater", "Stillsand names a mirage and not RM_ChasingWater");
                 var think = patch.SelectSingleNode("//Operation[contains(xpath,'MentalStateNonCritical')]");
                 Assert(think != null && think.SelectSingleNode("order")?.InnerText == "Prepend"
                        && think.SelectSingleNode("value/li/state")?.InnerText == "RM_ChasingWater", "think-tree node missing");
@@ -973,21 +986,6 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(li != null, "no Stillsand dune binding");
                 Assert(li.SelectSingleNode("lockBearingToSubstellar")?.InnerText == "true", "Stillsand wind not locked");
                 Assert(F(li, "substellarLatitude", 0f) == 0f && F(li, "substellarLongitude", 0f) == 0f, "substellar point not 0,0");
-            });
-
-            // ── STILLSAND_STILL_COOLING_DRAUGHT_1 ───────────────────────
-            Case("cooling draught: +8 C comfortable max for ~6 h slows vanilla Heatstroke", () =>
-            {
-                var doc = new System.Xml.XmlDocument();
-                doc.Load(System.IO.Path.Combine(FindModsRoot(), "Stillsand", "Defs", "HediffDefs", "RM_CoolingDraught.xml"));
-                System.Xml.XmlNode hd = doc.SelectSingleNode("//HediffDef[defName='RM_CoolingDraught']");
-                Assert(hd != null, "RM_CoolingDraught missing");
-                float off = F(hd, "stages/li/statOffsets/ComfyTemperatureMax", 0f);
-                float ticks = F(hd, "comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks", 0f);
-                Assert(off == 8f, "ComfyTemperatureMax offset " + off);
-                Assert(Math.Abs(ticks / 2500f - 6f) < 0.01f, "lasts " + ticks / 2500f + " h, not 6");
-                // A felt 40 C: over the plain safe max, under it with the draught.
-                Assert(HeatstrokeStep(40f, HumanSafeMax) > HeatstrokeStep(40f, HumanSafeMax + off), "draught does not slow Heatstroke");
             });
 
             // LONGSHADE_GPT_ENRICHMENT_1 §2, REAL from RM_MovingShadeMath.cs.
@@ -1560,7 +1558,8 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                                 casts = true;
                                 count[r.Item1] = (count.TryGetValue(r.Item1, out int c) ? c : 0) + 1;
                                 Assert(args.Count > r.Item2, name + ": " + r.Item1 + "(" + string.Join(", ", args) + ") has no argument " + r.Item2);
-                                Assert(args[r.Item2] == r.Item3, name + ": " + r.Item1 + " is fed '" + args[r.Item2] + "' where only " + r.Item3
+                                // the grid's read-only property is the same number, 0 with no sun direction
+                                Assert((args[r.Item2] == "grid.SunLengthPerHeight" ? "sunLengthPerHeight" : args[r.Item2]) == r.Item3, name + ": " + r.Item1 + " is fed '" + args[r.Item2] + "' where only " + r.Item3
                                     + " may stand (a shadow's length is the sun's height and the caster's, nothing else)");
                             }
                         }
@@ -2306,6 +2305,137 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(System.Text.RegularExpressions.Regex.IsMatch(rhs, @"pawn\.inventory\?\.innerContainer\s*!=\s*null\s*&&\s*pawn\.inventory\.innerContainer\.Contains\(\s*eggDef\s*\)"),
                     "carriesEgg does not check pawn.inventory?.innerContainer.Contains(eggDef)");
                 Assert(rhs.Contains("||"), "carriesEgg does not combine carried and inventory egg checks with ||");
+            });
+
+            // ── shade in the shape of the thing (his walk of 2026-12-24) ──
+            // A test picture: an arch, two feet and a bar over a hole (rows 0.25..0.75 of the square).
+            float[] archA = new float[RM_SilMask.N * RM_SilMask.N];
+            for (int y = 0; y < RM_SilMask.N; y++)
+                for (int x = 0; x < RM_SilMask.N; x++)
+                {
+                    float u = (x + 0.5f) / RM_SilMask.N, v = (y + 0.5f) / RM_SilMask.N;
+                    archA[y * RM_SilMask.N + x] = v > 0.25f && v < 0.75f && u > 0.1f && u < 0.9f && (v > 0.6f || u < 0.3f || u > 0.7f) ? 1f : 0f;
+                }
+            RM_SilMask arch = new RM_SilMask(archA);
+            Func<float, float, float, RM_SilCast> archCast = (dx, dz, cot) =>
+            {
+                RM_SilCast c = new RM_SilCast { mask = arch, quadX = 18f, quadZ = 18f, sizeX = 4f, sizeZ = 4f, depth = 1f, tip = 0.65f };
+                RM_SilhouetteShade.Shear(dx, dz, cot, 2f, RM_SilhouetteShade.HeightPerPicture, RM_SilhouetteShade.DepthPerPicture, 16f,
+                    out c.kx, out c.kz, out c.flown);
+                return c;
+            };
+            const int SW = 40, ST = 5;
+            Func<RM_SilCast[], byte[]> lay = cs =>
+            {
+                byte[] t = new byte[SW * SW * ST * ST];
+                foreach (RM_SilCast c in cs) RM_SilhouetteShade.Stamp(t, SW * ST, SW * ST, ST, 0, 0, c, null);
+                return t;
+            };
+            Action<float, float, float, string> Near = (a, b, e, what) => Assert(Math.Abs(a - b) <= e, what + ": " + a + ", wanted " + b);
+            Func<byte[], float, float, float> at = (t, x, z) => t[(int)(z * ST) * SW * ST + (int)(x * ST)] / 255f;
+
+            Case("shape_cover_shades_under_its_cloth_and_down_sun_never_toward_the_sun", () =>
+            {
+                // a tent's picture, 3 x 3 cells at (20, 20): the cloth is half the square wide, its guy-ropes run to the corners
+                float[] a = new float[RM_SilMask.N * RM_SilMask.N];
+                for (int i = 0; i < a.Length; i++)
+                {
+                    float u = (i % RM_SilMask.N + 0.5f) / RM_SilMask.N, v = (i / RM_SilMask.N + 0.5f) / RM_SilMask.N;
+                    a[i] = u > 0.25f && u < 0.75f && v > 0.35f && v < 0.7f || Math.Abs(u - v) < 0.02f && v > 0.05f && v < 0.95f ? 1f : 0f;
+                }
+                RM_SilMask tent = new RM_SilMask(a);
+                foreach (float dir in new[] { 1f, -1f })
+                {
+                    RM_SilCast c = new RM_SilCast { mask = tent, depth = 0.85f, quadX = 20f, quadZ = 20f, sizeX = 3f, sizeZ = 3f };
+                    RM_SilhouetteShade.FitCover(ref c, dir, 0f, 20f, 20f, 3f, 3f);
+                    byte[] t = lay(new[] { c });
+                    // the cloth is drawn from x 20.75 to 22.25
+                    Assert(at(t, 21.5f, 21.6f) > 0.8f && at(t, 21.5f, 20.7f) > 0.6f, "the ground under the cloth is not in shade");
+                    float sunward = dir > 0f ? 20.4f : 22.6f, away = dir > 0f ? 22.7f : 20.3f;
+                    for (float z = 19.1f; z < 24f; z += 0.2f) Assert(at(t, sunward, z) < 0.05f, "shade toward the sun, at z " + z + ": " + at(t, sunward, z));
+                    Assert(at(t, away, 21.4f) > 0.6f, "the shade does not reach the down-sun edge of its ground: " + at(t, away, 21.4f));
+                    Assert(at(t, 20.3f, 19.9f) < 0.05f && at(t, 22.7f, 22.8f) < 0.05f, "a guy-rope throws a smudge");
+                }
+            });
+
+            Case("shape_parasol_is_one_shadow_from_the_feet_over_the_next_cell", () =>
+            {
+                Func<float, float, float> p = (a, b) => RM_SilhouetteShade.ParasolShadeAt(a, b, 0.4f);
+                Assert(p(0f, 0f) > 0.95f, "the bearer's feet are not in full cover: " + p(0f, 0f));
+                for (float a = 0f; a <= 1.2f; a += 0.1f) Assert(p(a, 0f) > 0.3f, "a gap in the shadow " + a + " cells down-sun: two discs, not one");
+                Near(p(1f, 0f), 0.4f, 0.02f, "the next cell");
+                Assert(p(-0.75f, 0f) == 0f && p(0.5f, 0.75f) == 0f && p(1.9f, 0f) == 0f, "shade toward the sun, beside or beyond the cloth");
+            });
+
+            Case("shape_shadow_stands_on_the_foot_and_falls_away_from_the_sun", () =>
+            {
+                // foot row at z = 19, feet at x 18.4..19.2 and 20.8..21.6; a tenth of a cell back the shape has gone 0.67 west. The bar's middle (1.7 up) lands 1.7 x 2 x cot west
+                byte[] t = lay(new[] { archCast(-1f, 0f, 1f) });
+                Assert(at(t, 18.1f, 19.1f) > 0.9f && at(t, 20.5f, 19.1f) > 0.9f, "the shadow is not dark at the two feet");
+                Assert(at(t, 20f - 3.4f, 19f + 0.51f) > 0.5f, "the bar's shadow is not 2 x height x cot E down-sun");
+                Assert(at(t, 23f, 19.4f) == 0f && at(t, 20f, 18.5f) == 0f, "shade on the sunward side or in front of the foot");
+                Assert(at(t, 19.3f, 19.1f) < 0.1f, "the hole between the feet is filled: a stain, not the shape");
+            });
+
+            Case("shape_shadow_grows_as_the_sun_drops_and_is_capped", () =>
+            {
+                RM_SilCast hi = archCast(-1f, 0f, 0.58f), lo = archCast(-1f, 0f, 1.43f), dusk = archCast(-1f, 0f, 50f);
+                Near(hi.flown * 2f, 2f * 2f * 0.58f, 1e-4f, "60 degrees"); Near(lo.flown * 2f, 2f * 2f * 1.43f, 1e-4f, "35 degrees");
+                Near(dusk.flown * 2f, 16f, 1e-4f, "the cap");
+            });
+
+            Case("shape_shadow_never_folds_to_a_line_whatever_the_sun", () =>
+            {
+                for (int a = 0; a < 360; a += 5)
+                    for (float cot = 0f; cot < 6f; cot += 0.25f)
+                    {
+                        RM_SilCast c = archCast((float)Math.Sin(a * Math.PI / 180), (float)Math.Cos(a * Math.PI / 180), cot);
+                        Assert(Math.Abs(c.kz) >= RM_SilhouetteShade.DepthPerPicture - 1e-4f, "folded at bearing " + a + " cot " + cot);
+                    }
+            });
+
+            Case("two_shape_shadows_join_without_a_darker_overlap", () =>
+            {
+                RM_SilCast a = archCast(-1f, 0.4f, 0.6f), b = a;
+                b.quadX += 0.6f; b.quadZ -= 0.4f;
+                byte[] ta = lay(new[] { a }), tb = lay(new[] { b }), both = lay(new[] { a, b });
+                for (int i = 0; i < both.Length; i++) Assert(both[i] == Math.Max(ta[i], tb[i]), "texel " + i + " is not the darker of the two");
+            });
+
+            Case("shape_shade_felt_is_the_shade_drawn", () =>
+            {
+                byte[] t = lay(new[] { archCast(-0.92f, 0.39f, 0.58f) });
+                float[] cells = new float[SW * SW];
+                RM_SilhouetteShade.CellMeans(t, SW * ST, ST, cells, SW, SW);
+                int shaded = 0;
+                for (int z = 0; z < SW; z++)
+                    for (int x = 0; x < SW; x++)
+                    {
+                        float sum = 0f;
+                        for (int i = 0; i < ST * ST; i++) sum += t[(z * ST + i / ST) * SW * ST + x * ST + i % ST] / 255f;
+                        sum /= ST * ST;
+                        if (sum > 0.021f) { Near(cells[z * SW + x], sum, 0.001f, "cell " + x + "," + z); shaded++; }
+                        else Assert(cells[z * SW + x] <= 0.021f, "shade felt where none is drawn");
+                    }
+                Assert(shaded >= 4, "the arch shades only " + shaded + " cells");
+            });
+
+            Case("shape_shadow_is_sharp_at_the_foot_and_soft_at_the_tip", () =>
+            {
+                Assert(arch.Sample(0.1f + 0.03f, 0.5f, 0.0f) > arch.Sample(0.1f + 0.03f, 0.5f, 0.1f) + 0.1f, "blur does not soften the edge");
+                RM_SilCast c = archCast(-1f, 0f, 1f);
+                byte[] t = lay(new[] { c });
+                Assert(at(t, 18.1f, 19.1f) > at(t, 20f - 3.6f, 19f + 0.54f) + 0.1f, "the tip is as dark as the foot");
+            });
+
+            Case("a_click_hits_the_picture_and_not_the_sand_in_its_holes", () =>
+            {
+                RM_SilCast c = archCast(-1f, 0f, 1f);
+                Assert(RM_SilhouetteShade.PictureHit(c, 18.6f, 19.5f) && RM_SilhouetteShade.PictureHit(c, 20f, 20.7f), "a painted part is missed");
+                Assert(!RM_SilhouetteShade.PictureHit(c, 20f, 19.5f) && !RM_SilhouetteShade.PictureHit(c, 18.2f, 21.8f)
+                    && !RM_SilhouetteShade.PictureHit(c, 30f, 20f), "bare sand is taken for the plant");
+                RM_SilCast f = c; f.flip = true;
+                Assert(RM_SilhouetteShade.PictureHit(f, 21.4f, 19.5f), "a mirrored picture is not mirrored for the click");
             });
 
             foreach (string p in Pass) Console.WriteLine("PASS " + p);

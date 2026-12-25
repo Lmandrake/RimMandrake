@@ -342,7 +342,7 @@ def run(argv, mod_name, settings_cls, mod_file, csproj_name, label, extra=None, 
     # settings
     sp = os.path.join(mod, "Source", mod_file)
     st = strip_comments(open(sp, encoding="utf-8-sig").read())
-    sm = re.search(r"class\s+" + settings_cls + r"\b[^{]*\{", st)
+    sm = re.search(r"class\s+" + settings_cls + r"\b[^{]*\{", st) if settings_cls else None
     sbody = st[sm.end():] if sm else ""
     decl = {n: (t, v.strip()) for t, n, v in re.findall(r"public static (bool|float|int|string)\s+(\w+)\s*=\s*([^;]+);", sbody)}
     anyfield = set(re.findall(r"public static (?!void\b)[\w<>,\[\] ]+?\s+(\w+)\s*(?:=|;)", sbody))
@@ -351,7 +351,7 @@ def run(argv, mod_name, settings_cls, mod_file, csproj_name, label, extra=None, 
         if re.search(r"public static (?:Dictionary|List|HashSet)<[^>]*>\s+" + fld + r"\b", sbody) and fld not in coll:
             E("settings-scribed", f"collection setting {fld} is never Scribed (lost on restart)")
     scribed = re.findall(r'Scribe_Values\.Look\(ref\s+(\w+),\s*"(\w+)",\s*([^,)]*)[,)]', sbody)
-    if not decl or not scribed:
+    if settings_cls and (not decl or not scribed):   # None: the mod's own lint checks its settings (a table of rows)
         print("LINT UNMEASURED: no settings fields or Scribe calls parsed")
         return 2
     seen_keys, seen_fields = {}, {}
@@ -385,7 +385,7 @@ def run(argv, mod_name, settings_cls, mod_file, csproj_name, label, extra=None, 
             W("settings-scribed", f"settings field {fld} is never read by any code (dead toggle)")
         if not re.search(pat, ui):
             W("settings-scribed", f"settings field {fld} has no control in DoWindowContents")
-    for m in sorted(set(re.findall(settings_cls + r"\.(\w+)", code))):
+    for m in sorted(set(re.findall(settings_cls + r"\.(\w+)", code))) if settings_cls else ():
         if m not in decl and m not in anyfield and m not in ("DoWindowContents", "ExposeData", "Instance"):
             # may be a method/nested member: only complain if it is lower-camel like a field
             if re.match(r"[a-z]", m):

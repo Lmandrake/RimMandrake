@@ -20,7 +20,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RimMandrake.Stillsand</AssemblyName>
     <RootNamespace>RimMandrake.Stillsand</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>0.3.0</Version>
 
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -40,6 +40,52 @@
 
   <ItemGroup>
     <Compile Include="RM_StillsandMod.cs" />
+    <!-- HanSolo Stillsand run: everything written for 0.1.0 lives under New/ and is picked up by this glob -->
+    <Compile Include="New\Busters\RM_Busters.cs" />
+    <Compile Include="New\Canteen\RM_Canteen.cs" />
+    <Compile Include="New\Drums\RM_CompSandDrum.cs" />
+    <Compile Include="New\Drums\RM_DrumPatches.cs" />
+    <Compile Include="New\Drums\RM_DrumProbe.cs" />
+    <Compile Include="New\Drums\RM_ScopeAsk.cs" />
+    <Compile Include="New\Gaanok\RM_GaanokFollow.cs" />
+    <Compile Include="New\Gaanok\RM_GaanokProbe.cs" />
+    <Compile Include="New\Giants\RM_GiantCrossing.cs" />
+    <Compile Include="New\Glass\RM_GlassUnderfoot.cs" />
+    <Compile Include="New\Landing\RM_LandingScene.cs" />
+    <Compile Include="New\Look\RM_BoneGround.cs" />
+    <Compile Include="New\Look\RM_RockTop.cs" />
+    <Compile Include="New\MapGen\RM_CaveDormancy.cs" />
+    <Compile Include="New\MapGen\RM_Clutches.cs" />
+    <Compile Include="New\MapGen\RM_FirmLanding.cs" />
+    <Compile Include="New\MapGen\RM_LandingTrack.cs" />
+    <Compile Include="New\MapGen\RM_MapGenProbe.cs" />
+    <Compile Include="New\MapGen\RM_MapGenUtil.cs" />
+    <Compile Include="New\MapGen\RM_NubField.cs" />
+    <Compile Include="New\MapGen\RM_RockIsland.cs" />
+    <Compile Include="New\MapGen\RM_WreckTidy.cs" />
+    <Compile Include="New\Nest\RM_CompSoorrakNest.cs" />
+    <Compile Include="New\Nest\RM_GenStep_SoorrakNest.cs" />
+    <Compile Include="New\Nest\RM_SoorrakFlight.cs" />
+    <Compile Include="New\Nest\RM_SoorrakProbe.cs" />
+    <Compile Include="New\Probe\RM_CampProbe.cs" />
+    <Compile Include="New\Probe\RM_CellProbe.cs" />
+    <Compile Include="New\Probe\RM_ClutchProbe.cs" />
+    <Compile Include="New\Probe\RM_GaleProbe.cs" />
+    <Compile Include="New\Probe\RM_PerfProbe.cs" />
+    <Compile Include="New\Probe\RM_ShadeSeekProbe.cs" />
+    <Compile Include="New\Probe\RM_ShapeProbe.cs" />
+    <Compile Include="New\Probe\RM_StageProbe.cs" />
+    <Compile Include="New\Probe\RM_SunProbe.cs" />
+    <Compile Include="New\Probe\RM_SwimProbe.cs" />
+    <Compile Include="New\Probe\RM_WalkScenes.cs" />
+    <Compile Include="New\Scope\RM_DesertEggs.cs" />
+    <Compile Include="New\Scope\RM_StillsandProbe.cs" />
+    <Compile Include="New\Scope\RM_StillsandScope.cs" />
+    <Compile Include="New\Scope\RM_StillsandScopePatches.cs" />
+    <Compile Include="New\Scope\RM_StillsandShadeSeek.cs" />
+    <Compile Include="New\Scope\RM_TrapClutch.cs" />
+    <Compile Include="New\Swim\RM_StillsandSwimRules.cs" />
+    <Compile Include="New\Swim\RM_SwimGroundPaths.cs" />
     <!-- SANDBUSTER_CASTES_BUILD_1 -->
     <Compile Include="RM_StillsandDefOf.cs" />
     <Compile Include="RM_SandBusterTunnelSpawner.cs" />
@@ -90,6 +136,7 @@
     <Compile Include="Kernel\RM_SunKernel.cs" />
     <Compile Include="Kernel\RM_HorizonMath.cs" />
     <Compile Include="Kernel\RM_DuneTrackKernel.cs" />
+    <Compile Include="Kernel\RM_GuardKernel.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
   </ItemGroup>

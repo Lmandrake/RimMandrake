@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bar 11: put the soorrak nest gen steps on every RM_Stillsand map (same Conditional shape as
+     RM_GiantSkeletons_Wiring.xml: append to extraGenSteps, or create it). -->
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/extraGenSteps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/extraGenSteps</xpath>
+      <value>
+        <li>RM_SoorrakNest</li>
+        <li>RM_SoorrakNestReveal</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]</xpath>
+      <value>
+        <extraGenSteps>
+          <li>RM_SoorrakNest</li>
+          <li>RM_SoorrakNestReveal</li>
+        </extraGenSteps>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

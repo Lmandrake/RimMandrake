@@ -23,10 +23,11 @@ namespace RimMandrake.Stillsand
     // (MEASURED, RimSage, Verse/MapGenerator.cs).
     //   1. RM_GenStep_PreciousCaveCarve, order 245: after RocksFromGrid (200),
     //      Terrain (210) and RemoveTinyIslands (240), before every structure,
-    //      ruin, player-start and scatter step. Shapes the largest natural-rock
-    //      outcrop as a yardang laid along the wind, carves one roofed chamber at
-    //      its deepest point and a tunnel out of its SHADE face; on a rockless
-    //      map, sometimes seats one small tor first.
+    //      ruin, player-start and scatter step. STILLSAND_ONE_ISLAND_1: removes ALL
+    //      natural rock and lays ONE yardang island laid along the wind, every map
+    //      (New/MapGen/RM_RockIsland.cs), carves one roofed chamber at its deepest
+    //      point and the shortest tunnel out of its SHADE face, sealed by a drift
+    //      plug (cool, and the tenant stays in).
     //   2. RM_GenStep_PreciousCaveContents, order 965: after Plants (900), before
     //      Animals (1200) — rolls the precious table (RM_PreciousCaveDef, one roll
     //      per cave, weights from Mod Settings) and runs the row's elements.
@@ -284,6 +285,14 @@ namespace RimMandrake.Stillsand
         public IntRange count = new IntRange(1, 1);
         public RM_CavePlace place = RM_CavePlace.back;
 
+        /// <summary>STILLSAND_ONE_ISLAND_1, bar 9 "occupied": the den sleep (RM_CaveDormant) laid on the tenant, so it
+        /// stays where it lies, needs no food, and wakes when hurt or when someone comes close.</summary>
+        public HediffDef dormant;
+
+        /// <summary>A guard defends the den when woken (manhunter) and keeps the cave from counting as held while it
+        /// lives on the cave floor. Harmless small life (a light-eater swarm) is guard="false".</summary>
+        public bool guard = true;
+
         public override void SpawnAt(IntVec3 loc, Map map, GenStepParams parms)
         {
             if (kind == null)
@@ -292,6 +301,7 @@ namespace RimMandrake.Stillsand
                 return;
             }
             RM_PreciousCaveContext ctx = RM_PreciousCaveContext.For(loc, map);
+            RM_MapComponent_PreciousCave comp = RM_MapComponent_PreciousCave.For(map);
             int n = count.RandomInRange;
             for (int i = 0; i < n; i++)
             {
@@ -303,7 +313,15 @@ namespace RimMandrake.Stillsand
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, null,
                     PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
                 GenSpawn.Spawn(pawn, cell, map);
-                RM_MapComponent_PreciousCave.For(map)?.denOccupants.Add(pawn); // PRECIOUS_CAVE_DEN_OCCUPANT_1
+                comp?.denOccupants.Add(pawn); // PRECIOUS_CAVE_DEN_OCCUPANT_1
+                if (guard)
+                {
+                    comp?.denGuards.Add(pawn);
+                }
+                if (dormant != null)
+                {
+                    RM_CaveDormancy.MakeDormant(pawn, dormant, guard);
+                }
             }
         }
     }
@@ -362,6 +380,22 @@ namespace RimMandrake.Stillsand
         /// <summary>Corpse thingIDNumber -> its vanishAfterTimestamp before preservation zeroed it, so release can put it back.</summary>
         public Dictionary<int, int> frozenVanish = new Dictionary<int, int>();
 
+        // STILLSAND_ONE_ISLAND_1: the island and the sealed mouth, saved for the probe and the cooling seed.
+        public IntVec3 islandCentre = IntVec3.Invalid;
+        public CellRect islandRect;
+        public int islandCellCount;
+        public IntVec3 chamberCentreSaved = IntVec3.Invalid;
+        public IntVec3 mouthCellSaved = IntVec3.Invalid;
+        public IntVec3 plugCell = IntVec3.Invalid;
+        public ThingDef plugDef;
+        public bool caveSealed;
+        public float caveStartTemperature = 15f;
+        public bool coolSeeded;
+
+        /// <summary>The tenants that make the cave a den (RM_CaveElement_Pawns guard="true"). While one of them is
+        /// alive, wild and on the cave floor, the cave is not held: nothing is preserved.</summary>
+        public List<Pawn> denGuards = new List<Pawn>();
+
         // Mapgen-only hand-off from the carve step to the contents step.
         [Unsaved] public List<IntVec3> chamberFloor = new List<IntVec3>();
         [Unsaved] public IntVec3 chamberCentre = IntVec3.Invalid;
@@ -393,9 +427,22 @@ namespace RimMandrake.Stillsand
             Scribe_Collections.Look(ref frozenThings, "frozenThings", LookMode.Reference);
             Scribe_Collections.Look(ref denOccupants, "denOccupants", LookMode.Reference);
             Scribe_Collections.Look(ref frozenVanish, "frozenVanish", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref islandCentre, "islandCentre", IntVec3.Invalid);
+            Scribe_Values.Look(ref islandRect, "islandRect");
+            Scribe_Values.Look(ref islandCellCount, "islandCellCount");
+            Scribe_Values.Look(ref chamberCentreSaved, "chamberCentre", IntVec3.Invalid);
+            Scribe_Values.Look(ref mouthCellSaved, "mouthCell", IntVec3.Invalid);
+            Scribe_Values.Look(ref plugCell, "plugCell", IntVec3.Invalid);
+            Scribe_Defs.Look(ref plugDef, "plugDef");
+            Scribe_Values.Look(ref caveSealed, "caveSealed");
+            Scribe_Values.Look(ref caveStartTemperature, "caveStartTemperature", 15f);
+            Scribe_Values.Look(ref coolSeeded, "coolSeeded");
+            Scribe_Collections.Look(ref denGuards, "denGuards", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 caveCells = caveCells ?? new List<IntVec3>();
+                denGuards = denGuards ?? new List<Pawn>();
+                denGuards.RemoveAll(p => p == null);
                 denOccupants = denOccupants ?? new List<Pawn>();
                 denOccupants.RemoveAll(p => p == null);
                 frozenThings = frozenThings ?? new List<Thing>();
@@ -406,11 +453,19 @@ namespace RimMandrake.Stillsand
 
         public override void MapComponentTick()
         {
+            if (hasCave && !coolSeeded)
+            {
+                SeedCaveCool();
+            }
+            if (hasCave && Find.TickManager.TicksGame % CoolInterval == 0 && RM_StillsandScope.CaveCool)
+            {
+                HoldCaveCool();
+            }
             if (hasCave && Find.TickManager.TicksGame % RM_CavePreservation.ScanInterval == 0)
             {
                 RM_CavePreservation.Scan(this);
             }
-            if (letterSent || !hasOutcrop || Find.TickManager.TicksGame % 120 != 0 || !map.IsPlayerHome)
+            if (letterSent || !hasOutcrop || Find.TickManager.TicksGame % 120 != 0 || !map.IsPlayerHome || !RM_StillsandScope.ArrivalLetters)
             {
                 return;
             }
@@ -421,11 +476,79 @@ namespace RimMandrake.Stillsand
 
         /// <summary>A giant (body size 3 or more) that no one owns is inside the cave and the den has not
         /// been cleared: the cave is a den, not yet a precious cave, and preserves nothing.</summary>
+        /// <summary>STILLSAND_ONE_ISLAND_1, bar 9 "cool": the sealed chamber is an enclosed room under thick roof, so
+        /// vanilla's deep equalisation (RoomTempTracker, toward 15 C) holds it cool. A new room starts at the outdoor
+        /// temperature, so once, on the first tick of the finished map, the chamber room is set to the cave's start
+        /// temperature. Only a room that does not use the outdoor temperature (sealed) is touched.</summary>
+        private void SeedCaveCool()
+        {
+            coolSeeded = true;
+            IntVec3 c = chamberCentreSaved.IsValid ? chamberCentreSaved : (caveCells.Count > 0 ? caveCells[0] : IntVec3.Invalid);
+            if (!c.IsValid || !c.InBounds(map))
+            {
+                return;
+            }
+            Room room = c.GetRoom(map);
+            if (room == null || room.UsesOutdoorTemperature)
+            {
+                return;
+            }
+            room.Temperature = Mathf.Min(room.Temperature, caveStartTemperature);
+        }
+
+        // review_003 SR3-4: the seeding above is given once, and on a hot tile the heat that leaks through the walls beats the base
+        // game's weak pull toward 15 C (a shut cave settled at 48 C under 60 C). The rock is deep: for as long as the cave is a
+        // closed room its air is drawn back to CaveCoolC. A room the player walls off inside the cave is held as well; a room that
+        // is mostly the player's own building beside the rock is not.
+        public const float CaveCoolC = 18f;
+        private const int CoolInterval = 120;
+        private const float CoolShare = 0.35f;   // of what is over CaveCoolC, each interval
+        private static readonly HashSet<Room> coolSeen = new HashSet<Room>();
+        public int coolRooms;
+
+        private void HoldCaveCool()
+        {
+            coolSeen.Clear();
+            coolRooms = 0;
+            for (int i = 0; i < caveCells.Count; i++)
+            {
+                IntVec3 c = caveCells[i];
+                if (!c.InBounds(map)) continue;
+                Room room = c.GetRoom(map);
+                if (room == null || room.IsDoorway || !coolSeen.Add(room) || room.UsesOutdoorTemperature) continue;
+                if (!MostlyUnderRock(room)) continue;
+                coolRooms++;
+                float over = room.Temperature - CaveCoolC;
+                if (over > 0f) room.Temperature -= over * CoolShare;
+            }
+            coolSeen.Clear();
+        }
+
+        private bool MostlyUnderRock(Room room)
+        {
+            int natural = 0, all = 0;
+            foreach (IntVec3 c in room.Cells)
+            {
+                all++;
+                RoofDef r = map.roofGrid.RoofAt(c);
+                if (r != null && r.isNatural) natural++;
+            }
+            return all > 0 && natural * 2 > all;
+        }
+
         public bool DenHeld()
         {
             if (denCleared || !hasCave)
             {
                 return false;
+            }
+            for (int i = 0; i < denGuards.Count; i++)
+            {
+                Pawn g = denGuards[i];
+                if (g != null && g.Spawned && !g.Dead && g.Map == map && g.Faction == null && caveCells.Contains(g.Position))
+                {
+                    return true;
+                }
             }
             foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
             {
@@ -440,19 +563,14 @@ namespace RimMandrake.Stillsand
         public string LetterText()
         {
             StringBuilder sb = new StringBuilder();
-            string where = compassWord == "centre"
-                ? "stands at the heart of the plain"
-                : "stands to the " + compassWord;
-            sb.Append("A rock island " + where + ": " + "the " + outcropLabel
-                      + ", the one stone for a long way in any direction, laid along the wind like a hull.");
-            if (isTor)
-            {
-                sb.Append(" It is small, and it is all there is.");
-            }
-            sb.Append("\n\nIts lee is the only real shade on the map.");
+            sb.Append(compassWord == "centre" || compassWord.NullOrEmpty()
+                ? "A rock island stands in the middle of the plain."
+                : "A rock island stands to the " + compassWord + ".");
+            sb.Append("\n\nIt is the only stone for a long way in any direction: a long ridge of "
+                      + (rockDef?.label ?? (outcropLabel ?? "stone").Replace(" yardang", "")) + " laid along the wind like a hull. Its shaded side is the best shade on the map.");
             if (hasCave)
             {
-                sb.Append(" On that dark side, a mouth opens into the stone. The air inside is cool, and somewhere in the dark there is a drip.");
+                sb.Append("\n\nOn the shaded side, blown sand has packed into a cave mouth. Dig it out and the cave behind is cool and dark, a place to rest and store things. Caves out here are never empty: be ready for whatever lives in it.");
             }
             return sb.ToString();
         }
@@ -462,20 +580,47 @@ namespace RimMandrake.Stillsand
 
     public class RM_GenStep_PreciousCaveCarve : GenStep
     {
-        public int minOutcropCells = 24;
-        public int maxShapeCells = 5000;
-        public float yardangAspect = 2.6f;
+        // ── STILLSAND_ONE_ISLAND_1: the one rock island (numbers are tuning fields; set in the GenStepDef XML) ──
+        /// <summary>Island area as a fraction of the map's cells (bar 1: a landmark, but the map stays an ocean).
+        /// 0.025-0.035 on 250x250 is about 1500-2200 cells: roughly 70-85 long by 20-28 wide.</summary>
+        public FloatRange islandAreaFraction = new FloatRange(0.025f, 0.035f);
+        /// <summary>Clamp on the island's area whatever the map size; the lower bound keeps a cave possible.</summary>
+        public int islandMinArea = 420;
+        public int islandMaxArea = 3400;
+        /// <summary>Length over width of the yardang (semi-axis ratio).</summary>
+        public float yardangAspect = 2.9f;
+        /// <summary>How much the downwind tail narrows (0 = plain ellipse).</summary>
         public float yardangTaper = 0.45f;
-        public int minChamberRadius = 1;
+        /// <summary>Sideways wobble along the length, as a fraction of the half-width.</summary>
+        public float yardangWobble = 0.18f;
+        /// <summary>Cells of open sand between the island and every map edge (scaled down on maps under 250).</summary>
+        public int islandEdgeMargin = 25;
+        /// <summary>Island centre distance from the map centre, as a fraction of half the map's short side
+        /// (the ship lands near the centre). 0.45-0.72 on 250x250 is 56-90 cells.</summary>
+        public FloatRange islandCentreDistance = new FloatRange(0.45f, 0.72f);
+        public int islandPlacementAttempts = 400;
+        /// <summary>Island cells at least this deep inside the rock get overhead-mountain roof.</summary>
+        public int roofInteriorDepth = 4;
+
+        // ── the cave ──
+        public int minChamberRadius = 2;
         public int maxChamberRadius = 6;
-        public IntRange torArea = new IntRange(45, 110);
-        public int torEdgeMargin = 15;
+        /// <summary>The mouth opens within this many degrees of the shadow direction (on the shade face); the
+        /// shortest tunnel inside that fan wins.</summary>
+        public float mouthFanDegrees = 70f;
+        /// <summary>The wind-packed sand that has drifted into the mouth and seals the cave: mined open by the
+        /// player. Sealed, the chamber is an enclosed room under thick roof, so vanilla's deep-rock equalisation
+        /// (RoomTempTracker, toward 15 C) keeps it cool, and the tenant cannot wander out into the sun.</summary>
+        public ThingDef mouthPlug;
+        /// <summary>Temperature the sealed chamber starts at, once the map is ready (C). Vanilla then holds it
+        /// near 15 C under the thick roof.</summary>
+        public float caveStartTemperature = 15f;
 
         public override int SeedPart => 412907713;
 
         public override void Generate(Map map, GenStepParams parms)
         {
-            if (!RM_PreciousCaveSettings.genStepEnabled || map == null || map.IsPocketMap
+            if (!RM_PreciousCaveSettings.genStepEnabled || !RM_StillsandScope.RockIsland || map == null || map.IsPocketMap
                 || (map.generatorDef?.isUnderground ?? false) || map.TileInfo == null || map.TileInfo.WaterCovered)
             {
                 return;
@@ -493,7 +638,7 @@ namespace RimMandrake.Stillsand
             }
             catch (Exception e)
             {
-                Log.Error("[Stillsand] precious cave carve failed, map keeps its rock as generated: " + e);
+                Log.Error("[Stillsand] rock island / cave carve failed: " + e);
             }
             finally
             {
@@ -507,41 +652,58 @@ namespace RimMandrake.Stillsand
             int h = map.Size.z;
             ShadowDirection(map, out double sdx, out double sdz, out string sunSource);
 
-            List<int> outcrop = LargestOutcrop(map, w, h);
-            bool tor = false;
-            if (outcrop.Count < minOutcropCells)
-            {
-                if (!RM_PreciousCaveSettings.torEnabled || !Rand.Chance(RM_PreciousCaveSettings.torChance))
-                {
-                    Log.Message("[Stillsand] precious cave: no outcrop of " + minOutcropCells + "+ cells and no tor rolled; map stays rockless.");
-                    return;
-                }
-                if (!SeatTor(map, w, h, sdx, sdz))
-                {
-                    Log.Message("[Stillsand] precious cave: rockless map, tor rolled but found no clear ground to seat it.");
-                    return;
-                }
-                tor = true;
-                outcrop = LargestOutcrop(map, w, h);
-                if (outcrop.Count == 0)
-                {
-                    return;
-                }
-            }
+            // 1. The ocean: every natural rock, roof, chunk and stony patch goes.
+            RM_RockIsland.ClearReport cleared = RM_RockIsland.ClearAllRock(map);
+            ThingDef rock = RM_RockIsland.ChooseRock(map, cleared.dominantRock);
 
-            ThingDef rock = DominantRock(map, outcrop, w);
-            bool shaped = false;
-            if (!tor && RM_PreciousCaveSettings.yardangShapingEnabled && outcrop.Count <= maxShapeCells)
+            // 2. The one island, every map, whatever the tile's hilliness.
+            int cells = w * h;
+            int area = Mathf.Clamp(Mathf.RoundToInt(cells * islandAreaFraction.RandomInRange), islandMinArea, islandMaxArea);
+            int shortSide = Math.Min(w, h);
+            float sizeScale = Mathf.Clamp01(shortSide / 250f);
+            RM_RockIsland.IslandParams ip = new RM_RockIsland.IslandParams
             {
-                shaped = ShapeYardang(map, outcrop, w, h, rock, sdx, sdz);
-                outcrop = LargestOutcrop(map, w, h);
-                if (outcrop.Count == 0)
-                {
-                    return;
-                }
-                // Trimming can leave a different outcrop the largest: name and floor it by its own rock.
-                rock = DominantRock(map, outcrop, w);
+                area = area,
+                aspect = yardangAspect,
+                taper = yardangTaper,
+                wobble = yardangWobble,
+                edgeMargin = Math.Max(4, Mathf.RoundToInt(islandEdgeMargin * sizeScale)),
+                minCentreDist = islandCentreDistance.min * shortSide / 2f,
+                maxCentreDist = islandCentreDistance.max * shortSide / 2f,
+                attempts = islandPlacementAttempts,
+            };
+            List<IntVec3> island = RM_RockIsland.BuildIsland(map, rock, sdx, sdz, ip, out IntVec3 islandCentre);
+            if (island.Count == 0)
+            {
+                // A map too small for the margins: try again with half the distance and margin before giving up.
+                ip.minCentreDist *= 0.5;
+                ip.edgeMargin = Math.Max(3, ip.edgeMargin / 2);
+                ip.area = Math.Max(120, area / 2);
+                island = RM_RockIsland.BuildIsland(map, rock, sdx, sdz, ip, out islandCentre);
             }
+            Log.Message("[Stillsand] rock ocean: removed " + cleared.rockCells + " rock + " + cleared.oreCells + " ore cells, "
+                        + cleared.roofCells + " roof cells, " + cleared.chunks + " chunks/rubble, repainted "
+                        + cleared.terrainCells + " stony cells; island " + island.Count + " cells of " + rock.defName
+                        + " (target " + area + ") at " + islandCentre + ".");
+            if (island.Count == 0)
+            {
+                Log.Warning("[Stillsand] rock island: no placement fitted on a " + w + "x" + h + " map; the map has no rock.");
+                return;
+            }
+            int roofed = RM_RockIsland.RoofInterior(map, island, roofInteriorDepth);
+
+            List<int> outcrop = island.Select(c => c.z * w + c.x).ToList();
+            IntVec3 centroid = Centroid(outcrop, w);
+            comp.hasOutcrop = true;
+            comp.isTor = false;
+            comp.rockDef = rock;
+            comp.outcropLabel = (rock?.label ?? "stone") + " yardang";
+            comp.compassWord = RM_PreciousCaveGeometry.CompassWord(centroid.x - w / 2.0, centroid.z - h / 2.0);
+            comp.lookCell = centroid;
+            comp.islandCentre = centroid;
+            comp.islandRect = CellRect.FromCellList(island);
+            comp.islandCellCount = island.Count;
+            MapGenerator.UsedRects.Add(comp.islandRect.ExpandedBy(3).ClipInsideMap(map));
 
             bool[] rockGrid = RockGrid(map, w, h);
             int[] depth = RM_PreciousCaveGeometry.DepthMap(rockGrid, w, h);
@@ -550,39 +712,24 @@ namespace RimMandrake.Stillsand
             {
                 return;
             }
-            IntVec3 centroid = Centroid(outcrop, w);
-            comp.hasOutcrop = true;
-            comp.isTor = tor;
-            comp.rockDef = rock;
-            comp.outcropLabel = (rock?.label ?? "stone") + (tor ? " tor" : " yardang");
-            comp.compassWord = RM_PreciousCaveGeometry.CompassWord(centroid.x - w / 2.0, centroid.z - h / 2.0);
-            if (Math.Abs(centroid.x - w / 2.0) < w * 0.08 && Math.Abs(centroid.z - h / 2.0) < h * 0.08)
-            {
-                comp.compassWord = "centre";
-            }
-            comp.lookCell = centroid;
-
             int r = RM_PreciousCaveGeometry.ChamberRadius(outcrop.Count, depth[centreIdx], minChamberRadius, maxChamberRadius);
             IntVec3 centre = new IntVec3(centreIdx % w, 0, centreIdx / w);
-            string shapeNote = tor ? "tor" : (shaped ? "yardang-shaped" : "as generated");
             if (r <= 0)
             {
-                Log.Message("[Stillsand] precious cave: " + comp.outcropLabel + " (" + outcrop.Count + " cells, " + shapeNote
-                            + ") is too thin for a chamber; rock kept, no cave.");
-                MapGenerator.UsedRects.Add(CellRect.FromCellList(outcrop.Select(i => new IntVec3(i % w, 0, i / w))));
+                Log.Message("[Stillsand] precious cave: " + comp.outcropLabel + " (" + outcrop.Count + " cells) is too thin for a chamber; no cave.");
                 return;
             }
 
             List<int> tunnel = new List<int>();
-            double angle = RM_PreciousCaveGeometry.ShadeMouth(rockGrid, w, h, centre.x, centre.z, sdx, sdz, tunnel, out int exitIdx);
+            double angle = RM_PreciousCaveGeometry.ShortestShadeMouth(rockGrid, w, h, centre.x, centre.z, sdx, sdz,
+                mouthFanDegrees, 10.0, tunnel, out int exitIdx);
             if (double.IsNaN(angle))
             {
-                Log.Message("[Stillsand] precious cave: no shade-side way out of " + comp.outcropLabel + "; rock kept, no cave.");
+                Log.Message("[Stillsand] precious cave: no shade-side way out of " + comp.outcropLabel + "; no cave.");
                 return;
             }
 
-            ThingDef floorRock = rock;
-            TerrainDef floor = floorRock?.building?.naturalTerrain;
+            TerrainDef floor = rock?.building?.naturalTerrain;
             HashSet<IntVec3> chamber = new HashSet<IntVec3>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(centre, r + 0.5f, true))
             {
@@ -591,16 +738,17 @@ namespace RimMandrake.Stillsand
                     chamber.Add(c);
                 }
             }
+            // The tunnel, in march order from the chamber out to the mouth.
+            List<IntVec3> ordered = tunnel.Select(ti => new IntVec3(ti % w, 0, ti / w)).Where(c => !chamber.Contains(c)).ToList();
             IntVec3 perp = new IntVec3((int)Math.Round(-sdz), 0, (int)Math.Round(sdx));
-            List<IntVec3> tunnelCells = new List<IntVec3>();
-            foreach (int ti in tunnel)
+            List<IntVec3> tunnelCells = new List<IntVec3>(ordered);
+            int narrowFrom = Math.Max(0, ordered.Count - 4); // the mouth end stays one cell wide, so one plug seals it
+            for (int k = 0; k < narrowFrom; k++)
             {
-                IntVec3 c = new IntVec3(ti % w, 0, ti / w);
-                tunnelCells.Add(c);
                 if (r >= 3)
                 {
-                    IntVec3 side = c + perp;
-                    if (side.InBounds(map) && side.GetEdifice(map) is Building b && b.def.building.isNaturalRock)
+                    IntVec3 side = ordered[k] + perp;
+                    if (side.InBounds(map) && depth[side.z * w + side.x] >= 2 && side.GetEdifice(map) is Building b && b.def.building.isNaturalRock)
                     {
                         tunnelCells.Add(side);
                     }
@@ -621,30 +769,94 @@ namespace RimMandrake.Stillsand
                 map.roofGrid.SetRoof(c, RoofDefOf.RoofRockThick);
             }
 
+            // The mouth: the outermost tunnel cell is an open notch in the shade face (seen from the sand); the
+            // next one in is the drift plug. Short tunnels put the plug in the face itself.
             IntVec3 exit = new IntVec3(exitIdx % w, 0, exitIdx / w);
+            IntVec3 plugCell = IntVec3.Invalid;
+            if (ordered.Count > 0)
+            {
+                IntVec3 notch = ordered[ordered.Count - 1];
+                plugCell = ordered.Count >= 3 ? ordered[ordered.Count - 2] : notch;
+                if (plugCell != notch)
+                {
+                    map.roofGrid.SetRoof(notch, null);
+                }
+            }
+            bool sealedCave = false;
+            if (mouthPlug != null && plugCell.IsValid)
+            {
+                GenSpawn.Spawn(ThingMaker.MakeThing(mouthPlug), plugCell, map);
+                sealedCave = SealHolds(map, centre, new HashSet<IntVec3>(chamber.Concat(tunnelCells)));
+                if (!sealedCave)
+                {
+                    Log.Warning("[Stillsand] precious cave: the drift plug at " + plugCell + " does not seal the cave (open path to the sand); the cave will take outdoor air.");
+                }
+            }
+
             comp.hasCave = true;
             comp.chamberCentre = centre;
+            comp.chamberCentreSaved = centre;
             comp.mouthCell = exit;
+            comp.mouthCellSaved = exit;
+            comp.plugCell = plugCell;
+            comp.plugDef = mouthPlug;
+            comp.caveSealed = sealedCave;
+            comp.caveStartTemperature = caveStartTemperature;
             comp.chamberFloor = chamber.Where(c => c.InBounds(map)).ToList();
             comp.lookCell = exit;
-            MapGenerator.UsedRects.Add(CellRect.FromCellList(outcrop.Select(i => new IntVec3(i % w, 0, i / w))));
 
             double mdx = exit.x - centre.x;
             double mdz = exit.z - centre.z;
             double dot = (mdx * sdx + mdz * sdz) / Math.Max(1e-6, Math.Sqrt(mdx * mdx + mdz * mdz));
-            Log.Message("[Stillsand] precious cave: " + comp.outcropLabel + " " + comp.compassWord + " (" + outcrop.Count
-                        + " cells, " + shapeNote + "), chamber r=" + r + " at " + centre + ", mouth " + exit
-                        + " (" + angle.ToString("0") + " deg off the shadow line, facing-away dot " + dot.ToString("0.00")
-                        + ", sun from " + sunSource + ").");
+            Log.Message("[Stillsand] precious cave: " + comp.outcropLabel + " to the " + comp.compassWord + " (" + outcrop.Count
+                        + " cells, " + roofed + " roofed), chamber r=" + r + " at " + centre + ", tunnel " + ordered.Count
+                        + ", mouth " + exit + " plug " + plugCell + " sealed=" + sealedCave + " (" + angle.ToString("0")
+                        + " deg off the shadow line, facing-away dot " + dot.ToString("0.00") + ", sun from " + sunSource + ").");
+        }
+
+        /// <summary>True when, with the plug in place, no passable path leads from the chamber out of the carved cells.
+        /// Rooms are cardinal (regions never join diagonally), so a cardinal flood is the room test.</summary>
+        private static bool SealHolds(Map map, IntVec3 start, HashSet<IntVec3> cave)
+        {
+            HashSet<IntVec3> seen = new HashSet<IntVec3> { start };
+            Queue<IntVec3> q = new Queue<IntVec3>();
+            q.Enqueue(start);
+            while (q.Count > 0)
+            {
+                IntVec3 c = q.Dequeue();
+                if (!cave.Contains(c))
+                {
+                    return false;
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    IntVec3 n = c + GenAdj.CardinalDirections[i];
+                    if (!n.InBounds(map) || seen.Contains(n))
+                    {
+                        continue;
+                    }
+                    Building ed = n.GetEdifice(map);
+                    if (ed != null && ed.def.passability == Traversability.Impassable)
+                    {
+                        continue;
+                    }
+                    seen.Add(n);
+                    q.Enqueue(n);
+                }
+            }
+            return true;
         }
 
         // The tile's sun bearing (§2.7): the pinned-sun geometry when the biome
         // carries RM_PinnedSunExtension (Stillsand does), else the sun-heat
         // extension's substellar point, else a random bearing. Read from the
         // biome's data, not the Mod Settings sky toggle: where the sun stands is
-        // a fact of the tile whether or not the sky is pinned.
+        // a fact of the tile whether or not the sky is pinned. Always returns a unit vector.
         private static void ShadowDirection(Map map, out double dx, out double dz, out string source)
         {
+            dx = 0;
+            dz = 0;
+            source = null;
             RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(map);
             if (pin != null && pin.Extension != null && map.Tile.Valid)
             {
@@ -652,29 +864,32 @@ namespace RimMandrake.Stillsand
                 dx = v.x;
                 dz = v.y;
                 source = "pinned sun";
-                return;
             }
-            RM_SunHeatExtension heat = map.Biome?.GetModExtension<RM_SunHeatExtension>();
-            if (heat != null && map.Tile.Valid && Find.WorldGrid != null)
+            else
             {
-                Vector2 ll = Find.WorldGrid.LongLatOf(map.Tile);
-                RM_MapComponent_PinnedSun.SunGeometry(ll.y, ll.x, heat.substellarLatitude, heat.substellarLongitude,
-                    out float bearing, out float _);
-                float b = bearing * Mathf.Deg2Rad;
-                dx = -Mathf.Sin(b);
-                dz = -Mathf.Cos(b);
-                source = "substellar point";
+                RM_SunHeatExtension heat = map.Biome?.GetModExtension<RM_SunHeatExtension>();
+                if (heat != null && map.Tile.Valid && Find.WorldGrid != null)
+                {
+                    Vector2 ll = Find.WorldGrid.LongLatOf(map.Tile);
+                    RM_MapComponent_PinnedSun.SunGeometry(ll.y, ll.x, heat.substellarLatitude, heat.substellarLongitude,
+                        out float bearing, out float _);
+                    float b = bearing * Mathf.Deg2Rad;
+                    dx = -Mathf.Sin(b);
+                    dz = -Mathf.Cos(b);
+                    source = "substellar point";
+                }
+            }
+            double len = Math.Sqrt(dx * dx + dz * dz);
+            if (source == null || len < 1e-4)
+            {
+                float a = Rand.Range(0f, 360f) * Mathf.Deg2Rad;
+                dx = Mathf.Sin(a);
+                dz = Mathf.Cos(a);
+                source = source == null ? "random (biome has no sun data)" : "random (sun at the zenith, no shadow line)";
                 return;
             }
-            float a = Rand.Range(0f, 360f) * Mathf.Deg2Rad;
-            dx = Mathf.Sin(a);
-            dz = Mathf.Cos(a);
-            source = "random (biome has no sun data)";
-        }
-
-        private static bool IsNaturalRock(Building b)
-        {
-            return b != null && b.def.building != null && b.def.building.isNaturalRock;
+            dx /= len;
+            dz /= len;
         }
 
         private static bool[] RockGrid(Map map, int w, int h)
@@ -684,54 +899,10 @@ namespace RimMandrake.Stillsand
             {
                 for (int x = 0; x < w; x++)
                 {
-                    grid[z * w + x] = IsNaturalRock(new IntVec3(x, 0, z).GetEdifice(map));
+                    grid[z * w + x] = RM_RockIsland.IsNaturalRock(new IntVec3(x, 0, z).GetEdifice(map));
                 }
             }
             return grid;
-        }
-
-        private static List<int> LargestOutcrop(Map map, int w, int h)
-        {
-            bool[] grid = RockGrid(map, w, h);
-            bool[] seen = new bool[w * h];
-            List<int> best = new List<int>();
-            List<int> cur = new List<int>();
-            Queue<int> q = new Queue<int>();
-            for (int start = 0; start < grid.Length; start++)
-            {
-                if (!grid[start] || seen[start])
-                {
-                    continue;
-                }
-                cur.Clear();
-                seen[start] = true;
-                q.Enqueue(start);
-                while (q.Count > 0)
-                {
-                    int i = q.Dequeue();
-                    cur.Add(i);
-                    int x = i % w;
-                    int z = i / w;
-                    if (x > 0) Visit(i - 1);
-                    if (x < w - 1) Visit(i + 1);
-                    if (z > 0) Visit(i - w);
-                    if (z < h - 1) Visit(i + w);
-                }
-                if (cur.Count > best.Count)
-                {
-                    best = new List<int>(cur);
-                }
-            }
-            return best;
-
-            void Visit(int j)
-            {
-                if (grid[j] && !seen[j])
-                {
-                    seen[j] = true;
-                    q.Enqueue(j);
-                }
-            }
         }
 
         private static IntVec3 Centroid(List<int> cells, int w)
@@ -743,159 +914,6 @@ namespace RimMandrake.Stillsand
                 sz += i / w;
             }
             return new IntVec3((int)Math.Round(sx / cells.Count), 0, (int)Math.Round(sz / cells.Count));
-        }
-
-        private static ThingDef DominantRock(Map map, List<int> cells, int w)
-        {
-            Dictionary<ThingDef, int> counts = new Dictionary<ThingDef, int>();
-            foreach (int i in cells)
-            {
-                Building b = new IntVec3(i % w, 0, i / w).GetEdifice(map);
-                if (b != null && b.def.IsNonResourceNaturalRock)
-                {
-                    counts[b.def] = counts.TryGetValue(b.def, out int n) ? n + 1 : 1;
-                }
-            }
-            if (counts.Count > 0)
-            {
-                return counts.OrderByDescending(kv => kv.Value).First().Key;
-            }
-            return Find.World.NaturalRockTypesIn(map.Tile).RandomElementWithFallback();
-        }
-
-        private bool ShapeYardang(Map map, List<int> outcrop, int w, int h, ThingDef rock, double ux, double uz)
-        {
-            if (rock == null)
-            {
-                return false;
-            }
-            IntVec3 c0 = Centroid(outcrop, w);
-            RM_PreciousCaveGeometry.YardangAxes(outcrop.Count, yardangAspect, out double a, out double b);
-            HashSet<int> inRock = new HashSet<int>(outcrop);
-            int trimmed = 0, filled = 0;
-            int reach = (int)Math.Ceiling(a) + 1;
-            for (int z = Math.Max(0, c0.z - reach); z <= Math.Min(h - 1, c0.z + reach); z++)
-            {
-                for (int x = Math.Max(0, c0.x - reach); x <= Math.Min(w - 1, c0.x + reach); x++)
-                {
-                    double dx = x - c0.x;
-                    double dz = z - c0.z;
-                    double du = dx * ux + dz * uz;
-                    double dv = -dx * uz + dz * ux;
-                    if (!RM_PreciousCaveGeometry.InYardang(du, dv, a, b, yardangTaper))
-                    {
-                        continue;
-                    }
-                    int i = z * w + x;
-                    if (inRock.Remove(i))
-                    {
-                        continue; // already rock and inside: keep
-                    }
-                    IntVec3 c = new IntVec3(x, 0, z);
-                    if (x < 2 || z < 2 || x > w - 3 || z > h - 3 || c.GetTerrain(map).IsWater
-                        || c.GetEdifice(map) != null || MapGenerator.UsedRects.Any(rr => rr.Contains(c)))
-                    {
-                        continue;
-                    }
-                    GenSpawn.Spawn(rock, c, map);
-                    if (rock.building?.naturalTerrain != null)
-                    {
-                        map.terrainGrid.SetTerrain(c, rock.building.naturalTerrain);
-                    }
-                    filled++;
-                }
-            }
-            // Whatever of the old outcrop is left in inRock lies outside the yardang.
-            foreach (int i in inRock)
-            {
-                IntVec3 c = new IntVec3(i % w, 0, i / w);
-                Building ed = c.GetEdifice(map);
-                if (!IsNaturalRock(ed))
-                {
-                    continue;
-                }
-                ed.Destroy(DestroyMode.Vanish);
-                map.roofGrid.SetRoof(c, null);
-                TerrainDef open = OpenGroundNear(map, c);
-                if (open != null)
-                {
-                    map.terrainGrid.SetTerrain(c, open);
-                }
-                trimmed++;
-            }
-            return filled > 0 || trimmed > 0;
-        }
-
-        private static TerrainDef OpenGroundNear(Map map, IntVec3 c)
-        {
-            for (int radius = 2; radius <= 12; radius += 2)
-            {
-                foreach (IntVec3 n in GenRadial.RadialCellsAround(c, radius, false))
-                {
-                    if (n.InBounds(map) && n.GetEdifice(map) == null && !n.GetTerrain(map).IsWater)
-                    {
-                        return n.GetTerrain(map);
-                    }
-                }
-            }
-            return null;
-        }
-
-        private bool SeatTor(Map map, int w, int h, double ux, double uz)
-        {
-            ThingDef rock = Find.World.NaturalRockTypesIn(map.Tile).Where(d => d.IsNonResourceNaturalRock).RandomElementWithFallback();
-            if (rock == null)
-            {
-                return false;
-            }
-            int area = torArea.RandomInRange;
-            RM_PreciousCaveGeometry.YardangAxes(area, yardangAspect, out double a, out double b);
-            int reach = (int)Math.Ceiling(a) + 1;
-            int margin = Math.Max(torEdgeMargin, reach + 3);
-            if (w - 2 * margin < 1 || h - 2 * margin < 1)
-            {
-                return false;
-            }
-            for (int attempt = 0; attempt < 40; attempt++)
-            {
-                IntVec3 c0 = new IntVec3(Rand.Range(margin, w - margin), 0, Rand.Range(margin, h - margin));
-                List<IntVec3> cells = new List<IntVec3>();
-                bool ok = true;
-                for (int z = c0.z - reach; z <= c0.z + reach && ok; z++)
-                {
-                    for (int x = c0.x - reach; x <= c0.x + reach; x++)
-                    {
-                        double dx = x - c0.x;
-                        double dz = z - c0.z;
-                        if (!RM_PreciousCaveGeometry.InYardang(dx * ux + dz * uz, -dx * uz + dz * ux, a, b, yardangTaper))
-                        {
-                            continue;
-                        }
-                        IntVec3 c = new IntVec3(x, 0, z);
-                        if (!c.InBounds(map) || c.GetTerrain(map).IsWater || c.GetEdifice(map) != null
-                            || MapGenerator.UsedRects.Any(rr => rr.Contains(c)))
-                        {
-                            ok = false;
-                            break;
-                        }
-                        cells.Add(c);
-                    }
-                }
-                if (!ok || cells.Count < minOutcropCells)
-                {
-                    continue;
-                }
-                foreach (IntVec3 c in cells)
-                {
-                    GenSpawn.Spawn(rock, c, map);
-                    if (rock.building?.naturalTerrain != null)
-                    {
-                        map.terrainGrid.SetTerrain(c, rock.building.naturalTerrain);
-                    }
-                }
-                return true;
-            }
-            return false;
         }
     }
 

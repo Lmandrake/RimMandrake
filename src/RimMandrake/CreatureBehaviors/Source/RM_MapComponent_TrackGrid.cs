@@ -33,7 +33,7 @@ namespace RimMandrake.CreatureBehaviors
     //                                           onCell lets the caller wipe its
     //                                           own film in the same pass
     // ════════════════════════════════════════════════════════════════════
-    public class RM_MapComponent_TrackGrid : MapComponent
+    public partial class RM_MapComponent_TrackGrid : MapComponent
     {
         private RM_TrackPool pool;
         private List<string> styleKeys = new List<string>();
@@ -51,7 +51,7 @@ namespace RimMandrake.CreatureBehaviors
         public static RM_MapComponent_TrackGrid For(Map map) => map?.GetComponent<RM_MapComponent_TrackGrid>();
 
         public RM_TrackPool Pool => pool;
-        public int Count => pool?.Count ?? 0;
+        public int Count => (pool?.Count ?? 0) + (rolls?.Count ?? 0);
         public bool Sweeping => sweepActive;
 
         // ── reads ────────────────────────────────────────────────────────
@@ -59,7 +59,9 @@ namespace RimMandrake.CreatureBehaviors
         public bool TryGetPrint(IntVec3 c, out RM_TrackRecord rec)
         {
             rec = default(RM_TrackRecord);
-            return pool != null && c.InBounds(map) && pool.TryGet(map.cellIndices.CellToIndex(c), out rec);
+            if (!c.InBounds(map)) return false;
+            int index = map.cellIndices.CellToIndex(c);
+            return pool != null && pool.TryGet(index, out rec) || TryGetRollAsPrint(index, out rec);
         }
 
         /// <summary>Style key is "texPath|drawSize"; null for an unknown index.</summary>
@@ -81,6 +83,11 @@ namespace RimMandrake.CreatureBehaviors
 
         public void RecordStep(Pawn pawn, RM_TrackSurfaceExtension surface)
         {
+            if (RM_Gait.Rolls(pawn, surface, out RM_GaitSpec spec))
+            {
+                if (pawn.BodySize >= surface.minBodySize) RecordRoll(pawn, spec);
+                return;
+            }
             RecordPrint(pawn.Position, pawn, surface);
         }
 
@@ -102,21 +109,44 @@ namespace RimMandrake.CreatureBehaviors
             bool invisible = pawn.IsPsychologicallyInvisible();
             var rec = new RM_TrackRecord { bits = bits };
             string tex = surface.TexPathFor(pawn.def, rec.Size, rec.Source, rec.Drag, invisible);
-            ushort style = RM_TrackPool.PackStyle(StyleFor(tex, surface.DrawSizeFor(rec.Size)), invisible);
+            float drawn = surface.DrawSizeFor(rec.Size);
+            RM_TrackRaceOverride own = surface.OverrideFor(pawn.def);
+            if (own != null)
+            {
+                if (own.drawSize > 0f) drawn = own.drawSize;
+                if (own.stride > 0f)
+                {
+                    bool known = lastStep.TryGetValue(pawn.thingIDNumber, out Step step);
+                    float gone = known ? (c - step.at).LengthHorizontal : 0f;
+                    if (known && gone < own.stride) return false;
+                    bool left = known && !step.left;
+                    lastStep[pawn.thingIDNumber] = new Step { at = c, left = left };
+                    if (left && !own.otherFootTexPath.NullOrEmpty()) tex = own.otherFootTexPath;
+                }
+            }
+            ushort style = RM_TrackPool.PackStyle(StyleFor(tex, drawn), invisible);
             EnsurePool();
             int evicted = pool.Write(map.cellIndices.CellToIndex(c), Find.TickManager.TicksGame, bits, style);
             Dirty(c);
+            // the print he just left bends toward this one, and it may lie in the next section
+            IntVec3 from = c - new IntVec3(RM_TrackLay.StepX(rec.Direction), 0, RM_TrackLay.StepZ(rec.Direction));
+            if (from.InBounds(map)) Dirty(from);
             if (evicted >= 0) Dirty(map.cellIndices.IndexToCell(evicted));
             RM_TrackGridDiag.Noted(this, pawn, c, invisible, tex);
             return true;
         }
 
+        // The last print of each walker that has a stride. Not saved: after a load a giant's next foot falls where it stands.
+        private struct Step { public IntVec3 at; public bool left; }
+        private readonly Dictionary<int, Step> lastStep = new Dictionary<int, Step>();
+
         // ── erase API ────────────────────────────────────────────────────
 
         public bool ClearCell(IntVec3 c)
         {
-            if (pool == null || !c.InBounds(map)) return false;
-            if (!pool.Clear(map.cellIndices.CellToIndex(c))) return false;
+            if (!c.InBounds(map)) return false;
+            int index = map.cellIndices.CellToIndex(c);
+            if (!((pool != null && pool.Clear(index)) | ClearRoll(index))) return false;
             Dirty(c);
             RM_TrackGridDiag.cleared++;
             return true;
@@ -124,17 +154,18 @@ namespace RimMandrake.CreatureBehaviors
 
         public int ClearRect(CellRect rect)
         {
-            if (pool == null) return 0;
-            int n = pool.ClearRect(rect.minX, rect.minZ, rect.maxX, rect.maxZ,
-                idx => Dirty(map.cellIndices.IndexToCell(idx)));
+            if (pool == null && rolls == null) return 0;
+            int n = pool?.ClearRect(rect.minX, rect.minZ, rect.maxX, rect.maxZ, DirtyIndex) ?? 0;
+            n += rolls?.ClearRect(rect.minX, rect.minZ, rect.maxX, rect.maxZ, LostSoon) ?? 0;
             RM_TrackGridDiag.cleared += n;
             return n;
         }
 
         public void ClearAll()
         {
-            if (pool == null) return;
-            pool.ClearAll();
+            if (pool == null && rolls == null) return;
+            pool?.ClearAll();
+            rolls?.ClearAll();
             map.mapDrawer.WholeMapChanged(RM_TrackDefOf.RM_TrackPrints);
         }
 
@@ -161,7 +192,7 @@ namespace RimMandrake.CreatureBehaviors
             {
                 int idx = sweepOrder[sweepPos];
                 IntVec3 c = map.cellIndices.IndexToCell(idx);
-                if (pool != null && pool.Clear(idx)) Dirty(c);
+                if ((pool != null && pool.Clear(idx)) | ClearRoll(idx)) Dirty(c);
                 onCell?.Invoke(c);
             }
             int left = sweepOrder.Length - sweepPos;
@@ -181,15 +212,33 @@ namespace RimMandrake.CreatureBehaviors
             sweepPos = 0;
         }
 
+        // ── ageing ───────────────────────────────────────────────────────
+
+        /// <summary>Once an in-game hour: redraw only the prints that just grew one step older.</summary>
+        private const int AgeCheckTicks = 2500;
+        private Action<int> redrawAged;
+
+        public override void MapComponentTick()
+        {
+            base.MapComponentTick();
+            DrawRolls();
+            if (Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            if ((now + map.uniqueID * 97) % AgeCheckTicks != 0) return;
+            if (redrawAged == null) redrawAged = idx => Dirty(map.cellIndices.IndexToCell(idx));
+            pool?.AgedBetween(now - AgeCheckTicks, now, redrawAged);
+            rolls?.AgedBetween(now - AgeCheckTicks, now, RM_TrackLay.AgeStep, redrawAged);
+        }
+
         // ── settings ─────────────────────────────────────────────────────
 
         public void ApplyCapacitySetting()
         {
-            if (pool == null) return;
             int cap = RM_CreatureBehaviorsSettings.trackPoolCap;
-            if (cap != pool.Capacity)
+            if ((pool != null && cap != pool.Capacity) || (rolls != null && cap != rolls.Capacity))
             {
-                pool.Resize(cap);
+                pool?.Resize(cap);
+                rolls?.Resize(cap);
                 map.mapDrawer.WholeMapChanged(RM_TrackDefOf.RM_TrackPrints);
             }
         }
@@ -209,6 +258,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref sweepActive, "trackSweepActive", false);
             Scribe_Values.Look(ref sweepAngle, "trackSweepAngle", 0f);
             Scribe_Values.Look(ref sweepPos, "trackSweepPos", 0);
+            ExposeRolls();
 
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {

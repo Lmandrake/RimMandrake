@@ -14,6 +14,7 @@ namespace RimMandrake.CreatureBehaviors
         public float height;
         public int radius;
         public float depth;
+        public int pose;    // changes when its picture does (facing, life stage): a shaped shadow is laid again
     }
 
     public interface IRM_MovingCasterSource<TKey>
@@ -32,7 +33,7 @@ namespace RimMandrake.CreatureBehaviors
     {
         private sealed class CasterState
         {
-            public int lastX = int.MinValue, lastZ = int.MinValue;
+            public int lastX = int.MinValue, lastZ = int.MinValue, lastPose;
             public bool hasRect;
             public int minX, minZ, maxX, maxZ;
         }
@@ -41,10 +42,18 @@ namespace RimMandrake.CreatureBehaviors
         private readonly Dictionary<TKey, CasterState> casters = new Dictionary<TKey, CasterState>();
         private bool dirty;
 
+        /// <summary>Lays a caster's own shape into the grid by max and gives the cells it wrote; false: the body's square serves.</summary>
+        public delegate bool ShapeCast(TKey key, RM_MovingCasterInfo info, float[] grid, int w, int h,
+            out int minX, out int minZ, out int maxX, out int maxZ);
+        public ShapeCast shape;
+
         /// <summary>The shade array, row-major (index = z * width + x), or null before the first refresh.</summary>
         public float[] Grid => grid;
 
         public int Count => casters.Count;
+
+        /// <summary>The registered casters (read by the drawn moving shade, RM_ShadeOverlayDrawers.DrawMovingShade).</summary>
+        public ICollection<TKey> Keys => casters.Keys;
 
         public void Register(TKey key)
         {
@@ -109,7 +118,7 @@ namespace RimMandrake.CreatureBehaviors
                     any = true;
                     continue;
                 }
-                if (info.x != kv.Value.lastX || info.z != kv.Value.lastZ)
+                if (info.x != kv.Value.lastX || info.z != kv.Value.lastZ || info.pose != kv.Value.lastPose)
                 {
                     any = true;
                 }
@@ -146,8 +155,14 @@ namespace RimMandrake.CreatureBehaviors
                 src.TryGetCaster(kv.Key, out RM_MovingCasterInfo info);
                 st.lastX = info.x;
                 st.lastZ = info.z;
+                st.lastPose = info.pose;
                 if (!info.hasProps || info.height <= 0f)
                 {
+                    continue;
+                }
+                if (directional && shape != null && shape(kv.Key, info, grid, w, h, out st.minX, out st.minZ, out st.maxX, out st.maxZ))
+                {
+                    st.hasRect = true;
                     continue;
                 }
                 float len = directional ? RM_SunHeatMath.ShadowLength(info.height, sunLengthPerHeight, maxCastCells) : 0f;

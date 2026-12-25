@@ -40,7 +40,9 @@ namespace RimMandrake.TitanicCreatures
                     continue;
                 }
                 ProcessRoof(c, map, tier, sparesRoofs);
-                if (RM_TitanicKernel.LeavesFilth((int)tier, Rand.Chance(RM_HugeThingsSettings.wakeFilthTrailChance)))
+                // Stillsand review 005 SR5-5: rock rubble on open sand read as a second, hard set of prints. It is laid where
+                // there is stone to break (rock ground, a stone or built floor) or something built stands to be crushed.
+                if (RubbleGround(c, map) && RM_TitanicKernel.LeavesFilth((int)tier, Rand.Chance(RM_HugeThingsSettings.wakeFilthTrailChance)))
                 {
                     FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_RubbleRock);
                 }
@@ -51,6 +53,16 @@ namespace RimMandrake.TitanicCreatures
                 ProcessCrushable(t, tier, titan);
             }
             SmashGiantPlants(rect, map, tier, titan);
+        }
+
+        public static bool RubbleGround(IntVec3 c, Map map)
+        {
+            TerrainDef t = c.GetTerrain(map);
+            if (t == null) return false;
+            if (c.GetEdifice(map) != null) return true;
+            if (t.smoothedTerrain != null) return true;   // rough natural stone
+            string n = t.defName ?? "";
+            return n.Contains("Rough") || n.Contains("Smooth") || n.Contains("Flagstone") || n.Contains("Tile") || n.Contains("Concrete") || n.Contains("Paved");
         }
 
         /// <summary>

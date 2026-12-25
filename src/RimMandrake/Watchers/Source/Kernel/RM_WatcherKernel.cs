@@ -36,7 +36,7 @@ namespace RimMandrake.Watchers
         /// <summary>A neighbour's alarm ripple reached it and has not lapsed: it goes under and stays under like a cue.</summary>
         public bool alarmed;
         /// <summary>Any of the member's optional non-body cues holds (RM_WatcherKernel.Cues != None): it sends it under and keeps it
-        /// under, but raises no alarm.</summary>
+        /// under, raises no alarm, and it emerges only once every cue is quiet.</summary>
         public bool cue;
         public int now, hiddenUntil, watchStart, maxWatchTicks;
     }

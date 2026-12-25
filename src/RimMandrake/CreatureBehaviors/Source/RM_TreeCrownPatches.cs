@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.CreatureBehaviors
@@ -34,6 +35,17 @@ namespace RimMandrake.CreatureBehaviors
                 h.Patch(AccessTools.Method(typeof(MouseoverUtility), nameof(MouseoverUtility.GetGlowLabelByValue)),
                     postfix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Postfix_GlowLabel)));
             });
+            Try("no box shadow under a thrown shape", () =>
+            {
+                h.Patch(AccessTools.Method(typeof(Graphic_Shadow), nameof(Graphic_Shadow.Print)),
+                    prefix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Prefix_ShadowPrint)));
+                h.Patch(AccessTools.Method(typeof(Plant), nameof(Plant.Print)),
+                    prefix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Prefix_PlantPrint)),
+                    finalizer: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Finalizer_PlantPrint)));
+                h.Patch(AccessTools.Method(typeof(Printer_Shadow), nameof(Printer_Shadow.PrintShadow),
+                        new[] { typeof(SectionLayer), typeof(Vector3), typeof(Vector3), typeof(Rot4) }),
+                    prefix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Prefix_BoxPrint)));
+            });
             Try("shade overlay button", () => h.Patch(
                 AccessTools.Method(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls)),
                 postfix: new HarmonyMethod(typeof(RM_ShadeOverlay), nameof(RM_ShadeOverlay.Postfix_PlaySettings))));
@@ -50,6 +62,24 @@ namespace RimMandrake.CreatureBehaviors
                 Log.Warning("[RM CreatureBehaviors] tree crowns: could not patch " + what + "; that part is off. " + e.Message);
             }
         }
+
+        // The game prints a hard black box as the shadow of a tree or a wreck (graphicData.shadowData). A thing that throws its
+        // own shape (RM_SilhouetteShade) prints none: seen live 2026-12-24, black squares under the Stillsand's wrecks.
+        private static bool shapedPlantPrints;
+
+        public static bool Prefix_ShadowPrint(Thing thing) => !RM_MapComponent_ShadeGrid.ThrowsShape(thing);
+
+        public static void Prefix_PlantPrint(Plant __instance)
+        {
+            shapedPlantPrints = RM_MapComponent_ShadeGrid.ThrowsShape(__instance);
+        }
+
+        public static void Finalizer_PlantPrint()
+        {
+            shapedPlantPrints = false;
+        }
+
+        public static bool Prefix_BoxPrint() => !shapedPlantPrints;
 
         public static void Prefix_PlantDeSpawn(Plant __instance)
         {

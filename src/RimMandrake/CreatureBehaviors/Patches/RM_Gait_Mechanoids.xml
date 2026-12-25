@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What each mechanoid of the game leaves in soft ground (RM_GaitExtension, Source/RM_Gait.cs), from its picture and its
+  description. A mechanoid that is not here is judged by its body: treads, wheels, rings, legs or none. Measures in cells.
+-->
+<Patch>
+  <!-- a centipede "glides on dozens of tiny legs" -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_CentipedeBlaster" or defName="Mech_CentipedeBurner" or defName="Mech_CentipedeGunner"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>ManyLegs</leaves>
+        <width>1.2</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- the great queen rides on the same rows of legs -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Warqueen"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>ManyLegs</leaves>
+        <width>1.4</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- the same underside, broader -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Diabolus"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>ManyLegs</leaves>
+        <width>1.5</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- a snake body on small legs -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Scyther"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>ManyLegs</leaves>
+        <width>0.42</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- rolls on one ball -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Lancer" or defName="Mech_Tesseron"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Ball</leaves>
+        <width>0.5</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- a small ball -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_WarUrchin"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Ball</leaves>
+        <width>0.4</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- a heavy one -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Centurion"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Ball</leaves>
+        <width>1</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- one broad wheel -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Lifter"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Wheels</leaves>
+        <count>1</count>
+        <width>0.38</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- a wheel on either side -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Constructoid"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Wheels</leaves>
+        <count>2</count>
+        <gauge>0.52</gauge>
+        <width>0.2</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- two small treads -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Agrihand"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Treads</leaves>
+        <gauge>0.42</gauge>
+        <width>0.2</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- two narrow treads -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Cleansweeper"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Treads</leaves>
+        <gauge>0.32</gauge>
+        <width>0.16</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- heavy treads -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Termite" or defName="Mech_Tunneler"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Treads</leaves>
+        <gauge>1</gauge>
+        <width>0.38</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- treads under the shield frame -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Legionary"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Treads</leaves>
+        <gauge>0.52</gauge>
+        <width>0.24</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- a belly like a grub -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Militor"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Slide</leaves>
+        <width>0.4</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- the same, broader -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Fabricor"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Slide</leaves>
+        <width>0.5</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- the same -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Scorcher"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Slide</leaves>
+        <width>0.45</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- the same, narrow -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Paramedic"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Slide</leaves>
+        <width>0.3</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- four big round feet -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Pikeman"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Pits</leaves>
+        <count>4</count>
+        <gauge>0.95</gauge>
+        <width>0.4</width>
+        <length>0.8</length>
+      </li>
+    </value>
+  </Operation>
+  <!-- four legs -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Cyclops"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Pits</leaves>
+        <count>4</count>
+        <gauge>0.8</gauge>
+        <width>0.24</width>
+        <length>0.7</length>
+      </li>
+    </value>
+  </Operation>
+  <!-- three thin legs -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Drone_Hunter"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Pits</leaves>
+        <count>3</count>
+        <gauge>0.6</gauge>
+        <width>0.14</width>
+        <length>0.45</length>
+      </li>
+    </value>
+  </Operation>
+  <!-- a gun on a wide tracked base -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Drone_Sentry"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Treads</leaves>
+        <gauge>0.95</gauge>
+        <width>0.34</width>
+      </li>
+    </value>
+  </Operation>
+  <!-- touches nothing -->
+  <Operation Class="PatchOperationAddModExtension">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Apocriton" or defName="Drone_Wasp"]</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_GaitExtension">
+        <leaves>Hover</leaves>
+      </li>
+    </value>
+  </Operation>
+</Patch>

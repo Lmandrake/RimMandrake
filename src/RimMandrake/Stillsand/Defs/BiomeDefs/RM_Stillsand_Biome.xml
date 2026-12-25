@@ -174,7 +174,8 @@
            src/RimUtinni/UtinniPatches/Patches/WildAnimals_Stillsand.xml.
            Everything below is invented, franchise-free RM_-tier content wired
            inline, needing no patch (Q11a). -->
-      <RM_Oommok>0.0005</RM_Oommok>
+      <!-- the oommok is not rolled as a resident: it crosses (RM_MapComponent_GiantCrossing) -->
+      <RM_Oommok>0</RM_Oommok>
       <RM_Siidda>0.15</RM_Siidda>
       <!-- DUNESEA_SHADE_COMMENSAL_MICROFAUNA_1: shade-follow commensal,
            follows RM_Oommok via RM_ShadowFollowerExtension — see that def's
@@ -200,16 +201,16 @@
            sheets rule (stillsand_roster_fillout_2026-09-27.md), at the doc's commonalities.
            RM_Zuurrik and RM_Vaalok are deliberately NOT here: the zuurrik is woken by blood
            (RM_MapComponent_Zuurrik), and the vaalok is a trader's pack animal. -->
-      <RM_Soorrak>0.02</RM_Soorrak>
-      <RM_Gaanok>0.01</RM_Gaanok>
+      <!-- Bar 11: the soorrak's way onto a map is now its nest pair (RM_GenStep_SoorrakNest); a stray is rare. -->
+      <RM_Soorrak>0.005</RM_Soorrak>
+      <!-- The follower is a first-week sight: raised from 0.01 so a gaanok is on the horizon on more maps. -->
+      <RM_Gaanok>0.08</RM_Gaanok>
       <RM_LikkaLikka>0.2</RM_LikkaLikka>
       <RM_Duumma>0.08</RM_Duumma>
       <RM_Veessa>0.1</RM_Veessa>
       <RM_Loomma>0.05</RM_Loomma>
       <!-- LONGSHADE_SHEET_STRUCTURAL_RULINGS_1 (owner 2026-10-04, Long Shade sheet): "Good, but make it twice as big. Move to our custom extreme desert biome. RimMandrake level." The ulgga, moved here from the Long Shade; def stays in mandrake.rm.longshade (same composed mod). Weight carried over verbatim from its Long Shade row; PROVISIONAL. -->
-      <RM_Ulgga MayRequire="mandrake.rm.biomes">0.015</RM_Ulgga>
       <!-- LONGSHADE_SHEET_STRUCTURAL_RULINGS_1 (owner 2026-10-04, Long Shade sheet): "Move this to RimMandrake, then move to our custom extreme desert biome to swim in the sand". The vosska, moved here from the Long Shade; sand-swimmer fields added on its def. Weight carried over verbatim; PROVISIONAL. -->
-      <RM_Vosska MayRequire="mandrake.rm.biomes">0.05</RM_Vosska>
       <!-- SWB_RM_FAUNA_DECIDE_HOME_LIKE_CHIKKA (owner 2026-10-24: "a lot of alpha animal ports got classified as Star Wars. We should move all of those."): the ikee, RSW_Ikee renamed RM_Ikee and moved here from SWBestiary; its row came off Utinni WildAnimals_Stillsand.xml at the same weight. -->
       <RM_Ikee>0.15</RM_Ikee>
     </wildAnimals>
@@ -224,7 +225,6 @@
       <RM_KneelOllim>0.008</RM_KneelOllim>
       <RM_Glasscrust>0.15</RM_Glasscrust>
       <!-- LONGSHADE_SHEET_STRUCTURAL_RULINGS_1 (owner 2026-10-04): the ultriss pad (was the Long Shade's ultracactus) — "supposed to be in the most extreme desert". Def lives in mandrake.rm.longshade (same composed mod). Weight carried over verbatim from its Long Shade row; PROVISIONAL. -->
-      <RM_UltrissPad MayRequire="mandrake.rm.biomes">0.8</RM_UltrissPad>
       <RM_Murrowbulb>0.05</RM_Murrowbulb>  <!-- PLANT_TIERS_RECONCILE_MOST_ARE_BAROQUE: franchise-free base of RSW_Plant_Bloddle; same weight as that canon row, which still injects on top when SW is loaded -->
     </wildPlants>
     <wildPlantRegrowDays>35</wildPlantRegrowDays>
@@ -245,30 +245,13 @@
            substellar point, scaled by sin(elevation), floored at 35 in the far ring (owner card
            2026-09-30 18:11 PDT: +55 / about 35). sandGlareExposureFloor 0.35 (owner card 2026-09-30).
            All tuned in live play. -->
-      <li Class="RimMandrake.CreatureBehaviors.RM_SunHeatExtension" MayRequire="mandrake.rm.biomes">
-        <heatKind>lowSun</heatKind>
-        <heatOffsetC>55</heatOffsetC>
-        <heatScalesWithElevation>true</heatScalesWithElevation>
-        <minScaledHeatOffsetC>35</minScaledHeatOffsetC>
-        <overheadAboveElevationDegrees>55</overheadAboveElevationDegrees>
-        <sandGlareExposureFloor>0.35</sandGlareExposureFloor>
-        <maxElevationDegrees>85</maxElevationDegrees>
-        <!-- STILLSAND_GLARE_BLIND_GOGGLES_1: unprotected humanlike eyes in full glare go glare-blind. -->
-        <glareBlindHediff>RM_GlareBlind</glareBlindHediff>
-        <glareBlindExposureMin>0.6</glareBlindExposureMin>
-        <glareBlindSeverityPerDay>4</glareBlindSeverityPerDay>
-        <!-- STILLSAND_MIRAGE_CONDITION_1: under a sun at 45 deg or higher the far edge shows water. -->
-        <mirageCondition>RM_Mirage</mirageCondition>
-        <mirageMinElevationDegrees>45</mirageMinElevationDegrees>
-        <mirageMentalState>RM_ChasingWater</mirageMentalState>
-        <mirageHeatstrokeMin>0.2</mirageHeatstrokeMin>
-        <mirageBreakMtbDays>1.5</mirageBreakMtbDays>
-        <mirageFullSunExposureMin>0.6</mirageFullSunExposureMin>
+      <li Class="RimMandrake.CreatureBehaviors.RM_SunHeatExtension">
+        <!-- Shade-seeking numbers only. Glare-blind and the mirage are 0.2.0 (design, Scope) and are not wired here. -->
       </li>
       <!-- STILLSAND_SUN_FROM_LATITUDE_1 §1-2: the pinned sky. Ends the day-night cycle. Elevation from the
            tile (same geometry as above), clamp lifted to 85 so near the substellar point shadows shrink to
            almost nothing. Bleached-white sky, black shadow. glow 1 = solar panels at full output. -->
-      <li Class="RimMandrake.CreatureBehaviors.RM_PinnedSunExtension" MayRequire="mandrake.rm.biomes">
+      <li Class="RimMandrake.CreatureBehaviors.RM_PinnedSunExtension">
         <minElevationDegrees>2</minElevationDegrees>
         <maxElevationDegrees>85</maxElevationDegrees>
         <glow>1</glow>
@@ -283,9 +266,9 @@
       <!-- BIOME_ARRIVAL_LETTERS_ALL_1 (DESIGN_PASS X-6/FV-5): PLACEHOLDER text drafted by an agent from this biome's
            own description, always-true list and shipped mechanics, flagged for the owner's review
            (infrastructure/state/items/BIOME_ARRIVAL_LETTERS_ALL_1.md). RM tier: plain reads, no narrator. Heat line follows heatKind. -->
-      <li Class="RimMandrake.EnvironmentalHazards.RM_BiomeArrivalLetterExtension" MayRequire="mandrake.rm.biomes">
+      <li Class="RimMandrake.EnvironmentalHazards.RM_BiomeArrivalLetterExtension">
         <letterLabel>The Stillsand</letterLabel>
-        <letterText>The sun here never moves, so nothing tracks it: everything owns a shadow, is buried, or carries its own. Do not spill blood on the sand. After a gale the sand blooms around open water. Where the sun sits low a roof does nothing: only a lee shadow helps, a rock or a sun shield to stand behind. Nearer the point under the sun, where it stands high, a roof works again. A parasol barely helps out on the low-sun sand.</letterText>
+        <letterText>The sun here never moves. Every shadow is the same length and points the same way, all day, for ever: a roof or a parasol shades, a rock, a skull or a wreck shades, and open sand does not. Open sand kills an ordinary person in about half a day; the cave is cool. The sand is not empty. Things travel under it and feel every footfall; what holds water is hunted, and what does not is ignored. Rock is safe to stand on.</letterText>
       </li>
     </modExtensions>
     <!-- SALVAGE_WRECKAGE_EVERYWHERE_1: the wreck field (Wreckage engine). -->

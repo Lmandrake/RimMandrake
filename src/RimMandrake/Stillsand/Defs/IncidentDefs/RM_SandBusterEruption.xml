@@ -36,8 +36,8 @@
     <workerClass>RimMandrake.Stillsand.RM_IncidentWorker_SandBusterEruption</workerClass>
     <category>ThreatBig</category>
     <letterDef>ThreatBig</letterDef>
-    <letterLabel>Sand Buster Eruption</letterLabel>
-    <letterText>The sand near your colony is moving. Something is tunneling toward you and will break through in seconds, leaving a mound behind it.\n\nThe mound will keep spawning sand busters, and more mounds, over time.\n\nDestroy the mounds to stop the brood spreading. The busters will defend them.</letterText>
+    <letterLabel>The sand is answering</letterLabel>
+    <letterText>The camp has been loud for too long. Out where the firm sand ends, the surface is heaving: something is coming up through it, and it will be out in moments.\n\nSand busters. Where they break through they leave a mound, and the mound is the brood: while it stands, more come.</letterText>
     <!-- Confines this incident to the Dune Sea — see this file's header. -->
     <allowedBiomes>
       <li>RM_Stillsand</li>

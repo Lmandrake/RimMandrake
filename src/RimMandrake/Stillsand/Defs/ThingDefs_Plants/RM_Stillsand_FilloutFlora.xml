@@ -58,7 +58,7 @@
   <ThingDef ParentName="TreeBase">
     <defName>RM_KneelOllim</defName>
     <label>kneel ollim</label>
-    <description>The ollim's other body. Where the tall form is a bone-white truncate, the kneel form is the shield: a low, swept, wind-aligned dome that grows where the buried moisture is too thin to fund a tower, which is most places the ollim grows at all. A bone-field usually carries one tower and a scatter of kneels, all one organism's slow children. It casts a hard black crescent of shade a grain animal can live in; a loomma cannot, the shadow is too small.</description>
+    <description>The ollim's other body. Where the tall form is a bone-white truncate, the kneel form is the shield: a low, swept, wind-aligned dome that grows where the buried moisture is too thin to fund a tower, which is most places the ollim grows at all. A bone-field usually carries one tower and a scatter of kneels, all one organism's slow children. It casts a hard black crescent of shade that a grain animal can live in and a tired crew can rest in.</description>
     <descriptionHyperlinks>
       <ThingDef>RM_OllimWood</ThingDef>
     </descriptionHyperlinks>
@@ -66,6 +66,9 @@
     <graphicData>
       <texPath>Things/Plant/RM_KneelOllim</texPath>
       <graphicClass>Graphic_Random</graphicClass>
+      <!-- review_001 ST-4: no printed box shadow at all (the small box x the 2.1-4 size still printed a black bar beside the
+           skeletons); the sun engine draws its crown shade. -->
+      <shadowData IsNull="True" />
     </graphicData>
     <statBases>
       <Flammability>0</Flammability>
@@ -90,9 +93,10 @@
       <dieIfNoSunlight>false</dieIfNoSunlight>
       <dieFromToxicFallout>false</dieFromToxicFallout>
       <!-- tree_burst_design_2026-10-17.md §8 follow-up card, owner write-in "Make it 3.0": a tree, immortal like RM_Ollim
-           (water a growth spike, never a burst); it keeps its wood. Size: Small Tree tier (3-5 at full growth), owner's
-           tree tiers sheet 2026-10-18. -->
-      <visualSizeRange>2.1~4</visualSizeRange>
+           (water a growth spike, never a burst); it keeps its wood. Its older size, 2.1~4, was the Small Tree
+           tier of his sheet of 2026-10-18. -->
+      <!-- twice as large, on his word of 2026-12-24: "so it makes more shade". Its shade is the shape of its picture, so it grows with it. -->
+      <visualSizeRange>4.2~8</visualSizeRange>
       <topWindExposure>0.1</topWindExposure>
       <treeCategory>Full</treeCategory>
       <!-- One material for both forms: the same RM_OllimWood, a smaller yield. -->

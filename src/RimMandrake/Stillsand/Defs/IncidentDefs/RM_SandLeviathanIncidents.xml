@@ -19,7 +19,7 @@
     <category>ThreatSmall</category>
     <letterDef>ThreatSmall</letterDef>
     <letterLabel>A line of glare</letterLabel>
-    <letterText>Something vast is moving under the sand.\n\nAt the edge of the map a line of glare is crossing the dunes: a mirror crest, cutting the surface. A muurrok has come up out of the deep sand.\n\nIt will weigh everyone it can see and pick the body with the most water in it. If the sun is up it will turn the light off its crest onto that one, then come up underneath it. It takes one body and goes back down.\n\nIt cannot follow anyone onto rock for long, and the beam does nothing at night, under a roof, or in a sand gale.</letterText>
+    <letterText>Something vast is moving under the sand.\n\nOut on the deep sand a line of glare is crossing the dunes: a mirror crest, cutting the surface. A muurrok has come.\n\nIt wants one body, the one with the most water in it. It will turn the sun off its crest onto that one, come up beneath, and go back down with it. Rock is out of its reach.</letterText>
     <baseChance>0.8</baseChance>
     <minRefireDays>30</minRefireDays>
     <earliestDay>15</earliestDay>
@@ -36,6 +36,8 @@
         </biomes>
         <pawnKind>RM_Muurrok</pawnKind>
         <appraise>true</appraise>
+        <circleRadius>13</circleRadius>
+        <circleTicks>1500</circleTicks>
         <warningTicks>1500</warningTicks>
         <maxStayTicks>20000</maxStayTicks>
         <hardGroundGiveUpTicks>600</hardGroundGiveUpTicks>

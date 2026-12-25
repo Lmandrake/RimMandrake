@@ -15,6 +15,7 @@
     <priorityMode>PrioritizeNearest</priorityMode>
     <subSounds>
       <li>
+        <onCamera>True</onCamera>
         <muteWhenPaused>True</muteWhenPaused>
         <grains><li Class="AudioGrain_Clip"><clipPath>Ambience/Wind/Amb_Wind_Fog2_Loop</clipPath></li></grains>
         <volumeRange>12</volumeRange>
@@ -26,6 +27,12 @@
             <outParam Class="SoundParamTarget_Volume"></outParam>
             <paramUpdateMode>Constant</paramUpdateMode>
             <curve><points><li>(0,0.35)</li><li>(1,0.6)</li><li>(2,1)</li></points></curve>
+          </li>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>Hush</inParamName><defaultValue>0</defaultValue></inParam>
+            <outParam Class="SoundParamTarget_Volume"></outParam>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,1)</li><li>(1,0.12)</li></points></curve>
           </li>
         </paramMappings>
       </li>
@@ -39,6 +46,7 @@
     <priorityMode>PrioritizeNearest</priorityMode>
     <subSounds>
       <li>
+        <onCamera>True</onCamera>
         <muteWhenPaused>True</muteWhenPaused>
         <grains><li Class="AudioGrain_Clip"><clipPath>Ambience/Wind/Amb_Wind_Stormy_Loop</clipPath></li></grains>
         <volumeRange>10</volumeRange>
@@ -50,6 +58,12 @@
             <outParam Class="SoundParamTarget_Volume"></outParam>
             <paramUpdateMode>Constant</paramUpdateMode>
             <curve><points><li>(0,0)</li><li>(0.8,0.05)</li><li>(1.5,0.6)</li><li>(2.5,1)</li></points></curve>
+          </li>
+          <li>
+            <inParam Class="SoundParamSource_External"><inParamName>Hush</inParamName><defaultValue>0</defaultValue></inParam>
+            <outParam Class="SoundParamTarget_Volume"></outParam>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve><points><li>(0,1)</li><li>(1,0.12)</li></points></curve>
           </li>
         </paramMappings>
       </li>
@@ -84,7 +98,7 @@
         <grains><li Class="AudioGrain_Clip"><clipPath>Electricity/GeothermalPlant/Run/GeothermalPlantRun_Loop1a</clipPath></li></grains>
         <volumeRange>16</volumeRange>
         <pitchRange>0.4~0.5</pitchRange>
-        <distRange>8~45</distRange>
+        <distRange>15~80</distRange>   <!-- 0.1.3: the listener is the camera, up to 60 cells above the sand; at 45 the landing's pass was all but silent -->
         <sustainLoop>True</sustainLoop>
       </li>
     </subSounds>
@@ -102,6 +116,24 @@
         <volumeRange>22</volumeRange>
         <pitchRange>0.7~0.8</pitchRange>
         <distRange>10~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- The cave's own dark: single drops, only while the camera is close over the opened cave (RM_MapComponent_SandListening). -->
+  <!-- monolith blind review: the drip clips are Anomaly's (Ambience/Undercave); without that DLC the def would have no grains. -->
+  <SoundDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>RM_CaveDrip</defName>
+    <context>MapOnly</context>
+    <maxVoices>2</maxVoices>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains><li Class="AudioGrain_Folder"><clipFolderPath>Ambience/Undercave/Drip</clipFolderPath></li></grains>
+        <volumeRange>14~26</volumeRange>
+        <pitchRange>0.85~1.1</pitchRange>
+        <distRange>20~60</distRange>
       </li>
     </subSounds>
   </SoundDef>

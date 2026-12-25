@@ -172,7 +172,7 @@ def clause_o2():
 
 
 def _method(src, name):
-    m = re.search(r"\bvoid %s\(\)\s*\{" % name, src)
+    m = re.search(r"\b(?:void|int) %s\([^()]*\)\s*\{" % name, src)
     if not m:
         return None
     depth, i = 1, m.end()
@@ -186,9 +186,9 @@ def judge_o3(bloom_owners, cs):
     bad = []
     if not bloom_owners:
         bad.append("no def or patch names RM_Hourbloom as a <bloomPlant> (spec 4)")
-    wake, bury = _method(cs, "TryWake"), _method(cs, "TryBury")
+    wake, bury = _method(cs, "WakeAt"), _method(cs, "TryBury")
     if wake is None or "Messages.Message(" not in wake:
-        bad.append("TryWake sends no Messages.Message (the wake is unsigned)")
+        bad.append("WakeAt sends no Messages.Message (the wake is unsigned)")
     if bury is None or not re.search(r"ThrowDustPuff\(p\.Position[^;]*\);\s*p\.Destroy\(\)", bury):
         bad.append("TryBury does not throw a dust puff at each member as it is removed")
     if bad:

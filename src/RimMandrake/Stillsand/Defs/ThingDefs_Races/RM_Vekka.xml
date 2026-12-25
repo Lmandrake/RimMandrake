@@ -27,11 +27,11 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Vekka</defName>
     <label>vekka</label>
-    <description>A heavy, big-cat predator bred for the deep desert, able to work its whole body down into loose sand to close on prey unseen. It surfaces claws-first, and the strike is usually over before anything has time to run. Guns are a poor answer to something that was never on the surface to begin with.</description>
+    <description>A heavy desert cat that can work its whole body down into loose sand. It wants meat, and it closes the distance underneath, where nobody can see it or shoot it. It comes up claws first beside its prey, and most fights with it are over before anyone has turned round. The sand gives it away: a shallow line that sinks and fills again, coming toward you. It never leaves the sand, so a crew that reaches rock or a floor, and stands well back from the edge, is out of its reach.</description>
     <statBases>
       <MoveSpeed>6</MoveSpeed>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MarketValue>600</MarketValue>
       <FilthRate>2</FilthRate>
       <Wildness>0.9</Wildness>
@@ -142,14 +142,56 @@
       <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
         <submergedHediff>RM_SandSubmerged</submergedHediff>
         <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>
-        <takeFilth>RM_Filth_DisturbedSand</takeFilth>
-        <dragFilth>RM_Filth_DragMark</dragFilth>
+        <takeFilth>RM_Filth_StillsandFunnel</takeFilth>
+        <confinedToSwimTerrain>true</confinedToSwimTerrain>
+        <dragFilth>RM_Filth_StillsandDrag</dragFilth>
+        <!-- ST-9: the breach a player cannot miss, and a moving tell while it swims -->
+        <breachColor>(0.40,0.33,0.25,0.95)</breachColor>
+        <breachSprayFleck>RM_Fleck_SandSpray</breachSprayFleck>
+        <breachSprayCount>12</breachSprayCount>
+        <breachScar>RM_Mote_BreachScar</breachScar>
+        <breachScarScale>2.2</breachScarScale>
+        <strikeRevealTicks>20</strikeRevealTicks>
+        <humpTexPath>Things/Mote/RM_SandHump</humpTexPath>
+        <humpDrawSize>2.0</humpDrawSize>
+        <wakeDarkColor>(0.46,0.38,0.29,0.75)</wakeDarkColor>
+        <strikeRangeCells>2.5</strikeRangeCells>
+        <!-- SAND_SWIMMING (0.2.0): two shoulder blades, a stop that is the warning, then leaps over the victim -->
+        <fightKind>Leaps</fightKind>
+        <warning>Still</warning>
+        <warningTicks>72</warningTicks>
+        <warnRangeCells>3</warnRangeCells>
+        <commitRangeCells>9</commitRangeCells>
+        <leapTicks>48</leapTicks>
+        <leapBeyondCells>2.5</leapBeyondCells>
+        <leapHeightCells>0.9</leapHeightCells>
+        <leapRestTicks>160</leapRestTicks>
+        <clodsOut>10</clodsOut>
+        <clodsIn>8</clodsIn>
+        <swellLength>2.1</swellLength>
+        <swellWidth>1.0</swellWidth>
+        <wakeHalfAngle>20</wakeHalfAngle>
+        <wakeBankTicks>62</wakeBankTicks>
+        <wakeIntervalTicks>14</wakeIntervalTicks>
+        <collarRadius>0.75</collarRadius>
+        <pitFillTicks>130</pitFillTicks>
+        <deepRingTicks>45</deepRingTicks>
+        <showTexPath>Things/Pawn/Animal/RM_Vekka/RM_Vekka_Blades</showTexPath>
+        <showSize>0.8</showSize>
+        <showRollTicks>14</showRollTicks>
       </li>
     </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Vekka</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <wildGroupSize>1</wildGroupSize>
     <label>vekka</label>
     <race>RM_Vekka</race>

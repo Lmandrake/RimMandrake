@@ -116,13 +116,21 @@ def settings_checks(mod, E, W, n):
                     n["sliders"] += 1
                     if not (lo <= dv <= hi):
                         E("stillsand-settings", f"{cname}.{fld} defaults to {d[1]} but its slider only spans {lo}..{hi}")
+    # the mod's one settings page (0.1.0 on) is a table of rows; each row is saved as "scope_<its key>"
+    scope = os.path.join(mod, "Source", "New", "Scope", "RM_StillsandScope.cs")
+    rows = re.findall(r'\bR\("(\w+)",', open(scope, encoding="utf-8-sig").read()) if os.path.exists(scope) else []
+    n["rows"] = len(rows)
+    for r in sorted({r for r in rows if rows.count(r) > 1}):
+        E("stillsand-settings", f'settings row "{r}" stands twice in RM_StillsandScope.Rows: both save under scope_{r}')
+    if len(rows) < 20:
+        E("stillsand-settings", f"only {len(rows)} settings rows read in RM_StillsandScope.Rows: the parser is blind")
     if classes < 5:
         E("stillsand-settings", f"only {classes} settings classes found in Source (expected the 8 the mod ships): the parser is blind")
     return classes
 
 
 def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
-    n = {"leviathan": 0, "gale": 0, "sun": 0, "still": 0, "thumper": 0, "scribes": 0, "sliders": 0, "emergences": 0}
+    n = {"leviathan": 0, "gale": 0, "sun": 0, "still": 0, "thumper": 0, "scribes": 0, "sliders": 0, "emergences": 0, "rows": 0}
     docs = []
     for p in defs_xml + patch_xml + sorted(glob.glob(os.path.join(L.SRC, "..", "RimUtinni", "UtinniPatches", "Defs", "IncidentDefs", "*.xml"))):
         try:
@@ -258,7 +266,7 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
     if nk < 4:
         E("stillsand-kernel", f"only {nk} kernel files found")
     print(f"stillsand data: {n['leviathan']} leviathan ext, {n['gale']} gale ext ({n['emergences']} emergence rows), {n['sun']} sun-powered comps, "
-          f"{n['still']} still comps, {n['thumper']} thumper comps, {classes} settings classes ({n['scribes']} scribes, {n['sliders']} sliders), {nk} kernels checked")
+          f"{n['still']} still comps, {n['thumper']} thumper comps, {classes} settings classes ({n['scribes']} scribes, {n['sliders']} sliders, {n['rows']} rows), {nk} kernels checked")
 
 
 class _Glob:
@@ -280,7 +288,7 @@ def main(argv):
     L.glob = _Glob
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        rc = L.run(argv, "Stillsand", "RM_StillsandEventsSettings", "RM_StillsandEventsMod.cs", "RM_Stillsand.csproj", "stillsand", extra=extra)
+        rc = L.run(argv, "Stillsand", None, "RM_StillsandMod.cs", "RM_Stillsand.csproj", "stillsand", extra=extra)
     out, errs = [], 0
     seen = set()
     for line in buf.getvalue().splitlines():

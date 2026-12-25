@@ -37,12 +37,14 @@
     <Compile Include="RM_WatcherSign.cs" />
     <Compile Include="RM_WatcherUtility.cs" />
     <Compile Include="RM_WatcherCues.cs" />
+    <Compile Include="RM_WatcherEyeDraw.cs" />
     <Compile Include="RM_JobGiver_Watch.cs" />
     <Compile Include="RM_JobDriver_Watch.cs" />
     <Compile Include="RM_JobGiver_WanderInMedium.cs" />
     <Compile Include="RM_WatcherDeath.cs" />
     <Compile Include="RM_WatcherAlarm.cs" />
     <Compile Include="Kernel\RM_WatcherKernel.cs" />
+    <Compile Include="Kernel\RM_WatcherEyeKernel.cs" />
     <Compile Include="Kernel\RM_WatcherStalkKernel.cs" />
     <Compile Include="RM_CompWatcherStalk.cs" />
     <Compile Include="RM_JobDriver_WatcherStalk.cs" />

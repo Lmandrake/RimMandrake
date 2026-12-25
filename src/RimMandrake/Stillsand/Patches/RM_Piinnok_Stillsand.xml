@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stillsand 0.1.0, bar 12 ("the glass nubs, some of which turn to follow"): the piinnok (Watchers) takes its place
+     on this biome's roster. The design's Scope lists the piinnok under 0.2.0 while its "first minutes" and bar 12 ask
+     for it on landing; the bar wins (BAR_CHANGES.md). Two rows on its def were gated behind the composed Biomes mod
+     and are given here: what it eats (it filter-feeds in deep sand) and what its remains carry. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/wildAnimals</xpath>
+    <value>
+      <RM_Piinnok>0.3</RM_Piinnok>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/modExtensions</xpath>
+    <value>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FilterFeedExtension">
+        <feedTerrainDefNames>
+          <li>RM_DeepSand</li>
+        </feedTerrainDefNames>
+        <beginBelowFoodPercent>0.6</beginBelowFoodPercent>
+        <foodPercentPerBout>0.3</foodPercentPerBout>
+        <boutDurationTicks>600</boutDurationTicks>
+        <searchRadius>6</searchRadius>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/modExtensions/li[@Class="RimMandrake.Watchers.RM_WatcherExtension"]/remainsCarries</xpath>
+    <value>
+      <RM_Biosilica>3</RM_Biosilica>
+    </value>
+  </Operation>
+  <!-- its own picture (candidate B of the pick sheet, outbox/art): a glass dome like the nubs it hides among -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+    <value><texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li/stationaryGraphicData/texPath</xpath>
+    <value><texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li/dessicatedBodyGraphicData/texPath</xpath>
+    <value><texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath></value>
+  </Operation>
+  <!-- at home under the Stillsand's sun (felt heat on a small body passes 90 C) -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/statBases/ComfyTemperatureMax</xpath>
+    <value><ComfyTemperatureMax>999</ComfyTemperatureMax></value>
+  </Operation>
+  <!-- review_001 ST-11: the piinnok at 0.45 of a cell was a speck; it is drawn a little larger than the biggest nub
+       (1.15) so the one that turns is the one a player notices. Baby / juvenile / adult. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/bodyGraphicData/drawSize</xpath>
+    <value><drawSize>0.75</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/stationaryGraphicData/drawSize</xpath>
+    <value><drawSize>0.75</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[1]/dessicatedBodyGraphicData/drawSize</xpath>
+    <value><drawSize>0.75</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/bodyGraphicData/drawSize</xpath>
+    <value><drawSize>1.0</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/stationaryGraphicData/drawSize</xpath>
+    <value><drawSize>1.0</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[2]/dessicatedBodyGraphicData/drawSize</xpath>
+    <value><drawSize>1.0</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>
+    <value><drawSize>1.25</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/stationaryGraphicData/drawSize</xpath>
+    <value><drawSize>1.25</drawSize></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/PawnKindDef[defName="RM_Piinnok"]/lifeStages/li[3]/dessicatedBodyGraphicData/drawSize</xpath>
+    <value><drawSize>1.25</drawSize></value>
+  </Operation>
+  <!-- review_003 SR3-3: the turning could not be seen, and a nub that sank stayed gone for hours: it notices from a little further off, and
+       it is back within minutes.
+       Owner, walk of 2026-12-24 (S9): the leaning dome "looks more like the ground is rotating", "no sense that they're even eyes", and
+       one that pulled down "looked like they were destroyed: they disappeared leaving a little muddy brown mark". So the piinnok is a
+       watching eye drawn in layers (Watchers: RM_WatcherEyeDraw): the base stays put, a pupil with a glint slides on the dome toward
+       what it watches, it blinks and widens when somebody is close; when it hides, a lid of sand shuts, the dome goes down, sand runs
+       in and a dimple with a faint glint stays. Pictures: Textures/Things/Pawn/Animal/RM_Piinnok/Eye (made by piinnok_eye.py from
+       the dome art). No dust puff, and the sign on its cell draws nothing: the dimple is the eye's own layer. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/race</xpath>
+    <value><renderTree>RM_WatcherEyeTree</renderTree></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/modExtensions/li[@Class="RimMandrake.Watchers.RM_WatcherExtension"]</xpath>
+    <value>
+      <eyeTexPath>Things/Pawn/Animal/RM_Piinnok/Eye</eyeTexPath>
+      <puffScale>0</puffScale>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="RM_WatcherSign_SandDimple"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>Things/Pawn/Animal/RM_Piinnok/Eye/Blank</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <shaderType>Transparent</shaderType>
+        <drawSize>0.6</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/modExtensions/li[@Class="RimMandrake.Watchers.RM_WatcherExtension"]/hideTicks</xpath>
+    <value><hideTicks>300~700</hideTicks></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="RM_Piinnok"]/modExtensions/li[@Class="RimMandrake.Watchers.RM_WatcherExtension"]/watchRadius</xpath>
+    <value><watchRadius>19</watchRadius></value>
+  </Operation>
+</Patch>

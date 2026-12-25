@@ -84,6 +84,15 @@ namespace RimMandrake.CreatureBehaviors
             return map != null && biomes.Contains(map.Biome);
         }
 
+        public RM_TrackRaceOverride OverrideFor(ThingDef race)
+        {
+            for (int i = 0; raceOverrides != null && i < raceOverrides.Count; i++)
+            {
+                if (raceOverrides[i] != null && raceOverrides[i].race == race) return raceOverrides[i];
+            }
+            return null;
+        }
+
         public string TexPathFor(ThingDef race, RM_TrackSize size, RM_TrackSource source, bool drag)
         {
             return TexPathFor(race, size, source, drag, false);
@@ -149,5 +158,15 @@ namespace RimMandrake.CreatureBehaviors
     {
         public ThingDef race;
         public string texPath;
+
+        /// <summary>Optional (Stillsand review_004 SR4-4), for a walker many cells long: the other foot's picture. Each picture
+        /// carries its foot off to its own side of the path, so the two make two rows.</summary>
+        public string otherFootTexPath;
+
+        /// <summary>Drawn size in cells; 0 = by the walker's size class, as before.</summary>
+        public float drawSize = 0f;
+
+        /// <summary>Cells between one print and the next of the same walker; 0 = a print on every cell, as before.</summary>
+        public float stride = 0f;
     }
 }

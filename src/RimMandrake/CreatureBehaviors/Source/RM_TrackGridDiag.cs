@@ -69,6 +69,61 @@ namespace RimMandrake.CreatureBehaviors
             return v[0] + "|" + v[1] + "|" + (v[2] == 1 ? "true" : "false");
         }
 
+        // ── wheel tracks, treads, troughs and metal feet (RM_RollPool) ────
+        /// <summary>Marks laid in the roll store, the time that took, and the meshes rebuilt for them.</summary>
+        public static int rollsWritten;
+        public static long rollWriteTicks;
+        public static int rollMeshes, rollMeshRecords, rollMeshVerts, rollMeshMostVerts, rollMeshMade;
+        public static long rollMeshTicks, rollMeshMostTicks, rollReadTicks, rollLayTicks, rollCopyTicks, rollUploadTicks;
+        private static readonly Dictionary<string, KeyValuePair<int, string>> rollsBy = new Dictionary<string, KeyValuePair<int, string>>();
+
+        internal static void NotedRoll(Pawn pawn, RM_GaitSpec spec, long took)
+        {
+            rollsWritten++;
+            rollWriteTicks += took;
+            KeyValuePair<int, string> had;
+            rollsBy.TryGetValue(pawn.ThingID, out had);
+            rollsBy[pawn.ThingID] = new KeyValuePair<int, string>(had.Key + 1, spec.kind.ToString());
+        }
+
+        internal static void NotedRollMesh(int records, int made, int verts, long took)
+        {
+            rollMeshes++;
+            rollMeshRecords += records;
+            rollMeshMade += made;
+            rollMeshVerts += verts;
+            rollMeshTicks += took;
+            if (verts > rollMeshMostVerts) rollMeshMostVerts = verts;
+            if (took > rollMeshMostTicks) rollMeshMostTicks = took;
+        }
+
+        /// <summary>"marks|kind" laid by one pawn since the session began (static_call arg: its ThingID).</summary>
+        public static string RollsBy(string pawnId)
+        {
+            KeyValuePair<int, string> v;
+            return rollsBy.TryGetValue((pawnId ?? "").Trim(), out v) ? v.Key + "|" + v.Value : "0|";
+        }
+
+        /// <summary>What the rolled tracks cost (static_call; arg "reset" starts the count again).</summary>
+        public static string RollCost(string arg)
+        {
+            double ms = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            string s = "ROLLCOST marks=" + rollsWritten + " usPerMark=" + (rollsWritten > 0 ? rollWriteTicks * ms * 1000.0 / rollsWritten : 0).ToString("F2")
+                + " meshes=" + rollMeshes + " msPerMesh=" + (rollMeshes > 0 ? rollMeshTicks * ms / rollMeshes : 0).ToString("F3")
+                + " msMost=" + (rollMeshMostTicks * ms).ToString("F3") + " recordsPerMesh=" + (rollMeshes > 0 ? rollMeshRecords / (double)rollMeshes : 0).ToString("F1")
+                + " parts(read,lay,copy,upload)=" + (rollReadTicks * ms / System.Math.Max(1, rollMeshes)).ToString("F2") + "," + (rollLayTicks * ms / System.Math.Max(1, rollMeshes)).ToString("F2")
+                + "," + (rollCopyTicks * ms / System.Math.Max(1, rollMeshes)).ToString("F2") + "," + (rollUploadTicks * ms / System.Math.Max(1, rollMeshes)).ToString("F2")
+                + " madePerMesh=" + (rollMeshes > 0 ? rollMeshMade / (double)rollMeshes : 0).ToString("F1")
+                + " vertsPerMesh=" + (rollMeshes > 0 ? rollMeshVerts / rollMeshes : 0) + " vertsMost=" + rollMeshMostVerts;
+            if ((arg ?? "").Trim() == "reset")
+            {
+                rollsBy.Clear();
+                rollsWritten = rollMeshes = rollMeshRecords = rollMeshVerts = rollMeshMostVerts = 0;
+                rollWriteTicks = rollMeshTicks = rollMeshMostTicks = rollReadTicks = rollLayTicks = rollCopyTicks = rollUploadTicks = 0;
+            }
+            return s;
+        }
+
         internal static void Noted(RM_MapComponent_TrackGrid grid, Pawn pawn, IntVec3 c, bool invisible, string tex)
         {
             printsWritten++;

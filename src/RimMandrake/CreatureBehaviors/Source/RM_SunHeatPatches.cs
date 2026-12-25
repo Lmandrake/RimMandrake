@@ -58,6 +58,8 @@ namespace RimMandrake.CreatureBehaviors
                 nameof(Postfix_AmbientTemperature), "Direct Sun (felt temperature)");
             TryPatch(harmony, AccessTools.Method(typeof(Pawn_PathFollower), "GenerateNewPathRequest"),
                 nameof(Postfix_GenerateNewPathRequest), "sun-cost pathing");
+            TryPatch(harmony, AccessTools.Method(typeof(ThingDef), nameof(ThingDef.SpecialDisplayStats)),
+                nameof(Postfix_SpecialDisplayStats), "sun-ward line on a garment's card");
             TryPatch(harmony, AccessTools.Method(typeof(Pawn), nameof(Pawn.GetGizmos)),
                 nameof(Postfix_GetGizmos), "sun-load bar");
             TryPatch(harmony, AccessTools.Method(typeof(Pawn), nameof(Pawn.DrawExtraSelectionOverlays)),
@@ -144,8 +146,8 @@ namespace RimMandrake.CreatureBehaviors
             {
                 return 0f;
             }
-            return RM_DirectSun.FeltOffsetC(exposure, grid.EffectiveHeatOffsetC, RM_CreatureBehaviorsSettings.sunHeatStrength,
-                pawn.BodySize);
+            return RM_SunWard.Felt(pawn, RM_DirectSun.FeltOffsetC(exposure, grid.EffectiveHeatOffsetC, RM_CreatureBehaviorsSettings.sunHeatStrength,
+                pawn.BodySize));   // owner card 2026-12-23: a worn robe and hood ward off the sun
         }
 
         public static void Postfix_AmbientTemperature(Thing __instance, ref float __result)
@@ -165,6 +167,14 @@ namespace RimMandrake.CreatureBehaviors
             catch (Exception e)
             {
                 Log.ErrorOnce("[RM CreatureBehaviors] sun heat: " + e, 0x5A17E47);
+            }
+        }
+
+        public static void Postfix_SpecialDisplayStats(ThingDef __instance, ref IEnumerable<StatDrawEntry> __result)
+        {
+            if (__instance != null && __instance.IsApparel && __instance.HasModExtension<RM_SunWardExtension>())
+            {
+                __result = RM_SunWard.WithWardLine(__result, __instance);
             }
         }
 

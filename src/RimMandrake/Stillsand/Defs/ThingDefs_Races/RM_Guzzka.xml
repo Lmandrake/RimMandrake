@@ -113,7 +113,7 @@
       <MarketValue>1200</MarketValue>
       <Wildness>0.98</Wildness>
       <ComfyTemperatureMin>-10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <ArmorRating_Sharp>0.8</ArmorRating_Sharp>
       <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
       <ArmorRating_Heat>1.0</ArmorRating_Heat>
@@ -220,6 +220,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Guzzka</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>guzzka</label>
     <labelPlural>guzzkas</labelPlural>
     <race>RM_Guzzka</race>

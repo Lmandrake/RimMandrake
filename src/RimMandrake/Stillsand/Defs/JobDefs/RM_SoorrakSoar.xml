@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bar 11: the soorrak's flight to and from its nest in the rock (RM_JobDriver_SoorrakSoar, Source/New/Nest).
+  tryStartFlying with overrideFlyChance 1: core flight takes off at job start whenever it is off cooldown
+  (the driver clears the cooldown and calls StartFlying itself otherwise). ifFlyingKeepFlying: a soorrak already
+  up stays up. Not casually interruptible: a soar ends where it lands, never over the rock.
+-->
+<Defs>
+  <JobDef>
+    <defName>RM_SoorrakSoar</defName>
+    <driverClass>RimMandrake.Stillsand.RM_JobDriver_SoorrakSoar</driverClass>
+    <reportString>soaring.</reportString>
+    <tryStartFlying>true</tryStartFlying>
+    <overrideFlyChance>1</overrideFlyChance>
+    <ifFlyingKeepFlying>true</ifFlyingKeepFlying>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+</Defs>

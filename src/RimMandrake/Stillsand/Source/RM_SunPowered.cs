@@ -36,6 +36,10 @@ namespace RimMandrake.Stillsand
         /// <summary>Below this sun factor (0..1) the table cannot work at all.</summary>
         public float minSunFactor = 0.3f;
 
+        /// <summary>A tray that is tilted to the sun (the stills): wherever the sun reaches it at all, it counts for
+        /// at least this much, so a still works on a tile with a low sun too. 0 = the flat table's plain sine.</summary>
+        public float sunFloor = 0f;
+
         /// <summary>When true, work speed scales with the sun factor (full sun = 1).
         /// When false, the sun is only a gate (the lens bench).</summary>
         public bool scaleWorkSpeed = true;
@@ -105,7 +109,7 @@ namespace RimMandrake.Stillsand
                 return;
             }
             lastCheckTick = now;
-            cachedFactor = RM_SunPower.FactorAt(parent, Props.noSunWeathers, out cachedReason);
+            cachedFactor = RM_SunPower.FactorAt(parent, Props.noSunWeathers, out cachedReason, Props.sunFloor);
         }
 
         public override string CompInspectStringExtra()
@@ -116,16 +120,32 @@ namespace RimMandrake.Stillsand
             }
             if (!EnabledInSettings)
             {
-                return "Disabled in Mod Settings (Stillsand: glass and lenses).";
+                return "Switched off in the mod's settings.";
             }
+            // the pane is a witness (field_guide/one_click_text.md); the figures are on the card
             float f = SunFactor;
             if (f < Props.minSunFactor)
             {
-                return "Not working: " + (cachedReason ?? "too little sun") + " (sun "
-                       + f.ToStringPercent() + ", needs " + Props.minSunFactor.ToStringPercent() + ").";
+                string why = cachedReason ?? "too little sun";
+                return why.Contains("roof") ? "It stands idle, under a roof."
+                     : why.Contains("shade") ? "It stands idle, in shade."
+                     : "It stands idle: " + why + ".";
             }
-            return "Sun: " + f.ToStringPercent()
-                   + (Props.scaleWorkSpeed ? " (work speed x" + WorkSpeedFactor.ToStringPercent() + ")" : "");
+            return f >= 0.75f ? "The sun is on it." : "The sun reaches it thinly, and the work goes slowly.";
+        }
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            if (!parent.Spawned || !EnabledInSettings) yield break;
+            yield return new StatDrawEntry(StatCategoryDefOf.Building, "sun reaching it", SunFactor.ToStringPercent(),
+                "How much of the full sun falls on it now. A roof, shade, a storm or blown sand take from it.", 2060);
+            yield return new StatDrawEntry(StatCategoryDefOf.Building, "sun it needs", Props.minSunFactor.ToStringPercent(),
+                "Below this it does no work at all.", 2059);
+            if (Props.scaleWorkSpeed)
+            {
+                yield return new StatDrawEntry(StatCategoryDefOf.Building, "work speed from the sun", "x" + WorkSpeedFactor.ToStringPercent(),
+                    "Work at this table goes as fast as the sun on it is strong.", 2058);
+            }
         }
     }
 
@@ -145,7 +165,7 @@ namespace RimMandrake.Stillsand
         }
 
         /// <summary>Usable sun at a thing's position, 0..1, with the reason it is low.</summary>
-        public static float FactorAt(Thing t, List<string> noSunWeathers, out string reason)
+        public static float FactorAt(Thing t, List<string> noSunWeathers, out string reason, float sunFloor = 0f)
         {
             Map map = t?.Map;
             bool spawned = map != null && t.Spawned;
@@ -154,6 +174,10 @@ namespace RimMandrake.Stillsand
             WeatherDef w = spawned ? map.weatherManager?.curWeather : null;
             bool blotted = w != null && noSunWeathers != null && noSunWeathers.Contains(w.defName);
             float sun = spawned && !roofed && !blotted ? Intensity(map) : 0f;
+            if (sun > 0.01f && sun < sunFloor)
+            {
+                sun = sunFloor;
+            }
             float shade = 0f;
             if (sun > 0f)
             {

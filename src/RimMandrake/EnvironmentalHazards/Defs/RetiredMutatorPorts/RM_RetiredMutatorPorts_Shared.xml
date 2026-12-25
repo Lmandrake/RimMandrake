@@ -34,7 +34,7 @@
     </modExtensions>
   </TileMutatorDef>
 
-  <TileMutatorDef ParentName="RM_PortedAncientVentMutatorBase">
+  <TileMutatorDef ParentName="RM_PortedAncientVentMutatorBase" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_AncientGrayPallVent</defName>
     <label>gray pall vent</label>
     <description>This area has a number of rusted, foreboding vents. An ancient mechanism buried deep beneath the earth will occasionally vent large amounts of sickly looking smoke that will plunge the area into a preternatural darkness.</description>
@@ -45,7 +45,7 @@
     </modExtensions>
   </TileMutatorDef>
 
-  <TileMutatorDef ParentName="RM_PortedAncientVentMutatorBase">
+  <TileMutatorDef ParentName="RM_PortedAncientVentMutatorBase" MayRequire="Ludeon.RimWorld.Anomaly">
     <defName>RM_AncientBloodRainVent</defName>
     <label>blood rain vent</label>
     <description>This area has a number of gigantic corroded vents. An ancient mechanism buried deep beneath the earth will occasionally vent huge red clouds of a vaporized blood-like substance that will coalesce into a disgusting blood rain.</description>

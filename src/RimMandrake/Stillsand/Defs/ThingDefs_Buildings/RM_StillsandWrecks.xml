@@ -21,6 +21,17 @@
         <volume>(1.31,0.5,1.14)</volume>
       </shadowData>
     </graphicData>
+    <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
+         full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x
+         cot(sun elevation) cells long (16 at most, 1 at least). The comp also keeps the building out of the plain cast pass. -->
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ShadeGear">
+        <mode>lee</mode>
+        <shadeDepth>1</shadeDepth>
+        <leeHeight>2.5</leeHeight>
+        <fallbackLeeCells>2</fallbackLeeCells>
+      </li>
+    </comps>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
         <weathering>RM_WreckWeathering_Sealed</weathering>
@@ -39,6 +50,17 @@
         <volume>(1.3,0.5,1.1)</volume>
       </shadowData>
     </graphicData>
+    <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
+         full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x
+         cot(sun elevation) cells long (16 at most, 1 at least). The comp also keeps the building out of the plain cast pass. -->
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ShadeGear">
+        <mode>lee</mode>
+        <shadeDepth>1</shadeDepth>
+        <leeHeight>2.0</leeHeight>
+        <fallbackLeeCells>2</fallbackLeeCells>
+      </li>
+    </comps>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
         <weathering>RM_WreckWeathering_Sealed</weathering>
@@ -57,6 +79,17 @@
         <volume>(2.02,0.6,1.75)</volume>
       </shadowData>
     </graphicData>
+    <!-- review_001 ST-10: a wreck is a standing shade (design.md:121). The skeleton ribs' shade comp in lee mode: a strip of
+         full shade (tapering to 0.6 at the tip) thrown from every footprint cell along the sun's shadow direction, leeHeight x
+         cot(sun elevation) cells long (16 at most, 1 at least). The comp also keeps the building out of the plain cast pass. -->
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ShadeGear">
+        <mode>lee</mode>
+        <shadeDepth>1</shadeDepth>
+        <leeHeight>2.0</leeHeight>
+        <fallbackLeeCells>2</fallbackLeeCells>
+      </li>
+    </comps>
     <modExtensions>
       <li Class="RimMandrake.Wreckage.RM_WreckWeathering">
         <weathering>RM_WreckWeathering_Sealed</weathering>

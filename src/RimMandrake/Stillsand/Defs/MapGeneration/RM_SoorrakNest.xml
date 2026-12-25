@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bar 11: the soorrak nest (RM_GenStep_SoorrakNest, Source/New/Nest). Wired onto RM_Stillsand by
+  Patches/RM_SoorrakNest_Wiring.xml. Placement runs after the rock island and its cave contents (965) and the
+  skeletons (970), before Animals (1200); the reveal runs after Fog (1500) and only lifts the fog off the pocket.
+-->
+<Defs>
+  <GenStepDef>
+    <defName>RM_SoorrakNest</defName>
+    <order>975</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_SoorrakNest">
+      <nestDef>RM_SoorrakNest</nestDef>
+      <eggDef>RM_SoorrakEggFertilized</eggDef>
+      <pairKind>RM_Soorrak</pairKind>
+      <eggCount>2~3</eggCount>
+      <pairCount>2</pairCount>
+      <minDepth>4</minDepth>
+      <fallbackDepth>3</fallbackDepth>
+      <minChamberDistance>10</minChamberDistance>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>RM_SoorrakNestReveal</defName>
+    <order>1510</order>
+    <genStep Class="RimMandrake.Stillsand.RM_GenStep_SoorrakNest">
+      <reveal>true</reveal>
+      <nestDef>RM_SoorrakNest</nestDef>
+    </genStep>
+  </GenStepDef>
+</Defs>

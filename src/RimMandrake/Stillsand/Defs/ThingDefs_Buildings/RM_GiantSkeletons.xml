@@ -13,9 +13,9 @@
   - Skull: a full cast-shade pocket over its footprint (shade-gear footprint mode, depth 1,
     both sun kinds), standable, with a rendered shadow (staticSunShadowHeight).
   - Bone harp: RM_CompBoneHarp + RM_BoneHarp sound, louder in wind.
-  - Deconstruct (slowly, the 3000-work ceiling) for the leavings on RM_GiantSkeletonExtension.
-    Giant bone is NOT yet among them: it waits on DESIGN_MATERIALS_REVIEW_1 naming the one
-    bone material (no bone family is added here).
+  - Deconstruct (slowly, the 3000-work ceiling) for the leavings on RM_GiantSkeletonExtension:
+    giant bone (RM_GiantBone, below), scaled by size (STILLSAND_ONE_ISLAND_1, bar 10). Nothing re-places
+    a stripped skeleton: the map gen step runs once; only a giant's own corpse becomes a new one.
 
   ART: the four skeleton sprites from the artpipe (wired 2026-10-03, STILLSAND_SKELETONS_REMAINDER_1);
   the base keeps vanilla RubblePile only as a fallback. RM_GiantSkull's own sprite landed on the requeue and is wired.
@@ -61,6 +61,7 @@
         <overheadFactor>1</overheadFactor>
         <lowSunFactor>1</lowSunFactor>
         <leeHeight>1.5</leeHeight>
+        <shapedDepth>1</shapedDepth> <!-- the gaps between the ribs are in the picture -->
         <fallbackLeeCells>2</fallbackLeeCells>
       </li>
       <li Class="RimMandrake.Stillsand.RM_CompProperties_BoneHarp">
@@ -84,6 +85,12 @@
       <li Class="RimMandrake.Stillsand.RM_GiantSkeletonExtension">
         <skull>RM_GiantSkull</skull>
         <genstepWeight>3</genstepWeight>
+        <leavings>
+          <li>
+            <thing>RM_GiantBone</thing>
+            <count>60</count>
+          </li>
+        </leavings>
       </li>
     </modExtensions>
   </ThingDef>
@@ -105,8 +112,8 @@
         <genstepWeight>2</genstepWeight>
         <leavings>
           <li>
-            <thing>RM_CrestPlate</thing>
-            <count>2</count>
+            <thing>RM_GiantBone</thing>
+            <count>50</count>
           </li>
         </leavings>
       </li>
@@ -127,6 +134,12 @@
     <modExtensions>
       <li Class="RimMandrake.Stillsand.RM_GiantSkeletonExtension">
         <genstepWeight>1</genstepWeight>
+        <leavings>
+          <li>
+            <thing>RM_GiantBone</thing>
+            <count>20</count>
+          </li>
+        </leavings>
       </li>
     </modExtensions>
   </ThingDef>
@@ -145,6 +158,12 @@
     <modExtensions>
       <li Class="RimMandrake.Stillsand.RM_GiantSkeletonExtension">
         <genstepWeight>1</genstepWeight>
+        <leavings>
+          <li>
+            <thing>RM_GiantBone</thing>
+            <count>20</count>
+          </li>
+        </leavings>
       </li>
     </modExtensions>
   </ThingDef>
@@ -154,7 +173,8 @@
     <defName>RM_GiantSkull</defName>
     <label>giant skull</label>
     <description>A skull the size of a hut, half sunk in the sand, its dome a roof of bone. Under the low sun it is the best shade on open sand, and the small life of the desert knows it.</description>
-    <thingClass>Building</thingClass>
+    <!-- Building_GiantSkeleton for its leavings only (the skull has no harp, so it needs no ticker) -->
+    <thingClass>RimMandrake.Stillsand.Building_GiantSkeleton</thingClass>
     <category>Building</category>
     <size>(3,3)</size>
     <graphicData>
@@ -187,11 +207,83 @@
     <comps>
       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ShadeGear">
         <mode>footprint</mode>
+        <coverHeight>1.6</coverHeight> <!-- a skull the size of a hut -->
         <shadeDepth>1</shadeDepth>
         <overheadFactor>1</overheadFactor>
         <lowSunFactor>1</lowSunFactor>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="RimMandrake.Stillsand.RM_GiantSkeletonExtension">
+        <genstepWeight>0</genstepWeight>
+        <leavings>
+          <li>
+            <thing>RM_GiantBone</thing>
+            <count>30</count>
+          </li>
+        </leavings>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- STILLSAND_ONE_ISLAND_1, bar 10: the salvage a giant skeleton gives. A heavy, pale structural bone, usable
+       like stone blocks (Stony stuff: walls, floors, furniture). Needs art: the vanilla stone-block stack tinted bone. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>RM_GiantBone</defName>
+    <label>giant bone</label>
+    <description>Slabs of bone cut from a giant's skeleton, bleached and dried hard by the sun. It is heavy and strong, and it does not burn or rot. It builds walls and furniture as well as stone blocks do.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/RM_GiantBone/RM_GiantBone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MarketValue>1.6</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>-4</Beauty>
+      <SharpDamageMultiplier>0.7</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1</BluntDamageMultiplier>
+      <ConstructionSpeedFactor>0.9</ConstructionSpeedFactor>
+    </statBases>
+    <thingCategories>
+      <li>StoneBlocks</li>
+    </thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <minRewardCount>10</minRewardCount>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <stuffProps>
+      <categories>
+        <li>Stony</li>
+      </categories>
+      <commonality>0</commonality>
+      <appearance>Bricks</appearance>
+      <color>(232,224,204)</color>
+      <stuffAdjective>bone</stuffAdjective>
+      <statOffsets>
+        <WorkToBuild>120</WorkToBuild>
+      </statOffsets>
+      <statFactors>
+        <MarketValue>0.5</MarketValue>
+        <MaxHitPoints>1.5</MaxHitPoints>
+        <Flammability>0</Flammability>
+        <WorkToBuild>5</WorkToBuild>
+        <WorkToMake>1.2</WorkToMake>
+        <DoorOpenSpeed>0.5</DoorOpenSpeed>
+        <BedRestEffectiveness>0.9</BedRestEffectiveness>
+        <MeleeWeapon_CooldownMultiplier>1.2</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+      <soundImpactBullet>BulletImpact_Ground</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Stone</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Stone</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Stone</soundImpactMelee>
+    </stuffProps>
   </ThingDef>
 
 </Defs>

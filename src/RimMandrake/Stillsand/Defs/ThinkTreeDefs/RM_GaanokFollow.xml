@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The follower (RM_JobGiver_GaanokFollow, Source/New/Gaanok). Spliced into vanilla's Animal tree at its modder hook
+  Animal_PreMain: after downed, burning, mental states, close melee threat and lord duties, before needs and wander.
+  It gives a job only to a wild pawn carrying RM_CompGaanokFollow (the gaanok); every other animal falls through.
+-->
+<Defs>
+  <ThinkTreeDef>
+    <defName>RM_GaanokFollowInsert</defName>
+    <insertTag>Animal_PreMain</insertTag>
+    <insertPriority>90</insertPriority>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="RimMandrake.Stillsand.RM_JobGiver_GaanokFollow" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+</Defs>

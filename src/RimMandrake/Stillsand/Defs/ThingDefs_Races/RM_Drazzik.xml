@@ -41,11 +41,11 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Drazzik</defName>
     <label>drazzik</label>
-    <description>A pale, patient thing that lies still beneath the sand for hours, humming a false vibration through the ground that sounds exactly like something fat and wounded. Whatever comes to investigate walks the rest of the way in on its own. By the time the drazzik surfaces, the strike is already decided — the appraisal happened while it was still hidden.</description>
+    <description>A pale, patient ambusher, far bigger than the prey it pretends to be. It lies under the sand for hours and beats the ground with a slow, uneven thud: the footfall of something fat and wounded. The beat is bait. The other hunters of the sand swim in to finish the cripple, and the drazzik comes up under the first to arrive. It takes a person who walks onto its pit as gladly.\n\nIt wants to be approached. It does not chase, and it does not follow.\n\nA crew learns to tell by the rhythm. Real wounded prey falters, stops, and starts again somewhere else. This limp never tires and never moves: two beats, a pause, two beats, always from the same spot, and each beat lifts a ring of sand. Walk round it. The ground within a few paces of the drum is its mouth.</description>
     <statBases>
       <MoveSpeed>5.5</MoveSpeed>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MarketValue>700</MarketValue>
       <FilthRate>2</FilthRate>
       <Wildness>0.95</Wildness>
@@ -122,18 +122,66 @@
         <eggProgressUnfertilizedMax>0.5</eggProgressUnfertilizedMax>
         <eggCountRange>1~2</eggCountRange>
       </li>
-      <!-- MECHANIC 1: the vibration lure. RimMandrake.CreatureBehaviors — already a
-           hard dependency of this mod (RM_MirrorGiant's ShadowCaster), unguarded. -->
-      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_DrumLure">
-        <luredHediff>RM_DrumLureLured</luredHediff>
+      <!-- MECHANIC 1, bar 7 "the drazzik's drum draws the hunters": the drum lure (RM_CompSandDrum, Lure).
+           It drums in stretches; while drumming, sand swimmers within 30 cells swim to it and the drazzik
+           breaches and hunts the first that arrives. Silent, it draws nothing. It replaces CreatureBehaviors'
+           RM_CompDrumLure, which forced a Goto on nearby PREY (wild animals, and colonists whenever the drazzik
+           was manhunting): the design's drum fools hunters, it does not walk people in. The drum comp also owns
+           the waiting drazzik's submersion (RM_DrumLureSubmersion, seen by the player, not by pawns). -->
+      <li Class="RimMandrake.Stillsand.RM_CompProperties_SandDrum">
+        <mode>Lure</mode>
+        <radius>30</radius>
+        <drumTicks>1500~3000</drumTicks>
+        <restTicks>3000~7000</restTicks>
+        <pulseIntervalTicks>60</pulseIntervalTicks>
+        <beatIntervalTicks>75</beatIntervalTicks>
+        <beatSound>RM_DrumLureBeat</beatSound>
+        <beatFleckScale>3.5</beatFleckScale>
+        <maxCallsPerPulse>3</maxCallsPerPulse>
+        <arriveRadius>2</arriveRadius>
+        <ambushRange>2.9</ambushRange>
+        <!-- SAND_SWIMMING (0.2.0): the limp (two beats 24 ticks apart, 150 in all), each beat a ring of raised sand;
+             and the pit: whoever with water in them steps within 2 cells is taken from below -->
+        <limpPeriodTicks>150</limpPeriodTicks>
+        <limpGapTicks>24</limpGapTicks>
+        <ringCells>2.2</ringCells>
+        <pitRange>2.3</pitRange>
         <submersionHediff>RM_DrumLureSubmersion</submersionHediff>
-        <lureRadiusCells>18</lureRadiusCells>
-        <ambushRangeCells>1.9</ambushRangeCells>
-        <lureChancePerScan>0.35</lureChancePerScan>
-        <checkIntervalTicks>90</checkIntervalTicks>
+        <!-- One click says what a person there feels, and the drum is a lie: the pane repeats the lie (the owner, 2026-12-24:
+             "You feel the phantom footfalls of something fat and wounded... a Drumma is nearby."). The truth is in the description. -->
+        <drummingText>You feel phantom footfalls through the sand, slow and uneven, of something fat and wounded. A duumma is nearby.</drummingText>
+        <silentText></silentText>
       </li>
     </comps>
     <modExtensions>
+      <!-- SAND_SWIMMING (0.2.0): it lies under the sand, drops a funnel under whoever steps to it, comes up in the
+           middle and fights waist-deep from its pit; it never follows. No swell and no V: it does not swim to you. -->
+      <li Class="RimMandrake.CreatureBehaviors.RM_SandSwimExtension">
+        <submergedHediff>RM_SandSubmerged</submergedHediff>
+        <swimmerMarkerHediff>RM_SandSwimmer</swimmerMarkerHediff>
+        <takeFilth>RM_Filth_StillsandFunnel</takeFilth>
+        <dragFilth>RM_Filth_StillsandDrag</dragFilth>
+        <confinedToSwimTerrain>true</confinedToSwimTerrain>
+        <breachColor>(0.40,0.33,0.25,0.95)</breachColor>
+        <fightKind>WaistDeep</fightKind>
+        <warning>None</warning>
+        <warnRangeCells>3.2</warnRangeCells>
+        <commitRangeCells>3.2</commitRangeCells>
+        <funnelCells>2.2</funnelCells>
+        <funnelTicks>14</funnelTicks>
+        <staysPut>true</staysPut>
+        <domeTicks>0</domeTicks>
+        <clodsOut>12</clodsOut>
+        <clodsIn>6</clodsIn>
+        <collarRadius>0.8</collarRadius>
+        <pitFillTicks>150</pitFillTicks>
+        <waistSink>0.42</waistSink>
+        <riseTicks>16</riseTicks>
+        <sinkTicks>30</sinkTicks>
+        <holdBreakDamage>0</holdBreakDamage>
+        <leapRestTicks>420</leapRestTicks>
+        <wakeIntervalTicks>14</wakeIntervalTicks>
+      </li>
       <!-- Half-buried waiting graphic on sand while still (LONGSHADE_SHEET_STRUCTURAL_RULINGS_1). -->
       <li Class="RimMandrake.CreatureBehaviors.RM_SandBuriedGraphicExtension" />
     </modExtensions>
@@ -179,6 +227,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Drazzik</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>drazzik</label>
     <race>RM_Drazzik</race>
     <combatPower>340</combatPower>
@@ -291,7 +346,7 @@
     <statBases>
       <MoveSpeed>4.2</MoveSpeed>
       <ComfyTemperatureMin>10</ComfyTemperatureMin>
-      <ComfyTemperatureMax>100</ComfyTemperatureMax>
+      <ComfyTemperatureMax>999</ComfyTemperatureMax>
       <MarketValue>8</MarketValue>
       <Wildness>1.0</Wildness>
     </statBases>
@@ -353,6 +408,13 @@
 
   <PawnKindDef ParentName="AnimalKindBase">
     <defName>RM_Nizzek</defName>
+    <!-- deep sand (tag Water, pathCost 300) is this animal's own ground: it does not wade it -->
+    <moveSpeedFactorByTerrainTag>
+      <li>
+        <key>Water</key>
+        <value>10</value>
+      </li>
+    </moveSpeedFactorByTerrainTag>
     <label>nizzek</label>
     <race>RM_Nizzek</race>
     <combatPower>18</combatPower>

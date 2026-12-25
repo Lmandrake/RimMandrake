@@ -57,6 +57,12 @@ namespace RimMandrake.Watchers
 
         public float puffScale = 0.6f;
 
+        /// <summary>Optional (empty = off, as every member but the Stillsand's piinnok): the folder of the eye's layer pictures (Base, Shine,
+        /// Iris, Pupil, Glint, Lid_1..Lid_8, Dimple, Run). With it and render tree RM_WatcherEyeTree the member is a watching eye drawn by
+        /// RM_WatcherEyeDraw: the dome stays put and the pupil follows what it watches; hiding is a lid, a sinking dome and a dimple.
+        /// Such a member's signDef should draw nothing (the dimple is the eye's own layer) and its puffScale should be 0.</summary>
+        public string eyeTexPath;
+
         /// <summary>The optional non-body flinch cues (gas, heat, fire, steam, shade, buried, light), owner ruling 2026-10-08.
         /// Null or an absent node = the member flinches from bodies only. See RM_WatcherCues.</summary>
         public RM_WatcherCues cues;

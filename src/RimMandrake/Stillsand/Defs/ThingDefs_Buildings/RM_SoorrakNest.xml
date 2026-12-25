@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bar 11: the soorrak's nest, placed by RM_GenStep_SoorrakNest in a pocket opened in the deepest rock of the
+  island, walled in so nothing that walks can reach it. A flat, walkable platform (not an edifice): eggs lie on
+  it and the pair sleeps and lays on it. Deconstructed, it gives back its ollim wood.
+  ART: borrows core's straw animal bed, tinted bone-white and drawn 3x3, until the nest has its own render
+  (needs art: a wide ragged platform of bleached bone and ollim wood, seen from above).
+-->
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RM_SoorrakNest</defName>
+    <label>soorrak nest</label>
+    <description>A wide, ragged platform of bleached bone and ollim wood, laid in a hole in the rock that nothing on foot can reach. The soorrak flew every piece of it here. Whatever lies on it is the biggest drink of water for kilometres, and the pair that built it will come down on anyone who reaches it.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/RM_SoorrakNest/RM_SoorrakNest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.6,3.6)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>10</pathCost>
+    <fillPercent>0.05</fillPercent>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.6</Flammability>
+      <Beauty>-2</Beauty>
+      <WorkToBuild>800</WorkToBuild>
+    </statBases>
+    <costList>
+      <RM_OllimWood>25</RM_OllimWood>
+    </costList>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <isEdifice>false</isEdifice>
+      <deconstructible>true</deconstructible>
+      <claimable>false</claimable>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <clearBuildingArea>false</clearBuildingArea>
+    <terrainAffordanceNeeded IsNull="True" />
+    <canOverlapZones>true</canOverlapZones>
+  </ThingDef>
+</Defs>

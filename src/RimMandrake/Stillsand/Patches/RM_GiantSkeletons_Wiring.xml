@@ -15,6 +15,11 @@
       <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/extraGenSteps</xpath>
       <value>
         <li>RM_GiantSkeletons</li>
+        <li>RM_FirmLanding</li>
+        <li>RM_WreckTidy</li>
+        <li>RM_LandingTrack</li>
+        <li>RM_NubField</li>
+        <li>RM_Clutches</li>
       </value>
     </match>
     <nomatch Class="PatchOperationAdd">
@@ -22,7 +27,65 @@
       <value>
         <extraGenSteps>
           <li>RM_GiantSkeletons</li>
+          <li>RM_FirmLanding</li>
+        <li>RM_WreckTidy</li>
+        <li>RM_LandingTrack</li>
+        <li>RM_NubField</li>
+        <li>RM_Clutches</li>
         </extraGenSteps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- STILLSAND_ONE_ISLAND_1, bar 1 "Fails if: it looks like a vanilla desert with props": vanilla's ruins, ancient
+       shrines (ancient dangers), cave hives, rock chunks (they scatter where the removed rock's high ground was) and
+       the ancient junk of Ideology/Biotech do not generate on a Stillsand map. Steam geysers stay. All of these run
+       after the rock is removed (order 245), so none could have been stranded inside removed rock.
+       BiomeDef.preventGenSteps exists in 1.6 and 1.7 (MapGenerator.GenerateMap filters on it). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/preventGenSteps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]/preventGenSteps</xpath>
+      <value>
+        <li>RockChunks</li>
+        <li>ScatterRuinsSimple</li>
+        <li>ScatterShrines</li>
+        <li>CaveHives</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">ScatterRoadDebris</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">ScatterCaveDebris</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientUtilityBuilding</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">MechanoidRemains</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientTurret</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientMechs</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientLandingPad</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientFences</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientPipelineSection</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AncientJunkClusters</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AncientExostriderRemains</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AncientPollutionJunk</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/BiomeDef[defName="RM_Stillsand"]</xpath>
+      <value>
+        <preventGenSteps>
+          <li>RockChunks</li>
+          <li>ScatterRuinsSimple</li>
+          <li>ScatterShrines</li>
+          <li>CaveHives</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">ScatterRoadDebris</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">ScatterCaveDebris</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientUtilityBuilding</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">MechanoidRemains</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientTurret</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientMechs</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientLandingPad</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientFences</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientPipelineSection</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">AncientJunkClusters</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">AncientExostriderRemains</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">AncientPollutionJunk</li>
+        </preventGenSteps>
       </value>
     </nomatch>
   </Operation>
@@ -33,8 +96,11 @@
       <li Class="RimMandrake.Stillsand.RM_SkeletonBiomeExtension">
         <corpsesBecomeSkeletons>true</corpsesBecomeSkeletons>
         <horizonWarnings>true</horizonWarnings>
-        <chanceNone>0.3</chanceNone>
-        <chanceOne>0.5</chanceOne>
+        <!-- STILLSAND_ONE_ISLAND_1, bar 1 "a few great skeletons": never none; 1 / 2 / 3 at 0.2 / 0.45 / 0.35,
+             capped by Mod Settings (maxSkeletonsPerMap). -->
+        <chanceNone>0</chanceNone>
+        <chanceOne>0.2</chanceOne>
+        <chanceTwo>0.45</chanceTwo>
         <chanceOllim>0.6</chanceOllim>
       </li>
     </value>

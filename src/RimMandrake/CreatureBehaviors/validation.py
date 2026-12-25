@@ -354,7 +354,7 @@ MECHANICS = [
     ("salvageWinchEnabled", ["RM_CompSalvageWinch", "RM_CompProperties_SalvageWinch", "RM_SalvageWinchRules"],
      ["ThingDef/RM_SalvageWinch", "ResearchProjectDef/RM_SalvageWinch"]),
     ("decoyShadeEnabled", ["RM_CompDecoyShade", "RM_FalseShadeExtension", "RM_MapComponent_FalseShade"],
-     ["ThingDef/RM_DecoyShadeTarp", "ResearchProjectDef/RM_DecoyShadeResearch"]),
+     []),  # the tarp and its research are deferred (EnvironmentalHazards/Deferred, Stillsand SR-7)
     ("drumLureEnabled", ["RM_CompDrumLure"], ["HediffDef/RM_DrumLureSubmersion", "HediffDef/RM_DrumLureLured"]),
     ("perceivedBeautyEnabled", ["RM_PerceivedBeautyExtension", "RM_PerceivedBeautyPatches", "RM_PerceivedBeautyMath"],
      ["ThingDef/RSW_Ollopom"]),

@@ -65,8 +65,22 @@ namespace RimMandrake.Stillsand
             {
                 return false;
             }
-            return InfestationCellFinder.TryFindCell(out IntVec3 cell, map);
+            // 0.3.0: its own rules (New/Busters). Only a camp that has been loud on sand for long is answered, and
+            // only where there is deep sand on a shoal's rim to come up through.
+            if (!RM_StillsandScope.SandBusters)
+            {
+                return false;
+            }
+            RM_MapComponent_Loudness loud = map.GetComponent<RM_MapComponent_Loudness>();
+            if (loud == null || !loud.Ripe)
+            {
+                return false;
+            }
+            return RM_BusterGround.TryFindEruptionCell(map, RM_BusterGround.CampCentre(map), 6f, 50f, out _);
         }
+
+        /// <summary>A staged scene (walk station): the same eruption, not through the storyteller's door.</summary>
+        public bool Staged(IncidentParms parms) { return TryExecuteWorker(parms); }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
@@ -87,6 +101,7 @@ namespace RimMandrake.Stillsand
             {
                 return false;
             }
+            map.GetComponent<RM_MapComponent_Loudness>()?.Spent();
             SendStandardLetter(parms, thing);
             Find.TickManager.slower.SignalForceNormalSpeedShort();
             return true;
@@ -101,7 +116,7 @@ namespace RimMandrake.Stillsand
             {
                 loc = overrideLoc.Value;
             }
-            else if (!InfestationCellFinder.TryFindCell(out loc, map))
+            else if (!RM_BusterGround.TryFindEruptionCell(map, RM_BusterGround.CampCentre(map), 6f, 50f, out loc))
             {
                 return null;
             }
@@ -118,10 +133,7 @@ namespace RimMandrake.Stillsand
             for (int i = 0; i < moundCount - 1; i++)
             {
                 // Vanilla passes infestationLocOverride.HasValue here: a forced spot may be unroofed.
-                IntVec3 childLoc = CompSpawnerHives.FindChildHiveLocation(
-                    spawnedMarker.Position, map, moundDef, hiveProps,
-                    ignoreRoofedRequirement: overrideLoc.HasValue, allowUnreachable: true);
-                if (childLoc.IsValid)
+                if (RM_BusterGround.TryFindEruptionCell(map, loc, 3.5f, 14f, out IntVec3 childLoc))
                 {
                     spawnedMarker = GenSpawn.Spawn(ThingMaker.MakeThing(tunnelDef), childLoc, map, WipeMode.FullRefund);
                 }
@@ -163,6 +175,27 @@ namespace RimMandrake.Stillsand
 
         public override void CompTick()
         {
+            if (!RM_StillsandScope.SandBusters)
+            {
+                return;     // switched off: nothing spreads
+            }
+            // Its own spread: through the sand by the eruption's rule, not vanilla's roofed cave.
+            CompCanBeDormant dormant = parent.GetComp<CompCanBeDormant>();
+            if (parent.Spawned && !AtCap(parent.Map) && NextSpawnTick != null && (dormant == null || dormant.Awake)
+                && Find.TickManager.TicksGame >= NextSpawnTick(this))
+            {
+                if (canSpawnHives && Find.Storyteller.difficulty.enemyReproductionRateFactor > 0f
+                    && RM_BusterGround.TryFindEruptionCell(parent.Map, parent.Position, 3.5f, 10f, out IntVec3 loc)
+                    && TrySpawnChildHive(loc, out Hive born))
+                {
+                    Messages.Message("A second mound has risen out of the sand beside the first.", born, MessageTypeDefOf.NegativeEvent);
+                }
+                else
+                {
+                    CalculateNextHiveSpawnTick();
+                }
+                return;
+            }
             if (parent.Spawned && AtCap(parent.Map))
             {
                 if (NextSpawnTick != null && Find.TickManager.TicksGame >= NextSpawnTick(this))

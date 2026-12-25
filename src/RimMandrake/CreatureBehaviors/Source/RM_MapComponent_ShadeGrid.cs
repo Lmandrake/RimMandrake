@@ -105,6 +105,17 @@ namespace RimMandrake.CreatureBehaviors
 		// canopyOwner indexes this list: the tree whose crown raised the cell most (its species is its def). DirectSun
 		// 0.1.0 R_tree_never_shades_itself: a plant's light reads whether the crown over its cell is its own.
 		private readonly List<Plant> canopyTrees = new List<Plant>();
+		// His walk of 2026-12-24: the shade in the shape of the thing that throws it (RM_SilhouetteShade.cs). One layer of
+		// texels, DrawnTexelsPerCell a cell: a cell's shade is the mean of its texels (into canopyShade), and the drawer draws
+		// the same texels. Swapped with its working copy when a spread recompute ends. Nothing here is saved.
+		private byte[] shapeTexels;
+		private byte[] workShapeTexels;
+		private int shapesThrown;
+		private int workShapesThrown;
+		private bool workShaped;		// the setting as the spread under way began: one recompute never mixes shapes and discs
+		private byte[] gearTexels;		// the standing pieces' own texels: their mean is gearShade (a tent stays a tent under a mirror's light)
+		private int gearShapesThrown;
+		private bool masksOwed;		// a recompute off the main thread could read no picture: done again at the next frame
 		// DirectSun 0.1.0, the mountain layer (RM_MountainShadeMath.cs, rule R_mountain_layer): the band, built at load
 		// and when a mountain roof changes, from the saved roof grid; joined into castShade by max. castNoCrowns: the
 		// cast shade before the crowns join, read by a tree's own light. Nothing here is saved.
@@ -176,6 +187,8 @@ namespace RimMandrake.CreatureBehaviors
 		// of the grid. parasolShade: the one cell each parasol's shadow falls
 		// on, refreshed every ParasolRefreshTicks because its wearer moves.
 		private const int ParasolRefreshTicks = 250;
+		// Their shade goes with them: the known wearers' cells are laid again this often, so that it is felt where it is drawn.
+		private const int ParasolStampTicks = 15;
 		private float[] gearShade;
 		// the lee-mode share of gearShade (a long-shade mast's lee), so the readout names it "lee", not "shade tent"
 		// (DirectSun visit 1, Steve2 2026-12-11: sc_readouts_name_cause read the mast's lee as 'shade tent')
@@ -224,6 +237,7 @@ namespace RimMandrake.CreatureBehaviors
 		public RM_MapComponent_ShadeGrid(Map map)
 			: base(map)
 		{
+			moving.shape = CastMovingShape;
 		}
 
 		public static RM_MapComponent_ShadeGrid For(Map map)
@@ -393,6 +407,10 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			else if (spreadActive)
 			{
+				if (workShaped != ShapedShade)
+				{
+					BeginSpreadRecompute();
+				}
 				StepSpreadRecompute();
 			}
 			else if (recomputeRequested || now % RecomputeIntervalTicks == 0)
@@ -403,6 +421,10 @@ namespace RimMandrake.CreatureBehaviors
 			else if (now % ParasolRefreshTicks == 0)
 			{
 				RefreshParasolLayer();
+			}
+			else if (parasolWearers.Count > 0 && now % ParasolStampTicks == 0)
+			{
+				StampParasols();
 			}
 			if (now % MovingShadeRefreshTicks == 30)
 			{
@@ -483,7 +505,7 @@ namespace RimMandrake.CreatureBehaviors
 				return false;
 			}
 			int k = canopyOwner[i];
-			return k >= 0 && k < canopyTrees.Count && RM_TreeCrownExtension.RenderedShadowOf(canopyTrees[k].def);
+			return k >= 0 && k < canopyTrees.Count && !ShapedShade && RM_TreeCrownExtension.RenderedShadowOf(canopyTrees[k].def);
 		}
 
 		/// <summary>Crown shade 0..1 at a cell index (the ground tint reads it).</summary>
@@ -572,6 +594,24 @@ namespace RimMandrake.CreatureBehaviors
 		public override void MapComponentUpdate()
 		{
 			base.MapComponentUpdate();
+			if (masksOwed && RM_SilhouetteMasks.CanRead)
+			{
+				Recompute();
+			}
+			// every switch that ThrowsShape reads
+			int prints = (PlantShapesDrawn ? 1 : 0) + (GearShapesDrawn ? 2 : 0) + (RM_ShadeGear.ModeEnabled(RM_ShadeGearMode.lee) ? 4 : 0)
+				+ (RM_ShadeGear.ModeEnabled(RM_ShadeGearMode.footprint) ? 8 : 0);
+			if (prints != printedShapes && Current.ProgramState == ProgramState.Playing)
+			{
+				printedShapes = prints;		// the game's box shadows come or go: print every section again (17 cells a side)
+				for (int z = 0; z < map.Size.z; z += 17)
+				{
+					for (int x = 0; x < map.Size.x; x += 17)
+					{
+						map.mapDrawer.MapMeshDirty(new IntVec3(x, 0, z), MapMeshFlagDefOf.Things);
+					}
+				}
+			}
 			if (roofShade == null)
 			{
 				return;
@@ -639,6 +679,13 @@ namespace RimMandrake.CreatureBehaviors
 			moving.Unregister(t, map.Size.x, map.Size.z);
 		}
 
+		/// <summary>ST-3 (review_001): the registered living casters, for the drawn moving shade (RM_ShadeOverlayDrawers).
+		/// Read only; may hold despawned things until the next refresh drops them.</summary>
+		public ICollection<Thing> MovingCasters => moving.Keys;
+
+		/// <summary>The cap on a cast shadow's length in cells (the same cap the moving grid uses).</summary>
+		public float MaxCastCellsPublic => MaxCastCells;
+
 		/// <summary>Shade 0..1 from living casters alone at this cell.</summary>
 		public float MovingShadeAt(IntVec3 cell)
 		{
@@ -680,6 +727,7 @@ namespace RimMandrake.CreatureBehaviors
 				info.height = p.castShadeHeight;
 				info.radius = p.castShadeRadius;
 				info.depth = p.castShadeDepth;
+				info.pose = ShapedShade ? t.Rotation.AsInt + 4 * ((t as Pawn)?.ageTracker?.CurLifeStageIndex ?? 0) : 0;
 			}
 			return true;
 		}
@@ -994,6 +1042,7 @@ namespace RimMandrake.CreatureBehaviors
 				h = h * 31 + (RM_CreatureBehaviorsSettings.mountainShadeEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.shadeTakesLightEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled ? 1 : 0);
+				h = h * 31 + (RM_CreatureBehaviorsSettings.shapedShadeEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.sandGlareEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.sunPathingEnabled ? 1 : 0);
 				h = h * 31 + (RM_CreatureBehaviorsSettings.parasolShadeEnabled ? 1 : 0);
@@ -1031,6 +1080,8 @@ namespace RimMandrake.CreatureBehaviors
 			workTintCrowns.Clear();
 			workDrawnSolids.Clear();
 			ResolveSun();
+			ClearShapes(ref workShapeTexels, ref workShapesThrown);
+			workShaped = ShapedShade;
 			spreadSlice = 0;
 			spreadActive = true;
 		}
@@ -1070,7 +1121,14 @@ namespace RimMandrake.CreatureBehaviors
 				}
 				if (tree != null)
 				{
-					CastCrownInto(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns);
+					if (ShapedShade)
+					{
+						ThrowPlant(tree, width, height, workShapeTexels, workCanopyOwner, workCanopyTrees, ref workShapesThrown);
+					}
+					else
+					{
+						CastCrownInto(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns);
+					}
 				}
 			}
 			spreadSlice++;
@@ -1094,6 +1152,8 @@ namespace RimMandrake.CreatureBehaviors
 			float[] tc = castShade; castShade = workCastShade; workCastShade = tc;
 			float[] tcan = canopyShade; canopyShade = workCanopyShade; workCanopyShade = tcan;
 			int[] tow = canopyOwner; canopyOwner = workCanopyOwner; workCanopyOwner = tow;
+			byte[] tsh = shapeTexels; shapeTexels = workShapeTexels; workShapeTexels = tsh;
+			shapesThrown = workShapesThrown;
 			canopyTrees.Clear();
 			canopyTrees.AddRange(workCanopyTrees);
 			workCanopyTrees.Clear();
@@ -1145,6 +1205,8 @@ namespace RimMandrake.CreatureBehaviors
 			ResolveSun();
 			int width = map.Size.x;
 			int height = map.Size.z;
+			masksOwed = !RM_SilhouetteMasks.CanRead;
+			ClearShapes(ref shapeTexels, ref shapesThrown);
 			foreach (IntVec3 cell in map.AllCells)
 			{
 				int i = map.cellIndices.CellToIndex(cell);
@@ -1174,10 +1236,39 @@ namespace RimMandrake.CreatureBehaviors
 				}
 				if (tree != null)
 				{
-					CastCrownOf(tree, width, height);
+					if (ShapedShade)
+					{
+						ThrowPlant(tree, width, height, shapeTexels, canopyOwner, canopyTrees, ref shapesThrown);
+					}
+					else
+					{
+						CastCrownOf(tree, width, height);
+					}
 				}
 			}
 			FinishRecompute(width, height, n);
+		}
+
+		private int printedShapes;
+
+		/// <summary>Plants' shapes are thrown and RM_ShadeOverlay draws them (its shapesOn).</summary>
+		private bool PlantShapesDrawn => ShapedShade && RM_CreatureBehaviorsSettings.shadeGridEnabled && RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled
+			&& RM_CreatureBehaviorsSettings.canopyShadeStrength > 0f && (RM_CreatureBehaviorsSettings.renderedCrownShadows || DrawsRealShade);
+
+		/// <summary>The same for standing pieces.</summary>
+		private bool GearShapesDrawn => ShapedShade && RM_CreatureBehaviorsSettings.shadeGridEnabled && DrawsRealShade;
+
+		/// <summary>This thing's shadow is drawn as its own shape, so the game's box shadow is not printed under it.</summary>
+		public static bool ThrowsShape(Thing t)
+		{
+			bool plant = t is Plant;
+			if (t?.Map == null || !(plant ? IsShadeTree(t.def) : t.def.HasComp(typeof(RM_CompShadeGear))))
+			{
+				return false;
+			}
+			RM_MapComponent_ShadeGrid g = For(t.Map);
+			return g != null && (plant ? g.PlantShapesDrawn
+				: g.GearShapesDrawn && RM_ShadeGear.DepthOf(t, t.def.GetCompProperties<RM_CompProperties_ShadeGear>()) > 0f);
 		}
 
 		private void FinishRecompute(int width, int height, int n)
@@ -1196,6 +1287,11 @@ namespace RimMandrake.CreatureBehaviors
 					castShade[k] = mountainBand[k];
 				}
 				castNoCrowns[k] = castShade[k];
+			}
+			if (shapesThrown > 0)
+			{
+				RM_SilhouetteShade.CellMeans(shapeTexels, width * RM_SunHeatMath.DrawnTexelsPerCell, RM_SunHeatMath.DrawnTexelsPerCell,
+					canopyShade, width, height);
 			}
 			// The crowns join the cast layer by max: every shade consumer, the exposure and the overlay read them.
 			for (int k = 0; k < n; k++)
@@ -1328,12 +1424,25 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				System.Array.Clear(gearLeeShade, 0, gearLeeShade.Length);
 			}
+			gearShapesThrown = 0;
 			if (gearThings.Count == 0)
 			{
 				return;
 			}
 			int width = map.Size.x;
 			int height = map.Size.z;
+			bool shaped = ShapedShade;
+			if (shaped)
+			{
+				const int tpc = RM_SunHeatMath.DrawnTexelsPerCell;
+				ClearShapes(ref gearTexels, ref gearShapesThrown);
+				ThrowGear(width, height, false);
+				RM_SilhouetteShade.CellMeans(gearTexels, width * tpc, tpc, gearLeeShade, width, height);
+				if (ThrowGear(width, height, true))
+				{
+					RM_SilhouetteShade.CellMeans(gearTexels, width * tpc, tpc, gearShade, width, height);
+				}
+			}
 			List<Thing> gone = null;
 			foreach (Thing t in gearThings)
 			{
@@ -1344,9 +1453,9 @@ namespace RimMandrake.CreatureBehaviors
 				}
 				RM_CompProperties_ShadeGear p = t.def.GetCompProperties<RM_CompProperties_ShadeGear>();
 				float depth = RM_ShadeGear.DepthOf(t, p);
-				if (depth <= 0f)
+				if (depth <= 0f || shaped)
 				{
-					continue;
+					continue;	// shaped: ThrowGear laid it
 				}
 				CellRect r = t.OccupiedRect();
 				if (p.mode == RM_ShadeGearMode.footprint)
@@ -1405,14 +1514,10 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				return;
 			}
-			for (int k = 0; k < parasolTouched.Count; k++)
-			{
-				parasolShade[parasolTouched[k]] = 0f;
-			}
-			parasolTouched.Clear();
 			parasolWearers.Clear();
 			if (!RM_CreatureBehaviorsSettings.shadeGridEnabled || !RM_CreatureBehaviorsSettings.parasolShadeEnabled)
 			{
+				StampParasols();
 				return;
 			}
 			IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
@@ -1428,9 +1533,36 @@ namespace RimMandrake.CreatureBehaviors
 				{
 					continue;
 				}
-				float adjFactor = best.def.GetCompProperties<RM_CompProperties_ShadeGear>().adjacentFactor;
-				float adj = cover * adjFactor;
-				parasolWearers.Add(new RM_ParasolWearer(pawn, cover, adjFactor));
+				parasolWearers.Add(new RM_ParasolWearer(pawn, cover, best.def.GetCompProperties<RM_CompProperties_ShadeGear>().adjacentFactor));
+			}
+			StampParasols();
+		}
+
+		/// <summary>Lays each known wearer's shade on the next cell down-sun of where the wearer stands now.</summary>
+		private void StampParasols()
+		{
+			if (parasolShade == null)
+			{
+				return;
+			}
+			for (int k = 0; k < parasolTouched.Count; k++)
+			{
+				parasolShade[parasolTouched[k]] = 0f;
+			}
+			parasolTouched.Clear();
+			for (int k = 0; k < parasolWearers.Count; k++)
+			{
+				RM_ParasolWearer w = parasolWearers[k];
+				Pawn pawn = w.pawn;
+				if (pawn == null || !pawn.Spawned || pawn.Map != map)
+				{
+					continue;
+				}
+				if (w.positionAtRefresh != pawn.Position)
+				{
+					parasolWearers[k] = new RM_ParasolWearer(pawn, w.cover, w.adjacentFactor);
+				}
+				float adj = w.cover * w.adjacentFactor;
 				float dx, dz;
 				if (directional)
 				{
@@ -1634,7 +1766,10 @@ namespace RimMandrake.CreatureBehaviors
 				else if (thing is Plant plant && IsShadeTree(plant.def))
 				{
 					float h = RM_TreeCrown.Height(DrawnSizeNow(plant), RM_TreeCrownExtension.HeightFactorOf(plant.def));
-					best = Mathf.Max(best, h);
+					if (!ShapedShade)
+					{
+						best = Mathf.Max(best, h);	// the shape has its own trunk
+					}
 					if (h > bestTree)
 					{
 						bestTree = h;
@@ -1643,6 +1778,185 @@ namespace RimMandrake.CreatureBehaviors
 				}
 			}
 			return best;
+		}
+
+		/// <summary>His walk of 2026-12-24: shade in the shape of the thing that throws it: the setting is on and this map has
+		/// a sun to throw it. Without a sun direction the old disc and ring serve the shade-seeking animals.</summary>
+		public bool ShapedShade => directional && RM_CreatureBehaviorsSettings.shapedShadeEnabled;
+
+		/// <summary>The shapes' texels (row 0 = south, DrawnTexelsPerCell a cell), or null when nothing throws one: the drawer
+		/// draws exactly these, and a cell's shade is their mean.</summary>
+		public byte[] ShapeTexels => shapesThrown > 0 && ShapedShade ? shapeTexels : null;
+
+		public byte[] GearTexels => gearShapesThrown > 0 && ShapedShade ? gearTexels : null;
+
+		public int ShapesThrown => shapesThrown + gearShapesThrown;
+
+		/// <summary>A living giant's shadow: the picture of its body, laid down-sun from its feet. It stands castShadeHeight tall,
+		/// and never less than its picture is high.</summary>
+		public bool TryMovingShape(Thing t, float castHeight, float castDepth, out RM_SilCast c)
+		{
+			c = default(RM_SilCast);
+			if (!ShapedShade || !RM_SilhouetteMasks.CanRead || !(t is Pawn p) || !RM_SilhouetteMasks.TryPawn(p, out c))
+			{
+				return false;
+			}
+			float tall = (c.mask.v1 - c.mask.v0) * c.sizeZ;
+			RM_SilhouetteShade.Shear(sunShadowDir.x, sunShadowDir.y, sunLengthPerHeight, tall, Mathf.Max(1f, castHeight / Mathf.Max(0.1f, tall)),
+				RM_SilhouetteShade.DepthPerPicture, MaxCastCells, out c.kx, out c.kz, out c.flown);
+			c.depth = castDepth;
+			c.tip = RM_SilhouetteShade.TipShade;
+			return true;
+		}
+
+		private byte[] movingTexels;
+		private float[] movingCells;
+
+		private bool CastMovingShape(Thing t, RM_MovingCasterInfo info, float[] grid, int w, int h, out int minX, out int minZ, out int maxX, out int maxZ)
+		{
+			minX = minZ = maxX = maxZ = 0;
+			if (!TryMovingShape(t, info.height, info.depth, out RM_SilCast c))
+			{
+				return false;
+			}
+			float tall = (c.mask.v1 - c.mask.v0) * c.sizeZ, baseZ = c.quadZ + c.mask.v0 * c.sizeZ;
+			minX = Mathf.FloorToInt(c.quadX + Mathf.Min(0f, c.kx * tall)) - 1;
+			maxX = Mathf.CeilToInt(c.quadX + c.sizeX + Mathf.Max(0f, c.kx * tall)) + 1;
+			minZ = Mathf.FloorToInt(baseZ + Mathf.Min(0f, c.kz * tall)) - 1;
+			maxZ = Mathf.CeilToInt(baseZ + Mathf.Max(0f, c.kz * tall)) + 1;
+			const int tpc = RM_SunHeatMath.DrawnTexelsPerCell;
+			int bw = maxX - minX + 1, bh = maxZ - minZ + 1, n = bw * bh;
+			if (movingCells == null || movingCells.Length < n)
+			{
+				movingCells = new float[n];
+				movingTexels = new byte[n * tpc * tpc];
+			}
+			System.Array.Clear(movingCells, 0, n);
+			System.Array.Clear(movingTexels, 0, n * tpc * tpc);
+			RM_SilhouetteShade.Stamp(movingTexels, bw * tpc, bh * tpc, tpc, minX, minZ, c, null);
+			RM_SilhouetteShade.CellMeans(movingTexels, bw * tpc, tpc, movingCells, bw, bh);
+			int ox = minX, oz = minZ;
+			minX = Mathf.Max(0, minX); minZ = Mathf.Max(0, minZ); maxX = Mathf.Min(w - 1, maxX); maxZ = Mathf.Min(h - 1, maxZ);
+			if (minX > maxX || minZ > maxZ)
+			{
+				return false;
+			}
+			for (int z = minZ; z <= maxZ; z++)
+			{
+				for (int x = minX; x <= maxX; x++)
+				{
+					float s = movingCells[(z - oz) * bw + x - ox];
+					if (s > grid[z * w + x])
+					{
+						grid[z * w + x] = s;
+					}
+				}
+			}
+			return true;
+		}
+
+		private void ClearShapes(ref byte[] texels, ref int thrown)
+		{
+			thrown = 0;
+			if (!ShapedShade)
+			{
+				return;
+			}
+			int n = map.cellIndices.NumGridCells * RM_SunHeatMath.DrawnTexelsPerCell * RM_SunHeatMath.DrawnTexelsPerCell;
+			if (texels == null || texels.Length != n)
+			{
+				texels = new byte[n];
+			}
+			else
+			{
+				System.Array.Clear(texels, 0, n);
+			}
+		}
+
+		/// <summary>One plant's shadow: its own picture, laid down-sun from its foot.</summary>
+		private void ThrowPlant(Plant tree, int width, int height, byte[] texels, int[] owner, List<Plant> owners, ref int thrown)
+		{
+			if (!RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled || !RM_SilhouetteMasks.CanRead)
+			{
+				return;
+			}
+			float o = RM_SunHeatMath.CrownOpacity(RM_TreeCrownExtension.OpacityOf(tree.def), tree.LeaflessNow,
+				RM_TreeCrown.LeaflessFactor, RM_CreatureBehaviorsSettings.canopyShadeStrength);
+			if (o <= 0f || !RM_SilhouetteMasks.TryPlant(tree, out RM_SilCast c))
+			{
+				return;
+			}
+			RM_SilhouetteShade.Shear(sunShadowDir.x, sunShadowDir.y, sunLengthPerHeight, (c.mask.v1 - c.mask.v0) * c.sizeZ,
+				RM_TreeCrownExtension.HeightPerPictureOf(tree.def), RM_SilhouetteShade.DepthPerPicture, MaxCastCells,
+				out c.kx, out c.kz, out c.flown);
+			c.depth = o;
+			c.tip = RM_SilhouetteShade.TipShade;
+			c.id = owners.Count;
+			owners.Add(tree);
+			const int tpc = RM_SunHeatMath.DrawnTexelsPerCell;
+			int root = RM_SilhouetteShade.CellSum(texels, width * tpc, tpc, tree.Position.x, tree.Position.z);
+			if (RM_SilhouetteShade.Stamp(texels, width * tpc, height * tpc, tpc, 0, 0, c, owner) > 0)
+			{
+				thrown++;
+			}
+			// A tree never shades itself: its root cell is its own unless a neighbour's shadow lay there first, and darker.
+			int now = RM_SilhouetteShade.CellSum(texels, width * tpc, tpc, tree.Position.x, tree.Position.z);
+			if (now > 0 && root * 2 < now)
+			{
+				owner[map.cellIndices.CellToIndex(tree.Position)] = c.id;
+			}
+		}
+
+		/// <summary>Every standing piece with the shade comp (bones, wrecks, masts, tents, a skull to walk into): its own
+		/// picture, laid down-sun. Its picture leans over its own footprint and its top stands leeHeight tall. A piece that
+		/// covers its footprint (tent, skull) also shades the ground under its picture.</summary>
+		private bool ThrowGear(int width, int height, bool covers)
+		{
+			if (!RM_SilhouetteMasks.CanRead)
+			{
+				masksOwed = true;
+				return false;
+			}
+			const int tpc = RM_SunHeatMath.DrawnTexelsPerCell;
+			int before = gearShapesThrown;
+			foreach (Thing t in gearThings)
+			{
+				if (t == null || !t.Spawned || t.Map != map)
+				{
+					continue;
+				}
+				RM_CompProperties_ShadeGear p = t.def.GetCompProperties<RM_CompProperties_ShadeGear>();
+				float depth = RM_ShadeGear.DepthOf(t, p);
+				if (p.mode == RM_ShadeGearMode.footprint != covers || depth <= 0f || !RM_SilhouetteMasks.TryBuilding(t, out RM_SilCast c))
+				{
+					continue;
+				}
+				// The picture of a thing with ribs holds its own gaps: shapedDepth is the darkness behind the bone itself.
+				c.depth = p.shapedDepth > 0f ? p.shapedDepth : depth;
+				if (covers)
+				{
+					// under it, and swept down-sun as far as its height throws it
+					CellRect r = t.OccupiedRect();
+					RM_SilhouetteShade.FitCover(ref c, sunShadowDir.x, sunShadowDir.y, r.minX, r.minZ, r.Width, r.Height);
+					float reach = Mathf.Min(MaxCastCells, p.coverHeight * sunLengthPerHeight);
+					int steps = Mathf.Max(3, Mathf.CeilToInt(reach / 0.5f));		// copies never more than half a cell apart
+					Vector2 step = sunShadowDir.normalized * (reach / steps);
+					for (int k = 0; k <= steps; k++)
+					{
+						RM_SilhouetteShade.Stamp(gearTexels, width * tpc, height * tpc, tpc, 0, 0, c, null);
+						c.quadX += step.x; c.quadZ += step.y;
+					}
+					gearShapesThrown++;
+					continue;
+				}
+				c.tip = RM_SilhouetteShade.TipShade;
+				float tall = (c.mask.v1 - c.mask.v0) * c.sizeZ;
+				RM_SilhouetteShade.Shear(sunShadowDir.x, sunShadowDir.y, sunLengthPerHeight, tall, p.leeHeight / Mathf.Max(0.1f, tall),
+					Mathf.Clamp(t.OccupiedRect().Height / Mathf.Max(0.1f, tall), 0.3f, 1f), MaxCastCells, out c.kx, out c.kz, out c.flown);
+				RM_SilhouetteShade.Stamp(gearTexels, width * tpc, height * tpc, tpc, 0, 0, c, null);
+				gearShapesThrown++;
+			}
+			return gearShapesThrown > before;
 		}
 
 		private float RingShadeAt(IntVec3 cell)

@@ -34,9 +34,7 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
-    <tradeTags>
-      <li>ExoticMisc</li>
-    </tradeTags>
+    <tradeability>Sellable</tradeability>   <!-- SR-7: held back until the solar oven returns (0.2.0) -->
   </ThingDef>
 
 </Defs>

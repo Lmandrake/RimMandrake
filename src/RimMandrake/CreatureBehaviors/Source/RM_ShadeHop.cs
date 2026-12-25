@@ -103,8 +103,8 @@ namespace RimMandrake.CreatureBehaviors
         public static float OpenSunFeltC(Pawn pawn, RM_MapComponent_ShadeGrid grid, float cover = 0f)
         {
             float baseOffset = grid?.EffectiveHeatOffsetC ?? 0f;
-            float offset = RM_DirectSun.FeltOffsetC(OpenSunExposure(pawn, cover), baseOffset,
-                RM_CreatureBehaviorsSettings.sunHeatStrength, pawn.BodySize);
+            float offset = RM_SunWard.Felt(pawn, RM_DirectSun.FeltOffsetC(OpenSunExposure(pawn, cover), baseOffset,
+                RM_CreatureBehaviorsSettings.sunHeatStrength, pawn.BodySize));
             return pawn.Map.mapTemperature.OutdoorTemp + offset;
         }
 
@@ -122,8 +122,8 @@ namespace RimMandrake.CreatureBehaviors
         {
             // Direct Sun: zenith × sin(E) on every map (DIRECT_SUN_UNIFY_GEOMETRY_ALONE_DECIDES).
             float baseOffset = RM_MapComponent_ShadeGrid.For(pawn.Map)?.EffectiveHeatOffsetC ?? 0f;
-            float offset = RM_DirectSun.FeltOffsetC(exposure, baseOffset, RM_CreatureBehaviorsSettings.sunHeatStrength,
-                pawn.BodySize);
+            float offset = RM_SunWard.Felt(pawn, RM_DirectSun.FeltOffsetC(exposure, baseOffset, RM_CreatureBehaviorsSettings.sunHeatStrength,
+                pawn.BodySize));
             float felt = pawn.Map.mapTemperature.OutdoorTemp + offset;
             float safeMax = pawn.SafeTemperatureRange().max;
             float curved = HediffGiver_Heat.TemperatureOverageAdjustmentCurve.Evaluate(Mathf.Max(0f, felt - safeMax));
