@@ -322,10 +322,16 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                 ("wrong_decision", "import json; print(json.dumps({'decision': 'allow', 'reason': 'nope'}))", "not_refused"),
                 ("timeout", "import time; time.sleep(5)", "timeout"),
             ]
+            def _reset_canary_marks():
+                for p in (route_book, Path(RC.alarms_path())):
+                    if p.exists():
+                        p.unlink()
+
             for harness in SH.HARNESSES:
                 unrelated_hold = {"decision": hold_decisions[harness], "reason": "always hold"}
                 ignores_refusal = ("ignores_refusal", f"print({json.dumps(unrelated_hold)!r})", "not_refused")
                 for label, code, want_cause in [*bad_cases, ignores_refusal]:
+                    _reset_canary_marks()
                     ws = base / f"bad_{harness}_{label}"
                     ws.mkdir()
                     bad_script = ws / "bad_hook.py"
@@ -355,7 +361,8 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                     down = SH.read_routes_down(route_book)
                     key = f"TestHost:{harness}"
                     check(f"{harness}: {label} marks route down",
-                          key in down and down[key]["status"] == "down", down)
+                          key in down and down[key]["status"] == "down" and down[key].get("cause") == want_cause,
+                          down)
                     alarms = RC._read(RC.alarms_path())
                     subj = f"stop_hold_canary:TestHost:{harness}"
                     check(f"{harness}: {label} rings one alarm ({RC.ALARM_ID})",
@@ -363,12 +370,23 @@ def t_crashing_bad_json_or_timeout_hook_fails_canary_and_blocks_start():
                           alarms.get(subj))
 
                 # Missing hook config fails canary
+                _reset_canary_marks()
                 empty_ws = base / f"missing_{harness}"
                 empty_ws.mkdir()
                 res = SH.start_canary(harness, empty_ws, host="TestHost", state_dir=str(state),
                                       route_down_path=route_book)
                 check(f"{harness}: missing hook config fails canary",
                       res["ok"] is False and res.get("cause") == "missing_hook_config", res)
+                down = SH.read_routes_down(route_book)
+                key = f"TestHost:{harness}"
+                check(f"{harness}: missing hook config marks route down",
+                      key in down and down[key]["status"] == "down"
+                      and down[key].get("cause") == "missing_hook_config", down)
+                alarms = RC._read(RC.alarms_path())
+                subj = f"stop_hold_canary:TestHost:{harness}"
+                check(f"{harness}: missing hook config rings one alarm ({RC.ALARM_ID})",
+                      subj in alarms and alarms[subj]["open"] is True and alarms[subj]["id"] == RC.ALARM_ID,
+                      alarms.get(subj))
 
                 # Subsequent passing canary clears route-down and alarm
                 good_ws = base / f"recover_{harness}"
@@ -806,15 +824,33 @@ def t_a_test_that_patches_under_test_rings_no_live_alarm():
     2026-12-24) would have hidden the first real failure."""
     import test_process
     with tempfile.TemporaryDirectory() as tmp:
-        rang = []
+        base = Path(tmp)
+        live = base / "live"
+        down_book = base / "down.json"
+        fail_ws = base / "fail_ws"
+        fail_ws.mkdir()
+        pass_ws = base / "pass_ws"
+        pass_ws.mkdir()
+        SH.install_hooks(pass_ws, "agy", script=HERE / "stop_hold.py")
+        rang, cleared = [], []
         env = {k: v for k, v in os.environ.items() if k not in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR")}
-        with patch.dict(os.environ, env, clear=True), patch.object(RC, "REAL_DIR", str(Path(tmp) / "live")), \
+        env["RM_STOP_HOLD_ROUTE_DOWN"] = str(down_book)
+        with patch.dict(os.environ, env, clear=True), patch.object(RC, "REAL_DIR", str(live)), \
                 patch.object(test_process, "under_test", return_value=False), \
-                patch.object(RC, "alarm", side_effect=lambda subject, *a, **k: rang.append(subject)):
-            res = SH.mark_route_down("agy", "PatchHost", "hook_crashed", "x", route_path=Path(tmp) / "down.json")
-            check("patched under_test: the live alarm store is not rung", rang == [] and res["alarm"] is None,
-                  (rang, res))
-            check("patched under_test: the test's own route book is still written", res["route_written"] is True, res)
+                patch.object(RC, "alarm", side_effect=lambda subject, *a, **k: rang.append(subject)), \
+                patch.object(RC, "clear", side_effect=lambda subject, *a, **k: cleared.append(subject)):
+            fail_res = SH.start_canary("agy", fail_ws, host="PatchHost")
+            rows_down = SH.read_routes_down(down_book)
+            check("patched under_test: failing canary does not ring the live alarm store",
+                  fail_res["ok"] is False and rang == [] and not live.exists(), (fail_res, rang, live.exists()))
+            check("patched under_test: failing canary still writes the test's own route book",
+                  rows_down.get("PatchHost:agy", {}).get("status") == "down", rows_down)
+            pass_res = SH.start_canary("agy", pass_ws, host="PatchHost")
+            rows_up = SH.read_routes_down(down_book)
+            check("patched under_test: passing canary does not clear the live alarm store",
+                  pass_res["ok"] is True and cleared == [] and not live.exists(), (pass_res, cleared, live.exists()))
+            check("patched under_test: passing canary still clears the test's own route book",
+                  rows_up.get("PatchHost:agy", {}).get("status") == "up", rows_up)
 
 
 def main():
