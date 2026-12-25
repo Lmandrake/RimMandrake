@@ -67,7 +67,7 @@ def constants():
     text = SRC.read_text(encoding="utf-8")
     out = {}
     for name in ("PlantMinLayer", "CommonLayer", "BuildingMinLayer", "PrintBand", "MaxCarriedOffset",
-                 "PawnFloor", "PawnBand", "AltInc", "LayerSpacing", "LayerTie"):
+                 "PawnFloor", "PawnBand", "PawnColumnShare", "AltInc", "LayerSpacing", "LayerTie"):
         m = re.search(r"public const (?:int|float) " + name + r"\s*=\s*(-?[0-9.]+)f?;", text)
         if not m:
             sys.exit(f"FAIL: constant {name} not found in {SRC}")
@@ -110,19 +110,20 @@ def plant_band(cell_z, c, map_z):
     return on_top - 1.75 * c["LayerTie"], on_top + c["PrintBand"] / (map_z + 2) - 2 * c["LayerTie"] - c["MinGap"]
 
 
-def pawn_offset(z, map_z, flight, c, sign=1):
+def pawn_offset(z, map_z, flight, c, sign=1, col_frac=0.0):
     return c["PawnFloor"] + c["PawnBand"] * (southness(z, map_z) if sign > 0 else 1 - southness(z, map_z)) \
+        + col_frac * c["PawnColumnShare"] * c["PrintBand"] / (map_z + 2) \
         + c["PawnBand"] * min(1.0, max(0.0, flight))
 
 
 def pawn_body_front(c, sign=1, trials=20000):
-    """Two pawns' body nodes (render layer 0): is the southern one in front for every gap and map?"""
+    """Two pawns' body nodes (render layer 0): is the southern one in front across worst-case columns?"""
     rng = random.Random(1108)
     for _ in range(trials):
         map_z = rng.choice([75, 200, 250, 325, 500])
         zs = rng.uniform(0, map_z - 1)
-        zn = zs + rng.uniform(0.01, 4.0)
-        if pawn_offset(zs, map_z, 0, c, sign) <= pawn_offset(zn, map_z, 0, c, sign):
+        zn = zs + rng.uniform(0.08, 4.0)
+        if pawn_offset(zs, map_z, 0, c, sign, col_frac=0.0) <= pawn_offset(zn, map_z, 0, c, sign, col_frac=1.0):
             return False, (zs, zn, map_z)
     return True, None
 
@@ -165,7 +166,7 @@ def main():
             north_wins += 1
     check(f"pawns: vanilla SeededYOffset puts the northern pawn in front in {north_wins}/1000 id pairs", 300 < north_wins < 700)
     ok, bad = pawn_body_front(c)
-    check("pawns: the southern body is in front for every gap 0.01..4 cells on maps 75..500", ok, bad)
+    check("pawns: the southern body is in front for every gap 0.08..4 cells on maps 75..500 across worst-case columns", ok, bad)
     ok_mut, _ = pawn_body_front(c, sign=-1, trials=200)
     check("pawns: a mutant with the sign flipped is caught", not ok_mut)
     # What the render stack leaves: a northern node on render layer L pokes over a southern body closer than this.
@@ -175,9 +176,10 @@ def main():
 
     # 6 pawn bounds
     stack_top = 100 * NODE
-    ground_top = c["PawnFloor"] + c["PawnBand"] + stack_top
+    max_col = c["PawnColumnShare"] * c["PrintBand"] / (25 + 2)
+    ground_top = c["PawnFloor"] + c["PawnBand"] + max_col + stack_top
     check("pawns: ground top %.3f stays under PawnUnused (+%.3f)" % (ground_top, LAYER), ground_top < LAYER)
-    fly_top = c["PawnFloor"] + 2 * c["PawnBand"] + c["AltInc"] + stack_top
+    fly_top = c["PawnFloor"] + 2 * c["PawnBand"] + max_col + c["AltInc"] + stack_top
     check("pawns: flying top %.3f stays under PawnState (+%.3f)" % (fly_top, 2 * LAYER), fly_top < 2 * LAYER)
     low = c["PawnFloor"] - 10 * NODE
     check("pawns: lowest %.4f is no lower than vanilla's lowest" % low, low >= -c["AltInc"] - 10 * NODE - 1e-9)

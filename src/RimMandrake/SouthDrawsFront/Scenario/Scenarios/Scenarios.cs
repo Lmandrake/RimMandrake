@@ -542,13 +542,26 @@ public static partial class Scenarios
             return p;
         }
 
+        static bool PointInTri(float px, float pz, Vector3 a, Vector3 b, Vector3 c)
+        {
+            float d1 = (px - b.x) * (a.z - b.z) - (a.x - b.x) * (pz - b.z);
+            float d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z);
+            float d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z);
+            bool hasNeg = d1 < 0f || d2 < 0f || d3 < 0f, hasPos = d1 > 0f || d2 > 0f || d3 > 0f;
+            return !(hasNeg && hasPos);
+        }
+
         float CopyAt(float px, float pz)
         {
             float top = 0f;
             foreach (var (mesh, mat) in Graphics.Drawn)
-                for (int v = 0; mat == treeMat && v < mesh.Verts.Count; v += 4)
-                    if (mesh.Verts[v].x < px && mesh.Verts[v + 2].x > px && mesh.Verts[v].z < pz && mesh.Verts[v + 2].z > pz)
-                        top = Math.Max(top, mesh.Verts[v].y);
+                if (mat == treeMat || mat.name == "tree copy")
+                    for (int t = 0; t + 2 < mesh.Tris.Count; t += 3)
+                    {
+                        Vector3 a = mesh.Verts[mesh.Tris[t]], b = mesh.Verts[mesh.Tris[t + 1]], c = mesh.Verts[mesh.Tris[t + 2]];
+                        if (PointInTri(px, pz, a, b, c))
+                            top = Math.Max(top, a.y);
+                    }
             return top;
         }
 
@@ -572,11 +585,7 @@ public static partial class Scenarios
                 for (int t = 0; t + 2 < mesh.Tris.Count; t += 3)
                 {
                     Vector3 a = mesh.Verts[mesh.Tris[t]], b = mesh.Verts[mesh.Tris[t + 1]], c = mesh.Verts[mesh.Tris[t + 2]];
-                    float d1 = (px - b.x) * (a.z - b.z) - (a.x - b.x) * (pz - b.z);
-                    float d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z);
-                    float d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z);
-                    bool hasNeg = d1 < 0f || d2 < 0f || d3 < 0f, hasPos = d1 > 0f || d2 > 0f || d3 > 0f;
-                    if (!(hasNeg && hasPos) && (hiddenToo || a.y > CopyAt(px, pz)))   // a copy in front hides the veil under it
+                    if (PointInTri(px, pz, a, b, c) && (hiddenToo || a.y > CopyAt(px, pz)))   // a copy in front hides the veil under it
                         hits++;
                 }
             }
