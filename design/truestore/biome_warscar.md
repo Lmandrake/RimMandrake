@@ -30,9 +30,23 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the wall panels in the old tongue and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay). [OFF:76]
 - Stays: the reaction pools in four phases, as scenery and danger; repair of an old-line turret; the aerosol screen, which a crew can build; the deserter that walks in; visiting vozzik; the scar roach; the rimclaw; the lacquered cloak; the stench of the bileworm. [OFF:77] [OFF:79]
 
-## Proposed: the Last Day, written on a drill
+## Proposed: the Line (the third pass of 2026-12-24)
 
-- PROPOSED (the deep pass of 2026-12-23): two hands made this ground, and both were the defence's. The garrison built to a drill: one plan, repeated at even steps, all of it facing out. The great guns far behind the line struck to a rule: stroke after stroke on their own works, as each was lost, for one day. A player who learns the drill knows what should stand at any step, and one who learns the strokes knows what happened there and when; where the two disagree, something is in the ground. No text names the enemy. [DEEP:44-48] [DEEP:40]
+- PROPOSED (the third pass of 2026-12-24, on his words of that day that the Warscar is a biome and that the enemy is the Assailants): the Warscar is the Line, one ring of embankment round the Rust Cathedral; the belt of tiles on the world map is that ring, and on every tile a stretch of it crosses the map from edge to edge. [THIRD:33-35]
+- PROPOSED (the same pass): white is the flesh and bronze is the builders. The battle flesh lies where it died as white frame, sewn hide and casts; the line between white and bronze on the ground is the front as it stood when both sides died. [THIRD:36-39]
+- PROPOSED (the same pass): six kinds of battle flesh lie here, each the equal of one war machine, and each follows the four rules that a player has seen on a small flesh beast in an ancient danger. [THIRD:43-45]
+- PROPOSED (the same pass): in the open everything of the flesh is dead and white; where the sun never reached, the stain is still rust-red; nothing of it lives on the surface. [THIRD:46-47]
+- The earlier proposal of 2026-12-23 ("the Last Day, written on a drill") said that both hands on this ground were the defence's and that the line fell in one day. His words of 2026-12-24 void those parts: the flesh took the embankments. [SAID:1659]
+
+## Facts that builders asked for and did not find (taken in on 2026-12-24 by the run that designed the biome)
+
+- On the export of the world map (not the live planet) the Warscar is 90 tiles in 3 patches round the Rust Cathedral: 58, 16 and 16. [THIRD:60]
+- Of those tiles 12 are flat, 31 have small hills and 47 have large hills. [THIRD:62]
+- In the belt 19 tiles touch only the Cathedral side, 46 only the outside, 13 neither, and 12 both. [THIRD:65]
+- PROPOSED (the old Warscar sheet's truth ladder, carried over on 2026-11-28; no words of his were found for it): here the machine that is now the Rust Cathedral used every weapon that it had (nuclear, toxic, and its own biological variants) against the Assailants in one last great defence, and failed. [CARRIED:16-19]
+- PROPOSED (the same ladder): the Sentinels are the survivors: units that were in the wrong place at the wrong time to help. They guard their builders' graves and their god's deathbed. [CARRIED:27-29]
+- PROPOSED (the same ladder): the machine next door is for ever incomplete, and it oozes poisons and "depressed nuclear sighs" onto this land. [CARRIED:31-33]
+- PROPOSED (the same ladder): scaria is the builders' invention, a weapon of madness meant to turn the Assailants on each other. It did not. It hurts the ecosystem to this day. [CARRIED:36-38]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -49,7 +63,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
-| DEEP | `/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| THIRD | `/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md` |
+| CARRIED | `design/concepts/Warscar/old_text_carried_2026-11-28.md` |

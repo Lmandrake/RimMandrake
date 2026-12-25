@@ -25,6 +25,12 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
+- On the night side the weapon's forms are its "spore forms": hardened for siege, building and vehicle attack, not the fleshy infectious forms of the warm sides. They emerge after thawing or on a trigger. [REMNANTS:29-31]
+- There it is "A semi-live version of the weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized behavior far from the dayside". [REMNANTS:32-34]
+- Every interaction with the Assailants taught them to adapt and evolve, and to become more efficient at destroying those who studied them. [REMNANTS:39-41]
+- The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]
+- The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]
+- In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:242-246]
 - The red slime of the Contagion is a living remnant of the weapon. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]
 - Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:57-58]
 - The game shows what the slime does and never says that it is a weapon. [HIST:58-59]
@@ -112,3 +118,5 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
 | LEGACY | `design/Jawa/worldbuilding/rakatan_legacy_index.md` |
 | LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| REMNANTS | `design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` |
+| DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |

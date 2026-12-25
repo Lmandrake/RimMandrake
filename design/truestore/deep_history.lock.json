@@ -257,6 +257,92 @@
    }
   },
   {
+   "statement": "On the night side the weapon's forms are its \"spore forms\": hardened for siege, building and vehicle attack, not the fleshy infectious forms of the warm sides. They emerge after thawing or on a trigger. [REMNANTS:29-31]",
+   "sources": {
+    "REMNANTS:29-31": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "  who no longer exists). 🔴 Owner, 2026-09-06: these are the weapon's **\"spore forms\" —",
+      "  hardened for siege, building and vehicle attack**, not the fleshy infectious forms of",
+      "  the warm sides; they emerge **after thawing or on trigger** (explosive release at"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There it is \"A semi-live version of the weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized behavior far from the dayside\". [REMNANTS:32-34]",
+   "sources": {
+    "REMNANTS:32-34": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "  proximity from stored energy — the ice's own butane chemistry). *Mining is warming.* *\"A semi-live version of the",
+      "  weapon slowly operating on the frozen darkside, showing its complex, alien, weaponized",
+      "  behavior far from the dayside\"* (owner)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every interaction with the Assailants taught them to adapt and evolve, and to become more efficient at destroying those who studied them. [REMNANTS:39-41]",
+   "sources": {
+    "REMNANTS:39-41": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "🔑 **Mutual learning, mutual destruction** (owner, 2026-09-06, `the_propane_lakes.md` §3):",
+      "every interaction with the Assailants taught them to adapt and evolve to become more",
+      "efficient at destroying their studiers. The war lab beneath the propane lake — built to"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]",
+   "sources": {
+    "REMNANTS:55-56": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "2. **The Horrors become a RAIDING faction, not a settlement faction** — no bases, no",
+      "   settlements on the world. Players who land on the night side *encounter* them: the"
+     ]
+    },
+    "REMNANTS:60-62": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "3. **Horror lairs belong in nightside dungeons** — hives, dens, burrows, the sinkhole into",
+      "   the cave network, the molting crysalises, the mite-nest larders: injected onto",
+      "   nightside map tiles as Inhabited objects and dungeon templates (`fall_line.md`"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]",
+   "sources": {
+    "REMNANTS:69-70": {
+     "file": "design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md",
+     "text": [
+      "5. **The Rust Cathedral hates it** (owner): a mechanoid cathedral and a biological weapon",
+      "   in frenzy are natural enemies. ⚠️ MEASURED: the Overdrive sits **45.5° of arc** from"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:242-246]",
+   "sources": {
+    "DUNGEONS:242-246": {
+     "file": "design/Jawa/worldbuilding/dungeons_arc_spec.md",
+     "text": [
+      "**Guardian register split** (owner ruling point 3): Anomaly fleshmass/entity",
+      "toolbox = the body-horror core; **ONE sickly-pale reskin pass** over the",
+      "Geonosian living turrets (thornspitter/worm/vilelobber) = the Assailant's OWN",
+      "emplacements, visually distinct from the Hive so a player never confuses",
+      "Assailant guardians with ordinary Geonosian ones. The reskin pass itself is"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The red slime of the Contagion is a living remnant of the weapon. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]",
    "sources": {
     "HIST:52-55": {
