@@ -7,7 +7,7 @@ on the same lane that had deployed the same mods from the same source: 3477 of 9
 
 The memo is ONE file (TESTQ_HOME/deploy_memo.json), the last job's entry:
   key  - mods deployed (after composed-folding), the git tree id of each mod's source directory at the job's source_sha
-         (the whole fold for a composed target), the blob id of deploy_custom_mods.py;
+         (the whole fold for a composed target), the blob id of deploy_custom_mods.py, and prune=True;
   sig  - a signature of the GAME's copy: every file's (relative path, size, mtime_ns) under each deployed mod folder;
   mods - the attest record (dll_sha256, defs_sha256, files) the previous attest computed from those very files.
 A hit needs the key AND the signature equal. Anything else - a different mod, a commit that touched a mod's source, a
@@ -70,7 +70,7 @@ def key_for(S, clone, sha, mods, src_root):
     tool = _git(clone, "rev-parse", "%s:%s" % (sha, DEPLOY_TOOL))
     if not tool:
         return None
-    return {"mods": names, "trees": trees, "deploy_tool": tool}
+    return {"mods": names, "trees": trees, "deploy_tool": tool, "prune": True}
 
 
 def game_sig(mods_dir, names):

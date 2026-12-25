@@ -1347,9 +1347,12 @@ class Attempt:
             return (rc == 0 or self.fail("INVALID", "DEPLOY", "deploy failed: " + tail)) and self.companion()
         if self.memo_hit(mods):
             return self.companion()
-        # a folded source (Pyrelands) or the composed target (RimMandrake.Biomes) is `--compose biomes`, never `--mod`
+        # a folded source (Pyrelands) or the composed target (RimMandrake.Biomes) is `--compose biomes`, never `--mod`.
+        # HARNESS_REPAIR_CAUSE_4E52E202_4: testq workers hold no hand-edits to --pull, while HanSolo runs on the same
+        # machine deploy newer versions (e.g. FlowWorks 0.3.0) with XMLs never tracked in RimMandrake git history.
+        # Pass --prune on both plan (def guard) and --apply so unheld foreign files never stay beside origin/main's DLL.
         args = " ".join(f + " " + shlex.quote(v) for f, v in S.deploy_flags(mods, os.path.join(RUNNER, "src")))
-        plan = "python3 src/RimMandrake/Utils/deploy_custom_mods.py " + args
+        plan = "python3 src/RimMandrake/Utils/deploy_custom_mods.py " + args + " --prune"
         rc, _ = self.sh(plan + " > %s 2>&1" % shlex.quote(os.path.join(self.d, "deploy_plan.txt")), timeout=10800)  # budget: class=deploy
         if rc == 0:
             self.say("deploy: no drift, game kept")
@@ -2173,10 +2176,10 @@ class Attempt:
                     tail[-80:]))
             # the first REFUSED or exception line leads: the tail alone cut Graffiti's `REFUSED  validated must-show
             # lines ...` off, and its deaths read UNKNOWN (RIMMANDRAKE_KEEP_STEVE_PLAYER_LOG_PER_ATTEMPT_SEVENTEEN_BLIND)
-            first = FIRST_CAUSE_RE.search(text)
+            first = first_cause_line(text)
             return self.fail("INVALID", "HARNESS", "modcheck exit %s and no sheet JSON: %s%s"
                              % (self.res["modcheck_exit"],
-                                "first: %s ... " % first.group(0).strip()[:160] if first else "",
+                                "first: %s ... " % first[:160] if first else "",
                                 tail[-(300 - 180 if first else 300):]))
         rows = S.rows_from_summary(data.get("summary") or {})
         if self.job.get("situational"):
@@ -2306,6 +2309,25 @@ def fresh_pid_line(text):
 
 
 FIRST_CAUSE_RE = re.compile(r"^.*(?:\bREFUSED\b|Traceback|Exception|Error:).*$", re.M)
+
+
+def first_cause_line(text):
+    """First REFUSED or exception line for a no-sheet note. When FIRST_CAUSE_RE hits the bare
+    'Traceback (most recent call last):' header, advance to its closing non-indented exception line so atexit
+    telemetry lines do not hide the real cause from invalid_class.classify; fall back to the header if truncated."""
+    m = FIRST_CAUSE_RE.search(text or "")
+    if not m:
+        return None
+    line = m.group(0).strip()
+    if not line.startswith("Traceback (most recent call last):"):
+        return line
+    for raw in (text or "")[m.end():].splitlines():
+        if not raw or raw[0] in (" ", "\t"):
+            continue
+        s = raw.strip()
+        if s and not s.startswith("["):
+            return s
+    return line
 
 
 def refused_line(text):

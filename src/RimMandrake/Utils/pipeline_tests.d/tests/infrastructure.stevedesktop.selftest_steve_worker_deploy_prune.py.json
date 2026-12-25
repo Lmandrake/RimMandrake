@@ -1,0 +1,11 @@
+{
+  "test": "infrastructure/stevedesktop/selftest_steve_worker_deploy_prune.py",
+  "seconds": 30,
+  "inputs": [
+    "infrastructure/stevedesktop/worker.py",
+    "infrastructure/stevedesktop/deploy_memo.py",
+    "src/RimMandrake/Utils/deploy_custom_mods.py",
+    "infrastructure/stevedesktop/selftest_steve_worker_deploy_prune.py"
+  ],
+  "_why": "HARNESS_REPAIR_CAUSE_4E52E202_4: verify worker deploy prunes foreign game-only files, invalidates pre-prune deploy_memo, and surfaces closing traceback exceptions"
+}
