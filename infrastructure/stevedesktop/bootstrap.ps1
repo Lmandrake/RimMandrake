@@ -540,6 +540,8 @@ function Register-SeatsWatchTask {
     # --shutdown) lost the keepalive, the ssh door and both seats until a Windows restart (2026-11-01, 16:02Z to 16:43Z).
     # Every 5 min: put the keepalive back, then hand a missing seat to \Claude Fleet. Steps aside during a boot, a
     # running Fleet, or an export or import, which own the distro. Log: seats_watch.log, actions only.
+    # A look that failed is no missing seat: read so by its exit code, it started the Fleet 216 times and left 30 dead
+    # terminal tabs, each with its own wsl.exe, on a machine whose WSL calls already timed out (2026-12-24).
     $ps = Join-Path $Root 'seats_watch.ps1'
     $vbs = Join-Path $Root 'seats_watch.vbs'
     $psText = @'
@@ -554,8 +556,9 @@ if (-not ($wsl -match 'sleep infinity')) {
     Start-ScheduledTask -TaskName 'WSL Keepalive'
     Start-Sleep -Seconds 10
 }
-& wsl.exe -d Ubuntu -u mandrake --exec bash -c 'tmux has-session -t seat-server && tmux has-session -t seat-runner' *> $null
-if ($LASTEXITCODE -eq 0) { exit 0 }
+# Only WSL's own word counts: a call that never reached WSL (accept4 failed 110) also ends with exit 1.
+$said = @(& wsl.exe -d Ubuntu -u mandrake --exec bash -c 'tmux has-session -t seat-server && tmux has-session -t seat-runner && echo seats_up || echo seat_missing' 2>$null) -join ' '
+if ($said -notmatch 'seat_missing') { exit 0 }
 Say 'a seat is missing: starting \Claude Fleet'
 Start-ScheduledTask -TaskName 'Claude Fleet'
 '@
