@@ -1,0 +1,1 @@
+On Guardian a WSL call to Windows can hang for ever as well as fail with accept4 failed 110: two one-line powershell.exe and dotnet.exe calls of fresh readers stood 19 and 20 minutes doing nothing. A reader or run that is silent there: look for a powershell.exe or dotnet.exe child older than its work, and end that child only; the run then goes on.

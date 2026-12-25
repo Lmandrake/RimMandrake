@@ -1,0 +1,1 @@
+A mod folder new to src/ whose C# namespace is not RimMandrake/RimStarWars/RimUtinni must be added to OWN_NAMESPACES in modcheck/launch_gate.py in the same landing: ./publish deferred that check, and the tip check ejected Shared Work Spots 12 minutes after PUBLISHED. Run the checks that ./publish names as DEFERRED before you report a landing.
