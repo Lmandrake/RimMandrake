@@ -381,11 +381,18 @@ def t_a_read_with_wait_never_retries_a_mod_off_the_advancing_list():
     advancing list) looped 55 minutes, every try refused by the same rule. A reader with no room beside it is still waited for."""
     f = FR()
     rule = "NOT ADVANCING: Stillsand is not on the advancing list"
+    non_retried = (f.beside.Stopped, f.beside.PacketTooLarge, f.beside.UnstampedRepair)
     every = f.no_reader(["Codex: " + rule, "Gemini: " + rule, "Claude: " + rule])
     assert isinstance(every, f.beside.Stopped) and rule in str(every), "all three refused by the rule is a stop: %r" % every
-    room = f.no_reader(["Codex: no room above its line", "Gemini: " + rule, "Claude: " + rule])
-    assert not isinstance(room, f.beside.Stopped), "a reader with no room is waited for: %r" % room
-    assert not isinstance(f.no_reader([]), f.beside.Stopped), "no cause at all is no stop"
+    for causes in (
+        ["Codex: no room above its line", "Gemini: " + rule, "Claude: " + rule],
+        ["Codex: " + rule, "Gemini: no room above its line", "Claude: " + rule],
+        [],
+    ):
+        err = f.no_reader(causes)
+        assert isinstance(err, f.beside.CouldNotLook) and not isinstance(err, non_retried), (
+            "must remain a retriable CouldNotLook for %r: %r" % (causes, err)
+        )
 
 
 def main():
