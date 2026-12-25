@@ -1706,3 +1706,4 @@
 {"at": "2026-12-25T06:27:35Z", "eid": "S20261225T062735Z-a3f3", "ev": "said", "host": "Archmagi", "key": "S20261225T062735Z-a3f3", "session": "d830b415-1ed7-486c-93a8-a47ffea8c512", "source": "typed", "words": "I can't do any more walks tonight, release the walks for now."}
 {"at": "2026-12-25T06:31:16Z", "by": "BENCH", "eid": "S20261225T062726Z-71f5-a", "ev": "answered", "key": "S20261225T062726Z-71f5", "why": ""}
 {"at": "2026-12-25T06:31:24Z", "by": "BENCH", "eid": "S20261225T062735Z-a3f3-a", "ev": "answered", "key": "S20261225T062735Z-a3f3", "why": ""}
+{"at": "2026-12-25T06:38:43Z", "by": "detached_helper launch --said", "eid": "S20261225T054239Z-d41d-b-bad4f0", "ev": "bind", "key": "S20261225T054239Z-d41d", "to": ["unit:rm-detached-bench-rimmandrake-draft-the-text-rewrite-of-ho-1798180665", "item:RIMMANDRAKE_DRAFT_THE_TEXT_REWRITE_OF_HOLDFASTS_AND_ITS_GROUP"]}
