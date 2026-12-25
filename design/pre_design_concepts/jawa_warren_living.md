@@ -30,6 +30,10 @@ The picture: `design/pre_design_concepts/pictures/jawa_trading_cloth_fan_ai_pict
 "A possible image of dense workspace with many jawa huddled around a round table to eat or work. They seem to need much less space than people, so large space would be a luxury or even somewhat daunting unless the thing you're working on is large. But large spaces are understandable to meet larger races for trade. In the back there is some kind of green alien that would likely be a slave or a visitor participating in trade. Dense storage portrayed again on shelves this time and racks along all the walls. They dwell within their warehouse, their workspace, mingling all together. A different mentality and aesthetic need."
 The picture: `design/pre_design_concepts/pictures/jawa_round_table_workshop_fan_ai_picture.png` (AI-made fan art: a source of the idea, never a canon reference).
 
+## His sixth message (Dec 25 2026, 12:42 PM PST)
+"the quintessential Jawa image of disassembling a found droid in the field to carry it back rather than try to make it operational there. Useful for imagery for droid parts and the bronze rusted background of their typical technology."
+The picture: `design/pre_design_concepts/pictures/jawa_field_disassembly_fan_ai_picture.png` (AI-made fan art: he names it useful for droid parts and for the rusted bronze; it is no canon reference for the Jawa body).
+
 ## Lore found the same day (web search; the book itself was not read)
 - "Only a small amount of the crawler was used for the crew, and Jawas often slept six in a cabin the size of an average humanoid's closet": the article Digger crawler of Wookieepedia, as a search gave it. The article's footnotes cite the book *Star Wars: Complete Cross-Sections*. Legends, not current canon.
 - The same article: half of a clan stays in its village or desert fortress, and half lives in the sandcrawler.
