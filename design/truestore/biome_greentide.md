@@ -40,6 +40,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - On the milder ground the shade of the great trees keeps a crew alive with no coolers. On the hottest ground living needs active cooling. [CARDC:3]
 - Deep mud is half hidden. The clue is the bare bank, which a careful player learns. [CARDD:2]
 - The steam of the Roil is thin threads. The floor stays in sight. [CARDD:3]
+- A room in the living wood of the great tree is cut, and its cut faces are painted with a toxin; that keeps the room open. Fire does not do it: "Burning won't work. But cutting and painting with a toxin does as the lore of the place says." [WILDWORDS:13]
 
 ## Keys
 
@@ -50,6 +51,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Greentide/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md` |
+| WILDWORDS | `/home/mandrake/hansolo/concepts/Wildsteam/WORDS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261222T225157Z_owner_card_answer_heat_and_shade.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md` |
 | CARDC | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md` |

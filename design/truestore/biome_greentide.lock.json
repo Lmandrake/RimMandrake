@@ -309,6 +309,17 @@
      ]
     }
    }
+  },
+  {
+   "statement": "A room in the living wood of the great tree is cut, and its cut faces are painted with a toxin; that keeps the room open. Fire does not do it: \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\" [WILDWORDS:13]",
+   "sources": {
+    "WILDWORDS:13": {
+     "file": "/home/mandrake/hansolo/concepts/Wildsteam/WORDS.md",
+     "text": [
+      "  \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\""
+     ]
+    }
+   }
   }
  ]
 }
