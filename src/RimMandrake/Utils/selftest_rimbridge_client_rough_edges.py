@@ -407,24 +407,42 @@ def defect7():
 def a_call_refused_while_a_new_game_is_not_seen_yet_is_sent_again():
     early = {"success": False, "refused": True, "error": "REFUSED in the CAMPAIGN profile: loaded save unknown (the TPS lifecycle "
              "has not entered this game (still loading, or the sampler faulted))"}
-    good, real, keep = [], C.time.sleep, C.NEW_GAME_S
+    def wrapped(d):
+        return {"content": [{"type": "text", "text": json.dumps(d)}]}
+    good, real_sleep, real_time, keep = [], C.time.sleep, C.time.time, C.NEW_GAME_S
+    now = [real_time()]
     slept = []
-    C.time.sleep = slept.append
+
+    def fake_sleep(s):
+        slept.append(s)
+        now[0] += s
+
+    C.time.sleep = fake_sleep
+    C.time.time = lambda: now[0]
     try:
         for replies, want, sent, label in (
                 ([early, early, {"success": True}], True, 3, "the answer of the third try comes back"),
+                ([wrapped(early), wrapped({"success": True})], True, 2, "an MCP-wrapped refusal is also sent again"),
                 ([dict(early, error="REFUSED in the CAMPAIGN profile: a listed canonical save")], False, 1, "another refusal stands at once"),
                 ([dict(early, refused=False)], False, 1, "a failed call that ran is never sent again")):
+            slept.clear()
             b, n = bridge(None), []
             b._request = lambda method, params=None: (n.append(1), replies[min(len(n), len(replies)) - 1])[1]
             out = b.call("jawa/map_info", check=False)
-            good.append(case("8: " + label, out.get("success") is want and len(n) == sent, (out, len(n))))
-        C.NEW_GAME_S = 0
+            inner = C._reply_dict(out)[0]
+            good.append(case("8: " + label,
+                             inner.get("success") is want and len(n) == sent and len(slept) == sent - 1 and all(s > 0 for s in slept),
+                             (out, len(n), list(slept))))
+        slept.clear()
+        C.NEW_GAME_S = 2.5
         b, n = bridge(None), []
-        b._request = lambda method, params=None: (n.append(1), early)[1]
-        good.append(case("8: a companion that never sees the game gives its refusal back", b.call("jawa/map_info", check=False) == early and len(n) == 1))
+        b._request = lambda method, params=None: (n.append(1), early if len(n) <= 20 else {"success": False, "error": "runaway"})[1]
+        out = b.call("jawa/map_info", check=False)
+        good.append(case("8: a companion that never sees the game gives its refusal back after retrying",
+                         out == early and 1 < len(n) <= 20 and len(slept) == len(n) - 1 and sum(slept) >= C.NEW_GAME_S,
+                         (out, len(n), list(slept))))
     finally:
-        C.time.sleep, C.NEW_GAME_S = real, keep
+        C.time.sleep, C.time.time, C.NEW_GAME_S = real_sleep, real_time, keep
     return good
 
 
