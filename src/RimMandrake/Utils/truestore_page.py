@@ -173,12 +173,20 @@ def repairs_before(page, root, cache):
     return rows
 
 
+def statement_body(text):
+    """-> statement prose without `[KEY:line]` pointers, so fixing one pointer on a line keeps the rest watched."""
+    return POINTER.sub("", text).strip()
+
+
 def pinned_sources(page):
-    """-> {statement: {pointer name: source}} of the lock; {} when the page has no lock that reads (repairs_before tells)."""
+    """-> {statement body: {pointer name: source}} of the lock; {} when the page has no lock that reads (repairs_before tells)."""
     try:
         with open(lock_path(page), encoding="utf-8") as f:
-            return {row["statement"]: row["sources"] for row in json.load(f)["statements"]}
-    except (OSError, ValueError, KeyError, TypeError):
+            held = {}
+            for row in json.load(f)["statements"]:
+                held.setdefault(statement_body(row["statement"]), {}).update(row["sources"])
+            return held
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
 
 
@@ -189,20 +197,30 @@ def pin(page, root=REPO):
     for number, text, pointers in statements:
         if not pointers:
             raise CouldNotLook("page line %d cites nothing: %s" % (number, text))
-        sources = {}
+        resolved = []
         for pointer in pointers:
             try:
-                sources[name(pointer)] = {"file": keys.get(pointer[0]), "text": cited(root, keys, pointer, cache)[1]}
+                resolved.append((pointer, cited(root, keys, pointer, cache)[1], None))
             except LookupError as error:
-                raise CouldNotLook("page line %d, %s: %s" % (number, name(pointer), error)) from error
-            if not any(line.strip() for line in sources[name(pointer)]["text"]):
-                raise CouldNotLook("page line %d, %s: the cited line is empty" % (number, name(pointer)))
-            was = (held.get(text, {}).get(name(pointer)) or {}).get("text")
-            if was and was != sources[name(pointer)]["text"]:
-                at = moved_to(cache[keys[pointer[0]]], was)
+                resolved.append((pointer, None, error))
+        prev = held.get(statement_body(text), {})
+        new_texts = {(keys.get(pointer[0]), tuple(now)) for pointer, now, _ in resolved if now is not None}
+        sources = {}
+        for pointer, now, error in resolved:
+            src_file = keys.get(pointer[0])
+            was_src = prev.get(name(pointer)) or {}
+            was = was_src.get("text")
+            if was and was_src.get("file") == src_file and was != now and (src_file, tuple(was)) not in new_texts:
+                source = cache.get(src_file)
+                at = moved_to(source, was) if source else None
                 if at:
                     raise CouldNotLook("page line %d, %s: its text moved. REPAIR: write [%s] on the page, then pin again" % (
                         number, name(pointer), name((pointer[0], at, at + len(was) - 1))))
+            if error is not None:
+                raise CouldNotLook("page line %d, %s: %s" % (number, name(pointer), error)) from error
+            if not any(line.strip() for line in now):
+                raise CouldNotLook("page line %d, %s: the cited line is empty" % (number, name(pointer)))
+            sources[name(pointer)] = {"file": src_file, "text": now}
         out.append({"statement": text, "sources": sources})
     repairs = repairs_before(page, root, cache)
     with open(lock_path(page), "w", encoding="utf-8") as f:

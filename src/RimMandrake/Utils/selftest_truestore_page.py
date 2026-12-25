@@ -95,9 +95,41 @@ class CanonPage(unittest.TestCase):
         self.assertIn("LORE:3", out)
         with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
             self.assertEqual(f.read(), before)
+        # Fixing line 3 and only the first moved pointer on line 4 must still refuse the stale [LORE:2] on line 4
+        partial = PAGE.replace("- The clan has six founders. [LORE:2]", "- The clan has six founders. [LORE:3]").replace(
+            "[LORE:3-4]", "[LORE:4-5]")
+        self.write_page(partial)
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 2, out)
+        self.assertIn("LORE:3", out)
+        with open(truestore_page.lock_path(self.page), encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
         self.write_page(PAGE.replace("[LORE:3-4]", "[LORE:4-5]").replace("[LORE:2]", "[LORE:3]"))
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
         self.assertIn("0 red, 0 moved", self.run_tool("check")[1])
+
+    def test_a_pin_of_a_line_that_moved_off_blank_or_past_eof_names_its_new_place(self):
+        # Moving onto a blank line at the old line number still gives the moved pointer
+        self.write_lore([LORE[0], ""] + LORE[1:])
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 2, out)
+        self.assertIn("LORE:3", out)
+        # Moving up so the old line number is past EOF still gives the moved pointer
+        self.write_lore(LORE)
+        self.write_page(PAGE.replace("[LORE:3-4] [LORE:2]", "[LORE:5]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        self.write_lore(LORE[1:])
+        self.write_page(PAGE.replace("[LORE:3-4] [LORE:2]", "[LORE:5]").replace("[LORE:2]", "[LORE:1]"))
+        code, out = self.run_tool("pin", self.page)
+        self.assertEqual(code, 2, out)
+        self.assertIn("LORE:4", out)
+        # Updating adjacent moved pointers ([LORE:2] [LORE:3] -> [LORE:3] [LORE:4]) is allowed
+        self.write_lore(LORE)
+        self.write_page(PAGE.replace("[LORE:3-4] [LORE:2]", "[LORE:2] [LORE:3]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
+        self.write_lore(["New first line."] + LORE)
+        self.write_page(PAGE.replace("[LORE:3-4] [LORE:2]", "[LORE:3] [LORE:4]").replace("[LORE:2]", "[LORE:3]"))
+        self.assertEqual(self.run_tool("pin", self.page)[0], 0)
 
     def test_a_reworded_statement_may_cite_the_line_that_now_stands_there(self):
         self.write_lore(["New first line.", "Seven founders."] + LORE)
@@ -133,6 +165,7 @@ class CanonPage(unittest.TestCase):
 - An agent said so. [SAID:2]
 - One line of two holds his words. [LORE:2] [SAID:1]
 - PROPOSED: the clan has a flag. [LORE:2]
+- DELEGATED: the clan has a flag. [LORE:2]
 - BUILT: the clan has a flag. [LORE:2]
 - OPEN, his to design: the flag. [LORE:2]
 
@@ -145,7 +178,7 @@ class CanonPage(unittest.TestCase):
         self.assertEqual(self.run_tool("pin", self.page)[0], 0)
         code, out = self.run_tool("check")
         self.assertEqual(code, 1, out)
-        self.assertIn("8 statements, 9 pointers, 2 red", out)
+        self.assertIn("9 statements, 10 pointers, 2 red", out)
         self.assertIn("no cited line holds his own words: The clan has six founders.", out)
         self.assertIn("no cited line holds his own words: An agent said so.", out)
         self.write_page(page % "Each line is a statement.")     # a page that makes no such promise is not held to it
