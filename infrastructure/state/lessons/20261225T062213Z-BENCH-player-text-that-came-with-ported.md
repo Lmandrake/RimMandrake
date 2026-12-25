@@ -1,0 +1,1 @@
+Player text that came with a ported plant or item often claims a harvest or a use that the def does not give (TheRot, 2026-12-24: 8 plants promised timber, a drug, a poison or a longer-lasting food and gave ordinary living cap): compare each claim with harvestedThingDef, harvestYield and the comps before you keep or rewrite the text.
