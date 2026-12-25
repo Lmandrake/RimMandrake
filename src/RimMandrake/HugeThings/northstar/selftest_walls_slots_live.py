@@ -45,6 +45,9 @@ check(W.stops_up_to(3) == 3 and W.stops_up_to(1) == 1 and W.stops_up_to(0) == 0,
 check(W.creature_line(4, 4, dict(hold_line=1.0, per=100.0), True)
       == "Breadth 4 cells · Squeezes through gaps of 2 cells · Walks through walls of up to 400 hit points · Smashes walls up to 3 cells thick · Held by walls 4 cells thick",
       "creature card rows for B4 (design 5.9 example, on the card since 2026-12-24)")
+check(W.creature_line(2, 2, dict(hold_line=1.0, per=100.0), True)
+      == "Breadth 2 cells · Squeezes through gaps of 1 cell · Walks through walls of up to 200 hit points · Smashes walls up to 1 cell thick · Held by walls 2 cells thick",
+      "creature card rows for B2: one cell is '1 cell' (a thrumbo's card read '1 cells' live, 2026-12-24)")
 check(W.wall_line(3, 3) == "Holds huge creatures up to breadth 3 · 3 thick here" and W.wall_line(0, 1) == "Holds huge creatures none · 1 thick here",
       "wall card row as one line")
 check(W.parse_cell({"x": 3, "z": 9}) == (3, 9) and W.parse_cell("(3, 0, 9)") == (3, 9) and W.parse_cell([3, 0, 9]) == (3, 9), "cell parsing")

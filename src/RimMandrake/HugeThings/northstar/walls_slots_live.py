@@ -1303,15 +1303,16 @@ def wall_line(up, thick):
 def creature_line(b, p, knobs, b2_breaks):
     """WallsSlotsUtility.CreatureLine in English: the creature's card rows (Keyed RM_GiantCard_*), label and value, joined
     by ' · ', without the restlessness row."""
-    parts = ["Breadth %d cells" % p]
+    cells = lambda n: "%d cell%s" % (n, "" if n == 1 else "s")     # the card reads "1 cell", never "1 cells"
+    parts = ["Breadth %s" % cells(p)]
     if p > 1:
-        parts.append("Squeezes through gaps of %d cells" % min_squeeze(p))
+        parts.append("Squeezes through gaps of %s" % cells(min_squeeze(p)))
     hold = hold_thickness(b, knobs["hold_line"])
     if b >= 3 or (b == 2 and b2_breaks):
         parts.append("Walks through walls of up to %d hit points" % round(trample_budget(b, knobs["per"])))
         if hold > 1:
-            parts.append("Smashes walls up to %d cells thick" % (hold - 1))
-        parts.append("Held by walls %d cells thick" % hold)
+            parts.append("Smashes walls up to %s thick" % cells(hold - 1))
+        parts.append("Held by walls %s thick" % cells(hold))
     else:
         parts.append("Held by walls any built wall")
     return " · ".join(parts)

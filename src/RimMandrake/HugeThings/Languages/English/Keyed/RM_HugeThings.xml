@@ -96,7 +96,9 @@ A wall {0} deep might turn it.</RM_GiantPane_Restless>
   <RM_GiantPane_Squeezing>It is forcing its body through the gap, and the gap is giving.</RM_GiantPane_Squeezing>
   <RM_GiantPane_Held>It leans on the wall and the wall holds. It has not gone away.</RM_GiantPane_Held>
   <!-- The card (the i button) of a huge creature: the figures, one row each with its explanation. -->
+  <RM_GiantCard_Cell>{0} cell</RM_GiantCard_Cell>
   <RM_GiantCard_Cells>{0} cells</RM_GiantCard_Cells>
+  <RM_GiantCard_CellThick>{0} cell thick</RM_GiantCard_CellThick>
   <RM_GiantCard_CellsThick>{0} cells thick</RM_GiantCard_CellsThick>
   <RM_GiantCard_HitPoints>{0} hit points</RM_GiantCard_HitPoints>
   <RM_GiantCard_AnyWall>any built wall</RM_GiantCard_AnyWall>
@@ -117,7 +119,7 @@ A wall {0} deep might turn it.</RM_GiantPane_Restless>
   <RM_WallCard_Holds>holds huge creatures</RM_WallCard_Holds>
   <RM_WallCard_HoldsUpTo>up to breadth {0}</RM_WallCard_HoldsUpTo>
   <RM_WallCard_HoldsNone>none</RM_WallCard_HoldsNone>
-  <RM_WallCard_Holds_Desc>The wall is {0} cells thick here, counted along its thinner way. A built wall stops a huge creature that is no broader than the wall is thick; the creature's own card gives its breadth. A thinner wall it walks through or smashes.</RM_WallCard_Holds_Desc>
+  <RM_WallCard_Holds_Desc>The wall is {0} thick here, counted in cells along its thinner way. A built wall stops a huge creature that is no broader than the wall is thick; the creature's own card gives its breadth. A thinner wall it walks through or smashes.</RM_WallCard_Holds_Desc>
   <RM_HugeThings_CorpseVisitorMeat>  Meat each scavenger or camper takes per day: {0} (provisional)</RM_HugeThings_CorpseVisitorMeat>
   <RM_HugeThings_CorpseScavengers>  Scavengers are drawn to the remains</RM_HugeThings_CorpseScavengers>
   <RM_HugeThings_CorpseScavengers_Desc>Once a day the remains may draw wild predators of this map's own biomes (never a titan). They eat from the meat pool while they stay near it, and they are dangerous to anyone harvesting. Off: nothing comes.</RM_HugeThings_CorpseScavengers_Desc>

@@ -538,15 +538,19 @@ namespace RimMandrake.TitanicCreatures
             return GiantPane.GenericKey(mood, BreaksWalls(p)).Translate(hold);
         }
 
+        /// <summary>"1 cell", "2 cells": the card never reads "1 cells" (seen live on a thrumbo's card, 2026-12-24).</summary>
+        private static string Cells(int n) => (n == 1 ? "RM_GiantCard_Cell" : "RM_GiantCard_Cells").Translate(n);
+        private static string CellsThick(int n) => (n == 1 ? "RM_GiantCard_CellThick" : "RM_GiantCard_CellsThick").Translate(n);
+
         /// <summary>The card (the i button): every figure the pane used to print, one row each with its explanation.</summary>
         public static IEnumerable<StatDrawEntry> CardRows(Pawn p, float restless)
         {
             StatCategoryDef cat = RM_TitanicCreaturesDefOf.RM_HugeCreature;
             int b = Breadth(p), pw = Passage(p), hold = HoldThickness(p);
-            yield return new StatDrawEntry(cat, "RM_GiantCard_Breadth".Translate(), "RM_GiantCard_Cells".Translate(pw),
+            yield return new StatDrawEntry(cat, "RM_GiantCard_Breadth".Translate(), Cells(pw),
                 "RM_GiantCard_Breadth_Desc".Translate(b, pw), 5060);
             if (RM_HugeThingsSettings.SqueezeActive && pw > 1)
-                yield return new StatDrawEntry(cat, "RM_GiantCard_Squeeze".Translate(), "RM_GiantCard_Cells".Translate(WallsSlots.MinSqueeze(pw)),
+                yield return new StatDrawEntry(cat, "RM_GiantCard_Squeeze".Translate(), Cells(WallsSlots.MinSqueeze(pw)),
                     "RM_GiantCard_Squeeze_Desc".Translate(), 5050);
             if (BreaksWalls(p))
             {
@@ -554,9 +558,9 @@ namespace RimMandrake.TitanicCreatures
                     "RM_GiantCard_HitPoints".Translate(WallsSlots.TrampleBudget(b, RM_HugeThingsSettings.trampleBudgetPerBreadth).ToString("0")),
                     "RM_GiantCard_WalksThrough_Desc".Translate(), 5040);
                 if (hold > 1)
-                    yield return new StatDrawEntry(cat, "RM_GiantCard_Smashes".Translate(), "RM_GiantCard_CellsThick".Translate(hold - 1),
+                    yield return new StatDrawEntry(cat, "RM_GiantCard_Smashes".Translate(), CellsThick(hold - 1),
                         "RM_GiantCard_Smashes_Desc".Translate(), 5030);
-                yield return new StatDrawEntry(cat, "RM_GiantCard_HeldBy".Translate(), "RM_GiantCard_CellsThick".Translate(hold),
+                yield return new StatDrawEntry(cat, "RM_GiantCard_HeldBy".Translate(), CellsThick(hold),
                     "RM_GiantCard_HeldBy_Desc".Translate(), 5020);
             }
             else
