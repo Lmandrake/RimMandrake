@@ -2593,7 +2593,7 @@ LOAD_KEY = "disk.load_over_line"
 LOAD_SSH_MAX_S = 30.0       # hang guard of one ssh reading, the seat probe's own bound through the same door: a hung host
                             # held the seat probe's ssh to the beat's kill every beat (steve_seat_probe's docstring)
 LOAD_SSH_RESERVE_S = 2.0    # inside a beat: room left after the ssh for the family to write its points
-HELD_GAP_MAX_S = 45 * 60    # a restarted average rings only beside an earlier sample over the line at most this old: four
+HELD_GAP_MAX_S = 45 * 60    # a host rings only beside an earlier sample over the line at most this old: four
                             # disk passes (one each 10 to 12 min), so a jam that takes some Windows readings still rings
 LOAD_SSH_MIN_S = 2.0        # a reading given less than this would read a slow ssh as a blind host
 
@@ -2669,9 +2669,11 @@ def _smooth_machine_reading(key, r, now):
     45.3, 03:46Z 36.4, each back under 5 by the next pass: three false MACHINE_LOAD alarms). Smooth it across passes with
     machine_line.smooth (the local reader's own law) so 5 and 15 minute loads stay what they say; load1 stays the
     instant sample. State: load_smooth.json in the ops dir; a gap over 15 min restarts the averages at the sample. One
-    sample then fills all three again, so r["restarted"] is set, with the last sample when it is at most HELD_GAP_MAX_S
-    old (else None), and load_reading rings only when that sample was over the line too. Guardian 2026-12-23 10:39Z: one
-    sample of 45.1 after a pass that could not read Windows rang by itself. Changes r in place."""
+    sample then fills all three, and a pass comes about every 11 minutes, so even without a restart one sample carries
+    9/10 of the 5 minute load and half the 15 minute one (Guardian 2026-12-25: 25.9 and then one 47.0 rang; 5 of the 7
+    rings of 2026-12-23..25 began on one sample over the line). So r["before"] is the sample of the pass before, when it
+    is at most HELD_GAP_MAX_S old (else None), and load_reading rings only when that sample was over the line too.
+    Changes r in place."""
     ML = _machine_line()
     path = ops_dir() / "load_smooth.json"
     try:
@@ -2685,9 +2687,8 @@ def _smooth_machine_reading(key, r, now):
             and len(rec["avg"]) == 3 and all(isinstance(v, (int, float)) for v in rec["avg"]):
         prev, dt = tuple(float(v) for v in rec["avg"]), now - rec["at"]
     avg = ML.smooth(prev, r["load1"], dt)
-    if prev is None or not 0 <= dt <= 900:      # the gap at which machine_line.smooth restarts
-        last = rec.get("sample") if prev is not None and 0 <= dt <= HELD_GAP_MAX_S else None
-        r["restarted"] = {"last": last if isinstance(last, (int, float)) else None}
+    last = rec.get("sample") if prev is not None and 0 <= dt <= HELD_GAP_MAX_S else None
+    r["before"] = last if isinstance(last, (int, float)) else None
     state[key] = {"at": now, "avg": list(avg), "sample": r["load1"]}
     try:
         atomic_json(path, state)
@@ -2718,7 +2719,7 @@ def load_reading(now):
         read += 1
         line, per, _ = ML.line_of(r["cores"])
         alarm_line, _ap, _ = ML.alarm_line_of(r["cores"])
-        if hit and "restarted" in r and (r["restarted"]["last"] is None or r["restarted"]["last"] < alarm_line):
+        if hit and "before" in r and (r["before"] is None or r["before"] < alarm_line):
             hit = False     # one sample is not a load that stayed; the next pass's sample decides
         out["disk.load5_%s" % key] = M(round(r["load5"], 2), "5 minute load average on %s" % name, machine=name,
                                        load1=r["load1"], load15=r["load15"], cores=r["cores"], line=line,

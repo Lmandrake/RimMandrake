@@ -282,6 +282,19 @@ def t_one_windows_spike_on_a_host_rings_nothing_but_a_held_load_does():
         for t in (2200.0, 2800.0, 3400.0, 4000.0):
             k = at(t, 100.0, 22.0)
         check("spike: the same load held over several passes rings", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
+        # Guardian 2026-12-25: 25.9 at 15:40:28Z (15 min 25.87), then one sample of 47.0 at 15:51:53Z rang: a pass comes
+        # about every 11 minutes, so that one sample lifted the 5 minute load to 44.7 and the 15 minute load to 37.1
+        os.remove(TMP / "spike_ops" / "load_smooth.json")
+        at(10000.0, 100.0, 8.0)
+        at(10600.0, 100.0, 8.0)
+        k = at(11285.0, 100.0, 29.0)
+        pt = k.get("disk.load5_%s" % h) or {}
+        check("spike: the averages over the line on one sample from a busy host under it ring nothing",
+              (k.get(KEY) or {}).get("m") == "MEASURED" and (k.get(KEY) or {}).get("v") == 0
+              and (pt.get("x") or {}).get("load15", 0) >= (pt.get("x") or {}).get("alarm_line", 1e9)
+              and (pt.get("x") or {}).get("over") is False, (k.get(KEY), pt))
+        k = at(11900.0, 100.0, 29.0)
+        check("spike: the next sample over the line rings: the load held", (k.get(KEY) or {}).get("v") == 1, k.get(KEY))
     finally:
         if old_dir is None:
             os.environ.pop("RM_OPS_WATCH_DIR", None)

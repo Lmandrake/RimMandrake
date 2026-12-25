@@ -76,6 +76,9 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
   first sample, or a gap over 15 minutes), the pass rings only if the sample before the gap, at most 45 minutes old
   (`ops_watch.HELD_GAP_MAX_S`), was over the alarm line too. The next pass's sample decides. Test:
   `selftest_ops_watch_machine_load.py`, the `gap:` checks.
+- **one-sample-over-the-line-rings-nothing.** Between restarts too, a host rings only if the sample of the pass before
+  was over the alarm line: a pass comes about every 11 minutes, so one sample alone lifts both averages over the line.
+  Test: `selftest_ops_watch_machine_load.py`, the `spike:` checks.
 - **a-jammed-disk-holds-launches-when-windows-cannot-be-read.** With no Windows reading, the 1 minute load is WSL's own
   or WSL's weighted CPU and disk stall, whichever is larger (`machine_line.stand_in_load1`), here and on a host. Test:
   `selftest_machine_load_whole.py`.
