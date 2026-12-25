@@ -89,8 +89,9 @@ namespace UnityEngine
         public int renderQueue = 2450;
         public Shader shader;
         public Material(Shader s = null) { shader = s; }
-        public float GetFloat(int id) => 0f;
-        public void SetFloat(int id, float v) { }
+        private readonly Dictionary<int, float> floats = new Dictionary<int, float>();
+        public float GetFloat(int id) => floats.TryGetValue(id, out float v) ? v : 0f;
+        public void SetFloat(int id, float v) { floats[id] = v; }
         public Material(Material of) { name = of.name; mainTexture = of.mainTexture; color = of.color; renderQueue = of.renderQueue; shader = of.shader; }
     }
     public class Mesh
@@ -127,6 +128,7 @@ namespace UnityEngine
     public static class Time { public static int frameCount; }
     public static class Mathf
     {
+        public static float Sin(float f) => (float)System.Math.Sin(f);
         public static float Min(float a, float b) => a < b ? a : b;
         public static float Max(float a, float b) => a > b ? a : b;
         public static int Min(int a, int b) => a < b ? a : b;

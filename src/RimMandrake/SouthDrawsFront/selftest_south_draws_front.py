@@ -236,6 +236,8 @@ def main():
     sway = (SHADERS / "RM_PlantSway.glsl").read_text(encoding="utf-8")
     check("shaders: a part sways by the plant shader's numbers", all("const float %s = %s;" % kv in sway for kv in VANILLA_SWAY.items())
           and sway.count("* 4.0") == 4)
+    kernel = (HERE / "Source/CrownsOverFogKernel.cs").read_text(encoding="utf-8")
+    check("a copy is cut by the sway numbers of the shader", "SwayFreq = %sf, SwayAmp = %sf, SwayWave = 4f;" % (VANILLA_SWAY["Freq"], VANILLA_SWAY["Amp"]) in kernel)
     others = [str(p) for p in HERE.parent.glob("*/Source/**/*.cs") if HERE not in p.parents and "/obj/" not in str(p)
               and "class SouthDrawsFrontPatches" in p.read_text(encoding="utf-8", errors="replace")]
     check("one home: no other mod carries the patches", not others, others)

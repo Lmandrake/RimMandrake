@@ -17,7 +17,7 @@ namespace RimMandrake.SouthDrawsFront
             float flight = pawn.flight != null && pawn.flight.Flying ? pawn.flight.PositionOffsetFactor : 0f;
             // The tweened position is where the pawn stands (DrawPos computes it first); jitter, lean and the flying
             // lift move the picture, never the order.
-            return SouthDrawsFrontKernel.PawnYOffset(tracker.tweener.TweenedPos.z, map.Size.z, flight);
+            return SouthDrawsFrontKernel.PawnYOffset(tracker.tweener.TweenedPos.x, tracker.tweener.TweenedPos.z, map.Size.z, flight);
         }
     }
 }

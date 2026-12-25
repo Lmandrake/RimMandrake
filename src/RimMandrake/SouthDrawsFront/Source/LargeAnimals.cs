@@ -44,13 +44,14 @@ namespace RimMandrake.SouthDrawsFront
                 return;
             // Vanilla adds SeededYOffset after this; take it out again.
             drawLoc.y = AltitudeLayer.Pawn.AltitudeFor() - inner.Drawer.SeededYOffset
-                + SouthDrawsFrontKernel.PawnYOffset(drawLoc.z, __instance.Map.Size.z, 0f);
+                + SouthDrawsFrontKernel.PawnYOffset(drawLoc.x, drawLoc.z, __instance.Map.Size.z, 0f);
         }
 
         /// <summary>Squeeze an animal's picture into part of one row, so none of it draws over what stands in the next row
-        /// south. Two things lift it: its own nodes (wounds on layer 3, a pack on 5, foam on 10) and the tilt of every pawn mesh,
-        /// whose north edge is PawnMeshLift nearer the camera (1.5 rows of a 250-cell map). One factor scales both, so the
-        /// nodes keep their order. Animals of every size: beside a flat large one, a tilted small one would reach over it.
+        /// south. Two things lift it: its own nodes (wounds on layer 3, a pack on 5, foam on 10), which one factor scales, so they
+        /// keep their order; and the tilt of every pawn mesh, whose north edge is PawnMeshLift nearer the camera (1.5 rows of a
+        /// 250-cell map), which is laid flat: two tilted pictures of different sizes in one row cross, and show stripes there.
+        /// Animals of every size: beside a flat large one, a tilted small one would reach over it.
         /// </summary>
         public static void ParallelPreDrawPostfix(Pawn ___pawn, PawnDrawParms parms, List<PawnGraphicDrawRequest> ___drawRequests)
         {
@@ -60,6 +61,12 @@ namespace RimMandrake.SouthDrawsFront
             if (map == null)
                 return;
             float baseY = parms.matrix.m13;
+            for (int i = 0; i < ___drawRequests.Count; i++)
+            {
+                PawnGraphicDrawRequest r = ___drawRequests[i];
+                r.preDrawnComputedMatrix.m11 *= SouthDrawsFrontKernel.FlatMesh;   // the mesh's own y
+                ___drawRequests[i] = r;
+            }
             float scale = SouthDrawsFrontKernel.StackScale(Height(___drawRequests, baseY), map.Size.z);
             if (scale >= 1f)
                 return;
@@ -67,7 +74,6 @@ namespace RimMandrake.SouthDrawsFront
             {
                 PawnGraphicDrawRequest r = ___drawRequests[i];
                 r.preDrawnComputedMatrix.m13 = baseY + (r.preDrawnComputedMatrix.m13 - baseY) * scale;
-                r.preDrawnComputedMatrix.m11 *= scale;   // the mesh's own y
                 ___drawRequests[i] = r;
             }
         }

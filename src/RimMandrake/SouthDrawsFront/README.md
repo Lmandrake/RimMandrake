@@ -37,3 +37,7 @@ Pictures and cost in a game: `stage_fog_live.py` (staged scenes) and `save_fog_l
 Two plants in one row have no "south". Each one gets a fixed height from its column, so the order stays the same after a reload
 and across the borders of map sections. The columns repeat after 24 cells on maps of 200 to 300 cells, 23 on 325 and 12 on 1000.
 On a map of 1000 cells, two plants wider than 12 cells in one row can still show stripes.
+
+Two pawns in one row get heights from their columns too. The columns repeat after 8 cells, and after 3 on a map of 1000. An animal's
+picture lies flat, because two tilted pictures of different sizes cross. Where southern plants are drawn again over two animals of
+one row, each place is drawn once.

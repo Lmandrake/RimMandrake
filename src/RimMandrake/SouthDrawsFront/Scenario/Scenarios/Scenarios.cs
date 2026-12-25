@@ -87,6 +87,7 @@ public static partial class Scenarios
         Jungle();
         CopiesOverAnAnimal();
         SameRowNeighbours();
+        SameRowAnimals();
         ProbeFiltering();
         CrownsBesideFog();
 
@@ -380,16 +381,23 @@ public static partial class Scenarios
             var beast = Beast("elephant in the jungle", map, 128.5f, z + 0.5f, 0f, 4f);
             beast.Drawer.renderer.SilhouettePos = new Vector3(128.5f, beast.Drawer.DrawPosY, z + 0.5f);
             Time.frameCount++;
-            Graphics.Drawn.Clear();
-            SouthernPlantsOverAnimals.PawnDrawPostfix(beast, DrawPhase.Draw);
-            SouthernPlantsOverAnimals.Flush();
-            var copies = new List<Picture>();
-            foreach (var (mesh, mat) in Graphics.Drawn)
+            List<Picture> Copies(params Pawn[] beasts)
             {
-                Picture q = mats[mat];
-                copies.Add(new Picture { x0 = mesh.Verts[0].x, x1 = mesh.Verts[2].x, z0 = mesh.Verts[0].z, z1 = mesh.Verts[2].z, y = mesh.Verts[0].y, cellX = q.cellX,
-                    cellZ = q.cellZ, plant = q.plant, snow = q.snow, name = q.name });
+                Graphics.Drawn.Clear();
+                foreach (Pawn b in beasts)
+                    SouthernPlantsOverAnimals.PawnDrawPostfix(b, DrawPhase.Draw);
+                SouthernPlantsOverAnimals.Flush();
+                var l = new List<Picture>();
+                foreach (var (mesh, mat) in Graphics.Drawn)
+                    for (int v = 0; v < mesh.Verts.Count; v += 4)
+                    {
+                        Picture q = mats[mat];
+                        l.Add(new Picture { x0 = mesh.Verts[v].x, x1 = mesh.Verts[v + 2].x, z0 = mesh.Verts[v].z, z1 = mesh.Verts[v + 2].z, y = mesh.Verts[v].y, cellX = q.cellX,
+                            cellZ = q.cellZ, plant = q.plant, snow = q.snow, name = q.name });
+                    }
+                return l;
             }
+            var copies = Copies(beast);
             string fault = FirstFault(copies, out int pairs);
             float low = float.MaxValue, high = 0f;
             foreach (Picture c in copies) { low = Math.Min(low, c.y); high = Math.Max(high, c.y); }
@@ -410,6 +418,46 @@ public static partial class Scenarios
                     bool leftOut = a == null && !copies.Exists(c => c.name == b.name);
                     if (leftOut) bare++; else same = false;
                 }
+            // Of two overlapping copies cut at the animal's edge, the front one is cut wider: at one edge, rounding shows a line.
+            string line = null;
+            float edge = z + 0.5f - 2f;
+            foreach (Picture a in copies)
+                foreach (Picture b in copies)
+                    if (b.y > a.y && a.plant != b.plant && b.x0 < a.x1 && b.x1 > a.x0 && Math.Abs(a.z0 - edge) < 0.1f && Math.Abs(b.z0 - edge) < 0.1f
+                        && b.z0 > a.z0 - 0.0001f && a.z1 > b.z0 + 0.1f && printed.Exists(q => q.name == b.name && q.z0 < edge - 0.1f))
+                        line = a.name + " is cut at " + a.z0 + ", " + b.name + " in front at " + b.z0;
+            Check("... and each front one is cut a hair wider at the animal's edge than those behind it", line == null, line);
+            // Two animals side by side in one row, 1 to 3 cells apart: the copies over both, together.
+            string mixed = null;
+            for (int side = 1; side <= 3 && depth < 1000; side++)
+            {
+                var second = Beast("elephant beside it", map, 128.5f + side, z + 0.5f, 0f, 4f);
+                second.Drawer.renderer.SilhouettePos = new Vector3(128.5f + side, second.Drawer.DrawPosY, z + 0.5f);
+                Time.frameCount++;
+                List<Picture> both = Copies(beast, second);
+                // One plant twice is one picture: the same colour whichever wins.
+                for (int i = 0; i < both.Count && mixed == null; i++)
+                    for (int j = 0; j < i && mixed == null; j++)
+                    {
+                        Picture a = both[i], b = both[j];
+                        if (a.plant == b.plant || a.x0 >= b.x1 - 0.1f || b.x0 >= a.x1 - 0.1f || a.z0 >= b.z1 - 0.1f || b.z0 >= a.z1 - 0.1f) continue;
+                        if (Math.Abs(a.y - b.y) < SafeSteps * K.DepthStep)
+                            mixed = side + " cells apart: " + a.name + " and " + b.name + " are " + ((a.y - b.y) / K.DepthStep).ToString("0.00") + " depth steps apart";
+                    }
+                // Nothing is lost where the second set is cut out: over the second animal too, the front copy is the front plant on the map.
+                for (float px = 128.6f + side - 2f; px < 130.4f + side && mixed == null; px += 0.21f)
+                    for (float pz = z - 1.4f; pz < z + 2.4f && mixed == null; pz += 0.21f)
+                    {
+                        Picture a = null, b = null;
+                        foreach (Picture c in both) if (c.x0 < px && c.x1 > px && c.z0 < pz && c.z1 > pz && (a == null || c.y > a.y || c.y == a.y && c.snow)) a = c;
+                        foreach (Picture q in printed) if (q.x1 - q.x0 > 1f && q.cellZ < z && q.x0 < px && q.x1 > px && q.z0 < pz && q.z1 > pz && (b == null || q.y > b.y || q.y == b.y && q.snow)) b = q;
+                        if (a?.plant != b?.plant)
+                            mixed = side + " cells apart, at " + px + ", " + pz + ": " + (a?.name ?? "no copy") + " is in front, on the map " + (b?.name ?? "nothing");
+                    }
+                foreach (Picture c in both)
+                    if (c.y >= beast.Drawer.DrawPosY + K.RowStep(depth)) mixed = mixed ?? "a copy reaches the next row's animal";
+            }
+            Check("... and the copies over two animals of one row, side by side, keep apart too", mixed == null, mixed);
             Check("... and the front one of them is the front one on the map (" + bare + " of 361 places show the animal for want of room)", same && (bare == 0 || depth == 1000), bare.ToString());
             Graphics.Drawn.Clear();
         }
@@ -442,6 +490,41 @@ public static partial class Scenarios
         }
     }
 
+    // Two animals side by side in one row (Steve4, 2026-12-25: stripes where two elephants, and an elephant and a megasloth, overlap).
+    static void SameRowAnimals()
+    {
+        foreach (int depth in new[] { 200, 250, 325, 1000 })
+        {
+            var map = new Map(depth);
+            int apart = depth < 1000 ? 5 : 2;
+            float least = float.MaxValue, over = float.MaxValue;
+            for (int x = 100; x < 124; x++)
+                for (int dx = 1; dx <= apart; dx++)
+                {
+                    float a = LowTop(map, x, 4f, out float aTop), b = LowTop(map, x + dx, 3f, out float bTop);
+                    // Both ends of the two pictures: they must not cross between them.
+                    least = Math.Min(least, Math.Min(Math.Abs(a - b), Math.Abs(aTop - bTop)));
+                    if ((a > b) != (aTop > bTop)) least = 0f;
+                    over = Math.Min(over, Beast("south", map, x + dx + 0.5f, 39.5f, 0f, 3f).Drawer.DrawPosY - K.OverPlantAltitude(a - K.PawnColumn(x, depth), K.OverPlantLevels(depth) - 1, depth));
+                }
+            Check("map " + depth + ": two animals of one row up to " + apart + " cells apart lie " + SafeSteps + " depth steps apart or more, along their whole pictures",
+                least >= SafeSteps * K.DepthStep, (least / K.DepthStep).ToString("0.00"));
+            Check("map " + depth + ": the next row's animal lies over all of that row, its plant copies too", over >= SafeSteps * K.DepthStep, (over / K.DepthStep).ToString("0.00"));
+        }
+
+        // The body of an animal as drawn: its south edge's height, and its north edge's.
+        static float LowTop(Map map, int x, float cells, out float top)
+        {
+            Pawn p = Beast("beast", map, x + 0.5f, 40.5f, 0f, cells);
+            var body = new List<PawnGraphicDrawRequest> { new PawnGraphicDrawRequest { preDrawnComputedMatrix = new Matrix4x4 { m11 = 1f, m13 = p.Drawer.DrawPosY } } };
+            LargeAnimals.ParallelPreDrawPostfix(p, new PawnDrawParms { matrix = new Matrix4x4 { m13 = p.Drawer.DrawPosY } }, body);
+            float y = body[0].preDrawnComputedMatrix.m13;
+            // A larger picture is steeper or not, the lift is the same: compare at the smaller one's north edge.
+            top = y + K.PawnMeshLift * body[0].preDrawnComputedMatrix.m11 * (3f / cells);
+            return y;
+        }
+    }
+
     // exact: a plant with the game's plant shader on 1.7, whose copies this mod's own shader moves with their plant.
     static void VeilOverlap(bool exact)
     {
@@ -459,8 +542,18 @@ public static partial class Scenarios
             return p;
         }
 
+        float CopyAt(float px, float pz)
+        {
+            float top = 0f;
+            foreach (var (mesh, mat) in Graphics.Drawn)
+                for (int v = 0; mat == treeMat && v < mesh.Verts.Count; v += 4)
+                    if (mesh.Verts[v].x < px && mesh.Verts[v + 2].x > px && mesh.Verts[v].z < pz && mesh.Verts[v + 2].z > pz)
+                        top = Math.Max(top, mesh.Verts[v].y);
+            return top;
+        }
+
         // Count how many emitted veil triangles cover point (px, pz), and verify whether every copy vertex is still (alpha == 0).
-        int VeilHits(float px, float pz, out bool allCopiesStill)
+        int VeilHits(float px, float pz, out bool allCopiesStill, bool hiddenToo = false)
         {
             int hits = 0;
             allCopiesStill = true;
@@ -483,12 +576,45 @@ public static partial class Scenarios
                     float d2 = (px - c.x) * (b.z - c.z) - (b.x - c.x) * (pz - c.z);
                     float d3 = (px - a.x) * (c.z - a.z) - (c.x - a.x) * (pz - a.z);
                     bool hasNeg = d1 < 0f || d2 < 0f || d3 < 0f, hasPos = d1 > 0f || d2 > 0f || d3 > 0f;
-                    if (!(hasNeg && hasPos))
+                    if (!(hasNeg && hasPos) && (hiddenToo || a.y > CopyAt(px, pz)))   // a copy in front hides the veil under it
                         hits++;
                 }
             }
             return hits;
         }
+
+        // No veil: the tree (x 9.5 to 12.5, z 19 to 22) behind which an animal covers x 9 to 12, z 20 to 23. Corners: south-west,
+        // north-west, north-east, south-east.
+        Time.frameCount++;
+        Graphics.Drawn.Clear();
+        SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("elephant in the wind", 10.5f, 21.5f, 3f), DrawPhase.Draw);
+        SouthernPlantsOverAnimals.Flush();
+        string sway = Graphics.Drawn.Count == 1 ? string.Join(" ", Graphics.Drawn[0].Item1.Colors.ConvertAll(c => c.a.ToString())) : Graphics.Drawn.Count + " meshes";
+        if (!exact)
+            Check("the wind moves only the uncut corners of a copy: a moving cut edge lets a line of the plant behind show", sway == "0 255 0 0", sway);
+        else
+            foreach (float head in new[] { 0f, 7f, 23f, 1234.5f })
+            {
+                // Where the shader puts the copy at this moment of the wind: inside the animal's picture, and up to its cut edges.
+                treeMat.SetFloat(ShaderPropertyIDs.SwayHead, head);
+                Time.frameCount++;
+                Graphics.Drawn.Clear();
+                SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("elephant in the wind", 10.5f, 21.5f, 3f), DrawPhase.Draw);
+                SouthernPlantsOverAnimals.Flush();
+                Mesh copy = Graphics.Drawn[0].Item1;
+                float east = 0f, south = 100f, most = 0f;
+                for (int v = 0; v < copy.Verts.Count; v++)
+                {
+                    Vector4 q = copy.Uv4[1][v], w = copy.Uv4[2][v];
+                    float S(float at) => (float)Math.Sin(head * CrownsOverFogKernel.SwayFreq + at * CrownsOverFogKernel.SwayWave);
+                    float dx = CrownsOverFogKernel.SwayAmp * (S(q.x) * (w.x + w.y) + S(q.y) * (w.z + w.w)), dz = CrownsOverFogKernel.SwayAmp * (S(q.z) * (w.x + w.w) + S(q.w) * (w.y + w.z));
+                    east = Math.Max(east, copy.Verts[v].x + dx);
+                    south = Math.Min(south, copy.Verts[v].z + dz);
+                    most = Math.Max(most, Math.Abs(dx) + Math.Abs(dz));
+                }
+                Check("in the wind (" + head + ") a copy still ends at the animal's edges: a moving cut edge lets a line of the plant behind show",
+                    Math.Abs(east - 12f) < 0.0005f && Math.Abs(south - 20f) < 0.0005f && most > 0.01f, "east " + east + ", south " + south + ", moved " + most);
+            }
 
         var prevVeil = SouthernPlantsOverAnimals.VeilAt;
         try
@@ -535,7 +661,7 @@ public static partial class Scenarios
             SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("south row", 11.0f, 21.5f, 3f), DrawPhase.Draw);
             SouthernPlantsOverAnimals.PawnDrawPostfix(DrawnBeast("north row", 11.0f, 22.5f, 3f), DrawPhase.Draw);
             SouthernPlantsOverAnimals.Flush();
-            int rowHits = VeilHits(11.12f, 21.28f, out _);
+            int rowHits = VeilHits(11.12f, 21.28f, out _, hiddenToo: true);
             Check(kind + "two animals a full row apart: both rows emit their own veil (depth separates them)",
                 rowHits == 2, $"hits={rowHits}");
 

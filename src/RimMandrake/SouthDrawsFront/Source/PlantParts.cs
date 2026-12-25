@@ -19,8 +19,11 @@ namespace RimMandrake.SouthDrawsFront
         public readonly List<int> tris = new List<int>();
 
         /// <summary>A convex polygon inside the quad, clockwise from above, cut along the diagonal of the printed quad (see
-        /// CornerWeights). scratch: any other list. uvPart: the part of the plant's texture that a texture of its own shows.</summary>
-        public void Add(in Quad q, List<K.Pt> poly, List<K.Pt> scratch, float y, float tilt, float lift, Light light, Rect? uvPart = null)
+        /// CornerWeights). scratch: any other list. uvPart: the part of the plant's texture that a texture of its own shows.
+        /// shown: cut the part so that it ends at this box where the wind has moved it to. Each plant moves by its own height and
+        /// place, so parts of two plants cut at one line before the wind end at two, and a line of the rear one shows between.</summary>
+        public void Add(in Quad q, List<K.Pt> poly, List<K.Pt> scratch, float y, float tilt, float lift, Light light, Rect? uvPart = null,
+            SouthernPlantsOverAnimals.Box? shown = null)
         {
             float w = q.x1 - q.x0, h = q.z1 - q.z0;
             bool sways = (q.cBL.a | q.cTL.a | q.cTR.a | q.cBR.a) != 0 && Sways(q.mat);
@@ -29,6 +32,8 @@ namespace RimMandrake.SouthDrawsFront
                 bool over = side == 0;
                 float sign = over ? 1f : -1f;
                 K.Clip(poly, -sign / w, sign / h, sign * (q.x0 / w - q.z0 / h), scratch);
+                if (shown is SouthernPlantsOverAnimals.Box box && scratch.Count >= 3)
+                    CutMoved(q, scratch, over, sways, box);
                 if (scratch.Count < 3)
                     continue;
                 int n = verts.Count;
@@ -58,6 +63,21 @@ namespace RimMandrake.SouthDrawsFront
                     tris.Add(n + i + 1);
                 }
             }
+        }
+
+        private static readonly List<K.Pt> cut = new List<K.Pt>();
+
+        private static void CutMoved(in Quad q, List<K.Pt> part, bool over, bool sways, in SouthernPlantsOverAnimals.Box box)
+        {
+            float amp = sways ? K.SwayAmp / 255f : 0f, head = sways ? q.mat.GetFloat(ShaderPropertyIDs.SwayHead) * K.SwayFreq : 0f;
+            float west = amp * Mathf.Sin(head + q.x0 * K.SwayWave), east = amp * Mathf.Sin(head + q.x1 * K.SwayWave);
+            float south = amp * Mathf.Sin(head + q.z0 * K.SwayWave), north = amp * Mathf.Sin(head + q.z1 * K.SwayWave);
+            K.Moved(q.x0, q.x1, q.z0, q.z1, over, west * q.cBL.a, west * q.cTL.a, east * q.cTR.a, east * q.cBR.a, 0, out float a, out float b, out float c);
+            K.Clip(part, a, b, c - box.x0, cut);
+            K.Clip(cut, -a, -b, box.x1 - c, part);
+            K.Moved(q.x0, q.x1, q.z0, q.z1, over, south * q.cBL.a, north * q.cTL.a, north * q.cTR.a, south * q.cBR.a, 1, out a, out b, out c);
+            K.Clip(part, a, b, c - box.z0, cut);
+            K.Clip(cut, -a, -b, box.z1 - c, part);
         }
 
         public void Fill(Mesh mesh)

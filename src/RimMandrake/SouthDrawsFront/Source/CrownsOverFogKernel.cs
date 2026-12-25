@@ -50,6 +50,27 @@ namespace RimMandrake.SouthDrawsFront
             }
         }
 
+        // The wind's sway in 1.7/Shaders/RM_PlantSway.glsl, which has the same three numbers (the selftest compares them). SwayAmp is
+        // the furthest, in cells, that the wind moves a corner.
+        public const float SwayFreq = 0.15f, SwayAmp = 0.1f, SwayWave = 4f;
+
+        /// <summary>One axis of a picture part the wind moves: where a point (x, z) of the quad's triangle ends up is
+        /// a*x + b*z + c. The arguments are what each corner is moved by on that axis, its wind included; along: 0 for x, 1 for z.</summary>
+        public static void Moved(float x0, float x1, float z0, float z1, bool overDiagonal, float bl, float tl, float tr, float br, int along,
+            out float a, out float b, out float c)
+        {
+            float At(float u, float v)
+            {
+                CornerWeights(u, v, overDiagonal, out float wbl, out float wtl, out float wtr, out float wbr);
+                return wbl * bl + wtl * tl + wtr * tr + wbr * br;
+            }
+            float still = At(0f, 0f);
+            a = (At(1f, 0f) - still) / (x1 - x0);
+            b = (At(0f, 1f) - still) / (z1 - z0);
+            c = still - a * x0 - b * z0;
+            if (along == 0) a += 1f; else b += 1f;
+        }
+
         /// <summary>How much each corner of a printed quad weighs at (u, v) of it, in the triangle that the printer made there:
         /// bottom left, top left, top right over the diagonal; bottom left, top right, bottom right under it. The wind moves the
         /// quad's corners and the graphics card spreads that over these two triangles, so a part of the quad stays on its plant

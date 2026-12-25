@@ -81,8 +81,13 @@ namespace RimMandrake.SouthDrawsFront
         // that animal.
         public const float StackShare = 0.4f;
         public const float PawnMeshLift = 0.0018292684f;   // MeshMakerPlanes.BackLiftAmount: a pawn mesh's north edge
-        public const float OverPlantFloor = 0.45f;  // of one row above the animal
-        public const float OverPlantBand = 0.5f;    // of that row: the levels of those copies, MinGap apart or more (OverPlantAltitude)
+        // Pawns of one row, side by side, keep MinGap apart by their column, inside this part of a row.
+        public const float PawnColumnShare = 0.07f;
+        public const int MostPawnColumns = 8;
+        // An animal's mesh is laid flat, or two of different sizes in one row would cross: its own y is scaled by this.
+        public const float FlatMesh = 0.0001f;
+        public const float OverPlantFloor = 0.5f;   // of one row above the row's lowest animal, so over every animal of that row
+        public const float OverPlantBand = 0.495f;  // of that row: the levels of those copies, MinGap apart or more (OverPlantAltitude)
         public const float OverPlantMinRows = 0.5f; // the plant's cell centre must lie at least this far south of the animal
 
         /// <summary>0 at the map's north edge, 1 at its south edge.</summary>
@@ -94,12 +99,26 @@ namespace RimMandrake.SouthDrawsFront
             return 1f - t;
         }
 
+        /// <summary>How many neighbouring columns of one row hold pawns of different heights (3 on a map of 1000 rows).</summary>
+        public static int PawnColumns(int mapSizeZ)
+        {
+            int n = 1 + (int)(PawnColumnShare * RowStep(mapSizeZ) / MinGap);
+            return n > MostPawnColumns ? MostPawnColumns : n;
+        }
+
+        /// <summary>How much higher a pawn at x draws than the lowest one of its row.</summary>
+        public static float PawnColumn(float x, int mapSizeZ)
+        {
+            int columns = PawnColumns(mapSizeZ);
+            return x < 0f || columns < 2 ? 0f : (int)x % columns * (PawnColumnShare * RowStep(mapSizeZ) / (columns - 1));
+        }
+
         /// <summary>Replaces vanilla's SeededYOffset: where the pawn stands, plus a lift while it flies.</summary>
-        public static float PawnYOffset(float z, int mapSizeZ, float flightFactor)
+        public static float PawnYOffset(float x, float z, int mapSizeZ, float flightFactor)
         {
             if (flightFactor < 0f) flightFactor = 0f;
             else if (flightFactor > 1f) flightFactor = 1f;
-            return PawnFloor + PawnBand * Southness(z, mapSizeZ) + PawnBand * flightFactor;
+            return PawnFloor + PawnBand * Southness(z, mapSizeZ) + PawnColumn(x, mapSizeZ) + PawnBand * flightFactor;
         }
 
         /// <summary>Lift above a printed thing's layer altitude.</summary>
@@ -264,12 +283,13 @@ namespace RimMandrake.SouthDrawsFront
             return n < 1 ? 1 : n;
         }
 
-        /// <summary>The altitude at which a southern plant is drawn again over an animal drawn at animalY: above every node
-        /// of that animal, under the next row's animal, level 0 the lowest of OverPlantLevels.</summary>
-        public static float OverPlantAltitude(float animalY, int level, int mapSizeZ)
+        /// <summary>The altitude at which a southern plant is drawn again over an animal whose row's lowest animal draws at rowY
+        /// (its own altitude less PawnColumn): above every node of every animal of that row, under the next row's animals, level 0
+        /// the lowest of OverPlantLevels.</summary>
+        public static float OverPlantAltitude(float rowY, int level, int mapSizeZ)
         {
             float row = RowStep(mapSizeZ);
-            return animalY + row * OverPlantFloor + level * (row * OverPlantBand / OverPlantLevels(mapSizeZ));
+            return rowY + row * OverPlantFloor + level * (row * OverPlantBand / OverPlantLevels(mapSizeZ));
         }
 
         /// <summary>Where the side [lo, hi] is cut so that a veil given per cell is drawn as smoothly as a map mesh draws it:
