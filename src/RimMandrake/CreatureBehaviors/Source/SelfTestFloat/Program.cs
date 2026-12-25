@@ -98,9 +98,41 @@ public static class Program
         Check("aloft: a water floater in water", RM_FloatMotion.Aloft(RM_FloatMedium.Water, false, false, true));
 
         // The gawpsack: its own sink (0.3 cell) and this lift add up. Settled, it hardly bobs and stays above the ground.
-        float lo = 9f, hi = -9f;
-        for (int tick = 0; tick < 5000; tick += 7) { float z = At(RM_FloatMedium.Air, 3, tick, 0.7f, settle: 1f).dz; lo = Math.Min(lo, z); hi = Math.Max(hi, z); }
+        float lo = 9f, hi = -9f, maxSettledRise = -9f;
+        for (int tick = 0; tick < 5000; tick += 7)
+        {
+            RM_FloatPose gp = At(RM_FloatMedium.Air, 3, tick, 0.7f, settle: 1f);
+            lo = Math.Min(lo, gp.dz); hi = Math.Max(hi, gp.dz);
+            maxSettledRise = Math.Max(maxSettledRise, gp.rise);
+        }
         Check("another mod's settle quiets the motion and keeps the height", hi - lo < 0.04f && lo > 0.2f, lo.ToString("0.000") + ".." + hi.ToString("0.000"));
+        Check("another mod's settle lowers rise so the shadow tightens", maxSettledRise < -0.5f && maxSettledRise >= -1f, maxSettledRise.ToString("0.000"));
+
+        // Pose.rise stays in [-1, 1] and follows the bob's sign above and below resting height.
+        bool riseOk = true, risePos = false, riseNeg = false;
+        foreach (RM_FloatMedium m in new[] { RM_FloatMedium.Air, RM_FloatMedium.Water })
+        {
+            float mid = RM_FloatMotion.HeightNow(RM_FloatTuning.Default(m), 1f, 1f, 0f);
+            for (int tick = 0; tick < 4000; tick += 13)
+            {
+                RM_FloatPose rp = At(m, 11, tick);
+                float bob = rp.dz - mid;
+                riseOk &= rp.rise >= -1f && rp.rise <= 1f;
+                if (bob > 1e-4f) { riseOk &= rp.rise > 0f; risePos = true; }
+                if (bob < -1e-4f) { riseOk &= rp.rise < 0f; riseNeg = true; }
+            }
+        }
+        Check("pose.rise tracks bob height in [-1, 1]", riseOk && risePos && riseNeg);
+
+        // Underground bob clamp: when bob * strength exceeds height, air/water floaters still never dip below ground.
+        RM_FloatTuning lowHover = RM_FloatTuning.Default(RM_FloatMedium.Air);
+        lowHover.height = 0.10f;
+        lowHover.bob = 0.09f;
+        float lowMin = 9f;
+        for (int id = 1; id <= 20; id++)
+            for (int tick = 0; tick < 4000; tick += 7)
+                lowMin = Math.Min(lowMin, RM_FloatMotion.Pose(lowHover, id, tick, 1f, 2f, 1f, 0f, 0f).dz);
+        Check("low-hover custom tuning with high strength never bobs underground", lowMin >= -1e-4f && lowMin < 0.02f, lowMin.ToString("0.0000"));
 
         // Real flight already lifts the body 0.6 cell: our height gives way, the motion stays.
         Check("flying: the game's own lift is not doubled", RM_FloatMotion.HeightNow(RM_FloatTuning.Default(RM_FloatMedium.Air), 1f, 1f, 1f) == 0f

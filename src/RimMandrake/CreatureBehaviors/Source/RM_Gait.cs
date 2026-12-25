@@ -42,14 +42,20 @@ namespace RimMandrake.CreatureBehaviors
         /// <summary>The trough of a body that drags itself along.</summary>
         public static readonly RM_GaitSpec Dragged = new RM_GaitSpec { kind = RM_GaitKind.Slide, count = 1, width = 0.36f };
 
-        /// <summary>What this race leaves. Prints: the ordinary footprint pictures. Never Auto.</summary>
-        public static RM_GaitSpec Of(ThingDef race)
+        private static RM_GaitExtension ExplicitGait(ThingDef race)
         {
-            if (cache.TryGetValue(race, out RM_GaitSpec s)) return s;
             RM_GaitExtension ext = null;
             // a child def's list holds its parent's extensions too, its own last
             for (int i = 0; race.modExtensions != null && i < race.modExtensions.Count; i++)
                 if (race.modExtensions[i] is RM_GaitExtension e) ext = e;
+            return ext;
+        }
+
+        /// <summary>What this race leaves. Prints: the ordinary footprint pictures. Never Auto.</summary>
+        public static RM_GaitSpec Of(ThingDef race)
+        {
+            if (cache.TryGetValue(race, out RM_GaitSpec s)) return s;
+            RM_GaitExtension ext = ExplicitGait(race);
             if (ext != null) s = new RM_GaitSpec { kind = ext.leaves, count = ext.count, gauge = ext.gauge, width = ext.width, length = ext.length };
             if (s.kind == RM_GaitKind.Auto)
             {
@@ -76,7 +82,8 @@ namespace RimMandrake.CreatureBehaviors
             RaceProperties rp = race.race;
             BodyDef body = rp?.body;
             RM_GaitSpec s = new RM_GaitSpec { kind = RM_GaitKind.Prints };
-            if (race.HasModExtension<RM_FloatExtension>()) { s.kind = RM_GaitKind.Hover; return s; }   // it touches nothing
+            RM_FloatExtension fl = race.GetModExtension<RM_FloatExtension>();
+            if (fl != null && fl.medium != RM_FloatMedium.Water) { s.kind = RM_GaitKind.Hover; return s; }   // it touches nothing
             if (body == null) return s;
             int legs = 0, movers = 0, treads = 0, wheels = 0, bellies = 0, rings = 0;
             foreach (BodyPartRecord part in body.AllParts)
@@ -104,6 +111,13 @@ namespace RimMandrake.CreatureBehaviors
 
         private static bool Has(string name, string part) { return name.IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0; }
 
+        private static bool InWater(Map map, IntVec3 cell)
+        {
+            if (map == null || !cell.InBounds(map)) return false;
+            return cell.GetTerrain(map).IsWater || map.generatorDef?.GetModExtension<RM_UnderwaterMapExtension>() != null
+                || map.Biome?.GetModExtension<RM_UnderwaterMapExtension>() != null;
+        }
+
         // ── what the ground keeps of this step ───────────────────────────
 
         /// <summary>True when this pawn leaves a track of the roll grid here (or nothing at all: Hover) and not a footprint picture.
@@ -116,6 +130,17 @@ namespace RimMandrake.CreatureBehaviors
             {
                 if (surface.OverrideFor(pawn.def) != null) return false;
                 if (!surface.invisibleTexPath.NullOrEmpty() && pawn.IsPsychologicallyInvisible()) return false;
+            }
+            if (!pawn.Crawling && !pawn.Downed && !pawn.Dead)
+            {
+                RM_GaitExtension gait = ExplicitGait(pawn.def);
+                if ((gait == null || gait.leaves == RM_GaitKind.Auto)
+                    && pawn.def.GetModExtension<RM_FloatExtension>() is RM_FloatExtension fl
+                    && fl.medium == RM_FloatMedium.Water && InWater(pawn.Map, pawn.Position))
+                {
+                    spec = new RM_GaitSpec { kind = RM_GaitKind.Hover };
+                    return true;
+                }
             }
             spec = pawn.Crawling && (surface == null || RM_TrackLay.KindOf(surface.dragTexPath) == RM_TrackKind.Drag) ? Dragged : Of(pawn.def);
             return spec.kind != RM_GaitKind.Prints;
