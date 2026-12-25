@@ -29,6 +29,8 @@ In November you said that droids get skills through modules and through their li
 
 ## 3. How many Jawa live aboard?
 
+**ANSWERED by his card of 2026-12-24, 2:40 PM PST: C, no cap.** Do not ask it again.
+
 One old page says a small crew of about 3 to 8. Another, with your date of August 7, sets a hard cap of about 5 to 7 aboard, with the overflow fostered out to outposts. The start has six founders.
 
 - **A. A cap of about 5 to 7.** More Jawa than that live in outposts.

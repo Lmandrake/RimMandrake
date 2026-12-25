@@ -33,7 +33,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 
 - **One side.** "Small crew (~3–8)" (`design/Jawa/reconciled_lore/01_campaign.md`, The loop, as it stood until 2026-12-23; the line now holds the pick).
 - **The other side.** "a hard active-clan cap (~5–7 aboard; overflow fosters out to outposts)" (`design/Jawa/reconciled_lore/05_the_clan.md`, The breeding colony, owner 2026-08-07).
-- **Pick** (picked by the Conductor, 2026-12-23). The cap of about 5 to 7, because it carries his date and a mechanism. The start has six.
+- **Settled by his card of 2026-12-24, 2:40 PM PST** (HanSolo `concepts/Droidworks/ANSWERS.md`): "No limit", a clan that grows as far as the ship can feed it. Both sides above are void. The start has six.
 
 ## Does the ship land at a town
 

@@ -20,7 +20,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The society
 
 - Any Jawa can father on any other, and the one who conceives lays the egg. The young grow fast and age fast, and learn by following working adults. [CLAN:10-15]
-- The clan mates freely, with many partners and with jealousy. The churn is meant. Births have no limit; what holds the clan small is a hard cap on those aboard, fast ageing, and fostering the overflow out. [CLAN:36-40]
+- The clan mates freely, with many partners and with jealousy. The churn is meant. Births have no limit, and neither has the number aboard: the clan grows as far as the ship can feed it (his card of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`). Jawa age fast. [CLAN:36-40]
 - Every Jawa gained is a celebration. [CLAN:42-43]
 - The comedy of the Jawa lives in their precepts: reverence for working scrap, haggling as devotion, a funeral for a dead droid. A comic precept is identity and mood only; it never makes goods or gives a bonus. [CLAN:50-55]
 - Mating happens in total darkness. [CLAN:49]
@@ -37,7 +37,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Its one relic is the Founding Ion Blaster. [FAITH:3656] [RULED:80]
 - It has no throne speech and no anima tree rite. [LEDGER:4260]
 
-Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "How many live aboard"): about 5 to 7 live aboard, and the overflow is fostered out.
+A droid is stock with a soul: the clan deals in droids, and each find gets a number and a price. A droid becomes one of the house when a Jawa who three times saw it do something nobody ordered gives it a name, or when the player sets Keep. It can still be sold, and that makes a scene. (His cards of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`.)
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
