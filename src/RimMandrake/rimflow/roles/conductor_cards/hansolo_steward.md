@@ -21,6 +21,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - A program takes each due step: `~/hansolo/harness/next_step.py`, on Archmagi, by `hansolo-next-step.timer` (every
   5 minutes). It makes and starts the fresh review of a DONE, and the fix pass of a finished review with the findings copied
   whole. It calls no model, and each start goes through `start_run.sh` and its gates. Do not make these starts by hand.
+  A review runs on the machine whose game holds the walk save, also when the builder ran on the other machine.
 - Nomad has first call on each fix pass (the user, 2026-12-22: "fix them here on Nomad"): the program waits one hour from the
   review's DONE. Claim a step with the command below before a person or a helper works on it; two hands cannot both get it.
   Enforced by: `~/hansolo/harness/next_step.py` (`claim`; a claim written in `steward_scripts/nomad_sweep_progress.md` counts too).
@@ -33,7 +34,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - `leave <Mod> --by <who> --why "..."`: no review of this DONE (the mod waits for his walk, or you decided that none is owed).
 - `off --why "..."` stops every start; `on` starts them again. Switch it on only on Archmagi.
 - Its line is first under `solo` on the wake screen, and in `fleet.py --text`. Act on these words:
-  - NOT TAKEN: the step needs a person; the cause is beside it (a run ended with no DONE, a walk save on the other machine, a walk verdict).
+  - NOT TAKEN: the step needs a person; the cause is beside it (a run ended with no DONE, a walk save on a game of no known machine, a walk verdict).
   - REFUSED: a gate or an account said no; the line says when it tries again. Act when the same cause stands for an hour.
   - CLAIMED FOR OVER A DAY: ask the holder, then `release <Mod> --by <you> --anyway`.
   - FAILED, COULD NOT LOOK, NO TICK: repair the cause. None of them means "nothing due".
