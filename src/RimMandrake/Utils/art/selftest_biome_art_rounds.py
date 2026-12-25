@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""selftest_biome_art_rounds.py -- a judge's broken answer is never a KEEP, and a redraw follows the judge's latest look.
+
+    python3 src/RimMandrake/Utils/art/selftest_biome_art_rounds.py      exit 0 PASS, 1 FAIL
+"""
+from __future__ import annotations
+
+import argparse
+import atexit
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TMP = Path(tempfile.mkdtemp(prefix="selftest_bar_"))      # hermetic: no real queue, store or ledger is touched
+atexit.register(shutil.rmtree, TMP, True)
+os.environ["RM_DATA_ROOT"], os.environ["ARTPIPE_STATE"] = str(TMP / "data"), str(TMP / "artpipe")
+sys.path.insert(0, str(HERE))
+import biome_art_rounds as R  # noqa: E402
+
+FAILS = []
+
+
+def check(cond, what, detail=""):
+    print(("PASS " if cond else "FAIL ") + what + ("" if cond else "  -- %s" % (detail,)))
+    if not cond:
+        FAILS.append(what)
+
+
+def main() -> int:
+    k = [TMP / "k1.json", TMP / "k2.json"]
+    k[0].write_text(json.dumps({"verdicts": [dict(row="A", job="A_east", verdict="KEEP"), dict(row="A", job="A_south", verdict="REDO"),
+                                             dict(row="B", job="B", verdict="REDO"), dict(row="C", job="C", verdict="KEEP")]}))
+    k[1].write_text(json.dumps({"verdicts": [dict(row="B", job="B", verdict="KEEP")]}))
+    with contextlib.redirect_stdout(io.StringIO()):
+        R.main(["kept", "--verdict", str(k[0]), str(k[1]), "--out", str(TMP / "kept.json")])
+    got = json.loads((TMP / "kept.json").read_text())
+    check(got == ["B", "C"], "a row is kept whole or not at all, by the last look", got)
+    got = R.answers('[{"n":1,"verdict":"KEEP"},{"n":2,"verdict":"REDO"},{"n":3,"verdict":"fine"},{"n":9,"verdict":"KEEP"}]', 3)
+    check(sorted(got) == [1] and R.answers("no array", 2) == {}, "an incomplete answer leaves its row unjudged", got)
+    for st in ("pending", "active", "done", "failed", "_artsrc"):
+        (TMP / "artpipe" / st).mkdir(parents=True)
+    rows = [{"id": f"dregen_RM_{n}_v1", "kind": "item", "prompt": n} for n in ("Seam", "Wrong", "Fine")]
+    for r in rows:
+        (TMP / "artpipe/done" / f"{r['id']}.json").write_text("{}")
+        (TMP / "artpipe/_artsrc" / r["id"]).mkdir()
+        (TMP / "artpipe/_artsrc" / r["id"] / f"{r['id']}.png").write_bytes(b"x")
+    say = lambda **kw: json.dumps({"verdicts": [dict(row=f"dregen_RM_{n}_v1", verdict=v, redo_brief="Draw it wet.")
+                                                for n, v in kw.items()]})
+    a, b, jobs, out = (TMP / n for n in ("a.json", "b.json", "jobs.json", "out.json"))
+    a.write_text(say(Seam="REDO", Wrong="REDO", Fine="KEEP"))
+    b.write_text(say(Seam="KEEP"))                         # judged again after the tile was healed
+    jobs.write_text(json.dumps({"rows": rows}))
+    real, R.BA.A.Index = R.BA.A.Index, lambda: type("Idx", (), {"variants": {}})()
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            R.cmd_redraw(argparse.Namespace(jobs=jobs, verdict=[a, b], out=out))
+    finally:
+        R.BA.A.Index = real
+    new = json.loads(out.read_text())
+    check([(r["id"], r["prompt"]) for r in new] == [("dregen_RM_Wrong_v2", "Wrong Draw it wet.")],
+          "only a row whose latest verdict is REDO is drawn again, with the judge's fix", new)
+    print("selftest_biome_art_rounds: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

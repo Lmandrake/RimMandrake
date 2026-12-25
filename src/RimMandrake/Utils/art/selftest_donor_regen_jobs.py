@@ -94,6 +94,48 @@ def case_our_deployed_copy_is_no_donor():
     check(seen == want, "the audit calls our own deployed picture ours, a borrowed one borrowed", seen)
 
 
+def case_what_a_row_asks_for():
+    """A corpse is asked for with its living animal beside it; a machine that turns gets three views; nothing under 256."""
+    root = Path(tempfile.mkdtemp(prefix="repo_"))
+    tex, defs = root / "src/T/M/Textures", root / "src/T/M/Defs"
+    for k in ("A/RM_Beast_east", "A/Dessicated_east", "A/RM_BeastYoung_east"):
+        (tex / k).parent.mkdir(parents=True, exist_ok=True)
+        (tex / f"{k}.png").write_bytes(k.encode())
+    for k in "abc":
+        (tex / "Log").mkdir(exist_ok=True)
+        (tex / f"Log/L_{k}.png").write_bytes(k.encode())
+    defs.mkdir(parents=True)
+    g = "<li><{0}><texPath>A/{1}</texPath><drawSize>{2}</drawSize></{0}></li>".format
+    (defs / "a.xml").write_text(
+        "<Defs><PawnKindDef><defName>RM_Beast</defName><label>beast</label><race>RM_Beast</race><lifeStages>"
+        + g("bodyGraphicData", "RM_BeastYoung", 1) + g("dessicatedBodyGraphicData", "Dessicated", 1)
+        + g("bodyGraphicData", "RM_Beast", 2) + g("dessicatedBodyGraphicData", "Dessicated", 2) + "</lifeStages></PawnKindDef>"
+        "<ThingDef><defName>RM_Vat</defName><label>vat</label><category>Building</category><graphicData>"
+        "<texPath>Things/Vat</texPath><graphicClass>Graphic_Multi</graphicClass></graphicData></ThingDef>"
+        "<ThingDef><defName>RM_Log</defName><label>log</label><graphicData><texPath>Log</texPath>"
+        "<graphicClass>Graphic_StackCount</graphicClass></graphicData></ThingDef></Defs>")
+    audit, census, out = (root / n for n in ("audit.json", "census.json", "out.json"))
+    audit.write_text(json.dumps({"roster": {}, "defs": {"M": {"group": "x", "rows": [
+        {"def": d, "class": "DONOR"} for d in ("RM_Beast", "RM_Vat", "RM_Log")]}}}))
+    census.write_text(json.dumps({"biome_order": [], "biomes": {}}))
+    class Cls:
+        of = staticmethod(lambda d: "DONOR" if "Dessicated" in d or "Log/" in d else "REGEN")
+        kept = staticmethod(lambda d: False)
+    with swap(DJ, REPO=root, ART=new_art()), swap(DJ.BA, REPO=root, SRC=root / "src", Cls=Cls):
+        with contextlib.redirect_stdout(io.StringIO()):
+            DJ.build(audit, census, None, out)
+    made = json.loads(out.read_text())["rows"] if out.exists() else []
+    rows = {r["target_def"]: r for r in made}
+    logs = [r["prompt"].rsplit("shows ", 1)[-1][:12] for r in sorted(made, key=lambda r: r["id"]) if r["target_def"] == "RM_Log"]
+    check(logs == ["a single one", "a small loos", "a full heap "], "the pictures of a stack are one, a few and a heap", logs)
+    dead, vat = rows.get("RM_Beast", {}), rows.get("RM_Vat", {})
+    check([Path(p).name for p in dead.get("canon_reference", [])] == ["RM_Beast_east.png"]
+          and "sun-dried remains" in dead["prompt"] and dead["drawsize"] == 2 and "canon" not in dead,
+          "a corpse is drawn from its living adult, at the adult's size", dead)
+    check(vat.get("facings") == ["east", "south", "north"] and vat["canvas_w"] == 256,
+          "a borrowed machine that turns is asked for in three views on the floor canvas", vat)
+
+
 def case_journal():
     def fake(load_state, journal_out):
         def run(cmd, **k):
@@ -229,7 +271,7 @@ def case_submit_partial_facings():
 
 
 def main() -> int:
-    for c in (case_our_deployed_copy_is_no_donor, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
+    for c in (case_our_deployed_copy_is_no_donor, case_what_a_row_asks_for, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
         try:
             c()
         except Exception as e:                             # noqa: BLE001

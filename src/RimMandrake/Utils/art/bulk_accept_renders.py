@@ -47,7 +47,12 @@ import state_dir  # noqa: E402   (the one answer to where the artpipe queue is: 
 ART = Path(os.environ.get("ARTPIPE_STATE") or state_dir.resolve())
 sys.path.insert(0, str(HERE))
 import artledger as A            # noqa: E402
+import gametex as GT             # noqa: E402
 import placeholder_detect as PD  # noqa: E402
+import repoint_slot as RS        # noqa: E402
+import terrain_wrap as TW        # noqa: E402
+
+GAME_DEFS = GT.DATA              # the game's own defs, for what a def of ours inherits from them
 
 OWNER_SAID = ("Yes. Simply accept all art as currently rendered to get this done. "
               "We will re review at a later time. No more art blockers.")
@@ -57,6 +62,12 @@ NO_XML_EDIT = ("src/RimUtinni/UtinniPatches/Defs/BiomeDefs/", "src/RimMandrake/F
 FACINGS = ("north", "south", "east", "west")
 TEXTAGS = {"texPath", "texturePath", "uiIconPath", "wornGraphicPath", "flyingAnimationFramePathPrefix",
            "flyingAnimationFramePathPrefixFemale", "iconPath", "graphicPath"}
+# where ONE picture with no facing is what the game draws (Graphic_Collection.cs reads a folder and is content with one
+# file in it; a genepack takes the last picture it has). Graphic_MealVariants needs three, so it becomes a plain stack.
+FLAT_TAGS = {"texturePath", "iconPath", "uiIconPath"}
+ONE_FILE = {"Graphic_Single", "Graphic_Fleck"}
+ONE_IN_FOLDER = {"Graphic_StackCount", "Graphic_Cluster", "Graphic_Genepack", "Graphic_MealVariants"}
+NEW_CLASS = {"Graphic_MealVariants": "Graphic_StackCount"}
 
 
 def sha_of(p: Path) -> str:
@@ -88,6 +99,9 @@ class Repo:
         self.path_texts = set()            # every leaf text of ANY *Path tag (pollutedTexturePath, leaflessGraphicPath
                                            # ...): a sibling drawn by its own element, never a facing of another text
         self.gclass = {}                   # (defName, texture text) -> graphicClass of its element ('' = inherited)
+        self.textag = {}                   # (defName, texture text) -> the tag that says it
+        self.parents = RS.Parents(GAME_DEFS)
+        self.element = {}                  # defName -> its parsed element, for what it inherits
         seen = set()
         for x in SRC.rglob("*.xml"):
             r = str(x.relative_to(REPO))
@@ -109,9 +123,12 @@ class Repo:
             if "/Defs/" not in r:
                 continue
             for d in root:
+                if isinstance(d.tag, str):
+                    self.parents.add(d)
                 dn = d.find("defName")
                 if dn is None or not (dn.text or "").strip():
                     continue
+                self.element[dn.text.strip()] = d
                 tps = defaultdict(list)
                 for el in d.iter():
                     if isinstance(el.tag, str) and el.tag in TEXTAGS and (el.text or "").strip() and not list(el):
@@ -124,6 +141,11 @@ class Repo:
                     for c in par:
                         if isinstance(c.tag, str) and c.tag in TEXTAGS and (c.text or "").strip():
                             self.gclass[(dn.text.strip(), c.text.strip())] = (par.findtext("graphicClass") or "").strip()
+                            self.textag[(dn.text.strip(), c.text.strip())] = c.tag
+
+    def inherited(self, dn: str, path: str) -> str | None:
+        """What def `dn` or its nearest ancestor says at `path`."""
+        return self.parents.find(self.element[dn], path) if dn in self.element else None
 
     def mods_with(self, texrel: str) -> list[str]:
         return sorted(set(self.tex.get(texrel, [])))
@@ -181,6 +203,24 @@ def stored_renders(idx) -> dict:
     return {j: A.store_path(sha) for j, (_, sha) in out.items()}
 
 
+def wrapped(png: Path, job: dict) -> Path:
+    """The picture that goes to the judge and into the mod: a ground tile that would draw a grid line at every repeat
+    is healed first (every drawn ground of 2026-12-05 had a dark frame). Same bytes at every call, kept by its source."""
+    to = (job.get("install_to") or "").split("/Textures/", 1)[-1] or job.get("target_texpath") or ""
+    ground = job.get("background") == "opaque" or re.match(r"(StandIn/)?Terrain/", to)
+    if not ground or not png.is_file() or TW.is_decal(png) or not TW.problems(png):
+        return png
+    out = ART / "_healed" / f"{sha_of(png)}.png"
+    if not out.is_file():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        part = out.with_suffix(f".{os.getpid()}.part.png")
+        TW.heal(png, part)
+        if TW.problems(part):                       # a coarse grain can keep a trace of the frame after one pass
+            TW.heal(part, part)
+        part.replace(out)
+    return out
+
+
 def load_jobs(only: list | None = None, idx=None):
     """Done jobs with a picture. `only`: exactly these ids; then a pruned picture is read from the art store, and an id
     with no picture anywhere is printed, never dropped in silence."""
@@ -203,6 +243,8 @@ def load_jobs(only: list | None = None, idx=None):
             if only is not None:
                 print(f"NO PICTURE: {jid} (not in _artsrc, not in the art store)")
             continue
+        if only is not None:
+            png = wrapped(png, j)
         j["_png"] = str(png)
         j["_mtime"] = png.stat().st_mtime
         jobs.append(j)
@@ -378,17 +420,21 @@ def resolve_texpath(repo: "Repo", tp: str, j) -> tuple[str | None, str, dict | N
     if not frm:
         return None, "vanilla/donor texpath not set in an editable Defs file of the def", None
     xmls = editable_blocks(repo, subj, frm)
-    gc = repo.gclass.get((subj, frm), "")
+    gc, tag = repo.gclass.get((subj, frm), ""), repo.textag.get((subj, frm))
+    if not gc and not suf and tag == "texPath":
+        gc = repo.inherited(subj, "graphicData/graphicClass") or ""
+    tint = "color" if tag == "texturePath" else RS.TINT_OF.get(tag) or "graphicData/color"
     new = own_path(tp, subj)
-    if gc == "Graphic_Random":
+    if gc == "Graphic_Random" or (gc in ONE_IN_FOLDER and not suf):
         new = new.rsplit("/", 1)[0]
         dest = f"{dmods[0]}/Textures/{new}/{subj}_{job_letter(j['id']) or 'a'}.png"
-    elif (gc == "Graphic_Single" and not suf) or (gc in ("Graphic_Multi", "") and suf):
+    elif (not suf and (gc in ONE_FILE or tag in FLAT_TAGS)) or (gc in ("Graphic_Multi", "") and suf):
         # '' with facings: a PawnKind life stage's bodyGraphicData, which the engine defaults to Graphic_Multi
         dest = f"{dmods[0]}/Textures/{new}{suf}.png"
     else:
         return None, f"vanilla/donor texpath, graphicClass {gc or 'inherited'} with facing '{suf}': not repointed", None
-    return dest, "external-repoint", {"kind": "external", "def": subj, "from": frm, "to": new, "xml": xmls}
+    return dest, "external-repoint", {"kind": "external", "def": subj, "from": frm, "to": new, "xml": xmls,
+                                       "cls": NEW_CLASS.get(gc), "tint": bool(repo.inherited(subj, tint))}
 
 
 def resolve_def(repo: "Repo", j, dn: str):
@@ -596,7 +642,8 @@ def plan(out: Path, only: list | None = None):
                 drop.add(r["dest"])
                 skipped["repoint incomplete"].append({"dest": r["dest"], "job": r["job"], "why": why})
             continue
-        repoint.append({"mod": mod, "kind": fx["kind"], "def": fx.get("def"), "from": frm, "to": to, "xml": xmls})
+        repoint.append({"mod": mod, "kind": fx["kind"], "def": fx.get("def"), "from": frm, "to": to, "xml": xmls,
+                        "cls": fx.get("cls"), "tint": fx.get("tint")})
     rows = [r for r in rows if r["dest"] not in drop]
     # a Graphic_Random folder that gets renders of ours: its remaining donor / placeholder variants are retired
     # (archived in the art store, removed from the folder) so the def no longer rolls a donor picture
@@ -619,21 +666,20 @@ def plan(out: Path, only: list | None = None):
 
 def repoint_text(t: str, rp: dict) -> str:
     """Point >from< at >to<: everywhere in the file for a stand-in; inside def rp['def']'s own blocks for an
-    external path (a vanilla path other defs of the same file keep drawing)."""
+    external path (a vanilla path other defs of the same file keep drawing), with its class and tint (repoint_slot)."""
     pat = re.compile(r">\s*" + re.escape(rp["from"]) + r"\s*<")
     if rp["kind"] == "standin":
         return pat.sub(">" + rp["to"] + "<", t)
-    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
-    root = ET.fromstring(t, parser=parser)
-    changed = False
-    for definition in root:
-        if (definition.findtext("defName") or "").strip() != rp["def"]:
-            continue
-        for element in definition.iter():
-            if element.tag in TEXTAGS and not len(element) and (element.text or "").strip() == rp["from"]:
-                element.text = rp["to"]
-                changed = True
-    return ET.tostring(root, encoding="unicode") if changed else t
+    return RS.repoint(t.encode(), rp["def"], rp["from"], rp["to"], TEXTAGS, rp.get("cls"), bool(rp.get("tint"))).decode()
+
+
+def repoint_file(p: Path, rp: dict) -> bool:
+    """Rewrite one Defs file for one repoint, its line endings kept. True: the file changed."""
+    t = p.read_bytes().decode("utf-8")
+    n = repoint_text(t, rp)
+    if n != t:
+        p.write_bytes(n.encode("utf-8"))
+    return n != t
 
 
 def judged_plan(P: dict, verdict: Path) -> dict:
@@ -695,11 +741,7 @@ def apply(plan_path: Path, only: str | None, dry: bool, verdict: Path | None = N
             if (only and only not in rp["mod"]) or not repoint_complete(rp, whole["rows"], done):
                 continue
             for x in rp["xml"]:
-                p = REPO / x
-                t = p.read_text(encoding="utf-8")
-                n = repoint_text(t, rp)
-                if n != t:
-                    p.write_text(n, encoding="utf-8")
+                if repoint_file(REPO / x, rp):
                     log.setdefault("repointed", []).append(x)
     print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in log.items()}))
     out = plan_path.with_suffix(f".applied{('.' + re.sub(r'[^A-Za-z0-9]', '_', only)) if only else ''}.json")

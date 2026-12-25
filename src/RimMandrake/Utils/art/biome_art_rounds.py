@@ -8,7 +8,8 @@ the install of what it keeps, then the redraw of what it sends back. auto_judge.
         -> infrastructure/state/delegated/<date>/biome_art_<N>.json, resumable: a judged picture is not asked again
     biome_art_rounds.py redraw  --jobs jobs.json --verdict FILE... --out rows.json
         -> fill_queue.py rows, the next version of every REDO (with the judge's fix) and of every LOST row
-    then: bulk_accept_renders.py plan --jobs <ids> ; bulk_accept_renders.py apply --verdict FILE
+    biome_art_rounds.py kept    --verdict FILE... --out ids.json     the drawings that the judge's last look keeps
+    then: bulk_accept_renders.py plan --jobs ids.json ; bulk_accept_renders.py apply --verdict FILE
 
 A row is a def's picture with all its facings; it is judged whole, and one bad facing sends the row back. The judge is
 picture_judge.py (Gemini, then Claude); Codex draws and never judges. A question that gets no answer leaves its rows
@@ -198,7 +199,7 @@ def cmd_judge(a) -> int:
         s, v = state_of(r, q, pics)
         if s != "DRAWN" or (a.only and a.only not in json.dumps([r.get("install_to"), r["target_def"], r.get("why")])):
             continue
-        files = [pics[i] for i in ids_of(v)]
+        files = [BA.wrapped(pics[i], v) for i in ids_of(v)]
         shas = [BA.sha_of(p) for p in files]
         if not set(shas) <= seen:
             todo.append((v, files, shas))
@@ -237,10 +238,28 @@ def cmd_judge(a) -> int:
     return 1 if lost else 0
 
 
+def latest(files: list[Path]) -> dict:
+    """row -> its verdicts (one a drawing) in the last file that judged it: a healed ground is looked at again."""
+    out = {}
+    for p in files:
+        rec = {}
+        for v in json.loads(p.read_text())["verdicts"]:
+            rec.setdefault(v["row"], []).append(v)
+        out.update(rec)
+    return out
+
+
+def cmd_kept(a) -> int:
+    ids = sorted({v["job"] for vs in latest(a.verdict).values() if all(v["verdict"] == "KEEP" for v in vs) for v in vs})
+    a.out.write_text(json.dumps(ids))
+    print(f"{len(ids)} kept drawings -> {a.out}")
+    return 0
+
+
 def cmd_redraw(a) -> int:
     rows, q = json.loads(a.jobs.read_text())["rows"], queue()
     pics = pictures(BA.A.Index())
-    said = {v["row"]: v for p in a.verdict for v in json.loads(p.read_text())["verdicts"] if v["verdict"] == "REDO"}
+    said = {k: vs[0] for k, vs in latest(a.verdict).items() if vs[0]["verdict"] == "REDO"}
     out, spent = [], []
     for r in rows:
         s, v = state_of(r, q, pics)
@@ -262,9 +281,9 @@ def cmd_redraw(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("state", cmd_state), ("judge", cmd_judge), ("redraw", cmd_redraw)):
+    for name, fn in (("state", cmd_state), ("judge", cmd_judge), ("redraw", cmd_redraw), ("kept", cmd_kept)):
         p = sub.add_parser(name)
-        p.add_argument("--jobs", type=Path, required=True)
+        p.add_argument("--jobs", type=Path, required=name != "kept")
         p.set_defaults(fn=fn)
         if name == "judge":
             p.add_argument("--name", required=True)
@@ -272,7 +291,7 @@ def main(argv=None) -> int:
             p.add_argument("--at-once", type=int, default=4)
             p.add_argument("--only")
             p.add_argument("--limit", type=int)
-        if name == "redraw":
+        if name in ("redraw", "kept"):
             p.add_argument("--verdict", type=Path, nargs="*", default=[])
             p.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)

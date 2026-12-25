@@ -156,11 +156,7 @@ def main():
             if not BA.repoint_complete(rp, P["rows"], done):
                 continue
             for x in rp["xml"]:
-                p = REPO / x
-                t = p.read_text(encoding="utf-8")
-                n = BA.repoint_text(t, rp)
-                if n != t:
-                    p.write_text(n, encoding="utf-8")
+                if BA.repoint_file(REPO / x, rp):
                     log["repointed"].append(x)
         for rp in standin_folder_repoints(log["installed"]):
             for x in rp["xml"]:

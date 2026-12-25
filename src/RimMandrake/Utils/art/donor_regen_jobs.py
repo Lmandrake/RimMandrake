@@ -205,23 +205,50 @@ def files_for(repo: BA.Repo, tp: str):
 
 
 def textures_of(repo, dn, el, ke):
-    """Every texture text def `dn` (and its PawnKindDef) names: (tag, text, drawSize of the element holding it).
+    """Every texture text def `dn` (and its PawnKindDef) names: (tag, text, largest drawSize of the elements holding it).
     Mask paths and duplicate texts are dropped."""
-    out, seen = [], set()
+    out, seen, size = [], set(), {}
     for node in [x for x in (el, ke) if x is not None]:
         for par in node.iter():
             for c in par:
                 if isinstance(c.tag, str) and c.tag in BA.TEXTAGS and (c.text or "").strip() and not list(c):
                     t = c.text.strip()
-                    if t in seen or t.endswith("_m") or "maskPath" in c.tag:
+                    if t.endswith("_m") or "maskPath" in c.tag:
                         continue
-                    seen.add(t)
-                    ds = None
                     m = re.findall(r"[\d.]+", par.findtext("drawSize") or "")
-                    if m:
-                        ds = max(float(v) for v in m)
-                    out.append((c.tag, t, ds, par.tag))
-    return out
+                    if m:                            # one corpse picture serves every life stage: the adult's size
+                        size[t] = max([float(v) for v in m] + [size.get(t) or 0])
+                    if t not in seen:
+                        seen.add(t)
+                        out.append((c.tag, t, par.tag))
+    return [(tag, t, size.get(t), ptag) for tag, t, ptag in out]
+
+
+def living_picture(repo: BA.Repo, dn: str) -> str | None:
+    """The side view of the living adult that def `dn` draws, or its one picture; None when it has no file of ours."""
+    for t in BA.def_texpaths(repo, dn):                 # its young, corpse and pack pictures are left out there
+        files = files_for(repo, t)
+        for m, k in sorted(files, key=lambda x: (not x[1].endswith("_east"), x[1])):
+            return f"{m}/Textures/{k}.png"
+    return None
+
+
+# Graphic_StackCount draws the first picture of its folder for one item, the last for a full stack, the rest between.
+STACK = ("This picture shows a single one.", "This picture shows a small loose pile of three or four of them.",
+         "This picture shows a full heap of many of them, in the same look and colours as a single one.")
+
+
+def corpse_prompt(label: str, ds: float) -> str:
+    """The wording that drew the accepted corpses of 2026-10 (dessic_*), with the living animal's picture beside it. The
+    first wording ("dried hide, lying on its side", no picture) drew three plump sleeping animals on 2026-10-19."""
+    return (f"RimWorld creature corpse sprite, dessicated stage: the long-dead, sun-dried remains of the adult {label}. The "
+            f"attached image shows the living animal: keep its exact proportions, limb count, head shape and every horn, "
+            f"crest, shell and tail it has, and draw only its dried remains. VIEW: orthographic side view, head toward the "
+            f"right (east), the whole carcass slumped on its belly and filling the frame width, centred. SUBJECT: bleached "
+            f"bone, dry plate and parchment-tan skin drawn tight over the frame; hollow eye sockets, a caved-in hollow "
+            f"flank, empty split shell or ribs standing out one by one as the animal's build has them, a few brittle strips "
+            f"of dried hide in faded, dusty tones of the animal's own colours. SCALE: {ds:g} cells wide (a colonist is about "
+            f"1 cell); the carcass spans the frame as the living animal would. Matte, dry, weathered, quiet.")
 
 
 def dest(m, k):
@@ -347,7 +374,8 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                 prio += 10
             row0 = dict(base, priority=prio, kind=k2)
             if k2 == "creature":
-                canon = canon_slug(dn)
+                alive = living_picture(repo, dn) if role == "desiccated" else None
+                canon = None if alive else canon_slug(dn)      # a canon must-show list asks for the living colours
                 px = pow2(ds * 128, 256, 1024)
                 what = {"juvenile": f"a juvenile {label}, young proportions",
                         "desiccated": f"the desiccated corpse of a {label}: dried, shrunken hide over the skeleton, "
@@ -358,7 +386,9 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                         "body": f"the {label}"}[role]
                 scale = (f"In game it is drawn {ds:g} cells wide against a vanilla human's 1 cell; the body fills "
                          f"most of the canvas, whole, never shrunk inside the frame.")
-                if canon:
+                if alive:
+                    prompt = corpse_prompt(label, ds)
+                elif canon:
                     prompt = (f"RimWorld creature sprite, side view (east): the Star Wars canon creature {dn}, shown as "
                               f"{what}. Highly realistic painted natural-history illustration in the painterly "
                               f"vanilla-RimWorld house style, matte, no outlines. Follow canon anatomy, colouring and "
@@ -370,6 +400,8 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                 row = dict(row0, prompt=prompt, canvas_w=px, canvas_h=px, drawsize=ds, background="transparent")
                 if canon:
                     row["canon"] = canon
+                if alive:
+                    row["canon_reference"] = [str(REPO / alive)]
                 fac = [f for f in ("east", "south", "north") if any(k.endswith("_" + f) for _, k in bad)]
                 if ext:
                     fac = ["east", "south", "north"]
@@ -403,23 +435,25 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                           f"bottom centre.")
                 notes = HOUSE
             elif k2 == "building":
-                px, bg = pow2(ds * 128, 128, 1024), "transparent"
+                px, bg = pow2(ds * 128, 256, 1024), "transparent"
                 prompt = (f"RimWorld building sprite, seen from above in the vanilla three-quarter view: the {label}. "
                           f"{desc} Our own original design, drawn fresh. One object, centred, silhouette inside its "
                           f"footprint.")
                 notes = HOUSE
             elif k2 == "icon":
-                px, bg = 128, "transparent"
+                px, bg = 256, "transparent"
                 prompt = f"RimWorld UI icon, painterly: the {label}. {desc} One clear symbol, centred, readable small."
                 notes = HOUSE
             else:
-                px, bg = pow2(ds * 128, 128, 512), "transparent"
+                px, bg = pow2(ds * 128, 256, 512), "transparent"
                 prompt = (f"RimWorld item sprite, painterly: the {label}. {desc} Our own original design, drawn fresh. "
                           f"One subject, centred.")
                 notes = HOUSE
             common = dict(row0, canvas_w=px, canvas_h=px, background=bg, style_notes=notes, facings=[])
-            if ext:
-                rows.append(dict(common, id=rid, prompt=prompt, target_texpath=orig))
+            if ext:                                 # a thing that turns needs its three views, or it stays borrowed
+                turns = k2 == "building" and repo.gclass.get((dn, t)) == "Graphic_Multi"
+                rows.append(dict(common, id=rid, prompt=prompt, target_texpath=orig,
+                                 facings=["east", "south", "north"] if turns else []))
                 any_row = True
                 continue
             multi = [(m, k) for m, k in bad if re.search(r"_(east|south|north)$", k)]
@@ -430,11 +464,12 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                                  install_to=dest(m, BA.strip_facing(k) + "_{facing}")))
                 any_row = True
                 continue
-            many = len(bad) > 1
-            for i, (m, k) in enumerate(bad):
+            many, stack = len(files) > 1, repo.gclass.get((dn, t)) == "Graphic_StackCount"
+            for m, k in bad:
+                i = files.index((m, k))
                 vs = re.sub(r"[^A-Za-z0-9]", "", k.rsplit("/", 1)[-1])
-                p = prompt + (f" Variant {i + 1} of {len(bad)}: a clearly different silhouette from the others."
-                              if many else "")
+                p = prompt + ("" if not many else " " + STACK[min(i, 2) if len(files) > 2 else 2 * i] if stack else
+                              f" Variant {i + 1} of {len(files)}: a clearly different silhouette from the others.")
                 rows.append(dict(common, id=f"dregen_{dn}_{vs}_v1", prompt=p, install_to=dest(m, k),
                                  slot=k.removeprefix("StandIn/")))
                 any_row = True

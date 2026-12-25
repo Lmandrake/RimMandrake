@@ -79,6 +79,84 @@ def check_external_repoint():
           "external repoint changes only the named def in compact XML", paths)
 
 
+def check_repoint_drops_the_borrowed_tint():
+    """Our drawing is in its own colours; the def's <color> was there to tint the borrowed picture and would tint ours
+    a second time (RM_SkellarnChitin (40,34,30) draws a black lump). Alpha stays, and the rest of the file is untouched."""
+    source = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- the file\'s own note -->\n<Defs>\n'
+              '  <ThingDef ParentName="X"  Name="Y">\n    <defName>RM_A</defName>\n    <graphicData>\n'
+              '      <texPath>Things/Shared</texPath>\n      <graphicClass>Graphic_MealVariants</graphicClass>\n'
+              '      <color>(40, 34, 30, 200)</color>\n    </graphicData>\n  </ThingDef>\n'
+              '  <TerrainDef><defName>RM_T</defName><texturePath>Things/Shared</texturePath>'
+              '<color>(0.7, 0.7, 0.7)</color></TerrainDef>\n'
+              '  <ThingDef><defName>RM_I</defName><graphicData><texPath>Things/Shared</texPath></graphicData>'
+              '<color>(1,2,3)</color></ThingDef>\n</Defs>\n')
+    rp = {"kind": "external", "from": "Things/Shared", "to": "Things/New"}
+    a = BA.repoint_text(source, dict(rp, **{"def": "RM_A", "cls": "Graphic_StackCount"}))
+    want = (source.replace("<texPath>Things/Shared</texPath>\n", "<texPath>Things/New</texPath>\n", 1)
+            .replace("Graphic_MealVariants", "Graphic_StackCount").replace("(40, 34, 30, 200)", "(255,255,255,200)"))
+    check(a == want, "a repoint changes the path, the class and the tint of one def, and no other byte", a)
+    b = BA.repoint_text(source, dict(rp, **{"def": "RM_T"}))
+    check("<texturePath>Things/New</texturePath><color>(1,1,1)</color>" in b, "a terrain tint goes with its borrowed picture", b)
+    c = BA.repoint_text(source, dict(rp, **{"def": "RM_I", "tint": True}))
+    check("<texPath>Things/New</texPath><color>(255,255,255)</color></graphicData><color>(1,2,3)</color>" in c,
+          "a tint inherited from a parent def is overridden in the def", c)
+
+
+def check_one_picture_for_a_shared_slot():
+    """One drawing with no facing is installable wherever the game draws one picture: a terrain, an icon, an inherited
+    Graphic_Single, and as the only file of a stack or cluster folder. A Graphic_Multi still needs its facings."""
+    root = TMP / "slots"
+    (root / "src/T/M/Defs").mkdir(parents=True, exist_ok=True)
+    (root / "src/T/M/Textures").mkdir(parents=True, exist_ok=True)
+    g = "<graphicData><texPath>Things/{0}</texPath>{1}</graphicData>"
+    cls = "<graphicClass>{}</graphicClass>".format
+    (root / "src/T/M/Defs/a.xml").write_text(
+        "<Defs><TerrainDef><defName>RM_Ter</defName><texturePath>Terrain/Soil</texturePath></TerrainDef>"
+        "<GeneDef><defName>RM_Gen</defName><iconPath>UI/Gene</iconPath></GeneDef>"
+        "<ThingDef Name='Base'><graphicData><graphicClass>Graphic_Single</graphicClass><color>(9,9,9)</color></graphicData></ThingDef>"
+        "<ThingDef ParentName='Base'><defName>RM_Inh</defName>" + g.format("Inh", "") + "</ThingDef>"
+        "<ThingDef><defName>RM_Stk</defName>" + g.format("Stk", cls("Graphic_StackCount")) + "</ThingDef>"
+        "<ThingDef><defName>RM_Meal</defName>" + g.format("Fine", cls("Graphic_MealVariants")) + "</ThingDef>"
+        "<ThingDef><defName>RM_Mul</defName>" + g.format("Mul", cls("Graphic_Multi")) + "</ThingDef></Defs>")
+    real = (BA.REPO, BA.SRC, BA.GAME_DEFS)
+    BA.REPO, BA.SRC, BA.GAME_DEFS = root, root / "src", TMP / "no_game_here"
+    try:
+        repo = BA.Repo()
+        got = {}
+        for dn, tp in (("RM_Ter", "Terrain/Soil"), ("RM_Gen", "UI/Gene"), ("RM_Inh", "Things/Inh"),
+                       ("RM_Stk", "Things/Stk"), ("RM_Meal", "Things/Fine"), ("RM_Mul", "Things/Mul")):
+            dest, how, fix = BA.resolve_texpath(repo, tp, {"id": "x_v1", "target_def": dn})
+            got[dn] = (dest and dest.split("/Textures/")[1], fix and fix["to"], fix and fix.get("cls"), bool(fix and fix.get("tint")))
+    finally:
+        BA.REPO, BA.SRC, BA.GAME_DEFS = real
+    check(got["RM_Ter"][:3] == ("Terrain/RM_Ter/RM_Ter.png", "Terrain/RM_Ter/RM_Ter", None), "one drawing fills a terrain", got["RM_Ter"])
+    check(got["RM_Gen"][0] == "UI/RM_Gen/RM_Gen.png", "one drawing fills an icon", got["RM_Gen"])
+    check(got["RM_Inh"] == ("Things/RM_Inh/RM_Inh.png", "Things/RM_Inh/RM_Inh", None, True),
+          "an inherited Graphic_Single is found, with its inherited tint", got["RM_Inh"])
+    check(got["RM_Stk"][:3] == ("Things/RM_Stk/RM_Stk_a.png", "Things/RM_Stk", None), "one drawing fills a stack folder", got["RM_Stk"])
+    check(got["RM_Meal"][:3] == ("Things/RM_Meal/RM_Meal_a.png", "Things/RM_Meal", "Graphic_StackCount"),
+          "a meal with one picture is no longer Graphic_MealVariants, which needs three", got["RM_Meal"])
+    check(got["RM_Mul"][0] is None, "a Graphic_Multi with one drawing stays out", got["RM_Mul"])
+
+
+def check_ground_tile_is_healed_before_it_is_judged_or_installed():
+    import numpy as np
+    from PIL import Image
+    a = np.random.default_rng(1).integers(90, 130, (128, 128, 3)).astype("uint8")
+    a[0], a[-1], a[:, 0], a[:, -1] = 20, 20, 20, 20                 # the 1-px dark frame that the drawings carry
+    png, real = TMP / "ground.png", BA.ART
+    Image.fromarray(a).save(png)
+    BA.ART = TMP / "queue_h"
+    try:
+        ground = BA.wrapped(png, {"target_texpath": "Terrain/Surfaces/Soil"})
+        again = BA.wrapped(png, {"install_to": "src/T/M/Textures/Terrain/X.png"})
+        item = BA.wrapped(png, {"target_texpath": "Things/Item/X"})
+    finally:
+        BA.ART = real
+    check(ground != png and not BA.TW.problems(ground), "a framed ground tile is healed", BA.TW.problems(ground))
+    check(again == ground and item == png, "the healed ground is the same file each time, and an item is left alone", (again, item))
+
+
 def check_judged_install():
     """Only the picture a verdict names (job AND bytes) goes in, under that verdict and with no words of his."""
     calls, pngs = [], {n: TMP / f"{n}.png" for n in ("kept", "refused", "changed")}
@@ -133,6 +211,9 @@ def check_pruned_picture_is_read_from_the_store():
 
 def main() -> int:
     check_external_repoint()
+    check_repoint_drops_the_borrowed_tint()
+    check_one_picture_for_a_shared_slot()
+    check_ground_tile_is_healed_before_it_is_judged_or_installed()
     check_judged_install()
     check_pruned_picture_is_read_from_the_store()
     for label, msg in (("kept", "x holds abc, an owner-KEPT picture"),
