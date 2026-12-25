@@ -126470,13 +126470,13 @@
                 <match Class="PatchOperationReplace">
                   <xpath>Defs/ThoughtDef[defName="VME_GoodBonfire"]/stages/li[1]/description</xpath>
                   <value>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. A good time, simple as that.</description>
                   </value>
                 </match>
                 <nomatch Class="PatchOperationAdd">
                   <xpath>Defs/ThoughtDef[defName="VME_GoodBonfire"]/stages/li[1]</xpath>
                   <value>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. A good time, simple as that.</description>
                   </value>
                 </nomatch>
               </li>
@@ -126489,7 +126489,7 @@
               <value>
                 <li>
                   <label>good bonfire</label>
-                  <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
+                  <description>Flames climbed high over the camp and it lifted everyone's mood a notch. A good time, simple as that.</description>
                 </li>
               </value>
             </match>
@@ -126499,7 +126499,7 @@
                 <stages>
                   <li>
                     <label>good bonfire</label>
-                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. Good time, simple as that.</description>
+                    <description>Flames climbed high over the camp and it lifted everyone's mood a notch. A good time, simple as that.</description>
                   </li>
                 </stages>
               </value>

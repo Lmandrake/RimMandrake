@@ -488,7 +488,7 @@
    }
   },
   {
-   "statement": "The descent is \"a plot point not a true dungeon. A setting.\" It leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]",
+   "statement": "The descent is \"a plot point not a true dungeon. A setting.\" The descent leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire (the tall tower on the Forge) and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]",
    "sources": {
     "SAID:1628": {
      "file": "infrastructure/state/said/said.jsonl",

@@ -105,7 +105,7 @@
           <inSignal>PackDown</inSignal>
           <label TKey="LetterLabelRUTUtinniCullDone">The screens go quiet</label>
           <letterDef>PositiveEvent</letterDef>
-          <text TKey="LetterTextRUTUtinniCullDone">The pack is dead and the Utinni clears her screens without a word.\n\nIn the hours that follow, the drone from the old works runs low and even, the calmest anyone has heard it.</text>
+          <text TKey="LetterTextRUTUtinniCullDone">The pack is dead and the Utinni clears its screens without a word.\n\nIn the hours that follow, the drone from the old works runs low and even, the calmest anyone has heard it.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>PackDown</inSignal>
@@ -175,7 +175,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Something the Utinni hears on a frequency nobody else uses has her restless. She has marked a place out past the old works where a pack of animals has gone wrong, and the mark will not come off the screens.\n\nAsk her how she knows, and she changes the subject.\n\nAccept, and they will come to you. Kill every one of them.</li>
+        <li>questDescription->Something the Utinni hears on a frequency nobody else uses has made the ship restless. It has marked a place out past the old works where a pack of animals has gone wrong, and the mark will not come off the screens.\n\nAsk how it knows, and the ship changes the subject.\n\nAccept, and they will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>
@@ -203,7 +203,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->For the third day running the Utinni has woken the crew early with the same picture on every screen: a pack of animals gone wrong, the rot from the vaults in them, ranging nearer the ship each day. She is not frightened of them. She is impatient.\n\nAccept, and they will come to you. Kill every one of them.</li>
+        <li>questDescription->For the third day running the Utinni has woken the crew early with the same picture on every screen: a pack of animals gone wrong, the rot from the vaults in them, ranging nearer the ship each day. The ship is not frightened of them. It is impatient.\n\nAccept, and they will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>

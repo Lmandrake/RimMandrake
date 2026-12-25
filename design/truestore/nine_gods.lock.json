@@ -510,6 +510,30 @@
    }
   },
   {
+   "statement": "A god's own words are blunt Jawa speech: short sentences, dropped articles, doubled words, passion. The model line is his own: \"Old machine work again! Three owners before you. Story goes on. Right right thing.\" No line ever shows a god's name: \"Unsigned always.\" [LINES:3-16]",
+   "sources": {
+    "LINES:3-16": {
+     "file": "design/RimMandrake/nine_voices_v1_lines.md",
+     "text": [
+      "Authored line by line with the owner at a phone sitting; register iterated",
+      "four times to his word (\"Bless\"). Companion to",
+      "`nine_voices_cast_bible.md` — the §0 law there binds every line here.",
+      "",
+      "## Law over delivery (owner rulings, this sitting)",
+      "- **UNSIGNED, always.** No line ever displays a god's name. The crew learns",
+      "  the voices or doesn't. (Owner: \"Unsigned always.\")",
+      "- **The narrator runs alongside**: impersonal, no persona, explaining events",
+      "  plainly (`canon.yml` narrator). Two streams, never mixed — a god line is",
+      "  never narration, narration never has a temper.",
+      "- **Register**: Jawa pidgin — dropped articles, doubled words, blunt,",
+      "  passionate, short sentences. Model line (owner's own): *\"Old machine work",
+      "  again! Three owners before you. Story goes on. Right right thing.\"*",
+      "- v1 is **felt, not heard** (cast bible §4): these lines ride pre-authored"
+     ]
+    }
+   }
+  },
+  {
    "statement": "All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]",
    "sources": {
     "SWORDS:104": {

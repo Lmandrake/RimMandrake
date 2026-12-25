@@ -44,6 +44,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - In the Council of Voices the gods speak from the ship's speakers, argue, and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]
 - The gods speak in their own voices only in a rite. The Narrator speaks between them. [SWORDS:92-93]
 - Most of the time it is the Narrator who tells of the gods. "The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, newer than the lines on the rites here.) [SAID:1694]
+- A god's own words are blunt Jawa speech: short sentences, dropped articles, doubled words, passion. The model line is his own: "Old machine work again! Three owners before you. Story goes on. Right right thing." No line ever shows a god's name: "Unsigned always." [LINES:3-16]
 - All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
 - Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]
 - A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
@@ -90,3 +91,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| LINES | `design/RimMandrake/nine_voices_v1_lines.md` |

@@ -183,8 +183,8 @@ first.
   itself even now*); the deep-drill response (ban 6); and the full
   terramanufacture picture — dynamo, plasma fountain, the Assailants, the
   reserves — which stays §GM unless CARD A2 opens more. The reveal shows
-  (⚠️ Opened in part on 2026-12-24: the Spire's true nature and the history of the war are told. See card A2.)
   SCALE and ALIVENESS; purpose stays in the dark it prefers.
+  (⚠️ Opened in part by his words of 2026-12-24: the Spire's true nature and the history of the war are told; the cards below say it whole.)
 - **Scoped to the player**: the world does not learn. No faction text, trader
   chatter, or codex-visible artifact changes; the letter register afterward
   stays §P. The gate says *late-game lore*, not *public knowledge*.
@@ -273,7 +273,7 @@ origin canon's, and binds at their builds.
   purpose (the Assailants, the decline, the reserves) is held back for a later
   sitting's content.
   ⚠️ SUPERSEDED IN PART by his words of 2026-12-24, 7:47 PM PST (`said.jsonl`, S20261225T034737Z-84e3): at the
-  descent Archon tells the crew "things like the spire true nature, the history of the war", and so changes how
+  descent Archon, the mind of the Rust Cathedral, tells the crew "things like the spire true nature, the history of the war", and so changes how
   the clan stands with the Helix and the ancients. The mercy (ban 2) and the drill (ban 6) stay untold.
 - **A3 — RULED (2026-09-12): exposure CAN complete — a real, losable v1
   outcome.** Full Imperial discovery is buildable and ends the relationship in
