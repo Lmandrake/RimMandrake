@@ -41,7 +41,13 @@ HARMONY = "brrainz.harmony"                 # each of them patches with Harmony
 OURS = "mandrake."
 AFTER = (HARMONY, "neku.largepawns")        # what Huge Things' About.xml asks to load after, besides the game's own
 SOURCE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+BENCH = os.path.expanduser("~/rm/bench/src/RimMandrake")       # each machine's clone of origin/main
 SHIPPED = ("About", "Assemblies", "Defs", "Languages", "Patches", "Textures", "Sounds", "LoadFolders.xml")
+
+
+def source_of(places=(SOURCE, BENCH)):
+    """-> the first src/RimMandrake that holds the BIOME mods, or None. HanSolo's frozen tools hold no mod: there it is the bench clone."""
+    return next((p for p in places if all(glob.glob(os.path.join(p, f, "Assemblies", "*.dll")) for f in BIOME.values())), None)
 
 
 def missing_from(pids, biome=False):
@@ -102,6 +108,8 @@ def _copy_build(pid, install_dir, source):
     os.makedirs(new)
     for name in SHIPPED:
         p = os.path.join(src, name)
+        if not os.path.exists(p) and name in ("Textures", "Sounds"):
+            p = os.path.join(dest, name)        # a slim clone holds no media: the game keeps its own
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(new, name))
         elif os.path.isfile(p):
@@ -187,8 +195,10 @@ def drop_retired(config, books=None):
         return "; retired mods COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)
 
 
-def ensure(config, install_dir, books=None, source=SOURCE):
-    """The step of each launch: drop_retired, then _add_missing -> (ok, text). text is "" when nothing changed."""
+def ensure(config, install_dir, books=None, source=""):
+    """The step of each launch: drop_retired, then _add_missing -> (ok, text). source: where the current builds are ("": source_of; None:
+    nowhere). text is "" when nothing changed."""
+    source = source_of() if source == "" else source
     dropped = drop_retired(config, books)
     ok, said = _add_missing(config, install_dir, books, source)
     return ok, dropped + said

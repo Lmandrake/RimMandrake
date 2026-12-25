@@ -115,6 +115,18 @@ def biome_lists():
         E.ensure(cfg, game, source=repo)
         check("a build whose list names it was put there by the run: it stays", open(dll, "rb").read() == b"A RUN'S OWN")
         import shutil
+        os.makedirs(os.path.join(mods, "HugeThings", "Textures"))
+        open(os.path.join(mods, "HugeThings", "Textures", "a.png"), "w").close()
+        listing(cfg, head + ["mandrake.rm.swamp"])
+        mod(repo, "HugeThings", huge, dll=b"NEWER")
+        E.ensure(cfg, game, source=repo)
+        check("a source without pictures (a slim clone) leaves the game's pictures there",
+              open(dll, "rb").read() == b"NEWER" and os.path.isfile(os.path.join(mods, "HugeThings", "Textures", "a.png")))
+        bare = os.path.join(d, "frozen_tools")
+        os.makedirs(bare)
+        check("frozen tools that hold no mod take the build from the machine's bench clone",
+              E.source_of([bare, repo]) == repo and E.source_of([bare]) is None)
+        mod(repo, "HugeThings", huge, dll=b"NEW")
         shutil.rmtree(os.path.join(mods, "HugeThings"))
         listing(cfg, head + ["mandrake.rm.swamp"])
         ok, said = E.ensure(cfg, game, source=None)
