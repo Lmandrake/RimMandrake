@@ -38,6 +38,10 @@ The picture: `design/pre_design_concepts/pictures/jawa_field_disassembly_fan_ai_
 "A fascinating image inspiring what life in an alien town might be for them. Plenty of "hiding spots" for them, under tables and in closets normally too small for a human to hide in, evading detection after a theft was discovered perhaps. Inspiring for town encounter moments or hiding locations on the ship should they be boarded."
 The picture: `design/pre_design_concepts/pictures/jawa_hiding_under_table_fan_ai_picture.png` (AI-made fan art: a source of the idea, never a canon reference).
 
+## His eighth message (Dec 25 2026, 12:47 PM PST)
+"inspiration for jawa equipment they natively produce for themselves."
+The picture is the canon picture `design/RimStarWars/canon_references/jawa/wookieepedia_offworld_jawa_mandalorian.jpg` (the off-world Jawa of The Mandalorian). In it: a broad forward-curved blade with a dark grip carried across the chest; a brown leather cross strap with a flapped double pouch; a cord necklace with a tool, a cast metal plate with two holes, and a red holder of four small rods; cloth mitts with frayed cuffs; a coarse dusty robe with a frayed hem.
+
 ## Lore found the same day (web search; the book itself was not read)
 - "Only a small amount of the crawler was used for the crew, and Jawas often slept six in a cabin the size of an average humanoid's closet": the article Digger crawler of Wookieepedia, as a search gave it. The article's footnotes cite the book *Star Wars: Complete Cross-Sections*. Legends, not current canon.
 - The same article: half of a clan stays in its village or desert fortress, and half lives in the sandcrawler.
@@ -67,3 +71,4 @@ The picture: `design/pre_design_concepts/pictures/jawa_hiding_under_table_fan_ai
 - Two Jawas kneel at the find with the work cloth between them; each part comes off as a thing that can be seen and carried (head, torso, arm, motivator); the cloth is rolled up and carried by two.
 - Hiding, the Conductor's proposal: any piece of furniture with room below or inside hides small bodies (table 3, closet 2, bed 2, crate 1, a pile 1); the player sees only the eyes; a searcher looks into the nearest places one after another; what gives a hider away is noise, smell, light, a snoring or panicking neighbour; the ordinary table of any mod works by its size, no name listed.
 - In a town: a theft is found out, the guards search, and the thief hides, crawls from table to table, and leaves by a duct or in a crate that is carried out. Aboard: boarders search a ship that looks empty while eyes watch them from every wall.
+- Native gear, the Conductor's proposal: things that Jawas make for themselves from what they strip, each piece different, each with a pocket. The heavy curved blade is a tool first (it cuts cable, hide and rope), the neck cord carries the tools of the trade and shows what its owner is good at, the pouch holds what its owner took today.
