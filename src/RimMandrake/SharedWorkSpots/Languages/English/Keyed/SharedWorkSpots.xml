@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SWS_SettingsCategory>Shared Work Spots</SWS_SettingsCategory>
+  <SWS_Enabled>Let two things share one worker spot</SWS_Enabled>
+  <SWS_EnabledTip>On: two benches (or any things with a worker spot) may be placed so that both use the same cell, and while a colonist uses one, the other is unavailable to everyone else.\n\nOff: vanilla. New shared placements are refused. Pairs already built stay and keep working.</SWS_EnabledTip>
+  <SWS_WaitingForMeal>{0} is taking a meal from the dispenser on this spot</SWS_WaitingForMeal>
+</LanguageData>

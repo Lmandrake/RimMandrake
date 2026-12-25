@@ -288,7 +288,7 @@
   },
   "alone": [
     {"folder": "RimMandrake/FlowWorks", "name": "FlowWorks"},
-    {"folder": "RimMandrake/SharedWorkSpots", "name": "Shared Work Spots", "planned": "Finished in its HanSolo run; no folder has landed here.", "walk": {"run": "SharedWorkSpots", "verdict": "20261221T183951Z", "build": "0.3.9"}},
+    {"folder": "RimMandrake/SharedWorkSpots", "name": "Shared Work Spots", "walk": {"run": "SharedWorkSpots", "verdict": "20261221T183951Z", "build": "0.3.9"}},
     {"folder": "RimMandrake/ExplosiveKnockback", "name": "Explosive Knockback", "walk": {"run": "ExplosiveKnockback", "verdict": "20261221T213937Z", "build": "0.4.4"}},
     {"folder": "RimMandrake/GimmeSomeSlack", "name": "Gimme Some Slack"},
     {"folder": "RimMandrake/LivingFaces", "name": "Living Faces", "planned": "The Living Faces build starts from 2026-12-23; no folder has landed here."},
