@@ -57,7 +57,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2118-2121]
 - If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]
 - Afterwards the woken go to the Rust Cathedral, and it refuses them: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [ARCS:37-42]
-- Built now: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
+- The Reclamation is fought on the map as a four-way conflict, and the players choose sides. [CANON:2030-2032]
+- PROPOSED (he did not name the fourth side): the four are the clan, the war children, the Helix and the Sentinels of the Rust Cathedral. [CANON:2033-2034]
+- Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
 - PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]
 
 ## The vaults and the Forgotten Arsenal

@@ -2025,6 +2025,13 @@ rakata:
     once they can be spoken with. Earlier the same day, by card, on the War
     Lab: "first generation Rakatans not the sad war children in the ancient
     dangers. Hostile. Powerful. Hateful."
+  reclamation_battle_ruled: true
+  reclamation_battle_src: >
+    Owner, 2026-12-24, typed, verbatim, asked whether the Helix and the Rakata
+    should turn on each other on the map during the attack: "Of course it
+    should be a four way conflict on the map with the players choosing sides."
+    He did not name the fourth side. Agent guess, not his: the clan, the war
+    children, the Helix, and the Sentinels of the Rust Cathedral.
 antiquities:
   ruled: true
   src: >
