@@ -6,10 +6,11 @@ namespace RimMandrake.Stillsand
     // remembered under one clock is not trusted under an earlier one (a save loaded back).
     public static class RM_GuardKernel
     {
-        /// <summary>A swimmer in a cave or in ground nobody has seen is a den's keeper: it is at home on the rock.</summary>
-        public static bool DenKeeper(bool onSwimGround, bool roofed, bool fogged, bool denSleep)
+        /// <summary>A swimmer that the cave was given as its guard, or that lies in den sleep, is at home on the rock. A roof or
+        /// fog alone says nothing: a swimmer under a player's roof is a stranded one.</summary>
+        public static bool DenKeeper(bool onSwimGround, bool caveGuard, bool denSleep)
         {
-            return !onSwimGround && (roofed || fogged || denSleep);
+            return !onSwimGround && (caveGuard || denSleep);
         }
 
         /// <summary>Something remembered at <paramref name="tick"/> still counts at <paramref name="now"/>. A tick that lies

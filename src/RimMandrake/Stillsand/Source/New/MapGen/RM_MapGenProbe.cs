@@ -11,6 +11,17 @@ namespace RimMandrake.Stillsand
     /// Static, string out, for the bridge's static call. Read-only.</summary>
     public static class RM_MapGenProbe
     {
+        /// <summary>"pawnId": the cave takes this pawn as its guard (a check of the keeper's rules needs no lucky cave).</summary>
+        public static string MakeGuard(string pawnId)
+        {
+            Map map = Find.CurrentMap;
+            Pawn p = map?.mapPawns.AllPawnsSpawned.FirstOrDefault(x => x.ThingID == (pawnId ?? "").Trim());
+            RM_MapComponent_PreciousCave cave = map?.GetComponent<RM_MapComponent_PreciousCave>();
+            if (p == null || cave == null) return "ERR no such pawn or no cave";
+            if (!cave.denGuards.Contains(p)) cave.denGuards.Add(p);
+            return p.ThingID + " is a guard of the cave; guards " + cave.denGuards.Count;
+        }
+
         public static string Report()
         {
             Map map = Find.CurrentMap;

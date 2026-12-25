@@ -40,7 +40,6 @@
 
   <ItemGroup>
     <Compile Include="RM_StillsandMod.cs" />
-    <!-- HanSolo Stillsand run: everything written for 0.1.0 lives under New/ and is picked up by this glob -->
     <Compile Include="New\Busters\RM_Busters.cs" />
     <Compile Include="New\Canteen\RM_Canteen.cs" />
     <Compile Include="New\Drums\RM_CompSandDrum.cs" />

@@ -771,12 +771,12 @@ namespace RimMandrake.Stillsand.Fuzz
                             Cases++;
                             Check(RM_LeviathanKernel.OnSwitch(on, w, diving) == want, $"OnSwitch({on},{w},{diving}) is not {want}");
                         }
-                // a den's keeper is off the sand and under a roof, in fog or in den sleep; a swimmer on open firm sand is not one
-                for (int m = 0; m < 16; m++)
+                // a den's keeper is off the sand and the cave's guard or in den sleep; any other swimmer off the sand is not one
+                for (int m = 0; m < 8; m++)
                 {
-                    bool sand = (m & 1) != 0, roof = (m & 2) != 0, fog = (m & 4) != 0, sleep = (m & 8) != 0;
+                    bool sand = (m & 1) != 0, guard = (m & 2) != 0, sleep = (m & 4) != 0;
                     Cases++;
-                    Check(RM_GuardKernel.DenKeeper(sand, roof, fog, sleep) == (!sand && (m >> 1) != 0), $"DenKeeper case {m}");
+                    Check(RM_GuardKernel.DenKeeper(sand, guard, sleep) == (!sand && (m >> 1) != 0), $"DenKeeper case {m}");
                 }
                 // a remembered tick counts for its span and never when it lies ahead of the clock (a save loaded back)
                 Cases += 5;

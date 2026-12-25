@@ -159,6 +159,8 @@ namespace RimMandrake.CreatureBehaviors
             {
                 // SAND_SWIMMING: it strikes only as its act allows: the one blow of a leap, or risen in its hole
                 if (striking) return false;
+                // off its swim ground no act can begin (a cave's keeper on the rock): there it bites like any animal
+                if (RM_SandSwimKernel.FightsAsWalker(act != RM_SwimAct.None, Submerged, RM_SandSwimUtility.IsSwimTerrain(pawn.Position, pawn.Map, Ext))) return false;
                 if (Ext.fightKind == RM_SwimFight.WaistDeep)
                 {
                     return act != RM_SwimAct.Hold || Find.TickManager.TicksGame < holdStart + Ext.riseTicks;

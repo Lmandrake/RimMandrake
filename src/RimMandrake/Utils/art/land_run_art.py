@@ -31,15 +31,18 @@ def git(*args):
 
 
 def changed(base, paths):
-    """[repo-relative picture] under a Textures folder whose bytes on disk differ from base's; a new one counts."""
-    tracked = git("diff", "--name-only", "--diff-filter=AM", "-z", base, "--", *paths).decode().split("\0")
+    """[repo-relative picture] under a Textures folder whose bytes on disk differ from base's; a new or moved one counts."""
+    for p in paths:
+        if not (ROOT / p).exists() and not git("ls-tree", base, "--", p.rstrip("/")):
+            raise RuntimeError("%s is neither on disk nor in %s" % (p, base))
+    tracked = git("diff", "--name-only", "--no-renames", "--diff-filter=AM", "-z", base, "--", *paths).decode().split("\0")
     fresh = git("ls-files", "--others", "--exclude-standard", "-z", "--", *paths).decode().split("\0")
     return sorted({p for p in tracked + fresh if "/Textures/" in p and p.lower().endswith(".png")})
 
 
 def base_bytes(base, rel):
-    r = subprocess.run(["git", "-C", str(ROOT), "show", "%s:%s" % (base, rel)], capture_output=True, timeout=60)
-    return r.stdout if r.returncode == 0 else None
+    """The picture in base, or None when base has none there. A git failure raises: it is not "a new picture"."""
+    return git("show", "%s:%s" % (base, rel)) if git("ls-tree", base, "--", rel) else None
 
 
 def put(dest, data):
@@ -57,9 +60,10 @@ def land(base, rel, apply, words):
     if L.cached_index().live.get((L.mod_key(mod), L.rel_key(r)), {}).get("sha") == L.sha256_bytes(new):
         return "already in"
     put(dest, old)
-    if apply and old is None:
-        # a committed or staged new picture is known to git: with no file on disk the ledger would read it as a slim clone's gap
-        git("rm", "-q", "--cached", "--ignore-unmatch", "--", rel)
+    # a committed or staged new picture is known to git: with no file on disk the ledger would read it as a slim clone's gap
+    known = old is None and bool(git("ls-files", "--", rel))
+    if known:
+        git("rm", "-q", "--cached", "--", rel)
     keep_new = True          # a plan, or a fault of the tool: the tree goes back to what it was
     try:
         if words:
@@ -75,6 +79,8 @@ def land(base, rel, apply, words):
     finally:
         if keep_new:
             put(dest, new)
+        if known and dest.exists():
+            git("add", "--", rel)
 
 
 def main(argv=None):

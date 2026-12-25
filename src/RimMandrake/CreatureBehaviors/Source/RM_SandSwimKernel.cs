@@ -29,6 +29,13 @@ namespace RimMandrake.CreatureBehaviors
 
     public static class RM_SandSwimKernel
     {
+        /// <summary>A swimmer of the new fight kinds strikes only inside an act, and an act begins only under the sand. One that
+        /// stands off its swim ground with no act running has neither, and strikes like an animal that walks.</summary>
+        public static bool FightsAsWalker(bool actRunning, bool submerged, bool onSwimGround)
+        {
+            return !actRunning && !submerged && !onSwimGround;
+        }
+
         public static void Evaluate<TE>(ref TE env) where TE : struct, IRM_SwimEnv
         {
             bool onSwim = env.OnSwimTerrain();

@@ -66,13 +66,13 @@ namespace RimMandrake.Stillsand
         {
             Pawn pawn = __instance.parent as Pawn;
             if (pawn == null || !pawn.Spawned || !pawn.IsHashIntervalTick(30) || !Active(pawn)) return;
-            if (InItsDen(pawn, __instance as RM_CompSandSwim)) return; // the cave's keeper lies on rock and fights on rock
-            if (RM_StillsandScope.FirmSandSafe && !pawn.Downed && !pawn.Dead) BackToDeepSand(pawn, __instance as RM_CompSandSwim);
+            bool keeper = InItsDen(pawn, __instance as RM_CompSandSwim); // the cave's keeper lies on rock and fights on rock
+            if (!keeper && RM_StillsandScope.FirmSandSafe && !pawn.Downed && !pawn.Dead) BackToDeepSand(pawn, __instance as RM_CompSandSwim);
             Job job = pawn.CurJob;
             if (job == null || (job.def != JobDefOf.AttackMelee && job.def != JobDefOf.PredatorHunt)) return;
             Pawn target = job.targetA.Thing as Pawn;
             if (target == null || !target.Spawned || target.Dead) return;
-            if (!OnSand(pawn, target))
+            if (!keeper && !OnSand(pawn, target))
             {
                 dropsRock++;
                 pawn.jobs.EndCurrentJob(JobCondition.Incompletable);
@@ -96,7 +96,7 @@ namespace RimMandrake.Stillsand
             Map map = pawn.Map;
             if (denSleep == null) denSleep = DefDatabase<HediffDef>.GetNamedSilentFail("RM_CaveDormant");
             return RM_GuardKernel.DenKeeper(RM_SandSwimUtility.IsSwimTerrain(pawn.Position, map, comp.Ext),
-                pawn.Position.Roofed(map), pawn.Position.Fogged(map), denSleep != null && pawn.health.hediffSet.HasHediff(denSleep));
+                map.GetComponent<RM_MapComponent_PreciousCave>()?.denGuards.Contains(pawn) == true, denSleep != null && pawn.health.hediffSet.HasHediff(denSleep));
         }
 
         // where there is no deep sand within reach, the wide search is not made again for an hour of the game
@@ -277,7 +277,7 @@ namespace RimMandrake.Stillsand
             if (map == null || def == null || !c.InBounds(map)) return false;
             if (c.GetFirstThing(map, def) != null) return true;
             if (FilthMaker.TryMakeFilth(c, map, def, 1)) return true;
-            if (c.GetEdifice(map) != null) return false;
+            if (c.GetEdifice(map) != null || c.GetTerrain(map) != RM_StillsandScope.DeepSand) return false; // water and floors keep refusing
             try
             {
                 Filth f = (Filth)ThingMaker.MakeThing(def);

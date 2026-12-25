@@ -46,6 +46,9 @@ class Ledger:
 
     def install_bytes(self, dest, data, reason, dry_run):
         key = self.locate(dest)
+        tracked = subprocess.run(["git", "-C", str(self.root), "ls-files", "--", str(dest)], capture_output=True, timeout=60).stdout
+        if tracked and not Path(dest).exists():
+            raise self.Refused("tracked and absent: a slim clone")
         if key[1] in self.kept:
             raise self.Refused("he kept it")
         if dry_run:
@@ -83,12 +86,18 @@ def main():
         rc, out = run("--base", "base", "src/T/M")
         same = [(tex / n).read_bytes() for n in ("old.png", "kept.png", "new.png")] == [b"old 2", b"kept 2", b"new 1"]
         check("a plan writes nothing, in the tree or the ledger", same and not led.live and rc == 1 and "3 picture(s)" in out, out)
+        check("the plan takes a committed new picture as --apply does", "new.png  would go in" in out, out)
         rc, out = run("--base", "base", "--apply", "src/T/M")
         check("an install starts from the base's bytes, and from none for a new picture", dict(led.prev) == {"old.png": b"old 1", "new.png": None}, led.prev)
         check("the new bytes lie in the tree", (tex / "old.png").read_bytes() == b"old 2" and (tex / "new.png").read_bytes() == b"new 1")
         check("a refused picture keeps the base's bytes and the exit is 1", rc == 1 and (tex / "kept.png").read_bytes() == b"kept 1" and "he kept it" in out, out)
         rc, out = run("--base", "base", "--apply", "src/T/M")
         check("a second run installs nothing twice and exits 0", rc == 0 and len(led.prev) == 2 and out.count("already in") == 2, out)
+        git("mv", "src/T/M/Textures/old.png", "src/T/M/Textures/moved.png")
+        rc, out = run("--base", "base", "src/T/M")
+        check("a moved picture is listed under its new name", "moved.png" in out, out)
+        rc, out = run("--base", "base", "src/T/Mistyped")
+        check("a path that names nothing is COULD NOT LOOK, exit 2", rc == 2 and "neither on disk" in out, (rc, out))
         rc, out = run("--base", "no-such-commit", "src/T/M")
         check("an unreadable base is COULD NOT LOOK, exit 2", rc == 2 and "COULD NOT LOOK" in out, (rc, out))
     print("selftest_land_run_art: " + ("FAILED " + ", ".join(FAILED) if FAILED else "OK"))
