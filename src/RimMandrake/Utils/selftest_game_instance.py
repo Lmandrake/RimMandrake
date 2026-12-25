@@ -758,11 +758,25 @@ def lost_wsl_start_is_no_copy_and_no_list():
             check(False, "a second pass that also fails is a failure")
         except G.InstanceError:
             check(len(calls) == 2, "a second pass that also fails is a failure, with no third (%d calls)" % len(calls))
+        G._run = runs(moved, lost)
+        try:
+            G._copy_tree("/mnt/d/a", "/mnt/d/b")
+            check(False, "a second pass that WSL never started is no success")
+        except G.InstanceError as e:
+            check("UtilAcceptVsock" in str(e), "a second pass that WSL never started fails naming its cause: %s" % e)
         G._run = runs(lost, R(0, out=G.LIST_OK + "\n"))
         try:
             check(G.games() == [] and len(calls) == 2, "a process list that WSL never started is asked again (%d calls)" % len(calls))
         except G.Blind as e:
             check(False, "a process list that WSL never started is asked again: %s" % e)
+        G._run = runs(lost)
+        try:
+            G.games()
+            check(False, "a process list that WSL never started is Blind, never empty")
+        except G.Blind:
+            check(len(calls) >= 2, "a process list that WSL never started is Blind after retrying (%d calls)" % len(calls))
+        except G.InstanceError as e:
+            check(False, "a process list that WSL never started must raise Blind, not InstanceError: %s" % e)
     finally:
         G._run, G.LOST_START_WAIT_S = keep, keep_s
 
