@@ -79,8 +79,62 @@ def check_external_repoint():
           "external repoint changes only the named def in compact XML", paths)
 
 
+def check_judged_install():
+    """Only the picture a verdict names (job AND bytes) goes in, under that verdict and with no words of his."""
+    calls, pngs = [], {n: TMP / f"{n}.png" for n in ("kept", "refused", "changed")}
+    for n, p in pngs.items():
+        p.write_bytes(n.encode())
+    plan = TMP / "judged.json"
+    plan.write_text(json.dumps({"rows": [{"dest": f"src/T/M/Textures/{n}.png", "job": n, "png": str(p)}
+                                         for n, p in pngs.items()], "repoint": [], "retire": []}))
+    root = TMP / "clone"
+    vf = root / "infrastructure/state/delegated/2026-12-25/x.json"
+    vf.parent.mkdir(parents=True, exist_ok=True)
+    said = {"kept": "KEEP", "refused": "REDO", "changed": "KEEP"}
+    shas = {n: BA.sha_of(p) for n, p in pngs.items()}
+    shas["changed"] = "f" * 64                      # the judge saw other bytes under this job id
+    vf.write_text(json.dumps({"verdicts": [{"job": n, "sha256": shas[n], "verdict": v} for n, v in said.items()]}))
+    (TMP / "artpipe").mkdir(exist_ok=True)
+    real = (BA.A.install, BA.A.locate, BA.A.store_put_bytes, BA.REPO)
+    BA.A.install = lambda mod, rel, sha, **kw: calls.append((rel, kw)) or {"status": "refused-by-test"}
+    BA.A.locate, BA.A.store_put_bytes, BA.REPO = lambda p: ("src/T/M", p.name), lambda b: "0" * 64, root
+    (root / "src/T/M/Textures").mkdir(parents=True, exist_ok=True)
+    (root / "src/T/M/Textures/kept.png").write_bytes(b"kept")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            BA.apply(plan, None, False, vf)
+    finally:
+        BA.A.install, BA.A.locate, BA.A.store_put_bytes, BA.REPO = real
+    check([c[0] for c in calls] == ["kept.png"], "a judged install takes only the picture the verdict keeps", calls)
+    check(calls and calls[0][1].get("why") == "delegated: art infrastructure/state/delegated/2026-12-25/x.json"
+          and "owner_said" not in calls[0][1]["provenance"] and "reason" not in calls[0][1],
+          "a judged install carries its verdict and no words of his", calls)
+
+
+def check_pruned_picture_is_read_from_the_store():
+    q, real, was = TMP / "queue_p", BA.ART, os.environ.get("ARTSTORE")
+    os.environ["ARTSTORE"] = str(TMP / "store")
+    (q / "done").mkdir(parents=True, exist_ok=True)
+    for j in ("pruned", "lost"):
+        (q / "done" / f"{j}.json").write_text(json.dumps({"id": j}))
+        (q / "done" / f"{j}.manifest.json").write_text("{}")
+    sha = BA.A.store_put_bytes(b"the drawing")
+    idx = type("Idx", (), {"variants": {sha: [{"kind": "artpipe", "job": "pruned", "date": "2026-12-05"}]}})()
+    BA.ART, out = q, io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            jobs = BA.load_jobs(["pruned", "lost"], idx)
+    finally:
+        BA.ART = real
+        os.environ.pop("ARTSTORE") if was is None else os.environ.__setitem__("ARTSTORE", was)
+    check([Path(j["_png"]).read_bytes() for j in jobs] == [b"the drawing"], "a pruned drawing is read from the art store", jobs)
+    check("NO PICTURE: lost" in out.getvalue(), "a drawing that is nowhere is named, not dropped", out.getvalue())
+
+
 def main() -> int:
     check_external_repoint()
+    check_judged_install()
+    check_pruned_picture_is_read_from_the_store()
     for label, msg in (("kept", "x holds abc, an owner-KEPT picture"),
                        ("rejected", "abc was REJECTED by the owner on sheet"),
                        ("redo", "abc is a picture the owner sent back for redo on sheet")):

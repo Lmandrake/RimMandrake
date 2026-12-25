@@ -64,6 +64,36 @@ def failjob(art, jid):
     (art / "failed" / f"{jid}.manifest.json").write_text(json.dumps(RL))
 
 
+def case_our_deployed_copy_is_no_donor():
+    """gametex.py records every picture in the game folder as kind donor, our own deployed mods too. On 2026-12-25 that
+    put 214 pictures of ours on the redraw list as borrowed, 192 of them kept by the user."""
+    import texture_regen_audit as TA
+    ours = {"kind": "donor", "donor_pkg": "mandrake.rm.biomes"}
+    theirs = {"kind": "donor", "donor_pkg": "Mlie.StarWarsAnimalCollection"}
+    pics = {"redrawn": [{"kind": "artpipe"}, {"kind": "git"}, ours], "plain": [{"kind": "git"}, ours],
+            "borrowed": [{"kind": "git"}, theirs], "copied": [ours, theirs], "nameless": [{"kind": "donor"}]}
+    want = {"redrawn": "REGEN", "plain": "UNPROVEN", "borrowed": "DONOR", "copied": "DONOR", "nameless": "DONOR"}
+    root = Path(tempfile.mkdtemp(prefix="repo_"))
+    idx = DJ.BA.A.Index(events=[])
+    for n, vs in pics.items():
+        p = root / f"src/T/M/Textures/{n}.png"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(n.encode())
+        idx.variants[DJ.BA.sha_of(p)] = vs
+    inst, aud = DJ.BA.Cls.__new__(DJ.BA.Cls), TA.Classifier.__new__(TA.Classifier)
+    inst.idx = aud.idx = idx
+    aud.cache = {}
+    with swap(DJ.BA, REPO=root), swap(DJ.BA.PD, placeholder_reason=lambda b: None, pixel_metrics=lambda p: None,
+                                      is_placeholder=lambda p: False):
+        got = {n: inst.of(f"src/T/M/Textures/{n}.png") for n in pics}
+        idx.protected = lambda sha: sha == DJ.BA.sha_of(root / "src/T/M/Textures/borrowed.png")
+        kept = [n for n in pics if inst.kept(f"src/T/M/Textures/{n}.png")] + [inst.kept("src/T/M/Textures/absent.png")]
+        seen = {n: aud.file_class(root / f"src/T/M/Textures/{n}.png")[0] for n in pics}
+    check(kept == ["borrowed", False], "a picture that the user kept is known as his; an absent one is not", kept)
+    check(got == want, "the installer calls our own deployed picture ours, a borrowed one borrowed", got)
+    check(seen == want, "the audit calls our own deployed picture ours, a borrowed one borrowed", seen)
+
+
 def case_journal():
     def fake(load_state, journal_out):
         def run(cmd, **k):
@@ -199,7 +229,7 @@ def case_submit_partial_facings():
 
 
 def main() -> int:
-    for c in (case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
+    for c in (case_our_deployed_copy_is_no_donor, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
         try:
             c()
         except Exception as e:                             # noqa: BLE001

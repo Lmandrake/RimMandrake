@@ -48,6 +48,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import filecmp
+import hashlib
 import json
 import os
 import queue
@@ -3130,6 +3131,20 @@ def run_status(args: argparse.Namespace) -> int:
     return 1
 
 
+def in_art_store(png: Path) -> bool:
+    """True when the art store holds these bytes, or there is no picture to lose. False when it does not or cannot say."""
+    if not png.is_file():
+        return True
+    try:
+        art = str(Path(__file__).resolve().parent.parent / "art")
+        if art not in sys.path:
+            sys.path.append(art)
+        import artledger
+        return artledger.store_has(hashlib.sha256(png.read_bytes()).hexdigest())
+    except Exception:  # noqa: BLE001 - no reading of the store is no permission to delete
+        return False
+
+
 def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
                             max_age_days: float) -> list[str]:
     """Remove `_artsrc/<id>/` scratch directories for jobs that are already
@@ -3140,6 +3155,10 @@ def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
     simply doesn't correspond to a real job at all) — this only ever
     reclaims space for work that is provably finished and provably old.
     `max_age_days <= 0` disables pruning entirely.
+
+    A done picture that the art store does not hold is the only copy, so its dir stays, whatever its age: the 14 days
+    once deleted 171 finished drawings of 2026-12-05 that no judge had read and no `art.py backfill` had stored. A
+    store that cannot be read keeps the dir too.
     """
     pruned: list[str] = []
     if max_age_days <= 0:
@@ -3163,6 +3182,8 @@ def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
                 continue  # not old enough yet
         except OSError:
             continue
+        if manifest.parent == done_dir and not in_art_store(d / f"{job_id}.png"):
+            continue  # the only copy of a finished picture
         try:
             shutil.rmtree(d)
             pruned.append(job_id)

@@ -25,7 +25,7 @@ Targets (a def is a target when the picture it draws today is not ours):
   roster rows of texture_regen_audit (DONOR, PLACEHOLDER, NO_LIVE_DONOR_ONLY, NO_LIVE_ART) whose defName is a def
   of ours; def-view rows of the biome/engine/kit mods (DONOR, PLACEHOLDER, EXTERNAL); SWBestiary/UtinniPatches twin
   rows only when a biome roster casts that def; every def whose XML draws a StandIn/ path.
-Never targeted: REGEN, DERIVED, UNPROVEN (owner-sheet picks), src/RimMandrake/FlowWorks, donor defNames cast on a
+Never targeted: REGEN, DERIVED, UNPROVEN (owner-sheet picks), a picture that the user kept (listed under `skipped`), src/RimMandrake/FlowWorks, donor defNames cast on a
 roster with no def of ours (a port is owed first; listed under `gaps`).
 Binding: a file that exists in src/ gets an exact `install_to` (a StandIn/<p> file -> <p>, so the stand-in stays as
 past art); a vanilla/donor texPath gets target_def + target_texpath (bulk_accept_renders repoints it to a path of
@@ -318,6 +318,13 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
             files = [(m, k) for m, k in files_for(repo, t)]
             orig = t.removeprefix("StandIn/")
             bad = [(m, k) for m, k in files if t.startswith("StandIn/") or cls.of(f"{m}/Textures/{k}.png") in BAD]
+            kept = [(m, k) for m, k in bad if cls.kept(f"{m}/Textures/{k}.png")]
+            if kept:                                    # a row draws a whole set: one kept view keeps the set
+                skipped["a borrowed or placeholder picture that the user kept (his act)"].append(f"{dn}:{t}")
+                if len(kept) == len(bad) or any(re.search(r"_(east|south|north|west)$", k) for _, k in kept):
+                    any_row = True
+                    continue
+                bad = [x for x in bad if x not in kept]
             ext = not files
             if not ext and not bad:
                 continue

@@ -171,18 +171,37 @@ def is_drawn(repo: Repo, texrel: str) -> list[str]:
 
 # ───────────────────────────────────────────────────────────────── the jobs ──
 
-def load_jobs():
-    jobs = []
-    for f in sorted((ART / "done").glob("*.json")):
+def stored_renders(idx) -> dict:
+    """job id -> the art store's copy of its picture (the daemon prunes _artsrc/<id>/ 14 days after the job ended)."""
+    out = {}
+    for sha, vs in idx.variants.items():
+        for v in vs:
+            if v.get("kind") == "artpipe" and v.get("job"):
+                out[v["job"]] = max(out.get(v["job"], ("", "")), (v.get("date") or "", sha))
+    return {j: A.store_path(sha) for j, (_, sha) in out.items()}
+
+
+def load_jobs(only: list | None = None, idx=None):
+    """Done jobs with a picture. `only`: exactly these ids; then a pruned picture is read from the art store, and an id
+    with no picture anywhere is printed, never dropped in silence."""
+    jobs, stored = [], stored_renders(idx) if only is not None else {}
+    files = sorted((ART / "done").glob("*.json")) if only is None else [ART / "done" / f"{i}.json" for i in only]
+    for f in files:
         if f.name.endswith(".manifest.json"):
             continue
         try:
             j = json.loads(f.read_text())
-        except (OSError, ValueError):
+        except (OSError, ValueError) as e:
+            if only is not None:
+                print(f"NO JOB RECORD: {f.stem} ({type(e).__name__})")
             continue
         jid = j.get("id") or f.stem
         png = ART / "_artsrc" / jid / f"{jid}.png"
+        if not png.is_file() and jid in stored:
+            png = stored[jid]
         if not png.is_file() or not (ART / "done" / f"{jid}.manifest.json").is_file():
+            if only is not None:
+                print(f"NO PICTURE: {jid} (not in _artsrc, not in the art store)")
             continue
         j["_png"] = str(png)
         j["_mtime"] = png.stat().st_mtime
@@ -451,7 +470,7 @@ class Cls:
         if not p.is_file():
             return "MISSING"
         sha = sha_of(p)
-        ks = {v.get("kind") for v in self.idx.variants.get(sha, ())}
+        ks = self.idx.kinds(sha)
         mod, rel = dest.split("/Textures/", 1)
         ev = self.idx.live.get((A.mod_key(mod), A.rel_key(rel)))
         live_reason = (ev.get("reason") or "") if ev and ev.get("sha") == sha else ""
@@ -469,17 +488,23 @@ class Cls:
         return "UNPROVEN"
 
 
+    def kept(self, dest: str) -> bool:
+        """The picture there now is one that the user kept: replacing it is his act (artledger.install refuses it too)."""
+        p = REPO / dest
+        return p.is_file() and bool(self.idx.protected(sha_of(p)))
+
+
 REPLACE = {"DONOR", "PLACEHOLDER", "MISSING"}
 
 
-def plan(out: Path):
+def plan(out: Path, only: list | None = None):
     repo = Repo()
     cls = Cls()
     stems = defaultdict(set)
     for dn, ents in repo.defs.items():
         if any(e[2] for e in ents):
             stems[norm(re.sub(r"^(RM|RSW|RUT)_", "", dn))].add(dn)
-    jobs = load_jobs()
+    jobs = load_jobs(only, cls.idx)
     by_dest = defaultdict(list)
     unresolved = defaultdict(list)
     for j in jobs:
@@ -611,21 +636,35 @@ def repoint_text(t: str, rp: dict) -> str:
     return ET.tostring(root, encoding="unicode") if changed else t
 
 
-def apply(plan_path: Path, only: str | None, dry: bool):
+def judged_plan(P: dict, verdict: Path) -> dict:
+    """The plan cut down to the rows whose very picture (job and sha) the verdict file keeps."""
+    keep = {(v["job"], v["sha256"]) for v in json.loads(verdict.read_text())["verdicts"] if v["verdict"] == "KEEP"}
+    rows = [r for r in P["rows"] if (r["job"], sha_of(Path(r["png"]))) in keep]
+    dests = {r["dest"].rsplit("/", 1)[0] for r in rows}
+    return dict(P, rows=rows, retire=[x for x in P.get("retire", []) if x.rsplit("/", 1)[0] in dests])
+
+
+def apply(plan_path: Path, only: str | None, dry: bool, verdict: Path | None = None):
+    """With `verdict` (infrastructure/state/delegated/...json) only the pictures it keeps go in, under that verdict."""
     P = json.load(open(plan_path))
+    whole = P
+    if verdict:
+        P = judged_plan(P, verdict)
+    why = f"delegated: art {verdict.resolve().relative_to(REPO).as_posix()}" if verdict else None
     log = {"installed": [], "refused": [], "already": []}
     for r in P["rows"]:
         if only and only not in r["dest"]:
             continue
         data = Path(r["png"]).read_bytes()
-        prov = {"kind": "artpipe", "job": r["job"], "accepted_for_now": True, "owner_said": OWNER_SAID,
-                "relayed_by": "FOUNDRY coordinator"}
+        prov = {"kind": "artpipe", "job": r["job"]}
+        if not why:
+            prov.update(accepted_for_now=True, owner_said=OWNER_SAID, relayed_by="FOUNDRY coordinator")
         mod, rel = A.locate(REPO / r["dest"])
         if dry:
             continue
         sha = A.store_put_bytes(data)
         try:
-            res = A.install(mod, rel, sha, reason=REASON, provenance=prov)
+            res = A.install(mod, rel, sha, provenance=prov, **({"why": why} if why else {"reason": REASON}))
         except A.Refused as e:               # owner-kept / rejected / redo / purged: his words are never passed for him
             log["refused"].append({"dest": r["dest"], "job": r["job"], "why": str(e)})
             continue
@@ -635,8 +674,8 @@ def apply(plan_path: Path, only: str | None, dry: bool):
         log["installed"].append(r["dest"])
         rec = {"job_id": r["job"], "dest": r["dest"], "sha256": sha_of(REPO / r["dest"]),
                "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "clone": str(REPO), "host": socket.gethostname(),
-               "via": "bulk_accept_renders.py", "accepted_for_now": True, "owner_said": OWNER_SAID,
-               "relayed_by": "FOUNDRY coordinator"}
+               "via": "bulk_accept_renders.py", **({"why": why} if why else {
+                   "accepted_for_now": True, "owner_said": OWNER_SAID, "relayed_by": "FOUNDRY coordinator"})}
         with (ART / "collected.jsonl").open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
     if not dry:
@@ -653,7 +692,7 @@ def apply(plan_path: Path, only: str | None, dry: bool):
             except A.Refused as e:
                 log["refused"].append({"dest": x, "job": None, "why": "retire: " + str(e)})
         for rp in P["repoint"]:
-            if (only and only not in rp["mod"]) or not repoint_complete(rp, P["rows"], done):
+            if (only and only not in rp["mod"]) or not repoint_complete(rp, whole["rows"], done):
                 continue
             for x in rp["xml"]:
                 p = REPO / x
@@ -673,15 +712,17 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("plan")
     a.add_argument("--out", required=True, type=Path)
+    a.add_argument("--jobs", type=Path, help="a JSON list of job ids: plan these only, a pruned picture from the art store")
     b = sp.add_parser("apply")
     b.add_argument("--plan", required=True, type=Path)
     b.add_argument("--only")
+    b.add_argument("--verdict", type=Path, help="a delegated verdict file: install only the pictures it keeps, under it")
     b.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.cmd == "plan":
-        plan(args.out)
+        plan(args.out, json.loads(args.jobs.read_text()) if args.jobs else None)
     else:
-        apply(args.plan, args.only, args.dry_run)
+        apply(args.plan, args.only, args.dry_run, args.verdict)
 
 
 if __name__ == "__main__":

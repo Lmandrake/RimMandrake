@@ -2564,6 +2564,7 @@ def test_prune_old_scratch_dirs_removes_only_old_terminally_decided_jobs():
     pending/active, or not a real job at all)."""
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
+        undo = _art_store(td, b"x")
 
         old_done_dir = q.artsrc / "olddonejob"
         old_done_dir.mkdir(parents=True)
@@ -2594,11 +2595,48 @@ def test_prune_old_scratch_dirs_removes_only_old_terminally_decided_jobs():
         pruned_disabled = artpiped.prune_old_scratch_dirs(q.artsrc, q.done, q.failed,
                                                             max_age_days=0)
         ok("prune: max_age_days<=0 disables pruning entirely", pruned_disabled == [])
+        undo()
+
+
+def _art_store(td: str, *pictures: bytes):
+    """A store of its own for one test ($ARTSTORE), holding these pictures. -> an undo call."""
+    import hashlib
+    was = os.environ.get("ARTSTORE")
+    os.environ["ARTSTORE"] = str(Path(td) / "artstore")
+    for b in pictures:
+        h = hashlib.sha256(b).hexdigest()
+        p = Path(td) / "artstore" / h[:2] / f"{h}.png"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b)
+    return lambda: os.environ.pop("ARTSTORE") if was is None else os.environ.__setitem__("ARTSTORE", was)
+
+
+def test_prune_keeps_a_finished_picture_that_the_art_store_does_not_hold():
+    """171 finished drawings of 2026-12-05 were deleted at 14 days, unjudged and with no other copy."""
+    with tempfile.TemporaryDirectory() as td:
+        q, undo = Queue(Path(td)), _art_store(td, b"stored")
+        try:
+            old = time.time() - 20 * 86400
+            for job, data, where in (("onlycopy", b"unstored", q.done), ("storedjob", b"stored", q.done),
+                                     ("nopicture", None, q.done), ("failedjob", b"unstored too", q.failed)):
+                (q.artsrc / job).mkdir(parents=True)
+                if data is not None:
+                    (q.artsrc / job / f"{job}.png").write_bytes(data)
+                m = where / f"{job}.manifest.json"
+                common.atomic_write_json(m, {"id": job, "status": "ok"})
+                os.utime(m, (old, old))
+            pruned = artpiped.prune_old_scratch_dirs(q.artsrc, q.done, q.failed, max_age_days=14.0)
+            ok("prune: the only copy of a finished picture stays", (q.artsrc / "onlycopy" / "onlycopy.png").is_file())
+            ok("prune: a stored picture, a job with no picture and a failed job still go",
+               sorted(pruned) == ["failedjob", "nopicture", "storedjob"], str(pruned))
+        finally:
+            undo()
 
 
 def test_prune_wired_into_daemon_startup():
     with tempfile.TemporaryDirectory() as td:
         q = Queue(Path(td))
+        undo = _art_store(td, b"x")
         old_dir = q.artsrc / "staledonejob"
         old_dir.mkdir(parents=True)
         (old_dir / "staledonejob.png").write_bytes(b"x")
@@ -2608,6 +2646,7 @@ def test_prune_wired_into_daemon_startup():
         os.utime(manifest, (old_time, old_time))
 
         proc = q.run({}, "--reconcile-only", "--prune-scratch-days", "14")
+        undo()
         ok("prune e2e: exits 0", proc.returncode == 0, proc.stderr)
         ok("prune e2e: the stale scratch dir is gone", not old_dir.is_dir())
         ok("prune e2e: reported in the output", "pruned old scratch dir for staledonejob"
@@ -4321,6 +4360,7 @@ def main() -> int:
         test_reconcile_min_age_derives_from_timeout_edit,
         test_agents_md_manifest_example_uses_absolute_path_wording,
         test_prune_old_scratch_dirs_removes_only_old_terminally_decided_jobs,
+        test_prune_keeps_a_finished_picture_that_the_art_store_does_not_hold,
         test_prune_wired_into_daemon_startup,
         test_gemini_cost_billed_only_on_genuine_success_not_exit_0_alone,
         test_gemini_budget_reservation_prevents_concurrent_overshoot,

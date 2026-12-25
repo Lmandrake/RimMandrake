@@ -955,6 +955,12 @@ class Index:
                     and (r.get("target") or {}).get("sha") in (None, sha)}
         return [k for k in keeps if k["id"] not in released]
 
+    def kinds(self, sha: str) -> set:
+        """What the ledger knows these bytes as. gametex.py records every picture of the game folder as `donor`, our own
+        deployed mods included: a copy that only our packages ship is ours, and is no `donor` here."""
+        return {v.get("kind") for v in self.variants.get(sha, ())
+                if not (v.get("kind") == "donor" and (v.get("donor_pkg") or "").lower().startswith("mandrake."))}
+
     def is_purged(self, sha: str) -> bool:
         return sha in self.purged
 

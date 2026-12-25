@@ -411,7 +411,7 @@ def artpipe_jobs(terms):
     """term -> sorted job families (word-boundary filtered), from artpipe_state.py find --names-only."""
     terms = sorted({t.lower() for t in terms if len(t) >= 3})
     cmd = [sys.executable, str(REPO / "src/RimMandrake/Utils/artpipe/artpipe_state.py"), "find",
-           "--names-only", "--limit", "100000", *terms]
+           "--names-only", "--no-resolve", "--limit", "100000", *terms]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
     if out.returncode != 0:
         return None, out.stderr.strip()[-300:]

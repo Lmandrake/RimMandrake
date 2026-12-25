@@ -32,7 +32,6 @@
   "src/RimMandrake/Utils/art/migration_proof.py::old_enact::run": 1,
   "src/RimMandrake/Utils/art/refresh_sheets.py::main::run": 3,
   "src/RimMandrake/Utils/art/scaled_review_gate.py::check_check_sheet.fn::run": 1,
-  "src/RimMandrake/Utils/art/texture_regen_audit.py::Evidence.commit_cites_install::run": 1,
   "src/RimMandrake/Utils/art/unproven_adjudicate.py::PngHistory.__init__::run": 2,
   "src/RimMandrake/Utils/art/unproven_adjudicate.py::write::run": 1,
   "src/RimMandrake/Utils/art/world_decal_atlas.py::main::run": 1,

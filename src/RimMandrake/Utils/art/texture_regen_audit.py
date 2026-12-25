@@ -28,6 +28,7 @@ from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpa
 import argparse
 import hashlib
 import json
+import multiprocessing
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -56,7 +57,7 @@ class Classifier:
         self.cache = {}
 
     def kinds(self, sha):
-        return {v.get("kind") for v in self.idx.variants.get(sha, ())}
+        return self.idx.kinds(sha)
 
     def file_class(self, p: Path, mod_rel=None):
         if p in self.cache:
@@ -231,7 +232,7 @@ def _norm(s):
 
 
 class Evidence:
-    """Is there ANY render of ours / owner sheet decision / commit citing an install, for a stem?"""
+    """Is there ANY render of ours / owner sheet decision for a stem?"""
 
     def __init__(self):
         self.names = [(d, _norm(n)) for d in ("done", "pending", "active", "failed", "_artsrc")
@@ -249,16 +250,21 @@ class Evidence:
     def in_sheet_decisions(self, stem):
         return len(_norm(stem)) >= 5 and _norm(stem) in self.dec
 
-    @staticmethod
-    def commit_cites_install(path):
-        import subprocess
-        out = subprocess.run(["git", "-C", str(REPO), "log", "-6", "--format=%s", "--", str(path)],
-                             capture_output=True, text=True).stdout.lower()
-        return any(w in out for w in ("art install", "installed", "regen", "artpipe", "render", "sheet", "redo", "pick"))
-
 
 def stem_of(defname):
     return re.sub(r"(Juv|Catch)$", "", re.sub(r"^(RM|RSW|RUT)_", "", defname))
+
+
+_CL = None
+
+
+def _share(cl):
+    global _CL
+    _CL = cl
+
+
+def _audit_folder(folder: Path):
+    return audit_defs(_CL, folder)
 
 
 def main():
@@ -268,16 +274,14 @@ def main():
     a = ap.parse_args()
     cl = Classifier()
     compose = json.load(open(SRC / "RimMandrake/Biomes.compose.json"))
-    defs = {}
-    for e in compose["entries"]:
-        folder = SRC / "RimMandrake" / e["source"]
-        if folder.is_dir():
-            defs[e["key"]] = {"group": e["group"], "source": e["source"], "rows": audit_defs(cl, folder)}
-    for tw in ("RimUtinni/UtinniPatches", "RimStarWars/SWBestiary", "RimStarWars/NunaArtOverride",
-               "RimStarWars/AnoobaArtOverride"):
-        folder = SRC / tw
-        if folder.is_dir():
-            defs["TWIN:" + tw] = {"group": "twin", "source": tw, "rows": audit_defs(cl, folder)}
+    parts = [(e["key"], e["group"], e["source"], SRC / "RimMandrake" / e["source"]) for e in compose["entries"]]
+    parts += [("TWIN:" + tw, "twin", tw, SRC / tw) for tw in ("RimUtinni/UtinniPatches", "RimStarWars/SWBestiary",
+                                                               "RimStarWars/NunaArtOverride", "RimStarWars/AnoobaArtOverride")]
+    parts = [p for p in parts if p[3].is_dir()]
+    # the time goes to measuring each picture's pixels, and no folder needs another's result; fork shares the ledger
+    with multiprocessing.get_context("fork").Pool(6, _share, (cl,)) as pool:
+        rows = pool.map(_audit_folder, [p[3] for p in parts], chunksize=1)
+    defs = {k: {"group": g, "source": src, "rows": r} for (k, g, src, _), r in zip(parts, rows)}
     roster, probe = audit_roster(cl, Path(a.census))
     ev = Evidence()
     for bd, rows in roster.items():
@@ -291,8 +295,6 @@ def main():
                 st = stem_of(r["def"])
                 r["render_dirs"] = ev.render_dirs(st)
                 r["sheet_decided"] = ev.in_sheet_decisions(st)
-                if r["class"] == "UNPROVEN":
-                    r["commit_cites_install"] = bool(r["tex"]) and ev.commit_cites_install(REPO / r["tex"])
     json.dump({"generated": A.now(), "git_head": __import__("subprocess").run(
         ["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
         "ledger_variants": len(cl.idx.variants), "census_sanity_probe": probe,
