@@ -32,6 +32,7 @@ handoff is `D:\ClaudeWork\hansolo\steward_handoff.md`. Read this card before you
 - `look`: each mod's due step, reason and time; changes nothing. `step` does one tick now.
 - `claim <Mod> fix|review --by <who> --why "..."` and `release <Mod> --by <who>`.
 - `leave <Mod> --by <who> --why "..."`: no review of this DONE (the mod waits for his walk, or you decided that none is owed).
+- `active <Mod>... --until <time> --by <who> --why "..."`: only these mods get a step (`active` prints, `active --all` ends).
 - `off --why "..."` stops every start; `on` starts them again. Switch it on only on Archmagi.
 - Its line is first under `solo` on the wake screen, and in `fleet.py --text`. Act on these words:
   - NOT TAKEN: the step needs a person; the cause is beside it (a run ended with no DONE, a walk save on a game of no known machine, a walk verdict).
