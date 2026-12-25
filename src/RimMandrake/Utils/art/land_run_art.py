@@ -59,13 +59,15 @@ def land(base, rel, apply, words):
     mod, r = L.locate(dest)
     if L.cached_index().live.get((L.mod_key(mod), L.rel_key(r)), {}).get("sha") == L.sha256_bytes(new):
         return "already in"
-    put(dest, old)
     # a committed or staged new picture is known to git: with no file on disk the ledger would read it as a slim clone's gap
-    known = old is None and bool(git("ls-files", "--", rel))
-    if known:
-        git("rm", "-q", "--cached", "--", rel)
+    stage = git("ls-files", "--stage", "--", rel).decode().strip() if old is None else ""
     keep_new = True          # a plan, or a fault of the tool: the tree goes back to what it was
+    removed = False
     try:
+        put(dest, old)
+        if stage:
+            git("rm", "-q", "--cached", "--", rel)
+            removed = True
         if words:
             sha = L.store_put_bytes(new) if apply else L.sha256_bytes(new)
             L.install(mod, r, sha, reason=REASON, replace_owner_said=words, dry_run=not apply, data=None if apply else new)
@@ -79,8 +81,9 @@ def land(base, rel, apply, words):
     finally:
         if keep_new:
             put(dest, new)
-        if known and dest.exists():
-            git("add", "--", rel)
+        if removed and dest.exists():
+            mode, blob = stage.split()[:2]
+            git("update-index", "--add", "--cacheinfo", mode, blob, rel)
 
 
 def main(argv=None):

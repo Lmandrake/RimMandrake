@@ -27,12 +27,12 @@ def check(what, ok, detail=""):
 
 
 class Ledger:
-    """The five names of artledger that the tool uses, over a dict."""
+    """The artledger surface that the tool uses, over dicts."""
     class Refused(Exception):
         pass
 
     def __init__(self, root):
-        self.root, self.live, self.prev, self.kept = root, {}, [], set()
+        self.root, self.live, self.prev, self.kept, self.stored, self.replaced = root, {}, [], set(), {}, []
 
     def locate(self, dest):
         a, b = str(Path(dest).relative_to(self.root)).split("/Textures/")
@@ -43,6 +43,33 @@ class Ledger:
 
     def cached_index(self):
         return self
+
+    def store_put_bytes(self, data):
+        sha = self.sha256_bytes(data)
+        self.stored[sha] = data
+        return sha
+
+    def install(self, mod, rel, sha, *, reason=None, replace_owner_said=None, dry_run=False, data=None):
+        dest = self.root / mod / "Textures" / rel
+        if data is not None:
+            if not dry_run or self.sha256_bytes(data) != sha:
+                raise self.Refused("bad dry-run data")
+        else:
+            if sha not in self.stored:
+                raise self.Refused("not in store")
+            data = self.stored[sha]
+        tracked = subprocess.run(["git", "-C", str(self.root), "ls-files", "--", str(dest)], capture_output=True, timeout=60).stdout
+        if tracked and not dest.exists():
+            raise self.Refused("tracked and absent: a slim clone")
+        if rel in self.kept and not (replace_owner_said and replace_owner_said.strip()):
+            raise self.Refused("he kept it")
+        if dry_run:
+            return
+        self.prev.append((rel, dest.read_bytes() if dest.exists() else None))
+        if replace_owner_said:
+            self.replaced.append((rel, replace_owner_said))
+        dest.write_bytes(data)
+        self.live[(mod, rel)] = {"sha": sha}
 
     def install_bytes(self, dest, data, reason, dry_run):
         key = self.locate(dest)
@@ -71,7 +98,7 @@ def main():
         env = dict(os.environ, GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null")
 
         def git(*a):
-            subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, env=env, timeout=60)
+            return subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, env=env, timeout=60).stdout
         tex = root / "src/T/M/Textures"
         tex.mkdir(parents=True)
         (tex / "old.png").write_bytes(b"old 1")
@@ -93,6 +120,42 @@ def main():
         check("a refused picture keeps the base's bytes and the exit is 1", rc == 1 and (tex / "kept.png").read_bytes() == b"kept 1" and "he kept it" in out, out)
         rc, out = run("--base", "base", "--apply", "src/T/M")
         check("a second run installs nothing twice and exits 0", rc == 0 and len(led.prev) == 2 and out.count("already in") == 2, out)
+
+        # Untracked new picture (copied over src/, never git-added)
+        (tex / "untracked.png").write_bytes(b"fresh 1")
+        rc, out = run("--base", "base", "src/T/M")
+        check("an untracked new picture is planned without writing", rc == 0 and "untracked.png  would go in" in out and ("src/T/M", "untracked.png") not in led.live and (tex / "untracked.png").read_bytes() == b"fresh 1", out)
+        rc, out = run("--base", "base", "--apply", "src/T/M")
+        check("an untracked new picture installs from none", rc == 0 and "untracked.png  in" in out and dict(led.prev).get("untracked.png") is None and ("src/T/M", "untracked.png") in led.live and (tex / "untracked.png").read_bytes() == b"fresh 1", (rc, out, led.prev))
+
+        # --replace-owner-said plan and apply on a kept picture
+        (tex / "kept.png").write_bytes(b"kept 2")
+        rc, out = run("--base", "base", "--replace-owner-said", "replace kept art", "src/T/M")
+        check("a --replace-owner-said plan writes nothing to store or ledger", rc == 0 and "kept.png  would go in" in out and not led.stored and ("src/T/M", "kept.png") not in led.live and (tex / "kept.png").read_bytes() == b"kept 2", (rc, out, led.stored))
+        rc, out = run("--base", "base", "--apply", "--replace-owner-said", "replace kept art", "src/T/M")
+        check("--replace-owner-said --apply installs the kept picture from base bytes", rc == 0 and "kept.png  in" in out and (tex / "kept.png").read_bytes() == b"kept 2" and led.replaced == [("kept.png", "replace kept art")] and dict(led.prev).get("kept.png") == b"kept 1" and bool(led.stored), (rc, out, led.replaced, led.prev))
+
+        # Committed/staged new picture with unstaged edits on disk: plan and apply must leave the git index untouched
+        (tex / "new.png").write_bytes(b"new 2")
+        stage_before = git("ls-files", "--stage", "--", "src/T/M/Textures/new.png")
+        rc, out = run("--base", "base", "src/T/M")
+        stage_after_plan = git("ls-files", "--stage", "--", "src/T/M/Textures/new.png")
+        check("a plan leaves a tracked new picture's git index entry untouched when disk has unstaged edits", rc == 0 and "new.png  would go in" in out and (tex / "new.png").read_bytes() == b"new 2" and stage_after_plan == stage_before, (stage_before, stage_after_plan, out))
+        # A git index lock failure during land() must not leave the new picture deleted on disk
+        lock = root / ".git" / "index.lock"
+        lock.write_bytes(b"")
+        raised = False
+        try:
+            T.land("base", "src/T/M/Textures/new.png", False, None)
+        except RuntimeError:
+            raised = True
+        finally:
+            lock.unlink(missing_ok=True)
+        check("a git rm --cached failure restores the new picture on disk", raised and (tex / "new.png").exists() and (tex / "new.png").read_bytes() == b"new 2", (raised, (tex / "new.png").exists()))
+        rc, out = run("--base", "base", "--apply", "src/T/M")
+        stage_after_apply = git("ls-files", "--stage", "--", "src/T/M/Textures/new.png")
+        check("--apply installs the edited new picture without staging its unstaged bytes", rc == 0 and "new.png  in" in out and (tex / "new.png").read_bytes() == b"new 2" and stage_after_apply == stage_before, (stage_before, stage_after_apply, out))
+
         git("mv", "src/T/M/Textures/old.png", "src/T/M/Textures/moved.png")
         rc, out = run("--base", "base", "src/T/M")
         check("a moved picture is listed under its new name", "moved.png" in out, out)
