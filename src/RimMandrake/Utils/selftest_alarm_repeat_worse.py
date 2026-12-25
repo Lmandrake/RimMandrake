@@ -215,7 +215,8 @@ def test_token_alarm_stays_operations():
 
 
 def test_rule_rows():
-    rows = [t for t in RULES["targets"] if t.get("alarm") and t.get("worse")]
+    real = OW.load_rules()
+    rows = [t for t in real["targets"] if t.get("alarm") and t.get("worse")]
     ok(len(rows) >= 20, "the real rules state steps (%d rows)" % len(rows))
     ok(all(not OW.target_problem(t) for t in rows), "every stated step is well formed, so no row went OFF")
     keys = {t["key"] for t in rows}
@@ -223,7 +224,7 @@ def test_rule_rows():
     for bad in ({"factor": 1}, {"add": 0}, {"factor": 2, "add": 1}, {"times": 2}, "2", {"add": True}, {"factor": 1e999}):
         ok(OW.step_problem(bad), "refused step %r" % (bad,))
     row = dict(rows[0], worse={"factor": 1})
-    flags = OW.andon({}, {}, {}, dict(RULES, targets=[row]), NOW)
+    flags = OW.andon({}, {}, {}, dict(real, targets=[row]), NOW)
     ok(any(f["rule"] == "bad_target" for f in flags), "a bad step is said aloud as bad_target")
     ok(not OW.step_crossed(0, 5, ">", {"factor": 2}), "a factor cannot step from zero")
     ok(OW.step_crossed(0, 5, ">", {"add": 5}), "an add can")
@@ -344,7 +345,8 @@ STATED_STEPS = {
 
 
 def test_every_stated_step_stays():
-    keys = {t["key"] for t in RULES["targets"] if t.get("alarm") and t.get("worse")}
+    real = OW.load_rules()
+    keys = {t["key"] for t in real["targets"] if t.get("alarm") and t.get("worse")}
     lost = sorted(STATED_STEPS - keys)
     ok(not lost, "every rule that states a step still states it (lost: %s)" % lost)
 
