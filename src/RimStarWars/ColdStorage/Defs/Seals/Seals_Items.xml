@@ -9,7 +9,7 @@
     <description>Tree sap boiled down to a thick, sticky resin. Poured over food in a jar it hardens into a seal that keeps out air and rot. Drawn from trees by a resin tap.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SealingResin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
     </graphicData>
@@ -30,7 +30,7 @@
     <label>resin-sealed fruit</label>
     <description>A jar of fruit under a coat of hardened resin. It will not spoil while the seal holds, and in about twenty days it turns to amber-aged fruit. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_ResinSealedFruit</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <ingestible>
@@ -54,7 +54,7 @@
     <label>amber-aged fruit</label>
     <description>Resin-sealed fruit left to age. Sweet, resinous and faintly antiseptic, like the amber of a portaak tree. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/InsectJelly</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_AmberAgedFruit</texPath>
     </graphicData>
     <thingCategories>
       <li>PlantFoodRaw</li>
@@ -95,7 +95,7 @@
     <label>resin-sealed meat</label>
     <description>A jar of meat under a coat of hardened resin. It will not spoil while the seal holds, and in about twenty days it turns to amber-aged meat. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_ResinSealedMeat</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <ingestible>
@@ -119,7 +119,7 @@
     <label>amber-aged meat</label>
     <description>Resin-sealed meat left to age. Sweet, resinous and faintly antiseptic, like the amber of a portaak tree. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/InsectJelly</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_AmberAgedMeat</texPath>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -160,7 +160,7 @@
     <label>resin-sealed sweets</label>
     <description>A jar of sweets under a coat of hardened resin. It will not spoil while the seal holds, and in about twenty days it turns to amber-aged sweets. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_ResinSealedSweet</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <ingestible>
@@ -184,7 +184,7 @@
     <label>amber-aged sweets</label>
     <description>Resin-sealed sweets left to age. Sweet, resinous and faintly antiseptic, like the amber of a portaak tree. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/InsectJelly</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_AmberAgedSweet</texPath>
     </graphicData>
     <thingCategories>
     </thingCategories>
@@ -224,7 +224,7 @@
     <label>salt-crusted meat</label>
     <description>Meat packed in a hard crust of salt. It keeps while the crust is whole. Break the crust to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Pemmican</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SaltCrustedMeat</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
@@ -244,7 +244,7 @@
     <label>salt-crusted fish</label>
     <description>Fish packed in a hard crust of salt. It keeps while the crust is whole. Break the crust to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Pemmican</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SaltCrustedFish</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
@@ -264,7 +264,7 @@
     <label>sand-dried jerky</label>
     <description>Strips dried in a box of hot sand under the open sky. Light and slow to spoil, which makes it good travel food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Kibble</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SandDriedMeat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -291,7 +291,7 @@
     <label>sand-dried fruit</label>
     <description>Strips dried in a box of hot sand under the open sky. Light and slow to spoil, which makes it good travel food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Kibble</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SandDriedFruit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -318,7 +318,7 @@
     <label>sand-dried fungus</label>
     <description>Strips dried in a box of hot sand under the open sky. Light and slow to spoil, which makes it good travel food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Kibble</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_SandDriedFungus</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>

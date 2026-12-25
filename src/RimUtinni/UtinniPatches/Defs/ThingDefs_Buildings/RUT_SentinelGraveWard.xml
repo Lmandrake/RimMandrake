@@ -101,11 +101,8 @@
     <staticSunShadowHeight>0.5</staticSunShadowHeight>
     <size>(2,2)</size>
     <graphicData>
-      <texPath>Things/Building/Linked/AncientFortifiedWall_Atlas</texPath>
+      <texPath>RimUtinni/UtinniPatches/Buildings/RUT_SentinelGraveWard</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <shaderType>CutoutComplex</shaderType>
-      <color>(120,110,100)</color>
-      <colorTwo>(90,40,45)</colorTwo>
       <drawSize>(2,2)</drawSize>
     </graphicData>
     <statBases>

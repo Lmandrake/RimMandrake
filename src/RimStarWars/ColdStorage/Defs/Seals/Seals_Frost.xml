@@ -11,8 +11,7 @@
     <label>frost-curing meat</label>
     <description>Meat salted lightly and wrapped for frost curing. Kept at -25 °C or colder for fifteen days it becomes frost-aged meat, firm and deep-flavoured. Warm spells pause the curing; it rots like raw meat if it thaws for long.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Pemmican</texPath>
-      <color>(200,215,235)</color>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_FrostCuringMeat</texPath>
     </graphicData>
     <ingestible>
       <preferability>RawBad</preferability>
@@ -35,8 +34,7 @@
     <label>frost-curing roe</label>
     <description>Roe salted lightly and packed for frost curing. Kept at -25 °C or colder for fifteen days it becomes frost-aged roe, a luxury. Warm spells pause the curing; it rots like raw roe if it thaws for long.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/InsectJelly</texPath>
-      <color>(200,215,235)</color>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_FrostCuringRoe</texPath>
     </graphicData>
     <ingestible>
       <preferability>RawBad</preferability>
@@ -59,8 +57,7 @@
     <label>frost-aged meat</label>
     <description>Meat cured for weeks in deep cold. Firm, dark and rich: a delicacy eaten as it is, and a fine ingredient. It keeps well while cold.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Pemmican</texPath>
-      <color>(150,90,95)</color>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_FrostAgedMeat</texPath>
     </graphicData>
     <statBases>
       <MarketValue>4</MarketValue>
@@ -97,8 +94,7 @@
     <label>frost-aged roe</label>
     <description>Roe cured for weeks in deep cold until each grain is firm and bright with salt. A luxury: most people prize it, a few cannot stand it.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/InsectJelly</texPath>
-      <color>(230,120,80)</color>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_FrostAgedRoe</texPath>
     </graphicData>
     <statBases>
       <MarketValue>5</MarketValue>

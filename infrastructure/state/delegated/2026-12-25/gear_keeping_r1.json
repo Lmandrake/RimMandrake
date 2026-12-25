@@ -1,0 +1,442 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear_keeping (preserved foods and the sand-drying box), round 1",
+ "pages": [
+  "Transient/judge/k1.png",
+  "Transient/judge/k2.png"
+ ],
+ "words": "Transient/judge/keeping_words.md",
+ "verdicts": [
+  {
+   "picture": "sand_drying_box",
+   "files": {
+    "RSW_SandDryingBox.png": "90b1c43db035478c69f9f27ad80e8ff6dde6a7c04d5b72d277c0ed7815b864c8"
+   },
+   "facing": "south",
+   "verdict": "REDO",
+   "notes": "Every object in the words is there and it reads well at 32 px; refused only for the converging sides.",
+   "violated": "C3",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width).",
+   "seen": "the box is a trapezoid: its two sides lean in toward the back. The outline is about 205 px wide at the back rim (y=55 to 65) and 245 px wide at the front (y=160 to 180), so the back is about 16 % narrower. That is a vanishing-point view, not the orthographic one",
+   "redo_brief": "Same box, sand, rows of meat and fruit, rake and metal straps, but orthographic: the left and right sides run straight up the picture and parallel, the back rim as wide as the front rim, the front face about a third of the drawn depth."
+  },
+  {
+   "picture": "SealingResin",
+   "files": {
+    "RSW_SealingResin.png": "78775bcd65315accb4388575d0332d1eadd8afc5b1debd56b5ba2a4395242eb4"
+   },
+   "verdict": "KEEP",
+   "notes": "Three rough amber-gold lumps, lighter and see-through at the edges, bark grit in the front right one. Clear at 32 px."
+  },
+  {
+   "picture": "ResinSealedFruit",
+   "files": {
+    "RSW_ResinSealedFruit_a.png": "f01037a556900f3ca3099396fce60a62161e2fc8aed824f83492ebb40ffd71a4",
+    "RSW_ResinSealedFruit_b.png": "5ee645dc27064c2b11b9c95468a3df13557b84fc1997a178faab085349bb7861",
+    "RSW_ResinSealedFruit_c.png": "0cfc9391bbf2822e186c1a112703a300de9b4b4beb4f0842bd40a0e25913cb9c"
+   },
+   "verdict": "KEEP",
+   "notes": "Squat clay jar, thick glossy amber cap with drips, red-orange fruit painted on the side. The one, two and three pictures agree."
+  },
+  {
+   "picture": "ResinSealedMeat",
+   "files": {
+    "RSW_ResinSealedMeat_a.png": "e5301b71ebf7167b440169f6e2b7e1f40c92a5cc296435e433f96b3b838ae102",
+    "RSW_ResinSealedMeat_b.png": "f216a1a04d9381b02ae02e8c33a5c44813dd14bf59bf20c054da8f5beca1fa4e",
+    "RSW_ResinSealedMeat_c.png": "ec46fe26f9d0a74e993d876647e09a9733693c45eda2afb60950b4851640b9ee"
+   },
+   "verdict": "KEEP",
+   "notes": "Squat dark clay jar, glossy amber cap with drips, end of a dried red meat strip caught in the resin. Set agrees."
+  },
+  {
+   "picture": "ResinSealedSweet",
+   "files": {
+    "RSW_ResinSealedSweet_a.png": "59c3ae01f24fa0e40046080a945faf626a7f6bff1beb7a7ab38b3d77bc9f2990",
+    "RSW_ResinSealedSweet_b.png": "1b671e06e2896c24909bb88909febde2ef04b870d5fe1d787999c7dc6dec2788",
+    "RSW_ResinSealedSweet_c.png": "bb5fe9ad60182857e6acda0b79c68280f54a2c8c0ef84a3dc4317c1c88f45f58"
+   },
+   "verdict": "KEEP",
+   "notes": "Squat pale clay jar, glossy amber cap with drips, cream cloth knotted round the neck. Told apart from the other two jars at 32 px."
+  },
+  {
+   "picture": "AmberAgedFruit",
+   "files": {
+    "RSW_AmberAgedFruit_a.png": "fa494143505afee42ad4d87cde3d3e47cbfd1a1c282698294b6cebc54943fee8",
+    "RSW_AmberAgedFruit_b.png": "795d00981b7961f70ae11035cbba4a6da067c3f3c1e81aa5ed363c33c91fd427",
+    "RSW_AmberAgedFruit_c.png": "78735e8065438328a5a0f10a5d19b6e21727fa374c7fbba1814f91d65cd7ceae"
+   },
+   "verdict": "KEEP",
+   "notes": "One wrinkled, glistening deep amber-orange fruit with a stem, lighter see-through rim. Set agrees."
+  },
+  {
+   "picture": "AmberAgedMeat",
+   "files": {
+    "RSW_AmberAgedMeat_a.png": "8491414fb2673d5c39abb66de5afae66b3ab7ea6955c317cff8716ce04f6227a",
+    "RSW_AmberAgedMeat_b.png": "1bc462a65c6437c143492607f21270f3d50e781b9b1d2b9ff0c46f5b80659970",
+    "RSW_AmberAgedMeat_c.png": "d17f4b4e379167eadc49d92e245654956330e8abec495b595307273f02c0d655"
+   },
+   "verdict": "KEEP",
+   "notes": "One thick glossy red-amber length of meat with a golden resin fleck; it leans to a log more than a strip, but reads as cured meat. Set agrees."
+  },
+  {
+   "picture": "AmberAgedSweet",
+   "files": {
+    "RSW_AmberAgedSweet_a.png": "f51ad243785b645aab83e98cf566927fbecfc0c330289e9e505dd1131966850e",
+    "RSW_AmberAgedSweet_b.png": "eefad6d838a1705de2b99bb932246fa13943e22cbb31b33153c4b808ec53bf82",
+    "RSW_AmberAgedSweet_c.png": "517cf4b3a7e100251d321aac00b5cdc6752458b9720d6e7c05901f7bb6b75af1"
+   },
+   "verdict": "KEEP",
+   "notes": "One square translucent gold sweet with soft rounded corners and a wet shine. Clear at 32 px."
+  },
+  {
+   "picture": "FrostAgedMeat",
+   "files": {
+    "RSW_FrostAgedMeat_a.png": "00407a345f4b78a350eac325316bf73ea4a85b5bcc77922fd9f58b7cab3bb11f",
+    "RSW_FrostAgedMeat_b.png": "3519bb6af721c9ac1e2d2b37f1529a4edec73445d5cf1fb161e7025ef31a8d47",
+    "RSW_FrostAgedMeat_c.png": "a708a39512e37cf3d820423534e6ed89acc34c089b5cf340b26b5ed4feecdf35"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark red slab, marbled cut face, white frost bloom along the rind. Set agrees."
+  },
+  {
+   "picture": "FrostCuringMeat",
+   "files": {
+    "RSW_FrostCuringMeat_a.png": "22b25f52464f5685931cfad9e12501c1beb7fd3fbbf9ca9233f5bef3ae87a31e",
+    "RSW_FrostCuringMeat_b.png": "5b226f13d72b2798d02a1898e392b34df543fc5a2be4f61828eb6b74a5b8c132",
+    "RSW_FrostCuringMeat_c.png": "50ba843fb581aa6335624f09406d250e2df26ee901b5829a6eaa5c774505ec02"
+   },
+   "verdict": "KEEP",
+   "notes": "Raw slab in white cloth, tied with cord, salt and ice crystals on the cloth, pink meat at one end. Clearly apart from the frost-aged slab."
+  },
+  {
+   "picture": "FrostAgedRoe",
+   "files": {
+    "RSW_FrostAgedRoe_a.png": "6f17bc338edefdeca88d8d74dc7a2846d82ac4f5e09ec2dd9ea14b1574f5f2c7",
+    "RSW_FrostAgedRoe_b.png": "35d757bad27e8bfe8628a14499514df32d043f88941dfcc78f643b4efc8bcfdd",
+    "RSW_FrostAgedRoe_c.png": "288c51196bf716ee279b8b686bfb05275da4e9f6e9006ada7d64b5af867dcd60"
+   },
+   "verdict": "KEEP",
+   "notes": "Small clay dish heaped with glossy bright orange roe, single grains visible. Clear at 32 px."
+  },
+  {
+   "picture": "FrostCuringRoe",
+   "files": {
+    "RSW_FrostCuringRoe_a.png": "5b9451b9988dbf150eff9ef1b2244200910d4f6f34c469ec475926e5db4a24a4",
+    "RSW_FrostCuringRoe_b.png": "d6e95c911b343cd237b2d7471ad138e9909d43d92cad186245f4917a8c26183f",
+    "RSW_FrostCuringRoe_c.png": "ec0a2247d45da96129bc40a9b8f04bb75860a76b353412e7a8fbb3735fbe5de3"
+   },
+   "verdict": "KEEP",
+   "notes": "Clay dish of orange roe under a broken white salt and frost crust; the roe is a stronger orange than 'pale', but the white crust tells it from the aged roe at 32 px."
+  },
+  {
+   "picture": "SandDriedFruit",
+   "files": {
+    "RSW_SandDriedFruit.png": "157ee04d4e129d346a922a9acfa9af60918dc1381bd678dd2cb5b1d5e6bb8fc7"
+   },
+   "verdict": "KEEP",
+   "notes": "Small heap of shrivelled slices and halves, dark orange and brown, a few sand grains. Clear at 32 px."
+  },
+  {
+   "picture": "SandDriedFungus",
+   "files": {
+    "RSW_SandDriedFungus.png": "c3c02cb962b1c7c0efb8b61142010db1954973abc751b3cf1d3db13ad7981120"
+   },
+   "verdict": "KEEP",
+   "notes": "Heap of four pale curled caps, cream and grey, gills shown on one, a few sand grains. On pale sand its value is near the ground, but the grey folds still hold the shape at 32 px."
+  },
+  {
+   "picture": "SandDriedMeat",
+   "files": {
+    "RSW_SandDriedMeat.png": "869a0a0fc9821623db4fd943502a4f982cef3df67014bb27aa8a4791989e0653"
+   },
+   "verdict": "KEEP",
+   "notes": "Heap of dark leathery jerky strips, a few sand grains. Clear at 32 px."
+  },
+  {
+   "picture": "SaltCrustedFish",
+   "files": {
+    "RSW_SaltCrustedFish_a.png": "1caee0623cb234bd3c9535f58e57f843432d78591e7812b68421c96ec3bc94f9",
+    "RSW_SaltCrustedFish_b.png": "11882250856ee647d900e9ce55782d0553d2b1cb0653ab28d7b35622443d739b",
+    "RSW_SaltCrustedFish_c.png": "23b921ce198bc0124a31c3372658af155f7223de9b4c7c36a3aea183e41f4da0"
+   },
+   "verdict": "KEEP",
+   "notes": "Whole fish in a thick white salt crust, head and tail showing, one crack over orange cured flesh. Set agrees."
+  },
+  {
+   "picture": "SaltCrustedMeat",
+   "files": {
+    "RSW_SaltCrustedMeat_a.png": "612b06bc5261d74ca8deaf00f7dd818bfae80749a3a49cd57b5128f778bd8898",
+    "RSW_SaltCrustedMeat_b.png": "29d0ceec3b0927f4ce47f419669ac35935da96ac1656f8c3e3faa4e50bf3faf0",
+    "RSW_SaltCrustedMeat_c.png": "508959cc0b29afd6638faa0d0670d4bb45b48cffeee9eb2e502581c11744d5e8"
+   },
+   "verdict": "KEEP",
+   "notes": "Block in a thick white salt crust, broken open at one corner over dark red marbled flesh. Set agrees."
+  }
+ ],
+ "proposals": [
+  "Items: the brief has no line on how much of its cell a single item may fill. These fill about 82 to 96 % of the cell width, so one jar is drawn wider than the vanilla person beside it on the page. No constraint is broken; a line would settle it."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE",
+  "family": "art_judge_brief",
+  "sha": "90b1c43db035478c69f9f27ad80e8ff6dde6a7c04d5b72d277c0ed7815b864c8",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "sand_drying_box"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "sand_drying_box",
+     "SealingResin",
+     "ResinSealedFruit",
+     "ResinSealedMeat",
+     "ResinSealedSweet",
+     "AmberAgedFruit",
+     "AmberAgedMeat",
+     "AmberAgedSweet",
+     "FrostAgedMeat",
+     "FrostCuringMeat",
+     "FrostAgedRoe",
+     "FrostCuringRoe",
+     "SandDriedFruit",
+     "SandDriedFungus",
+     "SandDriedMeat",
+     "SaltCrustedFish",
+     "SaltCrustedMeat"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "C3",
+    "criterion_hash": "4b3894b84346523d",
+    "evidence": [
+     "sand_drying_box/v1/RSW_SandDryingBox.png"
+    ],
+    "observed": "the box is a trapezoid: its two sides lean in toward the back. The outline is about 205 px wide at the back rim (y=55 to 65) and 245 px wide at the front (y=160 to 180), so the back is about 16 % narrower. That is a vanishing-point view, not the orthographic one",
+    "would_pass": "the left and right outer sides of the box are parallel and vertical in the picture: the outline at the back rim (rake left out) is as wide as at the front, within about 3 px at 256 px",
+    "smallest_fix": {
+     "what": "Redraw RSW_SandDryingBox.png: Same box, sand, rows of meat and fruit, rake and metal straps, but orthographic: the left and right sides run straight up the picture and parallel, the back rim as wide as the front rim, the front face about a third of the drawn depth.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The map grid and the walls beside the box are drawn without convergence, so a box that narrows to the back does not sit square on its 2x2 cells; a straight-sided box is easy to draw.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "AmberAgedFruit",
+    "AmberAgedMeat",
+    "AmberAgedSweet",
+    "FrostAgedMeat",
+    "FrostAgedRoe",
+    "FrostCuringMeat",
+    "FrostCuringRoe",
+    "ResinSealedFruit",
+    "ResinSealedMeat",
+    "ResinSealedSweet",
+    "SaltCrustedFish",
+    "SaltCrustedMeat",
+    "SandDriedFruit",
+    "SandDriedFungus",
+    "SandDriedMeat",
+    "SealingResin",
+    "sand_drying_box",
+    "sand_drying_box/v1/RSW_SandDryingBox.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`"
+   }
+  }
+ },
+ "sha256": {
+  "sand_drying_box/RSW_SandDryingBox.png": "90b1c43db035478c69f9f27ad80e8ff6dde6a7c04d5b72d277c0ed7815b864c8",
+  "SealingResin/RSW_SealingResin.png": "78775bcd65315accb4388575d0332d1eadd8afc5b1debd56b5ba2a4395242eb4",
+  "ResinSealedFruit/RSW_ResinSealedFruit_a.png": "f01037a556900f3ca3099396fce60a62161e2fc8aed824f83492ebb40ffd71a4",
+  "ResinSealedFruit/RSW_ResinSealedFruit_b.png": "5ee645dc27064c2b11b9c95468a3df13557b84fc1997a178faab085349bb7861",
+  "ResinSealedFruit/RSW_ResinSealedFruit_c.png": "0cfc9391bbf2822e186c1a112703a300de9b4b4beb4f0842bd40a0e25913cb9c",
+  "ResinSealedMeat/RSW_ResinSealedMeat_a.png": "e5301b71ebf7167b440169f6e2b7e1f40c92a5cc296435e433f96b3b838ae102",
+  "ResinSealedMeat/RSW_ResinSealedMeat_b.png": "f216a1a04d9381b02ae02e8c33a5c44813dd14bf59bf20c054da8f5beca1fa4e",
+  "ResinSealedMeat/RSW_ResinSealedMeat_c.png": "ec46fe26f9d0a74e993d876647e09a9733693c45eda2afb60950b4851640b9ee",
+  "ResinSealedSweet/RSW_ResinSealedSweet_a.png": "59c3ae01f24fa0e40046080a945faf626a7f6bff1beb7a7ab38b3d77bc9f2990",
+  "ResinSealedSweet/RSW_ResinSealedSweet_b.png": "1b671e06e2896c24909bb88909febde2ef04b870d5fe1d787999c7dc6dec2788",
+  "ResinSealedSweet/RSW_ResinSealedSweet_c.png": "bb5fe9ad60182857e6acda0b79c68280f54a2c8c0ef84a3dc4317c1c88f45f58",
+  "AmberAgedFruit/RSW_AmberAgedFruit_a.png": "fa494143505afee42ad4d87cde3d3e47cbfd1a1c282698294b6cebc54943fee8",
+  "AmberAgedFruit/RSW_AmberAgedFruit_b.png": "795d00981b7961f70ae11035cbba4a6da067c3f3c1e81aa5ed363c33c91fd427",
+  "AmberAgedFruit/RSW_AmberAgedFruit_c.png": "78735e8065438328a5a0f10a5d19b6e21727fa374c7fbba1814f91d65cd7ceae",
+  "AmberAgedMeat/RSW_AmberAgedMeat_a.png": "8491414fb2673d5c39abb66de5afae66b3ab7ea6955c317cff8716ce04f6227a",
+  "AmberAgedMeat/RSW_AmberAgedMeat_b.png": "1bc462a65c6437c143492607f21270f3d50e781b9b1d2b9ff0c46f5b80659970",
+  "AmberAgedMeat/RSW_AmberAgedMeat_c.png": "d17f4b4e379167eadc49d92e245654956330e8abec495b595307273f02c0d655",
+  "AmberAgedSweet/RSW_AmberAgedSweet_a.png": "f51ad243785b645aab83e98cf566927fbecfc0c330289e9e505dd1131966850e",
+  "AmberAgedSweet/RSW_AmberAgedSweet_b.png": "eefad6d838a1705de2b99bb932246fa13943e22cbb31b33153c4b808ec53bf82",
+  "AmberAgedSweet/RSW_AmberAgedSweet_c.png": "517cf4b3a7e100251d321aac00b5cdc6752458b9720d6e7c05901f7bb6b75af1",
+  "FrostAgedMeat/RSW_FrostAgedMeat_a.png": "00407a345f4b78a350eac325316bf73ea4a85b5bcc77922fd9f58b7cab3bb11f",
+  "FrostAgedMeat/RSW_FrostAgedMeat_b.png": "3519bb6af721c9ac1e2d2b37f1529a4edec73445d5cf1fb161e7025ef31a8d47",
+  "FrostAgedMeat/RSW_FrostAgedMeat_c.png": "a708a39512e37cf3d820423534e6ed89acc34c089b5cf340b26b5ed4feecdf35",
+  "FrostCuringMeat/RSW_FrostCuringMeat_a.png": "22b25f52464f5685931cfad9e12501c1beb7fd3fbbf9ca9233f5bef3ae87a31e",
+  "FrostCuringMeat/RSW_FrostCuringMeat_b.png": "5b226f13d72b2798d02a1898e392b34df543fc5a2be4f61828eb6b74a5b8c132",
+  "FrostCuringMeat/RSW_FrostCuringMeat_c.png": "50ba843fb581aa6335624f09406d250e2df26ee901b5829a6eaa5c774505ec02",
+  "FrostAgedRoe/RSW_FrostAgedRoe_a.png": "6f17bc338edefdeca88d8d74dc7a2846d82ac4f5e09ec2dd9ea14b1574f5f2c7",
+  "FrostAgedRoe/RSW_FrostAgedRoe_b.png": "35d757bad27e8bfe8628a14499514df32d043f88941dfcc78f643b4efc8bcfdd",
+  "FrostAgedRoe/RSW_FrostAgedRoe_c.png": "288c51196bf716ee279b8b686bfb05275da4e9f6e9006ada7d64b5af867dcd60",
+  "FrostCuringRoe/RSW_FrostCuringRoe_a.png": "5b9451b9988dbf150eff9ef1b2244200910d4f6f34c469ec475926e5db4a24a4",
+  "FrostCuringRoe/RSW_FrostCuringRoe_b.png": "d6e95c911b343cd237b2d7471ad138e9909d43d92cad186245f4917a8c26183f",
+  "FrostCuringRoe/RSW_FrostCuringRoe_c.png": "ec0a2247d45da96129bc40a9b8f04bb75860a76b353412e7a8fbb3735fbe5de3",
+  "SandDriedFruit/RSW_SandDriedFruit.png": "157ee04d4e129d346a922a9acfa9af60918dc1381bd678dd2cb5b1d5e6bb8fc7",
+  "SandDriedFungus/RSW_SandDriedFungus.png": "c3c02cb962b1c7c0efb8b61142010db1954973abc751b3cf1d3db13ad7981120",
+  "SandDriedMeat/RSW_SandDriedMeat.png": "869a0a0fc9821623db4fd943502a4f982cef3df67014bb27aa8a4791989e0653",
+  "SaltCrustedFish/RSW_SaltCrustedFish_a.png": "1caee0623cb234bd3c9535f58e57f843432d78591e7812b68421c96ec3bc94f9",
+  "SaltCrustedFish/RSW_SaltCrustedFish_b.png": "11882250856ee647d900e9ce55782d0553d2b1cb0653ab28d7b35622443d739b",
+  "SaltCrustedFish/RSW_SaltCrustedFish_c.png": "23b921ce198bc0124a31c3372658af155f7223de9b4c7c36a3aea183e41f4da0",
+  "SaltCrustedMeat/RSW_SaltCrustedMeat_a.png": "612b06bc5261d74ca8deaf00f7dd818bfae80749a3a49cd57b5128f778bd8898",
+  "SaltCrustedMeat/RSW_SaltCrustedMeat_b.png": "29d0ceec3b0927f4ce47f419669ac35935da96ac1656f8c3e3faa4e50bf3faf0",
+  "SaltCrustedMeat/RSW_SaltCrustedMeat_c.png": "508959cc0b29afd6638faa0d0670d4bb45b48cffeee9eb2e502581c11744d5e8"
+ }
+}

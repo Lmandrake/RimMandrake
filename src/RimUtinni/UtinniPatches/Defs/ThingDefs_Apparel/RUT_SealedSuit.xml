@@ -20,7 +20,7 @@
     <label>sealed suit</label>
     <description>A full-body suit of rubberized fabric over a sweat-wicking lining, cinched tight at the wrists, neck and ankles — cuts off the saturated outside air almost entirely. Hot, heavy and slow to put on, but nothing else worn holds off the heat as well.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/Vacsuit/Vacsuit</texPath>
+      <texPath>RimUtinni/UtinniPatches/Apparel/RUT_SealedSuit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.9</drawSize>
     </graphicData>

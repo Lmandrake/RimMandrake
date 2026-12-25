@@ -15,7 +15,7 @@
     <label>thermal veil module</label>
     <description>A modulation core tuned to reflect external heat outward and hold the worst of it at bay. Installed on a modulated shield generator, it permanently unlocks thermal rejection as one of that generator's field configurations.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/ComponentSpacer</texPath>
+      <texPath>RimUtinni/ShipShields/RUT_ShieldModule_Thermal</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
@@ -58,7 +58,7 @@
     <label>particulate screen module</label>
     <description>A modulation core tuned to deflect wind, ash, vapour, spores, smoke, sand and rain instead of solid impactors. Installed on a modulated shield generator, it permanently unlocks a particulate screen as one of that generator's field configurations.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/ComponentSpacer</texPath>
+      <texPath>RimUtinni/ShipShields/RUT_ShieldModule_Particulate</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
@@ -101,7 +101,7 @@
     <label>cryo envelope module</label>
     <description>A modulation core tuned the opposite way from the thermal veil: it pulls heat inward from both sides, holding severe outside cold at bay at the cost of a slow interior chill. Installed on a modulated shield generator, it permanently unlocks the cryo envelope as one of that generator's field configurations.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/ComponentSpacer</texPath>
+      <texPath>RimUtinni/ShipShields/RUT_ShieldModule_Cryo</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>

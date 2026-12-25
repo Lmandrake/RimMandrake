@@ -43,7 +43,7 @@
     <category>Building</category>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
-      <texPath>Things/Building/GravshipShieldGenerator</texPath>
+      <texPath>RimUtinni/ShipShields/RUT_ShieldGenerator</texPath>
       <drawSize>(3,3)</drawSize>
     </graphicData>
     <size>(3,3)</size>

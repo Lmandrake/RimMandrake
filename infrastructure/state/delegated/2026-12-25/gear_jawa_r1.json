@@ -1,0 +1,293 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear_jawa_r1",
+ "verdicts": [
+  {
+   "picture": "warren_heap",
+   "verdict": "REDO",
+   "notes": "A hill of rusted plates, droid domes, pipes and gears with a dirt path and a doorway at its foot. There are no robes or furs, and the only cloth is one torn curtain over the doorway. It matches the words file, but not the Heap of his card.",
+   "violated": "E4",
+   "quote": "The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. His card of 2026-12-25 defines the Heap that he picked: \"Jawas sleep together in one big mound of rags, old robes and furs\".",
+   "seen": "A hill of rusted plates, droid domes, pipes and gears with a dirt path and a doorway at its foot. There are no robes or furs, and the only cloth is one torn curtain over the doorway. It matches the words file, but not the Heap of his card.",
+   "redo_brief": "First correct the words of warren_heap in fixture_text.py, then redraw: one wide low mound of heaped rags, old brown robes and furs, hollowed by sleeping bodies, warm in the middle, no metal hill, no doorway."
+  },
+  {
+   "picture": "warren_round_table",
+   "verdict": "REDO",
+   "notes": "The tabletop is drawn about 1.07 map cells above its base, and the vanilla person beside it is about 1.17 cells tall. The drum is a tall pedestal, so a one-metre Jawa could not see over the top.",
+   "violated": "WORK_ORDER.low_table",
+   "quote": "a low round Jawa worktable made of one big rusted metal hatch laid flat on a squat drum of scrap plate ... built very low for people one metre tall",
+   "seen": "The tabletop is drawn about 1.07 map cells above its base, and the vanilla person beside it is about 1.17 cells tall. The drum is a tall pedestal, so a one-metre Jawa could not see over the top.",
+   "redo_brief": "Same hatch top, tools and droid part, but cut the drum to a thin squat base so that the top stands about 0.35 cell above the ground."
+  },
+  {
+   "picture": "warren_tin_lamp",
+   "verdict": "KEEP",
+   "notes": "Punched tin on a wire hook and cable end, brown patina, bright worn rims; every hole is dark, so unlit."
+  },
+  {
+   "picture": "warren_floor_plank",
+   "verdict": "KEEP",
+   "notes": "Grey boards with riveted perforated rust plates; the four-way join does not show. The plates are small beside his deck picture."
+  },
+  {
+   "picture": "warren_floor_grate",
+   "verdict": "REDO",
+   "notes": "The riveted bars are about 195 pixels apart inside the 1024 pixel picture, but 244 pixels apart across its top and bottom join. One row in five is a quarter taller, and it shows as a repeated wide band on the tiled floor.",
+   "violated": "WORK_ORDER.even_steps",
+   "quote": "a floor of narrow rusted metal slats side by side with dark gaps between them, crossed at even steps by flat riveted bars",
+   "seen": "The riveted bars are about 195 pixels apart inside the 1024 pixel picture, but 244 pixels apart across its top and bottom join. One row in five is a quarter taller, and it shows as a repeated wide band on the tiled floor.",
+   "redo_brief": "Keep the picture; respace its five cross bars to an even 204.8 pixels, the join included, by stretching or trimming the slat rows between them."
+  },
+  {
+   "picture": "warren_floor_rugs",
+   "verdict": "KEEP",
+   "notes": "Overlapping fringed rugs at slight angles in rust, ochre, brown and blue-grey; the join does not show."
+  },
+  {
+   "picture": "warren_blade",
+   "verdict": "KEEP",
+   "notes": "Broad leaf blade in dull grey steel, belly toward the point, dark wrapped grip, nicks. Matches the blade of the off-world Jawa picture (the four-Jawa picture shows no blade)."
+  },
+  {
+   "picture": "warren_neck_cord",
+   "verdict": "KEEP",
+   "notes": "Dark cord loop with a grey two-lens tool, a ribbed red-brown block and a slim probe; matches the off-world Jawa picture."
+  },
+  {
+   "picture": "warren_cross_strap",
+   "verdict": "KEEP",
+   "notes": "Wide brown leather strap, buckle, double flapped tan pouch, as at the hip of the off-world Jawa. The scuffs read a little like camouflage (polish)."
+  },
+  {
+   "picture": "jawa_ion_bolt",
+   "verdict": "KEEP",
+   "notes": "Blue-green bolt with a white-hot head at the top and a forked tail; reads at item size."
+  },
+  {
+   "picture": "warren_trading_cloth",
+   "verdict": "KEEP",
+   "notes": "Flat brown woven cloth, two stitched patches, frayed edges, a stripe at each end, nothing on it. Drawn about 2.9 to 1, and the stripes are brighter than faded ochre (polish)."
+  },
+  {
+   "picture": "warren_cables",
+   "verdict": "KEEP",
+   "notes": "Two rusted hooks, cords of several thicknesses sagging to different depths, cloth tape, three clear dead lamps with no glow. Drawn about 2.9 to 1 (polish)."
+  },
+  {
+   "picture": "ship_shield_generator",
+   "verdict": "KEEP",
+   "notes": "Round rust and patina drum on a square bolted frame, six emitters round a copper coil, cables, patch plates, three empty square sockets, no light."
+  },
+  {
+   "picture": "ship_module_cryo",
+   "verdict": "KEEP",
+   "notes": "Brown bolted casing, pale blue crystal coil, brass contacts at one end; single and pair agree. The casing is oblong where the words say square and its two sister modules are square; it still reads as a loaf-size core (polish)."
+  },
+  {
+   "picture": "ship_module_particulate",
+   "verdict": "KEEP",
+   "notes": "Square bolted brown casing, pleated sand-yellow mesh, row of brass contacts; single and pair agree."
+  },
+  {
+   "picture": "ship_module_thermal",
+   "verdict": "KEEP",
+   "notes": "Square bolted brown casing, bright stacked copper fins, row of brass contacts; single and pair agree."
+  },
+  {
+   "picture": "urn_reading_station",
+   "verdict": "KEEP",
+   "notes": "Clay urn on its side in a cradle on a patched metal base, jointed arm with a round lens over it. The cradle shows no padding, and the signs are bold cuts, not fine scratches (polish)."
+  },
+  {
+   "picture": "dry_hood",
+   "verdict": "KEEP",
+   "notes": "Empty hood with a padded collar, drawcord and ribbed darker lining; true greyscale (chroma 0)."
+  },
+  {
+   "picture": "wicking_wrap",
+   "verdict": "KEEP",
+   "notes": "Empty layered cloth bands crossed on a torso shape, tied at the waist with hanging ends; true greyscale (chroma 0)."
+  },
+  {
+   "picture": "sealed_suit",
+   "verdict": "KEEP",
+   "notes": "Empty full suit with neck ring, straps at neck, wrists and ankles, knee patches and a chest valve; true greyscale (chroma 0)."
+  },
+  {
+   "picture": "grave_ward",
+   "verdict": "KEEP",
+   "notes": "Blunt four-sided block, angular grooves on the sloping faces, sand in the lowest grooves, worn corners, no writing; clear of the ground at play size."
+  },
+  {
+   "picture": "hutt_pit_shaft",
+   "verdict": "KEEP",
+   "notes": "Round sand-stone ring wall with a bronze band, rusted round grate over black, winch with chain and empty hook at the back."
+  }
+ ],
+ "proposals": [
+  "Name wookieepedia_offworld_jawa_mandalorian.jpg as the reference for the blade, neck cord and cross strap: the four-Jawa picture that this judge was pointed to shows no blade and no lens tool.",
+  "State one casing shape for the three ship modules: the words say both \"square\" and \"the size of a loaf\", and cryo came out oblong beside two square ones.",
+  "Polish: larger perforated plates in warren_floor_plank, nearer to his deck picture.",
+  "Polish: duller stripes on warren_trading_cloth, and calmer scuffs on the warren_cross_strap pouches.",
+  "Polish: visible padding in the cradle and finer scratched signs on the urn of urn_reading_station."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_jawa_r1",
+  "family": "art_judge_brief",
+  "sha": "3e7a9c4936f",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "Transient/judge/j1.png",
+     "Transient/judge/j2.png",
+     "Transient/judge/j3.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "Transient/judge/j1.png",
+     "Transient/judge/j2.png",
+     "Transient/judge/j3.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "Transient/judge/j1.png",
+     "Transient/judge/j2.png",
+     "Transient/judge/j3.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "Transient/judge/j1.png",
+     "Transient/judge/j2.png",
+     "Transient/judge/j3.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "Transient/judge/j1.png",
+     "Transient/judge/j2.png",
+     "Transient/judge/j3.png"
+    ]
+   },
+   {
+    "clause": "A3",
+    "evidence": [
+     "design/RimStarWars/canon_references/jawa/wookieepedia_offworld_jawa_mandalorian.jpg",
+     "Transient/judge/j1.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "E4",
+    "criterion_hash": "89ee3dbc89c937d3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_heap/v1/Heap.png"
+    ],
+    "observed": "A hill of rusted plates, droid domes, pipes and gears with a dirt path and a doorway at its foot. There are no robes or furs, and the only cloth is one torn curtain over the doorway. It matches the words file, but not the Heap of his card.",
+    "would_pass": "The picture shows one big soft mound of rags, old brown robes and furs that small bodies could sleep in, with no scrap-metal hill and no doorway.",
+    "smallest_fix": {
+     "what": "First correct the words of warren_heap in fixture_text.py, then redraw: one wide low mound of heaped rags, old brown robes and furs, hollowed by sleeping bodies, warm in the middle, no metal hill, no doorway.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The card describes the Heap in plain words and a cloth mound is easy to draw; the fault began in the words file, which describes salvage.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.low_table",
+    "criterion_hash": "c697c42f81b6f654",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_round_table/v1/RoundTable.png"
+    ],
+    "observed": "The tabletop is drawn about 1.07 map cells above its base, and the vanilla person beside it is about 1.17 cells tall. The drum is a tall pedestal, so a one-metre Jawa could not see over the top.",
+    "would_pass": "Beside the vanilla person the tabletop stands no higher than the knee, about 0.35 map cell above its base, with the same hatch top and tools.",
+    "smallest_fix": {
+     "what": "Same hatch top, tools and droid part, but cut the drum to a thin squat base so that the top stands about 0.35 cell above the ground.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The words ask twice for a low table, and a short drum is as easy to draw as a tall one.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.even_steps",
+    "criterion_hash": "8cc69ef69a35d043",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_floor_grate/v1/Floor_SlattedGrate.png"
+    ],
+    "observed": "The riveted bars are about 195 pixels apart inside the 1024 pixel picture, but 244 pixels apart across its top and bottom join. One row in five is a quarter taller, and it shows as a repeated wide band on the tiled floor.",
+    "would_pass": "On a two by two repeat all cross bars stand at one equal distance, about 205 pixels in the 1024 pixel picture, across the join too.",
+    "smallest_fix": {
+     "what": "Keep the picture; respace its five cross bars to an even 204.8 pixels, the join included, by stretching or trimming the slat rows between them.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "Five bars divide the picture height evenly, so an even step across the join can be made by an edit.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_floor_grate/v1/Floor_SlattedGrate.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_heap/v1/Heap.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/warren_round_table/v1/RoundTable.png",
+    "Transient/judge/j1.png",
+    "Transient/judge/j2.png",
+    "Transient/judge/j3.png",
+    "design/RimStarWars/canon_references/jawa/wookieepedia_offworld_jawa_mandalorian.jpg"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "A3": "- A3. Where the reference images disagree with the prose, the images win on appearance. \u2014 `AGENT_BRIEF.md`",
+    "E4": "- E4. The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. \u2014 The user (req 9)",
+    "WORK_ORDER.low_table": "a low round Jawa worktable made of one big rusted metal hatch laid flat on a squat drum of scrap plate ... built very low for people one metre tall",
+    "WORK_ORDER.even_steps": "a floor of narrow rusted metal slats side by side with dark gaps between them, crossed at even steps by flat riveted bars"
+   }
+  }
+ },
+ "sha256": {
+  "warren_heap/Heap.png": "2d0320e28004c7a60bdbec0a31e970cdc0059fb65ed90ea62a79a3bd21d4428e",
+  "warren_round_table/RoundTable.png": "0ebe9df8ac4eb3d6dd5f8fcbc153004cb7d6936ad2c70b57137359fd51431a0a",
+  "warren_tin_lamp/TinLamp.png": "d931b2a6fef15d635b8c3a455b5da60b63fb65f6644e0b4a99a19361d46f1bd0",
+  "warren_floor_plank/Floor_PlankAndPlate.png": "26dc7658698c40dbfb32403f267713c60b9af70ff5990162304541f89acdd03a",
+  "warren_floor_grate/Floor_SlattedGrate.png": "9ea2037e2b2f529d6bbcc75227a588fcf70ec4f4c30c44add5ef210354705da9",
+  "warren_floor_rugs/Floor_OverlappingRugs.png": "789872bd6d738ffa9f2527e14fe0f6ef4f13b33cf0c3353448df2fb9817908be",
+  "warren_blade/JawaBlade.png": "b506134dc77e435d9f56c74b05282d42e873f78718bdba8befcdfd4395ee3c53",
+  "warren_neck_cord/JawaNeckCord.png": "e629dca5337fa6a0dfc7f48153c9be7cadb0212a65c8dff3d653f952bb090373",
+  "warren_cross_strap/JawaCrossStrap.png": "6099e07eaf7e4d2b578b4d3d30f519c01ef777f88a87cab995051575c8fad858",
+  "jawa_ion_bolt/Bullet_JawaIon.png": "b8e7955b39f0a1c21e0e6fa5f373ef6bed6b6d3f8db9fe5f284da207d864b06d",
+  "ship_shield_generator/RUT_ShieldGenerator.png": "da5bf82430cb42555057d152e3d5d32f6c925e3c1e9a217db5729091f3a03b81",
+  "ship_module_cryo/RUT_ShieldModule_Cryo_a.png": "0dfa1b6df97560e9806ca9ccc281bac9d34694286de1d6121b09b230c13880f8",
+  "ship_module_cryo/RUT_ShieldModule_Cryo_b.png": "5ac6b1779c2576bcd853234702e5729359111ff432f4bd79a72a04f092385629",
+  "ship_module_particulate/RUT_ShieldModule_Particulate_a.png": "a12b366647e0e69a4766887bba78bd6a4c4ba77e91a44deb7f3e4602c07d8160",
+  "ship_module_particulate/RUT_ShieldModule_Particulate_b.png": "2e7acdd3cd5b1791e0686e66229998f18e076c33c98ff4bfda8407dd3671a4d8",
+  "ship_module_thermal/RUT_ShieldModule_Thermal_a.png": "4f615183d726774de210780f5b0581b7e0e3f214d4e1f21c34c0941e07fc0598",
+  "ship_module_thermal/RUT_ShieldModule_Thermal_b.png": "e267bcde201656cc86213b02b1fc88bc2b336073d2603c6cfc8b922648b88e68",
+  "urn_reading_station/RUT_AntiquityReadingStation.png": "2803ead57cb18ab4d7285078a81362b3795a81bf80bed209c15c7be840d60e38",
+  "dry_hood/RUT_DryHood.png": "c37e0debdd8918d7cfb266c8b654e5cbf5582c329160740a19c6a47b1fb78a23",
+  "wicking_wrap/RUT_WickingWrap.png": "d082ae4488b8a84676ccdd43e54d8f593f2fae054e5626667118479f48becdaf",
+  "sealed_suit/RUT_SealedSuit.png": "8df12f0e52e8c81ca8afe8f9c528b2878d0441766c8cfcfba722884b0d04138e",
+  "grave_ward/RUT_SentinelGraveWard.png": "be562c77144e58e56beb6c9ce5f4ea94f1155942a701d53eee55b78d0cbca4c7",
+  "hutt_pit_shaft/RUT_HuttSlavePitShaft.png": "53f4ab440c4ac0bbb6280ad4520bf1c281ebcf8db8d15f6fc5456d9fb0e72644",
+  "warren_trading_cloth/TradingCloth.png": "321d46b1e45053442f85400e437ae671aa65bf6240b2d4f6af146e91bb3a5a05",
+  "warren_cables/HangingCables.png": "93eb0d0f4cafd8f41275784ea7406c9a421b2034343ab710e870fc7e4189edcc"
+ },
+ "sha256_note": "Written by the launching run after the verdicts: every drawing and the fitting code are older than the judged pages, and a second fit gives the same bytes. Round 1, except warren_trading_cloth and warren_cables, round 2."
+}

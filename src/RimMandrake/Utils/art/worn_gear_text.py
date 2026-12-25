@@ -3,6 +3,11 @@ SWApparel/ and without its last step when that step is Apparel. A slot with no e
 description. Tusken gear has its own line of work and is not listed."""
 
 TEXT = {
+    # --- our garments that wore a picture of the game's own
+    "RimUtinni/UtinniPatches/Apparel/RUT_DryHood": "a close-drawn hood of thin wicking cloth with a snug padded collar and a drawcord at the throat, the face opening narrow",
+    "RimUtinni/UtinniPatches/Apparel/RUT_WickingWrap": "a loose garment of layered cloth bands wound about the torso and over one shoulder, tied at the waist, two loose ends hanging, thin and airy",
+    "RimUtinni/UtinniPatches/Apparel/RUT_SealedSuit": "the body of a full rubberized cloth suit, cinched with straps at the waist and chest, a round neck ring, one small round breather valve on the chest, patched seams",
+    "Things/Pawn/Humanlike/Apparel/RM_Warcasket": "a crude massive riveted shell of scavenged brown and grey plate over black rubber joints, a square sealed chest unit with one round gauge, a thick neck ring, over-built weld seams",
     # --- clothing
     "Robes/jawa": "a scavenger's thick hooded-robe body of coarse homespun wool, patched and dusty, heavy folds falling from the shoulders, a dark inner tunic at the throat, a wide cloth sash tied round the middle, the hem frayed",
     "Undersuits/worker": "a dock worker's one-piece fatigues of heavy canvas, zipped up the middle, slanted chest pocket, seam piping down the sides, a webbing belt, creased and grease-stained",

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 import re
@@ -78,6 +79,12 @@ PACK = ("A RimWorld worn-gear texture for the game's utility layer: {what}. It i
         "the plain flat inner side of the pack shows, darker and without pockets; from behind its outer side with all its "
         "detail; from the side its slim upright profile, the flat inner side at the right. Everything else is empty "
         "transparent background.")
+# Our garments that wear a picture of the game's own: {def: (the path our set gets, painted in colour or tinted by its cloth)}.
+# The set is fitted to the outline of the game's picture; `wire_worn` points the def at it when it is installed.
+BORROWED = {"RUT_DryHood": ("RimUtinni/UtinniPatches/Apparel/RUT_DryHood/RUT_DryHood", False),
+            "RUT_WickingWrap": ("RimUtinni/UtinniPatches/Apparel/RUT_WickingWrap/RUT_WickingWrap", False),
+            "RUT_SealedSuit": ("RimUtinni/UtinniPatches/Apparel/RUT_SealedSuit/RUT_SealedSuit", False),
+            "RM_Warcasket": ("Things/Pawn/Humanlike/Apparel/RM_Warcasket/RM_Warcasket", True)}
 PACKS = ("Accessories/backpacks", "Jetpacks/")     # one picture for every body, drawn on the wearer's back
 
 
@@ -107,16 +114,22 @@ def slots() -> list[dict]:
         if not worn or any(x in worn for x in NOT_OURS):
             continue
         mod = "/".join(defs.defs[("ThingDef", name)][1].relative_to(REPO).parts[:3])
-        tex = REPO / mod / "Textures"
-        kind = ("body" if (tex / f"{worn}_Male_south.png").is_file() else
+        tex, lent = REPO / mod / "Textures", None
+        if name in BORROWED:
+            lent, worn = game_picture(worn), BORROWED[name][0]
+            tex = tex if (tex / f"{worn}_south.png").is_file() or (tex / f"{worn}_Male_south.png").is_file() else None
+        kind = lent and lent[0] if tex is None else ("body" if (tex / f"{worn}_Male_south.png").is_file() else
                 "head" if (tex / f"{worn}_south.png").is_file() else None)
         if kind is None:            # the game's own picture or another mod's
             continue
         s = out.setdefault((mod, worn), dict(
             mod=mod, worn=worn, kind=kind, reach=0.0, defs=[], label=defs.text(d, "label"), icons=[],
             desc=defs.text(d, "description").split("\\n")[0].split("\n")[0]))
+        if name in BORROWED:
+            s.update(lent=lent and lent[1], paint=BORROWED[name][1])
         s["reach"] += reach[name]
         s["defs"].append(name)
+        tex = REPO / mod / "Textures"
         icon = defs.text(d, "graphicData/texPath")
         if icon and icon not in s["icons"] and (tex / f"{icon}.png").is_file():
             s["icons"].append(icon)
@@ -130,8 +143,30 @@ def slots() -> list[dict]:
     return res
 
 
+def game_picture(worn: str) -> tuple | None:
+    """(kind, path without the body and facing) of a worn picture that the game itself ships; None when it is no such picture."""
+    sys.path.insert(0, str(HERE.parent))
+    import vanilla_art
+    for p in sorted(Path(vanilla_art.bundle_root()).glob(f"ludeon.rimworld.*/textures/{worn}*_south.png")):
+        base = p.parent / Path(worn).name
+        if p.name == f"{base.name}_Male_south.png":
+            return "body", str(base)
+        if p.name == f"{base.name}_south.png":
+            return "head", str(base)
+    return None
+
+
+def wire_worn(text: str, name: str) -> str:
+    """The def file's text with the wornGraphicPath of the def `name` pointing at our set."""
+    return re.sub(rf"(<defName>{re.escape(name)}</defName>(?:(?!</ThingDef>).)*?<wornGraphicPath>)[^<]*", rf"\g<1>{BORROWED[name][0]}", text, count=1, flags=re.S)
+
+
 def pictures(s: dict) -> dict:
-    """{(body or '', facing): path} of the slot's installed worn pictures (some donor sets have no north)."""
+    """{(body or '', facing): path} of the slot's installed worn pictures (some donor sets have no north), or, for a set that
+    we do not have yet, the game's own that it wears now."""
+    if s.get("lent"):
+        return {(b, f): p for b in (BODIES if s["kind"] == "body" else ("",)) for f in FACINGS
+                if (p := Path(f"{s['lent']}{'_' + b if b else ''}_{f}.png")).is_file()}
     tex = REPO / s["mod"] / "Textures"
     return {(b, f): p for b in (BODIES if s["kind"] == "body" else ("",)) for f in FACINGS
             if (p := tex / f"{s['worn']}{'_' + b if b else ''}_{f}.png").is_file()}
@@ -163,9 +198,13 @@ def hiding() -> list[str]:
     return out
 
 
+def ours_there(s: dict) -> bool:
+    return (REPO / s["mod"] / "Textures" / f"{s['worn']}{'_Male' if s['kind'] == 'body' else ''}_south.png").is_file()
+
+
 def worn_donor(s: dict, donor: set) -> bool:
     """True while a picture the slot shows is still a donor's byte for byte."""
-    return any(D.sha(p) in donor for p in pictures(s).values())
+    return bool(s.get("lent")) and not ours_there(s) or any(D.sha(p) in donor for p in pictures(s).values())
 
 
 def owed(donor: set | None = None) -> list[dict]:
@@ -239,6 +278,8 @@ def coloured(s: dict) -> bool:
     import numpy as np
     if "Immortalus_SithLords" in s["worn"]:
         return True
+    if "paint" in s:
+        return s["paint"]
     a = _rgba(next(iter(pictures(s).values())))
     px = a[a[..., 3] > 0.5][:, :3]
     return bool(len(px)) and float(np.median(px.max(1) - px.min(1))) > CHROMA_COLOUR
@@ -519,7 +560,9 @@ def last_decisions(run: str) -> dict:
 
 def send_rows(rows: list, name: str, dry: bool) -> int:
     """File `rows` on the art queue on Archmagi (fill_queue there refuses duplicates)."""
-    r = D.remote(f"mkdir -p {D.REMOTE_ROWS} && cat > {D.REMOTE_ROWS}/{name}", json.dumps(rows))
+    body = json.dumps(rows)      # the name carries the content: two runs that file at once must not take each other's rows
+    name = f"{Path(name).stem}_{hashlib.sha256(body.encode()).hexdigest()[:10]}.json"
+    r = D.remote(f"mkdir -p {D.REMOTE_ROWS} && cat > {D.REMOTE_ROWS}/{name}", body)
     if r.returncode:
         print("COULD NOT SEND rows to Archmagi:", r.stderr.strip()[-300:])
         return 2
@@ -577,6 +620,21 @@ def cmd_fetch(a) -> int:
     return fetch_renders([p.stem for s in by_name(a.slots) for p in renders(s, a.round).values()], data() / "renders")
 
 
+def without_key(im):
+    """The picture with its flat magenta made transparent. An open garment (straps, a one-shoulder cape) is drawn on a flat magenta
+    torso, because a painter who is asked for empty gaps fills them with a body."""
+    import numpy as np
+    k = np.clip((np.minimum(im[..., 0], im[..., 2]) - im[..., 1] - 0.35) / 0.3, 0, 1)
+    if (k > 0.5).mean() < 0.005:
+        return im
+    out = im.copy()
+    spill = np.clip(np.minimum(im[..., 0], im[..., 2]) - im[..., 1], 0, 1) * (k > 0)
+    out[..., 0] -= spill
+    out[..., 2] -= spill
+    out[..., 3] *= 1 - k
+    return out
+
+
 def fit_slot(s: dict, rnd: int) -> dict:
     """{(body, facing): fitted file} plus the icon, under <data>/fit/<slot>/v<rnd>/. Raises when a drawing is missing."""
     import numpy as np
@@ -584,6 +642,12 @@ def fit_slot(s: dict, rnd: int) -> dict:
     out = data() / "fit" / s["slot"] / f"v{rnd}"
     out.mkdir(parents=True, exist_ok=True)
     raw = renders(s, rnd)
+    (out / "keyed").mkdir(exist_ok=True)
+    for f, p in list(raw.items()):
+        im = _rgba(p)
+        if (clear := without_key(im)) is not im:
+            raw[f] = out / "keyed" / f"{f}.png"
+            Image.fromarray((np.clip(clear, 0, 1) * 255 + 0.5).astype(np.uint8)).save(raw[f])
     if not coloured(s):     # greyscale at the lit tone of the shipped set: the material's colour multiplies it
         gain = D.level_gain(raw.values(), min(D.peak(outline_of(p) for p in pictures(s).values()), D.SKIN_WHITE))
         (out / "tone").mkdir(exist_ok=True)
@@ -595,7 +659,7 @@ def fit_slot(s: dict, rnd: int) -> dict:
     closed = solid and not is_open(s)
     res, cover, done, donors = {}, {}, {}, {}
     for (b, f), p in pictures(s).items():
-        donor = donors[(b, f)] = squared(_rgba(outline_of(p)))
+        donor = donors[(b, f)] = outline(p)
         body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
         done[(b, f)] = fit_picture(src[f], donor, solid, f if on_head(s) else "", f != "east", body)
     if on_head(s):
@@ -726,11 +790,23 @@ def worn_preview(s: dict, files: dict, out: Path) -> Path:
 def outline_of(p: Path) -> Path:
     """The outline to fit to: the shipped picture as the repo first carried it (kept beside the fits, because an install
     replaces the file and a second round must still fit the original outline)."""
+    if not p.is_relative_to(REPO):      # a picture of the game's own: no install replaces it
+        return p
     keep = data() / "outline" / p.relative_to(REPO)
     if not keep.is_file():
         keep.parent.mkdir(parents=True, exist_ok=True)
         keep.write_bytes(p.read_bytes())
     return keep
+
+
+def outline(p: Path):
+    """The picture to fit to, square and no smaller than ours are drawn: the game's own pictures are smaller."""
+    import numpy as np
+    from PIL import Image
+    a = squared(_rgba(outline_of(p)))
+    if a.shape[0] >= CANVAS:
+        return a
+    return np.asarray(Image.fromarray((a * 255 + 0.5).astype(np.uint8)).resize((CANVAS, CANVAS), Image.LANCZOS), dtype=np.float32) / 255.0
 
 
 def cmd_fit(a) -> int:
@@ -755,7 +831,7 @@ def module_of(s: dict) -> str:
     if s["kind"] == "head":
         return "headgear"
     body = vanilla("Bodies/Naked_Male_south.png")
-    return "garment" if coverage(_rgba(outline_of(pictures(s)[("Male", "south")])), body) >= GARMENT_COVERS else "partial"
+    return "garment" if coverage(outline(pictures(s)[("Male", "south")]), body) >= GARMENT_COVERS else "partial"
 
 
 def spec_for(s: dict, rnd: int) -> dict:
@@ -861,6 +937,11 @@ def install_set(subj: str, s: dict, sp: dict, verdict: Path, plan_of, dry: bool)
         stage.unlink()
         if rcs[-1]:
             print("  " + said.getvalue().strip()[-300:])
+    if not any(rcs) and not dry:
+        for name in set(s.get("defs", ())) & set(BORROWED):
+            for x in (REPO / s["mod"] / "Defs").rglob("*.xml"):
+                if f"<defName>{name}</defName>" in (t := x.read_bytes().decode("utf-8")) and (new := wire_worn(t, name)) != t:
+                    x.write_bytes(new.encode("utf-8"))
     print(subj, f"{sum(rc == 0 for rc in rcs)} of {len(rcs)} pictures installed")
     return not any(rcs)
 

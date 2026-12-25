@@ -77,7 +77,7 @@ def uncovered() -> Counter:
     gene icons, projectiles, furniture): named on every tick, so the feeder never calls them nothing."""
     covered = {f"{D.MOD}/Textures/{s['tex']}_{f}.png" for s in D.sets() for f in D.FACINGS}
     for s in W.slots():
-        covered |= {p.relative_to(D.REPO).as_posix() for p in W.pictures(s).values()}
+        covered |= {p.relative_to(D.REPO).as_posix() for p in W.pictures(s).values() if p.is_relative_to(D.REPO)}
         covered |= {f"{s['mod']}/Textures/{i}.png" for i in s["icons"]}
     covered |= {C.shipped(s).relative_to(D.REPO).as_posix() for s in C.slots()}
     covered |= {I.picture(s, t).relative_to(D.REPO).as_posix() for s in I.slots() for t in s["pics"]}

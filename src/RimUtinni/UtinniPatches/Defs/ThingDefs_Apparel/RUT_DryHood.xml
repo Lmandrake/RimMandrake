@@ -18,7 +18,7 @@
     <label>dry-hood</label>
     <description>A close-drawn hood sealed at the collar, lined to wick sweat off the scalp and neck rather than let it sit against saturated air. Cuts visibility at the edges — most people who wear one draw it back the moment they step indoors.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/Hood/Hood</texPath>
+      <texPath>RimUtinni/UtinniPatches/Apparel/RUT_DryHood</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <uiIconScale>1.15</uiIconScale>

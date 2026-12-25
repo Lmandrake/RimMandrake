@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Selftest of fixture_redraw.py, fixture_made.py and the borrowed garments of worn_gear_redraw.py: no queue, no install."""
+from __future__ import annotations
+
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import fixture_made as M  # noqa: E402
+import fixture_redraw as F  # noqa: E402
+import worn_gear_redraw as W  # noqa: E402
+from fixture_text import TEXT  # noqa: E402
+
+FAILED = []
+
+
+def check(ok, what):
+    print("PASS" if ok else "FAIL", what)
+    if not ok:
+        FAILED.append(what)
+
+
+def main() -> int:
+    # --- the table
+    paths = Counter(f"{r['mod']}/{f}" for k, r in TEXT.items() for f in F.files_of(k, r))
+    check(not [p for p, n in paths.items() if n > 1], "no two rows install the same picture")
+    gone = [p for r in TEXT.values() if r["kind"] == "made" for p in r["parts"] if p not in TEXT]
+    check(not gone, f"every material that a made picture names is a row: {gone}")
+    todo = F.queue_rows(list(TEXT.items()), 1, "", 20)
+    sides = F.queue_rows(list(TEXT.items()), 1, "", 20, True)
+    ids = [q["id"] for q in todo + sides]
+    check(len(ids) == len(set(ids)), "one job for each drawing: rows that share a light or a material file it once")
+    check(all(q.get("derive_from", "").endswith("_south") for q in sides) and not any("derive_from" in q for q in todo),
+          "a building's front is drawn first and its other sides from the finished front")
+    check(not [q["id"] for q in todo + sides if any(w in q["prompt"].lower() for w in ("black outline", "keyline"))], "no prompt asks for an outline")
+    # --- the def that names the picture
+    xml = ("<Defs>\n<ThingDef>\n<defName>A</defName><graphicData><texPath>Vanilla/A</texPath><graphicClass>Graphic_Multi</graphicClass>"
+           "<color>(1,2,3)</color></graphicData>\n</ThingDef>\n<ThingDef>\n<defName>B</defName><graphicData><texPath>Vanilla/B</texPath>"
+           "<graphicClass>Graphic_Single</graphicClass><color>(1,2,3)</color></graphicData>\n</ThingDef>\n</Defs>")
+    new = F.wire(xml, "B", dict(kind="multi", tex="Ours/B", draw=(3.5, 1.5)))
+    check("Vanilla/A" in new and "Ours/B</texPath><graphicClass>Graphic_Multi" in new and new.count("<color>") == 1, "wire changes the named def alone and drops its old tint")
+    check(F.wire(xml, "B", dict(kind="worn", tex="Ours/B", tint=True)).count("<color>") == 2, "wire keeps the colour of a picture that the game tints")
+    check(F.wire(new, "B", dict(kind="multi", tex="Ours/B", draw=(3.5, 1.5))) == new, "wire twice changes nothing more")
+    two = xml.replace("<color>(1,2,3)</color></graphicData>\n</ThingDef>\n</Defs>", "<color>(1,2,3)</color><colorTwo>(4,5,6)</colorTwo><shaderType>CutoutComplex</shaderType></graphicData>\n</ThingDef>\n</Defs>")
+    check("colorTwo" in two and not any(w in F.wire(two, "B", dict(kind="single", tex="Ours/B")) for w in ("colorTwo", "CutoutComplex")),
+          "a picture without a mask is not drawn by the two-colour shader")
+    name, (path, _) = next(iter(W.BORROWED.items()))
+    worn = f"<ThingDef><defName>X</defName><wornGraphicPath>V</wornGraphicPath></ThingDef><ThingDef><defName>{name}</defName><apparel><wornGraphicPath>V</wornGraphicPath></apparel></ThingDef>"
+    check(W.wire_worn(worn, name) == worn[:worn.rindex("V<")] + path + worn[worn.rindex("V<") + 1:], "wire_worn changes the named def alone")
+    # --- pictures
+    y, x = np.mgrid[0:256, 0:256]
+    spot = np.clip(1.2 - np.hypot(x - 128, (y - 128) / 1.6) / 60, 0, 1).astype(np.float32)
+    src = np.dstack([spot, spot, spot, np.ones_like(spot)])
+    lit = F.light(src, (255, 30, 20), (256, 256), (0.25, 0.25, 0.75, 0.75))
+    edge = np.concatenate([lit[64, 64:192, 3], lit[191, 64:192, 3], lit[64:192, 64, 3], lit[64:192, 191, 3]])
+    check(edge.max() < 0.02, f"the light ends before the edge of its box, so no square shows (largest alpha there {edge.max():.3f})")
+    check(lit[128, 128, :3].min() > 0.9 and lit[128, 72, 0] > 0.9 and lit[128, 72, 1] < 0.4, "the middle is white and the rim has the colour")
+    dark = F.light(src, (255, 30, 20), (256, 256), (0.25, 0.25, 0.75, 0.75), on_black=True)
+    check(dark[..., 3].min() == 1 and dark[0, 0, :3].max() == 0, "a beam stays opaque on black")
+    box = np.zeros((200, 200, 4), np.float32)
+    box[50:150, 20:180] = (0.5, 0.4, 0.3, 1)
+    ys, xs = np.nonzero(F.fit_box(box, (512, 256), box=(0.5, 0.0, 1.0, 1.0))[..., 3] > 0.5)
+    check(xs.min() >= 255 and abs(xs.max() - 511) < 3 and abs((ys.min() + ys.max()) / 2 - 127.5) < 2, "a drawing lands in the box of the shipped picture, evenly scaled and centred")
+    key = np.zeros((100, 100, 4), np.float32)
+    key[10:90, 10:90] = (1, 0, 1, 1)
+    key[40:50, 10:90] = (0.5, 0.4, 0.3, 1)
+    clear = W.without_key(key)
+    check(clear[20, 20, 3] == 0 and clear[45, 45, 3] == 1 and W.without_key(box) is box, "the magenta torso goes, the strap over it stays, a picture without it is untouched")
+    # --- a wall sheet
+    rng = np.random.default_rng(1)
+    mat = np.dstack([rng.random((256, 256)).astype(np.float32)] * 3 + [np.ones((256, 256), np.float32)])
+    band = mat.copy()
+    band[:80, :, 3] = band[170:, :, 3] = 0
+    page, icon = M.wall(dict(colours=[(95, 70, 50)]), [mat, band])
+    a = M.rgba(page)
+    tile = lambda i: a[(3 - i // 4) * M.S:(4 - i // 4) * M.S, i % 4 * M.S:(i % 4 + 1) * M.S]  # noqa: E731
+    lo, hi = M.PAD, M.S - M.PAD
+    left, right = tile(M.E | M.WEST)[:, hi - 1], tile(M.E | M.WEST)[:, lo]
+    inside = np.abs(np.diff(tile(M.E | M.WEST)[60:200, lo:hi, 0], axis=1)).mean()
+    check(np.abs(left - right)[60:200, 0].mean() < 2 * inside, "two joined tiles meet with no more of a step than the material has inside")
+    check(all((tile(i)[M.S // 2, lo, 3] > 0.9) and (tile(i)[M.S // 2, hi - 1, 3] > 0.9) for i in range(16)), "every tile fills its cell")
+    check(all((tile(i)[:, 0, 3].max() > 0.9) == bool(i & M.WEST) and (tile(i)[0, :, 3].max() > 0.9) == bool(i & M.N) for i in range(16)), "a tile runs on only on the sides it joins")
+    front, top = tile(0)[hi - 30:hi - 4, lo + 20:hi - 20, 0].mean(), tile(0)[lo + 40:lo + 100, lo + 20:hi - 20, 0].mean()
+    check(front < 0.85 * top, "the upright front is darker than the top")
+    print(f"selftest_fixture_redraw: {len(FAILED)} failed")
+    return 1 if FAILED else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
