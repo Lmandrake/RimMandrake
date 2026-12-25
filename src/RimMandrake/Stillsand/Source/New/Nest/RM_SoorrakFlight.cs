@@ -385,12 +385,13 @@ namespace RimMandrake.Stillsand
             Map map = ___pawn.Map;
             if (!RM_StillsandScope.IsStillsand(map) || !NearFog(___pawn.Position, map)) return;
             float y = AltitudeLayer.FogOfWar.AltitudeFor() + 0.1f;
-            if (__result.y < y) { __result.y = y; framesLifted++; liftedFrame = Time.frameCount; liftedId = ___pawn.thingIDNumber; }
+            if (__result.y < y) { __result.y = y; framesLifted++; liftedFrame = RealTime.frameCount; liftedId = ___pawn.thingIDNumber; }
         }
 
         // review_005 SR5-2: lifted above the light layer the bird kept its daylight colours through the night ("like a lamp"),
         // as the rock's top did before SR4-5. While it is lifted it takes the sky's own colour, the one the game lays over the
         // ground; nothing under the pinned sun, where it is always day.
+        // RealTime.frameCount, not Time.frameCount: DrawPos is also read on the pre-draw job's worker threads.
         private static int liftedFrame = -1, liftedId = -1;
         public static int framesTinted;
         public static bool tintHooked;
@@ -399,7 +400,7 @@ namespace RimMandrake.Stillsand
         {
             Pawn p = parms.pawn;
             if (__result == null || p == null || soorrakDef == null || p.def != soorrakDef || RM_StillsandScope.PinnedSun) return;
-            if (p.thingIDNumber != liftedId || Time.frameCount - liftedFrame > 1 || material == null) return;
+            if (p.thingIDNumber != liftedId || RealTime.frameCount - liftedFrame > 1 || material == null) return;
             Color sky = MatBases.LightOverlay.color;
             Color c = parms.tint * material.color;
             __result.SetColor(ShaderPropertyIDs.Color, new Color(c.r * Mathf.Clamp01(sky.r), c.g * Mathf.Clamp01(sky.g), c.b * Mathf.Clamp01(sky.b), c.a));

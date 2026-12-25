@@ -15,8 +15,10 @@ place of the body lock. Offline, read-only. Checks:
      view unmirrored, so the bird flies tail first (seen live, 2026-12-25).
   6. fog: the game culls a pawn by the cell it is drawn on, which lags behind the cell it stands on. The over-fog switch
      (CullPrefix) asks both, or the bird vanishes for a few ticks as it leaves the unseen rock (seen live, 2026-12-25).
+  7. threads: the game reads DrawPos on the worker threads of its pre-draw job, so the lift reads no UnityEngine.Time
+     (main thread only; RealTime.frameCount is the game's cached copy), and the night tint compares the same clock.
 Planted faults, each red: a beat stuck on one pose, a frame that touches the edge, the old radius, no drawOffscreen, a
-facing set at each cell, an over-fog switch that asks only the standing cell.
+facing set at each cell, an over-fog switch that asks only the standing cell, a lift that reads Time.frameCount.
 Exit 0 = all pass, 1 = a check failed.
 
     python3 src/RimMandrake/Utils/art/selftest_soorrak_flight.py
@@ -149,6 +151,19 @@ def fog_faults(source: str) -> list[str]:
     ]
 
 
+def thread_faults(source: str) -> list[str]:
+    """DrawPos is read on worker threads (DynamicDrawManager's pre-draw job), where UnityEngine.Time throws."""
+    lift = _method_body(source, r"void DrawPosPostfix\([^)]*\)")
+    near = _method_body(source, r"bool NearFog\([^)]*\)")
+    tint = _method_body(source, r"void TintPostfix\([^)]*\)")
+    if not (lift and near and tint):
+        return ["DrawPosPostfix, NearFog or TintPostfix not found"]
+    bad = [f"the DrawPos lift reads {m} off the main thread" for m in re.findall(r"\bTime\.\w+", lift + near)]
+    if not ("liftedFrame = RealTime.frameCount" in lift and "RealTime.frameCount - liftedFrame" in tint):
+        bad.append("the lift's frame stamp and the night tint do not both read RealTime.frameCount")
+    return bad
+
+
 def def_faults(race: ET.Element, kind: ET.Element) -> list[str]:
     bad = []
     for tag, want in (("flyingAnimationFrameCount", str(FRAMES)), ("flyingAnimationTicksPerFrame", str(TICKS))):
@@ -204,6 +219,13 @@ def main() -> int:
                   "private static bool DrawnOverFog(Pawn p, Map map) { IntVec3 d = p.DrawPos.ToIntVec3(); return d.InBounds(map) && d.Fogged(map); } "
                   "public static void CullPostfix")
     want(bool(fog_faults(drawn_only)), "planted: a DrawnOverFog that asks only the drawn cell is red")
+    want(not thread_faults(source), "threads: " + ("; ".join(thread_faults(source)) or "the DrawPos lift reads the cached frame"))
+    stubs = "bool NearFog(IntVec3 at) { } void TintPostfix(int a) { if (RealTime.frameCount - liftedFrame > 1) { } } "
+    old = stubs + "void DrawPosPostfix(Pawn p) { liftedFrame = Time.frameCount; }"
+    want(bool(thread_faults(old)), "planted: a DrawPos lift that reads Time.frameCount is red")
+    mixed = ("bool NearFog(IntVec3 at) { } void DrawPosPostfix(Pawn p) { liftedFrame = RealTime.frameCount; } "
+             "void TintPostfix(int a) { if (Time.frameCount - liftedFrame > 1) { } }")
+    want(bool(thread_faults(mixed)), "planted: a night tint on another clock than the lift's stamp is red")
     if len(views) == len(FACINGS):
         size = max(parse_size(s.findtext("bodyGraphicData/drawSize")) for s in kind.findall("lifeStages/li"))
         size *= float(kind.findtext("flyingAnimationDrawSize"))
