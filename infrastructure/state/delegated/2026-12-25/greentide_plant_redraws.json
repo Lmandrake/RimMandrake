@@ -1,0 +1,418 @@
+{
+ "judge_model": "picture_judge.py (Gemini first, then Claude); the exact model is in its call log",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f (constraints B1, B1a, B2, B3, D2, D4 quoted in the prompt)",
+ "subject": "Greentide plant redraws, Dec 25",
+ "item": "RIMMANDRAKE_GREENTIDE_PLANT_ART_REDRAW_THE_BLACK_OUTLINED",
+ "pictures": "D:\\ClaudeWork\\art\\greentide-plants-2026-12-25\\final (Archmagi and SteveDesktop)",
+ "pick_sheet": "D:\\ClaudeWork\\art\\greentide-plants-2026-12-25\\greentide_plants_pick.png (Archmagi)",
+ "verdicts": [
+  {
+   "picture": "Kaddrath_a_a.png",
+   "sha256": "5d1d3fcde55ecf6569ae864e2e0397cb8df0f6b8ab0ee15e1b723ee4f899747d",
+   "replaces_sha256": "078bc6b316e2f846a22005227f61c3cda94a0b1445cff357965177d7fa0109ee",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Kaddrath/RM_Kaddrath_a/RM_Kaddrath_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, cleanly cut-out painterly stilt-root tree with no black outline that matches NOW and the siblings well at game zoom, though its worst flaw is slightly paler, sandier bark with lighter underside shadows than the two darker siblings.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "install: the user named this picture"
+  },
+  {
+   "picture": "Maddrick_a_a.png",
+   "sha256": "fcf65b5d9f00fe897cf6196df24ef053e771b05e6c5ec06538d84ce1c082781a",
+   "replaces_sha256": "1984439d3d0b798211761a4ddd758599047d71a45867b9b279ad537cecb43d09",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Maddrick/RM_Maddrick_a/RM_Maddrick_a_a.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Cleanly cut-out painterly rosette with crisp spotted lobes, glossy dark pit, and no black outline matching NOW and the first sibling closely, though its worst flaw is a slightly more muted, lower-contrast olive-tan tone that softens the basal leaf tips against the mud at far zoom.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Maddrick_a_b.png",
+   "sha256": "32214dd36c02179fc0d39acb5bf36b5f958b9c165f6cc896cce1d13b4a1531aa",
+   "replaces_sha256": "4962c6f3b2333ff447072122329b0cc4bcd97d125decf27b17eacc67c75ddd1c",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Maddrick/RM_Maddrick_a/RM_Maddrick_a_b.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, believable painterly rosette with clean edges, glossy dark center, and matching spotted foliage that reads clearly at game zoom, though its worst flaw is a broader, flatter basal leaf skirt and slightly softer olive-tan contrast against the brown ground than NOW.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Maddrick_a_c.png",
+   "sha256": "4bb171960fd63f8f8d36a14d3e05b82577e98602debf9ebe6b8fd181b318b987",
+   "replaces_sha256": "82ada857a97fe1923eb89fbc820b29ff2c305ad16fbdbfa9ab91e1f3cb17f64e",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Maddrick/RM_Maddrick_a/RM_Maddrick_a_c.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Sharp, cleanly cut-out painterly rosette with crisp swirling petals, red-spotted serrated rims, and a dark bubbling center faithful to NOW without black outlines, though its worst flaw is keeping NOW's missing basal leaf skirt and darker burgundy pit with an exaggeratedly tall curled top-right petal compared to the other two siblings.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Brakkel_a_a.png",
+   "sha256": "836a261075e350c23a10a788857e8c2fb4e20f638c39753526d2dc17292b030f",
+   "replaces_sha256": "cf23746c326ec2034259cf8488e92c7096db16e2c66b12105d28daa3502ab65d",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Brakkel/RM_Brakkel_a/RM_Brakkel_a_a.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, cleanly cut-out painterly foliage with bright yellow-green variegation, tucked berry clusters, and strong separation from the mud at game zoom matching the first painted sibling, though its worst flaw is a noticeably lopsided, right-leaning triangular silhouette where the upper-left crown slopes away steeply compared to NOW and the rounder siblings.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Brakkel_a_c.png",
+   "sha256": "28655c095799326f58336cf1f22c7b338c3d588653299a801a4d3acf6d49044c",
+   "replaces_sha256": "de527c1fc349315dd0b9494d6ceabfb25ca806eecb6cb264aeb60e6feb0a9ebb",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Brakkel/RM_Brakkel_a/RM_Brakkel_a_c.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Clean painterly repaint without NOW's black outline that matches the siblings' wavy variegated leaves, berry clusters, and clean cut-out while reading boldly at game zoom, with its worst flaw being slightly softer, more airbrushed leaf surfaces and lower edges than the crisper siblings.",
+   "rounds": [
+    "REDO",
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Illurin_a_a.png",
+   "sha256": "a79ad1831aa4384f04cd9bef4fbabfed2f7abc06c1c48b4fb1f729f4c96e183c",
+   "replaces_sha256": "dba5fdf5c16f539468980f5a5b4d75c5acb14f80e8e0d6bc3bd19bf58f977d7c",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Illurin/RM_Illurin_a/RM_Illurin_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Painterly, crisp, cleanly cut-out glowing mushroom caps and monstera leaves match the painted siblings well and read clearly at game zoom, with the worst flaw being slightly muted contrast in the dark base foliage and very thin hanging tendrils that faint out at far zoom.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "BloomCrop_a.png",
+   "sha256": "04cf333b18f51ff68315c08d93b0d35ab3f43871397013a0e08c9e7989234e8c",
+   "replaces_sha256": "d7bf893a40c86888a49fb3f9b343c539ea076bb05aaf13a142f412bc236abcf4",
+   "mod": "ExplosiveGrowth",
+   "installs_to": [
+    "Things/Plant/RM_BloomCrop/RM_BloomCrop_a.png"
+   ],
+   "size": "256x256",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Painterly, outline-free multicolored lilies with hole-nibbled leaves and a soil patch match NOW and pop clearly at game zoom, though NEW is noticeably softer-edged at full preview size and has a somewhat flat-bottomed soil mound.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Gorbeleth_a_b.png",
+   "sha256": "aba87fe91f74ee8855554eb55b091b61db946dffe9093019568bdabf134f8532",
+   "replaces_sha256": "977ff6a47752b6083212e5653076219367ea95d0da75edc88a08d333792e8edb",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Gorbeleth/RM_Gorbeleth_a/RM_Gorbeleth_a_b.png"
+   ],
+   "size": "512x512",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, realistic, outline-free fleshy texture, crimson ridged gullet, and pale curved teeth match NOW and the sibling with a clean cut-out, though NEW fills noticeably more of the frame than NOW and has a wider, asymmetrically bloated lower body.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Greatbole_a_a.png",
+   "sha256": "88b24c9a33372510531b7466e6ebc17ff6c1192c6eda8ed4ccc20f6df6a22a20",
+   "replaces_sha256": "440d064d807c737b7f652f32e4dfa0483e65444354937ff230edd4b010ec8ab8",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Greatbole/RM_Greatbole_a/RM_Greatbole_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "A",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "The painterly repaint removes NOW's black outline and matches the species well, but the bottom edge of all the buttress roots blurs and fades into semi-transparency against the ground instead of ending cleanly like the painted siblings, with slightly softer, paler foliage and trunk contrast overall.",
+   "rounds": [
+    "REDO",
+    "REDO",
+    "REDO"
+   ],
+   "status": "waits for his pick",
+   "route": "offered flagged after three rounds (delegation_policy.md section 6); the base edge was firmed after round 2, and half-clear pixels there measured 3.9 % before and 0.8 % after"
+  },
+  {
+   "picture": "Nemmer_a_a.png",
+   "sha256": "449749c3e4106cb3865517c18aa9cf64b4bc88e7da3ce87a0fe8bb8ae710028b",
+   "replaces_sha256": "2915e2f896d4d0673a580f24edbed906ea739e295abbd3de0c6fbc40871ff6a9",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Nemmer/RM_Nemmer_a/RM_Nemmer_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "A",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Painterly pale gnarled trunk and crisp drooping olive-green leaf clusters match the siblings cleanly with an intact base and clear game-zoom silhouette, with the worst flaw being slightly sparse, lower-contrast foliage (especially the small lower-right tuft) against the brown ground.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Brunnock_a_a.png",
+   "sha256": "b9fed6a08196149988b8205f6489bcaded082b13e66e9694d530c1af2d5b4b4c",
+   "replaces_sha256": "feffea5c984785117069a338ef294ae243f7793193fd8576dea8fc61af1ea113",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Brunnock/RM_Brunnock_a/RM_Brunnock_a_a.png",
+    "Things/Plant/RM_Brunnock/RM_Brunnock_a/RM_Brunnock_a_b.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, painterly cracked-bark trunk and dense dome of veined dark olive leaves cleanly match NOW with strong game-zoom readability, with the worst flaw being a slightly flatter canopy and a wider, level-bottomed root flare that sits more rigidly flat than NOW.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Sarnstilt_a_a.png",
+   "sha256": "d6839355e7c0267d77f5a6bf681b9e56e6ee98f0430c7a00432578785a5f88eb",
+   "replaces_sha256": "46ca7cfaa2934ab9020a9f786b143d223c22c4859702aed4275d9e0ab1ea7378",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Sarnstilt/RM_Sarnstilt_a/RM_Sarnstilt_a_a.png",
+    "Things/Plant/RM_Sarnstilt/RM_Sarnstilt_a/RM_Sarnstilt_a_d.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, cleanly cut-out painterly repaint of NOW with sharp bark texture, clean root toes, intact falling leaves, and strong readability at game zoom, with its worst flaw being duller dusty-olive foliage and paler, less widely splayed lower roots than the richer-green, dark-rooted siblings.",
+   "rounds": [
+    "REDO",
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Mirrelbole_a_a.png",
+   "sha256": "cc77aa4e045c294147aee06c0603d5fbe7481f98f4599fa29737ea6464d44e60",
+   "replaces_sha256": "0ddab5974f7889f59cac4b4a5d357cd4e7c2fa974191ed022009aaabfb83e761",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Mirrelbole/RM_Mirrelbole_a/RM_Mirrelbole_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp repaint of NOW with clean cut-out edges, naturally tapered roots, and strong game-zoom readability, though its broad leaf clusters look slightly softer and heavier than the sharp bark and a pale bark flake on the lower-left root reads a bit bright and pasted-on.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Mirrelbole_a_b.png",
+   "sha256": "ea7d6b2112d7ff262ccc302ef055bc8f7f48b363632b3e030c58478480426b60",
+   "replaces_sha256": "9b6fb52270b4f1b5241cc953c3ecd116120fd49117b91b49e84134c88109e0a3",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Mirrelbole/RM_Mirrelbole_a/RM_Mirrelbole_a_b.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Cleaner and sharper than NOW with natural painted bark, no black outline, and an intact tapered root base, though the hair-thin threads holding the lowest amber sap drops nearly vanish at game zoom and the paler bark edges slightly soften trunk contrast against the mud ground.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Mirrelbole_a_c.png",
+   "sha256": "00493bf41a9b843619f59f2ec18c7b79226f7e31c7db11a52da0899bab2cd9eb",
+   "replaces_sha256": "96bbcbb86a2f1f5417c9369eb36c7b93cb31ed260e628bf921f3df411775573d",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Mirrelbole/RM_Mirrelbole_a/RM_Mirrelbole_a_c.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Sharp, cohesive repaint that removes NOW's dark noisy edges while preserving crisp peeling bark, glowing resin, and cleanly cut roots, though the lighter beige bark edges blend a bit more softly into the mud background at game zoom and a few small upper sap-drop stems nearly disappear.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Thalquith_a_a.png",
+   "sha256": "0b7e625ce4847a5c73888b29f595f5d578f8741cfad6627048df240e02d37db0",
+   "replaces_sha256": "e628104e73f8ac6d7cfc36e0df99630be5f6ec3e4f786e05b3036455446b6f7b",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Thalquith/RM_Thalquith_a/RM_Thalquith_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Cleanly cut out through every canopy hole with sharper crystal facets, crisp striated trunk detail, and strong separation from the ground at game zoom, though its teal palette is slightly duller and more matte than NOW and the brighter glossy left sibling.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Quathis_a_a.png",
+   "sha256": "6b701969e8bd1d205c0137cc23421512ac53950dd1bd88c712ec6cb2afc2a41a",
+   "replaces_sha256": "e247c249f418b3b093baea2c5ad308b490b2b242d467228b001f1dc6038a380b",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Quathis/RM_Quathis_a/RM_Quathis_a_a.png",
+    "Things/Plant/RM_Quathis/RM_Quathis_a/RM_Quathis_a_d.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp painterly repaint of NOW with clean edges, bold wavy yellow-green leaves that pop at game zoom, and matching species design to the painted siblings, though its tan scaly stem base is taller and warmer-toned and its rightmost leaf is slimmer than the siblings' darker stubby bases and broader fronds.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "Sarquin_a_a.png",
+   "sha256": "ff79c1612e43cb412ae85d9b01685882a62d5dfe6e8c08339eecc436b8c64e16",
+   "replaces_sha256": "5a3e55b92ba208e14f10796e413bab7cd258b3de4eec12bfc0e6e9bbaaa05add",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Sarquin/RM_Sarquin_a/RM_Sarquin_a_a.png",
+    "Things/Plant/RM_Sarquin/RM_Sarquin_a/RM_Sarquin_a_d.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "REDO",
+   "violated": "B3",
+   "seen": "Despite crisp painterly detailing and a clean cut-out, NEW keeps NOW's tall twisted red trunk, bulbous central bowl, and thin wispy olive-brown tendrils (which also blend into the mud at game zoom) instead of the siblings' trunkless hanging dome of plump maroon-and-olive teardrop sacs.",
+   "rounds": [
+    "REDO"
+   ],
+   "status": "waits for his pick",
+   "route": "offered to him all the same: the job is the same design at higher resolution, and the difference from its siblings is in the picture that he kept; the sheet says so"
+  },
+  {
+   "picture": "Wollick_a_a.png",
+   "sha256": "3f76849ca4cc189132e3c2963e099f94019f14257397b83c4d4b44f470f06cdf",
+   "replaces_sha256": "107b2e96630c9bb99f7836f1169664531ba4d84c2b8ab262c408477d342d8eb1",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Wollick/RM_Wollick_a/RM_Wollick_a_a.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "REDO",
+   "violated": "B3",
+   "seen": "Despite sharp painterly brushwork and a clean cut-out, NEW keeps NOW's large round hairy brown tuber and warm olive-green broad leaves, which clash with the painted sibling's green scaly conical crown and cool blue-green variegated pointed leaves.",
+   "rounds": [
+    "REDO"
+   ],
+   "status": "waits for his pick",
+   "route": "offered to him all the same: the job is the same design at higher resolution, and the difference from its siblings is in the picture that he kept; the sheet says so"
+  },
+  {
+   "picture": "Phorrik_a_a.png",
+   "sha256": "23347eb0f67491ba499fe52cf1e96b65ddaed2a95d8f94cb93efcc77d4c458ff",
+   "replaces_sha256": "fb6f400e76d92b1752aa52f4f3bd8167fc0b4146a28fe660c0a4d7917e629f5d",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plant/RM_Phorrik/RM_Phorrik_a/RM_Phorrik_a_a.png",
+    "Things/Plant/RM_Phorrik/RM_Phorrik_a/RM_Phorrik_a_d.png"
+   ],
+   "size": "1024x1024",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, cleanly cut-out painterly repaint of NOW without the heavy black outlines of the siblings, depicting the same translucent spore-bladder species clearly against the mud at game zoom, though its smaller creamy pink-tipped bulbs and tight conical rosette base look paler, busier, and narrower than the siblings' larger chartreuse pods and wider base.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  },
+  {
+   "picture": "SugarFamewort.png",
+   "sha256": "addaf79429089c27564b9060556b0537ebb21d5af4e93e1b6990fec2aff8737c",
+   "replaces_sha256": "16d093f56b3e8738a4211df8f63c66f012a622398c041f2bfa8304b4c7ba1949",
+   "mod": "Greentide",
+   "installs_to": [
+    "Things/Plants/RM_SugarFamewort.png"
+   ],
+   "size": "512x512",
+   "list": "B",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Crisp, realistic painterly repaint of NOW with clean edges, rich nectar-filled peach-rose flower cups, and bold shapes that stand out sharply from the ground at game zoom, with only slightly high-contrast specular gloss on the amber drips adding minor visual busyness at far zoom.",
+   "rounds": [
+    "KEEP"
+   ],
+   "status": "waits for his pick"
+  }
+ ]
+}
