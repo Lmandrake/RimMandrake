@@ -4,7 +4,7 @@ namespace RimMandrake.HugeThings
 {
     /// <summary>What a huge creature is doing, as its one-click text says it. One mood at a time; the order of the values is the
     /// order of precedence in <see cref="GiantPane.Mood"/> read backwards (an act beats a temper).</summary>
-    public enum GiantMood { Calm, Uneasy, Restless, Breaking, Squeezing, Held }
+    public enum GiantMood { Calm, Uneasy, Restless, Unbound, Breaking, Squeezing, Held }
 
     /// <summary>
     /// The one-click text of a huge creature (the user's words, 2026-12-24: "keep atmospherics more close at hand and only a
@@ -25,15 +25,17 @@ namespace RimMandrake.HugeThings
         /// <summary>The most lines of ours, and the most numbers, one pane text may hold (field_guide/one_click_text.md).</summary>
         public const int MaxLines = 2, MaxNumbers = 2;
 
-        /// <summary>An act it is doing now beats a temper; a temper beats calm. `fullRule` is WallsSlots.FullRule: it breaks what
-        /// the rules let it (100% restless, fleeing, enraged, hunting, or the temperament switch off).</summary>
-        public static GiantMood Mood(bool breaking, bool squeezing, bool held, bool fullRule, float restless)
+        /// <summary>An act it is doing now beats a temper; a temper beats calm. `roused`: 100% restless, fleeing, enraged or hunting.
+        /// With the temperament switch off there is no meter, and a creature that breaks walls breaks them in any mood: its line is
+        /// Unbound, never Restless and never the calm line's "it goes round" (the Conductor, 2026-12-24).</summary>
+        public static GiantMood Mood(bool breaking, bool squeezing, bool held, bool temperamentOn, bool breaksWalls, bool roused, float restless)
         {
             if (breaking) return GiantMood.Breaking;
             if (squeezing) return GiantMood.Squeezing;
             if (held) return GiantMood.Held;
-            if (fullRule) return GiantMood.Restless;
-            if (!float.IsNaN(restless) && restless >= UneasyFrom) return GiantMood.Uneasy;
+            if (!temperamentOn && breaksWalls) return GiantMood.Unbound;
+            if (roused) return GiantMood.Restless;
+            if (temperamentOn && !float.IsNaN(restless) && restless >= UneasyFrom) return GiantMood.Uneasy;
             return GiantMood.Calm;
         }
 

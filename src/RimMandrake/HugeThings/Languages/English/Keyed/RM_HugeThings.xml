@@ -84,7 +84,7 @@
        (the user, the same day: the text must not read "like the creature was telling me the truth about itself and I was
        some kind of ... expert"); those are on the card. {0} is the thickness of wall that holds it, as a word.
        A giant's own mod may give it its own line for a mood with a key
-       RM_GiantVoice_<race defName>_<Calm|Uneasy|Restless|Breaking|Squeezing|Held>; a line that is only "-" means the giant
+       RM_GiantVoice_<race defName>_<Calm|Uneasy|Restless|Unbound|Breaking|Squeezing|Held>; a line that is only "-" means the giant
        shows no line in that mood (a swimmer under the sand). These are the lines of a giant with none. -->
   <RM_GiantPane_Calm>It is in no hurry. It goes round what stands in its way.</RM_GiantPane_Calm>
   <RM_GiantPane_Calm_NoBreak>It is in no hurry. A built wall turns it aside.</RM_GiantPane_Calm_NoBreak>
@@ -92,6 +92,9 @@
   <RM_GiantPane_Restless>It has stopped going round things.
 A wall {0} deep might turn it.</RM_GiantPane_Restless>
   <RM_GiantPane_Restless_NoBreak>It is roused, and tries every gap. A built wall still turns it.</RM_GiantPane_Restless_NoBreak>
+  <!-- Unbound: the temperament setting is off, so it breaks walls in any mood. -->
+  <RM_GiantPane_Unbound>It goes where it is going.
+A wall {0} deep might turn it.</RM_GiantPane_Unbound>
   <RM_GiantPane_Breaking>It is going through the wall.</RM_GiantPane_Breaking>
   <RM_GiantPane_Squeezing>It is forcing its body through the gap, and the gap is giving.</RM_GiantPane_Squeezing>
   <RM_GiantPane_Held>It leans on the wall and the wall holds. It has not gone away.</RM_GiantPane_Held>

@@ -517,8 +517,10 @@ namespace RimMandrake.TitanicCreatures
         public static GiantMood MoodOf(Pawn p)
         {
             JobDef j = p?.CurJobDef;
+            bool temper = RM_HugeThingsSettings.TemperamentActive;
+            float restless = temper ? Restless(p) : 0f;   // the meter stands still while the switch is off
             return GiantPane.Mood(j == RM_TitanicCreaturesDefOf.RM_TitanClearObstacle, j == RM_TitanicCreaturesDefOf.RM_TitanSqueeze,
-                IsHeld(p), FullRule(p), Restless(p));
+                IsHeld(p), temper, BreaksWalls(p), WallsSlots.FullRule(true, restless, Fleeing(p), p != null && p.InAggroMentalState, Hunting(p)), restless);
         }
 
         /// <summary>The pane: one mood's line, in the creature's own voice when its mod gave it one (GiantPane's contract), else
@@ -535,6 +537,9 @@ namespace RimMandrake.TitanicCreatures
                 string line = own.Translate(hold);
                 return GiantPane.IsNoLine(line) ? null : line;
             }
+            // a giant that shows no line when calm (a swimmer under the sand) shows none when unbound either
+            string calm = GiantPane.OwnKey(p.def.defName, GiantMood.Calm);
+            if (mood == GiantMood.Unbound && calm.CanTranslate() && GiantPane.IsNoLine(calm.Translate(hold))) return null;
             return GiantPane.GenericKey(mood, BreaksWalls(p)).Translate(hold);
         }
 

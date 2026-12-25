@@ -381,10 +381,21 @@ namespace RimMandrake.HugeThings.SelfTest
             // an act beats a temper beats calm
             bool br = r.Next(4) == 0, sq = r.Next(4) == 0, held = r.Next(4) == 0, full = r.Next(3) == 0;
             float rest = r.Next(10) == 0 ? float.NaN : (float)r.NextDouble();
-            GiantMood got = GiantPane.Mood(br, sq, held, full, rest);
-            GiantMood want = br ? GiantMood.Breaking : sq ? GiantMood.Squeezing : held ? GiantMood.Held : full ? GiantMood.Restless
-                : rest >= 0.5f ? GiantMood.Uneasy : GiantMood.Calm;
-            Check(got == want, "Mood(" + br + "," + sq + "," + held + "," + full + "," + rest + ") = " + got + ", want " + want);
+            bool temper = r.Next(3) != 0, breaker = r.Next(2) == 0;
+            GiantMood got = GiantPane.Mood(br, sq, held, temper, breaker, full, rest);
+            GiantMood want = br ? GiantMood.Breaking : sq ? GiantMood.Squeezing : held ? GiantMood.Held
+                : !temper && breaker ? GiantMood.Unbound : full ? GiantMood.Restless
+                : temper && rest >= 0.5f ? GiantMood.Uneasy : GiantMood.Calm;
+            Check(got == want, "Mood(" + br + "," + sq + "," + held + "," + temper + "," + breaker + "," + full + "," + rest + ") = " + got + ", want " + want);
+            // the Conductor, 2026-12-24: with the temperament setting off a wall-breaking giant never reads its restless line, whatever it does
+            for (int bits = 0; bits < 32; bits++)
+            {
+                GiantMood off = GiantPane.Mood((bits & 1) != 0, (bits & 2) != 0, (bits & 4) != 0, false, true, (bits & 8) != 0, (bits & 16) != 0 ? 1f : 0f);
+                Check(off != GiantMood.Restless && off != GiantMood.Uneasy && off != GiantMood.Calm, "temperament off, a wall-breaker reads " + off);
+                GiantMood small = GiantPane.Mood(false, false, false, false, false, (bits & 8) != 0, (bits & 16) != 0 ? 1f : 0f);
+                Check(small == ((bits & 8) != 0 ? GiantMood.Restless : GiantMood.Calm), "temperament off, a creature that breaks no wall reads " + small);
+            }
+            Check(k[GiantPane.GenericKey(GiantMood.Unbound, true)].IndexOf("goes round", StringComparison.OrdinalIgnoreCase) < 0, "the unbound line says that it goes round things");
             int n = r.Next(-3, 40);
             string w = GiantPane.NumberWord(n);
             Check((n >= 0 && n <= 12) == (GiantPane.Numbers(w) == 0), "NumberWord(" + n + ") = " + w);
