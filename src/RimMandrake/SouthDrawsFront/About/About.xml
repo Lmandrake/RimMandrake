@@ -3,7 +3,7 @@
   <packageId>mandrake.rm.southdrawsfront</packageId>
   <name>RimMandrake South Draws Front</name>
   <author>mandrake</author>
-  <modVersion>0.2.1</modVersion>
+  <modVersion>0.2.2</modVersion>
   <description>Where two things overlap, the one standing further south is drawn in front. Vanilla orders two big animals by a random number and two plants by their layer and size, so a northern one often covers the one in front of it. On RimWorld 1.7 it also keeps a large plant whole beside unexplored rock, where the game cuts its crown along the edges of the dark cells. This mod changes only what is drawn over what: no defs, no gameplay, nothing in the save. It can be added to or taken from a running game.</description>
   <supportedVersions>
     <li>1.6</li>

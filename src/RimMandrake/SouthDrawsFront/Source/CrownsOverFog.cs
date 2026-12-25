@@ -17,7 +17,7 @@ namespace RimMandrake.SouthDrawsFront
     //     (RM_PlantFogMask). What is seen is the plant as it was printed, so its light, snow, sway and any dark layer another mod
     //     laid over it are its own and there is no seam.
     //   * The game also darkens every cell under a mountain's roof. The part of the crown over the mountain gets the light of the
-    //     open ground instead (RM_PlantRelight), or the crown would show a dark band along the rock.
+    //     open ground before it instead (RM_PlantRelight), or the crown would show a dark band along the rock.
     // A plant whose own cell is fogged is never printed (SectionLayer_Things.Regenerate) and gets neither.
     // Per map section, from the quads SouthernPlantsOverAnimals records. A section's meshes are made again when it is looked at
     // after its plants, or the fog or light within their reach, were drawn anew; that is before the same frame is shown.
@@ -186,7 +186,8 @@ namespace RimMandrake.SouthDrawsFront
         private static bool[] marked = new bool[0];    // fogged (mask) or under the mountain (light); one cell more on each side
         private static int[] sum = new int[0];         // how many cells of the region, up to here, are marked or beside one
         private static Color32[] here = new Color32[0], want = new Color32[0];   // light at the cells' corners
-        private static bool[] noOpen = new bool[0];    // a corner with no open cell round it
+        private static int[] steps = new int[0];       // from a corner to the nearest one with an open cell round it; -1 not known
+        private static readonly List<int> front = new List<int>(), frontNext = new List<int>();
         private static readonly System.Func<int, int, bool> MarkedAt = Marked;
 
         private static bool Marked(int x, int z)
@@ -195,14 +196,14 @@ namespace RimMandrake.SouthDrawsFront
             return i >= 0 && j >= 0 && i < rw + 2 && j < rh + 2 && marked[j * (rw + 2) + i];
         }
 
-        private static bool Region(Map map, SectionQuads s, bool fogOnly)
+        private static bool Region(Map map, SectionQuads s, bool fogOnly, int more = 0)
         {
             mapX = map.Size.x;
             mapZ = map.Size.z;
-            rx = Mathf.Max(0, Mathf.FloorToInt(s.x0));
-            rz = Mathf.Max(0, Mathf.FloorToInt(s.z0));
-            rw = Mathf.Min(mapX, Mathf.CeilToInt(s.x1)) - rx;
-            rh = Mathf.Min(mapZ, Mathf.CeilToInt(s.z1)) - rz;
+            rx = Mathf.Max(0, Mathf.FloorToInt(s.x0) - more);
+            rz = Mathf.Max(0, Mathf.FloorToInt(s.z0) - more);
+            rw = Mathf.Min(mapX, Mathf.CeilToInt(s.x1) + more) - rx;
+            rh = Mathf.Min(mapZ, Mathf.CeilToInt(s.z1) + more) - rz;
             if (rw <= 0 || rh <= 0)
                 return false;
             int w = rw + 2, n = w * (rh + 2);
@@ -314,24 +315,37 @@ namespace RimMandrake.SouthDrawsFront
 
         private static void BuildLight(Map map, SectionQuads s)
         {
-            if (Region(map, s, false))
+            if (Region(map, s, false, Reach(s)))
             {
-                Corners(map);
+                bool corners = false;
                 foreach (Quad q in s.quads)
                 {
-                    if (!Reaches(q))
+                    // One that stands under the mountain's roof itself keeps its shade.
+                    if (!Reaches(q) || Mountain(map, q.plant.Position.z * mapX + q.plant.Position.x))
                         continue;
-                    IntVec3 root = q.plant.Position;
-                    int rootCell = root.z * mapX + root.x;
-                    if (Mountain(map, rootCell))
-                        continue;      // it stands under the mountain's roof itself
-                    Color32 open = map.glowGrid.VisualGlowAt(rootCell);
-                    if (map.roofGrid.RoofAt(rootCell) != null && open.a < K.RoofSkyCover)
-                        open.a = K.RoofSkyCover;
-                    LightQuad(map, q, open);
+                    if (!corners)
+                    {
+                        corners = true;
+                        Corners(map);
+                        Spread();
+                    }
+                    LightQuad(map, q);
                 }
             }
             Finish(s.parts.light, false);
+        }
+
+        // How far a plant's picture goes from the ground it stands on. No corner under a picture is further than that from open
+        // ground, so with this much more on each side Spread gives a corner the same light from every section.
+        private static int Reach(SectionQuads s)
+        {
+            float most = 0f;
+            foreach (Quad q in s.quads)
+            {
+                IntVec3 root = q.plant.Position;
+                most = Mathf.Max(most, Mathf.Max(Mathf.Max(root.x - q.x0, q.x1 - root.x), Mathf.Max(root.z - q.z0, q.z1 - root.z)));
+            }
+            return Mathf.CeilToInt(most) + 1;
         }
 
         // SectionLayer_LightingOverlay.GenerateLightingOverlay, for the corners of the region's cells: as the game has it, and as it
@@ -343,7 +357,7 @@ namespace RimMandrake.SouthDrawsFront
             {
                 here = new Color32[n];
                 want = new Color32[n];
-                noOpen = new bool[n];
+                steps = new int[n];
             }
             Building[] edifices = map.edificeGrid.InnerArray;
             for (int j = 0; j <= rh; j++)
@@ -379,8 +393,50 @@ namespace RimMandrake.SouthDrawsFront
                     int at = j * w + i;
                     here[at] = Mean(r, g, b, a, k, roof);
                     want[at] = Mean(r2, g2, b2, a2, k2, roof2);
-                    noOpen[at] = !open;
+                    steps[at] = open ? 0 : -1;
                 }
+        }
+
+        // Over the mountain the light of the open ground at its edge goes on, one corner after another: each takes the mean of its
+        // neighbours that are a step nearer, and a lamp's part fades as it does over open ground. It hangs on the place alone, so
+        // two crowns over one place agree. (The light at each plant's own root made one crown bright beside its neighbours, where
+        // a lamp stood near that root: the walk of the Greentide, 2026-12-25.)
+        private static void Spread()
+        {
+            int w = rw + 1, h = rh + 1;
+            front.Clear();
+            for (int at = 0; at < w * h; at++)
+                if (steps[at] == 0)
+                    front.Add(at);
+            for (int step = 1; front.Count > 0; step++)
+            {
+                frontNext.Clear();
+                foreach (int at in front)
+                    for (int k = 0; k < 9; k++)
+                    {
+                        int i = at % w + k % 3 - 1, j = at / w + k / 3 - 1, to = j * w + i;
+                        if (i >= 0 && j >= 0 && i < w && j < h && steps[to] < 0)
+                        {
+                            steps[to] = step;
+                            frontNext.Add(to);
+                        }
+                    }
+                foreach (int at in frontNext)
+                {
+                    int r = 0, g = 0, b = 0, a = 0, n = 0;
+                    for (int k = 0; k < 9; k++)
+                    {
+                        int i = at % w + k % 3 - 1, j = at / w + k / 3 - 1, from = j * w + i;
+                        if (i < 0 || j < 0 || i >= w || j >= h || steps[from] != step - 1)
+                            continue;
+                        Color32 c = want[from];
+                        r += c.r; g += c.g; b += c.b; a += c.a; n++;
+                    }
+                    want[at] = new Color32(K.LampOn(r, n), K.LampOn(g, n), K.LampOn(b, n), (byte)((a + n / 2) / n));
+                }
+                front.Clear();
+                front.AddRange(frontNext);
+            }
         }
 
         private static Color32 Mean(int r, int g, int b, int a, int k, bool roof)
@@ -395,7 +451,7 @@ namespace RimMandrake.SouthDrawsFront
         private static bool lit;                       // the polygon carries light
         private static int litX, litZ;                 // the cell it lies in
 
-        private static void LightQuad(Map map, in Quad q, Color32 open)
+        private static void LightQuad(Map map, in Quad q)
         {
             PlantParts b = null;
             int x0 = Mathf.Max(rx, Mathf.FloorToInt(q.x0)), x1 = Mathf.Min(rx + rw, Mathf.CeilToInt(q.x1));
@@ -406,13 +462,13 @@ namespace RimMandrake.SouthDrawsFront
                 Color32 evenHere = default, evenWant = default;
                 for (int x = x0; x <= x1; x++)
                 {
-                    bool differs = x < x1 && Cell(map, x, z, open);
+                    bool differs = x < x1 && Cell(map, x, z);
                     bool even = differs && Even(hereAt) && Even(wantAt);
                     if (from >= 0 && (!even || !Same(hereAt[4], evenHere) || !Same(wantAt[4], evenWant)))
                     {
                         EvenRect(ref b, q, from, x, z, evenHere, evenWant);
                         if (differs)
-                            Cell(map, x, z, open);     // EvenRect wrote over the five
+                            Cell(map, x, z);     // EvenRect wrote over the five
                         from = -1;
                     }
                     if (even && from < 0)
@@ -428,14 +484,14 @@ namespace RimMandrake.SouthDrawsFront
         }
 
         /// <summary>The light of one cell into hereAt and wantAt; false when the two are the same.</summary>
-        private static bool Cell(Map map, int x, int z, Color32 open)
+        private static bool Cell(Map map, int x, int z)
         {
             int i = x - rx, j = z - rz, w = rw + 1;
             for (int k = 0; k < 4; k++)
             {
                 int at = (j + (k == 1 || k == 2 ? 1 : 0)) * w + i + (k >= 2 ? 1 : 0);
                 hereAt[k] = here[at];
-                wantAt[k] = noOpen[at] ? open : want[at];
+                wantAt[k] = want[at];
             }
             int cell = z * mapX + x;
             Building e = map.edificeGrid.InnerArray[cell];
@@ -628,6 +684,27 @@ namespace RimMandrake.SouthDrawsFront
             buildTicks = buildMost = frameTicks = 0;
             builds = frames = triangles = 0;
             return "reset";
+        }
+
+        /// <summary>For the live proof: the light by the game and the light a crown gets, at the south-west corners of the cells of a
+        /// rectangle, "x,z here r,g,b,a want r,g,b,a steps n"; empty where no large plant reaches the mountain.</summary>
+        public static string LightAt(int x, int z, int w, int h)
+        {
+            Map map = Find.CurrentMap;
+            var s = new SectionQuads { x0 = x, x1 = x + w, z0 = z, z1 = z + h };
+            if (map == null || !Region(map, s, false, 14))
+                return "";
+            Corners(map);
+            Spread();
+            var lines = new List<string>();
+            for (int j = z; j < z + h; j++)
+                for (int i = x; i < x + w; i++)
+                {
+                    int at = (j - rz) * (rw + 1) + i - rx;
+                    Color32 a = here[at], b = want[at];
+                    lines.Add(i + "," + j + " here " + a.r + "," + a.g + "," + a.b + "," + a.a + " want " + b.r + "," + b.g + "," + b.b + "," + b.a + " steps " + steps[at]);
+                }
+            return string.Join("\n", lines.ToArray());
         }
     }
 }

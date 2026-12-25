@@ -41,10 +41,10 @@ public static partial class Scenarios
             return this;
         }
 
-        public Thing Tree(int x, int z, float cells)
+        public Thing Tree(int x, int z, float cells, Material own = null)
         {
             var t = new Thing { Map = map, Position = new IntVec3(x, 0, z) };
-            SouthernPlantsOverAnimals.Record(t, new Vector3(x + 0.5f, K.PlantAltitude(15, 1, x, z, 0.5f, 0.5f, false, 100), z + cells / 2f), new Vector2(cells, cells), mat, false, null, Wind, 0f, false);
+            SouthernPlantsOverAnimals.Record(t, new Vector3(x + 0.5f, K.PlantAltitude(15, 1, x, z, 0.5f, 0.5f, false, 100), z + cells / 2f), new Vector2(cells, cells), own ?? mat, false, null, Wind, 0f, false);
             return t;
         }
 
@@ -69,23 +69,42 @@ public static partial class Scenarios
             return hits;
         }
 
-        // The correction at a point: what the light gets multiplied by, by RM_PlantRelight.frag; 1 where none lies.
-        public float Relit(float x, float z, float sky)
+        // A lamp: its glow falls to nothing over seven cells and does not enter the rock.
+        public Grove Lamp(int lx, int lz)
+        {
+            for (int x = lx - 7; x <= lx + 7; x++)
+                for (int z = lz - 7; z <= lz + 7; z++)
+                    if (map.edificeGrid.InnerArray[z * 100 + x] == null)
+                    {
+                        byte g = (byte)(190f * Math.Max(0f, 1f - (float)Math.Sqrt((x - lx) * (x - lx) + (z - lz) * (z - lz)) / 7f));
+                        map.glowGrid.glow[z * 100 + x] = new Color32(g, g, g, 0);
+                    }
+            return this;
+        }
+
+        // The correction at a point: what the light gets multiplied by, by RM_PlantRelight.frag; 1 where none lies. of: one plant's.
+        public float Relit(float x, float z, float sky, Material of = null)
         {
             foreach (var (mesh, m) in Graphics.Drawn)
-                if (m.name.EndsWith("relight"))
+                if (m.name.EndsWith("relight") && (of == null || m.name == of.name + " relight"))
                     for (int t = 0; t < mesh.Tris.Count; t += 3)
                         if (Inside(mesh, t, x, z, out float a, out float b, out float c))
                         {
                             int i = mesh.Tris[t], j = mesh.Tris[t + 1], k = mesh.Tris[t + 2];
                             List<Vector4> h = mesh.Uv4[3];
-                            C.Light(sky, sky, sky, h[i].x * a + h[j].x * b + h[k].x * c, 0f, 0f, h[i].w * a + h[j].w * b + h[k].w * c, out float here, out _, out _);
-                            C.Light(sky, sky, sky, (mesh.Colors[i].r * a + mesh.Colors[j].r * b + mesh.Colors[k].r * c) / 255f, 0f, 0f,
+                            C.Light(sky, sky, sky, h[i].x * a + h[j].x * b + h[k].x * c, h[i].y * a + h[j].y * b + h[k].y * c, h[i].z * a + h[j].z * b + h[k].z * c, h[i].w * a + h[j].w * b + h[k].w * c, out float here, out _, out _);
+                            C.Light(sky, sky, sky, Mix(mesh, i, j, k, a, b, c, 0), Mix(mesh, i, j, k, a, b, c, 1), Mix(mesh, i, j, k, a, b, c, 2),
                                 (mesh.Colors[i].a * a + mesh.Colors[j].a * b + mesh.Colors[k].a * c) / 255f, out float want, out _, out _);
                             return want / here;
                         }
             return 1f;
         }
+    }
+
+    static float Mix(Mesh mesh, int i, int j, int k, float a, float b, float c, int channel)
+    {
+        float Of(Color32 v) => channel == 0 ? v.r : channel == 1 ? v.g : v.b;
+        return (Of(mesh.Colors[i]) * a + Of(mesh.Colors[j]) * b + Of(mesh.Colors[k]) * c) / 255f;
     }
 
     static bool Inside(Mesh mesh, int t, float x, float z, out float a, out float b, out float c)
@@ -248,6 +267,58 @@ public static partial class Scenarios
             Check("... and is not touched over open ground", nowhere, "");
         }
 
+        // The bright patch on the walk of the Greentide (rock_on.png, 2026-12-25): a glowing plant stood four cells from some of the
+        // trees, and each tree carried the glow of its own root over the whole mountain.
+        foreach (var (hour, sky) in new[] { ("day", 0.8f), ("night", 0.05f) })
+        {
+            var g = new Grove().Rock(30, 70, 53, 66, true).Lamp(46, 48);
+            var near = new Material { name = "near the lamp", mainTexture = new Texture(), shader = ShaderDatabase.CutoutPlant };
+            var far = new Material { name = "far from it", mainTexture = new Texture(), shader = ShaderDatabase.CutoutPlant };
+            g.Tree(48, 49, 9f, near);
+            g.Tree(52, 51, 9f, far);        // in the next map section, its crown over the same rock
+            g.Frame();
+            float edge = 0f, over = 0f, apart = 0f, rim = 0f;
+            string w1 = "", w2 = "", w3 = "";
+            for (float cx = 43.613f; cx < 57f; cx += 0.5f) rim = Math.Max(rim, GameLight(g.map, cx, 52.471f, sky) * g.Relit(cx, 52.471f, sky));
+            for (float x = 48.6019f; x < 52.4f; x += 0.2137f)    // no sample on a line between two triangles
+            {
+                float was = GameLight(g.map, x, 51.6371f, sky) * g.Relit(x, 51.6371f, sky, near);
+                for (float z = 51.6871f; z < 57.9f; z += 0.0503f)
+                {
+                    float lit = GameLight(g.map, x, z, sky) * g.Relit(x, z, sky, near), other = GameLight(g.map, x, z, sky) * g.Relit(x, z, sky, far);
+                    if (Math.Abs(lit - was) > edge) { edge = Math.Abs(lit - was); w1 = x + "," + z + " from " + was + " to " + lit; }
+                    if (z > 53f && lit - rim > over) { over = lit - rim; w2 = x + "," + z + " light " + lit + ", the ground before the rock " + rim; }
+                    if (Math.Abs(lit - other) > apart) { apart = Math.Abs(lit - other); w3 = x + "," + z + " " + lit + " and " + other; }
+                    was = lit;
+                }
+            }
+            Check(hour + ", a lamp before the rock: the crown's light has no edge at the rock", edge < 0.03f, w1);
+            Check("... and no part over the rock is brighter than the ground before it", over < 0.01f, w2);
+            Check("... two crowns over one place have one light there, whatever stands at their roots", apart < 0.001f, w3);
+            float left = (GameLight(g.map, 46.6019f, 57.471f, sky) * g.Relit(46.6019f, 57.471f, sky, near) - sky) / (rim - sky);
+            Check("... and five cells into the rock, straight behind the lamp, its light has faded and is not gone", left > 0.2f && left < 0.6f, left + " of it is left");
+        }
+
+        {   // The tree stands under the edge of a built roof, the rock behind both.
+            var g = new Grove().Rock(30, 70, 53, 66, true);
+            for (int x = 40; x <= 50; x++) for (int z = 47; z <= 52; z++) g.map.roofGrid.roofs[z * 100 + x] = new RoofDef();
+            g.Tree(50, 51, 9f);
+            g.Frame();
+            float open = GameLight(g.map, 54.3f, 53.9f) * g.Relit(54.3f, 53.9f, 1f), shade = GameLight(g.map, 46.6f, 53.9f) * g.Relit(46.6f, 53.9f, 1f);
+            Check("a tree at the edge of a built roof: over the rock its crown is lit where the ground before the rock is, and shaded where that is",
+                open > 0.97f && Math.Abs(shade - (1f - 100f / 255f)) < 0.03f, open + " and " + shade);
+        }
+
+        {   // Another mod's dark over the plants (a queue under the light's, or the fog's own): the correction multiplies what is there.
+            var g = new Grove().Rock(40, 60, 53, 60, false);
+            g.Tree(50, 50, 8f);
+            g.Frame();
+            bool after = false, all = true;
+            foreach (var (_, m) in Graphics.Drawn)
+                if (m.name.EndsWith("relight")) { after = true; all &= m.renderQueue == 3101; }
+            Check("the light's correction is laid straight after the light, so another mod's dark under it or over it is as deep over the rock", after && all, "");
+        }
+
         {   // The rock is mined and its roof falls in with no change of the fog: only the light is drawn anew.
             var g = new Grove().Rock(40, 60, 53, 60, false);
             g.Tree(50, 50, 8f);
@@ -335,18 +406,30 @@ public static partial class Scenarios
         else { dx = v * S(x1); dz = v * S(z1); }
     }
 
-    // The game's light at a point with a sky of one and no lamps: 1 less the sky cover of its light mesh.
-    static float GameLight(Map map, float x, float z)
+    // The game's light at a point (SectionLayer_LightingOverlay): its corners and middles, spread and lit by the kernel's own lines.
+    static float GameLight(Map map, float x, float z, float sky = 1f)
     {
         int cx = (int)x, cz = (int)z;
-        float Corner(int i, int j)
+        (float glow, float cover) Corner(int i, int j)
         {
-            for (int k = 0; k < 4; k++)
-                if (map.roofGrid.roofs[(j - (k >> 1)) * 100 + i - (k & 1)] != null) return 100f / 255f;
-            return 0f;
+            int glow = 0, k = 0;
+            bool roof = false;
+            for (int n = 0; n < 4; n++)
+            {
+                int at = (j - (n >> 1)) * 100 + i - (n & 1);
+                roof |= map.roofGrid.roofs[at] != null;
+                if (map.edificeGrid.InnerArray[at] != null) continue;
+                glow += map.glowGrid.glow[at].r;
+                k++;
+            }
+            return (k > 0 ? glow / k / 255f : 0f, roof ? 100f / 255f : 0f);
         }
-        float sw = Corner(cx, cz), nw = Corner(cx, cz + 1), ne = Corner(cx + 1, cz + 1), se = Corner(cx + 1, cz), mid = (sw + nw + ne + se) / 4f;
+        var sw = Corner(cx, cz); var nw = Corner(cx, cz + 1); var ne = Corner(cx + 1, cz + 1); var se = Corner(cx + 1, cz);
+        float cover = (sw.cover + nw.cover + ne.cover + se.cover) / 4f;
+        if (map.roofGrid.roofs[cz * 100 + cx] != null && map.edificeGrid.InnerArray[cz * 100 + cx] == null) cover = Math.Max(cover, 100f / 255f);
         C.LightWeights(x - cx, z - cz, out float a, out float b, out float c, out float d, out float m);
-        return 1f - (sw * a + nw * b + ne * c + se * d + mid * m);
+        float g = sw.glow * a + nw.glow * b + ne.glow * c + se.glow * d + (sw.glow + nw.glow + ne.glow + se.glow) / 4f * m;
+        C.Light(sky, sky, sky, g, g, g, sw.cover * a + nw.cover * b + ne.cover * c + se.cover * d + cover * m, out float lit, out _, out _);
+        return lit;
     }
 }

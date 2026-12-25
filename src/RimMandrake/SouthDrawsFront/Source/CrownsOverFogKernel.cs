@@ -13,10 +13,17 @@ namespace RimMandrake.SouthDrawsFront
         public const float MaskUnderFog = 0.02f;
         public const float MaskLift = 0.06f;
         // How far over its plant the light correction lies: the least that keeps it clear of the plant's own picture. The next
-        // plant of the row may lie as close; where it covers this one, both ask for the same correction, and it is laid once.
+        // plant of the row may lie as close; where it covers this one, both ask for the same correction (CrownsOverFog.Spread), and it is laid once.
         public const float RelightLift = SouthDrawsFrontKernel.MinGap;
         // A roofed cell keeps this much of the sky off (SectionLayer_LightingOverlay.RoofedAreaMinSkyCover).
         public const byte RoofSkyCover = 100;
+
+        // What is left of a lamp's light one cell further on. The game's own falls by a sixth to a third a cell at the middle of its
+        // reach (ComputeGlowGridsJob).
+        public const float LampFade = 0.8f;
+
+        /// <summary>One channel of a lamp's light a cell further on than n places whose sum is given.</summary>
+        public static byte LampOn(int sum, int n) => (byte)(sum * LampFade / n + 0.5f);
 
         public struct Pt
         {

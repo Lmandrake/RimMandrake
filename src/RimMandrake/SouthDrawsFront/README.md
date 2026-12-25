@@ -25,12 +25,15 @@ them change:
 
 - The fog mask paints nothing. It lies 0.02 under the fog's height and its shader lifts it to 0.04 over the fog, in the fog's own
   render queue (3175). So the plant on the screen is the printed one, with every dark layer that another mod laid over it.
-- The light correction gives the part of a plant over a mountain the light of the open ground, in render queue 3101.
+- The light correction gives the part of a plant over a mountain the light of the open ground at the mountain's edge, in render
+  queue 3101. A lamp's light fades from the edge on. The light belongs to the place, not to the plant: two crowns over one place
+  have the same light. A plant under a mountain's roof, and a crown over a built roof, keep the shade.
 
 What your mod draws over a plant, on a cell that is in the fog, shows inside the outline of that plant. Do not draw a solid picture
 over fogged cells. A dark layer in a render queue up to 3175 and under the fog's height is right.
 
-Pictures and cost in a game: `stage_fog_live.py` (staged scenes) and `save_fog_live.py` (a saved map).
+Pictures and cost in a game: `stage_fog_live.py` (staged scenes) and `save_fog_live.py` (a saved map; `--at NAME:X,Z` adds a
+place). `CrownsOverFog.LightAt` gives the light as it is and as it is corrected, at each corner of a rectangle of cells.
 
 ## The order inside one row
 

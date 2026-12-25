@@ -11,6 +11,7 @@ a block of rock under a thick roof, its outer row explored and the rest not, wit
   cave                       an unexplored cave (floor, steel, ore) beside a grove
   lift                       the same as south, then the fog opens: the picture of the first frame after it
   night, snow, wind          south again, at night with a lamp, under snow, and in a gale
+  roof                       south again, a built roof over the west half of the ground before the rock
   animal                     a large animal behind the crown, for the copy over it
 It reads the pictures itself: off against on, over fogged cells (the crown must appear) and over fogged cells that no large plant's
 picture reaches (nothing may change). Exit 0 every scene holds, 1 one does not, 2 UNMEASURED. The map is not saved.
@@ -39,7 +40,7 @@ SCENES = {
     "cave": ((6, 4, 16, 12), [("RM_Veluthar", 5, 1), ("RM_Zhorrel", 11, 1), ("RM_Kaddrath", 17, 1), ("RM_Mourvel", 3, 5)]),
 }
 WIDE = {"RM_Veluthar": 11.5, "RM_Kaddrath": 11, "RM_Mourvel": 10.5, "RM_Zhorrel": 7.5}    # cells across when full grown
-SCENES["lift"] = SCENES["night"] = SCENES["snow"] = SCENES["wind"] = SCENES["south"]
+SCENES["lift"] = SCENES["night"] = SCENES["snow"] = SCENES["wind"] = SCENES["roof"] = SCENES["south"]
 SCENES["animal"] = ((2, 9, 20, 8), [("RM_Veluthar", 6, 2), ("RM_Kaddrath", 14, 2)])
 
 
@@ -149,6 +150,8 @@ def scenes(g, a, out):
         g.call("jawa/set_fog", action="refog", rect="%d,%d,%d,%d" % (ox + inner[0], oz + inner[1], inner[2], inner[3]))
         if name == "snow":
             g.call("jawa/set_weather_buildup", kind="snow", mode="set", rect=field, depth=1.0)
+        if name == "roof":
+            g.call("jawa/set_roof_batch", ops="RoofConstructed:%d,%d,%d,%d" % (ox + rx - 6, oz + rz - 5, 12, 5))
         if name == "night":
             g.call("jawa/spawn_batch", ops="TorchLamp:%d,%d" % (ox + 9, oz + 1))
             print("  sky: " + json.dumps(g.call("jawa/time_set_ticks", ticks=60000 * 5 + 42500, timeException=True, why="night picture"))[:160])
