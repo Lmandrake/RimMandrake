@@ -99,6 +99,22 @@ def biome_lists():
         before = os.stat(cfg).st_mtime_ns
         check("...and a list with trailing comments is unchanged on the next start",
               E.ensure(cfg, game, source=None) == (True, "") and os.stat(cfg).st_mtime_ns == before)
+        block_comment = ("\n    <!-- <li>%s</li> -->"
+                         "\n    <!-- <li>%s</li> -->"
+                         "\n    <!--\n      <li>nals.facialanimation</li>\n      <li>neku.largepawns</li>\n    -->\n  ") % (huge, E.SOUTH)
+        listing(cfg, head + ["mandrake.rm.swamp"], tail=block_comment)
+        ok, said = E.ensure(cfg, game, source=None)
+        body_text = open(cfg, encoding="utf-8").read()
+        check("commented-out required mods and multi-line comment blocks stay comments while Huge Things and South Draws Front land active",
+              ok and active(cfg) == head + [huge, "mandrake.rm.swamp", E.SOUTH]
+              and "nals.facialanimation" not in said
+              and ("<!-- <li>%s</li> -->" % huge) in body_text
+              and ("<!-- <li>%s</li> -->" % E.SOUTH) in body_text
+              and "<!--\n      <li>nals.facialanimation</li>\n      <li>neku.largepawns</li>\n    -->" in body_text,
+              (said, active(cfg), body_text))
+        before = os.stat(cfg).st_mtime_ns
+        check("...and a list with commented required mods and multi-line comments is unchanged on the next start",
+              E.ensure(cfg, game, source=None) == (True, "") and os.stat(cfg).st_mtime_ns == before)
 
         # the current build goes with it: on 2026-12-25 every game held an older Huge Things than the source
         repo = os.path.join(d, "repo")
