@@ -1,0 +1,1 @@
+Rock and walls (linkType CornerFiller) print four dark half-cell patches 0.0366 over their picture (Graphic_LinkedCornerFiller). A mod that puts buildings and plants on one height layer must lower them, or the patches of a mountain's rim lie over trees up to 30 rows south as a black band. South Draws Front 0.2.0 does (SouthDrawsFrontKernel.CornerPatchLift).
