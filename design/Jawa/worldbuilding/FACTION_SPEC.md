@@ -816,7 +816,7 @@ If a `BTD_*` name turns out not to resolve live, the fallback is the
 
 ---
 
-⭐ **The planet's HISTORY is in `design/Jawa/worldbuilding/the_forgotten_war.md`** (owner, 2026-08-15): the Forsakens' war, the Forgotten Arsenal as sand-buried self-replicating vault guardians, the three things inside a vault, the one and only mega-structure patch (sacred to the Free Droid Enclaves), and the ruling that **The Utinni is a Forsaken initiator vessel** that was present at the founding of this world.
+⭐ **The planet's HISTORY is in `design/Jawa/worldbuilding/the_forgotten_war.md`** (owner, 2026-08-15): the Forsakens' war, the Forgotten Arsenal as sand-buried self-replicating vault guardians, the three things inside a vault, the one and only mega-structure patch (sacred to the Free Droid Enclaves), and the kinship of the Utinni's makers with the vaults. (Removed 2026-12-24: "a Forsaken initiator vessel, present at the founding of this world" was never in his words, `design/truestore/audit_2026-12-24_ship_history.md`.)
 
 ---
 

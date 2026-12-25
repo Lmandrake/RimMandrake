@@ -1133,9 +1133,9 @@ character. **Re-scoping it from one character to a CAST is the v2 job.**
 - **No fragment says "my other selves."** They speak as rivals, or do not
   acknowledge each other at all.
 - **The ship never describes itself.** Only the crew describe it.
-- **The tenth strand — the Cradle's own initiator purpose — may not be a
-  character at all.** Whether it can be addressed is open, and "no" is the more
-  frightening answer.
+- **There is no tenth strand.** (Removed on 2026-12-24: "the Cradle's own
+  initiator purpose". No words of his say it, and he called the ship history that
+  agents had made up false.)
 - **The Rakatan kinship is below the tenants**, so no fragment can explain it.
 
 ⚠️ **v1 must not ship a unified ship-voice**, or this becomes a retcon rather than

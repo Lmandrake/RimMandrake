@@ -22,7 +22,7 @@ the owner's separate call; he has now made it, and made it maximally:
 
 This is why the ruling is worth more than a reskin:
 1. **`the_forgotten_war.md` R-W5** — the ancient sleepers in the vaults are **the same people
-   who built the Utinni**, and she was one of the vessels that helped start this world.
+   who built the Utinni**. (Removed 2026-12-24, no words of his: that the ship helped start this world.)
    ⇒ **The player flies a ship built by the people they are cracking out of cold storage.**
 2. ⛔ ~~**R-W3** — the ancient enemy's weapon was self-replicating flesh… ⇒ **The Rakata are
    now that author.**~~ 🔴 **WRONG, AND CORRECTED BY THE OWNER 2026-08-20, SAME DAY:**
@@ -45,9 +45,9 @@ close the bioweapon's author — that is a separate and still-open question.
 
 ### 🔑 WHO THE RAKATA ARE — owner, 2026-08-20
 
-**Terraformers and mega-builders.** They made this world habitable, they brought the metal
-down from the asteroids, they built the works the Geonosians now worship, and they built the
-*Utinni*. Then **something attacked them with self-replicating flesh and nearly finished
+**Terraformers and mega-builders** (his words, quoted above). PROPOSED, no quoted words of his:
+they made this world habitable and brought the metal down from the asteroids. The *Utinni* is
+"Rakatan tech" (his words, 2026-12-24). Then **something attacked them with self-replicating flesh and nearly finished
 them**, and what survives is in the caskets.
 
 ### 🔴 RULED — the dark half, owner 2026-08-29 (at the bench)
@@ -132,8 +132,8 @@ landed.
   vault is **frozen Ancients, still in cryptosleep, still believing a war is on.**
   They are hostile because nobody ever told them it was over.
 - `the_forgotten_war.md` **R-W5** — those sleepers are **the same people who built
-  the Utinni**, and she was one of the *initiators* that helped start this world.
-  A woken Ancient who sees the ship sees an initiator with the wrong crew aboard.
+  the Utinni**. A woken one asks "isn't that a colonizer ship you're riding in?!" (his words,
+  2026-08-30, `canon.yml`). The *initiator* story that stood here had no words of his; removed 2026-12-24.
 - **Owner, 2026-08-15:** those precursors are the **Rakata**. R-W3's proposal is
   now a ruling.
 

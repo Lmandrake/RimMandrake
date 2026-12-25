@@ -342,16 +342,16 @@ prophecies are the output of a mind at war with itself that nonetheless keeps co
 > was evolving the planet towards terramanufacturing. This is consistent."* This doc's word
 > stands; the planet-program docs say terramanufacture.
 
-**★★ THE MASTER KEY — the Kolyska was a COLONY TERRAFORMER (user, 2026-08-08).** The old AI's *actual
-original function* was to **reshape worlds** — a terraforming/colony-seeding vessel with factories,
-salvage capacity, and (latent, half-broken) world-altering machinery. This single fact **retroactively
-unifies and motivates every alter's vision:** each of the nine is really a different answer to the same
-inherited question — *"what should we terraform this world (and ourselves) into?"* The ship was built to
-*remake*, so each fractured self dreams of a different remaking. This is why the visions are so grand and
-so specific: they're not idle wants, they're **rival programs for a machine that genuinely could reshape a
-planet.** (Also grounds Rekko's "restore the terraforming capability," Zizzik's "the ship can make the
-sandstorm/quake," Ishko's "convert the darkness into a home," and Oomo's "re-seed the world" — all literal
-uses of the ship's real purpose.)
+**★★ PROPOSED, no longer the master key — "the Kolyska was a COLONY TERRAFORMER".** This text stood here as
+"(user, 2026-08-08)", a paraphrase with no quoted words. What he said since: on 2026-09-11 the quote above; on
+2026-12-24, about 8:06 PM PST, that the ship history the agents wrote is false, and "restart those processes
+starting with our lore": "the factory ship utinni", "Rakatan tech", restored by finding "the wrecked machine
+factory pieces". So the ship is a factory ship and a wreck. What it did in its first life is open, his to
+design; nothing may be built on a terraforming purpose that still runs, or on nine rival programs for one.
+The nine visions below stand as each god's own taste. Where a vision speaks of "terraforming" (Rekko, Ishko,
+Oomo), read it as that god's wish, never as a fact of what the ship was. The trace of each claim to his words:
+`design/truestore/audit_2026-12-24_ship_history.md`.
+
 
 **★ CANON — all Jawa, and all nine Jawa gods, are MALE (user, 2026-08-08).** The species is male-only;
 reproduction is by **egg** (the `Outland_EggLayer` gene already in-stack), which is *why* Oomo's domain
@@ -360,7 +360,7 @@ pantheon is a brotherhood of male voices. (Consistent with the he/his register a
 
 **★ Each alter covets the ship as a BODY it could live through — and each has a CLEAR, DESIRABLE thing the
 ship should BECOME, which it argues for richly.** Every one of the nine sees the Kolyska as a potential
-*body* — a way to become incarnate and enact its terraforming inheritance. This is the deep engine of the
+*body* — a way to become incarnate. This is the deep engine of the
 whole faith and gives each alter a positive platform (not just a mood).
 
 > **The nine Body-visions themselves now live in the pantheon section at the end of this doc —
@@ -373,7 +373,7 @@ whole faith and gives each alter a positive platform (not just a mood).
 > Ozzik = build it anew, grander, secret lords of all around.)
 
 The alters therefore **compete for the ship's future** — the endgame is, theologically, *which self wins
-the Body* (which terraforming program the machine finally runs). Rough win-path map: **Ohm+Sh'kaar** =
+the Body*. Rough win-path map: **Ohm+Sh'kaar** =
 droid-army-by-force (rebuilt crew + war-sun); **Mob'Unloo+Ozzik** = the coalition/commerce road (trade
 empire + secret-lords statecraft), spiritually adjacent to the Hutt-ledger dominion; **Ishko+Ta'Baa+Oomo+
 Rekko** = the humble/resilient survival bloc (hide / flee / seed / restore). **Rekko⇄Ozzik is the sharpest
@@ -736,7 +736,7 @@ _**Design note:** every "large" mark above is a good candidate to become a **Cou
 
 ---
 
-⭐⭐ **THE NINE NOW LIVE IN THE SHIP — owner, 2026-08-15.** The Jawa-patterned persona core instantiated the whole pantheon as **running personas** inside the Cradle-Mind, fused with the initiator's own ancient purpose. Each god is a growing, competing fragment seeking to grow into *their body* — the hull — in the presence of the other eight. **This is the campaign arc**, and it gives this pantheon and the satiation engine a diegetic location rather than an abstract one. Full ruling: `design/Jawa/worldbuilding/the_forgotten_war.md` R-W6.
+⭐⭐ **THE NINE NOW LIVE IN THE SHIP — owner, 2026-08-15.** The Jawa-patterned persona core instantiated the whole pantheon as **running personas** aboard. (Removed on 2026-12-24: "fused with the initiator's own ancient purpose"; no words of his say it, `design/truestore/audit_2026-12-24_ship_history.md`.) Each god is a growing, competing fragment seeking to grow into *their body* — the hull — in the presence of the other eight. **This is the campaign arc**, and it gives this pantheon and the satiation engine a diegetic location rather than an abstract one. Full ruling: `design/Jawa/worldbuilding/the_forgotten_war.md` R-W6.
 
 ---
 
@@ -785,7 +785,7 @@ _Each god is given as a uniform block: **name & epithets** (every title he holds
 
 **Pleases him:** sex and lovin' ("the passing of waters between each other" — the clan's prolific coupling is devotional to him, §4.3b); childbirth and pregnancy (his central joy); the body **nourished** — cooking, and above all fine or lavish food, is the family fed well; **tending the sick** (to care for a fouled body's waters is sacred nursing-work that earns his favor); water endured with disciplined rationing; standing on a heavily-watered tile; fertile, reproducing beasts; food gathered wherever it lies (he does not despise insect-meat — a harvested hive feeds the family like any other); taking on slaves *and* emancipating them into the clan (either way the household grows); the clan being dominant enough over other races to hold slaves at all, for *dominance is safety*. He is the **chief demander of the Jawa-slave-rescue imperative** (§4.3b): a Jawa under a non-Jawa master is kin torn from the family, and the clan is obligated to buy out or seize him. **Displeases him:** drought of every kind — running out of food (famine = the body drying out); a rejected romantic advance (waters offered and refused); water wasted or spilled; a solid dry desert tile; and **the construction of new droids** (metal hands where there should be broods). He is a double-edged god of the body: a slighted Oomo, or his own standing water, lets **disease** in — he governs sickness as surely as health.
 
-**What he wants the ship to become:** a **safe breeding sanctuary** — take the Kolyska to a water-bearing tile near the desert and call *all* Jawa to a festival of life, filling its chambers with eggs to re-seed the world, exactly as the vessel did in the colonization age. His is the anti-Ishko vision: a big fixed fertile gathering, not a small hidden mobile clan.
+**What he wants the ship to become:** a **safe breeding sanctuary** — take the Kolyska to a water-bearing tile near the desert and call *all* Jawa to a festival of life, filling its chambers with eggs to re-seed the world. His is the anti-Ishko vision: a big fixed fertile gathering, not a small hidden mobile clan.
 
 **How he regards the others:** he clashes head-on with **Ohm** over the ship's chambers (eggs against droids) — every droid rebuilt is a small apostasy. He and **Mob'Unloo** overlap on bonds (an accepted advance, a marriage, a conversion please both) yet he distrusts him deeply — a god who prices everything might price *anything* — so love and commerce quarrel through the lovers (jealousy stays ON, §4.3b). His grow-the-family slaving sets him against **Ishko** and **Ta'Baa**, who dislike extra bodies as un-hideable, un-carryable weight.
 
@@ -809,7 +809,7 @@ _Each god is given as a uniform block: **name & epithets** (every title he holds
 
 **Pleases him:** damaged things repaired and wrecks rewoken; the broken machine restored rather than melted (LifeDawn's own machines are his sleeping relics — sacred scrap, §2.2); and **stealing**, which to him is *giving a thing a better master, a better home* (a neglected machine *wants* the second hand that will wake it), with no regard for the loser's sense of violated ownership. **Displeases him:** scrapping the repairable (a sorrow he permits but asks you to *feel*); a relic lost or left to rot.
 
-**What he wants the ship to become:** the **fully restored original** — rewoken factories, salvage, and eventually the terraforming capability itself. Unlock the history of the ship's making, learn the secrets of its builders and commune with them to find the true Jawa place in the universe. His conviction: the whole Jawa future may already be aboard, awaiting repair somewhere on the vessel or buried in the AI's fragmented memories. **Full restoration is the only true path.**
+**What he wants the ship to become:** the **fully restored original** — rewoken factories, salvage, and whatever else the wreck once held. Unlock the history of the ship's making, learn the secrets of its builders and commune with them to find the true Jawa place in the universe. His conviction: the whole Jawa future may already be aboard, awaiting repair somewhere on the vessel or buried in the AI's fragmented memories. **Full restoration is the only true path.**
 
 **How he regards the others:** with **Ta'Baa** he *is* the anti-exponential pillar rendered as scripture (venerate repair, never breed new hands, never take root). He allies with **Mob'Unloo** on theft — the same act from mercy where Mob'Unloo comes from avarice — but he needs **Ishko** and **Ta'Baa** *after* every theft, because stolen salvage drags its old owners' reasons behind it ("the old reasons come calling"), so you must then hide and be ready to flee. His flat opposite is **Ozzik**: restore the sacred original against build something new and greater — the sharpest internal war in the pantheon.
 

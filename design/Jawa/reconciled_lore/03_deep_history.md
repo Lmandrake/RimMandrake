@@ -10,9 +10,9 @@ any mod (owner, 2026-10-01).
 
 ## Who they were — both halves are true [owner 2026-08-20 + 2026-08-29]
 
-**Terraformers and mega-builders**: they made this world habitable, brought
-metal down from the asteroids, built the vaults, the works the Geonosians
-worship, and the Utinni. **And they were tyrants**: *"destructive,
+**"They were terraformers and mega builders"** (his words, 2026-08-20). An agent
+wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of
+the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *"destructive,
 self-destroying, dark force wielding megastructure-building tyrants bent on
 conquest and domination. Until they met something so awful that it, in turn,
 ate them alive."* Victims AND tyrants; neither cancels the other.
@@ -104,9 +104,9 @@ over. **And they were deliberately never taught the full canon** [owner
 a skin, so each garrison's children learned only its fragment. Wake one and
 it can fight, grieve, and leave — it cannot tell you where the vaults are,
 because its parents made sure it never could. The sleepers are the wrong
-ancients; the right ones exist only distributed, on the urns. **Everything
-the Forsaken left behind is still executing its last instruction** —
-machines, sleepers, and the ship alike. That is the theme.
+ancients; the right ones exist only distributed, on the urns. PROPOSED (an
+agent's sentence): the machines and the sleepers that the Forsaken left behind
+still carry out their last instruction. The ship is no part of that.
 
 Sleepers are an APPEARANCE + encounter surface, not a faction: vanilla ancients
 patched to xenotype `RimMandrakeRakata`, labels using the exonym ("Forsaken
@@ -194,7 +194,7 @@ guardians over the sleeping war children — which ARE the reskinned vanilla
 ancient dangers of §The war and the sleepers (canon at
 `worldbuilding/mechanoid_biome_presence_draft.md`): those sleepers are the
 adult grandchildren of the last true Rakatan empire; earlier generations exist
-only at the antipode war lab (`ANCIENT_WAR_LAB_1`). It guards them on orders
+only at the antipode war lab (first-generation Rakatans, "Hostile. Powerful. Hateful.", his words of 2026-12-24). It guards them on orders
 and still refuses them awake — the sentence above, read twice. Detail:
 `worldbuilding/biomes/the_rust_cathedral.md` §GM and §7b.
 
@@ -205,15 +205,15 @@ to run the whole planetary factory, and it grieves for the war that was lost
 (owner, 2026-12-23). The Warscar is the last stand that defended it; what
 remains there still serves it and its Rakatan masters (owner, 2026-12-23).
 
-## The Utinni was there at the beginning
+## The Utinni hears the Cathedral
 
-The ship is a Forsaken **initiator** — one of the vessels that started this
-world (`06_the_ship.md`). Every ruin is her people's; a woken sleeper who sees
-her sees an initiator with the wrong crew aboard.
+(Removed on 2026-12-24, by his words "false history": that the ship helped to
+start this world, and that every ruin is its own people's. The trace is in
+`design/truestore/audit_2026-12-24_ship_history.md`.)
 
-Her receivers still hear the old Rakatan frequencies: on them the mind under
-the Rust Cathedral is audible to her, and to nobody else (card A1). It makes
-her the usher of the Cathedral's one reveal — the late-game descent under the
+The ship's receivers still hear the old Rakatan frequencies: on them the mind
+under the Rust Cathedral is audible to it, and to nobody else (card A1). It makes
+the ship the usher of the Cathedral's one reveal — the late-game descent under the
 plates, found because she heard it (`cathedral_concealment_arc_spec.md` §5; built as
 `CATHEDRAL_DESCENT_REVEAL_SITE_1`).
 

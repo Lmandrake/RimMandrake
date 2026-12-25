@@ -128,14 +128,14 @@ the pantheon's sharpest war conducted in its best manners. Refusal: the trap
 IS the user's refusal — the user confesses it: *"Reach with me and you will be seen
 reaching."* The user warns you honestly and tempts you anyway.
 
-## 3. The tenth strand — never a character
+## 3. The tenth strand — void
 
-The Cradle's own purpose (terraform, make habitable — R-W5) has **no voice
-block and gets none.** It is expressed only as BEHAVIOR under the
-conversation: doors that open unasked, systems that resume, surveys nobody
-ordered. If addressed directly, one of two things happens: silence, or a god
-takes the question instead. Whether it CAN be spoken to stays open per the
-register — and "no" is the more frightening answer, so the default is no.
+A section here gave the ship an old purpose of its own that still runs under
+the nine gods ("terraform, make habitable"). No words of his say it, and on
+2026-12-24 he called the ship history that agents had made up false. There is
+no tenth strand: write no line, no sign and no behaviour for one. The audit is
+`design/truestore/audit_2026-12-24_ship_history.md`.
+
 
 ## 4. What ships when
 

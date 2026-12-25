@@ -11,9 +11,9 @@ There is **no worldgen in any version** [owner 2026-08-15/18].
 A Jawa scavenger clan on the desert world **Ash'karr** breaks into the oldest
 hulk in a Hutt discard yard — a Rakatan vessel, dead since before the Cartel
 had a name for the sand — and wakes it by pressing a Jawa-patterned mind into
-its empty ancient core. The ship was the **Kolyska**, "Cradle", one of the
-initiator vessels that terraformed this world toward the terramanufacture —
-the planet-factory begun and never finished; the clan paints **The Utinni**
+its ancient core. The ship is a factory ship of Rakatan technology, a wreck
+(his words, 2026-12-24); its old name is **Kolyska**, "Cradle". The clan restores
+it with the wrecked pieces of its machine factory; the clan paints **The Utinni**
 on its flank and the machine has never once answered to it. The campaign opens
 in the theft itself [owner 2026-12-20]: the alarm already sounds, and the
 founders have a few hours to take fuel from nearby husks, fix wiring and launch.

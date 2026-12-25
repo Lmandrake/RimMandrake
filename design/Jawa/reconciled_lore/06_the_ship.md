@@ -2,9 +2,9 @@
 
 ## Two names, and the friction is the point [owner 2026-08-15]
 
-The hull was **`Kolyska`** — "Cradle" — a Rakatan **initiator**, one of the
-vessels that made this world habitable, squatting dead in a Hutt discard yard
-since before the Cartel had a name for the sand. The Jawa rename it
+His words of 2026-12-24: a factory ship of "Rakatan tech", a wreck. Its old name
+is **`Kolyska`**, "Cradle". What it did in its first life is open, his to design
+(`design/truestore/audit_2026-12-24_ship_history.md`). It lay in a Hutt yard. The Jawa rename it
 **`The Utinni`** the moment they take it — the cry raised when salvage is
 found; the grandest find there could ever be; a people who name a ship after
 the noise they make on finding something have told you their whole theology in
@@ -31,7 +31,7 @@ free to reference lore the player has not yet learned ("...when it was once
 known as the Cradle (Kolyska in their long dead tongue)..."). It has no
 self-description, no moods, no ego; it is a VOICE, not a landlord, and it
 narrates — it never converses. In v1 it is pre-authored letter/flavor prose.
-Nine tenants plus the Cradle's old purpose, sharing hardware, nothing above
+Nine tenants sharing hardware, and nothing above
 them. "The Cradle-Mind" is the CREW's name for the thing in the walls; the
 thing in the walls calls itself nothing. A conversation with the ship is a
 conversation with whoever answered; ask twice and a different god may take it,
@@ -46,14 +46,14 @@ other eight. One hull, nine claimants. That is the campaign arc.** The old
 quarrels turn literal inside the hull: Ohm against Oomo is a dispute over the
 same ship-chambers, and Zizzik's name unspoken near the engine is operational
 security. Beneath
-them runs the tenth strand: the Cradle's own initiator purpose, still
-executing — *make a planet habitable* — pointed at the world outside the hull.
-Nine gods want the ship; the ship wants the planet. And below even that, a
-kinship it cannot explain: near Rakatan vaults or salvage, something in the
+them there is no tenth claimant. (Removed on 2026-12-24: a purpose of the old
+ship that still runs. He called the history that agents had made up false.)
+PROPOSED, an agent's sentence with no quoted words of his: there is a
+kinship it cannot explain; near Rakatan vaults or salvage, something in the
 substrate **relaxes** — not warning, comfort — and it draws the ship toward
 the vaults. The gods are Jawa; the floor they stand on is not.
 
-**She is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,
+**The ship is a receiver on dead Rakatan frequencies** [owner card A1, 2026-09-12,
 `cathedral_concealment_arc_spec.md`]: *"She knows, because she can 'feel'
 (receive) the Ratakan transponder working on frequencies no longer used."* The
 substrate under the nine still listens on the Rakatan transponder band nobody
