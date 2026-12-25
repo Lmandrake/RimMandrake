@@ -45,13 +45,13 @@ namespace RimMandrake.ExplosiveKnockback
             var f = (Func<Thing, float, float, float, string, bool>)Delegate.CreateDelegate(typeof(Func<Thing, float, float, float, string, bool>), m);
             IntVec3 from = t.Position;
             bool was = RimMandrakeExplosiveKnockbackSettings.enabled;
-            if (a.Length > 4 && a[4].Trim() == "off")
-            {
-                RimMandrakeExplosiveKnockbackSettings.enabled = false;
-            }
             bool r;
             try
             {
+                if (a.Length > 4 && a[4].Trim() == "off")
+                {
+                    RimMandrakeExplosiveKnockbackSettings.enabled = false;
+                }
                 r = f(t, float.Parse(a[1], inv), float.Parse(a[2], inv), float.Parse(a[3], inv), "proof wind");
             }
             finally
