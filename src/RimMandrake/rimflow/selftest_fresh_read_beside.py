@@ -321,6 +321,7 @@ class ReaderTests(unittest.TestCase):
         # RIMMANDRAKE_FIX_ROUTER_REFUSES_ORDERED_READ_ON_OFF_MOD).
         order = {"why": "the owner ordered it", "by": "conductor", "mods": ["Pyrelands"], "unit": "rm-x"}
         for gate, hand, want in (({"order": order, "passed": ["mod:Pyrelands"], "act": "ct_9"}, None, order),
+                                 ({"order": order, "passed": [], "act": None}, None, order),
                                  (None, None, None), (None, "a hand why", None)):
             with self.subTest(gate=gate, hand=hand), \
                     patch.object(FR, "flag_kind", return_value=None), \
@@ -1511,6 +1512,10 @@ class ReaderTests(unittest.TestCase):
                 gate = self.module.check_stops([path])
             self.assertIsNotNone(gate, "the run's order is lost when no switch row stands")
             self.assertEqual((gate["order"]["why"], gate["passed"]), (order["why"], []))
+            self.assertIsNone(gate.get("act"))
+            acts = [a for a in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)
+                    if json.loads(a["after"]).get("gate") == "fresh_reader"]
+            self.assertEqual(acts, [])
             prompt = self.module.repair_prompt(self.root, self.sha, {path: {"decision": "FIX"}}, gate)
             self.assertNotIn(self.module.ORDER_HEAD, prompt)     # nothing was passed: no order line with no stop
             self.assertIn("Respect owner holds and pipe stops", prompt)
