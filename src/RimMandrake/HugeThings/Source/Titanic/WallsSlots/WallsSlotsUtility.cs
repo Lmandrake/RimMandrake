@@ -197,7 +197,8 @@ namespace RimMandrake.TitanicCreatures
             b = null;
             if (!c.InBounds(map)) return CellKind.Impassable;
             Building ed = c.GetEdifice(map);
-            if (ed != null && ed.BlocksPawn(p))
+            // Match SqueezeOpen: an open or faction-open low door has BlocksPawn == false, so ask the door itself whether this body fits.
+            if (ed != null && (ed.BlocksPawn(p) || (ed is Building_Door door && !door.CanPhysicallyPass(p))))
             {
                 b = ed;
                 if (ed is Building_TrunkBlocker) return CellKind.Trunk;
@@ -413,24 +414,35 @@ namespace RimMandrake.TitanicCreatures
             for (int i = 1; i < route.Count; i++)
             {
                 IntVec3 d = route[i] - route[i - 1];
-                int sl = SlotAt(p, route[i], d.x, d.z, pw);
+                IntVec3 stepDir = d;
+                int sl;
+                if (Math.Abs(d.x) == 1 && Math.Abs(d.z) == 1)
+                {
+                    int sx = SlotAt(p, route[i], 1, 0, pw);
+                    int sz = SlotAt(p, route[i], 0, 1, pw);
+                    if (sx < pw && sz >= pw) { stepDir = new IntVec3(d.x, 0, 0); sl = sx; }
+                    else if (sz < pw && sx >= pw) { stepDir = new IntVec3(0, 0, d.z); sl = sz; }
+                    else sl = Math.Min(sx, sz);
+                }
+                else sl = SlotAt(p, route[i], d.x, d.z, pw);
                 if (sl < pw)
                 {
-                    if (start < 0) { start = i; dir = d; }
-                    else if (d != dir) return null;    // the gap bends: no squeeze
+                    if (start < 0) { start = i; dir = stepDir; }
+                    else if (stepDir != dir) return null;    // the gap bends: no squeeze
                     end = i;
                 }
                 else if (start >= 0) break;
             }
             if (start < 0 || Math.Abs(dir.x) + Math.Abs(dir.z) != 1) return null;
-            if (end - start + 1 > WallsSlots.MaxSqueezeCells) return null;
+            int span = (route[end] - route[start]).x * dir.x + (route[end] - route[start]).z * dir.z;
+            if (span < 0 || span + 1 > WallsSlots.MaxSqueezeCells) return null;
             IntVec3 entry = route[start] - dir;
             for (int k = 0; !entry.WalkableBy(map, p); k++)
             {
                 if (k > pw + 2 || !SqueezeOpen(p, entry)) return null;
                 entry -= dir;
             }
-            IntVec3 exit = route[end] + dir;
+            IntVec3 exit = route[start] + dir * (span + 1);
             for (int k = 0; !exit.WalkableBy(map, p); k++)
             {
                 if (k > pw + 2 || !SqueezeOpen(p, exit)) return null;
