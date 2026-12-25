@@ -1,0 +1,1 @@
+The game lets no roaming beast (cow, goat, horse) open a door without building.roamerCanOpen, so a cow that turns away at a door proves nothing about that door: use an elephant as the control. And the game gives Manipulation to every jaw, beak and insect leg, so 'has Manipulation' is not 'has hands'.

@@ -1,0 +1,1 @@
+A gen step that builds a large structure: RockChunks asks only MapGenerator.Elevation, the ancient junk scatterers (fences, beacons, wheels) ask nobody, and a tile landmark's structure (orders 500 and 700) goes to the middle of the map when no ground is free. Run after 700, add UsedRects, set Elevation to 1 on your cells, and sweep in MapComponent.MapGenerated.

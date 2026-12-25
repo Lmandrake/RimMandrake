@@ -1,0 +1,1 @@
+A door drawn as one cell on a bearing in a round wall more than one cell thick has wall behind it on most bearings, and a room count of cells does not show it: walk every plan from the entrance in a kernel test, with the door shut and with it open.
