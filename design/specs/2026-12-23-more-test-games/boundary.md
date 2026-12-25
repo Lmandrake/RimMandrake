@@ -45,3 +45,8 @@ device and no sound. Its simulation, its saves, its log and its bridge work. A h
 - **headless-idle-frame-is-paced-and-busy-frame-is-not.** An idle frame of a headless game sleeps to the 60 fps mark, and a
   frame that worked for 8.3 ms or more is followed at once, so a tick run keeps its speed. Danger: the engine's headless
   loop has no frame rate cap, and SteveH1 used one whole core at the menu.
+- **a-headless-game-finishes-a-gravship-flight.** `jawa/gravship_launch` on a headless game lifts the ship with no picture
+  and no cutscene, the map of a new tile is made with no drawn window, and `jawa/gravship_land` sets the ship down, on a
+  new map and on a map that already stood (there it needs x and z). Danger: the take-off waits for a picture and the new
+  map waits for a drawn window, so the flight stood still for good (SteveH1, NomadH1, 2026-12-24), and a run waited hours
+  for a game with a window. Seen on NomadH6, 2026-12-24: flights to its own tile, to a new tile and back.

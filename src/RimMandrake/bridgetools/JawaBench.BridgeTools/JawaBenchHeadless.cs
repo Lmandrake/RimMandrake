@@ -6,6 +6,9 @@
 //    throws each frame (FlowWorks RM_LiquidSurface: 8,677 errors in 10 s) until the log reaches its limit and stops, and a
 //    log check after that is blind (measured 2026-12-23).
 // 2. The pace: JawaBenchHeadlessCore.SleepMs.
+// 3. A long event with a text waits until its window was drawn once (LongEventHandler.UpdateCurrentSynchronousEvent). A
+//    headless game draws none, so a gravship that arrives at a new map waited for ever for that map (NomadH1, 2026-12-24).
+//    The event is marked as drawn, and it runs in this frame.
 
 using System;
 using System.Diagnostics;
@@ -16,7 +19,10 @@ namespace JawaBench.BridgeTools
 {
     internal static class JawaBenchHeadless
     {
-        private static readonly bool Headless = GenCommandLine.CommandLineArgPassed("Headless");
+        internal static readonly bool Headless = GenCommandLine.CommandLineArgPassed("Headless");
+        private static readonly System.Reflection.FieldInfo CurrentEvent = typeof(LongEventHandler).GetField("currentEvent",
+            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+        private static System.Reflection.FieldInfo _drawn;
         private static long _workStart;
 
         /// <summary>Start of Root.Update, on the main thread (JawaBenchTpsSampler.RootPrefix, before it starts its clock).</summary>
@@ -24,6 +30,12 @@ namespace JawaBench.BridgeTools
         {
             if (!Headless) return;
             if (UI.screenWidth <= 0 || UI.screenHeight <= 0) UI.ApplyUIScale();
+            object waits = CurrentEvent?.GetValue(null);
+            if (waits != null)
+            {
+                if (_drawn == null) _drawn = waits.GetType().GetField("alreadyDisplayed");
+                _drawn?.SetValue(waits, true);
+            }
             if (_workStart != 0)
             {
                 int ms = JawaBenchHeadlessCore.SleepMs((Stopwatch.GetTimestamp() - _workStart) * 1000.0 / Stopwatch.Frequency);

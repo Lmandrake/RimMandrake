@@ -1266,12 +1266,26 @@
    ],
    "required": []
   },
+  "jawa/gravship_landing_check": {
+   "parameters": [
+    "maxCells",
+    "rot",
+    "x",
+    "z"
+   ],
+   "required": [
+    "x",
+    "z"
+   ],
+   "source": "csharp"
+  },
   "jawa/gravship_launch": {
    "parameters": [
     "dryRun",
     "expectEngineId",
     "layer",
     "quality",
+    "skipCutscene",
     "targetTile"
    ],
    "required": [

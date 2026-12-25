@@ -210,6 +210,35 @@ def t_headless_idle_frame_is_paced_and_busy_frame_is_not():
           "the frame loop of the game sleeps by SleepMs")
 
 
+def t_a_headless_game_finishes_a_gravship_flight():
+    """The flight itself needs the engine (seen live, see the page). Here: the three waits that a headless game never ends are
+    answered in the code, and the check goes red on the code without one of them."""
+    folder = os.environ.get("RM_COMPANION_SRC") or os.path.join(UTILS, "..", "bridgetools", "JawaBench.BridgeTools")
+    grav, head = (_text(os.path.join(folder, n)) for n in ("JawaBenchGravshipTools.cs", "JawaBenchHeadless.cs"))
+    lands = grav[grav.find('"jawa/gravship_land"'):]
+
+    def order(text, *marks):
+        at = [text.find(m) for m in marks]
+        return -1 not in at and at == sorted(at)
+
+    def faults(grav, head, lands):
+        leave = grav[grav.find("private static string LeaveWithNoPicture()"):grav.find("private static string GravshipLaunchBlockedReason()")]
+        return [n for n, ok in (
+            ("take-off", "bool noPicture = skipCutscene || JawaBenchHeadless.Headless;" in grav and order(
+                grav, "Find.GravshipController.InitiateTakeoff(engine, target);", "try { stuck = LeaveWithNoPicture(); }")
+                and order(leave, "hooks.Remove(camera);", "GravshipUtility.GenerateGravship(engine)", "ended.Invoke(ctrl, null);")),
+            ("rooms", order(leave, "TryRebuildDirtyRegionsAndRooms();", "?.RebuildData();")),
+            ("new map", order(head, "if (!Headless) return;", "CurrentEvent?.GetValue(null)", "_drawn?.SetValue(waits, true);")),
+            ("standing map", "var marker = PendingLandingMarker(out var markerMap);" in lands
+                and "if (!marker.Spawned) GenSpawn.Spawn(marker, targetPos, markerMap);" in lands)) if not ok]
+    check(faults(grav, head, lands) == [], "the companion answers each wait of a headless flight", faults(grav, head, lands))
+    for name, g, h, l in (("take-off", grav.replace("skipCutscene || JawaBenchHeadless.Headless", "skipCutscene"), head, lands),
+                          ("rooms", grav.replace("from.regionAndRoomUpdater.TryRebuildDirtyRegionsAndRooms();", ""), head, lands),
+                          ("new map", grav, head.replace("_drawn?.SetValue(waits, true);", ""), lands),
+                          ("standing map", grav, head, lands.replace("if (!marker.Spawned) GenSpawn", "GenSpawn"))):
+        check(faults(g, h, l) == [name], "without its %s answer the check is red" % name, faults(g, h, l))
+
+
 def _text(path):
     with open(path, encoding="utf-8") as fh:
         return fh.read()
@@ -222,7 +251,8 @@ def main():
               t_a_headless_start_has_the_engine_switch_and_no_window_switch,
               t_a_headless_start_puts_off_the_autosave,
               t_a_picture_call_to_a_headless_game_is_refused_by_name,
-              t_headless_idle_frame_is_paced_and_busy_frame_is_not):
+              t_headless_idle_frame_is_paced_and_busy_frame_is_not,
+              t_a_headless_game_finishes_a_gravship_flight):
         print("== " + f.__name__[2:])
         try:
             f()

@@ -113,6 +113,7 @@ jawa/glow_at
 jawa/grant_ability
 jawa/grant_xp
 jawa/gravship_land
+jawa/gravship_landing_check
 jawa/gravship_launch
 jawa/gravship_launch_check
 jawa/gravship_status
