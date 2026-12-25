@@ -61,7 +61,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - A droid is captured by hand and up close with a data spike. A spike is used up, and is made for one faction's droids by destroying a damaged head of that faction. [DWORDS:60]
 - No precise electronic attack exists: droids are hardened against signals from outside. [DROIDS:88-90]
-- The restraining bolt is a great matter. It ends rebellion, forces obedience, stops the droid's social life, takes away the gains of its experience, and depresses those near it. [DWORDS:57]
+- The restraining bolt is a great matter. It ends rebellion, stops the droid's social life, takes away the gains of its experience, and depresses those near it. [DWORDS:57]
+- A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]
+- Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]
 - A sapient droid builds resentment under a bolt, and the resentment stays when the bolt comes off: it rebels at once. Droids take bolts off each other in a rebellion, and damage in battle can knock one off. [DWORDS:57]
 - Every bolt costs goodwill with the Free Droid Enclaves, whoever's droid wears it. [DWORDS:102]
 - Poison, frostbite and ordinary heat do nothing to a droid. Ion and stun hurt it badly. [DROIDS:101]
@@ -83,7 +85,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
 - Mindless is never how a droid is made. It is a reduced state that comes from damage, from hacking or from a deeply restrictive restraining bolt: such a droid does only low work and needs no rest, no recreation and no morale. [VERBS:20]
 - A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows "a nasty oscillating blue/red coloration". [WALKB:4]
-- Droids are not "more colonists that look funny". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. A bolted droid simply works, because it is enslaved. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: "a distinctly different kind of intelligence, differently aligned and interested." [WALKC:3]
+- Droids are not "more colonists that look funny". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: "a distinctly different kind of intelligence, differently aligned and interested." [WALKC:3]
 - Droid repair is to be as deep as medicine is for people, and more intuitive and fun. A Jawa skilled at droid work offers the few things that plainly should be done (fit a limb to an empty socket, swap in a simply better part), the full controls stay for detail, and the player can silence the offers for a few days. [WALKD:3]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)

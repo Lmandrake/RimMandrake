@@ -530,12 +530,48 @@
    }
   },
   {
-   "statement": "The restraining bolt is a great matter. It ends rebellion, forces obedience, stops the droid's social life, takes away the gains of its experience, and depresses those near it. [DWORDS:57]",
+   "statement": "The restraining bolt is a great matter. It ends rebellion, stops the droid's social life, takes away the gains of its experience, and depresses those near it. [DWORDS:57]",
    "sources": {
     "DWORDS:57": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- Bolt: \"This is a big deal to the game. Should be seen as slavery by the free droid nation, isn't really protected by the ethics of others much. Should absolutely quell rebellion, force obedience, prevents socialization and social skills, and radiates a debuff because they're depressing to be around. Also builds up a resentment in sapient droids that remains when removed, leading to instant rebellion once removed. Droids remove them from each other during rebellion if they have the appendages. May be damaged in battle and thus freed that way too. A deeply resentful droid may even just turn plain hostile in a violent mental break. also disables all idiosyncratic benefits from experience or birth.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A bolt does not give a colonist's control: a bolted droid has no Work tab, no draft and no right-click orders. A Jawa who carries the caller and stands within about 25 cells can only tell it to halt, to come, or to go to a post and work or guard there. [DROIDWORKSANSWERS:16-18] [DROIDWORKSANSWERS:47] [DROIDWORKSANSWERS:51]",
+   "sources": {
+    "DROIDWORKSANSWERS:16-18": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "\"I really like what you created in The minds of droids document. You asked about the Bolt making it \"just like a colonist, like you didn't want.\" And I agree. I should not have said that. Please provide alternatives to what a Bolt really does. And specifically include in the Minds of droids why they misbehave, why they get distracted, the kinds of personalities typical in different models, etc. that is what makes Star Wars droids so unique: their personalities appear as large as their duties, no matter what you do, and that is what a Bolt steals from them.\"",
+      "",
+      "What follows from it (the Conductor's reading, not his words): a bolt does NOT give a colonist's control; every older line that a bolted droid takes every click, the draft and the Work tab is void. The base plan is MINDS_DEEP.md, which he likes. What replaces the bolt's effect is open until he picks."
+     ]
+    },
+    "DROIDWORKSANSWERS:47": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- WHAT CAN YOU TELL A BOLTED DROID TO DO. Picked: \"Stop, come and post\": a Jawa with the caller says Halt, Come or Post (\"go there and work or guard\"). The caller reaches about 25 cells, not the whole map, so a Jawa must stay near. The goal the card named: droids are stock, easy to herd and sell, in neat rows at a sale."
+     ]
+    },
+    "DROIDWORKSANSWERS:51": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "Unchanged: no Work tab, no draft, no right-click orders; bitter, and after about 12 days it turns on the clan when the bolt comes off."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Left alone, a bolted droid does its own built-in job, hauling and cleaning, nearest first and a little slowly, with no judgment and no gifts. A simple droid gains little from a bolt. [DROIDWORKSANSWERS:48]",
+   "sources": {
+    "DROIDWORKSANSWERS:48": {
+     "file": "/home/mandrake/hansolo/concepts/Droidworks/ANSWERS.md",
+     "text": [
+      "- WHAT WORK DOES IT DO. Picked: \"Its own plain work\": its built-in job plus hauling and cleaning, nearest first, a little slow, with no judgment and no gifts. A simple droid gains little from a bolt."
      ]
     }
    }
@@ -763,7 +799,7 @@
    }
   },
   {
-   "statement": "Droids are not \"more colonists that look funny\". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. A bolted droid simply works, because it is enslaved. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: \"a distinctly different kind of intelligence, differently aligned and interested.\" [WALKC:3]",
+   "statement": "Droids are not \"more colonists that look funny\". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: \"a distinctly different kind of intelligence, differently aligned and interested.\" [WALKC:3]",
    "sources": {
     "WALKC:3": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md",
