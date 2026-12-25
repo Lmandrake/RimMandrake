@@ -131,6 +131,9 @@
       </lifeStageAges>
     </race>
     <tradeTags><li>AnimalCommon</li></tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><height>0.3</height></li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -534,6 +537,9 @@
       </lifeStageAges>
     </race>
     <tradeTags><li>AnimalCommon</li></tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><height>0.45</height></li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

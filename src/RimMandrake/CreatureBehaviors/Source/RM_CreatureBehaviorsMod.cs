@@ -328,6 +328,9 @@ namespace RimMandrake.CreatureBehaviors
     //      (LONGSHADE_SHEET_STRUCTURAL_RULINGS_1). Off: a race carrying
     //      RM_SandBuriedGraphicExtension draws its ordinary body on sand like any
     //      vanilla animal; purely visual, no behaviour depends on it.
+    //  48. floatEnabled / floatStrength — RM_Floating.cs. Off: a race carrying
+    //      RM_FloatExtension is drawn on its cell with the game's own shadow. The
+    //      dial scales the bob, the drift and the tilt, never the height. Purely visual.
     //  48. perceivedBeautyEnabled / perceivedBeautyMultiplier — RM_PerceivedBeautyPatches.cs
     //      (OLLOPOM_OUTDOOR_BEAUTY). A race carrying RM_PerceivedBeautyExtension adds its beautyOutdoors
     //      (× the multiplier) to its own cell's beauty while that cell is psychologically outdoors. Off: no
@@ -519,6 +522,8 @@ namespace RimMandrake.CreatureBehaviors
         public static bool tracksEnabled = true;
         public static bool rollTracksEnabled = true;
         public static bool sandBuriedGraphicEnabled = true;
+        public static bool floatEnabled = true;
+        public static float floatStrength = 1f;
         // RM_CompSandSwimActs.cs (0.3.4). Off: a body in the sand ends in a level line with the heap in front, as before.
         public static bool sandEdgeEnabled = true;
         // OLLOPOM_OUTDOOR_BEAUTY — RM_PerceivedBeautyPatches.cs. Off: creatures add nothing to perceived beauty (vanilla).
@@ -768,6 +773,8 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref tracksEnabled, "tracksEnabled", true);
             Scribe_Values.Look(ref rollTracksEnabled, "rollTracksEnabled", true);
             Scribe_Values.Look(ref sandBuriedGraphicEnabled, "sandBuriedGraphicEnabled", true);
+            Scribe_Values.Look(ref floatEnabled, "floatEnabled", true);
+            Scribe_Values.Look(ref floatStrength, "floatStrength", 1f);
             Scribe_Values.Look(ref sandEdgeEnabled, "sandEdgeEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyEnabled, "perceivedBeautyEnabled", true);
             Scribe_Values.Look(ref perceivedBeautyMultiplier, "perceivedBeautyMultiplier", 1f);
@@ -1369,6 +1376,19 @@ namespace RimMandrake.CreatureBehaviors
                 list.CheckboxLabeled("Half-buried-in-sand graphics", ref sandBuriedGraphicEnabled,
                     "Sand burrowers (thraia, drazzik) draw their half-buried art while resting on loose sand. "
                   + "Off: they draw their ordinary body there. Purely visual.");
+                list.GapLine();
+            }
+            if (Group(list, "Floating creatures", new[] { "floatEnabled", "floatStrength" }, new[] { "FloatExtension" }))
+            {
+                list.CheckboxLabeled("Floating creatures drift and bob", ref floatEnabled,
+                    "Creatures held up by gas, by water or by open space hang above the ground, bob and drift slowly, each in its "
+                  + "own time, over a soft shadow. One that is downed or killed sinks to the ground. Off: they are drawn standing on "
+                  + "the ground like any animal. Purely visual.");
+                if (floatEnabled)
+                {
+                    list.Label("  How far they move: " + floatStrength.ToStringPercent() + " (0%: they hang still)");
+                    floatStrength = Mathf.Round(list.Slider(floatStrength, 0f, 2f) * 20f) / 20f;
+                }
                 list.GapLine();
             }
             if (Group(list, "Pretty creatures outdoors", new[] { "perceivedBeautyEnabled", "perceivedBeautyMultiplier" }, new[] { "PerceivedBeauty" }))

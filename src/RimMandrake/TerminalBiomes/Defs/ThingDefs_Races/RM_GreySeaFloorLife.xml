@@ -374,6 +374,9 @@
       </lifeStageAges>
     </race>
     <tradeTags><li>AnimalUncommon</li></tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><height>0.12</height><tilt>8</tilt></li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

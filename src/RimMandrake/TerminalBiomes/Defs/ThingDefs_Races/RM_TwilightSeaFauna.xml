@@ -187,6 +187,9 @@
     <tradeTags>
       <li>AnimalFighter</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><bob>0.04</bob></li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -368,6 +371,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium></li>
+    </modExtensions>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

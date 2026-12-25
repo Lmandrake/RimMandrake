@@ -75,6 +75,10 @@
     <layerWhitelist>
       <li>RM_SeabedLayer</li>
     </layerWhitelist>
+    <!-- Water lies over this ground, so what floats in water floats here (Creature Behaviors, RM_Floating.cs). -->
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_UnderwaterMapExtension" MayRequire="mandrake.rm.creaturebehaviors" />
+    </modExtensions>
   </BiomeDef>
 
   <BiomeDef ParentName="RM_SeabedBiomeBase">

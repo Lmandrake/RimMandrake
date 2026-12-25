@@ -20,6 +20,7 @@
     <label>drifter</label>
     <description>A head-sized bladder of pale blue skin drifting a hand's breadth above the floor, a heavy yellow slosh settled in its lower third and a fringe of threads hanging beneath. It floats on methane and grazes the light off glow-fungi, glowing faintly itself. Killed with a blade it collapses into a harmless sac of fuel; killed by fire, a spark or a hot bullet, it goes up.</description>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension"><medium>Air</medium><height>0.18</height><bob>0.07</bob></li>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
     </modExtensions>
     <statBases>
@@ -218,6 +219,7 @@
     <label>galuush</label>
     <description>A sun hung under the mountain: one vast bladder of skin so thin the yellow inside is the whole picture, a slow-turning core of hydrocarbon fluid brightest at its heart, crowned underneath with soft filaments that stir in no wind. It hangs in its chamber and almost never moves, lighting the whole hall blue-gold, and everything in the Deep that is drawn to light gathers beneath it. Killed cold it is a fortune in fuel. Killed hot, the chamber goes up with it.</description>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension"><medium>Air</medium><bob>0.05</bob><wander>0.03</wander><tilt>1</tilt></li>
       <li Class="RimMandrake.CreatureBehaviors.RM_HydrocarbonBloodExtension" />
     </modExtensions>
     <statBases>

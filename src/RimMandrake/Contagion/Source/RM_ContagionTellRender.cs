@@ -39,6 +39,34 @@ namespace RimMandrake.Contagion
         }
     }
 
+    // The gawpsack also drifts and bobs like every floating creature (Creature Behaviors, RM_Floating.cs), which lifts the
+    // whole body; the sink below lowers the body node inside that, so the two add up. This tells the float how far the
+    // body has settled, so the bobbing dies down while it sinks. By reflection: The Contagion does not need that DLL, and
+    // without it the sink works as before.
+    [StaticConstructorOnStartup]
+    public static class RM_ContagionFloatSettle
+    {
+        static RM_ContagionFloatSettle()
+        {
+            System.Reflection.MethodInfo set = GenTypes.GetTypeInAnyAssembly("RimMandrake.CreatureBehaviors.RM_Floating")?.GetMethod("SetSettler");
+            if (set == null) return;
+            System.Func<Pawn, float> settled = p => p.Spawned ? RM_ContagionTellRender.SinkFraction(p.Map) : 0f;
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (d.race?.renderTree?.root is RM_PawnRenderNodeProperties_TellSink || HasSink(d.race?.renderTree?.root))
+                    set.Invoke(null, new object[] { d, settled });
+            }
+        }
+
+        private static bool HasSink(PawnRenderNodeProperties node)
+        {
+            if (node?.children == null) return false;
+            foreach (PawnRenderNodeProperties c in node.children)
+                if (c is RM_PawnRenderNodeProperties_TellSink || HasSink(c)) return true;
+            return false;
+        }
+    }
+
     public class RM_PawnRenderNodeProperties_TellSink : PawnRenderNodeProperties
     {
         // How far the body drops, in cells, when fully settled.

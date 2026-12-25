@@ -51,6 +51,9 @@
     <Compile Include="RM_SilhouetteShade.cs" />
     <Compile Include="RM_SilhouetteMasks.cs" />
     <Compile Include="RM_PictureClick.cs" />
+    <!-- floating creatures: bob, drift, tilt and their shadow -->
+    <Compile Include="RM_FloatMotionMath.cs" />
+    <Compile Include="RM_Floating.cs" />
     <Compile Include="RM_AmbushJobPolicy.cs" />
     <Compile Include="RM_WorldStarsMath.cs" />
     <Compile Include="RM_WorldStarsPatch.cs" />

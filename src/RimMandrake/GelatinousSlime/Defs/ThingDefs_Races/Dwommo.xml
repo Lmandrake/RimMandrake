@@ -30,6 +30,7 @@
       <FilthRate>0</FilthRate>
     </statBases>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Air</medium></li>
       <li Class="RimMandrake.GelatinousSlime.SlimeResistantExtension" />
     </modExtensions>
     <tools>

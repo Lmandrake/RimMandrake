@@ -48,6 +48,7 @@
          shallow water; both are RM_Crowncarpet habitat, which is why Plants is
          listed below. -->
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_UnderwaterMapExtension" MayRequire="mandrake.rm.creaturebehaviors" />
       <li Class="RimMandrake.DivingInteraction.RM_SeaFloorBandsExtension">
         <baseTerrain>RM_SeaFloorGround</baseTerrain>
         <noiseFrequency>0.08</noiseFrequency>
@@ -124,6 +125,9 @@
       <li>RockChunks</li>
       <li>Fog</li>
     </genSteps>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_UnderwaterMapExtension" MayRequire="mandrake.rm.creaturebehaviors" />
+    </modExtensions>
   </MapGeneratorDef>
 
   <MapGeneratorDef>
@@ -160,6 +164,9 @@
       <li>RockChunks</li>
       <li>Fog</li>
     </genSteps>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_UnderwaterMapExtension" MayRequire="mandrake.rm.creaturebehaviors" />
+    </modExtensions>
   </MapGeneratorDef>
 
   <MapGeneratorDef>
@@ -215,6 +222,7 @@
          in pools the crew walks around; the GenStep's walkability pass keeps
          every walkable cell reachable. -->
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_UnderwaterMapExtension" MayRequire="mandrake.rm.creaturebehaviors" />
       <li Class="RimMandrake.DivingInteraction.RM_SeaFloorBandsExtension">
         <baseTerrain>RM_ChillIceBedrock</baseTerrain>
         <noiseFrequency>0.08</noiseFrequency>

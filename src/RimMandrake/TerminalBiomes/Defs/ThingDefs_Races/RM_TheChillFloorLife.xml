@@ -142,6 +142,7 @@
       <li>AnimalCommon</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium></li>
       <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
     </modExtensions>
   </ThingDef>
@@ -477,6 +478,7 @@
       <li>AnimalCommon</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><height>0.3</height><tilt>8</tilt></li>
       <li Class="RimMandrake.TerminalBiomes.RM_HydrocarbonLife" />
     </modExtensions>
   </ThingDef>

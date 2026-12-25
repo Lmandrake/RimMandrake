@@ -83,6 +83,7 @@
          across open sun. The pasture wins for a column drifter, as for the firehawk and the furnace-beast (a creature whose
          life is the heat). Vanilla heatstroke still applies. Test: TheForge/selftest_drifters_shade_dash.py. -->
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Air</medium></li>
       <li Class="RimMandrake.CreatureBehaviors.RM_SunDashExtension">
         <exempt>true</exempt>
       </li>

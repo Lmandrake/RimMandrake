@@ -178,6 +178,7 @@
       <li>AnimalCommon</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium></li>
       <!-- HAZARD_NATIVE_TAG_1: native to the Scald's steam, steam devils and boiling water exposure. The WATER half
            (RM_OrganicScaldNative) is separate and still required. -->
       <li Class="RimMandrake.EnvironmentalHazards.RM_HazardNativeExtension" MayRequire="mandrake.rm.biomes">
@@ -839,6 +840,7 @@
       <li>AnimalCommon</li>
     </tradeTags>
     <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension" MayRequire="mandrake.rm.creaturebehaviors"><medium>Water</medium><height>0.3</height></li>
       <!-- HAZARD_NATIVE_TAG_1: native to the Scald's steam, steam devils and boiling water exposure. The WATER half
            (RM_OrganicScaldNative) is separate and still required. -->
       <li Class="RimMandrake.EnvironmentalHazards.RM_HazardNativeExtension" MayRequire="mandrake.rm.biomes">

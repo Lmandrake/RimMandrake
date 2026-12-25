@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The floating motion, offline (RM_Floating.cs in the game). Plain net8.0: the production file RM_FloatMotionMath.cs is
+    compiled straight in and must stay free of Verse and Unity.
+    Run: python3 src/RimMandrake/Utils/selftest_float_motion.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeCreatureBehaviors.Float.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.CreatureBehaviors.FloatSelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\RM_FloatMotionMath.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

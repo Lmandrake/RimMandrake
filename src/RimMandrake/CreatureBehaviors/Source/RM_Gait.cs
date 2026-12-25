@@ -76,6 +76,7 @@ namespace RimMandrake.CreatureBehaviors
             RaceProperties rp = race.race;
             BodyDef body = rp?.body;
             RM_GaitSpec s = new RM_GaitSpec { kind = RM_GaitKind.Prints };
+            if (race.HasModExtension<RM_FloatExtension>()) { s.kind = RM_GaitKind.Hover; return s; }   // it touches nothing
             if (body == null) return s;
             int legs = 0, movers = 0, treads = 0, wheels = 0, bellies = 0, rings = 0;
             foreach (BodyPartRecord part in body.AllParts)

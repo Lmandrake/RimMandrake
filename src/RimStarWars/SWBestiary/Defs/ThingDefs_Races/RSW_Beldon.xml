@@ -171,6 +171,9 @@
       <li>AnimalFarm</li>
       <li>AnimalFighter</li>
     </tradeTags>
+    <modExtensions>
+      <li Class="RimMandrake.CreatureBehaviors.RM_FloatExtension"><medium>Air</medium></li>
+    </modExtensions>
   </ThingDef>
 <PawnKindDef ParentName="AnimalKindBase">
     <defName>RSW_Beldon</defName>
