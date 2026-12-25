@@ -1,0 +1,3 @@
+Five traps of code that compiles and does nothing, each read in the 1.7 source while reviewing Holdfasts: (1) an overridden DrawColor or DrawColorTwo that changes in play never shows, because Thing.Graphic caches the coloured graphic; call Notify_ColorChanged, DirtyMapMesh is not enough. (2) Scribe_Collections with LookMode.Reference fills the list only in ResolvingCrossRefs, so a list scribed through a local variable is lost. (3) A GameCondition of minutes with ForcedWeather leaves that weather for hours after it ends; draw it with SkyOverlays. (4) SandGrid.SetDepth forces 0 on Sand and SoftSand. (5) A thing that one blow destroys gets PostApplyDamage with a null Map; read what it belongs to in PreApplyDamage.
+item: NONE
+home: skills/rimworld-modding

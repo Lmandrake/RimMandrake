@@ -1,0 +1,3 @@
+A mod's Defs can be read against the real RimWorld 1.7 classes with no game and no load: 1.7's Assembly-CSharp.dll is a plain .NET 10 assembly (C:\Program Files (x86)\Steam\steamapps\common\RimWorld), so a net10.0 console program can load it and the mod's DLL by reflection and walk each XML element as DirectXmlToObject would (field exists, value parses, named def, class, picture and MayRequire id exist). Holdfasts (HanSolo concepts/AncientDangers/source, defcheck.sh, 13 s) found in 161 defs: wrong graphicClass for a borrowed texPath, a DefOf field with no def, and a MayRequire id of no mod, which would have been silent in the game.
+item: NONE
+home: skills/rimworld-modding
