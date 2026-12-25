@@ -1,0 +1,3 @@
+When one xenotype holds two genes with forcedHeadTypes (vanilla Furskin, Head_Gaunt and Jaw_Heavy each have them), the game picks ONE of the two at random for each pawn (Pawn_GeneTracker.Notify_GenesChanged, SelectGene; a xenogene wins over an endogene); the order in the gene list decides nothing. The Wookiee held Furskin and RSW_WookieeHead, so some Wookiees wore a plain furred human head. Use RSW_FurOwnHead for fur on a species with its own head; selftest_species_heads_own.py checks every xenotype.
+distinct: that lesson is about parts drawn twice; this one is about which HEAD the pawn gets, by lot
+home: skill rimworld-modding (xenotypes)
