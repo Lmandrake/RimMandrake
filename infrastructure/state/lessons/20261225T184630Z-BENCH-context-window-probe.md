@@ -1,0 +1,2 @@
+To read the context window that a settings value gives a Claude run, run 'claude -p "/context" --settings <json>': the Tokens line shows the window (39k / 400k), at no model turn. Run the command on the machine in question: on 2026-12-25 SteveDesktop's shared settings.json set no autoCompactWindow, so a run there read 400k with or without the flag, and only Archmagi (1m without the flag) showed that the flag took.
+home: skills/measuring-large-artifacts
