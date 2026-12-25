@@ -1,0 +1,1 @@
+A key in the Keys table of a Truestore page must be letters only: with [BIOME3:60] truestore_page.py show printed the statement with no source line under it; renamed to [THIRD:60] it printed the source. Seen 2026-12-24 on design/truestore/biome_warscar.md.
