@@ -36,6 +36,9 @@ check("our fur forces no head and does not fight the no-hair and no-beard genes"
       and [li.text for li in fur.findall("exclusionTags/li")] == ["Fur"])
 
 texts = [f.read_text(encoding="utf-8") for f in O.REPO.glob("src/RimStarWars/*/Defs/XenotypeDefs/*.xml")]
+for x, (drops, adds) in O.SWAPS.items():
+    t = next(t for t in texts if O.xenotype_block(t, x))
+    check(f"{x}: nothing draws over its painted head any more", O.swap(t, x, drops, adds) == (t, []))
 for sp, o in O.OWN.items():
     for x in o["xenotypes"]:
         t = next((t for t in texts if O.xenotype_block(t, x)), None)

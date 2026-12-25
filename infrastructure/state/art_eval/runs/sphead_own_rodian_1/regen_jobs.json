@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Rodian__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Rodian__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare hairless skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad, flat, matte painted value planes with soft, clearly visible bristle brushstrokes that follow the forms of the skull, cheeks, snout and jaw, with simplified detail, soft painted edges and an even flat matte finish. Value contrast carries the silhouette. The whole head, including eyes, lids and mouth, is painted with one consistent broad brush, each feature as a few simple shapes, with the same visible hand-painted texture in every view.\n\nThe head of a Rodian, a weathered, serious, realistic alien creature with an adult hunter's face. A long domed skull, taller than wide from the front, narrows through lean, hollowed cheeks into a heavy, thick conical snout with creased leathery folds, ending in a blunt, wrinkled, small puckered mouth. Heavy brow ridges sit over the eyes. Two huge, solid black, glossy domed eyes, set very wide at the sides of the skull, project clearly beyond the sides of the head and are by far the darkest part of it, each with one small soft highlight. Two short stalks, each ending in a cupped saucer-like dish, are a left and right pair rooted side by side on the top of the crown. A low crest of small fleshy spines runs between and behind the stalks. Thick pointed ears sit low below the stalks and sweep back close to the skull. The pebbled skin is suggested by a few loosely dabbed bumps and short ridges of varied size on the crown and brow, with wide areas of quiet brushed paint between them; the snout is smoother, with broad creases.\n\nViews of the same head. Front view, eyes toward the viewer: the long skull, the two eye domes bulging out past both sides as the widest part of the face, the heavy snout pointing toward the viewer and down over the lower face, the two stalks symmetrical left and right on the crown. Side view in true profile: the long dome sloping into the thick tapering snout, the near eye dome bulging forward past the line of the forehead, the far stalk standing closely behind the near stalk and mostly overlapped by it, both rising from the highest point of the dome at the same front-to-back position as in the front and rear views, the spine crest running back from between them. Rear view, seen from behind: the broad back of the domed skull painted in large brushed planes, the two stalks symmetrical left and right, the spine crest down the middle, the swept-back ears, and the outermost edge of each black eye dome showing past the sides of the skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: STYLE_OFF, STYLE_CARTOON, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_own_rodian_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Rodian/Rodian_Head"
+ }
+]

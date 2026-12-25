@@ -3,12 +3,12 @@
 
 Art direction: ~/hansolo/concepts/Faces/HUMAN_ART.md. Look: the near-human alien heads of species_heads_redraw.py.
 
-    human_heads.py list                                  the parts of the first set, and the views of each
+    human_heads.py list                                  the parts (first set here, the second in human_heads_more.py) and their views
     human_heads.py file KIND [KEY...] --round N [--views V...] [--fix "text"] [--dry-run]
                                                          file the parts' jobs in the art queue on Archmagi
     human_heads.py status KIND [KEY...] --round N        each job: pending | active | done | failed | absent
     human_heads.py fetch  KIND [KEY...] --round N        copy the finished renders here (DATA/renders/)
-    human_heads.py sheet DIR                             pictures of dressed people wearing the built parts, and the texture
+    human_heads.py sheet DIR                             the first set: pictures of dressed people wearing the built parts, and the texture
                                                          manifest DIR/manifest.json for art_sheet.py --textures, and
                                                          DIR/questions.json for sheet_to_artifact.py --questions
     human_heads.py build [--rounds KEY[_VIEW]=N...]              heads: grey + fitted to the vanilla skull; layers: cut out of the
@@ -32,6 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import human_heads_more as MORE  # noqa: E402
 import species_heads_redraw as SH  # noqa: E402  (the queue's ssh route, greyscale and level helpers)
 
 ITEM = "RIMMANDRAKE_PAINT_HUMAN_HEADS_HAIR_BEARDS_MAKEUP_FIRST_SET"
@@ -140,6 +141,9 @@ MAKEUP = {
         east="clan paint: three broad finger-drawn stripes on the cheek, exactly upright and parallel, from under the eye to the jaw, and the edge "
              "of one broad stripe that runs down the forehead and the ridge of the nose.")),
 }
+FIRST_SET = {"head": list(HEADS), "hair": list(HAIR), "beard": list(BEARD), "makeup": list(MAKEUP)}   # the parts of his first sheet
+for _first, _more in ((HEADS, MORE.HEADS), (HAIR, MORE.HAIR), (BEARD, MORE.BEARD), (MAKEUP, MORE.MAKEUP)):
+    _first.update(_more)
 KINDS = {"head": HEADS, "hair": HAIR, "beard": BEARD, "makeup": MAKEUP}
 
 
@@ -171,7 +175,7 @@ def rows_for(kind: str, key: str, rnd: int, head_round: int = 1, fix: str = "") 
     """The art-queue rows of one part. A head is one row (east master, south and north derived from it); a layer is one row
     for each view, an edit of its base head's render in that view."""
     base = dict(rimflow_item_id=ITEM, canvas_w=CANVAS, canvas_h=CANVAS, background="transparent", biome_neutral=True,
-                no_subject=NO_SUBJECT, drawsize=1.5, priority=20,
+                no_subject=NO_SUBJECT, drawsize=1.5, priority=40,
                 oversize_reason="a head layer draws on the 1.5-cell head mesh; the shipped species heads are 512 px")
     tail = (" " + fix) if fix else ""
     if kind == "head":
@@ -568,7 +572,7 @@ def cmd_sheet(a) -> int:
     alien_skin = (150, 170, 90)
     alien = {v: person(v, tint(Image.open(f"{ALIEN}_{v}.png"), alien_skin), "Male", "vest_scout", alien_skin)
              for v in ("south", "east", "north")}
-    crowd = {v: save(f"together_{v}", grid([alien[v]] + [wearing("head", h, v, c) for h, c in zip(HEADS, (2, 0, 3, 1))]))
+    crowd = {v: save(f"together_{v}", grid([alien[v]] + [wearing("head", h, v, c) for h, c in zip(FIRST_SET["head"], (2, 0, 3, 1))]))
              for v in ("south", "east", "north")}
     source = "painted for this set"
 
@@ -587,11 +591,11 @@ def cmd_sheet(a) -> int:
                           dict(label="No, change the style", look="Say in the box what to change.",
                                members={"HumanSet_Together": "redo"})])]
     names = {"head": "HEAD", "hair": "HAIR", "beard": "BEARD", "makeup": "MAKEUP"}
-    for kind, key in parts("all"):
+    for kind, key in ((k, x) for k, xs in FIRST_SET.items() for x in xs):
         faces = {v: save(f"{key}_{v}", wearing(kind, key, v, 2)) for v in VIEWS[kind]}
         refs = [(save(f"{key}_colours", grid([wearing(kind, key, "south", c) for c in range(len(COLOURS))])),
                  "The same picture in five skin and hair colours")]
-        others = [h for h in HEADS if kind in ("hair", "beard") and h != KINDS[kind][key].get("base") and (
+        others = [h for h in FIRST_SET["head"] if kind in ("hair", "beard") and h != KINDS[kind][key].get("base") and (
             kind == "hair" or HEADS[h]["gender"] == "Male")]
         if others:
             refs.append((save(f"{key}_others", grid([wearing(kind, key, "south", c, h) for c, h in enumerate(others)])),

@@ -311,7 +311,7 @@ VARIANT = {
     "Twilek": {"Normal": "The lekku are smooth and evenly toned.",
                "Striped": "The lekku carry soft, irregular, darker mottled blotches (never regular bands)."},
 }
-SPECIES.update({k: dict(canon=o["canon"], ref=o["ref"], text=o["text"]) for k, o in OWN.OWN.items()})
+SPECIES.update({k: dict(canon=o["canon"], ref=o["ref"], text=o["text"] + OWN.LOOK) for k, o in OWN.OWN.items()})
 VARIANT.update(OWN.VARIANT)
 # a montral facing drawn fresh: the donor's outlined silhouette is guidance only; `spec` registers the render onto the
 # donor's footprint (the reskin validator measures the donor's black outline as part of its width, so an outline-free
@@ -339,6 +339,7 @@ FRESH_ATTACHMENT = {
 PAINTED_PARTS = {
     "Bothan": {"RSW_RimMandrakeBothan": ("Outland_ElvenEars",)},
     "Cathar": {"RSW_RimMandrakeCathar": ("Ears_Pointed",)},
+    "Gungan": {"RSW_RimMandrakeGungan": ("RSW_GunganEars",)},
     "Selkath": {"RSW_RimMandrakeSelkath": ("RSW_Beard_fishmouth",)},
     "Sith": {"RSW_RimMandrakeSithKissai": ("RSW_Beard_chintendril",),
              "RSW_RimMandrakeSithMassassi": ("Outland_FaceTendrils",)},
@@ -648,7 +649,7 @@ def judge_fix(run: str, subject: str) -> str:
 def row_for(s: dict, rnd: int, from_run: str | None, fix: str = "") -> dict:
     sp = SPECIES[s["species"]]
     row = dict(id=job_base(s, rnd), rimflow_item_id=ITEM, prompt=prompt_for(s), canvas_w=CANVAS, canvas_h=CANVAS,
-               facings=list(FACINGS), priority=30, background="transparent", target_def=s["target_def"],
+               facings=list(FACINGS), priority=20, background="transparent", target_def=s["target_def"],
                target_texpath=s["tex"], install_to=f"{MOD}/Textures/{s['tex']}_{{facing}}.png",
                biome_neutral=True, drawsize=1.0,
                oversize_reason="a head texture draws on the 1.5-cell head mesh; the shipped species heads are 512 px",

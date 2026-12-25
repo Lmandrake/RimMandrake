@@ -28,15 +28,18 @@ GENE_DEFS = REPO / MOD / "Defs/GeneDefs/RSW_OwnHeads.xml"
 FACINGS = ("south", "east", "north")
 X = "RSW_RimMandrake"
 MF = {"Male": "Male", "Female": "Female"}
+# The first Rodian came back as a toy with every scale drawn (STYLE_CARTOON, STYLE_OFF): said in every prompt since.
+LOOK = (" A weathered, serious, lifelike adult creature, never a toy, a doll or a baby: pebbles, wrinkles, scales and fur are a few loosely "
+        "dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.")
 FUR = "RSW_FurOwnHead"      # vanilla Furskin without its heads: two genes that force a head are drawn by lot, pawn by pawn
 
 OWN = {
     "Rodian": dict(canon="rodian", ref="wookieepedia_officer_mando.jpg", heads={"Head": "None"}, xenotypes=(X + "Rodian",),
         drops=("RSW_Headbone_rodian", "RSW_Eyes_Big", "Outland_BaldMale", "Outland_DistinctCheekbones", "Outland_LongMouth",
                "Outland_Ears_Curved"), adds=("Hair_BaldOnly", "Ears_Human"), text=(
-        "The head of a Rodian: a domed skull that tapers forward into a short conical snout ending in a small puckered, "
+        "The head of a Rodian: a long domed skull, taller than wide, with lean cheeks, that tapers forward into a heavy, creased, conical snout ending in a small puckered, "
         "pursed mouth; two very large, glossy, solid black, domed eyes that bulge past the outline of the skull, by far the "
-        "darkest part of the head, each with one soft highlight; two short stalks on top of the head, each ending in a "
+        "darkest part of the head, each with one soft highlight, set so wide that in the front view they are the widest part of the face; two short stalks on top of the head, each ending in a "
         "cupped saucer-like dish; a low crest of small fleshy spines between and behind the stalks; pointed ears swept back "
         "at the sides, below the stalks; the skin densely pebbled and ridged over the skull, smoother on the snout. No hair.")),
     "Gamorrean": dict(canon="gamorrean", ref="wookieepedia_guard_fullbody.jpg", heads={"Head": "None"},
@@ -161,6 +164,16 @@ VARIANT = {
 }
 
 
+# Species whose painted head is installed already, and the genes that drew over it or kept it off: {xenotype: (drop, add)}.
+SWAPS = {
+    X + "Wookiee": (("Furskin",), (FUR,)),
+    # his picked Lasat has its own ridges, ears and whiskers; without a beard gene the game would draw a random human beard
+    X + "Lasat": (("RSW_FacialRidges_bumpy", "RSW_Beard_Chops"), ("Beard_NoBeardOnly",)),
+    # the third Sith caste wore a gaunt human head with parts; the painted Sith head of the other two has them painted in
+    X + "SithZ": (("RSW_FacialRidges_bumpy", "RSW_Beard_chintendril", "Head_Gaunt"), ("RSW_Head_Bone",)),
+}
+
+
 def subject(sp: str, var: str) -> str:
     return f"RSW_{sp}__{var}"
 
@@ -184,6 +197,16 @@ def installed(sp: str) -> bool:
 
 
 # ------------------------------------------------------------------------------------------------------- the defs
+MASK_PATCH = REPO / MOD / "Patches/RSW_KelDorPaintedMask.xml"
+MASK_PATCH_XML = """<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- WRITTEN BY src/RimMandrake/Utils/art/species_heads_own.py wire. The painted Kel Dor head wears its mask, so the mask of the
+       mask hediff is not drawn a second time over it. The hediff keeps its protection, its item and its surgery. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/HediffDef[defName="RSW_GeneHediff_keldormask"]/renderNodeProperties</xpath>
+  </Operation>
+</Patch>
+"""
 HEADER = ('<?xml version="1.0" encoding="utf-8"?>\n<Defs>\n  <!-- WRITTEN BY src/RimMandrake/Utils/art/species_heads_own.py '
           'wire: change the table there, not this file. -->\n')
 
@@ -216,20 +239,25 @@ def xenotype_block(text: str, name: str):
     return re.search(rf"<XenotypeDef>(?:(?!</XenotypeDef>).)*?<defName>{name}</defName>.*?</XenotypeDef>", text, re.S)
 
 
-def wire_xenotypes(text: str, sp: str, x: str) -> tuple[str, list[str]]:
-    """Xenotype `x` with the painted head's gene of `sp` and without the genes whose part it paints. Idempotent."""
+def swap(text: str, x: str, drops, adds) -> tuple[str, list[str]]:
+    """Xenotype `x` without the genes `drops` and with the genes `adds`. Idempotent."""
     m = xenotype_block(text, x)
     b, notes = m.group(0), []
-    for g in OWN[sp]["drops"]:
+    for g in drops:
         n = re.sub(rf"\n[ \t]*<li(?: [^>]*)?>{g}</li>", "", b)
         if n != b:
             notes.append(f"{x}: {g} dropped")
         b = n
-    for g in (gene_name(sp), *OWN[sp]["adds"]):
+    for g in adds:
         if f">{g}</li>" not in b:
             b = b.replace("<genes>", f"<genes>\n      <li>{g}</li>", 1)
             notes.append(f"{x}: {g} added")
     return text[:m.start()] + b + text[m.end():], notes
+
+
+def wire_xenotypes(text: str, sp: str, x: str) -> tuple[str, list[str]]:
+    """Xenotype `x` with the painted head's gene of `sp` and without the genes whose part it paints."""
+    return swap(text, x, OWN[sp]["drops"], (gene_name(sp), *OWN[sp]["adds"]))
 
 
 def label_of(text: str, sp: str) -> str:
@@ -238,15 +266,19 @@ def label_of(text: str, sp: str) -> str:
 
 
 def gene_changes() -> dict:
-    """{xenotype: (genes to drop, genes to add)} of every species whose painted heads are installed, for gen_races_mod.py: a
+    """{xenotype: (genes to drop, genes to add)} of every species whose painted head is installed, for gen_races_mod.py: a
     re-run of the generator keeps what `wire` did."""
-    return {x: (OWN[sp]["drops"], (gene_name(sp), *OWN[sp]["adds"])) for sp in OWN if installed(sp) for x in OWN[sp]["xenotypes"]}
+    return {**SWAPS, **{x: (OWN[sp]["drops"], (gene_name(sp), *OWN[sp]["adds"])) for sp in OWN if installed(sp) for x in OWN[sp]["xenotypes"]}}
 
 
 def cmd_wire(a) -> int:
     ready = [sp for sp in OWN if installed(sp)]
     texts = {f: f.read_text(encoding="utf-8") for f in sorted(REPO.glob("src/RimStarWars/*/Defs/XenotypeDefs/*.xml"))}
     new, notes, labels = dict(texts), [], {}
+    for x, (drops, adds) in SWAPS.items():
+        f = next(f for f, t in texts.items() if xenotype_block(t, x))
+        new[f], n = swap(new[f], x, drops, adds)
+        notes += n
     for sp in ready:
         for x in OWN[sp]["xenotypes"]:
             f = next((f for f, t in texts.items() if xenotype_block(t, x)), None)
@@ -255,13 +287,16 @@ def cmd_wire(a) -> int:
             labels.setdefault(sp, label_of(texts[f], sp))
             new[f], n = wire_xenotypes(new[f], sp, x)
             notes += n
-    new[HEAD_DEFS] = HEADER + "".join(head_xml(sp) for sp in ready) + "</Defs>\n"
-    new[GENE_DEFS] = HEADER + "".join(gene_xml(sp, labels[sp]) for sp in ready) + "</Defs>\n"
+    if ready:
+        new[HEAD_DEFS] = HEADER + "".join(head_xml(sp) for sp in ready) + "</Defs>\n"
+        new[GENE_DEFS] = HEADER + "".join(gene_xml(sp, labels[sp]) for sp in ready) + "</Defs>\n"
+    if "KelDor" in ready:
+        new[MASK_PATCH] = MASK_PATCH_XML
     print("\n".join(notes) or "every ready species already wears its own head")
     print(f"ready: {ready}\nwaiting for pictures: {[sp for sp in OWN if sp not in ready]}")
     if no_icon := [sp for sp in ready if not (TEX / f"{ICONS}/Gene_{sp}Head.png").is_file()]:
         raise SystemExit(f"no gene icon for {no_icon}: nothing wired")
-    if ready and not a.dry_run:
+    if not a.dry_run:
         for f, t in new.items():
             if t != texts.get(f):
                 f.write_text(t, encoding="utf-8")

@@ -760,7 +760,6 @@
       <li>RSW_GunganHead</li>
       <li>Body_Thin</li>
       <li>Outland_Skin_PaleBrown</li>
-      <li>RSW_GunganEars</li>
       <li>Outland_UnusualSpeech</li>
       <li>AptitudeStrong_Social</li>
       <li>AptitudePoor_Intellectual</li>
@@ -1132,9 +1131,8 @@
     <combatPowerFactor>1.399999976158142</combatPowerFactor>
     <nameMaker>RSW_KoTOR_NamerLasat</nameMaker>
     <genes>
-      <li>RSW_FacialRidges_bumpy</li>
+      <li>Beard_NoBeardOnly</li>
       <li>RSW_AbilityGene_JumpLegs</li>
-      <li>RSW_Beard_Chops</li>
       <li>RSW_BodySizeGene_bigger</li>
       <li>WoundHealing_Slow</li>
       <li>Superclotting</li>
@@ -1721,12 +1719,10 @@
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerPersonPureblood</nameMaker>
     <genes>
-      <li>RSW_FacialRidges_bumpy</li>
-      <li>RSW_Beard_chintendril</li>
+      <li>RSW_Head_Bone</li>
       <li>Aggression_Aggressive</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Head_Gaunt</li>
       <li>Body_Standard</li>
       <li>Outland_Skin_DeepOrange</li>
       <li>Skin_Orange</li>

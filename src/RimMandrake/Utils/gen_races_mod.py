@@ -49,6 +49,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
 import species_heads_own  # noqa: E402
+import species_icons  # noqa: E402
 from dump_manifest import dump_db          # noqa: E402
 from game_paths import DEF_DUMP, WORKSHOP  # noqa: E402
 
@@ -1364,13 +1365,12 @@ OWNER_NAMERS = {
     "RSW_RimMandrakeTaung": "RSW_NamerTaungInvented",
 }
 
-# The Wookiee had vanilla Furskin and its own head: both force a head, and the game draws one by lot for each pawn.
-OWNER_GENE_REMOVALS["RSW_RimMandrakeWookiee"] = ["Furskin"]
-OWNER_GENE_ADDITIONS["RSW_RimMandrakeWookiee"] = ["RSW_FurOwnHead"]
 # Species with a painted head of their own (art/species_heads_own.py): the genes whose part the head paints stay off.
 for _x, (_drops, _adds) in species_heads_own.gene_changes().items():
     OWNER_GENE_REMOVALS.setdefault(_x, []).extend(_drops)
     OWNER_GENE_ADDITIONS.setdefault(_x, []).extend(_adds)
+
+SPECIES_ICONS = species_icons.icon_paths()      # icons made from our own heads (art/species_icons.py)
 
 _SHIPPED_GENES = {}
 
@@ -1392,6 +1392,8 @@ def apply_owner_tables(els):
             for g in OWNER_GENE_ADDITIONS.get(dn, ()):
                 if g not in have:
                     ET.SubElement(gl, "li").text = g
+        if dn in SPECIES_ICONS and e.find("iconPath") is not None:
+            e.find("iconPath").text = SPECIES_ICONS[dn]
         nm = e.find("nameMaker")
         if nm is not None and nm.text == NAMER_DROPPED.get(dn):
             e.remove(nm)
