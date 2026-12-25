@@ -140,7 +140,10 @@ HanSolo runs meanwhile. Program: `linux-rimworld\tools\burn.py`; results: `linux
 - Disk: about 3 GB for each game, for good. 71 GB were free after the sixth.
 - Each virtual machine runs at a low priority (`renice 10`), so that the user's programs come first. It cost the games no speed.
 - The first start of a game makes its virtual machine and copies its files: 3 to 8 minutes from a game that is up on Nomad, 17 minutes
-  over the network. Each later start took 29 to 56 s.
+  over the network. Each later start took 29 to 69 s.
+- **The network was the slowest part of a deploy.** `ssh nomad` goes through a relay in another city: 1 to 2 MB/s, so 188 MB took
+  5 minutes. Since 2:35 PM the copies and the bridge calls go over the home network when it reaches Nomad: 50 MB/s, read from Archmagi.
+- **In real use,** at 4:02 PM five HanSolo runs held five of the games: the processor was 22% to 36% idle and nothing was swapped out.
 
 To add or remove one: a line in `game_names.HEADLESS`, then `python3 src/RimMandrake/Utils/nomad_game.py install <Game>`. Remove it with
 `colima delete -p <profile> --force --data` on Nomad and its folder in `instances\`.
