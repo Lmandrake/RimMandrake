@@ -1,0 +1,318 @@
+{
+ "judge_model": "picture_judge.py (Gemini first, then Claude); the exact model is in its call log",
+ "brief": "design/RimMandrake/art_judge_brief.md constraints for plants (B1, B1a, B2, B3, D4); G1 to G5 for grounds were written for this job",
+ "subject": "Greentide: five new small plants of the dark floor and five ground pictures, Dec 25",
+ "item": "RIMMANDRAKE_GREENTIDE_DARK_FLOOR_NEW_SMALL_UNDERGROWTH_PLANTS",
+ "pictures": "~/hansolo/runs/Greentide-20261222T175936Z/inbox/dark_floor_plants (HanSolo); sources in D:\\ClaudeWork\\art\\greentide-undergrowth-2026-12-25 (SteveDesktop)",
+ "maker_refusals": "Before the judge the maker refused and redrew: nurrow (tentacle tangle, then animal pelt), drellim (free-standing tree), sethril (pink, see-through), bare bank and soft silt (waves like churnmud), firm ground (orange, no litter), dark floor second try (no root net left).",
+ "after_drawing": "DarkFloor is a 35 % mix of the first drawing over the calm third one. SoftSilt and BareBank had their wide pale patches evened out by a wrapped low-pass, so that they do not repeat.",
+ "verdicts": [
+  {
+   "file": "RM_Drellim_a.png",
+   "installs_to": [
+    "Things/Plant/RM_Drellim/RM_Drellim_a.png"
+   ],
+   "size": "512x512",
+   "sha256": "f7639377014b1dd2a4273ee387bd87ea1480a791e1eae00026f7d0bd329d6aef",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Intertwined slate-blue fringed straps rise twice a person's height from a tiny pale root tuft with clean edges, no black outline, no leaf green, and clear silhouette separation across all three game zooms, though its worst flaw is that its hair-thin silver-blue cords and very small violet drops fade almost completely into the textured bark at the middle and far zooms.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Drellim_b.png",
+   "installs_to": [
+    "Things/Plant/RM_Drellim/RM_Drellim_b.png"
+   ],
+   "size": "512x512",
+   "sha256": "c87306be32c917a142460cb8ef622faa2fd8c321e035a34d88346012f12686ca",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Sweeping slate-blue fringed straps arch upward with a clean cut-out, painterly shading, no green, matching species and style to Drellim_a, and clearly visible violet drops on slack silver-blue cords that stay distinct from the ground and bark across zooms, though its worst flaw is that its widely splayed lower-right strap leans slightly more like a freestanding frond than a tight climber while its fine cords haze slightly into the bark at the farthest zoom.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Ghissel_a.png",
+   "installs_to": [
+    "Things/Plant/RM_Ghissel/RM_Ghissel_a.png"
+   ],
+   "size": "256x256",
+   "sha256": "6775efa4587a7dbf7f799a12a6c4e9a16d8c46881e7c056d7dd55c4c41d2652e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A clean, painterly sheaf of nine dark smoky fluted pipes topped with warm orange glowing buds that reads clearly apart from the dark floor at all zooms, though its worst flaw is the rigidly symmetrical candelabra arrangement and pointed vertical-slit buds that differ slightly from the horizontal openings of the other two variants.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Ghissel_b.png",
+   "installs_to": [
+    "Things/Plant/RM_Ghissel/RM_Ghissel_b.png"
+   ],
+   "size": "256x256",
+   "sha256": "8b3efc5b717bbf5f333ee59e0bcbe12b0eb1e2a8e7a462a0c4435893007b2676",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A natural, asymmetrical sheaf of nine smooth dark smoky pipes ending in rounded, horizontally glowing orange bulbs with a clean cut-out and no outline or green, though its worst flaw is that its smooth, very dark stems lack the fluting of the other variants and partially blend into the dark floor at the smaller zooms, leaving the glowing tips slightly detached.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Ghissel_c.png",
+   "installs_to": [
+    "Things/Plant/RM_Ghissel/RM_Ghissel_c.png"
+   ],
+   "size": "256x256",
+   "sha256": "5424a3e1c01f88657d487bb92ade5fcfe3c6c29e3b543a6a7067cea23c4e0fea",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A bold, painterly clump of sweeping ribbed smoky-purple pipes with wide warm orange glowing hoods that separates strongly from the dark floor at every zoom, though its worst flaw is that its thicker, brighter purple stems, blunt fleshy root stubs, and two disproportionately thin right-side shoots make it look noticeably chunkier and more lopsided than Ghissel_a and Ghissel_b.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_GreentideBareBank.png",
+   "installs_to": [
+    "Terrain/RM_Greentide/RM_GreentideBareBank.png"
+   ],
+   "size": "1024x1024",
+   "sha256": "a1b0186b51c69436bfa5c1650bf872cbd60b7ea66309b135b1656f1c944f694b",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Smooth, mid-dark grey-brown silt with fine, pawn-scaled branching drying cracks and subtle mottled sheen that reads clearly lighter than SoftSilt; its worst flaw is a very faint repeating rhythm of slightly paler sheen patches and crack clusters across the tiled area, though mild enough not to distract in play.",
+   "rounds": [
+    "KEEP",
+    "REDO",
+    "KEEP"
+   ],
+   "refusals": [
+    {
+     "violated": "G1",
+     "seen": "Clearly lighter gray-brown smooth wet silt with fine, well-scaled hairline drying cracks, but its bright pale sheen blotches repeat prominently in an obvious 3x2 grid across the tiled ground that a player would notice on open riverbanks."
+    }
+   ]
+  },
+  {
+   "file": "RM_GreentideBlackSand.png",
+   "installs_to": [
+    "Terrain/RM_Greentide/RM_GreentideBlackSand.png"
+   ],
+   "size": "1024x1024",
+   "sha256": "be812e41ce26bbfe06df78374d456f4b179105a644a5d252c2976fb77dcbc67a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Seamless dark charcoal fine sand with sparse tiny bright glints and soft diagonal ripples that keep the person easy to read, though its worst flaw is that the ripples run uniformly in one direction and look slightly broad beside the person.",
+   "rounds": [
+    "KEEP",
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_GreentideDarkFloor.png",
+   "installs_to": [
+    "Terrain/RM_Greentide/RM_GreentideDarkFloor.png"
+   ],
+   "size": "1024x1024",
+   "sha256": "6329bc7a5509769dcded77edd84894a0983e248e19a8cbcf92598852afd48451",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Near-black soil under a calm, well-scaled net of thin pale-brown roots that tiles cleanly without seams and leaves the person crisp, though its worst flaw is a noticeable bottom-left to top-right diagonal bias across most of the root strands.",
+   "rounds": [
+    "REDO",
+    "KEEP"
+   ],
+   "refusals": [
+    {
+     "violated": "G1, G3, G4",
+     "seen": "Dark soil is packed wall-to-wall with a dense, high-contrast tangle of diagonally aligned pale-brown roots rather than a loose net of small roots, making the ground too visually busy for plants and pawns while the prominent brighter root bundles and dark gaps noticeably repeat across the tiled view."
+    }
+   ]
+  },
+  {
+   "file": "RM_GreentideFirmGround.png",
+   "installs_to": [
+    "Terrain/RM_Greentide/RM_GreentideFirmGround.png"
+   ],
+   "size": "1024x1024",
+   "sha256": "65f68b3cbf6af3c27f9832a50ae7cf2191043ba970315d7d8947c7fce277abf5",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Dark brown earth densely covered in realistically scaled dead leaves with seamless tiling and good contrast behind the person, though its worst flaw is that the sparse pale root fibres are so thin and muted they nearly vanish at game scale.",
+   "rounds": [
+    "KEEP",
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_GreentideSoftSilt.png",
+   "installs_to": [
+    "Terrain/RM_Greentide/RM_GreentideSoftSilt.png"
+   ],
+   "size": "1024x1024",
+   "sha256": "20208bfa17b56bb57090df65ba5389cc9613e60077e3b8669d69ee11e9ba7b08",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Seamless, calm, evenly lit near-black fine silt with subtle mottling and tiny dark-brown and pale specks at proper scale beside the pawn, though its worst flaw is that the wet shine and leaf-rot flecks are so faint that the surface reads fairly flat and dry at game zoom.",
+   "rounds": [
+    "KEEP",
+    "KEEP",
+    "REDO",
+    "KEEP"
+   ],
+   "refusals": [
+    {
+     "violated": "G1",
+     "seen": "Very dark, near-black fine silt with subtle tiny dark flecks that stays calm behind the pawn, but the broad pale hazy sheen smudges repeat in an unmistakable grid of diagonal blotches across the tiled ground."
+    }
+   ]
+  },
+  {
+   "file": "RM_Nurrow_a.png",
+   "installs_to": [
+    "Things/Plant/RM_Nurrow/RM_Nurrow_a.png"
+   ],
+   "size": "256x256",
+   "sha256": "a22a86ad7fd720677ab9ccd576b92cd995af59c86cefcd2674edf9801a63a548",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A cleanly cut-out, low oval mat of wavy dove-grey and ash-lilac felted folds with no outline or green that stands clearly apart from the dark floor at all zooms, though its fine, closely packed ripples soften into a somewhat uniform mottled oval at the farthest zoom.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Nurrow_b.png",
+   "installs_to": [
+    "Things/Plant/RM_Nurrow/RM_Nurrow_b.png"
+   ],
+   "size": "256x256",
+   "sha256": "8a591b5c737ec9bd1dacbffbd01de71744d3fe5af1f66313585cb53c382fb709",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A lower, elongated irregular mat with broader sweeping ash-lilac and dove-grey waves that stays legible and cleanly separated from the dark ground across all three zooms, with its worst flaw being the three oversized glossy pale beads in its dimples that read slightly like tufted upholstery buttons up close.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Nurrow_c.png",
+   "installs_to": [
+    "Things/Plant/RM_Nurrow/RM_Nurrow_c.png"
+   ],
+   "size": "256x256",
+   "sha256": "1552ea422f0d578914456346f0b9a5f387f1901bf9ba9a902ac3d3255b885c93",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A cleanly cut-out, figure-eight double-lobed mat matching the other variants' soft felted ash-lilac and dove-grey brushwork and reading boldly on the dark floor at every zoom, though its plump rounded domes with paired dimple beads look slightly puffier and more like a pinched cushion than a flat ankle-low mat.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Pellisk_a.png",
+   "installs_to": [
+    "Things/Plant/RM_Pellisk/RM_Pellisk_a.png"
+   ],
+   "size": "256x256",
+   "sha256": "7dfa9d5918662132c391b13b742fd8014ca7579e039da66f61f097555051d140",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A clean, unoutlined dome-like clump of ten plump fleshy brick-red cups with pale pinkish rims and dark-cored throats on a small gnarled pale base that stands out clearly against the dark floor; its worst flaw is that having ten small, tightly packed cups makes it read slightly busy and granular at the farthest zoom, while the pale base looks more like fleshy tissue than a distinct piece of root.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Pellisk_b.png",
+   "installs_to": [
+    "Things/Plant/RM_Pellisk/RM_Pellisk_b.png"
+   ],
+   "size": "256x256",
+   "sha256": "a40ff0e5dc1f006b1838729564cb5764953459324d6b7992f27674159e5449b1",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A clean, unoutlined pyramidal clump of nine fleshy brick-red cups with wavy pale-pink rims and pale upper throats anchored around a larger central cup that pops cleanly off the dark floor at all zooms; its worst flaw is that the swirled pale-tan base looks like a fused fleshy holdfast rather than clearly reading as a separate piece of root.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Pellisk_c.png",
+   "installs_to": [
+    "Things/Plant/RM_Pellisk/RM_Pellisk_c.png"
+   ],
+   "size": "256x256",
+   "sha256": "ebf450e8a9a329eb8dad2f99e894583ef96485418f316b57c1616e0df90c0ed7",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A clean, unoutlined asymmetric clump of seven wider, ruffled fleshy brick-red cups with pale pinkish-cream throats and rims that reads as the boldest shapes of the three against the dark floor; its worst flaw is that its thinner, broadly flared rims drift slightly in proportion from Pellisk_a's chunky rolled lips, and its pale knobby base barely reads as a separate piece of root.",
+   "rounds": [
+    "KEEP"
+   ],
+   "refusals": []
+  },
+  {
+   "file": "RM_Sethril_a.png",
+   "installs_to": [
+    "Things/Plant/RM_Sethril/RM_Sethril_a.png"
+   ],
+   "size": "256x256",
+   "sha256": "d07423df70c601c213e0a428a154e18c43ef72b60dda23d50bc0f6f936184a44",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Six arching ghost-white stems with waxy nodding bells and faint ochre interiors read cleanly against the dark floor across all three zooms with no outline, halo, or green, though its overly neat, symmetrical 3-left/3-right fan arrangement and exposed tuft of pale rootlets at the base look slightly artificial.",
+   "rounds": [
+    "KEEP",
+    "REDO",
+    "KEEP"
+   ],
+   "refusals": [
+    {
+     "violated": "B3, B2",
+     "seen": "Its thick stems are covered head-to-toe in tiny overlapping scales with very small bells and a wide, tangled knot of exposed white roots at the base, making it look like a different species from Sethril_b and turn visually busy at game zoom instead of reading as bold nodding bells."
+    }
+   ]
+  },
+  {
+   "file": "RM_Sethril_b.png",
+   "installs_to": [
+    "Things/Plant/RM_Sethril/RM_Sethril_b.png"
+   ],
+   "size": "256x256",
+   "sha256": "f82da6654797252c3d644fa05923eb775ecd50c54de2d93549ee5c5c75b80b93",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Five bolder ghost-white arching stems with waxy nodding bells match Sethril_a in species and painterly style and stay crisp and readable at every zoom with a clean cut-out and no outline or green, though the small starburst of bare pale rootlets at the bottom makes the base look slightly uprooted on the dark soil.",
+   "rounds": [
+    "REDO",
+    "KEEP",
+    "KEEP"
+   ],
+   "refusals": [
+    {
+     "violated": "B3, Role",
+     "seen": "Its thick stems are tightly tiled in tiny rounded scales ending in scaly pinecone-like buds over a puffy, softly blurred swirling base, so it neither shows smooth waxy bells nor looks like the same species as Sethril_a."
+    }
+   ]
+  }
+ ]
+}
