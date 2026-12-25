@@ -207,17 +207,23 @@ def t_a_refused_launch_writes_no_mark():
     rc, out, calls, launched = _main(BASE + ["--direct", "take it", "--item", TICKET_ID], known={TICKET_ID}, router=shut)
     check(rc == 2 and not calls and not launched, "a router refusal marks no filed ticket mine", (rc, calls))
     snapshot = {"machines": {}, "accounts": {}, "lanes": {}, "waiting_policy": {"enabled": False}}
-    for holds, stops, reason in (
-        ({"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
-        ({}, lambda spec: "pipe off item:" + TICKET_ID if spec["item"] == TICKET_ID else None, "pipe off item:"),
+    for label, extra_args, known, holds, stops, reason in (
+        ("the filed ticket", ["--direct", "take it", "--item", TICKET_ID], {TICKET_ID},
+         {"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
+        ("the filed ticket", ["--direct", "take it", "--item", TICKET_ID], {TICKET_ID},
+         {}, lambda spec: "pipe off item:" + TICKET_ID if spec["item"] == TICKET_ID else None, "pipe off item:"),
+        ("a new direct line", ["--direct", "fix the smoke sign"], (),
+         {"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
+        ("a new direct line", ["--direct", "fix the smoke sign"], (),
+         {}, lambda spec: "pipe off mod:Pyrelands" if spec["mod"] == "Pyrelands" else None, "pipe off mod:Pyrelands"),
     ):
         rc, out, calls, launched = _main(
-            BASE + ["--direct", "take it", "--item", TICKET_ID, "--env", "RM_CONTROL_MOD=Pyrelands"],
-            known={TICKET_ID},
+            BASE + extra_args + ["--env", "RM_CONTROL_MOD=Pyrelands"],
+            known=known,
             router={"router_binds": True, "router_snapshot": snapshot, "holds": holds, "stops": stops},
         )
         check(rc == 2 and reason in out and not calls and not launched,
-              "%s refuses the filed ticket before any mark or start" % reason, (rc, calls, out[-200:]))
+              "%s refuses %s before any mark or start" % (reason, label), (rc, calls, out[-200:]))
     heavy = (lambda: {"cores": 2, "load1": 90.0, "load5": 90.0, "load15": 90.0})
     rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], load=heavy)
     # held, or queued for the dispatcher where a drain runs (hand_queue.QUEUED_RC = 3): either way no line, no start
