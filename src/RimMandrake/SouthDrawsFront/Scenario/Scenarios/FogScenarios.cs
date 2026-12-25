@@ -248,6 +248,23 @@ public static partial class Scenarios
             Check("... and is not touched over open ground", nowhere, "");
         }
 
+        {   // The rock is mined and its roof falls in with no change of the fog: only the light is drawn anew.
+            var g = new Grove().Rock(40, 60, 53, 60, false);
+            g.Tree(50, 50, 8f);
+            g.Frame();
+            int before = g.Over("relight", 50.3f, 55.3f);
+            for (int x = 40; x <= 60; x++)
+                for (int z = 53; z <= 60; z++)
+                {
+                    g.map.edificeGrid.InnerArray[z * 100 + x] = null;
+                    g.map.roofGrid.roofs[z * 100 + x] = null;
+                }
+            CrownsOverFog.LightPostfix(new Section { map = g.map, botLeft = new IntVec3(34, 0, 51) });
+            g.Frame();
+            int after = g.Over("relight", 50.3f, 55.3f);
+            Check("the rock beside the tree is mined away: in the same frame its light correction is gone", before == 1 && after == 0, before + " before, " + after + " after");
+        }
+
         {   // A roof the player built is no mountain, and a tree under the mountain's own roof keeps its shade.
             var g = new Grove();
             for (int x = 45; x <= 55; x++) for (int z = 53; z <= 57; z++) g.map.roofGrid.roofs[z * 100 + x] = new RoofDef();
