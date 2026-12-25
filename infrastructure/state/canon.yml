@@ -1883,8 +1883,32 @@ narrator:
     "The narrator was supposed to be male actually." Card picked the same day
     for the written lines: "Rewrite all without "you"". AMENDS the 2026-08-30
     entry: no Narrator line is in the second person and none says "I". A god
-    may still say "you" in his own voice. Voice rules:
+    may still say "you" in his own words (see gods_own_words_src for when he
+    has any). Voice rules:
     design/Jawa/narrator_corpus/narrator_frame.md section 1.
+  gods_own_words_ruled: true
+  gods_own_words_src: >
+    Owner, 2026-12-24, 9:59 PM PST, typed, verbatim (said.jsonl
+    S20261225T055912Z-27f1): "The Gods are described by the Narrator most of the
+    time. The actual Gods words are very rare and powerful when they occur, only
+    coming later when the Shrine is built to a high level of finess, investment,
+    and refinement/technology (such as holo statues)." NARROWS the card of
+    2026-08-30 that let the gods speak in every rite: until the Shrine is highly
+    built, the Narrator tells what the gods say, in a Council too.
+  moods_by_subject_ruled: true
+  moods_by_subject_src: >
+    Owner, same message, verbatim: "Letters will be spoken eventually, we
+    practice now with letters." And: "The Narrator is impartial of the Jawa's,
+    sometimes amused or perplexed by them when prosperous, and can become
+    frustrated with them when the colony is doing poorly or badly managed. He is
+    philosophical, wistful, and existential when he speaks of the ship and the
+    strange gods that walk the ship decks now. He is mournful when he describes
+    the whole of the planet's ancient past and ruins. He is unamused ranging to
+    disdainful when he considers the various planetary factions, clearly seeing
+    them as lacking in sophistication, influence, ethics, morality, influence,
+    currency... always something. He is like a king's butler forced to serve
+    commoners and doing so with great skill and attention, but his emotions
+    simply show through."
   names_for_the_jawas_ruled: true
   names_for_the_jawas_src: >
     Owner, 2026-12-23, typed, verbatim: "While I do like the new Narrator tone,

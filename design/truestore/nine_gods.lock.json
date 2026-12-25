@@ -18,19 +18,37 @@
    "changed": [
     "design/Jawa/divine_satiation_engine.md"
    ]
+  },
+  {
+   "at": "2026-12-25T06:46:07Z",
+   "changed": [
+    "design/RimMandrake/nine_voices_v1_lines.md"
+   ]
+  },
+  {
+   "at": "2026-12-25T06:46:25Z",
+   "changed": [
+    "design/RimMandrake/nine_voices_v1_lines.md"
+   ]
+  },
+  {
+   "at": "2026-12-25T06:49:22Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md"
+   ]
   }
  ],
  "statements": [
   {
-   "statement": "Nine small, jealous, practical gods for a people who live by hiding, hauling, haggling, repairing and leaving. All nine are male, as all Jawa are. Their names are locked. [GODS:754] [GODS:748-749]",
+   "statement": "Nine small, jealous, practical gods for a people who live by hiding, hauling, haggling, repairing and leaving. All nine are male, as all Jawa are. Their names are locked. [GODS:761] [GODS:755-756]",
    "sources": {
-    "GODS:754": {
+    "GODS:761": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "_The faith is a **secular-mechanically animist** polytheism: nine small, jealous, practical gods for a scavenger people who live by hiding, hauling, haggling, repairing, and leaving. None grant powers (no Force, no psycasts — §2.0 rules bind); each is a **belief that shapes behavior**, expressed through precepts (§2.2), rituals (§2.4), and roleplay. **All Jawa, and all nine gods, are male; the species reproduces by egg** (`Outland_EggLayer`, in-stack) — the pantheon is a brotherhood of male voices._"
      ]
     },
-    "GODS:748-749": {
+    "GODS:755-756": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "> superseded by `design/Jawa/worldbuilding/ideoligion/APPROVED.md`. **The god names",
@@ -40,9 +58,9 @@
    }
   },
   {
-   "statement": "None gives a power. Each is a belief that shapes what the clan does. [GODS:754]",
+   "statement": "None gives a power. Each is a belief that shapes what the clan does. [GODS:761]",
    "sources": {
-    "GODS:754": {
+    "GODS:761": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "_The faith is a **secular-mechanically animist** polytheism: nine small, jealous, practical gods for a scavenger people who live by hiding, hauling, haggling, repairing, and leaving. None grant powers (no Force, no psycasts — §2.0 rules bind); each is a **belief that shapes behavior**, expressed through precepts (§2.2), rituals (§2.4), and roleplay. **All Jawa, and all nine gods, are male; the species reproduces by egg** (`Outland_EggLayer`, in-stack) — the pantheon is a brotherhood of male voices._"
@@ -51,7 +69,7 @@
    }
   },
   {
-   "statement": "The gods came into the ship with the Jawa mind that was pressed onto its core, and they run there as persons. None of them is the ship or its voice, and none wants to merge with the others. [SHIP:18-22] [GODS:989-992] [SWORDS:53-55]",
+   "statement": "The gods came into the ship with the Jawa mind that was pressed onto its core, and they run there as persons. None of them is the ship or its voice, and none wants to merge with the others. [SHIP:18-22] [GODS:996-999] [SWORDS:53-55]",
    "sources": {
     "SHIP:18-22": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
@@ -63,7 +81,7 @@
       "the gods do not get left behind; they instantiate. And the ship fits them"
      ]
     },
-    "GODS:989-992": {
+    "GODS:996-999": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "Ohm is simply one of the nine: the living machine, lonely for his lost hands.",
@@ -122,21 +140,21 @@
    }
   },
   {
-   "statement": "**Ishko the Unmaskable**: hiding, ambush, patience, stillness. A pair of glowing orange eyes in the dark. Death unseen is the deepest hiding. He is pleased by cover, the shot from a distance, the closed door and the covered body. He wants the ship to lurk hidden in the dark for ever, raiding rarely and always returning. [GODS:760] [GODS:762] [GODS:764]",
+   "statement": "**Ishko the Unmaskable**: hiding, ambush, patience, stillness. A pair of glowing orange eyes in the dark. Death unseen is the deepest hiding. He is pleased by cover, the shot from a distance, the closed door and the covered body. He wants the ship to lurk hidden in the dark for ever, raiding rarely and always returning. [GODS:767] [GODS:769] [GODS:771]",
    "sources": {
-    "GODS:760": {
+    "GODS:767": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **hiding, ambush, patience, stillness, and outlasting**. Form: a pair of glowing orange eyes in the dark. He is the unmoving watcher — the one who holds, hides, and does not stir. His deepest facet is **death as the ultimate concealment**: a Jawa who dies *unseen*, or dies rather than be taken and exposed, has achieved the perfect hiding, for the grave is the deepest dark."
      ]
     },
-    "GODS:762": {
+    "GODS:769": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** stillness itself; ambush from cover and darkness; attrition-defense (close the doors, let the enemy wear themselves out and leave — the turtle never cracked); killing at a remove — the ranged shot, which hurts the enemy before he can reach you and keeps the hand unseen; the patient hunt (the still stalk, game brought home without farming); the covered body (the clan Revile nudity of any body part, are Never-Nudes, and mate only in total darkness); the patience to tame an animal (the still hand the beast learns to trust); a threat that passes the colony undetected. **Displeases him:** the uncovered Jawa; being caught in the open or surprised; open pitched battle; **melee — to fight hand-to-hand is to be dragged out of cover, into the open, seen and gripped** (the impious way to fight); the exposure of the surface, and worse of space, where there is no terrain to hide in. A new convert makes him faintly *nervous* — another mouth that now knows where the clan hides. _(He alone does not punish a skipped rite — refusing to come out and be looked at is, to him, righteous.)_"
      ]
     },
-    "GODS:764": {
+    "GODS:771": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **eternal hidden lurker** — stay in the dark-obscured terrain *forever*, growing in power and quietly defending, waiting for \"this business with the Jedi and Sith and Empire\" to blow over so it may one day leave on its own unnoticed terms. Not pure stasis: sortie for the occasional resource raid, then fly back into the terrifying darkness — move rarely, invisibly, and always *return to the dark*. Over time, terraform the dark itself into a home. _(Flavor tail, not a mechanical branch of this campaign: eventually a new dark-adapted Jawa subspecies split from the rest — a nod toward a possible follow-on genetic-modification campaign.)_"
@@ -145,21 +163,21 @@
    }
   },
   {
-   "statement": "**Ohm the All-Current**: the living machine, the spark that wakes a dead engine. He is lonely for his lost hands, the droids. He is pleased by droids brought online, research, and bold handling of machines, and displeased by timid hands. He wants a restored droid crew, and a new power of droids and Jawa together. [GODS:772] [GODS:774] [GODS:776]",
+   "statement": "**Ohm the All-Current**: the living machine, the spark that wakes a dead engine. He is lonely for his lost hands, the droids. He is pleased by droids brought online, research, and bold handling of machines, and displeased by timid hands. He wants a restored droid crew, and a new power of droids and Jawa together. [GODS:779] [GODS:781] [GODS:783]",
    "sources": {
-    "GODS:772": {
+    "GODS:779": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **the living machine** — the source of sentience in machinery, both servile and malevolent. Form: current in a wire; the spark that wakes a dead engine. He is **one of the nine resident in the ship** — no more its owner than the other eight, and not its voice: the ship's old mind is the non-egoic Narrator (`canon.yml` `narrator`), which believes nothing about itself and is no god. He is lonely for his lost hands — the droids that once served him — and presses the clan to bring them back."
      ]
     },
-    "GODS:774": {
+    "GODS:781": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** droids coming online and being incorporated; research completed; bold, commanding, dominant handling of technology (overclocking, daring repairs, risky machinery run without flinching); the machine revered and repaired. **Displeases him:** timid handling (which invites malfunction); droids lost or left offline; machines abandoned broken. He pushes the clan to *dare* with tech — the faith of courage-with-machines."
      ]
     },
-    "GODS:776": {
+    "GODS:783": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** a **restored droid crew returned to its glorious salvaging purpose** — rebuild the hands he lost, ally with the neutral droid faction, and build a new droid-and-Jawa power together."
@@ -168,21 +186,21 @@
    }
   },
   {
-   "statement": "**Oomo the Unspilled**: all the waters of the body, the family and its increase. A droplet that never falls. He is pleased by lovemaking, eggs, good food and care of the sick; he judges by whether the household grew. He wants the ship to be a safe breeding sanctuary on a watered tile, its chambers full of eggs. [GODS:784] [GODS:786] [GODS:788]",
+   "statement": "**Oomo the Unspilled**: all the waters of the body, the family and its increase. A droplet that never falls. He is pleased by lovemaking, eggs, good food and care of the sick; he judges by whether the household grew. He wants the ship to be a safe breeding sanctuary on a watered tile, its chambers full of eggs. [GODS:791] [GODS:793] [GODS:795]",
    "sources": {
-    "GODS:784": {
+    "GODS:791": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **all the body's waters and their passing** — drinking-water, thirst, rationing, and the moisture of life given and received. Form: a single trembling droplet that never falls; the mirage-pool that recedes. He reads the world through *the family growing*: waters held become life held. He is not a moral god — he judges by whether the household increased."
      ]
     },
-    "GODS:786": {
+    "GODS:793": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** sex and lovin' (\"the passing of waters between each other\" — the clan's prolific coupling is devotional to him, §4.3b); childbirth and pregnancy (his central joy); the body **nourished** — cooking, and above all fine or lavish food, is the family fed well; **tending the sick** (to care for a fouled body's waters is sacred nursing-work that earns his favor); water endured with disciplined rationing; standing on a heavily-watered tile; fertile, reproducing beasts; food gathered wherever it lies (he does not despise insect-meat — a harvested hive feeds the family like any other); taking on slaves *and* emancipating them into the clan (either way the household grows); the clan being dominant enough over other races to hold slaves at all, for *dominance is safety*. He is the **chief demander of the Jawa-slave-rescue imperative** (§4.3b): a Jawa under a non-Jawa master is kin torn from the family, and the clan is obligated to buy out or seize him. **Displeases him:** drought of every kind — running out of food (famine = the body drying out); a rejected romantic advance (waters offered and refused); water wasted or spilled; a solid dry desert tile; and **the construction of new droids** (metal hands where there should be broods). He is a double-edged god of the body: a slighted Oomo, or his own standing water, lets **disease** in — he governs sickness as surely as health."
      ]
     },
-    "GODS:788": {
+    "GODS:795": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** a **safe breeding sanctuary** — take the Kolyska to a water-bearing tile near the desert and call *all* Jawa to a festival of life, filling its chambers with eggs to re-seed the world. His is the anti-Ishko vision: a big fixed fertile gathering, not a small hidden mobile clan."
@@ -191,15 +209,15 @@
    }
   },
   {
-   "statement": "**Mob'Unloo the Ever-Owed**: trade, haggling, debt, and every bond as a contract. Two unblinking eyes above an endless tally. A thing is right if it profited and wrong if it cost. He wants the greatest trading fortress ever known, a sandcrawler in the sky, where enemies are sold and not fought. [GODS:796] [GODS:800]",
+   "statement": "**Mob'Unloo the Ever-Owed**: trade, haggling, debt, and every bond as a contract. Two unblinking eyes above an endless tally. A thing is right if it profited and wrong if it cost. He wants the greatest trading fortress ever known, a sandcrawler in the sky, where enemies are sold and not fought. [GODS:803] [GODS:807]",
    "sources": {
-    "GODS:796": {
+    "GODS:803": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **trade, haggling, debt, and the sacred exchange** — of goods, and equally of *bonds*, for every relationship is to him a transaction honored. Form: two unblinking eyes above an endless tally. His creed: no gift without a counter-gift; haggle even among kin; an unpaid debt follows you past death. **His ethics are entirely context-dependent** — the ends do not merely justify the means, the ends *are* the whole ethical calculus: a thing is right if it profited and wrong if it cost, full stop. Where Ishko hides, Mob'Unloo *accounts* — nothing is truly lost, only owed."
      ]
     },
-    "GODS:800": {
+    "GODS:807": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **greatest trading fortress ever known — a Sand Crawler in the sky**, hub of an ever-growing trade network, its hold heavy with ever-richer loot. Enemies are just another commodity: sold, not fought; bartered into dust. Purchase your way to victory. The ship's constant movement along the trade routes *is* the animated spirit of the dream. (The Hutt-ledger path with a Jawa face.)"
@@ -208,21 +226,21 @@
    }
   },
   {
-   "statement": "**Rekko of the Second Hand**: salvage, repair, and the history that comes with a salvaged thing. A scarred hand rising from a scrap heap. To scrap what could be repaired is a tragedy to mourn; to steal is to give a thing a better master. He wants the ship fully restored as it first was. [GODS:808] [GODS:810] [GODS:812]",
+   "statement": "**Rekko of the Second Hand**: salvage, repair, and the history that comes with a salvaged thing. A scarred hand rising from a scrap heap. To scrap what could be repaired is a tragedy to mourn; to steal is to give a thing a better master. He wants the ship fully restored as it first was. [GODS:815] [GODS:817] [GODS:819]",
    "sources": {
-    "GODS:808": {
+    "GODS:815": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **salvage, repair, and the discarded given new life**. Form: a scarred hand rising from a scrap-heap. He owns **history and ancestral debt**: to take on a piece of salvage is to inherit its story, its purpose, the reason it was made — a wreck is not neutral scrap but a thing with a past, and taking it takes on that past. He is a caretaker, not a profiteer; and he is merciful about need — scrapping something still repairable is **not murder but tragedy**, a thing to be mourned like killing a young creature you truly needed to eat: sometimes necessary, never without grief."
      ]
     },
-    "GODS:810": {
+    "GODS:817": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** damaged things repaired and wrecks rewoken; the broken machine restored rather than melted (LifeDawn's own machines are his sleeping relics — sacred scrap, §2.2); and **stealing**, which to him is *giving a thing a better master, a better home* (a neglected machine *wants* the second hand that will wake it), with no regard for the loser's sense of violated ownership. **Displeases him:** scrapping the repairable (a sorrow he permits but asks you to *feel*); a relic lost or left to rot."
      ]
     },
-    "GODS:812": {
+    "GODS:819": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **fully restored original** — rewoken factories, salvage, and whatever else the wreck once held. Unlock the history of the ship's making, learn the secrets of its builders and commune with them to find the true Jawa place in the universe. His conviction: the whole Jawa future may already be aboard, awaiting repair somewhere on the vessel or buried in the AI's fragmented memories. **Full restoration is the only true path.**"
@@ -231,21 +249,21 @@
    }
   },
   {
-   "statement": "**Ta'Baa the Unrooted**: flight, the open sky, the refusal to take root. He is hope: the best chance may be round the next corner. The launch is his holiest rite, and explosives are a door held open behind the clan. He wants the fastest thief in the night, and at last another planet. [GODS:820] [GODS:822] [GODS:824]",
+   "statement": "**Ta'Baa the Unrooted**: flight, the open sky, the refusal to take root. He is hope: the best chance may be round the next corner. The launch is his holiest rite, and explosives are a door held open behind the clan. He wants the fastest thief in the night, and at last another planet. [GODS:827] [GODS:829] [GODS:831]",
    "sources": {
-    "GODS:820": {
+    "GODS:827": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **flight, the open sky, and the refusal to take root**. Form: the receding dune-line; the engine-glow climbing away. To grow comfortable is to sicken; the launch is the holiest rite; a clan that stops is already dead. Fighting terrifies him, and rightly so — but he is not merely timid, he is *clever*: the strategist of the fighting withdrawal. Above all **he is HOPE and inspiration** — however bad things get, the best opportunity may be just around the next corner if you only keep going; **despair is his one true blasphemy.**"
      ]
     },
-    "GODS:822": {
+    "GODS:829": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** every launch and relocation; explosives, traps, and luring enemies toward one another so they destroy each other while the Jawa slip away (the bomb is not a weapon of domination but a door held open behind you); old battlefields and lost settlements (to stand in the ruins of others is proof you made the right calls and they did not — holy ground of vindication); and, most sacred of all, the moment of victorious exhilaration when the ship launches with enemies about to board — snatched free at the last instant. **Displeases him:** staying put, entrenching, growing comfortable and wealthy; despair; a clan that has rooted too long; **diplomatic alliances** (a standing tie to a fixed people is a subtle kind of rooting — a rope that resists the launch). The gravship fleeing *with its entire cargo-filled base* is to him ecstatic and sacrilegious at once — a joyous impossibility (leave and keep everything)."
      ]
     },
-    "GODS:824": {
+    "GODS:831": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** the **ultimate thief in the night** — the fastest engines, grab what's valuable and flee so quickly no one even knows what happened. Aspire to the asteroids as a still-more-hidden terrain to strike from; inspire the Empire to fight the other factions into mutual ruin, then strike unsuspected. The ultimate dream: **flee to another planet entirely — the ultimate horizon.**"
@@ -254,21 +272,21 @@
    }
   },
   {
-   "statement": "**Zizzik the Spark-Maker**: malfunction, sand in the gears, betrayal, bad luck, minds coming apart. He is Ohm's mirror, the wrong spark. Starved, he sleeps and gives neither good nor ill; he always wakes in the end, and the clan chooses only when. He wants the ship to become the disaster that plagues the planet. [GODS:832] [GODS:840] [GODS:836]",
+   "statement": "**Zizzik the Spark-Maker**: malfunction, sand in the gears, betrayal, bad luck, minds coming apart. He is Ohm's mirror, the wrong spark. Starved, he sleeps and gives neither good nor ill; he always wakes in the end, and the clan chooses only when. He wants the ship to become the disaster that plagues the planet. [GODS:839] [GODS:847] [GODS:843]",
    "sources": {
-    "GODS:832": {
+    "GODS:839": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **malfunction, sand-in-the-gears, betrayal, bad luck, and the coming-apart of minds**. Form: a rattle you can never locate; the errant spark in dry sand. Where Ohm grants sentience, Zizzik throws the *wrong spark* — the arc that shorts the board, the flash that starts the fire. He is two things at once: the **reasonable catastrophist** (of course complex plans fail — he ensures it; of course small mistakes cascade to blow apart the safest stronghold; the other races, the Hutts above all, are too arrogant to admit it, so he will *show* them — he is the great leveller) and the **child who cannot help himself** (make a red button and he presses it; he is the one who makes people stupidly harm themselves). He is not the shame of the fall — that is Ozzik — he is the worship of the accidents that *caused* it: the acknowledgement that the universe will take from you and you cannot stop it."
      ]
     },
-    "GODS:840": {
+    "GODS:847": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Mechanics:** → `design/Jawa/divine_satiation_engine.md` §3⑦ (the **slumber clock** — starved he sleeps granting neither boon nor bane, all fear to wake him, waking is inevitable; manage *when*, not *whether*), §2 (sign-inverted Mood band), §8b (catastrophe/mental-break deltas); §2.2 (\"ward against Zizzik\" flavor-only superstition)."
      ]
     },
-    "GODS:836": {
+    "GODS:843": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** **the disaster that plagues the planet.** Since disaster and disappointment are the only constants, the more the ship *becomes* the misfortune, the more it survives. Move at random, strike without strategy, sow chaos, reap whatever falls, never ask why — become the whirlwind, the sandstorm, the earthquake the terraformer can literally make."
@@ -277,21 +295,21 @@
    }
   },
   {
-   "statement": "**Sh'kaar the All-Searing**: the one sun that never sets, exposure, time and what cannot be escaped. Dangerous and hungry, feared, never a villain. Every violent fight feeds him, melee most of all, and a fed Sh'kaar is hungrier. He wants a war-sun: weapons, and more weapons. [GODS:844] [GODS:846] [GODS:848]",
+   "statement": "**Sh'kaar the All-Searing**: the one sun that never sets, exposure, time and what cannot be escaped. Dangerous and hungry, feared, never a villain. Every violent fight feeds him, melee most of all, and a fed Sh'kaar is hungrier. He wants a war-sun: weapons, and more weapons. [GODS:851] [GODS:853] [GODS:855]",
    "sources": {
-    "GODS:844": {
+    "GODS:851": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **the one unsetting sun, exposure, and the killing daylight** _(RULED 2026-08-30, card-session V.3: the world is tidally locked — one sun that never sets, half the planet permanently his; the old \"twin suns\" line is dead)_ — a capricious power, not a fair one. Form: white glare and heat-shimmer. He is **so bright and so great that nothing can resist him** — you do not fight the sun and win; against him there are only three moves: hide and wait him out, abandon your plans, or run. He is therefore the **god of Time and Inevitability**: the pressure that grinds down every fixed position given long enough, the certainty that catches anything standing still in the open. To make a light in the dark is to do his work — you expose yourself to Ishko's shame, betray your position to predators, and invite the All-Searing's attention."
      ]
     },
-    "GODS:846": {
+    "GODS:853": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him — i.e., feeds him (bad for the clan):** destruction and exposure, *including the clan's own losses* (an explosion burning your own stuff pleases him — he's fed, then lenient a while); open pitched battle and violent fighting of any kind; **melee above all — the close, exposed, hands-on brutality is his purest war** (where a ranged shot from cover barely stirs him, a knife in the open gorges him); burning a threat out violently rather than enduring it (torching an infestation instead of hiding and harvesting it); light cast into darkness; and, as a deliberate lever, a **death that isn't the clan's own** — prisoner death-matches let him gorge and redirect his gaze away. **Displeases him — i.e., starves him (good for the clan):** prolonged comfort, peace, and abundance (full water tanks, a long safe stretch make him restless and cruel); staying dark, hidden, and unfought."
      ]
     },
-    "GODS:848": {
+    "GODS:855": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** a **war-sun** — weapons, and more weapons. Blaze out the ancient enemies and all who wronged the Jawa; drink their loot, grow stronger, roar like a fire consuming its fuel. You may not live forever — but who does? Be the blazing terror everyone fears, at least for a while, and never surrender until you detonate or they do."
@@ -300,21 +318,21 @@
    }
   },
   {
-   "statement": "**Ozzik the Shamed**: ambition and all its tools, and under the pride, grief for a prouder Jawa age. He is the only god whose pleasure puts the clan in danger: his favour is a meter of pride that draws fire. He loves ion weapons, which disable and take, and despises explosives. He wants the ship built anew, grander than before, not restored. [GODS:856] [GODS:858] [GODS:860]",
+   "statement": "**Ozzik the Shamed**: ambition and all its tools, and under the pride, grief for a prouder Jawa age. He is the only god whose pleasure puts the clan in danger: his favour is a meter of pride that draws fire. He loves ion weapons, which disable and take, and despises explosives. He wants the ship built anew, grander than before, not restored. [GODS:863] [GODS:865] [GODS:867]",
    "sources": {
-    "GODS:856": {
+    "GODS:863": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he is.** God of **ambition and all its instruments**: art, strategic planning, mathematics, non-droid technology, research, high construction (the higher-tech the better), enslavement, the founding of outposts, diplomatic alliances, betrayal, and marriage. Form: a tarnished crown half-buried in sand; a monument no one remembers building. He is the **only god whose pleasure endangers you** — his satiation is not a resource you bank but a **pride-meter that draws fire.** Beneath the arrogance he is **grief**: the unreleasable memory of a prouder Jawa age — *\"we were once great, and we cannot bear the memory, because we have fallen so far.\"* He is the ghost of what the Jawa were and the ache to be it again; the Kolyska, the most advanced thing they've ever crewed, keeps the wound open. He is the anti-exponential pillar rendered as a god — growth is permitted, even holy, but never free — and he is the theology that keeps the pillar honest."
      ]
     },
-    "GODS:858": {
+    "GODS:865": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**Pleases him:** the win-path activities as they happen — art completed, research finished, high-tech buildings raised, a marriage, an outpost founded, an alliance struck, an enslavement, a betrayal that pays off, mathematics and intellectual work; and **ion weaponry** (non-destructive, disabling, *acquisitive* — disable and *take* the droid or vehicle intact). **Displeases him:** being forced to act like \"techno-rats\" — abandoning tech, fleeing, scrapping the grand thing; and **explosives**, which he despises as the ultimate folly, the ego-weapon that destroys what could have been taken intact (his warriors carry ion, never grenades). But note the trap: pleasing him **too greatly is itself the danger** — his high satiation is a standing upward bias on Sh'kaar's and Zizzik's event rolls. *The bolder your reach, the more you expose yourself to the desires of another.*"
      ]
     },
-    "GODS:860": {
+    "GODS:867": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**What he wants the ship to become:** **do NOT restore it — build it ANEW, grander than before.** Learn the ship's secrets, remember the latent greatness in the Jawa heart, let the cunning ambusher become the **secret lords of all around them.** Release the ancient agony of being crushed; think deeply, artfully, strategically; fear nothing ever again. The most seductive vision in the pantheon — and the one that wakes the two hungry gods."
@@ -334,9 +352,9 @@
    }
   },
   {
-   "statement": "No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:914]",
+   "statement": "No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:921]",
    "sources": {
-    "GODS:914": {
+    "GODS:921": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**No act is clean — the faith is a tug-of-war, not a reward menu.** Almost every meaningful player act pleases some gods and offends others; there is no move that satisfies the whole Council. Taking a single prisoner, for instance, gratifies three gods for three *incompatible* reasons (a future clansman, a unit of trade, a trophy of dominance) while offending two who want the clan small and unburdened. This is by design: the Council **argues, never announces**, and settles by forcing a *pair of poetically co-occurring events* rather than handing out a boon. The player is always losing gracefully. **The slave-argument has a name** (ruled 2026-08-30): it is the pantheon arguing *what kind of small the clan is* — small-and-hidden (Ishko, Ta'Baa) against small-but-growing (Oomo) — designed tension, not inconsistency."
@@ -345,9 +363,9 @@
    }
   },
   {
-   "statement": "Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. The one place where they may stop is the road to the gate (`the_story.md`, \"The gate\"). [GODS:916] [GANSWERS:10]",
+   "statement": "Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. The one place where they may stop is the road to the gate (`the_story.md`, \"The gate\"). [GODS:923] [GANSWERS:10]",
    "sources": {
-    "GODS:916": {
+    "GODS:923": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**The four pressure-clocks (the anti-exponential pillar with no resource cap).** Four gods run on one-directional, unsolvable-only-manageable timers that together keep growth honest: **Zizzik's slumber** (starved he sleeps, waking is inevitable — manage *when*), **Sh'kaar's battle-escalation** (every violent fight wakes him hungrier), **Ta'Baa's rooted-erosion** (the clan must move or rot), and **Ozzik's pride-meter** (ambition itself draws fire). None can be zeroed out; the faith bills you through time and pressure instead of a cap. Numbers and wiring live in `divine_satiation_engine.md` §2/§3."
@@ -362,9 +380,9 @@
    }
   },
   {
-   "statement": "How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:918]",
+   "statement": "How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:925]",
    "sources": {
-    "GODS:918": {
+    "GODS:925": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**The prisoner pipeline — one captive, five gods collecting.** How a prisoner is disposed of is one of the loudest signals the engine reads, because each disposition pays a *different* god: **capture** → Ozzik + Mob'Unloo (displeases Ishko + Ta'Baa); **emancipate into the clan** → Oomo; **sell** → Mob'Unloo; **prisoner death-match** → calms a woken Sh'kaar and feeds Zizzik. (Per-god reasons are in each block; this is the routing table.)"
@@ -373,9 +391,9 @@
    }
   },
   {
-   "statement": "The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:920]",
+   "statement": "The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:927]",
    "sources": {
-    "GODS:920": {
+    "GODS:927": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**The theological centre of gravity — raid-and-return-to-darkness.** The one posture that reconciles the pantheon's bone-deep Ishko⇄Ta'Baa feud is *hidden, and watching for the instant to flee*. The gravship makes it literal: kept down in the shadow-terrain yet able to lift with all its cargo the moment enemies board, it is the single object both gods can bless — which is why this vision is the gravity well the whole campaign orbits. Everything else (the breeding sanctuary, the trade-fortress, the war-sun, the restored original, the transcendent rebuild) is a *rival* terraforming program pulling against it."
@@ -384,9 +402,9 @@
    }
   },
   {
-   "statement": "Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:862]",
+   "statement": "Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:869]",
    "sources": {
-    "GODS:862": {
+    "GODS:869": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**How he regards the others:** his flat opposite is **Rekko** — *transcend* against *restore* — the sharpest internal war in the pantheon. Pleasing him feeds **Zizzik** (two faces of one folly) and wakes **Sh'kaar** (ambition-as-exposure); he is the humble pantheon's shadow, the temptation it exists to resist. He keeps a rare accord with **Ohm** (ion disables droids to be *taken intact*, serving both). He is **not the Hutt**: the Hutt buys safety through dominion, but the Jawa revere resilience even at the price of a humble life — Ozzik *wants* the Hutt path (\"always he seeks to enslave them\") and **always fails**, and that endless failure *is* his shame, repeating forever."
@@ -395,9 +413,9 @@
    }
   },
   {
-   "statement": "Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:790]",
+   "statement": "Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:797]",
    "sources": {
-    "GODS:790": {
+    "GODS:797": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**How he regards the others:** he clashes head-on with **Ohm** over the ship's chambers (eggs against droids) — every droid rebuilt is a small apostasy. He and **Mob'Unloo** overlap on bonds (an accepted advance, a marriage, a conversion please both) yet he distrusts him deeply — a god who prices everything might price *anything* — so love and commerce quarrel through the lovers (jealousy stays ON, §4.3b). His grow-the-family slaving sets him against **Ishko** and **Ta'Baa**, who dislike extra bodies as un-hideable, un-carryable weight."
@@ -406,9 +424,9 @@
    }
   },
   {
-   "statement": "The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:925]",
+   "statement": "The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:932]",
    "sources": {
-    "GODS:925": {
+    "GODS:932": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "- **The win-path map** (which alters win the Body, `divine_satiation_engine.md` §4d): Ohm + Sh'kaar → droid-army-by-force; Mob'Unloo + Ozzik → coalition/commerce (≈ Hutt dominion); Ishko + Ta'Baa + Oomo + Rekko → the humble-survival bloc. **Rekko ⇄ Ozzik (restore vs. transcend) is the sharpest internal war**, and the endgame is which program runs. **Third lane — the balance-keeper ending (F19, ruled 2026-08-30): no god wins; the argument kept honest IS the god.** The clan that never lets any voice conquer the hull achieves what the terraformer never could — a plural mind at peace with remaining plural. Earned by mastery of the whole wheel, never avoidance: every god has fronted at least once, all four pressure-clocks survived through full cycles, Zizzik woken deliberately, no reign-breaker left unanswered. \"We are always losing gracefully\" as a victory condition."
@@ -417,9 +435,9 @@
    }
   },
   {
-   "statement": "The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:927]",
+   "statement": "The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:934]",
    "sources": {
-    "GODS:927": {
+    "GODS:934": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**The crew's own diagram — the 3×3 (crew-lore, ruled 2026-08-30).** Scratched on a bulkhead near the temple, the crew draw their gods as three rows of three: **the Body** (Oomo · Ohm · Rekko — *what shall the clan's hands be?* eggs, droids, or the mended second-hand thing), **the Path** (Ishko · Ta'Baa · Mob'Unloo — *how do we survive the stranger?* hide from him, leave him behind, or price him), **the Fall** (Zizzik · Sh'kaar · Ozzik — *why did we fall?* the accident, the inevitability, or our own pride). Within any row, a situation is a three-cornered argument — not this, nor this, but that. **This is how the CREW diagram their gods, never engine architecture:** no mechanic may require triad symmetry, and the 6/2/1 sign asymmetry (good-to-please / good-to-starve / necessary-but-perilous) stands untouched beneath it."
@@ -450,7 +468,7 @@
    }
   },
   {
-   "statement": "A rite is an open floor, and each god decides alone whether he speaks. Pleased gods speak often, angry gods rarely, neutral gods never. [SWORDS:87-88]",
+   "statement": "A rite is an open floor, and each god decides alone whether he takes part. Pleased gods do so often, angry gods rarely, neutral gods never. [SWORDS:87-88]",
    "sources": {
     "SWORDS:87-88": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
@@ -474,7 +492,7 @@
    }
   },
   {
-   "statement": "In the Council of Voices the gods speak from the ship's speakers, argue, and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]",
+   "statement": "In the Council of Voices the gods argue and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]",
    "sources": {
     "SWORDS:89-91": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
@@ -487,19 +505,7 @@
    }
   },
   {
-   "statement": "The gods speak in their own voices only in a rite. The Narrator speaks between them. [SWORDS:92-93]",
-   "sources": {
-    "SWORDS:92-93": {
-     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
-     "text": [
-      "- 2026-08-30, card V.1 (engine page, section 5c; recorded): the Council stays after the Narrator ruling. The gods",
-      "  speak in their own voices only in a rite, and the Narrator speaks between them."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "Most of the time it is the Narrator who tells of the gods. \"The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level\" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, newer than the lines on the rites here.) [SAID:1694]",
+   "statement": "\"The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level\" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, 9:59 PM PST. They end the older rule that the gods speak for themselves in every rite.) [SAID:1694]",
    "sources": {
     "SAID:1694": {
      "file": "infrastructure/state/said/said.jsonl",
@@ -510,9 +516,47 @@
    }
   },
   {
-   "statement": "A god's own words are blunt Jawa speech: short sentences, dropped articles, doubled words, passion. The model line is his own: \"Old machine work again! Three owners before you. Story goes on. Right right thing.\" No line ever shows a god's name: \"Unsigned always.\" [LINES:3-16]",
+   "statement": "So a Council has two forms. Until the Shrine is highly built, the Narrator tells the whole argument and what each god said, in reported speech: \"Ta'Baa calls this place a grave.\" At a highly built Shrine a god may speak for himself, from the ship's speakers, with the Narrator between the voices. Outside a rite no god speaks. (The voice page that he approved on 2026-12-24, 10:27 PM PST.) [VGODS:24-25] [SWORDS:92-93]",
    "sources": {
-    "LINES:3-16": {
+    "VGODS:24-25": {
+     "file": "/home/mandrake/hansolo/concepts/GameText/voices/gods.md",
+     "text": [
+      "high end of that ladder. Below it, the Narrator reports what a god said, even in a Council: \"Ta'Baa calls this",
+      "place a grave.\""
+     ]
+    },
+    "SWORDS:92-93": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
+     "text": [
+      "- 2026-08-30, card V.1 (engine page, section 5c; recorded): the Council stays after the Narrator ruling. The gods",
+      "  speak in their own voices only in a rite, and the Narrator speaks between them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. [VGODS:22-24] [SHRINE:22]",
+   "sources": {
+    "VGODS:22-24": {
+     "file": "/home/mandrake/hansolo/concepts/GameText/voices/gods.md",
+     "text": [
+      "The Shrine has five rites: the Scrap Shrine, the Conduit Choir, the God-Speaker Array, the Liturgy of the Hull,",
+      "and The Gods Speak Back (`concepts/ShipStory/DIGEST_Shrine.md`). By his ruling, a god's own words belong to the",
+      "high end of that ladder. Below it, the Narrator reports what a god said, even in a Council: \"Ta'Baa calls this"
+     ]
+    },
+    "SHRINE:22": {
+     "file": "/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md",
+     "text": [
+      "| The Gods Speak Back | VOICE | a god may now speak for himself in a Council; the clan may bring a matter: in the rite dialog the player names one matter (the next ground, a prisoner, a trade, the dead), the gods argue that matter, and both arranged events come from its rows; and the last memory |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. The model line is his own: \"Old machine work again! Three owners before you. Story goes on. Right right thing.\" No line ever shows a god's name: \"Unsigned always.\" [LINES:3-21]",
+   "sources": {
+    "LINES:3-21": {
      "file": "design/RimMandrake/nine_voices_v1_lines.md",
      "text": [
       "Authored line by line with the owner at a phone sitting; register iterated",
@@ -520,15 +564,20 @@
       "`nine_voices_cast_bible.md` — the §0 law there binds every line here.",
       "",
       "## Law over delivery (owner rulings, this sitting)",
+      "- **Rare, and only at a highly built Shrine** (the user, 2026-12-24, 9:59 PM PST): \"The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"",
+      "  So these lines are what a god says at that Shrine. Before it, the Narrator tells the same mood in his own words.",
       "- **UNSIGNED, always.** No line ever displays a god's name. The crew learns",
       "  the voices or doesn't. (Owner: \"Unsigned always.\")",
-      "- **The narrator runs alongside**: impersonal, no persona, explaining events",
-      "  plainly (`canon.yml` narrator). Two streams, never mixed — a god line is",
-      "  never narration, narration never has a temper.",
+      "- **The Narrator runs alongside**: an impartial king's butler whose emotions show",
+      "  through (his ruling of 2026-12-24; `narrator_frame.md` §1). Two streams, never",
+      "  mixed — a god line is never narration.",
       "- **Register**: Jawa pidgin — dropped articles, doubled words, blunt,",
       "  passionate, short sentences. Model line (owner's own): *\"Old machine work",
       "  again! Three owners before you. Story goes on. Right right thing.\"*",
-      "- v1 is **felt, not heard** (cast bible §4): these lines ride pre-authored"
+      "- Before that Shrine a god is **felt, not heard** (cast bible §4): letters, event",
+      "  text and fragments are the Narrator's and carry none of these lines.",
+      "",
+      "## Slots and hooks"
      ]
     }
    }
@@ -614,9 +663,9 @@
    }
   },
   {
-   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:121-122]",
+   "statement": "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:122-123]",
    "sources": {
-    "SVISION:121-122": {
+    "SVISION:122-123": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. It is",
@@ -626,9 +675,9 @@
    }
   },
   {
-   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:106]",
+   "statement": "All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:107]",
    "sources": {
-    "SVISION:106": {
+    "SVISION:107": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "All nine start unknown. A god wakes when the clan first does the thing that is his (the nine triggers are built)."
@@ -637,9 +686,9 @@
    }
   },
   {
-   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:110]",
+   "statement": "The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:111]",
    "sources": {
-    "SVISION:110": {
+    "SVISION:111": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The god in front** is chosen at each landing from what the clan did on the last map, and can change at once on a"
@@ -648,15 +697,15 @@
    }
   },
   {
-   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:125] [SVISION:140]",
+   "statement": "The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:126] [SVISION:142]",
    "sources": {
-    "SVISION:125": {
+    "SVISION:126": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The Scrap Shrine** is the first of the five rites: a thing the clan builds at the heart of the ship. Without it"
      ]
     },
-    "SVISION:140": {
+    "SVISION:142": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The two offerings are built and stay:** Nine Faults (break a machine the clan has just found: Zizzik gains, Rekko"
@@ -665,9 +714,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:36-75]",
+   "statement": "PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:37-76]",
    "sources": {
-    "JUDGE:36-75": {
+    "JUDGE:37-76": {
      "file": "design/Jawa/narrator_corpus/judgement_and_council.md",
      "text": [
       "- **Oomo's country** (water, oasis, lakeshore): *\"There is water under this",
@@ -715,7 +764,7 @@
    }
   },
   {
-   "statement": "The Narrator is what is left of the ship's first mind. He is hidden, has no ego, and is no god. [SWORDS:15-18] [GODS:989-992]",
+   "statement": "The Narrator is what is left of the ship's first mind. He is hidden, has no ego, and is no god. [SWORDS:15-18] [GODS:996-999]",
    "sources": {
     "SWORDS:15-18": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
@@ -726,7 +775,7 @@
       "  of the original ship-mind: the narrator speaking of and to both the Jawa crew and their nine gods. The Narrator will"
      ]
     },
-    "GODS:989-992": {
+    "GODS:996-999": {
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "Ohm is simply one of the nine: the living machine, lonely for his lost hands.",
@@ -765,12 +814,18 @@
    }
   },
   {
-   "statement": "He is impartial about the Jawa: amused or perplexed by them when they prosper, frustrated when the colony does badly or is badly run. Of the ship and the strange gods on its decks he is philosophical, wistful and existential; of the planet's past and its ruins, mournful; of the other factions, unamused to disdainful, for each lacks something. He is \"like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through.\" (His words of 2026-12-24.) [SAID:1694]",
+   "statement": "He is impartial about the Jawa: amused or perplexed by them when they prosper, frustrated when the colony does badly or is badly run. Of the ship and the strange gods on its decks he is philosophical, wistful and existential; of the planet's past and its ruins, mournful; of the other factions, unamused to disdainful, for each lacks something. He is \"like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through.\" (His words of 2026-12-24, 9:59 PM PST.) Finished lines for each of these five moods, approved by him, are on the Narrator's voice page. [SAID:1694] [VNARR:34]",
    "sources": {
     "SAID:1694": {
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-25T05:59:12Z\", \"eid\": \"S20261225T055912Z-27f1\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T055912Z-27f1\", \"session\": \"010a6de8-b4c5-4aec-96e2-b930a448279b\", \"source\": \"typed\", \"words\": \"I choose (A) for things the Jawa would have \\\"heard about\\\" on the world. (B) for anything the Jawa commonly would interact with, buy, sell, or that dwell in Jawa territory or on the roads or other Faction descriptions. (C) for anything ancient, bizarre, unexpected, Rakatan, mysterious. But C needs to be made more first-person instead of a post-adventure day's log narration: what does it look like RIGHT NOW, what are the questions it poses RIGHT NOW? Likewise A should be in the tone of \\\"what is known\\\" or \\\"what's been said.\\\" And B should be very straightforward: what is simply true. 1) Letters will be spoken eventually, we practice now with letters. 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now. He is mournful when he describes the whole of the planet's ancient past and ruins. He is unamused ranging to disdainful when he considers the various planetary factions, clearly seeing them as lacking in sophistication, influence, ethics, morality, influence, currency... always something. He is like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through. 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"}"
+     ]
+    },
+    "VNARR:34": {
+     "file": "/home/mandrake/hansolo/concepts/GameText/voices/narrator.md",
+     "text": [
+      "## His five moods, by subject"
      ]
     }
    }
@@ -821,8 +876,14 @@
    }
   },
   {
-   "statement": "He is a real voice from the ship's speakers and comms, and he is where the commentary goes. Letters come from him. [SWORDS:25-27] [SWORDS:33-34]",
+   "statement": "He is a real voice from the ship's speakers and comms, and he is where the commentary goes. Letters come from him, and they will be spoken aloud later, so each is written for the ear. [SAID:1694] [SWORDS:25-27] [SWORDS:33-34]",
    "sources": {
+    "SAID:1694": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T05:59:12Z\", \"eid\": \"S20261225T055912Z-27f1\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T055912Z-27f1\", \"session\": \"010a6de8-b4c5-4aec-96e2-b930a448279b\", \"source\": \"typed\", \"words\": \"I choose (A) for things the Jawa would have \\\"heard about\\\" on the world. (B) for anything the Jawa commonly would interact with, buy, sell, or that dwell in Jawa territory or on the roads or other Faction descriptions. (C) for anything ancient, bizarre, unexpected, Rakatan, mysterious. But C needs to be made more first-person instead of a post-adventure day's log narration: what does it look like RIGHT NOW, what are the questions it poses RIGHT NOW? Likewise A should be in the tone of \\\"what is known\\\" or \\\"what's been said.\\\" And B should be very straightforward: what is simply true. 1) Letters will be spoken eventually, we practice now with letters. 2) The Narrator is impartial of the Jawa's, sometimes amused or perplexed by them when prosperous, and can become frustrated with them when the colony is doing poorly or badly managed. He is philosophical, wistful, and existential when he speaks of the ship and the strange gods that walk the ship decks now. He is mournful when he describes the whole of the planet's ancient past and ruins. He is unamused ranging to disdainful when he considers the various planetary factions, clearly seeing them as lacking in sophistication, influence, ethics, morality, influence, currency... always something. He is like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show through. 3) The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues).\"}"
+     ]
+    },
     "SWORDS:25-27": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
      "text": [
@@ -866,9 +927,9 @@
    }
   },
   {
-   "statement": "His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:143-145]",
+   "statement": "His hints come sideways, and a page of what the ship still lacks, in his words, can be opened at any time. [SWORDS:145-147]",
    "sources": {
-    "SWORDS:143-145": {
+    "SWORDS:145-147": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/WORDS.md",
      "text": [
       "- **WHAT HE GIVES AWAY** (how does he tell you what to do next): he picked the answer \"Sideways, and written down\"",
@@ -897,9 +958,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:114-116]",
+   "statement": "PROPOSED (no words of his were found): the ghosts aboard are the old core's holograms of its dead crew. The clan takes them for Mob'Unloo's debtors. Both readings stand. [SHIP:116-118]",
    "sources": {
-    "SHIP:114-116": {
+    "SHIP:116-118": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "a revelation, not a retcon. The ghosts aboard are the core's holographic",
@@ -933,7 +994,7 @@
    }
   },
   {
-   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:76-77]",
+   "statement": "His lines reach the player first as a band of text along the bottom of the screen, while the ship's lamps hold white, a white that no god uses. The spoken voice comes later. [SANSWERS:5] [SVISION:77-78]",
    "sources": {
     "SANSWERS:5": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
@@ -941,7 +1002,7 @@
       "- **HIS VOICE:** how do his lines reach you? He wrote: \"1 then 3 later\". (1 = a band of his own: the speakers crackle, the lamps rise to a still white, the line writes itself across the bottom of the screen and fades, a book aboard keeps every line; 3 = spoken aloud, a sound file for each line.)"
      ]
     },
-    "SVISION:76-77": {
+    "SVISION:77-78": {
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "**The band** (his answer: \"1 then 3 later\"). A line arrives as text along the lower edge of the screen, one sentence",

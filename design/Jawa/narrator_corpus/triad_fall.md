@@ -11,6 +11,13 @@ loudest aboard. Signature kits per `first_contact_chains.md`; curse structure
 per the matrix pages (F10 law: a curse enacts what the god wants; M/L carry
 their exit inside the prose). Bracketed [PAWN]/[THING] are substitution slots._
 
+_**When a god's own words are heard** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most
+of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is
+built to a high level". So a god's quoted line in this file, in a letter, a dilemma or a Council, is played as his own
+words only at a highly built Shrine, and then in the short blunt register of
+`design/RimMandrake/nine_voices_v1_lines.md`. Below that, the Narrator tells what the god said, in reported speech:
+"Ta'Baa calls this place a grave." The voice bibles stay the source for how each god is told._
+
 ---
 
 ## ⑦ ZIZZIK THE SPARK-MAKER

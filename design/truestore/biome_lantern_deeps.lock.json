@@ -235,6 +235,62 @@
    }
   },
   {
+   "statement": "The air of the cave is -105 C, day and night, colder than the ice above it. A mouth opens only on land of -40 C or colder. [AIR:10] [AIRCODE:62-63]",
+   "sources": {
+    "AIR:10": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml",
+     "text": [
+      "  <description>Under the coldest maps there are caves. On a map whose land is -40 C or colder a mouth opens in the rock; your people can go down it into a still cave, colder even than the ice above (-105 C, more than any wool or armour holds: a vacsuit buys hours, a heated room more), lit from inside by blue lanternstone, and come back to the same cave every time."
+     ]
+    },
+    "AIRCODE:62-63": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs",
+     "text": [
+      "        public const float CaveAirTemperature = -105f;",
+      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Colder than any wool or power armour holds; a vacsuit with its helmet holds it off for hours to a day, and only a heated, walled room makes a longer stay possible. Fixed: it is not read from a file.\";"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only a sealed vacsuit with its helmet holds that cold, over ordinary clothes for hours to a day. Wool fails in about six hours and power armour in about four, because the cold gets in at every seam that is not airtight. A heated, walled room makes a longer stay possible. [AIRCODE:62-63] [WALK:15] [SEAL:11-13]",
+   "sources": {
+    "AIRCODE:62-63": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs",
+     "text": [
+      "        public const float CaveAirTemperature = -105f;",
+      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Colder than any wool or power armour holds; a vacsuit with its helmet holds it off for hours to a day, and only a heated, walled room makes a longer stay possible. Fixed: it is not read from a file.\";"
+     ]
+    },
+    "WALK:15": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/walk_request.md",
+     "text": [
+      "New in 0.3.8: the cave is at -105 C, and in such cold only a sealed vacsuit holds: wool fails in six hours, power armour in four; the glowing lake never"
+     ]
+    },
+    "SEAL:11-13": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/RM_LeakingCold.cs",
+     "text": [
+      "\t// -105 C: wool 0.25 hypothermia after 20,000 ticks, vacsuit 0.32). In air this cold what counts is not how thick a coat",
+      "\t// is but whether it is airtight: the cold comes in with every breath and at every seam. A person who is not sealed",
+      "\t// (vacuum resistance under 100 %: marine armour and helmet reach 97 %) cools faster by LeakPerCheck."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is a question that the build has put to him. [HOLD:56-57]",
+   "sources": {
+    "HOLD:56-57": {
+     "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/questions.md",
+     "text": [
+      "1. How long should the best gear hold at the bottom of the Lantern Deeps? At -105 C a vacsuit over ordinary clothes holds for about a day, but over megasloth wool it",
+      "   holds for good (safe to -104 C; the walk's crew stayed 81,900 ticks unharmed). About -112 C would make that a matter of a day too. It is one number,"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A light that a person carries or wears calls the hunter, as a lamp set down does. A worn miner's lamp counts. A crew with no light at all is not hunted. [CARDB:3-4] [CARDC:3]",
    "sources": {
     "CARDB:3-4": {

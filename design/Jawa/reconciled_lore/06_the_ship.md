@@ -108,9 +108,11 @@ carries authored art, permanently placed, a progress meter you can walk
 through (sibling to the running-lights rule below).
 
 **The ship talks now** [owner 2026-12-23: "Go ahead and try to build it now!"]:
-the Narrator speaks in written lines on a band of his own, and the nine speak
-in their own voices in a rite, from the ship's speakers. Outside a rite the nine
-are felt, not heard. No one voice speaks for the whole ship; the cast must be
+the Narrator speaks in written lines on a band of his own, and he tells what the
+nine say and want, in a rite too. A god's own words are "very rare and powerful"
+and come only "when the Shrine is built to a high level" [owner 2026-12-24, 9:59 PM
+PST]; then they come from the ship's speakers. Everywhere else the nine are felt,
+not heard. No one voice speaks for the whole ship; the cast must be
 a revelation, not a retcon. The ghosts aboard are the core's holographic
 hallucinations of its old crew — the clan reads them as Mob'Unloo's unsettled
 debtors; both readings coexist.

@@ -6,8 +6,9 @@ _The two corpus families the triad files flagged as blocked, unblocked by
 and `worldbuilding/sacred_sites_pass_1.md` (§1b country reads, §4 tidal bands).
 All Narrator text obeys `narrator_frame.md` (non-egoic, third person, never
 "you" and never "I", no numbers, no mechanic words, one blade per letter). Gods
-speak in their OWN first-person registers ONLY in Part 2 — the rite-chorus, per
-ruling V.1: the Narrator compères, never impersonates. Voice bibles: the three
+speak in their OWN first person ONLY in Part 2, and there only at a highly built
+Shrine (the user, 2026-12-24, 9:59 PM PST; see the head of Part 2). The Narrator
+compères, never impersonates. Voice bibles: the three
 triad files; where a line here and a voice bible disagree, the voice bible
 wins. The Path triad's generic council barks live in `triad_path.md` and are
 not repeated — Part 2 adds settlement-negotiation lines, a different job._
@@ -191,8 +192,18 @@ begun, unhurried, to warm."*
 
 # PART 2 — THE COUNCIL OF VOICES (rite-chorus)
 
-Per §5c: gods argue in their OWN voices from the speakers; the Narrator
-compères between them; the settlement is a braid of events, never an average.
+**A Council has two forms** (the user, 2026-12-24, 9:59 PM PST: *"The Gods are described by the Narrator most of the
+time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to
+a high level of finess, investment, and refinement/technology (such as holo statues)."*):
+
+- **Until the Shrine is highly built,** the Narrator tells the whole argument. He says who came, what each god wants
+  and what he said, in reported speech: "Ishko asks for the dark, as he always does. Ta'Baa calls this place a grave."
+  The lines of §2b tell him what each god presses for. None of them is played as it stands.
+- **At a highly built Shrine,** a god may speak for himself, one to three short sentences, and rarely.
+  His words then come in the blunt register blessed on 2026-09-11 (`design/RimMandrake/nine_voices_v1_lines.md`).
+  §2b and §2c were written before that register and are longer and more polished: shorten a line before it is played.
+
+In both forms the Narrator holds the scene together; the settlement is a braid of events, never an average.
 Silence is a move and is always reported. Participation follows the bias:
 pleased gods loud, angry gods rare and terrible, neutral gods absent unless
 the rite itself warmed them.
@@ -224,7 +235,8 @@ the rite itself warmed them.
 ## 2b. Settlement-negotiation lines, per god
 
 _Each: three argument barks (pressing FOR his event), one compromise-offer,
-one taking-being-overruled. First person, his register, chorus only._
+one taking-being-overruled. First person: spoken only at a highly built Shrine; before that, matter for
+the Narrator to report._
 
 **① Ishko**
 - *"They were seen leaving. So the answer is dark. All of it, dark."*
@@ -334,7 +346,7 @@ one taking-being-overruled. First person, his register, chorus only._
 - Overruled: *"Yes. Small, again. Safe, again. Forgive me — something in me
   was singing, and I forgot how that ends."*
 
-## 2c. One worked exchange (composer's reference — the braid in action)
+## 2c. One worked exchange (composer's reference — the braid in action, at a highly built Shrine)
 
 _The rite: a launch-rite held while Rekko is aggrieved (a wreck unmended)
 and Oomo content; Ta'Baa exalted; Zizzik's bank audible._
@@ -365,7 +377,7 @@ and Oomo content; Ta'Baa exalted; Zizzik's bank audible._
 
 _Extension notes: verdict blocks are composable — never ship more than five
 per landing letter (frame law: the letter carries meaning, the UI carries
-count). Chorus lines are FIRST person and belong only inside rite staging;
+count). Chorus lines are FIRST person and belong only at a highly built Shrine;
 if a chorus line leaks into a letter, it is a bug (frame §4 law 3). The
 contested-band seal and the terminator arrival clause fire together. For new
 gods' barks, the test is the voice bibles' never-words: Ishko never explains

@@ -84,6 +84,10 @@ game event ──► OracleRequest (consumer id, context slots, fallback text)
 ## 2. The three consumers
 
 ### 2a. The gods (the cast bible executed)
+
+**Since the user's ruling of 2026-12-24, 9:59 PM PST** a god's own words are "very rare" and come only at a highly built
+Shrine. Before that Shrine the output below is the Narrator telling of the god in reported speech, not the god's own voice.
+
 Trigger: satiation threshold crossings, ritual completions, the pressure
 clocks, first-entries. The call carries exactly ONE god's §2 register block +
 the §0 law + that god's memory lines; the output is a letter/fragment

@@ -4,10 +4,16 @@
 _Finished v1 prose: the actual text the player reads. Narrator-voiced per the
 canon narrator ruling — third person, never "you" and never "I", non-egoic,
 within-and-beyond the world, free to touch unrevealed lore, never a number,
-never a mechanic word. Direct god-speech appears only as quotation, in that
-god's own register. Letter titles are the in-game letter labels. Sources:
+never a mechanic word. Direct god-speech is rare (next paragraph). Letter titles are the in-game letter labels. Sources:
 matrix pages (F10 curses), `first_contact_chains.md`,
 `divine_dilemma_events.md`, `god_intercession_spec.md`._
+
+_**When a god's own words are heard** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most
+of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is
+built to a high level". So a god's quoted line in this file, in a letter, a dilemma or a Council, is played as his own
+words only at a highly built Shrine, and then in the short blunt register of
+`design/RimMandrake/nine_voices_v1_lines.md`. Below that, the Narrator tells what the god said, in reported speech:
+"Ta'Baa calls this place a grave." The voice bibles stay the source for how each god is told._
 
 ---
 

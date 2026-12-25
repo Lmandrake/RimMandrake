@@ -31,7 +31,7 @@ Findings are NAMED (F1–F19 with slugs) so rulings can land piecewise
 | F17 Interface | **All three** — reign-calendar, letter rewrite layer, inspect tags. |
 | F18 Visibility dial | **First-class player-facing stat.** |
 | F19 Tenth position | **Add the balance-keeper ending.** |
-| V.1 Chorus | **Chorus stays, Narrator compères** — gods speak in their own registers during rites; the Narrator stages them, never speaks *as* them. |
+| V.1 Chorus | **Chorus stays, Narrator compères** — gods speak in their own registers during rites; the Narrator stages them, never speaks *as* them. (Narrowed by the user, 2026-12-24, 9:59 PM PST: a god's own words are "very rare" and come "only ... when the Shrine is built to a high level"; before that the Narrator tells what the gods say.) |
 | V.2 Restraining bolts | **Pantheon-wide** — any starved front-god can seize actuators; the bolts answer any god. |
 | V.3 The sun | **One unsetting sun.** Canon block edited; the description doc's flag resolved. |
 | V.4 §19.5 borderlines | **All three legal** (opportunity-shaped, rare) — ruled deliberately, noted in the engine doc. |

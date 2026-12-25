@@ -4,12 +4,19 @@
 _Finished v1 prose: the letters the player actually reads. All text is the
 Narrator's (canon ruling: non-egoic, third person, never "you" and never "I",
 Into-the-Woods register — within and beyond the world at once, free to
-reference unrevealed lore, never speaking AS a god; when a god speaks he is
-quoted). No game-mechanic words, no numbers in shipping text. Letter bodies are
+reference unrevealed lore, never speaking AS a god; a god's own words are
+rare, next paragraph). No game-mechanic words, no numbers in shipping text. Letter bodies are
 2–6 sentences by design. Source of mechanical truth: the matrix pages in
 `divine_satiation_engine.md`; this file owns only the WORDS. Dilemma voice
 lines are single-sourced in `divine_dilemma_events.md` (pointer, not duplicate
 — doctrine); this file adds generic council barks instead._
+
+_**When a god's own words are heard** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most
+of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is
+built to a high level". So a god's quoted line in this file, in a letter, a dilemma or a Council, is played as his own
+words only at a highly built Shrine, and then in the short blunt register of
+`design/RimMandrake/nine_voices_v1_lines.md`. Below that, the Narrator tells what the god said, in reported speech:
+"Ta'Baa calls this place a grave." The voice bibles stay the source for how each god is told._
 
 ---
 
@@ -123,7 +130,7 @@ he never explains twice. Where other gods argue, Ishko subtracts.
 > consider at length what they have saved. Nothing was owed. It was given
 > anyway.
 
-### Council barks (generic, for staged arguments; dilemma-specific lines live in `divine_dilemma_events.md`)
+### Council barks (generic, for staged arguments at a highly built Shrine; dilemma-specific lines live in `divine_dilemma_events.md`)
 > *"No."* — and the dark under the floor says nothing more.
 
 > *"They have not seen us. Everything else is detail."*

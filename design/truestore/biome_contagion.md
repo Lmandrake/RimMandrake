@@ -1,6 +1,6 @@
 # The Contagion
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
 
 ## The place
 
@@ -12,6 +12,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - What changes a body is time under the Bloom, more strongly in a Burn, and contact. [WORDS:9]
 - The Sunbeam stops the mutations that a person has. It gives no protection against a later exposure. [WORDS:10-11]
 - Under a clear sky a person can make one dash, at a cost. [DESIGN:66]
+- The storm tears open about once in three days, and the tear, the Burn, lasts 1500 to 4000 ticks, which is 36 to 96 minutes of the game's day. [BIOME:156-157]
+- The warning before the first Burn on a map comes 1000 ticks ahead: 24 minutes of the game's day, about 17 seconds at normal speed. Before every later Burn on that map it comes 500 ticks ahead: 12 minutes, about 8 seconds. A person 10 steps from cover gets in on the short warning; a person 25 steps away does not. [BIOME:158-159]
+- The warning is the valley's own life: the eye-bags stop and sink as one, the rattling plants shake, red puffs rise. A letter the first time, and a message later, says what comes, and the game drops to normal speed. The valley gives no other forecast. [MODPAGE:235-237]
 - Its creatures have names of one or two bizarre words for what is strange about them: Eyegore, Fleshsop, Bloody Mess. Really gross, fleshy, flapping things of skin fly here. [WORDS:12-14]
 - The ship's raised screen keeps the Bloom off the crew that stands inside its bubble. [WORDS:22]
 - The Helix offer to buy strange scans of the beasts here; the crew takes the risk. [WORDS:23-24]
@@ -50,3 +53,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDC | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T193649Z_owner_card_answers.md` |
 | CARDD | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T201000Z_owner_card_answers.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| BIOME | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Defs/BiomeDefs/RM_Contagion.xml` |
+| MODPAGE | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs` |

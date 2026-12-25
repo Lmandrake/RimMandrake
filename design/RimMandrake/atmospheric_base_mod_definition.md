@@ -611,8 +611,9 @@ resolved. And the gods will also be holograms that work by themselves, without p
 The user gave more than the narrow fix. **Fixed in the laws above, same day:**
 
 - §2.7 now tests **presence in an affected group**, not illumination.
-- A blackout is witnessed **absolutely**, and is referable **once resolved** — the gods speak
-  about the dark after the power returns.
+- A blackout is witnessed **absolutely**, and is referable **once resolved** — the gods' anger
+  about the dark is told after the power returns (by the Narrator; a god's own words come only at
+  a highly built Shrine, the user, 2026-12-24).
 - **L16 is new**: a god's body is a hologram that runs on nothing. This is what makes the
   presence test honest rather than a fudge — there is always something lit to perceive, because
   the god is lit and the blackout cannot touch it.

@@ -66,6 +66,8 @@ script-checkable and answers none of it.
 Oracle's visual surface is one letter card, so there is one line. That is not a
 dismissal; it is the honest size of it.
 
+- **Since 2026-12-24, 9:59 PM PST** a god's own words are "very rare" and come only at a highly built Shrine; every
+  letter is the Narrator's. A letter in Ohm's first person, as this mod ships it, is against that ruling.
 - [ ] `god_letter_is_not_neutral_noise` 📐🤔 — a god speaking arrives on a card
       that reads as a voice from the ship, not as the same neutral event notice a
       trade caravan uses. 🔴 **Cannot pass today**: `LetterDefOf.NeutralEvent` is

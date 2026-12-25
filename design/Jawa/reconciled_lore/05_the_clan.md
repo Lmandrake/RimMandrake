@@ -107,8 +107,10 @@ System properties that no single god states:
   humble survival bloc. Rekko⇄Ozzik (restore vs transcend) is the sharpest
   internal war. **There is no ambitious victory that doesn't wake Ozzik — the
   endgame IS the pride-crisis, by design.** Rituals are event-triggered and
-  non-negotiable (the Principal's office); pleased gods speak often, angry ones
-  rarely, neutral never — skipping rites sours everyone but Ishko.
+  non-negotiable (the Principal's office); pleased gods make themselves known often,
+  angry ones rarely, neutral never (the Narrator tells what they say; a god's own
+  words wait for a highly built Shrine, owner 2026-12-24) — skipping rites sours
+  everyone but Ishko.
 
 Weapon doctrine from the faith: **ion over explosives** — Ozzik loves the
 disable-and-take, despises the loud folly that destroys what could be taken;

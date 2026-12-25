@@ -142,6 +142,10 @@ captures are rare events, not a timer.
 
 ## 3. The Nine Voices, through the shrine — one call per rite, never a chat window
 
+> **Ruling of 2026-12-24, 9:59 PM PST, over this section:** a god's own words are "very rare and powerful" and come "only
+> ... when the Shrine is built to a high level". Until then a call returns the Narrator's telling of what the god said
+> and wants, in reported speech, and never a god's first person.
+
 **This is wiring §2a's "gods" consumer, expanded to the depth the brief asked
 for.** The cast is already law (`NINE_VOICES_CAST_BIBLE_1`, R-W6): nine tenants
 sharing the ship's hardware with nothing above them — Ishko, Ohm, Oomo,

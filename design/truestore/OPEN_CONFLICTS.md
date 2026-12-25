@@ -14,7 +14,8 @@ The cases stand in rank: those that change what a player sees come first. The Co
 | 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
 | 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
 | 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
-| 9 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
+| 9 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | picked by the run that carried in his ruling on the voices, 2026-12-24 |
+| 10 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -70,6 +71,12 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** The plot of the Tibanna embargo says that arming the resistance "buys them time, never victory — no uprising, no Rebellion, no liberation event" (`design/Jawa/tibanna_embargo_plot_spec.md`, section 6), and his words on the kyber trade say of the Rebellion: "Still no way to help it here: they lost, that's it."
 - **Pick** (picked on 2026-12-24 by the run that merged the towers). Both hold, of different things. The Rebellion is lost, and neither of the two side plots starts a revolt. The revolt of the coalition is the end of a long road of its own, made of the clan's own allies. `ways_to_win.md` states it.
 
+## How far the Shrine is built before a god speaks for himself
+
+- **One side.** His words of 2026-12-24, 9:59 PM PST: a god's own words come "only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues)" (`infrastructure/state/said/said.jsonl`, S20261225T055912Z-27f1). The words name no rung and no measure.
+- **The other side.** The Shrine has five rites, and each is a research step, not a measure of finish or investment (`/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md`, lines 16 to 22). The third is called the God-Speaker Array and the fifth The Gods Speak Back, so each name could be the moment. Holo statues are designed nowhere.
+- **Pick** (picked by the run that carried in his ruling on the voices, 2026-12-24). The fifth and last rite, The Gods Speak Back: it is the high end of the ladder and its name says it. The finish of the shrine room and the holo statues join it when they are designed. `nine_gods.md` marks the pick PROPOSED.
+
 ## The species of the Director of the Helix
 
 - **One side.** Director Ko Saiyan is a Kaminoan (`design/Jawa/worldbuilding/faction_world_spec.md`, lines 78 and 126).
@@ -94,6 +101,8 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - `design/Jawa/reconciled_lore/02_world.md` said that it rains only on the unlandable peaks. His ruling of 2026-09-18 says: "It only rains where there's an excuse... Only select biomes, only in their select way, and rarely." The line and `the_world.md` now say so.
 - `design/Jawa/reconciled_lore/04_factions.md` said that feuds between factions are fiction only. His card of 2026-12-23 picked "Both": the feud shows on the clan's ground, and helping one side cools its enemy. The line and `factions.md` now say so.
 - `design/Jawa/reconciled_lore/06_the_ship.md` said that the first version has no talking ship. His words of 2026-12-23 order the Council built now ("There is no "version 2" necessarily"), and the Narrator speaks in written lines. The line now says so.
+- `nine_gods.md`, `design/Jawa/reconciled_lore/06_the_ship.md`, the cast bible, the three triad files and the ShipStory pages of HanSolo said that the nine speak in their own voices in every Council. His words of 2026-12-24, 9:59 PM PST, say that a god's own words are very rare and wait for a highly built Shrine. The pages now say that the Narrator tells the Council until then.
+- The cast bible gave Ozzik "the finest rhetoric in the cast" as his own speech. The register that he blessed on 2026-09-11 is short and blunt for all nine, and the voice page that he approved on 2026-12-24 keeps fine rhetoric for the Narrator. The cast bible now says that the blessed register wins.
 - `design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md` put the sarlacc off to a second version. His card of 2026-12-23 picked "Lairs", and the sarlacc's lair is built. The line now says so.
 - `design/concepts/LanternDeeps/design.md` called the Deeps warm by comparison, and a warm cave. His words of 2026-12-23: "INTENSELY cold, supremely absurdly cold, and not livable without advanced technology." Three lines of the sheet and `biome_lantern_deeps.md` are corrected.
 - `design/Jawa/reconciled_lore/05_the_clan.md` gave the Jawa glowing eyes. His words of 2026-12-23: "The glowing lights are actually gems put in front of their eyes". The line and `jawa_clan.md` now say so.

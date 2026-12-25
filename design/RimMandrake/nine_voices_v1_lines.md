@@ -5,16 +5,18 @@ four times to his word ("Bless"). Companion to
 `nine_voices_cast_bible.md` — the §0 law there binds every line here.
 
 ## Law over delivery (owner rulings, this sitting)
+- **Rare, and only at a highly built Shrine** (the user, 2026-12-24, 9:59 PM PST): "The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues)."
+  So these lines are what a god says at that Shrine. Before it, the Narrator tells the same mood in his own words.
 - **UNSIGNED, always.** No line ever displays a god's name. The crew learns
   the voices or doesn't. (Owner: "Unsigned always.")
-- **The narrator runs alongside**: impersonal, no persona, explaining events
-  plainly (`canon.yml` narrator). Two streams, never mixed — a god line is
-  never narration, narration never has a temper.
+- **The Narrator runs alongside**: an impartial king's butler whose emotions show
+  through (his ruling of 2026-12-24; `narrator_frame.md` §1). Two streams, never
+  mixed — a god line is never narration.
 - **Register**: Jawa pidgin — dropped articles, doubled words, blunt,
   passionate, short sentences. Model line (owner's own): *"Old machine work
   again! Three owners before you. Story goes on. Right right thing."*
-- v1 is **felt, not heard** (cast bible §4): these lines ride pre-authored
-  letters, event text and fragments. No dialogue until LLM_INGAME_WIRING_1.
+- Before that Shrine a god is **felt, not heard** (cast bible §4): letters, event
+  text and fragments are the Narrator's and carry none of these lines.
 
 ## Slots and hooks
 Per god: RISE ×2 (his satiation input fed) · STARVE ×2 (domain neglected) ·
@@ -134,7 +136,7 @@ corpus above.**
 - **Ozzik** displeased: "Everything looks smaller today — the tents, the walls, the plans, the occupants themselves. A shamed thing somewhere is making comparisons, and the household, it must be reported, loses."
 
 ## Wiring owed (not this doc's work)
-- Def-side delivery (letters/fragments) rides the satiation engine build;
+- Def-side delivery (at the highly built Shrine only) rides the satiation engine build;
   the four missing hooks are `NINEFOLD_MISSING_EVENT_HOOKS_1`.
 - Oracle persona packs (v2 live generation) assemble per cast bible §4: one
   god's §2 block + the §0 law per call, never the whole cast — ride

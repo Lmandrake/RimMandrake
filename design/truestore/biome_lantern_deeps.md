@@ -1,6 +1,6 @@
 # The Lantern Deeps
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 - The ship cannot fly to this biome: it is underground. [WORDS:8-9]
 - PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]
@@ -32,6 +32,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - The Lantern Deeps lie on the night side: "INTENSELY cold, supremely absurdly cold, and not livable without advanced technology." [CARDA:2]
+- The air of the cave is -105 C, day and night, colder than the ice above it. A mouth opens only on land of -40 C or colder. [AIR:10] [AIRCODE:62-63]
+- Only a sealed vacsuit with its helmet holds that cold, over ordinary clothes for hours to a day. Wool fails in about six hours and power armour in about four, because the cold gets in at every seam that is not airtight. A heated, walled room makes a longer stay possible. [AIRCODE:62-63] [WALK:15] [SEAL:11-13]
+- A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is a question that the build has put to him. [HOLD:56-57]
 - A light that a person carries or wears calls the hunter, as a lamp set down does. A worn miner's lamp counts. A crew with no light at all is not hunted. [CARDB:3-4] [CARDC:3]
 - The bite of the drinker takes blood and leaves the victim weak. A friend with a light can drive the drinker off in time, and a victim who is tended lives. Alone, the victim dies. [CARDD:3] [CARDA:1-3]
 - Nothing organic rises here: "dead organic bodies don't rise (no zombies)". The figures that lie down and rise again are machinery: articulated space suits, old robot bodies, machines. [CARDE:2-3]
@@ -60,3 +63,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDD | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | CARDE | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T230709Z_owner_card_monolith.md` |
 | LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
+| AIR | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml` |
+| AIRCODE | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs` |
+| SEAL | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/RM_LeakingCold.cs` |
+| WALK | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/walk_request.md` |
+| HOLD | `/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/questions.md` |

@@ -475,6 +475,13 @@ ideoligion. [Inference — needs a 1.6 source hunt; filed as a Fetcher search, s
 > During rites the gods speak in their own registers from the ship's speakers; the
 > Narrator compères — he stages and frames them but never speaks AS a god. The
 > non-egoic ruling stands everywhere else.
+>
+> 🔑 **NARROWED by the user, 2026-12-24, 9:59 PM PST:** *"The Gods are described by the Narrator most of the time. The
+> actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high
+> level of finess, investment, and refinement/technology (such as holo statues)."* The Council stays, with its argument,
+> its silences and its two braided events. Until the Shrine is highly built the Narrator tells what each god says; only
+> at such a Shrine do the gods' own voices come out of the speakers. Read "speak", "voice" and "transcript" below, and
+> "speak up" in §5, that way.
 
 **★ The strongest single idea in the religious layer.** Rituals are performed at the **sacred center of
 the ship** (the hollow shrine-heart of hull #15 — `ship_designs.md` §15; the tile-level interior is

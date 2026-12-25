@@ -3,8 +3,9 @@
 
 _The frame document for the pre-authored voice corpus. Canon authority: the
 2026-08-30 Narrator ruling (`divine_satiation_engine.md` "Ruling 2026-08-30 —
-the Narrator" + canon.yml `narrator`), the chorus ruling (card V.1: gods speak
-in their own registers only during rites; the Narrator compères), F9 (no
+the Narrator" + canon.yml `narrator`), the user's ruling of 2026-12-24, 9:59 PM
+PST (a god's own words are very rare and come only at a highly built Shrine; it
+narrows card V.1, which let the gods speak in every rite), F9 (no
 unsigned act), F10 (a curse enacts the god's want). The three triad-voice files
 (`triad_body.md`, `triad_path.md`, `triad_fall.md`) carry the gods' OWN rite
 voices and their letter texts; this file governs everything spoken over them._
@@ -31,11 +32,14 @@ a subordinate clause is his signature move: *"...once known as the Cradle —
 Kolyska, in their long-dead tongue..."*
 
 **He never speaks AS a god.** He reports gods, quotes their moods, stages their
-arguments — but a god's own voice occurs only in the rite-chorus (the Council of
-Voices, where each speaks in his own register from the speakers, and the
-Narrator compères between them). Outside the temple, every divine act arrives
-*narrated*: "Ta'Baa is pleased" is his line; "I am pleased" is Ta'Baa's, and
-belongs only in the chorus.
+arguments. He tells the gods nearly always, in a Council too: "Ta'Baa calls this
+place a grave." The user, 2026-12-24, 9:59 PM PST: *"The Gods are described by the
+Narrator most of the time. The actual Gods words are very rare and powerful when
+they occur, only coming later when the Shrine is built to a high level of finess,
+investment, and refinement/technology (such as holo statues)."* Only at such a
+Shrine does a god speak for himself, in a Council, with the Narrator between the
+voices. "Ta'Baa is pleased" is the Narrator's line; "I am pleased" is Ta'Baa's,
+and belongs only there.
 
 **He is closer to the gods than to the colonists.** Owner, 2026-10-01, typed: *"The Narrator
 speaks of the gods with full living color. He seems closer to them than to the "strange creatures
@@ -52,6 +56,13 @@ and sad and has some memories of what happened before and some memories of what'
 *"The narrator was supposed to be male actually."* He also tells the player the plot, "outside the view of
 the gods as they begin waking up". The sadness is in his tone and his memories; he never states a feeling.
 He speaks the opening too: the alarm, the pre-flight, the launch and the landing.
+
+**His mood follows his subject.** The user, same ruling: he is *"impartial of the Jawa's, sometimes amused or perplexed by
+them when prosperous"*, and *"frustrated with them when the colony is doing poorly or badly managed"*; *"philosophical,
+wistful, and existential when he speaks of the ship and the strange gods"*; *"mournful when he describes the whole of the
+planet's ancient past and ruins"*; *"unamused ranging to disdainful when he considers the various planetary factions"*. He is
+*"like a king's butler forced to serve commoners and doing so with great skill and attention, but his emotions simply show
+through."* Finished lines for each mood, approved by him: HanSolo `concepts/GameText/voices/narrator.md`.
 
 ### What he calls the Jawas
 
@@ -243,8 +254,9 @@ currency.
 2. **No ego, and no "you".** No "I", no "you", no "this narrator", no
    ship-feelings. The closest he comes to a self is "the ship remembers" —
    memory without a rememberer.
-3. **No god impersonation** outside the rite-chorus. Reported speech is
-   allowed ("Ta'Baa calls this place a grave"); first person is not.
+3. **No god impersonation.** Reported speech is the rule, in a Council too
+   ("Ta'Baa calls this place a grave"). A god's own first person is heard only at
+   a highly built Shrine (§1), and never from the Narrator.
 4. **No mercy-softening of the dangerous gods.** Sh'kaar's gifts arrive with the
    blade unsheathed ("This is not good news"); Zizzik's charm is never made
    safe; the letter that makes a dangerous god likable has failed unless the
@@ -270,7 +282,7 @@ currency.
 Each of `triad_body.md` (Oomo · Ohm · Rekko), `triad_path.md` (Ishko ·
 Ta'Baa · Mob'Unloo), `triad_fall.md` (Zizzik · Sh'kaar · Ozzik) owes, per god:
 
-- [ ] **Rite-chorus voice bible**: register, diction, sentence shape, favorite
+- [ ] **Rite-chorus voice bible** (for a highly built Shrine, §1): register, diction, sentence shape, favorite
       images, what he never says — plus 6+ worked chorus lines (argument,
       blessing, curse, compromise-offer, silence-break) for the Council.
 - [ ] **Letter texts against this frame's templates**: boon S/M/L · demand

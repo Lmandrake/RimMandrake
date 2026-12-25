@@ -23,8 +23,10 @@ trade through the normal gate, not a divine gift._
 - **Silence is a move (§5c):** when a fourth god has standing near an extreme, the
   letter notes his watching silence — no mechanical effect, pure dread.
 - The letter form is the Narrator compèring (V.1): he stages the scene in the
-  third person, never saying "you", and *quotes* each god's argument in that god's
-  register. He never speaks as them.
+  third person, never saying "you", and *reports* each god's argument ("Ishko would
+  have the stranger never see the ship"). He never speaks as them. The quoted lines
+  below are the matter of each argument: a god's own words are "very rare" and come
+  only at a highly built Shrine (the user, 2026-12-24, 9:59 PM PST).
 
 ---
 
