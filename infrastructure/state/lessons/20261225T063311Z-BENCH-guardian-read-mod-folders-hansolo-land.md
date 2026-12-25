@@ -1,0 +1,1 @@
+On Guardian, to read mod folders of HanSolo and land a file there, do not make a partial clone on D: (over two minutes). Use git -C ~/hansolo archive origin/main:<path> | tar x (11 s), and commit to HanSolo main by plumbing from a bare repo whose objects/info/alternates names ~/hansolo/.git/objects (11 s).
