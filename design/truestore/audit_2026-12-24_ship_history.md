@@ -21,6 +21,10 @@ repair (RimMandrake commit `0d4245196c3`; HanSolo commit `1cc54b437^`), so that 
 | the woken makers | "We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." | O 13405 |
 | sunlight and the machines of the six vaults | "That is not true. I do not endorse this." | O 13406 |
 
+At 8:41 PM he typed more, on the two generations of Rakatans (S 1636): a war child asks "why are you flying around one of our ancient colonizer
+ships?", and the original makers say "Thieves who have stolen our vessel, surrender as slaves or be destroyed." So "colonizer ship" and "our
+vessel" are his, twice (2026-08-30 and 2026-12-24).
+
 ## The claims with NO SOURCE
 
 ### Contradicted by his words, and deleted
@@ -29,7 +33,7 @@ repair (RimMandrake commit `0d4245196c3`; HanSolo commit `1cc54b437^`), so that 
 |---|---|---|
 | The ship is a Rakatan "initiator", one of the vessels that made or started this world | TS `the_ship.md:7`; RL `01_campaign.md:15`, `03_deep_history.md:210`, `06_the_ship.md:5`; `ANCIENTS_AS_RAKATA_SPEC.md:25, 135`; `CAMPAIGN_ARC_GATHER.md:20`; `FACTION_SPEC.md:819`; `divine_satiation_engine.md:345, 739`; `design/concepts/RustCathedral/design.md:80` | NO SOURCE for "initiator" anywhere. For terraforming he has older words; see "Two conflicts" |
 | Under the nine gods a first purpose still runs; "the ship wants the planet"; a tenth strand | TS `the_ship.md:19`; RL `06_the_ship.md:34, 48-51`; `nine_voices_cast_bible.md:13, 131`; `V2_DREAMS.md:1136` | NO SOURCE |
-| Every ruin on the planet is the work of the ship's own makers; a woken sleeper sees "an initiator with the wrong crew aboard" | TS `the_ship.md:10`; RL `03_deep_history.md:210-212`; `design/concepts/RustCathedral/design.md:80-82` | NO SOURCE. What he said a woken one says: "isn't that a colonizer ship you're riding in?!" (2026-08-30, C 1952) |
+| Every ruin on the planet is the work of the ship's own makers; a woken sleeper sees "an initiator with the wrong crew aboard" | TS `the_ship.md:10`; RL `03_deep_history.md:210-212`; `design/concepts/RustCathedral/design.md:80-82` | NO SOURCE. What he said a woken one says: "isn't that a colonizer ship you're riding in?!" (2026-08-30, C 1952); "one of our ancient colonizer ships" (2026-12-24, S 1636) |
 | The ship too carries out its last instruction | TS `deep_history.md:40`; RL `03_deep_history.md:107-109` | NO SOURCE. The part about machines and sleepers is PROPOSED now |
 | The ship is a "she", a person beside the nine gods and the Narrator | HanSolo `ShipsWill`, `AncientDangers`, `BlueDesert/sister_ship`; pronouns in most lore pages | Contradicted: "I’m worried you are saying her. That sounds like you’re not using the narrator and the nine gods." (2026-12-24, 3:10 PM, W 6), then the halt. Agents took "she" from ship talk; his own card answer of 2026-09-12 also says "She knows, because she can 'feel' (receive)" |
 | Hearts sit in small builder places; a place dies when the heart is taken; the ship's wounds are pieces that it gave away | HanSolo `AncientDangers/DEEP_PASS.md:575`, `BARS.md:44-57`, `VISION.md:105`, `QUESTIONS_DEEP.md:24-42`; `StoneBelow` | NO SOURCE. "This is simply not true." Only the word "wounds" is his (S 1471) |
@@ -79,7 +83,8 @@ Astrofuel at 5 for each world tile was RULED and is now BUILT: a measured fact o
 
 - **Terraforming against factory.** 2026-09-11: "The SHIP was terraforming. The RACE was evolving the planet towards
   terramanufacturing." (`infrastructure/state/items/closed/TERRAMANUFACTURE_CANON_1.md:37-38`). 2026-12-24: "factory ship".
-  The newest words win. What the ship did in its first life is OPEN, his to design. "Colonizer ship" (2026-08-30) is a third word.
+  The newest words win. What the ship did in its first life is OPEN, his to design. "Colonizer ship" (2026-08-30, and again on
+  2026-12-24 at 8:41 PM) is a third word; a factory ship may be a colonizer ship too, but he has not said how the two meet.
 - **"Just repair" against extra systems.** 2026-10-01: the ship "doesn’t want deep redesign". 2026-12-24: "extra ancient guns and
   shields and other systems that may not have originally been there". Both stand on `the_ship.md`; how they meet is OPEN.
 

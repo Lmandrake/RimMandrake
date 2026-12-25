@@ -113,22 +113,18 @@
    }
   },
   {
-   "statement": "A Rakatan who wakes knows it at sight: \"isn't that a colonizer ship you're riding in?! What are you doing with that?\" [CANON:1950-1954]",
+   "statement": "To the Rakatans it is one of their colonizer ships. A woken war child, once he can be spoken with, asks \"why are you flying around one of our ancient colonizer ships?\" The original makers would say: \"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\" [SAID:1636]",
    "sources": {
-    "CANON:1950-1954": {
-     "file": "infrastructure/state/canon.yml",
+    "SAID:1636": {
+     "file": "infrastructure/state/said/said.jsonl",
      "text": [
-      "    Owner, 2026-08-30, verbatim (the wake choice's consequence, vault-3 scene):",
-      "    \"The brutality of the Rakata should be very plainly visible when they",
-      "    wake... they have no gratitude for the Jawa and consider them lesser",
-      "    beings... 'And hey... isn't that a colonizer ship you're riding in?! What",
-      "    are you doing with that?'\" Woken sleepers are the tyranny made present:"
+      "{\"at\": \"2026-12-25T04:41:58Z\", \"eid\": \"S20261225T044158Z-6e8c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T044158Z-6e8c\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"The original Rakatan are already in Star Wars canon as a violent and conquering race of cruelty. The war children's trauma of losing and losing and losing have crushed their pride but not their self centered callous nature. They do not respect the Jawa or any modern race, but they are pragmatic and will try to simply leave and strike out on their own. But eventually when communicating them is possible, then some of their own questions come out about \\\"why are you flying around one of our ancient colonizer ships?\\\" But the original rakatan makers would be far more hostile. \\\"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\\\"\"}"
      ]
     }
    }
   },
   {
-   "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\"; his words of 2026-12-24 are \"factory ship\", and he calls the history that agents wrote round the older words false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403]",
+   "statement": "OPEN, his to design: what the ship did in its first life. His words of 2026-09-11 were \"The SHIP was terraforming\". His words of 2026-12-24 are \"factory ship\" (8:06 PM) and \"ancient colonizer ships\" (8:41 PM), and he calls the history that agents wrote false. The newest words win: no page and no build says that the ship made this world, and nothing rests on a first purpose. [TERRA:37-38] [OWNER:13403] [SAID:1636]",
    "sources": {
     "TERRA:37-38": {
      "file": "infrastructure/state/items/closed/TERRAMANUFACTURE_CANON_1.md",
@@ -141,6 +137,12 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    },
+    "SAID:1636": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T04:41:58Z\", \"eid\": \"S20261225T044158Z-6e8c\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T044158Z-6e8c\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"The original Rakatan are already in Star Wars canon as a violent and conquering race of cruelty. The war children's trauma of losing and losing and losing have crushed their pride but not their self centered callous nature. They do not respect the Jawa or any modern race, but they are pragmatic and will try to simply leave and strike out on their own. But eventually when communicating them is possible, then some of their own questions come out about \\\"why are you flying around one of our ancient colonizer ships?\\\" But the original rakatan makers would be far more hostile. \\\"Thieves who have stolen our vessel, surrender as slaves or be destroyed.\\\"\"}"
      ]
     }
    }
@@ -242,9 +244,9 @@
    }
   },
   {
-   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2137-2142]",
+   "statement": "The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: \"what is WRONG with you?\" [CANON:2164-2169]",
    "sources": {
-    "CANON:2137-2142": {
+    "CANON:2164-2169": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, addendum: the Cathedral tolerates the player Jawa",
@@ -435,9 +437,9 @@
    }
   },
   {
-   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2069-2071]",
+   "statement": "The technology learned from the ship only repairs factory modules. It never builds new ones: \"can't scale beyond ship... just restore it\". [CANON:2096-2098]",
    "sources": {
-    "CANON:2069-2071": {
+    "CANON:2096-2098": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
@@ -531,9 +533,9 @@
    }
   },
   {
-   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2074-2076]",
+   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2101-2103]",
    "sources": {
-    "CANON:2074-2076": {
+    "CANON:2101-2103": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
@@ -544,9 +546,9 @@
    }
   },
   {
-   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2077-2078]",
+   "statement": "PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2104-2105]",
    "sources": {
-    "CANON:2077-2078": {
+    "CANON:2104-2105": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
@@ -584,9 +586,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2047-2053]",
+   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2074-2080]",
    "sources": {
-    "CANON:2047-2053": {
+    "CANON:2074-2080": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
@@ -601,9 +603,9 @@
    }
   },
   {
-   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2053-2058]",
+   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2080-2085]",
    "sources": {
-    "CANON:2053-2058": {
+    "CANON:2080-2085": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
