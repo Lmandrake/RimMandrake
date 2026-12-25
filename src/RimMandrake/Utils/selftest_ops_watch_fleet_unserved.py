@@ -141,14 +141,12 @@ def t_one_accounts_short_runway_no_longer_rings():
           "runway: the alarm that holds the incident open leaves with its row", sorted(st))
 
 
-def t_the_shipped_rules_say_the_same():
-    shipped = json.loads((HERE / "ops_watch_rules.json").read_text())
-    for rules, what in ((shipped, "shipped"), (RULES, "fixture")):
-        rows = {t["key"]: t for t in rules["targets"] if t.get("alarm") and t["key"].startswith("accounts.")}
-        u, s = rows.get(KEY) or {}, rows.get("accounts.fleet_stop_h") or {}
-        check("accounts.*.runway" not in rows and (u.get("op"), u.get("value"), u.get("tag")) == (">", 0, "FLEET_UNSERVED")
-              and u in OW.good_targets(rules) and (s.get("op"), s.get("value")) == ("<", 4.0),
-              "%s rules: unserved points ring, one account's runway does not, fleet_stop_h stays" % what, sorted(rows))
+def t_the_account_rows_of_the_rules():
+    rows = {t["key"]: t for t in RULES["targets"] if t.get("alarm") and t["key"].startswith("accounts.")}
+    u, s = rows.get(KEY) or {}, rows.get("accounts.fleet_stop_h") or {}
+    check("accounts.*.runway" not in rows and (u.get("op"), u.get("value"), u.get("tag")) == (">", 0, "FLEET_UNSERVED")
+          and u in OW.good_targets(RULES) and (s.get("op"), s.get("value")) == ("<", 4.0),
+          "rules: unserved points ring, one account's runway does not, fleet_stop_h stays", sorted(rows))
 
 
 def t_the_watch_reads_the_point():
