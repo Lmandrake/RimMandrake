@@ -1,0 +1,3 @@
+A script that measures routes on a drawn grid gave a boarder too short a way, because its rule against cutting corners looked only at walls: two bulkhead doors that were shut against the walker stood corner to corner, and the route stepped diagonally between them. A fresh reader of the picture saw the green line slip between two crossed doors; with the corner closed the errand went from 82 s and 61 crawled cells to 103 s and 88. When a route search takes a set of cells closed for this walker, test the closed set in the corner rule as well as in the step itself, and draw the measured route on the picture so that a reader can catch it.
+item: NONE
+home: NONE
