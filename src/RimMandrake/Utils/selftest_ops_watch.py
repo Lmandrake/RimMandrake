@@ -66,6 +66,11 @@ H = 3600.0
 DAY = 86400.0
 NOW = 1793050000.0
 RULES = OW.load_rules()
+# A token alarm on one account's runway, as the example of the runway rules below (judged elsewhere, ESTIMATE marks, the
+# Operations-only route). No shipped row rings on it (OP-20261225T1515Z: accounts.fleet_unserved_pts does), so the row is
+# this test's own.
+RULES["targets"].append({"key": "accounts.*.runway", "op": "<", "value": 1.0, "alarm": True, "worse": {"factor": 2},
+                         "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"]})
 
 
 def check(name, cond, detail=""):

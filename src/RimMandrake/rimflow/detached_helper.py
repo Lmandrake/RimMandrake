@@ -1977,9 +1977,17 @@ def earlier_cap(session, root=None):
     return float(best["budget_usd"]), best["unit"]
 
 
+# The context at which a detached run compacts. It goes in the run's own --settings, which beats the machine's shared
+# settings.json: that file says 1,000,000, the user's order for his windows (2026-12-23), and every run reads it too.
+# The danger: a long run re-reads all of its context at every turn. Evidence (OP-20261225T1515Z, the transcripts of
+# Archmagi): with the window at 1,000,000 the part above 400,000 was 17% of the detached runs' spend. The cost: a run
+# past this compacts and keeps a summary in place of the detail.
+AUTO_COMPACT_WINDOW = 400_000
+
+
 def _control_settings(rec):
     import control as C
-    return C.claude_settings(clone=rec.get("clone"))
+    return json.dumps(dict(json.loads(C.claude_settings(clone=rec.get("clone"))), autoCompactWindow=AUTO_COMPACT_WINDOW))
 
 
 def game_env(env):

@@ -94,6 +94,19 @@ def t_a_resume_keeps_its_own_start():
           "a-resume-keeps-its-own-start: the old argv, the brief on stdin")
 
 
+def t_every_detached_run_compacts_at_400000():
+    # OP-20261225T1515Z: the user's shared settings.json sets 1,000,000 for his windows; a detached run reads the same
+    # file, so its own --settings must say otherwise, fresh and resumed alike
+    root = os.path.join(TMP, "state")
+    fresh, resumed = _rec("cw_fresh", root), _rec("cw_resumed", root)
+    resumed["resume_session"] = "00000000-0000-0000-0000-000000000002"
+    for rec in (fresh, resumed):
+        DH.shared_start_plan(rec, root)
+        st = _settings(_cmd(DH.launch_argv(rec, "brief", "/bin/claude")))
+        check(st.get("autoCompactWindow") == 400000 and (st.get("hooks") or {}).get("PostToolUse"),
+              "every-detached-run-compacts-at-400000: %s, window %r" % (rec["item"], st.get("autoCompactWindow")))
+
+
 def t_the_first_prompt_is_the_same_bytes():
     root = os.path.join(TMP, "state")
     a, b = _rec("pa", root), _rec("pb", root)
@@ -164,7 +177,8 @@ def t_the_outcome_check_reads_the_newest_pair():
 
 def main():
     tests = [t_a_fresh_run_gets_a_shared_start, t_a_resume_keeps_its_own_start, t_the_first_prompt_is_the_same_bytes,
-             t_a_shared_start_transcript_is_found_by_its_session, t_the_outcome_check_reads_the_newest_pair]
+             t_a_shared_start_transcript_is_found_by_its_session, t_the_outcome_check_reads_the_newest_pair,
+             t_every_detached_run_compacts_at_400000]
     try:
         for t in tests:
             try:

@@ -35,7 +35,11 @@ CLOG = TMP / "conductor_log.md"
 RULES = OW.load_rules()
 # Operations and the owner tune these alarm lines and steps: the cases run on the ones shipped 2026-11-15
 # (RIMMANDRAKE_PIN_TUNABLES_OUT_OF_SELFTESTS; tunable_sweep.py ops_watch_rules.json --only 'targets/*').
-PIN_TARGETS = {"accounts.*.runway": {"value": 1.0, "worse": {"factor": 2}}, "seats.distressed": {"value": 0},
+# A token alarm with a stated step, as the example of the Operations-only route. No shipped row rings on one account's
+# runway (OP-20261225T1515Z: accounts.fleet_unserved_pts does), so the row is this test's own.
+RULES["targets"].append({"key": "accounts.*.runway", "op": "<", "value": 1.0, "alarm": True, "worse": {"factor": 2},
+                         "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"]})
+PIN_TARGETS = {"seats.distressed": {"value": 0},
                "steve.unowned_stall_min": {"value": 30, "worse": {"factor": 2}},
                "disk.root_free_gb": {"value": 210, "worse": {"add": 50}}}
 for _t in RULES["targets"]:
@@ -329,9 +333,10 @@ def test_dispatcher_breaks_on_worse():
 # with its reader, relentless_broker.py, in the retired-era split; relentless.books_behind_min and relentless.live_measured_pct
 # with c_relentless, 2026-11-18; companion.grant_hours_left with the grant's expiry,
 # RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED; accounts.*.loan_runway with its target,
-# RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET: the pool dry is FLEET_STOP_NEAR.)
+# RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET: the pool dry is FLEET_STOP_NEAR; accounts.*.runway with
+# its target, OP-20261225T1515Z: FLEET_UNSERVED rings for the Claude accounts.)
 STATED_STEPS = {
-    "accounts.*.runway", "codex.runway",
+    "codex.runway",
     "disk.c_free_gb", "disk.d_free_gb", "disk.pool_breach", "disk.root_free_gb", "disk.scratch_ok_age_h", "disk.tmp_free_gb",
     "disk.tmp_used_pct", "flow.untriaged_findings", "queues.artpipe.stalled_min",
     "queues.testq.stalled_min", "steve.incident_unclaimed_min", "steve.invalid_streak", "steve.seats_absent_min",

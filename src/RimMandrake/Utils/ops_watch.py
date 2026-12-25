@@ -11,6 +11,8 @@ rimflow/dispatcher_schedule.json "measure":
              accounts    account_usage.read_now() + slot_allocator.slope(): week % left, hours to reset, runway;
                          and the fleet's (fleet_readings): its summed burn, the hours until the account plan has no
                          account for it (fleet_stop_h), each account's runway were the fleet moved there (moved_runway)
+                         and the points of burn the week ahead finds no account for before the first refill
+                         (fleet_unserved_pts, fleet_unserved_reading)
              codex       sim/csuite_codex_limits.readings(): the weekly window's used %, reset, runway
              steve       testq steward.json / steward_watch.json / done/*.json: state, fault, heartbeat, INVALID streak;
                          idle_with_takeable_min (the lane idle or on filler while in-game visit checks the lane can
@@ -579,7 +581,48 @@ def c_accounts(now, rules, ctx):
         out["accounts.fleet_stop_h"] = U(why)
         for n in sorted(acc):
             out["accounts.%s.moved_runway" % n] = U(why)
+    try:
+        out.update(fleet_unserved_reading(acc, live, now))
+    except Exception as e:  # noqa: BLE001  as above: it costs itself only
+        out[UNSERVED_KEY] = U("the forecast failed: %s: %s" % (type(e).__name__, str(e)))
     return out
+
+
+UNSERVED_KEY = "accounts.fleet_unserved_pts"
+
+
+def fleet_unserved_reading(meter, live, now, plan=None):
+    """-> {accounts.fleet_unserved_pts: point}: the points of burn that the plan's own week ahead (what `./acct
+    forecast` runs: account_plan.week_ahead at the plan's burn) finds no account for BEFORE the first refill. Above 0,
+    the Claude accounts do not last to that refill: the alarm FLEET_UNSERVED (OP-20261225T1515Z, in place of each
+    account's own runway, which reads under 1 whenever the plan spends one account first on purpose).
+    The first refill is the earliest next reset of an account whose burn is the fleet's: a reset of an account the plan
+    holds at a 100% line gives the fleet nothing. The week ahead is cut there, so a stop after it counts 0.
+    meter, live, now: as fleet_readings; plan: default the plan in force."""
+    import account_actuator as ACT
+    import account_plan as AP
+    if plan is None:
+        plan, why_plan = AP.plan_in_force()
+        if plan is None:
+            return {UNSERVED_KEY: U("no account plan: " + why_plan)}
+    f = AP.frame_for_pass(ACT, meter, live, now, {}, [], False, None, None, plan)
+    if f["burn_h"] is None:
+        return {UNSERVED_KEY: U("no burn rate: under an hour of MEASURED readings in the reader's series")}
+    fleet = AP.fleet_accounts(plan, f) & set(AP.claude_accounts(plan))
+    resets = [(r["reset"], a) for a, r in AP.readings_of(f).items() if a in fleet and r["reset"] is not None]
+    if not resets:
+        return {UNSERVED_KEY: U("no reset time for any account of the fleet: no first refill to look to")}
+    first, account = min(resets)
+    res = AP.week_ahead(plan, f, hours=(first - now) / HOUR)
+    if res is None:
+        return {UNSERVED_KEY: U("the week ahead cannot be run: the live account (%s) or its level is unknown" % live)}
+    unit = "points of a week of burn that find no account before the first refill"
+    x = {"rate_pct_h": round(res["rate"], 3), "first_refill": iso(first), "first_refill_account": account,
+         "idle_from": None if res["idle_from"] is None else iso(res["idle_from"])}
+    guessed = sorted(a for a in fleet if not AP.reading(meter.get(a), now)["ok"])
+    if guessed:
+        return {UNSERVED_KEY: E(res["idle_pts"], "no MEASURED week figure for %s" % ", ".join(guessed), unit, **x)}
+    return {UNSERVED_KEY: M(res["idle_pts"], unit, **x)}
 
 
 # RIMMANDRAKE_READ_FLEET_MOVED_RUNWAY_IDLE_ACCOUNT_READS_TEN: runway() judges each account by its OWN burn, so an account
@@ -5148,7 +5191,8 @@ def target_retired(aid, rules):
 def judged_elsewhere(p, points):
     """A week runway of a lent account stays a reading (account_pick and role_launch use it) but raises no alarm, for as
     long as its loan_runway point exists. loan_runway rings nothing either: the drain to the leave line is the plan's
-    own work, and the pool running dry is accounts.fleet_stop_h (RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET)."""
+    own work, and the pool running dry is accounts.fleet_unserved_pts and accounts.fleet_stop_h
+    (RIMMANDRAKE_REAIM_LOAN_RUNWAY_ALARM_WAKES_OPS_AT_EVERY_RESET)."""
     return p.get("judged_by") in points
 
 

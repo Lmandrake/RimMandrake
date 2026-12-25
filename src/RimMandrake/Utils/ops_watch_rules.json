@@ -430,8 +430,8 @@
    ],
    "why": "a watched queue's directories cannot be read"
   },
-  {"key": "accounts.*.runway", "op": "<", "value": 1.0, "alarm": true, "worse": {"factor": 2}, "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"],
-   "why": "owner brief 2026-10-26: an account whose runway is below 1 runs out before its weekly reset"},
+  {"key": "accounts.fleet_unserved_pts", "op": ">", "value": 0, "alarm": true, "tag": "FLEET_UNSERVED", "name": "OPS_FLEET_UNSERVED_POINTS", "marks": ["MEASURED", "ESTIMATE"],
+   "why": "OP-20261225T1515Z: the plan's own week ahead (./acct forecast) finds no account for some of the burn before the first refill, so the Claude accounts do not last to it. The danger the user named 2026-12-24: 'We have to survive until Wednesday's normal reset'. It stands in place of accounts.*.runway < 1, which held incident accounts-20261123022952 open from 2026-11-22 because the plan spends one account first on purpose"},
   {"key": "accounts.fleet_stop_h", "op": "<", "value": 4.0, "alarm": true, "tag": "FLEET_STOP_NEAR", "name": "OPS_FLEET_STOP_NEAR", "marks": ["MEASURED", "ESTIMATE"],
    "why": "RIMMANDRAKE_READ_FLEET_MOVED_RUNWAY_IDLE_ACCOUNT_READS_TEN (owner, by card 2026-11-19, 'Build it now'): at the fleet's measured burn the switching plan has no account to run on within 4 h. Nothing warned before the stops of 2026-11-17 03:35 and 05:50 PST; replayed on the recorded readings it reads under 4 from 22:50 PST the night before, 4.8 h ahead of the first. accounts.*.moved_runway has no target of its own: a candidate under 1 is the plan's normal drain, one account after another; the danger is the pool running dry, which is this reading"},
   {"key": "codex.runway", "op": "<", "value": 1.0, "alarm": true, "worse": {"factor": 2}, "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"],

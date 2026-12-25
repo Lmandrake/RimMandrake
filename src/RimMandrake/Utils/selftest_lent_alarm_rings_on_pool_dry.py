@@ -67,7 +67,7 @@ check("the pool running dry inside 4 h rings FLEET_STOP_NEAR", st == ["FLEET_STO
 import json  # noqa: E402
 # the live shape: an accounts alarm is Operations' own (is_token_key), with no ledger item
 st0 = {"RUNWAY_LOW:accounts.steven.loan_runway": {"state": "OPEN", "item": None, "for": "Operations", "since": "x"},
-       "RUNWAY_LOW:accounts.lukas.runway": {"state": "OPEN", "item": None, "for": "Operations", "since": "x"}}
+       "RUNWAY_LOW:codex.runway": {"state": "OPEN", "item": None, "for": "Operations", "since": "x"}}
 (OW.ops_dir()).mkdir(parents=True, exist_ok=True)
 (OW.ops_dir() / "alarms.json").write_text(json.dumps(st0))
 out = OW.run_alarms({"accounts.steven.loan_runway": OW.M(0.24, "x")}, rules, NOW,
@@ -75,7 +75,7 @@ out = OW.run_alarms({"accounts.steven.loan_runway": OW.M(0.24, "x")}, rules, NOW
 check("an OPEN alarm whose target row is retired leaves with its row", "RUNWAY_LOW:accounts.steven.loan_runway" not in out,
       out.get("RUNWAY_LOW:accounts.steven.loan_runway"))
 check("an OPEN alarm whose row stands, with no reading, still holds OPEN",
-      (out.get("RUNWAY_LOW:accounts.lukas.runway") or {}).get("state") == "OPEN", out.get("RUNWAY_LOW:accounts.lukas.runway"))
+      (out.get("RUNWAY_LOW:codex.runway") or {}).get("state") == "OPEN", out.get("RUNWAY_LOW:codex.runway"))
 logged = [json.loads(x) for x in (OW.ops_dir() / "alarms_log.jsonl").read_text().splitlines()] \
     if (OW.ops_dir() / "alarms_log.jsonl").exists() else []
 check("its leaving is logged", any(r.get("event") == "target_removed" and r.get("aid") ==
