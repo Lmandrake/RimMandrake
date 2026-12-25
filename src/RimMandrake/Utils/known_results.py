@@ -55,6 +55,10 @@ from urllib.parse import quote
 
 VERSION = "1"
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import selftest_env  # noqa: E402
+
 TRACE_DIR = HERE / "suite_trace"
 SHIM_SRC = TRACE_DIR / "rm_preload.c"
 TRACER = TRACE_DIR / "sitecustomize.py"
@@ -66,7 +70,7 @@ TIME_SLOP_S = 2                         # a file touched this close to the run's
 # Set per run, per test or per seat, and carrying a path the manifest already follows, never a verdict.
 ENV_PER_RUN = {"TMPDIR", "TMP", "TEMP", "RM_SELFTEST_TRACE", "RM_SELFTEST_CACHE_DIR", "RM_SELFTEST_NESTED", ARM_ENV,
                "RM_SELFTEST_STATE_DIR", "RM_SELFTEST_LOCK", "LD_PRELOAD", "PWD", "OLDPWD", "SHLVL", "_", "LS_COLORS",
-               "RM_SELFTEST_TRACE_COVERS", "CLAUDE_CODE_SSE_PORT"}
+               "RM_SELFTEST_TRACE_COVERS", "CLAUDE_CODE_SSE_PORT"} | set(selftest_env.STORE_VARS)
 # In the key whether or not anything was seen reading them: a process can reach these without going through getenv.
 ENV_ALWAYS = ("PATH", "HOME", "USER", "LANG", "LC_ALL", "LC_CTYPE", "LC_COLLATE", "TZ", "PYTHONHASHSEED", "PYTHONUTF8",
               "PYTHONDONTWRITEBYTECODE", "PYTHONWARNINGS", "PYTHONOPTIMIZE", "PYTHONPATH", "PYTHONHOME", "LD_LIBRARY_PATH")
@@ -500,11 +504,12 @@ class Hasher:
 
 
 def _env_value(name: str):
+    clean = selftest_env.clean_base(os.environ)
     if name == ENV_WHOLE:
-        rows = sorted(f"{n}={v}" for n, v in os.environ.items() if n not in ENV_PER_RUN and n not in ("PYTHONPATH",)
+        rows = sorted(f"{n}={v}" for n, v in clean.items() if n not in ENV_PER_RUN and n not in ("PYTHONPATH",)
                       and not n.startswith(ENV_NOISE))
         return hashlib.sha1("\0".join(rows).encode("utf-8", "surrogateescape")).hexdigest()[:16]
-    v = os.environ.get(name)
+    v = clean.get(name)
     if name == "PYTHONPATH" and v:
         v = os.pathsep.join(p for p in v.split(os.pathsep) if p != str(TRACE_DIR))
     return None if v is None else hashlib.sha1(v.encode("utf-8", "surrogateescape")).hexdigest()[:16]
@@ -512,7 +517,7 @@ def _env_value(name: str):
 
 def runner_version() -> str:
     h = hashlib.sha1(f"{VERSION}|{sys.version}|{sys.executable}".encode())
-    for p in (HERE / "run_selftests.py", Path(__file__).resolve(), TRACER, SHIM_SRC):
+    for p in (HERE / "run_selftests.py", HERE / "selftest_env.py", Path(__file__).resolve(), TRACER, SHIM_SRC):
         h.update(p.read_bytes())
     try:
         h.update(str(os.stat(PACKAGES).st_size).encode() + b"|" + str(os.stat(PACKAGES).st_mtime_ns).encode())

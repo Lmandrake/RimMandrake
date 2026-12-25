@@ -727,9 +727,17 @@ def main():
         # three more door tests read the caller's game from it and went red under it (measured 2026-11-21).
         game_vars = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "GABP_SERVER_PORT", "GABP_TOKEN",
                      "RIMFLOW_DRIVER_LOCK")
-        script(tmp, "gamevars.py", "import os, sys\nw = [k for k in %r if k in os.environ]\n"
-               "print('FAIL the publisher\\'s game choice leaked: %%s' %% w) if w else print('ok')\nsys.exit(1 if w else 0)\n"
-               % (game_vars,))
+        dropped_game_vars = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "GABP_SERVER_PORT", "GABP_TOKEN")
+        script(tmp, "gamevars.py",
+               "import os, sys\n"
+               "w = [k for k in %r if k in os.environ]\n"
+               "lk = os.environ.get('RIMFLOW_DRIVER_LOCK', '')\n"
+               "td = os.environ.get('TMPDIR', '')\n"
+               "if lk and (lk == 'b' or not td or not os.path.normpath(lk).startswith(os.path.normpath(td) + os.sep)):\n"
+               "    w.append('RIMFLOW_DRIVER_LOCK=' + lk)\n"
+               "print('FAIL the publisher\\'s game choice leaked: %%s' %% w) if w else print('ok')\n"
+               "sys.exit(1 if w else 0)\n"
+               % (dropped_game_vars,))
         fixture(tmp, ["gamevars.py"])
         was = {k: os.environ.get(k) for k in game_vars}
         os.environ.update({k: "b" for k in game_vars})

@@ -167,11 +167,15 @@ def late_binding_problems():
 
 
 def _unhooked_env(base_env=None):
-    """Drop outer door hooks and hook paths so a child measures only the module this test loads."""
+    """Drop outer door hooks, suite tracers, and hook paths so a child measures only the module this test loads."""
     env = dict(os.environ if base_env is None else base_env)
-    for key in ("RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT", "RM_DOOR_CACHE_TRACE"):
+    for key in ("RM_DOOR_READS", "RM_DOOR_READS_ROOT", "RM_TEST_LIVE_SETTINGS_REPORT", "RM_DOOR_CACHE_TRACE",
+                "RM_SELFTEST_TRACE", "RM_SELFTEST_ARM"):
         env.pop(key, None)
-    pp = [p for p in (env.get("PYTHONPATH") or "").split(os.pathsep) if p and not door_reads._is_door_reads_hook(p)]
+    pp = [
+        p for p in (env.get("PYTHONPATH") or "").split(os.pathsep)
+        if p and not door_reads._is_door_reads_hook(p) and os.path.basename(os.path.normpath(p)) != "suite_trace"
+    ]
     if pp:
         env["PYTHONPATH"] = os.pathsep.join(pp)
     else:

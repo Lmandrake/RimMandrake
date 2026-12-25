@@ -70,6 +70,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import progress_guard  # noqa: E402
+import selftest_env  # noqa: E402
 
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
@@ -696,15 +697,16 @@ def run_one(path: Path, cap: int = 0, est: int = 0) -> tuple[Path, str, float, s
 
 
 def _own_tmp(env) -> tuple[dict, str]:
-    """(env, dir): a TMPDIR of the test's own. Selftests mkdtemp at import and never remove it: 65,000 dirs stood under
-    ~/.seat-tmp on 2026-11-01. "" = could not make one; the test still runs, in the shared TMPDIR."""
+    """(env, dir): a clean environment with a TMPDIR and scratch stores of the test's own. Selftests mkdtemp at import
+    and never remove it: 65,000 dirs stood under ~/.seat-tmp on 2026-11-01. "" = could not make one; the test still
+    runs with inherited RM_ variables dropped."""
     try:
         tdir = tempfile.mkdtemp(prefix="selftest_run_")
     except OSError:
-        return env, ""
+        return selftest_env.clean_env(env, None, extra={"RM_UNDER_SELFTEST": "1"}), ""
     if env is not None and env.get("RM_SELFTEST_ARM"):
         (Path(json.loads(env["RM_SELFTEST_ARM"])["trace"]) / "own_tmp").write_text(tdir)    # exempt from the manifest
-    return dict(env if env is not None else os.environ, TMPDIR=tdir), tdir
+    return selftest_env.clean_env(env, tdir, extra={"RM_UNDER_SELFTEST": "1"}), tdir
 
 
 def _drop_tmp(tdir: str) -> None:

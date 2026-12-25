@@ -3322,16 +3322,19 @@ CHECK_CAP_S = 6000
 CHECK_TMPDIR_ENV = "RM_CHECK_TMPDIR"
 
 
-def door_env():
-    """The environment of each check the door runs: the publisher's, less its ledger identity, game choice, control store
-    and the account its launcher picked (a detached run exports it, and a check's launch then read the live account), plus the
-    door's flag (rimflow/test_process.DOOR_MARK): a check that reads the live load, account or game is red at its first
-    run, never only when the machine is busy (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
-    env = {k: v for k, v in os.environ.items()
-           if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE + ("RM_PICKED_ACCOUNT", "RM_RUN_ACCOUNT")}
-    env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
+def door_env(scratch_dir=None):
+    """The environment of each check the door runs: inherited RM_* (outside selftest_env.KEEP_RM_VARS) and live state
+    variables dropped (including ledger identity, game choice, control store, picked account), optional per-test scratch
+    store redirection when scratch_dir is given, plus the door's flag (rimflow/test_process.DOOR_MARK): a check that
+    reads the live load, account or game is red at its first run, never only when the machine is busy
+    (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import selftest_env
     tmp = os.environ.get(CHECK_TMPDIR_ENV, "").strip()
-    if tmp:     # a-check-writes-its-temp-files-on-the-fast-disk
+    env = selftest_env.clean_env(os.environ, scratch_dir, extra={"RM_DOOR_NO_LIVE_READS": "1"})
+    if not scratch_dir and tmp:     # a-check-writes-its-temp-files-on-the-fast-disk
         try:
             os.makedirs(tmp, exist_ok=True)
             env["TMPDIR"] = tmp
@@ -3545,9 +3548,9 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
     reused = set()
     if what == "tree check" and not nightly and not recovery:
         import door_result_cache
-        cmode = door_result_cache.cache_mode(env)
+        cmode = door_result_cache.cache_mode(os.environ)
         if cmode != "off":
-            result_cache = door_result_cache.DoorResultCache(door_result_cache.cache_dir(RM_ROOT, env), mode=cmode)
+            result_cache = door_result_cache.DoorResultCache(door_result_cache.cache_dir(RM_ROOT, os.environ), mode=cmode)
 
     recorded = {}                       # a tree -> its tree_blobs, read once, for the pipeline tests' read records
 
@@ -3659,12 +3662,14 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
                 argv = [sys.executable, os.path.join(tree, c["test"])] + [str(x) for x in c.get("args") or []]
                 rec = os.path.join(tdir, "door_reads.rec") if what == "pipeline check" else None
                 base_env = extra_env if extra_env is not None else env
-                e = dict(base_env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
+                extra = {treecheck_slots.CHECK_HELD_ENV: str(os.getpid()), "RM_DOOR_NO_LIVE_READS": "1"}
                 settings_report = None
                 if tree == top and (c.get("nightly_pipeline") or what == "pipeline check"
                                     or os.path.basename(c["test"]).startswith("selftest")):
                     settings_report = os.path.join(tdir, "live_settings_reads")
-                    e["RM_UNDER_SELFTEST"] = "1"
+                    extra["RM_UNDER_SELFTEST"] = "1"
+                import selftest_env
+                e = selftest_env.clean_env(base_env, tdir, extra=extra)
                 cap = limit if end is None else max(1.0, min(limit, end - time.monotonic()))
                 check_env = _door_reads().hook_env(e, tree, rec, settings_report)
                 if cgroup_info is not None:

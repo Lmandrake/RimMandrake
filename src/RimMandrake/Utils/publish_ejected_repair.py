@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 MARKER = 'Publish-restores-ejection'
 
@@ -116,8 +117,12 @@ def validate(P, top, head, up, requested=None):
                 for key, _ in previous:
                     command = [sys.executable, os.path.join(tree, check), *[str(arg) for arg in key[1]]]
                     try:
-                        result = subprocess.run(command, cwd=tree, text=True, capture_output=True, env=P.door_env(),
-                                                timeout=P.CHECK_CAP_S)
+                        with tempfile.TemporaryDirectory(prefix="publish_eject_check_") as tdir:
+                            env = P.door_env(scratch_dir=tdir)
+                            if os.path.basename(check).startswith("selftest"):
+                                env["RM_UNDER_SELFTEST"] = "1"
+                            result = subprocess.run(command, cwd=tree, text=True, capture_output=True, env=env,
+                                                    timeout=P.CHECK_CAP_S)
                     except (OSError, subprocess.SubprocessError) as exc:
                         raise P.Refuse('the ejecting check could not run: %s: %s' % (check, exc)) from exc
                     if result.returncode:

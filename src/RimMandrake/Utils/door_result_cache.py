@@ -37,9 +37,14 @@ import time
 import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import selftest_env  # noqa: E402
+
 HOOK_DIR = os.path.join(HERE, "door_reads_hook")
 TRACER_PATH = os.path.join(HOOK_DIR, "door_cache_tracer.py")
 SITECUSTOMIZE_PATH = os.path.join(HOOK_DIR, "sitecustomize.py")
+SELFTEST_ENV_PATH = os.path.join(HERE, "selftest_env.py")
 
 FORMAT_VERSION = 1
 CACHE_MODE_ENV = "RM_DOOR_CACHE_MODE"
@@ -59,6 +64,7 @@ ENV_PER_RUN = frozenset((
     "RM_PUBLISH_CHECK_SLOT_HELD", "RM_SELFTEST_TRACE", "RM_SELFTEST_CACHE_DIR",
     "RM_SELFTEST_NESTED", "RM_SELFTEST_ARM", "RM_SELFTEST_STATE_DIR", "RM_SELFTEST_LOCK",
     "PWD", "OLDPWD", "SHLVL", "_", "LS_COLORS", "CLAUDE_CODE_SSE_PORT",
+    *selftest_env.STORE_VARS,
 ))
 ENV_ALWAYS = (
     "PATH", "HOME", "USER", "LANG", "LC_ALL", "LC_CTYPE", "LC_COLLATE", "TZ",
@@ -133,7 +139,7 @@ def _sha256_file(path):
 def runner_version():
     """Content version of the cache format, runner, and tracer files."""
     h = hashlib.sha256(f"fmt:{FORMAT_VERSION}|".encode("utf-8"))
-    for p in (os.path.abspath(__file__), TRACER_PATH, SITECUSTOMIZE_PATH):
+    for p in (os.path.abspath(__file__), TRACER_PATH, SITECUSTOMIZE_PATH, SELFTEST_ENV_PATH):
         with open(p, "rb") as fh:
             h.update(fh.read())
     return h.hexdigest()

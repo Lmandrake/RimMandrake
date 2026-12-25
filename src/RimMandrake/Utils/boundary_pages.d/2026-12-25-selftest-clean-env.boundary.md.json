@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-25-selftest-clean-env/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_clean_env.py"
+}

@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_clean_env.py",
+  "seconds": 15,
+  "inputs": [
+    "design/specs/2026-12-25-selftest-clean-env/boundary.md",
+    "src/RimMandrake/Utils/selftest_env.py",
+    "src/RimMandrake/Utils/run_selftests.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/publish_ejected_repair.py",
+    "src/RimMandrake/Utils/tip_check.py",
+    "src/RimMandrake/Utils/door_result_cache.py",
+    "src/RimMandrake/Utils/known_results.py"
+  ],
+  "_why": "RIMMANDRAKE_ISOLATE_EVERY_SELFTEST_FROM_ALL_LIVE_STORES: every selftest starts with a clean environment in all three runners"
+}
