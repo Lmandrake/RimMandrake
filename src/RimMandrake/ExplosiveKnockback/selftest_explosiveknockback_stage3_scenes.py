@@ -45,6 +45,13 @@ LANES = {
 GAME_LANES = ["throwAnimals", "throwMechanoids", "throwDowned", "throwItems", "throwCorpses", "landingStun", "doorsTakeDamage",
               "debugDrawVectors", "vanillaCratesClosed", "heavyGoodsMinMass", "flyingGoods", "closedGuard", "heavyGoodsKnock",
               "gasChain", "fireHalf"]
+# the air wave's settings (0.4.0): verified offline by whoosh_static() in selftest_explosiveknockback_settings_sweep.py
+# and KbWhoosh in Source/SelfTest/KnockbackWhoosh.cs, not by this Stage 3 scene. Listed explicitly (never a prefix
+# wildcard) so any newly added whoosh* Scribe key fails F1/F2 until explicitly covered.
+WHOOSH_SWEPT_OFFLINE = {
+    "whooshEnabled", "whooshStrength", "whooshReachLimit",
+    "whooshHarmEnabled", "whooshBurnDamage", "whooshBruiseDamage", "whooshKnockdownTicks",
+}
 
 fails = []
 
@@ -98,12 +105,13 @@ def main():
         check("R1 " + sid, not sets or "s.restore =" in body, "changes a setting or a def only with s.restore set")
     # F: the sweep list, the saved keys, the scene's action text
     saved = re.findall(r'Scribe_Values\.Look\(ref (\w+), "(\w+)"', mod)
-    keys = {k for _, k in saved}
-    # the air wave's settings (0.4.0) are swept by Source/SelfTest/KnockbackWhoosh.cs, not by this Stage 3 scene
-    keys = {k for k in keys if not k.startswith("whoosh")}
+    all_keys = {k for _, k in saved}
+    keys = all_keys - WHOOSH_SWEPT_OFFLINE
     lst = re.search(r"SweepFields\s*=\s*\{(.*?)\};", three, re.S)
     sweep = set(re.findall(r'"(\w+)"', lst.group(1))) if lst else set()
-    check("F0", len(keys) >= 40, "Scribe keys parsed (%d)" % len(keys))
+    check("F0", len(keys) >= 40 and WHOOSH_SWEPT_OFFLINE <= all_keys,
+          "Scribe keys parsed (%d; %d air-wave keys swept offline)" % (len(keys), len(WHOOSH_SWEPT_OFFLINE))
+          + ("" if WHOOSH_SWEPT_OFFLINE <= all_keys else ": stale whoosh keys %s" % sorted(WHOOSH_SWEPT_OFFLINE - all_keys)))
     check("F1", sweep == keys, "SweepFields equals the saved Scribe keys" + ("" if sweep == keys else ": extra %s missing %s"
           % (sorted(sweep - keys), sorted(keys - sweep))))
     action = scenes.get("sc_settings_sweep", {}).get("action", "")

@@ -105,10 +105,70 @@ def switches(mod, src):
         faults.append("flyingGoods off still falls through to the instant move (no flying_off skip)")
     return faults
 SWEPT_ELSEWHERE = {"enabled": "sc_settings_off", "shieldsAbsorbThrow": "sc_shield"}
-# the air wave (0.4.0): its numbers go through KbWhoosh in Source/SelfTest/KnockbackWhoosh.cs, its two switches are read only in
-# RM_KnockbackWhooshGame.cs
-SWEPT_ELSEWHERE.update({k: "KnockbackWhoosh.cs" for k in ("whooshEnabled", "whooshStrength", "whooshReachLimit", "whooshHarmEnabled",
-                                                          "whooshBurnDamage", "whooshBruiseDamage", "whooshKnockdownTicks")})
+# the air wave (0.4.0): its math runs in Source/SelfTest/KnockbackWhoosh.cs; its two switches and five numeric settings'
+# declarations, saving, reset, UI controls and wiring into RM_KnockbackWhooshGame.cs are verified here by whoosh_static().
+WHOOSH_SETTINGS = ("whooshEnabled", "whooshStrength", "whooshReachLimit", "whooshHarmEnabled",
+                   "whooshBurnDamage", "whooshBruiseDamage", "whooshKnockdownTicks")
+WHOOSH_SWITCH_GATES = {
+    "whooshEnabled": [
+        ("Note", r"public void Note\((.*?)\n        \}"),
+        ("Tick", r"public void Tick\(\)(.*?)\n        \}"),
+        ("RM_Patch_Explosion_WhooshSource.Postfix", r"public static void Postfix\(Explosion __instance\)(.*?)\n        \}"),
+    ],
+    "whooshHarmEnabled": [
+        ("Release", r"private void Release\((.*?)\n        \}"),
+    ],
+}
+WHOOSH_NUMBERS = {
+    "whooshStrength": ("float", "1f"),
+    "whooshReachLimit": ("float", "24f"),
+    "whooshBurnDamage": ("float", "3f"),
+    "whooshBruiseDamage": ("float", "2f"),
+    "whooshKnockdownTicks": ("int", "90"),
+}
+SWEPT_ELSEWHERE.update({k: "whoosh_static" for k in WHOOSH_SETTINGS})
+
+
+def whoosh_static(mod, whoosh_src):
+    """Each air-wave setting: declared, saved, reset, drawn on the settings page, and wired to its own gate/argument in RM_KnockbackWhooshGame.cs."""
+    faults = []
+    win = mod.split("public void DoWindowContents", 1)[-1].split("public static void ResetFields", 1)[0]
+    wcode = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", whoosh_src, flags=re.S))
+    for name, gates in WHOOSH_SWITCH_GATES.items():
+        if not re.search(r"public static bool %s = true;" % name, mod):
+            faults.append("whoosh switch %s is not a bool setting defaulting to true" % name)
+        if not re.search(r'Scribe_Values\.Look\(ref %s, "%s", true\);' % (name, name), mod):
+            faults.append("whoosh switch %s is not saved with default true" % name)
+        if not re.search(r"RimMandrakeExplosiveKnockbackSettings\.%s = true;" % name, mod):
+            faults.append("whoosh switch %s is not reset to true" % name)
+        if not re.search(r"ref %s\b" % name, win):
+            faults.append("whoosh switch %s has no checkbox on the settings page" % name)
+        for label, body_re in gates:
+            m = re.search(body_re, wcode, re.S)
+            if not m or not re.search(r"RimMandrakeExplosiveKnockbackSettings\.%s\b" % name, m.group(1)):
+                faults.append("whoosh switch %s is not read by RM_KnockbackWhooshGame.cs (%s)" % (name, label))
+    for name, (ty, default) in WHOOSH_NUMBERS.items():
+        if not re.search(r"public static %s %s = %s;" % (ty, name, re.escape(default)), mod):
+            faults.append("whoosh setting %s is not declared as %s = %s" % (name, ty, default))
+        if not re.search(r'Scribe_Values\.Look\(ref %s, "%s", %s\);' % (name, name, re.escape(default)), mod):
+            faults.append("whoosh setting %s is not saved with default %s" % (name, default))
+        if not re.search(r"RimMandrakeExplosiveKnockbackSettings\.%s = %s;" % (name, re.escape(default)), mod):
+            faults.append("whoosh setting %s is not reset to %s" % (name, default))
+        if not re.search(r"list\.Slider\(%s," % name, win):
+            faults.append("whoosh setting %s has no slider on the settings page" % name)
+    if not re.search(
+        r"collector\.Close\(\s*now\s*,\s*RimMandrakeExplosiveKnockbackSettings\.whooshStrength\s*,"
+        r"\s*RimMandrakeExplosiveKnockbackSettings\.whooshReachLimit\s*\)", wcode, re.S
+    ):
+        faults.append("RM_KnockbackWhooshGame.cs Tick() does not pass whooshStrength and whooshReachLimit in order to collector.Close")
+    if not re.search(
+        r"KbWhoosh\.Harm\(\s*dist\s*,\s*b\.reach\s*,\s*b\.force\s*,"
+        r"\s*RimMandrakeExplosiveKnockbackSettings\.whooshBurnDamage\s*,"
+        r"\s*RimMandrakeExplosiveKnockbackSettings\.whooshBruiseDamage\s*,"
+        r"\s*RimMandrakeExplosiveKnockbackSettings\.whooshKnockdownTicks\s*,", wcode, re.S
+    ):
+        faults.append("RM_KnockbackWhooshGame.cs HarmPawn() does not pass whooshBurnDamage, whooshBruiseDamage and whooshKnockdownTicks in order to KbWhoosh.Harm")
+    return faults
 BANNED = re.compile(r"maxThrowsPerExplosion|maxItemThrowsPerMapTick|immuneBodySize|Throws\w*Per|BodySize", re.I)  # throw caps, body size
 # Kernel(): mod setting -> KbSettings field, as KnockbackSweep.Kernel mirrors it
 MAPPING = {"globalMultiplier": "strength", "creatureMassLimit": "creatureMassLimit", "lightMassLimit": "lightMassLimit",
@@ -195,8 +255,10 @@ def offline_half():
     defaults = dict(kv.split("=", 1) for kv in df.split()[1:])
     mod = open(MOD, encoding="utf-8").read()
     src = {f: open(os.path.join(HERE, "Source", f), encoding="utf-8").read()
-           for f in ("RM_MapComponent_Knockback.cs", "RM_Patch_DamageWorker_ExplosionKnockback.cs", "RM_KnockbackPlan.cs")}
-    faults = static(mod, swept, defaults) + switches(mod, src) + rules_static(mod, src["RM_KnockbackPlan.cs"])
+           for f in ("RM_MapComponent_Knockback.cs", "RM_Patch_DamageWorker_ExplosionKnockback.cs", "RM_KnockbackPlan.cs",
+                     "RM_KnockbackWhooshGame.cs")}
+    faults = (static(mod, swept, defaults) + switches(mod, src) + rules_static(mod, src["RM_KnockbackPlan.cs"])
+              + whoosh_static(mod, src["RM_KnockbackWhooshGame.cs"]))
     for f in faults:
         print("FAIL", f)
     # planted static faults
@@ -251,6 +313,23 @@ def offline_half():
         ru_missed.append("a KbRules field Rules() never sets")
     for k in ru_missed:
         print("FAIL planted Rules() fault NOT CAUGHT:", k)
+    # planted whoosh wiring faults: each must be seen by whoosh_static()
+    wsrc = src["RM_KnockbackWhooshGame.cs"]
+    wh_planted = {
+        "whooshEnabled gate dropped in RM_KnockbackWhooshGame": (mod, wsrc.replace("RimMandrakeExplosiveKnockbackSettings.whooshEnabled", "true", 1)),
+        "whooshHarmEnabled gate dropped in Release": (mod, wsrc.replace("RimMandrakeExplosiveKnockbackSettings.whooshHarmEnabled", "true", 1)),
+        "whooshBurnDamage and whooshBruiseDamage swapped in HarmPawn": (mod, wsrc.replace(
+            "RimMandrakeExplosiveKnockbackSettings.whooshBurnDamage,\n                RimMandrakeExplosiveKnockbackSettings.whooshBruiseDamage,",
+            "RimMandrakeExplosiveKnockbackSettings.whooshBruiseDamage,\n                RimMandrakeExplosiveKnockbackSettings.whooshBurnDamage,", 1)),
+        "whooshStrength hardcoded in collector.Close": (mod, wsrc.replace("RimMandrakeExplosiveKnockbackSettings.whooshStrength", "1f", 1)),
+        "whooshReachLimit hardcoded in collector.Close": (mod, wsrc.replace("RimMandrakeExplosiveKnockbackSettings.whooshReachLimit", "24f", 1)),
+        "whooshKnockdownTicks hardcoded in HarmPawn": (mod, wsrc.replace("RimMandrakeExplosiveKnockbackSettings.whooshKnockdownTicks", "90", 1)),
+        "whooshEnabled defaults off": (mod.replace("public static bool whooshEnabled = true;", "public static bool whooshEnabled = false;", 1), wsrc),
+        "whooshBurnDamage not reset": (mod.replace("RimMandrakeExplosiveKnockbackSettings.whooshBurnDamage = 3f;", "", 1), wsrc),
+    }
+    wh_missed = [k for k, (m, ws) in wh_planted.items() if (m == mod and ws == wsrc) or not whoosh_static(m, ws)]
+    for k in wh_missed:
+        print("FAIL planted whoosh fault NOT CAUGHT:", k)
 
     for k in missed:
         print("FAIL planted static fault NOT CAUGHT:", k)
@@ -261,10 +340,10 @@ def offline_half():
     if unnamed:
         print("NOTE sc_settings_sweep's action names %d saved settings fewer than the class saves: %s" % (len(unnamed), ",".join(unnamed)))
     kline = next((l for l in lines if l.startswith("explosive knockback settings sweep")), "no summary line")
-    ok = rc == 0 and not faults and not missed and not sw_missed and not ru_missed
-    summary = "%s | static: %d faults, %d/%d planted caught, %d/%d switch faults caught, %d/%d Rules() faults caught | %s" % (
+    ok = rc == 0 and not faults and not missed and not sw_missed and not ru_missed and not wh_missed
+    summary = "%s | static: %d faults, %d/%d planted caught, %d/%d switch faults caught, %d/%d Rules() faults caught, %d/%d whoosh faults caught | %s" % (
         kline, len(faults), len(planted) - len(missed), len(planted), len(sw_planted) - len(sw_missed), len(sw_planted),
-        len(ru_planted) + 1 - len(ru_missed), len(ru_planted) + 1, "PASS" if ok else "FAIL")
+        len(ru_planted) + 1 - len(ru_missed), len(ru_planted) + 1, len(wh_planted) - len(wh_missed), len(wh_planted), "PASS" if ok else "FAIL")
     print(summary)
     return ok, summary
 
