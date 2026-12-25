@@ -1,0 +1,3 @@
+A note that the Conductor drops as a file into a detached helper's clone (here READ_THIS_STOP_AFTER_FIVE.md, written 9:06 AM PST Dec 25 2026: 'write only the first five biomes, then end') does not reach the helper: nothing shows a running helper a new file in its folder. This helper saw the note about forty minutes later, by chance in a git status, after it had written every mod of its brief, so the order to save the accounts saved nothing. An order to a running detached helper needs a channel that the helper is made to read, such as a stop through ./pipe or the helper's inbox with a hook that shows it.
+item: RIMMANDRAKE_PLAYER_TEXT_OF_THE_BIOMES_THAT_WAIT_FOR_A
+home: NONE
