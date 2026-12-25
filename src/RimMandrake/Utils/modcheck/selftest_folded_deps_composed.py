@@ -26,6 +26,11 @@ REPO = R.ROOT
 SRC = os.path.join(REPO, "src")
 FAILS = []
 
+# RimMandrake.Biomes's hard dependencies: (packageId, src folder)
+BIOMES_DEPS = (("mandrake.rm.flowworks", "FlowWorks"), ("mandrake.rm.ignition", "Ignition"),
+               ("mandrake.rm.proximityhatch", "ProximityHatch"), ("mandrake.rm.watchers", "Watchers"),
+               ("mandrake.rm.luminouspigment", "LuminousPigment"), ("mandrake.rm.hugethings", "HugeThings"))
+
 
 def check(ok, msg):
     print("%s  %s" % ("PASS" if ok else "FAIL", msg))
@@ -63,8 +68,7 @@ def t_folded_deps_mapped_to_composed_target():
 
     # Biomes' hard dependencies appear before mandrake.rm.biomes; tier closure appears after it
     biomes_idx = ls_test.index("mandrake.rm.biomes") if "mandrake.rm.biomes" in ls_test else -1
-    for dep in ("mandrake.rm.flowworks", "mandrake.rm.ignition", "mandrake.rm.proximityhatch",
-                "mandrake.rm.watchers", "mandrake.rm.luminouspigment", "mandrake.rm.hugethings"):
+    for dep, _folder in BIOMES_DEPS:
         check(dep in ls_test and ls_test.index(dep) < biomes_idx,
               "LeaningScrub places RimMandrake.Biomes dep %s before mandrake.rm.biomes" % dep)
     for cl in ("mandrake.rsw.swbestiary", "mandrake.rut.patches"):
@@ -103,11 +107,19 @@ def t_standalone_mod_depending_on_folded_mod_composes_target():
         bi = pm_ids.index("mandrake.rm.biomes")
         pi = pm_ids.index("mandrake.rut.pyrelandsmechanics")
         check(bi < pi, "mandrake.rm.biomes precedes mandrake.rut.pyrelandsmechanics")
-        check("mandrake.rm.luminouspigment" in pm_ids and pm_ids.index("mandrake.rm.luminouspigment") < bi,
-              "RimMandrake.Biomes hard dep mandrake.rm.luminouspigment precedes mandrake.rm.biomes for PyrelandsMechanics")
+    pm_test = R.test_list_ids([("PyrelandsMechanics", None)], deploy=False)
+    for label, ids in (("composed_ids", pm_ids), ("test_list_ids", pm_test)):
+        have = "mandrake.rm.biomes" in ids and "mandrake.rut.pyrelandsmechanics" in ids
+        check(have and ids.index("mandrake.rm.biomes") < ids.index("mandrake.rut.pyrelandsmechanics"),
+              "PyrelandsMechanics %s holds mandrake.rm.biomes before itself: %s" % (label, ids))
+        for dep, _folder in BIOMES_DEPS:
+            check(have and dep in ids and ids.index(dep) < ids.index("mandrake.rm.biomes"),
+                  "PyrelandsMechanics %s places RimMandrake.Biomes dep %s before mandrake.rm.biomes" % (label, dep))
     pm_deploy = R.deploy_args_for("PyrelandsMechanics")
-    check(pm_deploy[:2] == ["--compose", "biomes"] and "PyrelandsMechanics" in pm_deploy and "LuminousPigment" in pm_deploy,
-          "PyrelandsMechanics deploy_args_for deploys biomes, its hard deps, and PyrelandsMechanics: %s" % (pm_deploy,))
+    with_folders = [b for a, b in zip(pm_deploy, pm_deploy[1:]) if a == "--with"]
+    wanted = ["PyrelandsMechanics"] + [folder for _dep, folder in BIOMES_DEPS]
+    check(pm_deploy[:2] == ["--compose", "biomes"] and not [f for f in wanted if f not in with_folders],
+          "PyrelandsMechanics deploy_args_for deploys biomes, every hard dep, and PyrelandsMechanics: %s" % (pm_deploy,))
 
     # Stays green: ordinary mod with no folded dependency keeps its exact standalone list
     fw_ids = R.composed_ids("FlowWorks")
@@ -143,6 +155,23 @@ def t_compose_test_list_drops_folded_members_beside_target():
               "compose_test_list adds mandrake.rm.biomes and mandrake.rut.patches: %s" % (got,))
         check("mandrake.rm.creaturebehaviors" not in got and "mandrake.rm.environmentalhazards" not in got,
               "compose_test_list strips pre-existing folded members when mandrake.rm.biomes is active: %s" % (got,))
+
+        # Case 1b: the composed target and a stale member are both active already; package_ids names neither
+        with open(cfg, "w", encoding="utf-8") as fh:
+            fh.write(
+                "<ModsConfigData><activeMods>\n"
+                "    <li>brrainz.harmony</li>\n"
+                "    <li>ludeon.rimworld</li>\n"
+                "    <li>%s</li>\n"
+                "    <li>mandrake.rm.biomes</li>\n"
+                "    <li>mandrake.rm.creaturebehaviors</li>\n"
+                "  </activeMods></ModsConfigData>\n" % ZG.ZOOM
+            )
+        R.compose_test_list(["mandrake.rut.patches"], config_path=cfg, zoom_installed=False, install_dir=bare)
+        got = _active(cfg)
+        check("mandrake.rm.creaturebehaviors" not in got and "mandrake.rm.biomes" in got
+              and "mandrake.rut.patches" in got,
+              "compose_test_list strips a folded member when only the live list holds the target: %s" % (got,))
 
         # Case 2: caller passes both folded member and composed target directly
         with open(cfg, "w", encoding="utf-8") as fh:
