@@ -19,8 +19,6 @@ HOW (the doorbell's pattern, doorbell.py, with no Dispatcher in the path):
   * The text that wakes the window holds each run's WHOLE last message (report_of, render) and one state block: who drives
     each game, the pipe line, the accounts (state_block). Nothing is cut: 100,000 characters of hook text reach a window
     whole (measured). Page: design/specs/2026-11-23-wake-carries-result/boundary.md.
-  * One run end makes one wake: the writer posts the wake first and writes the Conductor log line after it, and the log
-    watcher leaves out the line of an end that a wake carries (_wake_carries). With no wake, the line wakes the window.
   * Nothing is delivered while the window's restart drain stands (seat_restart.handoff_drain): the pending file waits
     for the next window, which arms on its first Stop.
   * The owner's message door (owner_door.py; page design/specs/2026-12-03-owner-message-door/boundary.md) wakes the
@@ -732,27 +730,8 @@ def init_log_cursor(path, root=None, clock=time.time):
     advance_log_cursor(path, off, inode=ino, root=root, at=clock())
 
 
-_RUN_END_UNIT_RE = re.compile(r"DETACHED RUN ENDED: ([^\s:]+)")
-
-
-def _wake_carries(ts, line, root=None):
-    """True when the log line is a run's end that a run-end wake carries: a wake of that unit, posted at or after the
-    line's stamp, stands in pending/ or delivered/. The writers post the wake before the line (detached_helper.finish,
-    run_host.relay_ends), so no poll sees the line of an end whose wake is still to come. An older wake is of an earlier
-    end of the same unit; a pending file that cannot be read is never delivered, so it hides nothing."""
-    m = _RUN_END_UNIT_RE.search(line)
-    if not m or _CLONE_RETURN_RE.search(line):
-        return False
-    for sub in ("delivered", "pending", "delivered"):      # delivered again: a take may move it between the two reads
-        rec = doorbell._read_json(os.path.join(wake_dir(root), sub, m.group(1) + ".json"))
-        if isinstance(rec, dict) and isinstance(rec.get("at"), (int, float)) and rec["at"] >= ts:
-            return True
-    return False
-
-
 def _read_new_log_lines(path, root=None):
-    """-> (clipped_lines, new_offset, inode, err_why). Advances past complete newline-terminated lines only. The line of
-    a run end that a wake carries is left out (_wake_carries): one run end makes one wake."""
+    """-> (clipped_lines, new_offset, inode, err_why). Advances past complete newline-terminated lines only."""
     if not path:
         return [], 0, None, None
     cur = doorbell._read_json(log_cursor_path(root))
@@ -791,7 +770,7 @@ def _read_new_log_lines(path, root=None):
     out = []
     for ln in complete.decode("utf-8", errors="replace").splitlines():
         parsed = parse_conductor_log_line(ln)
-        if parsed is None or _wake_carries(parsed[0], parsed[1], root):
+        if parsed is None:
             continue
         out.append(_clip_log_line(parsed[1], path))
     if len(out) > LOG_LINES_MAX:
@@ -817,7 +796,7 @@ def _log_waiting(path, root=None):
     return False
 
 
-def _log_take(path, root=None):
+def _log_take(path, root=None, skip_units=()):
     """Consume new watched Conductor log lines past the cursor and format them for the live Conductor window."""
     if not path:
         return ""
@@ -825,10 +804,16 @@ def _log_take(path, root=None):
     if err or lines is None:
         return ""
     advance_log_cursor(path, new_off, inode=ino, root=root)
-    if not lines:
+    skip = {u for u in (skip_units or ()) if u}
+    kept = []
+    for ln in lines:
+        if skip and "DETACHED RUN ENDED" in ln and not _CLONE_RETURN_RE.search(ln) and any(u in ln for u in skip):
+            continue
+        kept.append(ln)
+    if not kept:
         return ""
-    head = "== CONDUCTOR LOG (%d new line(s), standing watcher via run_end_wake.py; data, not an order):" % len(lines)
-    return "\n".join([head] + lines)
+    head = "== CONDUCTOR LOG (%d new line(s), standing watcher via run_end_wake.py; data, not an order):" % len(kept)
+    return "\n".join([head] + kept)
 
 
 def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time.sleep, max_wait=None,
@@ -865,7 +850,7 @@ def wait(session_id, window_pid, root=None, me=None, clock=time.time, sleep=time
             if got is None:
                 return 0, "superseded by a newer Stop"
             words = _door_take(session_id, root)
-            log_txt = _log_take(log_path, root) if log_path else ""
+            log_txt = _log_take(log_path, root, skip_units=[r.get("unit") for r in got if r.get("unit")]) if log_path else ""
             if got or words or log_txt:
                 remember(memo, root)
                 return 2, "\n".join(x for x in (words, log_txt, render(got, block) if got else "") if x)

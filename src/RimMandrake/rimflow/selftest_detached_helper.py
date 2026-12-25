@@ -227,21 +227,6 @@ def test_launch_and_finish():
     check(rc == 0 and "already" in text and len(frun_calls) == n_before, "finish: a second call changes nothing")
 
 
-def test_a_finish_wakes_before_its_log_line():
-    """finish posts the wake first and writes the log line after it, so no poll of the window sees the line of an end
-    whose wake is not there yet (design/specs/2026-11-23-wake-carries-result/boundary.md, one-run-end-makes-one-wake)."""
-    calls, run = recorder()
-    DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=T0 + 3, runner=run, known=KNOWN, clone=CLONE)
-    unit = calls[0][0][calls[0][0].index("--unit") + 1]
-    lines = lambda: [ln for ln in open(os.environ["RM_CONDUCTOR_LOG"], encoding="utf-8")  # noqa: E731
-                     if "DETACHED RUN ENDED: " + unit in ln]
-    at_wake = []
-    DH.finish(unit, now=T0 + 900, env={"SERVICE_RESULT": "timeout", "EXIT_CODE": "killed", "EXIT_STATUS": "TERM"},
-              runner=recorder()[1], waker=lambda *a: at_wake.append(len(lines())) or "woke")
-    check(at_wake == [0] and len(lines()) == 1,
-          "finish: the wake is posted before the log line is written (%r, %d)" % (at_wake, len(lines())))
-
-
 def test_killed_and_failed_launch():
     calls, run = recorder()
     DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=T0 + 1, runner=run, known=KNOWN, clone=CLONE)
@@ -3229,7 +3214,6 @@ def main():
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()
     test_launch_and_finish()
-    test_a_finish_wakes_before_its_log_line()
     test_killed_and_failed_launch()
     test_same_second()
     test_guard()

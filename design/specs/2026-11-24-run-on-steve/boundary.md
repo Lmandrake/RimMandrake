@@ -87,22 +87,17 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 - **host-ends-reach-the-conductor-log.** Each run that ended on the host in the last `RELAY_WINDOW_S` and has no
   `DETACHED RUN ENDED` line in this machine's Conductor log gets one (`relay_ends`), from each `rm-run-alive` beat
   (`run_alive.relay_host_ends`). The text is the host finish's own line (`conductor_text`) or one made from the host
-  record. The machine's name stands at the head of the line, before the outcome (`end_line`). A unit with a line gets
-  no second one. A host that cannot be read writes nothing and reads COULD NOT LOOK (rc 5). Test: `t_host_ends_reach_the_conductor_log`. Live check:
+  record. A unit with a line gets no second one. A host that cannot be read writes nothing and reads COULD NOT LOOK
+  (rc 5). Test: `t_host_ends_reach_the_conductor_log`. Live check:
   `src/RimMandrake/rimflow/acceptance/steve_ends_in_conductor_log_accept.py`.
 - **host-end-wakes-the-conductor-here-once.** A new relayed line of a run of the Conductor's seat (BENCH) whose host
   finish found no live window there (its `wake none: no live` or `wake FAILED` step, or a record with no wake step), and
   that ended inside `WAKE_WINDOW_S`, also posts ONE run-end wake on this machine (`relay_wakes`). The wake carries the
-  host's whole last message, read on the host by `run_end_wake.report_of` (`host_reports`). The wake is posted
-  before the log line is written, so one end makes one wake
-  (`design/specs/2026-11-23-wake-carries-result/boundary.md`, one-run-end-makes-one-wake). A report that cannot be read
-  still wakes the window once: the wake says COULD NOT LOOK with the host's path and the cause, and holds the short log
-  line. A wake that cannot be posted leaves the log line, which wakes the window. A second beat posts none (the log line
-  is there).
+  host's whole last message, read on the host by `run_end_wake.report_of` (`host_reports`). A report that cannot be read
+  still wakes the window, and says COULD NOT LOOK with the host's path. A second beat posts none (the log line is there).
   A scan run, a run that reports to its launching run, another seat's run, and an end older than `WAKE_WINDOW_S` post
   none; each still gets its log line. A selftest posts to no real window. Four SteveDesktop ends of 2026-11-29 reached
-  no window before this. Tests: `t_host_end_wakes_the_conductor_here_once`, `t_one_host_run_end_makes_one_wake`,
-  `t_a_host_message_not_fetched_still_wakes_once`.
+  no window before this. Test: `t_host_end_wakes_the_conductor_here_once`.
 - **host-room-for-the-lane.** `list_dispatch.py` places an offline lane run on a host first (`host_first`), under the
   host's `max_live`, and while the host's live account has more than `min_left_pct` of the week left. An unread reading is
   no room. Test: `t_host_room_for_the_lane`.

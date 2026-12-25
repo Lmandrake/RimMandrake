@@ -46,8 +46,6 @@ wake writes no side file and cuts nothing.
 - **a-wake-past-the-reading.** A wake of more than 100,000 characters. What the harness does with it is UNMEASURED.
 - **a-waiter-of-older-code.** A waiter that armed before this code landed delivers the old one-line wake. The next Stop
   of the window arms a new waiter.
-- **a-writer-that-dies-between-the-wake-and-the-line.** A writer that is killed after it posts the wake and before it
-  writes the log line posts the wake again at its next look: that end wakes the window twice, and is not lost.
 - **a-decision-in-plain-words.** A result that asks for a decision in its own words, with no `LEFT OPEN:`, no `OWED` and
   no failure, stands in the second group. The text is whole there too, and no line calls it routine.
 
@@ -85,16 +83,7 @@ wake writes no side file and cuts nothing.
 - **standing-conductor-log-watcher.** `run_end_wake.wait` (wired by `hook_main` with `default_conductor_log()`) watches
   the Conductor log automatically on every Stop without window arming, waking the live Conductor window within one poll
   when new lines matching the watched tags arrive, advancing its byte cursor so none repeat, resetting on truncation or
-  rotation. A line that is not about a run end that a wake carries wakes the window.
-- **one-run-end-makes-one-wake.** The end of a run wakes the window once, for a run on either machine. The writer posts
-  the wake first and writes the `DETACHED RUN ENDED` line after it (`detached_helper.finish`, `run_host.relay_ends`). The
-  log watcher leaves out the line of a unit whose wake, posted at or after the line's stamp, stands in `pending/` or
-  `delivered/` (`_wake_carries`). With no such wake, the line wakes the window: a wake that was not posted, a pending
-  file that cannot be read, a later end of the same unit, another unit whose name starts the same, and a clone return.
-  On 2026-12-25 the relay wrote the line first and posted the wake 7 to 22 s after the line's stamp: four ends of runs
-  on Guardian woke the window twice.
-  Tests: `t_one_run_end_makes_one_wake`; `selftest_run_host.py` `t_one_host_run_end_makes_one_wake`;
-  `selftest_detached_helper.py` `test_a_finish_wakes_before_its_log_line`.
+  rotation, and deduplicating `DETACHED RUN ENDED` lines already carried by a simultaneous pending run-end wake.
 
 The changes-only view of the state block has its own page: `design/specs/2026-11-26-wake-state-changes-only/boundary.md`.
 

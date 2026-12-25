@@ -399,8 +399,8 @@ def _default_waker():
 
 def relay_wakes(host, ends, runner=subprocess.run, waker=None):
     """Post the run-end wake here for each of the host's ended runs, with its whole last message read on the host
-    (host_reports). A report that cannot be read still wakes the window: it says COULD NOT LOOK with the host's path and
-    the cause, and holds the run's short log line (end_line). Never raises. -> its lines."""
+    (host_reports). A report that cannot be read still wakes the window, saying COULD NOT LOOK with the host's path.
+    Never raises. -> its lines."""
     waker = waker or _default_waker()
     if waker is None:
         return "\n  wake: skipped under a selftest"
@@ -414,8 +414,6 @@ def relay_wakes(host, ends, runner=subprocess.run, waker=None):
             rep = {"status": "could_not_look", "text": "",
                    "why": "%s: the host's report of this run could not be read over ssh (%s)" % (
                        where, "the host could not be read" if got is None else "no report for this unit")}
-        if rep["status"] == "could_not_look" and not rep.get("text"):
-            rep = dict(rep, text="its short Conductor log line: " + end_line(host, x))
         owed = "\n".join(y for y in [x.get("owed_close") or ""] + list(x.get("filing_refusals") or []) if y)
         try:
             p = waker(u, x.get("result") or "UNMEASURED", where, x.get("item"), owed, report=rep)
@@ -427,11 +425,9 @@ def relay_wakes(host, ends, runner=subprocess.run, waker=None):
 
 def end_line(host, x):
     """The Conductor log text for a host run's end: the host's own line text (its finish keeps it in conductor_text),
-    else one made from its record, in the shape detached_helper.finish writes. The machine stands at its head, before the
-    outcome: the window shows a cut line, and the paths in the text are on that machine."""
+    else one made from its record, in the shape detached_helper.finish writes."""
     if x.get("conductor_text"):
-        head, colon, rest = x["conductor_text"].partition(": ")
-        return "%s on %s%s%s" % (head, show(host), colon, rest)
+        return "%s [on %s]" % (x["conductor_text"], show(host))
     import fulltext
     host = show(host)
     tok = x.get("tokens")
@@ -501,11 +497,9 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
     """Each run that ended on `host` in the last RELAY_WINDOW_S and has no DETACHED RUN ENDED line in this machine's
     Conductor log gets one (the host's own finish cannot write it: the log is on this machine). A new line of a run that
     wakes here (wakes_here) and ended inside WAKE_WINDOW_S also posts ONE run-end wake on this machine (relay_wakes,
-    run_end_wake.post or `waker`) with the host's whole last message, and that wake is posted BEFORE any line is written,
-    so the window never wakes for the line of an end whose wake is still to come (run_end_wake._wake_carries). The host's
-    finish posts to the host's own wake folder, where no Conductor window waits
-    (RIMMANDRAKE_WAKE_CONDUCTOR_ON_STEVEDESKTOP_RUN_END_FOUR_UNSEEN). -> (rc, text): 0 looked (n written, maybe none),
-    2 unknown host, 5 could not look (nothing written)."""
+    run_end_wake.post or `waker`) with the host's whole last message: the host's finish posts to the host's own wake
+    folder, where no Conductor window waits (RIMMANDRAKE_WAKE_CONDUCTOR_ON_STEVEDESKTOP_RUN_END_FOUR_UNSEEN). -> (rc, text): 0 looked (n written, maybe
+    none), 2 unknown host, 5 could not look (nothing written)."""
     import detached_helper as D
     now = time.time() if now is None else now
     if not door(host):
@@ -527,19 +521,21 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None)
     ends = host_ends(host, now - RELAY_WINDOW_S, runner)
     if ends is None:
         return 5, "relay ends: COULD NOT LOOK at %s's run records (ssh)" % host
-    new = []
+    wrote, woke = [], []
     for x in sorted(ends, key=lambda y: y.get("ended") or 0):
-        if x.get("unit") and x["unit"] not in seen:
-            seen.add(x["unit"])
-            new.append(x)
-    woke = [x for x in new if wakes_here(x) and now - (x.get("ended") or 0) <= WAKE_WINDOW_S]
-    said = relay_wakes(host, woke, runner, waker) if woke else ""
-    for x in new:
+        u = x.get("unit")
+        if not u or u in seen:
+            continue
         text = end_line(host, x)
         D.conductor_line(text, now, path, head=RELAY_HEAD, record=copy_end_record(host, x, text, now))
+        seen.add(u)
         _class_relayed(x, now)
+        wrote.append(u)
+        if wakes_here(x) and now - (x.get("ended") or 0) <= WAKE_WINDOW_S:
+            woke.append(x)
     return 0, "relay ends: %s: %d ended in %d days, %d new line(s) in %s%s%s" % (
-        host, len(ends), RELAY_WINDOW_S // 86400, len(new), path, "".join("\n  " + x["unit"] for x in new), said)
+        host, len(ends), RELAY_WINDOW_S // 86400, len(wrote), path, "".join("\n  " + u for u in wrote),
+        relay_wakes(host, woke, runner, waker) if woke else "")
 
 
 def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False, idem=None, options=()):
