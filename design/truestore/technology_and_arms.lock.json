@@ -356,9 +356,9 @@
    }
   },
   {
-   "statement": "The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:113-115]",
+   "statement": "The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:115-117]",
    "sources": {
-    "CLAN:113-115": {
+    "CLAN:115-117": {
      "file": "design/Jawa/reconciled_lore/05_the_clan.md",
      "text": [
       "Weapon doctrine from the faith: **ion over explosives** — Ozzik loves the",
@@ -765,6 +765,17 @@
      "file": "infrastructure/state/ledger/events.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RAKATAN_ARCHOTECH_MACHINES_1\",\"title\":\"Design session with the owner: extend Wrecked Machines into the core Rakatan tech trait - robust, survives, degrades gracefully; mobile structures included; archotech officially reinterpreted as Rakatan Ancient technology, found as sacred loot the ship loves and heals over time\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"owner\",\"for\":\"BENCH\",\"ownerSaid\":\"Add a task after this one extending Wrecked Machines. It becomes a core Rakatan tech trait: it's ROBUST. It SURVIVES. It degrades gracefully whenever possible. Their ships are ancient and still somewhat functional. Their batteries just slowly lose capacity over millenia yet still work. And if we could refurbish them, they would exceed modern technology even in a still kludged manner. The existing mod is about repairing big machines in place, and that's excellent. Hopefully we can structure it to actually have you study the MACHINE itself as part of the research. I would now formally like to add that other mobile structures should also be included into the mod. The famous Rimworld archotech battery can now be explained. Defunct, weakly functional, or semi-functional versions will be found in the game and added to the ship by the player as a form of sacred loot. The ship LOVES these, and as it slowly gains the ability to auto-heal itself, so too will they become better over time. Archotech in the game now officially means Rakatan Ancient technology. So cool.\",\"ts\":\"2026-09-15T12:00:48Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The \"ultratech\" of the base game, such as the vanometric power generator, is Rakatan technology of the \"infinite empire\" that existed long, long ago in the Utinni campaign. Its look (\"highly angular designs\", \"blue and yellow glowing lights\", \"smooth bronze-like materials\") is in `deep_history.md`. [SAID:1828]",
+   "sources": {
+    "SAID:1828": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T18:04:15Z\", \"eid\": \"S20261225T180415Z-f65d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T180415Z-f65d\", \"session\": \"fec4e6d6-8e60-4e5d-af8c-7269bcb1966a\", \"source\": \"typed\", \"words\": \"[Image #13] [Image #14] [Image #15] [Image #16] [Image #17] Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \\\"ancient\\\" technology appearance. The \\\"ultratech\\\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \\\"infinite empire\\\" that existed long, long ago in the Utinni campaign.\"}"
      ]
     }
    }

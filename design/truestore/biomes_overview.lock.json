@@ -138,6 +138,17 @@
    }
   },
   {
+   "statement": "Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:63]",
+   "sources": {
+    "WARWORDS:63": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- Sunlight on the remnants: \"Kills in about a minute\", also for one that climbs out of an ancient danger elsewhere on the day side."
+     ]
+    }
+   }
+  },
+  {
    "statement": "No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]",
    "sources": {
     "BIOMES:84-85": {

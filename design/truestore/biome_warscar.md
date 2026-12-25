@@ -39,12 +39,25 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - There are dangers aplenty in the Warscar, and they are not the Assailant enemies. Fleshy aberrations may be present: they are pathetic remnants of the old Assailants, as the Rakatan survivor children of the ancient dangers are pale reflections of their ancestors. [WORDS:51]
 - The ground burned to glass shows on every inner tile. [WORDS:53]
 
-## Proposed: the Retreat (the fourth pass of 2026-12-25)
+## His answers of 2026-12-25, 10:04 to 10:06 AM PST, on the fourth pass
 
-- PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:37-39]
-- PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:40-42]
-- PROPOSED (the same pass): there were thirty walls, and the builders counted them on each wall. A tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:74-78]
-- PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:47-49]
+- A war machine of the builders was a "Hovering slab and sphere": two or three long slabs around a sphere that held its mind. Dead, it lies tilted on the ground with the sphere cracked open. [WORDS:60]
+- "The giant metal combat cockroaches are unlikely to have been used": no war machine on this land has legs or the shape of an insect. [WORDS:57]
+- The builders "favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials". The look of Rakatan technology is in `deep_history.md`. [WORDS:57]
+- "A tally on every wall": there were thirty walls, and each wall carries its count in bars and studs. The tally is never read as text. [WORDS:61]
+- The glass is "Coloured by what melted": green, turquoise, honey. [WORDS:62]
+- Sunlight on the remnants "Kills in about a minute". This also holds for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]
+
+## Proposed: the Retreat (the fourth pass of 2026-12-25, closed the same day by the fifth)
+
+- PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:48-50]
+- PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:51-53]
+- PROPOSED (the same pass): a tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:85-87]
+- PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:58-60]
+- PROPOSED (the fifth pass of 2026-12-25, on his card and his words on Rakatan technology): there are two war machines. The heavy machine is three long slabs round one sphere and 6 cells long. The rank machine is two slabs round one sphere and 2 cells. Both hovered, and neither has a leg, a wheel, a joint or a soft segment. A dead machine fell where it hovered and is dark. [FOURTH:293-296] [FOURTH:314]
+- PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:376-380] [FOURTH:388]
+- PROPOSED (the fifth pass; a proposal that he has not judged): the metal of a dead machine still mends itself, and no mind tells it into what. It scabs the bore holes with square terraces of bright new bronze and builds a cage of straight bars where the shell of the sphere is gone, and one window still glows faintly yellow. [FOURTH:345-357]
+- PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:512-525]
 - The earlier proposal of 2026-12-23 ("the Last Day, written on a drill") said that both hands on this ground were the defence's and that the line fell in one day. His words of 2026-12-24 void those parts: the flesh took the embankments. [SAID:1659]
 
 ## Facts that builders asked for and did not find (taken in on 2026-12-24 by the run that designed the biome)

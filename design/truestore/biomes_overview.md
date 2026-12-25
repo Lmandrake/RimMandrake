@@ -17,6 +17,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Each biome names its own natural stones. [BIOMES:117]
 - Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
+- Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:63]
 - No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
 - A ship idea (a way for a biome to act on the landed ship) that the user refused stays out. Only he brings one back, by name. [BIOMES:144]
@@ -58,3 +59,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | DEPTHS | `design/Jawa/worldbuilding/depths_concept.md` |
 | CATCH | `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |

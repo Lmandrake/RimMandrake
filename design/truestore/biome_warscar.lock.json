@@ -6,6 +6,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Warscar/DEEP_PASS.md"
    ]
+  },
+  {
+   "at": "2026-12-25T18:45:40Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md"
+   ]
   }
  ],
  "statements": [
@@ -323,9 +329,75 @@
    }
   },
   {
-   "statement": "PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:37-39]",
+   "statement": "A war machine of the builders was a \"Hovering slab and sphere\": two or three long slabs around a sphere that held its mind. Dead, it lies tilted on the ground with the sphere cracked open. [WORDS:60]",
    "sources": {
-    "FOURTH:37-39": {
+    "WORDS:60": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- War machine: \"Hovering slab and sphere\": two or three long slabs around a sphere that held its mind; dead, it lies tilted on the ground with the sphere cracked open."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The giant metal combat cockroaches are unlikely to have been used\": no war machine on this land has legs or the shape of an insect. [WORDS:57]",
+   "sources": {
+    "WORDS:57": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "Typed, with five canon pictures (`~/rm/bench/design/RimStarWars/canon_references/rakata/technology/`): \"Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \"ancient\" technology appearance. The \"ultratech\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \"infinite empire\" that existed long, long ago in the Utinni campaign.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The builders \"favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials\". The look of Rakatan technology is in `deep_history.md`. [WORDS:57]",
+   "sources": {
+    "WORDS:57": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "Typed, with five canon pictures (`~/rm/bench/design/RimStarWars/canon_references/rakata/technology/`): \"Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \"ancient\" technology appearance. The \"ultratech\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \"infinite empire\" that existed long, long ago in the Utinni campaign.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"A tally on every wall\": there were thirty walls, and each wall carries its count in bars and studs. The tally is never read as text. [WORDS:61]",
+   "sources": {
+    "WORDS:61": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- Wall count: \"A tally on every wall\" (thirty walls, bars and studs; never read as text)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The glass is \"Coloured by what melted\": green, turquoise, honey. [WORDS:62]",
+   "sources": {
+    "WORDS:62": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- Glass colour: \"Coloured by what melted\" (green, turquoise, honey)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sunlight on the remnants \"Kills in about a minute\". This also holds for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]",
+   "sources": {
+    "WORDS:63": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- Sunlight on the remnants: \"Kills in about a minute\", also for one that climbs out of an ancient danger elsewhere on the day side."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:48-50]",
+   "sources": {
+    "FOURTH:48-50": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "1. **The Warscar is a retreat written in walls.** Each time a wall fell, the builders raised a new one behind",
@@ -336,9 +408,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:40-42]",
+   "statement": "PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:51-53]",
    "sources": {
-    "FOURTH:40-42": {
+    "FOURTH:51-53": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "2. **Each wall is an answer, and so is each of the dead.** The builders learned from every wall that fell: the",
@@ -349,29 +421,115 @@
    }
   },
   {
-   "statement": "PROPOSED (the same pass): there were thirty walls, and the builders counted them on each wall. A tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:74-78]",
+   "statement": "PROPOSED (the same pass): a tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:85-87]",
    "sources": {
-    "FOURTH:74-78": {
+    "FOURTH:85-87": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
-      "- `(proposed)` **There were thirty walls.** The builders counted them, and the count is cast into each wall",
-      "  (section 2). A tile that touches only the outside holds one of walls 1 to 10. A tile that touches neither side",
-      "  holds one of 11 to 20. A tile that touches the Cathedral holds one of 21 to 30. Along the belt the number",
-      "  changes by small steps, so a crew that flies along the belt follows one wall, and a crew that flies inward",
-      "  jumps ten walls. The player never sees all thirty, and knows that there were thirty."
+      "- **There were thirty walls.** The builders counted them, and the count is cast into each wall (section 2;",
+      "  your card: \"A tally on every wall\"). `(proposed)` A tile that touches only the outside holds one of walls 1 to 10. A tile that touches neither side",
+      "  holds one of 11 to 20. A tile that touches the Cathedral holds one of 21 to 30. Along the belt the number"
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:47-49]",
+   "statement": "PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:58-60]",
    "sources": {
-    "FOURTH:47-49": {
+    "FOURTH:58-60": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "5. **The old enemy is dead here, and the place is still dangerous.** The land, the beasts of today and a few",
       "   pathetic remnants in the dark are the danger. A crew that lands three times, each time nearer the Cathedral,",
       "   has read the whole war in order, and the last thing that it reads is glass."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fifth pass of 2026-12-25, on his card and his words on Rakatan technology): there are two war machines. The heavy machine is three long slabs round one sphere and 6 cells long. The rank machine is two slabs round one sphere and 2 cells. Both hovered, and neither has a leg, a wheel, a joint or a soft segment. A dead machine fell where it hovered and is dark. [FOURTH:293-296] [FOURTH:314]",
+   "sources": {
+    "FOURTH:293-296": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "| **the heavy machine** | 6 cells | three long slabs round one sphere: two at the sides, opening a little toward the front, and a shorter third over the middle. Its weapons are in the cut ends of the slabs |",
+      "| **the rank machine** | 2 cells | two slabs round one sphere. It stood in files, by the hundred |",
+      "",
+      "- Both hovered. Neither has a leg, a wheel, a joint or a soft segment. Nothing on one is round but the sphere."
+     ]
+    },
+    "FOURTH:314": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "A dead machine is dark: no window and no slit is lit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:376-380] [FOURTH:388]",
+   "sources": {
+    "FOURTH:376-380": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "- **Straight slabs.** Long, flat-sided, with cut-square ends and chamfered edges. Where two slabs meet, one",
+      "  steps down to the other.",
+      "- **The one round thing is a sphere or a ribbed drum, and it is always held between slabs.**",
+      "- **Smooth dark bronze.** Verdigris lies only in seams and hollows. Ash lies on flat tops.",
+      "- **Light is yellow or cyan-blue.** Yellow is a band of windows round a sphere. Cyan-blue is a slit. On this"
+     ]
+    },
+    "FOURTH:388": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "| the poured wall (21 to 30) | as it was: lumpy, run and set. It is the exception, and that is its meaning |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fifth pass; a proposal that he has not judged): the metal of a dead machine still mends itself, and no mind tells it into what. It scabs the bore holes with square terraces of bright new bronze and builds a cage of straight bars where the shell of the sphere is gone, and one window still glows faintly yellow. [FOURTH:345-357]",
+   "sources": {
+    "FOURTH:345-357": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "**A proposal: the metal still mends, and no mind tells it into what.** `(proposed)`",
+      "",
+      "![The same machine, still mending](mockups_5/machine_mending_proposal.jpg)",
+      "",
+      "The canon says that all Rakatan engineering repaired itself over ages, and that it did no work without a mind to",
+      "run it (`design/RimStarWars/canon_references/rakata/description.md`, \"Technology\"). So on a dead machine the",
+      "metal still grows, and nothing tells it what to make:",
+      "",
+      "- Every bore hole is scabbed over with square terraces of bright new bronze.",
+      "- Where the shell of the sphere is gone, the same growth builds a cage of straight bars at right angles. It",
+      "  never makes a sphere, a mind or a working part.",
+      "- One window of the band glows faintly yellow: the growth draws the last power. It is the one light on a dead",
+      "  machine, and it has this reason."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:512-525]",
+   "sources": {
+    "FOURTH:512-525": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "**The shared rule: strong sun kills a flesh beast in about a minute, on every map.**",
+      "",
+      "- **What is measured** is the strength of Direct Sun on the body: the same reading that the Contagion's builder",
+      "  uses for the infection (`RM_MapComponent_ShadeGrid.SunStrengthFor` in the shared engine `CreatureBehaviors`,",
+      "  in the run `~/hansolo/runs/Contagion-20261222T180407Z/mod`). It is the body's exposure (shade, roof, worn",
+      "  cover and weather are already in it) times the sine of the sun's height, times the altitude factor. 1 is open",
+      "  ground under a sun at the zenith at sea level.",
+      "- **What \"strong\" is:** above 0.45, the line at which sunlight burns the Contagion's touch out of a person",
+      "  (`strongSunStrength` in `RM_ContagionTouched.cs`). One line for both, so a player learns it once.",
+      "- **What it does:** above that line a flesh beast burns on its outside, smokes, and is dead in about a minute",
+      "  of play at normal speed (about 3,600 ticks), whatever its size. Below the line nothing happens: under a roof,",
+      "  in the shade of a wall or of a plate of bone, below a hatch, and on the night side it lives.",
+      "- **Where it holds:** on every map of the planet, for every flesh beast of the Anomaly expansion, wherever one",
+      "  comes from (a torn hatch here, an ancient danger anywhere). No line of it names a biome."
      ]
     }
    }

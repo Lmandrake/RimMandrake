@@ -10,6 +10,10 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
 - The tyranny is something the player finds out. Before that, no biography, label or tooltip shows it. [HIST:23-24]
 - Archotech is Rakatan technology. [FACTIONS:84-85]
+- The "ultratech" of the base game, such as the vanometric power generator, is Rakatan: it is ascribed to the Rakatan "infinite empire" that existed long, long ago in the Utinni campaign. [SAID:1828]
+- The look of Rakatan technology, in his words: "They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic "ancient" technology appearance." The five pictures that he showed with these words are in `design/RimStarWars/canon_references/rakata/technology/`. [SAID:1828] [LOOK:3-5]
+- "The giant metal combat cockroaches are unlikely to have been used": a Rakatan machine of war is never an insect and never a body of soft round segments. [SAID:1828] [LOOK:9]
+- PROPOSED (the Conductor's reading of the five pictures; no words of his say it): a Rakatan ship is two or three long flat-sided slabs set round one sphere, with a lit band of windows round the sphere; a Rakatan building is chamfered bronze blocks with stepped edges, ribbed drums held in square frames, and a tall slit of cyan light in a six-sided block. The one round thing is a sphere or a drum, held inside straight slabs. [LOOK:17-21]
 
 ## The Assailant
 
@@ -22,6 +26,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The flesh creatures that the Anomaly expansion brings are, in our game, weakened, pathetic versions of the Assailant, met in the ancient dangers. [SAID:1663]
 - Those flesh creatures were war children of the Rakata. They went into stasis too slowly, and the weapon had already reached their bodies. In the casket the body became a weakened, twisted mutant, which attacks whoever opens the danger. [SAID:1667]
 - The mutants do not survive long in the hostile sands of this world. [SAID:1667]
+- Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]
+- PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:514-525]
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
@@ -52,25 +58,25 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]
 - The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
 - The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:230-232]
-- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1950-1954]
+- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1974-1978]
 - Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:233-235]
 - The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one is open, his to design. [OWNER:13405] [HIST:235-236]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The Reclamation: the war children come back for the ship
 
-- Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:1982-1988] [CANON:1996-2002]
-- It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2007-2011] [THAW:27]
-- If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:1979-1987]
-- The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:1984-1990]
-- The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2120-2126]
-- What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2120-2131]
-- The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2132-2135] [CANON:1999-2004]
-- Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2128-2131]
-- If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]
+- Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:2006-2012] [CANON:2020-2026]
+- It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2031-2035] [THAW:27]
+- If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:2003-2011]
+- The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:2008-2014]
+- The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2144-2150]
+- What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2144-2155]
+- The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2156-2159] [CANON:2023-2028]
+- Then comes the face-off. Refused, the Helix say: "If you will not share your wisdom and power, then I will learn from what destroyed you", and "the outrage and disgust from the Rakata radiated powerfully." So the Helix turn to the residue of the Assailant. [CANON:2152-2155]
+- If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:2009-2013]
 - Afterwards the woken go to the Rust Cathedral, and it refuses them: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [ARCS:37-42]
-- The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2030-2032] [CANON:2036-2037]
-- It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2033-2037]
+- The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2054-2056] [CANON:2060-2061]
+- It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2057-2061]
 - Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]
 - PROPOSED (never put to him): after the event, ancients from any casket opened later also come out neutral. Nothing builds this. [THAW:231-240]
 
@@ -120,3 +126,6 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | LEGENDS | `design/Jawa/worldbuilding/mindstone_arc_legends.md` |
 | REMNANTS | `design/Jawa/worldbuilding/biomes/assailant_weapon_remnants.md` |
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
+| LOOK | `design/RimStarWars/canon_references/rakata/technology/README.md` |
+| WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
+| FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |

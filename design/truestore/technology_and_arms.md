@@ -31,7 +31,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Ion is the campaign's own verb. An ion weapon stuns one target, and how hard depends on the target: strongest against machines, strong against droids and vehicles, weakest against flesh, where stacked fire still downs a person alive. [ARMS:33-35]
 - Ion leaves its target fit to salvage. That is why a clan carries a weapon that does no damage: it wants the thing afterwards. [ARMS:40-41]
 - Fixed ion emplacements are the Empire's weapons against ships. Ion that a person can carry is the Jawa's invention and their mark: crude copies of a ship-killer, turned to stealing droids and stunning people. [ARMS:43-46]
-- The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:113-115]
+- The faith agrees: Ozzik loves the weapon that disables and takes, and despises the loud folly that destroys what could be taken. [CLAN:115-117]
 
 ## Weapons
 
@@ -78,6 +78,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
+- The "ultratech" of the base game, such as the vanometric power generator, is Rakatan technology of the "infinite empire" that existed long, long ago in the Utinni campaign. Its look ("highly angular designs", "blue and yellow glowing lights", "smooth bronze-like materials") is in `deep_history.md`. [SAID:1828]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
 

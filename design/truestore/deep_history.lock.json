@@ -112,6 +112,68 @@
    }
   },
   {
+   "statement": "The \"ultratech\" of the base game, such as the vanometric power generator, is Rakatan: it is ascribed to the Rakatan \"infinite empire\" that existed long, long ago in the Utinni campaign. [SAID:1828]",
+   "sources": {
+    "SAID:1828": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T18:04:15Z\", \"eid\": \"S20261225T180415Z-f65d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T180415Z-f65d\", \"session\": \"fec4e6d6-8e60-4e5d-af8c-7269bcb1966a\", \"source\": \"typed\", \"words\": \"[Image #13] [Image #14] [Image #15] [Image #16] [Image #17] Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \\\"ancient\\\" technology appearance. The \\\"ultratech\\\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \\\"infinite empire\\\" that existed long, long ago in the Utinni campaign.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The look of Rakatan technology, in his words: \"They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \"ancient\" technology appearance.\" The five pictures that he showed with these words are in `design/RimStarWars/canon_references/rakata/technology/`. [SAID:1828] [LOOK:3-5]",
+   "sources": {
+    "SAID:1828": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T18:04:15Z\", \"eid\": \"S20261225T180415Z-f65d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T180415Z-f65d\", \"session\": \"fec4e6d6-8e60-4e5d-af8c-7269bcb1966a\", \"source\": \"typed\", \"words\": \"[Image #13] [Image #14] [Image #15] [Image #16] [Image #17] Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \\\"ancient\\\" technology appearance. The \\\"ultratech\\\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \\\"infinite empire\\\" that existed long, long ago in the Utinni campaign.\"}"
+     ]
+    },
+    "LOOK:3-5": {
+     "file": "design/RimStarWars/canon_references/rakata/technology/README.md",
+     "text": [
+      "The user gave these five pictures on 2026-12-25, 10:04 AM PST, with these words:",
+      "",
+      "> Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \"ancient\" technology appearance. The \"ultratech\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \"infinite empire\" that existed long, long ago in the Utinni campaign."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The giant metal combat cockroaches are unlikely to have been used\": a Rakatan machine of war is never an insect and never a body of soft round segments. [SAID:1828] [LOOK:9]",
+   "sources": {
+    "SAID:1828": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T18:04:15Z\", \"eid\": \"S20261225T180415Z-f65d\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T180415Z-f65d\", \"session\": \"fec4e6d6-8e60-4e5d-af8c-7269bcb1966a\", \"source\": \"typed\", \"words\": \"[Image #13] [Image #14] [Image #15] [Image #16] [Image #17] Some canon examples of Rakata and Rakatan technology. The giant metal combat cockroaches are unlikely to have been used. They favored highly angular designs as shown, blue and yellow glowing lights, and smooth bronze-like materials. classic \\\"ancient\\\" technology appearance. The \\\"ultratech\\\" like the vanometric power generator in vanilla Rimworld we are now ascribing to the Rakatans \\\"infinite empire\\\" that existed long, long ago in the Utinni campaign.\"}"
+     ]
+    },
+    "LOOK:9": {
+     "file": "design/RimStarWars/canon_references/rakata/technology/README.md",
+     "text": [
+      "- Highly angular. Never an insect, never a body of soft round segments."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the Conductor's reading of the five pictures; no words of his say it): a Rakatan ship is two or three long flat-sided slabs set round one sphere, with a lit band of windows round the sphere; a Rakatan building is chamfered bronze blocks with stepped edges, ribbed drums held in square frames, and a tall slit of cyan light in a six-sided block. The one round thing is a sphere or a drum, held inside straight slabs. [LOOK:17-21]",
+   "sources": {
+    "LOOK:17-21": {
+     "file": "design/RimStarWars/canon_references/rakata/technology/README.md",
+     "text": [
+      "- `warship_firing_beam_with_fleet.png`, `fleet_three_prongs_round_a_sphere.png`: long flat-sided slabs, two or three, set round one sphere. A lit band of windows runs round the sphere. The slab ends are cut square; in one picture they glow red-orange, which is the glow of drives or guns and not the light of the Rakata's own rooms.",
+      "- `ship_slab_hull_lit_band.png`: stepped slabs with large angular signs cut into their tops.",
+      "- `ruin_in_snow_bronze_slabs_cyan_light.png`: chamfered bronze blocks, stepped edges, a tapering floor of strips, ribbed drums held in square frames, a tall slit of cyan light in a six-sided block, one small yellow light.",
+      "- `rakata_face_front.png`: the high ridged head, eyes on side stalks, a high collar with angular bronze trim.",
+      "- So the one round thing is a sphere or drum, held inside straight slabs."
+     ]
+    }
+   }
+  },
+  {
    "statement": "What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]",
    "sources": {
     "HIST:28-31": {
@@ -214,6 +276,39 @@
      "file": "infrastructure/state/said/said.jsonl",
      "text": [
       "{\"at\": \"2026-12-25T05:27:32Z\", \"eid\": \"S20261225T052732Z-2ba9\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T052732Z-2ba9\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"The anomaly flesh c reatures were intended to model what happens when the Rakatan warchildren who end into statis were too slow, and their bodies were corrupted into weakened twisted mutants that attack those who open it. But they do not survive long in the hostile sands of this world.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]",
+   "sources": {
+    "WORDS:63": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "- Sunlight on the remnants: \"Kills in about a minute\", also for one that climbs out of an ancient danger elsewhere on the day side."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:514-525]",
+   "sources": {
+    "FOURTH:514-525": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "- **What is measured** is the strength of Direct Sun on the body: the same reading that the Contagion's builder",
+      "  uses for the infection (`RM_MapComponent_ShadeGrid.SunStrengthFor` in the shared engine `CreatureBehaviors`,",
+      "  in the run `~/hansolo/runs/Contagion-20261222T180407Z/mod`). It is the body's exposure (shade, roof, worn",
+      "  cover and weather are already in it) times the sine of the sun's height, times the altitude factor. 1 is open",
+      "  ground under a sun at the zenith at sea level.",
+      "- **What \"strong\" is:** above 0.45, the line at which sunlight burns the Contagion's touch out of a person",
+      "  (`strongSunStrength` in `RM_ContagionTouched.cs`). One line for both, so a player learns it once.",
+      "- **What it does:** above that line a flesh beast burns on its outside, smokes, and is dead in about a minute",
+      "  of play at normal speed (about 3,600 ticks), whatever its size. Below the line nothing happens: under a roof,",
+      "  in the shade of a wall or of a plate of bone, below a hatch, and on the night side it lives.",
+      "- **Where it holds:** on every map of the planet, for every flesh beast of the Anomaly expansion, wherever one",
+      "  comes from (a torn hatch here, an ancient danger anywhere). No line of it names a biome."
      ]
     }
    }
@@ -546,7 +641,7 @@
    }
   },
   {
-   "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1950-1954]",
+   "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1974-1978]",
    "sources": {
     "HIST:232-233": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -555,7 +650,7 @@
       "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when"
      ]
     },
-    "CANON:1950-1954": {
+    "CANON:1974-1978": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-30, verbatim (the wake choice's consequence, vault-3 scene):",
@@ -616,9 +711,9 @@
    }
   },
   {
-   "statement": "Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:1982-1988] [CANON:1996-2002]",
+   "statement": "Late in the game all the war children that the clan ever woke, in vaults and ancient dangers alike, unite and try to take the Utinni in one concentrated effort. They want it as a vestige of their former power in this new world. [CANON:2006-2012] [CANON:2020-2026]",
    "sources": {
-    "CANON:1982-1988": {
+    "CANON:2006-2012": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    relinquish and leave) - \"It seems to settle it, but late game there can",
@@ -630,7 +725,7 @@
       "    ever woke, united, with the Helix - both beaten; ancients permanently"
      ]
     },
-    "CANON:1996-2002": {
+    "CANON:2020-2026": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-12-24, typed, verbatim: \"And please make sure you search the",
@@ -645,9 +740,9 @@
    }
   },
   {
-   "statement": "It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2007-2011] [THAW:27]",
+   "statement": "It starts when enough ancients have been woken. The number is a tuning value: 10 in Mod Settings now, not yet set by him. It does not depend on the crater event, and either can come first. [CANON:2031-2035] [THAW:27]",
    "sources": {
-    "CANON:2007-2011": {
+    "CANON:2031-2035": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-10-10 story sitting card 13, decision taken by question card:",
@@ -666,9 +761,9 @@
    }
   },
   {
-   "statement": "If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:1979-1987]",
+   "statement": "If the clan has learned to address them, the Call-Out seems to settle the claim before this: they give it up and leave. It only seems so. [CANON:2003-2011]",
    "sources": {
-    "CANON:1979-1987": {
+    "CANON:2003-2011": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, card G4, choosing BOTH offered options: the VOICE",
@@ -685,9 +780,9 @@
    }
   },
   {
-   "statement": "The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:1984-1990]",
+   "statement": "The Helix join as local allies and turn hostile to the clan. That ends the boons that the Helix sold, a price that the player should see coming. [CANON:2008-2014]",
    "sources": {
-    "CANON:1984-1990": {
+    "CANON:2008-2014": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    try to take the Utinni back in a concentrated effort, with local",
@@ -702,9 +797,9 @@
    }
   },
   {
-   "statement": "The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2120-2126]",
+   "statement": "The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2144-2150]",
    "sources": {
-    "CANON:2120-2126": {
+    "CANON:2144-2150": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    forged ancestry ADOPTED and the tragedy kept, braided. Some Rakata",
@@ -719,9 +814,9 @@
    }
   },
   {
-   "statement": "What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2120-2131]",
+   "statement": "What the Helix want of the woken is what the woken refuse them: to be respected and valued as kin, and a share of their wisdom and power. [CANON:2144-2155]",
    "sources": {
-    "CANON:2120-2131": {
+    "CANON:2144-2155": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    forged ancestry ADOPTED and the tragedy kept, braided. Some Rakata",
@@ -741,9 +836,9 @@
    }
   },
   {
-   "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2132-2135] [CANON:1999-2004]",
+   "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2156-2159] [CANON:2023-2028]",
    "sources": {
-    "CANON:2132-2135": {
+    "CANON:2156-2159": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    SEQUENCED AFTER the Reclamation (see rakata.reclamation below): the",
@@ -752,7 +847,7 @@
       "    \"Shades of grey and black everywhere, bleak morality, and hurt emotions"
      ]
     },
-    "CANON:1999-2004": {
+    "CANON:2023-2028": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    former power in this new world. And the face off with the helixians who",
@@ -766,9 +861,9 @@
    }
   },
   {
-   "statement": "Then comes the face-off. Refused, the Helix say: \"If you will not share your wisdom and power, then I will learn from what destroyed you\", and \"the outrage and disgust from the Rakata radiated powerfully.\" So the Helix turn to the residue of the Assailant. [CANON:2128-2131]",
+   "statement": "Then comes the face-off. Refused, the Helix say: \"If you will not share your wisdom and power, then I will learn from what destroyed you\", and \"the outrage and disgust from the Rakata radiated powerfully.\" So the Helix turn to the residue of the Assailant. [CANON:2152-2155]",
    "sources": {
-    "CANON:2128-2131": {
+    "CANON:2152-2155": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    the ship can tell). Rejection turns them to the Assailants' residue for",
@@ -780,9 +875,9 @@
    }
   },
   {
-   "statement": "If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:1985-1989]",
+   "statement": "If the clan survives, the ancients are neutral for good. They are dominated, not friendly. [CANON:2009-2013]",
    "sources": {
-    "CANON:1985-1989": {
+    "CANON:2009-2013": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    collaboration with the Helix, who then turn hostile. After surviving",
@@ -811,9 +906,9 @@
    }
   },
   {
-   "statement": "The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2030-2032] [CANON:2036-2037]",
+   "statement": "The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2054-2056] [CANON:2060-2061]",
    "sources": {
-    "CANON:2030-2032": {
+    "CANON:2054-2056": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-12-24, typed, verbatim, asked whether the Helix and the Rakata",
@@ -821,7 +916,7 @@
       "    should be a four way conflict on the map with the players choosing sides.\""
      ]
     },
-    "CANON:2036-2037": {
+    "CANON:2060-2061": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    participate.\" So the four sides are the clan, the war children, the Helix",
@@ -831,9 +926,9 @@
    }
   },
   {
-   "statement": "It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2033-2037]",
+   "statement": "It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2057-2061]",
    "sources": {
-    "CANON:2033-2037": {
+    "CANON:2057-2061": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Asked whether the fourth side is the Rust Cathedral, he answered, typed,",
