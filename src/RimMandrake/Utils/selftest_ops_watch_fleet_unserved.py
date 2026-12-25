@@ -113,9 +113,24 @@ def t_a_stop_after_the_first_refill_does_not_count():
     check(p["m"] == "MEASURED" and p["v"] == 0 and state(p) is False, "after: nothing before the first refill", p)
 
 
+def t_a_non_live_spendable_account_can_be_the_first_refill():
+    # 88 usable points last 44 h at 2/h; non-live lukas refilling at 40 h avoids any stop before the first refill
+    p = read({"system": row(30, 100), "lukas": row(60, 40)}, 2.0)
+    x = p.get("x") or {}
+    check(p["m"] == "MEASURED" and p["v"] == 0 and state(p) is False
+          and x.get("first_refill_account") == "lukas" and x.get("first_refill") == iso(NOW + 40 * HOUR),
+          "non-live refill before stop: lukas at 40 h avoids the alarm", (p, state(p)))
+    # lukas refilling at 50 h cuts the unserved window there (~12 pts), not at live system's 130 h reset (~73 pts)
+    p = read({"system": row(30, 130), "lukas": row(60, 50)}, 2.0)
+    x = p.get("x") or {}
+    check(p["m"] == "MEASURED" and 5 < p["v"] < 20 and state(p) is True
+          and x.get("first_refill_account") == "lukas" and x.get("first_refill") == iso(NOW + 50 * HOUR),
+          "non-live refill after stop: about 12 points before lukas's 50 h refill", (p, state(p)))
+
+
 def t_the_reset_of_a_held_account_is_not_the_refill():
-    # steven is held at a 100% line: its reset in 5 h gives the fleet nothing
-    p = read(dict(SHORT, steven=row(100, 5)), 2.0)
+    # steven is held at a 100% line: even when partly spent (80% left), its reset in 5 h gives the fleet nothing
+    p = read(dict(SHORT, steven=row(80, 5)), 2.0)
     check(p["m"] == "MEASURED" and p["v"] > 100 and (p.get("x") or {}).get("first_refill_account") == "system",
           "held: the first refill is the fleet's", p)
 
