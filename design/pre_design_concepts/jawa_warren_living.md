@@ -4,6 +4,10 @@
 - **Kind:** new mod
 - **Gets:** a Jawa home that sleeps, eats, works and quarrels in very little room, built round the ducts of Small Things
 - **Added:** 2026-12-25
+- **From ticket:** none
+- **Code:** none for the Jawa pack; the trial code of ducts is in HanSolo `concepts/SmallThings/source/duct_trial/` (2026-12-25)
+- **Last offered:** never
+- **His answer:** none yet
 - **Went to:** nowhere yet: the design talk with the user is open since 2026-12-25
 
 ## His words (Dec 25 2026, 12:33 PM PST)
@@ -11,17 +15,25 @@
 
 His three pictures: `design/RimStarWars/canon_references/jawa/his_home_1_plank_and_plate_deck.png`, `his_home_2_clay_wall_of_niches.png`, `his_home_3_rust_hall_and_grate_floor.png`.
 
-## Canon found the same day (web search, secondary fan pages, not read whole)
-- Jawas often slept six in a cabin the size of an average humanoid's closet; they eat, sleep and store parts and droids in a labyrinth of alcoves (galactic-voyage.com, Sandcrawler; the same line on a fan wiki).
-- Half a clan lives in rock-walled fortresses in the desert, half crews the sandcrawler (Holocron, Star Wars Combine; D6 Holocron).
+## His second message (Dec 25 2026, 12:35 PM PST)
+"They seem to actually like rusted brown/patina metal as their native decor, and they also seem to use a lot of native desert stucco to smooth over some surfaces when they make nooks for art objects or storage."
+
+## Lore found the same day (web search; the book itself was not read)
+- "Only a small amount of the crawler was used for the crew, and Jawas often slept six in a cabin the size of an average humanoid's closet": the article Digger crawler of Wookieepedia, as a search gave it. The article's footnotes cite the book *Star Wars: Complete Cross-Sections*. Legends, not current canon.
+- The same article: half of a clan stays in its village or desert fortress, and half lives in the sandcrawler.
 - Each robe is let out hem by hem as the child grows (`design/RimStarWars/canon_references/jawa/description.md`).
 
 ## The Conductor's proposals (none ruled)
 - Split: Small Things keeps the ducts and names no race. The Jawa materials and furniture are a second mod of the Star Wars tier.
 - Plain duct: any wall material and paint, the same picture as the wall, only the small mouth shows. A flush hatch hides the mouth.
 - Jawa duct: scrap patchwork with slits; lights run along it and eyes glint in the slits where a body passes.
-- Two looks: crawler rust (picture 3) and fortress clay with oval niches (picture 2).
+- One look in two layers, from his second message: rusted brown patina metal is the frame, and hand-smoothed desert stucco is laid over the metal wherever a nook for art or storage is made.
 - The Heap: one shared sleeping pile of rags, old robes and furs. About two sleepers to a tile. Nightly scramble for the best place; the middle is warm, the edge is cold. More bodies make it warmer and happier; a lone Jawa cannot sleep in a silent heap. All wake at once at an alarm.
 - Beside the Heap: wall niches (one body, privacy, envy), hanging sacks in corridors, the curtained nook for two (Oomo, "both robes on a single hook").
 - Cramped is cosy: a Jawa likes a small full room and is uneasy in a big empty one.
 - Standing rule: comedy is mood and identity only, never a production bonus (`design/truestore/jawa_clan.md`). The reward of density is space.
+- The Heap, the rest: haggling over places each evening; blanket theft; feuds; a banished sleeper on the edge; children in the middle; a dead Jawa's robe is sewn in and stays; small lost things turn up in the rags; tall guests get the smell.
+- Floors: worn planks with bolted plate and a hole; slatted grate with lights and stored parts seen under it; hull plate patchwork; overlapping rugs; a cable trench; a floor of pressed bolts and coins.
+- Cables: they hang from wall to wall over the walkers and carry real power; they spark more when the grid is strained.
+- Living: one good chair that all fight over; a stew pot that is never empty; robe hooks; a hem post that records a child's growth; a drip pipe; a haggling mat; a scent post.
+- Working: one-tile tinker nook; wall of drawers; ceiling nets for storage; a throw-chute from room to room; speaking tubes; a droid crib; a lookout slit.
