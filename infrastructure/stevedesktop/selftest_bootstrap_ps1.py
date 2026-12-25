@@ -23,7 +23,7 @@ function wsl.exe { %s }
 """
 ANSWERS = (("both seats up", "cmd /c exit 0; 'seats_up'", False),
            ("a seat is gone", "cmd /c exit 0; 'seat_missing'", True),
-           ("the call never reached WSL", "[Console]::Error.WriteLine('accept4 failed 110'); cmd /c exit 1", False))
+           ("the call never reached WSL", "cmd /c '>&2 echo accept4 failed 110 & exit 1'", False))
 
 
 def seats_watch_faults():
@@ -41,11 +41,15 @@ def seats_watch_faults():
             ps.write_text("'BEGIN'\n" + STUBS % body + watch + "\n", encoding="ascii")
             for _ in range(6):   # a start that WSL lost prints no BEGIN: asked again, never read as an answer
                 p = subprocess.run([exe, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                                    "D:" + str(ps)[len("/mnt/d"):].replace("/", "\\")], capture_output=True, text=True)
+                                    "D:" + str(ps)[len("/mnt/d"):].replace("/", "\\")],
+                                   cwd=d, stdin=subprocess.DEVNULL, capture_output=True, text=True)
                 if "BEGIN" in p.stdout:
                     break
-            else:
-                print("seats watch: COULD NOT LOOK (%s): Windows answered none of 6 calls" % name)
+                if "ParserError" in p.stderr or "w.ps1:" in p.stderr:
+                    break
+            if "BEGIN" not in p.stdout:
+                err = " ".join(p.stderr.split())[:200]
+                out.append("seats_watch.ps1, %s: PowerShell produced no BEGIN (%s)" % (name, err or "no stderr"))
                 continue
             if ("STARTED Claude Fleet" in p.stdout) != starts:
                 out.append("seats_watch.ps1, %s: Fleet %sstarted" % (name, "not " if starts else ""))
@@ -58,6 +62,8 @@ def main():
     for n, line in enumerate(SRC, 1):
         if line.startswith("function "):
             in_native = line.startswith("function Invoke-Native")
+        elif in_native and line.rstrip() == "}":
+            in_native = False
         if not in_native and BARE.match(line):
             bad.append("line %d: %s" % (n, line.strip()[:100]))
     print("%d bare native call(s) under Stop" % len(bad))
