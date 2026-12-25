@@ -33,7 +33,19 @@ namespace RimMandrake.Utinni.UtinniPatches
             }
             Thing t = ThingMaker.MakeThing(def);
             t.stackCount = count;
-            yield return t;
+            // RimWorld 1.7: ThingSetMaker_TraderStock.Generate drops a thing whose def a trader may not sell, with a red error, so no
+            // caravan ever carried the weave (read live, FACTIONS 0.1.1). It asks between this yield and the next step of the
+            // loop: the def says "All" for that moment only, and the strip stands for everybody else.
+            Tradeability was = def.tradeability;
+            def.tradeability = Tradeability.All;
+            try
+            {
+                yield return t;
+            }
+            finally
+            {
+                def.tradeability = was;
+            }
         }
 
         public override bool HandlesThingDef(ThingDef thingDef)

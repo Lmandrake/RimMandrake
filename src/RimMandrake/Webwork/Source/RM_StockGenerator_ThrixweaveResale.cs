@@ -30,7 +30,20 @@ namespace RimMandrake.Webwork
 			}
 			Thing t = ThingMaker.MakeThing(def);
 			t.stackCount = count;
-			yield return t;
+			// RimWorld 1.7: ThingSetMaker_TraderStock.Generate drops a thing whose def a trader may not sell, with a red error, so no
+			// trader ever carried the weave. It asks between this yield and the next step of the loop: the def says "All" for
+			// that moment only, and the strip stands for everybody else. Same repair as RUT_StockGenerator_RareThrixweave, which
+			// was read live on 2026-12-24.
+			Tradeability was = def.tradeability;
+			def.tradeability = Tradeability.All;
+			try
+			{
+				yield return t;
+			}
+			finally
+			{
+				def.tradeability = was;
+			}
 		}
 
 		public override bool HandlesThingDef(ThingDef thingDef)
