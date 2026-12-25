@@ -1,0 +1,3 @@
+A mineable ThingDef with building.isResourceRock true is an ore to RimWorld 1.7 even with mineableScatterCommonality 0: ThingSetMaker_Meteorite.cs:18 makes meteorites of it unless building.mineablePreventMeteorite is true, and TileMutatorWorker_MineralRich.cs:27 names mineral-rich tiles after it unless the def is in the resourceBlacklist of TileMutatorDef MineralRich. Set the flag and patch the blacklist for every living wood, heartwood or other mineable that is no ore. Read from source, no game run.
+item: RIMMANDRAKE_FIRST_SOURCE_OF_THE_MOD_WILDSTEAM_FROM_ITS_BUILD
+home: skills/rimworld-modding

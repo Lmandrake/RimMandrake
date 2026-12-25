@@ -1,0 +1,3 @@
+A roof used as natural shade (a canopy laid with RoofGrid.SetRoof) has four side effects in RimWorld 1.7: GlowGrid.GroundGlowAt gives a roofed cell no sky light, so people get the EnvironmentDark thought and slow feet; a thin roof is punched through by drop pods while a thick one starves Need_Outdoors and breeds infestations; RoofDef.canCollapse false spares only the too-far rule, CheckCollapseFlyingRoofs never asks it and flood-fills from every roofed cell at each gravship lift-off; Designator_AreaNoRoof lets players take it down. Patches for all four: HanSolo concepts/Wildsteam/source/GreatTrees/Source/RM_GT_Patches.cs. Read from source, no game run.
+item: RIMMANDRAKE_FIRST_SOURCE_OF_THE_MOD_WILDSTEAM_FROM_ITS_BUILD
+home: skills/rimworld-modding
