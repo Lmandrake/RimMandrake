@@ -1,0 +1,1 @@
+Apple patch -p1 on a plain diff -ruN mod.before_fix/X builder/mod/X writes a NEW file (old side dated 1969) to the shorter name, outside mod/ (Cauldron fix pass, 2026-12-25: four new files landed at the run root). Write new files from /dev/null, or rewrite headers to mod/ -> mod/ and apply with -p0, and check on a copy that every new file lands under mod/.
