@@ -45,6 +45,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - An egg that nobody finds costs no goodwill at all with the victim's people. The black market for eggs is the Hutt Cartel's, and the Wildsteam do not see what is sold there. [EGGS:303-305] [EGGS:311-316]
 - **The Long Hunger.** A great sandworm with its own mythos lives beside the giant Krayt dragon; there is room for both. [QWORDS:83-85]
 - The clan calls the worm first, and after that it hunts (his card of 2026-12-23: "Call it, then it hunts"). It hunts by sound. [QANSWERS:8] [QQ:11]
+- PROPOSED (the design): a groundcaller calls the worm, and only where the ground is deep sand. The wind stops, the animals run, the ground shakes three times, and it comes up under the machine with wreckage thrown out around it. It dives, comes up once more at the loudest place, and leaves; the pause between is the time to snatch salvage. After that first call, noise on deep sand brings it, always after two warnings. It is no animal: nobody tames, breeds, sells or kills it. [WORM:7-8] [WORM:28-45] [WORM:49-60]
 - **The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]
 
 ## The Cathedral, the Spire and the War Lab
@@ -143,3 +144,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | QQ | `/home/mandrake/hansolo/concepts/CampaignQuests/QUESTIONS.md` |
 | EGGS | `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` |
 | CONCEAL | `design/Jawa/cathedral_concealment_arc_spec.md` |
+| WORM | `/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md` |

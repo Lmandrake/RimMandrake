@@ -506,6 +506,58 @@
    }
   },
   {
+   "statement": "PROPOSED (the design): a groundcaller calls the worm, and only where the ground is deep sand. The wind stops, the animals run, the ground shakes three times, and it comes up under the machine with wreckage thrown out around it. It dives, comes up once more at the loudest place, and leaves; the pause between is the time to snatch salvage. After that first call, noise on deep sand brings it, always after two warnings. It is no animal: nobody tames, breeds, sells or kills it. [WORM:7-8] [WORM:28-45] [WORM:49-60]",
+   "sources": {
+    "WORM:7-8": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md",
+     "text": [
+      "- It is a thing of the world, not an animal: it has no race, cannot be tamed, bred, sold or killed, and is never in",
+      "  a table of wild animals (X/`design/Jawa/worldbuilding/setting_physics.md` Part 5, the VAST template)."
+     ]
+    },
+    "WORM:28-45": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md",
+     "text": [
+      "2. **Deep sand only.** The groundcaller can be built anywhere, and it calls only where the ground under and around it",
+      "   is deep sand: count the cells of terrain `RM_DeepSand` and `RM_Dunes_Sand` (the Moving Dunes mod; find them by",
+      "   name; with that mod absent use vanilla `Sand`) inside a radius, and need a large share (UNTUNED). On other ground",
+      "   its gizmo is greyed and says why in plain words: \"Rock carries no call. It needs deep sand.\" This is the physical",
+      "   condition: no biome name and no tile list is read.",
+      "3. **Starting it** is a job a pawn does at the machine (a gizmo that orders the work, as a deep drill is worked, or",
+      "   `CompUsable`). It can be stopped by the same hand until the last step.",
+      "4. **The call has four steps the player can see and hear** `(the steps are proposed, not confirmed)`, UNTUNED times:",
+      "   - *The wind stops.* The weather's wind sound and the blowing sand end (a weather def of ours exists in",
+      "     `L/Defs/WeatherDefs`). A dry message: \"The sand has gone still.\"",
+      "   - *The animals run.* Every wild animal on the map flees for the edge (the game's own flee state).",
+      "   - *The ground shakes*, three times, harder each time (`Find.CameraShaker.DoShake`), with dust thrown up in a line",
+      "     that comes nearer the groundcaller each time. From the second shake the call can no longer be stopped.",
+      "   - *It comes up under the groundcaller*, which is destroyed. The quest's signal is sent here.",
+      "5. **The wreckage comes up with it, not after it.** At the eruption the cache is thrown out around it as chunks,",
+      "   wrecks and loot within some cells. It stays up a short time, dives, and **turns**: after a pause (UNTUNED: about",
+      "   a quarter of a game hour) it comes up again at the loudest place on the map (stage 2b's count; with no noise, at",
+      "   the place it first rose), and then leaves for good. That pause is the time to snatch salvage: the dash is the game."
+     ]
+    },
+    "WORM:49-60": {
+     "file": "/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md",
+     "text": [
+      "- **Only after the first call.** A game component keeps one fact, \"it knows the clan\", set at the first eruption.",
+      "  Before that no noise brings it: the first meeting teaches the law, and the contract's text says that noise is what",
+      "  the lost crew was making.",
+      "- **Only on deep sand**, by the same count of terrain over the whole map (UNTUNED share). A map with rock under most",
+      "  of it is safe. This holds for the clan's home, a site, any map.",
+      "- **Noise** is counted for each such map and fades with time. What makes it `(the list is proposed)`: deep drilling",
+      "  (`CompDeepDrill.DrillWorkDone`), explosions and gunfire (the game spreads these as clamor:",
+      "  `GenClamor.DoClamor`; count the calls and their place), and a gravship setting down",
+      "  (`WorldComponent_GravshipController`, its landing end). Each is a Harmony postfix that adds a number and a cell.",
+      "- **Two warnings, always.** At a first line of noise: the wind stops and the dry message comes. At a second: one",
+      "  shake and the animals run. At a third: it comes up at the loudest cell. If the noise falls under the first line",
+      "  after a warning, it does not come. Between two warnings there is time to stop a drill or end a fight (UNTUNED: some"
+     ]
+    }
+   }
+  },
+  {
    "statement": "**The ways to win** are many, and each is tied to gods. `ways_to_win.md` lists them all, with what each costs and how it ends. No ambitious victory avoids the crisis of pride. [ARCS:58-62]",
    "sources": {
     "ARCS:58-62": {

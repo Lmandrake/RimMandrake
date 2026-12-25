@@ -408,6 +408,77 @@
    }
   },
   {
+   "statement": "The inside of a living sarlacc has at least three rooms, from top to bottom: the press, the gallery, the reservoir. In the reservoir living people wait on the shore, and there is a pearl, the size of a fist. [BESTIARYANSWERS:5] [BELOW:9-18]",
+   "sources": {
+    "BESTIARYANSWERS:5": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/ANSWERS.md",
+     "text": [
+      "- **HOW FAR DOWN:** he wrote: \"Do not be constrained by this build, it was made with a weaker model than you. You may design past these definitions and expand, especially Fable 5.2. But at least (1) plus more.\" (On the card (1) was: all three rooms and the kill.)"
+     ]
+    },
+    "BELOW:9-18": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md",
+     "text": [
+      "- \"within it, there are dungeons and trapped living things.\" [S2]",
+      "- \"Returning from 'that place' leaves you permanently changed. Come up with many such explanations as to how, all",
+      "  disturbing and interesting.\" All seven marks ship, \"dealt by how the pawn was taken\"; usually one, sometimes two. [S2]",
+      "- Three rooms, top to bottom (accepted 2026-09-12): the press, the gallery, the reservoir. [S2]",
+      "- Being swallowed is a way in, and a strong one climbs out of the press. [S2][S3]",
+      "- A pearl is what the water cannot carry: a stone the size of a fist. Whole if lifted from a living shore, cracked if",
+      "  taken after the flood. There are as many as there are pits with a lake, never \"one ever\". [S2]",
+      "- The people on the shore are kept alive by the pit's own water. They do not speak for it. [S2]",
+      "",
+      "## The body (my design: one map, not three)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The only kill is the breach: someone cuts the wall of the reservoir from its shore, in person. Poison does not kill it, and nothing kills it from above. Then the water rises, the crew must climb out ahead of it, and the desert round the pit floods for some days and blooms. [YWORDS:48-51] [KILL:8-12]",
+   "sources": {
+    "YWORDS:48-51": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-12, his cards at that sitting (the draft's section 8): swimmers root in play; the living one moves to the deep",
+      "  desert and there are two to four cisterns; rooting is one way; the clutch is the land's birth-trap eggs; the breach",
+      "  is the only kill and poison is not; the land and one tribe answer first; all seven marks of the returned ship, dealt",
+      "  by how the person was taken; the tribes' words are the names of the stages."
+     ]
+    },
+    "KILL:8-12": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Kill.md",
+     "text": [
+      "- **The only kill is the breach**: cut the reservoir wall from the shore, in person. Poison is not a kill. No kill",
+      "  from above. [S2]",
+      "- Then, in order: the levels flood upward and the climb out is the third act; the surface floods for some days and the",
+      "  dry sand blooms; the life round the pit dies; the living pit becomes the dead one, and the same rooms are there",
+      "  again, drained, with a cracked pearl; the land and one tribe answer. [S2]"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:62-66] [BELOW:28]",
+   "sources": {
+    "BESTIARYDIGEST:62-66": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST.md",
+     "text": [
+      "## Cut, never build",
+      "- World generation, or a pit, lair or monster placed on the planet by this mod.",
+      "- A Dreamer or a Devourer with a health bar, a kill from above, poison, a heart, acid, a voice or a memory.",
+      "- A stage name on the dead one: the player reads \"dead sarlacc\".",
+      "- A strike by dice or from dry sand. A droid taken. A reach that takes the wakeful. A sarlacc that chases or unroots."
+     ]
+    },
+    "BELOW:28": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md",
+     "text": [
+      "| the gallery | everything it ever pressed, dry and silent, in layers, the oldest deepest | the loot; droids it could never drink, still standing; beasts and people of every age, dried | how much to carry, and who carries it |"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It does not build a mind from what it ate. [YWORDS:23-24]",
    "sources": {
     "YWORDS:23-24": {
@@ -439,6 +510,106 @@
      "text": [
       "- 2026-09-02 05:33Z (ledger, SANDWORM_MYTHOS_BUILD_1): \"Keep the giant Krayt dragon just as it is, but create a NEW",
       "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Krayt dragons deserve their own treatment.\" The greater krayt has a den in the stone: a quest asks the clan to bait it out and clear the den, which is then the clan's own cool, dry cave. [YWORDS:117-118] [DEN:46-50]",
+   "sources": {
+    "YWORDS:117-118": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-02 05:33Z (ledger, SANDWORM_MYTHOS_BUILD_1): \"Keep the giant Krayt dragon just as it is, but create a NEW",
+      "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment.\""
+     ]
+    },
+    "DEN:46-50": {
+     "file": "src/RimUtinni/UtinniPatches/Defs/QuestScriptDefs/RUT_KraytDenQuest.xml",
+     "text": [
+      "    <questDescriptionRules>",
+      "      <rulesStrings>",
+      "        <li>questDescription->The Deep Desert tribes and a Jawa salvage crew have the same story: a greater krayt dragon lairs in the stone to the [denCompass] of your land, and everyone who took the water road past it has paid something.\\n\\n[asker_nameDef] of [faction_name] asks you to clear the den. It will not come out for nothing: bait it with a bantha or an eopie, call it with a drumming thumper, and put charges in the tunnels before you go in. When it is dead the den is yours, a cool dry cave with a drip in the dark, and the tribes will have their road back.\\n\\nYou have [timeLimit_duration] to do it.</li>",
+      "      </rulesStrings>",
+      "    </questDescriptionRules>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the great sandworm, the Long Hunger, does on a map is in `the_story.md`, \"The arcs\". [YWORDS:117-118]",
+   "sources": {
+    "YWORDS:117-118": {
+     "file": "/home/mandrake/hansolo/concepts/Bestiary/WORDS.md",
+     "text": [
+      "- 2026-09-02 05:33Z (ledger, SANDWORM_MYTHOS_BUILD_1): \"Keep the giant Krayt dragon just as it is, but create a NEW",
+      "  massive dune-style sandworm with its own mythos. Plenty of room for both. But Krayt dragons deserve their own treatment.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Every biome should have something like this. It's Star Wars.\": a giant that passes through. [WASTESWORDS:12]",
+   "sources": {
+    "WASTESWORDS:12": {
+     "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
+     "text": [
+      "- 2026-10-21 21:43Z, on giants that pass through (ledger, TITAN_PASSAGE_PRUNE_WHALES_ON_FOOT): \"Every biome should have something like this. It's Star Wars.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"a mega giant should take ship level guns to kill.\" Its thick hide makes small arms nearly useless, and the player must be able to see that and why. [ROTCARD:3-5]",
+   "sources": {
+    "ROTCARD:3-5": {
+     "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md",
+     "text": [
+      "Q4, how should the slow giant be killed? His words: \"Hey! We had this whole armor system we were working on to make thick hides nearly impervious to some kinds of damage. Make sure to look at that. And then yes a mega giant should take ship level guns to kill.\"",
+      "- So: small arms do almost nothing to the giant; guns of the ship's class kill it. Use the thick-hide armor work that exists; do not invent a second one. Start in /home/mandrake/rm/bench at design/Jawa/worldbuilding/creature_normalization_doctrine.md, design/Jawa/worldbuilding/beast_normalization_spec.md and design/Jawa/mods/titans_design_extraction.md, and search src/ for what is built.",
+      "- The player must be able to see that bullets fail, and why."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:132] [OOMMOK:200] [GLOOMCAST:191] [GLOOMCAST:268]",
+   "sources": {
+    "KRAYT:158": {
+     "file": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_GreaterKraytDragon.xml",
+     "text": [
+      "      <baseBodySize>15.0</baseBodySize>"
+     ]
+    },
+    "RESIZE:146-147": {
+     "file": "src/RimUtinni/UtinniPatches/Patches/CreatureResize_Ashkarr.xml",
+     "text": [
+      "          <xpath>Defs/PawnKindDef[defName=\"RSW_GreaterKraytDragon\"]/lifeStages/li[3]/bodyGraphicData/drawSize</xpath>",
+      "          <value><drawSize>7.40</drawSize></value>"
+     ]
+    },
+    "OOMMOK:132": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
+     "text": [
+      "      <baseBodySize>36</baseBodySize>"
+     ]
+    },
+    "OOMMOK:200": {
+     "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
+     "text": [
+      "          <drawSize>15</drawSize>"
+     ]
+    },
+    "GLOOMCAST:191": {
+     "file": "src/RimMandrake/LongShade/Defs/ThingDefs_Races/RM_LongShade_Gloomcast.xml",
+     "text": [
+      "      <baseBodySize>24</baseBodySize>"
+     ]
+    },
+    "GLOOMCAST:268": {
+     "file": "src/RimMandrake/LongShade/Defs/ThingDefs_Races/RM_LongShade_Gloomcast.xml",
+     "text": [
+      "          <drawSize>13.2</drawSize>"
      ]
     }
    }

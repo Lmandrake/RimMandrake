@@ -1,6 +1,6 @@
 # Creatures: what is true of all of them
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome's own creatures are on its page; what creatures may be eaten is also in `trade_fuel_and_water.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Each biome's own creatures are on its page; what creatures may be eaten is also in `trade_fuel_and_water.md`. Other pages: `INDEX.md`.
 
 ## Where a creature lives
 
@@ -44,9 +44,17 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The seeking young sarlacc is a worm that wanders until it finds rich food and water to claim. A sarlacc turns light desert into extreme desert by taking all the water. [YWORDS:53-57]
 - Noise wakes a sarlacc. A crew can creep up on one, and the signs rise before it strikes. [YWORDS:26-27]
 - Inside it are dungeons and trapped living things. Someone who climbs out is changed for good. [YWORDS:23-24] [YWORDS:30-31]
+- The inside of a living sarlacc has at least three rooms, from top to bottom: the press, the gallery, the reservoir. In the reservoir living people wait on the shore, and there is a pearl, the size of a fist. [BESTIARYANSWERS:5] [BELOW:9-18]
+- The only kill is the breach: someone cuts the wall of the reservoir from its shore, in person. Poison does not kill it, and nothing kills it from above. Then the water rises, the crew must climb out ahead of it, and the desert round the pit floods for some days and blooms. [YWORDS:48-51] [KILL:8-12]
+- PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:62-66] [BELOW:28]
 - It does not build a mind from what it ate. [YWORDS:23-24]
 - A sarlacc is a great deep store of water grown in place, a cistern of living flesh. [YWORDS:35-36]
 - The giant Krayt dragon stays as it is, and a great sandworm with its own mythos exists beside it. [YWORDS:117-118]
+- "Krayt dragons deserve their own treatment." The greater krayt has a den in the stone: a quest asks the clan to bait it out and clear the den, which is then the clan's own cool, dry cave. [YWORDS:117-118] [DEN:46-50]
+- What the great sandworm, the Long Hunger, does on a map is in `the_story.md`, "The arcs". [YWORDS:117-118]
+- "Every biome should have something like this. It's Star Wars.": a giant that passes through. [WASTESWORDS:12]
+- "a mega giant should take ship level guns to kill." Its thick hide makes small arms nearly useless, and the player must be able to see that and why. [ROTCARD:3-5]
+- The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:132] [OOMMOK:200] [GLOOMCAST:191] [GLOOMCAST:268]
 - The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]
 - PROPOSED (the Conductor's order of 2026-12-23, not the user's words): the gizka have no hidden ceiling; food is their limit. [YWORDS:154]
 - Brain worms never walk a corpse. A people at war with the Jawa may bring a catapult, hurl worm eggs at the ship, and leave. [YWORDS:71-73]
@@ -83,3 +91,13 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WATCHERSANSWERS | `/home/mandrake/hansolo/concepts/Watchers/ANSWERS.md` |
 | RECOG | `design/Jawa/worldbuilding/creature_recognizability_rule.md` |
 | STILLCAST | `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_cast_2026-09-30.md` |
+| BELOW | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Below.md` |
+| KILL | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST_Kill.md` |
+| BESTIARYDIGEST | `/home/mandrake/hansolo/concepts/Bestiary/DIGEST.md` |
+| DEN | `src/RimUtinni/UtinniPatches/Defs/QuestScriptDefs/RUT_KraytDenQuest.xml` |
+| WASTESWORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
+| ROTCARD | `/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T193649Z_owner_card_answers.md` |
+| KRAYT | `src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_GreaterKraytDragon.xml` |
+| RESIZE | `src/RimUtinni/UtinniPatches/Patches/CreatureResize_Ashkarr.xml` |
+| OOMMOK | `src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml` |
+| GLOOMCAST | `src/RimMandrake/LongShade/Defs/ThingDefs_Races/RM_LongShade_Gloomcast.xml` |
