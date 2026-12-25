@@ -518,9 +518,12 @@ def t_an_old_name_is_told():
     git(root, "commit", "-qm", "other")
     chk(TS.after_publish(root, head, git(root, "rev-parse", "HEAD"), git(root, "rev-parse", "HEAD")) == "",
         "a landing that does not say it is told nothing")
+    git(root, "rm", "-q", "src/RimMandrake/Utils/canon_use.py")
+    git(root, "commit", "-qm", "drop old shim before daily")
     out = tempfile.mkdtemp(dir=TMP.name)
     log = os.path.join(out, "log.md")
-    with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": out}):
+    with patch.object(TS, "names_everywhere", REAL_NAMES), patch.dict(os.environ, {"HOME": out}), \
+            patch.object(TS, "_now", return_value=dt.datetime(2027, 1, 8, 15, 0, tzinfo=dt.timezone.utc)):
         quiet(TS.daily, root, out, log)
         rc, shown = quiet(TS.main, ["names", "--root", root])
         far, _ = quiet(TS.main, ["names", "--root", out])
