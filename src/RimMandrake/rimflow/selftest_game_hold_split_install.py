@@ -166,6 +166,13 @@ def t_a_held_game_is_never_picked_and_game_b_takes_the_run(X):
     _hold(X, "a", False, "walk over")
     got = _safe(lambda: MD.pick_game(cfg, go, "visit", hold=lambda g: None), (None, []))
     chk(lambda: got[0] == "a", "pick: no hold -> game a first, as before")
+    bad_db = os.path.join(X.top, "corrupt_control.db")
+    with open(bad_db, "w", encoding="utf-8") as fh:
+        fh.write("not a sqlite database\n")
+    with mock.patch.dict(os.environ, RM_CONTROL_DB=bad_db):
+        g, whys = _safe(lambda: MD.pick_game(cfg, go, "visit"), ("x", []))
+    chk(lambda: g is None and len(whys) == 2 and all("could not be read" in w for w in whys),
+        "pick: a control store that cannot be read holds every game (got %r, %r)" % (g, whys))
 
 
 def t_a_full_list_only_visit_waits_for_game_a_and_says_so_by_name(X):

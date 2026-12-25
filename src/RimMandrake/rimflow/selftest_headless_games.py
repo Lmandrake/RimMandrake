@@ -151,6 +151,24 @@ def t_a_headless_start_puts_off_the_autosave():
             days[letter] = re.findall(r"<autosaveIntervalDays>([^<]*)<", f.read())
     check(days["h"] == [GI.NO_AUTOSAVE_DAYS] and 1000 < float(GI.NO_AUTOSAVE_DAYS) < 2 ** 31 / 60000, "a headless game gets no autosave", days)
     check(days["c"] == ["14"], "a game with a window keeps its own", days)
+    no_tag, fresh = {}, {}
+    for letter in ("h", "c"):
+        p_no_tag = os.path.join(TMP, "prefs_no_tag_%s.xml" % letter)
+        with open(p_no_tag, "w", encoding="utf-8") as f:
+            f.write("<PrefsData>\n  <autosavesCount>10</autosavesCount>\n</PrefsData>\n")
+        GI.seed_prefs(p_no_tag, headless=GN.is_headless(letter))
+        with open(p_no_tag, encoding="utf-8") as f:
+            no_tag[letter] = re.findall(r"<autosaveIntervalDays>([^<]*)<", f.read())
+        p_fresh = os.path.join(TMP, "prefs_fresh_%s.xml" % letter)
+        if os.path.exists(p_fresh):
+            os.remove(p_fresh)
+        GI.seed_prefs(p_fresh, headless=GN.is_headless(letter))
+        with open(p_fresh, encoding="utf-8") as f:
+            fresh[letter] = re.findall(r"<autosaveIntervalDays>([^<]*)<", f.read())
+    check(no_tag["h"] == [GI.NO_AUTOSAVE_DAYS] and GI.NO_AUTOSAVE_DAYS not in no_tag["c"],
+          "a headless Prefs.xml lacking autosaveIntervalDays gets it inserted, a windowed one does not", no_tag)
+    check(fresh["h"] == [GI.NO_AUTOSAVE_DAYS] and GI.NO_AUTOSAVE_DAYS not in fresh["c"],
+          "a fresh headless Prefs.xml gets no autosave, a fresh windowed one does not", fresh)
     seen = {}
     was = {k: getattr(GI, k) for k in ("running", "install", "ensure_token", "seed_prefs", "seed_site_saves", "seed_def_settings")}
     try:
