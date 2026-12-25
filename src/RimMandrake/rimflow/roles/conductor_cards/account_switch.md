@@ -12,6 +12,7 @@ account plan, `./acct`, a switch, a recovery, a fleet stop and start).
 - For the resets that Anthropic and OpenAI give, run `python3 src/RimMandrake/Utils/account_resets.py now`: who holds one,
   its deadline, and what was announced. `UNKNOWN` is not zero; `account_resets.py page claude` reads the signed-in account
   page and settles it for that account (one Chrome window behind the user's for about 10 s). `account_resets.py` claims nothing.
+  To claim one on the user's order, follow `~/dev/Machinist/recipes/claim-claude-usage-reset.md` (the user's Chrome; no hand of the user is needed).
   After you use a reset, run `account_resets.py used <account> --why "<what>"`.
 - A question that needs the standing analysis (rates, bleeds, a forecast) goes to Operations: a note headed
   `QUESTION FOR OPERATIONS` on the item `RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM`.
