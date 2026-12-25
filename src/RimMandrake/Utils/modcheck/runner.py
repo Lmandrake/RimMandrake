@@ -93,7 +93,8 @@ def _run_modlist_swap(*args):
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     return subprocess.run([sys.executable, MODLIST_SWAP] + [str(a) for a in args],
                           cwd=ROOT, capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", env=env)
+                          encoding="utf-8", errors="replace", env=env,
+                          timeout=120)  # budget: class=call
 
 
 PLAYING_PATIENCE_S = 240        # how long ensure_playing_map keeps asking a game that does not answer yet
