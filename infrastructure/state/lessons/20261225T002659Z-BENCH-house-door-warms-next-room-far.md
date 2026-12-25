@@ -1,0 +1,2 @@
+A house door warms the next room far too slowly for a scene: each 34 ticks it moves only gap*rate/cells (GenTemperature.EqualizeTemperaturesThroughBuilding, rate 1), so a 900-cell hall gains about 3 degrees an hour. Set building/doorTempEqualizeRate in the door's def (60 worked in the arithmetic); never judge a warming scene by the heater alone.
+home: skills/rimworld-modding/references/project-engine-facts.md

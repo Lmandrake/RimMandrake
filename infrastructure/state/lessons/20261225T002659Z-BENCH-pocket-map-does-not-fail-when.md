@@ -1,0 +1,2 @@
+A pocket map does not fail when code asks for its sun: PocketMapParent has no tile, and WorldGrid.LongLatOf(invalid tile) answers with the place of the player's home map (1.7, WorldGrid.cs:174). A dungeon floor that should have the light of its site has the light of the ship, right at home and wrong elsewhere. Hand on the source map in a prefix on GenCelestial.CelestialSunGlow(Map,int).
+home: skills/rimworld-modding/references/project-engine-facts.md
