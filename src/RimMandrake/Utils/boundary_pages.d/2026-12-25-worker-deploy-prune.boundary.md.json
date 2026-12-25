@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-25-worker-deploy-prune/boundary.md",
+  "tests": "infrastructure/stevedesktop/selftest_steve_worker_deploy_prune.py"
+}
