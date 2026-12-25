@@ -197,6 +197,28 @@
    }
   },
   {
+   "statement": "Those flesh creatures were war children of the Rakata. They went into stasis too slowly, and the weapon had already reached their bodies. In the casket the body became a weakened, twisted mutant, which attacks whoever opens the danger. [SAID:1667]",
+   "sources": {
+    "SAID:1667": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T05:27:32Z\", \"eid\": \"S20261225T052732Z-2ba9\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T052732Z-2ba9\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"The anomaly flesh c reatures were intended to model what happens when the Rakatan warchildren who end into statis were too slow, and their bodies were corrupted into weakened twisted mutants that attack those who open it. But they do not survive long in the hostile sands of this world.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mutants do not survive long in the hostile sands of this world. [SAID:1667]",
+   "sources": {
+    "SAID:1667": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-25T05:27:32Z\", \"eid\": \"S20261225T052732Z-2ba9\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261225T052732Z-2ba9\", \"session\": \"2580ca8a-16c3-4218-b3a8-25a51b50eceb\", \"source\": \"typed\", \"words\": \"The anomaly flesh c reatures were intended to model what happens when the Rakatan warchildren who end into statis were too slow, and their bodies were corrupted into weakened twisted mutants that attack those who open it. But they do not survive long in the hostile sands of this world.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]",
    "sources": {
     "HIST:42-43": {

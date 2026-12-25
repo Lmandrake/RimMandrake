@@ -20,6 +20,8 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The weapon attacked the planet from the night side to the day side. It took over all flesh and made battle flesh as powerful as the mechanoids of the Rakatan defenders. [SAID:1659]
 - The Assailants turned into the Contagion, the Rot and the horrors of the night side. [SAID:1662]
 - The flesh creatures that the Anomaly expansion brings are, in our game, weakened, pathetic versions of the Assailant, met in the ancient dangers. [SAID:1663]
+- Those flesh creatures were war children of the Rakata. They went into stasis too slowly, and the weapon had already reached their bodies. In the casket the body became a weakened, twisted mutant, which attacks whoever opens the danger. [SAID:1667]
+- The mutants do not survive long in the hostile sands of this world. [SAID:1667]
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
