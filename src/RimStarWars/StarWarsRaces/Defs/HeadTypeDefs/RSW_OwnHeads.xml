@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- WRITTEN BY src/RimMandrake/Utils/art/species_heads_own.py wire: change the table there, not this file. -->
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Rodian_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Rodian/Rodian_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_RodianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+</Defs>

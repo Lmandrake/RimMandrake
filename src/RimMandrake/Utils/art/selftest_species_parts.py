@@ -58,6 +58,12 @@ def main() -> int:
     labels = {g.findtext("defName"): g.findtext("label") for t in defs.values() for g in ET.fromstring(t.encode()).iter("GeneDef")}
     wrong = {k: labels[f"RSW_lifespan_{k}"] for k, y in I.YEARS.items() if str(y) not in labels[f"RSW_lifespan_{k}"]}
     check("icons: the years on a lifespan icon are the years of its label", not wrong, wrong)
+    # --- a Gungan bill frame is an edit of the head that the game shows, in the view it is laid over
+    for part, (head, n) in P.BILLS.items():
+        rr = P.rows(part, 1)
+        check(f"{part}: three frames, each edits its own view of the shipped head",
+              [r["derive_from"] for r in rr] == [f"sphead_{head}_v{n}_{v}" for v in ("east", "east", "south")] and len({r["id"] for r in rr}) == 3,
+              [(r["id"], r["derive_from"]) for r in rr])
     # --- pointing: only at a picture that stands, the old tint goes, the def stays whole, twice is once
     with tempfile.TemporaryDirectory() as td:
         O.TEX = Path(td)

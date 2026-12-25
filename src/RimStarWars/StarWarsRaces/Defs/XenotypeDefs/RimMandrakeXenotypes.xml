@@ -1577,14 +1577,15 @@
     <defName>RSW_RimMandrakeRodian</defName>
     <label>Rodian</label>
     <description>Rodians are a reptillian species from the planet Rodia, their large eyes capable of seeing in the infrared spectrum combined with using their antennae to detect vibrations makes them particularly capable in the dark.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Rodian</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Rodian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerRodian</nameMaker>
     <genes>
-      <li>RSW_Headbone_rodian</li>
-      <li>RSW_Eyes_Big</li>
+      <li>Ears_Human</li>
+      <li>Hair_BaldOnly</li>
+      <li>RSW_RodianHead</li>
       <li>RSW_butchergene_lizardskin</li>
       <li>WoundHealing_Slow</li>
       <li>Superclotting</li>
@@ -1593,9 +1594,6 @@
       <li>Outland_EggLayer</li>
       <li>Outland_DeceleratedPregnancy</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Outland_BaldMale</li>
-      <li>Outland_DistinctCheekbones</li>
-      <li>Outland_LongMouth</li>
       <li>Outland_HairColor_BrightOrange</li>
       <li>Outland_HairColor_BrightPurple</li>
       <li>Outland_HairColor_BrightMagenta</li>
@@ -1604,7 +1602,6 @@
       <li>Outland_Skin_DeepViridian</li>
       <li>Outland_Skin_DeepBlue</li>
       <li>RSW_Skin_DarkGreen</li>
-      <li>Outland_Ears_Curved</li>
       <li>ElongatedFingers</li>
       <li>Outland_Blood_Green</li>
       <li>DarkVision</li>

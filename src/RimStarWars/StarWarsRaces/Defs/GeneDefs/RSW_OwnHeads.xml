@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- WRITTEN BY src/RimMandrake/Utils/art/species_heads_own.py wire: change the table there, not this file. -->
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_RodianHead</defName>
+    <label>rodian head</label>
+    <description>Carriers of this gene have the Rodian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_RodianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Rodian_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>rodian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+</Defs>

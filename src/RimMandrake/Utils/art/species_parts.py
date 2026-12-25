@@ -105,6 +105,17 @@ CORDS = {
              "below the jaw, with a blunt, slightly knobbed tip. The mouth, the eye and the chin stay free."),
 }
 CORD_BASE = "human_man_drifter_v1"
+# The Gungan's bill opens when it talks (the Faces plan asks for painted steps: its program can only cut a wedge). Each frame is the shipped
+# head again with only the bill changed, so the Faces mod can lay the changed patch over the head.
+BILLS = {"bill_gungan_man": ("Gungan_MaleNormal", 8), "bill_gungan_woman": ("Gungan_FemaleNormal", 10)}
+BILL_FRAMES = {
+    "east_half": "the bill is a little open, as in the middle of a spoken word: the lower jaw has dropped by about ten degrees at its hinge under the cheek, and a thin dark gap with a hint of the tongue shows between the two halves",
+    "east_open": "the bill is wide open, as in a loud spoken word: the lower jaw has dropped by about thirty degrees at its hinge under the cheek, and the dark inside of the mouth with a thick, pale tongue shows between the two halves",
+    "south_open": "the bill is open, as in a loud spoken word: the lower jaw has dropped straight down, and a wide dark opening with a thick, pale tongue shows between the upper and the lower lip",
+}
+BILL_ASK = ("Change one thing in the attached painted head: {text}. Everything else stays exactly as it is, in the same place, at the same size, in the same brushwork and the same "
+            "greys: the skull, the eyes and their lids, the ears, the spots, the upper half of the bill and its nostrils. Neutral greyscale only. Everything outside the head is "
+            "empty and transparent. ")
 # The gene signs that no part of ours can make; every other sign is cut from a part or a head by species_icons.py.
 SIGN = (" One game icon, a single object in the middle of the square canvas that fills most of it, seen plainly from the front, readable at 24 pixels on "
         "a dark panel. A hand-painted oil illustration in the manner of RimWorld art: broad matte painted planes, a few big shapes, light clearly brighter than a dark "
@@ -159,12 +170,12 @@ BONE_RGB = "(232, 218, 190)"
 BODIES = ("Male", "Female", "Thin", "Fat", "Hulk")
 VIEWS = ("south", "east", "north")
 GROUPS = {"horns": tuple(HORNS), "gand": ("mask_gand_tube", "mask_gand_harness"),
-          "kaleesh": ("mask_kaleesh_plain", "mask_kaleesh_split", "mask_kaleesh_eye"), "spine": ("spine_side", "spine_back"), "tail": ("tail_side", "tail_back"), "signs": tuple(SIGNS), "anzati": tuple(CORDS)}
+          "kaleesh": ("mask_kaleesh_plain", "mask_kaleesh_split", "mask_kaleesh_eye"), "spine": ("spine_side", "spine_back"), "tail": ("tail_side", "tail_back"), "signs": tuple(SIGNS), "anzati": tuple(CORDS), "bills": tuple(BILLS)}
 
 
 def jobs(part: str, rnd: int) -> list[str]:
-    if part in CORDS:
-        return [f"swpart_{part}_v{rnd}_{v}" for v in CORDS[part]]
+    if part in CORDS or part in BILLS:
+        return [f"swpart_{part}_v{rnd}_{v}" for v in CORDS.get(part, BILL_FRAMES)]
     return [f"swpart_{part}_v{rnd}_{v}" for v in VIEWS] if part in HORNS or part in MASKS else [f"swpart_{part}_v{rnd}"]
 
 
@@ -186,6 +197,10 @@ def rows(part: str, rnd: int, fix: str = "") -> list[dict]:
         return [dict(base, id=j, derive_from=f"{CORD_BASE}_{v}", prompt=HH.MANNEQUIN.format(
             what="two cords", it="the cords", text=text, rules="Only the cords, in broad simple shapes.", tint="skin") + " " + HH.VIEW_TEXT[v] + tail)
             for j, (v, text) in zip(jobs(part, rnd), CORDS[part].items())]
+    if part in BILLS:
+        head, hr = BILLS[part]
+        return [dict(base, id=j, derive_from=f"sphead_{head}_v{hr}_{f.split('_')[0]}", prompt=BILL_ASK.format(text=text) + HH.VIEW_TEXT[f.split("_")[0]] + tail)
+                for j, (f, text) in zip(jobs(part, rnd), BILL_FRAMES.items())]
     if part in SIGNS:
         return [dict(base, id=jobs(part, rnd)[0], canvas_w=256, canvas_h=256, drawsize=1.0, prompt=SIGNS[part] + SIGN + tail)]
     return [dict(base, id=jobs(part, rnd)[0], prompt=DRAWN[part] + PAINT + tail)]
@@ -198,7 +213,7 @@ def data() -> Path:
 
 
 def wanted(names) -> list[str]:
-    every = [*HORNS, *DRAWN, *MASKS, *SIGNS, *CORDS]
+    every = [*HORNS, *DRAWN, *MASKS, *SIGNS, *CORDS, *BILLS]
     out = [p for n in (names or [*HORNS, *DRAWN, *GROUPS["gand"]]) for p in GROUPS.get(n, (n,))]
     if bad := [p for p in out if p not in every]:
         raise SystemExit(f"unknown part(s) {bad}: {every}")
