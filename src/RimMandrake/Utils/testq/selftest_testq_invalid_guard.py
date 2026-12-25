@@ -57,10 +57,14 @@ N = {
     "listblind": "infrastructure/stevedesktop/rw_game.sh init && infrastructure/stevedesktop/rw_game.sh up --wait\nhost_guard: RUNNER holds stevedesktop.b gen 1443 (inherited)\nprepared /mnt/d/ClaudeWork/rimmandrake/instances/b\nok\nBLIND: cannot read the command line of game pid [43380], so it cannot be told apart",
     "nostart_17": "rw_game.sh up --wait host_guard: RUNNER holds gen 12\nFAILED: no RimWorld.exe process 60 s after Start-Process (polled every 2 s)",
     "nostart_named": "rw_game.sh up --wait host_guard: RUNNER holds stevedesktop.b gen 9\nno game b process 30 s after its start",
+    # testq done/ 2026-12-25 (96a748, 4db5bc): the second ran the same selection one minute after the first died
+    "swapfail": "modcheck exit 1 and no sheet JSON: first: RuntimeError: modlist_swap.py --minimal --apply FAILED: A connection attempt failed because the connected party",
+    "restorefail": "modcheck exit 1 and no sheet JSON: first: RuntimeError: modlist_swap.py --restore --apply FAILED: no FULL copy",
 }
 CAUSE = {"swap_a": "LOAD", "swap_b": "LOAD", "nostart_a": "LOAD", "nostart_b": "LOAD", "world": "HARNESS",
          "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "interop": "DEPLOY",
-         "opaque": "HARNESS", "listblind": "LOAD", "nostart_17": "LOAD", "nostart_named": "LOAD"}
+         "opaque": "HARNESS", "listblind": "LOAD", "nostart_17": "LOAD", "nostart_named": "LOAD",
+         "swapfail": "HARNESS", "restorefail": "HARNESS"}
 
 
 def res(k, outcome="INVALID", fin="2026-11-14T10:00:00Z", att="J1.a1"):
@@ -80,7 +84,8 @@ def classify_checks():
             "mustshow": ("TEST", "must_show_unclaimed"), "companion": ("DELIVERY", "companion_stale"),
             "died": ("GAME", "game_died"), "interop": ("DELIVERY", "wsl_interop_invalid_arg"),
             "opaque": ("UNKNOWN", None), "listblind": ("DELIVERY", "game_list_blind"),
-            "nostart_17": ("GAME", "game_would_not_start"), "nostart_named": ("GAME", "game_would_not_start")}
+            "nostart_17": ("GAME", "game_would_not_start"), "nostart_named": ("GAME", "game_would_not_start"),
+            "swapfail": ("DELIVERY", "modlist_swap_failed"), "restorefail": ("DELIVERY", "modlist_swap_failed")}
     for k, w in want.items():
         got = IC.classify(res(k))
         check(got == w, "classify %s -> %s (got %s)" % (k, w, got))
@@ -156,6 +161,8 @@ def hold_checks():
     check(set(G.hold("Mock", None, recs, {}, fake_git("infrastructure/stevedesktop/selftest_worker.py"))) == {"c1", "c2"},
           "a changed selftest cures nothing: still held")
     check(set(G.hold("Mock", None, [rec("J1", "mustshow")], {}, fake_git(""))) == {"c1", "c2"}, "a TEST death holds")
+    check(set(G.hold("Mock", None, [rec("J1", "swapfail")], {}, fake_git(""))) == {"c1", "c2"},
+          "one failed mod-list swap holds: the same selection does not die a second time unchanged")
     check(G.hold("Mock", None, [rec("J1", "nostart_a")], {}, fake_git("")) == {}, "a GAME death never holds")
     one = [rec("J1", "opaque")]
     two = one + [rec("J2", "opaque", fin="2026-11-14T11:00:00Z")]

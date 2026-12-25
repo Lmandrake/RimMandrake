@@ -48,6 +48,9 @@ SIGNATURES = (
     # game_instance.procs could not tell a game's owner (HARNESS_REPAIR_CAUSE_8B4ECB27: another instance's closing game;
     # HARNESS_REPAIR_CAUSE_FB21CC5D: a Session-0 start); the note's head is host_guard lines every load shares
     ("game_list_blind", DELIVERY, r"BLIND: cannot read the command line of game pid"),
+    # modcheck's mod-list swap before or after the run; the rows above name the known reasons, this one holds the rest
+    # (2026-12-25: unnamed, so the same selection ran again a minute after it died)
+    ("modlist_swap_failed", DELIVERY, r"modlist_swap\.py --(?:minimal|restore) --apply FAILED"),
     ("canary_red", GAME, r"canary was red|canary red"),
     # rw_game.sh's game a (RimWorldWin64 on 1.6, RimWorld.exe on 1.7) and game_instance's named game
     ("game_would_not_start", GAME, r"no RimWorld\w*(?:\.exe)? process \d+ s after Start-Process|no game \w+ process \d+ s after its start"),
