@@ -555,9 +555,9 @@
    }
   },
   {
-   "statement": "The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2110-2116]",
+   "statement": "The Helix come as rejected kin. A thin line of theirs descends from Rakata who merged with other races. The woken do not respect or value what that line became, so the Helix forged more ancestry than they have. [CANON:2120-2126]",
    "sources": {
-    "CANON:2110-2116": {
+    "CANON:2120-2126": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    forged ancestry ADOPTED and the tragedy kept, braided. Some Rakata",
@@ -572,9 +572,9 @@
    }
   },
   {
-   "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2122-2125] [CANON:1999-2004]",
+   "statement": "The alliance is temporary and fails first. That shows the Rakata as merciless and their alliances as not to be trusted. [CANON:2132-2135] [CANON:1999-2004]",
    "sources": {
-    "CANON:2122-2125": {
+    "CANON:2132-2135": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    SEQUENCED AFTER the Reclamation (see rakata.reclamation below): the",
@@ -597,9 +597,9 @@
    }
   },
   {
-   "statement": "Then comes the face-off. Refused, the Helix say: \"If you will not share your wisdom and power, then I will learn from what destroyed you\", and \"the outrage and disgust from the Rakata radiated powerfully.\" So the Helix turn to the residue of the Assailant. [CANON:2118-2121]",
+   "statement": "Then comes the face-off. Refused, the Helix say: \"If you will not share your wisdom and power, then I will learn from what destroyed you\", and \"the outrage and disgust from the Rakata radiated powerfully.\" So the Helix turn to the residue of the Assailant. [CANON:2128-2131]",
    "sources": {
-    "CANON:2118-2121": {
+    "CANON:2128-2131": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    the ship can tell). Rejection turns them to the Assailants' residue for",
@@ -642,7 +642,42 @@
    }
   },
   {
-   "statement": "Built now: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]",
+   "statement": "The Reclamation is fought on the map as a four-way conflict, and the players choose sides. The four are the clan, the war children, the Helix and the Rust Cathedral. [CANON:2030-2032] [CANON:2036-2037]",
+   "sources": {
+    "CANON:2030-2032": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-12-24, typed, verbatim, asked whether the Helix and the Rakata",
+      "    should turn on each other on the map during the attack: \"Of course it",
+      "    should be a four way conflict on the map with the players choosing sides.\""
+     ]
+    },
+    "CANON:2036-2037": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    participate.\" So the four sides are the clan, the war children, the Helix",
+      "    and the Rust Cathedral, and the Cathedral takes part by voice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It happens only after the Rust Cathedral has learned to talk through the Utinni. The Cathedral takes part by that voice, so its Sentinels need not be there in body. How and when it learns to is not designed. [CANON:2033-2037]",
+   "sources": {
+    "CANON:2033-2037": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Asked whether the fourth side is the Rust Cathedral, he answered, typed,",
+      "    verbatim: \"Yes. This should happen after the rust cathedral learns to talk",
+      "    through the utinni so its sentinels are not needed physically there to",
+      "    participate.\" So the four sides are the clan, the war children, the Helix",
+      "    and the Rust Cathedral, and the Cathedral takes part by voice."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Built now, not yet as he ruled: the woken attack first and the Helix a day and a half later, as two waves against the clan. The two scenes after it are letters. The Helix and the Rakata do not fight each other in the game. [THAW:222-229]",
    "sources": {
     "THAW:222-229": {
      "file": "design/Jawa/worldbuilding/vault_thaw_quest_family.md",
