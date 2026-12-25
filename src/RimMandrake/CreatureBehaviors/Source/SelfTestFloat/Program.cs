@@ -153,6 +153,34 @@ public static class Program
         Check("shadow: on land, in shallows, on the sea floor", RM_FloatMotion.CastsShadow(RM_FloatMedium.Air, false, false)
             && RM_FloatMotion.CastsShadow(RM_FloatMedium.Water, true, true) && RM_FloatMotion.CastsShadow(RM_FloatMedium.Water, false, false));
 
+        // High dial strength: even when bob * strength exceeds height, air and water never bob into the ground.
+        foreach (RM_FloatMedium m in new[] { RM_FloatMedium.Air, RM_FloatMedium.Water })
+        {
+            float minZ = 9f;
+            for (int id = 1; id < 20; id++)
+                for (int tick = 0; tick < 4000; tick += 7)
+                    minZ = Math.Min(minZ, At(m, id, tick, strength: 5f).dz);
+            Check(m + " ground clamp holds at strength 5", minZ >= -1e-4f, "min dz " + minZ.ToString("0.0000"));
+        }
+
+        // Leaning body (Water): tilts clockwise (positive) when drifting east (dx rising), counter-clockwise when drifting west.
+        double leanDot = 0, leanV2 = 0, leanT2 = 0;
+        for (int id = 1; id <= 10; id++)
+            for (int tick = 0; tick < 4000; tick += 5)
+            {
+                RM_FloatPose cur = At(RM_FloatMedium.Water, id, tick), nxt = At(RM_FloatMedium.Water, id, tick + 1);
+                double vx = nxt.dx - cur.dx;
+                leanDot += vx * cur.tilt; leanV2 += vx * vx; leanT2 += cur.tilt * cur.tilt;
+            }
+        double leanCorr = leanDot / Math.Sqrt(leanV2 * leanT2);
+        Check("water leans the way it drifts", leanCorr > 0.85, "corr " + leanCorr.ToString("0.00"));
+
+        // Settling lowers rise so the shadow tightens and darkens.
+        float settledRise = -9f;
+        for (int tick = 0; tick < 5000; tick += 7)
+            settledRise = Math.Max(settledRise, At(RM_FloatMedium.Air, 3, tick, 0.7f, settle: 1f).rise);
+        Check("settled pose tightens shadow via negative rise", settledRise < -0.5f && settledRise >= -1f, "max rise " + settledRise.ToString("0.000"));
+
         // Cost: 200 floaters, one pose each per frame. Danger guarded: a frame at 60 a second has 16.7 ms.
         float sink = 0f; RM_FloatTuning air = RM_FloatTuning.Default(RM_FloatMedium.Air);
         for (int i = 0; i < 20000; i++) sink += RM_FloatMotion.Pose(air, i, i, 1f, 1f, 1f, 0f, 0f).dz;
