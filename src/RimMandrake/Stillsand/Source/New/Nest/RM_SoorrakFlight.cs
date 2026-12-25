@@ -90,6 +90,12 @@ namespace RimMandrake.Stillsand
                 {
                     line = RM_SoorrakFlightUtil.Line(pawn.Position, Dest);
                     lineIndex = 0;
+                    // One facing for the whole soar. Turned at each cell, a slanted line flipped the bird between the rear and the
+                    // side view, and the game restarts the wing beat at each flip.
+                    if (Dest != pawn.Position)
+                    {
+                        pawn.Rotation = Rot4.FromAngleFlat((Dest - pawn.Position).AngleFlat);
+                    }
                 }
                 float speed = pawn.GetStatValue(StatDefOf.MoveSpeed) * Mathf.Max(1f, pawn.RaceProps.flightSpeedFactor) / 60f;
                 progress += speed;
@@ -102,11 +108,6 @@ namespace RimMandrake.Stillsand
                         break;
                     }
                     progress -= cost;
-                    IntVec3 delta = next - pawn.Position;
-                    if (delta != IntVec3.Zero)
-                    {
-                        pawn.Rotation = Rot4.FromAngleFlat(delta.AngleFlat);
-                    }
                     pawn.Position = next;
                     pawn.pather?.StopDead();
                     lineIndex++;
@@ -324,8 +325,13 @@ namespace RimMandrake.Stillsand
                 for (int i = 0; i < pawns.Count; i++)
                 {
                     Pawn p = pawns[i];
-                    if (p.def != soorrakDef || !p.Position.Fogged(map)) continue;
-                    if (!p.Flying) return;          // one on foot in unseen rock: keep the base game's culling for all
+                    if (p.def != soorrakDef) continue;
+                    if (!p.Flying)
+                    {
+                        if (p.Position.Fogged(map)) return;          // one on foot in unseen rock: keep the base game's culling for all
+                        continue;
+                    }
+                    if (!DrawnOverFog(p, map)) continue;
                     anyOverFog = true;
                 }
                 if (!anyOverFog) return;
@@ -339,6 +345,15 @@ namespace RimMandrake.Stillsand
             }
         }
 
+        /// <summary>The game culls a pawn by the cell it is drawn on, which lags a cell behind the one it stands on (1.7). Asked only
+        /// by its standing cell, the bird vanished for a few ticks each time it left the unseen rock (seen 2026-12-25).</summary>
+        private static bool DrawnOverFog(Pawn p, Map map)
+        {
+            if (p.Position.Fogged(map)) return true;
+            IntVec3 drawn = p.DrawPos.ToIntVec3();
+            return drawn.InBounds(map) && drawn.Fogged(map);
+        }
+
         public static void CullPostfix(bool __state)
         {
             if (__state && soorrakDef != null) soorrakDef.seeThroughFog = false;
@@ -349,12 +364,12 @@ namespace RimMandrake.Stillsand
         public static bool liftHooked;
         public static int framesLifted;
 
-        /// <summary>The body is about two cells wide and high: beside the rock's edge its lower half still lies over the rock's top, which
-        /// cut it off (seen 2026-12-23, one cell out of the rock). So the lift holds until the bird is three cells clear.</summary>
+        /// <summary>An adult's wings reach about four cells from its own cell: beside the rock's edge a wing still lies over the rock's top,
+        /// which would cut it off. So the lift holds until the bird is five cells clear (selftest_soorrak_flight.py: rock top).</summary>
         private static bool NearFog(IntVec3 at, Map map)
         {
             if (at.Fogged(map)) return true;
-            int n = GenRadial.NumCellsInRadius(2.9f);
+            int n = GenRadial.NumCellsInRadius(4.9f);
             for (int i = 1; i < n; i++)
             {
                 IntVec3 c = at + GenRadial.RadialPattern[i];

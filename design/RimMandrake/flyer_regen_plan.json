@@ -467,10 +467,8 @@
   "RM_Soorrak": {
    "tier": 0,
    "item": "",
-   "flipbook": "locked",
-   "sets": [
-    "Soorrak"
-   ],
+   "flipbook": "whole_body",
+   "sets": [],
    "tex": "Things/Pawn/Animal/RM_Soorrak/RM_Soorrak",
    "static": {
     "g1": 0.755,
@@ -479,7 +477,7 @@
    },
    "static_fails": [],
    "provenance": "generated/ours",
-   "frames": "4"
+   "frames": "12"
   },
   "RM_Sparkleech": {
    "tier": 0,
@@ -662,7 +660,7 @@
    "static_fails": [
     "G2 N/S width 0.306122 < 0.33"
    ],
-   "provenance": "generated/ours",
+   "provenance": "donor-copy (cartoon)",
    "frames": "1"
   },
   "RSW_Bogwing": {
@@ -880,7 +878,7 @@
     "g4": 0.578
    },
    "static_fails": [],
-   "provenance": "generated/ours",
+   "provenance": "donor-copy (cartoon)",
    "frames": "1"
   },
   "RSW_ScrapNestBird": {
@@ -912,7 +910,7 @@
     "g4": 0.404
    },
    "static_fails": [],
-   "provenance": "generated/ours",
+   "provenance": "donor-copy (cartoon)",
    "frames": "1"
   },
   "RSW_Shyrack": {

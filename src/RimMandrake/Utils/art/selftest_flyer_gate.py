@@ -11,7 +11,7 @@ Planted, in memory and in a temp dir, offline:
            Uvak config passes and a planted body shift on a scratch copy of its frames does not
   SHEET    a real art_sheet build shows the cell, drops a failing set's frames, and serve_gated refuses a planted lane
   ENACT    a real enact dry run: a keep of a ✗ flyer installs nothing and is a conflict
-  FLIGHT   phase_flight makes no bridge call unattended; present, one read-only pawn_flight report
+  FLIGHT   phase_flight makes one read-only pawn_flight report, with or without the owner present
   QUEUE    fill_queue refuses a per-frame whole-creature row, passes a wing layer, passes a named override
 """
 from __future__ import annotations
@@ -211,12 +211,11 @@ def flight_cases():
             "pawns": [{"canEverFly": True, "maxFlightTimeStat": 5.0, "flightState": "Grounded"}]}
         R.phase_flight()
         return calls, rows
-    calls, rows = run(None)
-    ok("unattended: no bridge call, UNMEASURED", not calls and rows == [("FLIGHT_RSW_Sketto", "UNMEASURED", "OWNER")])
-    calls, rows = run("his words")
-    fl = [kw for tool, kw in calls if tool == "jawa/pawn_flight"]
-    ok("present: a read only", rows[0][1] == "PASS" and len(fl) == 1 and fl[0]["action"] == "report"
-       and fl[0]["maintainTicks"] == 0 and fl[0]["unpause"] is False, fl)
+    for who, words in (("unattended", None), ("present", "his words")):
+        calls, rows = run(words)
+        fl = [kw for tool, kw in calls if tool == "jawa/pawn_flight"]
+        ok(f"{who}: a read only", rows[0][1] == "PASS" and len(fl) == 1 and fl[0]["action"] == "report"
+           and fl[0]["maintainTicks"] == 0 and fl[0]["unpause"] is False, fl)
     src = (G.REPO / "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFlightTools.cs").read_text()
     ok("the tool reads the tracker", "flight" in src.lower() and "'report' (read-only, default)" in src)
 

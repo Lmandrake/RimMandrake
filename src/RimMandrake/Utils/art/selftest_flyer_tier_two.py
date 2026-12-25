@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """selftest_flyer_tier_two.py - every tier-2 set is a locked flip-book (FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS).
+RM_Soorrak left the set: its redrawn flight has its own check (flyer_gate.py WHOLE_BODY).
 
 Offline, read-only. The gate itself is flyer_gate.py; this names the members so one command proves them:
   1. each set has a DEF_SETS row in flyer_gate.py;
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import flyer_gate as G  # noqa: E402
 
-SETS = ("Shyrack", "Urusai", "Dustflutter", "Sivvern", "Soorrak", "Sparkleech", "Vrisk", "Zellik", "Strill")
+SETS = ("Shyrack", "Urusai", "Dustflutter", "Sivvern", "Sparkleech", "Vrisk", "Zellik", "Strill")
 GATE = str(HERE / "flyer_gate.py")
 
 

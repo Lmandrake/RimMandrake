@@ -1,0 +1,3 @@
+A pawn flown by a custom job driver: set pawn.Rotation once per flight leg, not per cell. Pawn_FlightTracker.CheckFlyAnimation swaps the AnimationDef at each facing change (the wing beat restarts), and it runs before the job driver, so for one tick the side view is drawn unmirrored and the creature flies tail first. And DynamicDrawManager.ComputeCulledThings (1.7.5028) culls a pawn by DrawPos.ToIntVec3(), not Position: a see-through-fog switch that asks Position lets a flyer vanish for a few ticks as it leaves fog. Both seen live on RM_Soorrak 2026-12-25 only because each step was filmed (4 ticks, then 1 tick at the fog edge).
+item: RIMMANDRAKE_INSTALL_THE_SOORRAK_S_ACCEPTED_NEW_FLIGHT
+home: skills/rimworld-modding/references/flight.md

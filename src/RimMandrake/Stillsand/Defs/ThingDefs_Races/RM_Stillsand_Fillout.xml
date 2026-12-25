@@ -23,6 +23,7 @@
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Soorrak</defName>
     <label>soorrak</label>
+    <drawOffscreen>true</drawOffscreen> <!-- its wings reach 4 cells: culled by its one cell it vanished at the screen edge with a wing still in view -->
     <description>A sail-winged giant that nests in the deep dune precisely because nothing alive can afford to walk there. Its sun-face is one sheet of mirror-ceramic, so from below, crossing the white sky, it is nearly invisible except as a moving glare; its shade-face carries the eyes, the vents and the brood pouch. It drinks at the green line or a distant shore and carries the water home in its crop. A soorrak nesting crag is the richest square kilometre of surface in the biome, and its eggs are canteens: a full one is drink in a rigid shell, and a Jawa will cross a horizon for a clutch.</description>
     <statBases>
       <MoveSpeed>4.2</MoveSpeed>
@@ -152,14 +153,14 @@
     <combatPower>220</combatPower>
     <ecoSystemWeight>0.5</ecoSystemWeight>
     <canArriveManhunter>false</canArriveManhunter>
-    <!-- 4-frame wing-beat flip-book cut out of his kept static by flyer_cutout.py (body pixel-identical in every frame;
-         config src/RimMandrake/Utils/art/flyer_cutout_sets/Soorrak.json). Frames are 640 px: the 1024 px static halved to 512 and padded 64 px a side,
-         so 1.25 x the life stage drawSize keeps the body at its grounded scale. FLYER_TIER_TWO_REBUILD_KEPT_NEW_WINGS. -->
+    <!-- The soaring beat, redrawn with the wings spread wide and accepted by the user: 12 frames of 1024 px in three views, poses held on
+         purpose (a glide, a slow beat). 1.6 x the life stage drawSize: the bill, head and chest are the standing bird's size, the wings
+         reach further. Checked by src/RimMandrake/Utils/art/selftest_soorrak_flight.py. -->
     <flyingAnimationFramePathPrefix>Things/Pawn/Animal/RM_Soorrak/RM_Soorrak_Flying_</flyingAnimationFramePathPrefix>
-    <flyingAnimationFrameCount>4</flyingAnimationFrameCount>
-    <flyingAnimationTicksPerFrame>6</flyingAnimationTicksPerFrame>
-    <flyingAnimationDrawSize>1.25</flyingAnimationDrawSize>
-    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier> <!-- 1.7: the frame is scaled ON TOP of the life-stage mesh, so a plain 1.25 is already stage size x 1.25 -->
+    <flyingAnimationFrameCount>12</flyingAnimationFrameCount>
+    <flyingAnimationTicksPerFrame>4</flyingAnimationTicksPerFrame>
+    <flyingAnimationDrawSize>1.6</flyingAnimationDrawSize>
+    <flyingAnimationDrawSizeIsMultiplier>false</flyingAnimationDrawSizeIsMultiplier> <!-- 1.7: the frame is scaled ON TOP of the life-stage mesh, so a plain 1.6 is already stage size x 1.6 (7.2 cells for an adult) -->
     <!-- flyer_stage_colours.py: InheritColors true and one bodyGraphicData colour per life stage
          (1/255 apart, not visible) are load-bearing: the engine (AnimationDefGenerator_Flying) sizes every stage's flight
          frames from the first stage when InheritColors is false, and caches them by colour when it is true. Checked by

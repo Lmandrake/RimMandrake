@@ -57,14 +57,17 @@ DEF_SETS = {"RSW_Sketto": ["Sketto"], "RSW_PekoPeko": ["PekoPeko_f", "PekoPeko_m
             "RM_Sivvern": ["Sivvern"], "RM_Sparkleech": ["Sparkleech"],
             "RM_Vrisk": ["Vrisk"], "RM_Zellik": ["Zellik"],
             "RM_Skiralim": ["Skiralim"], "RSW_Porg": ["Porg"], "RM_Skellick": ["Skellick"], "RM_Dwommo": ["Dwommo"],
-            "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"], "RM_Soorrak": ["Soorrak"],
+            "RM_FeverSwarm": ["FeverSwarm"], "RM_Dustflutter": ["Dustflutter"],
             "RSW_Strill": ["Strill"], "RM_Pirrik": ["Pirrik"], "RSW_CanCell": ["CanCell"],
             "RM_Kirruk": ["Kirruk"], "RM_BloodropMoth": ["BloodropMoth"],
             "RM_Grimewing": ["Grimewing"]}
 # def -> (the owner's ruling that takes it out of the body lock, the check that decides its flip-book instead). Its
-# frames move the whole body on purpose (flyer_flutter.py), so flipbook_rc would refuse them for doing what he asked.
+# frames move the whole body on purpose (flyer_flutter.py) or are redrawn poses that he accepted (RM_Soorrak), so
+# flipbook_rc would refuse them for doing what he asked.
 WHOLE_BODY = {"RM_Skinflap": ("RIMMANDRAKE_REDRAW_SKINFLAP_FLUTTER_BUTTERFLY_NOT_SAME_PICTURE",
-                              "src/RimMandrake/Utils/art/selftest_skinflap_flutter.py")}
+                              "src/RimMandrake/Utils/art/selftest_skinflap_flutter.py"),
+              "RM_Soorrak": ("RIMMANDRAKE_INSTALL_THE_SOORRAK_S_ACCEPTED_NEW_FLIGHT",
+                             "src/RimMandrake/Utils/art/selftest_soorrak_flight.py")}
 # def -> a body-plan word (study 3.3), for the defs the study assigned one
 # glider: the membrane gliders' plan in WING_DESIGNS (RSW_Strill); a wing-layer row naming it must be fileable
 PLANS = ("bird", "bat", "insect", "ray", "floater", "swarm", "large", "glider")
