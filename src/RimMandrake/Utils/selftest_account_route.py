@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TMP = Path(tempfile.mkdtemp(prefix="selftest_account_route_"))
-for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE_FILE", "RM_RUN_ACCOUNT"):
+for k in ("RM_CLAUDE_ACCOUNT", "CLAUDE_CONFIG_DIR", "RM_ACCOUNT_ROUTE", "RM_ACCOUNT_ROUTE_FILE", "RM_RUN_ACCOUNT"):
     os.environ.pop(k, None)
 os.environ.update(RM_SWITCH_PLAN_DIR=str(TMP / "out"), RM_ACCOUNTS_DIR=str(TMP / "accounts"),
                   RM_CLAUDE_HOME=str(TMP / "home" / ".claude"), RM_CLAUDE_JSON=str(TMP / "home" / ".claude.json"),
@@ -129,6 +129,16 @@ def t_a_run_named_for_an_account_starts_there():
     check(n + ": a run named for an account that cannot carry a process: the route", run("steven") == str(ACC / "lukas"),
           run("steven"))
     check(n + ": the route is not moved", (AR.read_route() or {}).get("account") == "lukas", AR.read_route())
+
+
+def t_an_inherited_route_off_is_dropped():
+    """A selftest started from a login-account resume inherits RM_ACCOUNT_ROUTE=off; its launches must still route."""
+    n = "a-new-process-gets-the-route-account"
+    r = subprocess.run([sys.executable, "-c", "import os, selftest_account_route; print(os.environ.get('RM_ACCOUNT_ROUTE'))"],
+                       cwd=str(HERE), capture_output=True, text=True, timeout=120,
+                       env=dict(os.environ, RM_ACCOUNT_ROUTE="off", TMPDIR=str(TMP)))
+    check(n + ": the selftest drops an inherited RM_ACCOUNT_ROUTE=off", r.returncode == 0 and r.stdout.strip() == "None",
+          (r.returncode, r.stdout, r.stderr))
 
 
 def t_the_login_account_gets_no_config_dir():
@@ -883,6 +893,7 @@ def main():
     t_a_new_process_gets_the_route_account()
     t_a_direct_launch_gets_the_route_account()
     t_a_run_named_for_an_account_starts_there()
+    t_an_inherited_route_off_is_dropped()
     t_the_login_account_gets_no_config_dir()
     t_a_caller_config_dir_is_kept()
     t_an_unusable_vault_falls_back_to_the_login()
