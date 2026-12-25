@@ -1,0 +1,3 @@
+Two flat pictures (plant, building or mesh quads) at one height, or closer than about 2.05 depth steps, show horizontal stripes where they overlap: the depth test gives alternating rows to each quad, and which rows changes with the camera. One 24-bit depth step of the RimWorld camera (0.5 to 65.5) is 3.87e-6 cells; measured on Guardian's GPU with a Direct3D test, 77 of 1500 quad pairs mix at gap 0, 14 at 2.0 steps, 0 at 2.25 steps. An altitude rule that asks only 'is south in front' passes with equal heights: the test must also ask how far apart two overlapping heights lie (SouthDrawsFrontKernel.MinGap = 2.25 steps).
+item: NONE
+home: skills/rimworld-modding
