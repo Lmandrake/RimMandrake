@@ -267,6 +267,15 @@ def t_solo_reads_the_runs_needs():
     run("Done-1", ("DONE", "outbox/walk_request.md"), age=600)
     run("OldDone-1", ("DONE",), age=3 * 86400)
     run("Stopped-1", ("STOP", "outbox/questions.md"), age=300)
+    def waits(name, at, age=0, files=()):
+        run(name, ("PROGRESS.md",) + files, age=age)
+        os.makedirs(os.path.join(root, "runs", name, "metrics"))
+        with open(os.path.join(root, "runs", name, "metrics", "waiting.json"), "w") as fh:
+            json.dump({"at": at, "line": "58 min, on its own work: sleep 1500"}, fh)
+        os.utime(os.path.join(root, "runs", name, "metrics"), (now - age, now - age))
+    waits("Sleeper-20261225T073953Z", now - 600, age=7200)              # it writes nothing while it waits
+    waits("Woken-1", now - 7200, age=7200)
+    waits("Ended-1", now - 600, age=600, files=("DONE",))
     os.makedirs(os.path.join(root, "runs", "HANSOLO_NOW.md"))           # not a run: no LABEL
     def tick(text=None, **rec):
         os.makedirs(os.path.join(root, "state"), exist_ok=True)
@@ -285,7 +294,9 @@ def t_solo_reads_the_runs_needs():
     lines = out.splitlines()[1:]
     check(lines[0] == "running 1: Live", "solo: a run that wrote just now is running, named without its stamp (%r)"
           % lines[:1])
-    check("DONE in the last day (next: review, fix pass or walk) 1: Done-1" in lines and "OldDone-1" not in out,
+    check(lines[1] == "WAITED MOST OF THE LAST HOUR 1: Sleeper (58 min, on its own work: sleep 1500)",
+          "solo: a run that waits is named with what it waits for; an old mark and a DONE run are not (%r)" % lines[:2])
+    check("DONE in the last day (next: review, fix pass or walk) 2: Done-1, Ended-1" in lines and "OldDone-1" not in out,
           "solo: DONE of the last day only (%r)" % out)
     check("walk requests waiting (WALKS_READY.md) 1: Done-1" in lines, "solo: the walk request is named")
     check("questions for him (outbox) 1: Stopped-1" in lines and "STOP set in the last day 1: Stopped-1" in lines,

@@ -90,6 +90,9 @@ def _incidents():
 SOLO_LIVE_S = 900          # a run that wrote within this is running
 # budget: danger=an old DONE or STOP shown as news; ends no work: it only chooses which runs the wake names
 SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
+# budget: danger=a run named as waiting after it went back to work; ends no work: HanSolo writes the mark every 10 minutes and it
+# budget: reaches this machine with the next sync, so a mark older than this was not renewed
+SOLO_MARK_S = 1800
 
 
 def _next_step(root, now):
@@ -109,7 +112,7 @@ def _next_step(root, now):
 
 def _solo(root=None, now=None):
     """-> the HanSolo runs' needs, from the clone's own files (no ssh, no model): the line of the
-    next-step program (_next_step), the runs writing now, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
+    next-step program (_next_step), the runs writing now, the runs that waited most of their last hour, the DONE and STOP of the last day, the walk requests not yet answered (outbox/walk_request*.md;
     walk.py end moves an answered one to outbox/answered/), and the runs with questions for him (outbox/questions.md,
     outbox/FOR_HIM.md). A run folder that cannot be read gets its own COULD NOT LOOK line, after the others.
     Run files: ~/hansolo/harness/RUN_FILES.md."""
@@ -118,7 +121,7 @@ def _solo(root=None, now=None):
     if not os.path.isdir(runs):
         raise RuntimeError("no HanSolo runs folder at %s" % runs)
     now = time.time() if now is None else now
-    rows = {"running": [], "done": [], "stop": [], "walk": [], "questions": []}
+    rows = {"running": [], "waiting": [], "done": [], "stop": [], "walk": [], "questions": []}
     unread = []
     short = lambda n: re.sub(r"-\d{8}T\d{6}Z$", "", n)            # noqa: E731 - the stamp is in the folder name
     for name in sorted(os.listdir(runs)):
@@ -127,11 +130,24 @@ def _solo(root=None, now=None):
         except OSError as e:
             what = os.path.relpath(e.filename, runs) if e.filename else name
             unread.append("run %s: COULD NOT LOOK (%s: %s)" % (short(name), type(e).__name__, what))
-    said = (("running", "running"), ("done", "DONE in the last day (next: review, fix pass or walk)"),
+    said = (("running", "running"), ("waiting", "WAITED MOST OF THE LAST HOUR"), ("done", "DONE in the last day (next: review, fix pass or walk)"),
             ("walk", "walk requests waiting (WALKS_READY.md)"), ("questions", "questions for him (outbox)"),
             ("stop", "STOP set in the last day"))
     return "\n".join([_next_step(root, now)] + ["%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k])))
                                                for k, label in said if rows[k]] + unread)
+
+
+def _solo_waits(d, now):
+    """-> what the run `d` waited for in most of its last hour (metrics/waiting.json, by ~/hansolo/harness/long_wait.py mark on the run's
+    own machine), or None."""
+    try:
+        with open(os.path.join(d, "metrics", "waiting.json"), encoding="utf-8") as fh:
+            m = json.load(fh)
+        return str(m["line"]) if now - m["at"] < SOLO_MARK_S else None
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except (ValueError, KeyError, TypeError) as e:
+        return "COULD NOT LOOK: waiting.json (%s)" % type(e).__name__
 
 
 def _solo_run(d, name, now, rows):
@@ -155,6 +171,10 @@ def _solo_run(d, name, now, rows):
             rows["stop"].append(name)
     elif now - last < SOLO_LIVE_S:
         rows["running"].append(name)
+    if not os.path.exists(done):
+        line = _solo_waits(d, now)
+        if line:
+            rows["waiting"].append("%s (%s)" % (re.sub(r"-\d{8}T\d{6}Z$", "", name), line))
     if os.path.isdir(out):
         names = os.listdir(out)
         if any(n.startswith("walk_request") and n.endswith(".md") for n in names):
