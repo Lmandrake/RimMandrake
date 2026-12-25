@@ -85,7 +85,7 @@ Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor 
 - Checked by: no BiomeDef or patch under `src/` carries `heatKind`, `heatOffsetC`, or any per-biome sun field; equal-elevation selftest across biomes.
 - Root line: `CLAUDE.md` §Direct Sun — one model, a pure function of geometry.
 
-Enforcement: none, no program reads this whole section; the selftest that §Checked by names covers the biome fields, and the altitude test comes with the Contagion build of HanSolo run Contagion-20261222T180407Z
+Enforcement: none, no program reads this whole section; the selftest that §Checked by names covers the biome fields, and the altitude test comes with the next Contagion build (`~/hansolo/runs/Contagion-20261222T180407Z`)
 
 ## Every DLC is assumed
 
