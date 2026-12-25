@@ -93,6 +93,7 @@ def _git(cwd, *args):
 def _parent_sentinels(out_file):
     env = {
         "SELFTEST_PROBE_OUT": str(out_file),
+        "RM_UNDER_SELFTEST": "",  # empty, so a child that reads "1" got it from its runner
         "RM_ACCOUNT_ROUTE": SENTINEL_ACCOUNT_ROUTE,
         "RM_HOST_SWITCH_FILE": SENTINEL_HOST_SWITCH,
         "RM_CUSTOM_SENTINEL": SENTINEL_CUSTOM_RM,
@@ -224,7 +225,6 @@ def _run_via_tip_check(tmp):
     patch_env["RM_CONTROL_DB"] = str(ctrl_db)
     patch_env["RM_DOOR_CACHE_MODE"] = "off"
     patch_env["RM_DOOR_CHECK_NO_CGROUP"] = "1"
-    patch_env["RM_UNDER_SELFTEST"] = "1"
     buf = io.StringIO()
     with mock.patch.dict(os.environ, patch_env), \
             mock.patch.object(os, "getloadavg", return_value=(1.0, 1.0, 1.0)), \

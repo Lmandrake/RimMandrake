@@ -12,11 +12,22 @@ import publish as P
 import tip_eject as E
 
 CHECK = 'gate.py'
+# The ejecting check is green only on the repaired unit, in a clean environment with a scratch store of its own.
+GATE = r'''import os, sys
+from pathlib import Path
+tmp = os.environ.get('TMPDIR', '')
+log = os.environ.get('RM_CONDUCTOR_LOG', '')
+ok = (os.environ.get('RM_DOOR_NO_LIVE_READS') == '1' and sys.argv[1:] == ['3']
+      and 'RM_ACCOUNT_ROUTE' not in os.environ
+      and bool(tmp) and os.path.normpath(log).startswith(os.path.normpath(tmp) + os.sep)
+      and Path('feature.py').read_text() == 'fixed\n')
+sys.exit(0 if ok else 1)
+'''
 
 
 def fixture(twin=False):
     d, a, b = S.world()
-    S.write(a, CHECK, "from pathlib import Path\nimport os, sys\nsys.exit(0 if os.environ.get('RM_DOOR_NO_LIVE_READS') == '1' and sys.argv[1:] == ['3'] and Path('feature.py').read_text() == 'fixed\\n' else 1)\n")
+    S.write(a, CHECK, GATE)
     S.write(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [3]}]}))
     S.sh(a, 'add', CHECK, P.TREE_CHECKS)
     S.sh(a, 'commit', '-qm', 'check')
@@ -174,7 +185,8 @@ def cases():
             S.write(a, 'evidence.txt', 'follow-up\n')
             S.sh(a, 'add', 'feature.py', 'evidence.txt')
             S.sh(a, 'commit', '-qm', 'repair and evidence')
-            with patch.object(P, '_RESTORE_EJECTED', revert, create=True):
+            with patch.object(P, '_RESTORE_EJECTED', revert, create=True), \
+                    patch.dict(os.environ, {'RM_ACCOUNT_ROUTE': 'sentinel-live-account-route'}):
                 tip, _ = P.replay(a, S.sh(a, 'rev-parse', 'origin/main'), S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None)
                 assert S.sh(a, 'show', tip + ':feature.py') == 'fixed'
                 P.validate_ejected_repair(a, tip, S.sh(a, 'rev-parse', 'origin/main'))
