@@ -38,7 +38,6 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->RUT_KraytDenQuest</li>
         <li>questName->The Greater Krayt's Den</li>
         <li>questName->Under the Stone</li>
       </rulesStrings>

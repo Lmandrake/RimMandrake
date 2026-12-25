@@ -75,7 +75,6 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->RM_Stranded</li>
         <li>questName->Pod down</li>
         <li>questName->The survivor</li>
       </rulesStrings>

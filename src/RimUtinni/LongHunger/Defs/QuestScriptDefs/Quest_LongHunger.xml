@@ -56,7 +56,6 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->RUT_LongHungerContract</li>
         <li>questName->The Long Hunger</li>
         <li>questName->Deep-Sand Contract</li>
       </rulesStrings>
