@@ -557,16 +557,48 @@ def t_the_home_network_is_used_only_while_it_reaches_nomad():
     fresh()
     door = socket.socket()
     door.bind(("127.0.0.1", 0))
-    door.listen(8)
+    door.listen(64)
+    port = door.getsockname()[1]
     rec = os.path.join(INST, N.LAN)
-    write(rec, json.dumps({"ip": "127.0.0.1", "port": door.getsockname()[1]}))
+    N.forget_lan()
+    ipconfig = os.path.join(BOX, "bin", "ipconfig")
+    write(ipconfig, "#!/bin/sh\n[ \"$1\" = getifaddr ] && [ \"$2\" = en0 ] && echo 127.0.0.1\n")
+    os.chmod(ipconfig, 0o755)
+    real_conn = N.socket.create_connection
+    N.socket.create_connection = (
+        lambda addr, *a, **kw: real_conn(("127.0.0.1", port) if addr == ("127.0.0.1", 22) else addr, *a, **kw))
+    try:
+        up()
+        ssh_calls = [json.loads(x) for x in read(os.path.join(BOX, "ssh.log")).splitlines()]
+        check(os.path.exists(rec) and json.loads(read(rec)) == {"ip": "127.0.0.1", "port": 22},
+              "a start asks Nomad for its address on the home network and records it", read(rec))
+        check(any("HostName=127.0.0.1" in c for c in ssh_calls),
+              "the start uses the address it learned for later calls", ssh_calls[-3:])
+    finally:
+        N.socket.create_connection = real_conn
+        if os.path.exists(ipconfig):
+            os.remove(ipconfig)
+        GL.release("NomadH1")
+    write(rec, json.dumps({"ip": "127.0.0.1", "port": port}))
+    saved = {k: os.environ.pop(k) for k in ("RM_NOMAD_SSH", "RIMFLOW_LEDGER") if k in os.environ}
+    try:
+        real_argv = N._ssh()
+    finally:
+        os.environ.update(saved)
+    joined = " ".join(real_argv).lower()
+    check(real_argv[0] == "ssh" and real_argv[-1] == N.SSH_HOST
+          and "HostName=127.0.0.1" in real_argv and "BatchMode=yes" in real_argv
+          and "stricthostkeychecking=no" not in joined
+          and "stricthostkeychecking=accept-new" not in joined
+          and "userknownhostsfile=/dev/null" not in joined,
+          "the real ssh call over the home network keeps host-key verification", real_argv)
     last = lambda: json.loads(read(os.path.join(BOX, "ssh.log")).splitlines()[-1])
     check(H1.answers()[0] and "HostName=127.0.0.1" in last(), "an address that takes a connection is used", last())
     write(os.path.join(BOX, "other_host"), "")
     check(H1.answers()[0] and "HostName=127.0.0.1" not in last() and not os.path.exists(rec),
           "another machine at that address: the usual way answers, and the address is forgotten", last())
     os.remove(os.path.join(BOX, "other_host"))
-    write(rec, json.dumps({"ip": "127.0.0.1", "port": door.getsockname()[1]}))
+    write(rec, json.dumps({"ip": "127.0.0.1", "port": port}))
     door.close()
     check(H1.answers()[0] and "HostName=127.0.0.1" not in last(), "an address that takes no connection is not used", last())
     N.learn_lan("")
