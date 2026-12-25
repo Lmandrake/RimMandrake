@@ -49,6 +49,8 @@
     <Compile Include="Building_TrunkBlocker.cs" />
     <Compile Include="CompHugeFootprint.cs" />
     <Compile Include="Extensions.cs" />
+    <Compile Include="Kernel\RM_LargePlantClickKernel.cs" />
+    <Compile Include="LargePlantClicks.cs" />
     <Compile Include="FootprintMath.cs" />
     <Compile Include="HugeThingsCore.cs" />
     <Compile Include="HugePlantCutting.cs" />

@@ -680,6 +680,19 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 - Checked by: `src/RimMandrake/Utils/small_list.py` and `src/RimMandrake/rimflow/scene_size.py`.
 - Root line: `CLAUDE.md` §Mod development runs on small lists.
 
+## Every biome map loads Huge Things
+
+- The user, 2026-12-25, on their Contagion walk: "I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque Biomes." On their Greentide walk the same morning: "Virtually all of these plants need Huge Things to click on properly. And their central click box is misaligned."
+- Every list that loads a biome of ours loads Huge Things (`mandrake.rm.hugethings`, `src/RimMandrake/HugeThings/`) in front of our other mods: each test list, each walk list, each list a run writes for itself. Nobody adds it by hand. `src/RimMandrake/Utils/every_list_mods.py` holds the one table of such mods (`BIOME`), and the step that starts a game puts the mod in the list, with its current build in the game.
+- Huge Things finds each plant that is drawn larger than its cell by itself and makes a click on its picture select it. The plant needs no mark in its def for that, and gets no blocking from it. Give a plant's def the `RM_HugePlantExtension` (`src/RimMandrake/HugeThings/Source/Extensions.cs`), measured by `measure_huge_plant_masks.py`, only when it must also block, or when its click area must differ from its picture.
+- A builder run of a biome reads the click in its own game, on a generated map: `RimMandrake.HugeThings.LargePlantClickProbe.Map(map)`. The reading is right when `missed` is `none` and `clearSelected` is 0; `behindAnother` counts plants that a nearer plant covers at that point, which is not a fault. It prints the time of a click too (a full Webwork jungle, 31,946 plants, 2026-12-25: 0.1 ms, and 1,006 of 2,453 clicks missed with the feature off, none with it on).
+- The plants drawn larger than one cell, by biome: `python3 src/RimMandrake/HugeThings/large_plant_census.py`; the page of 2026-12-25 is `design/RimMandrake/large_plant_census_2026-12-25.md`.
+- Never change a saved walk to add the mod. A saved map loads with it: the list of the coming load gets it, the save stays as it is.
+- Scope: every list with a mod of ours that holds a `BiomeDef`, on both machines, in RimMandrake and in HanSolo.
+- HanSolo refuses a biome walk without it and prints the repair: `walk_port.py` when it makes the list, `walk.py begin` before it takes the game.
+Enforced by: `src/RimMandrake/Utils/every_list_mods.py` (each game start) and `src/RimMandrake/Utils/small_list.py` (each small list).
+- Root line: `CLAUDE.md` §Mod development runs on small lists.
+
 ## One walk may cover several mods
 
 - A joint walk covers two or more mods in one sitting, one game, one savegame, and one union mod list (`design/specs/2026-11-28-joint-walk/boundary.md`). Single-mod walks work unchanged.

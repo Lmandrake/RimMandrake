@@ -288,6 +288,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### Mod development runs on small lists
 
 - Develop, test, and walk mods on each mod's `small_list.json` (all five expansions, advanced zoom, Character Editor) until the integration phase. Full text: `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists.
+- Every list with a biome of ours loads Huge Things, so a click on a large plant's picture selects the plant. Enforced by: `src/RimMandrake/Utils/every_list_mods.py`. Full text: `design/RimMandrake/standing_rulings.md` §Every biome map loads Huge Things.
 
 ### There are several live games; a busy game is not a reason to wait
 

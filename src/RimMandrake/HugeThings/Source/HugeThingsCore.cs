@@ -153,7 +153,12 @@ namespace RimMandrake.HugeThings
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Thing __instance, ref CellRect? __result)
         {
-            if (!__instance.def.hasCustomRectForSelector) return;
+            if (!__instance.def.hasCustomRectForSelector)
+            {
+                // the box around a selected large plant that no mod opted in (LargePlantClicks)
+                if (__result == null && __instance is Plant large) __result = LargePlantClicks.SelectRect(large);
+                return;
+            }
             if (__instance is Plant plant)
             {
                 CompHugeFootprint comp = plant.GetComp<CompHugeFootprint>();
@@ -323,7 +328,9 @@ namespace RimMandrake.HugeThings
                     pawns++;
                 }
             }
-            Log.Message("[RimMandrake.HugeThings] ready: " + plants + " huge plants, " + pawns + " huge pawn races.");
+            LargePlantClicks.Init();
+            Log.Message("[RimMandrake.HugeThings] ready: " + plants + " huge plants, " + pawns + " huge pawn races, "
+                        + LargePlantClicks.Count + " other plants clicked on their picture.");
         }
 
         /// <summary>The assembly holds two halves (giant plants and pawns here, titans in RimMandrake.TitanicCreatures), each with

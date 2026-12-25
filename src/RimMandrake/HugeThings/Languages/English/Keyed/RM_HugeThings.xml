@@ -12,8 +12,8 @@
   <RM_HugeThings_PlantTrunkDamage_Desc>A shot or blast that hits a trunk cell damages the giant once per projectile, beam or blast. Trunks give partial cover either way. Off: the trunk soaks the hit and the plant is unharmed.</RM_HugeThings_PlantTrunkDamage_Desc>
   <RM_HugeThings_PlantItemPush>  Push items out of a growing trunk</RM_HugeThings_PlantItemPush>
   <RM_HugeThings_PlantItemPush_Desc>When a trunk grows over a cell holding only items, the items are moved gently to the nearest free cell (their own stockpile first). Off: that cell simply stays open until it is clear.</RM_HugeThings_PlantItemPush_Desc>
-  <RM_HugeThings_PlantSelection>Click anywhere on a huge plant's picture to select it</RM_HugeThings_PlantSelection>
-  <RM_HugeThings_PlantSelection_Desc>Off: a huge plant can only be selected on the one cell it grows from.</RM_HugeThings_PlantSelection_Desc>
+  <RM_HugeThings_PlantSelection>Click anywhere on a large plant's picture to select it</RM_HugeThings_PlantSelection>
+  <RM_HugeThings_PlantSelection_Desc>Works for every plant drawn larger than one cell, from any mod. Off: such a plant can only be selected on the one cell it grows from.</RM_HugeThings_PlantSelection_Desc>
   <RM_HugeThings_GiantAnimals>Giant animals</RM_HugeThings_GiantAnimals>
   <RM_HugeThings_GiantAnimalsEnabled>Giant animals behave like their size</RM_HugeThings_GiantAnimalsEnabled>
   <RM_HugeThings_GiantAnimalsEnabled_Desc>Master switch for everything below in this section: click hitboxes, size tiers, the destruction wake, roofs, giant-plant smashing, butcher yield and the corpse site. Off: every creature behaves as in vanilla.</RM_HugeThings_GiantAnimalsEnabled_Desc>
