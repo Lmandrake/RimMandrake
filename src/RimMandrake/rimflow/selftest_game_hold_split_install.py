@@ -475,7 +475,7 @@ def _prepare_b(X, **stubs):
     promises what `prepare` copies, so a prepare that stops calling a seed step must go red, not only the step itself."""
     import game_instance as GI
     quiet = dict(running=lambda name=None: False, install=lambda name=None, **k: (None, []),
-                 ensure_token=lambda name=None: "t", seed_prefs=lambda path: None)
+                 ensure_token=lambda name=None: "t", seed_prefs=lambda path, headless=False: None)
     quiet.update(stubs)
     with mock.patch.multiple(GI, **quiet), contextlib.redirect_stderr(io.StringIO()) as err:
         return _safe(lambda: GI.prepare("b"), None), err.getvalue()

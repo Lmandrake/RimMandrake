@@ -37,6 +37,9 @@ device and no sound. Its simulation, its saves, its log and its bridge work. A h
   install is complete (`prepare` ended), marked `no pictures`; `--json` gives them under the key `headless`, never under `games`.
 - **a-headless-start-has-the-engine-switch-and-no-window-switch.** The start of `h` and `i` carries `-Headless` and
   `-NoCrashDialog` and no `-screen-` switch, and starts no window guard; the start of every other game is unchanged.
+- **a-headless-start-puts-off-the-autosave.** `prepare` writes `autosaveIntervalDays` 10000 in the Prefs.xml of a headless
+  game, and leaves the value of every other game. Danger: the engine's autosave is a long event that waits until its window
+  was drawn; a headless game draws none, so it stood still for good on day 14 (NomadH3, 2026-12-24, twice).
 - **a-picture-call-to-a-headless-game-is-refused-by-name.** `rimbridge_client` refuses a screenshot or a render call to
   port 5181 or 5182 before it is sent, and names a windowed game as the repair. The same call to another port passes.
 - **headless-idle-frame-is-paced-and-busy-frame-is-not.** An idle frame of a headless game sleeps to the 60 fps mark, and a

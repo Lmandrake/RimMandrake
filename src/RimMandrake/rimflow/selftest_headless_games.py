@@ -139,6 +139,32 @@ def t_a_headless_start_has_the_engine_switch_and_no_window_switch():
     check("-Headless" not in script and "-screen-width" in script and guard, "Steve4 starts as before", (guard, script))
 
 
+def t_a_headless_start_puts_off_the_autosave():
+    import re
+    days = {}
+    for letter in ("h", "c"):
+        path = os.path.join(TMP, "prefs_%s.xml" % letter)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("<PrefsData>\n  <autosaveIntervalDays>14</autosaveIntervalDays>\n  <autosavesCount>10</autosavesCount>\n</PrefsData>\n")
+        GI.seed_prefs(path, headless=GN.is_headless(letter))
+        with open(path, encoding="utf-8") as f:
+            days[letter] = re.findall(r"<autosaveIntervalDays>([^<]*)<", f.read())
+    check(days["h"] == [GI.NO_AUTOSAVE_DAYS] and 1000 < float(GI.NO_AUTOSAVE_DAYS) < 2 ** 31 / 60000, "a headless game gets no autosave", days)
+    check(days["c"] == ["14"], "a game with a window keeps its own", days)
+    seen = {}
+    was = {k: getattr(GI, k) for k in ("running", "install", "ensure_token", "seed_prefs", "seed_site_saves", "seed_def_settings")}
+    try:
+        GI.running, GI.install, GI.ensure_token = (lambda n=None: False), (lambda n=None, **k: (None, [])), (lambda n=None: "t")
+        GI.seed_site_saves = GI.seed_def_settings = lambda n=None: None
+        for letter in ("h", "c"):
+            GI.seed_prefs = lambda path, headless=False, _l=letter: seen.update({_l: headless})
+            GI.prepare(letter)
+    finally:
+        for k, v in was.items():
+            setattr(GI, k, v)
+    check(seen == {"h": True, "c": False}, "prepare asks for it at the start of a headless game and of no other", seen)
+
+
 def t_a_picture_call_to_a_headless_game_is_refused_by_name():
     for tool in ("rimworld/take_screenshot", "jawa/take_screenshot", "rimworld/screenshot_cell_rect", "jawa/artboard_capture"):
         why = RC._picture_refusal(tool, 5181)
@@ -176,6 +202,7 @@ def main():
               t_no_asker_for_any_game_gets_a_headless_one,
               t_query_all_shows_the_headless_games_apart,
               t_a_headless_start_has_the_engine_switch_and_no_window_switch,
+              t_a_headless_start_puts_off_the_autosave,
               t_a_picture_call_to_a_headless_game_is_refused_by_name,
               t_headless_idle_frame_is_paced_and_busy_frame_is_not):
         print("== " + f.__name__[2:])

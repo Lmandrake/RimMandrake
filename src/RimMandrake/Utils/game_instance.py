@@ -957,22 +957,30 @@ def _set_pref(text, tag, value, keep=False):
     return text[:at.end()] + "\n  <%s>%s</%s>" % (tag, value, tag) + text[at.end():]
 
 
-def seed_prefs(path):
+NO_AUTOSAVE_DAYS = "10000"      # the engine counts them in ticks as an int: 35,792 days or more overflow, and it saves on every tick
+
+
+def seed_prefs(path, headless=False):
     """Prefs.xml with no fullscreen, runInBackground on, and a window size unless it already has one. Without the size B
-    runs fullscreen whatever the flags say (MEASURED); without runInBackground it stops advancing unfocused."""
-    text = _seeded_prefs(path)
+    runs fullscreen whatever the flags say (MEASURED); without runInBackground it stops advancing unfocused.
+    headless: and no autosave. The engine runs the autosave as a long event that waits until its window was drawn, and a
+    headless game draws none: on day 14 (tick 840000) NomadH3 stood still for good, twice (2026-12-24)."""
+    text = _seeded_prefs(path, headless)
     if text is not None:
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(text)
 
 
-def _seeded_prefs(path):
-    """-> the Prefs.xml text seed_prefs would write at PATH, or None when the file already reads so."""
+def _seeded_prefs(path, headless=False):
+    """-> the Prefs.xml text seed_prefs would write at PATH, or None when the file already reads so. _unseeded asks without
+    `headless`: a headless game that is up is not refused for its autosave, which its next start puts off."""
     src = path if os.path.exists(path) else PREFS_TEMPLATE
     with open(src, encoding="utf-8", newline="") as f:
         was = f.read()
     text = _set_pref(_set_pref(was, "fullscreen", "False"), "runInBackground", "True")
     text = _set_pref(_set_pref(text, "screenWidth", WINDOW[0], keep=True), "screenHeight", WINDOW[1], keep=True)
+    if headless:
+        text = _set_pref(text, "autosaveIntervalDays", NO_AUTOSAVE_DAYS)
     return text if src != path or text != was else None
 
 
@@ -1113,7 +1121,7 @@ def prepare(name=None):
     if not up:
         install(name)
         ensure_token(name)
-        seed_prefs(os.path.join(d, "Config", "Prefs.xml"))
+        seed_prefs(os.path.join(d, "Config", "Prefs.xml"), headless=game_names.is_headless(name))
         try:
             seed_def_settings(name)
         except (OSError, ValueError) as e:  # the game still starts; its def set then differs from ArchBig's, said here
