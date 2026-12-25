@@ -27,21 +27,71 @@
  "species_overrides": {
   "_doc": "PROPOSED (FOUNDRY 2026-10-20) under the owner's skull-mass ruling ('center the head regardless of additional appendages such as horns, ears, or anything else'): the SKULL is sized and seated to vanilla, and the ears of these species are left free beyond the general appendage allowance. Ortolan below_chin_max/facing_height_tol: its back view (north) carries a nape below the dome that the trunk hides on the front, so its north skull reads ~1.27x the south; the facings are aligned on the CROWN (fit --anchor north-crown) and the nape hangs below the vanilla chin. The owner may move any number.",
   "_doc_people": "PROPOSED (BENCH 2026-12-21, RIMMANDRAKE_FEED_ART_QUEUE_WITH_WEAK_PEOPLE_AND_GEAR): the canon shape of these species breaks a general limit when its skull is sized and seated like a vanilla head: a crest or cone (Rakatan, Cerean, Muun), a head broader than tall (Hutt, Abednedo, Geonosian, Ithorian, Selkath), ears as tall as the face (Zygerrian), eyes or tentacles that make the profile long (MonCalamari, Quarren, Kaminoan, Kubaz). Each value is the redraw's measured extent plus about 8 percent, so a render that grows past its species' own shape is still refused.",
-  "Abednedo": {"height_ratio_min": 0.72, "appendage_below_chin_max": 0.34, "north_width_tol": 0.3, "east_width_vs_south_max": 1.38},
-  "Cerean": {"width_ratio_min": 0.57},
-  "Geonosian": {"height_ratio_min": 0.72, "width_ratio_min": 0.64, "east_width_vs_south_max": 1.35},
-  "Hutt": {"height_ratio_min": 0.71},
-  "MonCalamari": {"north_width_tol": 0.25, "east_width_vs_south_max": 1.52},
-  "Muun": {"width_ratio_min": 0.48, "east_width_vs_south_max": 1.55},
-  "Iktotchi": {"north_width_tol": 0.3},
-  "Ithorian": {"height_ratio_min": 0.6, "width_ratio_max": 1.6, "north_width_tol": 0.35, "east_width_vs_south_max": 1.66},
-  "Selkath": {"height_ratio_min": 0.68, "width_ratio_max": 1.5, "north_width_tol": 0.3},
-  "Kaminoan": {"east_width_vs_south_max": 1.45},
-  "Kubaz": {"height_ratio_min": 0.78, "width_ratio_max": 1.45, "appendage_below_chin_max": 0.34},
-  "Zygerrian": {"width_ratio_max": 1.7, "top_overhang_max": 0.5},
-  "Taung": {"facing_height_tol": 0.13},
-  "Quarren": {"height_ratio_min": 0.72, "facing_height_tol": 0.17},
-  "Rakatan": {"height_ratio_min": 0.77, "top_overhang_max": 0.49, "facing_height_tol": 0.27, "north_width_tol": 0.25, "east_width_vs_south_max": 1.8},
+  "Abednedo": {
+   "height_ratio_min": 0.72,
+   "appendage_below_chin_max": 0.34,
+   "north_width_tol": 0.3,
+   "east_width_vs_south_max": 1.38
+  },
+  "Cerean": {
+   "width_ratio_min": 0.57
+  },
+  "Geonosian": {
+   "height_ratio_min": 0.72,
+   "width_ratio_min": 0.64,
+   "east_width_vs_south_max": 1.35
+  },
+  "Hutt": {
+   "height_ratio_min": 0.71
+  },
+  "MonCalamari": {
+   "north_width_tol": 0.25,
+   "east_width_vs_south_max": 1.52
+  },
+  "Muun": {
+   "width_ratio_min": 0.48,
+   "east_width_vs_south_max": 1.55
+  },
+  "Iktotchi": {
+   "north_width_tol": 0.3
+  },
+  "Ithorian": {
+   "height_ratio_min": 0.6,
+   "width_ratio_max": 1.6,
+   "north_width_tol": 0.35,
+   "east_width_vs_south_max": 1.66
+  },
+  "Selkath": {
+   "height_ratio_min": 0.68,
+   "width_ratio_max": 1.5,
+   "north_width_tol": 0.3
+  },
+  "Kaminoan": {
+   "east_width_vs_south_max": 1.45
+  },
+  "Kubaz": {
+   "height_ratio_min": 0.78,
+   "width_ratio_max": 1.45,
+   "appendage_below_chin_max": 0.34
+  },
+  "Zygerrian": {
+   "width_ratio_max": 1.7,
+   "top_overhang_max": 0.5
+  },
+  "Taung": {
+   "facing_height_tol": 0.13
+  },
+  "Quarren": {
+   "height_ratio_min": 0.72,
+   "facing_height_tol": 0.17
+  },
+  "Rakatan": {
+   "height_ratio_min": 0.77,
+   "top_overhang_max": 0.49,
+   "facing_height_tol": 0.27,
+   "north_width_tol": 0.25,
+   "east_width_vs_south_max": 1.8
+  },
   "Lasat": {
    "width_ratio_max": 1.65,
    "top_overhang_max": 0.4
@@ -51,6 +101,112 @@
    "appendage_below_chin_max": 0.8,
    "below_chin_max": 0.25,
    "facing_height_tol": 0.3
+  },
+  "_doc_own": "PROPOSED (BENCH 2026-12-25): the species of species_heads_own.py whose canon parts leave the general allowance: ears as long as the face (ChadraFan, Yoda, Defel, Kaleesh, Togorian), horns and stalks above the crown (Rodian, Devaronian, Chagrian), tendrils, lobes and a muzzle in profile (Nautolan, Feeorin, Gamorrean, Klatoonian, Snivvian). The skull stays sized and seated to vanilla; only the parts hang free.",
+  "Rodian": {
+   "width_ratio_max": 1.45,
+   "top_overhang_max": 0.45,
+   "east_width_vs_south_max": 1.45,
+   "north_width_tol": 0.25
+  },
+  "Gamorrean": {
+   "width_ratio_max": 1.5,
+   "east_width_vs_south_max": 1.35,
+   "north_width_tol": 0.25,
+   "height_ratio_min": 0.78
+  },
+  "Nautolan": {
+   "width_ratio_max": 1.55,
+   "east_width_vs_south_max": 1.35,
+   "north_width_tol": 0.3,
+   "appendage_below_chin_max": 0.34
+  },
+  "KelDor": {
+   "width_ratio_max": 1.4,
+   "north_width_tol": 0.25
+  },
+  "Weequay": {
+   "width_ratio_max": 1.35,
+   "north_width_tol": 0.2,
+   "appendage_below_chin_max": 0.34
+  },
+  "Klatoonian": {
+   "width_ratio_max": 1.35,
+   "east_width_vs_south_max": 1.35,
+   "north_width_tol": 0.2,
+   "height_ratio_min": 0.8
+  },
+  "Devaronian": {
+   "width_ratio_max": 1.5,
+   "top_overhang_max": 0.55,
+   "north_width_tol": 0.25
+  },
+  "Chagrian": {
+   "width_ratio_max": 1.6,
+   "top_overhang_max": 0.62,
+   "appendage_below_chin_max": 0.34,
+   "east_width_vs_south_max": 1.35,
+   "north_width_tol": 0.3
+  },
+  "Ugnaught": {
+   "width_ratio_max": 1.6,
+   "north_width_tol": 0.3,
+   "height_ratio_min": 0.78
+  },
+  "Ewok": {
+   "width_ratio_max": 1.4,
+   "north_width_tol": 0.2,
+   "height_ratio_min": 0.78
+  },
+  "ChadraFan": {
+   "width_ratio_max": 1.9,
+   "top_overhang_max": 0.75,
+   "north_width_tol": 0.3,
+   "height_ratio_min": 0.75,
+   "east_width_vs_south_max": 1.35
+  },
+  "Defel": {
+   "width_ratio_max": 1.6,
+   "top_overhang_max": 0.7,
+   "east_width_vs_south_max": 1.45,
+   "north_width_tol": 0.3,
+   "appendage_below_chin_max": 0.34
+  },
+  "Snivvian": {
+   "width_ratio_max": 1.35,
+   "east_width_vs_south_max": 1.4,
+   "north_width_tol": 0.2,
+   "height_ratio_min": 0.8
+  },
+  "Kaleesh": {
+   "width_ratio_max": 1.8,
+   "top_overhang_max": 0.45,
+   "east_width_vs_south_max": 1.6,
+   "north_width_tol": 0.3,
+   "appendage_below_chin_max": 0.34
+  },
+  "Iridonian": {
+   "top_overhang_max": 0.35
+  },
+  "Feeorin": {
+   "width_ratio_max": 1.55,
+   "east_width_vs_south_max": 1.4,
+   "north_width_tol": 0.3,
+   "appendage_below_chin_max": 0.34
+  },
+  "Yoda": {
+   "width_ratio_max": 2.3,
+   "north_width_tol": 0.3,
+   "height_ratio_min": 0.75
+  },
+  "Falleen": {
+   "top_overhang_max": 0.3
+  },
+  "Togorian": {
+   "width_ratio_max": 1.45,
+   "top_overhang_max": 0.45,
+   "east_width_vs_south_max": 1.4,
+   "north_width_tol": 0.25
   }
  },
  "species_render": {

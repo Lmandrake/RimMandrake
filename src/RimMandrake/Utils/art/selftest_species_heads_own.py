@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""species_heads_own.py: no xenotype of ours is dealt its head by lot, and `wire` gives a species its painted head once and
+takes off the parts that the head paints. Offline."""
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import species_heads_own as O  # noqa: E402
+
+fails = 0
+VANILLA_HEADS = {"Furskin", "Head_Gaunt", "Jaw_Heavy", "Jaw_Baby", "Outland_SvelteHead"}    # genes of other mods that force a head
+
+
+def check(what, ok, detail=None):
+    global fails
+    print(("PASS " if ok else "FAIL ") + what + ("" if ok or detail is None else f"  ({detail})"))
+    fails += 0 if ok else 1
+
+
+def two_heads(xenotypes: list, forces: set) -> dict:
+    """{xenotype: its genes that force a head}, where there is more than one."""
+    held = {x.findtext("defName"): [li.text for li in x.findall("genes/li") if li.text in forces] for x in xenotypes}
+    return {n: g for n, g in held.items() if len(g) > 1}
+
+
+roots = [ET.parse(f).getroot() for f in sorted(O.REPO.glob("src/RimStarWars/*/Defs/**/*.xml"))]
+forces = VANILLA_HEADS | {g.findtext("defName") for r in roots for g in r.iter("GeneDef") if g.find("forcedHeadTypes") is not None}
+every = [x for r in roots for x in r.iter("XenotypeDef")]
+check("the shipped xenotypes and head genes are read", len(every) > 60 and "RSW_WookieeHead" in forces, (len(every), len(forces)))
+check("no xenotype carries two genes that force a head (the game picks one by lot, pawn by pawn)", not two_heads(every, forces),
+      two_heads(every, forces))
+fur = next(g for r in roots for g in r.iter("GeneDef") if g.findtext("defName") == O.FUR)
+check("our fur forces no head and does not fight the no-hair and no-beard genes", fur.find("forcedHeadTypes") is None
+      and [li.text for li in fur.findall("exclusionTags/li")] == ["Fur"])
+
+texts = [f.read_text(encoding="utf-8") for f in O.REPO.glob("src/RimStarWars/*/Defs/XenotypeDefs/*.xml")]
+for sp, o in O.OWN.items():
+    for x in o["xenotypes"]:
+        t = next((t for t in texts if O.xenotype_block(t, x)), None)
+        if t is None:
+            check(f"{x} is a shipped xenotype", False)
+            continue
+        once, _ = O.wire_xenotypes(t, sp, x)
+        twice, notes = O.wire_xenotypes(once, sp, x)
+        before, after = ({b.findtext("defName"): [li.text for li in b.findall("genes/li")]
+                          for b in ET.fromstring(re.sub(r"^<\?xml[^>]*\?>", "", s.strip())).iter("XenotypeDef")} for s in (t, once))
+        mine = after[x]
+        check(f"{x}: wired once, no painted part left, one head gene, nobody else changed",
+              twice == once and not notes and mine.count(O.gene_name(sp)) == 1 and not set(mine) & set(o["drops"])
+              and all(mine.count(g) == 1 for g in o["adds"]) and len([g for g in mine if g in forces | {O.gene_name(sp)}]) == 1
+              and set(before[x]) - set(o["drops"]) <= set(mine) and all(after[k] == v for k, v in before.items() if k != x),
+              [g for g in mine if g in forces])
+    heads = ET.fromstring(f"<D>{O.head_xml(sp)}{O.gene_xml(sp, sp)}</D>")
+    named = {h.findtext("defName") for h in heads.iter("HeadTypeDef")}
+    check(f"{sp}: its gene forces exactly its own heads", {li.text for li in heads.findall("GeneDef/forcedHeadTypes/li")} == named)
+
+print(f"selftest_species_heads_own: {fails} failed")
+sys.exit(1 if fails else 0)

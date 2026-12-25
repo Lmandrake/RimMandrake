@@ -47,6 +47,8 @@ import xml.etree.ElementTree as ET
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
+import species_heads_own  # noqa: E402
 from dump_manifest import dump_db          # noqa: E402
 from game_paths import DEF_DUMP, WORKSHOP  # noqa: E402
 
@@ -1361,6 +1363,14 @@ OWNER_NAMERS = {
     "RSW_RimMandrakeTogorian": "RSW_NamerTogorian",
     "RSW_RimMandrakeTaung": "RSW_NamerTaungInvented",
 }
+
+# The Wookiee had vanilla Furskin and its own head: both force a head, and the game draws one by lot for each pawn.
+OWNER_GENE_REMOVALS["RSW_RimMandrakeWookiee"] = ["Furskin"]
+OWNER_GENE_ADDITIONS["RSW_RimMandrakeWookiee"] = ["RSW_FurOwnHead"]
+# Species with a painted head of their own (art/species_heads_own.py): the genes whose part the head paints stay off.
+for _x, (_drops, _adds) in species_heads_own.gene_changes().items():
+    OWNER_GENE_REMOVALS.setdefault(_x, []).extend(_drops)
+    OWNER_GENE_ADDITIONS.setdefault(_x, []).extend(_adds)
 
 _SHIPPED_GENES = {}
 

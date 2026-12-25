@@ -3,7 +3,7 @@
 judge each set with the art-eval `head` template, install the accepted ones and draw them with the skin shader
 (SPECIES_HEADS_REDRAW_GREY_FOR_TINT; provenance: species_heads_provenance.py).
 
-Scope: every HeadTypeDef that a xenotype of ours can draw from a donor head folder: the folders named by SPECIES (key or
+Scope: the species that wore a human head with donor parts (species_heads_own.py), and every HeadTypeDef that a xenotype of ours can draw from a donor head folder: the folders named by SPECIES (key or
 `folder`) under Textures/RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/ and Textures/RimMandrakeSW/SWX/Pawn/HeadType/,
 and the Togruta montrals (gene RSW_TogrutaMontrals). A head folder that a xenotype draws and SPECIES does not name is
 reported by `unscoped()`, so the art feeder never reads it as "nothing owed". One SET is one picture slot with its
@@ -51,6 +51,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
+sys.path.insert(0, str(HERE))
+import species_heads_own as OWN  # noqa: E402  (the species that wore a human head)
+
 ART_EVAL = HERE.parent / "art_eval"
 MOD = "src/RimStarWars/StarWarsRaces"
 TEX = REPO / MOD / "Textures"
@@ -308,6 +311,8 @@ VARIANT = {
     "Twilek": {"Normal": "The lekku are smooth and evenly toned.",
                "Striped": "The lekku carry soft, irregular, darker mottled blotches (never regular bands)."},
 }
+SPECIES.update({k: dict(canon=o["canon"], ref=o["ref"], text=o["text"]) for k, o in OWN.OWN.items()})
+VARIANT.update(OWN.VARIANT)
 # a montral facing drawn fresh: the donor's outlined silhouette is guidance only; `spec` registers the render onto the
 # donor's footprint (the reskin validator measures the donor's black outline as part of its width, so an outline-free
 # repaint is always about 6% narrower and refused, three times on the north facing)
@@ -372,7 +377,7 @@ def sets() -> list[dict]:
                         species=sp, gender=gender, variant=variant))
     out.append(dict(subject="RSW_Togruta__Montrals", target_def="RSW_TogrutaMontrals", tex=MONTRALS,
                     module="attachment", species="Togruta", gender="None", variant="Montrals"))
-    return out
+    return out + OWN.sets()
 
 
 HEAD_SLOT = re.compile(f"({re.escape(HEAD_DIR)}|{re.escape(HEAD_DIR_SWX)})" + r"/(\w+)/(\w+)$")
@@ -649,6 +654,9 @@ def row_for(s: dict, rnd: int, from_run: str | None, fix: str = "") -> dict:
                oversize_reason="a head texture draws on the 1.5-cell head mesh; the shipped species heads are 512 px",
                style_notes=("Greyscale only (the skin shader tints it). Realistic painted natural-history rendering, "
                             "soft painted edges, never cartoonish, never cute, no outlines."))
+    if s.get("own"):        # its HeadTypeDef is written when the pictures stand (species_heads_own.py wire)
+        row["no_subject"] = f"the first head of the {s['species']} of our own; {row.pop('target_def')} is written with it"
+        row["drawsize"] = 1.5
     if s["module"] == "attachment":
         row["reference"] = f"{REMOTE_CLONE}/{MOD}/Textures/{s['tex']}_{{facing}}.png"
     elif sp.get("ref"):
@@ -1127,8 +1135,9 @@ def cmd_spec(a) -> int:
                     label=label, description=prompt_for(s), owner_kept=False, kept_install=[], skin_tint=True,
                     species=s["species"], images=imgs, artpipe_job=job_base(s, a.round),
                     target_texpath=s["tex"], previous_prompt=prompt_for(s),
-                    provenance=(f"{ITEM}: our redraw of a donor head (Outer Rim - Galactic Diversity, recorded DONOR by "
-                                f"species_heads_provenance.py); artpipe jobs {', '.join(ids.values())}; flattened to "
+                    provenance=((f"{ITEM}: our first own head of a species that wore a human head with donor parts; " if s.get("own") else
+                                 f"{ITEM}: our redraw of a donor head (Outer Rim - Galactic Diversity, recorded DONOR by "
+                                 f"species_heads_provenance.py); ") + f"artpipe jobs {', '.join(ids.values())}; flattened to "
                                 f"greyscale and fitted by species_heads_redraw.py"))
         c = canon_card(s)
         if c:

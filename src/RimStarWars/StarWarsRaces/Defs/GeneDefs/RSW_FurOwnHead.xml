@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fur for a species that has a painted head of its own.
+
+  Why not vanilla Furskin: Furskin has forcedHeadTypes, and so has every species head gene (RSW_WookieeHead ...). A pawn with
+  two such genes gets ONE of them, chosen at random (Pawn_GeneTracker.Notify_GenesChanged), so some Wookiees wore the plain
+  furred human head. This gene is vanilla Furskin without the heads: the same furred body, colours and cold tolerance. It also has no
+  HairStyle or BeardStyle tag: with them it fights Hair_BaldOnly and Beard_NoBeardOnly, which these species carry.
+  A species head gene and Furskin never go on one xenotype (selftest_species_heads_own.py checks every one).
+-->
+<Defs>
+  <GeneDef>
+    <defName>RSW_FurOwnHead</defName>
+    <label>species furskin</label>
+    <labelShortAdj>furskinned</labelShortAdj>
+    <description>Carriers of this gene grow thick fur all over their body, which protects them from cold temperatures. The head keeps the shape of its own species.</description>
+    <iconPath>UI/Icons/Genes/Gene_Furskin</iconPath>
+    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>401</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <fur>Furskin</fur>
+    <skinIsHairColor>true</skinIsHairColor>
+    <tattoosVisible>false</tattoosVisible>
+    <missingGeneRomanceChanceFactor>0.2</missingGeneRomanceChanceFactor>
+    <exclusionTags>
+      <li>Fur</li>
+    </exclusionTags>
+    <statOffsets>
+      <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+    </statOffsets>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Fur</debugLabel>
+        <nodeClass>PawnRenderNode_Fur</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Fur</workerClass>
+        <baseLayer>5</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <colorType>Hair</colorType>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
+</Defs>

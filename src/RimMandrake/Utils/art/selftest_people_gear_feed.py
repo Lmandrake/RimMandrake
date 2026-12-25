@@ -68,7 +68,7 @@ def main() -> int:
                                           for w in ("black outline", "keyline", "three facings"))]
     check("no row carries words the queue refuses", not words, words)
     check("rows have unique ids and a target", len({r["id"] for r in rows}) == len(rows)
-          and all(r["target_def"] and r["install_to"].endswith(".png") for r in rows))
+          and all((r.get("target_def") or r.get("no_subject")) and r["install_to"].endswith(".png") for r in rows))
     check("no Tusken slot and none of our own sets is ever owed",
           not [r["id"] for r in rows if "usken" in r["install_to"] or "DesertWraps" in r["install_to"]])
     check("priority falls with reach", [r["priority"] for r in rows if r["id"].startswith("wgear_")]

@@ -53,9 +53,10 @@ def head_reach() -> Counter:
 
 
 def donor_heads() -> list[dict]:
+    """The head sets owed: a donor's bytes, or an own head (species_heads_own.py) that is not drawn yet."""
     donor, reach = D.donor_shas(), head_reach()
     sets = [s for s in D.sets() if s["module"] == "head" and any(
-        (p := D.TEX / f"{s['tex']}_{f}.png").is_file() and D.sha(p) in donor for f in D.FACINGS)]
+        D.sha(p) in donor if (p := D.TEX / f"{s['tex']}_{f}.png").is_file() else s.get("own") for f in D.FACINGS)]
     return sorted(sets, key=lambda s: (-reach[s["target_def"]], s["subject"]))
 
 
