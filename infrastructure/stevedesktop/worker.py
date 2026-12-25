@@ -2158,7 +2158,8 @@ class Attempt:
         self.res["note"] = (self.res.get("note") or "") + "; " + down
 
     def read_sheet(self, tail):
-        text = open(os.path.join(self.d, "modcheck.log"), encoding="utf-8", errors="replace").read()
+        text = open(os.path.join(self.d, "modcheck.log"), encoding="utf-8", errors="replace").read().replace("\x00", "")
+        tail = (tail or "").replace("\x00", "")
         names = re.findall(r"Transient[\\/]+modcheck[\\/]+([^\s\\/]+)\.html", text)
         sheet = os.path.join(SHEET_DIR, names[-1] + ".json") if names else None
         data = read_json(sheet) if sheet else None

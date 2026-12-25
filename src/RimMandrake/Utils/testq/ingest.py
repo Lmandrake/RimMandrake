@@ -91,7 +91,8 @@ def filing_program(depth=2):
 def rimflow(*args):
     # every caller is a program (the seat is RUNNER): it names itself in the env of its own cli call, never in a shell's
     env = dict(os.environ, RIMFLOW_SEAT="RUNNER", CLAUDE_PROJECT_DIR=REPO, RM_FILING_PROGRAM=filing_program())
-    r = own_cgroup.run([sys.executable, CLI] + list(args), env=env, capture_output=True, text=True, timeout=300)  # budget: class=rimflow
+    clean = [str(a).replace("\x00", "") for a in args]
+    r = own_cgroup.run([sys.executable, CLI] + clean, env=env, capture_output=True, text=True, timeout=300)  # budget: class=rimflow
     return r.returncode, (r.stdout + r.stderr).strip()
 
 

@@ -1116,11 +1116,36 @@ def publish_tool_checks():
           "the publish tool that ingest loads by path is registered in sys.modules under its own name")
 
 
+def nul_byte_note_checks():
+    """HARNESS_REPAIR_CAUSE_17704C88_2: UTF-16LE stderr in result.note left NUL bytes that crashed ingest.rimflow()
+    with ValueError: embedded null byte on every retry. rimflow() strips NUL bytes from its argv."""
+    import ingest as I
+    seen = []
+
+    class _P:
+        returncode = 0
+        stdout = "ok"
+        stderr = ""
+
+    real = I.own_cgroup.run
+    try:
+        I.own_cgroup.run = lambda argv, **kw: (seen.append(list(argv)), _P())[1]
+        rc, out = I.rimflow("note", "ITEM_1", "--text", "A\x00 \x00c\x00o\x00n\x00n\x00")
+        rc2, _ = I.rimflow("note", "ITEM_1", "--text", "plain note text")
+    finally:
+        I.own_cgroup.run = real
+    check(rc == 0 and seen and all("\x00" not in a for a in seen[0]) and seen[0][-1] == "A conn",
+          "ingest.rimflow strips embedded NUL bytes before subprocess execution: %r" % (seen[:1],))
+    check(rc2 == 0 and len(seen) >= 2 and seen[1][-1] == "plain note text",
+          "STAYS GREEN: ingest.rimflow preserves normal note text unchanged: %r" % (seen[1:2],))
+
+
 def main():
     tries_checks()
     crash_checks()
     review_r1_checks()
     shared_row_name_checks()
+    nul_byte_note_checks()
     tmp = tempfile.mkdtemp(prefix="rf_ingest_")
     try:
         queue, items = os.path.join(tmp, "queue"), os.path.join(tmp, "items")

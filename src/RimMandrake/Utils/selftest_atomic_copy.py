@@ -168,6 +168,41 @@ def main() -> int:
         check("same-nanosecond temp collision does not fail with FileExistsError",
               ok_col, detail_col)
 
+        # 7. Native Windows compatibility: works with fcntl=None and passes O_BINARY when present
+        dst_win = os.path.join(td, "win.xml")
+        real_fcntl = ac.fcntl
+        real_open = os.open
+        had_obinary = hasattr(os, "O_BINARY")
+        real_obinary = getattr(os, "O_BINARY", None)
+        seen_flags = []
+        FAKE_OBINARY = real_obinary if had_obinary else 0x8000
+
+        def spy_open(path, flags, mode=0o777):
+            seen_flags.append(flags)
+            # strip the fake bit on POSIX before delegating to the real os.open
+            pass_flags = flags if had_obinary else (flags & ~FAKE_OBINARY)
+            return real_open(path, pass_flags, mode)
+
+        ac.fcntl = None
+        if not had_obinary:
+            os.O_BINARY = FAKE_OBINARY
+        os.open = spy_open
+        try:
+            ac.atomic_copy(src, dst_win)
+            win_ok = (open(dst_win, "rb").read() == payload and not _strays(td)
+                      and bool(seen_flags) and bool(seen_flags[0] & FAKE_OBINARY))
+            win_detail = (seen_flags, _strays(td))
+        except Exception as exc:
+            win_ok = False
+            win_detail = repr(exc)
+        finally:
+            ac.fcntl = real_fcntl
+            os.open = real_open
+            if not had_obinary and hasattr(os, "O_BINARY"):
+                delattr(os, "O_BINARY")
+        check("atomic_copy works without fcntl and passes O_BINARY when defined (native Windows python.exe)",
+              win_ok, win_detail)
+
     print("\n%d assertion(s) checked, %d failed" % (CHECKED[0], len(FAILS)))
     return 1 if FAILS else 0
 

@@ -22,7 +22,10 @@ file half written — recoverable from the snapshot, but broken meanwhile.
 destination is always either the whole old file or the whole new one. It does not stop
 RimWorld or RimSort writing the same path a moment later.
 """
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import itertools
 import os
 import shutil
@@ -39,7 +42,7 @@ def _create_temp(dst):
     while True:
         tmp = "%s.tmp.%d.%d.%d" % (dst, pid, time.time_ns(), next(_SEQ))
         try:
-            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o644)
             return tmp, fd
         except FileExistsError:
             continue
@@ -62,10 +65,11 @@ def atomic_copy(src, dst):
     """
     tmp, fd = _create_temp(dst)
     try:
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX)
-        except OSError:
-            pass  # DrvFs/9p may refuse advisory locks; O_EXCL already made the name ours.
+        if fcntl is not None:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
+            except OSError:
+                pass  # DrvFs/9p may refuse advisory locks; O_EXCL already made the name ours.
         try:
             with open(src, "rb") as f:
                 while True:

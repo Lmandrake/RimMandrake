@@ -324,6 +324,18 @@ def t_worker_no_sheet_note_names_traceback_exception():
         note3 = a3.res.get("note") or ""
         check("first: Traceback (most recent call last):" in note3,
               "STAYS GREEN: truncated traceback falls back to Traceback header: %s" % note3)
+
+        # HARNESS_REPAIR_CAUSE_17704C88_2: UTF-16LE stderr from wsl.exe embeds NUL bytes into modcheck.log;
+        # read_sheet strips them so result.json's note is readable and never crashes ingest with embedded null byte.
+        utf16_msg = "".join(ch + "\x00" for ch in "A connection attempt failed: Wsl/Service/WSAETIMEDOUT")
+        nul_log = "Traceback (most recent call last):\nRuntimeError: modlist_swap.py --minimal --apply FAILED: " + utf16_msg + "\n"
+        att_dir4 = os.path.join(tmp, "a4")
+        write(os.path.join(att_dir4, "modcheck.log"), nul_log)
+        a4 = _make_attempt(tmp, att_dir4, "0" * 40)
+        a4.read_sheet(nul_log[-300:])
+        note4 = a4.res.get("note") or ""
+        check("\x00" not in note4 and "A connection attempt failed: Wsl/Service/WSAETIMEDOUT" in note4,
+              "read_sheet strips embedded NUL bytes from UTF-16LE stderr in no-sheet note: %r" % note4)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

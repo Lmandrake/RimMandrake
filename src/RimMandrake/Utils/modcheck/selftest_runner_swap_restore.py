@@ -78,5 +78,47 @@ ok(calls == [], "KEEP_MODLIST never swaps or restores", calls)
 calls, err = attempt(lambda: None, boom_find, dry_run=True)
 ok("swap" not in calls and "restore" not in calls, "dry_run never swaps or restores", calls)
 
+# 5. HARNESS_REPAIR_CAUSE_17704C88_2: swap_to_test_list and restore_full invoke MODLIST_SWAP directly
+#    under sys.executable even on Windows (os.name == "nt"), never shelling through wsl.exe (which
+#    timed out with Wsl/Service/WSAETIMEDOUT on SteveDesktop). STAYS GREEN: py_cmd still uses wsl.exe
+#    on Windows for POSIX-only scripts like rimflow.
+import subprocess
+from unittest.mock import patch
+
+
+class _OkProc:
+    returncode = 0
+    stdout = "ok"
+    stderr = ""
+
+
+recorded = []
+
+
+def _record_run(argv, **kwargs):
+    recorded.append((list(argv), kwargs))
+    return _OkProc()
+
+
+with patch.object(runner.os, "name", "nt"), patch.object(subprocess, "run", side_effect=_record_run):
+    runner.swap_to_test_list()
+    runner.restore_full()
+    posix_cmd = runner.py_cmd(r"D:\RimMandrake\src\RimMandrake\rimflow\cli.py", "show", "X_1")
+
+swap_argv, swap_kw = recorded[0]
+rest_argv, rest_kw = recorded[1]
+ok(swap_argv == [sys.executable, runner.MODLIST_SWAP, "--minimal", "--apply"]
+   and swap_kw.get("encoding") == "utf-8"
+   and (swap_kw.get("env") or {}).get("PYTHONUTF8") == "1"
+   and (swap_kw.get("env") or {}).get("PYTHONIOENCODING") == "utf-8",
+   "swap_to_test_list runs modlist_swap directly via sys.executable (no wsl.exe) with UTF-8 env on Windows",
+   (swap_argv, swap_kw.get("encoding"), (swap_kw.get("env") or {}).get("PYTHONUTF8")))
+ok(rest_argv == [sys.executable, runner.MODLIST_SWAP, "--restore", "--apply"]
+   and rest_kw.get("encoding") == "utf-8",
+   "restore_full runs modlist_swap directly via sys.executable (no wsl.exe) on Windows",
+   (rest_argv, rest_kw.get("encoding")))
+ok(posix_cmd == ["wsl.exe", "python3", "/mnt/d/RimMandrake/src/RimMandrake/rimflow/cli.py", "show", "X_1"],
+   "STAYS GREEN: py_cmd still routes POSIX-only scripts through wsl.exe python3 on Windows", posix_cmd)
+
 print("\n%d failure(s)" % len(FAILS) if FAILS else "\nALL PASS")
 sys.exit(1 if FAILS else 0)

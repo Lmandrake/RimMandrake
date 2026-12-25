@@ -78,12 +78,22 @@ def _wsl_path(p):
 
 
 def py_cmd(script, *args):
-    """Command line for a script that must run under POSIX python3 (modlist_swap, rimflow and
-    deploy_custom_mods import `fcntl`). Under Windows python.exe -- the only place the bridge is reachable --
-    it is shelled through `wsl.exe python3` with the script path translated; elsewhere plain `python3`."""
+    """Command line for a script that must run under POSIX python3 (rimflow, deploy_custom_mods,
+    game_lock and game_instance import `fcntl`). Under Windows python.exe -- the only place the bridge is
+    reachable -- it is shelled through `wsl.exe python3` with the script path translated; elsewhere plain `python3`."""
     if os.name == "nt":
         return ["wsl.exe", "python3", _wsl_path(script)] + [str(a) for a in args]
     return ["python3", script] + [str(a) for a in args]
+
+
+def _run_modlist_swap(*args):
+    """Run modlist_swap.py directly under this interpreter (native python.exe on Windows, python3 on POSIX).
+    HARNESS_REPAIR_CAUSE_17704C88_2: atomic_copy guards fcntl so modlist_swap runs natively on Windows without
+    a nested python.exe -> wsl.exe round-trip (which timed out with Wsl/Service/WSAETIMEDOUT on SteveDesktop)."""
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
+    return subprocess.run([sys.executable, MODLIST_SWAP] + [str(a) for a in args],
+                          cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env)
 
 
 PLAYING_PATIENCE_S = 240        # how long ensure_playing_map keeps asking a game that does not answer yet
@@ -533,8 +543,7 @@ def keep_modlist(environ=None):
 def restore_full():
     """Write FULL.LATEST to ModsConfig, only when a caller asks for it by name (`prep_wsl.py --restore`).
     `run()` never calls it. A failure is loud and never swallowed."""
-    r = subprocess.run(py_cmd(MODLIST_SWAP, "--restore", "--apply"),
-                       cwd=ROOT, capture_output=True, text=True)
+    r = _run_modlist_swap("--restore", "--apply")
     if r.returncode != 0:
         raise RuntimeError("modlist_swap.py --restore --apply FAILED: %s"
                            % (r.stdout + r.stderr).strip())
@@ -872,8 +881,7 @@ def swap_to_test_list(package_ids=()):
     """MINIMAL + the mod(s) under test: `modlist_swap.py --minimal --apply`
     (which keeps a copy of the list it replaces), then `compose_test_list` appends the mods
     under test. With no `package_ids` this is the plain minimal swap."""
-    r = subprocess.run(py_cmd(MODLIST_SWAP, "--minimal", "--apply"),
-                       cwd=ROOT, capture_output=True, text=True)
+    r = _run_modlist_swap("--minimal", "--apply")
     if r.returncode != 0:
         raise RuntimeError("modlist_swap.py --minimal --apply FAILED: %s"
                            % (r.stdout + r.stderr).strip())
