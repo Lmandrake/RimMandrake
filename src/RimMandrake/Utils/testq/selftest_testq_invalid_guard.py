@@ -271,19 +271,22 @@ def mutant_runner_checks():
     from io import StringIO
     from unittest.mock import patch
 
-    for child_stdout, expected in (
-        ("", 1),
-        ("FAIL  a guard check\n", 1),
-        ("0 failed\n", 1),
-        ("FAIL  a guard check\n1 failed\n", 0),
+    for rc, child_stdout, expected in (
+        (1, "", 1),
+        (1, "FAIL  a guard check\n", 1),
+        (1, "ok  a guard check\n0 failed\n", 1),
+        (1, "FAIL  a guard check\n1 failed\n", 0),
+        (1, "ok  a guard check\nFAIL  another\n1 failed\n", 0),
+        (0, "FAIL  a guard check\n1 failed\n", 1),
+        (2, "FAIL  a guard check\n1 failed\n", 1),
     ):
         # An exception can exit 1 before the summary, even after a failed check.
-        child = subprocess.CompletedProcess([], 1, child_stdout, "")
+        child = subprocess.CompletedProcess([], rc, child_stdout, "")
         with patch.object(sys, "argv", [__file__, "--mutants"]), \
                 patch.object(subprocess, "run", return_value=child), redirect_stdout(StringIO()):
             result = main()
-        check(result == expected, "mutant exit 1 with stdout %r returns %d (expected %d)" %
-              (child_stdout, result, expected))
+        check(result == expected, "mutant exit %d with stdout %r returns %d (expected %d)" %
+              (rc, child_stdout, result, expected))
 
 
 def main():
