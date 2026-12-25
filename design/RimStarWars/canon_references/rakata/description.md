@@ -220,6 +220,31 @@ Fan blog (not Lucasfilm; a short 'Species of the week' card, fetched 2026-10-17,
 > Dawn of the Jedi
 >  let us have a look at the Rakata in their prime. Don’t forget their homeworld is canon now so we may see them pop up in future stories
 
+### Cinelinx, "Who Were The Rakatan Invaders in Star Wars?" — https://www.cinelinx.com/movie-news/movie-stuff/rakatan-invaders-star-wars-andor/
+
+Jordan Maison, 2022-09-28; a news article, not Lucasfilm. The user gave it on 2026-12-25 "to help beef out our canon database". Read through a
+fetch tool that summarises, so the wording here is a summary except inside quotation marks. It agrees with the Wookieepedia text above. What it adds:
+
+**Canon tier, where the Rakata are named**
+- *Andor*: Luthen Rael on the crystal: "Blue kyber. Sky stone. The ancient world. Celebrates the uprising against the Rakatan invaders." The article calls it the first mention on screen with a direct tie to their Legends past.
+- A galaxy map in a *The Force Awakens* reference book shows Rakata Prime.
+- *Nexus of Power* (*Force and Destiny* RPG, Fantasy Flight, 2016) names the Rakatan Infinite Empire. The article counts it as canon.
+- *Solo*: Rakatan wraith boxes stand in the background of Dryden Vos's collection.
+- *Star Wars Rebels*: the symbol of the Infinite Empire and the Star Forge appears briefly.
+
+**Legends tier**
+- They took Force-rich worlds, enslaved the people, stripped the planet and left it barren. The article names Tatooine as one: "once a lush world with flowing water", made a desert by them.
+- Unlike other species, every Rakata was born sensitive to the Force; they ate their enemies "and each other".
+- The end: revolt of the enslaved, civil war, and a plague, perhaps made by the enslaved, that took the Force from them and left them unable to use their own machines.
+- *Dawn of the Jedi* (from 2012: the novel *Into the Void* and a comic of three five-issue series) shows the invasion, nearly 26,000 years before *A New Hope*, and the Je'daii "Force War" against it.
+- Also named in the *Darth Bane* trilogy, *Fate of the Jedi*, and *Empire at War: Forces of Corruption*.
+
+**Technology**
+- It ran on the Force, hyperdrives included: their ships reached only worlds with a strong presence in the Force, which mostly means many living minds.
+- The article links kyber to this, since kyber carries the Force into machines. That link is the article's own reasoning.
+
+**The look of the technology:** the user's five pictures and his rules are in [technology/README.md](technology/README.md). They show the "common template" quoted above: "a spherical core between wings, limbs or pylons".
+
 ## Visual brief
 
 **Owner ruling 2026-10-08 (verbatim): "That's realistic, not these cartoon versions you keep using. Replace the canon with something more realistic. The web is full of them."** No live-action or photoreal Rakata exists (Wookieepedia carries no REAL-labelled image for `Rakatan`, `Rakata` or `Rakata/Legends`; only KOTOR/SWTOR game art and comics). The three comic panels were deleted: `wookieepedia_comic_closeup.jpg` and `wookieepedia_poe_dameron_comic.jpg` (both wiki-disowned — a mislabelled Mon Calamari and Lucasfilm's "generic alien extra #3457") and `wookieepedia_warrior_combat.jpg` (TUR comic). 🔑 **The realistic painted RPG illustrations are now the lead references:** `wookieepedia_group_weapons.jpg` (*The Unknown Regions*) for head, skin and class, and `wookieepedia_ancient_empire_art.jpg` (*Journal of Master Gnost-Dural*) for dress and digitigrade legs. The KOTOR renders (`legends_infobox`, `temple_group`) and the SWTOR bust (`profile_game_render`) are kept as **stylised-game anatomy references only** — they uniquely show the whole body on one figure and the temple — render the species realistically (moist mottled amphibian skin, natural light), not in their dated low-poly gloss.
