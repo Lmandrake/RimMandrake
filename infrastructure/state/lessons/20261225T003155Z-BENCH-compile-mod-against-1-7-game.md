@@ -1,0 +1,3 @@
+A mod can be compiled against the RimWorld 1.7 game itself with no game run: a net10.0 csproj that references Assembly-CSharp.dll, UnityStubs.dll, Waylith.dll and Waylith.UnityCompat.dll from the game's folder and 0Harmony.dll from the Harmony mod's 1.7/Assemblies, built by ~/.dotnet with DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 (8 seconds). It shows a changed signature or override that the shipping net472 build against the 1.6 reference DLLs hides. Loading the same DLLs by reflection also checks every def tag against the 1.7 classes' own fields. Working copy: HanSolo concepts/StoneBelow/source/build.sh, check17/ and check17/fields/.
+item: NONE
+home: rimworld-modding
