@@ -19,6 +19,7 @@ from contextlib import redirect_stdout
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 TMP = tempfile.mkdtemp(prefix="selftest_direct_launch_")
+os.environ.pop("RM_PICKED_ACCOUNT", None)      # a detached run that runs this test hands on its own account
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 sys.path.insert(0, HERE)
