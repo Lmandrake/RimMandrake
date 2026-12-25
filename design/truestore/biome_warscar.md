@@ -1,6 +1,6 @@
 # Warscar
 
-What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
+What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The mind that Warscar defended is in `biome_rust_cathedral.md`.
 
 ## The place
 
@@ -30,12 +30,21 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: sweeping war dust and all its uses; the four pool liquids (dielectric gel, etchant, medical coagulant, bloom liquor); glower shield panels; the wall panels in the old tongue and their transcriptions; the Deserter's Welcome, Open Boast and Vindication Walk rites; pilgrim camps and journals; special habits for each woken deserter (their written lives stay). [OFF:76]
 - Stays: the reaction pools in four phases, as scenery and danger; repair of an old-line turret; the aerosol screen, which a crew can build; the deserter that walks in; visiting vozzik; the scar roach; the rimclaw; the lacquered cloak; the stench of the bileworm. [OFF:77] [OFF:79]
 
-## Proposed: the Line (the third pass of 2026-12-24)
+## His answers of 2026-12-25
 
-- PROPOSED (the third pass of 2026-12-24, on his words of that day that the Warscar is a biome and that the enemy is the Assailants): the Warscar is the Line, one ring of embankment round the Rust Cathedral; the belt of tiles on the world map is that ring, and on every tile a stretch of it crosses the map from edge to edge. [THIRD:33-35]
-- PROPOSED (the same pass): white is the flesh and bronze is the builders. The battle flesh lies where it died as white frame, sewn hide and casts; the line between white and bronze on the ground is the front as it stood when both sides died. [THIRD:36-39]
-- PROPOSED (the same pass): six kinds of battle flesh lie here, each the equal of one war machine, and each follows the four rules that a player has seen on a small flesh beast in an ancient danger. [THIRD:43-45]
-- PROPOSED (the same pass): in the open everything of the flesh is dead and white; where the sun never reached, the stain is still rust-red; nothing of it lives on the surface. [THIRD:46-47]
+- Of the Assailant's dead only their bones and bony armour remain: they are thousands of years old. They were huge, horrible, twisted, asymmetric creatures, all claws and fangs, with bloated bodies and thick armour plates up front. They do not look like biological versions of technology. The flesh adapted as it went, until the moment it burned. [WORDS:45]
+- Many walls were raised: a new one behind where the last one fell. So each map tile can have something of a wall in it. [WORDS:47]
+- The Assailant infested the machines, corrupted them, disabled them and opened them. The machines were not a barrier or protection. It did not fuse with them: it lobotomized them. [WORDS:49]
+- No sealed jar of the weapon lies in the Warscar: the War Lab is that jar, later in the story. [WORDS:51]
+- There are dangers aplenty in the Warscar, and they are not the Assailant enemies. Fleshy aberrations may be present: they are pathetic remnants of the old Assailants, as the Rakatan survivor children of the ancient dangers are pale reflections of their ancestors. [WORDS:51]
+- The ground burned to glass shows on every inner tile. [WORDS:53]
+
+## Proposed: the Retreat (the fourth pass of 2026-12-25)
+
+- PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:37-39]
+- PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:40-42]
+- PROPOSED (the same pass): there were thirty walls, and the builders counted them on each wall. A tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:74-78]
+- PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:47-49]
 - The earlier proposal of 2026-12-23 ("the Last Day, written on a drill") said that both hands on this ground were the defence's and that the line fell in one day. His words of 2026-12-24 void those parts: the flesh took the embankments. [SAID:1659]
 
 ## Facts that builders asked for and did not find (taken in on 2026-12-24 by the run that designed the biome)
@@ -67,4 +76,5 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDB | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | THIRD | `/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md` |
+| FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
 | CARRIED | `design/concepts/Warscar/old_text_carried_2026-11-28.md` |

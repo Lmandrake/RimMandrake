@@ -257,53 +257,121 @@
    }
   },
   {
-   "statement": "PROPOSED (the third pass of 2026-12-24, on his words of that day that the Warscar is a biome and that the enemy is the Assailants): the Warscar is the Line, one ring of embankment round the Rust Cathedral; the belt of tiles on the world map is that ring, and on every tile a stretch of it crosses the map from edge to edge. [THIRD:33-35]",
+   "statement": "Of the Assailant's dead only their bones and bony armour remain: they are thousands of years old. They were huge, horrible, twisted, asymmetric creatures, all claws and fangs, with bloated bodies and thick armour plates up front. They do not look like biological versions of technology. The flesh adapted as it went, until the moment it burned. [WORDS:45]",
    "sources": {
-    "THIRD:33-35": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md",
+    "WORDS:45": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
-      "1. **The Warscar is the Line.** One ring of embankment was built round the Rust Cathedral. On the world map the",
-      "   dark belt of Warscar tiles is that ring. On every tile a stretch of it crosses the map from edge to edge, so",
-      "   nobody ever sees its end. This is the megastructure, and it is the biome."
+      "On the bodies, typed: \"The white bodies are thousands of years old, so only their strange terrrible bones and boney armor would remain. They should not look like biological versions of technology but huge horrible twisted assymmetric creatures all claws and fangs and bloated bodies twisting, thick armor plates up front. Twisting demon flesh, adapting as it goes until the moment it burned.\""
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (the same pass): white is the flesh and bronze is the builders. The battle flesh lies where it died as white frame, sewn hide and casts; the line between white and bronze on the ground is the front as it stood when both sides died. [THIRD:36-39]",
+   "statement": "Many walls were raised: a new one behind where the last one fell. So each map tile can have something of a wall in it. [WORDS:47]",
    "sources": {
-    "THIRD:36-39": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md",
+    "WORDS:47": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
-      "2. **White is theirs, bronze is ours.** The battle flesh lies where it died, as white frame, sewn hide and casts.",
-      "   The war machines and the builders' works are bronze and verdigris. Black is fire, and the bright colours are",
-      "   poison. The line between white and bronze on the ground is the front as it stood when both sides died, and it",
-      "   has a different shape on every tile."
+      "Should the Line cross every tile? \"Yes because there were likely many \"walls\" that were raised. A new one behind where the last one fell. So each map tile can have something of a wall in it\""
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (the same pass): six kinds of battle flesh lie here, each the equal of one war machine, and each follows the four rules that a player has seen on a small flesh beast in an ancient danger. [THIRD:43-45]",
+   "statement": "The Assailant infested the machines, corrupted them, disabled them and opened them. The machines were not a barrier or protection. It did not fuse with them: it lobotomized them. [WORDS:49]",
    "sources": {
-    "THIRD:43-45": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md",
+    "WORDS:49": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
-      "4. **One weapon, one way to change a body.** Six kinds of battle flesh lie here, each the equal of one war",
-      "   machine. Each follows the same four rules that a player has seen on a small flesh beast in an ancient danger,",
-      "   so the player knows the great dead thing by its making, with no text."
+      "How is the taking of machines told? \"They infested the machines, corrupted them, disabled them, opened them. The machines were not a barrier or protection. But they didn't fuse with them, just lobotomized them.\""
      ]
     }
    }
   },
   {
-   "statement": "PROPOSED (the same pass): in the open everything of the flesh is dead and white; where the sun never reached, the stain is still rust-red; nothing of it lives on the surface. [THIRD:46-47]",
+   "statement": "No sealed jar of the weapon lies in the Warscar: the War Lab is that jar, later in the story. [WORDS:51]",
    "sources": {
-    "THIRD:46-47": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md",
+    "WORDS:51": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
-      "5. **The sun finished it.** In the open everything of the flesh is dead and white. Where the sun never reached",
-      "   (under a hide, inside a torn bunker) the stain is still rust-red. Nothing of it lives on the surface."
+      "Is anything of the flesh alive? \"The War Lab is that jar writ large later in the story, not from here. There can still be dangers aplenty in the Warscar, but they are not the Assailant enemies, or we would all be doomed. Even the fleshy abberations may be present, but those are pathetic remnants of the old Assailants, just as the Rakatan survivor children who emerge from statis in the ancient dangers are but pale reflections of their ancestors.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are dangers aplenty in the Warscar, and they are not the Assailant enemies. Fleshy aberrations may be present: they are pathetic remnants of the old Assailants, as the Rakatan survivor children of the ancient dangers are pale reflections of their ancestors. [WORDS:51]",
+   "sources": {
+    "WORDS:51": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "Is anything of the flesh alive? \"The War Lab is that jar writ large later in the story, not from here. There can still be dangers aplenty in the Warscar, but they are not the Assailant enemies, or we would all be doomed. Even the fleshy abberations may be present, but those are pathetic remnants of the old Assailants, just as the Rakatan survivor children who emerge from statis in the ancient dangers are but pale reflections of their ancestors.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ground burned to glass shows on every inner tile. [WORDS:53]",
+   "sources": {
+    "WORDS:53": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "How often does the ground burned to glass show? Card answer: \"On every inner tile\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:37-39]",
+   "sources": {
+    "FOURTH:37-39": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "1. **The Warscar is a retreat written in walls.** Each time a wall fell, the builders raised a new one behind",
+      "   it. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest",
+      "   out. Every tile holds a stretch of one wall."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): each wall was thicker and cruder than the one before, and the weapon before it was worse: first shot, then poison, then fire. Before each later wall the dead are larger, thicker in the plate and stranger. [FOURTH:40-42]",
+   "sources": {
+    "FOURTH:40-42": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "2. **Each wall is an answer, and so is each of the dead.** The builders learned from every wall that fell: the",
+      "   next was thicker and cruder, and the weapon before it was worse. First shot, then poison, then fire. The",
+      "   enemy learned too: before each later wall the dead are larger, thicker in the plate and stranger."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): there were thirty walls, and the builders counted them on each wall. A tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:74-78]",
+   "sources": {
+    "FOURTH:74-78": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "- `(proposed)` **There were thirty walls.** The builders counted them, and the count is cast into each wall",
+      "  (section 2). A tile that touches only the outside holds one of walls 1 to 10. A tile that touches neither side",
+      "  holds one of 11 to 20. A tile that touches the Cathedral holds one of 21 to 30. Along the belt the number",
+      "  changes by small steps, so a crew that flies along the belt follows one wall, and a crew that flies inward",
+      "  jumps ten walls. The player never sees all thirty, and knows that there were thirty."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:47-49]",
+   "sources": {
+    "FOURTH:47-49": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "5. **The old enemy is dead here, and the place is still dangerous.** The land, the beasts of today and a few",
+      "   pathetic remnants in the dark are the danger. A crew that lands three times, each time nearer the Cathedral,",
+      "   has read the whole war in order, and the last thing that it reads is glass."
      ]
     }
    }
