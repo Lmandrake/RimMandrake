@@ -1,0 +1,1 @@
+The game's Things/Skyfaller/SkyfallerShadowCircle is nearly transparent itself: under a creature of 1 to 2.5 cells it made the ground about 4 percent darker even at a colour alpha of 0.38, so nobody could see it. For a ground shadow, draw your own soft disc (RM_Floating.ShadowDisc in CreatureBehaviors).

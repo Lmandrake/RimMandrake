@@ -27,11 +27,11 @@ namespace RimMandrake.CreatureBehaviors
             switch (m)
             {
                 case RM_FloatMedium.Water:
-                    return new RM_FloatTuning { height = 0.18f, bob = 0.06f, wander = 0.10f, tilt = 5f, period = 10f, shadow = 0.24f, wanderSlow = 1.4f, tiltSlow = 1.4f, leans = true };
+                    return new RM_FloatTuning { height = 0.18f, bob = 0.06f, wander = 0.10f, tilt = 5f, period = 10f, shadow = 0.32f, wanderSlow = 1.4f, tiltSlow = 1.4f, leans = true };
                 case RM_FloatMedium.Space:
                     return new RM_FloatTuning { height = 0f, bob = 0.10f, wander = 0.12f, tilt = 14f, period = 16f, shadow = 0f, wanderSlow = 1.3f, tiltSlow = 2.5f };
                 default:
-                    return new RM_FloatTuning { height = 0.30f, bob = 0.09f, wander = 0.07f, tilt = 2.5f, period = 7f, shadow = 0.38f, wanderSlow = 1.9f, tiltSlow = 1.6f };
+                    return new RM_FloatTuning { height = 0.30f, bob = 0.09f, wander = 0.07f, tilt = 2.5f, period = 7f, shadow = 0.45f, wanderSlow = 1.9f, tiltSlow = 1.6f };
             }
         }
     }
@@ -97,6 +97,13 @@ namespace RimMandrake.CreatureBehaviors
         public static float ShadowAlpha(float basis, float rise, float aloft) => basis * (1f - 0.45f * rise) * Smooth(aloft);
 
         public static float ShadowWidth(float basis, float rise) => basis * (1f + 0.25f * rise);
+
+        /// <summary>The soft disc: its darkness at r, from 0 the middle to 1 the edge.</summary>
+        public static float ShadowDisc(float r)
+        {
+            float a = 1f - Clamp(r * r, 0f, 1f);
+            return a * a * (3f - 2f * a);
+        }
 
         /// <param name="overWater">the cell is water</param>
         /// <param name="bottomSeen">the ground under that water can be seen (shallow water)</param>

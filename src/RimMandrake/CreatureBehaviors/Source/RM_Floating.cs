@@ -88,6 +88,7 @@ namespace RimMandrake.CreatureBehaviors
         private static readonly ConditionalWeakTable<Pawn, State> states = new ConditionalWeakTable<Pawn, State>();
         private static readonly ConditionalWeakTable<Pawn, State>.CreateValueCallback NewState = _ => new State();
         private static readonly Material[] shadowMats = new Material[65];
+        private static Texture2D shadowDisc;
         private const float FlightLift = 0.6f;   // Pawn_DrawTracker.FlyingOffset
         private static TerrainAffordanceDef shallowWater;
         private static string patchFault;
@@ -270,12 +271,31 @@ namespace RimMandrake.CreatureBehaviors
             // The ground under the body: where the picture's lowest painted part would touch it with no lift at all. The shadow
             // drifts sideways with the body and never up or down.
             RM_SilMask shape = RM_SilhouetteMasks.Of(body.MatAt(pawn.Rotation, pawn)?.mainTexture);
-            float wide = RM_FloatMotion.ShadowWidth((shape.u1 - shape.u0) * body.drawSize.x * 0.8f, s.pose.rise);
+            float wide = RM_FloatMotion.ShadowWidth((shape.u1 - shape.u0) * body.drawSize.x * 1.15f, s.pose.rise);
             float foot = drawLoc.z - s.pose.dz - FlightLift * Flight(pawn) + (shape.v0 - 0.5f) * body.drawSize.y;
             Vector3 at = new Vector3(drawLoc.x, AltitudeLayer.Shadows.AltitudeFor(), foot + wide * 0.12f);
-            Material mat = shadowMats[shade] ?? (shadowMats[shade] = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowCircle",
-                ShaderDatabase.Transparent, new Color(1f, 1f, 1f, shade / 64f)));
+            Material mat = shadowMats[shade] ?? (shadowMats[shade] = MaterialPool.MatFrom(ShadowDisc(), ShaderDatabase.Transparent,
+                new Color(1f, 1f, 1f, shade / 64f)));
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(wide, 1f, wide * 0.45f)), mat, 0);
+        }
+
+        /// <summary>A soft black disc. Not the game's Things/Skyfaller/SkyfallerShadowCircle: that picture is nearly transparent
+        /// itself, and under a small floater it made the ground 4% darker (seen in the game, 2026-12-25).</summary>
+        private static Texture2D ShadowDisc()
+        {
+            if (shadowDisc != null) return shadowDisc;
+            const int n = 64;
+            Texture2D t = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "RM_FloatShadow", wrapMode = TextureWrapMode.Clamp };
+            Color32[] px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) * 2f / n - 1f, v = (y + 0.5f) * 2f / n - 1f;
+                    px[y * n + x] = new Color32(0, 0, 0, (byte)Mathf.RoundToInt(255f * RM_FloatMotion.ShadowDisc(Mathf.Sqrt(u * u + v * v))));
+                }
+            t.SetPixels32(px);
+            t.Apply(false, true);
+            return shadowDisc = t;
         }
 
         // ── for the check suite (static_call) ────────────────────────────

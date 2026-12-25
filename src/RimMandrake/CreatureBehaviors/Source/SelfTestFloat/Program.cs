@@ -110,6 +110,12 @@ public static class Program
         Check("shadow: paler and wider as the body rises", RM_FloatMotion.ShadowAlpha(0.4f, 1f, 1f) < RM_FloatMotion.ShadowAlpha(0.4f, -1f, 1f)
             && RM_FloatMotion.ShadowWidth(1f, 1f) > RM_FloatMotion.ShadowWidth(1f, -1f));
         Check("shadow: gone when the body lies on the ground", RM_FloatMotion.ShadowAlpha(0.4f, -1f, 0f) == 0f);
+        // Seen in the game, 2026-12-25: the game's own shadow picture left the ground 4% darker, so nobody could see it.
+        Check("shadow: as dark in its middle as the tuning says, soft, nothing at its edge", RM_FloatMotion.ShadowDisc(0f) == 1f
+            && RM_FloatMotion.ShadowDisc(1f) == 0f && RM_FloatMotion.ShadowDisc(1.4f) == 0f && RM_FloatMotion.ShadowDisc(0.3f) > 0.75f
+            && RM_FloatMotion.ShadowDisc(0.5f) > RM_FloatMotion.ShadowDisc(0.7f));
+        foreach (RM_FloatMedium m in new[] { RM_FloatMedium.Air, RM_FloatMedium.Water })
+            Check("shadow: seen under a floater at every height (" + m + ")", RM_FloatMotion.ShadowAlpha(RM_FloatTuning.Default(m).shadow, 1f, 1f) >= 0.15f);
         Check("shadow: none in space", !RM_FloatMotion.CastsShadow(RM_FloatMedium.Space, false, false));
         Check("shadow: none over deep water", !RM_FloatMotion.CastsShadow(RM_FloatMedium.Air, true, false) && !RM_FloatMotion.CastsShadow(RM_FloatMedium.Water, true, false));
         Check("shadow: on land, in shallows, on the sea floor", RM_FloatMotion.CastsShadow(RM_FloatMedium.Air, false, false)
