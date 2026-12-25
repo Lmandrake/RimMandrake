@@ -663,9 +663,7 @@ def row_for(s: dict, rnd: int, from_run: str | None, fix: str = "") -> dict:
     elif sp.get("ref"):
         row["canon_reference"] = f"{REMOTE_CLONE}/design/RimStarWars/canon_references/{sp['canon']}/{sp['ref']}"
     if from_run:
-        fix = judge_fix(from_run, s["subject"])
-        if fix:
-            row["prompt"] += " " + fix
+        fix = " ".join(x for x in (judge_fix(from_run, s["subject"]), fix) if x)
         row["source_run"] = from_run
     if fix:     # a code-gate FLAG never reaches a judge, so it writes no regen request: the refile names the fault
         row["prompt"] += " " + fix

@@ -29,8 +29,10 @@ FACINGS = ("south", "east", "north")
 X = "RSW_RimMandrake"
 MF = {"Male": "Male", "Female": "Female"}
 # The first Rodian came back as a toy with every scale drawn (STYLE_CARTOON, STYLE_OFF): said in every prompt since.
-LOOK = (" A weathered, serious, lifelike adult creature, never a toy, a doll or a baby: pebbles, wrinkles, scales and fur are a few loosely "
-        "dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.")
+LOOK = (" A weathered, serious, lifelike adult creature, never a toy, a doll or a baby. It is a brushed gouache painting made of broad, flat, visible "
+        "planes of paint, the face painted as loosely as the back of the skull: pebbles, wrinkles, scales and fur are a few loosely dabbed marks of varied size, "
+        "gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every horn, stalk, ear, crest and spine is rooted at the same "
+        "place on the skull, at the same size and the same spacing, in the front, the side and the back view.")
 FUR = "RSW_FurOwnHead"      # vanilla Furskin without its heads: two genes that force a head are drawn by lot, pawn by pawn
 
 OWN = {

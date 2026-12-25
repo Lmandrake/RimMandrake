@@ -5,7 +5,7 @@ worn clothing, carried weapons). One call does all that is ready now; run it aga
 
     python3 src/RimMandrake/Utils/art/people_art_rounds.py plan                 what is drawn and not judged, sent back and
                                                                                 not refiled, accepted and not installed
-    python3 src/RimMandrake/Utils/art/people_art_rounds.py run [--sets N] [--at-once N]     do it (default 48 sets, 4 judge
+    python3 src/RimMandrake/Utils/art/people_art_rounds.py run [--only KIND] [--sets N] [--at-once N]     do it (default 48 sets, 4 judge
                                                                                 runs side by side)
     python3 src/RimMandrake/Utils/art/people_art_rounds.py rule [SUBJECT ...]   the sets that spent their last round: one
                                                                                 judge sees every round beside the old
@@ -211,7 +211,7 @@ def install(kind: Kind, runs: list) -> int:
 
 def cmd_run(a) -> int:
     room, stamp, bad = a.sets, time.strftime("%Y%m%d_%H%M"), 0
-    for kind in KINDS:
+    for kind in (k for k in KINDS if a.only in (None, k.name)):
         judge, refile, stuck, waiting = ready(kind)
         bad += install(kind, sorted({run for _, run in waiting}))
         good, refused = spec(kind, judge[:max(room, 0)])
@@ -240,6 +240,13 @@ def cmd_run(a) -> int:
                 (kind.folder() / "specs" / f"{s}.r{n}.refused").write_text("")
         if kind.name in ("heads", "droids") and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
             print("  " + tool(kind, "wire").strip().replace("\n", "\n  "))
+        if kind.name == "heads" and (waiting or any(r.get("decision") == "ACCEPT" for r in got.values())):
+            # a species that got its first own head: its icons are cut from it, then its xenotypes wear it
+            for args in (("species_icons.py", "install"), ("species_heads_own.py", "wire")):
+                r = subprocess.run([sys.executable, str(HERE / args[0]), args[1]], capture_output=True, text=True, cwd=D.REPO,
+                                   timeout=6 * 3600)       # hang guard: at most 120 icons of a few seconds each
+                print("  " + (r.stdout + r.stderr).strip()[-900:].replace("\n", "\n  "))
+                bad += r.returncode != 0
         tally = {}
         for r in got.values():
             tally[r.get("decision", "UNMEASURED")] = tally.get(r.get("decision", "UNMEASURED"), 0) + 1
@@ -384,7 +391,7 @@ def cmd_rule(a) -> int:
 
 
 def cmd_plan(a) -> int:
-    for kind in KINDS:
+    for kind in (k for k in KINDS if a.only in (None, k.name)):
         judge, refile, stuck, waiting = ready(kind)
         print(f"{kind.name}: to judge {judge}\n  to refile {refile}\n  escalated {stuck}\n  accepted, not installed {waiting}")
     return 0
@@ -393,8 +400,12 @@ def cmd_plan(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan").set_defaults(fn=cmd_plan)
+    only = dict(choices=[k.name for k in KINDS], default=None, help="this kind alone: another worker takes the others today")
+    pl = sub.add_parser("plan")
+    pl.add_argument("--only", **only)
+    pl.set_defaults(fn=cmd_plan)
     p = sub.add_parser("run")
+    p.add_argument("--only", **only)
     p.add_argument("--sets", type=int, default=48)
     p.add_argument("--at-once", type=int, default=4)
     p.set_defaults(fn=cmd_run)

@@ -19,7 +19,7 @@
     <defName>RSW_RimMandrakeAbednedo</defName>
     <label>Abednedo</label>
     <description>Abednedos are a sentient species native to the planet Abednedo in the Colonies region of the Galaxy. Abednedo are humanoid and mammalian, and their face featured dangling mouth tendrils and two fleshy nostrils. They are a common sight in the galaxy, and were found in multiple, contrasting professions.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Abednedo</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Abednedo</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -82,7 +82,7 @@
     <defName>RSW_RimMandrakeAqualish</defName>
     <label>Aqualish</label>
     <description>Aqualish are a species of sentient humanoids from the planet Ando, they are easily identified by their round black eyes and fur. Some members of the species can have four eyes, but it's more common for them to have two.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Aqualish</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Aqualish</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -142,7 +142,7 @@
     <defName>RSW_RimMandrakeBith</defName>
     <label>Bith</label>
     <description>The Bith are a peaceful and intelligent sentient species native to the planet Bith. They have large hairless, domed heads, glassy black eyes and lack eyelids. Bith are often found working as musicians, scientists and engineers. They have very sensitive hearing, being able to separate and isolate sounds around them.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Bith</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Bith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -169,7 +169,7 @@
     <defName>RSW_RimMandrakeBothan</defName>
     <label>Bothan</label>
     <description>Bothans are a species of furry mammalian anthropoids from the planet Bothawui, they have a mixture of features resembling a mix of canine, feline and equine. They are infamous for their spy network.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Bothan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Bothan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -200,7 +200,7 @@
     <defName>RSW_RimMandrakeCathar</defName>
     <label>Cathar</label>
     <description>The Cathar are a species of feline, bipedal humanoids native to Cathar, a planet of savannas and rough uplands. They are known for their loyalty, passion, and temper. Quick and powerful, they are considered great warriors and dedicated, efficient predators.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Cathar</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Cathar</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -236,7 +236,7 @@
     <defName>RSW_RimMandrakeCerean</defName>
     <label>Cerean</label>
     <description>Cereans are a species of sentient mammals hailing from the planet Cerea. They are distinguished by their enlarged conical cranium that contains a binary brain.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Cerean</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Cerean</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -355,7 +355,7 @@
     <defName>RSW_RimMandrakeDathomirian</defName>
     <label>Dathomirian</label>
     <description>Dathomirians are a subspecies of Zabrak from the planet Dathomir, they show a considerable sexual dimorphism with males having horns and colorful skin while females had no horns and pale gray skin tones. Female Dathomirians commonly live as witches known as Nightsisters.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Dathomirian</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Dathomirian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -457,7 +457,7 @@
     <defName>RSW_RimMandrakeDuros</defName>
     <label>Duros</label>
     <description>Duros are a humanoid species common in the galaxy native to the planet Duro. They have smooth blue skin, red eyes and lipless mouths, lacking a nose entirely. They are related to the similar-looking Neimoidian species, having diverged as physically distinct species millenia ago.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Duros</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Duros</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -673,7 +673,7 @@
     <defName>RSW_RimMandrakeGand</defName>
     <label>Gand</label>
     <description>Gand are an insectoid species from the planet Gand, split between a Breathing subspecies and a Non-breathing subspecies that relies on an ammonia-filled encounter suit to survive off-world. Their findsmen track prey and fugitives alike through ritualized, clan-sanctioned hunts. Canon gives the Gand no height or lifespan; the small frame is borrowed from the Defel, another stocky species documented as short, and the shortened lifespan is a game choice with no canon figure.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon8</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gand</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -709,7 +709,7 @@
     <defName>RSW_RimMandrakeGeonosianVariants</defName>
     <label>Geonosian</label>
     <description>A winged semi-insectoid species native to Geonosis, they live in large spire like colonies. Known for their capability for large scale construction.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon8</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Geonosian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -745,7 +745,7 @@
     <defName>RSW_RimMandrakeGungan</defName>
     <label>gungan</label>
     <description>Gungans are an amphibious species native to the planet Naboo, they can live in both water and land, often making their home in underwater cities. Gungans are capable warriors, having strong leg muscles allowing them to jump around with ease, but have a lower intelligence than humans.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Gungan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gungan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -770,7 +770,7 @@
     <defName>RSW_RimMandrakeHerglic</defName>
     <label>Herglic</label>
     <description>Herglics are a hulking species with black skin, a wide mouth and oily eyes. They are a rare sight in the galaxy and can hit like a wrecking ball. Their thick skin allows them to shake off most blunt attacks.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Herglic</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Herglic</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -795,7 +795,7 @@
     <defName>RSW_RimMandrakeHutt</defName>
     <label>Hutt</label>
     <description>Hutts are a massive, slug-like species that can live for a thousand years, hauling their reptilian bulk along on a single muscular tail rather than legs. Patient and calculating, they have used that long lifespan to build some of the galaxy's most enduring criminal empires.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon1</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Hutt</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -842,7 +842,7 @@
     <defName>RSW_RimMandrakeIktotchi</defName>
     <label>Iktotchi</label>
     <description>Iktotchi are a species of near-humans distinguished by two large, curved horns protruding downwards from their heads, with reddish skin tones. Their skin is dense and hardened, making them tough in a fight.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Iktotchi</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Iktotchi</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -892,7 +892,7 @@
     <defName>RSW_RimMandrakeIthorian</defName>
     <label>Ithorian</label>
     <description>Ithorians are a sentient species from the planet Ithor, having two mouths either side of their long necks giving them a deep, rumbling voice. Most Ithorians have a peaceful nature, being pacifistic to such a degree they often exile violent individuals from their homeworld entirely. They lack the ability to speak languages most of the galaxy do, relying on translator devices to communicate with those who do not know their language.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Ithorian</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ithorian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -997,7 +997,7 @@
     <defName>RSW_RimMandrakeKaminoan</defName>
     <label>kaminoan</label>
     <description>Kaminoans are a tall, thin, amphibian species from the aquatic planet Kamino. They specilise in cloning and genetic engineering, to a level few other civilizations have shown to be capable of. Their slender physique and peaceful nature has the unfortunate effect of them being quite weak and easily harmed in a fight.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Kaminoan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kaminoan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1094,7 +1094,7 @@
     <defName>RSW_RimMandrakeKubaz</defName>
     <label>Kubaz</label>
     <description>Kubaz are a dark-skinned, insectivorous species from Kubindi, known for a long sensitive snout and large protruding eyes built for tracking scent and movement other species miss entirely. That same acute sense makes them prized -- and distrusted -- as spies and informants across the underworld.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon6</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kubaz</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1124,7 +1124,7 @@
     <defName>RSW_RimMandrakeLasat</defName>
     <label>Lasat</label>
     <description>Lasat are a tall, fur-covered warrior species native to Lira San who later settled the world of Lasan, prized for their strength, agility and prehensile feet. Nearly wiped out when their adopted homeworld was purged, the survivors carry their honor-bound fighting traditions with them into exile.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon10</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Lasat</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1159,7 +1159,7 @@
     <defName>RSW_RimMandrakeMimbanese</defName>
     <label>Mimbanese</label>
     <description>Mimbanese, also called Mimbanites, are a tribal species native to the swampy, subterranean world of Mimban, expert guerrilla fighters who seem to vanish into its mud and mist at will. Generations of war have made ambush and camouflage second nature to them.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon1</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Mimbanese</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1185,7 +1185,7 @@
     <defName>RSW_RimMandrakeMirialan</defName>
     <label>mirialan</label>
     <description>Mirialans are a near-human species from the planet Mirial. They typically have green or purple skin tones, with geometric markings symbolizing personal achievements. Mirialans do not really differ from humans beyond that.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Mirialan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Mirialan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1222,7 +1222,7 @@
     <defName>RSW_RimMandrakeMonCalamari</defName>
     <label>Mon Calamari</label>
     <description>Mon Calamari are a humanoid aquatic species from the planet Mon Cala, which they share with the Quarren species. They are easily recognised by their large high-domes heads with goggle-like eyes sticking out either side.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_MonCalamari</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_MonCalamari</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1252,7 +1252,7 @@
     <defName>RSW_RimMandrakeMuun</defName>
     <label>Muun</label>
     <description>Tall thin humanoids known for running the InterGalactic Ganking Clan.</description>
-    <iconPath>UI/Icons/Xenotypes/Genie</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Muun</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1343,7 +1343,7 @@
     <defName>RSW_RimMandrakeNeimoidian</defName>
     <label>Neimoidian</label>
     <description>Neimoidians are a humanoid species from the planet Neimoidia, known for their expansive wealth among their colonies. They have smooth noseless faces with mottled green skin tones and large orange eyes.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Neimoidian</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Neimoidian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1378,7 +1378,7 @@
     <defName>RSW_RimMandrakeNelvaanian</defName>
     <label>Nelvaanian</label>
     <description>Nelvaanians are a blue furred race of lupine humanoids distinguishable by their long snouts, sharp, canine-like teeth, and pointed ears. Their fingers possess sharpened claws as well as their feet. Befitting their lupine similarity, they also possess a keen sense of smell and acute hearing</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon10</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nelvaanian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1404,7 +1404,7 @@
     <defName>RSW_RimMandrakeNikto</defName>
     <label>Nikto</label>
     <description>Nikto are a humanoid species from the planet Kintan, they are distinguished by their scaly coarse skin, horns and spikes. Many Nikto them are employed as enforcers through the galaxy and many more make their way as pirate clans.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Nikto</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nikto</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1437,7 +1437,7 @@
     <defName>RSW_RimMandrakeOrtolan</defName>
     <label>Ortolan</label>
     <description>A sentient elephantine species of squad, blue-skinned bipeds with large, floppy ears.</description>
-    <iconPath>UI/Icons/Xenotypes/Pigskin</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ortolan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1463,7 +1463,7 @@
     <defName>RSW_RimMandrakePantoran</defName>
     <label>Pantoran</label>
     <description>Pantorans are a blue skinned near-human species from the moon Pantora, they commonly have golden facial markings distinguishing them from other races. Aside from their appearance they stand out being capable of surviving in lower temperatures than most races.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Pantoran</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Pantoran</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1489,7 +1489,7 @@
     <defName>RSW_RimMandrakePyke</defName>
     <label>Pyke</label>
     <description>Pykes are a species of humanoids from the planet Oba Diah, they're distinguished by their unsettlingly large heads and undersized faces. A criminal organisation in the galaxy known as the Pyke Syndicate is exclusively composed of Pykes, making it a common stereotype to assume that a Pyke can get you some spice.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Pyke</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Pyke</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1522,7 +1522,7 @@
     <defName>RSW_RimMandrakeQuarren</defName>
     <label>Quarren</label>
     <description>Quarren are a humanoid aquatic species from the planet Mon Cala, which they share with the Mon Calamari species. They are easily distinguished by their squid-like appearance.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Quarren</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Quarren</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1547,7 +1547,7 @@
     <defName>RSW_RimMandrakeRakata</defName>
     <label>Rakata</label>
     <description>Rakatans are an amphibious humanoid species from the planet Lehon. According to ancient legend, they were the first to develop hyperspace travel, and used the dark side of the force even in their technology. The long-term use of the dark side corrupted them and led to a collapse of the galaxy spanning empire they had created, while a plague struck the species and almost wiped them out. The remaining population of Rakatans were left incapable of using the force.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Rakata</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Rakata</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1619,7 +1619,7 @@
     <defName>RSW_RimMandrakeSelkath</defName>
     <label>Selkath</label>
     <description>Selkath are a species of aquatic humanoids from the planet Manaan, they're most comfortable underwater and prefer to be immersed in liquid but those away from their homeworld don't often find themselves in a situation they can do so. Most consider the Selkath to be a peaceful and helpful people, due to their devotion to preserving their native oceans and taking care of the ill.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Selkath</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Selkath</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1649,7 +1649,7 @@
     <defName>RSW_RimMandrakeSithKissai</defName>
     <label>Sith Kissai (Red Sith)</label>
     <description>Kissai are a subspecies of the Sith race most notably known for their aptitude in the dark side of the force and function as a caste of dark priests and sorcerers.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Sith</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1680,7 +1680,7 @@
     <defName>RSW_RimMandrakeSithMassassi</defName>
     <label>Sith Massassi (Red Sith)</label>
     <description>Massassi are a subspecies of the Sith race, a similar appearance of distinctive red ridged skin, with facial tendrils. However the similarities stop there, they are much larger, hulking forms, making them formidible warriors. They are known for having been responsible for many temples across the galaxy.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Sith</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1713,7 +1713,7 @@
     <defName>RSW_RimMandrakeSithZ</defName>
     <label>Sith Zuguruk (Red Sith)</label>
     <description>Zuguruk were the caste of engineers within the Sith species known for constructing burial mounds and starships.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Sith</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sith</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1772,7 +1772,7 @@
     <defName>RSW_RimMandrakeSullustan</defName>
     <label>Sullustan</label>
     <description>Sullustans are a species of humanoids from the planet Sullust, experts in manufacturing, scientific and technological development. The majority of the species lives in subterranean cities, with their large eyes being well adapted to the dark.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Sullustan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Sullustan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1801,7 +1801,7 @@
     <defName>RSW_RimMandrakeTaung</defName>
     <label>Taung</label>
     <description>Taung are an ancient, clawed simian species native to Coruscant, renowned for their resilience and a stark warrior code settled through ritual combat. Driven from their homeworld, their descendants would forge the armor and war-mask traditions that became Mandalorian culture.</description>
-    <iconPath>UI/Icons/Xenotypes/Impid</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Taung</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1869,7 +1869,7 @@
     <defName>RSW_RimMandrakeTogruta</defName>
     <label>Togruta</label>
     <description>Togruta are a humanoid species from the planet Shili, they have colorful skin tones with white markings and large horns with fleshy tails coming down from them known as montrals. Their colorful pigments are a helpful camouflage from predators on their homeworld.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Togruta</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Togruta</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1905,7 +1905,7 @@
     <defName>RSW_RimMandrakeTrandoshan</defName>
     <label>Trandoshan</label>
     <description>Trandoshans are a species of reptillian humanoids from the planet Trandosha, widely known as great hunters. They are famously capable of regenerating entire limbs and healing surprisingly fast. They have three fingered hands making it more difficult for them to finely operate equipment. Trandoshans are highly aggressive compared to other races, making them difficult to work with.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Trandoshan</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Trandoshan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -1973,7 +1973,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeTwilek</defName>
     <label>Twi'lek</label>
     <description>Twi'leks are a near-human species from the planet Ryloth, often found throughout the galaxy as slaves, they are considered one of the most common species in the galaxy. Twi'leks are distinguished easily by their colour variety and smooth, patterned lekku. They have a subtle sexual dimorphism in that the males have pointed human ears and females have cone shaped hearing organs instead.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Twilek</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Twilek</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -2108,7 +2108,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeWookiee</defName>
     <label>Wookiee</label>
     <description>Wookiees are a species of tall, hairy humanoids from the planet Kashyyyk, they're known for being strong capable warriors and proficient artists. While their homeworld has a temperate climate, covered in swamps and forests, Wookies are perfectly comfortable in much colder conditions without requiring protective clothing.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Wookiee</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Wookiee</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
@@ -2211,7 +2211,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeZygerrian</defName>
     <label>Zygerrian</label>
     <description>The Zygerrians were a bipedal sentient humanoid species. Feline in appearance, the species possessed strong, angular features and large, pointed ears. Other distinctive features included long fangs that jutted from their jaws and claws that extended from their hands.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Cathar</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Zygerrian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>

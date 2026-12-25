@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Rodian__Head_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Rodian__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted entirely in pure neutral greyscale values, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nA realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, with simplified detail, soft painted edges and an even matte finish; value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes and the same brush size as the skull, as a few simplified shapes each.\n\nThe head of a Rodian: a long domed skull, taller than wide, with lean cheeks, that tapers forward into a heavy, creased, conical snout ending in a small puckered, pursed mouth; pointed ears swept back at the sides, below the stalks; the skin densely pebbled and ridged over the skull, smoother on the snout; a bare scalp.\n\nEYES, the most striking feature: two very large, glossy, solid black, hemispherical domes, by far the darkest part of the head, each with one soft highlight. They are mounted at the far outer sides of the face and stand high on its surface, framed by only a thin, low lid edge under a low, flat brow. In the front view the outer half of each black dome swells out beyond the side edge of the skull, so the distance from eye tip to eye tip is the widest measure of the whole head.\n\nCROWN, identical on every view: two short stalks on top of the head, each ending in a cupped saucer-like dish, rooted at the same moderate distance each side of the midline, the gap between the two cup centres about one third of the skull's width. A single low crest of small fleshy spines runs along the midline between and behind the stalks. The left and right sides of the crown are smooth domed curves textured with low rounded pebbles.\n\nVIEWS of this one head: the front view faces the viewer, both eyes bulging wide past the sides of the skull, snout pointing toward the viewer. The side view is a profile: the near eye is a full black dome bulging forward beyond the brow and the face line above the snout, the snout reaching furthest forward, the two stalks seen one nearly behind the other. The rear view is seen from behind: the back of the domed skull and the ears, the two stalks at the same spacing as in the front view, the same single midline crest, and the outer curve of each black eye dome showing as a small dark crescent beyond each side of the skull, with the face turned away.\n\nA weathered, serious, lifelike adult creature: pebbles and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, CANON_MISS, F_INCONSISTENT, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_own_rodian_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Rodian/Rodian_Head"
+ }
+]

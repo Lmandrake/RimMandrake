@@ -50,6 +50,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
 import species_heads_own  # noqa: E402
 import species_icons  # noqa: E402
+import species_parts  # noqa: E402
 from dump_manifest import dump_db          # noqa: E402
 from game_paths import DEF_DUMP, WORKSHOP  # noqa: E402
 
@@ -1370,8 +1371,6 @@ for _x, (_drops, _adds) in species_heads_own.gene_changes().items():
     OWNER_GENE_REMOVALS.setdefault(_x, []).extend(_drops)
     OWNER_GENE_ADDITIONS.setdefault(_x, []).extend(_adds)
 
-SPECIES_ICONS = species_icons.icon_paths()      # icons made from our own heads (art/species_icons.py)
-
 _SHIPPED_GENES = {}
 
 
@@ -1392,8 +1391,6 @@ def apply_owner_tables(els):
             for g in OWNER_GENE_ADDITIONS.get(dn, ()):
                 if g not in have:
                     ET.SubElement(gl, "li").text = g
-        if dn in SPECIES_ICONS and e.find("iconPath") is not None:
-            e.find("iconPath").text = SPECIES_ICONS[dn]
         nm = e.find("nameMaker")
         if nm is not None and nm.text == NAMER_DROPPED.get(dn):
             e.remove(nm)
@@ -2152,6 +2149,9 @@ def main():
     # rewrite them the same way.
     fix_xenotype_icons(texidx, texhits)
     # ⭐ Every refusal guard above has passed; only now does anything touch disk.
+    for ap in _STAGED:         # our own parts and icons take the place of the donors' (art/species_parts.py, species_icons.py)
+        if ap.endswith(".xml"):
+            _STAGED[ap] = species_icons.point_all(species_parts.wire_text(_STAGED[ap]))
     if "--check" in sys.argv:
         # Compare-only: report what WOULD change and write nothing (the selftest's mode).
         changed = [ap for ap, t in sorted(_STAGED.items())

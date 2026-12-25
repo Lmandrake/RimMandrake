@@ -16,7 +16,7 @@
     <defName>RSW_AbednedoHead</defName>
     <label>abednedo head</label>
     <description>Carriers of this gene have the Abednedo racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_AbednedoHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_AbednedoHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -100,7 +100,7 @@
     <defName>RSW_AqualishHead</defName>
     <label>aqualish head</label>
     <description>Carriers of this gene have the Aqualish racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_AqualishHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_AqualishHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -323,7 +323,7 @@
     <defName>RSW_BithHead</defName>
     <label>bith head</label>
     <description>Carriers of this gene have the Bith racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_BithHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_BithHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -516,7 +516,7 @@
     <defName>RSW_BothanHead</defName>
     <label>bothan head</label>
     <description>Carriers of this gene have the Bothan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_BothanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_BothanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -634,7 +634,7 @@
     <defName>RSW_CatharHead</defName>
     <label>cathar head</label>
     <description>Carriers of this gene have the Cathar racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_CatharHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_CatharHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -654,7 +654,7 @@
     <defName>RSW_ZygerrianHead</defName>
     <label>zygerrian head</label>
     <description>Carriers of this gene have the Zygerrian racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_CatharHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_ZygerrianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -674,7 +674,7 @@
     <defName>RSW_CereanHead</defName>
     <label>cerean head</label>
     <description>Carriers of this gene have the Cerean racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_CereanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_CereanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <exclusionTags>
@@ -730,7 +730,7 @@
     <defName>RSW_DathomirianHead</defName>
     <label>dathomirian head</label>
     <description>Carriers of this gene have the Dathomirian racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_DathomirianHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_DathomirianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -802,7 +802,7 @@
     <defName>RSW_DurosHead</defName>
     <label>duros head</label>
     <description>Carriers of this gene have the Duros racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_DurosHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_DurosHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -1979,7 +1979,7 @@
     <defName>RSW_GeonosianHead</defName>
     <label>geonosian head</label>
     <description>Carriers of this gene have the Geonosian racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_GeonosianHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_GeonosianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2043,7 +2043,7 @@
     <defName>RSW_GunganHead</defName>
     <label>gungan head</label>
     <description>Carriers of this gene have the Gungan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_GunganHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_GunganHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2209,7 +2209,7 @@
     <defName>RSW_Head_Bone</defName>
     <label>bone head</label>
     <description>Carriers of this gene have intimidating  facial bone protrusions.</description>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_SovSithHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_SithHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_HeavyBoneNormal</li>
       <li>RSW_Female_HeavyBoneNormal</li>
@@ -2261,7 +2261,7 @@
     <description>Carriers of this gene have wide, chitinous insectoid heads with big bug eyes and a beak.</description>
     <displayOrderInCategory>798</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_GandHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_GandHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_GandHead</li>
     </forcedHeadTypes>
@@ -2325,8 +2325,7 @@
     <description>Carriers of this gene have enlarged, widened jaws.</description>
     <displayOrderInCategory>784</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_Fathead</iconPath>
-    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_HuttHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_Fathead</li>
       <li>RSW_Female_Fathead</li>
@@ -2355,7 +2354,7 @@
     <description>Carriers of this gene have long, tapered, anteater-like mouths.</description>
     <displayOrderInCategory>791</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_JawKubaz</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KubazHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_Kubaz</li>
       <li>RSW_Female_Kubaz</li>
@@ -2367,7 +2366,7 @@
     <description>Carriers of this gene have an enlarged, egg-shaped forehead.</description>
     <displayOrderInCategory>781</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_Egghead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_MuunHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_Egghead</li>
       <li>RSW_Female_Egghead</li>
@@ -2391,7 +2390,7 @@
     <description>Carriers of this gene have elongated, fishy heads.</description>
     <displayOrderInCategory>796</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_SelkathHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_SelkathHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_SelkathHead</li>
       <li>RSW_Female_SelkathHead</li>
@@ -2429,7 +2428,7 @@
     <description>Carriers of this gene have hard, pointy, carapace-like extrusions on their faces.</description>
     <displayOrderInCategory>795</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_TaungHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_TaungHead</iconPath>
     <forcedHeadTypes>
       <li>RSW_Male_TaungHead</li>
       <li>RSW_Female_TaungHead</li>
@@ -2724,7 +2723,7 @@
     <defName>RSW_HerglicHead</defName>
     <label>herglic head</label>
     <description>Carriers of this gene have the Herglic racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_HerglicHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_HerglicHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2743,7 +2742,7 @@
     <defName>RSW_IktotchiHead</defName>
     <label>iktotchi head</label>
     <description>Carriers of this gene have the Iktotchi racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_IktotchiHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_IktotchiHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2763,7 +2762,7 @@
     <defName>RSW_IthorianHead</defName>
     <label>ithorian head</label>
     <description>Carriers of this gene have the Ithorian racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_IthorianHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_IthorianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2782,7 +2781,7 @@
     <defName>RSW_KaminoanHead</defName>
     <label>kaminoan head</label>
     <description>Carriers of this gene have the Kaminoan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_KaminoanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KaminoanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2869,7 +2868,7 @@
     <defName>RSW_MirialanHead</defName>
     <label>mirialan head</label>
     <description>Carriers of this gene have the Mirialan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_MirialanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_MirialanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2893,7 +2892,7 @@
     <defName>RSW_MonCalamariHead</defName>
     <label>mon calamari head</label>
     <description>Carriers of this gene have the Mon Calamari racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_MonCalamariHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_MonCalamariHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -2945,7 +2944,7 @@
     <defName>RSW_NiktoHead</defName>
     <label>nikto head</label>
     <description>Carriers of this gene have the Nikto racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_NiktoHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_NiktoHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3094,7 +3093,7 @@
     <defName>RSW_PantoranHead</defName>
     <label>pantoran head</label>
     <description>Carriers of this gene have the Pantoran racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_PantoranHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_PantoranHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3130,7 +3129,7 @@
     <defName>RSW_PykeHead</defName>
     <label>pyke head</label>
     <description>Carriers of this gene have the Pyke racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_PykeHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_PykeHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3149,7 +3148,7 @@
     <defName>RSW_QuarrenHead</defName>
     <label>quarren head</label>
     <description>Carriers of this gene have the Quarren racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_QuarrenHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_QuarrenHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3168,7 +3167,7 @@
     <defName>RSW_RakatanHead</defName>
     <label>rakatan head</label>
     <description>Carriers of this gene have the Rakatan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_RakatanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_RakataHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3504,7 +3503,7 @@
     <defName>RSW_SullustanHead</defName>
     <label>sullustan head</label>
     <description>Carriers of this gene have the Sullustan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_SullustanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_SullustanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3570,7 +3569,7 @@
     <defName>RSW_TogrutaHead</defName>
     <label>togruta head</label>
     <description>Carriers of this gene have the Togruta racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_TogrutaHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_TogrutaHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3596,7 +3595,7 @@
     <defName>RSW_TogrutaMontrals</defName>
     <label>togruta montrals</label>
     <description>Carriers of this gene grow large hollow horns that cover the majority of the head, with soft fleshy tails extending below the head.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_Montrals</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_Montrals</iconPath>
     <displayOrderInCategory>9500</displayOrderInCategory>
     <renderNodeProperties>
       <li>
@@ -3620,7 +3619,7 @@
     <defName>RSW_TrandoshanHead</defName>
     <label>trandoshan head</label>
     <description>Carriers of this gene have the Trandoshan racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_TrandoshanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_TrandoshanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3639,7 +3638,7 @@
     <defName>RSW_TwilekHead</defName>
     <label>twi'lek head</label>
     <description>Carriers of this gene have the Twi'lek racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_Lekku</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_TwilekHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -3661,7 +3660,7 @@
     <defName>RSW_WookieeHead</defName>
     <label>wookiee head</label>
     <description>Carriers of this gene have the Wookiee racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_WookieeHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_WookieeHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -4107,7 +4106,7 @@
     <defName>RSW_LasatHead</defName>
     <label>lasat head</label>
     <description>Carriers of this gene have the Lasat racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_CatharHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_LasatHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -4130,7 +4129,7 @@
     <defName>RSW_MimbaneseHead</defName>
     <label>mimbanese head</label>
     <description>Carriers of this gene have the Mimbanese racial head type.</description>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_SovDevHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_MimbaneseHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -4149,7 +4148,7 @@
     <defName>RSW_NelvaanianHead</defName>
     <label>nelvaanian head</label>
     <description>Carriers of this gene have the Nelvaanian racial head type.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/GeneIcons/Gene_BothanHead</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_NelvaanianHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>
@@ -4172,7 +4171,7 @@
     <defName>RSW_OrtolanHead</defName>
     <label>ortolan head</label>
     <description>Carriers of this gene have the Ortolan racial head type.</description>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_JawKubaz</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_OrtolanHead</iconPath>
     <biostatCpx>1</biostatCpx>
     <biostatMet>0</biostatMet>
     <forcedHeadTypes>

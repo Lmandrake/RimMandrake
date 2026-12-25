@@ -5,6 +5,8 @@
     species_icons.py install [--dry-run]     art.py install of each icon that differs from the shipped one, and point the defs at it
 
 A xenotype icon is the head from the front, a head-gene icon the same head from the side, both in a skin colour the species has.
+A body part's gene shows the part itself, a frame gene our wooden figure beside a normal one, a lifespan gene our hourglass with
+its years; the other gene signs are drawn (species_parts.py SIGNS) and the genes point at them.
 Before this 46 species shared 12 generic signs, or wore another author's flat outlined picture."""
 from __future__ import annotations
 
@@ -39,7 +41,7 @@ HEADS = {
     "Gand": (None, BROWN, "RSW_Head_gand", ("Gand",)),
     "Geonosian": (None, BROWN, "RSW_GeonosianHead", ("GeonosianVariants",)),
     "Gungan": (None, (178, 146, 96), "RSW_GunganHead", ("Gungan",)),
-    "Herglic": (None, (110, 116, 124), "RSW_HerglicHead", ("Herglic",)),
+    "Herglic": (None, (176, 186, 198), "RSW_HerglicHead", ("Herglic",)),
     "Hutt": (None, (169, 168, 96), "RSW_Head_hutt", ("Hutt",)),
     "Iktotchi": (None, (200, 96, 86), "RSW_IktotchiHead", ("Iktotchi",)),
     "Ithorian": (None, BROWN, "RSW_IthorianHead", ("Ithorian",)),
@@ -70,6 +72,25 @@ HEADS = {
 }
 # a layer the head is never seen without: its picture (without the facing), drawn over the head with the same colour or its own
 OVER = {"Togruta": ("RimMandrakeSW/OR/OuterRim/Genes/Headbone/Montrals", None), "Dathomirian": ("RimMandrakeSW/Parts/Horns/Horns_Crown", (232, 218, 190))}
+
+SIGN = "RimMandrakeSW/Parts/Signs/{}"
+# gene: the drawn sign it shows as it is
+SIGN_OF = {"RSW_AbilityGene_inkspray": "Ink", "RSW_GS_Primitive": "Primitive", "RSW_statgene_PsyHarmonize": "Harmony", "RSW_statgene_metabolismcheat": "Stomach",
+           "RSW_statgene_predator": "Predator", "RSW_Body_gaunt": "Gaunt", "RSW_Beard_Chops": "Sideburns", "RSW_Eyes_HugeRed": "Redeye",
+           "RSW_Eyes_HugeYellow": "Yelloweye", "VRE_ShortPregnancy": "Pregnancy", "RSW_UnderdevelopedTeeth": "Teeth", "RSW_SurvivalInstinctHigh": "Survival",
+           "RSW_TableResistance": "Table", "RSW_Stinky": "Stinky", "RSW_FrailSkin": "Frail"}
+# gene: (icon name, the picture of the part it gives, the colour the game would tint it, or None for a picture in its own colours)
+PART_OF = {"RSW_TogrutaMontrals": ("Montrals", OVER["Togruta"][0] + "_south", (225, 170, 140)),
+           "RSW_ZabrakHornsMale": ("DathomirianHorns", "RimMandrakeSW/Parts/Horns/Horns_Crown_south", (232, 218, 190)),
+           "RSW_Beard_chintendril": ("FeedingCords", "RimMandrakeSW/Parts/Anzati/Cords_south", (222, 190, 150)),
+           "RSW_BodyAttachment_falleen": ("RidgedSpine", "RimMandrakeSW/Parts/Spine/Spine_Male_east", SAGE),
+           "RSW_Tail_hutt": ("HuttTail", "RimMandrakeSW/Parts/Hutt/Tail_east", (169, 168, 96)),
+           "RSW_HeadAttachment_gandmask": ("GandMask", "RimMandrakeSW/Parts/Masks/Gand_Tube_south", None),
+           "RSW_HeadAttachment_kaleeshmask": ("KaleeshMask", "RimMandrakeSW/Parts/Masks/Kaleesh_Split_south", None),
+           "RSW_HeadAttachment_keldormask": ("KelDorMask", "RimMandrakeSW/Parts/Masks/KelDor_Item", None)}
+NORMAL = 0.62           # the height of a normal frame in its icon
+FRAMES = {"smaller": 0.36, "small": 0.48, "big": 0.76, "bigger": 0.88, "biggest": 1.0}
+YEARS = {"half": 60, "double": 200, "quad": 400, "nine": 900}       # the years that each gene's label names
 
 
 def head_stems() -> dict:
@@ -113,6 +134,69 @@ def icon(stem: str, colour, view: str, over=None):
     return out
 
 
+def ours(path: str):
+    """A part or sign of ours, installed or only built, or None."""
+    from PIL import Image
+    import species_parts
+    p = next((r / f"{path}.png" for r in (O.TEX, species_parts.data() / "parts") if (r / f"{path}.png").is_file()), None)
+    return Image.open(p).convert("RGBA") if p else None
+
+
+def drawn(im):
+    return im.crop(im.getchannel("A").point(lambda v: 255 if v > 30 else 0).getbbox())
+
+
+def frame_icon(figure, scale: float):
+    """Our figure at the size the gene gives, before a dim one of normal size, both on one ground line."""
+    from PIL import Image
+    room, fig, out = SIZE - 2 * MARGIN, drawn(figure), Image.new("RGBA", (SIZE, SIZE))
+    for s, dim, side in ((NORMAL, 0.42, 1), (scale, 1.0, -1)):
+        h = round(room * s)
+        im = fig.convert("RGBa").resize((max(1, round(fig.width * h / fig.height)), h), Image.LANCZOS).convert("RGBA")
+        r, g, b, al = im.split()
+        im = Image.merge("RGBA", (*(c.point(lambda v, d=dim: round(v * d)) for c in (r, g, b)), al))
+        x = SIZE - MARGIN - im.width if side > 0 else MARGIN
+        out.alpha_composite(im, (min(max(0, x), SIZE - im.width), SIZE - MARGIN - h))
+    return out
+
+
+def years_icon(glass, years: int):
+    """Our hourglass with the years of the gene before it."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = drawn(glass)
+    f = (SIZE - 2 * MARGIN) / max(im.size)
+    im = im.convert("RGBa").resize((round(im.width * f), round(im.height * f)), Image.LANCZOS).convert("RGBA")
+    out = Image.new("RGBA", (SIZE, SIZE))
+    out.alpha_composite(im, ((SIZE - im.width) // 2, (SIZE - im.height) // 2))
+    ImageDraw.Draw(out).text((SIZE // 2, SIZE - 6), str(years), font=ImageFont.load_default(size=50), anchor="ms", fill=(246, 236, 212, 255),
+                             stroke_width=5, stroke_fill=(38, 32, 28, 255))
+    return out
+
+
+def gene_signs() -> list[tuple]:
+    """The rows of `every` for the genes that are not a head: what can be made of the parts and signs that stand now."""
+    import species_parts
+    from species_lineup import tinted
+    out = []
+    for gene, (name, path, colour) in PART_OF.items():
+        if (im := ours(path)) is not None:
+            out.append((name, species_parts.squared(tinted(im, colour) if colour else im, SIZE), f"{GENE_DIR}/Gene_{name}", [], gene))
+    if (fig := ours(SIGN.format("Figure"))) is not None:
+        out += [(k, frame_icon(fig, s), f"{GENE_DIR}/Gene_Frame{k.title()}", [], f"RSW_BodySizeGene_{k}") for k, s in FRAMES.items()]
+    if (glass := ours(SIGN.format("Hourglass"))) is not None:
+        out += [(f"{y} years", years_icon(glass, y), f"{GENE_DIR}/Gene_Lifespan{y}", [], f"RSW_lifespan_{k}") for k, y in YEARS.items()]
+    return out
+
+
+def gene_paths() -> dict:
+    """{gene: our icon path} of every gene whose icon is installed."""
+    want = {**{g: f"Gene_{sp}Head" for sp, (_, _, g, _) in HEADS.items() if g}, **{O.gene_name(sp): f"Gene_{sp}Head" for sp in O.OWN},
+            **{g: f"Gene_{n}" for g, (n, *_) in PART_OF.items()}, **{f"RSW_BodySizeGene_{k}": f"Gene_Frame{k.title()}" for k in FRAMES},
+            **{f"RSW_lifespan_{k}": f"Gene_Lifespan{y}" for k, y in YEARS.items()}}
+    every_one = {**{g: f"{GENE_DIR}/{n}" for g, n in want.items()}, **{g: SIGN.format(s) for g, s in SIGN_OF.items()}}
+    return {g: p for g, p in every_one.items() if (O.TEX / f"{p}.png").is_file()}
+
+
 def every() -> list[tuple[str, object, str, list, str | None]]:
     """(species, icon image, icon path, [xenotype defNames], gene defName or None) of every icon that can be made now."""
     stems, out = head_stems(), []
@@ -130,7 +214,7 @@ def every() -> list[tuple[str, object, str, list, str | None]]:
             v = next(iter(o["heads"]))
             out.append((sp, icon(O.tex(sp, v), TINT[sp], "south"), f"{XENO_DIR}/Xeno_{sp}", list(o["xenotypes"]), None))
             out.append((sp, icon(O.tex(sp, v), TINT[sp], "east"), f"{GENE_DIR}/Gene_{sp}Head", [], O.gene_name(sp)))
-    return out
+    return out + gene_signs()
 
 
 def point(text: str, tag: str, name: str, path: str) -> str:
@@ -142,6 +226,7 @@ def point(text: str, tag: str, name: str, path: str) -> str:
     new = re.sub(r"<iconPath>[^<]*</iconPath>", f"<iconPath>{path}</iconPath>", b, count=1)
     if "<iconPath>" not in b:
         new = b.replace("</description>", f"</description>\n    <iconPath>{path}</iconPath>", 1)
+    new = re.sub(r"\s*<iconColor>[^<]*</iconColor>", "", new)       # our icon has its colours; the donor's sign was white and tinted
     return text[:m.start()] + new + text[m.end():]
 
 
@@ -149,6 +234,15 @@ def icon_paths() -> dict:
     """{xenotype defName: icon path} of every installed species icon, for gen_races_mod.py: a re-run keeps them."""
     want = {**{X + x: sp for sp, (*_, xenos) in HEADS.items() for x in xenos}, **{x: sp for sp, o in O.OWN.items() for x in o["xenotypes"]}}
     return {x: f"{XENO_DIR}/Xeno_{sp}" for x, sp in want.items() if (O.TEX / f"{XENO_DIR}/Xeno_{sp}.png").is_file()}
+
+
+def point_all(text: str) -> str:
+    """Def text whose species and head genes show their installed icons (for gen_races_mod.py)."""
+    for x, path in icon_paths().items():
+        text = point(text, "XenotypeDef", x, path) if f">{x}<" in text else text
+    for g, path in gene_paths().items():
+        text = point(text, "GeneDef", g, path) if f">{g}</defName>" in text else text
+    return text
 
 
 def cmd_build(a) -> int:
@@ -188,23 +282,19 @@ def cmd_install(a) -> int:
         f = stage / f"{Path(path).name}.png"
         f.parent.mkdir(parents=True, exist_ok=True)
         im.save(f)
-        r = subprocess.run([sys.executable, "src/RimMandrake/Utils/art/art.py", "install", "StarWarsRaces", f"{path}.png", "--file", str(f), "--why",
-                            f"made by species_icons.py from our own painted {sp} head"], cwd=O.REPO, capture_output=True, text=True,
+        r = subprocess.run([sys.executable, "src/RimMandrake/Utils/art/art.py", "install", "StarWarsRaces", f"{path}.png", "--file", str(f), "--reason",
+                            "script:src/RimMandrake/Utils/art/species_icons.py", "--why", f"cut from our own painted {sp} head"], cwd=O.REPO, capture_output=True, text=True,
                            timeout=600)       # hang guard: about 5 s each
         if r.returncode:
             print(path, "rc", r.returncode, (r.stdout + r.stderr).strip()[-200:])
             bad += 1
         f.unlink(missing_ok=True)
-    print(f"{n} icon(s) {'to install' if a.dry_run else 'installed'}, {bad} failed")
+    print(f"{n} icon(s) to install" if a.dry_run else f"{n - bad} icon(s) installed, {bad} failed")
     if bad or a.dry_run:
         return 1 if bad else 0
     for f in sorted(O.REPO.glob("src/RimStarWars/*/Defs/**/*.xml")):
-        t = new = f.read_text(encoding="utf-8")
-        for sp, im, path, xenos, gene in rows:
-            for x in xenos:
-                new = point(new, "XenotypeDef", x, path) if f">{x}<" in new else new
-            if gene and f">{gene}</defName>" in new:
-                new = point(new, "GeneDef", gene, path)
+        t = f.read_text(encoding="utf-8")
+        new = point_all(t)
         if new != t:
             f.write_text(new, encoding="utf-8")
             print("points at our icons:", f.relative_to(O.REPO))

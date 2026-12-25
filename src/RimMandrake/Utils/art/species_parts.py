@@ -5,6 +5,7 @@ outlined picture until now: the horn crowns of Dathomirian men, the Hutt tail, t
     species_parts.py file --round N [PART...] [--fix "text"]     queue the drawings (art queue on Archmagi)
     species_parts.py status|fetch --round N [PART...]
     species_parts.py build [PART=N ...]     cut, fit and lay them out -> DATA/parts/<texture path>.png, and look sheets
+    species_parts.py wire [--dry-run]       the defs draw every part whose pictures are installed
     species_parts.py install PART --why "..."     art.py install of a part's built pictures
 
 A horn crown is an EDIT of the finished Dathomirian head with its skin turned magenta (the mannequin of human_heads.py), so it
@@ -95,16 +96,75 @@ DRAWN = {
                  "wide as a barrel and is cut off where it joins the body, it comes down towards the viewer, bends once to the left and tapers to a "
                  "blunt tip at the bottom; thick, wrinkled, leathery hide with deep soft folds across it.",
 }
+# Anzati wear a human face; the two feeding cords beside the nose are what marks them. Drawn on our own human head, in skin grey.
+CORDS = {
+    "anzati_cords": dict(
+        south="two thick, smooth, fleshy cords, one on each side of the nose: each grows from a small swelling in the cheek close beside the nostril, curls outward and "
+              "hangs down past the corner of the mouth to just below the jaw, with a blunt, slightly knobbed tip. The mouth, the eyes and the chin stay free.",
+        east="one thick, smooth, fleshy cord: it grows from a small swelling in the cheek close beside the nostril, curls backward and hangs down over the cheek to just "
+             "below the jaw, with a blunt, slightly knobbed tip. The mouth, the eye and the chin stay free."),
+}
+CORD_BASE = "human_man_drifter_v1"
+# The gene signs that no part of ours can make; every other sign is cut from a part or a head by species_icons.py.
+SIGN = (" One game icon, a single object in the middle of the square canvas that fills most of it, seen plainly from the front, readable at 24 pixels on "
+        "a dark panel. A hand-painted oil illustration in the manner of RimWorld art: broad matte painted planes, a few big shapes, light clearly brighter than a dark "
+        "grey panel, soft painted edges, no outline, no text, no frame, no glow. Everything else is empty and transparent.")
+SIGNS = {
+    "sign_ink": "A burst of dark violet ink in water: one thick curling cloud with a few big round drops flying from its tip, with paler violet lights on it so that it stands out from black.",
+    "sign_primitive": "A stone hand axe: a chipped, pale flint blade bound with leather cord to a short, crooked wooden handle.",
+    "sign_harmony": "Two calm human face masks of pale clay, one a little behind the other and turned to each other, joined by three soft curved bands of pale blue between their foreheads.",
+    "sign_stomach": "A healthy stomach organ, rosy brown and plump, with the short pipe above and below, and a few grains of golden corn in front of it.",
+    "sign_predator": "Three long, curved, ivory claws of a beast's paw, side by side, strikingly sharp, with a little dark fur at their roots.",
+    "sign_hourglass": "An hourglass of dark brass and thick clear glass with pale golden sand, half run through.",
+    "sign_figure": "A small standing figure of a plain person carved from pale wood, whole from head to feet, seen from the front, broad and simple like a game piece, its arms at its sides.",
+    "sign_gaunt": "A small standing figure of a starved, very thin, long-limbed person carved from pale grey wood, whole from head to feet, seen from the front, with the ribs showing and a hollow belly.",
+    "sign_sideburns": "The lower half of a man's face in warm brown skin, from the nose to the chin, seen from the front: two thick, bushy, rust-brown sideburns run down both cheeks to the jaw; the chin and the upper lip are clean-shaven.",
+    "sign_redeye": "One huge, round, bulging eyeball, deep solid red from edge to edge, with a small dark slit pupil and one soft matte highlight, held by two folds of blue-grey skin above and below it.",
+    "sign_yelloweye": "One huge, round eyeball, solid amber yellow from edge to edge, with one soft matte highlight, seen in the dark opening of a coarse brown cloth hood.",
+    "sign_pregnancy": "A small bundled newborn, wrapped whole in coarse brown cloth, its sleeping face hidden in a small hood, with a small brass pocket watch lying against the bundle.",
+    "sign_teeth": "A lower jaw bone of pale ivory, seen from the front and a little above, with only four small, blunt, uneven, widely spaced stub teeth in it.",
+    "sign_survival": "A coarse brown cloth hood, empty, dark inside, turned as if to run, with one small hand in a wrapped cloth glove raised beside it as a warning.",
+    "sign_table": "A dented tin plate with a piece of flat bread and a spoon, lying on a patch of bare sand with a few pebbles round it.",
+    "sign_stinky": "An old, stained, coarse brown rag robe rolled in a heap, with three curling wisps of dull yellow-green vapour that rise from it.",
+    "sign_frail": "A bare forearm and hand of pale, thin, papery skin, palm down, with three fine red cracks across the back of the hand and one small bandage of cloth round the wrist.",
+    "item_keldor_mask": "The breathing mask of a Kel Dor lying alone, empty, seen from the front and a little above: a rigid tan and bone-coloured face plate with two dark, "
+                        "angular goggle lenses, a short ribbed snout filter in the middle and a small flared flange at each side.",
+}
 OR_HORN = "RimMandrakeSW/Parts/Horns/Horns_{}"
 SPINE = "RimMandrakeSW/Parts/Spine/Spine_{}"
 TAIL = "RimMandrakeSW/Parts/Hutt/Tail"
+MASK = "RimMandrakeSW/Parts/Masks/{}"
+CORD = "RimMandrakeSW/Parts/Anzati/Cords"
+MASK_NAME = {"mask_gand_tube": "Gand_Tube", "mask_gand_harness": "Gand_Harness", "mask_kaleesh_plain": "Kaleesh_Plain", "mask_kaleesh_split": "Kaleesh_Split",
+             "mask_kaleesh_eye": "Kaleesh_Eye"}
+OLD, OLD_HORN = "RimMandrakeSW/SWX/Pawn/", "RimMandrakeSW/OR/OuterRim/Genes/Headbone/Zabrak"
+# the donor's path -> ours; five horn crowns become three, seven bone masks three, three Gand masks two (a repeated line goes)
+SWAP = {
+    **{f"{OLD_HORN}{i}": OR_HORN.format(n) for i, n in enumerate(("Crown", "Tall", "Sparse", "Crown", "Tall"))},
+    **{f"{OLD}BodyAttachments/falleen/ridgedspine_{b}": f"RimMandrakeSW/Parts/Spine/Spine_{b.title()}" for b in ("thin", "female", "male", "hulk", "fat")},
+    f"{OLD}BodyAttachments/hutt/bp_fat": TAIL,
+    f"{OLD}HeadAttachments/feeorin/chintendril": CORD,
+    f"{OLD}HeadAttachments/gand/mask_yuun": MASK.format("Gand_Tube"),
+    f"{OLD}HeadAttachments/gand/mask_KotOR2": MASK.format("Gand_Harness"),
+    f"{OLD}HeadAttachments/gand/mask_Zuckuss": MASK.format("Gand_Harness"),
+    f"{OLD}HeadAttachments/gand/gand_mask_item": MASK.format("Gand_Item"),
+    f"{OLD}HeadAttachments/keldor/keldor_mask_item": MASK.format("KelDor_Item"),
+    f"{OLD}HeadAttachments/kaleesh/kaleesh_mask_item": MASK.format("Kaleesh_Item"),
+    **{f"{OLD}HeadAttachments/kaleesh/mask_{n}": MASK.format(m) for n, m in (
+        ("xalek", "Kaleesh_Plain"), ("qymaen", "Kaleesh_Split"), ("ronderu", "Kaleesh_Eye"), ("saes", "Kaleesh_Plain"), ("kaleesh1", "Kaleesh_Eye"),
+        ("kaleesh2", "Kaleesh_Split"), ("kaleesh3", "Kaleesh_Plain"))},
+    "RimMandrakeSW/SWX/UI/Icons/Ability_InkSpray": "RimMandrakeSW/Parts/Signs/Ink",
+}
+BONE_RGB = "(232, 218, 190)"
 BODIES = ("Male", "Female", "Thin", "Fat", "Hulk")
 VIEWS = ("south", "east", "north")
 GROUPS = {"horns": tuple(HORNS), "gand": ("mask_gand_tube", "mask_gand_harness"),
-          "kaleesh": ("mask_kaleesh_plain", "mask_kaleesh_split", "mask_kaleesh_eye"), "spine": ("spine_side", "spine_back"), "tail": ("tail_side", "tail_back")}
+          "kaleesh": ("mask_kaleesh_plain", "mask_kaleesh_split", "mask_kaleesh_eye"), "spine": ("spine_side", "spine_back"), "tail": ("tail_side", "tail_back"), "signs": tuple(SIGNS), "anzati": tuple(CORDS)}
 
 
 def jobs(part: str, rnd: int) -> list[str]:
+    if part in CORDS:
+        return [f"swpart_{part}_v{rnd}_{v}" for v in CORDS[part]]
     return [f"swpart_{part}_v{rnd}_{v}" for v in VIEWS] if part in HORNS or part in MASKS else [f"swpart_{part}_v{rnd}"]
 
 
@@ -122,6 +182,12 @@ def rows(part: str, rnd: int, fix: str = "") -> list[dict]:
         head, hr = MASK_BASE[part]
         return [dict(base, id=j, derive_from=f"sphead_{head}_v{hr}_{v}", prompt=MASK_ASK.format(text=MASKS[part][v]) + HH.VIEW_TEXT[v] + tail)
                 for j, v in zip(jobs(part, rnd), VIEWS)]
+    if part in CORDS:
+        return [dict(base, id=j, derive_from=f"{CORD_BASE}_{v}", prompt=HH.MANNEQUIN.format(
+            what="two cords", it="the cords", text=text, rules="Only the cords, in broad simple shapes.", tint="skin") + " " + HH.VIEW_TEXT[v] + tail)
+            for j, (v, text) in zip(jobs(part, rnd), CORDS[part].items())]
+    if part in SIGNS:
+        return [dict(base, id=jobs(part, rnd)[0], canvas_w=256, canvas_h=256, drawsize=1.0, prompt=SIGNS[part] + SIGN + tail)]
     return [dict(base, id=jobs(part, rnd)[0], prompt=DRAWN[part] + PAINT + tail)]
 
 
@@ -132,7 +198,7 @@ def data() -> Path:
 
 
 def wanted(names) -> list[str]:
-    every = [*HORNS, *DRAWN, *MASKS]
+    every = [*HORNS, *DRAWN, *MASKS, *SIGNS, *CORDS]
     out = [p for n in (names or [*HORNS, *DRAWN, *GROUPS["gand"]]) for p in GROUPS.get(n, (n,))]
     if bad := [p for p in out if p not in every]:
         raise SystemExit(f"unknown part(s) {bad}: {every}")
@@ -145,7 +211,7 @@ def restore_masters(rr: list[dict]) -> str:
     r = SH.remote(f"cd {SH.REMOTE_QUEUE}/_artsrc && for i in {' '.join(want)}; do [ -f $i/$i.png ] || echo $i; done") if want else None
     gone = r.stdout.split() if r else []
     for i in gone:
-        here = SH.data() / "renders" / f"{i}.png"
+        here = (HH.data() if i.startswith("human_") else SH.data()) / "renders" / f"{i}.png"
         if not here.is_file():
             raise SystemExit(f"{i}: its picture is neither in the queue nor here: nothing filed")
         # hang guard: one 512 px picture over ssh
@@ -303,14 +369,43 @@ def tail(im, view: str):
     return out
 
 
-def horns(part: str, rnd: int) -> dict:
+def unmix_colour(im):
+    """(layer in its own colours, mannequin alpha): HH.unmix for a mask, which is not tinted. Nothing in a mask is violet, so what
+    red and blue have over green is the magenta; the paint under it is what is left."""
+    import numpy as np
     from PIL import Image
-    head, hr = HORN_BASE
-    raw = {v: SH.data() / "renders" / f"sphead_{head}_v{hr}_{v}.png" for v in VIEWS}
+    a = np.asarray(im.convert("RGBA")).astype(float)
+    k = np.clip((np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) / 255.0, 0, 1)
+    k = np.clip((k - 0.08) / (0.90 - 0.08), 0, 1)
+    keep = 1 - k
+    rgb = np.clip((a[..., :3] - k[..., None] * np.array(HH.KEY_RGB, float)) / np.maximum(keep, 0.05)[..., None], 0, 255)
+    # on a soft edge the rest of the magenta still shows: take its red and blue down to what the green allows
+    edge = (k > 0.02)[..., None]
+    cap = rgb[..., 1:2] * 1.6 + 24
+    rgb = np.where(edge, np.minimum(rgb, cap), rgb)
+    la = a[..., 3] * keep
+    la[la < SH.HAZE] = 0
+    return (Image.fromarray(np.dstack([rgb, la]).round().astype("uint8"), "RGBA"),
+            Image.fromarray((a[..., 3] * k).round().astype("uint8"), "L"))
+
+
+def base_of(part: str) -> str:
+    """The job name, without its view, of the head that the layer is drawn on."""
+    if part in CORDS:
+        return CORD_BASE
+    head, hr = MASK_BASE.get(part, HORN_BASE)
+    return f"sphead_{head}_v{hr}"
+
+
+def layers(part: str, rnd: int) -> dict:
+    """{view: the layer cut from its mannequin and moved with its head to the vanilla skull}."""
+    from PIL import Image
+    root = HH.data() if part in CORDS else SH.data()
+    raw = {v: root / "renders" / f"{base_of(part)}_{v}.png" for v in VIEWS}
     moves = HH.head_moves(raw)
     out = {}
-    for v, j in zip(VIEWS, jobs(part, rnd)):
-        layer, man = HH.unmix(Image.open(data() / "renders" / f"{j}.png"))
+    for v, j in zip(CORDS.get(part, VIEWS), jobs(part, rnd)):
+        layer, man = (unmix_colour if part in MASKS else HH.unmix)(Image.open(data() / "renders" / f"{j}.png"))
         h = Image.open(raw[v]).convert("RGBA")
         if layer.size != h.size:
             layer, man = layer.resize(h.size, Image.LANCZOS), man.resize(h.size, Image.LANCZOS)
@@ -335,14 +430,82 @@ def lift(ims: dict) -> dict:
     return out
 
 
+def squared(im, size: int):
+    """What is drawn, in the middle of a square with a small margin."""
+    from PIL import Image
+    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 30 else 0).getbbox())
+    f = size * 0.92 / max(im.size)
+    im = im.convert("RGBa").resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.LANCZOS).convert("RGBA")
+    out = Image.new("RGBA", (size, size))
+    out.alpha_composite(im, ((size - im.width) // 2, (size - im.height) // 2))
+    return out
+
+
+def shown(path: str) -> bool:
+    return any((SH.TEX / f"{path}{e}.png").is_file() for e in ("", "_south", "_east"))
+
+
+def wire_text(text: str) -> str:
+    """Def text that draws our parts where their pictures are installed. Idempotent; gen_races_mod.py runs it on what it writes."""
+    import re
+    for old, new in SWAP.items():
+        if shown(new):
+            text = re.sub(re.escape(old) + r"(?=<)", new, text)
+    text = re.sub(r"(<texPaths>|<texturePaths>)(.*?)(</texPaths>|</texturePaths>)",       # two old pictures became one: named once
+                  lambda m: m.group(1) + (once(m.group(2)) if "/Parts/" in m.group(2) else m.group(2)) + m.group(3), text, flags=re.S)
+    if shown("RimMandrakeSW/Parts/Horns/Horns_Crown"):
+        text = re.sub(r"(Parts/Horns/Horns_[^<]*</li>\s*</texPaths>\s*)<color>\(255, 255, 255\)</color>", rf"\1<color>{BONE_RGB}</color>", text)
+    if shown(CORD):
+        text = re.sub(r"(<defName>RSW_Beard_chintendril</defName>\s*)<label>[^<]*</label>(\s*(?:<labelShortAdj>[^<]*</labelShortAdj>\s*)?)<description>[^<]*</description>",
+                      r"\1<label>feeding cords</label>\2<description>Carriers of this gene have two long, boneless feeding cords, coiled in a pocket of each cheek beside the nose.</description>", text)
+    return text
+
+
+def once(items: str) -> str:
+    """The <li> lines without repeats."""
+    seen, out = set(), []
+    for line in items.splitlines(keepends=True):
+        if "<li>" in line and line.strip() in seen:
+            continue
+        seen.add(line.strip()) if "<li>" in line else None
+        out.append(line)
+    return "".join(out)
+
+
+def cmd_wire(a) -> int:
+    n = 0
+    for f in sorted((SH.REPO / SH.MOD / "Defs").rglob("*.xml")):
+        t = f.read_text(encoding="utf-8")
+        if (new := wire_text(t)) != t:
+            n += 1
+            print("draws our parts:", f.relative_to(SH.REPO))
+            if not a.dry_run:
+                f.write_text(new, encoding="utf-8")
+    print(f"{n} file(s) changed")
+    return 0
+
+
 def cmd_build(a) -> int:
+    from PIL import Image
     rounds = {k: int(v) for k, v in (p.split("=") for p in a.rounds)}
     rend = data() / "renders"
     have = lambda p: all((rend / f"{j}.png").is_file() for j in jobs(p, rounds.get(p, 1)))      # noqa: E731
     built = {}
     for p in HORNS:
         if have(p):
-            built.update({f"{OR_HORN.format(p.split('_')[1].title())}_{v}": i for v, i in lift(horns(p, rounds.get(p, 1))).items()})
+            built.update({f"{OR_HORN.format(p.split('_')[1].title())}_{v}": i for v, i in lift(layers(p, rounds.get(p, 1))).items()})
+    if have("anzati_cords"):
+        built.update({f"{CORD}_{v}": i for v, i in lift(layers("anzati_cords", rounds.get("anzati_cords", 1))).items()})
+    for p in MASKS:
+        if have(p):
+            ims = layers(p, rounds.get(p, 1))
+            built.update({f"{MASK.format(MASK_NAME[p])}_{v}": i for v, i in ims.items()})
+            if p in ("mask_gand_tube", "mask_kaleesh_split"):       # the same mask as it lies on the ground
+                built[MASK.format(MASK_NAME[p].split("_")[0] + "_Item")] = squared(ims["south"], 256)
+    for p in SIGNS:
+        if have(p):
+            raw = Image.open(rend / f"{jobs(p, rounds.get(p, 1))[0]}.png").convert("RGBA")
+            built[MASK.format("KelDor_Item") if p == "item_keldor_mask" else f"RimMandrakeSW/Parts/Signs/{p.split('_')[1].title()}"] = squared(raw, 256)
     one = lambda p: trimmed(rend / f"{jobs(p, rounds.get(p, 1))[0]}.png")      # noqa: E731
     if have("spine_side") and have("spine_back"):
         s = lift({"side": one("spine_side"), "back": one("spine_back")})
@@ -362,7 +525,8 @@ def cmd_build(a) -> int:
 
 def cmd_install(a) -> int:
     root = data() / "parts"
-    want = {"horns": "Parts/Horns/", "spine": "Parts/Spine/", "tail": "Parts/Hutt/"}[a.part]
+    want = {"horns": "Parts/Horns/", "spine": "Parts/Spine/", "tail": "Parts/Hutt/", "gand": "Parts/Masks/Gand", "kaleesh": "Parts/Masks/Kaleesh",
+            "signs": "Parts/Signs/", "anzati": "Parts/Anzati/", "keldor": "Parts/Masks/KelDor"}[a.part]
     bad = 0
     for f in sorted(p for p in root.rglob("*.png") if want in str(p)):
         rel = str(f.relative_to(root))
@@ -385,8 +549,11 @@ def main(argv=None) -> int:
     q = sub.add_parser("build")
     q.add_argument("rounds", nargs="*")
     q.set_defaults(fn=cmd_build)
+    q = sub.add_parser("wire")
+    q.add_argument("--dry-run", action="store_true")
+    q.set_defaults(fn=cmd_wire)
     q = sub.add_parser("install")
-    q.add_argument("part", choices=sorted(GROUPS))
+    q.add_argument("part", choices=sorted([*GROUPS, "keldor"]))
     q.add_argument("--why", required=True)
     q.set_defaults(fn=cmd_install)
     a = ap.parse_args(argv)
