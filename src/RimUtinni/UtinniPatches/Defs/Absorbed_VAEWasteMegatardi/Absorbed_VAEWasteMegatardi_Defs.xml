@@ -18,13 +18,10 @@
          against Data/Core/Defs/Bodies/BodyParts_Animal.xml; no VAEWaste
          body-part defs needed)
 
-     Megatardi's deathAction (DeathActionWorker_ToxCloud) and its toxic
-     meat's ingestion outcome (VanillaAnimalsExpandedWaste.
-     IngestionOutcomeDoer_Toxic) are donor C# classes; the compiled
-     VanillaAnimalsExpandedWaste.dll is carried forward wholesale into this
-     mod's own Assemblies/ (same technique as the guy762_IonizationABF.dll
-     port under WEAPONS_DONOR_RETIREMENT_1's kotorcore absorption), so both
-     effects keep working once vanillaexpanded.vaewaste retires.
+     Megatardi's deathAction (DeathActionWorker_ToxCloud) is a vanilla class. Its
+     toxic meat's ingestion outcome is RUT_IngestionOutcomeDoer_Toxic, this
+     mod's own class. The donor's DLL is not shipped: its DefOf asks for 15
+     defs that are not in this port, and it logged 15 errors in each load.
 
      Textures copied to this mod's own Textures/Things/Pawn/Animal/
      Megatardi/ and Textures/Things/Item/ToxicMeat/.
@@ -338,7 +335,7 @@
       <specialThoughtDirect>VAEWaste_AteToxicMeatDirect</specialThoughtDirect>
       <specialThoughtAsIngredient>VAEWaste_AteToxicMeatAsIngredient</specialThoughtAsIngredient>
       <outcomeDoers>
-        <li Class="VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic">
+        <li Class="RimMandrake.Utinni.UtinniPatches.RUT_IngestionOutcomeDoer_Toxic">
           <severity>0.05</severity>
         </li>
       </outcomeDoers>

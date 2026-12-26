@@ -6,7 +6,7 @@
 
 | argument | meaning | example |
 |---|---|---|
-| `game` | the game's name, in any letter case | `"ArchSmall"` |
+| `game` | the game's name, in any letter case; a headless game (`NomadH1`, `SteveH1`) works too, and takes no picture. On a Nomad game `s.run` plays its ticks and then faults `COULD_NOT_LOOK`, because its trace is on the other computer | `"ArchSmall"` |
 | `needs["mods"]` | the mods that must be loaded (a tier name or mod names) | `["FlowWorks"]` |
 | `needs["map"]` | a fixture save by name, or `"fresh:<kind>"` | `"RM_TestSite_river"` |
 | `needs["calm"]` | the calm profile | `"standard"` |
@@ -41,7 +41,7 @@ changes the mod list, and never puts the game in focus or in fullscreen.
 
 | name | when | repair |
 |---|---|---|
-| `UNKNOWN_GAME` | the name is not one of the four | the message lists the four names |
+| `UNKNOWN_GAME` | the name is no game of `game_names.py` | the message lists the names |
 | `GAME_HELD` | another process drives that game | the message names the holder; use a free game |
 | `OWNER_HOLD` | his hold is on that game | use ArchSmall or Guardian; for his own sitting, pass `with_owner` with his words |
 | `OLD_COMPANION` | the game's JawaBench companion is not the current source, or is missing (`companion_guard.py`) | the message gives the `build.py --gm --apply --instance <Game>` line; install it with the game stopped |

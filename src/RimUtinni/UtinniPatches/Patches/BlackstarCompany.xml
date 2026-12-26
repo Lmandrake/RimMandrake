@@ -143,6 +143,58 @@
           </value>
         </li>
 
+        <!-- The contract is Blackstar's alone. `Pirate` is also Name="PirateBandBase", so
+             each pirate faction of the game or of another mod inherits the block above:
+             it would hold "the Contract", and one with a required meme of its own
+             (CannibalPirate, PirateYttakin) logs "has a required meme which is not
+             allowed" in each load. A child that writes a fixedIdeo of its own
+             (RUT_Jawa_Junkers) is left alone.
+             A child generates its religion again, so it also gets back what the two
+             Removes above took from it. ⛔ structureMemeWeights is not optional: without
+             it the generated religion has no structure meme, IdeoFoundation_Deity throws,
+             and world generation stops before the other factions are made. -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)][not(requiredMemes)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)][not(requiredMemes)]</xpath>
+            <value><requiredMemes /></value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)]/requiredMemes[not(@Inherit="False")]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)]/requiredMemes[not(@Inherit="False")]</xpath>
+            <value>
+              <li MayRequire="Ludeon.RimWorld.Ideology">Supremacist</li>
+              <li MayRequire="Ludeon.RimWorld.Ideology">Raider</li>
+            </value>
+          </match>
+        </li>
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)][not(structureMemeWeights)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)][not(structureMemeWeights)]</xpath>
+            <value>
+              <structureMemeWeights>
+                <Structure_Ideological MayRequire="Ludeon.RimWorld.Ideology">1</Structure_Ideological>
+              </structureMemeWeights>
+            </value>
+          </match>
+        </li>
+        <!-- Last, because the ops above find their targets by the missing fixedIdeo. -->
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/FactionDef[@ParentName="PirateBandBase"][not(fixedIdeo)]</xpath>
+            <value>
+              <fixedIdeo>false</fixedIdeo>
+              <ideoName IsNull="True" />
+              <ideoDescription IsNull="True" />
+              <forcedMemes Inherit="False" IsNull="True" />
+            </value>
+          </match>
+        </li>
+
         <!-- ============================================================
              DARK RED, ON THE BLACK RING. Owner, 2026-08-23: "make the Blackstar
              faction actually look dark red with that black background."

@@ -42,7 +42,7 @@ was running. Nothing else changes until `close` or `abort`.
 | `OWNER_HOLD` | his hold is on that game | use another game |
 | `GAME_HELD` | another process drives that game | wait, or read `game_lock.py query all` |
 | `TAKEN_OVER` | a run, or a raw call that can change the game, on a session that was taken | read it, then `s.close()` or `s.abort()` |
-| `UNKNOWN_GAME` | the name is not one of the four | the message lists the four names |
+| `UNKNOWN_GAME` | the name is no game of `game_names.py` | the message lists the names |
 
 ## Example (FlowWorks visit 9, `sc_pit_trap_raid`, class HARNESS: "an unfinished capture")
 

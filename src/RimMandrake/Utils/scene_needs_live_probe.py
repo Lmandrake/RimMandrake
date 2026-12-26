@@ -13,6 +13,7 @@ names do not match what scene_telemetry reads).
 import json
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,6 +27,7 @@ def main(argv):
         return 2
     game = argv[0]
     x, z = (int(v) for v in argv[argv.index("--at") + 1].split(",")) if "--at" in argv else (120, 120)
+    began = time.time()
     ST.begin("scene_needs_live_probe", game=game)
     with scene.open(game, needs={"map": "fresh:quicktest"}) as s:
         # cells inside the station are given from its corner (scene_names._plan_stage)
@@ -38,6 +40,13 @@ def main(argv):
     run = ST.current()
     path = ST.end()
     rec = getattr(run, "last_record", None) if run is not None else None
+    if rec is None:
+        # from WSL the bridge calls run in the relay's process (scene_world.RelayBridge), and the relay keeps the record
+        import game_instance
+        path = next(iter(ST.records_for(game_instance.port(s.letter))), None)
+        if path and os.path.getmtime(path) >= began:
+            with open(path, encoding="utf-8") as f:
+                rec = json.load(f)
     if rec is None:
         print("no telemetry record: %s" % (path or "the run was not kept"))
         return 1

@@ -22,7 +22,7 @@
       <li><from>RUT_GaslightLamp</from><to>RM_GaslightLamp</to></li>
       <li><from>RUT_Sumpgas</from><to>RM_TarGas</to></li>
       <li><from>RUT_Glasswalk</from><to>RM_Glasswalk</to></li>
-      <li><from>RUT_GaslightChemistry</from><to>RM_GaslightChemistry</to></li>
+      <li><from>RUT_GaslightChemistry</from><to>RM_GaslightChemistry</to><defType>ResearchProjectDef</defType></li>
       <li><from>RUT_TarRendering</from><to>RM_TarRendering</to></li>
       <li><from>RUT_ScrubTarred</from><to>RM_ScrubTarred</to></li>
       <li><from>RUT_Bitumen</from><to>RM_Bitumen</to></li>

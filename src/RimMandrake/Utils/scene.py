@@ -107,8 +107,9 @@ def _game_key(game):
         key = game_names.name_key(game) or game_names.key(game)
     except game_names.GameNameError:
         key = None
-    if key is None or game_names.show_key(key) not in [n for n, _k, _m, _l in game_names.GAMES]:
-        raise Refused("UNKNOWN_GAME", "no game %r; the four names: %s" % (game, game_names.known()))
+    # ALL, not GAMES: a headless game is taken only by a caller that names it, and this caller does
+    if key is None or game_names.show_key(key) not in [n for n, _k, _m, _l in game_names.ALL]:
+        raise Refused("UNKNOWN_GAME", "no game %r; the names: %s" % (game, game_names.known()))
     name = game_names.show_key(key)
     try:
         return name, key, game_names.letter(key)
@@ -410,6 +411,13 @@ class Session(object):
         if self.despite:
             p["did"].append("past the game's pipe hold: %s" % self.despite)
 
+    def _is_container_name(self, said):
+        """A game on Nomad (game_names.RUNS_ON) runs in a container and makes its key from the container's own name, 12 hex
+        digits. Its port and its bridge token are its own, so the handshake has said which game it is; the key of any other
+        game still reads WRONG_GAME."""
+        import game_names
+        return game_names.RUNS_ON.get(self.game) is not None and bool(re.fullmatch("[0-9a-f]{12}", str(said)))
+
     def _identify(self, p, wanted, where, rec):
         rec.could_not_look += self._require_game_health()
         self.bridge = self.W.connect(self.letter)
@@ -421,8 +429,9 @@ class Session(object):
         ld, ids = r.get("loaded"), r.get("packageIds")
         if r.get("success") is not True or not isinstance(ld, dict) or not isinstance(ids, list) or not ids:
             raise Fault("COULD_NOT_LOOK", detail="the game did not say what it has loaded (a companion older than the receipt): %s" % str(r))
-        if ld.get("gameKey") != self.key:
-            raise Fault("WRONG_GAME", detail="the bridge of %s answers for %s" % (self.game, ld.get("gameKey")))
+        said = ld.get("gameKey")
+        if said != self.key and not self._is_container_name(said):
+            raise Fault("WRONG_GAME", detail="the bridge of %s answers for %s" % (self.game, said))
         self.pid = ld.get("pid")
         comp = ld.get("companion") or {}
         self.build = {
@@ -451,7 +460,7 @@ class Session(object):
             if not dlls:
                 rec.could_not_look.append("%s ships no DLL: its loaded code cannot be identified" % n)
                 continue        # no code, so no PROOF build of it either
-            j = self.W.judge_loaded(r, pid, dlls, self.key, part)
+            j = self.W.judge_loaded(r, pid, dlls, said, part)
             if j["verdict"] in ("WRONG_BUILD", "NOT_LOADED", "FOREIGN_COPY"):
                 raise Refused("WRONG_BUILD", "%s: %s. Deploy it and restart the game: python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s "
                               "--instance %s --apply" % (n, "; ".join(str(w) for w in j["why"]), n, self.game))

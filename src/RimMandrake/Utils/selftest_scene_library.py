@@ -76,8 +76,25 @@ def untouched(W):
 def test_open_refuses_unknown_game():
     W = world()
     e = refused("UNKNOWN_GAME", scene.open, "ArchHuge")
-    must("ArchSmall" in e.repair and "Steve2" in e.repair, "the four names are not in the message")
+    must("ArchSmall" in e.repair and "Steve2" in e.repair, "the names are not in the message")
     must(not W.game.log and untouched(W) is None, "something was asked of a game")
+
+
+def test_open_takes_a_headless_game_by_its_name():
+    """A headless game is outside game_names.GAMES, so that no asker for any game gets one; a caller that names it takes it.
+    A game on Nomad answers with its container's name; a container's name on another game, or another game's key, is refused."""
+    def ask(mach, name, letter, says):
+        with patch.dict(os.environ, {"RM_HOST": mach}):
+            W = world()
+            W.games[letter] = F.FakeGame()
+            W.games[letter].running_mods["loaded"]["gameKey"] = says
+            s = scene.open(name, needs={"mods": ["FlowWorks"]})
+            must(s.game == name and W.lock == letter, "%s was not taken: %r" % (name, s.opened))
+            s.close()
+    ask("archmagi", "NomadH6", "o", "82b2c094e1a1")
+    ask("stevedesktop", "SteveH1", "h", "stevedesktop.h")
+    faulted("WRONG_GAME", ask, "archmagi", "NomadH6", "o", "archmagi.b")
+    faulted("WRONG_GAME", ask, "archmagi", "ArchSmall", "b", "82b2c094e1a1")
 
 
 def test_open_refuses_game_held():
@@ -985,7 +1002,7 @@ def test_attach_refuses_owner_hold():
 def test_attach_refuses_unknown_game():
     world()
     e = refused("UNKNOWN_GAME", scene.attach, "ArchHuge")
-    must("ArchSmall" in e.repair and "Steve2" in e.repair, "the four names are not in the message")
+    must("ArchSmall" in e.repair and "Steve2" in e.repair, "the names are not in the message")
 
 
 def test_attach_pauses_a_running_game():
@@ -1967,6 +1984,7 @@ def main():
             test_end_session_leaves_the_dead_drivers_calm_profile,
             test_attach_refuses_no_session, test_attach_refuses_driver_alive, test_attach_refuses_owner_hold, test_attach_refuses_unknown_game,
             test_attach_pauses_a_running_game, test_attach_then_run_is_refused, test_abort_writes_closing_record,
+            test_open_takes_a_headless_game_by_its_name,
             test_names_not_built_say_so, test_tools_and_raw_census, test_lock_child_env_names_no_dropped_variable,
             test_load_answers_the_known_load_windows_only,
             test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge, t_the_row_lint_reads_only_files_that_name_the_judge,

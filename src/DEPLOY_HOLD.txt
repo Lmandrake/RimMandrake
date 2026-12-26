@@ -316,58 +316,6 @@ TerminalBiomes/evidence/*   # SCALD_MECHANICS_1 live readings (scald_kit_live.py
 # LIFTED in this same pass — <generatedFilth> now resolves against a real,
 # deployed RM_Filth_Tar.)
 
-# --- FORGE_MECHANICS_1 F2/F5/F6: six new ThingDefs, no art yet ---------------
-# 2026-09-13, FORGE_MECHANICS_1 F2/F5/F6 build pass. All six intended to
-# reuse an existing vanilla texPath as a placeholder (Chemfuel/Filth_Blood/
-# ElectricSmelter/FueledSmithy/TableStonecutter) — the same "borrow the
-# nearest legible icon" practice RUT_WickStem.xml
-# already established elsewhere. validate_patch.py refused that
-# choice as a hard ERROR on all six: UtinniPatches already ships its own
-# Things/Building, Things/Item, Things/Filth and Things/Plant trees
-# elsewhere, so its own-namespace heuristic ("'things/' IS this mod's own
-# texture namespace") cannot tell a deliberate cross-mod reuse from a typo
-# in this mod's own art (validate_patch.py's own source documents this
-# exact tradeoff — vanilla_loose is False on this Steam install, so a
-# correct vanilla-art reuse and a genuine miss look identical to the
-# scanner once "mine" is true). Rather than ship six disputed texPath
-# claims with no live game access this task to settle them, each def was
-# repointed to its own new RUT_-named path under the same vanilla-mirroring
-# folder (Things/Item/Resource/, Things/Filth/, Things/Plant/,
-# Things/Building/Production/) and is held here instead — same shape as
-# every other new-art hold in this file.
-# => LIFT each when its own sprite lands under UtinniPatches/Textures/ — def
-#    and art deploy together in one --apply, same pattern as the Scald/Sump
-#    holds above. Independent: none of the six references another's art.
-UtinniPatches/Defs/ThingDefs_Buildings/RUT_VentSmelter.xml      # BENCH: was 'no art yet' (2026-09-13); all 3 facings landed 2026-10-02 (63b5f360f), so this reason is spent: LIFT with its RecipeWiring patch in a deploy round
-UtinniPatches/Defs/ThingDefs_Buildings/RUT_VentForge.xml        # BENCH: was 'no art yet' (2026-09-13); all 3 facings landed 2026-10-02 (63b5f360f), so this reason is spent: LIFT with its RecipeWiring patch in a deploy round
-UtinniPatches/Defs/ThingDefs_Buildings/RUT_VentKiln.xml         # BENCH: was 'no art yet' (2026-09-13); all 3 facings landed 2026-10-02 (63b5f360f), so this reason is spent: LIFT with its RecipeWiring patch in a deploy round
-
-# FOUNDRY_LIVE_RESIDUE_TRIAGE, 2026-09-19: RUT_VentForge_RecipeWiring.xml and
-# RUT_VentKiln_RecipeWiring.xml were missed from the sibling-hold pattern above
-# (same shape as RUT_BeastBulge_DreadRegistration.xml/RUT_ScaldWreckScatter_Register.xml
-# a few holds up) -- their PatchOperationFindMod gate checks environmentalhazards
-# being active, which it is, so each deployed alone and added <li>RUT_VentForge</li> /
-# <li>RUT_VentKiln</li> to every weapon/apparel ThingDef's recipeUsers list while the
-# building defs themselves stayed held for art. MEASURED live 2026-09-19: 109 + 38 = 147
-# of that load's 185 total cross-reference failures were these two dangling defNames.
-# => LIFT together with their respective ThingDef above when its art lands.
-UtinniPatches/Patches/RUT_VentForge_RecipeWiring.xml            # BENCH: held with RUT_VentForge.xml, 2026-09-19 (FOUNDRY, retroactive)
-UtinniPatches/Patches/RUT_VentKiln_RecipeWiring.xml             # BENCH: held with RUT_VentKiln.xml, 2026-09-19 (FOUNDRY, retroactive)
-
-# --- FORGE_MECHANICS_1 F4: tower entrance + salvage cache marker, no art yet --
-# 2026-09-14, FORGE_MECHANICS_1 F4 build pass. RUT_FoundryTowerEntrance.xml
-# (the tower door, MapPortal) and RUT_FoundrySalvageCache.xml (the salvage
-# marker inside the pocket floor) are both new this pass, each repointed to
-# its own new RUT_-named texPath — same "validate_patch.py refuses a
-# cross-mod vanilla-art reuse as a hard ERROR" shape the F2/F5/F6 hold above
-# already documents in full. Independent of each other and of that hold.
-# => LIFT each when its own sprite lands under UtinniPatches/Textures/ — def
-#    and art deploy together in one --apply, same pattern as the holds above.
-UtinniPatches/Defs/ThingDefs_Buildings/RUT_FoundryTowerEntrance.xml   # art wired f94585748 (2026-09-29): LIFT condition met, lift with a load round
-# LIFTED 2026-10-09 belt deploy sitting (art present, SALVAGE_WRECKAGE_EVERYWHERE_1 A1): UtinniPatches/Defs/ThingDefs_Buildings/RUT_FoundrySalvageCache.xml  # was: art wired f94585748 (2026-09-29): LIFT condition met, lift with a load round (loot: SALVAGE_WRECKAGE_EVERYWHERE_1)
-UtinniPatches/Defs/MapGeneration/RUT_FoundryTowerScatter.xml          # LOAD_ERRORS_DEF_FIELDS_1 2026-09-30: held with RUT_FoundryTowerEntrance.xml (its RM_SetPieceElement_SpawnMarker.markerDef dangled a cross-ref while the entrance deployed without it)
-# LIFTED 2026-10-09 with the cache: UtinniPatches/Defs/MapGeneration/RUT_FoundryFloor_SalvageCache.xml  # was: LOAD_ERRORS_DEF_FIELDS_1 2026-09-30: held with RUT_FoundrySalvageCache.xml (its RM_SetPieceElement_SpawnMarker.markerDef dangled a cross-ref while the cache deployed without it)
-
 # --- LanternDeeps: donor-free parity build waits for the shutdown window ---
 # CAVERNS_PARITY_BUILD_1 (BENCH, 2026-09-18): the new defs reference GenStep
 # classes in the rebuilt DLL, and a DLL cannot be written while the game runs.
@@ -434,13 +382,6 @@ Droidworks/ArtIncoming/misrouted_droid_from_mycoidcolossus_north.png   # BENCH: 
 # reachable in play either way yet.
 # => LIFT together with RM_SumpFlora.xml and RM_SumpFauna.xml above once their art lands (or once
 #    the wildAnimals/wildPlants rows are trimmed to only already-deployed defs).
-
-# --- BELT 2026-10-03 live load: referrers of already-held defs dangled (20 -> 7 xrefs after prune; these are the last) ---
-# Held defs are removed from the game copy only by hand (a hold never deletes), and their REFERRERS must be held with them.
-UtinniPatches/Defs/MapGeneration/RUT_FoundryFloor.xml            # genSteps names held RUT_FoundryFloor_SalvageCache; the pocket map is entered only via held RUT_FoundryTowerEntrance
-UtinniPatches/Patches/RUT_FoundryTowerScatter_Register.xml       # adds held RUT_FoundryTowerScatter onto Base_Player genSteps (MayRequire mandrake.rm.biomes is satisfied, so it dangled)
-UtinniPatches/Patches/RUT_FoundryTowerHoistFrame.xml          # 2026-10-03 belt r5: patches the held RUT_FoundryTowerEntrance; deployed alone it logged '[RimUtinni Patches] Patch operation PatchOperationConditional(RM_HoistFrame) failed' every load. Un-hold with the entrance.
-
 
 # --- TheSump hold LIFTED 2026-10-03 (FOUNDRY belt): every TheSump art file now exists under TheSump/Textures/ (flora x8, Dredgel stand-in facings,
 # BeastBulge, MouseTrack, MoatFusePost); the 11 TheSump holds above were only "no art yet" and the biome hold was only "held with the flora/fauna".

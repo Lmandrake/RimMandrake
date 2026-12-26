@@ -67,11 +67,12 @@
     </match>
   </Operation>
 
-  <!-- 3. The Hutt fence: anything any faction holds, the Cartel sells at a markup -->
+  <!-- 3. The Hutt fence: anything any faction holds, the Cartel sells at a markup. An empty list (BasicMechtech)
+       means that nobody holds the project, and it has no techprint, so it stays empty. -->
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ResearchProjectDef/heldByFactionCategoryTags[not(li='HuttCartel')]</xpath>
+    <xpath>Defs/ResearchProjectDef/heldByFactionCategoryTags[li and not(li='HuttCartel')]</xpath>
     <match Class="PatchOperationAdd">
-      <xpath>Defs/ResearchProjectDef/heldByFactionCategoryTags[not(li='HuttCartel')]</xpath>
+      <xpath>Defs/ResearchProjectDef/heldByFactionCategoryTags[li and not(li='HuttCartel')]</xpath>
       <value>
         <li>HuttCartel</li>
       </value>

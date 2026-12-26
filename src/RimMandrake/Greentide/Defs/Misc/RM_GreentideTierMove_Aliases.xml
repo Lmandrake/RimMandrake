@@ -12,7 +12,7 @@
     <defName>RM_GreentideTierMoveAliases</defName>
     <aliases>
       <li><from>RUT_RoilWeather</from><to>RM_RoilWeather</to></li>
-      <li><from>RUT_BreaklightClear</from><to>RM_BreaklightClear</to></li>
+      <li><from>RUT_BreaklightClear</from><to>RM_BreaklightClear</to><defType>WeatherDef</defType></li>
       <li><from>RUT_RoilLock</from><to>RM_RoilLock</to></li>
       <li><from>RUT_BreaklightCondition</from><to>RM_BreaklightCondition</to></li>
       <li><from>RUT_Breaklight</from><to>RM_Breaklight</to></li>

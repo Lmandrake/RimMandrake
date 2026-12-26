@@ -140,8 +140,8 @@
            ⛔ NOT `SEX_AlwaysGestor` or `SEX_AlwaysPhallor` either - those force ONE class
            on every member of the species, males included, because the flags OR and there
            is no per-gender branch anywhere in that loop. -->
-      <li>SEX_AlwaysAphrodor</li>
-      <li>SEX_Ovipositor</li>
+      <li MayRequire="LovelyDovey.Sex.WithRosaline">SEX_AlwaysAphrodor</li>
+      <li MayRequire="LovelyDovey.Sex.WithRosaline">SEX_Ovipositor</li>
       <!-- appearance -->
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
@@ -185,7 +185,7 @@
            design depends on Jawa being capable of VIOLENT work. No gene in this list
            disables a work tag; keep it that way or the turret silently dies. -->
       <li>RSW_Jawa_MiningDisabled</li>
-      <li>VRE_Curiosity_Social</li>
+      <li MayRequire="vanillaracesexpanded.genie">VRE_Curiosity_Social</li>
     </genes>
   </XenotypeDef>
 

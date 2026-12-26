@@ -76,7 +76,7 @@ silent; the weapon tags above are the opposite and fail in silence. Check both.
     <modExtensions>
       <li MayRequire="neronix17.toolbox" Class="TabulaRasa.DefModExt_PawnKindExtended">
         <additionalHediffs>
-          <li>
+          <li MayRequire="Neronix17.OuterRim.GalacticEmpire">
             <hediff>OuterRim_StormtrooperTraining</hediff>
             <severityRange>0.1~0.48</severityRange>
           </li>
@@ -148,7 +148,7 @@ silent; the weapon tags above are the opposite and fail in silence. Check both.
     <modExtensions>
       <li MayRequire="neronix17.toolbox" Class="TabulaRasa.DefModExt_PawnKindExtended">
         <additionalHediffs>
-          <li>
+          <li MayRequire="Neronix17.OuterRim.GalacticEmpire">
             <hediff>OuterRim_StormtrooperTraining</hediff>
             <severityRange>0.2~0.68</severityRange>
           </li>
@@ -212,7 +212,7 @@ silent; the weapon tags above are the opposite and fail in silence. Check both.
     <modExtensions>
       <li MayRequire="neronix17.toolbox" Class="TabulaRasa.DefModExt_PawnKindExtended">
         <additionalHediffs>
-          <li>
+          <li MayRequire="Neronix17.OuterRim.GalacticEmpire">
             <hediff>OuterRim_StormtrooperTraining</hediff>
             <severityRange>0.3~0.45</severityRange>
           </li>

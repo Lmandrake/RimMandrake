@@ -13,11 +13,8 @@
   `mlie.horrors`), AA_Helixien (giant, donor `sarg.alphaanimals`).
 
   mechanic_load reads "meat hediff def, no C#" — matched exactly: the toxic
-  half reuses `VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic`, a
-  donor C# class already absorbed wholesale into this mod's own Assemblies/
-  (Absorbed_VAEWasteMegatardi_Defs.xml's own header explains the carry-
-  forward), already live in this exact mod for VAEWaste_ToxicMeat — zero new
-  C#. The prized half is `preferability RawTasty` (rather than the vanilla
+  half is `RUT_IngestionOutcomeDoer_Toxic`, this mod's own class, which
+  VAEWaste_ToxicMeat uses too. The prized half is `preferability RawTasty` (rather than the vanilla
   meat generator's default RawBad) plus a positive taste thought
   (RUT_CauldronMeatThoughts.xml) and an above-market MarketValue,
   instead of the VAEWaste precedent's negative "disgusting" thought — this
@@ -70,7 +67,7 @@
       <specialThoughtDirect>RUT_AteCauldronMeatDirect</specialThoughtDirect>
       <specialThoughtAsIngredient>RUT_AteCauldronMeatAsIngredient</specialThoughtAsIngredient>
       <outcomeDoers>
-        <li Class="VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic">
+        <li Class="RimMandrake.Utinni.UtinniPatches.RUT_IngestionOutcomeDoer_Toxic">
           <severity>0.05</severity>
         </li>
       </outcomeDoers>
@@ -114,7 +111,7 @@
       <specialThoughtDirect>RUT_AteCauldronMeatDirect</specialThoughtDirect>
       <specialThoughtAsIngredient>RUT_AteCauldronMeatAsIngredient</specialThoughtAsIngredient>
       <outcomeDoers>
-        <li Class="VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic">
+        <li Class="RimMandrake.Utinni.UtinniPatches.RUT_IngestionOutcomeDoer_Toxic">
           <severity>0.05</severity>
         </li>
       </outcomeDoers>
@@ -158,7 +155,7 @@
       <specialThoughtDirect>RUT_AteCauldronMeatDirect</specialThoughtDirect>
       <specialThoughtAsIngredient>RUT_AteCauldronMeatAsIngredient</specialThoughtAsIngredient>
       <outcomeDoers>
-        <li Class="VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic">
+        <li Class="RimMandrake.Utinni.UtinniPatches.RUT_IngestionOutcomeDoer_Toxic">
           <severity>0.05</severity>
         </li>
       </outcomeDoers>
@@ -202,7 +199,7 @@
       <specialThoughtDirect>RUT_AteCauldronMeatDirect</specialThoughtDirect>
       <specialThoughtAsIngredient>RUT_AteCauldronMeatAsIngredient</specialThoughtAsIngredient>
       <outcomeDoers>
-        <li Class="VanillaAnimalsExpandedWaste.IngestionOutcomeDoer_Toxic">
+        <li Class="RimMandrake.Utinni.UtinniPatches.RUT_IngestionOutcomeDoer_Toxic">
           <severity>0.05</severity>
         </li>
       </outcomeDoers>
