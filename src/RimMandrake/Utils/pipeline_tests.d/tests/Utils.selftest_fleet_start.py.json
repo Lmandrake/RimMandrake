@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_fleet_start.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/launch_fleet.ps1"
+  ],
+  "_why": "the fleet's automatic start: the logon task, and the rm-deadman arm that says a logon opened no windows in time"
+}

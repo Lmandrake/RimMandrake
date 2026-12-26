@@ -246,22 +246,14 @@ SEATS = {
     # home (the role and its two hooks) and restarts the window at its context line. Role: rimflow/roles/messenger.md.
     "MESSENGER": ("#5FD7FF", "sonnet", "cyan — the owner's messenger: status, the door, his stops; NOT a seat",
                   (rm_str("messenger"), rm_win("messenger")), None),
-    # HANSOLO (owner, 2026-12-16): the console of the HanSolo experiment, a separate repo (git@github.com:Lmandrake/HanSolo,
-    # cloned at /home/mandrake/hansolo). Not a seat (no AGENT_SEAT): its home is HanSolo's console/ folder, whose
-    # CLAUDE.md makes it a reporter of the solo run, not a builder. It opens over MESSENGER's tile (his card answer).
-    # Since 2026-12-16 ~11 PM (owner: "Start it as the pink Hansolo terminal ok?") the tile runs the solo agent itself, live:
-    # hansolo_tile.sh -> window_loop.sh launches an interactive claude that restarts itself fresh on its own goodbye.
-    # A commandline override (like ARTIST/SERVER), so this installer adds no claude launch of its own.
-    "HANSOLO": ("#FF79C6", None, "pink-magenta — the HanSolo solo agent, live (window_loop.sh); NOT a seat here",
-                ("/home/mandrake/hansolo", r"\\wsl.localhost\Ubuntu\home\mandrake\hansolo"),
-                "/home/mandrake/hansolo/harness/hansolo_tile.sh"),
 }
 # Tiles whose launch runs inside their own loop script (it writes the home and restarts the window), from BENCH's clone.
 LOOP_TILES = {"MESSENGER": SEAT_CLONES["BENCH"][0] + "/src/RimMandrake/Utils/messenger_loop.sh"}
 
-# Profiles of retired seats (the four-seat fleet, then FOUNDRY), removed on --apply.
+# Profiles of retired tiles, removed on --apply: the four-seat fleet, FOUNDRY, and HANSOLO (the owner, 2026-12-25: the
+# "Hansolo terminal [...] should be removed from the shortcut"; it opened a second builder on a run of the other machine).
 import model as _rm_model  # noqa: E402  model.RETIRED_SEATS is the one copy of the retired seat names (FOUNDRY)
-RETIRED = ("DECIDE", "BUILD", "CHECK", "REP") + tuple(_rm_model.RETIRED_SEATS)   # retired seat: owner by card 2026-11-02
+RETIRED = ("DECIDE", "BUILD", "CHECK", "REP", "HANSOLO") + tuple(_rm_model.RETIRED_SEATS)   # retired seat: owner by card 2026-11-02
 
 # Hand-made drafts replaced by installer-owned profiles. Matched by their literal
 # guids — they predate seat_guid() so the derived form cannot find them — and
@@ -298,7 +290,7 @@ def seat_guid(seat):
 # ["AGENT BENCH"] (a window launched before the rename), rimflow/session_match.names_of. Never "AGENT CONDUCTOR": that
 # is the Conductor role's window_name HOLD. The profile guid derives from the seat KEY, so the rename updates in place.
 # launch_fleet.ps1 $titleFor must name the same string (it opens `-p <name>` and waits for that window title).
-TILE_NAME = {"BENCH": "CONDUCTOR", "HANSOLO": "HANSOLO"}   # HANSOLO keeps its capitals although it is a commandline tile
+TILE_NAME = {"BENCH": "CONDUCTOR"}
 
 
 def tile_name_for(seat):
@@ -461,12 +453,15 @@ def main():
                          "font untouched.")
     ap.add_argument("--only", default="",
                     help="comma-separated SEATS keys (e.g. BENCH,ARTIST): update only those profiles and "
-                         "schemes, leaving every other tile exactly as it is live. Default: all.")
+                         "schemes, leaving every other tile exactly as it is live; a retired name (%s) removes "
+                         "just that tile. Default: all." % ", ".join(RETIRED))
     args = ap.parse_args()
     only = [x.strip().upper() for x in args.only.split(",") if x.strip()]
-    unknown = [x for x in only if x not in SEATS]
+    unknown = [x for x in only if x not in SEATS and x not in RETIRED]
     if unknown:
-        sys.exit(f"--only names no seat: {', '.join(unknown)} (known: {', '.join(SEATS)})")
+        sys.exit(f"--only names no seat: {', '.join(unknown)} (known: {', '.join(SEATS)}; retired: {', '.join(RETIRED)})")
+    tiles = [x for x in only if x in SEATS] if only else list(SEATS)
+    retired = [x for x in only if x in RETIRED] if only else list(RETIRED)
 
     if not os.path.exists(args.settings):
         sys.exit(f"settings.json not found: {args.settings}")
@@ -477,7 +472,7 @@ def main():
     schemes = d.setdefault("schemes", [])
 
     added = updated = 0
-    for seat in (only or SEATS):
+    for seat in tiles:
         profile, scheme = build(seat)
 
         i = next((n for n, p in enumerate(plist)
@@ -500,11 +495,11 @@ def main():
     # The retired four-seat profiles and schemes are removed, matched by their
     # stable guids / scheme names so a hand-made profile is never touched.
     removed = 0
-    for g in ([] if only else [seat_guid(seat) for seat in RETIRED] + list(STALE_GUIDS)):
+    for g in [seat_guid(seat) for seat in retired] + ([] if only else list(STALE_GUIDS)):
         n0 = len(plist)
         plist[:] = [p for p in plist if p.get("guid") != g]
         removed += n0 - len(plist)
-    for seat in ([] if only else RETIRED):
+    for seat in retired:
         schemes[:] = [s for s in schemes if s.get("name") != f"Seat {seat}"]
 
     # Font size goes in profiles.defaults, NOT in the seat profiles. The owner's
@@ -518,7 +513,7 @@ def main():
 
     print(f"{'APPLY' if args.apply else 'PLAN'}: {added} profile(s) to add, "
           f"{updated} to update, {removed} retired profile(s) to remove, "
-          f"{len(only or SEATS)} scheme(s) synced")
+          f"{len(tiles)} scheme(s) synced")
     for seat, (colour, model, why, home, cmd) in SEATS.items():
         if only and seat not in only:
             continue
@@ -528,7 +523,7 @@ def main():
         if home:
             print(f"  {'':<14}opens in {home[1]}, and does NOT export AGENT_SEAT")
     if only:
-        print("  font and retired profiles: untouched (--only)")
+        print("  font and every tile not named: untouched (--only)")
     elif args.font_size:
         print(f"  font size: {args.font_size:g} pt -> profiles.defaults, so EVERY "
               f"window, not just the seats")

@@ -1,147 +1,175 @@
 #!/usr/bin/env python3
-"""install_fleet_shortcut.py — one double-click opens the whole fleet, tiled.
+"""install_fleet_shortcut.py: the two ways the fleet windows open, made or repaired in one run.
 
-Writes a Desktop shortcut that runs `launch_fleet.ps1`, which opens one Windows
-Terminal window per seat and places each at its fixed position. Which seats, and
-where, is the .ps1's `-Seats` default and its rect table — read it there, not here.
+    python3 src/RimMandrake/Utils/install_fleet_shortcut.py            # print the plan, change nothing
+    python3 src/RimMandrake/Utils/install_fleet_shortcut.py --apply    # write, then read back
 
-All launch behaviour lives in the .ps1 — the AGENT BENCH/AGENT FOUNDRY profiles
-it names are the ones `install_wt_seat_profiles.py` writes, which already carry
-the colour, tab title, `AGENT_SEAT` and the `claude_bounded.sh --name 'AGENT
-<SEAT>'` line; HESTIA is a separate project's own profile (D:/Luke/dev/Hestia),
-not something this repo's tooling writes. This script only writes the shortcut.
+1. The DESKTOP SHORTCUT "Start Agent Fleet": a double-click opens the fleet. (It is also the thing to pin.)
+2. The WINDOWS TASK "\\RimMandrake\\Start Agent Fleet at logon": the one automatic start, 30 s after a logon.
 
-WHY A .lnk AND NOT A .bat
-=========================
-A batch file goes through cmd and flashes a console window on every click. The
-shortcut runs `powershell.exe` directly with `-WindowStyle Hidden`, so the only
-windows that appear are the seats.
+Both run launch_fleet.ps1, which keeps every live window and opens only what is missing. Which windows, and where, is that
+script's -Seats default and its rect table; the Windows Terminal profiles are install_wt_seat_profiles.py's.
 
-The Explorer properties dialog caps the Target field at 260 characters, but the
-.lnk format does not and WScript.Shell writes the field directly — which is why
-this is a script rather than "make a shortcut by hand".
+WHY A TASK AND NOT THE STARTUP FOLDER (page design/specs/2026-12-25-fleet-start/boundary.md): Windows holds the Startup
+folder back after a boot. Measured 2026-12-25: logon at 6:53:08 PM, the Startup copy of the shortcut ran at 6:58:03 PM.
+So the task replaces that copy: this script removes the copy, but only after it has read the task back as right.
+fleet_start_check.py (an arm of rm-deadman) says after each logon whether the task began in time.
 
-AUTOSTART ON REBOOT
-===================
-`--startup` writes a SECOND copy of the same shortcut into the per-user Startup
-folder, so the fleet opens on every sign-in without a double-click. That copy
-passes `-DelaySec` (default 45) to the launcher, because at logon the desktop is
-ready long before WSL2 and the network are and every seat is a WSL session.
+To switch the automatic start off: Disable-ScheduledTask -TaskPath '\\RimMandrake\\' -TaskName 'Start Agent Fleet at logon'
+(the next --apply of this script switches it on again).
 
-It runs at LOGON, not at power-on: a machine sitting at the lock screen has not
-run it yet. `--startup --remove` takes it out again; the Desktop shortcut is
-never touched by either.
+WHY A .lnk AND NOT A .bat: a batch file flashes a console window on every click. The shortcut and the task run
+powershell.exe with -WindowStyle Hidden, so the only windows that appear are the fleet's.
 
-USAGE
-=====
-    python3 src/RimMandrake/Utils/install_fleet_shortcut.py            # print the plan
-    python3 src/RimMandrake/Utils/install_fleet_shortcut.py --apply    # write the .lnk
-    python3 src/RimMandrake/Utils/install_fleet_shortcut.py --startup --apply
-    python3 src/RimMandrake/Utils/install_fleet_shortcut.py --startup --remove --apply
-
-The shortcut is also the thing to pin: right-click it -> Pin to Start / Taskbar.
-Tune the layout in `launch_fleet.ps1` (`-Gap`), not here.
+Exit 0 done or planned; 1 Windows refused a write, or the read-back is wrong; 3 COULD NOT LOOK (nothing was changed).
 """
 import argparse
 import os
+import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 WT = r"C:\Users\Mandrake\AppData\Local\Microsoft\WindowsApps\wt.exe"
 PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
-# The real folder; the old 2026-09-30 rename alias junction was removed (REPO_RENAME_SYMLINK_RETIRE_1).
-# launch_fleet.ps1 is Windows-side and only opens WT profiles by name, so the D:\ tree
-# (the exported mirror of origin/main after GIT_WORKFLOW_MIGRATION_1) is the right home.
+# The D:\ tree is the exported mirror of origin/main (./mirror sync), so a landed launcher is the one that runs.
 SCRIPT = r"D:\Luke\dev\RimMandrake\src\RimMandrake\Utils\launch_fleet.ps1"
 REPO_WIN = r"D:\Luke\dev\RimMandrake"
+ACTION_ARGS = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%s"' % SCRIPT
 DESKTOPS = (r"C:\Users\Mandrake\OneDrive\Desktop", r"C:\Users\Mandrake\Desktop")
 STARTUP = (r"C:\Users\Mandrake\AppData\Roaming\Microsoft\Windows"
            r"\Start Menu\Programs\Startup")
 NAME = "Start Agent Fleet.lnk"
+TASK_PATH, TASK_NAME = "\\RimMandrake\\", "Start Agent Fleet at logon"
+# The 30 s: at a logon the desktop is ready before WSL and the network are, and every window is a WSL session.
+DELAY = "PT30S"
+# What a right task says in its export. Windows leaves an <Enabled> out when it is true.
+WANT = {"command": PS, "arguments": ACTION_ARGS, "triggers": "LogonTrigger", "delay": DELAY, "trigger enabled": "true",
+        "enabled": "true", "DisallowStartIfOnBatteries": "false", "StopIfGoingOnBatteries": "false",
+        "ExecutionTimeLimit": "PT0S", "MultipleInstancesPolicy": "IgnoreNew", "Priority": "4"}
 
 
 def win_to_wsl(p):
     return "/mnt/" + p[0].lower() + p[2:].replace("\\", "/")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--apply", action="store_true",
-                    help="write the shortcut (default: plan only)")
+def powershell(script):
+    """-> (exit code, stdout, stderr) of one Windows PowerShell command."""
+    r = subprocess.run([win_to_wsl(PS), "-NoProfile", "-NonInteractive", "-Command", script],
+                       capture_output=True, text=True, errors="replace", timeout=120)
+    return r.returncode, r.stdout.replace("\r", "").strip(), " ".join(r.stderr.split())
+
+
+def q(v):   # a PowerShell single-quoted literal: an apostrophe would end the string
+    return "'" + v.replace("'", "''") + "'"
+
+
+READ = ("$ErrorActionPreference = 'Stop'; $k = Get-ScheduledTask | Where-Object { $_.TaskPath -eq %s -and $_.TaskName -eq %s }; "
+        "if ($k) { Export-ScheduledTask -TaskPath %s -TaskName %s } else { 'ABSENT' }"
+        % ((q(TASK_PATH), q(TASK_NAME)) * 2))
+REGISTER = ("$ErrorActionPreference = 'Stop'; "
+            "$a = New-ScheduledTaskAction -Execute %s -Argument %s; "
+            "$t = New-ScheduledTaskTrigger -AtLogOn -User \"$env:USERDOMAIN\\$env:USERNAME\"; $t.Delay = '%s'; "
+            "$s = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
+            "-ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 4; "
+            "Register-ScheduledTask -TaskPath %s -TaskName %s -Action $a -Trigger $t -Settings $s -Force "
+            "-Description 'Opens the fleet windows 30 s after a logon (install_fleet_shortcut.py). The Startup folder is not "
+            "used: Windows ran it 5 min late on 2026-12-25.' | Out-Null"
+            % (q(PS), q(ACTION_ARGS), DELAY, q(TASK_PATH), q(TASK_NAME)))
+
+
+def shortcut_script(lnk):
+    return ("$ErrorActionPreference = 'Stop'; $s = (New-Object -ComObject WScript.Shell).CreateShortcut(%s); "
+            "$s.TargetPath = %s; $s.Arguments = %s; $s.WorkingDirectory = %s; "
+            # Windows Terminal's icon: what the shortcut opens is terminals, and the icon is how it is found on a busy Desktop.
+            "$s.IconLocation = %s; $s.Description = 'Open the agent fleet, tiled'; $s.Save()"
+            % tuple(q(v) for v in (lnk, PS, ACTION_ARGS, REPO_WIN, WT + ",0")))
+
+
+def task_faults(export):
+    """The export of the task, or 'ABSENT' -> what differs from WANT, [] when it is right. ValueError: not an export."""
+    if export == "ABSENT":
+        return ["the task is absent"]
+    try:
+        root = ET.fromstring(re.sub(r"^\s*<\?xml[^>]*\?>", "", export))
+    except ET.ParseError as e:
+        raise ValueError("the export of the task is no XML (%s)" % e)
+    for el in root.iter():
+        el.tag = el.tag.rsplit("}", 1)[-1]
+
+    def text(path, default=None):
+        el = root.find(path)
+        return default if el is None else (el.text or "").strip()
+    triggers = list(root.find("Triggers") if root.find("Triggers") is not None else [])
+    got = {"command": text("Actions/Exec/Command"), "arguments": text("Actions/Exec/Arguments"),
+           "triggers": ",".join(t.tag for t in triggers) or "none", "delay": text("Triggers/LogonTrigger/Delay"),
+           "trigger enabled": text("Triggers/LogonTrigger/Enabled", "true"), "enabled": text("Settings/Enabled", "true")}
+    got.update({k: text("Settings/" + k) for k in WANT if k not in got})
+    return ["%s is %r, not %r" % (k, got[k], v) for k, v in WANT.items() if got[k] != v]
+
+
+def read_task(ps):
+    """-> what is wrong with the registered task ([] = right). OSError when Windows did not answer."""
+    rc, out, err = ps(READ)
+    if rc or not out:
+        raise OSError("Windows did not say whether the task is there (exit %s): %s" % (rc, err or "no output"))
+    return task_faults(out)
+
+
+def main(argv=None, ps=powershell, desktops=DESKTOPS, startup=STARTUP, launcher=None, to_wsl=win_to_wsl):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--apply", action="store_true", help="write the shortcut and the task (default: plan only)")
     ap.add_argument("--desktop", help="override the Desktop folder (Windows path)")
-    ap.add_argument("--startup", action="store_true",
-                    help="write into the Startup folder instead of the Desktop, "
-                         "so the fleet opens on every sign-in")
-    ap.add_argument("--delay", type=int, default=45, metavar="SEC",
-                    help="seconds the Startup copy waits for WSL and the network "
-                         "before launching (default 45; --startup only)")
-    ap.add_argument("--remove", action="store_true",
-                    help="delete the Startup copy instead of writing it")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
-    if args.remove and not args.startup:
-        sys.exit("--remove only applies to --startup; the Desktop shortcut stays")
+    if not os.path.exists(launcher or to_wsl(SCRIPT)):
+        print("COULD NOT LOOK: the launcher is missing: %s (./mirror sync)" % SCRIPT)
+        return 3
+    desktop = args.desktop or next((d for d in desktops if os.path.isdir(to_wsl(d))), None)
+    if not desktop:
+        print("COULD NOT LOOK: no Desktop folder found; pass --desktop")
+        return 3
+    lnk, copy = desktop + "\\" + NAME, startup + "\\" + NAME
+    try:
+        faults = read_task(ps)
+    except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+        print("COULD NOT LOOK at the logon task, so nothing was changed: %s" % e)
+        return 3
 
-    if not os.path.exists(win_to_wsl(SCRIPT)):
-        sys.exit(f"launcher missing: {SCRIPT}")
-
-    if args.startup:
-        folder = args.desktop or STARTUP
-        if not os.path.isdir(win_to_wsl(folder)):
-            sys.exit(f"Startup folder missing: {folder}")
-    else:
-        folder = args.desktop
-        if not folder:
-            folder = next((d for d in DESKTOPS if os.path.isdir(win_to_wsl(d))), None)
-        if not folder:
-            sys.exit("no Desktop folder found; pass --desktop")
-
-    lnk = folder + "\\" + NAME
-    delay = f" -DelaySec {args.delay}" if args.startup else ""
-    arguments = ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden '
-                 f'-File "{SCRIPT}"{delay}')
-
-    verb = "REMOVE" if args.remove else "APPLY"
-    print(f"{verb if args.apply else 'PLAN ' + verb}: {lnk}")
-    if not args.remove:
-        print(f"  target : {PS}")
-        print(f"  args   : {arguments}")
+    mode = "" if args.apply else "PLAN "
+    print("%sdesktop shortcut: %s\n    runs %s %s" % (mode, lnk, PS, ACTION_ARGS))
+    print("%slogon task %s%s: %s" % (mode, TASK_PATH, TASK_NAME, "register it again: " + "; ".join(faults) if faults else "matches"))
+    print("%sStartup copy %s: %s" % (mode, copy, "remove" if os.path.exists(to_wsl(copy)) else "absent already"))
     if not args.apply:
-        print("\nRe-run with --apply to write it.")
-        return
+        print("\nnothing written. Re-run with --apply.")
+        return 0
 
-    if args.remove:
-        path = win_to_wsl(lnk)
-        if os.path.exists(path):
-            os.remove(path)
-            print("removed.")
-        else:
-            print("nothing there already.")
-        return
-
-    desc = ("Open the agent fleet at sign-in, tiled" if args.startup else "Open the agent fleet, tiled")
-
-    def q(v):   # a PowerShell single-quoted literal: an apostrophe in a --desktop path would end the string
-        return v.replace("'", "''")
-    ps = (
-        "$s = (New-Object -ComObject WScript.Shell).CreateShortcut('%s');"
-        "$s.TargetPath = '%s';"
-        "$s.Arguments = '%s';"
-        "$s.WorkingDirectory = '%s';"
-        # The icon is Windows Terminal's, not PowerShell's: what the shortcut
-        # opens is terminals, and the icon is how it is found on a busy
-        # Desktop.
-        "$s.IconLocation = '%s,0';"
-        "$s.Description = '%s';"
-        "$s.Save()"
-    ) % tuple(q(v) for v in (lnk, PS, arguments, REPO_WIN, WT, desc))
-
-    r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps],
-                       capture_output=True, text=True, timeout=120)
-    if r.returncode:
-        sys.exit(r.stderr.strip() or "powershell failed")
-    print("written.")
+    rc, _out, err = ps(shortcut_script(lnk))
+    if rc or not os.path.exists(to_wsl(lnk)):
+        print("FAILED: the desktop shortcut was not written: %s" % (err or "it is not there"))
+        return 1
+    if faults:
+        rc, _out, err = ps(REGISTER)
+        if rc:
+            print("FAILED: Windows did not register the logon task: %s\nThe Startup copy stays." % err)
+            return 1
+        try:
+            faults = read_task(ps)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+            faults = ["it could not be read back: %s" % e]
+        if faults:
+            print("FAILED: the logon task is still wrong: %s\nThe Startup copy stays." % "; ".join(faults))
+            return 1
+    try:
+        os.remove(to_wsl(copy))
+    except FileNotFoundError:
+        pass
+    except OSError as e:
+        print("FAILED: the Startup copy was not removed, so two automatic starts stand: %s" % e)
+        return 1
+    print("READY: the desktop shortcut and the logon task stand; the Startup folder holds no copy.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -9,8 +9,10 @@ launch_fleet.ps1 — open the fleet's windows, each Windows Terminal window plac
     BOTTOM-LEFT  CONDUCTOR     (green — with the owner)
     BOTTOM-RIGHT MESSENGER     (cyan — the owner's small Sonnet window: status, the door, his stops;
                                 the retired FOUNDRY seat's tile)
-    BOTTOM-RIGHT HANSOLO       (pink-magenta — the HanSolo experiment's console, /home/mandrake/hansolo/console;
-                                opens over MESSENGER's tile, by the owner's card answer of 2026-12-16)
+
+Retired: AGENT FOUNDRY, and HANSOLO since 2026-12-25 (the owner: "It is not desirable in the current configuration";
+its script opened a second builder on a run at work on Guardian). A dead window of either title is still swept, a live
+one is kept, and neither is opened again, whatever -Seats names.
 
 Redesign #4, 2026-08-27: the four-seat fleet (DECIDE/CHECK/BUILD/REP quadrants) is
 retired, the status board stays removed, and the queue publisher loop is gone too —
@@ -73,8 +75,7 @@ under the same pinned title, so a title alone cannot tell old from live. MEASURE
 visible terminal text is read through UI Automation: a window whose every terminal
 ends in either line is DEAD and closed; anything else, an unreadable window
 included, is LIVE and kept. A seat with a live window is not
-launched again. Retired titles (AGENT FOUNDRY) are swept the same way: closed only
-when dead.
+launched again. Retired titles are swept the same way: closed only when dead.
 
 A caller that has just stopped the seats passes -Fresh instead: reading the screen
 the instant after a kill can still show the old session (or nothing readable), and
@@ -85,13 +86,13 @@ and opens each anew.
 The Pipeline window (one tab per station of the retired build tick) was removed on 2026-11-30
 (RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES): no unit it watched exists any more.
 
-Normally invoked by the Desktop shortcut written by install_fleet_shortcut.py.
+Invoked by the Desktop shortcut and, 30 s after each logon, by the Windows task \RimMandrake\Start Agent Fleet at logon;
+install_fleet_shortcut.py makes both. Page: design/specs/2026-12-25-fleet-start/boundary.md.
 #>
 param(
     [int]$Gap = 0,
-    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'MESSENGER', 'BENCH', 'HANSOLO'),
+    [string[]]$Seats = @('SERVER', 'HESTIA', 'ARTIST', 'EMERGENCY', 'MESSENGER', 'BENCH'),
     [int]$TimeoutSec = 30,
-    [int]$DelaySec = 0,
     [switch]$Test,
     [switch]$CloseTest,
     [switch]$Survey,
@@ -100,11 +101,24 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# -DelaySec exists for the Startup-folder copy of the shortcut only. At logon the
-# desktop is ready long before WSL2, Tailscale and the network are, and the seats
-# are WSL sessions whose Server tile wants the network on its first second. A
-# double-clicked launch passes 0 and is unaffected.
-if ($DelaySec -gt 0) { Start-Sleep -Seconds $DelaySec }
+if (-not ($Test -or $CloseTest -or $Survey)) {
+    # The start record, read by fleet_start_check.py after each logon: when this launch began, and by which program
+    # (svchost = the Task Scheduler, explorer = a click). A record that cannot be written never stops the launch.
+    try {
+        $record = 'D:\ClaudeWork\rimmandrake\ops_watch\fleet_launch.jsonl'
+        $parent = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId
+        $by = try { (Get-Process -Id $parent -ErrorAction Stop).ProcessName } catch { 'unknown' }
+        $began = ([DateTimeOffset](Get-Process -Id $PID).StartTime).ToUnixTimeSeconds()
+        $rows = @(if (Test-Path -LiteralPath $record) { Get-Content -LiteralPath $record -Tail 49 })
+        $rows + (@{ began = $began; by = $by } | ConvertTo-Json -Compress) | Set-Content -LiteralPath $record -Encoding Ascii
+    } catch { Write-Warning "the start record was not written: $_" }
+
+    # One launch at a time: a click while the logon task still opens windows would find some missing and open them twice.
+    # Danger of the limit: a launcher that hangs holds every later one. The longest launch is 7 windows of 30 s ($TimeoutSec).
+    $lock = New-Object System.Threading.Mutex($false, 'Local\RimMandrakeFleetLaunch')
+    try { if (-not $lock.WaitOne(600000)) { Write-Warning 'another fleet launch still runs after 10 min; going on' } }
+    catch [System.Threading.AbandonedMutexException] { 'the fleet launch before this one ended early; going on' }
+}
 
 Add-Type @'
 using System;
@@ -220,7 +234,6 @@ $place = [ordered]@{
     EMERGENCY = @(($X + 2909), ($Y + 465),  923, 374)
     BENCH     = @(($X + 24),   ($Y + 900), 1835, 1151)
     MESSENGER = @(($X + 1899), ($Y + 901), 1930, 1151)   # the retired FOUNDRY seat's tile
-    HANSOLO   = @(($X + 1899), ($Y + 901), 1930, 1151)   # over MESSENGER's tile (owner's card, 2026-12-16)
 }
 
 # The wt profile name IS the live window title (no --title override on a real
@@ -234,10 +247,11 @@ $titleFor = [ordered]@{
     SERVER    = 'Server'
     EMERGENCY = 'EMERGENCY'
     MESSENGER = 'MESSENGER'
-    HANSOLO   = 'HANSOLO'
     BENCH     = 'CONDUCTOR'      # seat BENCH's tile is named CONDUCTOR (install_wt_seat_profiles.py TILE_NAME)
-    FOUNDRY   = 'AGENT FOUNDRY'
+    FOUNDRY   = 'AGENT FOUNDRY'  # retired: swept when dead, never opened
+    HANSOLO   = 'HANSOLO'        # retired: swept when dead, never opened
 }
+$retired = @('FOUNDRY', 'HANSOLO')
 
 # Every live window carrying a fleet title.
 function Find-Fleet([string]$title) {
@@ -273,9 +287,9 @@ if (-not $Test) {
 }
 
 foreach ($seat in $Seats) {
-    # FOUNDRY is retired (owner, by card 2026-11-02); a stale caller (claude-account's
-    # machine.json relaunch list) reopened it after an account switch on 2026-11-03.
-    if ($seat -eq 'FOUNDRY') { Write-Warning "FOUNDRY is retired; not launched"; continue }
+    # A stale caller (claude-account's machine.json relaunch list) reopened the retired
+    # FOUNDRY after an account switch on 2026-11-03.
+    if ($retired -contains $seat) { Write-Warning "$seat is retired; not launched"; continue }
     if (-not $place.Contains($seat)) { Write-Warning "no placement for $seat"; continue }
     # The ` [test]` suffix is not cosmetic: without it a test window is titled
     # exactly like a LIVE seat, and closing the test fleet would close a running
@@ -327,3 +341,4 @@ $focus = if ($Seats -contains 'BENCH') { 'BENCH' } else { $Seats[-1] }
 $last = if ($Test) { "$($titleFor[$focus]) [test]" } else { $titleFor[$focus] }
 $f = [Fleet]::WindowsTitled($last)
 if ($f) { [void][Fleet]::SetForegroundWindow(@($f)[0]) }
+if ($lock) { $lock.ReleaseMutex() }

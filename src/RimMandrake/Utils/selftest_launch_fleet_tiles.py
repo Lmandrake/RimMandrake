@@ -8,6 +8,9 @@ waits for), and in its $place table. A tile missing from any of the three is a w
 Second promise (waste read 95, 2026-12-16): every P/Invoke the Fleet class declares is called, and every variable the
 script assigns at its top level is read again. An unread declaration is dead code on the fleet launch path.
 
+Third promise (the owner, 2026-12-25: "the Hansolo terminal [...] should be removed from the shortcut"): a retired tile
+(FOUNDRY, HANSOLO) is not in -Seats, has no rect and is refused by name, but keeps its title, so a dead window is still swept.
+
 Item RIMMANDRAKE_ADD_MESSENGER_TO_FLEET_LAUNCH_BOOT_LEFT_IT_OUT: MESSENGER joined the profiles on 2026-12-03 and not the
 launcher, so the fleet launch after the WSL power-off of 2026-12-04 started no MESSENGER window (ps, measured).
 
@@ -70,6 +73,15 @@ def unused(text):
     return dead_externs, dead_vars
 
 
+def retired_ok(text, tile, prof):
+    """-> True when the launcher never opens TILE, still sweeps its title, and the profile installer removes its profile."""
+    seats, titles, place = parse(text)
+    m = re.search(r"^\$retired\s*=\s*@\(([^)]*)\)", text, re.M)
+    refused = bool(m) and "'%s'" % tile in m.group(1) and "if ($retired -contains $seat)" in text
+    return (tile not in seats and tile not in place and tile in titles and refused
+            and tile in prof.RETIRED and tile not in prof.SEATS)
+
+
 def main():
     try:
         text = open(PS1, encoding="utf-8").read()
@@ -89,6 +101,11 @@ def main():
         check(titles.get(t) == prof.tile_name_for(t),
               "%s's titleFor is the profile name %r (launcher has %r)" % (t, prof.tile_name_for(t), titles.get(t)))
         check(t in place, "%s has a placement rect in $place" % t)
+    for t in ("FOUNDRY", "HANSOLO"):
+        check(retired_ok(text, t, prof), "%s is retired: not opened, refused by name, its dead window swept" % t)
+    check(not retired_ok(text.replace("'MESSENGER', 'BENCH'", "'MESSENGER', 'BENCH', 'HANSOLO'"), "HANSOLO", prof),
+          "a planted return of HANSOLO to -Seats is seen")
+    check(not retired_ok(re.sub(r"^    HANSOLO .*\n", "", text, flags=re.M), "HANSOLO", prof), "a planted loss of its sweep is seen")
     dead_externs, dead_vars = unused(text)
     check(not dead_externs, "every Fleet P/Invoke is called (unused: %s)" % dead_externs)
     check(not dead_vars, "every top-level variable is read (unread: %s)" % dead_vars)

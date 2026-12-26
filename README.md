@@ -90,7 +90,9 @@ The project is a RimWorld 1.6 campaign, run as an agent-built, agent-moderated g
     does not enable the timer;
   - `infrastructure/stevedesktop/bootstrap_wsl.sh` writes and enables a timer on SteveDesktop.
 - `./game` and the seat windows are run interactively, or from seat-specific tooling.
-  `src/RimMandrake/Utils/launch_fleet.ps1` opens the fleet's windows from this repo.
+  `src/RimMandrake/Utils/launch_fleet.ps1` opens the fleet's windows from this repo: by the desktop shortcut, and 30 s after
+  each logon by the Windows task `\RimMandrake\Start Agent Fleet at logon` (`src/RimMandrake/Utils/install_fleet_shortcut.py`
+  makes both). No window of the fleet launch runs a HanSolo builder.
 - Pipeline helpers run in their own systemd units (`src/RimMandrake/rimflow/detached_helper.py`).
 
 *First-run section detected 2026-11-10, not verified by running it. The facts of this section were read again, or checked

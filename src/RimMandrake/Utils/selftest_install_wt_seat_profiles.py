@@ -184,6 +184,24 @@ def test_retired_foundry_tile_is_removed():
     check("Mine" in names and "Mine" in schemes, "a hand-made profile and scheme stay")
 
 
+def test_retired_hansolo_tile_is_removed_alone():
+    """The owner, 2026-12-25: the HANSOLO tile leaves the fleet. `--only HANSOLO --apply` removes that profile and its
+    scheme, and leaves every other tile as it is live, a drifted one included."""
+    import json, subprocess, tempfile
+    d = {"profiles": {"list": [{"guid": W.seat_guid("HANSOLO"), "name": "HANSOLO"}, {"guid": W.seat_guid("BENCH"), "name": "old"},
+                               {"guid": W.seat_guid("FOUNDRY"), "name": "AGENT FOUNDRY"}]},
+         "schemes": [{"name": "Seat HANSOLO"}, {"name": "Seat FOUNDRY"}]}
+    with tempfile.TemporaryDirectory() as td:
+        f = os.path.join(td, "settings.json")
+        json.dump(d, open(f, "w"))
+        r = subprocess.run([sys.executable, os.path.join(HERE, "install_wt_seat_profiles.py"), "--settings", f,
+                            "--only", "HANSOLO", "--apply"], capture_output=True, text=True)
+        out = json.load(open(f))
+    check(r.returncode == 0 and "1 retired profile(s) to remove" in r.stdout, f"--only HANSOLO runs ({r.stdout[:200]}{r.stderr[-200:]})")
+    check([p["name"] for p in out["profiles"]["list"]] == ["old", "AGENT FOUNDRY"], f"only HANSOLO is gone ({out['profiles']['list']})")
+    check(out["schemes"] == [{"name": "Seat FOUNDRY"}] and "defaults" not in out["profiles"], "and only its scheme")
+
+
 def test_restart_seats_unreadable_control_store():
     """restart_seats() promises: Unreadable -> none (the plain launch line, as before)."""
     import tempfile
@@ -214,5 +232,6 @@ if __name__ == "__main__":
     test_wrapped_path_has_first_prompt()
     test_others_untouched()
     test_retired_foundry_tile_is_removed()
+    test_retired_hansolo_tile_is_removed_alone()
     print(f"\n{'FAIL' if FAILS else 'OK'}: {len(FAILS)} failure(s)")
     sys.exit(1 if FAILS else 0)

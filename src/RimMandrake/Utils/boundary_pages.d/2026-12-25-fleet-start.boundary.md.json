@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-25-fleet-start/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_fleet_start.py"
+}
