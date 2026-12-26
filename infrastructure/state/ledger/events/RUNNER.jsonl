@@ -18120,3 +18120,4 @@
 {"seat":"RUNNER","event":"note","id":"STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3","text":"steward-watch: the steward is writing again (stale 86843 min)","ts":"2026-12-26T03:01:56Z","tsn":1798254116580812008}
 {"seat":"RUNNER","event":"note","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","text":"ops_watch: cleared at 2026-12-26T03:02:37Z (steve.incident_unclaimed_min now 5.0)","ts":"2026-12-26T03:02:48Z","tsn":1798254168878636642}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_POOL_ROOM","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-26T03:04:23Z","tsn":1798254263493135527}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_91DE5070","text":"ops_watch: cleared at 2026-12-26T03:12:18+00:00: src/RimMandrake/Utils/selftest_settings_screens.py read green on the tip check at origin/main fed83a972c2a","ts":"2026-12-26T03:12:24Z","tsn":1798254744201021000}
