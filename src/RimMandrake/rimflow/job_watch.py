@@ -75,7 +75,7 @@ def long_wait():
 def run_cmd(argv, runner=subprocess.run, timeout=SSH_S):
     r = runner(argv, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
     if r.returncode:
-        raise OSError("%s exited %d: %s" % (" ".join(argv)[:80], r.returncode, (r.stderr or r.stdout or "").strip()[-200:]))
+        raise OSError("%s exited %d: %s" % (" ".join(argv)[:80], r.returncode, (r.stderr or r.stdout or "").strip()[-200:]))      # cut-ok: a reason; the cause ends it
     return r.stdout
 
 
@@ -119,11 +119,11 @@ def wait_cases(s, now, ended):
         if now - t < LW.BLIND_SLEEP_S or LW.LOCK_WAIT.search(cmd):
             continue
         if LW.sleeps(cmd) < LW.BLIND_SLEEP_S:
-            sits = "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])      # the end says what it waits for
+            sits = "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])      # cut-ok: a display; the end says what it waits for
             continue
         same = "%s %s" % (s["run"], hashlib.sha1(cmd.encode()).hexdigest()[:8])
         c = {"run": s["run"], "since": t + LW.BLIND_SLEEP_S, "start": t, "cmd": cmd, "same": same, "act": "TOLD"}
-        short = " ".join(cmd.split())[:110]
+        short = " ".join(cmd.split())[:110]                 # cut-ok: a display; the transcript holds the command
         if "SLEEP %s %s" % (s["run"], cid) in ended:         # this very call: its sleep is over, its next part works
             continue
         if same in ended.values():
@@ -186,7 +186,7 @@ def end_sleep(s, c, now, procs=table):
     """End the sleep of case `c` and leave the run alive. -> the case with what was done."""
     note = ("JOB WATCHER ended this long sleep (`%s`). Your run goes on. Do not start the sleep again: measure for a short "
             "time and project the number, or wait with a loop that ends when your script ends."
-            % " ".join(c["cmd"].split())[:200])
+            % " ".join(c["cmd"].split())[:200])             # cut-ok: a display; the run knows its command
     ended, in_output, stop = [], False, time.time() + 30
     while time.time() < stop:
         hits = [p for p in find_sleep(procs(), s["roots"], time.time() - c["start"], c["cmd"]) if p not in ended]
@@ -271,7 +271,7 @@ def runs_here(now, act=False, runner=subprocess.run):
             except Exception as e:  # noqa: BLE001  one unreadable run never hides the others
                 blind.append("%s: %s: %s" % (s["run"], type(e).__name__, e))
     if blind:
-        found.append({"kind": "BLIND", "run": "-", "key": "", "text": "; ".join(blind)[:600], "since": now, "act": "TOLD"})
+        found.append({"kind": "BLIND", "run": "-", "key": "", "text": "; ".join(blind), "since": now, "act": "TOLD"})
     return found + kept
 
 
@@ -509,7 +509,7 @@ def tick(now, fx, root=ROOT, dry=False):
         except Exception as e:  # noqa: BLE001  each look stands alone; the cause is said
             unread = ["%s: %s" % (type(e).__name__, e)]
         if unread:
-            blind[name] = "COULD NOT LOOK: " + unread[0][:600]
+            blind[name] = "COULD NOT LOOK: " + unread[0]
         if aged(seen, "blind " + name, bool(unread), now, BLIND_S):
             found.append({"kind": "BLIND", "run": name, "key": "BLIND %s %d" % (name, seen["blind " + name]), "since": now, "act": "TOLD",
                           "text": "the watcher has not seen %s since %s. %s" % (name, pacific(seen["blind " + name]), blind[name])})

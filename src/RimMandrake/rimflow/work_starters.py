@@ -302,6 +302,8 @@ NOT_STARTERS = {
     "rimflow/detached_helper.py::_main": "the launch door at a person's command (a hand launch reads its own park and "
                                          "load holds); a starter that runs it is read through PROGRAM_VERBS",
     "rimflow/fast_add.py": "the Conductor's command (fast_add.py open)",
+    "rimflow/job_watch.py::real_fx": "the job watcher starts the art daemon's own service again after it stopped with "
+                                     "pictures waiting: a repair; the daemon reads its own stops",
     "rimflow/preflight_backtest.py": "a backtest that plants a fake launch; it starts nothing",
     "rimflow/publish_watchdog.py::_kick_verifier": "it starts the tip verifier's door-reads refresh unit when the "
                                                    "verifier lags: a repair of a reading (offline checks), no run, job "
