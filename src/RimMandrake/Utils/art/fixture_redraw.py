@@ -154,17 +154,19 @@ def shipped(r: dict, facing: str = "") -> list[Path]:
 
 def donor_box(r: dict, facing: str = "") -> tuple | None:
     """Where the shipped picture stood on its canvas, as four parts of one. A light that lies on black is measured by its brightness."""
-    turned = facing == "east" and not shipped(r, "east") and shipped(r, "west")       # the old set drew the other side only
-    ps = [p for p in shipped(r, facing) or turned or shipped(r, "south") or shipped(r) if min(Image_size(p)) > 16]
     if "box" in r:
         return r["box"]
+    turned = facing == "east" and not shipped(r, "east") and shipped(r, "west")       # the old set drew the other side only
+    ps = [p for p in shipped(r, facing) or turned or shipped(r, "south") or shipped(r) if min(Image_size(p)) > 16]
     if not r.get("like") or not ps:
         return None
     a = W._rgba(W.outline_of(ps[0]))
     seen = a[..., 3] * (a[..., :3].max(2) if r.get("beam") else 1)
     x0, y0, x1, y1 = C.box(seen)
     h, w = seen.shape
-    return (1 - x1 / w, y0 / h, 1 - x0 / w, y1 / h) if turned else (x0 / w, y0 / h, x1 / w, y1 / h)
+    x0, x1 = (1 - x1 / w, 1 - x0 / w) if turned else (x0 / w, x1 / w)
+    more = (x1 - x0) * (r.get("broad", 1) - 1) / 2
+    return x0 - more, y0 / h, x1 + more, y1 / h
 
 
 def prompt_for(r: dict) -> str:
@@ -210,6 +212,8 @@ def queue_row(r: dict, base: str, facing: str, ids: dict, fix: str, priority: in
         row["canon_reference"] = f"/home/mandrake/rm/bench/{r['canon']}"
     if facing not in ("", "south"):
         row["derive_from"] = ids["south"]
+    if r.get("after"):          # another side of a thing that is drawn already: painted after that picture
+        row["derive_from"] = last_drawing(data() / "renders" / f"fixt_{r['after']}_v99.png").stem
     return row
 
 
@@ -319,6 +323,8 @@ def made(k: str, r: dict, raw: dict, out: Path) -> list[Path]:
     for p in r["parts"]:
         q = TEXT[p]
         src = W._rgba(render(next(iter(jobs_of(p, q, 1).values()))))
+        if q.get("span"):
+            src = spanned(without_haze(src), q)
         parts.append(light(src, q["colour"], size_px(q), donor_box(q)) if q["kind"] == "glow" else
                      src if q["kind"] == "part" else fit_box(src, size_px(q), box=donor_box(q)))
     res = []
@@ -365,6 +371,28 @@ def squared(im, back: float, front: float, narrow: float, middle: float = 0.5):
         f = (x - i)[:, None]
         out[y] = im[y, i] * (1 - f) + im[y, i + 1] * f
     return out
+
+
+def spanned(im, r: dict, ends: float = 0.2):
+    """The drawing stretched to the shape of the place where the old picture stood: `span` "ends" keeps the outer fifths as they are
+    drawn and stretches the middle alone (a door frame keeps its posts), "all" stretches the whole."""
+    import numpy as np
+    from PIL import Image
+    how, box, (w, h) = r["span"], donor_box(r), size_px(r)
+    x0, y0, x1, y1 = C.box(im[..., 3])
+    cut = Image.fromarray((np.clip(im[y0:y1, x0:x1], 0, 1) * 255 + 0.5).astype(np.uint8))
+    wide = round(cut.height * (box[2] - box[0]) * w / ((box[3] - box[1]) * h))
+    if how == "all":
+        out = cut.resize((wide, cut.height), Image.LANCZOS)
+    else:
+        e = round(cut.width * ends)
+        if wide <= 2 * e:
+            raise ValueError("the place is too narrow for the two ends of the drawing")
+        out = Image.new("RGBA", (wide, cut.height))
+        out.paste(cut.crop((e, 0, cut.width - e, cut.height)).resize((wide - 2 * e, cut.height), Image.LANCZOS), (e, 0))
+        out.paste(cut.crop((0, 0, e, cut.height)), (0, 0))
+        out.paste(cut.crop((cut.width - e, 0, cut.width, cut.height)), (wide - e, 0))
+    return np.asarray(out, dtype=np.float32) / 255
 
 
 def see_through(im, part: float, scan: bool = False):
@@ -454,6 +482,8 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
     src = {f: W._rgba(p) for f, p in raw.items()}
     if r["kind"] == "shot":
         src = {f: without_haze(im) for f, im in src.items()}
+    if r.get("span"):
+        src = {f: spanned(im, r) for f, im in src.items()}
     if r.get("wider"):
         src = {f: np.repeat(im, round(r["wider"]), axis=1) for f, im in src.items()}
     if r["kind"] == "glow":

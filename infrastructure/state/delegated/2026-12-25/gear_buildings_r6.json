@@ -1,0 +1,568 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear buildings, doors, grounds and icons, round 6",
+ "pages": [
+  "Transient/judge/v0.png",
+  "Transient/judge/v1.png",
+  "Transient/judge/v2.png",
+  "Transient/judge/u_ships.png"
+ ],
+ "words": [
+  "Transient/judge/words_v.txt",
+  "src/RimMandrake/Utils/art/fixture_text.py"
+ ],
+ "contract_sha_is": "sha256 of v0.sha256.json followed by v1.sha256.json and v2.sha256.json, as bytes",
+ "verdicts": [
+  {
+   "picture": "floor_hutt",
+   "files": {
+    "HuttOfficeTile.png": "4d14a40943203a1332410c105604fd12cca52483c6a0c7dadeb4945e0da66995"
+   },
+   "verdict": "KEEP",
+   "notes": "Square olive green tiles with thin paler joints, a little worn, seen from straight above. The joints stay evenly spaced across the join of two repeats (about 146 px each), and no join shows."
+  },
+  {
+   "picture": "ground_trash",
+   "files": {
+    "trash.png": "bda90c741e51c38c03ad5fd0942f4c635887c67d12eeed595cb4ec74e3e8f7ca"
+   },
+   "verdict": "KEEP",
+   "notes": "Brown soil with cans, shards of plate, rags and wire half buried in it. The step across the join is as small as the steps inside the picture, so no join shows."
+  },
+  {
+   "picture": "ground_trash_polluted",
+   "files": {
+    "trash_polluted.png": "a4e9c3c41f21d69502c0e4c19041aa1234cda9740272d6de632b267c0bbc94fe"
+   },
+   "verdict": "KEEP",
+   "notes": "The same kind of litter in dark yellow-green sediment, with oily patches of sheen. It reads as the polluted sister of ground_trash at once. No join shows."
+  },
+  {
+   "picture": "icon_sniper",
+   "files": {
+    "Sniper_Shot.png": "8af7422b6059601af0a5968aaeffe60ae620a7f13016a18acd50c245fa9b2ab3"
+   },
+   "verdict": "KEEP",
+   "notes": "One thick ring with a thin cross. It reads at 64 and at 32 px on a dark button."
+  },
+  {
+   "picture": "icon_sniper_improved",
+   "files": {
+    "Improved_Sniper_Shot.png": "0361ef3ef89a342c5c664c50332f594279c73c645ba1e46d712c6fd137213fbd"
+   },
+   "verdict": "KEEP",
+   "notes": "Two rings with a cross. One step more than icon_sniper, and the step is seen at 32 px."
+  },
+  {
+   "picture": "icon_sniper_master",
+   "files": {
+    "Master_Sniper_Shot.png": "bb327121edca29408f119bdafcb971606e8b2cd3b71e60b9f34d7d385db21009"
+   },
+   "verdict": "KEEP",
+   "notes": "Three rings with a cross and a bright red dot in the middle. The dot sets it apart from the other two at 32 px."
+  },
+  {
+   "picture": "icon_heal",
+   "files": {
+    "medicbelt_heal_icon.png": "011b3dea0767b82498b1610ef946565ee1d4a91b82370fd402d8015df6b39274"
+   },
+   "verdict": "KEEP",
+   "notes": "An injector with a blue vial, and a round red badge with a white cross. Both parts read at 32 px."
+  },
+  {
+   "picture": "icon_tibanna_extract",
+   "files": {
+    "Tibanna_ExtractIcon.png": "45ed2cf685aa78ad48a8b45a153e31f006f01f489d9944daa6bf54d27fbe07e7"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark metal canister with a yellow window and a pale blue arrow that points down. It reads apart from icon_rhydonium_extract by shape and by colour."
+  },
+  {
+   "picture": "icon_rhydonium_extract",
+   "files": {
+    "Rhydonium_ExtractIcon.png": "93d626a82fe50d91f62643ad32a00ae75826840f0bf92f2d4b13d939ffacb610"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark red can with a handle, a glass window in a silver frame, and the same pale blue arrow that points down."
+  },
+  {
+   "picture": "banner_cult",
+   "files": {
+    "BannerCult.png": "cf6960b22730ee83df0fcab7eed5eedbca349f7750de3305e803eb886d45c441"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier fault is gone: the cloth now hangs long, about 2.2 times as long as it is wide, and the ring with its two crossing lines sits whole on it, below a dark bar."
+  },
+  {
+   "picture": "banner_star",
+   "files": {
+    "BannerStar.png": "f253366c6dab984a35ffbffbb494fb2f8580dee7e4452eb778750265525aeff1"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier fault is gone: the cloth is now about 2.7 times as long as it is wide, and the tall eight-pointed star sits whole on it, below the same dark bar."
+  },
+  {
+   "picture": "eweb_tripod",
+   "files": {
+    "eWeb_Tripod.png": "99f77ed61f515bf45e1b74c3a2be1edd52ea0f04210007bb468d17c3947827a8"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier faults are gone: the tripod is now 1.5 cells wide and its middle is the middle of the canvas, so the legs show round the gun in north, east and south."
+  },
+  {
+   "picture": "freighter_dynamic",
+   "files": {
+    "Dynamic.png": "0d1e30944d2aeb44e6a080b388b91e15c077627db34448d3a8c6585b2fde12f4",
+    "Dynamic_m.png": "4181262f289fb3bbbebaa18b2890c1bb64207e3962931b40ebd2fcefe0a07b40"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier fault is gone: the second colour now covers whole parts (both prong bands, both shoulder bands, the spine plate), its borders run along drawn panel lines, and both sides match. Only the cockpit glass and the engine nozzles (6 % of the hull) keep their own colour. No loose blotch is left."
+  },
+  {
+   "picture": "freighter_kt400",
+   "files": {
+    "KT400.png": "350cd6371306974afe3e73ccf0dca70199203f9d0ab55b135059a15cbc458f62",
+    "KT400_m.png": "b1c84f569ac7c7eadf9404171b87ba088df18b8e4a42ca4ccbde91746bb93550"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier fault is gone: the second colour now covers whole parts (nose, spine plates, gun pods, wing tips), its borders run along drawn panel lines, and the two sides agree on 99 % of the hull. Only the cockpit, the vents and the nozzles (8 %) keep their own colour. The hull now covers about 29 by 30 cells, which also closes the size line of round 5."
+  },
+  {
+   "picture": "anzati_casket",
+   "files": {
+    "RSW_AnzatiDeathrestCasket_east.png": "0e9251a0dfe047d4ab62b4de63e95a3a5d182944fa5a53256a0e66c737fde8ff",
+    "RSW_AnzatiDeathrestCasket_south.png": "9ed936034f30b2d104b5c990ea9f5752a83494cbbb0b9815ebbf5bf6a630f1f8",
+    "RSW_AnzatiDeathrestCasket_north.png": "279c44e1342cc1dc402dd3c5d3bd708a14ac7d676efdbcf020028211437c5ea5"
+   },
+   "verdict": "KEEP",
+   "notes": "The earlier faults are gone: the sides no longer run together towards the far end (the body is 183 to 189 px wide in the south, 177 to 183 in the north). The lid is seen from above in the east, at 2.2 cells long against 2.25 in the other two. The window is at the head end, and the tubes stay on the same side, in all three facings."
+  },
+  {
+   "picture": "door_frame_south",
+   "files": {
+    "DoubleDoorFrame_Square_south.png": "40095ff936bec35fed1639880b98f876820a70f92f83fb4834fde440bb768b4a"
+   },
+   "verdict": "KEEP",
+   "notes": "A wide top beam on two posts, open below. The solid part covers the same box as the old file (2,16 to 318,189 of 320 by 192), so the leaves sit in the opening as before."
+  },
+  {
+   "picture": "door_frame_east",
+   "files": {
+    "DoubleDoorFrame_Square_east.png": "b485a4767406ca2ef13a0c0563dcc5cae1a2bdd08f48b2895f7daa3b8604f03f"
+   },
+   "verdict": "KEEP",
+   "notes": "The frame seen from its side: one beam with a cap at each end. It is its own drawing, not a turned copy of the south one, and it covers the same box as the old file."
+  },
+  {
+   "picture": "door_narshaddaa",
+   "files": {
+    "NarShaddaaDoorDouble.png": "5d2be82f043f4bc0576a8531eed183e4c4380a39d3160925b49854d60706ba29",
+    "NarShaddaaDoorDouble_icon_south.png": "788462aa3b470dfa7c9e5d84657bb0efe0d2390639729d5c6034e23cb81db91b",
+    "NarShaddaaDoorDoubleColorable_icon_south.png": "3baccc7572c2fc34612ffeb1c07a80eda2289a09d3919c0b79a3ea0cfad5dd79"
+   },
+   "verdict": "KEEP",
+   "notes": "Three wide level panels, the middle one cut by a slanting brace, in scratched metal. The leaf fills its canvas. The two menu pictures show the leaf and its mirror in the frame, with the dark meeting edges in the middle."
+  },
+  {
+   "picture": "door_vjun",
+   "files": {
+    "VjunDoorDouble.png": "6d96adb8081bde6f5aea25422fe61b90769157c63eee47115e789c8270758bf0",
+    "VjunDoorDouble_icon_south.png": "16f655ccea6379922740bbc3beb9896959f6eed563fd9d3e76ca2fc8983b3b68"
+   },
+   "verdict": "KEEP",
+   "notes": "A big stepped plate of armour over a smooth back plate, with a tall narrow window slot near the left edge. It reads apart from door_narshaddaa. The menu picture shows a matched pair in the frame."
+  }
+ ],
+ "proposals": [
+  "banner_cult: a ring crossed by two lines on a pale cloth is what the words ask for, but it also looks like a gun sight and like the Celtic cross that hate groups use. A sign with another crossing (three lines, or lines that stop inside the ring) would keep the idea and lose that likeness.",
+  "banner_forge (already kept): its cloth stands about 0.9 cell tall, while banner_cult now stands about 1.5 and banner_star about 1.9. The three share one bar width, so hung side by side the forge banner looks cut short. Fit it to the length of the other two.",
+  "floor_hutt: the picture holds 7 tiles for each repeat; the old file held 8. With 8, the joints would fall evenly on the cells.",
+  "freighter_kt400: at the wing tips a thin strip of the leading edge stays in the first colour, because the mask cuts the corner there. freighter_dynamic: thin brown slivers stay at the edges of the nozzles. Neither shows at play zoom.",
+  "anzati_casket: the def needs the new texture path and draw size when the pictures are installed.",
+  "The words file has no line for door_narshaddaa and door_vjun. I took their words from src/RimMandrake/Utils/art/fixture_text.py. Add leaf words to the page words for the next judge.",
+  "The page cuts off the second menu picture of door_narshaddaa. I judged the file itself, and it is whole."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_buildings_r6",
+  "family": "art_judge_brief",
+  "sha": "60b4ab13ba586b8b1606625384ab5a7696c10281cfabc307cb4ef32b62c30476",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "B3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png"
+    ]
+   }
+  ],
+  "refusals": [],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v2/RSW_AnzatiDeathrestCasket_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v2/BannerCult.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v2/BannerStar.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_east/v1/DoubleDoorFrame_Square_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_frame_south/v1/DoubleDoorFrame_Square_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDoubleColorable_icon_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_narshaddaa/v1/NarShaddaaDoorDouble_icon_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/door_vjun/v1/VjunDoorDouble_icon_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v2/eWeb_Tripod.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hutt/v1/HuttOfficeTile.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v2/Dynamic_m.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v2/KT400_m.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash/v1/trash.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ground_trash_polluted/v1/trash_polluted.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_heal/v1/medicbelt_heal_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_rhydonium_extract/v1/Rhydonium_ExtractIcon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper/v1/Sniper_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_improved/v1/Improved_Sniper_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_sniper_master/v1/Master_Sniper_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_tibanna_extract/v1/Tibanna_ExtractIcon.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B3": "- B3. Matches its **sibling keeps**: the other sex, lifestages and variants that the user already approved set the style, palette and scale. A candidate that reads as a different artist or size class is REDO. \u2014 the user 2026-10-21 (Varactyl; `ART_SHEET_FIX_SIBLING_KEEPS_UNSEEN`, `art_sheet.py sibling_keeps`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C3a": "- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground contact, so it never reads as the building turned. Never make, offer or install such a facing. \u2014 the user 2026-12-12 (\"doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that\")",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "E2": "- E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). \u2014 The user 2026-10-05 (req 3)"
+   }
+  }
+ },
+ "sha256": {
+  "floor_hutt/HuttOfficeTile.png": "4d14a40943203a1332410c105604fd12cca52483c6a0c7dadeb4945e0da66995",
+  "ground_trash/trash.png": "bda90c741e51c38c03ad5fd0942f4c635887c67d12eeed595cb4ec74e3e8f7ca",
+  "ground_trash_polluted/trash_polluted.png": "a4e9c3c41f21d69502c0e4c19041aa1234cda9740272d6de632b267c0bbc94fe",
+  "icon_sniper/Sniper_Shot.png": "8af7422b6059601af0a5968aaeffe60ae620a7f13016a18acd50c245fa9b2ab3",
+  "icon_sniper_improved/Improved_Sniper_Shot.png": "0361ef3ef89a342c5c664c50332f594279c73c645ba1e46d712c6fd137213fbd",
+  "icon_sniper_master/Master_Sniper_Shot.png": "bb327121edca29408f119bdafcb971606e8b2cd3b71e60b9f34d7d385db21009",
+  "icon_heal/medicbelt_heal_icon.png": "011b3dea0767b82498b1610ef946565ee1d4a91b82370fd402d8015df6b39274",
+  "icon_tibanna_extract/Tibanna_ExtractIcon.png": "45ed2cf685aa78ad48a8b45a153e31f006f01f489d9944daa6bf54d27fbe07e7",
+  "icon_rhydonium_extract/Rhydonium_ExtractIcon.png": "93d626a82fe50d91f62643ad32a00ae75826840f0bf92f2d4b13d939ffacb610",
+  "banner_cult/BannerCult.png": "cf6960b22730ee83df0fcab7eed5eedbca349f7750de3305e803eb886d45c441",
+  "banner_star/BannerStar.png": "f253366c6dab984a35ffbffbb494fb2f8580dee7e4452eb778750265525aeff1",
+  "eweb_tripod/eWeb_Tripod.png": "99f77ed61f515bf45e1b74c3a2be1edd52ea0f04210007bb468d17c3947827a8",
+  "freighter_dynamic/Dynamic.png": "0d1e30944d2aeb44e6a080b388b91e15c077627db34448d3a8c6585b2fde12f4",
+  "freighter_dynamic/Dynamic_m.png": "4181262f289fb3bbbebaa18b2890c1bb64207e3962931b40ebd2fcefe0a07b40",
+  "freighter_kt400/KT400.png": "350cd6371306974afe3e73ccf0dca70199203f9d0ab55b135059a15cbc458f62",
+  "freighter_kt400/KT400_m.png": "b1c84f569ac7c7eadf9404171b87ba088df18b8e4a42ca4ccbde91746bb93550",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_east.png": "0e9251a0dfe047d4ab62b4de63e95a3a5d182944fa5a53256a0e66c737fde8ff",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_south.png": "9ed936034f30b2d104b5c990ea9f5752a83494cbbb0b9815ebbf5bf6a630f1f8",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_north.png": "279c44e1342cc1dc402dd3c5d3bd708a14ac7d676efdbcf020028211437c5ea5",
+  "door_frame_south/DoubleDoorFrame_Square_south.png": "40095ff936bec35fed1639880b98f876820a70f92f83fb4834fde440bb768b4a",
+  "door_frame_east/DoubleDoorFrame_Square_east.png": "b485a4767406ca2ef13a0c0563dcc5cae1a2bdd08f48b2895f7daa3b8604f03f",
+  "door_narshaddaa/NarShaddaaDoorDouble.png": "5d2be82f043f4bc0576a8531eed183e4c4380a39d3160925b49854d60706ba29",
+  "door_narshaddaa/NarShaddaaDoorDouble_icon_south.png": "788462aa3b470dfa7c9e5d84657bb0efe0d2390639729d5c6034e23cb81db91b",
+  "door_narshaddaa/NarShaddaaDoorDoubleColorable_icon_south.png": "3baccc7572c2fc34612ffeb1c07a80eda2289a09d3919c0b79a3ea0cfad5dd79",
+  "door_vjun/VjunDoorDouble.png": "6d96adb8081bde6f5aea25422fe61b90769157c63eee47115e789c8270758bf0",
+  "door_vjun/VjunDoorDouble_icon_south.png": "16f655ccea6379922740bbc3beb9896959f6eed563fd9d3e76ca2fc8983b3b68"
+ }
+}

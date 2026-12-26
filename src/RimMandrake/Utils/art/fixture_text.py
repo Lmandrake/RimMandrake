@@ -228,10 +228,10 @@ TEXT.update({
     "ommni_box": _own("recreation/instruments/ommnibox", "single", "an ommni box, an instrument played standing: a grey box with a sloped front, a round gauge and a ribbed bellows, on a post with a round pedal plate", cells=(1.5, 1.5)),
     "slitherhorn": _own("recreation/instruments/slitherhorn", "single", "a slitherhorn, a long straight dark metal wind instrument with silver bands and finger keys, standing upright", cells=(1, 1)),
     "pazaak_table": _own("recreation/pazaaktable", "multi", "a low oblong card table, half as long again as it is wide, with a grey metal rim and a flat pale blue glass top, two hands of small coloured playing cards laid out in rows at its two long sides", cells=(3, 2), draw=(3, 3)),
-    "banner_cult": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerCult", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a ring crossed by two long lines", cells=(2.5, 2.5), tint=True),
+    "banner_cult": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerCult", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of one open eye with three long straight rays below it", cells=(2.5, 2.5), tint=True),
     "banner_forge": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerForge", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a winged hammer", cells=(2.5, 2.5), tint=True),
     "banner_star": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerStar", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a tall eight-pointed star", cells=(2.5, 2.5), tint=True),
-    "carpet_cult": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetCult", "flat", "a tall rectangular pale carpet with a thin border, woven with one large faint sign of a ring crossed by two long lines", cells=(4, 4), tint=True),
+    "carpet_cult": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetCult", "flat", "a tall rectangular pale carpet with a thin border, woven with one large faint sign of one open eye with three long straight rays below it", cells=(4, 4), tint=True),
     "carpet_forge": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetForge", "flat", "a tall rectangular pale carpet with two long side stripes, woven with one large faint sign of a winged hammer", cells=(4, 4), tint=True),
     "carpet_star": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetStar", "flat", "a tall rectangular pale carpet with small corner ornaments, woven with one large faint tall eight-pointed star", cells=(4, 4), tint=True),
     "lamp_post": _own("Furniture/Sovereign_ImperialDecor/Light/LightPost", "single", "a tall Imperial street lamp: a slim dark post on a heavy foot, a hexagonal hub at its top with two swept-back angular lamp panels like wings", cells=(2.5, 2.5), tint=True),
@@ -314,8 +314,8 @@ TEXT.update({
         f"{_R}/RhydoniumPipes_Atlas.png", f"{_R}/RhydoniumPipes_MenuIcon.png", f"{_R}/BuriedRhydoniumPipes_MenuIcon.png", f"{_R}/RhydoniumPipes_Deconstruct.png"]),
     "part_door_narshaddaa": _part("one leaf of a heavy worn sliding door seen straight on: three wide level panels, the middle one cut by a slanting brace, scratched metal", "full", tint=True),
     "part_door_vjun": _part("one leaf of a heavy military sliding door seen straight on: a big stepped armour plate over a smooth back plate, a tall narrow window slot near its left edge", "full", tint=True),
-    "door_frame_south": _own(f"{_D}/DoubleDoorFrame_Square", "shot", "an empty doorway frame of heavy dark grey metal seen from its front, a wide straight lintel beam across the top and two square posts hanging from its ends, open below", suffix="_south"),
-    "door_frame_east": _own(f"{_D}/DoubleDoorFrame_Square", "shot", "a heavy dark grey metal beam with a square cap at each end, seen from straight above, running straight from the top to the bottom, narrow", suffix="_east"),
+    "door_frame_south": _own(f"{_D}/DoubleDoorFrame_Square", "shot", "an empty doorway frame of heavy dark grey metal seen from its front, a wide straight lintel beam across the top and two square posts hanging from its ends, open below", suffix="_south", span="ends"),
+    "door_frame_east": _own(f"{_D}/DoubleDoorFrame_Square", "shot", "a heavy dark grey metal beam with a square cap at each end, seen from straight above, running straight from the top to the bottom, narrow", suffix="_east", span="all"),
     "door_narshaddaa": _made("door", ["part_door_narshaddaa", "door_frame_south"], [f"{_D}/NarShaddaaDoorDouble.png", f"{_D}/NarShaddaaDoorDouble_icon_south.png", f"{_D}/NarShaddaaDoorDoubleColorable_icon_south.png"],
                              colours=[(65, 65, 80), (225, 110, 30)]),
     "door_vjun": _made("door", ["part_door_vjun", "door_frame_south"], [f"{_D}/VjunDoorDouble.png", f"{_D}/VjunDoorDouble_icon_south.png"], colours=[(175, 175, 170)]),
@@ -357,26 +357,30 @@ for _n, _tex, _sides in (
         ("dock_small", "Items/Bionics/Dock1", dict(north="a small round steel skull port with a ring of tiny sockets, seen flat from behind")),
         ("dock_medium", "Items/Bionics/Dock2", dict(north="a small wide steel implant plate with three sockets in a row, seen flat from behind", east="a small wedge-shaped steel implant plate with one socket, seen from its side")),
         ("dock_large", "Items/Bionics/Lobot", dict(
-            north="a wide dark blue-grey metal band curving round the back of a head, a row of small round studs along its middle, seen from behind",
+            north="the same dark blue-grey metal head computer as in the attached picture, seen from straight behind: one wide solid closed band, flat towards the viewer, about three times as wide as tall, a long pale key panel with four tiny copper lamps in its middle, its rounded ends bending forward; no studs, no strap, no opening",
             east="a dark blue-grey metal box as worn over an ear, a pale key panel and two tiny red lamps on it, seen from the side",
-            south="two small upright dark blue-grey metal boxes standing far apart, one at the left and one at the right, with nothing between them")),
+            south="the same dark blue-grey metal head computer as in the attached picture, seen from straight in front: only the front edges of its two ear boxes show, two slim upright rounded pads standing far apart, one at the left and one at the right, each with one pale key strip and one tiny red lamp, and nothing between them")),
         ("malak_jaw", f"{_H}/Immortalus_SithLords/Malak/denture", dict(
             south="a heavy smooth steel lower jaw prosthesis seen from the front, a wide U shape with two tall side arms, open at the top",
-            east="a heavy smooth steel lower jaw prosthesis seen from its side, chin at the right, one tall arm rising at its back",
-            north="a heavy smooth steel neck and jaw brace seen from behind, a wide closed band with two short arms")),
-        ("malak_tattoo", f"{_H}/Immortalus_SithLords/Malak/Face_Malak", dict(
-            south="two flat solid dark plum painted stripes, tall and slightly curved, standing apart at the left and the right",
-            east="one flat solid dark plum painted mark, an arch over a wedge that points right",
-            north="one flat solid dark plum painted mark, a wide shield shape with two tall horns at its top")),
+            east="the same steel jaw brace as in the attached picture, turned a quarter so that its chin points to the right: one long low smooth solid shell plate that runs from the chin at the right to the nape at the left, and one broad upright arm that rises from the middle of its length, at the ear, so that as much of the plate lies behind the arm as before it; plain metal, with no teeth, no bone and no hinge",
+            north="the same steel jaw brace as in the attached picture, seen from straight behind: one wide smooth solid plate that covers the whole nape from side to side, about twice as wide as tall, with a short arm rising at each end; its inside is not seen, no ring, no collar")),
         ("traya_hair", f"{_H}/Immortalus_SithLords/Traya/Hair/Traya", dict(
             south="an old woman's long white hair in two thick braids banded with dark cloth, hanging at the left and the right of an empty face opening, a dark wine-red banded hood cap above",
-            east="an old woman's long white hair flowing back to the left under a dark wine-red banded hood cap, one banded braid hanging in front of the ear, the face opening at the right empty",
-            north="an old woman's long loose white hair seen from behind, hanging straight down under a dark wine-red banded hood cap")),
+            east="the same dark wine-red banded hood cap and white hair as in the attached picture, turned a quarter so that the empty face opening is at the right: the hood with the same brown metal-studded bands covers the whole crown and the whole back of the head down to the nape like a close helmet, long white hair falls from under its back edge, and one banded braid hangs before the ear",
+            north="the same dark wine-red banded hood cap and white hair as in the attached picture, seen from straight behind: the hood, with the same brown bands, is as broad as the mass of hair under it and covers the whole back of the head from the crown to the nape, and long loose white hair hangs straight down from under its lower edge")),
         ("juhani_hair", f"{_H}/Juhani/ponytail", dict(
-            south="the short top of a tied black ponytail with a brass ring, seen from the front, a small black dome of hair", east="a long tied black ponytail with a brass ring at its root, hanging back and down to the left, grey tips",
+            south="the short top of a tied black ponytail with a brass ring, seen from the front, a small black dome of hair", east="the same tied black hair as in the attached picture, seen from its side: a small mound of black hair drawn up to a knot that stands upright, held by a brass ring lying level on top of the mound, and from the ring a long black ponytail that arches back and falls to the left, grey tips",
             north="a long tied black ponytail with a brass ring at its root, hanging straight down, grey tips"))):
     for _f, _what in _sides.items():
         TEXT[f"head_{_n}_{_f}"] = _own(_tex, "shot", _what + _NOBODY, "head", suffix=f"_{_f}")
+for _k, _after in dict(dock_large_north="dock_large_east", dock_large_south="dock_large_east", malak_jaw_east="malak_jaw_south", malak_jaw_north="malak_jaw_south", traya_hair_east="traya_hair_south", traya_hair_north="traya_hair_south", juhani_hair_east="juhani_hair_south").items():
+    TEXT[f"head_{_k}"].update(after=f"head_{_after}", **({} if "juhani" in _k else dict(span="all")))
+for _k in ("malak_jaw_south", "traya_hair_south", "traya_hair_east", "traya_hair_north"):
+    TEXT[f"head_{_k}"]["span"] = "all"
+for _k in ("south", "east", "north"):
+    TEXT[f"head_traya_hair_{_k}"]["broad"] = 1.14       # the shipped hood carried its own black outline; ours has to cover the skull's
+# Darth Malak's painted skull: two bands from the brows over the crown, one mark at the nape. Flat paint in an exact place: made by code
+TEXT["head_malak_tattoo"] = _made("skull_paint", [], [f"{_H}/Immortalus_SithLords/Malak/Face_Malak_{_f}.png" for _f in ("south", "east", "north")])
 
 # ------------------------------------------------------------------ things of ours that still show a picture of the game
 _BARS = "a short stack of three rough-cast metal ingots with bevelled sides, "

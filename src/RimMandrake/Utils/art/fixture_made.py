@@ -251,10 +251,10 @@ def door(r, parts):
     f = pic(frame).resize((640, 384), Image.LANCZOS)
     for c in r["colours"]:
         page = Image.new("RGBA", (640, 384))
-        half = rgba(res[0].resize((236, 200), Image.LANCZOS))
+        half = rgba(res[0].resize((264, 252), Image.LANCZOS))
         half[..., :3] *= np.array(c, dtype=np.float32) / 255
-        page.paste(pic(half), (84, 60))
-        page.paste(pic(half[:, ::-1]), (320, 60))
+        page.paste(pic(half), (56, 84))
+        page.paste(pic(half[:, ::-1]), (320, 84))
         page.alpha_composite(f)
         res.append(page)
     return res
@@ -381,4 +381,28 @@ def shot_icons(r, parts):
             page((bolt(fat, *big), 128, 128)), page((bolt(fat, *big, colour=(40, 235, 50)), 128, 128)), page((ring.crop(ring.getchannel("A").getbbox()).resize((220, 220), Image.LANCZOS), 128, 128))]
 
 
-MAKE = dict(wall=wall, rough=rough, pipes=pipes, door=door, floor_pair=floor_pair, floor_soft=floor_soft, panels=panels, medals=medals, struck=struck, shot_icons=shot_icons)
+def skull_paint(r, parts):
+    """Two dark bands painted on a bare skull: from each brow over the crown to the nape, where they meet. Three views, 256 pixels, in
+    the frame of the game's own head pictures."""
+    k = 4
+    rng = np.random.default_rng(3)
+    wear = np.asarray(Image.fromarray((rng.random((32, 32)) * 255).astype(np.uint8)).resize((256, 256), Image.BICUBIC), dtype=np.float32) / 255
+    left = [(98, 92), (111, 88), (111.5, 112), (110.5, 136), (101.5, 136), (99, 114)]
+    nape = [(98, 91), (111, 88), (117, 118), (128, 138), (128, 166), (117, 164), (107, 146), (100, 118)]
+    # from the side: along the skull from the brow back to the nape, broader towards the nape
+    t = np.linspace(np.radians(-12), np.radians(-205), 60)
+    x, y, wide = 126 + 35 * np.cos(t), 131 + 34 * np.sin(t), np.linspace(4.5, 9, 60)
+    out, back = [(x + d * wide * np.cos(t), y + d * wide * np.sin(t)) for d in (1, -1)]
+    side = [*zip(*out), *list(zip(*back))[::-1]]
+    res = []
+    for shapes in ([left, [(256 - x, y) for x, y in left]], [side], [nape, [(256 - x, y) for x, y in nape]]):
+        m = Image.new("L", (256 * k, 256 * k))
+        for q in shapes:
+            ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in q], fill=255)
+        a = np.asarray(m.filter(ImageFilter.GaussianBlur(2)).resize((256, 256), Image.LANCZOS), dtype=np.float32) / 255
+        rgb = np.ones((256, 256, 3), np.float32) * (0.20, 0.17, 0.23) * (0.9 + 0.25 * wear[..., None])
+        res.append(pic(np.concatenate([rgb, (a * (0.80 + 0.15 * wear))[..., None]], 2)))
+    return res
+
+
+MAKE = dict(skull_paint=skull_paint, wall=wall, rough=rough, pipes=pipes, door=door, floor_pair=floor_pair, floor_soft=floor_soft, panels=panels, medals=medals, struck=struck, shot_icons=shot_icons)

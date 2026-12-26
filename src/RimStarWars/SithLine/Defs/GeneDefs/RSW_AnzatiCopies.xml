@@ -212,9 +212,9 @@
       <li>BuildingsMisc</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Building/Misc/DeathrestCasket/DeathrestCasket</texPath>
+      <texPath>RimStarWars/SithLine/RSW_AnzatiDeathrestCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(1.3,2.3)</drawSize>
     </graphicData>
     <building>
       <bed_showSleeperBody>true</bed_showSleeperBody>

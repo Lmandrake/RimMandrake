@@ -36,8 +36,8 @@ def main() -> int:
     sides = F.queue_rows(list(TEXT.items()), 1, "", 20, True)
     ids = [q["id"] for q in todo + sides]
     check(len(ids) == len(set(ids)), "one job for each drawing: rows that share a light or a material file it once")
-    check(all(q.get("derive_from", "").endswith("_south") for q in sides) and not any("derive_from" in q for q in todo),
-          "a building's front is drawn first and its other sides from the finished front")
+    check(all(q.get("derive_from", "").endswith("_south") for q in sides) and {q["id"] for q in todo if "derive_from" in q} == {f"fixt_{k}_v1" for k, r in TEXT.items() if r.get("after")},
+          "a building's front is drawn first and its other sides from the finished front, a head piece's from the side it names")
     check(not [q["id"] for q in todo + sides if any(w in q["prompt"].lower() for w in ("black outline", "keyline"))], "no prompt asks for an outline")
     coarse = [k for k, r in TEXT.items() if r["kind"] in ("multi", "single") and max(F.size_px(r)) < 0.9 * min(1024, 128 * max(r.get("draw", r["cells"])))]
     check(not coarse, f"no building is drawn coarser than 128 px for each cell: {coarse}")
@@ -88,6 +88,11 @@ def main() -> int:
     neck[30:110, 40:60] = 1
     neck[6:11, 50:80] = 1
     left = W.without_loose(neck)
+    gate = np.zeros((100, 100, 4), np.float32)
+    gate[10:20, 10:90], gate[10:90, 10:20], gate[10:90, 80:90] = 1, 1, 1
+    wide = F.spanned(gate, dict(span="ends", box=(0.0, 0.0, 1.0, 1.0), px=(400, 100), kind="shot"))
+    line = np.nonzero(wide[60, :, 3] > 0.5)[0]
+    check(wide.shape[:2] == (80, 320) and len(line) == 20, f"a door frame is made as wide as its door and keeps its posts {wide.shape, len(line)}")
     belt = np.zeros((200, 200, 4), np.float32)
     belt[100:110, 20:180] = 1
     trunk = np.zeros((200, 200), np.float32)
