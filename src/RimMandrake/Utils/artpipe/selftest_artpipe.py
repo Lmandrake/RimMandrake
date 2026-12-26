@@ -2645,8 +2645,18 @@ def test_prune_wired_into_daemon_startup():
         old_time = time.time() - 20 * 86400
         os.utime(manifest, (old_time, old_time))
 
+        # the master of a waiting job: as old, as finished and in the store too
+        master = q.artsrc / "oldmaster"
+        master.mkdir(parents=True)
+        (master / "oldmaster.png").write_bytes(b"x")
+        common.atomic_write_json(q.done / "oldmaster.manifest.json", {"id": "oldmaster", "status": "ok"})
+        os.utime(q.done / "oldmaster.manifest.json", (old_time, old_time))
+        common.atomic_write_json(q.pending / "waits.json", {"id": "waits", "derive_from": "oldmaster"})
+
         proc = q.run({}, "--reconcile-only", "--prune-scratch-days", "14")
         undo()
+        ok("prune e2e: the master that a waiting job derives from stays, or the job is held for ever",
+           (master / "oldmaster.png").is_file(), proc.stdout)
         ok("prune e2e: exits 0", proc.returncode == 0, proc.stderr)
         ok("prune e2e: the stale scratch dir is gone", not old_dir.is_dir())
         ok("prune e2e: reported in the output", "pruned old scratch dir for staledonejob"

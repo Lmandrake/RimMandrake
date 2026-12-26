@@ -3145,8 +3145,13 @@ def in_art_store(png: Path) -> bool:
         return False
 
 
+def masters_waited_for(*job_dirs: Path) -> frozenset[str]:
+    """The masters (`derive_from`) of every job that still waits in these queue directories."""
+    return frozenset(m for d in job_dirs for p in _job_files(d) if (m := _derive_from_of(p)))
+
+
 def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
-                            max_age_days: float) -> list[str]:
+                            max_age_days: float, keep: frozenset[str] = frozenset()) -> list[str]:
     """Remove `_artsrc/<id>/` scratch directories for jobs that are already
     terminally decided (a manifest exists in `done/` or `failed/`) AND
     whose manifest is at least `max_age_days` old — the PNG has had that
@@ -3159,6 +3164,9 @@ def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
     A done picture that the art store does not hold is the only copy, so its dir stays, whatever its age: the 14 days
     once deleted 171 finished drawings of 2026-12-05 that no judge had read and no `art.py backfill` had stored. A
     store that cannot be read keeps the dir too.
+
+    `keep`: the masters that a waiting job derives from. Without its master's picture such a job is held for ever
+    (nine of 2026-12-25 stood first in line and were passed over, after a restart pruned their masters).
     """
     pruned: list[str] = []
     if max_age_days <= 0:
@@ -3170,6 +3178,8 @@ def prune_old_scratch_dirs(artsrc_dir: Path, done_dir: Path, failed_dir: Path,
         return pruned
     for d in job_dirs:
         job_id = d.name
+        if job_id in keep:
+            continue
         manifest = None
         for cand in (done_dir / f"{job_id}.manifest.json", failed_dir / f"{job_id}.manifest.json"):
             if cand.is_file():
@@ -3246,7 +3256,7 @@ def main(argv=None) -> int:
                      f"{len(_job_files(args.pending_dir))} pending, log {run_log.path}")
 
     pruned = prune_old_scratch_dirs(args.artsrc_dir, args.done_dir, args.failed_dir,
-                                     args.prune_scratch_days)
+                                     args.prune_scratch_days, masters_waited_for(args.pending_dir, args.active_dir))
     _report_batch(console_obj,
                   f"pruned {len(pruned)} scratch dir(s) older than {args.prune_scratch_days:g}d",
                   pruned, lambda job_id: f"pruned old scratch dir for {job_id}")
