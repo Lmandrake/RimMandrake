@@ -51,7 +51,8 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
   `WAKE_BYTES`. `seat_restart.py wake --full` prints the same block of records. No record reads `none (looked)`.
 - **solo-reads-the-runs-needs.** The screen lines marked `solo` report the runs of HanSolo, the builder of the mods. The `solo` source reads only
   the run folders under `~/hansolo/runs`. The `solo` lines show the line of `~/hansolo/harness/next_step.py`. The
-  `solo` lines name the runs that write now, and the DONE and STOP files of the last day. The `solo` lines also name
+  `solo` lines name the runs that write now, and the DONE and STOP files of the last day. A run that waited over half of its
+  last hour is named with what it waited for, from its `metrics/waiting.json` of the last 30 minutes. The `solo` lines also name
   the walk requests and the questions for the user. No runs folder reads `COULD NOT LOOK`.
 - **solo-unreadable-entry-never-hides-the-other-runs.** The time of a run folder's entry is the entry's own time, so a
   link with no target reads like any entry. A run folder that cannot be read has its own `run <name>: COULD NOT LOOK`
