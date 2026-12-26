@@ -68,6 +68,12 @@ The promises below say NomadH1 and hold for each of them.
   Archmagi, which Steam updates. The refusal names the page that says how to get the new files.
 - **a-start-copies-only-what-changed.** A start sends each file whose size or time differs, deletes each mod file that Archmagi
   no longer has, and sends no other file. The lock, the log and the bridge password never go into a listing or a message.
+- **a-full-disk-ends-the-launch-wait-with-its-cause.** While `launch --wait` waits, it reads the free room of the game's disk every 10 s
+  and looks in the log for "No space left on device". A full disk ends the wait within a minute with exit 1, and the text gives the
+  free room, the size of the texture cache and the repair. Danger: the log on a full disk cannot grow, so NomadH6 waited 14 minutes
+  for a port line that could not come (2026-12-25).
+- **a-start-with-little-room-deletes-the-texture-cache.** A start that finds less than 4 GB free on the game's disk deletes
+  `/rw/save/TextureCache` before the copy, and its line says so. No save and no game file is deleted. The game makes the cache again.
 - **the-log-is-a-file-on-archmagi.** `<instances root>/j/Player.log` grows while the game runs, goes on at the right byte
   after a lost connection, and is whole after the stop.
 - **a-stop-brings-back-what-the-game-wrote.** A stop copies back each setting and save that the game wrote, but never over a

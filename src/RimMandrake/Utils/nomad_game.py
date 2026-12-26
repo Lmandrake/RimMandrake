@@ -43,7 +43,15 @@ EXE = "RimWorld"                    # the Linux build's program; the folder of t
 IMAGE, VOLUME = "rimtest:1", "rw"
 # One virtual machine of a game. Danger of more: the user's laptop runs short of memory or disk for the user's own work.
 # Readings of 2026-12-24: NOMAD_TRIAL.md, "How many games Nomad carries".
-VM = "--cpus 4 --memory 5 --disk 6"
+# The disk holds the files of a game with the longest mod list here (38 mods: 3.9 GB), the texture cache that this list makes
+# (3.3 GB) and CACHE_ROOM_KB. It takes from the Mac only what is written on it: 54 GB for six games that all have that list, and
+# never more than 89 GB. Six games took 32 GB when the Mac had 78 GB more free (2026-12-25; the page's "Disk").
+VM = "--cpus 4 --memory 5 --disk 12"
+# A start with less room than this deletes the texture cache first: the longest list makes 3.3 GB of it.
+CACHE_ROOM_KB = 4 << 20
+# Less than this is a full disk: a write of some MB fails before the last KB is gone.
+FULL_KB = 16 << 10
+NO_SPACE = "No space left on device"
 PAGE = "design/specs/2026-12-23-more-test-games/NOMAD_TRIAL.md"
 
 # budget: danger=a closed laptop holds a query or a claim; evidence=0.5 s for a call to an awake Nomad (2026-12-23)
@@ -54,6 +62,7 @@ CALL_S = 300
 ANSWER_AGE_S = 60
 BEAT_S = 30.0                       # the keeper's sign of life
 POLL_S = 5.0                        # the keeper's look at the lock and the connection
+LOOK_S = 10.0                       # a waiting launch's look at the disk and the process of the game
 # budget: danger=the game keeps the laptop's memory after Archmagi is gone; counted in signs of life that stay the same, so
 # budget: the time that the Mac sleeps does not count and a short loss of the network does not end a sitting
 GUARD_BEATS = 20
@@ -460,6 +469,40 @@ class Far:
         if p.returncode == 255:
             raise _no_answer(p.stderr.decode("utf-8", "replace"))
 
+    # --- the disk of the virtual machine
+    def _make_room(self):
+        """Before a start, with no container of the game up -> the words for its line, or None when nothing was deleted. The game
+        makes the cache again at its next load; packs of older mod versions stay in it for good."""
+        out = self.far(INSIDE + shlex.quote(
+            "cd \"${RW:-/rw}\" && free() { df --output=size,avail -k . | tail -n 1 | { read -r _s a; echo \"$a\"; }; } && a=$(free) && "
+            "if [ \"$a\" -lt %d ] && [ -d save/TextureCache ]; then rm -rf save/TextureCache && echo \"$a $(free)\"; fi"
+            % CACHE_ROOM_KB))
+        if not out.split():
+            return None
+        had, has = (int(x) * 1024 / 1e9 for x in out.split())
+        return "its disk had %.1f GB free: the texture cache was deleted, %.1f GB are free now" % (had, has)
+
+    def _full_disk(self, told):
+        """-> the cause and the repair when the game's disk is full, else None. told: the log says so. Raises NoAnswer."""
+        try:
+            size, free, cache = (int(x) for x in self.far(
+                "d exec %s sh -c %s" % (self.container, shlex.quote(
+                    "cd \"${RW:-/rw}\" && df --output=size,avail -k . | tail -n 1 && { du -sk save/TextureCache 2>/dev/null || echo 0; } "
+                    "| { read -r k _p; echo \"$k\"; }"))).split())
+        except Fault:                       # the container ended under the look: the caller's look at the process tells that
+            if not told:
+                return None
+            numbers = "its log says \"%s\"" % NO_SPACE
+        else:
+            if not told and free >= FULL_KB:
+                return None
+            numbers = "%.1f GB free of %.1f GB, its texture cache has %.1f GB" % tuple(x * 1024 / 1e9 for x in (free, size, cache))
+        return ("the disk of %s on %s is full: %s. Its log cannot grow, so its load cannot be followed; the game is left running.\n"
+                "  REPAIR: python3 src/RimMandrake/Utils/game_instance.py stop --instance %s, then launch it again: a start with "
+                "little room deletes the texture cache.\n  Full again after that: this mod list needs a larger --disk in VM of "
+                "src/RimMandrake/Utils/nomad_game.py, and a release of %s before the next start, because a disk grows only when "
+                "its virtual machine starts" % (self.name, MACHINE, numbers, self.name, self.name))
+
     # --- the start
     @contextlib.contextmanager
     def _one_at_a_time(self):
@@ -546,6 +589,9 @@ class Far:
             learn_lan(self.far("for i in 0 1 2 3 4 5 6 7 8 9; do ipconfig getifaddr en$i 2>/dev/null; done; true"))
             self._up_profile(s["profile"], say)
             self.far("d rm -f %s >/dev/null 2>&1; true" % self.container)
+            room = self._make_room()
+            if room:
+                say(room)
             n, size, gone = self.push()
             say("copied %d files (%.1f MB) to %s, deleted %d there" % (n, size / 1e6, MACHINE, gone))
             log = game_instance.log_path(self.letter)
@@ -600,14 +646,18 @@ class Far:
         looked = clock()
         while clock() - t0 < wait_s:
             body = game_instance._read(log)
+            told = NO_SPACE in body
+            if told or clock() - looked > LOOK_S:  # NoAnswer goes up as Blind: could not look, not a failed start
+                looked = clock()
+                full = self._full_disk(told)
+                if full:
+                    return 1, "%s; %s" % (text, full)
+                if not self.procs():
+                    return 1, "%s ended during its load; the last of %s:\n%s" % (self.name, log, body[-1500:])  # cut-ok: the tail of a log that the message names
             if "%s %d" % (game_instance.PORT_LINE, port) in body:
                 return 0, "%s; bridge up after %d s" % (text, clock() - t0)
             if "[RimBridge] Failed to start server" in body:
                 return 1, "%s; [RimBridge] Failed to start server" % text
-            if clock() - looked > 10:
-                looked = clock()
-                if not self.procs():             # NoAnswer goes up as Blind: could not look, not a failed start
-                    return 1, "%s ended during its load; the last of %s:\n%s" % (self.name, log, body[-1500:])  # cut-ok: the tail of a log that the message names
             sleep(1)
         return 1, "no port line in %s after %d s; %s is left running" % (log, wait_s, self.name)
 

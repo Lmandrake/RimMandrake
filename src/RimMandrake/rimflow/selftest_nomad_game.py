@@ -117,10 +117,16 @@ sys.exit(0)
 # The game: a log that grows, a save and settings written in play, and last words at its end.
 GAME = r'''cd "$RW/save"; mkdir -p Logs; trap 'echo "last words" >> Logs/Player.log; exit 0' TERM
 [ -f ../game/RimWorld ] && [ -f ../token ] || { echo "no game files" >> Logs/Player.log; exit 1; }
+[ -f "$BOX/full_at_load" ] && { cat "$BOX/full_at_load" >> Logs/Player.log; echo 0 > "$BOX/free_kb"; exec sleep 60; }
 echo "GABP server connected to GABS on port $PORT" >> Logs/Player.log
 mkdir -p Saves Config TextureCache; echo played > Saves/made_in_play.rws; echo x > TextureCache/big
 echo game > Config/ModsConfig.xml; echo "<PrefsData>game</PrefsData>" > Config/Prefs.xml
 n=0; while :; do n=$((n+1)); echo "line $n" >> Logs/Player.log; sleep 0.05; done
+'''
+
+# The disk of the game's virtual machine: a file `free_kb` in the folder sets its free room.
+DF = r'''#!/bin/sh
+printf '1K-blocks Avail\n6100576 %s\n' "$(cat "$BOX/free_kb" 2>/dev/null || echo 5000000)"
 '''
 
 
@@ -136,6 +142,8 @@ write(os.path.join(TMP, "ssh.py"), SSH)
 for _t in ("colima", "docker"):
     write(os.path.join(BOX, "bin", _t), TOOL)
     os.chmod(os.path.join(BOX, "bin", _t), 0o755)
+write(os.path.join(BOX, "bin", "df"), DF)
+os.chmod(os.path.join(BOX, "bin", "df"), 0o755)
 write(os.path.join(BOX, "game.sh"), GAME)
 VERSION = "1.7.5041 rev1065\n"
 write(os.path.join(STEAM, "common", "RimWorld", "Version.txt"), VERSION)
@@ -215,7 +223,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "full_at_load", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -373,6 +381,33 @@ def t_a_start_copies_only_what_changed():
           "the log stays on Archmagi on the next start too", have)
     check(not os.path.exists(os.path.join(rw, "game/Mods/Mine/a.xml")) and read(os.path.join(rw, "game/Mods/Mine/b.xml")) == "two"
           and os.stat(os.path.join(rw, "game/RimWorld")).st_ino == keep, "the mod folder there is the one here")
+
+
+def t_a_full_disk_ends_the_launch_wait_with_its_cause():
+    N.LOOK_S = 1.0
+    # the log tells it; and a log that could not take even that line
+    for what, line in (("the log says it", "WARN Texture cache write failed: No space left on device\n"), ("the log says nothing", "")):
+        fresh()
+        claim()
+        write(os.path.join(BOX, "full_at_load"), line)
+        at = time.time()
+        rc, text = GI.launch("NomadH1", wait=True, wait_s=25)
+        check(rc == 1 and time.time() - at < 20 and "no port line" not in text, "the wait ends early: " + what, (time.time() - at, text))
+        check("the disk of NomadH1 on Nomad is full" in text and "0.0 GB free of 6.2 GB" in text and "REPAIR:" in text
+              and "stop --instance NomadH1" in text, "the cause and the repair stand in it: " + what, text)
+
+
+def t_a_start_with_little_room_deletes_the_texture_cache():
+    cache, save = os.path.join(BOX, "rw/save/TextureCache/v47/a.zip"), os.path.join(BOX, "rw/save/Saves/kept.rws")
+    for free, stays in ((N.CACHE_ROOM_KB, True), (N.CACHE_ROOM_KB - 1, False)):
+        fresh()
+        claim()
+        write(cache, "made by an earlier load")
+        write(os.path.join(BOX, "free_kb"), str(free))
+        rc, text = GI.launch("NomadH1", wait=True, wait_s=30)
+        check(rc == 0 and os.path.exists(cache) == stays and ("texture cache was deleted" in text) != stays,
+              "%d KB free: the cache %s" % (free, "stays" if stays else "goes, and the line says so"), text)
+        check(read(save) == "one" and os.path.exists(os.path.join(BOX, "rw/game/RimWorld")), "the saves and the game stay")
 
 
 def t_the_log_is_a_file_on_archmagi():
@@ -673,6 +708,8 @@ def main():
               t_a_start_needs_the_callers_own_hold,
               t_a_start_of_another_rimworld_version_is_refused,
               t_a_start_copies_only_what_changed,
+              t_a_full_disk_ends_the_launch_wait_with_its_cause,
+              t_a_start_with_little_room_deletes_the_texture_cache,
               t_the_log_is_a_file_on_archmagi,
               t_a_stop_brings_back_what_the_game_wrote,
               t_no_hold_no_game_on_the_mac,

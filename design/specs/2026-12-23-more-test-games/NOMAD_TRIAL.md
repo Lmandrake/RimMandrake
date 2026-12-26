@@ -137,13 +137,41 @@ HanSolo runs meanwhile. Program: `linux-rimworld\tools\burn.py`; results: `linux
   user's and was left alone. The load average (11 to 140) says little here: it was 11 with the processor 69% idle.
 - Memory: the virtual machine of a game takes 4.6 to 6.0 GB of the Mac (its limit is 5 GB; NomadH1 had 12). The largest game of a
   real sitting needed 3.6 GB. No memory was swapped out.
-- Disk: about 3 GB for each game, for good. 71 GB were free after the sixth.
+- Disk: about 3 GB for each game on the first day. 71 GB were free after the sixth. A long mod list needs more: §Disk.
 - Each virtual machine runs at a low priority (`renice 10`), so that the user's programs come first. It cost the games no speed.
 - The first start of a game makes its virtual machine and copies its files: 3 to 8 minutes from a game that is up on Nomad, 17 minutes
   over the network. Each later start took 29 to 69 s.
 - **The network was the slowest part of a deploy.** `ssh nomad` goes through a relay in another city: 1 to 2 MB/s, so 188 MB took
   5 minutes. Since 2:35 PM the copies and the bridge calls go over the home network when it reaches Nomad: 50 MB/s, read from Archmagi.
 - **In real use,** at 4:02 PM five HanSolo runs held five of the games: the processor was 22% to 36% idle and nothing was swapped out.
+
+### Disk
+
+Read 2026-12-25, 8:45 PM PST. NomadH6 had the longest mod list of the six games (38 active mods). Each virtual machine has two disks on
+the Mac: one for the game, and one for its system. Both take from the Mac only what is written on them, and room that a deleted file
+leaves is not given back at once.
+
+| what | size |
+|---|---|
+| Texture cache of the longest mod list, after a whole load (39 files; the mod RimMandrake.Biomes alone 1.7 GB) | 3.3 GB |
+| Texture cache of NomadH3, 20 mods | 0.4 GB |
+| Everything else on the disk of NomadH6: the image, the game with its mods (3.1 GB), the saves | 3.9 GB |
+| Room that a start wants free, or it deletes the texture cache | 4.3 GB (4 GiB) |
+| **Sum, so the disk size in `VM`** | **11.5 GB: `--disk 12` (GiB; 12.0 GB of it can be used)** |
+| System disk of each virtual machine | 1.6 GB |
+
+| the Mac's room for six games | size |
+|---|---|
+| Used on 2026-12-25 | 32 GB, with 78 GB (73 GiB) more free |
+| All six with the longest mod list | 54 GB, so 56 GB stay free |
+| All six disks full to the last byte (NomadH6 has 14 GiB, and a disk never shrinks) | 89 GB, so 21 GB stay free |
+
+The cache on Nomad is larger than on Windows for the same mods: 1.7 GB against 0.9 GB for RimMandrake.Biomes. The cache of the full
+mod list on Archmagi has 2.4 GB for 323 packs. A full list was never loaded on Nomad and would need a larger disk.
+
+Proof on NomadH5 the same day, 8:53 PM to 8:57 PM PST: its disk grew from 6 to 12 GiB at the start and its saves stayed. With 1.0 GB
+free, a start deleted the texture cache and the bridge was up after 54 s. A disk that was filled by hand during a load ended the
+launch 4 s later, with the cause and the repair.
 
 To add or remove one: a line in `game_names.HEADLESS`, then `python3 src/RimMandrake/Utils/nomad_game.py install <Game>`. Remove it with
 `colima delete -p <profile> --force --data` on Nomad and its folder in `instances\`.
