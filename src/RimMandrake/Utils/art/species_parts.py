@@ -538,14 +538,23 @@ def cmd_build(a) -> int:
     return 0 if built else 1
 
 
+SELF = "src/RimMandrake/Utils/art/species_parts.py"
+# where the built pictures of a part lie; the Gungan bill frames are the Faces mod's and are not installed here
+INSTALLS = {"horns": "Parts/Horns/", "spine": "Parts/Spine/", "tail": "Parts/Hutt/", "gand": "Parts/Masks/Gand", "kaleesh": "Parts/Masks/Kaleesh",
+            "signs": "Parts/Signs/", "anzati": "Parts/Anzati/", "keldor": "Parts/Masks/KelDor"}
+
+
+def install_command(rel: str, f: Path, why: str) -> list[str]:
+    return [sys.executable, "src/RimMandrake/Utils/art/art.py", "install", MOD, rel, "--file", str(f), "--reason", f"script:{SELF}", "--why", why]
+
+
 def cmd_install(a) -> int:
     root = data() / "parts"
-    want = {"horns": "Parts/Horns/", "spine": "Parts/Spine/", "tail": "Parts/Hutt/", "gand": "Parts/Masks/Gand", "kaleesh": "Parts/Masks/Kaleesh",
-            "signs": "Parts/Signs/", "anzati": "Parts/Anzati/", "keldor": "Parts/Masks/KelDor"}[a.part]
+    want = INSTALLS[a.part]
     bad = 0
     for f in sorted(p for p in root.rglob("*.png") if want in str(p)):
         rel = str(f.relative_to(root))
-        r = subprocess.run([sys.executable, "src/RimMandrake/Utils/art/art.py", "install", MOD, rel, "--file", str(f), "--why", a.why],
+        r = subprocess.run(install_command(rel, f, a.why),
                            cwd=SH.REPO, capture_output=True, text=True, timeout=600)       # hang guard: about 5 s each
         print(rel, "rc", r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1][:160])
         bad += r.returncode != 0
@@ -568,7 +577,7 @@ def main(argv=None) -> int:
     q.add_argument("--dry-run", action="store_true")
     q.set_defaults(fn=cmd_wire)
     q = sub.add_parser("install")
-    q.add_argument("part", choices=sorted([*GROUPS, "keldor"]))
+    q.add_argument("part", choices=sorted(INSTALLS))
     q.add_argument("--why", required=True)
     q.set_defaults(fn=cmd_install)
     a = ap.parse_args(argv)
