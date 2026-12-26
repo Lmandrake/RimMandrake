@@ -136,14 +136,33 @@ def t_a_rewrite_loses_no_record_of_a_writer(self):
     for x in work:
         x.start()
     n = 0
-    while any(x.is_alive() for x in work):
-        n += S.rewrite(self.p, lambda old: b"".join(ln + b"\n" for ln in old.split(b"\n") if ln and json.loads(ln)["i"] != n))
+    while n < 30 and any(x.is_alive() for x in work):
+        def drop_zero(old):
+            out = []
+            for ln in old.split(b"\n"):
+                if not ln:
+                    continue
+                r = json.loads(ln)
+                if (r["w"], r["i"]) != (0, n):
+                    out.append(ln + b"\n")
+            return b"".join(out)
+        n += S.rewrite(self.p, drop_zero)
     for x in work:
         x.join()
+    self.assertEqual([x.exitcode for x in work], [0] * len(work), "every writer finished cleanly")
     got, torn = rows(self.p)
     self.assertGreater(n, 2, "rewrites during the appends")
     self.assertEqual((torn, len(got)), (0, len(set(got))))
-    self.assertEqual({x for x in got if x[1] >= n}, {(k, i) for k in range(1, 7) for i in range(n, 40)} | {(0, i) for i in range(n, 30)})
+    self.assertEqual(set(got), {(k, i) for k in range(1, 7) for i in range(40)} | {(0, i) for i in range(n, 30)})
+    with open(self.p, "rb") as f:
+        before = f.read()
+    self.assertRaises(RuntimeError, S.rewrite, self.p, lambda old: (_ for _ in ()).throw(RuntimeError("boom")))
+    with open(self.p, "rb") as f:
+        self.assertEqual(f.read(), before, "a crash in change leaves the old file")
+    with mock.patch.object(S.os, "write", side_effect=OSError("disk full")):
+        self.assertRaises(OSError, S.rewrite, self.p, lambda old: b"new\n")
+    with open(self.p, "rb") as f:
+        self.assertEqual(f.read(), before, "a crash while writing leaves the old file")
 
 
 def t_a_size_that_lags_covers_no_record(self):

@@ -68,8 +68,19 @@ def _end(fd):
 
 def _open_locked(path, flags):
     """The file now at `path`, open under its exclusive lock: a file that was replaced while we waited is opened again."""
+    missing = 0
     while True:
-        fd = os.open(path, flags, 0o644)
+        try:
+            fd = os.open(path, flags, 0o644)
+        except FileNotFoundError:
+            # on 9p, os.replace(tmp, path) can briefly make open(..., O_CREAT) return ENOENT while the folder exists;
+            # budget: danger=an infinite spin on a broken mount (a real 9p replace finishes in milliseconds)
+            if not (flags & os.O_CREAT) or missing >= 50 or not os.path.isdir(os.path.dirname(os.path.abspath(path))):
+                raise
+            missing += 1
+            time.sleep(0.01)
+            continue
+        missing = 0
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
             st = os.fstat(fd)

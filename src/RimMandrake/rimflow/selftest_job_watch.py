@@ -213,33 +213,49 @@ def t_an_empty_art_queue_names_its_stopped_feeder(self):
 
 
 def t_a_lost_record_is_named(self):
+    import shared_append
     reg, gone, fine = (os.path.join(self.d, x) for x in ("registry.jsonl", "gone.jsonl", "fine.jsonl"))
 
     def add(path, text):
         with open(path, "a") as fh:
             fh.write(text)
     add(reg, '{"a": 1}\n{"a": 2}\n')
+    s0 = os.path.getsize(reg)
     add(fine, '{"a": 1}\n')
     fx, quiet = self.fx(torn=lambda: [reg, gone, fine], art=lambda: dict(ART, feeder="active")), {}
-    self.assertEqual(W.tick(NOW, fx, self.d)["blind"], {}, "a file that is not there is no blind look")
-    self.assertEqual(self.told, [])
-    add(reg, 'tail of a longer one"}\n{"a": 3}\n')
-    for i in range(1, 4):
-        W.tick(NOW + 300 * i, fx, self.d)
-    self.assertEqual(len(self.told), 1, "one line for one loss")
-    self.assertIn("registry.jsonl holds 1 torn line", self.told[0])
-    self.assertIn("artreg.py restore --apply", self.told[0])
-    self.assertIn("shared_append.py drop-torn " + reg, self.told[0])
-    add(reg, 'x"}\ny"}\n')
-    W.tick(NOW + 1500, fx, self.d)
-    self.assertIn("holds 3 torn lines", self.told[1])
-    with open(reg, "w") as fh:
-        fh.write('{"a": 1}\n')
-    W.tick(NOW + 1800, fx, self.d)
-    self.assertEqual((len(self.told), W.torn_cases([reg], quiet, NOW)), (2, []), "a repaired file is no case")
-    add(fine, 'x"}\n')
-    W.tick(NOW + 2100, fx, self.d)
-    self.assertNotIn("restore", self.told[2], "only the registry can be restored by a program")
+    seen_at = []
+    real_torn_since = shared_append.torn_since
+
+    def spy_torn_since(path, at=0):
+        seen_at.append((path, at))
+        return real_torn_since(path, at)
+
+    with unittest.mock.patch.object(shared_append, "torn_since", side_effect=spy_torn_since):
+        self.assertEqual(W.tick(NOW, fx, self.d)["blind"], {}, "a file that is not there is no blind look")
+        self.assertEqual(self.told, [])
+        add(reg, 'tail of a longer one"}\n{"a": 3}\n')
+        s1 = os.path.getsize(reg)
+        for i in range(1, 4):
+            W.tick(NOW + 300 * i, fx, self.d)
+        self.assertEqual(len(self.told), 1, "one line for one loss")
+        self.assertIn("registry.jsonl holds 1 torn line", self.told[0])
+        self.assertIn("artreg.py restore --apply", self.told[0])
+        self.assertIn("shared_append.py drop-torn " + reg, self.told[0])
+        add(reg, 'x"}\ny"}\n')
+        s2 = os.path.getsize(reg)
+        W.tick(NOW + 1500, fx, self.d)
+        self.assertIn("holds 3 torn lines", self.told[1])
+        with open(reg, "w") as fh:
+            fh.write('{"a": 1}\n')
+        s3 = os.path.getsize(reg)
+        W.tick(NOW + 1800, fx, self.d)
+        self.assertEqual(len(self.told), 2, "a repaired file is no case")
+        add(fine, 'x"}\n')
+        W.tick(NOW + 2100, fx, self.d)
+        self.assertNotIn("restore", self.told[2], "only the registry can be restored by a program")
+    self.assertEqual(W.torn_cases([reg], quiet, NOW), [], "a repaired file is no case")
+    self.assertEqual([at for p, at in seen_at if p == reg], [0, s0, s1, s1, s1, s2, s3],
+                     "each tick reads only what came after the last one")
 
 
 def t_a_filled_queue_starts_the_clock_again(self):
