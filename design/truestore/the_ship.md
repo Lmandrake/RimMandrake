@@ -67,7 +67,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - OPEN, his to design: what an emitter is and looks like, how far its field reaches, what it needs, and how the ship remembers it. Nothing of it is built. [RSTART:133-134]
 - OPEN (two words of his that no word of his joins): the ship "is a little self-repairing of its own" from its early flights, and its healing needs emitters that it must first remember, late in the game. No page chooses. [CARDA:4] [ARCHO:267-268] [WARWORDS:82]
 - BUILT, and against his words: the pattern hull of the Rust Cathedral mod regains its hit points on any gravship with no emitter near it. The gap waits for the design of the emitters. [HULL:49-50]
-- PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works run, and the plate heals outward from the hub, a few cells a day. It now reads "in the emitters' field". [RESTO:159-162]
+- PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works (factory modules) run, and the hull plate in the emitters' field heals outward from the hub, a few cells a day. [RESTO:159-162]
 
 ## What the ship remembers
 

@@ -730,7 +730,7 @@
    }
   },
   {
-   "statement": "PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works run, and the plate heals outward from the hub, a few cells a day. It now reads \"in the emitters' field\". [RESTO:159-162]",
+   "statement": "PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works (factory modules) run, and the hull plate in the emitters' field heals outward from the hub, a few cells a day. [RESTO:159-162]",
    "sources": {
     "RESTO:159-162": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
