@@ -30,6 +30,10 @@ CHAINS
                       stageKeyedCommentaryEnabled is off (shipped default), stays silent when commentaryEnabled is off,
                       and honours the 12h cooldown. Runs only on a map that is already the Cathedral; elsewhere it reads
                       UNMEASURED.
+  stage_hum_bridge    CATHEDRAL_STAGE_HUM_BRIDGE_1 A1 & A2: WARY flattens displayBand to 0 while raw band stays
+                      untouched and dark flip returns immediately to WARY-flat; TOLERATED widens displayBand and
+                      accelerates irritation recovery; stage baseline survives save and load. Runs only on a map that
+                      is already the Cathedral; elsewhere it reads UNMEASURED.
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
 """
@@ -157,6 +161,7 @@ def static_checks():
     bad.extend(basefinish_problems()[0])
     bad.extend(hullbolts_problems())
     bad.extend(commentary_problems())
+    bad.extend(stage_hum_problems()[0])
     bad.extend(wornbit_problems()[0])
     return bad
 
@@ -169,6 +174,146 @@ def commentary_problems(mod_root=None):
     lint = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(lint)
     return lint.pool_problems(mod_root or HERE)
+
+
+STAGE_HUM_BRIDGE_TOOL = os.path.join(
+    os.path.abspath(os.path.join(HERE, "..", "..")),
+    "RimMandrake", "bridgetools", "JawaBench.BridgeTools", "JawaBenchCathedralAttitudeTools.cs",
+)
+
+
+def _brace_body(text, signature):
+    """Brace-balanced body of the first method whose header contains `signature`, or None."""
+    i = text.find(signature)
+    if i < 0:
+        return None
+    j = text.find("{", i)
+    if j < 0:
+        return None
+    depth = 0
+    for k in range(j, len(text)):
+        if text[k] == "{":
+            depth += 1
+        elif text[k] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[j + 1:k]
+    return None
+
+
+def stage_hum_problems(mod_root=None, tool_path=None):
+    """(problems, unmeasured) for CATHEDRAL_STAGE_HUM_BRIDGE_1 static contract:
+    1. RM_RustCathedralAttitude.xml defines <stageParams> in data (stage 0 WARY ceiling=0 / decay=1,
+       stages 1 TOLERATED and 2 VOUCHED unrestricted ceiling / decay > 1, no duplicate stage keys).
+    2. RM_MapComponent_BiomeAttitude.cs exposes SetStage/GetStage/GetBand/GetRawBand, scribes stage and displayBand
+       in ExposeData, applies stage decay multiplier in DecayIrritation, and leaves ComputeBand stage-blind.
+    3. JawaBenchCathedralAttitudeTools.cs exposes jawa/cathedral_attitude_set_stage via ResolveLiveType inside
+       ctx.OnMain(..., cancellationToken) and checks getStageMethod (< 0 -> present=false) BEFORE calling SetStage
+       so non-Cathedral maps never mutate comp.stage or report present=true with stage=-1."""
+    mod_root = mod_root or HERE
+    tool_path = STAGE_HUM_BRIDGE_TOOL if tool_path is None else tool_path
+    bad, unmeasured = [], []
+
+    xml_path = os.path.join(mod_root, "Defs", "RM_BiomeAttitudeDefs", "RM_RustCathedralAttitude.xml")
+    if not os.path.isfile(xml_path):
+        bad.append("stage_hum: RM_RustCathedralAttitude.xml missing")
+    else:
+        att_el = None
+        for el in ET.parse(xml_path).getroot():
+            if el.tag == "RimMandrake.RustCathedral.Hum.RM_BiomeAttitudeDef" and (el.findtext("defName") or "").strip() == "RM_RustCathedralAttitude":
+                att_el = el
+                break
+        if att_el is None:
+            bad.append("stage_hum: RM_RustCathedralAttitude def not found in XML")
+        else:
+            params = {}
+            for li in att_el.findall("stageParams/li"):
+                st_txt = (li.findtext("stage") or "").strip()
+                try:
+                    st = int(st_txt)
+                except ValueError:
+                    bad.append("stage_hum: non-integer stageParams stage %r" % st_txt)
+                    continue
+                if st in params:
+                    bad.append("stage_hum: duplicate stageParams entry for stage %d" % st)
+                    continue
+                ceil_txt = li.findtext("bandCeiling")
+                ceil = int(ceil_txt.strip()) if (ceil_txt is not None and ceil_txt.strip()) else None
+                mult_txt = li.findtext("decayRateMultiplier")
+                mult = float(mult_txt.strip()) if (mult_txt is not None and mult_txt.strip()) else 1.0
+                params[st] = (ceil, mult)
+            if 0 not in params:
+                bad.append("stage_hum: stageParams lacks stage 0 (WARY)")
+            else:
+                c0, m0 = params[0]
+                if c0 != 0:
+                    bad.append("stage_hum: stage 0 (WARY) bandCeiling is %r, expected 0 (flat dull drone)" % (c0,))
+                if abs(m0 - 1.0) > 1e-4:
+                    bad.append("stage_hum: stage 0 (WARY) decayRateMultiplier is %r, expected 1.0" % (m0,))
+            for st, label in ((1, "TOLERATED"), (2, "VOUCHED")):
+                if st not in params:
+                    bad.append("stage_hum: stageParams lacks stage %d (%s)" % (st, label))
+                else:
+                    cs, ms = params[st]
+                    if cs is not None and cs < 4:
+                        bad.append("stage_hum: stage %d (%s) bandCeiling %r restricts hum range below 4" % (st, label, cs))
+                    if ms <= 1.0:
+                        bad.append("stage_hum: stage %d (%s) decayRateMultiplier %r is not > 1.0 (faster recovery)" % (st, label, ms))
+
+    comp_path = os.path.join(mod_root, "Source", "Hum", "RM_MapComponent_BiomeAttitude.cs")
+    if not os.path.isfile(comp_path):
+        bad.append("stage_hum: RM_MapComponent_BiomeAttitude.cs missing")
+    else:
+        csrc = _nocomment(open(comp_path, encoding="utf-8").read())
+        for sig in ("public static void SetStage(Map map, int stage)",
+                    "public static int GetStage(Map map)",
+                    "public static int GetBand(Map map)",
+                    "public static int GetRawBand(Map map)"):
+            if sig not in csrc:
+                bad.append("stage_hum: RM_MapComponent_BiomeAttitude.cs lacks %s" % sig)
+        expose = _brace_body(csrc, "override void ExposeData(")
+        if expose is None:
+            bad.append("stage_hum: ExposeData not found in RM_MapComponent_BiomeAttitude.cs")
+        else:
+            if not re.search(r'Scribe_Values\.Look\(\s*ref\s+stage\s*,\s*"stage"', expose):
+                bad.append("stage_hum: ExposeData does not scribe stage (save/load drops baseline)")
+            if not re.search(r'Scribe_Values\.Look\(\s*ref\s+displayBand\s*,\s*"displayBand"', expose):
+                bad.append("stage_hum: ExposeData does not scribe displayBand")
+        decay = _brace_body(csrc, "void DecayIrritation(")
+        if decay is None or "GetStageParams(stage)" not in decay or "decayRateMultiplier" not in decay:
+            bad.append("stage_hum: DecayIrritation does not read stageParams decayRateMultiplier")
+        comp_band = _brace_body(csrc, "int ComputeBand(")
+        if comp_band is None:
+            bad.append("stage_hum: ComputeBand not found in RM_MapComponent_BiomeAttitude.cs")
+        elif re.search(r"\bstage\b|\bstageParams\b", comp_band):
+            bad.append("stage_hum: ComputeBand references stage (raw irritation/hysteresis math must stay stage-blind)")
+
+    if not os.path.isfile(tool_path):
+        unmeasured.append("stage_hum bridge tool source not found at %s" % tool_path)
+    else:
+        tsrc = _nocomment(open(tool_path, encoding="utf-8").read())
+        if '"jawa/cathedral_attitude_set_stage"' not in tsrc:
+            bad.append("stage_hum: JawaBenchCathedralAttitudeTools.cs does not expose jawa/cathedral_attitude_set_stage")
+        if 'ResolveLiveType("RimMandrake.RustCathedral.Hum.RM_MapComponent_BiomeAttitude"' not in tsrc:
+            bad.append("stage_hum: JawaBenchCathedralAttitudeTools.cs does not resolve live RM_MapComponent_BiomeAttitude")
+        if "ctx.OnMain(" not in tsrc or "cancellationToken)" not in tsrc:
+            bad.append("stage_hum: JawaBenchCathedralAttitudeTools.cs does not run via ctx.OnMain(..., cancellationToken)")
+        body = _brace_body(tsrc, "CathedralAttitudeSetStage(")
+        if body is None:
+            bad.append("stage_hum: CathedralAttitudeSetStage method not found")
+        else:
+            set_pos = body.find("setStageMethod.Invoke(")
+            get_pos = body.find("getStageMethod.Invoke(")
+            if set_pos < 0 or get_pos < 0:
+                bad.append("stage_hum: CathedralAttitudeSetStage lacks GetStage/SetStage reflection invokes")
+            else:
+                before_set = body[:set_pos]
+                if not re.search(r"if\s*\(\s*stage\s*<\s*0\s*\)", before_set):
+                    bad.append("stage_hum: CathedralAttitudeSetStage must refuse stage < 0 before SetStage (negative stages collide with GetStage's -1 sentinel)")
+                m_var = re.search(r"int\s+(\w+)\s*=[^;]*getStageMethod\.Invoke\(", before_set)
+                if not m_var or not re.search(r"\b" + re.escape(m_var.group(1)) + r"\s*<\s*0", before_set[m_var.end():]) or "present = false" not in before_set[m_var.end():]:
+                    bad.append("stage_hum: CathedralAttitudeSetStage must check GetStage(map) < 0 and return present=false BEFORE calling SetStage (non-Cathedral maps carry the component via FillComponents)")
+    return bad, unmeasured
 
 
 def commentary_pools_map(mod_root=None):
@@ -1649,6 +1794,152 @@ def _build_suite():
                     if old is not None:
                         t.session.call("jawa/mod_settings_field", typeName=HUM_SETTINGS, action="set", field=field, value=str(old))
 
+    @suite.chain("stage_hum_bridge", tick_cap=8000)
+    def stage_hum_bridge(t):
+        """CATHEDRAL_STAGE_HUM_BRIDGE_1 A1 & A2: stage 0 (WARY) flattens displayBand to 0 while raw band stays
+        untouched and dark flip immediately returns baseline to WARY-flat; stage 1 (TOLERATED) widens displayBand
+        and accelerates irritation recovery; baseline hum state persists across save and load. Runs only on a map
+        that is already RM_RustCathedral."""
+        SAVE_NAME = "rc_stage_hum_bridge_probe"
+        seen = {}
+        with t.component("stage_hum_bridge_stands_on_a_cathedral_map", beyond_toggle=True):
+            if t.session is None:
+                _unmeasured(t, "stage_hum_bridge needs a live %s map: %s" % (BIOME, SITE_COMMAND))
+            elif _live(t):
+                info = _reply(t, "jawa/map_info")
+                biome = info.get("mapBiome")
+                if biome != BIOME:
+                    seen["map_reason"] = (
+                        "the map is %s and stage_hum_bridge reads the Cathedral's own attitude component, so it runs "
+                        "only where that is already the biome: %s" % (biome, SITE_COMMAND)
+                    )
+                    _unmeasured(t, seen["map_reason"])
+                else:
+                    seen["on_cathedral"] = True
+
+        def _ready(t):
+            if t.session is None:
+                return False
+            if not seen.get("on_cathedral"):
+                _unmeasured(t, seen.get("map_reason") or "stage_hum_bridge needs a live %s map: %s" % (BIOME, SITE_COMMAND))
+                return False
+            return _live(t)
+
+        def _set_stage_checked(stage):
+            st = _reply(t, "jawa/cathedral_attitude_set_stage", stage=stage)
+            if not st.get("present"):
+                raise ExpectationFailed("jawa/cathedral_attitude_set_stage(%d) reported present=%r on %s"
+                                        % (stage, st.get("present"), BIOME))
+            got_stage = st.get("stage")
+            if type(got_stage) is not int or got_stage != stage:
+                raise ExpectationFailed("jawa/cathedral_attitude_set_stage(%d) read back stage %r" % (stage, got_stage))
+            disp = st.get("displayBand")
+            raw = st.get("rawBand")
+            if type(disp) is not int or type(raw) is not int:
+                raise ExpectationFailed("jawa/cathedral_attitude_set_stage(%d) returned non-int displayBand=%r rawBand=%r"
+                                        % (stage, disp, raw))
+            return disp, raw
+
+        def _drive_composite(composite):
+            standing = int(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="standing")["values"]["standing"])
+            _reply(t, "jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value=str(composite + 0.5 * standing))
+            t.wait_ticks(260)
+            vals = _reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="stage,displayBand,currentBand")["values"]
+            return int(vals["stage"]), int(vals["displayBand"]), int(vals["currentBand"])
+
+        try:
+            if _ready(t):
+                r = _reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="irritation,stage")
+                seen["attitude"] = dict(r.get("values") or {})
+                seen["settings"] = {
+                    f: _raw(t, HUM_SETTINGS, "get", f).get("value")
+                    for f in ("humMechanicEnabled", "irritationDecayRateMultiplier")
+                }
+
+            with t.component("wary_stage_flattens_display_band_and_dark_flip_returns_to_flat", toggle="humMechanicEnabled", independent=True):
+                if _ready(t):
+                    _toggle(t, HUM_SETTINGS, "humMechanicEnabled", True)
+                    _set_stage_checked(0)
+                    for comp_val, want_raw in ((42.0, 2), (95.0, 4)):
+                        st, disp, raw = _drive_composite(comp_val)
+                        if st != 0:
+                            raise ExpectationFailed("WARY stage drifted to %d at composite %.1f" % (st, comp_val))
+                        if raw != want_raw:
+                            raise ExpectationFailed("WARY stage altered raw band at composite %.1f: got %d, expected %d"
+                                                    % (comp_val, raw, want_raw))
+                        if disp != 0:
+                            raise ExpectationFailed("WARY stage did not flatten displayBand at raw band %d: got %d, expected 0"
+                                                    % (want_raw, disp))
+                    disp_v, raw_v = _set_stage_checked(2)
+                    if raw_v != 4 or disp_v != 4:
+                        raise ExpectationFailed("VOUCHED stage at raw band 4 returned displayBand=%d rawBand=%d, expected 4/4"
+                                                % (disp_v, raw_v))
+                    disp_dark, raw_dark = _set_stage_checked(0)
+                    if raw_dark != 4 or disp_dark != 0:
+                        raise ExpectationFailed("dark flip to WARY returned displayBand=%d rawBand=%d, expected 0/4"
+                                                % (disp_dark, raw_dark))
+
+            with t.component("tolerated_stage_widens_band_range_and_accelerates_recovery", toggle="humMechanicEnabled", independent=True):
+                if _ready(t):
+                    _toggle(t, HUM_SETTINGS, "humMechanicEnabled", True)
+                    _toggle(t, HUM_SETTINGS, "irritationDecayRateMultiplier", "1")
+                    _set_stage_checked(1)
+                    for comp_val, want_raw in ((42.0, 2), (95.0, 4)):
+                        _st, disp, raw = _drive_composite(comp_val)
+                        if raw != want_raw or disp != want_raw:
+                            raise ExpectationFailed("TOLERATED stage at composite %.1f read displayBand=%d rawBand=%d, expected %d/%d"
+                                                    % (comp_val, disp, raw, want_raw, want_raw))
+                    _set_stage_checked(0)
+                    _reply(t, "jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value="50.0")
+                    t.wait_ticks(2500)
+                    irr_wary = float(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="irritation")["values"]["irritation"])
+                    if irr_wary >= 49.99:
+                        _unmeasured(t, "WARY irritation did not decay over 2500 ticks (%.3f from 50.0)" % irr_wary)
+                        raise RowDone
+                    _set_stage_checked(1)
+                    _reply(t, "jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value="50.0")
+                    t.wait_ticks(2500)
+                    irr_tol = float(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="irritation")["values"]["irritation"])
+                    if irr_tol >= irr_wary - 0.1:
+                        raise ExpectationFailed("TOLERATED did not recover faster than WARY over 2500 ticks (TOLERATED=%.3f vs WARY=%.3f)"
+                                                % (irr_tol, irr_wary))
+
+            with t.component("stage_baseline_survives_save_and_load", beyond_toggle=True, independent=True):
+                if _ready(t):
+                    _toggle(t, HUM_SETTINGS, "humMechanicEnabled", True)
+                    _set_stage_checked(1)
+                    st0, disp0, raw0 = _drive_composite(42.0)
+                    if (st0, disp0, raw0) != (1, 2, 2):
+                        raise ExpectationFailed("pre-save TOLERATED band 2 state was (%d, %d, %d), expected (1, 2, 2)"
+                                                % (st0, disp0, raw0))
+                    sv = t.bridge_call("rimworld/save_game", saveName=SAVE_NAME)
+                    if not isinstance(sv, dict) or sv.get("success") is False:
+                        _unmeasured(t, "rimworld/save_game refused %s: %s" % (SAVE_NAME, str(sv)[:160]))
+                        raise RowDone
+                    ld = t.bridge_call("rimworld/load_game_ready", saveName=SAVE_NAME, timeoutMs=240000)
+                    if not isinstance(ld, dict) or ld.get("success") is False:
+                        _unmeasured(t, "rimworld/load_game_ready refused %s: %s" % (SAVE_NAME, str(ld)[:160]))
+                        raise RowDone
+                    vals1 = _reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="stage,displayBand,currentBand")["values"]
+                    got1 = (int(vals1["stage"]), int(vals1["displayBand"]), int(vals1["currentBand"]))
+                    if got1 != (1, 2, 2):
+                        raise ExpectationFailed("post-load stage/displayBand/currentBand was %r, expected (1, 2, 2)" % (got1,))
+                    t.wait_ticks(260)
+                    vals2 = _reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="stage,displayBand,currentBand")["values"]
+                    got2 = (int(vals2["stage"]), int(vals2["displayBand"]), int(vals2["currentBand"]))
+                    if got2 != (1, 2, 2):
+                        raise ExpectationFailed("post-load tick stage/displayBand/currentBand was %r, expected (1, 2, 2)" % (got2,))
+        finally:
+            if t.session is not None:
+                att = seen.get("attitude") or {}
+                if att.get("irritation") is not None:
+                    t.session.call("jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value=str(att["irritation"]))
+                if att.get("stage") is not None:
+                    t.session.call("jawa/cathedral_attitude_set_stage", stage=int(att["stage"]))
+                for field, old in (seen.get("settings") or {}).items():
+                    if old is not None:
+                        t.session.call("jawa/mod_settings_field", typeName=HUM_SETTINGS, action="set", field=field, value=str(old))
+
     return suite
 
 
@@ -1662,6 +1953,8 @@ if __name__ == "__main__":
     for u in basefinish_problems()[1]:
         print("  UNMEASURED " + u)
     for u in borehulk_problems()[1]:
+        print("  UNMEASURED " + u)
+    for u in stage_hum_problems()[1]:
         print("  UNMEASURED " + u)
     for u in wornbit_problems()[1]:
         print("  UNMEASURED " + u)

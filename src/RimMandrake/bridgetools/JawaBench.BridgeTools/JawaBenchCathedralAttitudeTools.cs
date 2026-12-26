@@ -51,8 +51,13 @@ namespace JawaBench.BridgeTools
         public static async Task<object> CathedralAttitudeSetStage(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "The stage to set: 0 WARY, 1 TOLERATED, 2 VOUCHED (or any int the def's own stageParams key on).")] int stage)
+            [ToolParameter(Description = "The stage to set: 0 WARY, 1 TOLERATED, 2 VOUCHED (or any int >= 0 the def's own stageParams key on).")] int stage)
         {
+            if (stage < 0)
+            {
+                return Fail("stage must be >= 0 (0 WARY, 1 TOLERATED, 2 VOUCHED; negative values collide with GetStage's -1 no-def sentinel).");
+            }
+
             return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
@@ -76,12 +81,13 @@ namespace JawaBench.BridgeTools
                 }
 
                 object componentObj = map.GetComponent(compType);
-                if (componentObj == null)
+                int existingStage = componentObj != null ? (int)getStageMethod.Invoke(null, new object[] { map }) : -1;
+                if (componentObj == null || existingStage < 0)
                 {
-                    // FillComponents instantiates every MapComponent subclass on every
-                    // map (see that class's own header comment), so a null here means
-                    // the map genuinely has no attitude def match -- report present,
-                    // not an error, per GetStage's own -1 "no def" convention.
+                    // Verse.Map.FillComponents instantiates RM_MapComponent_BiomeAttitude on
+                    // every map when the mod is loaded; GetStage returns -1 when the map's
+                    // biome has no matching RM_BiomeAttitudeDef. Guard before SetStage so
+                    // non-Cathedral maps never mutate comp.stage or report present=true.
                     return (object)new { success = true, present = false, reason = "no RM_BiomeAttitudeDef targets this map's biome", ticksGame = TicksGameSafe() };
                 }
 
