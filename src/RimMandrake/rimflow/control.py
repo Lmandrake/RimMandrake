@@ -1786,7 +1786,7 @@ def mark_route_down(machine, harness, account, cause, *, reason_kind="missing_pr
     h = normalize_harness(harness)
     if reason_kind not in ROUTE_REASON_KINDS:
         raise Refused("unknown route reason_kind %r (expected one of %s)" % (reason_kind, ", ".join(ROUTE_REASON_KINDS)))
-    machine = str(machine or "").strip()
+    machine = _machine_id(str(machine or "").strip())
     account = str(account or "").strip()
     cause = str(cause or "").strip()
     if not (machine and account and cause):
@@ -1868,13 +1868,14 @@ def route_down_mark(machine, harness, account=None, *, p=None, marks=None):
     A `missing_program` or `canary_failed` mark on `(machine, harness)` covers every account on that harness/machine.
     """
     h = normalize_harness(harness)
+    machine = _machine_id(str(machine or "").strip())
     if marks is None:
         on, _ = route_marks_enabled(p=p)
         if not on:
             return None
         marks = route_marks(p=p, only_down=True)
     for m in marks:
-        if m.get("state") != "down" or m.get("machine") != machine or m.get("harness") != h:
+        if m.get("state") != "down" or _machine_id(m.get("machine")) != machine or m.get("harness") != h:
             continue
         if account is None or m.get("account") == account or m.get("reason_kind") in ("missing_program", "canary_failed"):
             return m
@@ -1885,6 +1886,7 @@ def clear_route_down(machine, harness, account, why="probe passed", *, p=None, n
     """Clear a marked-down route, record the clearing act in `acts`, and close its alarm."""
     now = time.time() if now is None else now
     h = normalize_harness(harness)
+    machine = _machine_id(str(machine or "").strip())
     subject = route_alarm_subject(machine, h, account)
     cleared_row = None
     act_id = None
@@ -1920,14 +1922,55 @@ def clear_route_down(machine, harness, account, why="probe passed", *, p=None, n
     }
 
 
-def _default_signin_paths(harness):
+def _machine_id(m):
+    """-> the stored machine name (`SteveDesktop` for `Guardian`), matching cmd_routes."""
+    import game_names
+    return game_names.machine_id(m)
+
+
+def _is_local_machine(machine, local_machine=None):
+    """-> True when `machine` names the local host (empty/None counts as local)."""
+    import game_names
+    if not machine:
+        return True
+    here = local_machine if local_machine is not None else socket.gethostname()
+    mk = game_names.machine_key(machine)
+    hk = game_names.machine_key(here)
+    if mk and hk:
+        return mk == hk
+    return str(machine).strip().lower() == str(here).strip().lower()
+
+
+def _default_signin_paths(harness, account=None):
+    import re
     h = normalize_harness(harness)
     home = os.path.expanduser("~")
     if h == "agy":
         return (os.path.join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token"),)
     if h == "codex":
         return (os.path.join(home, ".codex", "auth.json"),)
-    return (os.path.join(home, ".claude", ".credentials.json"), os.path.join(home, ".claude.json"))
+    paths = []
+    acct = str(account or "").strip()
+    if acct and re.fullmatch(r"[A-Za-z0-9._-]+", acct):
+        vault_root = os.environ.get("RM_ACCOUNTS_DIR") or os.path.join(home, ".claude-accounts")
+        paths.append(os.path.join(vault_root, acct, ".credentials.json"))
+    paths.extend((os.path.join(home, ".claude", ".credentials.json"), os.path.join(home, ".claude.json")))
+    return tuple(paths)
+
+
+def _remote_signin_shell(harness, account=None):
+    import re
+    h = normalize_harness(harness)
+    if h == "agy":
+        return 'test -f "$HOME/.gemini/antigravity-cli/antigravity-oauth-token"'
+    if h == "codex":
+        return 'test -f "$HOME/.codex/auth.json"'
+    checks = []
+    acct = str(account or "").strip()
+    if acct and re.fullmatch(r"[A-Za-z0-9._-]+", acct):
+        checks.append('test -f "$HOME/.claude-accounts/%s/.credentials.json"' % acct)
+    checks.extend(('test -f "$HOME/.claude/.credentials.json"', 'test -f "$HOME/.claude.json"'))
+    return " || ".join(checks)
 
 
 def _default_program(harness):
@@ -1939,10 +1982,74 @@ def _default_program(harness):
     return shutil.which(h) or h
 
 
-def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=None):
+def _probe_remote_route(mark, h, run_cmd, canary_fn, timeout_s):
+    import shlex
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import run_host
+
+    machine = _machine_id(mark.get("machine"))
+    shown = _machine(machine)
+    target = run_host.door(machine)
+    if not target:
+        return False, "cannot probe %s remotely (no ssh door)" % shown
+
+    signin_expr = _remote_signin_shell(h, account=mark.get("account"))
+    remote_cmd = (
+        'ver=$(%s --version 2>&1) || { printf "PROBE_PROG_FAIL:%%s\\n" "$ver"; exit 11; }; '
+        '{ %s; } || { echo "PROBE_SIGNIN_FAIL"; exit 12; }; '
+        'printf "%%s\\n" "$ver"' % (h, signin_expr)
+    )
+    try:
+        res = run_cmd(run_host._ssh(target, remote_cmd), stdin=subprocess.DEVNULL,
+                      capture_output=True, text=True, timeout=timeout_s)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, "remote probe on %s failed (%s)" % (shown, exc)
+    rc = getattr(res, "returncode", 1)
+    if rc == 11:
+        detail = " ".join(((getattr(res, "stdout", "") or getattr(res, "stderr", "")) or "").split())
+        detail = detail.removeprefix("PROBE_PROG_FAIL:").strip()
+        return False, "%s program check failed on %s: %s" % (h, shown, detail or "missing")
+    if rc == 12:
+        return False, "%s sign-in file missing on %s" % (h, shown)
+    if rc != 0:
+        detail = " ".join(((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").split())
+        return False, "remote probe on %s exited %s: %s" % (shown, rc, detail)
+
+    if mark.get("reason_kind") == "canary_failed":
+        if canary_fn is not None:
+            try:
+                cres = canary_fn(h, machine)
+            except Exception as exc:  # noqa: BLE001
+                return False, "start canary still failing on %s: %s" % (shown, exc)
+        else:
+            py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); "
+                  "import stop_hold; print(json.dumps(stop_hold.start_canary(%r, '.', host=%r)))" % (h, machine))
+            canary_cmd = "cd %s && python3 -c %s" % (run_host.BENCH, shlex.quote(py))
+            try:
+                rc_res = run_cmd(run_host._ssh(target, canary_cmd), stdin=subprocess.DEVNULL,
+                                 capture_output=True, text=True, timeout=timeout_s)
+            except (OSError, subprocess.SubprocessError) as exc:
+                return False, "start canary probe on %s failed: %s" % (shown, exc)
+            if getattr(rc_res, "returncode", 1) != 0:
+                detail = " ".join(((getattr(rc_res, "stderr", "") or getattr(rc_res, "stdout", "")) or "").split())
+                return False, "start canary still failing on %s: %s" % (shown, detail or "exit %s" % rc_res.returncode)
+            lines = [ln.strip() for ln in (getattr(rc_res, "stdout", "") or "").splitlines() if ln.strip()]
+            try:
+                cres = json.loads(lines[-1]) if lines else None
+            except ValueError as exc:
+                return False, "start canary probe on %s returned unreadable output: %s" % (shown, exc)
+        if not (isinstance(cres, dict) and cres.get("ok")):
+            return False, "start canary still failing on %s: %s" % (shown, (cres or {}).get("why") or "not refused")
+
+    ver = (((getattr(res, "stdout", "") or "").strip().splitlines() or ["ok"])[0]).strip()
+    return True, "probe passed (%s on %s: %s)" % (h, shown, ver)
+
+
+def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=None, local_machine=None):
     """Run one cheap probe for a marked route: program answers its version and sign-in file exists.
 
-    -> (True, detail) if healthy, else (False, cause).
+    Local routes run directly; remote routes with an SSH door (`run_host.door`) run over SSH; remote routes with no SSH
+    door return False rather than probing locally. -> (True, detail) if healthy, else (False, cause).
     """
     if timeout_s is None:
         utils = os.path.abspath(os.path.join(HERE, "..", "Utils"))
@@ -1951,6 +2058,9 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
         timeout_s = time_budget.CALL_S
     h = normalize_harness(mark["harness"])
     run_cmd = runner or subprocess.run
+    machine = _machine_id(mark.get("machine"))
+    if not _is_local_machine(machine, local_machine=local_machine):
+        return _probe_remote_route(mark, h, run_cmd, canary_fn, timeout_s)
     has_file = stat_fn or os.path.isfile
     prog = h if runner is not None else _default_program(h)
     try:
@@ -1961,7 +2071,7 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
         detail = " ".join(((getattr(res, "stderr", "") or getattr(res, "stdout", "")) or "").split())
         return False, "%s --version exited %s: %s" % (h, res.returncode, detail)
 
-    signin_paths = _default_signin_paths(h)
+    signin_paths = _default_signin_paths(h, account=mark.get("account"))
     if not any(has_file(path) for path in signin_paths):
         return False, "%s sign-in file missing (%s)" % (h, signin_paths[0])
 
@@ -1969,9 +2079,9 @@ def probe_route(mark, *, runner=None, stat_fn=None, canary_fn=None, timeout_s=No
         if canary_fn is None:
             sys.path.insert(0, HERE) if HERE not in sys.path else None
             import stop_hold
-            canary_fn = lambda harness, machine: stop_hold.start_canary(harness, REPO, host=machine)
+            canary_fn = lambda harness, mach: stop_hold.start_canary(harness, REPO, host=mach)
         try:
-            cres = canary_fn(h, mark.get("machine"))
+            cres = canary_fn(h, machine)
         except Exception as exc:  # noqa: BLE001
             return False, "start canary still failing: %s" % exc
         if not (isinstance(cres, dict) and cres.get("ok")):

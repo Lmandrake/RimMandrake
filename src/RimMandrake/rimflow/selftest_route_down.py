@@ -311,6 +311,78 @@ def t_probe_clears_the_mark():
     assert C.route_marks(p=db_c, only_down=True) == []
     assert RC.open_alarms() == []
 
+    # Guardian normalises to stored machine SteveDesktop; probing a remote SSH machine runs over SSH rather than
+    # probing Archmagi locally, and a remote machine with no SSH door (Work Desktop) never clears via local probe.
+    _, db_r, _ = _fresh("probe_remote_routes")
+    r_g = C.mark_route_down("Guardian", "agy", "agy", "agy program not found",
+                            reason_kind="missing_program", p=db_r, now=T0)
+    assert r_g["route"]["machine"] == "SteveDesktop", r_g
+    assert C.route_down_mark("SteveDesktop", "agy", "agy", p=db_r) is not None
+    assert C.route_down_mark("Guardian", "agy", "agy", p=db_r) is not None
+    ssh_calls = []
+
+    def ssh_missing(argv, **kw):
+        ssh_calls.append(list(argv))
+        assert argv[0] == "ssh" and "stevedesktop-wsl" in " ".join(argv), argv
+        return subprocess.CompletedProcess(argv, 11, stdout="PROBE_PROG_FAIL:agy: not found\n", stderr="")
+
+    res_rem_fail = C.probe_marked_routes(
+        p=db_r, now=T0 + 10.0,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ssh_missing, stat_fn=lambda _p: True, local_machine="Archmagi"),
+    )
+    assert len(ssh_calls) == 1, ssh_calls
+    assert len(res_rem_fail) == 1 and res_rem_fail[0]["action"] == "still_down", res_rem_fail
+    assert len(C.route_marks(p=db_r, only_down=True)) == 1
+    assert len(RC.open_alarms()) == 1
+
+    def ssh_ok(argv, **kw):
+        ssh_calls.append(list(argv))
+        assert argv[0] == "ssh" and "stevedesktop-wsl" in " ".join(argv), argv
+        return subprocess.CompletedProcess(argv, 0, stdout="agy 2.1\n", stderr="")
+
+    res_rem_pass = C.probe_marked_routes(
+        p=db_r, now=T0 + 10.0 + C.ROUTE_PROBE_SPACING_S,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ssh_ok, stat_fn=lambda _p: True, local_machine="Archmagi"),
+    )
+    assert len(ssh_calls) == 2, ssh_calls
+    assert len(res_rem_pass) == 1 and res_rem_pass[0]["action"] == "cleared", res_rem_pass
+    assert C.route_marks(p=db_r, only_down=True) == []
+    assert RC.open_alarms() == []
+
+    # Remote canary_failed on Guardian runs start_canary over SSH, never locally on Archmagi.
+    _, db_rc, _ = _fresh("probe_remote_canary")
+    C.mark_route_down("Guardian", "agy", "agy", "start canary not refused: hook broken",
+                      reason_kind="canary_failed", p=db_rc, now=T0)
+    canary_ssh_calls = []
+
+    def ssh_canary_ok(argv, **kw):
+        canary_ssh_calls.append(list(argv))
+        assert argv[0] == "ssh" and "stevedesktop-wsl" in " ".join(argv), argv
+        if "stop_hold" in " ".join(argv):
+            return subprocess.CompletedProcess(argv, 0, stdout='{"ok": true, "harness": "agy"}\n', stderr="")
+        return subprocess.CompletedProcess(argv, 0, stdout="agy 2.1\n", stderr="")
+
+    with patch.object(stop_hold, "start_canary", side_effect=AssertionError("must not run local canary for remote host")):
+        res_rc = C.probe_marked_routes(
+            p=db_rc, now=T0 + 10.0,
+            probe_fn=lambda mark: C.probe_route(mark, runner=ssh_canary_ok, stat_fn=lambda _p: True, local_machine="Archmagi"),
+        )
+    assert len(canary_ssh_calls) == 2 and "stop_hold" in " ".join(canary_ssh_calls[1]), canary_ssh_calls
+    assert len(res_rc) == 1 and res_rc[0]["action"] == "cleared", res_rc
+
+    # A remote machine without an SSH door (Work Desktop) is never cleared by probing Archmagi locally.
+    _, db_wd, _ = _fresh("probe_no_ssh_door")
+    C.mark_route_down("Work Desktop", "agy", "agy", "agy program not found",
+                      reason_kind="missing_program", p=db_wd, now=T0)
+    res_wd = C.probe_marked_routes(
+        p=db_wd, now=T0 + 10.0,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True, local_machine="Archmagi"),
+    )
+    assert len(res_wd) == 1 and res_wd[0]["action"] == "still_down", res_wd
+    assert "no ssh door" in res_wd[0]["detail"].lower(), res_wd
+    assert len(C.route_marks(p=db_wd, only_down=True)) == 1
+    assert len(RC.open_alarms()) == 1
+
 
 def t_silence_never_kills_and_never_doubles():
     """Promise silence_never_kills_and_never_doubles: silent run becomes unknown, keeps its claim, rings one alarm,
@@ -350,6 +422,17 @@ def t_silence_never_kills_and_never_doubles():
     assert cst["items"][iid]["state"] == "unknown"
     assert CL.claim_refusal(iid, cst) is not None
     assert len(RC.open_alarms()) == 1 and RC.open_alarms()[0]["trips"] == 1
+
+    # Even if codex_lane.step raises on a tick, an unknown direct routed run keeps its claim (taken out of facts).
+    st_err = {"codex_lane": cst}
+    facts_err = {"items": {iid: {"title": "Silent item", "effect": "cmd:false"}}}
+    out_facts, err_rows = CL.step(
+        {"codex_lane": {"enabled": True}}, st_err, facts_err, T0 + 700.0,
+        {"codex_advice": lambda: (_ for _ in ()).throw(RuntimeError("advice broken"))},
+        False, (True, "ok"),
+    )
+    assert iid not in (out_facts.get("items") or {}), (out_facts, err_rows)
+    assert any(r.get("decision") == "blind" for r in err_rows), err_rows
 
 
 def t_switch_ships_on_and_off_behaves_as_today():

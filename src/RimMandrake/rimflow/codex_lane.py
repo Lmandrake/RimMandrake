@@ -2026,7 +2026,7 @@ def step(cfg, st, facts, now, fx, apply, account):
         return lean_marks(after_gemini(take_out(facts, out["take"]), cst), out.get("lean_waits")), hold_rows + out["rows"]
     except Exception as e:  # noqa: BLE001
         claimed = [iid for iid, rec in (st.get("codex_lane", {}).get("items") or {}).items()
-                   if rec.get("direct") and rec.get("state") in ("queued", "sent")]
+                   if rec.get("direct") and rec.get("state") in ("queued", "sent", "built", "unknown")]
         cause = "the Codex lane raised %s: %s" % (type(e).__name__, _one(e, 300))
         return take_out(facts, claimed), [{"item": "-codex-lane", "decision": "blind",
                         "could_not_look": cause,
