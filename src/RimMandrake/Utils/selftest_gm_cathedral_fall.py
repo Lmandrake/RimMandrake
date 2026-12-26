@@ -14,8 +14,13 @@ CATHEDRAL_EXPOSURE_COMPLETION_1."""
 import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_gm_cathedral_fall_")
 _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
+import copy
 import importlib.util
+import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -141,6 +146,146 @@ def whole_poll_checks(G, tmp):
     check("thresholds: full discovery at or under go-dark is refused by name", refused)
 
 
+def letter_injection_and_oracle_checks(G, lint, tmp):
+    """A3 letter-injection lane, A2 accelerated fixture, and Oracle-absent CLI reachability."""
+    F = _load("cathedral_fall_letters", os.path.join(HERE, "cathedral_fall_letters.py"))
+    fixture_path = os.path.join(HERE, "fixtures", "cathedral_fall_accelerated.json")
+    schema_path = os.path.join(HERE, "northstar_driver", "tool_schemas.json")
+
+    # --- labels lint clean at stage -1 and match register length
+    check("labels: mourning label count matches mourning register",
+          len(G.CATHEDRAL_MOURNING_LABELS) == len(G.CATHEDRAL_MOURNING_REGISTER))
+    for st in G.CATHEDRAL_FALL_STAGES:
+        got = lint.findings(st["label"], -1)
+        check("lint: fall label %s clean" % st["id"], not got, got)
+    for i, label in enumerate(G.CATHEDRAL_MOURNING_LABELS):
+        got = lint.findings(label, -1)
+        check("lint: mourning label %d clean" % i, not got, got)
+    check("lint control: place-naming label is caught", bool(lint.findings("The Cathedral falls", -1)))
+
+    # --- Oracle-absent CLI run on the A2 accelerated fixture (no claude on PATH)
+    empty_bin = tempfile.mkdtemp()
+    env = dict(os.environ, PATH=empty_bin)
+    check("oracle-absent: child PATH resolves no claude", shutil.which("claude", path=env["PATH"]) is None)
+    log_path = os.path.join(tmp, "accelerated.jsonl")
+    proc = subprocess.run(
+        [sys.executable, os.path.join(HERE, "gm_blackboard_shadow.py"),
+         "--fixture", fixture_path, "--log", log_path],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    check("oracle-absent: accelerated fixture CLI exits 0", proc.returncode == 0, proc.stderr[-300:])
+    recs = F.load_records(log_path) if os.path.exists(log_path) else []
+    check("accelerated fixture: 10 polls logged, go-dark poll 2, full discovery poll 5, completion poll 8",
+          len(recs) == 10
+          and recs[1]["go_dark_fired_this_poll"] and recs[1]["exposure_pressure_after"] == 0.0
+          and recs[4]["full_discovery_fired_this_poll"] and recs[4]["fall_stage"] == 0
+          and recs[7]["fall_stage"] == len(G.CATHEDRAL_FALL_STAGES) - 1
+          and bool((recs[7]["warzone_posture"] or {}).get("warzone_active"))
+          and bool((recs[7]["hutt_extraction_offer"] or {}).get("extraction_available"))
+          and not recs[8]["would_fire"] and not recs[9]["would_fire"],
+          [(r["poll"], r["fall_stage"], r["go_dark_fired_this_poll"], r["full_discovery_fired_this_poll"])
+           for r in recs])
+
+    # --- extract, dedupe, schema match against jawa/send_letter
+    letters = F.extract_letters(recs)
+    expected_count = len(G.CATHEDRAL_FALL_STAGES) + len(G.CATHEDRAL_MOURNING_REGISTER)
+    check("injection: extracts all %d fall + mourning letters in order" % expected_count,
+          len(letters) == expected_count
+          and [x["label"] for x in letters] == [s["label"] for s in G.CATHEDRAL_FALL_STAGES]
+          + list(G.CATHEDRAL_MOURNING_LABELS),
+          [x["label"] for x in letters])
+    check("injection: deduplicates repeated log records", len(F.extract_letters(recs + recs)) == expected_count)
+
+    with open(schema_path, encoding="utf-8") as f:
+        send_schema = json.load(f)["tools"]["jawa/send_letter"]
+    allowed_params = set(send_schema["parameters"])
+    required_params = set(send_schema["required"])
+
+    class FakeBridge:
+        def __init__(self, fail_on=None):
+            self.calls = []
+            self.fail_on = fail_on
+
+        def call(self, tool, params, check=True):
+            self.calls.append((tool, dict(params)))
+            if self.fail_on and params.get("label") == self.fail_on:
+                return {"success": False, "error": "simulated bridge failure"}
+            return {"success": True, "label": params.get("label"), "letterDef": params.get("letterDef")}
+
+    fake = FakeBridge()
+    dry = F.inject_letters(recs, rb=fake, dry_run=True)
+    check("injection dry-run: 0 bridge calls, 7 planned payloads matching jawa/send_letter schema",
+          dry["dry_run"] is True and dry["sent"] == 0 and not fake.calls
+          and len(dry["planned"]) == expected_count
+          and all(set(p.keys()) <= allowed_params and required_params <= set(p.keys())
+                  and p["letterDef"] in F.ALLOWED_LETTER_DEFS for p in dry["planned"]),
+          dry["planned"][:2])
+
+    applied = F.inject_letters(recs, rb=fake, dry_run=False)
+    check("injection apply: posts all %d letters to jawa/send_letter" % expected_count,
+          applied["dry_run"] is False and applied["sent"] == expected_count
+          and len(fake.calls) == expected_count
+          and all(tool == "jawa/send_letter" for tool, _ in fake.calls),
+          len(fake.calls))
+
+    # --- fail-closed lint guard: a planted ban violation aborts before any bridge call
+    planted = copy.deepcopy(recs)
+    for ev in planted[4]["would_fire"]:
+        if ev["type"] == "cathedral_fall_stage":
+            ev["letter"]["text"] = "The Cathedral is alive and speaking to the colony."
+            break
+    bad_bridge = FakeBridge()
+    try:
+        F.inject_letters(planted, rb=bad_bridge, dry_run=False)
+        blocked = False
+    except ValueError as exc:
+        blocked = "names-the-place" in str(exc) or "agency" in str(exc)
+    check("injection guard: planted ban violation refuses before any bridge call", blocked and not bad_bridge.calls,
+          (blocked, len(bad_bridge.calls)))
+
+    # --- malformed payload and bridge failure guards
+    bad_def = copy.deepcopy(recs)
+    for ev in bad_def[4]["would_fire"]:
+        if ev["type"] == "cathedral_fall_stage":
+            ev["letter"]["letterDef"] = "BogusLetterDef"
+            break
+    try:
+        F.extract_letters(bad_def)
+        bad_def_caught = False
+    except ValueError:
+        bad_def_caught = True
+    check("injection guard: unsupported letterDef refused", bad_def_caught)
+
+    fail_bridge = FakeBridge(fail_on=G.CATHEDRAL_FALL_STAGES[1]["label"])
+    try:
+        F.inject_letters(recs, rb=fail_bridge, dry_run=False)
+        fail_caught = False
+    except RuntimeError:
+        fail_caught = True
+    check("injection guard: bridge success=False raises RuntimeError", fail_caught)
+
+    # --- CLI dry-run transcript works Oracle-absent
+    cli = subprocess.run(
+        [sys.executable, os.path.join(HERE, "cathedral_fall_letters.py"), log_path, "--dry-run"],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    check("injection CLI: --dry-run exits 0 Oracle-absent and prints every letter label",
+          cli.returncode == 0
+          and all(x["label"] in cli.stdout for x in letters),
+          cli.stderr[-200:])
+
+    # --- gm_blackboard_shadow stays strictly read-only; cathedral_fall_letters calls no LLM
+    try:
+        G.safe_call(fake, "jawa/send_letter", {"label": "x", "text": "y"})
+        shadow_refused = False
+    except RuntimeError:
+        shadow_refused = True
+    check("read-only guard: gm_blackboard_shadow still refuses jawa/send_letter", shadow_refused)
+    src = open(os.path.join(HERE, "cathedral_fall_letters.py"), encoding="utf-8").read()
+    check("oracle-absent: cathedral_fall_letters.py has no subprocess/Popen/os.system/claude call",
+          not re.search(r"\bimport subprocess\b|Popen|os\.system|claude\s+-p", src))
+
+
 def main():
     G = _load("gm_blackboard_shadow", os.path.join(HERE, "gm_blackboard_shadow.py"))
     lint = _load("cathedral_arc_lint", os.path.join(HERE, "..", "RustCathedral", "cathedral_arc_lint.py"))
@@ -234,6 +379,7 @@ def main():
     check("no log written by the chain step", not os.path.exists(log))
 
     whole_poll_checks(G, tmp)
+    letter_injection_and_oracle_checks(G, lint, tmp)
 
     print("%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0

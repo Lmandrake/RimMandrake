@@ -256,24 +256,32 @@ CATHEDRAL_FULL_DISCOVERY_THRESHOLD = 90.0   # must exceed the go-dark threshold;
 CATHEDRAL_FALL_STAGES = [
     {
         "id": "first_tremors",
+        "label": "Distant tremors",
+        "letterDef": "NeutralEvent",
         "letter": "Word comes in fragments: distant detonations out past "
                   "the rust plates, then silence, then more. Nobody who was "
                   "near it says exactly what they saw.",
     },
     {
         "id": "roads_empty",
+        "label": "Empty roads",
+        "letterDef": "NeutralEvent",
         "letter": "The droid pilgrims that once crossed toward the old "
                   "works on schedule simply stop. The road sits empty for "
                   "the first time anyone can remember.",
     },
     {
         "id": "hum_silent",
+        "label": "The hum stops",
+        "letterDef": "NegativeEvent",
         "letter": "For the first time anyone can recall there is no hum at "
                   "all -- not the calm drone, not the alarm, nothing. The "
                   "silence is worse than any of the bands ever were.",
     },
     {
         "id": "the_fall",
+        "label": "Silence on the plates",
+        "letterDef": "ThreatBig",
         "letter": "The rust plates do not answer anymore. Whatever held on "
                   "out there has stopped holding on. The planet is a "
                   "warzone again, and nobody profits from asking why.",
@@ -291,6 +299,11 @@ CATHEDRAL_MOURNING_REGISTER = [
     "flat, and no engineer aboard can find why.",
     "Something the crew never had a word for used to sit in the static. It "
     "isn't there now.",
+]
+CATHEDRAL_MOURNING_LABELS = [
+    "Unanswered frequency",
+    "Flat gravdrive",
+    "Empty static",
 ]
 # --- CATHEDRAL_MISSION_BOON_OFFERS_1 (arc §1/§3 bullet 3): the offer gate. Missions open at TOLERATED (1) and up,
 # gravtech boons at VOUCHED (2) and up, each boon only while Imperial Heat is at or under its own heatCeiling (read
@@ -362,6 +375,12 @@ def _fall_stage_would_fire_event(stage_index):
     stage = CATHEDRAL_FALL_STAGES[stage_index]
     return {
         "type": "cathedral_fall_stage",
+        "stage_id": stage["id"],
+        "letter": {
+            "label": stage["label"],
+            "text": stage["letter"],
+            "letterDef": stage["letterDef"],
+        },
         "detail": "SHADOW MODE: would post a stage-transition §P letter (id=%s) -- %r -- "
                    "fired nothing." % (stage["id"], stage["letter"]),
     }
@@ -827,9 +846,15 @@ class ShadowBlackboard:
                 and self.fall_stage == len(CATHEDRAL_FALL_STAGES) - 1):
             self.warzone_posture = compute_warzone_posture()
             self.hutt_extraction_offer = compute_hutt_extraction_offer(self.hutt_interest, hutt_goodwill)
-            for line in CATHEDRAL_MOURNING_REGISTER:
+            for idx, line in enumerate(CATHEDRAL_MOURNING_REGISTER):
                 would_fire.append({
                     "type": "gravship_mourning_register",
+                    "line_index": idx,
+                    "letter": {
+                        "label": CATHEDRAL_MOURNING_LABELS[idx],
+                        "text": line,
+                        "letterDef": "NeutralEvent",
+                    },
                     "detail": "SHADOW MODE: would post ship-adjacent §P-register text -- "
                                "%r -- fired nothing." % line,
                 })

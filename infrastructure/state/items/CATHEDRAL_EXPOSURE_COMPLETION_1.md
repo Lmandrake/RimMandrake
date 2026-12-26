@@ -193,3 +193,24 @@ Still owed: the live shadow-mode run on a quicktest campaign (A2: `--exposure-go
 same run on a fixture completes the chain on poll 8), and wiring the letters to an injection lane (A3). The ending
 handoff to CAMPAIGN_STORY_SITTING_1 is on that item's record (2026-09-13); that sitting closed on 2026-10-12, and none of
 its 22 cards covers the extraction ending or the faction-13 scope split, so both stay unconfirmed (A4).
+
+## audited and extended (BENCH, offline, 2026-12-25)
+
+- Audited source revision `e5c636a5ca8f6423b197fd8a7467dbab9be2a7fc1181e5c128071adab08806a3` against current code and
+  later ledger rulings (`CATHEDRAL_ARC_OPEN_CARDS_1`, closed `CAMPAIGN_STORY_SITTING_1`, 2026-12-24 owner descent ruling
+  `S20261225T034737Z-84e3`, `mod:CathedralPass` not on `mod_pipeline.advancing`). Not superseded: A3/A6 (witnessed fall,
+  warzone flip, priced Hutt extraction, gravship mourning, bans 2/3/6) stand intact.
+- Wired the offline half of A3's letter-injection lane without weakening `gm_blackboard_shadow.py`'s read-only guard:
+  - `gm_blackboard_shadow.py`: added §P-register `label` + `letterDef` to `CATHEDRAL_FALL_STAGES` and
+    `CATHEDRAL_MOURNING_LABELS` so `cathedral_fall_stage` and `gravship_mourning_register` events carry structured
+    `letter` dicts matching `jawa/send_letter`.
+  - `src/RimMandrake/Utils/cathedral_fall_letters.py`: extracts and deduplicates the 4 fall-stage and 3 mourning
+    letters from a shadow log, fail-closes on any `cathedral_arc_lint.py` stage `-1` finding before calling the bridge,
+    prints a player-readable transcript under `--dry-run`, and posts each letter via `jawa/send_letter` under `--apply`.
+  - `src/RimMandrake/Utils/fixtures/cathedral_fall_accelerated.json`: offline fixture reproducing the A2 accelerated
+    recipe (thresholds 8/16, sales of 20 and 40 kyber crystals, completion on poll 8).
+  - `src/RimMandrake/Utils/selftest_gm_cathedral_fall.py`: added label lint, Oracle-absent CLI run (empty `PATH`),
+    `jawa/send_letter` schema + fake-bridge injection, fail-closed lint guard, and read-only guard checks.
+- Still owed (live game/bridge + owner only, so this item stays open `built`): live quicktest accelerated shadow run
+  (A2), live `cathedral_fall_letters.py <log> --apply` verifying all 7 letters are readable in game (A3), and owner
+  confirmation of the Hutt extraction ending and faction-13 scope split (A4).

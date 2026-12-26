@@ -1,0 +1,53 @@
+{
+  "about": "CATHEDRAL_EXPOSURE_COMPLETION_1 accelerated shadow-mode fixture (matches the A2 recipe: --exposure-godark-threshold 8 --exposure-full-discovery-threshold 16, on Cathedral ground, two separate sales of 20 and 40 kyber crystals; completes the 4-stage fall, warzone flip, priced Hutt extraction and gravship mourning register on poll 8).",
+  "polls": 10,
+  "tick_step": 2000,
+  "start_tick": 0,
+  "board": {
+    "exposure_godark_threshold": 8.0,
+    "exposure_full_discovery_threshold": 16.0
+  },
+  "state": {
+    "mapBiome": "RM_RustCathedral",
+    "tile": 678,
+    "settlement": "Utinni landing (Rust Cathedral plates)",
+    "trader_present": false,
+    "kyber": {
+      "Force_KyberCrystal": 60,
+      "RUT_Mindstone": 0
+    },
+    "anomaly": {
+      "RM_CoolantEelCatch": 0
+    },
+    "factions": {
+      "Mechanoid": {
+        "goodwill": 0,
+        "hostile": false
+      },
+      "RUT_Jawa_HuttCartel": {
+        "goodwill": 0,
+        "hostile": false
+      }
+    }
+  },
+  "changes": {
+    "2": {
+      "kyber": {
+        "Force_KyberCrystal": 40
+      },
+      "trader_present": true
+    },
+    "3": {
+      "trader_present": false
+    },
+    "5": {
+      "kyber": {
+        "Force_KyberCrystal": 0
+      },
+      "trader_present": true
+    },
+    "6": {
+      "trader_present": false
+    }
+  }
+}
