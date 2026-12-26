@@ -1,0 +1,1 @@
+RimMandrake .mcp.json starts rimsage16/rimsage17 with ${HOME}/.bun/bin/bun and ~/checkout/RimSage16|17/src/stdio.ts; none of these exist on Monolith or Nomad (measured 2026-12-25; Nomad's bun is /opt/homebrew/bin/bun), so both local RimSage servers fail to start on the Macs and only the hosted rimsage server works. A missing RimSage tool there is this, not an EDR loss.

@@ -1,0 +1,1 @@
+A full git fsck of RimMandrake (~1 GB .git) runs past a 120 s Bash timeout on Monolith; git fsck --connectivity-only finishes in ~4 s and is the quick integrity check after an incident; run the full fsck in the background.
