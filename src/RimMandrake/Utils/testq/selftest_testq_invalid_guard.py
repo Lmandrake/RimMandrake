@@ -60,6 +60,9 @@ N = {
     "listblind_unreadable": "UNMEASURED: the game list could not be read during load (pid 83472 may still be loading)",
     "nostart_17": "rw_game.sh up --wait host_guard: RUNNER holds gen 12\nFAILED: no RimWorld.exe process 60 s after Start-Process (polled every 2 s)",
     "nostart_named": "rw_game.sh up --wait host_guard: RUNNER holds stevedesktop.b gen 9\nno game b process 30 s after its start",
+    # HARNESS_REPAIR_CAUSE_9BF1C312: Start-Process / powershell.exe itself failed (e.g. UtilAcceptVsock), distinct from game_would_not_start
+    "start_fail_a": "FAILED: the start command for RimWorld.exe failed (exit 1): <3>WSL (123 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110\nlog route: Logs -> /mnt/c/Logs.a; start command exited 1",
+    "start_fail_named": "the start of RimWorldWin64.exe failed (exit 1): <3>WSL (123 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110",
     # testq done/ 2026-12-25 (96a748, 4db5bc): the second ran the same selection one minute after the first died
     "swapfail": "modcheck exit 1 and no sheet JSON: first: RuntimeError: modlist_swap.py --minimal --apply FAILED: A connection attempt failed because the connected party",
     "restorefail": "modcheck exit 1 and no sheet JSON: first: RuntimeError: modlist_swap.py --restore --apply FAILED: no FULL copy",
@@ -68,6 +71,7 @@ CAUSE = {"swap_a": "LOAD", "swap_b": "LOAD", "nostart_a": "LOAD", "nostart_b": "
          "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "interop": "DEPLOY",
          "opaque": "HARNESS", "listblind": "LOAD", "listblind_unanswered": "LOAD", "listblind_unreadable": "LOAD",
          "nostart_17": "LOAD", "nostart_named": "LOAD",
+         "start_fail_a": "LOAD", "start_fail_named": "LOAD",
          "swapfail": "HARNESS", "restorefail": "HARNESS"}
 
 
@@ -91,6 +95,7 @@ def classify_checks():
             "listblind_unanswered": ("DELIVERY", "game_list_blind"),
             "listblind_unreadable": ("DELIVERY", "game_list_blind"),
             "nostart_17": ("GAME", "game_would_not_start"), "nostart_named": ("GAME", "game_would_not_start"),
+            "start_fail_a": ("DELIVERY", "start_command_failed"), "start_fail_named": ("DELIVERY", "start_command_failed"),
             "swapfail": ("DELIVERY", "modlist_swap_failed"), "restorefail": ("DELIVERY", "modlist_swap_failed")}
     for k, w in want.items():
         got = IC.classify(res(k))

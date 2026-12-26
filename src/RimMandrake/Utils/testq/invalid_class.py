@@ -52,6 +52,9 @@ SIGNATURES = (
     # modcheck's mod-list swap before or after the run; the rows above name the known reasons, this one holds the rest
     # (2026-12-25: unnamed, so the same selection ran again a minute after it died)
     ("modlist_swap_failed", DELIVERY, r"modlist_swap\.py --(?:minimal|restore) --apply FAILED"),
+    # HARNESS_REPAIR_CAUSE_9BF1C312: the launch command itself (powershell.exe / Start-Process) exited non-zero (e.g.
+    # WSL UtilAcceptVsock drop), so the game was never launched; distinct from game_would_not_start.
+    ("start_command_failed", DELIVERY, r"the start command for RimWorld\w*(?:\.exe)? failed|the start of RimWorld\w*(?:\.exe)? failed"),
     ("canary_red", GAME, r"canary was red|canary red"),
     # rw_game.sh's game a (RimWorldWin64 on 1.6, RimWorld.exe on 1.7) and game_instance's named game
     ("game_would_not_start", GAME, r"no RimWorld\w*(?:\.exe)? process \d+ s after Start-Process|no game \w+ process \d+ s after its start"),

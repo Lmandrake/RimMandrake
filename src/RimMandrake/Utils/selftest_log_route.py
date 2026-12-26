@@ -415,12 +415,33 @@ def t_readers_read_each_games_own_log():
     b.stop()
 
 
+def t_window_cli_failed_start_command():
+    reset()
+    seen_kwargs = {}
+    real_run = R.subprocess.run
+
+    def capture_run(cmd, **kwargs):
+        seen_kwargs.update(kwargs)
+        return real_run(cmd, **kwargs)
+
+    from io import StringIO
+    from contextlib import redirect_stdout
+    buf = StringIO()
+    with patch.object(R.subprocess, "run", side_effect=capture_run), redirect_stdout(buf):
+        rc = R.main(["window", "a", "--for", "selftest", "--", sys.executable, "-c", "import sys; sys.exit(1)"])
+    out = buf.getvalue()
+    check(rc == R.EX_FAIL and "start command exited 1" in out and seen_kwargs.get("stdin") == R.subprocess.DEVNULL
+          and R.target(LINK) == os.path.realpath(A_DIR),
+          "window-ends-when-the-log-opens-or-the-game-is-gone: failed start command uses DEVNULL, exits 1, names "
+          "exit code, and restores Logs -> Logs.a (rc=%s stdin=%r out=%r)" % (rc, seen_kwargs.get("stdin"), out))
+
+
 def main():
     for t in (t_route_points_the_link_at_the_starting_game, t_route_converts_a_real_logs_folder_once,
               t_convert_with_windows_rename_collision, t_named_start_refuses_while_the_shared_folder_is_held,
               t_no_route_where_no_named_game_runs_1_7, t_one_window_at_a_time, t_two_stale_lock_reclaimers,
               t_window_ends_when_the_log_opens_or_the_game_is_gone, t_recent_old_log_does_not_end_window,
-              t_two_games_two_logs, t_readers_read_each_games_own_log):
+              t_window_cli_failed_start_command, t_two_games_two_logs, t_readers_read_each_games_own_log):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a test that raises is a failed test, named

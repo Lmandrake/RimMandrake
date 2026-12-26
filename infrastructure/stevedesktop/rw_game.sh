@@ -173,13 +173,15 @@ up() {
     launch_time=$(date -u '+%Y-%m-%d %H:%M:%S.%N %z')
     # the start of game a in its Player.log start window (log_route.py): on 1.7 with a named game of this user, Logs points
     # at game a's own folder until its log opens, and no other start runs meanwhile
-    local route
+    local route lr=0
     route=$(python3 "$LR" window a --for "rw_game.sh up" -- "$PS" -NoProfile -NonInteractive -Command \
-            "\$ProgressPreference='SilentlyContinue'; Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'" 2>&1)
-    local lr=$?
-    echo "$route" | tail -1
+            "\$ProgressPreference='SilentlyContinue'; \$ErrorActionPreference='Stop'; Start-Process -FilePath '$EXE_WIN' -WorkingDirectory '$DIR_WIN'" 2>&1) || lr=$?
     [ "$lr" -ne 3 ] || { echo "REFUSED: the Player.log route: $route"; return 3; }
     [ "$lr" -ne 2 ] || { echo "FAILED: the Player.log route could not look: $route"; return 2; }
+    # HARNESS_REPAIR_CAUSE_9BF1C312: a non-zero exit from log_route / Start-Process (e.g. WSL UtilAcceptVsock) means
+    # the game was never launched; preserve all error lines and fail immediately instead of polling wait_for_pid.
+    [ "$lr" -eq 0 ] || { echo "FAILED: the start command for $EXE_NAME failed (exit $lr): $route"; return 1; }
+    echo "$route" | tail -1
     pid=$(wait_for_pid); local rc=$?
     [ "$rc" -ne 2 ] || { echo "FAILED: the game list could not be read after Start-Process"; return 2; }
     [ "$rc" -eq 0 ] || { echo "FAILED: no $EXE_NAME process ${RW_START_WAIT_S:-60} s after Start-Process (polled every ${RW_START_POLL_S:-2} s)"; return 1; }
