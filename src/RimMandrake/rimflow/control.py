@@ -1668,15 +1668,6 @@ def unknown_run_alarm_subject(unit):
     return "unknown_run:%s" % unit
 
 
-def _claude_vault_account(account):
-    """-> named Claude account vault key (excluding generic 'claude' or invalid names), else None."""
-    import re
-    acct = str(account or "").strip()
-    if acct and acct.lower() != "claude" and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", acct) and ".." not in acct:
-        return acct
-    return None
-
-
 def route_probe_spec(harness, account=None):
     """Cheap probe description for one harness (program answers its version; sign-in file is present)."""
     h = normalize_harness(harness)
@@ -1684,9 +1675,6 @@ def route_probe_spec(harness, account=None):
         return "agy --version && test -f ~/.gemini/antigravity-cli/antigravity-oauth-token"
     if h == "codex":
         return "codex --version && test -f ~/.codex/auth.json"
-    acct = _claude_vault_account(account)
-    if acct:
-        return "claude --version && test -f ~/.claude-accounts/%s/.credentials.json" % acct
     return "claude --version && test -f ~/.claude/.credentials.json"
 
 
@@ -1954,29 +1942,35 @@ def _is_local_machine(machine, local_machine=None):
 
 
 def _default_signin_paths(harness, account=None):
+    import re
     h = normalize_harness(harness)
     home = os.path.expanduser("~")
     if h == "agy":
         return (os.path.join(home, ".gemini", "antigravity-cli", "antigravity-oauth-token"),)
     if h == "codex":
         return (os.path.join(home, ".codex", "auth.json"),)
-    acct = _claude_vault_account(account)
-    if acct:
+    paths = []
+    acct = str(account or "").strip()
+    if acct and re.fullmatch(r"[A-Za-z0-9._-]+", acct):
         vault_root = os.environ.get("RM_ACCOUNTS_DIR") or os.path.join(home, ".claude-accounts")
-        return (os.path.join(vault_root, acct, ".credentials.json"),)
-    return (os.path.join(home, ".claude", ".credentials.json"),)
+        paths.append(os.path.join(vault_root, acct, ".credentials.json"))
+    paths.extend((os.path.join(home, ".claude", ".credentials.json"), os.path.join(home, ".claude.json")))
+    return tuple(paths)
 
 
 def _remote_signin_shell(harness, account=None):
+    import re
     h = normalize_harness(harness)
     if h == "agy":
         return 'test -f "$HOME/.gemini/antigravity-cli/antigravity-oauth-token"'
     if h == "codex":
         return 'test -f "$HOME/.codex/auth.json"'
-    acct = _claude_vault_account(account)
-    if acct:
-        return 'test -f "$HOME/.claude-accounts/%s/.credentials.json"' % acct
-    return 'test -f "$HOME/.claude/.credentials.json"'
+    checks = []
+    acct = str(account or "").strip()
+    if acct and re.fullmatch(r"[A-Za-z0-9._-]+", acct):
+        checks.append('test -f "$HOME/.claude-accounts/%s/.credentials.json"' % acct)
+    checks.extend(('test -f "$HOME/.claude/.credentials.json"', 'test -f "$HOME/.claude.json"'))
+    return " || ".join(checks)
 
 
 def _default_program(harness):

@@ -1557,8 +1557,7 @@ def retire_closed_unpicked(cst, iid, now, fx=None):
     why = (f"the ticket is {state} in the ledger and {game_names.show_machine(rec['host'])} has no receipt for attempt "
            f"{rec.get('attempt') or '-'}: the worker never picked the job up, so no run is lost")
     # the alarm and the files first: a failure there leaves the record for the next tick
-    alarm_unit = rec.get("unknown_unit") or rec.get("unit") or rec.get("attempt") or iid
-    C.clear_run_unknown(alarm_unit, why=why, now=now,
+    C.clear_run_unknown(rec.get("unit") or rec.get("attempt") or iid, why=why, now=now,
                         clear_fn=fx.get("clear_alarm_fn"))
     if paths:
         (fx.get("routed_files") or change_file_block)(iid, paths, False)
@@ -1599,9 +1598,9 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
         if rec.get("state") == "unknown":
             rec["state"] = "sent"
             rec.pop("unknown_why", None)
-            alarm_unit = rec.pop("unknown_unit", None) or rec.get("unit") or rec.get("attempt") or iid
-            C.clear_run_unknown(alarm_unit, why="run sign of life confirmed", now=now,
-                                clear_fn=fx.get("clear_alarm_fn"))
+            if rec.get("unit"):
+                C.clear_run_unknown(rec["unit"], why="run sign of life confirmed", now=now,
+                                    clear_fn=fx.get("clear_alarm_fn"))
         return
     if life is None:
         if desktop_awaiting_pass(rec, now):
@@ -1612,8 +1611,7 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
             rec["state"] = "unknown"
             rec.setdefault("unknown_at", now)
             rec["unknown_why"] = cause
-            unit = rec.get("unknown_unit") or rec.get("unit") or rec.get("attempt") or iid
-            rec["unknown_unit"] = unit
+            unit = rec.get("unit") or rec.get("attempt") or iid
             C.mark_run_unknown(unit, iid, rec.get("host") or "Archmagi", cause,
                                p=fx.get("control_db"), now=now, alarm_fn=fx.get("alarm_fn"))
             try:
@@ -1630,9 +1628,8 @@ def reconcile_routed(cst, iid, now, fx, alive=unit_alive):
             except Exception as exc:  # noqa: BLE001
                 print("route_journal: unknown end failed for %s: %s" % (unit, exc), file=sys.stderr)
         return
-    if rec.get("state") == "unknown":
-        alarm_unit = rec.pop("unknown_unit", None) or rec.get("unit") or rec.get("attempt") or iid
-        C.clear_run_unknown(alarm_unit, why="owning machine confirmed run end", now=now,
+    if rec.get("state") == "unknown" and rec.get("unit"):
+        C.clear_run_unknown(rec["unit"], why="owning machine confirmed run end", now=now,
                             clear_fn=fx.get("clear_alarm_fn"))
     result = rec.get("remote_result") if rec.get("host") else result_of(rec["job"])
     end = (rec.get("remote_end") or {}) if rec.get("host") else (fx.get("whole_unit_end") or unit_end)(rec["unit"])
