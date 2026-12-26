@@ -83,6 +83,19 @@ def main() -> int:
                                                       ("dregen_RM_Revoked_v2", "Revoked Draw it wet."),
                                                       ("dregen_RM_Late_v3", "Late Draw it wet.")],
           "only a row whose latest verdict is REDO is drawn again, with the judge's fix", new)
+    (TMP / "artpipe/failed").mkdir(exist_ok=True)
+    (TMP / "artpipe/failed/dregen_RM_Half_v1_south.json").write_text("{}")
+    jobs.write_text(json.dumps({"rows": [{"id": "dregen_RM_Half_v1", "kind": "building", "prompt": "Half", "target_def": "RM_Half",
+                                          "facings": ["south"]}]}))
+    repo, R.REPO, said = R.REPO, TMP, io.StringIO()
+    R.BA.A.Index = lambda: type("Idx", (), {"variants": {}})()
+    try:
+        with contextlib.redirect_stdout(said):
+            rc = R.main(["judge", "--jobs", str(jobs), "--name", "half"])
+    finally:
+        R.REPO, R.BA.A.Index = repo, real
+    check(rc == 1 and "FAILED: dregen_RM_Half_v1" in said.getvalue(),
+          "a row whose drawing failed is named and is not counted as judged", (rc, said.getvalue()))
     print("selftest_biome_art_rounds: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

@@ -196,10 +196,13 @@ def cmd_judge(a) -> int:
         item=a.item, verdicts=[])
     seen = {v["sha256"] for p in (REPO / "infrastructure/state/delegated").glob("*/biome_art_*.json")
             for v in json.loads(p.read_text())["verdicts"]}
-    todo = []
+    todo, undrawn = [], {}
     for r in rows:
+        if a.only and a.only not in json.dumps([r.get("install_to"), r["target_def"], r.get("why")]):
+            continue
         s, v = state_of(r, q, pics)
-        if s != "DRAWN" or (a.only and a.only not in json.dumps([r.get("install_to"), r["target_def"], r.get("why")])):
+        if s != "DRAWN":
+            undrawn.setdefault(s, []).append(v["id"])
             continue
         files = [BA.wrapped(pics[i], v) for i in ids_of(v)]
         shas = [BA.sha_of(p) for p in files]
@@ -236,8 +239,10 @@ def cmd_judge(a) -> int:
                   flush=True)
     keep = {v["row"] for v in rec["verdicts"] if v["verdict"] == "KEEP"}
     redo = {v["row"] for v in rec["verdicts"] if v["verdict"] == "REDO"}
-    print(f"{out.relative_to(REPO)}: rows KEEP {len(keep)}, REDO {len(redo)}, no answer {lost}")
-    return 1 if lost else 0
+    print(f"{out.relative_to(REPO)}: rows KEEP {len(keep)}, REDO {len(redo)}, no answer {lost}, not drawn {sum(map(len, undrawn.values()))}")
+    for s, ids in sorted(undrawn.items()):
+        print(f"  {s}: {', '.join(ids)}")
+    return 1 if lost or undrawn else 0
 
 
 def latest(files: list[Path]) -> dict:
