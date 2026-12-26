@@ -227,11 +227,13 @@ def t_attest_walks_and_hashes_through_transient_enomem_without_truncation():
         def_path = os.path.join(mod_root, "Defs", "Plants", "Venomvine.xml")
         tex_path = os.path.join(mod_root, "Textures", "Vine.png")
         dot_path = os.path.join(mod_root, ".hidden", "skip.xml")
+        dotfile_path = os.path.join(mod_root, "Defs", "Plants", ".backup.xml")
         mc_path = os.path.join(userdata, "Config", "ModsConfig.xml")
         write_bytes(dll_path, b"MZ" + b"D" * 20000)
         write_bytes(def_path, b"<Defs><ThingDef><defName>RM_Vine</defName></ThingDef></Defs>\n")
         write_bytes(tex_path, b"\x89PNG\r\n\x1a\n" + b"P" * 128)
         write_bytes(dot_path, b"<Defs><ThingDef><defName>Hidden</defName></ThingDef></Defs>\n")
+        write_bytes(dotfile_path, b"<Defs><ThingDef><defName>Backup</defName></ThingDef></Defs>\n")
         write_bytes(mc_path, b"<ModsConfigData><activeMods><li>ludeon.rimworld</li></activeMods></ModsConfigData>\n")
 
         W.RUNNER = repo
@@ -243,7 +245,7 @@ def t_attest_walks_and_hashes_through_transient_enomem_without_truncation():
         ok0 = a0.attest()
         baseline = a0.res["deployed"]
         check(ok0 is True and baseline["mods"]["LeaningScrub"]["files"] == 3,
-              "STAYS GREEN: baseline attest counts 3 non-hidden files (skips .hidden): %s" % baseline["mods"].get("LeaningScrub"))
+              "STAYS GREEN: baseline attest counts 3 non-hidden files (skips .hidden/ and .backup.xml): %s" % baseline["mods"].get("LeaningScrub"))
         check(baseline["mods"]["MissingMod"]["files"] == 0 and baseline["modsconfig_sha256_prerun"] == hashlib.sha256(open(mc_path, "rb").read()).hexdigest(),
               "STAYS GREEN: missing mod records 0 files and ModsConfig.xml hashed")
 
@@ -331,6 +333,22 @@ def t_attest_walks_and_hashes_through_transient_enomem_without_truncation():
         check(isinstance(raised, OSError) and raised.errno == errno.ENOMEM,
               "persistent ENOMEM on ModsConfig.xml stat fails closed (never silent None): raised=%r" % (raised,))
 
+        # Persistent ENOMEM on the mod root stat MUST raise (never record the mod with 0 files).
+        def dead_root_stat(path, *args, **kwargs):
+            if isinstance(path, (str, bytes, os.PathLike)) and os.path.abspath(str(path)) == os.path.abspath(mod_root):
+                raise OSError(errno.ENOMEM, os.strerror(errno.ENOMEM), str(path))
+            return real_stat(path, *args, **kwargs)
+
+        a5 = _make_attest_attempt(repo, mods_dir, userdata)
+        raised = None
+        try:
+            with patch.object(W.time, "sleep", side_effect=sleeps.append), patch("os.stat", side_effect=dead_root_stat):
+                a5.attest()
+        except OSError as e:
+            raised = e
+        check(isinstance(raised, OSError) and raised.errno == errno.ENOMEM,
+              "persistent ENOMEM on mod root stat fails closed (never 0 files): raised=%r dep=%s" % (raised, a5.res.get("deployed")))
+
         # STAYS GREEN: absent ModsConfig.xml records None cleanly.
         os.remove(mc_path)
         a4 = _make_attest_attempt(repo, mods_dir, userdata)
@@ -403,6 +421,17 @@ def t_deploy_memo_survives_transient_enomem_and_refuses_partial_sig():
             partial = M.game_sig(mods_dir, ["ModA"])
         check(partial is None, "persistent ENOMEM on subdir scandir returns None (refuses partial sig): got=%r" % (partial,))
 
+        # Persistent ENOMEM on one file's stat returns None (never a sig that skips the file).
+        def dead_file_stat(path, *args, **kwargs):
+            if isinstance(path, (str, bytes, os.PathLike)) and os.path.abspath(str(path)) == os.path.abspath(f2):
+                raise OSError(errno.ENOMEM, os.strerror(errno.ENOMEM), str(path))
+            return real_stat(path, *args, **kwargs)
+
+        with patch.object(M, "time", create=True) as mock_time, patch("os.stat", side_effect=dead_file_stat):
+            mock_time.sleep.side_effect = lambda _: None
+            partial = M.game_sig(mods_dir, ["ModA"])
+        check(partial is None, "persistent ENOMEM on a file stat returns None (refuses partial sig): got=%r" % (partial,))
+
         # deploy_memo.save and deploy_memo.load retry transient ENOMEM, and save propagates persistent ENOMEM.
         mp = os.path.join(tmp, "deploy_memo.json")
         real_replace = os.replace
@@ -438,6 +467,42 @@ def t_deploy_memo_survives_transient_enomem_and_refuses_partial_sig():
             loaded = M.load(mp)
         check(loaded is not None and loaded.get("job") == "J1" and load_calls[0] == 2,
               "deploy_memo.load retries transient ENOMEM: calls=%d loaded=%s" % (load_calls[0], loaded))
+
+        # Transient ENOMEM on write() of the file that save opens for writing.
+        write_calls = [0]
+
+        class FlakyWriter:
+            def __init__(self, inner):
+                self.inner = inner
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.inner.close()
+
+            def write(self, data):
+                write_calls[0] += 1
+                if write_calls[0] == 1:
+                    raise OSError(errno.ENOMEM, os.strerror(errno.ENOMEM))
+                return self.inner.write(data)
+
+        def flaky_write_open(path, mode="r", *args, **kwargs):
+            fh = real_open(path, mode, *args, **kwargs)
+            if "w" in mode and os.path.dirname(os.path.abspath(str(path))) == os.path.abspath(tmp):
+                return FlakyWriter(fh)
+            return fh
+
+        try:
+            with patch.object(M, "time", create=True) as mock_time, patch("builtins.open", side_effect=flaky_write_open):
+                mock_time.sleep.side_effect = lambda _: None
+                M.save(mp, {"mods": ["ModA"]}, want_sig, {"ModA": {"files": 2}}, "J3")
+            written = M.load(mp)
+            check(write_calls[0] == 2 and written == {"key": {"mods": ["ModA"]}, "sig": want_sig,
+                                                      "mods": {"ModA": {"files": 2}}, "job": "J3"},
+                  "deploy_memo.save retries transient ENOMEM on write(): calls=%d memo=%s" % (write_calls[0], written))
+        except OSError as e:
+            check(False, "deploy_memo.save raised on transient ENOMEM in write(): %s" % e)
 
         # Persistent ENOMEM on deploy_memo.save fails closed (raises OSError).
         raised = None
