@@ -237,7 +237,10 @@ namespace RimMandrake.CreatureBehaviors
 
         // ── the shadow ───────────────────────────────────────────────────
 
-        /// <summary>A standing floater's shadow is ours; the game's would ride up and down with the body.</summary>
+        /// <summary>A standing floater's shadow is ours; the game's would ride up and down with the body. Last: a prefix that
+        /// refuses the shadow (FlowWorks in a dug cell or on a deck, a knockback flight) is asked first, and Harmony then skips
+        /// this one. At the same priority the mods' load order decided.</summary>
+        [HarmonyPriority(Priority.Last)]
         public static bool ShadowPrefix(Pawn ___pawn, Vector3 drawLoc)
         {
             if (!TryExt(___pawn, out RM_FloatExtension ext) || !___pawn.Spawned) return true;

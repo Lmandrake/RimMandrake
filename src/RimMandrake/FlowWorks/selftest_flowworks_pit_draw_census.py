@@ -107,6 +107,14 @@ SITES["SouthDrawsFront/Source/SouthernPlantsOverAnimals.cs"] = (
     "LISTED gap: copies of a large plant's printed quads drawn over a large animal north of it; a plant standing under a pit's "
     "liquid may have that copy drawn uncut over the animal")
 
+SITES["CreatureBehaviors/Source/RM_Floating.cs"] = (
+    "ROUTED realtime gate: a floating creature's ground shadow, drawn inside its pawn's or corpse's DynamicDrawPhase (hidden with "
+    "it under an opaque liquid). A standing floater sunk in a dug cell casts none: FlowWorks' shadow prefix is asked first (pinned "
+    "below). LISTED gap: one asleep or coming down in a pit keeps its soft shadow, not faded in a clear liquid")
+SITES["SouthDrawsFront/Source/CrownsOverFog.cs"] = (
+    "LISTED: no picture of a thing. A mask that paints nothing and holds the fog of war off a large plant's crown, and the light "
+    "overlay's correction on that crown over a mountain; both lie over plants as the map mesh printed them")
+
 VANILLA = {
     "Thing.DynamicDrawPhase (every realtime thing)": "ROUTED: the realtime gate",
     "Graphic.DrawWorker -> DrawMeshInt (Single, Multi, StackCount, Random, ...)": "ROUTED: DrawRealtime",
@@ -168,6 +176,9 @@ ROUTES = [  # (file, pattern, what)
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPatch\(typeof\(Graphic_Flicker\), nameof\(Graphic_Flicker\.DrawWorker\)\)\]", "flame out"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPriority\(Priority\.First\)\]\s*private static bool Prefix\(\)\s*\{\s*return RM_SubmergeDraw\.FlameShows;",
      "flame out runs before a prefix that draws the flame itself (Ignition's fire kinds): Harmony skips bool prefixes after one returns false"),
+    ("FlowWorks/Source/Superdeep/RM_PitDepthDraw.cs", r"\[HarmonyPatch\(typeof\(PawnRenderer\), \"DrawShadowInternal\"\)\]", "no ground shadow in a cut"),
+    ("CreatureBehaviors/Source/RM_Floating.cs", r"\[HarmonyPriority\(Priority\.Last\)\]\s*public static bool ShadowPrefix\(",
+     "a floater's own shadow is drawn only after FlowWorks' shadow prefix let it: Harmony skips bool prefixes after one returns false"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"\[HarmonyPatch\(typeof\(OverlayDrawer\), nameof\(OverlayDrawer\.DrawOverlay\)\)\]", "overlay hide"),
     ("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"m\.Name\.StartsWith\(\"Render\"\) && !m\.IsStatic && ps\.Length > 0 && ps\[0\]\.ParameterType == typeof\(Thing\)",
      "every OverlayDrawer.Render*(Thing) sets the depth"),
