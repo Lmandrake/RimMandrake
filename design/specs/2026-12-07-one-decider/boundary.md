@@ -34,9 +34,12 @@ and splits a system on different effective provider orders or shipped `default_r
 `work_router.plan`, `work_router._bundle_specs_to_offers` merges `offer_rows` (including `codex_only`) and re-splits
 with active `router.reservations` from the control store so each compatible bundle is evaluated once. In `_decide`,
 every member of a bundle takes that bundle's one route: Claude routes flow through the Claude room gates and
-`work_bundle.group`, Gemini/Codex routes start once via `router_sends` with a bundle brief (ordered by
+`work_bundle.group` (except that a `codex_lane.picture_product` ticket is refused as `router_waits`, and a Claude
+reserve job via `reserve_work.is_reserve` pins `workshop_host` to the plan row's machine instead of general host-first
+placement), Gemini/Codex routes start once via `router_sends` with a bundle brief (ordered by
 `codex_lane.placement_rank` so builds and fixes run before review reads, enforcing `gemini_slots_full` per tick and
-turning overflow or `owned_paths` errors into `router_waits`, or `would_route` on dry ticks), and waits stay
+turning overflow or `owned_paths` errors into `router_waits`, `would_route` on dry ticks, or `router_queued` when
+`dispatch_queued` leaves pickup for a later tick), and waits stay
 `router_waits`. The Codex and Gemini lane (`codex_lane.plan`, `offer_gemini`) makes no new pick of its own while the
 plan binds; the lane's records of sent, built and queued jobs go on as before.
 
@@ -86,7 +89,8 @@ plan binds; the lane's records of sent, built and queued jobs go on as before.
 
 - **a_ticket_the_plan_gives_to_gemini_starts_by_the_whole_job_send_and_no_claude_launch.** With the setting on, a
   ticket that the plan gives to Gemini is queued and picked up as a whole job (`codex_lane.queue_routed`, then
-  `dispatch_queued` in the same tick, as `work_router.py send` does) on the plan's machine, and no Claude run starts.
+  `dispatch_queued` in the same tick, as `work_router.py send` does) on the plan's machine (`router_sent`, or
+  `router_queued` when pickup waits for a later tick), and no Claude run starts.
   Within one applied tick, `router_sends` orders sends by `codex_lane.placement_rank` (builds and fixes before review
   reads) and enforces `gemini_slots_full` (`ticket_lane.gemini_max_live` on Archmagi, `ticket_lane.gemini_guardian_max_live` on Guardian,
   `ticket_lane.gemini_desktop_max_live` on Work Desktop); overflow rows or `owned_paths` read failures (with their
@@ -94,12 +98,17 @@ plan binds; the lane's records of sent, built and queued jobs go on as before.
 - **a_ticket_the_plan_gives_to_codex_starts_by_the_whole_job_send.** The same for a Codex route; a ticket whose plan
   row gives Codex, or that carries a user Codex order (`provider_user` via `--owner-said` or `--by-card`) or a Codex
   reservation (the cases `order-*` of `router_sim_cases.json` when Codex has room or the order stays pinned), never
-  starts on Claude. Under `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job
-  (2026-12-13), `work_router.stale_order` leaves a non-user Codex preference (`provider_user` false, with no
-  reservation, lane hold, climb, or stated model). Leaving applies when Codex has a measured meter at or under its line
-  and resets over 24 hours away. On an applied tick, `work_router.py plan --admit` calls `lift_left_orders` to lift the
-  ledger mark. On the tick of the lift, `list_dispatch._decide` defensively parks the pre-lift non-Claude `provider` as
-  `ordered` until the next tick reads the lifted mark.
+  starts on Claude. Under `design/RimMandrake/standing_rulings.md` §Codex leave line (2026-12-20 Temporary Stop
+  `pipe off all --provider codex --except-kind art`), when `work_router.codex_stop_for` holds Codex for art generation
+  only, `work_router._route_offer_core` clears `provider_order == "codex"`, `codex_only`, and Codex `keep_model` on
+  non-art offers (`offer_kind` outside `except_kind`) and routes them to Gemini or Claude, while
+  `codex_lane.dispatch_queued` refuses non-art Codex pickup via `codex_lane.read_item_advice` (`STOP`). Under
+  `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job (2026-12-13), `work_router.stale_order`
+  leaves a non-user Codex preference (`provider_user` false, with no reservation, lane hold, climb, or stated model).
+  Leaving applies when Codex has a measured meter at or under its line and resets over 24 hours away. On an applied
+  tick, `work_router.py plan --admit` calls `lift_left_orders` to lift the ledger mark. On a Claude route,
+  `list_dispatch._decide` defensively parks any unlifted non-Claude `provider` as `ordered` until the next tick reads
+  the lifted mark, and refuses any `codex_lane.picture_product` ticket as `router_waits`.
 - **a_stage_three_build_is_never_started_by_the_lane.** Every Stage 3 build (`RIMMANDRAKE_AUTOBUILD_*`), ordered to a
   provider or unordered, keeps its `ordered` park with `codex_lane.STAGE3_WHY`, bound or not: the mod pipeline sends it
   past the mod's gates, and the lane starts no run on it. (`codex_lane.dispatch_owned` applies the same `ordered` park
@@ -119,16 +128,18 @@ plan binds; the lane's records of sent, built and queued jobs go on as before.
   then the worker's pass takes no ticket by its own pick, marked (ordered to Gemini) or unmarked. Its whole jobs (the
   plan's sends) go on. With the setting off or the door unreadable, it takes both kinds as today.
 - **a_gemini_order_with_a_check_gets_a_route.** A ticket ordered to Gemini with a check gets a route like any other:
-  the machines in `work_router.machines_of` order — Archmagi while Archmagi has Gemini room, then SteveDesktop when
-  its Gemini room is open, then the Work Desktop under its load line and slots. No row waits on "the Work Desktop
-  worker's own pick", a pick that the setting turns off (three tickets so on 2026-12-07). A non-user Gemini preference
-  (`provider_user` false, with no reservation, lane hold, climb, or stated model) follows the 2026-12-13 ruling
-  (`work_router.stale_order` and `lift_left_orders` on `--admit`) when Gemini's measured meter is at or under its line
-  with reset more than 24 hours away. The bound lane sends a Gemini route as a whole job.
+  the machines in `work_router.machines_of` order — Archmagi while Archmagi has Gemini room, then Guardian (stored key
+  `SteveDesktop`) under its Gemini room and `ticket_lane.gemini_guardian_max_live` slot limit
+  (`codex_lane.gemini_guardian_held`), then the Work Desktop under its load line and slots. No row waits on "the Work
+  Desktop worker's own pick", a pick that the setting turns off (three tickets so on 2026-12-07). A non-user Gemini
+  preference (`provider_user` false, with no reservation, lane hold, climb, or stated model) follows the 2026-12-13
+  ruling (`work_router.stale_order` and `lift_left_orders` on `--admit`) when Gemini's measured meter is at or under its
+  line with reset more than 24 hours away. The bound lane sends a Gemini route as a whole job.
 - **a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason.** The plan and the lane read the lanes' own holds
   that come before the plan from one function, `list_dispatch.lane_hold`: a Stage 3 build or other Dispatch-filed item
-  (`codex_lane.dispatch_owned`), its filer's own act (`list_shape.filer_owns`: kind owed, a direct line held, a window
-  claim) and an open Work Desktop take (`codex_lane.desktop_takes`). In standalone `work_router.py plan` (without
+  (`codex_lane.dispatch_owned`), its filer's own act (`list_shape.filer_owns`: kind owed, a direct line held, the user's
+  own job via `list_shape.his_own_job` for `OWNER` with `needs` `owner`, a window claim) and an open Work Desktop take
+  (`codex_lane.desktop_takes`). In standalone `work_router.py plan` (without
   `--bundles`), an offered Stage 3 build, Dispatch-filed item, or open Work Desktop take gets a plan row with no route
   carrying `lane_hold`'s text, while `list_home.offer` parks filer-owned acts (and mod-home items) before the plan. On
   a bound lane tick (`work_router.py plan --bundles -`), `ready_bundles` leaves `lane_hold` tickets out of the bundles
@@ -147,6 +158,11 @@ plan binds; the lane's records of sent, built and queued jobs go on as before.
   `router.reservations`) or climb-solo state (`climb` / `routes_tried`) form one work bundle and ask the router once.
   All bundle members share one route and keep the bundle's size; kind bundles and climb-tracked tickets remain member
   by member.
+- **a_reserve_job_starts_only_on_the_machine_of_its_expiring_account.** When the plan gives a Claude route to a reserve
+  job (`reserve_work.is_reserve`), `list_dispatch._decide` pins `workshop_host` to the plan row's machine (`pool_host`,
+  where the expiring account is live: `Archmagi` sets `needs` to Archmagi, and a remote host narrows `cfg["hosts"]` to
+  that single host) instead of general host-first placement, and emits `router_waits` when that machine cannot take the
+  job; ordinary non-reserve tickets keep host-first placement.
 
 ## How we know it works, or is in the way
 
