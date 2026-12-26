@@ -405,9 +405,9 @@ SEAT_MIN = 0.93     # below it the painter moved or reshaped the head: the layer
 # mannequin), beard_forked 1 (hung under the chin), stache_drooping 1 side (a floating far half), makeup_kohl 2 (a hard mask).
 ROUNDS = {"man_elder": 2, "hair_loose": 2, "hair_loose_east": 1, "hair_topknot_east": 2, "hair_bob_south": 2, "beard_forked": 2,
           "stache_drooping_east": 2, "makeup_clan_east": 2, "hair_buzz_east": 2, "beard_long_south": 2,
-          "hair_undercut_south": 2, "hair_undercut_north": 2, "hair_locs_south": 2, "hair_locs_north": 2, "hair_long_straight": 2, "hair_cornrows_north": 2,
-          "beard_stubble": 2, "beard_goatee": 2, "beard_braided": 2, "makeup_oil_thumb": 2, "makeup_debt_mark": 2, "makeup_field_paint": 2,
-          "makeup_kill_tally_east": 2, "makeup_mourning_ash_east": 2, "makeup_feast_dots_east": 2}
+          "hair_undercut_south": 3, "hair_undercut_north": 3, "hair_locs_south": 3, "hair_locs_north": 3, "hair_long_straight": 3, "hair_undercut_east": 2, "hair_cornrows_north": 2,
+          "beard_stubble": 2, "beard_goatee": 2, "beard_goatee_south": 4, "beard_braided": 2, "makeup_oil_thumb": 2, "makeup_debt_mark": 2, "makeup_field_paint": 2, "makeup_field_paint_east": 3,
+          "makeup_kill_tally_east": 3, "makeup_kill_tally_south": 2, "makeup_mourning_ash_east": 2, "makeup_mourning_ash_south": 2, "makeup_feast_dots_east": 3}
 
 
 # a view with a mark on the other side of the person than the right-facing view, which shows the right side
