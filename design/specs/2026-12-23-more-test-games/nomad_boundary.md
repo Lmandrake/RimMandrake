@@ -68,6 +68,9 @@ The promises below say NomadH1 and hold for each of them.
   Archmagi, which Steam updates. The refusal names the page that says how to get the new files.
 - **a-start-copies-only-what-changed.** A start sends each file whose size or time differs, deletes each mod file that Archmagi
   no longer has, and sends no other file. The lock, the log and the bridge password never go into a listing or a message.
+- **a-scene-run-reads-its-trace-from-nomad.** `s.run` of the scene library gets the rows of its run from the container while the game
+  plays, only what is new at each look, and into a temporary folder. A Nomad that does not answer is `COULD_NOT_LOOK`, never an
+  empty trace. Danger: each recorded run on a Nomad game played its ticks and then faulted.
 - **a-full-disk-ends-the-launch-wait-with-its-cause.** While `launch --wait` waits, it reads the free room of the game's disk every 10 s
   and looks in the log for "No space left on device". A full disk ends the wait within a minute with exit 1, and the text gives the
   free room, the size of the texture cache and the repair. Danger: the log on a full disk cannot grow, so NomadH6 waited 14 minutes

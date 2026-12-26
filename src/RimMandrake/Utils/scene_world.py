@@ -9,6 +9,7 @@ import re
 import select
 import subprocess
 import sys
+import tempfile
 import time
 
 import time_budget  # noqa: E402
@@ -444,6 +445,8 @@ class RealWorld(object):
 
     def __init__(self):
         self._trace_readers = {}
+        self.letter = None          # the game that connect() reached last
+        self._far_trace = None      # the copies of a Nomad game's trace files; the folder goes with this object
         self._known_procs = {}      # game_watcher.read_known: the heartbeat file of each game's known process
         if os.name != "nt":         # the health read before each s.run lists the game processes: one warm shell answers
             _import("game_instance", HERE).warm_list(True)
@@ -526,6 +529,7 @@ class RealWorld(object):
         return "released" if r.get("ok") else "NOT RELEASED: %s" % r.get("why")
 
     def connect(self, letter):
+        self.letter = letter
         return bridge(letter)
 
     def game_health(self, letter):
@@ -696,6 +700,15 @@ class RealWorld(object):
 
     def read_trace(self, folder, writer, run):
         """-> the records of one run in seq order, or [] (looked, none yet). An unreadable folder raises Fault."""
+        if folder and folder.startswith("/rw/") and self.letter:       # a path in the container of a game on Nomad
+            ng = _import("nomad_game", HERE)
+            if self._far_trace is None:
+                self._far_trace = tempfile.TemporaryDirectory(prefix="rm_far_trace_")
+            try:
+                ng.of(self.letter).follow(folder, writer, self._far_trace.name)
+            except (ng.NoAnswer, ng.Fault, ng.game_instance.InstanceError, subprocess.TimeoutExpired) as e:
+                raise Fault("COULD_NOT_LOOK", detail="the game's record folder could not be read: %s" % e)
+            folder = self._far_trace.name
         return read_trace(folder, writer, run, self._trace_readers)
 
 

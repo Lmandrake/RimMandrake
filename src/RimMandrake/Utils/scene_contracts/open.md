@@ -6,7 +6,7 @@
 
 | argument | meaning | example |
 |---|---|---|
-| `game` | the game's name, in any letter case; a headless game (`NomadH1`, `SteveH1`) works too, and takes no picture. On a Nomad game `s.run` plays its ticks and then faults `COULD_NOT_LOOK`, because its trace is on the other computer | `"ArchSmall"` |
+| `game` | the game's name, in any letter case; a headless game (`NomadH1`, `SteveH1`) works too, and takes no picture | `"ArchSmall"` |
 | `needs["mods"]` | the mods that must be loaded (a tier name or mod names) | `["FlowWorks"]` |
 | `needs["map"]` | a fixture save by name, or `"fresh:<kind>"` | `"RM_TestSite_river"` |
 | `needs["calm"]` | the calm profile | `"standard"` |

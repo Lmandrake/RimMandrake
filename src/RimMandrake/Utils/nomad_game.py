@@ -459,6 +459,30 @@ class Far:
                 raise Fault("the copy from %s failed, exit %d: %s" % (MACHINE, rc, said.strip() or fault))
         return want, left
 
+    def follow(self, folder, writer, into):
+        """Bring the trace files of one bridge session (tps_*_<writer>_*.jsonl in `folder`, a path in the container) up to
+        date in the folder `into`. The game only appends to them, so a call copies what is new; a file that became shorter
+        is copied whole. `into` is not the game's folder on Archmagi: a copy there would keep pull() from the last rows."""
+        where = "${RW:-/rw}/" + folder[len("/rw/"):]
+        inside = "cd \"%s\" && " % where
+        listed = self.far("d exec %s sh -c %s" % (self.container, shlex.quote(
+            inside + "find . -maxdepth 1 -type f -name %s -printf '%%s %%f\\n'" % shlex.quote("tps_*_%s_*.jsonl" % writer))))
+        for ln in listed.splitlines():
+            size, name = ln.split(" ", 1)
+            here = os.path.join(into, os.path.basename(name))
+            have = os.path.getsize(here) if os.path.exists(here) else 0
+            if have == int(size):
+                continue
+            if have > int(size):
+                have = 0
+            cmd = "sh -c %s" % shlex.quote(self.prelude + "d exec %s sh -c %s" % (self.container, shlex.quote(
+                inside + "tail -c +%d %s" % (have + 1, shlex.quote("./" + name)))))
+            with open(here, "ab" if have else "wb") as f:
+                p = subprocess.run(_ssh("-C") + [cmd], stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.PIPE, timeout=CALL_S)
+            if p.returncode:
+                said = p.stderr.decode("utf-8", "replace")
+                raise _no_answer(said) if p.returncode == 255 else Fault("the trace %s could not be read on %s: %s" % (name, MACHINE, said.strip()))
+
     def _finish_log(self):
         """The last bytes of the game's log, after its end."""
         log = game_instance.log_path(self.letter)

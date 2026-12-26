@@ -718,8 +718,41 @@ def t_any_headless_takes_the_first_free_one():
         GL.release("NomadH2")
 
 
+def t_a_scene_run_reads_its_trace_from_nomad():
+    fresh()
+    up()
+    import scene_core
+    import scene_world
+    far = os.path.join(BOX, "rw/save/JawaBench/tps")
+    row = '{"kind":"scene","run":"r1","seq":%d,"rec":"%s"}\n'
+    write(os.path.join(far, "tps_1_w1_1.jsonl"), row % (1, "start") + row % (2, "tick"))
+    write(os.path.join(far, "tps_1_other_1.jsonl"), row % (9, "close"))
+    W = scene_world.RealWorld()
+    W.letter = "j"                      # what connect() leaves
+    take = lambda: [r["seq"] for r in W.read_trace("/rw/save/JawaBench/tps", "w1", "r1")]      # noqa: E731
+    got = take()
+    check(got == [1, 2], "the rows of the run are read, and no other session's", got)
+    with open(os.path.join(far, "tps_1_w1_1.jsonl"), "a", encoding="utf-8") as f:
+        f.write(row % (3, "tick"))
+    write(os.path.join(far, "tps_1_w1_2.jsonl"), row % (4, "close"))
+    got = take()
+    check(got == [1, 2, 3, 4], "a trace that grew, and its next file, are read by the next look", got)
+    write(os.path.join(far, "tps_1_w1_2.jsonl"), "")
+    got = take()
+    check(got == [1, 2, 3], "a file that became shorter is read again from its start", got)
+    check(not os.path.exists(os.path.join(J, "JawaBench/tps")), "the instance folder gets no copy before the stop")
+    away(True)
+    try:
+        got = take()
+    except scene_core.Fault as e:
+        got = str(e)
+    check("COULD_NOT_LOOK" in str(got) and "Nomad" in str(got), "a Nomad that does not answer is COULD_NOT_LOOK, never no rows", got)
+    away(False)
+
+
 def main():
-    for f in (t_nomadh1_is_claimed_by_name_and_never_by_any,
+    for f in (t_a_scene_run_reads_its_trace_from_nomad,
+              t_nomadh1_is_claimed_by_name_and_never_by_any,
               t_a_nomad_that_does_not_answer_reads_could_not_look,
               t_a_held_game_says_that_nomad_went_away,
               t_a_start_needs_the_callers_own_hold,
