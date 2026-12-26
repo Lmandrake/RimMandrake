@@ -1,0 +1,1 @@
+gametex.py records every picture in the game folder as kind donor, our own deployed mods too. To ask whether a picture is borrowed, use artledger.Index.kinds(sha), never the raw variant kinds: on 2026-12-25 the raw reading put 214 pictures of ours, 192 of them kept by the user, on the redraw list.

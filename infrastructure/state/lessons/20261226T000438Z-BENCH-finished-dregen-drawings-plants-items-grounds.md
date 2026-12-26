@@ -1,0 +1,1 @@
+Finished dregen_ drawings of plants, items, grounds and icons have no judge on a timer (rm-arteval-autojudge reads fauna and facings only). Their route is biome_art_rounds.py judge, kept, redraw, then bulk_accept_renders.py plan and apply --verdict. 171 of them were deleted unread at 14 days before the prune learned to keep a picture with no stored copy.

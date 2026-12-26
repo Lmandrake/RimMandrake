@@ -1,0 +1,1 @@
+A corpse prompt needs the living animal's picture as canon_reference and the words of donor_regen_jobs.corpse_prompt (sun-dried remains, slumped on its belly). Words alone ('dried hide, lying on its side'), or a canon Must-show list of living colours, drew sleeping live animals (Kwi, Iridonian reek, 2026-10-19).
