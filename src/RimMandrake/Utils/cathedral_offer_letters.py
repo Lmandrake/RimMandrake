@@ -61,6 +61,7 @@ def validate_offer_call(event, catalogue, poll=None):
         raise ValueError("poll %s unsupported offer event type %r" % (poll, etype))
 
     allowed_missions = {m["incident_def"] for m in catalogue["missions"]}
+    allowed_mission_quests = {m["quest_def"] for m in catalogue["missions"]}
     allowed_boons = {b["incident_def"] for b in catalogue["boons"]}
     bridge_call = event.get("bridge_call")
 
@@ -96,6 +97,9 @@ def validate_offer_call(event, catalogue, poll=None):
         }
 
     # cathedral_mission_offer_withdrawn
+    qdef = event.get("quest_def")
+    if qdef not in allowed_mission_quests:
+        raise ValueError("poll %s withdrawal quest_def %r refused (not in shipped catalogue)" % (poll, qdef))
     qid = event.get("quest_id")
     if qid is None:
         if bridge_call is not None:

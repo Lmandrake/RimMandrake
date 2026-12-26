@@ -643,6 +643,12 @@ def executor_and_bridge_call_checks():
         ("withdrawal negative questId refused",
          mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: (
              e.__setitem__("quest_id", -1), e["bridge_call"]["params"].__setitem__("questId", -1)))),
+        ("withdrawal disallowed quest_def refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e.__setitem__("quest_def", "TradeRequest"))),
+        ("withdrawal missing quest_def refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e.pop("quest_def"))),
+        ("unseen withdrawal missing quest_def refused",
+         mut(WP[9], "cathedral_mission_offer_withdrawn", lambda e: e.pop("quest_def"))),
         ("unseen withdrawal with non-None bridge_call refused",
          mut(WP[9], "cathedral_mission_offer_withdrawn", lambda e: e.__setitem__("bridge_call", {
              "tool": "jawa/quest_lifecycle", "params": {"action": "end", "questId": 1, "outcome": "unknown",
@@ -654,11 +660,45 @@ def executor_and_bridge_call_checks():
     for label, bad_recs in bad_cases:
         sb = StubBridge()
         raised = False
+        err_msg = ""
         try:
             COL.apply_offer_calls(bad_recs, CAT, rb=sb, dry_run=False)
-        except ValueError:
+        except ValueError as exc:
             raised = True
-        check("E guard: %s (0 bridge calls)" % label, raised and sb.calls == [], sb.calls)
+            err_msg = str(exc)
+        if "arc linter" in label:
+            check("E guard: %s (0 bridge calls)" % label,
+                  raised and "refused to apply" in err_msg and "names-the-place" in err_msg and sb.calls == [],
+                  (err_msg, sb.calls))
+        else:
+            check("E guard: %s (0 bridge calls)" % label, raised and sb.calls == [], sb.calls)
+
+    # Lint findings directly return non-empty strings on planted attribution (not an accidental ValueError)
+    planted_mission = mut(sample_mission, "cathedral_mission_offer", lambda e: e["letter"].__setitem__(
+        "text", "The Cathedral asked the enclaves to clear this pack."))
+    planted_findings = COL.lint_offer_calls(COL.extract_offer_calls(planted_mission, CAT))
+    check("E lint_offer_calls reports names-the-place on planted attribution",
+          bool(planted_findings) and any("names-the-place" in f for f in planted_findings), planted_findings)
+
+    # Multi-record all-or-nothing fail-closed: a later invalid or lint-failing record prevents earlier valid calls
+    bad_later_schema = mut(sample_boon, "cathedral_boon_offer",
+                           lambda e: e["bridge_call"]["params"].__setitem__("dryRun", True))[0]
+    bad_later_lint = mut(sample_boon, "cathedral_boon_offer",
+                         lambda e: e["letter"].__setitem__("text", "The Cathedral left these panels for you."))[0]
+    for label, later_rec, expected_sub in (
+        ("multi-record schema failure prevents earlier valid bridge call", bad_later_schema, "refused"),
+        ("multi-record arc-linter failure prevents earlier valid bridge call", bad_later_lint, "refused to apply"),
+    ):
+        sb = StubBridge()
+        raised = False
+        err_msg = ""
+        try:
+            COL.apply_offer_calls([sample_mission, later_rec], CAT, rb=sb, dry_run=False)
+        except ValueError as exc:
+            raised = True
+            err_msg = str(exc)
+        check("E guard: %s (0 bridge calls)" % label,
+              raised and expected_sub in err_msg and sb.calls == [], (err_msg, sb.calls))
 
     # Bridge failure responses raise RuntimeError
     for label, bad_reply in (
