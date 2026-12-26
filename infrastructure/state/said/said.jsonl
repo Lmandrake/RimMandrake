@@ -1949,3 +1949,4 @@
 {"at": "2026-12-26T03:54:33Z", "by": "BENCH", "eid": "S20261226T035411Z-653e-b-0d8e7e", "ev": "bind", "key": "S20261226T035411Z-653e", "to": ["item:RIMMANDRAKE_ART_SPEED_A_PROGRAM_FINISHES_EACH_CODEX_PICTURE"]}
 {"at": "2026-12-26T03:55:56Z", "by": "BENCH", "eid": "S20261226T033845Z-0086-b-845924", "ev": "bind", "key": "S20261226T033845Z-0086", "to": ["item:RIMMANDRAKE_WRECKED_MACHINES_REPAIR_THE_PICTURES_HE_REFUSED"]}
 {"at": "2026-12-26T03:56:10Z", "by": "BENCH", "eid": "S20261226T034644Z-3c17-b-14846c", "ev": "bind", "key": "S20261226T034644Z-3c17", "to": ["item:RIMMANDRAKE_ART_SPEED_A_PROGRAM_FINISHES_EACH_CODEX_PICTURE"]}
+{"at": "2026-12-26T03:58:27Z", "by": "detached_helper launch --said", "eid": "S20261226T034644Z-3c17-b-721392", "ev": "bind", "key": "S20261226T034644Z-3c17", "to": ["unit:rm-detached-bench-rimmandrake-art-speed-a-program-finishes-1798257104", "item:RIMMANDRAKE_ART_SPEED_A_PROGRAM_FINISHES_EACH_CODEX_PICTURE"]}
