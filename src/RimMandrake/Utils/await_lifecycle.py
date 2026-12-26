@@ -38,7 +38,9 @@ import json
 import time
 
 STATES = ("menu", "playing", "map_ready")
-START_PARAMS = {"timeoutMs": 280000, "readiness": "mapData", "pauseIfNeeded": True}
+# HARNESS_REPAIR_CAUSE_EF55BA80: readiness="playable" stays inside RimBridgeServer's readiness retry loop until
+# RimWorld 1.7 finishes its first-frame frame-rest, instead of returning mid-MapInitializing on "mapData".
+START_PARAMS = {"timeoutMs": 280000, "readiness": "playable", "pauseIfNeeded": True}
 
 
 class Lifecycle(object):

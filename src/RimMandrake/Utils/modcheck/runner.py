@@ -434,7 +434,7 @@ def ensure_live_colony(rec, _client=None, _patience_s=RESTORE_PATIENCE_S, _sleep
           file=sys.stderr, flush=True)
     _rb_call(_client, "rimworld/go_to_main_menu", {})
     _rb_call(_client, "rimworld/start_debug_game_ready",
-             {"readiness": "mapData", "pauseIfNeeded": True, "timeoutMs": 280000})
+             {"readiness": "playable", "pauseIfNeeded": True, "timeoutMs": 280000})
     _await_restored_map(_client, name, _patience_s, _sleep)
     n2, dead2 = _colonists(_client)
     rec["colony"]["restored_live"], rec["colony"]["restored_dead"] = n2, dead2
@@ -1093,7 +1093,7 @@ def _load_site_again(session):
     if rb is not None:
         rb._set_call_timeout(START_MAP_TIMEOUT_S)
     try:
-        r = session.call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000) or {}
+        r = session.call("rimworld/start_debug_game_ready", readiness="playable", pauseIfNeeded=True, timeoutMs=280000) or {}
     finally:
         if rb is not None:
             rb._set_call_timeout(full)

@@ -582,7 +582,7 @@ def reload_registered(session, site, path=REGISTRY):
 def fresh_quicktest(call, sleep=time.sleep, budget_s=420):
     call("rimworld/go_to_main_menu")
     _wait(lambda: _state(call) == "Entry", 180, sleep)
-    r = call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000) or {}
+    r = call("rimworld/start_debug_game_ready", readiness="playable", pauseIfNeeded=True, timeoutMs=280000) or {}
     w = _wait(lambda: _state(call) == "Playing" and (call("jawa/map_info") or {}).get("success") is not False
               and (call("jawa/map_info") or {}).get("tile") is not None, budget_s, sleep)
     mi = call("jawa/map_info") or {}

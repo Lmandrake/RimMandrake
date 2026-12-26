@@ -40,7 +40,10 @@ if st0.get("programState") == "Playing":
         print("NOT READY: left a Playing test game (tick %s) but never reached the main menu in 120 s" % ticks)
         sys.exit(1)
     print("left a Playing test game (tick %s) for the main menu" % ticks)
-r = call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
+# HARNESS_REPAIR_CAUSE_EF55BA80: readiness="mapData" returns mid-MapInitializing before RimWorld 1.7 finishes its
+# first-frame frame-rest, exposing follow-up rimworld/get_game_info to RimBridgeServer's 30 s per-call dispatch limit.
+# readiness="playable" keeps the wait inside RimBridgeServer's own readiness retry loop until the map is playable.
+r = call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="playable", pauseIfNeeded=True)
 print("start_debug_game_ready:", json.dumps(r)[:400])
 import os as _os
 sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
