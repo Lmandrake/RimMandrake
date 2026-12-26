@@ -2056,3 +2056,4 @@
 {"at": "2026-12-26T18:51:09Z", "by": "BENCH", "eid": "S20261226T185048Z-b439-b-06a00f", "ev": "bind", "key": "S20261226T185048Z-b439", "to": ["item:RIMMANDRAKE_IGNITION_AFTER_HIS_WALK_OF_0_3_2_GIVE"]}
 {"at": "2026-12-26T18:51:09Z", "eid": "S20261226T185109Z-9b30", "ev": "said", "host": "Archmagi", "key": "S20261226T185109Z-9b30", "session": "34b008a2-08e2-498d-8203-3f3a5f26e89b", "source": "typed", "words": "I like the whiter woodsmoke and how it drifts around with the wind..."}
 {"at": "2026-12-26T18:51:26Z", "by": "BENCH", "eid": "S20261226T185109Z-9b30-n", "ev": "noted", "key": "S20261226T185109Z-9b30", "why": "praise, kept word for word in the Ignition run's inbox"}
+{"at": "2026-12-26T18:53:32Z", "eid": "S20261226T185332Z-8073", "ev": "said", "host": "Archmagi", "key": "S20261226T185332Z-8073", "session": "34b008a2-08e2-498d-8203-3f3a5f26e89b", "source": "typed", "words": "I'm ending the walk now. Let the builder try again."}
