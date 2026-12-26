@@ -1,0 +1,23 @@
+{
+ "judge_model": "claude sonnet subagent, did not draw",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "subject": "Armoury: shut state of the two pipe valves",
+ "verdicts": [
+  {
+   "picture": "TibannaValve_Off",
+   "files": {
+    "TibannaValve_Off.png": "5f4861b5130804b7b98ba53574c52e1ea7ea9336ec5db6113f2d0a3bcbb0308b"
+   },
+   "verdict": "KEEP",
+   "notes": "Same painted, outline-free style as the open twin. The pipe cross has the same extents (full 256 canvas) and the same yellow bands, flanges and rust. Only the handwheel changes, from dark iron to bright red. Alpha is clean: about 2% low-alpha edge pixels and none stray, with a count close to the open twin's. The shut state still reads at 24 px as a red dot against a dark one. Minor: the yellow bands differ slightly in wear from the open picture, which is not visible in play."
+  },
+  {
+   "picture": "RhydoniumValve_Off",
+   "files": {
+    "RhydoniumValve_Off.png": "5b344a5635525ebbc57a8d1edd1e7b59090552ef56ef0b86684556a97ba68872"
+   },
+   "verdict": "KEEP",
+   "notes": "Same painted red-pipe, silver-band style as the open twin, with the same cross footprint and bands. The wheel changes from dark iron to cream and the cream is lighter than the red body. This still reads at 40 and 24 px. Alpha is clean, with edge counts matching the open picture and no halo. Minor: the cream wheel is a little smaller and thinner than the open wheel, but the pipe does not move on swap."
+  }
+ ]
+}
