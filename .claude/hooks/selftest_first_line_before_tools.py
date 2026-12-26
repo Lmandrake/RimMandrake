@@ -144,9 +144,9 @@ def t_text_after_his_message_passes():
     check("text-after-his-message-passes", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
 
 
-def late(name, recs, *arriving, on_wait=1):
+def late(name, recs, *arriving, on_poll=1):
     """-> (verdict, waits): the hook asked while the call's own message is not yet in the transcript; the message
-    (`arriving`, may be none) is written during the `on_wait`-th wait, as Claude Code writes it when the message ends.
+    (`arriving`, may be none) is written during the `on_poll`-th poll, as Claude Code writes it when the message ends.
     `waits` is the list of sleep durations in seconds."""
     p = transcript(name + ".jsonl", recs)
     waits = []
@@ -154,7 +154,7 @@ def late(name, recs, *arriving, on_wait=1):
     def sleep(seconds):
         if seconds <= 0:
             raise AssertionError("non-positive sleep: %r" % (seconds,))
-        if len(waits) + 1 == on_wait and arriving:
+        if len(waits) + 1 == on_poll and arriving:
             append(p, *arriving)
         waits.append(seconds)
 
@@ -171,7 +171,7 @@ def t_answer_line_not_yet_in_the_file_passes():
     check("answer-line-not-yet-in-the-file-passes",
           out is None and len(waits) == 1 and waits[0] <= first_line.POLL_S,
           "the message (line, then call) is written during the wait: verdict=%r waits=%r" % (out, waits))
-    out2, waits2 = late("late-line-multi", [his], line, call, on_wait=3)
+    out2, waits2 = late("late-line-multi", [his], line, call, on_poll=3)
     check("answer-line-not-yet-in-the-file-passes: arrives after multiple polls",
           out2 is None and len(waits2) == 3 and all(s <= first_line.POLL_S for s in waits2),
           "verdict=%r waits=%r" % (out2, waits2))
@@ -188,7 +188,7 @@ def t_answer_line_not_yet_in_the_file_passes():
 
 
 def t_late_call_with_no_line_is_held():
-    out, waits = late("late-call", [typed("2026-12-05T10:01:00Z")], tool("2026-12-05T10:01:05Z"), on_wait=3)
+    out, waits = late("late-call", [typed("2026-12-05T10:01:00Z")], tool("2026-12-05T10:01:05Z"), on_poll=3)
     check("late-call-with-no-line-is-held",
           out == first_line.MESSAGE and len(waits) == 3 and all(s <= first_line.POLL_S for s in waits),
           "verdict=%r waits=%r" % (out, waits))
