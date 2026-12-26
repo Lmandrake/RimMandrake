@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 from pathlib import Path
 
@@ -112,29 +113,54 @@ class Handler(socketserver.StreamRequestHandler):
             return self.answer({"offers": a.offers if ok else 0, "why": why})
         if msg.get("ask") != "draw":
             return None
-        os.setpgid(0, 0)
         tmp = Path(tempfile.mkdtemp(prefix="draw_", dir=a.work_dir))
-        threading.Thread(target=self.end_with_the_caller, args=(tmp,), daemon=True).start()
+        pid = os.fork()
+        if pid == 0:
+            try:
+                os.setpgid(0, 0)
+                try:
+                    r = draw(msg, tmp, a.worker_script, a.codex_home)
+                except Exception:  # noqa: BLE001 - whatever broke here is this machine's fault, never the job's
+                    r = {"error": traceback.format_exc()[-1500:]}
+                shutil.rmtree(tmp, ignore_errors=True)
+                print("%s %s" % (msg.get("name"), r.get("outcome") or r.get("error") or r.get("code")), flush=True)
+                with contextlib.suppress(OSError):
+                    self.answer(r)
+            finally:
+                os._exit(0)
+        with contextlib.suppress(OSError):
+            os.setpgid(pid, pid)
+        lock, reaped = threading.Lock(), [False]
+        threading.Thread(target=self.end_with_the_caller, args=(pid, lock, reaped), daemon=True).start()
         try:
-            r = draw(msg, tmp, a.worker_script, a.codex_home)
-        except Exception:  # noqa: BLE001 - whatever broke here is this machine's fault, never the job's
-            r = {"error": traceback.format_exc()[-1500:]}
-        shutil.rmtree(tmp, ignore_errors=True)
-        print("%s %s" % (msg.get("name"), r.get("outcome") or r.get("error") or r.get("code")), flush=True)
-        return self.answer(r)
+            os.waitid(os.P_PID, pid, os.WEXITED | os.WNOWAIT)
+        finally:
+            with lock:
+                reaped[0] = True
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(pid, signal.SIGKILL)
+            with contextlib.suppress(ChildProcessError):
+                os.waitpid(pid, 0)
+            for _ in range(50):             # danger: a SIGKILLed grandchild mid-syscall can still create one entry
+                shutil.rmtree(tmp, ignore_errors=True)
+                if not tmp.exists():
+                    break
+                time.sleep(0.02)
 
     def answer(self, r):
         self.wfile.write(json.dumps(r).encode() + b"\n")
 
-    def end_with_the_caller(self, tmp):
+    def end_with_the_caller(self, pid, lock, reaped):
         """The caller sends nothing after its request, so the end of its line means that nobody waits for the picture. The
         image command dies with this group, and Codex dies with the image command (gpt_door._tied)."""
         try:
             self.connection.recv(1)
         except OSError:
             pass
-        shutil.rmtree(tmp, ignore_errors=True)
-        os.killpg(0, signal.SIGKILL)
+        with lock:
+            if not reaped[0]:
+                with contextlib.suppress(ProcessLookupError):
+                    os.killpg(pid, signal.SIGKILL)
 
 
 def draw(msg: dict, tmp: Path, worker_script: Path, codex_home) -> dict:
