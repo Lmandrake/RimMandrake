@@ -190,7 +190,7 @@ def say_in_output(pid, text):
 
 
 def end_sleep(s, c, now, procs=table):
-    """End the sleep of case `c` and leave the run alive. -> the case with what was done."""
+    """End the sleep of case `c` and leave the run alive. -> the case with what was done; None when the sleep is over."""
     note = ("JOB WATCHER ended this long sleep (`%s`). Your run goes on. Do not start the sleep again: measure for a short "
             "time and project the number, or wait with a loop that ends when your script ends."
             % " ".join(c["cmd"].split())[:200])             # cut-ok: a display; the run knows its command
@@ -205,6 +205,8 @@ def end_sleep(s, c, now, procs=table):
             os.kill(hits[0], signal.SIGTERM)
         ended.append(hits[0])
         time.sleep(1)                        # the command's next part starts; it may be the next long sleep
+    if not ended and not hits and time.time() - c["start"] >= long_wait().sleeps(c["cmd"]):
+        return None                          # the command's next part works now
     if not ended:
         return dict(c, act="TOLD", text=c["text"] + ". The watcher ended nothing: it found %d matching processes" % len(hits))
     inbox = os.path.join(s["folder"] or "", "inbox")
@@ -270,6 +272,8 @@ def runs_here(now, act=False, runner=subprocess.run):
                 for c in wait_cases(s, now, {k["key"]: k["same"] for k in kept}):
                     if act and c["kind"] == "SLEEP":
                         c = end_sleep(s, c, now)
+                        if c is None:
+                            continue
                         if c["act"] == "ENDED":
                             kept.append(c)
                             write_json(path, kept)

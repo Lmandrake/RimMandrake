@@ -39,7 +39,8 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_long_sleep_ends_and_the_run_lives.** The watcher ends only the `sleep` process of that one command. The command's next part
   runs, and the run reads in that command's own output what was ended and that it must project from a short
   measurement. A HanSolo run also gets the line in its `inbox/`.
-- **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told.
+- **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told. When the sleep's whole length has passed, the
+  command's next part works, and that is no case.
 - **a_wait_for_another_jobs_game_passes.** A wait that `long_wait.LOCK_WAIT` marks is no case.
 - **a_wait_on_a_held_game_is_named_once.** One line per session, however long it goes on. A run whose turn has
   ended while its script works in the game is no case: that is how a scripted check should be waited for.

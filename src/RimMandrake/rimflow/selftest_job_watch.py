@@ -184,11 +184,13 @@ def t_an_unsure_sleep_is_never_ended(self):
     s, c = self.sleep_case(root, "sleep 734 & sleep 735; echo x")
     self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
     self.assertIsNone(root.poll())
+    s, c = self.sleep_case(root, "sleep 733; long_work")
+    self.assertIsNone(W.end_sleep(s, dict(c, start=c["start"] - 740), time.time()), "its sleep is over and its next part works: no case")
     s, c = self.sleep_case(root, "sleep 999")
     self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
     s, c = self.sleep_case(root, "sleep 735; x")
     c["start"] -= 4000                       # the call is an hour older than this shell: another call's sleep
-    self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
+    self.assertIsNone(W.end_sleep(s, c, time.time()))
     self.assertIsNone(root.poll())
 
 
