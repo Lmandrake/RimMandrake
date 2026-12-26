@@ -34,6 +34,7 @@ import image_skills  # noqa: E402
 
 PORT = 47631
 MAX_OFFER = 32          # the daemon's thread pool has room for this many; the service refuses to offer more
+KEEP_S = 6 * 3600        # danger: 250 pictures an hour of 1.5 MB fill the fast disk, where every test of Guardian runs, in 5 days
 READY_S = 60            # danger: a hung ssh stops the daemon's claims, which wait on this answer; a measured one takes 0.3 s
 ALIVE = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=8")
 
@@ -93,11 +94,32 @@ def _b64(p: Path) -> str | None:
 
 # ----------------------------------------------------------------------------------------------- the other machine's side
 
+def prune(folder: Path, older_than: float) -> None:
+    """Remove the files under `folder` that were last written before `older_than`, and the folders that this leaves empty.
+    The first level stays: the unit mounts it into ~/.codex."""
+    for at, _dirs, files in os.walk(folder, topdown=False):
+        for f in (Path(at) / n for n in files):
+            with contextlib.suppress(OSError):
+                if f.lstat().st_mtime < older_than:
+                    f.unlink()
+        if len(Path(at).relative_to(folder).parts) > 1:
+            with contextlib.suppress(OSError):          # not empty
+                if Path(at).stat().st_mtime < older_than or files:
+                    os.rmdir(at)
+
+
 class Service(socketserver.ForkingTCPServer):
     allow_reuse_address = True
     block_on_close = True       # a stop waits for the pictures being drawn
     max_children = 4 * MAX_OFFER
     request_queue_size = MAX_OFFER
+    pruned = float("-inf")
+
+    def service_actions(self):
+        super().service_actions()
+        if self.args.codex_files and time.monotonic() - self.pruned > KEEP_S / 6:
+            self.pruned = time.monotonic()
+            prune(self.args.codex_files, time.time() - KEEP_S)
 
 
 class Handler(socketserver.StreamRequestHandler):
@@ -216,6 +238,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("serve")
     s.add_argument("--offers", type=int, required=True)
     s.add_argument("--work-dir", type=Path, required=True)
+    s.add_argument("--codex-files", type=Path, default=None,
+                   help="the folder of Codex's sessions and pictures of this service: files older than KEEP_S go")
     s.add_argument("--port", type=int, default=PORT)
     s.add_argument("--worker-script", type=Path, default=image_skills.CODEX_IMAGE)
     s.add_argument("--codex-home", type=Path, default=None, help="tests only")

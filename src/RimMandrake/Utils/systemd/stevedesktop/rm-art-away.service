@@ -1,10 +1,11 @@
 # Guardian draws pictures of the one art queue (src/RimMandrake/Utils/artpipe/awaydraw.py; page
 # design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md). The art daemon on Archmagi (rm-artpiped, --away
 # stevedesktop-wsl) holds the queue and the registry; this service only makes the picture call and sends the picture back.
-# To draw more or fewer at once: change --offers and GPT_DOOR_IMAGE_SLOTS (offers + the 5 slots of every other caller of the
-# Codex door here), install, restart. The daemon asks again within 5 minutes; it needs no restart.
+# To draw more or fewer at once: change --offers and GPT_DOOR_IMAGE_SLOTS (the same number), install, restart. The daemon asks
+# again within 5 minutes; it needs no restart.
 # Watched by rm-job-watch on Archmagi (job_watch.py art_cases), which starts it again and names it when it draws nothing.
-# Install (on Guardian):  python3 src/RimMandrake/Utils/ops_clocks.py install rm-art-away --apply ; systemctl --user enable --now rm-art-away
+# Install (on Guardian):  mkdir -p ~/rmbig/artaway/codex/{sessions,generated_images,tmp,thread-writer-locks,shell_snapshots} ;
+#   python3 src/RimMandrake/Utils/ops_clocks.py install rm-art-away --apply ; systemctl --user enable --now rm-art-away
 [Unit]
 Description=RimMandrake: Guardian draws pictures for the art daemon on Archmagi (awaydraw.py)
 
@@ -13,13 +14,22 @@ Type=simple
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PYTHONUNBUFFERED=1
 Environment=GPT_DOOR_CALLER=awaydraw
-Environment=GPT_DOOR_IMAGE_SLOTS=13
+Environment=GPT_DOOR_IMAGE_SLOTS=8
+Environment=GPT_DOOR_SLOT_DIR=/home/mandrake/rmbig/artaway/slots
+Environment=GPT_DOOR_THUMB_DIR=/home/mandrake/rmbig/artaway/thumbs
+# What Codex writes for each picture goes to the fast disk too; the sign-in folder stays the one ~/.codex. On the slow disk eight
+# finished pictures waited 75 s together for that disk after Codex had ended (2026-12-25: 241 s and 307 s a picture).
+BindPaths=/home/mandrake/rmbig/artaway/codex/sessions:/home/mandrake/.codex/sessions
+BindPaths=/home/mandrake/rmbig/artaway/codex/generated_images:/home/mandrake/.codex/generated_images
+BindPaths=/home/mandrake/rmbig/artaway/codex/tmp:/home/mandrake/.codex/tmp
+BindPaths=/home/mandrake/rmbig/artaway/codex/thread-writer-locks:/home/mandrake/.codex/thread-writer-locks
+BindPaths=/home/mandrake/rmbig/artaway/codex/shell_snapshots:/home/mandrake/.codex/shell_snapshots
 # Codex reads its thread index at each start. In ~/.codex it lies on the slow disk: 338 MB took over 2 minutes, before a
 # picture was asked for (2026-12-25). An empty folder would be filled from 5.5 GB of old sessions, longer than a picture's
 # deadline, so the service copies the finished index first (9 s).
 Environment=CODEX_SQLITE_HOME=/home/mandrake/rmbig/artaway/sqlite
 # A login shell, so the Linux codex in ~/.local/bin is on PATH.
-ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 8 --work-dir /home/mandrake/rmbig/artaway/work'
+ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 8 --work-dir /home/mandrake/rmbig/artaway/work --codex-files /home/mandrake/rmbig/artaway/codex'
 # The stop signal goes to the service alone: it finishes the pictures being drawn, then ends.
 KillMode=mixed
 # budget: danger=a hung drawing holds the stop for ever; longest=334.8s (one picture, Guardian's log of the Codex door, 2026-12-25)

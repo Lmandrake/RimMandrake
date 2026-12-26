@@ -11,6 +11,7 @@ import base64
 import contextlib
 import json
 import os
+import re
 import signal
 import socket
 import sqlite3
@@ -24,6 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 os.environ.setdefault("ARTPIPE_STATE_DIR", tempfile.mkdtemp(prefix="awaydraw_state_"))
+import awaydraw  # noqa: E402
 import selftest_artpipe as SA  # noqa: E402
 
 FAKE_SSH = """#!%s
@@ -81,11 +83,11 @@ class Scene(SA.Queue):
                         ARTPIPE_LEGIBILITY_THRESHOLDS="", ARTPIPE_HOUSEKEEPING_S="0.3", ARTPIPE_PREFLIGHT_RECHECK_S="1")
         self.service = None
 
-    def serve(self, offers: int):
+    def serve(self, offers: int, *extra):
         self.service = subprocess.Popen(
             [sys.executable, str(HERE / "awaydraw.py"), "serve", "--offers", str(offers), "--port", str(self.port),
              "--work-dir", str(self.root / "away_work"), "--worker-script", str(self.worker), "--codex-home",
-             str(self.away_home)], env=self.env, stdout=subprocess.DEVNULL, stderr=open(self.root / "serve.log", "a"))
+             str(self.away_home), *extra], env=self.env, stdout=subprocess.DEVNULL, stderr=open(self.root / "serve.log", "a"))
         wait(lambda: self.ask({"ask": "ready"}), "the service never answered: " + (self.root / "serve.log").read_text())
         return self.service
 
@@ -323,12 +325,32 @@ def t_the_thread_index_is_there_before_a_drawing():
         eq(rows(), [("old",), ("new",)], "a later start leaves it")
 
 
+def t_old_codex_files_do_not_fill_the_work_disk():
+    with scene() as q:
+        kept = q.root / "codex"
+        old, new, other = kept / "sessions/1/old.jsonl", kept / "generated_images/a/new.png", q.root / "_away_home/old.jsonl"
+        for f in (old, new, other):
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("x")
+        for f in (old, other):
+            os.utime(f, (time.time() - awaydraw.KEEP_S - 60,) * 2)
+        q.serve(1, "--codex-files", str(kept))
+        wait(lambda: not old.exists(), "a file older than KEEP_S stayed")
+        eq((new.exists(), old.parent.exists(), (kept / "sessions").is_dir(), other.exists()), (True, False, True, True),
+           "a new file, the mounted folders and every other folder stay")
+
+
 def t_the_unit_draws_on_the_work_disk_and_comes_back():
     unit = (HERE.parent / "systemd/stevedesktop/rm-art-away.service").read_text()
     for want in ("Restart=always", "WantedBy=default.target", "KillMode=mixed", "--work-dir /home/mandrake/rmbig/",
-                 "CODEX_SQLITE_HOME=/home/mandrake/rmbig/",
+                 "CODEX_SQLITE_HOME=/home/mandrake/rmbig/", "GPT_DOOR_THUMB_DIR=/home/mandrake/rmbig/",
+                 "GPT_DOOR_SLOT_DIR=/home/mandrake/rmbig/", "--codex-files /home/mandrake/rmbig/artaway/codex",
+                 *("BindPaths=/home/mandrake/rmbig/artaway/codex/%s:/home/mandrake/.codex/%s\n" % (d, d) for d in
+                   ("sessions", "generated_images", "tmp", "thread-writer-locks", "shell_snapshots")),
                  "/home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve"):
         assert want in unit, "the unit lacks %r" % want
+    offers, slots = (re.search(x + r"(\d+)", unit)[1] for x in ("--offers ", "GPT_DOOR_IMAGE_SLOTS="))
+    eq(offers, slots, "the door's slots of this service are its offers")
     drop = (HERE.parent / "systemd/rm-artpiped.service.d/workers8.conf").read_text()
     assert "--away stevedesktop-wsl" in drop, "the daemon's unit names the other machine"
 
@@ -390,7 +412,7 @@ def main() -> int:
              t_a_dead_login_away_stops_only_that_machine,
              t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
              t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
-             t_a_slow_machine_away_does_not_slow_this_one, t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing,
+             t_a_slow_machine_away_does_not_slow_this_one, t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing, t_old_codex_files_do_not_fill_the_work_disk,
              t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
     tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
 

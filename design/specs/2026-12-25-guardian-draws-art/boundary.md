@@ -38,13 +38,16 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
 - **a_claim_does_not_read_the_whole_queue_again.** The order of the waiting jobs is kept for `QUEUE_READ_FRESH_S`, so many slots
   stay full. A job that arrives counts at once, and the job to take is read again first.
 - **the_unit_draws_on_the_work_disk_and_comes_back.** Its files and Codex's
-  thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again.
+  thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again. The unit mounts
+  folders of `~/rmbig/artaway/codex` over the ones of `~/.codex` that Codex writes for each picture, so the sign-in file stays the one.
+- **old_codex_files_do_not_fill_the_work_disk.** Files older than `KEEP_S` go from the folder that `--codex-files` names, and from no other.
 
 ## LIMITS
 
 - `MAX_OFFER` 32: danger: an offer above the daemon's thread pool would claim jobs that no thread draws.
 - `QUEUE_READ_FRESH_S` 300 s: danger: a changed priority of a waiting job is never seen. With 1,240 waiting jobs one reading of
   the queue took 5 to 20 s.
+- `KEEP_S` 6 h: danger: the pictures that Codex keeps fill the fast disk, where every test of Guardian runs.
 - `READY_S` 60 s: danger: a hung ssh stops the claims, which wait for this answer; a measured one takes 0.3 s.
 - A drawing has the door's own deadline. The outer end is that deadline, the slot wait and `READY_S`.
 - `ServerAlive` 15 s x 8: danger: a dead Guardian holds its jobs in `active/`; after 2 minutes they go back.
@@ -52,4 +55,4 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
 ## DOES NOT SURVIVE
 
 - A picture that is finished when the line breaks is drawn again: the job had no record of it.
-- The pictures that Codex keeps in `~/.codex/generated_images` are on Guardian's slow disk, with its sign-in folder.
+- Codex's own session files and pictures of a drawing on Guardian, after `KEEP_S`. The picture itself is on Archmagi.
