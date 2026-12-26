@@ -4,7 +4,8 @@
   "inputs": [
     "design/specs/2026-12-15-hand-launch-queue/boundary.md",
     "src/RimMandrake/rimflow/hand_queue.py",
-    "src/RimMandrake/rimflow/detached_helper.py"
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_end_wake.py"
   ],
-  "_why": "RIMMANDRAKE_THE_LOAD_READING_CLOSES_GUARDIAN_WHILE_IT_HAS: a queued launch that its host holds at the host's load line stays queued"
+  "_why": "RIMMANDRAKE_THE_LOAD_READING_CLOSES_GUARDIAN_WHILE_IT_HAS: a queued launch that its host holds at the host's load line stays queued. run_end_wake.py: the drain's drop line wakes the Conductor window through the real waiter"
 }

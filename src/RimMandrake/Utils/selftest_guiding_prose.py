@@ -381,7 +381,7 @@ def launch_main(brief, rc=0, boom=None, stand_in=False, principal=False, extra=(
     """principal: the launch comes from the Conductor window (seat BENCH, no RM_ROLE_UNIT). extra: more launch args."""
     import detached_helper as DH
     old, oldc, own = DH.launch, G.check_brief, DH.OWN_LAUNCH
-    oldreader = DH.LOAD_READER
+    oldreader, oldpark = DH.LOAD_READER, DH.PARK_READER
     oldenv = {k: os.environ.get(k) for k in ("RM_ROLE_UNIT", "AGENT_SEAT", "RIMFLOW_SEAT")}
     started = []
     try:
@@ -394,6 +394,7 @@ def launch_main(brief, rc=0, boom=None, stand_in=False, principal=False, extra=(
         # these cases read the prose gate, not the hand-launch load hold: an idle stand-in reading, so that a busy
         # machine (load at or over its line) does not turn every launch case red with "HELD: the load on ..."
         DH.LOAD_READER = lambda: {"load1": 0.0, "load5": 0.0, "load15": 0.0, "cores": 64}
+        DH.PARK_READER = lambda: {"X_Y_Z_W": None}      # the ledger holds the item: a missing one is refused first
         if boom:
             def bad(*a, **k):
                 raise boom
@@ -408,7 +409,7 @@ def launch_main(brief, rc=0, boom=None, stand_in=False, principal=False, extra=(
         return got, buf.getvalue(), started
     finally:
         DH.launch, G.check_brief, DH.OWN_LAUNCH = old, oldc, own
-        DH.LOAD_READER = oldreader
+        DH.LOAD_READER, DH.PARK_READER = oldreader, oldpark
         for k, v in oldenv.items():
             if v is None:
                 os.environ.pop(k, None)

@@ -574,6 +574,7 @@ def remote_leg_carries_the_decision():
          patch.object(DH, "pool_root", return_value=_TMP), \
          patch.object(DH, "state_dir", return_value=_TMP), \
          patch.object(DH, "item_held", return_value=None), \
+         patch.object(DH, "caller_faults", return_value=(0, "", "", None)), \
          patch.object(DH, "order_hold", return_value=(None, None)), \
          patch.object(DH, "hand_park_hold", return_value=(None, {}, {})), \
          patch.object(DH, "hand_off_pass", return_value=(None, {})), \

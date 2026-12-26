@@ -2780,6 +2780,9 @@ def _RL():
     return role_launch
 
 
+NOT_FILED = "refused: %s is not a ledger item; file it first (rimflow namecheck, then file)"
+
+
 def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir, skip_launch_checks, pf,
             env=None, resume=(None, None), extra=None, admit=None):
     now = now or time.time()
@@ -2813,8 +2816,8 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         known = HC.known_items()
     if not known:
         return 2, "refused: the ledger read 0 items (blind instrument), cannot check %s" % item
-    if item not in known:
-        return 2, "refused: %s is not a ledger item; file it first (rimflow namecheck, then file)" % item
+    if item not in known and origin_check(item, runner=runner, seat=seat):   # origin/main holds what this clone lacks
+        return 2, NOT_FILED % item
     if runner is subprocess.run:    # a test's fake runner never reads the live switching notice
         draining = drain_refusal(now, extra, resume[0])
         if draining:
@@ -4609,6 +4612,15 @@ def status(show_all=False, runner=subprocess.run):
     return "\n".join(lines) or "no detached runs" + ("" if show_all else " running (--all lists finished ones)")
 
 
+def host_resume_fault(args):
+    """-> why a --resume cannot run on the --host machine, or None. Pure."""
+    if not getattr(args, "resume", None):
+        return None
+    shown = game_names.show_machine(args.host)
+    return ("REFUSED: --resume %s cannot run with --host %s (the session transcript is on this machine; "
+            "omit --host to resume here, or omit --resume to start fresh on %s)" % (args.resume, shown, shown))
+
+
 def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=None, extra=None):
     """`launch --host H`: the host's own launcher runs it (run_host.py); this machine keeps a record naming host, unit
     and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN; or the item is not
@@ -4624,10 +4636,8 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=
         print("REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad_env))
         return 2
     shown = game_names.show_machine(args.host)
-    if getattr(args, "resume", None):
-        print("REFUSED: --resume %s cannot run with --host %s (the session transcript is on this machine; "
-              "omit --host to resume here, or omit --resume to start fresh on %s)"
-              % (args.resume, shown, shown))
+    if resumed := host_resume_fault(args):
+        print(resumed)
         return 2
     if getattr(args, "clone", None):
         print("REFUSED: --clone %s cannot run with --host %s (a host run uses its own clone on %s; "
@@ -5192,6 +5202,37 @@ def open_direct(args, reader=None):
     return None, text, iid
 
 
+def caller_faults(args, brief, direct, reader, env=None):
+    """-> (rc, text, notes, pre) of a hand launch's faults that its caller can repair: the item is not in the ledger, a
+    --resume is given with another host, the brief's prose. main reads them before the check for room, so that the caller
+    sees them at once: on 2026-12-26 three launches waited in the hand queue for load, and their start then refused them
+    for such a fault. rc 0: nothing holds, and notes is text to print. pre: what the prose check read, for prose_after, so
+    that the reader is not asked twice. A direct line's prose faults are notes. A launch that the drain runs
+    (hand_queue.ENTRY_ENV) starts with its brief as written: its prose is read after the start (prose_after). A program's
+    launch and a test's stand-in launch() are not read.
+    Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
+    import hand_queue as HQ
+    if getattr(args, "by_program", None) or launch is not OWN_LAUNCH:
+        return 0, "", "", None
+    faults = []
+    if args.host and args.host.strip().lower() not in ("archmagi", "local") and (resumed := host_resume_fault(args)):
+        faults.append(resumed)
+    if not direct:
+        try:
+            known = reader()
+        except Exception:  # noqa: BLE001 - could not look: launch() reads the ledger itself and says so
+            known = None
+        if known and args.item not in known and origin_check(args.item, seat=args.seat):
+            faults.append(NOT_FILED % args.item)
+    queued = (os.environ if env is None else env).get(HQ.ENTRY_ENV)
+    pre, prose = (None, "") if queued else prose_before(brief, args.item)
+    if prose and direct:
+        return (2 if faults else 0), "\n".join(faults), "NOTES on the brief's wording (nothing held):\n" + prose, pre
+    if faults:
+        return 2, "\n".join(faults + ([prose] if prose else [])), "", pre
+    return (5, prose, "", pre) if prose else (0, "", "", pre)
+
+
 def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None):
     """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
@@ -5209,9 +5250,20 @@ def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None
         if line:
             HQ.keep_line(env[HQ.ENTRY_ENV], line)
         return HQ.QUEUED_RC, "STILL WAITING (queued launch %s): %s" % (env[HQ.ENTRY_ENV], text)
+    import start_check as SC
     ok, why = HQ.drainer_running()
     if not ok:
         return 2, "%s\nNOTE: not queued: no dispatcher drains the hand queue on this machine (%s)" % (text, why)
+    if launch is OWN_LAUNCH and args.item and line is None:
+        # the drain runs in another clone, which reads no filing that stands only in this one ("is not a ledger item",
+        # 2026-12-26): the launcher puts it on origin/main now, or says at once why it cannot
+        try:
+            here = not args.direct or args.item in (reader or PARK_READER or SC.read_items)()
+        except Exception:  # noqa: BLE001 - could not look: origin/main answers
+            here = True
+        unpublished = origin_gate(args.item, seat=args.seat) if here else None
+        if unpublished:
+            return 2, "%s\nNOTE: not queued: %s" % (unpublished, text)
     # a line that this launch opened is no --item it was given: the entry keeps the key of its one-line job
     opened = line is not None
     if not opened and args.direct:      # a second order of a queued job keeps the line that its first try opened, while open
@@ -5525,6 +5577,24 @@ def _main(argv=None):
             return None
         import start_check as SC
         once = _read_once(PARK_READER or SC.read_items)
+        budget, carried = args.budget_usd, ""
+        if budget is None and args.resume:
+            budget, src = earlier_cap(args.resume)
+            carried = "" if budget is None else "spend cap %g carried from %s (the run this resumes)\n" % (budget, src)
+            if budget is None:
+                print("REFUSED: --resume %s states no --budget-usd and its earlier cap cannot be read: %s. State it: "
+                      "--budget-usd <USD>, or --budget-usd 0 for none" % (args.resume, src))
+                return 2
+        if budget is None:
+            print("REFUSED: a spend cap is required: --budget-usd <USD> sized to this job, or --budget-usd 0 for "
+                  "none; there is no default (design/specs/2026-11-19-launch-spend-cap/boundary.md)")
+            return 2
+        rc_f, faults, notes, pre = caller_faults(args, brief, bool(direct_extra), once)
+        if notes:
+            print(notes)
+        if rc_f:
+            print(faults)
+            return rc_f
         order_held, order_note = order_hold(args, env, reader=once)
         if order_held:
             print(order_held)
@@ -5597,22 +5667,8 @@ def _main(argv=None):
                 if text_h != args.host_refusal:     # else launch_on_host printed it
                     print(text_h)
             return rc_h
-        budget, carried = args.budget_usd, ""
-        if budget is None and args.resume:
-            budget, src = earlier_cap(args.resume)
-            carried = "" if budget is None else "spend cap %g carried from %s (the run this resumes)\n" % (budget, src)
         held, load_note, load_extra = hand_load_hold(args)
-        if bad:
-            rc, text = 2, "REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad)
-        elif budget is None and args.resume:
-            rc, text = 2, ("REFUSED: --resume %s states no --budget-usd and its earlier cap cannot be read: %s. State it: "
-                           "--budget-usd <USD>, or --budget-usd 0 for none" % (args.resume, src))
-        elif budget is None:
-            rc, text = 2, ("REFUSED: a spend cap is required: --budget-usd <USD> sized to this job, or --budget-usd 0 for "
-                           "none; there is no default (design/specs/2026-11-19-launch-spend-cap/boundary.md)")
-        elif budget < 0:
-            rc, text = 2, "REFUSED: --budget-usd %g is negative (0 = no cap)" % budget
-        elif held:
+        if held:
             rc, text = capacity_queue(args, raw_argv, brief_given, held, reader=once)
         elif (rc_open := open_now()) is not None:
             rc, text = rc_open, "nothing starts: the direct line is not open"
@@ -5637,20 +5693,11 @@ def _main(argv=None):
                 session, brief, first = cr["session"], cr["brief"], cr["line"]
                 env = cr.get("env", env)
                 extra.update(cr["extra"])
-            # a brief a program wrote is never returned: the Conductor cannot correct it; prose_after notes its faults
-            pre, returned = (prose_before(written, args.item) if launch is OWN_LAUNCH and not args.by_program
-                             else (None, ""))
-            if returned and direct_extra:   # a direct line's brief: the wording check prints notes only
-                first = (first + "\n" if first else "") + "NOTES on the brief's wording (nothing held):\n" + returned
-                returned = ""
-            if returned:        # the Conductor's brief has a fault: nothing starts; the same brief again starts
-                rc, text = 5, returned
-            else:
-                rc, text = launch({"CONDUCTOR": "BENCH"}.get(args.seat.upper(), args.seat.upper()), args.item, brief,
-                                  args.model, args.max_s, budget, clone=args.clone,
-                                  skip_launch_checks=args.skip_launch_checks, env=env, resume_session=session,
-                                  extra=extra or None, admit=hand_admit_of(args))
-                text = (first + "\n" if first else "") + carried + text
+            rc, text = launch({"CONDUCTOR": "BENCH"}.get(args.seat.upper(), args.seat.upper()), args.item, brief,
+                              args.model, args.max_s, budget, clone=args.clone,
+                              skip_launch_checks=args.skip_launch_checks, env=env, resume_session=session,
+                              extra=extra or None, admit=hand_admit_of(args))
+            text = (first + "\n" if first else "") + carried + text
             if load_note:
                 text += "\n" + load_note
             if rc == 0 and not args.by_program:

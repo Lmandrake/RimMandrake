@@ -1,9 +1,9 @@
 # Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it
 
-Version 0.3.0.
+Version 0.4.0.
 
 Code: `src/RimMandrake/rimflow/hand_queue.py` (the queue and its drain), `src/RimMandrake/rimflow/detached_helper.py`
-(`capacity_queue`, `forget_queued`, `open_direct`, `main`'s three refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
+(`caller_faults`, `capacity_queue`, `forget_queued`, `open_direct`, `main`'s three refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
 (`drain_hand_queue`, called by `main` before an applied tick). Tests: `src/RimMandrake/rimflow/selftest_hand_queue.py`.
 Line: `RIMMANDRAKE_ROUTER_DISPATCHER_FORM_ERROR_A_HAND_LAUNCH`.
 
@@ -14,7 +14,7 @@ had to retry each one by hand. The owner's order is to let the Router/Dispatcher
 
 ## The rule
 
-A hand launch (no `--by-program`) is refused for room when the work router's wait names, for some machine, a full
+A hand launch (no `--by-program`) is refused for room when the wait text of `work_router.py` names, for some machine, a full
 Claude slot count or a load line, when this machine's own hand load hold (`machine_line.hand_hold`) holds it, or when
 the launcher of its `--host` machine holds it at that machine's load line (that launcher reads the load itself, after the
 router placed the launch). Such a
@@ -24,15 +24,24 @@ argv, its brief as given and the principal's environment (`RM_ROLE_UNIT`, `RIMFL
 ledger: a direct line opens only when its launch starts. The one exception is a launch that its host then holds: its line
 is open by then, so the entry keeps the line (`line`), and each later try starts on that line and opens none.
 
+Before the check for room, a hand launch reads the faults that its caller can repair (`caller_faults`): the item is not
+in the ledger of this clone or on origin/main, there is no spend cap, a `--resume` names another host, or the brief has
+prose faults. The launch prints them all and exits 2 (5 when only the prose is at fault); nothing is queued. A direct
+line's prose faults print as notes. Before a launch is queued, the item's filing is put on origin/main (`origin_gate`),
+because the drain runs in another clone (`~/rm/dispatch`). A launch that the drain runs starts with its brief as written,
+and its prose faults print as a note after the start.
+
 Each applied `list_dispatch.py tick --apply` (rm-list-dispatch.timer) first drains the queue: it runs each entry's
 launch again, oldest first. A start (exit 0) takes the entry out and writes one `QUEUED LAUNCH STARTED` line in the
 Conductor log. A launch that still waits for room (exit 3) stays, and no later entry is tried in that drain: first
 come, first served. An entry that `--host` pins to one machine holds only the later entries pinned to that machine.
 Any other refusal (an account line, a pause, a hold, a closed item) takes the entry out with one
-`QUEUED LAUNCH DROPPED` line that names the refusal, since room does not end it. A replay that raises or hangs keeps
+`NEEDS CONDUCTOR (hand_queue): QUEUED LAUNCH DROPPED` line that names the refusal, since room does not end it. The Stop
+hook of the Conductor window (`.claude/hooks/run_end_wake.py`) reads the Conductor log every 3 s and wakes the window on
+a `NEEDS CONDUCTOR` line. A drop by hand is the Conductor's own act: its line has no such head and wakes nobody. A replay that raises or hangs keeps
 the entry and stops the drain; the next tick tries again.
 
-A refusal that room does not end (an account at its line, a pause, a blind boundary, a hold) is not queued and reads
+A refusal that room does not end (an account at its line, a pause, a judge that may not reuse a maker's session, a hold) is not queued and reads
 as before. A program's launch is never queued: its program retries it. On a machine where the drain's timer is not
 active (`systemctl --user is-active rm-list-dispatch.timer`), nothing is queued and the refusal says so.
 
@@ -60,7 +69,7 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
 - **a-capacity-refused-hand-launch-is-queued.** A router wait that names full slots or a load line queues the launch
   (exit 3), starts nothing, keeps the brief whole in its own file, and names the entry in its output.
 - **the-load-hold-is-queued.** This machine's own load hold queues the launch the same way.
-- **other-refusals-are-not-queued.** An account line, a pause and a blind boundary stay refusals (exit 2), queued nowhere.
+- **other-refusals-are-not-queued.** An account line, a pause and a judge that may not reuse a maker's session stay refusals (exit 2), queued nowhere.
 - **a-programs-launch-is-not-queued.** A `--by-program` launch keeps its refusal.
 - **no-drainer-no-queue.** Where no drain runs, the refusal stands and says why.
 - **a-queued-launch-starts-when-the-load-drops.** While the router still waits, a drain leaves the entry and starts
@@ -86,4 +95,14 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
 - **a-relaunch-from-the-queue-adds-no-entry.** A launch the drain runs that still waits exits 3 and writes no entry.
 - **capacity-reading.** Load and slot waits read as room; account, pause and other refusals do not.
 - **the-list-tick-drains-first.** An applied list tick drains before its own starts; a dry tick and a run-now
-  (`--only`) do not drain; a drain that raises is said and the lane tick goes on.
+  (`--only`) do not drain; a drain that raises is said and the list tick goes on.
+- **a-fault-the-caller-can-repair-is-named-before-the-wait-for-room.** A fault that `caller_faults` reads is named at
+  once, all faults in one answer, with the router not asked and nothing queued. An item on origin/main that this clone
+  lacks is no fault. Danger: on 2026-12-26 at 03:12Z, 03:22Z and 04:22Z the drain dropped three launches for such a fault
+  after the user had been told that the work was waiting.
+- **a-queued-items-filing-is-on-origin.** A filed item, or a filed ticket taken as a direct line, is put on origin/main
+  before its launch is queued; when that fails, the launch is refused with the cause and is not queued. Danger: the drop of
+  03:12Z read "is not a ledger item" for an item that stood only in the Conductor's clone.
+- **a-queued-launch-starts-with-its-brief-as-written.** A replay never returns the brief for its prose.
+- **a-drop-wakes-the-conductor-window.** The window's own waiter (`run_end_wake.wait`) wakes on the line that the drain
+  writes for a drop, with the refusal in the text. A drop by hand wakes nobody.

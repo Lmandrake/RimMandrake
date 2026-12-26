@@ -75,10 +75,13 @@ def reset():
         os.remove(os.environ["RM_CONDUCTOR_LOG"])
 
 
-def cli(argv, env_extra=None):
-    """The real detached_helper.main(argv) in the stood-in world -> (rc, printed text)."""
+def cli(argv, env_extra=None, own=None):
+    """The real detached_helper.main(argv) in the stood-in world -> (rc, printed text). own: a launch() that main takes
+    for its own, so the caller's checks run."""
     saved = (DH.launch, DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER, HQ.DRAINER_CHECK)
     DH.launch = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-detached-bench-%s-1 started" % a[1].lower())
+    if own:
+        DH.launch = DH.OWN_LAUNCH = own     # _checked puts OWN_LAUNCH back
     DH.LOAD_READER = lambda: dict(W.load)
     DH.HAND_ROUTER_FX = {"router_binds": True, "router_route": W.route}
     DH.PARK_READER = lambda: {}
@@ -447,12 +450,12 @@ def _host_world(answers, opened):
     return undo
 
 
-def _conductor(argv, env=None):
+def _conductor(argv, env=None, own=None):
     import principal
     keep = principal.conductor_window
     principal.conductor_window = lambda *a, **k: (True, "the stood-in Conductor window")
     try:
-        return cli(argv, env)
+        return cli(argv, env, own)
     finally:
         principal.conductor_window = keep
 
@@ -576,6 +579,148 @@ def t_the_drop_line_names_the_refusal():
           "drop: the line in the Conductor log names the refusal, not the launch's first lines (%r)" % log[-300:])
 
 
+def _checked(argv, items=("A_FILED_TICKET",), faults="", env=None, gate=None, calls=None, on_origin=()):
+    """cli() from the Conductor window with the caller's checks on (they are off for a stand-in launch): the ledger holds
+    `items`, origin/main holds `on_origin` beside them, the prose check returns `faults`. gate: origin_gate's stand-in."""
+    calls = {} if calls is None else calls
+    saved = (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.route)
+    calls.update(prose=0, gate=[], routed=0)
+
+    def before(brief, item):
+        calls["prose"] += 1
+        return None, faults
+
+    def gated(item, **k):
+        calls["gate"].append(item)
+        return gate(item) if gate else None
+
+    def route(req):
+        calls["routed"] += 1
+        return saved[6](req)
+    DH._read_once = lambda reader: (lambda: {i: None for i in items})
+    DH.prose_before, DH.prose_after = before, (lambda b, i, r=None: faults and "NOTE after the start: " + faults)
+    DH.origin_gate = gated
+    DH.origin_check = lambda item, **k: None if item in on_origin else "refused: %s is not on origin/main" % item
+    W.route = route
+    starts = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-x-1 started")
+    try:
+        return _conductor(argv, env, own=starts)
+    finally:
+        (DH.OWN_LAUNCH, DH._read_once, DH.prose_before, DH.prose_after, DH.origin_gate, DH.origin_check, W.route) = saved
+
+
+PROSE = "GUIDING PROSE: RETURNED BEFORE THE START: 1 fault(s) in 3 new sentence(s) of the brief."
+
+
+def t_a_fault_the_caller_can_repair_is_named_before_the_wait_for_room():
+    """2026-12-26T03:12Z, 03:22Z and 04:22Z: three launches were queued for load, and only their start read the ledger
+    and the brief, so each was dropped after the user had been told that it waited."""
+    nocap = [a for a in launch_argv("A_FILED_TICKET") if a not in ("--budget-usd", "0")]
+    for name, argv, kw, want_rc, words in (
+            ("prose", launch_argv("A_FILED_TICKET"), {"faults": PROSE}, 5, PROSE),
+            ("an item that is not in the ledger", launch_argv("NO_SUCH_TICKET"), {}, 2, "is not a ledger item"),
+            ("no spend cap", nocap, {}, 2, "a spend cap is required"),
+            ("--resume on another host", launch_argv("A_FILED_TICKET", extra=["--resume", "s1", "--host", "Guardian"]), {}, 2,
+             "cannot run with --host")):
+        reset()
+        W.route_why = REAL_WAIT
+        calls = {}
+        rc, text = _checked(argv, calls=calls, **kw)
+        check(rc == want_rc and words in text and not HQ.entries() and not W.starts and not calls["routed"],
+              "caller's fault: %s is named at once, before the check for room (rc %s, %d queued, routed %d, %r)"
+              % (name, rc, len(HQ.entries()), calls["routed"], text[-200:]))
+    reset()
+    rc, text = _checked(launch_argv("NO_SUCH_TICKET"), faults=PROSE)
+    check(rc == 2 and PROSE in text and "is not a ledger item" in text, "caller's fault: two faults are named in one answer (rc %s)" % rc)
+    reset()
+    rc, text = _checked(launch_argv("FILED_ELSEWHERE"), on_origin=("FILED_ELSEWHERE",))
+    check(rc == 0 and len(W.starts) == 1, "caller's fault: an item on origin/main that this clone lacks is no fault (rc %s, %r)" % (rc, text[-200:]))
+    reset()
+    W.route_why = REAL_WAIT
+    rc, text = _checked(launch_argv("A_FILED_TICKET"))
+    check(rc == HQ.QUEUED_RC and len(HQ.entries()) == 1, "caller's fault: a launch with none is queued (rc %s)" % rc)
+    reset()
+    W.route_why = REAL_WAIT
+    rc, text = _checked(["launch", "--seat", "BENCH", "--direct", "a job", "--brief", "b", "--budget-usd", "0"], faults=PROSE)
+    check(rc == HQ.QUEUED_RC and PROSE in text and "nothing held" in text and len(HQ.entries()) == 1,
+          "caller's fault: a direct line's prose faults print as notes and the launch is queued (rc %s, %r)" % (rc, text[-300:]))
+
+
+def t_a_queued_items_filing_is_on_origin():
+    """The drain runs in another clone than the caller's. A filing that stood only in the caller's clone read "is not a
+    ledger item" there (2026-12-26T03:12Z)."""
+    for name, argv in (("an item", launch_argv("A_FILED_TICKET")),
+                       ("a filed ticket taken as a direct line", ["launch", "--seat", "BENCH", "--direct", "a job", "--item",
+                                                                  "A_FILED_TICKET", "--brief", "b", "--budget-usd", "0"])):
+        reset()
+        W.route_why = REAL_WAIT
+        calls = {}
+        rc, text = _checked(argv, calls=calls)
+        check(rc == HQ.QUEUED_RC and calls["gate"] == ["A_FILED_TICKET"],
+              "origin: %s that waits is put on origin/main first (rc %s, %r)" % (name, rc, calls["gate"]))
+        reset()
+        W.route_why = REAL_WAIT
+        rc, text = _checked(argv, gate=lambda i: "refused: %s is not on origin/main; to pass, run: x" % i)
+        check(rc == 2 and not HQ.entries() and "is not on origin/main" in text,
+              "origin: %s that cannot be put there is refused at once and not queued (rc %s, %r)" % (name, rc, text[-200:]))
+    reset()
+    W.route_why = REAL_WAIT
+    calls = {}
+    rc, text = _checked(["launch", "--seat", "BENCH", "--direct", "a job", "--item", "A_NEW_LINE", "--brief", "b", "--budget-usd",
+                         "0"], calls=calls)
+    check(rc == HQ.QUEUED_RC and not calls["gate"], "origin: a direct line that is not filed yet asks for no filing (rc %s, %r)"
+          % (rc, calls["gate"]))
+
+
+def t_a_queued_launch_starts_with_its_brief_as_written():
+    reset()
+    W.route_why = REAL_WAIT
+    _checked(launch_argv("A_FILED_TICKET", "They order it."))
+    W.route_why = None
+    seen = []
+
+    def drained(argv, env=None, **k):
+        i = next(n for n, a in enumerate(argv) if a.endswith("detached_helper.py"))
+        rc, out = _checked(argv[i + 1:], faults=PROSE, env={HQ.ENTRY_ENV: env[HQ.ENTRY_ENV]})
+        seen.append((rc, out))
+        return type("R", (), {"returncode": rc, "stdout": out, "stderr": ""})()
+    HQ.drain(runner=drained)
+    check(len(W.starts) == 1 and W.starts[0][0][2] == "They order it." and not HQ.entries() and "DROPPED" not in log_text()
+          and seen and "NOTE after the start: " + PROSE in seen[0][1],
+          "as written: a queued launch with prose faults starts, its brief whole and the faults a note (%r, %r)" % (W.starts, seen))
+
+
+def t_a_drop_wakes_the_conductor_window():
+    """The real waiter of the window's Stop hook (run_end_wake.wait) reads the log that the drain writes."""
+    import run_end_wake as REW
+    reset()
+    root = os.path.join(TMP, "wake")
+    shutil.rmtree(root, True)
+    log = os.environ["RM_CONDUCTOR_LOG"]
+    open(log, "w").close()
+    REW.init_log_cursor(log, root)
+    W.route_why = REAL_WAIT
+    cli(launch_argv("SOME_ITEM_TO_BUILD"))
+    W.route_why = ACCOUNT
+    HQ.drain(runner=runner)
+    ticks = [0.0]
+
+    def clock():
+        ticks[0] += 1
+        return ticks[0]
+    code, text = REW.wait("s1", os.getpid(), root=root, clock=clock, sleep=lambda s: None, max_wait=20,
+                          alive=lambda p: True, log_path=log)
+    check(code == 2 and "NEEDS CONDUCTOR (hand_queue): QUEUED LAUNCH DROPPED: SOME_ITEM_TO_BUILD" in text and ACCOUNT in text,
+          "drop: it wakes the Conductor window with a NEEDS CONDUCTOR line that names the refusal (%s, %r)" % (code, text[-400:]))
+    W.route_why = REAL_WAIT
+    cli(launch_argv("SOME_ITEM_TO_BUILD"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        HQ.main(["drop", HQ.entries()[0]["id"], "--why", "a duplicate"])
+    code, text = REW.wait("s1", os.getpid(), root=root, clock=clock, sleep=lambda s: None, max_wait=20,
+                          alive=lambda p: True, log_path=log)
+    check(code == 0 and "by hand: a duplicate" in log_text(), "drop: a drop by hand is logged and wakes nobody (%s, %r)" % (code, text))
+
+
 def _run(t):
     try:
         t()
@@ -605,6 +750,10 @@ def main():
     _run(t_a_hand_launch_held_by_its_host_is_queued)
     _run(t_a_line_closed_while_its_launch_waits_is_not_started)
     _run(t_the_drop_line_names_the_refusal)
+    _run(t_a_fault_the_caller_can_repair_is_named_before_the_wait_for_room)
+    _run(t_a_queued_items_filing_is_on_origin)
+    _run(t_a_queued_launch_starts_with_its_brief_as_written)
+    _run(t_a_drop_wakes_the_conductor_window)
     print("selftest_hand_queue: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

@@ -797,12 +797,13 @@ def _publish_door(env):
 
 
 # The planted launch starts nothing, so nothing live is part of the recheck. Each stand-in answers a live reading that
-# would otherwise read as a dead door: the start itself, the machine's load (the hand-launch load hold, exit 2), and the
+# would otherwise read as a dead door: the start itself, the ledger (the planted item is in none), the machine's load (the hand-launch load hold, exit 2), and the
 # work router (an account at its line, a closed machine: 2026-12-08 06:41 PST left rm-guiding-prose.service failed).
 LAUNCH_STAND_INS = (
     "D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');"
     "D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};"
-    "D.HAND_ROUTER_FX = {'router_binds': False};")
+    "D.HAND_ROUTER_FX = {'router_binds': False};"
+    "D.PARK_READER = lambda: {'PLANT_A_LAUNCH_RECHECK': None};")
 
 
 def _launch_door(env):

@@ -158,7 +158,16 @@ def test_refuse():
                          clone=CLONE)
     check(rc == 2 and "blind" in text, "refuse: a ledger read of 0 items is blind, not a pass")
     check(calls == [], "refuse: nothing was started")
-    check(GIT_CALLS == [], "refuse: an item not on the local ledger never reaches git")
+    check([c[0][:2] for c in GIT_CALLS] == [["git", "fetch"], ["git", "grep"]],
+          "refuse: an item that this clone's ledger lacks is looked for on origin/main once, before its refusal")
+    calls, run = recorder()
+    keep, DH.origin_gate = DH.origin_gate, lambda *a, **k: "refused: the stand-in next gate"    # nothing starts
+    try:
+        rc, text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=T0, runner=run,
+                             known={"ANOTHER_ITEM"}, clone=CLONE)
+    finally:
+        DH.origin_gate = keep
+    check("the stand-in next gate" in text, "refuse: an item on origin/main that a clone behind it lacks is no unknown item (%s)" % text[:80])
 
 
 def test_launch_and_finish():

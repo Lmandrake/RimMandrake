@@ -8,8 +8,10 @@ hand. Now such a launch (a hand launch: no --by-program) is kept here with its b
 QUEUED_RC. The list-dispatch tick (`list_dispatch.py tick --apply`, rm-list-dispatch.timer) drains the queue before its
 own lane work: it runs each kept launch again, oldest first, and stops at the first one that still waits for room (one
 that --host pins to a machine holds only the later ones pinned to that machine). A start writes one line in the
-Conductor log; a refusal of another kind (an account line, a pause, a closed item) drops the entry with one line,
-because a wait for room is all this queue holds.
+Conductor log; a refusal of another kind (an account line, a pause, a closed item) drops the entry with one NEEDS
+CONDUCTOR line, which wakes the Conductor window, because a wait for room is all this queue holds. The launch reads the
+faults that its caller can repair before it is queued (detached_helper.caller_faults), and a queued launch starts with
+its brief as written.
 
     python3 src/RimMandrake/rimflow/hand_queue.py show
     python3 src/RimMandrake/rimflow/hand_queue.py drain           what the drain would try (changes nothing)
@@ -42,6 +44,9 @@ SYSTEMCTL_TIMEOUT_S = 60  # budget: danger=a hung systemctl holds a refused hand
 # load line; and this machine's own hand load hold (machine_line.hand_hold)
 CAPACITY = re.compile(r"no free Claude slots|is at or over the machine's line|machine over its load line|"
                       r"^(?:REFUSED: )?HELD: the load on ")
+
+# the head that wakes the Conductor window: its Stop hook waits on the Conductor log (run_end_wake.CONDUCTOR_LOG_TAGS)
+DROP_HEAD = "NEEDS CONDUCTOR (hand_queue)"
 
 DRAINER_CHECK = None    # a test's stand-in for drainer_running (-> (bool, why))
 
@@ -284,7 +289,7 @@ def drain(apply=True, runner=subprocess.run, now=None):
     Still waiting for room (exit QUEUED_RC): it stays, and no later entry is tried (first come, first served), except
     that an entry pinned to one machine holds only the later entries pinned to that machine: on 2026-12-24 one launch
     pinned to a full Guardian held two launches that Archmagi could take. Any other refusal: the entry goes with one
-    Conductor log line naming the refusal. A replay that raises or hangs: the entry stays and the drain stops (a system
+    NEEDS CONDUCTOR log line naming the refusal. A replay that raises or hangs: the entry stays and the drain stops (a system
     failure, tried again next tick). -> the drain's report, one line per entry."""
     now = time.time() if now is None else now
     out = []
@@ -332,7 +337,7 @@ def drain(apply=True, runner=subprocess.run, now=None):
                 full.add(pin)
                 continue
             _take(e["id"])
-            out.append(_say("QUEUED LAUNCH DROPPED", "%s (queued %s ago) was refused for a reason that room does not end "
+            out.append(_say(DROP_HEAD, "QUEUED LAUNCH DROPPED: %s (queued %s ago) was refused for a reason that room does not end "
                             "(exit %d), so it left the queue; launch it again when that reason is gone: %s" % (
                                 e["key"], waited, r.returncode, _refusal_lines(text)), now))
     return "\n".join(out) or "hand queue: empty"
