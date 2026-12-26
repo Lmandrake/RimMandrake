@@ -105,8 +105,9 @@ def check_repoint_drops_the_borrowed_tint():
 def check_repoint_keeps_to_the_graphic():
     """The game reads a colour as 0-to-1 only when no channel is over 1, alpha too; and a class or a tint belongs beside
     texPath, never in the def itself or in <apparel>, which have no such field."""
-    whites = [BA.RS.white(c) for c in ("(0, 0, 0, 0.5)", "RGBA(1, 0, 0, 1)", "(0.2,0.3,0.4)", "(40,34,30,200)")]
-    check(whites == ["(1,1,1,0.5)", "(1,1,1,1)", "(1,1,1)", "(255,255,255,200)"], "white keeps the tint's own scale", whites)
+    whites = [BA.RS.white(c) for c in ("(0, 0, 0, 0.5)", "RGBA(1, 0, 0, 1)", "(0.2,0.3,0.4)", "(0, 0, 0, 200)", "(40,34,30,200)")]
+    check(whites == ["(1,1,1,0.5)", "(1,1,1,1)", "(1,1,1)", "(255,255,255,200)", "(255,255,255,200)"],
+          "white keeps the tint's own scale", whites)
     src = ("<Defs><ThingDef><defName>RM_A</defName><uiIconPath>A</uiIconPath><uiIconColor>(9,9,9)</uiIconColor>"
            "<graphicData><texPath>A</texPath></graphicData><apparel><wornGraphicPath>A</wornGraphicPath></apparel></ThingDef></Defs>")
     out = BA.repoint_text(src, {"kind": "external", "def": "RM_A", "from": "A", "to": "B", "cls": "Graphic_Single", "tint": True})
@@ -172,7 +173,7 @@ def check_ground_tile_is_healed_before_it_is_judged_or_installed():
 
 def check_judged_install():
     """Only the picture a verdict names (job AND bytes) goes in, under that verdict and with no words of his."""
-    calls, pngs = [], {n: TMP / f"{n}.png" for n in ("kept", "refused", "changed")}
+    calls, pngs = [], {n: TMP / f"{n}.png" for n in ("kept", "refused", "changed", "unjudged")}
     for n, p in pngs.items():
         p.write_bytes(n.encode())
     plan = TMP / "judged.json"
@@ -191,6 +192,7 @@ def check_judged_install():
     BA.A.locate, BA.A.store_put_bytes, BA.REPO = lambda p: ("src/T/M", p.name), lambda b: "0" * 64, root
     (root / "src/T/M/Textures").mkdir(parents=True, exist_ok=True)
     (root / "src/T/M/Textures/kept.png").write_bytes(b"kept")
+    (root / "src/T/M/Textures/unjudged.png").write_bytes(b"unjudged")
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             BA.apply(plan, None, False, vf)
