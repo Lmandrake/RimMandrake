@@ -6,6 +6,7 @@ part 6). Each promise of design/specs/2026-12-05-conductor-finish/boundary_first
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -67,11 +68,27 @@ def transcript(name, recs, pad=0):
     return p
 
 
-def hook(path, tool_name="Bash", session="s1", env_extra=None, drop=("RM_ROLE_UNIT",)):
+def append(path, *recs):
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("".join(json.dumps(r) + "\n" for r in recs))
+
+
+def last_call(path):
+    """The id of the last tool call in the transcript: the call that the hook is asked about, its message written."""
+    ids = []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                ids += re.findall(r'"id": "(toolu_[^"]+)"', line)
+    return ids[-1] if ids else "toolu_not_in_the_file"
+
+
+def hook(path, tool_name="Bash", session="s1", env_extra=None, drop=("RM_ROLE_UNIT",), call=None):
     env = {k: v for k, v in os.environ.items() if k not in drop}
     env.update(AGENT_SEAT="BENCH", RM_FIRST_LINE_MARKS=os.path.join(TMP, "marks"))
     env.update(env_extra or {})
-    pay = {"tool_name": tool_name, "transcript_path": path, "session_id": session, "tool_input": {}}
+    pay = {"tool_name": tool_name, "transcript_path": path, "session_id": session, "tool_input": {},
+           "tool_use_id": call or last_call(path)}
     r = subprocess.run([sys.executable, HOOK], input=json.dumps(pay), capture_output=True, text=True, env=env,
                        timeout=120)  # budget: danger=a hung hook holds the selftest; evidence=the hook reads one small file; longest=0.3s (one measured run 2026-12-05)
     return r.returncode, r.stderr
@@ -91,16 +108,18 @@ def t_second_call_for_the_same_message_passes():
     rc0, _ = hook(p, session="held2")
     rc, _ = hook(p, session="held2")
     p2 = transcript("held3.jsonl", [typed("2026-12-05T10:01:00Z", uuid="a"), tool("2026-12-05T10:01:05Z"),
-                                    result("2026-12-05T10:01:06Z"), typed("2026-12-05T10:02:00Z", "next", uuid="b")])
+                                    result("2026-12-05T10:01:06Z"), typed("2026-12-05T10:02:00Z", "next", uuid="b"),
+                                    tool("2026-12-05T10:02:05Z")])
     rc2, _ = hook(p2, session="held2")
     check("second-call-for-the-same-message-passes", rc0 == 2 and rc == 0 and rc2 == 2,
           "first call holds (rc0=%s); the same message passes the second time (rc=%s); his next message is held again (rc2=%s)" % (rc0, rc, rc2))
 
 
 def t_parallel_calls_hold_once():
-    p = transcript("parallel.jsonl", [typed("2026-12-05T10:01:00Z")])
+    p = transcript("parallel.jsonl", [typed("2026-12-05T10:01:00Z"), tool("2026-12-05T10:01:05Z")])
     marks = os.path.join(TMP, "parallel-marks")
-    payload = {"tool_name": "Bash", "transcript_path": p, "session_id": "parallel"}
+    payload = {"tool_name": "Bash", "transcript_path": p, "session_id": "parallel",
+               "tool_use_id": last_call(p)}
     calls = Barrier(2)
     makedirs = os.makedirs
 
@@ -125,29 +144,79 @@ def t_text_after_his_message_passes():
     check("text-after-his-message-passes", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
 
 
+def late(name, recs, *arriving):
+    """-> (verdict, waits): the hook asked while the call's own message is not yet in the transcript; the message
+    (`arriving`, may be none) is written during the first wait, as Claude Code writes it when the message ends."""
+    p = transcript(name + ".jsonl", recs)
+    waits = []
+
+    def sleep(_seconds):
+        if not waits:
+            append(p, *arriving)
+        waits.append(1)
+
+    clock = lambda: len(waits) * first_line.POLL_S   # noqa: E731 - each wait moves the clock, so no real time passes
+    payload = {"tool_name": "Bash", "transcript_path": p, "session_id": name, "tool_use_id": "toolu_2026-12-05T100105Z"}
+    with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "late-marks")), \
+            patch.object(first_line.time, "sleep", sleep), patch.object(first_line.time, "monotonic", clock):
+        return first_line.verdict(payload, {"AGENT_SEAT": "BENCH"}), len(waits)
+
+
+def t_answer_line_not_yet_in_the_file_passes():
+    his, line, call = typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"), tool("2026-12-05T10:01:05Z")
+    out, waits = late("late-line", [his], line, call)
+    check("answer-line-not-yet-in-the-file-passes", out is None and waits == 1,
+          "the message (line, then call) is written during the wait: verdict=%r waits=%d" % (out, waits))
+    never, waits = late("never-written", [his])
+    check("answer-line-not-yet-in-the-file-passes: a message still being written", never is None and waits >= 1,
+          "the message does not end within the wait: verdict=%r waits=%d" % (never, waits))
+    held, _ = late("never-written", [his, call])
+    check("a call let through unread spends no hold", held == first_line.MESSAGE, "verdict=%r" % held)
+    earlier, _ = late("earlier-call", [his, tool("2026-12-05T10:01:02Z"), result("2026-12-05T10:01:03Z")])
+    check("an earlier call with no line does not hold a call whose message is unread", earlier is None,
+          "verdict=%r" % earlier)
+
+
+def t_late_call_with_no_line_is_held():
+    out, waits = late("late-call", [typed("2026-12-05T10:01:00Z")], tool("2026-12-05T10:01:05Z"))
+    check("late-call-with-no-line-is-held", out == first_line.MESSAGE and waits == 1, "verdict=%r waits=%d" % (out, waits))
+
+
+def t_answered_call_never_waits():
+    out, waits = late("no-wait", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:01Z")])
+    check("answered-call-never-waits", out is None and waits == 0, "verdict=%r waits=%d" % (out, waits))
+
+
+def t_payload_with_no_call_id_passes():
+    p = transcript("noid.jsonl", [typed("2026-12-05T10:01:00Z"), tool("2026-12-05T10:01:05Z")])
+    with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "noid-marks")):
+        out = first_line.verdict({"tool_name": "Bash", "transcript_path": p, "session_id": "noid"}, {"AGENT_SEAT": "BENCH"})
+    check("payload-with-no-call-id-passes", out is None, "verdict=%r" % out)
+
+
 def t_queued_message_is_his_message():
     p = transcript("queued.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
                                     tool("2026-12-05T10:01:05Z"), queued("2026-12-05T10:01:30Z"),
-                                    result("2026-12-05T10:01:40Z")])
+                                    result("2026-12-05T10:01:40Z"), tool("2026-12-05T10:01:45Z")])
     rc, _ = hook(p, session="queued")
     check("queued-message-is-his-message", rc == 2, "a message typed during the turn is held for (rc=%s)" % rc)
 
 
 def t_machine_input_is_not_his():
     p = transcript("ring.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"),
-                                  ring("2026-12-05T10:20:00Z")])
+                                  ring("2026-12-05T10:20:00Z"), tool("2026-12-05T10:20:05Z")])
     rc, _ = hook(p, session="ring")
     check("machine-input-is-not-his", rc == 0, "a ring after the answered message holds nothing (rc=%s)" % rc)
 
 
 def t_card_passes():
-    p = transcript("card.jsonl", [typed("2026-12-05T10:01:00Z")])
+    p = transcript("card.jsonl", [typed("2026-12-05T10:01:00Z"), tool("2026-12-05T10:01:05Z", "AskUserQuestion")])
     rc, _ = hook(p, tool_name="AskUserQuestion", session="card")
     check("card-passes", rc == 0, "a card is itself an answer surface (rc=%s)" % rc)
 
 
 def t_only_the_conductor_window():
-    p = transcript("other.jsonl", [typed("2026-12-05T10:01:00Z")])
+    p = transcript("other.jsonl", [typed("2026-12-05T10:01:00Z"), tool("2026-12-05T10:01:05Z")])
     rc, _ = hook(p, session="o1", env_extra={"RM_ROLE_UNIT": "rm-detached-x"}, drop=())
     rc2, _ = hook(p, session="o2", env_extra={"AGENT_SEAT": "FOUNDRY"})
     check("only-the-conductor-window", rc == 0 and rc2 == 0, "rc=%s rc2=%s" % (rc, rc2))
@@ -155,7 +224,7 @@ def t_only_the_conductor_window():
 
 def t_could_not_look_passes():
     rc, err = hook(os.path.join(TMP, "missing.jsonl"), session="missing")
-    p = transcript("torn.jsonl", [typed("2026-12-05T10:01:00Z")])
+    p = transcript("torn.jsonl", [typed("2026-12-05T10:01:00Z"), tool("2026-12-05T10:01:05Z")])
     with open(p, "a") as f:
         f.write('{"type": "assistant", "timest')
     rc2, _ = hook(p, session="torn")
@@ -167,6 +236,8 @@ def t_old_message_beyond_the_tail_passes():
     message = typed("2026-12-05T09:00:00Z")
     near = transcript("near.jsonl", [message], pad=1)
     far = transcript("long.jsonl", [message], pad=5000)
+    for path in (near, far):
+        append(path, tool("2026-12-05T12:59:00Z"))
     near_rc, _ = hook(near, session="near")
     far_rc, _ = hook(far, session="long")
     check("old-message-beyond-the-tail-passes", near_rc == 2 and far_rc == 0,
@@ -192,9 +263,11 @@ def t_peer_list_loaded_only_for_a_peer_message():
     env = {"AGENT_SEAT": "BENCH"}
     with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "lazy-marks")), \
             patch.object(SR, "peer_names", peers):
-        a = first_line.verdict({"tool_name": "Bash", "transcript_path": plain, "session_id": "lazy"}, env)
+        a = first_line.verdict({"tool_name": "Bash", "transcript_path": plain, "session_id": "lazy",
+                                 "tool_use_id": last_call(plain)}, env)
         n_plain = len(calls)
-        b = first_line.verdict({"tool_name": "Bash", "transcript_path": peered, "session_id": "lazy2"}, env)
+        b = first_line.verdict({"tool_name": "Bash", "transcript_path": peered, "session_id": "lazy2",
+                                 "tool_use_id": last_call(peered)}, env)
     check("peer list loaded only for a peer message", a is None and n_plain == 0 and b is None and len(calls) == 1,
           "plain turn: verdict=%r loads=%d; seat peer message: verdict=%r loads=%d" % (a, n_plain, b, len(calls)))
 
@@ -202,7 +275,10 @@ def t_peer_list_loaded_only_for_a_peer_message():
 def main():
     try:
         for fn in (t_tool_before_first_line_is_held_once, t_second_call_for_the_same_message_passes,
-                   t_parallel_calls_hold_once, t_text_after_his_message_passes, t_queued_message_is_his_message, t_machine_input_is_not_his,
+                   t_parallel_calls_hold_once, t_text_after_his_message_passes,
+                   t_answer_line_not_yet_in_the_file_passes, t_late_call_with_no_line_is_held,
+                   t_answered_call_never_waits, t_payload_with_no_call_id_passes,
+                   t_queued_message_is_his_message, t_machine_input_is_not_his,
                    t_card_passes, t_only_the_conductor_window, t_could_not_look_passes,
                    t_old_message_beyond_the_tail_passes, t_peer_list_loaded_only_for_a_peer_message):
             try:
