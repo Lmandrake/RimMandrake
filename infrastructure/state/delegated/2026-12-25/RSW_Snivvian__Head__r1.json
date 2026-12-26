@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 25.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.40897940000000005
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 68.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Snivvian__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "55e8f2f2a01cc23a8264016bbad54813895c0ebd08547eae3d76b96321599188",
+  "east.png": "3182ae01dd3b0e48fa379b75f6f83893eb575a4886209f6b6463001a2193a8fa",
+  "north.png": "1d60812e9cec72923c7415c49eed90600bda044ca3e322b8e917c3397d54dd3b",
+  "scale.png": "eba1b2e720dc080057902e32e862ff8a78ad354a770e68f61179102afbbb5443",
+  "facings.png": "8bbf863c5ca9981044c8ad41cedc15089f56245a9113f3c0c51691a57694a893"
+ },
+ "source_sha256": {
+  "south": "55e8f2f2a01cc23a8264016bbad54813895c0ebd08547eae3d76b96321599188",
+  "east": "3182ae01dd3b0e48fa379b75f6f83893eb575a4886209f6b6463001a2193a8fa",
+  "north": "1d60812e9cec72923c7415c49eed90600bda044ca3e322b8e917c3397d54dd3b",
+  "scale": "eba1b2e720dc080057902e32e862ff8a78ad354a770e68f61179102afbbb5443"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4077398
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 92.8
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Yoda__Male",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS', 'STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5efc96f7f82aee3db1cc7876e15f88efc71959e68b4d863501c0c68121d4e5c3",
+  "east.png": "25e69cf99536807db435500ec0660bba27c4360075bab11fbfd2dc5fcd829762",
+  "north.png": "a9f403b9c42c626203be94866d4247f19b33eb4b4635c398427aacc7259d5491",
+  "scale.png": "51b57773bf268ac5d7bd73e396d03472d0f20054f8a7f7e9786a380d2c6ec3d2",
+  "facings.png": "809060d0a340e30e86e27b3f09bb90285c9403717e9cd5c100ea4f5f665caa68"
+ },
+ "source_sha256": {
+  "south": "5efc96f7f82aee3db1cc7876e15f88efc71959e68b4d863501c0c68121d4e5c3",
+  "east": "25e69cf99536807db435500ec0660bba27c4360075bab11fbfd2dc5fcd829762",
+  "north": "a9f403b9c42c626203be94866d4247f19b33eb4b4635c398427aacc7259d5491",
+  "scale": "51b57773bf268ac5d7bd73e396d03472d0f20054f8a7f7e9786a380d2c6ec3d2"
+ }
+}

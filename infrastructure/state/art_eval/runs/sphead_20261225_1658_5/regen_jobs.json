@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_RSW_Devaronian__Male_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Devaronian__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the looseness of the rest of the head.\n\nThe head of a Devaronian: a lean, sharp, near-human face with narrow arched brows, high cheekbones, and tall pointed ears that stand out from the skull. A weathered, serious, lifelike adult creature. A male: a broader jaw and heavier brow. His scalp is completely bald and smooth. His mouth is closed and the tips of two sharp teeth show.\n\nHORNS: two LARGE, smooth, tapering horns, paler toward their points, rooted on the top of the skull, one left and one right. Each horn is one gently tapering, nearly straight cone that keeps a single steady direction from root to point. Front view, eyes toward the viewer: the left horn leans up and to the left, the right horn leans up and to the right, so the pair forms a wide open V, with the two points much farther apart than the two roots. Rear view, seen from behind: the same wide open V, points spread apart and aimed up and outward. Side view in profile: each horn rises from the top of the skull and leans steadily up and back, its point sitting behind its root, over the rear half of the skull, with open space above the brow and face.\n\nEARS: in the front view the ears show their inner hollows. In the rear view, seen from behind, the view shows the back of the bald skull and the backs of the two pointed ears: smooth, rounded, evenly shaded convex surfaces joined cleanly to the sides of the skull, with the eyes, nose and mouth hidden on the far side of the head.\n\nIt is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: wrinkles and skin marks are a few loosely dabbed touches of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Both horns and both ears are rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the rear view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Devaronian/Devaronian_Male"
+ },
+ {
+  "id": "arteval_RSW_Kaleesh__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaleesh__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the slim jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game adds everything else). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nostril slits and mouth are painted with the same broad brushstrokes as the skull, as a few simplified shapes each.\n\nThe unmasked head of a Kaleesh, an alien reptile: the whole head is a long, lean wedge, with a low flat skull, a sloping brow and a very long muzzle that tapers steadily forward to a narrow tip, over a slim, shallow lower jaw. A broad, flat, faceted bony plate fills the whole space between and below the two eyes, level with the cheeks, and carries two long, narrow nostril slits that run up toward the eyes. Two large, wide-set, very light eyes with vertical slit pupils sit under a heavy arched brow and are the brightest part of the face. Two long pale tusks rise from the sides of the lower jaw and curve upward and outward, framing the mouth. Long, pointed, triangular, bat-like ear flaps stand at the sides. Matte skin with darker channels over the brow, temples and cheeks, bare over the whole skull. A weathered, serious, lifelike adult creature.\n\nFRONT VIEW, eyes toward the viewer: a narrow wedge-shaped face, wide at the brow and ears, narrowing downward along the long muzzle to a slender tip. The flat faceted plate with its two long slits lies between and below the eyes. The two tusks make a wide open U around the mouth, their tips much farther apart than their roots and reaching out past the sides of the muzzle.\n\nSIDE VIEW, an exact flat side profile looking right: one eye, one nostril slit, one ear flap, one tusk. The skull, brow and muzzle form one long tapering wedge, the muzzle as long as the rest of the skull. The narrow muzzle tip is the foremost point of the whole head. The near tusk rises from the mouth corner, set well back from the muzzle tip, and sits exactly in front of the far tusk, covering it completely.\n\nBACK VIEW, seen from behind: the back of the low skull and the two bat-like ear flaps, with the eyes and face plate hidden on the far side.\n\nIt is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: scales and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Both ear flaps and both tusks are rooted at the same place on the skull, at the same size and the same spacing, in the front, side and back views.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Kaleesh/Kaleesh_Head"
+ },
+ {
+  "id": "arteval_RSW_Yoda__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Yoda__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas, with the skull and face sized like a vanilla RimWorld head; soft light from the upper left.\n\nThe subject is an original individual: an elderly FEMALE of a long-eared, deeply aged humanlike alien species. She has a broad, flat face on a round skull, a slim tapered jaw, a small neat chin, a light, smooth brow with a few fine creases, soft shallow lines beside the mouth, a small flat nose and a wide mouth with fine, narrow lips. Her eyes are modest and softly hooded, a little open, each with a clear iris, pupil and white. Her expression is calm, gentle, serious and wise, with a relaxed brow and a relaxed mouth. Her features are finer and narrower than a male's. She reads as a lifelike, weathered, elderly adult woman of her species. A dense but delicate net of fine wrinkles covers the scalp and forehead. The scalp is bare, because hair is a separate layer.\n\nHer two ears are enormous, broad, thin, flat, leaf-shaped flaps with a wide base and a fine pointed tip, held almost level and sweeping out and slightly back. Each ear has a visible rim around its whole edge and a gently curved surface. Each ear is very long: measured sideways from its root to its tip, one ear is a little longer than the whole face is wide. The skull keeps its size and the ears take the extra width, with a clear margin of empty background between each ear tip and the canvas edge.\n\nBoth ears keep one shape, one size, one spacing, one root height and one tip height in the front, side and back views. Seen from the front, the eyes look toward the viewer and both broad ears spread to the sides. Seen from the side, the near ear shows as a broad thin leaf shape with its rim, sweeping back to a fine point. Seen from behind, the view shows the smooth rounded back of the skull and the backs of the same two broad, thin, flat, leaf-shaped ears: a gently convex surface, a visible rim, a soft central fold and a wide flat join to the side of the skull, with the same outline as in the front view and the tips at the same height as in the front view.\n\nA hand-painted oil illustration in the manner of vanilla RimWorld pawn art, realistic and painterly: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, soft painted edges and an even matte finish; value contrast carries the silhouette. It is a brushed gouache painting made of broad, flat, visible planes of paint. The eyes, lids, nose and lips are each a few simplified shapes, painted with the same broad brushstrokes and the same looseness as the back of the skull. Wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_5",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Yoda/Yoda_Female"
+ }
+]

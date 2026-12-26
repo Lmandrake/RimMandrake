@@ -342,8 +342,7 @@
     <defName>RSW_BodyAttachment_falleen</defName>
     <label>ridged spine</label>
     <description>Carriers of this gene grow pronounced, ridged spines.</description>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_RidgedSpine</iconPath>
-    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_RidgedSpine</iconPath>
     <displayOrderInCategory>785</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <renderNodeProperties>
@@ -2134,7 +2133,7 @@
     <descriptionHyperlinks>
       <HediffDef>RSW_GeneHediff_gandmask</HediffDef>
     </descriptionHyperlinks>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_GandMask</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_GandMask</iconPath>
     <displayOrderInCategory>801</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <modExtensions>
@@ -3470,8 +3469,7 @@
     <defName>RSW_Tail_hutt</defName>
     <label>slug tail</label>
     <description>Carriers of this gene grow huge, bulbous tails in place of legs. They aren't very dexterous.</description>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_TailFat</iconPath>
-    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_HuttTail</iconPath>
     <displayOrderInCategory>785</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <statOffsets>

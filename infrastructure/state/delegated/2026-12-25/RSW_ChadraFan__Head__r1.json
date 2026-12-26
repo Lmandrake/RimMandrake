@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 36.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4138264
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 91.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_ChadraFan__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'STYLE_CARTOON']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "5c384464247bc259f686cf7e8d651db5e77788a115d11a73a6853cce377a6eee",
+  "east.png": "4141beeb2bb42530c3bd8a6e01d657c3cdfad71c83d581735b7a163c45d655d7",
+  "north.png": "c7b849913a0f56658b93926966f3283163dda533071a804633d632c5cf6708c8",
+  "scale.png": "a809060f14623ad207b07534955fb6182a98cc0280a063dc4d011b61620155e5",
+  "facings.png": "72b569b80e5dde1fd4e4c27e3a6df189e437748d0b6f1045e0f7de4514e460c1"
+ },
+ "source_sha256": {
+  "south": "5c384464247bc259f686cf7e8d651db5e77788a115d11a73a6853cce377a6eee",
+  "east": "4141beeb2bb42530c3bd8a6e01d657c3cdfad71c83d581735b7a163c45d655d7",
+  "north": "c7b849913a0f56658b93926966f3283163dda533071a804633d632c5cf6708c8",
+  "scale": "a809060f14623ad207b07534955fb6182a98cc0280a063dc4d011b61620155e5"
+ }
+}

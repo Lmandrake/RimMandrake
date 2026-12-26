@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 28.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.41455320000000007
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 86.1
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Ugnaught__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_EAST_NOT_PROFILE', 'STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "0832dfaa0b1933d81274d1746726172e3293dd67890615f7c13deed358b1476b",
+  "east.png": "7e0fedbf4de8978c79fd15309262594c05856b007f8ac749d97762dd19158a65",
+  "north.png": "7acd14f5e3413e300d2f6343f3fc6e651310a0096fab249e3f16b31f2f1110e6",
+  "scale.png": "a3d4988c41b0610d5fc8300814dd3152c617b03d6565c27e958250d462eee751",
+  "facings.png": "ef856a8b0896a58deaf0424d78f70c7db185af28650089c6bb4e71da5480c251"
+ },
+ "source_sha256": {
+  "south": "0832dfaa0b1933d81274d1746726172e3293dd67890615f7c13deed358b1476b",
+  "east": "7e0fedbf4de8978c79fd15309262594c05856b007f8ac749d97762dd19158a65",
+  "north": "7acd14f5e3413e300d2f6343f3fc6e651310a0096fab249e3f16b31f2f1110e6",
+  "scale": "a3d4988c41b0610d5fc8300814dd3152c617b03d6565c27e958250d462eee751"
+ }
+}

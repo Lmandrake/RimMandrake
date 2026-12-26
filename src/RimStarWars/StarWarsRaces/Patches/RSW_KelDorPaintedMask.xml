@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- WRITTEN BY src/RimMandrake/Utils/art/species_heads_own.py wire. The painted Kel Dor head wears its mask, so the mask of the
+       mask hediff is not drawn a second time over it. The hediff keeps its protection, its item and its surgery. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/HediffDef[defName="RSW_GeneHediff_keldormask"]/renderNodeProperties</xpath>
+  </Operation>
+</Patch>

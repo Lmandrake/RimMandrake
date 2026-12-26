@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Falleen__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Falleen__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, with an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of detail and texture as the rest of the head. The head of a Falleen: a sleek, symmetrical, narrow, angular, near-human face with a straight nose, thin lips and high cheekbones; small ears close to the head. A low crest of raised, overlapping, scaled plates, darker than the smooth skin, forms one continuous dorsal column: it starts at the brow, runs up over the crown, and carries on all the way down the back of the skull to the base of the skull, level with the earlobes and just above the lower rounded edge. Seen from behind (rear view), this is a narrow central column of overlapping plates running straight down the middle of the skull from the crown to its lower edge, with smooth bare skin on both sides of it. Seen from the side, the same plates follow the whole back contour of the skull from the crown down to the skull base, ending at exactly the same height as in the rear view. Seen from the front, the crest rises from the brow over the top of the head. The scalp beside the crest is bare, because hair is a separate layer. A weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: scales and skin creases are a few loosely dabbed marks of varied size, gathered on the brow, the crown and down the central plate column, with wide areas of quiet brushed paint between them. The ears and the crest are rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view. A female: finer, narrower features.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Falleen/Falleen_Female"
+ }
+]

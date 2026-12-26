@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 29.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.446672
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 78.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Klatoonian__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'CANON_MISS']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ae8960175599f491db56126d83a19cfc47938c9d99cf7f36bdffc9bfb4b2f5c5",
+  "east.png": "3e092c8860addc2854941656a8d7b16b6cdab2d8e32bb9720b57ca110037a45b",
+  "north.png": "4cbd86e7f1201c964ff60094679e5162228f8c2a3cca92dcbee4a37868045fef",
+  "scale.png": "c0dfaab619283e4bb6185861f6f9217e83b91ca41fbf6310cae9a8ca8d423ca6",
+  "facings.png": "6e7888edf89becc7233fcbcc897d619cba9fbbeb73fc88db5d50d713e6dfa111"
+ },
+ "source_sha256": {
+  "south": "ae8960175599f491db56126d83a19cfc47938c9d99cf7f36bdffc9bfb4b2f5c5",
+  "east": "3e092c8860addc2854941656a8d7b16b6cdab2d8e32bb9720b57ca110037a45b",
+  "north": "4cbd86e7f1201c964ff60094679e5162228f8c2a3cca92dcbee4a37868045fef",
+  "scale": "c0dfaab619283e4bb6185861f6f9217e83b91ca41fbf6310cae9a8ca8d423ca6"
+ }
+}

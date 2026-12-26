@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 39.1,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4835904000000001
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 139.7
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Nautolan__Male",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['CANON_MISS', 'F_INCONSISTENT', 'STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "2ada396fab76a62646fcb1f1159f5d510003ab97e5dcbbe5df177ccfb0559e2a",
+  "east.png": "e47622efdbf0d9be925d677e58df2aa87fd1994fb7c13ce28984db4019823fcc",
+  "north.png": "618895244d7195ffd40728cfdf431bb7250ffc4c78c884a4485c517184a4981b",
+  "scale.png": "7bb75507d5c4a80741c858e5989966713638615dcf9834872b6130d5023fc5f8",
+  "facings.png": "dcc010be1156593f2bc87c6be78b2efb5c34127dab75ea5acbea8448e38d6b5d"
+ },
+ "source_sha256": {
+  "south": "2ada396fab76a62646fcb1f1159f5d510003ab97e5dcbbe5df177ccfb0559e2a",
+  "east": "e47622efdbf0d9be925d677e58df2aa87fd1994fb7c13ce28984db4019823fcc",
+  "north": "618895244d7195ffd40728cfdf431bb7250ffc4c78c884a4485c517184a4981b",
+  "scale": "7bb75507d5c4a80741c858e5989966713638615dcf9834872b6130d5023fc5f8"
+ }
+}

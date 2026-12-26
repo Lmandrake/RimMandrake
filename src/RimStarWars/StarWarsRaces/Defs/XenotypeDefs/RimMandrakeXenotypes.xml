@@ -251,14 +251,16 @@
     <defName>RSW_RimMandrakeChadraFan</defName>
     <label>Chadra-Fan</label>
     <description>The Chadra-Fan was a sentient species of meter-tall, rodent-like humanoids from the Outer Rim world of Chad. They had large ears, and flat noses with four nostrils. Canon gives the Chadra-Fan a height of one meter but no lifespan; the small frame follows the Jawa and Ewok, both documented at one meter and 30 kilograms, and the shortened lifespan is a game choice with no canon figure.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon7</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_ChadraFan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <combatPowerFactor>0.6000000238418579</combatPowerFactor>
     <nameMaker>RSW_KoTOR_NamerChadraFan</nameMaker>
     <genes>
-      <li>RSW_Nose_SmallPig</li>
+      <li>Ears_Human</li>
+      <li>RSW_FurOwnHead</li>
+      <li>RSW_ChadraFanHead</li>
       <li>RSW_BodySizeGene_smaller</li>
       <li>RSW_lifespan_half</li>
       <li>Turn_Gene_Uncertain</li>
@@ -278,9 +280,7 @@
       <li>Hair_DarkBrown</li>
       <li>Hair_DarkReddish</li>
       <li>Hair_MidBlack</li>
-      <li>Outland_Ears_Fleef</li>
       <li>DarkVision</li>
-      <li>Furskin</li>
       <li>Outland_AcceleratedMaturation</li>
       <li>AptitudePoor_Shooting</li>
       <li>AptitudePoor_Melee</li>
@@ -595,16 +595,15 @@
     <defName>RSW_RimMandrakeFeeorin</defName>
     <label>Feeorin</label>
     <description>The average Feeorin had thick tendrils hanging from the backs of their heads and much smaller and thinner ones hanging from their face.They could live up to 400 years and due to a unique metabolism grew stronger with age rather than weaker.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon1</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Feeorin</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerFeeorin</nameMaker>
     <chanceToUseNameMaker>0</chanceToUseNameMaker>
     <genes>
-      <li>RSW_FacialRidges_bumpy</li>
-      <li>RSW_Headbone_nautolan</li>
-      <li>RSW_Beard_chintendril</li>
+      <li>Ears_Human</li>
+      <li>RSW_FeeorinHead</li>
       <li>RSW_BodySizeGene_bigger</li>
       <li>RSW_lifespan_quad</li>
       <li>Turn_Gene_TraitGrandeur</li>
@@ -612,14 +611,10 @@
       <li>Outland_EggLayer</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Jaw_Heavy</li>
       <li>Body_Hulk</li>
       <li>Skin_Blue</li>
       <li>Skin_Purple</li>
       <li>RSW_Skin_Turquoise</li>
-      <li>Eyes_Red</li>
-      <li>Outland_Eye_Orange</li>
-      <li>Outland_Eye_Yellow</li>
       <li>Outland_ThickSkin</li>
       <li>AptitudePoor_Plants</li>
       <li>AptitudePoor_Medicine</li>
@@ -1027,21 +1022,19 @@
     <defName>RSW_RimMandrakeKelDor</defName>
     <label>Kel Dor</label>
     <description>Kel Dor are a tall, orange-skinned species from the world of Dorin, whose atmosphere is toxic to nearly everyone else -- and whose own antiox breath mask and dark goggles are just as necessary once they leave it. Steady and disciplined by temperament, more than a few have found their way into the Jedi Order.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon5</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_KelDor</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerKelDor</nameMaker>
     <genes>
-      <li>RSW_Ears_weirdflap</li>
-      <li>RSW_FacialRidges_bumpy</li>
-      <li>RSW_Mouth_sus</li>
+      <li>Ears_Human</li>
+      <li>RSW_KelDorHead</li>
       <li>RSW_HeadAttachment_keldormask</li>
       <li>RSW_BodySizeGene_big</li>
       <li>Turn_Gene_MeditationNeed</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Head_Gaunt</li>
       <li>RSW_Skin_PaleOrange</li>
       <li>Hands_Pig</li>
       <li>Turn_Gene_FrailDigestion</li>
@@ -1056,25 +1049,22 @@
     <defName>RSW_RimMandrakeKlatoonian</defName>
     <label>Klatoonian</label>
     <description>Klatooinians possessed a strong build, which made them useful laborers. Klatooinians' skin color ranged from green to brown, and they had green blood. Their natural habitat was a desert or wasteland. They were distinguishable through their prominent brows and visible teeth.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon9</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Klatoonian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <combatPowerFactor>1.2000000476837158</combatPowerFactor>
     <nameMaker>RSW_KoTOR_NamerKlatoonian</nameMaker>
     <genes>
-      <li>RSW_FacialRidges_bumpy</li>
+      <li>Ears_Human</li>
+      <li>RSW_KlatoonianHead</li>
       <li>RSW_statgene_compliant</li>
-      <li>RSW_Face_jowls</li>
-      <li>RSW_Nose_Dog</li>
       <li>MaxTemp_SmallIncrease</li>
       <li>MeleeDamage_Strong</li>
       <li>Outland_EggLayer</li>
       <li>Outland_DeceleratedPregnancy</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Brow_Heavy</li>
-      <li>Jaw_Heavy</li>
       <li>Body_Hulk</li>
       <li>Outland_Skin_PaleBrown</li>
       <li>RSW_Skin_PaleOrange</li>
@@ -1304,14 +1294,14 @@
     <defName>RSW_RimMandrakeNautolan</defName>
     <label>Nautolan</label>
     <description>Nautolans were amphibious, capable of breathing both air and water. They were known to be capable of surviving in extreme environments. Their skin could be green, blue, gray, purple, orange, or yellow, with red or green blood. One of their most notable features were their large, dark eyes, which were a product of evolution; through these eyes, they could spot details in lightless oceans.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon1</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Nautolan</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerNautolan</nameMaker>
     <genes>
-      <li>RSW_Headbone_nautolan</li>
-      <li>RSW_Eyes_Big</li>
+      <li>Ears_Human</li>
+      <li>RSW_NautolanHead</li>
       <li>MinTemp_SmallIncrease</li>
       <li>MaxTemp_SmallDecrease</li>
       <li>Turn_Gene_Duelist</li>
@@ -1319,7 +1309,6 @@
       <li>Outland_DeceleratedPregnancy</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Outland_SvelteHead</li>
       <li>Body_Standard</li>
       <li>Outland_Skin_PaleOrange</li>
       <li>Outland_Skin_PaleSage</li>
@@ -1732,21 +1721,20 @@
     <defName>RSW_RimMandrakeSnivvian</defName>
     <label>Snivvian</label>
     <description>Snivvians were mammalian humanoids distinguishable by their large nostrils and their protruding lower jaws, with two small tusks. Their hair color varied between brown and black, but they possessed a larger variation of skin and eye colors.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon1</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Snivvian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerSnivvian</nameMaker>
     <genes>
-      <li>RSW_Face_tusks</li>
+      <li>Ears_Human</li>
+      <li>RSW_SnivvianHead</li>
       <li>RSW_BodySizeGene_small</li>
       <li>MinTemp_SmallDecrease</li>
       <li>Beauty_Ugly</li>
       <li>Turn_Gene_LowBeautyStandard</li>
       <li>Hair_ShortOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Nose_Pig</li>
-      <li>Jaw_Heavy</li>
       <li>Hair_DarkBrown</li>
       <li>Hair_DarkSaturatedReddish</li>
       <li>Hair_DarkReddish</li>
@@ -2002,22 +1990,21 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeUgnaught</defName>
     <label>Ugnaught</label>
     <description>Ugnaughts are a short, porcine humanoid species from Gentes, considered among the hardest-working tradesmen in the galaxy and prized wherever machinery needs tending. Long-lived and tenacious, they have served -- and outlasted -- masters from gas-mine overseers to Imperial garrisons.</description>
-    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon9</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ugnaught</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerUgnaught</nameMaker>
     <genes>
+      <li>Ears_Human</li>
+      <li>RSW_UgnaughtHead</li>
       <li>RSW_statgene_compliant</li>
       <li>RSW_Beard_Chops</li>
-      <li>RSW_Face_jowls</li>
-      <li>RSW_Nose_SmallPig</li>
       <li>RSW_BodySizeGene_smaller</li>
       <li>RSW_Skin_DullPink</li>
       <li>Turn_Gene_Certain</li>
       <li>Hair_ShortOnly</li>
       <li>Beard_Always</li>
-      <li>Jaw_Heavy</li>
       <li>Body_Hulk</li>
       <li>Hair_SnowWhite</li>
       <li>Turn_Gene_MotivationHigh</li>

@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Chagrian__Male_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Chagrian__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. Below the jawline and skull base the background is empty and transparent, and the two long side lobe tips are the only forms that hang down into it (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, just as loose and textured as the rest of the head.\n\nThe head of a Chagrian: an elongated, smooth, hairless, domed skull; a near-human face with a flat nose and a wide mouth. From each side of the head, over the ear, a thick, fleshy lobe of the same skin hangs down, mottled with paler patches. Each side lobe narrows into a LONG, tapering, pointed tip that hangs straight down well past the chin, reaching below the jaw line by about a third of the height of the head from crown to chin. Each tip has two clearly separate tones: a broad band of solid dark grey wraps the root of the tip, where the mottled light lobe narrows, and below that band the grey shades smoothly lighter to a near-white point. The order of values down each lobe reads at a glance, even at small size: light mottled lobe, then dark grey band, then pale point. Both tips have the same length, the same dark root band and the same pale point in the front view, the side view and the rear view seen from behind.\n\nA male: a broader jaw and heavier brow. This male has two tall, upright, dark, slightly curved horns that rise from the top of the skull, the tallest part of the silhouette. A weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: pebbles and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every horn and lobe is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Chagrian/Chagrian_Male"
+ },
+ {
+  "id": "arteval_RSW_Iridonian__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Iridonian__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of an Iridonian Zabrak: an entirely human face with human eyes, nose, ears and mouth, and a bare scalp. Fine, thin, symmetrical dark tattoo lines mark the chin and lower cheeks.\n\nTHE HORN CROWN: exactly eight short, blunt, pale horns, stumpy cones rooted in the skull, clearly lighter than the skin, arranged as four on each side in mirrored pairs. The front pair sits on the upper forehead, the second pair at the upper front corners of the skull, the third pair high on the sides of the crown, and the fourth and lowest pair at the temples just above the ears. On each side the four horns form one arc from the brow over the temple to the crown. The back of the skull behind this arc is smooth, bare, rounded skin.\n\nSAME HEAD IN EVERY VIEW: each horn and each ear keeps the same root on the skull, the same size and the same spacing. Front view, eyes toward the viewer: four horns on the left and four on the right, the lowest pair at the sides just above the ears. Side view, seen in profile: the four horns of the near side, all on the front and upper part of the head, the lowest one at the temple just above the ear; the whole rear outline of the skull, from the crown down to its rounded base, is one smooth, bare, unbroken curve. Rear view, seen from behind: the back of the head, with the same four pairs standing around the top and upper sides, and the centre and lower back of the skull smooth and bare.\n\nA weathered, serious, lifelike adult with the proportions of a grown woman: finer, narrower features. A brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: skin texture is a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Iridonian/Iridonian_Female"
+ }
+]

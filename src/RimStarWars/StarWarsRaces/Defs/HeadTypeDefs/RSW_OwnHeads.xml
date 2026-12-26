@@ -8,4 +8,62 @@
       <li>RSW_RodianHead</li>
     </requiredGenes>
   </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Nautolan_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Nautolan/Nautolan_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_NautolanHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Nautolan_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Nautolan/Nautolan_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_NautolanHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_KelDor_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/KelDor/KelDor_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_KelDorHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Klatoonian_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Klatoonian/Klatoonian_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_KlatoonianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Ugnaught_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Ugnaught/Ugnaught_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_UgnaughtHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_ChadraFan_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/ChadraFan/ChadraFan_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_ChadraFanHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Snivvian_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Snivvian/Snivvian_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_SnivvianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Feeorin_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Feeorin/Feeorin_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_FeeorinHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
 </Defs>

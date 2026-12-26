@@ -20,4 +20,138 @@
       </wholeNameSymbols>
     </symbolPack>
   </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_NautolanHead</defName>
+    <label>nautolan head</label>
+    <description>Carriers of this gene have the Nautolan racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_NautolanHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Nautolan_OwnHead_Male</li>
+      <li>RSW_Nautolan_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>nautolan</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_KelDorHead</defName>
+    <label>kel dor head</label>
+    <description>Carriers of this gene have the Kel Dor racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KelDorHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_KelDor_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>kel dor</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_KlatoonianHead</defName>
+    <label>klatoonian head</label>
+    <description>Carriers of this gene have the Klatoonian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KlatoonianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Klatoonian_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>klatoonian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_UgnaughtHead</defName>
+    <label>ugnaught head</label>
+    <description>Carriers of this gene have the Ugnaught racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_UgnaughtHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Ugnaught_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>ugnaught</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_ChadraFanHead</defName>
+    <label>chadra-fan head</label>
+    <description>Carriers of this gene have the Chadra-Fan racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_ChadraFanHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_ChadraFan_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>chadra-fan</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_SnivvianHead</defName>
+    <label>snivvian head</label>
+    <description>Carriers of this gene have the Snivvian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_SnivvianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Snivvian_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>snivvian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_FeeorinHead</defName>
+    <label>feeorin head</label>
+    <description>Carriers of this gene have the Feeorin racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_FeeorinHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Feeorin_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>feeorin</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
 </Defs>

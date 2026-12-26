@@ -1,0 +1,40 @@
+[
+ {
+  "id": "arteval_RSW_Devaronian__Female_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Devaronian__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted purely in neutral greyscale values, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even, fully matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the handling of the rest of the head. The head of a Devaronian: a lean, sharp, near-human face with narrow arched brows, high cheekbones, and tall pointed ears that stand out from the skull. A weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: skin texture is a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. A female: finer, narrower features. Her forehead and crown are smoothly rounded and her scalp is bare, because hair is a separate layer. Light freckles dust her cheeks.\n\nOn her forehead are six low, flat, matte spots of darker skin, lying perfectly flush with the brow like natural pigment or birthmarks. Each spot is a single soft dab of mid-dark grey paint, evenly toned, with softly blended edges that melt into the surrounding skin. They form a loose, narrow cluster of three pairs with slightly uneven, organic spacing and slightly varied size. The cluster is anchored on the front of the forehead, on the midline, above and between the inner ends of the eyebrows.\n\nThe ears and forehead spots keep the same places on the skull, the same size and the same spacing in the front, side and back views, as one solid head turning. Front view, eyes toward the viewer: all six spots sit inside the narrow central strip of the forehead, with clear skin above the arches and outer halves of both brows. Side view, in profile: the same cluster turns with the skull, so the near-side three spots show, foreshortened into narrow ovals, hugging the front profile contour of the forehead above the inner brow; the skin from there back over the brow arch, outer brow and temple is clear. Rear view, seen from behind: the smooth back of the bare skull and the backs of the two ears, with the face and forehead turned away out of sight.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Devaronian/Devaronian_Female"
+ },
+ {
+  "id": "arteval_RSW_Weequay__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Weequay__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes and the same coarseness as the skull, as a few simplified shapes each. The head of a Weequay: human in build, with a bald, high, domed skull; the whole face and skull covered with deep vertical and radial furrows like cracked dry mud; small, dark, deep-set eyes under a heavy creased brow; a short, broad, flattened nose; a wide, thin, downturned mouth.\n\nTOPKNOT: one thick, coarse, dark topknot, rooted at the exact centre of the back of the skull, hanging down as a single tail to beside the jaw. Its root, size and length are the same in every view. Front view, eyes toward the viewer: the knot and its root sit fully hidden behind the skull, the dome of the head is bare and clean on both sides at ear height and above, and only the lower length of the tail comes into view, low beside the jaw on the left side of the picture. Side view, in profile: the knot sits at the rear of the skull and the tail hangs behind the jaw. Rear view, seen from behind: the knot sits in the middle of the back of the skull and the tail hangs straight down the centre.\n\nJAW NODULES: small blunt nodules in one short row along the lower jawline only, running from the chin back to the corner of the jaw. The lower rear of the skull is furrowed skin. Rear view, seen from behind: the lower back of the skull, on both sides of the hanging tail and all the way across to the outer edges, is furrowed skin ending in a clean, soft rounded lower edge.\n\nA weathered, serious, lifelike adult creature with mature proportions. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: the furrows and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every feature is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Weequay/Weequay_Head"
+ }
+]

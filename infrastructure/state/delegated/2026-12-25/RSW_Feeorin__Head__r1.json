@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 40.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.48761840000000006
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 245.3
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Feeorin__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['F_INCONSISTENT', 'STYLE_OFF']; polish ['HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "ee95134fcf6470b102e6402f2d1ce9728810805a3a10655a9b36ea6c31b229aa",
+  "east.png": "a62aaac83c082390e36b886e6e41af8a297e8d8878babc4a278224331c3b39fd",
+  "north.png": "020c4c47607996a3c923aa0f42a217053e2d8422a36ef81a487bdd8d06946248",
+  "scale.png": "dcf76c1e2da4a77897b2e2f1d5a8c128801460ac8860ca82282a872bec64c631",
+  "facings.png": "6a6a28821403520662b3eefb1dd812cdd47321c3c9b508473aef66991dda1f87"
+ },
+ "source_sha256": {
+  "south": "ee95134fcf6470b102e6402f2d1ce9728810805a3a10655a9b36ea6c31b229aa",
+  "east": "a62aaac83c082390e36b886e6e41af8a297e8d8878babc4a278224331c3b39fd",
+  "north": "020c4c47607996a3c923aa0f42a217053e2d8422a36ef81a487bdd8d06946248",
+  "scale": "dcf76c1e2da4a77897b2e2f1d5a8c128801460ac8860ca82282a872bec64c631"
+ }
+}

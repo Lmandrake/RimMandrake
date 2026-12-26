@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Ewok__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Ewok__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the head on its own, covered in its own fur, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background. Painted entirely in neutral greyscale values, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nThe subject is the head of an adult Ewok: wide, round and thickly furred, with small round ears set high and wide, and a very short blunt muzzle. It is a calm, watchful, weathered, lifelike adult creature. The head is plain, dressed only in its own fur.\n\nValue plan, readable at a glance and at small size, in three clear steps. First, the long shaggy coat on the crown, forehead, brow, cheeks, sides of the head, jaw, chin and ears is a distinctly MID GREY, halfway between white and black, with soft lighter and darker strokes that show the direction of the fur. Second, a near-white patch of very short, smooth fur covers the muzzle round the nose and mouth, as one clearly shaped area, and a wide near-white ring of short fur circles each eye on all sides, above as well as below. These pale areas are much lighter than the coat around them. Third, the eyes and the button nose are near-black.\n\nThe face is relaxed and neutral. The forehead and brow are smooth and level, sitting well above the eyes. Each eye is small, dark, wet and fully open, a complete circle with a tiny soft catchlight, centred in its pale ring. The small dark button nose sits on the pale muzzle. The small closed mouth is a short, level, straight line, its corners at the same height as its middle.\n\nA hand-painted gouache illustration in the manner of vanilla RimWorld pawn art: broad, flat, visible planes of matte paint with soft brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges; value contrast carries the silhouette and the face. The eyes, nose, muzzle and mouth are a few simple shapes each, painted as loosely as the back of the skull. The fur is a few loosely dabbed tufts of varied size, gathered on the crown, ears and outer cheeks, with wide areas of quiet brushed paint between them.\n\nThe ears are rooted at the same place on the skull, at the same size and spacing, in the front, side and rear views, and the coat is the same mid grey in all three. Front view: eyes toward the viewer, both pale eye rings and the pale muzzle patch in clear view. Side view: the profile shows the short blunt pale muzzle, the whole round dark eye in its pale ring, the level brow and the level mouth. Rear view, seen from behind: the back of the skull and the backs of the ears, evenly covered in mid-grey shaggy fur.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, DESC_MISS, CANON_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1658_6",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Ewok/Ewok_Head"
+ }
+]

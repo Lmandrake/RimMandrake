@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Gamorrean__Head_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Gamorrean__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the rest of the head in coarseness and texture.\n\nThe bare-headed Gamorrean: a massive, broad, heavy-jowled boar-like head on which the snout rules the face: large, blunt, upturned and stubby, with two big nostrils in its flat front; two pale tusks that curve up from the lower jaw past the sides of the snout; small, deep-set dark eyes under a heavy overhanging brow; short ears that stand out at the sides; warty, hairless, matte leathery skin, clearly paler round the snout and under the jaw than on the crown and cheeks.\n\nTHE CROWN is a signature shape: the top of the skull is a broad, flat table, its outline running wide and level. Two very short blunt horns stand at the two sides of this flat top. A low, thick ridge of folded leather lies across the flat crown, joining the base of one horn to the base of the other, with a light top edge and a soft mid-grey shadow along its base so that it reads clearly at small size.\n\nFRONT VIEW: the face toward the viewer, both nostrils facing forward, and the ridge a raised bar across the flat top from horn to horn.\n\nSIDE VIEW: a strict, flat side profile facing right. The flat front of the snout points to the right and is seen edge-on, forming a blunt upturned end of the silhouette with a single nostril notched into its rim. The near horn stands directly in front of the far horn and covers it, so one horn shows, with one eye, one ear and the near tusk. The crown line is level, with the ridge showing as a thick raised hump at the foot of the horn.\n\nBACK VIEW: the rear of the head, seen from behind: the back of the broad skull, the backs of both ears, both horns, and the same ridge running from horn to horn across the flat top.\n\nA weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: warts and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. The horns, ridge and ears are rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_EAST_NOT_PROFILE; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1646_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Gamorrean/Gamorrean_Head"
+ }
+]
