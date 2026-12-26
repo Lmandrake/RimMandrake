@@ -314,6 +314,11 @@ def case_dry_parity():
         DJ.requeue(art, 40, 10, True, journal=lambda: 0)
     check("would requeue dregen_RM_X_c_v1" in buf.getvalue() and (art / "failed" / "dregen_RM_X_c_v1.json").is_file(),
           "4 the dry run lists a rate-limited job and moves nothing", buf.getvalue())
+    with contextlib.redirect_stdout(io.StringIO()):
+        DJ.requeue(art, 40, 10, False, journal=lambda: 0)
+    check((art / "pending" / "dregen_RM_X_c_v1.json").is_file() and not (art / "failed" / "dregen_RM_X_c_v1.json").exists(),
+          "4b the real run moves the listed job from failed/ to pending/",
+          [str(p.relative_to(art)) for p in art.rglob("*.json")])
 
 
 def case_submit_partial_facings():
