@@ -12,9 +12,6 @@
        animal produces generation warnings and cannot defend itself); 2 power is
        nothing.
 
-       ⚠️ ART OWED. texPath points at the vanilla megascarab body as a stand-in so
-       nothing renders magenta. Nobody has drawn a brain worm yet.
-
        🔴 canBecomeShambler is false, explicitly. AnimalThingBase defaults it to
        true, which would let Anomaly raise a dead worm as a shambler — a corpse
        walking. The owner banned corpse-walking in this mod permanently
@@ -102,9 +99,8 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RSW_BrainWorm/RSW_BrainWorm</texPath>
           <drawSize>0.55</drawSize>
-          <color>(206,200,178)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>

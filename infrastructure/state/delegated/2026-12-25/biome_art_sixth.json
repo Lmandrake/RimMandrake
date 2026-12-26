@@ -1,0 +1,272 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (sixth)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "RM_Skivvik_east",
+   "row": "RM_Skivvik",
+   "picture": "RM_Skivvik",
+   "sha256": "842bb461c1b9c470431d344bd62ddf6e74c0c8f75d24eeeaa2efe67ad9642ffa",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a low, flat greyish leech—with four narrow flaps and a single lopsided glowing orange eye in south—while the north view is a much taller top-down ray shape with two broad triangular wings and a sliver of an orange eye at the top right.",
+   "redo_brief": "Draw all three views from the same low angle at matching height and proportions, with one consistent pair of thin side wing flaps, symmetrical eyes shown in the east and south views, and a low rear-facing north view showing only its rounded back and tail.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Skivvik_south",
+   "row": "RM_Skivvik",
+   "picture": "RM_Skivvik",
+   "sha256": "1f89614ef8256c30bd969ff64a8a1c1a0575188bfc662a12331eb5992ad7fd48",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a low, flat greyish leech—with four narrow flaps and a single lopsided glowing orange eye in south—while the north view is a much taller top-down ray shape with two broad triangular wings and a sliver of an orange eye at the top right.",
+   "redo_brief": "Draw all three views from the same low angle at matching height and proportions, with one consistent pair of thin side wing flaps, symmetrical eyes shown in the east and south views, and a low rear-facing north view showing only its rounded back and tail.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Skivvik_north",
+   "row": "RM_Skivvik",
+   "picture": "RM_Skivvik",
+   "sha256": "d4c9d8b1a748a9e5350d2e560f48f1262af7932c2652f295e1e875ee70bc4ecf",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a low, flat greyish leech—with four narrow flaps and a single lopsided glowing orange eye in south—while the north view is a much taller top-down ray shape with two broad triangular wings and a sliver of an orange eye at the top right.",
+   "redo_brief": "Draw all three views from the same low angle at matching height and proportions, with one consistent pair of thin side wing flaps, symmetrical eyes shown in the east and south views, and a low rear-facing north view showing only its rounded back and tail.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Rattagh_east",
+   "row": "RM_Rattagh",
+   "picture": "RM_Rattagh",
+   "sha256": "bd5e3f0117757402cfa91448c33742c1abf6fb0fd7b73a48d6ce702230e465dc",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views show the same painterly, heavy brown-and-rust bristle-backed rodent with a scaly tail, clearly readable at small size and consistent in orientation, size, and colours.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Rattagh_south",
+   "row": "RM_Rattagh",
+   "picture": "RM_Rattagh",
+   "sha256": "da9bb4aa2002c18aaa8fe4fa8d90a095a62a4561d5a519897592d7e6f8001c6d",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views show the same painterly, heavy brown-and-rust bristle-backed rodent with a scaly tail, clearly readable at small size and consistent in orientation, size, and colours.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Rattagh_north",
+   "row": "RM_Rattagh",
+   "picture": "RM_Rattagh",
+   "sha256": "b2b8b87c986cfa6d5a58dc89a606aac75d1655939af944513a42443cbbbca958",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views show the same painterly, heavy brown-and-rust bristle-backed rodent with a scaly tail, clearly readable at small size and consistent in orientation, size, and colours.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Gorrud_east",
+   "row": "RM_Gorrud",
+   "picture": "RM_Gorrud",
+   "sha256": "24348be37a49733dde3b1b7965fdd7517538da9af26ee576717c7264af79370a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently depict the same lean, dark-grey scarred predatory rodent with an elongated snout and large yellow fangs, reading clearly at small size with matching proportions and proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Gorrud_south",
+   "row": "RM_Gorrud",
+   "picture": "RM_Gorrud",
+   "sha256": "64fc73fbb5b9f4936c9683b6a2460b891fb7e7b28d83f78810965a82581b4151",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently depict the same lean, dark-grey scarred predatory rodent with an elongated snout and large yellow fangs, reading clearly at small size with matching proportions and proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Gorrud_north",
+   "row": "RM_Gorrud",
+   "picture": "RM_Gorrud",
+   "sha256": "4a751944835ff3c80e32a8c012e59c3ad732a7cbf12cab98be7b136f73891612",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently depict the same lean, dark-grey scarred predatory rodent with an elongated snout and large yellow fangs, reading clearly at small size with matching proportions and proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Fethrik_east",
+   "row": "RM_Fethrik",
+   "picture": "RM_Fethrik",
+   "sha256": "2657feae8a75614b23c84863d292124cb1ec164ae8e6e065f7b0f874c0fa9db4",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently show the same large, painterly hard-shelled amber-and-brown mite with glowing orange chemfuel sacs under its carapace and segmented legs, reading boldly at small size with proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Fethrik_south",
+   "row": "RM_Fethrik",
+   "picture": "RM_Fethrik",
+   "sha256": "d22d2120c2702d3d24f3fd110c3acd41a8970aec34ddf99a51381acd422a6506",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently show the same large, painterly hard-shelled amber-and-brown mite with glowing orange chemfuel sacs under its carapace and segmented legs, reading boldly at small size with proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "RM_Fethrik_north",
+   "row": "RM_Fethrik",
+   "picture": "RM_Fethrik",
+   "sha256": "4ecea7ac1f04e26192e44a010d82abc6f2625475ff1fd3b707a5d3c7797e63f5",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "All three views consistently show the same large, painterly hard-shelled amber-and-brown mite with glowing orange chemfuel sacs under its carapace and segmented legs, reading boldly at small size with proper side, front, and rear orientations.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dessic_boarwolf_dessicated_v1",
+   "row": "dessic_boarwolf_dessicated_v1",
+   "picture": "RSW_Boarwolf",
+   "sha256": "a5aad1919ed5fd9272ebc5729fb1207c5df34fdaa5b4bf2bb33a8fafb7fe9122",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side view of a desiccated boar-wolf corpse with exposed skull, tusks, ribcage, and tattered dark bristly hide crouched low to the ground, reading clearly against the background at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_Jerba_DessicatedDromedary_v1_east",
+   "row": "dregen_RSW_Jerba_DessicatedDromedary_v1",
+   "picture": "RSW_Jerba",
+   "sha256": "bed7a7414db607ee6ec691ed6f393f20c7b4a97619031902012ea884cb60add4",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side view of a collapsed, dried corpse of a shaggy long-haired brown horned pack animal with sunken ribs, folded hoofed legs, and a long bushy tail, reading cleanly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "rsw_zakkro_dessicated_v1",
+   "row": "rsw_zakkro_dessicated_v1",
+   "picture": "RSW_Zakkro",
+   "sha256": "492ec62df8fdba5c05e49d31320a691f64dea5c60bb11008f248db45b96d569b",
+   "verdict": "REDO",
+   "violated": "C1",
+   "seen": "A desiccated pale shaggy four-legged beast with a round toothed mouth and exposed spine is drawn from a top-down downward-facing view with crisp dark drawn outlines rather than in side profile.",
+   "redo_brief": "Draw the dried pale zakkro corpse in side profile facing right, showing its shaggy hide, exposed ribs, bony legs, and round toothed mouth in a painterly style with soft natural edges.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RUT_Vhessk_DessicatedThrumbo_v1_east",
+   "row": "dregen_RUT_Vhessk_DessicatedThrumbo_v1",
+   "picture": "RUT_Vhessk",
+   "sha256": "892ca76abe1506f4bc438a020820566911e5a0ef818eda95737ecd8d93d66617",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated corpse of a many-legged beast facing right shows shriveled reddish-brown hide over exposed ribs, a fanged skull, bony legs, and three veined yellowish fuel blisters along its back.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Hurrok_a",
+   "row": "phfix_RUT_Hurrok_a",
+   "picture": "RUT_Hurrok",
+   "sha256": "9ca9184b7b9de89a45d5c49b889197f0703879911d47cb69ee28106accc8bb2f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly freshly caught armoured sand fish faces left with overlapping rusty-brown dorsal plates, a fleshy ribbed underside, a circular bristled burrowing mouth, and a small fan-shaped tail fin.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Hurrok_b",
+   "row": "phfix_RUT_Hurrok_b",
+   "picture": "RUT_Hurrok",
+   "sha256": "3cf01212906f8bd1c30e99a82b4a8d2a2829e33f67b3c367bf8842eebe104235",
+   "verdict": "REDO",
+   "violated": "E4",
+   "seen": "An arched tubular worm-like creature with overlapping dark brown dorsal armor plates, a wrinkled pale greenish belly, and a round toothed mouth tapers off behind without any fins or fish-like body shape.",
+   "redo_brief": "Draw a freshly caught armoured burrowing sand fish in a painterly style with overlapping dark dorsal plates, a plump tapered fish body, a burrowing mouth, and a visible tail fin.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Tubbik_a",
+   "row": "phfix_RUT_Tubbik_a",
+   "picture": "RUT_Tubbik",
+   "sha256": "565c25efdd79fc5ad13d44ff79857a9e449ab3f0d50381c8cd4bfb6ac1429b34",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly freshly caught round sand puffer faces left with a mottled olive-brown back, a large pale translucent veined belly, small fins, a dark eye, and an open round mouth.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Tubbik_b",
+   "row": "phfix_RUT_Tubbik_b",
+   "picture": "RUT_Tubbik",
+   "sha256": "a5373830609d54cb82ee210ec14968b9077a274ae0322142c9f213138e14880b",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly freshly caught round sand puffer faces right with a spotted sandy-brown back, a large inflated pale belly, a curving forked tail fin, small side fins, a dark eye, and a puckered mouth.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Vhessa_a",
+   "row": "phfix_RUT_Vhessa_a",
+   "picture": "RUT_Vhessa",
+   "sha256": "d74e731f4fa543551350d96946c53da3555be61011823bf783c05adb3114f3c7",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly pale cream-and-lavender-speckled squid with a pointed mantle and many curling arms spreading outward, reading cleanly against the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Vhessa_b",
+   "row": "phfix_RUT_Vhessa_b",
+   "picture": "RUT_Vhessa",
+   "sha256": "7b9ab7f29d39a2eb6b2ca1b3e2de809859c8cef495a8565b1def6c900fa2dae0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly pale sand squid with a speckled pointed mantle and spreading sucker-lined tentacles, whole inside the frame and clearly distinct from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Zhurr_a",
+   "row": "phfix_RUT_Zhurr_a",
+   "picture": "RUT_Zhurr",
+   "sha256": "262a4f2a60add2bf793017988fa79ee078944e32da84ce64d4ae5927614423de",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly earthy brown mudfish in left-facing side profile with bold pale cream vertical bands and sturdy fins, clearly readable at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "phfix_RUT_Zhurr_b",
+   "row": "phfix_RUT_Zhurr_b",
+   "picture": "RUT_Zhurr",
+   "sha256": "267299b7482c2ccf7e769d07c4ec9e0a155744f82c11339ddea568302a28fd38",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly curved sandy-tan and brown mudfish viewed from an angled top-down perspective with plated earthy textures, broad fins, and clear separation from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

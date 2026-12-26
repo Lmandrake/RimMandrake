@@ -16,13 +16,8 @@
   nameable is the GOAL here, not a defect. That section's corollary is exactly this
   case: an iconic creature missing from the game is an opportunity to build it.
 
-  ART — reused, not generated (owner's instruction). texPath points at
-  `swanimals/Bantha/Bantha`, the UNWOOLED bantha sprite already absorbed into this
-  mod under MLIE_FAUNA_ABSORPTION_1 (from Star Wars Animal Collection). RSW_Bantha
-  itself uses the WOOLED `BanthaW` set in dark browns, so the two do not collide on
-  screen: the jerba is the small, pale, short-haired one at roughly a third of the
-  bantha's draw size. `BanthaPack_*` carries the loaded-pack render, so the pack
-  animal reads correctly too. No new PNG was made and none is needed.
+  ART: its own set (canonregen_rsw_jerba_v1), after the user's note of 2026-09-13: "Definitely shaggy, huge mouth, long ears.
+  Confirmed. NOT the Bantha picture (#1)." JerbaPack_* is the same animal with its load.
 
   Jerba is Legends-thin, so the numbers are ours: sized between a vanilla dromedary
   and a muffalo, milkable like the bantha it herds with, a proper pack animal, and
@@ -179,7 +174,7 @@
       <li>
         <label>jerba kid</label>
         <bodyGraphicData>
-          <texPath>swanimals/Bantha/Bantha</texPath>
+          <texPath>swanimals/Jerba/Jerba</texPath>
           <drawSize>0.7</drawSize>
           <shadowData>
             <volume>(0.25, 0.2, 0.2)</volume>
@@ -187,13 +182,13 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>swanimals/Jerba/Dessicated_Jerba</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>swanimals/Bantha/Bantha</texPath>
+          <texPath>swanimals/Jerba/Jerba</texPath>
           <drawSize>0.95</drawSize>
           <shadowData>
             <volume>(0.35, 0.28, 0.28)</volume>
@@ -201,13 +196,13 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>swanimals/Jerba/Dessicated_Jerba</texPath>
           <drawSize>0.95</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>swanimals/Bantha/Bantha</texPath>
+          <texPath>swanimals/Jerba/Jerba</texPath>
           <drawSize>1.2</drawSize>
           <shadowData>
             <volume>(0.4, 0.32, 0.32)</volume>
@@ -215,7 +210,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>swanimals/Jerba/Dessicated_Jerba</texPath>
           <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>

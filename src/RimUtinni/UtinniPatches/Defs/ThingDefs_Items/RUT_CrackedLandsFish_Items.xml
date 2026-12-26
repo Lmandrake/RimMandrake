@@ -20,11 +20,6 @@
   zhurr (eel) carries NO statBases override — the eel register's own row
   (0.25/6.5/0.5/2d) is vanilla FishBase verbatim, same convention RUT_Niim
   (wave 1, Twilight) already used for its own shoal-register verbatim case.
-
-  Placeholder art (owed, not generated this pass): every texPath below reuses
-  a non-fish sprite already physically present in THIS mod's own Textures/
-  folder (the SandSwimmer convention), distinct within this table per the
-  commission's own art law (§0 "Art").
 -->
 <Defs>
 
@@ -34,8 +29,7 @@
     <label>tubbik</label>
     <description>A Spender. A pea-sized gas-bladder animal that exists for the flood-weeks and nothing else: the first rise lifts a billion of them out of the clay, they feed, they breed, they die, and the carpet of them on the falling water is what the fliers commute in for. Between floods the water holds only stragglers. Cooked in a mass it is a paste; the Farmers call it flood-bread and are not joking.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until phfix_fish_RUT_Tubbik paints its own (Things/Item/Fish/RUT_Tubbik); was borrowing the RUT_Hardwood timber texture. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Fish/RUT_Tubbik</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
@@ -58,8 +52,7 @@
     <label>zhurr</label>
     <description>A Sealed one. For the dry years it lies in a wax-lined cell under the cracked pan, banked to almost nothing — you have walked on thousands. Water wakes it; it rises through the softened clay into the canyon pools, feeds, breeds, and seals itself down again before the pan cracks. Its shed cell-lining is the crack-wax the Farmers trade. Landed, it is cool and dry and does not struggle, as if it has already decided to wait this out too.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until phfix_fish_RUT_Zhurr paints its own (Things/Item/Fish/RUT_Zhurr); was borrowing the RUT_Greenwood timber texture. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Fish/RUT_Zhurr</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <comps>
@@ -76,8 +69,7 @@
     <label>hurrok</label>
     <description>A Patient one. A ridged, rubbery, arm-long thing that wedges itself into the seep-cracks where the hidden water is and lies there, year-round, filtering. The shade-line's browsers step over it. It is armored where it faces the canyon and soft where it faces the rock, and it does not come out — you catch one by catching the crack it lives in. Chewy. The name is the sound it makes when pulled.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until phfix_RUT_Hurrok_a/_b paints its own (Things/Item/Fish/RUT_Hurrok); was borrowing Things/Plant/SnakePlant/SnakePlantA. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Fish/RUT_Hurrok</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
@@ -102,8 +94,7 @@
     <label>vhessa</label>
     <description>A Patient one, and the reason the canyon water has no truce. A pale slot-canyon squid that hangs in the roofed water with its arms laid flat along the rock wall like roots, invisible, and takes what comes down to drink. It has no need to hurry. Landed, it is mostly arm, and the arms keep working for a while. The Farmers say you have not caught one — it has let go of the wall to see what you are.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until phfix_RUT_Vhessa_a/_b paints its own (Things/Item/Fish/RUT_Vhessa); was borrowing Things/Plant/JadePlant/JadePlantA. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Fish/RUT_Vhessa</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>

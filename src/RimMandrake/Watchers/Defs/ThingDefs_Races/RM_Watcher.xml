@@ -34,8 +34,6 @@
   the corpse is replaced; Inherit="False" drops the walker's 15 steel in case a mod keeps the corpse. corpseGraphicData is the same
   husk picture for the same case (the stalk and head nodes never draw on a dead pawn).
 
-  ART PLACEHOLDERS (vanilla Core turret textures, tinted rust; artpipe jobs queued 2026-10-08, see the item): crawler base, seam hatch,
-  husk; the stalk and head are in RM_Watcher_RenderTree.xml; the seam-glint sign below.
 -->
 <Defs>
 
@@ -182,56 +180,55 @@ It breaks at almost anything: a blast, a fire, a stray burst. What is left is a 
     <ecoSystemWeight>0.05</ecoSystemWeight>
     <lifeStages>
       <li>
-        <!-- PLACEHOLDER: the crawler base (seen only while it walks the seams). -->
+        <!-- The crawler base (seen only while it walks the seams). -->
         <bodyGraphicData>
-          <texPath>Things/Building/Mech/TurretMechMini_Base</texPath>
+          <texPath>Things/Pawn/RM_Watcher/RM_Watcher_Crawler</texPath>
           <graphicClass>Graphic_Single</graphicClass>
-          <color>(120,84,60)</color>
+          <color>(255,255,255)</color>
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
-        <!-- PLACEHOLDER: the seam hatch, flush with the deck (the still pose; the stalk rises out of it). -->
+        <!-- The seam hatch, flush with the deck (the still pose; the stalk rises out of it). -->
         <stationaryGraphicData>
-          <texPath>Things/Building/Security/TurretMini_Base</texPath>
+          <texPath>Things/Pawn/RM_Watcher/RM_Watcher_Hatch</texPath>
           <graphicClass>Graphic_Single</graphicClass>
-          <color>(90,70,55)</color>
+          <color>(255,255,255)</color>
           <drawSize>0.4</drawSize>
         </stationaryGraphicData>
-        <!-- PLACEHOLDER: the collapsed camera husk. -->
+        <!-- The collapsed camera husk. -->
         <corpseGraphicData>
-          <texPath>Things/Building/Mech/TurretMechMini_Top</texPath>
+          <texPath>Things/Item/RM_WatcherRemains_Watcher</texPath>
           <graphicClass>Graphic_Single</graphicClass>
-          <color>(70,60,55)</color>
+          <color>(255,255,255)</color>
           <drawSize>0.4</drawSize>
         </corpseGraphicData>
       </li>
     </lifeStages>
   </PawnKindDef>
 
-  <!-- The readable sign while it is down (pitch §3.3 sign family "seam glint": deck plate). Ethereal, no flush order (flush removed).
-       PLACEHOLDER: vanilla Things/Filth/Grainy tinted steel-bright. -->
+  <!-- The readable sign while it is down (pitch §3.3 sign family "seam glint": deck plate). Ethereal, no flush order (flush removed).  -->
   <ThingDef ParentName="RM_WatcherSignBase">
     <defName>RM_WatcherSign_SeamGlint</defName>
     <label>seam glint</label>
     <description>A bright, clean line in a deck seam, where the rust has been scraped off from below. Something just went down into it.</description>
     <graphicData>
-      <texPath>Things/Filth/Grainy</texPath>
-      <graphicClass>Graphic_Random</graphicClass>
+      <texPath>Things/Misc/RM_WatcherSign_SeamGlint</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
-      <color>(200,205,215,180)</color>
+      <color>(255,255,255,180)</color>
       <drawSize>0.45</drawSize>
     </graphicData>
   </ThingDef>
 
   <!-- The remains: the collapsed camera husk (owner, 2026-10-08: remains "of highly dubious value and kind of sad").
-       PLACEHOLDER art: vanilla TurretMechMini_Top, dulled. One-time steel: RM_SmeltWatcherHusk below. -->
+       One-time steel: RM_SmeltWatcherHusk below. -->
   <ThingDef ParentName="ResourceBase">
     <defName>RM_WatcherRemains_Watcher</defName>
     <label>watcher husk</label>
     <description>A camera lens on a bent stem, folded over on itself. The lens is cracked and does not turn any more. A smelter can get a little steel out of it.</description>
     <graphicData>
-      <texPath>Things/Building/Mech/TurretMechMini_Top</texPath>
+      <texPath>Things/Item/RM_WatcherRemains_Watcher</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(70,60,55)</color>
+      <color>(255,255,255)</color>
       <drawSize>0.45</drawSize>
     </graphicData>
     <stackLimit>10</stackLimit>

@@ -180,7 +180,7 @@ A blood-red cynodont that is peaceful unless disturbed. Its modern decendants ar
           <drawSize>1</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protovermes/Dessicated_RM_Protovermes</texPath>
           <drawSize>1</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -190,7 +190,7 @@ A blood-red cynodont that is peaceful unless disturbed. Its modern decendants ar
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protovermes/Dessicated_RM_Protovermes</texPath>
           <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -204,7 +204,7 @@ A blood-red cynodont that is peaceful unless disturbed. Its modern decendants ar
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protovermes/Dessicated_RM_Protovermes</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>

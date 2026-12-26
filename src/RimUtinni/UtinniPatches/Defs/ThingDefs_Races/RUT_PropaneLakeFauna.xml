@@ -19,10 +19,8 @@
   lineage (RM_BlueDesertFauna.xml, "KRISSEK — the Burner"), checked against
   cast_assignment.csv first (Krissek itself is cast to the_blue_desert only,
   no double-booking here since this is a distinct defName/PawnKind, not a
-  re-cast of Krissek itself). Body/art REUSED from Krissek's own placeholder
-  (vanilla Warg, Graphic_Multi) — same "recolored placeholder, no new art"
-  idiom that file's own header documents — at a brighter, paler blue-white
-  tint and larger drawSize to read as the apex form rather than a duplicate.
+  re-cast of Krissek itself). Its own pictures: Krissek's build, bigger and
+  paler, with the fire always on, so it reads as the apex form.
   Checked infrastructure/artpipe/{done,pending,registry.jsonl} and
   design/Jawa/ for "burner"/"ascendant" first — clean, nothing queued or
   built.
@@ -202,10 +200,10 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/RUT_BurnerAscendant</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.85</drawSize>
-          <color>(150,195,230)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
@@ -214,10 +212,10 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/RUT_BurnerAscendant</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.25</drawSize>
-          <color>(150,195,230)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
@@ -226,10 +224,10 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/RUT_BurnerAscendant</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.65</drawSize>
-          <color>(150,195,230)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>

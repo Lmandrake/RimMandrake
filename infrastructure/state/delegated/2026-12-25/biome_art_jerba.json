@@ -1,0 +1,74 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (jerba)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "canonregen_rsw_jerba_v1_east",
+   "row": "canonregen_rsw_jerba_v1",
+   "picture": "RSW_Jerba",
+   "sha256": "a8e78e1e7e15fb0b1c7f61022c4ea331e9c71d89faae3d28d43ddb10fd495f02",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly shaggy reddish-brown four-legged pack animal with pale grey hair highlights, dark hooves, a spiky dorsal crest, a long sweeping tail, long drooping ears, short ridged horns, and a huge gaping toothed mouth, rendered cleanly and consistently across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "canonregen_rsw_jerba_v1_south",
+   "row": "canonregen_rsw_jerba_v1",
+   "picture": "RSW_Jerba",
+   "sha256": "61cb68fea6b7dd0105a67604677528f5302a236171ffcaafbaec570d91dc9c6e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly shaggy reddish-brown four-legged pack animal with pale grey hair highlights, dark hooves, a spiky dorsal crest, a long sweeping tail, long drooping ears, short ridged horns, and a huge gaping toothed mouth, rendered cleanly and consistently across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "canonregen_rsw_jerba_v1_north",
+   "row": "canonregen_rsw_jerba_v1",
+   "picture": "RSW_Jerba",
+   "sha256": "8b4b20bf0fc96a3df7cef1e97f8fb97f5c5019ef8425d3f92275f97218444227",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly shaggy reddish-brown four-legged pack animal with pale grey hair highlights, dark hooves, a spiky dorsal crest, a long sweeping tail, long drooping ears, short ridged horns, and a huge gaping toothed mouth, rendered cleanly and consistently across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "canonregen_rsw_brainworm_v1_east",
+   "row": "canonregen_rsw_brainworm_v1",
+   "picture": "RSW_BrainWorm",
+   "sha256": "5ff2b2c91c7c1df52471b8987a892ab8f3657b03c4ca3d4c68cad5e19b7701cc",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly glossy, segmented legless worm in a wavy S-curve with a mustard-yellow body, dark olive dorsal stripe, orange-banded fore-body with small orange dorsal nubs, a blunt eyeless conical head, and a rust-orange banded tapering tail across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "canonregen_rsw_brainworm_v1_south",
+   "row": "canonregen_rsw_brainworm_v1",
+   "picture": "RSW_BrainWorm",
+   "sha256": "803641512ac161c55c49e7c79b59f7c9e73e41f03272668d00eb8a5b32f9993a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly glossy, segmented legless worm in a wavy S-curve with a mustard-yellow body, dark olive dorsal stripe, orange-banded fore-body with small orange dorsal nubs, a blunt eyeless conical head, and a rust-orange banded tapering tail across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "canonregen_rsw_brainworm_v1_north",
+   "row": "canonregen_rsw_brainworm_v1",
+   "picture": "RSW_BrainWorm",
+   "sha256": "6f5a40d183475e8156c7f64d1917eb6ac7b89b52f61c37840f4045b1f17f76a7",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly glossy, segmented legless worm in a wavy S-curve with a mustard-yellow body, dark olive dorsal stripe, orange-banded fore-body with small orange dorsal nubs, a blunt eyeless conical head, and a rust-orange banded tapering tail across east, south, and north views.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (seventh)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RM_Fethrik_corpse_v1",
+   "row": "own_RM_Fethrik_corpse_v1",
+   "picture": "RM_Fethrik",
+   "sha256": "0668186f9d9f3e8394fc4ed90dba1583bb5fb338f4aa9b0d75b4b6e245f1cc2a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated mite carcass facing right with split bleached shell plates over a dark hollow cavity, hollow eye socket, stubby pale legs, and a shriveled yellowish-tan rear that reads clearly at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Gorrud_corpse_v1",
+   "row": "own_RM_Gorrud_corpse_v1",
+   "picture": "RM_Gorrud",
+   "sha256": "9253de746f71e5ab40e27115c0b9671273d2e656adb99dea2abdae706c8de645",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated long-jawed rodent carcass slumped flat facing right with a bleached toothed skull, hollow eye socket, exposed ribs, dark dusty fur along the spine, and a long thin tail.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Rattagh_corpse_v1",
+   "row": "own_RM_Rattagh_corpse_v1",
+   "picture": "RM_Rattagh",
+   "sha256": "41db3f5de925407ccdefc89dcc2f8241efd36c311729e8d68197a1edd508ccd0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated heavy rodent carcass facing right with a bleached skull, hollow eye socket, exposed ribs and pelvis, faded rust-brown back bristles, and a dry curled tail that reads clearly at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_HorrorProwler_corpse_v1",
+   "row": "own_RUT_HorrorProwler_corpse_v1",
+   "picture": "RUT_HorrorProwler",
+   "sha256": "f303a07462b6235d3d3f73d5a23f8b997c4503cdba13730725d91d4a08d4f56e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated serpentine horror carcass slumped flat facing right with a weathered dark grey hooded head, folded limb, torn dry tan flank showing bleached ribs, and an undulating tail.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_HorrorBulwark_corpse_v1",
+   "row": "own_RUT_HorrorBulwark_corpse_v1",
+   "picture": "RUT_HorrorBulwark",
+   "sha256": "a8999071b40998994ab8a5ee477f611cdebcbc5871d3c2938c88bc9135ffbacc",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated armored horror carcass facing right with cracked pale-grey plates, a tall swept-back head crest, hollow eye socket, splayed plated limbs, curved tail, and an exposed ribbed hollow flank.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_HorrorHarvester_corpse_v1",
+   "row": "own_RUT_HorrorHarvester_corpse_v1",
+   "picture": "RUT_HorrorHarvester",
+   "sha256": "3e2f422f8b7237af335cc9e906858455b9b9cfeb65d2ce7e7f2f6106e04f850a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated alien harvester carcass facing right with split dusty grey-brown carapace plates, pale bone rims, a pointed head with a hollow eye socket, long collapsed grasping limbs, and a flattened wrinkled rear.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_Zakkro_corpse_v1",
+   "row": "own_RSW_Zakkro_corpse_v1",
+   "picture": "RSW_Zakkro",
+   "sha256": "f6aa24663aee72a460f5376459f4f2820b453274356bc276fab7b180919800ba",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side view of a slumped, sun-dried shaggy cave-dweller carcass facing right with bleached ribs exposed in its caved-in flank, parchment-tan dried hide, and clawed legs, reading clearly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Skivvik_v1_east",
+   "row": "own_RM_Skivvik_v1",
+   "picture": "RM_Skivvik",
+   "sha256": "78132c4717c2b4127d8b2826a3b047d8c81ee6f144cf9d70d72f60e3e7549a3f",
+   "verdict": "REDO",
+   "violated": "B2",
+   "seen": "Three flat, low-contrast mottled grey-green views (east, south, north) of a hull leech with a toothed sucker mouth, two amber eyes, and side wing flaps that shrink into faint, barely visible slivers blending into the brown ground at normal zoom.",
+   "redo_brief": "Draw the skivvik with a slightly fuller vertical profile and stronger light-to-dark value contrast—deeper dark olive-grey mottling, crisp underside shading, and lighter pale highlights along its back, wing flaps, and toothed sucker mouth—so all three views read as clear bold shapes apart from the ground at normal zoom.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Skivvik_v1_south",
+   "row": "own_RM_Skivvik_v1",
+   "picture": "RM_Skivvik",
+   "sha256": "32dab890c34e728ba5887ddeb38e94b5ad04e05c7de0b296ac5cef601c8f7fc9",
+   "verdict": "REDO",
+   "violated": "B2",
+   "seen": "Three flat, low-contrast mottled grey-green views (east, south, north) of a hull leech with a toothed sucker mouth, two amber eyes, and side wing flaps that shrink into faint, barely visible slivers blending into the brown ground at normal zoom.",
+   "redo_brief": "Draw the skivvik with a slightly fuller vertical profile and stronger light-to-dark value contrast—deeper dark olive-grey mottling, crisp underside shading, and lighter pale highlights along its back, wing flaps, and toothed sucker mouth—so all three views read as clear bold shapes apart from the ground at normal zoom.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Skivvik_v1_north",
+   "row": "own_RM_Skivvik_v1",
+   "picture": "RM_Skivvik",
+   "sha256": "e3fc4e82268fda68887c2817efa0ccc00fcae317a2fd139ca82c00480000682e",
+   "verdict": "REDO",
+   "violated": "B2",
+   "seen": "Three flat, low-contrast mottled grey-green views (east, south, north) of a hull leech with a toothed sucker mouth, two amber eyes, and side wing flaps that shrink into faint, barely visible slivers blending into the brown ground at normal zoom.",
+   "redo_brief": "Draw the skivvik with a slightly fuller vertical profile and stronger light-to-dark value contrast—deeper dark olive-grey mottling, crisp underside shading, and lighter pale highlights along its back, wing flaps, and toothed sucker mouth—so all three views read as clear bold shapes apart from the ground at normal zoom.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Gallowroot_v1_east",
+   "row": "own_RM_Gallowroot_v1",
+   "picture": "RM_Gallowroot",
+   "sha256": "ddcac803e63f059b324803703d56fbcacab398dee15af404c75ebc80304c5636",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three painterly views of a thorny walking vine bush with green leaves and six root legs, where the south view is noticeably larger than the east and north views and shows thick blunt-ended stumps instead of the two long slender curling lash vines seen in the east view.",
+   "redo_brief": "Draw the south view at the same height, body mass, and leaf-and-leg scale as the east and north views, with the same two long, slender, tapering thorned lash vines curling forward toward the viewer.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Gallowroot_v1_south",
+   "row": "own_RM_Gallowroot_v1",
+   "picture": "RM_Gallowroot",
+   "sha256": "0115c15f467ca8727cc19a974af12e041031f2b36df12f14b6a398b7014a8c4e",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three painterly views of a thorny walking vine bush with green leaves and six root legs, where the south view is noticeably larger than the east and north views and shows thick blunt-ended stumps instead of the two long slender curling lash vines seen in the east view.",
+   "redo_brief": "Draw the south view at the same height, body mass, and leaf-and-leg scale as the east and north views, with the same two long, slender, tapering thorned lash vines curling forward toward the viewer.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Gallowroot_v1_north",
+   "row": "own_RM_Gallowroot_v1",
+   "picture": "RM_Gallowroot",
+   "sha256": "536158af1beadce572a97591842e53a0048dbd54a61a768a9288869a73492f11",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three painterly views of a thorny walking vine bush with green leaves and six root legs, where the south view is noticeably larger than the east and north views and shows thick blunt-ended stumps instead of the two long slender curling lash vines seen in the east view.",
+   "redo_brief": "Draw the south view at the same height, body mass, and leaf-and-leg scale as the east and north views, with the same two long, slender, tapering thorned lash vines curling forward toward the viewer.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_BurnerAscendant_v1_east",
+   "row": "own_RUT_BurnerAscendant_v1",
+   "picture": "RUT_BurnerAscendant",
+   "sha256": "c39ec7c1b1e8243378b661b3fc477789e0128113b6641ea02e3ca2000658d860",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views (east, south, north) of a heavy, low bone-white and pale ice-blue fanged predator with a coat of soft blue-white fire standing off its back and tail, reading boldly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_BurnerAscendant_v1_south",
+   "row": "own_RUT_BurnerAscendant_v1",
+   "picture": "RUT_BurnerAscendant",
+   "sha256": "6e6ba168945d2b47e1d5cb44562d167552ef080853f78552b7d11636c7072a23",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views (east, south, north) of a heavy, low bone-white and pale ice-blue fanged predator with a coat of soft blue-white fire standing off its back and tail, reading boldly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_BurnerAscendant_v1_north",
+   "row": "own_RUT_BurnerAscendant_v1",
+   "picture": "RUT_BurnerAscendant",
+   "sha256": "3c499e8f602e7eafbf23f62b65b8f3e6088cdc4995f766e40e8bc45fd9f2522a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views (east, south, north) of a heavy, low bone-white and pale ice-blue fanged predator with a coat of soft blue-white fire standing off its back and tail, reading boldly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Watcher_crawler_v1",
+   "row": "own_RM_Watcher_crawler_v1",
+   "picture": "RM_Watcher",
+   "sha256": "2f25d22deffa20d3341f99176ab44e95f996027a4f9849b873cc87a1b467a7ea",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly top-down view of a round, flat, worn rust-brown metal crawler with a closed six-blade iris hatch in the middle and six evenly spaced short jointed legs folded close around its rim, reading cleanly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_SulfurFissure_v1",
+   "row": "own_RM_SulfurFissure_v1",
+   "picture": "RM_SulfurFissure",
+   "sha256": "d21a23ae5aa572299f13023f8f3d16a5a7392524735649d216c7357a67f6f103",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly top-down jagged crack in bare grey rock with a deep dark chasm down the middle and bright and pale yellow sulfur crystals with orange-brown stains crusting its lips, reading clearly at normal zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RUT_GasVent_v1",
+   "row": "own_RUT_GasVent_v1",
+   "picture": "RUT_GasVent",
+   "sha256": "cf546e74a15af3ccf682f69951c31561d4a92c242eca0229512a6c168c5f5394",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A top-down painterly propane vent made of broken blue-grey ice and soot-marked dark rock slabs around a ragged black fissure, ringed by pale blue frost feathers that read cleanly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Protosolpuga_corpse_v3",
+   "row": "own_RM_Protosolpuga_corpse_v3",
+   "picture": "RM_Protosolpuga",
+   "sha256": "5d76971747cbb73c7165bb081da575e80175bdae7b98e8c17628bda45637f579",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A side-view painterly desiccated arthropod carcass facing right and slumped flat on its belly, showing a cracked hollow brown shell abdomen, tucked leg bases, a small head with a dark eye socket, and long dusty orange-brown front limbs.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Protovermes_corpse_v3",
+   "row": "own_RM_Protovermes_corpse_v3",
+   "picture": "RM_Protovermes",
+   "sha256": "1d7a14df48468e3d8abdff4d14dfbb8b3231b746c066716ff5f09abcadec3db9",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A side-view painterly desiccated limbless carcass facing right and lying flat, showing a bleached bone skull with a hollow eye socket and matte dried reddish-brown hide split open along the flank to expose five pale ribs over a dark hollow interior.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

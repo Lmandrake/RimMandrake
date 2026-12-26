@@ -13,9 +13,8 @@
   0.6, just over the stalk top. The rise animation starts the stalk at 5% height and the head 0.55 lower; both end at these values,
   so the static pose (animation off, or after a load) is exactly the rise's last frame.
 
-  ART PLACEHOLDERS (vanilla Core, tinted rust): stalk = TurretMini_Top squeezed thin; head = TurretMechMini_Top turned in 45-degree
-  steps (placeholder mode: no octantTexPaths). When the artpipe head set lands, list its five pictures (N, NE, E, SE, S) under
-  octantTexPaths and the head switches to the eight-picture pan with the west side mirrored.
+  ART: the stalk picture is a square canvas whose rod fills the middle seventh and the full height, so drawSize is square. The head has five
+  pictures (N, NE, E, SE, S) under octantTexPaths; the west side is mirrored.
 -->
 <Defs>
 
@@ -63,9 +62,8 @@
           <tagDef>RM_WatcherStalk</tagDef>
           <nodeClass>RimMandrake.Watchers.RM_PawnRenderNode_WatcherPart</nodeClass>
           <workerClass>RimMandrake.Watchers.RM_PawnRenderNodeWorker_WatcherStalk</workerClass>
-          <texPath>Things/Building/Security/TurretMini_Top</texPath>
-          <color>(120,84,60)</color>
-          <drawSize>(0.08,0.55)</drawSize>
+          <texPath>Things/Pawn/RM_Watcher/RM_Watcher_Stalk</texPath>
+          <drawSize>(0.55,0.55)</drawSize>
           <overrideMeshSize>(1,1)</overrideMeshSize>
           <footPivot>(0.5,0)</footPivot>
           <baseLayer>20</baseLayer>
@@ -81,7 +79,7 @@
           <tagDef>RM_WatcherHead</tagDef>
           <nodeClass>RimMandrake.Watchers.RM_PawnRenderNode_WatcherPart</nodeClass>
           <workerClass>RimMandrake.Watchers.RM_PawnRenderNodeWorker_WatcherHead</workerClass>
-          <texPath>Things/Building/Mech/TurretMechMini_Top</texPath>
+          <texPath>Things/Pawn/RM_Watcher/RM_Watcher_Head_S</texPath>
           <octantTexPaths>
             <li>Things/Pawn/RM_Watcher/RM_Watcher_Head_N</li>
             <li>Things/Pawn/RM_Watcher/RM_Watcher_Head_NE</li>
@@ -89,7 +87,6 @@
             <li>Things/Pawn/RM_Watcher/RM_Watcher_Head_SE</li>
             <li>Things/Pawn/RM_Watcher/RM_Watcher_Head_S</li>
           </octantTexPaths>
-          <color>(150,110,80)</color>
           <drawSize>(0.32,0.32)</drawSize>
           <overrideMeshSize>(1,1)</overrideMeshSize>
           <artworkRotation>-90</artworkRotation>

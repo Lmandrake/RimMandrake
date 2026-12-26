@@ -21,11 +21,7 @@
   waterBodyType None / a non-water solid, so no fishing zone can ever form
   on it (engine read, MEASURED 2026-09-23).
 
-  Placeholder art: no icon exists for any of these seven (or the prize) in
-  infrastructure/artpipe/done/ or _artsrc/ (MEASURED 2026-09-23, sanity
-  probe Cindermite 15 hits, every fish name 0 hits) — every texPath below
-  reuses a non-fish sprite already physically present in this mod's own
-  Textures/, distinct within this table. Real icons are OWED art work.
+  Art: the same fish as TerminalBiomes' RM_ catches, so they draw the same pictures.
 -->
 <Defs>
 
@@ -72,8 +68,7 @@
     <label>fessu</label>
     <description>A hand-wide, paper-thin fish-thing that is more crystal than flesh: a translucent lattice of frozen hydrocarbon grown around a thread of something alive, flat as a snowflake, drifting edge-on through the fuel where the snow falls thickest. It feeds by growing — each day's fall adds a rim to it, and an old fessu is a plate. Landed it steams in the cold, and it is so light it can be held up to the aurora and read through. Thrown on a fire it curls into a thin wafer that burns blue.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until the RM_FessuCatch catch painting (phfix_RM_FessuCatch_a/_b) is installed here as Things/Item/Fish/RUT_Fessu; was borrowing Things/Plant/SweetheartPlant/SweetheartPlantA. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_FessuCatch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
@@ -95,9 +90,8 @@
     <label>krellik</label>
     <description>A crab-thing plated in hydrocarbon frost, each plate a clear crystal grown from the fuel snow and shed and regrown daily, so a krellik is always half new. It walks the solid propane at the lake's edge and the floor beneath, picking at the crystal flora's fallen fragments, and it is the one thing on the shore the Frostmite will not eat — the shell is too cold even for that. Cracked, the plates ring like glass. The flesh inside is dense and oily and takes fire the moment it dries.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until the RM_KrellikCatch catch painting (phfix_RM_KrellikCatch_a/_b) is installed here as Things/Item/Fish/RUT_Krellik; was borrowing Things/Plant/PincushionPlant/PincushionPlantC. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Things/Item/Fish/RM_KrellikCatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>7</MarketValue>
@@ -119,8 +113,7 @@
     <label>oddu</label>
     <description>Kin to the rime nodule and the reason anyone fishes this shore: a fist-sized shell-thing that sits in the fuel and does what the nodule does on land — draws propane out of its surroundings into a sac of clear jelly. The shell is frost-white and closes when the aurora fades. Raised from the lake it is cold enough to burn. Nobody eats it: it lives on propane, and to a human body it is about as wholesome as a mouthful of the lake. The scrapers of the Flats pry it open for the jelly, which renders to fuel and burns slow and clean in a lamp, and keep the empty valves to trade to people who have never seen the nightside.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until the RM_OdduCatch catch painting (phfix_RM_OdduCatch_a/_b) is installed here as Things/Item/Fish/RUT_Oddu; was borrowing Things/Plant/JadePlant/JadePlantC. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_OdduCatch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
@@ -142,9 +135,8 @@
     <label>oovu</label>
     <description>A bell of frozen hydrocarbon jelly that rides high in the fuel column where the snow falls, catching it — a hanging cup with a crystal rim, tipping and righting, faintly green under the aurora because the aurora is the only light. It has no sting; it has almost nothing. Netted it is a bell of propane with a frost crust, and the shore-folk keep them for the lamp, not the pot: an oovu on a wire burns steadily for an hour.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until the RM_OovuCatch catch painting (phfix_RM_OovuCatch_a/_b) is installed here as Things/Item/Fish/RUT_Oovu; was borrowing Things/Plant/AloeVera/AloeVeraA. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Things/Item/Fish/RM_OovuCatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>3</MarketValue>
@@ -193,8 +185,7 @@
     <label>tarnn</label>
     <description>A colony, not a creature — or a creature that grew like a colony. A branching lattice of clear crystal the size of a bucket, half of it frozen hydrocarbon and half of it something alive threaded through the crystal, growing a hand's width every day from the fuel snow and fracturing back when the aurora is weak. It is the sea's version of the crystal flora on the shore, and nobody has decided which side of the line it stands on. A net brings up a piece of it. The piece keeps growing on the shore for a day, then stops. Nobody eats it; dried, it is the best kindling on the nightside.</description>
     <graphicData>
-      <!-- TEMPORARY: vanilla small-meat sprite until the RM_TarnnCatch catch painting (phfix_RM_TarnnCatch_a/_b) is installed here as Things/Item/Fish/RUT_Tarnn; was borrowing Things/Plant/Echeveria/EcheveriaC. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_TarnnCatch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>

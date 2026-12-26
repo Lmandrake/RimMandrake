@@ -169,7 +169,7 @@
           <drawSize>3.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/Vhessk/Dessicated_Vhessk</texPath>
           <drawSize>3.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -180,7 +180,7 @@
           <drawSize>3.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/Vhessk/Dessicated_Vhessk</texPath>
           <drawSize>3.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -191,7 +191,7 @@
           <drawSize>3.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/Vhessk/Dessicated_Vhessk</texPath>
           <drawSize>3.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

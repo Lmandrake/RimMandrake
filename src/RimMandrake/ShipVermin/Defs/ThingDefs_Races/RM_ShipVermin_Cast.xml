@@ -24,9 +24,7 @@
       wildBiomes belong to those canon species and are not ShipVermin's mechanics.
     - RM_Fethrik carries no leather (the canon mite's RSW_InsectChitin has no vanilla twin).
 
-  ART: PLACEHOLDER ONLY. Every texPath below is a vanilla Core texture (Sparrow, Rat, Boomrat,
-  Megascarab), tinted, so the free tier renders with nothing else loaded. Real art is owed per
-  species - see the item file. No new PNG ships with this file.
+  ART: rattagh, gorrud and fethrik have their own pictures. PLACEHOLDER: the skivvik (vanilla Sparrow, tinted).
 -->
 <Defs>
 
@@ -297,56 +295,55 @@
     <alternateGraphicChance>0.8</alternateGraphicChance>
     <alternateGraphics>
       <li>
-        <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-        <color>(58,50,40)</color>
+        <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+        <color>(255,255,255)</color>
       </li>
       <li>
-        <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-        <color>(86,70,45)</color>
+        <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+        <color>(235,222,205)</color>
       </li>
       <li>
-        <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-        <color>(112,87,58)</color>
+        <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+        <color>(210,196,176)</color>
       </li>
       <li>
-        <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-        <color>(135,111,83)</color>
+        <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+        <color>(222,214,214)</color>
       </li>
       <li>
-        <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-        <color>(66,61,48)</color>
+        <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+        <color>(188,178,166)</color>
       </li>
     </alternateGraphics>
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <!-- PLACEHOLDER: vanilla rat, tinted. Art owed. -->
-          <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-          <color>(66,61,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/Dessicated_RM_Rattagh</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-          <color>(66,61,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>0.75</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/Dessicated_RM_Rattagh</texPath>
           <drawSize>0.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Rat</texPath>
-          <color>(66,61,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/RM_Rattagh</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1.25</drawSize>
           <shadowData>
@@ -355,7 +352,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Rattagh/Dessicated_RM_Rattagh</texPath>
           <drawSize>1.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -483,32 +480,32 @@
       <li>
         <bodyGraphicData>
           <!-- PLACEHOLDER: vanilla boomrat, tinted. Art owed. -->
-          <texPath>Things/Pawn/Animal/Boomrat/Boomrat</texPath>
-          <color>(74,58,52)</color>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/RM_Gorrud</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/Dessicated_RM_Gorrud</texPath>
           <drawSize>1</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Boomrat</texPath>
-          <color>(74,58,52)</color>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/RM_Gorrud</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1.25</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/Dessicated_RM_Gorrud</texPath>
           <drawSize>1.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Boomrat</texPath>
-          <color>(74,58,52)</color>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/RM_Gorrud</texPath>
+          <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
           <drawSize>1.5</drawSize>
           <shadowData>
@@ -517,7 +514,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Boomrat/Dessicated_Boomrat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrud/Dessicated_RM_Gorrud</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -604,34 +601,34 @@
       <li>
         <bodyGraphicData>
           <!-- PLACEHOLDER: vanilla megascarab, tinted. Art owed. -->
-          <texPath>Things/Pawn/Animal/Megascarab/Megascarab</texPath>
-          <color>(150,96,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/RM_Fethrik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.2</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/Dessicated_RM_Fethrik</texPath>
           <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Megascarab</texPath>
-          <color>(150,96,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/RM_Fethrik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/Dessicated_RM_Fethrik</texPath>
           <drawSize>1.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Megascarab</texPath>
-          <color>(150,96,48)</color>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/RM_Fethrik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>2.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fethrik/Dessicated_RM_Fethrik</texPath>
           <drawSize>2.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>

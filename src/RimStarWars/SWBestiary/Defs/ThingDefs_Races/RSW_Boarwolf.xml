@@ -169,7 +169,7 @@
           <drawSize>0.75</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Pig/Dessicated_Pig</texPath>
+          <texPath>swanimals/Boarwolf/Boarwolf_Dessicated</texPath>
           <drawSize>0.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>

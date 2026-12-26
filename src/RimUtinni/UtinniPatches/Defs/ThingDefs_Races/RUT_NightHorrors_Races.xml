@@ -350,7 +350,7 @@
           <drawSize>1.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -360,7 +360,7 @@
           <drawSize>2.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
           <drawSize>2.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -374,8 +374,8 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
-          <drawSize>4</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
+          <drawSize>2.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
@@ -479,7 +479,7 @@
           <color>(154,125,94)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
           <drawSize>5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -490,7 +490,7 @@
           <color>(154,125,94)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
           <drawSize>8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -505,7 +505,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Bulwark/Dessicated_Bulwark</texPath>
           <drawSize>10</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -608,8 +608,8 @@
           <drawSize>7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
-          <drawSize>1</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Harvester/Dessicated_Harvester</texPath>
+          <drawSize>4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -618,8 +618,8 @@
           <drawSize>7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
-          <drawSize>1</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Harvester/Dessicated_Harvester</texPath>
+          <drawSize>4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -632,8 +632,8 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
-          <drawSize>1</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Harvester/Dessicated_Harvester</texPath>
+          <drawSize>4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
@@ -651,8 +651,8 @@
           <drawSize>3.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
-          <drawSize>1.0</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Prowler/Dessicated_Prowler</texPath>
+          <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -661,8 +661,8 @@
           <drawSize>3.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
-          <drawSize>0.6</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Prowler/Dessicated_Prowler</texPath>
+          <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
@@ -675,8 +675,8 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
-          <drawSize>1</drawSize>
+          <texPath>RimUtinni/UtinniPatches/NightHorrors/Prowler/Dessicated_Prowler</texPath>
+          <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
     </lifeStages>

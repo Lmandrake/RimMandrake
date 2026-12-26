@@ -47,9 +47,9 @@
     <description>A naturally occurring break in the ground from which sulfuric gases escape. It stinks of rotten eggs.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/GeothermalVent</texPath><!-- PLACEHOLDER ART -->
+      <texPath>Things/Building/Natural/RM_SulfurFissure/RM_SulfurFissure</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(220,210,120)</color>
+      <color>(255,255,255)</color>
       <drawSize>(3,3)</drawSize>
     </graphicData>
     <uiIconScale>0.5</uiIconScale>

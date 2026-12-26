@@ -10,11 +10,7 @@
   and pumping, not a build-and-forget generator (§3's CompVentYield idea,
   folded into CompGasVent as one comp rather than two).
 
-  Placeholder art only (no new art commissioned this pass): SteamGeyser's own
-  texture for the vent (a real natural gas seep reads fine as a steam-like
-  vent); GeothermalPlant's own texture, scaled down, for the pump — same
-  "recolored/reused placeholder" idiom this repo already uses elsewhere
-  (e.g. RUT_BurnerAscendant reusing Warg body art).
+  PLACEHOLDER ART: the pump draws GeothermalPlant's own texture, scaled down. The vent has its own picture.
   ============================================================================
 -->
 <Defs>
@@ -37,7 +33,7 @@
     <drawerType>MapMeshOnly</drawerType>
     <tickerType>Normal</tickerType>
     <graphicData>
-      <texPath>Things/Building/Natural/SteamGeyser</texPath>
+      <texPath>Things/Building/Natural/RUT_GasVent/RUT_GasVent</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>(4,4)</drawSize>

@@ -216,7 +216,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>swanimals/DesertPort/Zakkro/Dessicated_Zakkro</texPath>
           <drawSize>2.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -230,7 +230,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>swanimals/DesertPort/Zakkro/Dessicated_Zakkro</texPath>
           <drawSize>3.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -244,7 +244,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>swanimals/DesertPort/Zakkro/Dessicated_Zakkro</texPath>
           <drawSize>4.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>

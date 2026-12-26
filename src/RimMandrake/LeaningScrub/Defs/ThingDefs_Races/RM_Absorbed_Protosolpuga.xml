@@ -173,7 +173,7 @@ An extinct genus of solifugae. They do not possess any venom or stinger, but uti
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protosolpuga/Dessicated_RM_Protosolpuga</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -187,7 +187,7 @@ An extinct genus of solifugae. They do not possess any venom or stinger, but uti
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protosolpuga/Dessicated_RM_Protosolpuga</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -201,7 +201,7 @@ An extinct genus of solifugae. They do not possess any venom or stinger, but uti
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RM_Protosolpuga/Dessicated_RM_Protosolpuga</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
