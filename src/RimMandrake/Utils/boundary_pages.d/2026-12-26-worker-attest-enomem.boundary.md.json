@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-26-worker-attest-enomem/boundary.md",
+  "tests": "infrastructure/stevedesktop/selftest_steve_worker_attest_enomem.py"
+}
