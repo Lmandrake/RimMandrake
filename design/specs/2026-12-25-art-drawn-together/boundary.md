@@ -29,7 +29,7 @@ Finishing (`art_finish.py`). A job can name its rule in the field `finish`; else
 - **a_change_of_a_picture_keeps_its_frame.** A state of a thing lies where its master lies.
 - **a_turned_view_is_as_tall_as_its_master**, when it is within `SNAP` of that height. A view that is really lower stays lower.
 - **a_ground_covers_its_canvas_and_tinted_art_is_grey.** A picture on a key colour keeps its hue, because a later step cuts by it.
-- **dust_goes_and_a_useless_render_is_refused.** An empty render, or a solid ground where a clear one was ordered, is a failed attempt.
+- **dust_goes_and_a_useless_render_is_refused.** An empty render, a solid ground where a clear one was ordered, or a grey fog round a solid subject out to the edge of the canvas is a failed attempt.
 
 Drawing together (`drawtogether.py`).
 
