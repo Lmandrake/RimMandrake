@@ -1,7 +1,7 @@
 # Rakatan technology: the harvest (2026-12-25)
 
 One entry for each device or practice found in the sources, for a mod builder. The look rules for a picture are in
-[README.md](README.md); 25 pictures of devices are in [harvest/](harvest/SOURCES.md) and are named below in *italics*.
+[README.md](README.md); 27 pictures of devices are in [harvest/](harvest/SOURCES.md) and are named below in *italics*.
 The species is in [../description.md](../description.md).
 
 **Tiers.** *canon* = current Lucasfilm canon. *Legends* = the older continuity, as Wookieepedia words it (books, comics,
@@ -48,7 +48,7 @@ on spider legs must be redrawn.
 - **Does:** feeds on energy, mass or "whatever you give it" and makes what is wanted: air, food, shelter. The Seed is a self-growing piece cut from it.
 - **Looks:** a rust-red armoured ball with blue vents (*infinite_engine*). It began tiny (a fingernail or a hand; the pages differ) and grew to the size of its keeper.
 - **Power:** whatever it is fed, the Force included.
-- **Cost or fault:** its keepers, the Ongree, offered it their newborn children and fed it their dead. It could in time grow without limit. The agent who took the Seed killed the keepers for it.
+- **Cost or fault:** its keepers, the Ongree, dedicate each newborn to it (the machine is its first touch; nothing read says the child dies) and feed it their dead. It could in time grow without limit. In the game, the agent who takes it can spare the keepers or kill them.
 - **Note:** Revan, a Sith lord, cut it from the Rakatan Star Forge; the Rakata did not build it as a separate thing.
 - **Source:** [Infinite Engine](https://starwars.fandom.com/wiki/Infinite_Engine), [Infinite Seed](https://starwars.fandom.com/wiki/Infinite_Seed) (Legends).
 
@@ -179,6 +179,12 @@ on spider legs must be redrawn.
 - **Cost or fault:** the thing bargains with whoever stands at the switch, and offers technology to go free.
 - **Source:** [Burning Way](https://starwars.fandom.com/wiki/Burning_Way), [World Razer](https://starwars.fandom.com/wiki/World_Razer), [Failsafe](https://starwars.fandom.com/wiki/Failsafe) (Legends).
 
+### Force Hounds (a practice)
+- **Does:** breeds and trains slaves who scent out worlds rich in the Force, for their masters.
+- **Looks:** names tattooed over face and body, so that the pieces can be told apart; the young lie in rows of tubes with wires on their heads.
+- **Cost or fault:** they are made to fight each other; a master can block a hound's memory to send it out as an unwitting spy; a hound can turn and kill its master.
+- **Source:** [Force Hound](https://starwars.fandom.com/wiki/Force_Hound), [indoctrination center](https://starwars.fandom.com/wiki/Rakata_mobile_indoctrination_center) (Legends).
+
 ### ⭐ Mindspear
 - **Does:** moves memories, or a whole consciousness, into another living mind.
 - **Looks:** `unknown` (called a spear; "fiber-photon" biotechnology).
@@ -189,13 +195,13 @@ on spider legs must be redrawn.
 ### Mind rack, mind trap and the living monument
 - **Mind rack:** straps a gifted slave into a frame to throw their sight across the galaxy; severe pain, sometimes death (*mind_rack*). [Mind rack](https://starwars.fandom.com/wiki/Mind_rack) (Legends).
 - **Mind trap:** in a game fight a warlord snatches one attacker into a small prison object that the others must break (a fight mechanic). [Soa guide](https://sites.google.com/view/merlyn-swtor/operations/eternity-vault/soa) (game).
-- ⭐ **The Hoth monument:** a statue whose hologram teaches slaves the makers' victory, refuses to believe that the empire fell, warns of punishment, and then **starts to brainwash** its listeners. [Rakata monument](https://starwars.fandom.com/wiki/Rakata_monument) (Legends).
+- ⭐ **The Hoth monument:** a statue (*hologram_monument*) whose hologram teaches slaves the makers' victory, refuses to believe that the empire fell, warns of punishment, and then **starts to brainwash** its listeners. [Rakata monument](https://starwars.fandom.com/wiki/Rakata_monument) (Legends).
 
 ## Life-shaping and flesh
 
 ### ⭐ Mother Machine
 - **Does:** an artificial mind that designs living species by picking useful parts; it says it made the Twi'lek, the Zabrak and the Esh-kha. It can rebuild one body.
-- **Looks:** shows itself as a blue Rakata hologram.
+- **Looks:** shows itself as a blue Rakata hologram, in a dark round vault lit gold (*mother_machine_vault*).
 - **Power:** `unknown`.
 - **Cost or fault:** it loves its "children" and hates the jailers who took them. With its safeguards off it kills its makers, takes the prison, and "improves" a visitor's ship unasked. Its wardens wanted each visitor's genes in payment.
 - **Source:** [Mother Machine](https://starwars.fandom.com/wiki/Mother_Machine), [Gorshaa](https://starwars.fandom.com/wiki/Gorshaa) (Legends, game).
@@ -209,6 +215,7 @@ on spider legs must be redrawn.
 
 ### Loose plagues, growth and grafting
 - ⭐ **Vault virus:** sealed a thousand years, it came out deadlier; it attacks the nerves and kills in hours. One people carry it without harm. [Unidentified Rakata virus](https://starwars.fandom.com/wiki/Unidentified_Rakata_virus) (Legends).
+- ⭐ **Overrun machine vault:** running machines gave off radiation that changed the escaped creatures, which then overran the ravine. [Overrun machine vault](https://starwars.fandom.com/wiki/Overrun_machine_vault) (game text).
 - **A broken device on Denab** spawned new plants and animals. [Denab device](https://starwars.fandom.com/wiki/Denab_Rakatan_device) (Legends).
 - **Flesh Raiders:** soldiers bred from Rakata stock, abandoned, sunk into cannibal tribes. [Flesh Raider](https://starwars.fandom.com/wiki/Flesh_Raider) (Legends).
 - **Grafting:** later Rakata priests dissected animals and grafted tissue into prisoners, looking for their lost Force. [Rakata/Legends](https://starwars.fandom.com/wiki/Rakata/Legends) (Legends).
@@ -235,6 +242,8 @@ on spider legs must be redrawn.
 - **Kuati Signet (canon):** a signet with a blue kyber stone, made to mark an uprising against the Rakata. [Kuati Signet](https://starwars.fandom.com/wiki/Kuati_Signet).
 - **Rakatan band:** a two-block headpiece that sharpens what the wearer perceives (*rakatan_band*). [Rakatan band](https://starwars.fandom.com/wiki/Rakatan_band) (Legends).
 - ⭐ **Chronological circuitry:** a clock in the Overseer that counts orbits since its masters left. [Chronological circuitry](https://starwars.fandom.com/wiki/Chronological_circuitry) (Legends).
+- ⭐ **Home-built transmitter:** a prisoner spent decades building a long-range transmitter from the makers' leftovers, and called an invasion fleet down on their own jail. [Invasion of Belsavis](https://starwars.fandom.com/wiki/Invasion_of_Belsavis) (game text).
+- ⭐ **The prison's brain:** a droid left plugged into the prison for two days was swamped and began to dream. [AR-72](https://starwars.fandom.com/wiki/AR-72) (game text).
 - **Key to the Vaults:** one device that opens the prison vaults; whoever holds it is hunted. [Key to the Vaults](https://starwars.fandom.com/wiki/Key_to_the_Vaults) (Legends).
 - **Droid upgrades:** light plating, motion sensors that see the stealthed, and a power-hungry environment shield, found fitted in a guardian's wreck. [plating](https://starwars.fandom.com/wiki/Droid_light_plating_type_2) (Legends).
 - **Pyramid holocron:** the Rakata taught a Sith king to build it, as a gift to win trust. [Holocron/Legends](https://starwars.fandom.com/wiki/Holocron/Legends) (Legends).
@@ -276,4 +285,12 @@ left, with its ruling (`deep_history.md` "What the Rakata left"); that applies t
 | 15. **Slave-drive wreck** | strips a fallen warship and finds what its engine burned | biome ruin | The Force part is dropped or left unexplained. It says nothing about the Utinni's own past, which is his to design |
 | 16. **The counting clock** | brings the circuit home and learns how long ago the war was, in orbits | relic, the ship's memory | "How long ago the war was, nobody knows": the count must be broken or partial |
 | 17. **Breeder's menagerie** | breaches a sealed garden of bred beasts | biome ruin | A vault holds machines, the enemy's flesh or frozen Rakata; a menagerie is a fourth kind. Proof against explosives breaks "no hard counter" |
-| 18. **Battle wand and band** | equips them; the wand works well only in Rakatan hands | trade relic, gear | None found (stun is neural harm) |
+| 18. **Battle wand and band** | equips them; the wand works well only in Rakatan hands | trade relic, gear | None found (stun is neural harm). The headpiece needs another name: `the_story.md` already calls a radio frequency "the old Rakatan band" |
+| 19. **Teaching monument** | thaws a statue, hears the empire boast, and must smash it before the listeners turn into its servants | biome ruin, event | A talking record sits against "stored nothing that a machine could read": make it older than that doctrine. It states the tyranny, so it belongs late |
+| 20. **Wardens that take prisoners** | hands a prisoner to the old droids at a vault mouth; the prisoner is gone below, and later the clan decides whether to get them back | biome ruin, Forgotten Arsenal | A vault holds machines, the enemy's flesh or frozen Rakata; a jail for other peoples is a new kind |
+| 21. **Mother machine** | buys a colonist a rebuilt body, and chooses whether to take off its safeguards | biome ruin | Woken war children are violently against genetic change, so it belongs to the first makers. It alters ships unasked, and the ship's will is his to design |
+| 22. **Puppet laboratory** | clears a sealed dig where dead workers walk and machines build more, stops the machines, then judges the box | biome ruin, event | The Assailant's weapon is flesh that takes over flesh: these must read as small machines, never as that weapon |
+| 23. **Star map** | restores a three-armed plinth, map by map, to learn where a lost ship or a gate lies | quest | Holds data (the burned libraries) and mends itself (orichalc heals only in an emitter's field) |
+
+One rule covers every label in the table: only a Rakata, a scholar or a sleeper says "Rakata"; game text calls them
+the Forsaken (`deep_history.md`).
