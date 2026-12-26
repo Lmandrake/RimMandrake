@@ -204,6 +204,9 @@ def main():
                   and not (fault == "stage_keyed_off_silent" and r == COOLDOWN)
                   and got[r] != "PASS"]
         check("%s: unaffected rows still PASS" % fault, not others, [(r, got[r], why[r]) for r in others])
+        if fault == "stage_keyed_off_silent":
+            check("%s: %s reads UNMEASURED when baseline does not fire" % (fault, COOLDOWN),
+                  got[COOLDOWN] == "UNMEASURED", (got[COOLDOWN], why[COOLDOWN]))
         check("%s: teardown still vanishes droid and restores stageKeyedCommentaryEnabled" % fault,
               g.droids == [] and g.settings["stageKeyedCommentaryEnabled"] == "False",
               (g.droids, g.settings))
