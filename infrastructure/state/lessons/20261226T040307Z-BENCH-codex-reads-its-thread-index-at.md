@@ -1,0 +1,1 @@
+Codex reads its thread index at each start. On Guardian's slow disk that took minutes, and an empty CODEX_SQLITE_HOME starts a rebuild that is longer than a picture's deadline: copy the finished state_*.sqlite to the fast disk first (awaydraw.py seed_index).

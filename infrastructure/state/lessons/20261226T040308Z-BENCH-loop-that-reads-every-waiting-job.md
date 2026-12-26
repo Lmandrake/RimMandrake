@@ -1,0 +1,1 @@
+A loop that reads every waiting job file of the art queue on /mnt/d costs 4 to 15 ms a file: 1,240 waiting jobs made each claim 5 to 20 s, and more drawing slots did not draw more. Time one pass of the queue before you add slots.
