@@ -144,32 +144,42 @@ def t_text_after_his_message_passes():
     check("text-after-his-message-passes", rc == 0 and not err.strip(), "rc=%s %s" % (rc, err))
 
 
-def late(name, recs, *arriving):
+def late(name, recs, *arriving, on_wait=1):
     """-> (verdict, waits): the hook asked while the call's own message is not yet in the transcript; the message
-    (`arriving`, may be none) is written during the first wait, as Claude Code writes it when the message ends."""
+    (`arriving`, may be none) is written during the `on_wait`-th wait, as Claude Code writes it when the message ends.
+    `waits` is the list of sleep durations in seconds."""
     p = transcript(name + ".jsonl", recs)
     waits = []
 
-    def sleep(_seconds):
-        if not waits:
+    def sleep(seconds):
+        if seconds <= 0:
+            raise AssertionError("non-positive sleep: %r" % (seconds,))
+        if len(waits) + 1 == on_wait and arriving:
             append(p, *arriving)
-        waits.append(1)
+        waits.append(seconds)
 
-    clock = lambda: len(waits) * first_line.POLL_S   # noqa: E731 - each wait moves the clock, so no real time passes
+    clock = lambda: sum(waits)   # noqa: E731 - each wait moves the clock, so no real time passes
     payload = {"tool_name": "Bash", "transcript_path": p, "session_id": name, "tool_use_id": "toolu_2026-12-05T100105Z"}
     with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "late-marks")), \
             patch.object(first_line.time, "sleep", sleep), patch.object(first_line.time, "monotonic", clock):
-        return first_line.verdict(payload, {"AGENT_SEAT": "BENCH"}), len(waits)
+        return first_line.verdict(payload, {"AGENT_SEAT": "BENCH"}), waits
 
 
 def t_answer_line_not_yet_in_the_file_passes():
     his, line, call = typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"), tool("2026-12-05T10:01:05Z")
     out, waits = late("late-line", [his], line, call)
-    check("answer-line-not-yet-in-the-file-passes", out is None and waits == 1,
-          "the message (line, then call) is written during the wait: verdict=%r waits=%d" % (out, waits))
+    check("answer-line-not-yet-in-the-file-passes",
+          out is None and len(waits) == 1 and waits[0] <= first_line.POLL_S,
+          "the message (line, then call) is written during the wait: verdict=%r waits=%r" % (out, waits))
+    out2, waits2 = late("late-line-multi", [his], line, call, on_wait=3)
+    check("answer-line-not-yet-in-the-file-passes: arrives after multiple polls",
+          out2 is None and len(waits2) == 3 and all(s <= first_line.POLL_S for s in waits2),
+          "verdict=%r waits=%r" % (out2, waits2))
     never, waits = late("never-written", [his])
-    check("answer-line-not-yet-in-the-file-passes: a message still being written", never is None and waits >= 1,
-          "the message does not end within the wait: verdict=%r waits=%d" % (never, waits))
+    check("answer-line-not-yet-in-the-file-passes: a message still being written",
+          never is None and len(waits) > 1 and sum(waits) >= first_line.WAIT_S
+          and all(s <= first_line.POLL_S for s in waits),
+          "the message does not end within the wait: verdict=%r waited=%.3fs (%d polls)" % (never, sum(waits), len(waits)))
     held, _ = late("never-written", [his, call])
     check("a call let through unread spends no hold", held == first_line.MESSAGE, "verdict=%r" % held)
     earlier, _ = late("earlier-call", [his, tool("2026-12-05T10:01:02Z"), result("2026-12-05T10:01:03Z")])
@@ -178,13 +188,15 @@ def t_answer_line_not_yet_in_the_file_passes():
 
 
 def t_late_call_with_no_line_is_held():
-    out, waits = late("late-call", [typed("2026-12-05T10:01:00Z")], tool("2026-12-05T10:01:05Z"))
-    check("late-call-with-no-line-is-held", out == first_line.MESSAGE and waits == 1, "verdict=%r waits=%d" % (out, waits))
+    out, waits = late("late-call", [typed("2026-12-05T10:01:00Z")], tool("2026-12-05T10:01:05Z"), on_wait=3)
+    check("late-call-with-no-line-is-held",
+          out == first_line.MESSAGE and len(waits) == 3 and all(s <= first_line.POLL_S for s in waits),
+          "verdict=%r waits=%r" % (out, waits))
 
 
 def t_answered_call_never_waits():
     out, waits = late("no-wait", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:01Z")])
-    check("answered-call-never-waits", out is None and waits == 0, "verdict=%r waits=%d" % (out, waits))
+    check("answered-call-never-waits", out is None and not waits, "verdict=%r waits=%r" % (out, waits))
 
 
 def t_payload_with_no_call_id_passes():
@@ -259,7 +271,8 @@ def t_peer_list_loaded_only_for_a_peer_message():
                                       tool("2026-12-05T10:01:05Z"), result("2026-12-05T10:01:06Z")])
     peer = {"type": "user", "uuid": "p1", "timestamp": "2026-12-05T10:02:00Z", "origin": {"kind": "peer",
             "name": "CONDUCTOR"}, "message": {"role": "user", "content": "from CONDUCTOR: done"}}
-    peered = transcript("lazy_peer.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"), peer])
+    peered = transcript("lazy_peer.jsonl", [typed("2026-12-05T10:01:00Z"), text("2026-12-05T10:01:04Z"), peer,
+                                            tool("2026-12-05T10:02:05Z")])
     env = {"AGENT_SEAT": "BENCH"}
     with patch.dict(os.environ, RM_FIRST_LINE_MARKS=os.path.join(TMP, "lazy-marks")), \
             patch.object(SR, "peer_names", peers):
