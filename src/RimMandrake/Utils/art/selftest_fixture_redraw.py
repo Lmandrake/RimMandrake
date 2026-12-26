@@ -69,6 +69,20 @@ def main() -> int:
     check(xs.min() >= 255 and abs(xs.max() - 511) < 3 and abs((ys.min() + ys.max()) / 2 - 127.5) < 2, "a drawing lands in the box of the shipped picture, evenly scaled and centred")
     ys, xs = np.nonzero(F.fit_box(box, (512, 256), box=(0.5, 0.1, 1.0, 0.9), foot=True)[..., 3] > 0.5)
     check(abs(ys.max() + 1 - 230) <= 1, "a building stands where the foot of the old picture stood")
+    import fixture_made as M
+    yy, xx = np.mgrid[0:300, 0:500]
+    bars = np.dstack([0.5 + 0.5 * np.sign(np.sin(2 * np.pi * xx / 47))] * 3 + [np.ones((300, 500))]).astype(np.float32)
+    row = M.repeat_x(bars)[150, :, 0]
+    turns = np.nonzero(np.diff((np.concatenate([row, row]) > 0.5).astype(int)) == 1)[0]
+    check(set(np.diff(turns)) <= {46, 47, 48}, f"a floor repeats at the period of its own pattern, with no doubled joint at the edge {sorted(set(np.diff(turns)))}")
+    laid = np.full((400, 300, 4), 0.7, np.float32)
+    laid[[50, 150, 250, 350]] = 0.1
+    check(M.courses(laid).shape[0] == 300 and M.courses(laid)[0].max() < 0.2, "a floor of plates is cut from joint to joint")
+    neck = np.zeros((120, 120, 4), np.float32)
+    neck[30:110, 40:60] = 1
+    neck[6:11, 50:80] = 1
+    left = W.without_loose(neck)
+    check(left[8, 60, 3] == 0 and left[50, 50, 3] == 1, "a small piece that hangs loose beside an open garment goes")
     key = np.zeros((100, 100, 4), np.float32)
     key[10:90, 10:90] = (1, 0, 1, 1)
     key[40:50, 10:90] = (0.5, 0.4, 0.3, 1)

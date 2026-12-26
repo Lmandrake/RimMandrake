@@ -1,0 +1,919 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear and Jawa buildings, walls, pipes and floors, round 4",
+ "pages": [
+  "Transient/judge/t0.png",
+  "Transient/judge/q0.png",
+  "Transient/judge/t1.png"
+ ],
+ "words": [
+  "Transient/judge/words_t0.txt",
+  "Transient/judge/words_t1.txt"
+ ],
+ "contract_sha_is": "sha256 of t0.sha256.json followed by q0.sha256.json and t1.sha256.json, as bytes",
+ "verdicts": [
+  {
+   "picture": "lamp_post",
+   "files": {
+    "LightPost.png": "778d61380430d8fac526f42fd682324fd146647a31f8fa384081af42b580bd04"
+   },
+   "verdict": "KEEP",
+   "notes": "A slim post on a heavy foot, a six-sided hub on top and two swept-back lamp panels like wings. Grey on purpose. The foot stands on its cell and the shape reads at 32 px a cell."
+  },
+  {
+   "picture": "kolto_tank",
+   "files": {
+    "KoltoTank_Round_south.png": "9a87d967e0d729454bc6edc5fb9ab0ca8e075cce85424d514534c24437cb1018"
+   },
+   "verdict": "KEEP",
+   "notes": "A heavy round metal foot with a small panel in front, a wide clear glass cylinder and a round cap with a lamp ring. The glass is half clear on purpose, so the patient shows behind it."
+  },
+  {
+   "picture": "kolto_tank_floor",
+   "files": {
+    "KoltoTank_Round_south_floor.png": "773db5ad16c8307c4c702d13ff368dea97be997c9be8867d7ea5cefcd3776749"
+   },
+   "verdict": "KEEP",
+   "notes": "A plain round steel plate with a ring of drain slots, faintly teal. Laid under kolto_tank it sits inside the glass."
+  },
+  {
+   "picture": "ammo_bank",
+   "files": {
+    "AmmoBank.png": "a816fdaf5179b0e277d3962acf9b44adc25ff704e4b6428bbd9f539c261e893d"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark steel cabinet with a brass intake on top, one amber strip, a dial and a slotted drawer. Foot on the south edge, about 0.6 by 0.6 cell: waist-high, as the words ask."
+  },
+  {
+   "picture": "shield_bank",
+   "files": {
+    "ShieldBank.png": "2456818fb5b0f585b5c332901faf831981f344fdf96e73ab69b519af3138bc42"
+   },
+   "verdict": "KEEP",
+   "notes": "A pale and dark steel cabinet with sloped shoulders, an oval green window, a dial and a panel of sockets. Foot on the south edge, about 0.7 by 0.5 cell."
+  },
+  {
+   "picture": "plasma_catalyst",
+   "files": {
+    "Plasma_Catalyst.png": "9834b4b47fc1691e5ff1d72ec66fc1c9b4d9345d7de7247d44bbcf34e3ef6e35"
+   },
+   "verdict": "KEEP",
+   "notes": "A wide low eight-sided grey reactor, sloping sides with vents, a magenta eight-sided window in the middle of its top. It fills the 4 cells of its width."
+  },
+  {
+   "picture": "plasma_furnace",
+   "files": {
+    "Plasma_Furnace.png": "eef9d5e2d9d0481979deb14b6a57574fcfa1a62f3beb12e4b6a4cc9be824cba7"
+   },
+   "verdict": "KEEP",
+   "notes": "A horizontal drum with a glass barrel and violet threads inside, copper bands on the two metal ends, a short vent on top. 2.7 by 2.0 cells, inside its 3 by 2 footprint."
+  },
+  {
+   "picture": "tibanna_hopper_in",
+   "files": {
+    "TibannaHopper_In.png": "0842a291fe2fa142f1718db481451baf7eb4f37f27370c5186e1189a06839c46"
+   },
+   "verdict": "KEEP",
+   "notes": "An eight-sided open basin of pale grey plate, dark sloping inside with a drain hole, a small blue display in front. Fills its cell."
+  },
+  {
+   "picture": "tibanna_hopper_out",
+   "files": {
+    "TibannaHopper_Out.png": "3f0589c0b2768918ef8251b3f5a10a70aa665ac0ce1a2bec026d2414209be091"
+   },
+   "verdict": "KEEP",
+   "notes": "An eight-sided open basin of pale grey plate, dark sloping inside with a drain hole, a small red display in front. Fills its cell."
+  },
+  {
+   "picture": "rhydonium_hopper_in",
+   "files": {
+    "RhydoniumHopper_In.png": "d83ed13cfdc0614f6285a06a2b3ca098efeb0bf2b1f0bc2f798e104d0dbb8603"
+   },
+   "verdict": "KEEP",
+   "notes": "An eight-sided open basin of dark red plate, sloping inside with a drain hole, a small blue display in front. Fills its cell."
+  },
+  {
+   "picture": "rhydonium_hopper_out",
+   "files": {
+    "RhydoniumHopper_Out.png": "9ea501519e6b1acd280a9a084bd2f602dd5f4ce6425bf4b710052637e3420d73"
+   },
+   "verdict": "KEEP",
+   "notes": "An eight-sided open basin of dark red plate, dark sloping inside with a drain hole, a small red-orange display in front. Fills its cell."
+  },
+  {
+   "picture": "tibanna_tank",
+   "files": {
+    "Tibanna_Tank.png": "da1260b6f9874179a2bae6efe09d08745a40a115d92bd32f5459be05abfce332"
+   },
+   "verdict": "KEEP",
+   "notes": "A tall eight-sided tank of pale grey plate on a round foot, one narrow upright window of yellow gas. With the def's offset its foot lands on its own cells."
+  },
+  {
+   "picture": "rhydonium_tank",
+   "files": {
+    "Rhydonium_Tank.png": "ac3db14dddd504e8b8152b616b3d944916c5f3895f3f4f5a00d6c7e3c1102f81"
+   },
+   "verdict": "KEEP",
+   "notes": "A tall eight-sided tank of dark red plate with a grey cap on a round foot, one narrow upright window of silver-white fuel. With the def's offset its foot lands on its own cells."
+  },
+  {
+   "picture": "tibanna_valve",
+   "files": {
+    "TibannaValve.png": "144d9dd20f34d16074234f400332e6a1c6255d60305b64be70760cd012354842"
+   },
+   "verdict": "KEEP",
+   "notes": "A four-way pipe crossing from straight above, pale grey with yellow stripes and a black hand wheel. Its arms are about as thick as the pipes on the map (0.27 against 0.24 cell)."
+  },
+  {
+   "picture": "water_tank",
+   "files": {
+    "watertank.png": "a05ff8eecc14efad39a994ab65823207349dce80a186ef3d648e4bb3c30db689"
+   },
+   "verdict": "KEEP",
+   "notes": "Second look: the round 3 fault is mended. The foot now ends at 0.97 of the canvas, so the tank stands on its own cell. It is upright, with no lean."
+  },
+  {
+   "picture": "slitherhorn",
+   "files": {
+    "slitherhorn.png": "00c07303c5cd114af97d7ff397236055b9f9fce08f7c89f703d00e32b23cc902"
+   },
+   "verdict": "KEEP",
+   "notes": "Second look: the round 3 fault is mended. The horn is now 0.96 cell long and 0.30 cell wide, whole in its proportions. The silver bands and finger keys can be read."
+  },
+  {
+   "picture": "wall_hull",
+   "files": {
+    "CrustySandcrawlerHull.png": "e413807998c23740a76178069c43c72fa0720484eddd3513e984d36a21b26d7a",
+    "CrustySandcrawlerHull_icon.png": "7c536a1a5a5a7096c0dfe4465b89ec2cc1651f4549014a1acadef6095eda5f15"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: overlapping crusted hull plates with rivets and streaks on the face, worn plates on top. Cells join with no step."
+  },
+  {
+   "picture": "wall_crawler_inside",
+   "files": {
+    "SandcrawlerInteriorWallB.png": "20618d1e72f071c1a8f25641537b227ba2640614d8ea2502aa2689020ab5d9cf",
+    "SandcrawlerInteriorWallB_icon.png": "0711b1fd65db13102529e527b290c21246a7a81c55492402852b635c84b0db2b"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: ribbed panels, two thin pipes along the top and louvre grilles on the face. Cells join with no step."
+  },
+  {
+   "picture": "wall_stucco",
+   "files": {
+    "TatooineStuccoWallA.png": "32b1b3a0d04c95d5e8984883a856e179cb66b94cfba8e86437cb6a25c5fa1122",
+    "TatooineStuccoWallA_icon.png": "15bc6fc7e049e5d805a126b43978fa588f0b867e246dc8fd80a18a494578a278",
+    "TatooineStuccoWallC_icon.png": "b7fb46aa8ed810bdbc5948bde2a245bcc2b2eda0597effcbf16dd48531d81a88"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: plain plaster with soft swells, face and top. Cells join with no step."
+  },
+  {
+   "picture": "wall_stucco_banded",
+   "files": {
+    "TatooineStuccoWallB.png": "0f4809b72dffbd1ace278894183fe5588d069dbfc8e534c072b5465185257cee",
+    "TatooineStuccoWallB_icon.png": "622cde3ba677fb6c28b81d8fb2e27b7cf0b6a0fbea12bc0aae80019b11092154"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: the same plaster with one level band of small upright notches. The notches run on across the cell joins."
+  },
+  {
+   "picture": "wall_doomgiver",
+   "files": {
+    "DoomgiverWallA.png": "737bbe51d2aebd04d59c67b66ecd0dc785ea398e6d68c5db5d05836f93458b62",
+    "DoomgiverWallA_icon.png": "a71bd3f15c33580ffa4651a0c9be5c9fbd59c365633de6daa9852ea16d841dda",
+    "ImpBaseWallA_icon.png": "5788865d7458b5b1329a58934556a7da2000dadcc3627a2fbfb34010f963b7ec"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: tall plates with level slots in pairs, a level rail and a small control plate. Cells join with no step."
+  },
+  {
+   "picture": "wall_dreadnaught",
+   "files": {
+    "DreadnaughtWallA.png": "f3ae29d2dd5a921f747ca650f769cac4b6ebc0cd44acf1060cdfb918be44e54f",
+    "DreadnaughtWallA_icon.png": "e0f2dd8f52e0b60ff000ad334361600126f02cd22a83ae54c226d0c5f097c4dd"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: a row of tall narrow riveted plates with thin stepped ledges above and below them. Cells join with no step."
+  },
+  {
+   "picture": "wall_cantina",
+   "files": {
+    "NarShaddaaCantinaWallA.png": "290bd44fc55eb91c646af29d34b09c154cc7e97da03d37df675d2286940d985f",
+    "NarShaddaaCantinaWallA_icon.png": "fb5e0bb5cdcd8d05a080c2ea9761efc2daf29a66a399e4879ffd7e0227c34a22"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: worn concrete slabs with level grooves and one small metal vent in each cell. Cells join with no step."
+  },
+  {
+   "picture": "wall_junk",
+   "files": {
+    "junk.png": "364943f58b841a6ee9c0b4bcff37bfa5d51bbcf80c28719a38475dd517f9d39f"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: packed scrap with gears, pipe ends, wire and crushed plates in rust brown and dark grey, ragged outside edge and a darker front."
+  },
+  {
+   "picture": "wall_compacted_metal",
+   "files": {
+    "compacted_metal.png": "60e64e154fdc90f6db321ca555d7cf005f992779f2f07de3100ef2b4c6a5aaae"
+   },
+   "verdict": "KEEP",
+   "notes": "Built on a map: folded and dented sheet metal pressed flat, pale and mid grey, ragged outside edge and a darker front. It takes its colour in the game."
+  },
+  {
+   "picture": "pipes_tibanna",
+   "files": {
+    "TibannaPipes_Atlas.png": "6d618acd6d4939ab48f88e4eefe5a4d681b0eaa18c950fa36639346f5c31f059",
+    "TibannaPipes_MenuIcon.png": "dd5eb7ad4307653a876f5fa5846043355681903a2bc039b439c39f9fa9e2e5d0",
+    "BuriedTibannaPipes_MenuIcon.png": "8c88cc1e2bf7b68bea78a8cefee6121799143623423ab66bfe482fa1b6eb6ceb",
+    "TibannaPipes_Deconstruct.png": "8b005db2d785f6cf1baa36079070af68fb4b39bd9976c8eec2754ddff28670c3",
+    "KotORPipes_Blueprint_Atlas.png": "c89da6e3436a3475cc1514a790928c98e55e832ebe2449cb6c2c4f7b6ec510fc"
+   },
+   "verdict": "KEEP",
+   "notes": "The joining sheet builds a right run: straight pipes, corners, tees and a lone disc all meet at the same width. The buried and deconstruct pictures read."
+  },
+  {
+   "picture": "pipes_rhydonium",
+   "files": {
+    "RhydoniumPipes_Atlas.png": "219ad3de85bf9a37603d243e13ba2d06d96f677b5e5c6280e3fddae7248d7351",
+    "RhydoniumPipes_MenuIcon.png": "eb143eb6477e30e0e1099a271e347fd9a1a94ac15809c83dcb60ef6d7ba51ecd",
+    "BuriedRhydoniumPipes_MenuIcon.png": "64139e8ab9ac98ec3d608821c80a4b4b2ea4e344cb075885eedc607bd3f2bef2",
+    "RhydoniumPipes_Deconstruct.png": "0e389cdbe21c5e20e1dd3c12b5fa8476238343473643492b4e195d57df340ffd"
+   },
+   "verdict": "KEEP",
+   "notes": "The same joining sheet in the rhydonium colour. Straight pipes, corners, tees and a lone disc all meet. The buried and deconstruct pictures read."
+  },
+  {
+   "picture": "floor_doomgiver",
+   "files": {
+    "DoomgiverTile_H.png": "92a856f2aa7678499cb19f4d06bebaef1e425551071a549a8b7299f50a930da4",
+    "DoomgiverTile_V.png": "482639fa7545b545234fba99dc76331324d17081bac463fcb0847772e8b53aed"
+   },
+   "verdict": "KEEP",
+   "notes": "Square plates in a plain grid, a round fixing at each corner and thin slots between. No join is visible, in H or in V."
+  },
+  {
+   "picture": "floor_dreadnaught",
+   "files": {
+    "DreadnaughtCabinTile_H.png": "3633ce97a5250e5eca27312e2e65c7e7b85a0dbf00252d13107547daeba119d1",
+    "DreadnaughtCabinTile_V.png": "11a1067e30189ffd3aeac3f2ef2c5ba0839f0ace8168c0bb8b157493a685a584"
+   },
+   "verdict": "KEEP",
+   "notes": "Plates laid like bricks in different lengths and greys. In the raw file one course at the tile join has half-faded joints. In the def's dark colours (65,65,80 and 50,50,50) this is about 2 to 4 levels of 255, so a player does not see it."
+  },
+  {
+   "picture": "floor_hangar",
+   "files": {
+    "ImpHangarTileSmaller_H.png": "706917965e4f5fe3da8cd37eb7cea0da82bbc8adf2bceda58e4a2c39d6c0d10f",
+    "ImpHangarTileSmaller_V.png": "6990e255589083d03086eb4c30235fca9997c1d28f8062aec53d0086b98127d5"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark long plates laid like bricks, thin pale worn joints and faint scuffs. No join is visible, in H or in V."
+  },
+  {
+   "picture": "floor_metal",
+   "files": {
+    "FoorMetal2.png": "e74bf7b7d1542d7c9723736a9bba9902f535f495e3bdebd3a600fb9f2fbf30d3",
+    "FoorMetal2_LowContrast.png": "51a04c266e2e31f65042d5ada43c79e06662cf429c5203d2e5edd5820f6f1853"
+   },
+   "verdict": "KEEP",
+   "notes": "Large worn plates with raised square hatches, rivets and shallow dents. No join is visible. The low contrast file is the same floor, softer."
+  },
+  {
+   "picture": "floor_divoted",
+   "files": {
+    "DivotedTile.png": "ca2b0f2081b6a8c76f7f1c4f32cbe9499ba47934dd99e7cea85ec44097ca226e"
+   },
+   "verdict": "KEEP",
+   "notes": "Metal pressed all over with small even round dimples. The rows run on across the join."
+  },
+  {
+   "picture": "floor_grate",
+   "files": {
+    "XGrate.png": "668b5b8cb18a9dde5daa88f875e07b6110e1e98c336e578c95c08118cd612512"
+   },
+   "verdict": "KEEP",
+   "notes": "Square mesh of thin metal bars with a diagonal bar in each square, dark brown below. The mesh runs on across the join."
+  },
+  {
+   "picture": "floor_panels",
+   "files": {
+    "DoomgiverTile.png": "4372184f2b860c5aba0cca16c9e860d2f69d46cb43b4196cc7d6ea6bada8f931",
+    "DreadnaughtCabinTile_black.png": "422360fd21983a72cd695a714a15d60d60bd8694fb8ca89386b97ee887450fef",
+    "DreadnaughtCabinTile_blue.png": "017c2d356e2dae37f4e445121b5dbe943070d3e06b80a178b31068e6fc47988b",
+    "ImpHangarTile.png": "18a30f28a57eae502600dc82f9293e99cf183c823e35cc26e6e7efea9afac41d"
+   },
+   "verdict": "KEEP",
+   "notes": "Four hatches cut from the same floors, each in a thin metal frame with two cut corners. Each stands inside its 2 by 3 cells and its floor can be told."
+  },
+  {
+   "picture": "icon_stealth_off",
+   "files": {
+    "KotOR_Icon_Stealth_off.png": "14ea8e37f2681822619e1d410263272b7204fa8b59b1a2481d1f27601c1ade11"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark grey empty hooded cloak from the front with one red bar across it. Reads at button size as stealth off."
+  }
+ ],
+ "proposals": [
+  "floor_dreadnaught: one course at the tile join is two different courses faded into each other, so its upright joints stop half way and its plates are odd short pieces. It is hidden by the def's dark colours. `floor_pair` in src/RimMandrake/Utils/art/fixture_made.py calls `floor` without `plates=True`; with it, `courses` cuts between two long joints, as it already does for floor_metal. A paler colour on this floor would show the fault.",
+  "The page shows the grey floors without their def colour. A panel in the def's colour, as the walls have, would show the judge what the player sees.",
+  "wall_junk and wall_compacted_metal: the ragged outside edge makes a small step where two cells meet. The old pictures had such steps too. An edge that ends at the same depth on both sides of a cell would remove them.",
+  "wall_crawler_inside: the two grilles of a cell stand at uneven distances from the next pair.",
+  "Hoppers: in and out differ only by a small display. The old pictures had arrows. A larger display or a painted arrow would tell them apart at play size. tibanna_hopper_in also has a deep funnel, where the other three have shallow basins.",
+  "ammo_bank and shield_bank fill only 0.55 to 0.6 of the cell height. Waist-high is what the words ask, so I keep them. A little more height would help them at far zoom.",
+  "kolto_tank_floor could be about 4 % wider, to meet the glass. The glass itself has almost no highlight.",
+  "plasma_catalyst: the glass is dull. One highlight would show that it is glass.",
+  "Pipe menu pictures: the elbow sits low and right on its canvas. It could be centred.",
+  "floor_panels leave 0.16 and 0.24 cell of bare floor at their edges. They could fill more of the 2 by 3 cells."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_buildings_r4",
+  "family": "art_judge_brief",
+  "sha": "86ece7a0985059ff783dc65ca7c5bc3506bb97e49353bbf5da9ba18e1bb3e79f",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2_LowContrast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_divoted/v1/DivotedTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_grate/v1/XGrate.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2_LowContrast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_divoted/v1/DivotedTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_grate/v1/XGrate.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2_LowContrast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_divoted/v1/DivotedTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_grate/v1/XGrate.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png"
+    ]
+   },
+   {
+    "clause": "C6",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_H.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2_LowContrast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_divoted/v1/DivotedTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_grate/v1/XGrate.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png"
+    ]
+   }
+  ],
+  "refusals": [],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ammo_bank/v1/AmmoBank.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_divoted/v1/DivotedTile.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_H.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_doomgiver/v1/DoomgiverTile_V.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_H.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_dreadnaught/v1/DreadnaughtCabinTile_V.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_grate/v1/XGrate.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_H.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_hangar/v1/ImpHangarTileSmaller_V.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_metal/v1/FoorMetal2_LowContrast.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DoomgiverTile.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_black.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/DreadnaughtCabinTile_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/floor_panels/v1/ImpHangarTile.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icon_stealth_off/v1/KotOR_Icon_Stealth_off.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank/v1/KoltoTank_Round_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_tank_floor/v1/KoltoTank_Round_south_floor.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/lamp_post/v1/LightPost.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/BuriedRhydoniumPipes_MenuIcon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Atlas.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_Deconstruct.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_rhydonium/v1/RhydoniumPipes_MenuIcon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/BuriedTibannaPipes_MenuIcon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/KotORPipes_Blueprint_Atlas.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Atlas.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_Deconstruct.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/pipes_tibanna/v1/TibannaPipes_MenuIcon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_catalyst/v1/Plasma_Catalyst.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/plasma_furnace/v1/Plasma_Furnace.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_in/v1/RhydoniumHopper_In.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_hopper_out/v1/RhydoniumHopper_Out.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_tank/v1/Rhydonium_Tank.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shield_bank/v1/ShieldBank.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v2/slitherhorn.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_in/v1/TibannaHopper_In.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_hopper_out/v1/TibannaHopper_Out.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_tank/v1/Tibanna_Tank.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/tibanna_valve/v1/TibannaValve.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_cantina/v1/NarShaddaaCantinaWallA_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v1/compacted_metal.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_crawler_inside/v1/SandcrawlerInteriorWallB_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/DoomgiverWallA_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_doomgiver/v1/ImpBaseWallA_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_dreadnaught/v1/DreadnaughtWallA_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_hull/v1/CrustySandcrawlerHull_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v1/junk.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallA_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco/v1/TatooineStuccoWallC_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_stucco_banded/v1/TatooineStuccoWallB_icon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v2/watertank.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C6": "- C6. A pipe, hose or nozzle is drawn in its true perspective plane. Its open bore shows only where the pipe really turns toward the camera. A pipe lying along the ground that shows its inside reads as \"bent up\" \u2014 REDO. \u2014 the user's card 2026-10-23 (\"Reel_Deployed_north.png shows the inside of the pipe, which implies the pipe is \"bent up\" towards the viewer \u2026 Keep the pipe in the proper perspective plane please.\")",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")"
+   }
+  }
+ },
+ "sha256": {
+  "lamp_post/LightPost.png": "778d61380430d8fac526f42fd682324fd146647a31f8fa384081af42b580bd04",
+  "kolto_tank/KoltoTank_Round_south.png": "9a87d967e0d729454bc6edc5fb9ab0ca8e075cce85424d514534c24437cb1018",
+  "kolto_tank_floor/KoltoTank_Round_south_floor.png": "773db5ad16c8307c4c702d13ff368dea97be997c9be8867d7ea5cefcd3776749",
+  "ammo_bank/AmmoBank.png": "a816fdaf5179b0e277d3962acf9b44adc25ff704e4b6428bbd9f539c261e893d",
+  "shield_bank/ShieldBank.png": "2456818fb5b0f585b5c332901faf831981f344fdf96e73ab69b519af3138bc42",
+  "plasma_catalyst/Plasma_Catalyst.png": "9834b4b47fc1691e5ff1d72ec66fc1c9b4d9345d7de7247d44bbcf34e3ef6e35",
+  "plasma_furnace/Plasma_Furnace.png": "eef9d5e2d9d0481979deb14b6a57574fcfa1a62f3beb12e4b6a4cc9be824cba7",
+  "tibanna_hopper_in/TibannaHopper_In.png": "0842a291fe2fa142f1718db481451baf7eb4f37f27370c5186e1189a06839c46",
+  "tibanna_hopper_out/TibannaHopper_Out.png": "3f0589c0b2768918ef8251b3f5a10a70aa665ac0ce1a2bec026d2414209be091",
+  "rhydonium_hopper_in/RhydoniumHopper_In.png": "d83ed13cfdc0614f6285a06a2b3ca098efeb0bf2b1f0bc2f798e104d0dbb8603",
+  "rhydonium_hopper_out/RhydoniumHopper_Out.png": "9ea501519e6b1acd280a9a084bd2f602dd5f4ce6425bf4b710052637e3420d73",
+  "tibanna_tank/Tibanna_Tank.png": "da1260b6f9874179a2bae6efe09d08745a40a115d92bd32f5459be05abfce332",
+  "rhydonium_tank/Rhydonium_Tank.png": "ac3db14dddd504e8b8152b616b3d944916c5f3895f3f4f5a00d6c7e3c1102f81",
+  "tibanna_valve/TibannaValve.png": "144d9dd20f34d16074234f400332e6a1c6255d60305b64be70760cd012354842",
+  "wall_hull/CrustySandcrawlerHull.png": "e413807998c23740a76178069c43c72fa0720484eddd3513e984d36a21b26d7a",
+  "wall_hull/CrustySandcrawlerHull_icon.png": "7c536a1a5a5a7096c0dfe4465b89ec2cc1651f4549014a1acadef6095eda5f15",
+  "wall_crawler_inside/SandcrawlerInteriorWallB.png": "20618d1e72f071c1a8f25641537b227ba2640614d8ea2502aa2689020ab5d9cf",
+  "wall_crawler_inside/SandcrawlerInteriorWallB_icon.png": "0711b1fd65db13102529e527b290c21246a7a81c55492402852b635c84b0db2b",
+  "wall_stucco/TatooineStuccoWallA.png": "32b1b3a0d04c95d5e8984883a856e179cb66b94cfba8e86437cb6a25c5fa1122",
+  "wall_stucco/TatooineStuccoWallA_icon.png": "15bc6fc7e049e5d805a126b43978fa588f0b867e246dc8fd80a18a494578a278",
+  "wall_stucco/TatooineStuccoWallC_icon.png": "b7fb46aa8ed810bdbc5948bde2a245bcc2b2eda0597effcbf16dd48531d81a88",
+  "wall_stucco_banded/TatooineStuccoWallB.png": "0f4809b72dffbd1ace278894183fe5588d069dbfc8e534c072b5465185257cee",
+  "wall_stucco_banded/TatooineStuccoWallB_icon.png": "622cde3ba677fb6c28b81d8fb2e27b7cf0b6a0fbea12bc0aae80019b11092154",
+  "wall_doomgiver/DoomgiverWallA.png": "737bbe51d2aebd04d59c67b66ecd0dc785ea398e6d68c5db5d05836f93458b62",
+  "wall_doomgiver/DoomgiverWallA_icon.png": "a71bd3f15c33580ffa4651a0c9be5c9fbd59c365633de6daa9852ea16d841dda",
+  "wall_doomgiver/ImpBaseWallA_icon.png": "5788865d7458b5b1329a58934556a7da2000dadcc3627a2fbfb34010f963b7ec",
+  "wall_dreadnaught/DreadnaughtWallA.png": "f3ae29d2dd5a921f747ca650f769cac4b6ebc0cd44acf1060cdfb918be44e54f",
+  "wall_dreadnaught/DreadnaughtWallA_icon.png": "e0f2dd8f52e0b60ff000ad334361600126f02cd22a83ae54c226d0c5f097c4dd",
+  "wall_cantina/NarShaddaaCantinaWallA.png": "290bd44fc55eb91c646af29d34b09c154cc7e97da03d37df675d2286940d985f",
+  "wall_cantina/NarShaddaaCantinaWallA_icon.png": "fb5e0bb5cdcd8d05a080c2ea9761efc2daf29a66a399e4879ffd7e0227c34a22",
+  "wall_junk/junk.png": "364943f58b841a6ee9c0b4bcff37bfa5d51bbcf80c28719a38475dd517f9d39f",
+  "wall_compacted_metal/compacted_metal.png": "60e64e154fdc90f6db321ca555d7cf005f992779f2f07de3100ef2b4c6a5aaae",
+  "pipes_tibanna/TibannaPipes_Atlas.png": "6d618acd6d4939ab48f88e4eefe5a4d681b0eaa18c950fa36639346f5c31f059",
+  "pipes_tibanna/TibannaPipes_MenuIcon.png": "dd5eb7ad4307653a876f5fa5846043355681903a2bc039b439c39f9fa9e2e5d0",
+  "pipes_tibanna/BuriedTibannaPipes_MenuIcon.png": "8c88cc1e2bf7b68bea78a8cefee6121799143623423ab66bfe482fa1b6eb6ceb",
+  "pipes_tibanna/TibannaPipes_Deconstruct.png": "8b005db2d785f6cf1baa36079070af68fb4b39bd9976c8eec2754ddff28670c3",
+  "pipes_tibanna/KotORPipes_Blueprint_Atlas.png": "c89da6e3436a3475cc1514a790928c98e55e832ebe2449cb6c2c4f7b6ec510fc",
+  "pipes_rhydonium/RhydoniumPipes_Atlas.png": "219ad3de85bf9a37603d243e13ba2d06d96f677b5e5c6280e3fddae7248d7351",
+  "pipes_rhydonium/RhydoniumPipes_MenuIcon.png": "eb143eb6477e30e0e1099a271e347fd9a1a94ac15809c83dcb60ef6d7ba51ecd",
+  "pipes_rhydonium/BuriedRhydoniumPipes_MenuIcon.png": "64139e8ab9ac98ec3d608821c80a4b4b2ea4e344cb075885eedc607bd3f2bef2",
+  "pipes_rhydonium/RhydoniumPipes_Deconstruct.png": "0e389cdbe21c5e20e1dd3c12b5fa8476238343473643492b4e195d57df340ffd",
+  "floor_doomgiver/DoomgiverTile_H.png": "92a856f2aa7678499cb19f4d06bebaef1e425551071a549a8b7299f50a930da4",
+  "floor_doomgiver/DoomgiverTile_V.png": "482639fa7545b545234fba99dc76331324d17081bac463fcb0847772e8b53aed",
+  "floor_dreadnaught/DreadnaughtCabinTile_H.png": "3633ce97a5250e5eca27312e2e65c7e7b85a0dbf00252d13107547daeba119d1",
+  "floor_dreadnaught/DreadnaughtCabinTile_V.png": "11a1067e30189ffd3aeac3f2ef2c5ba0839f0ace8168c0bb8b157493a685a584",
+  "floor_hangar/ImpHangarTileSmaller_H.png": "706917965e4f5fe3da8cd37eb7cea0da82bbc8adf2bceda58e4a2c39d6c0d10f",
+  "floor_hangar/ImpHangarTileSmaller_V.png": "6990e255589083d03086eb4c30235fca9997c1d28f8062aec53d0086b98127d5",
+  "floor_metal/FoorMetal2.png": "e74bf7b7d1542d7c9723736a9bba9902f535f495e3bdebd3a600fb9f2fbf30d3",
+  "floor_metal/FoorMetal2_LowContrast.png": "51a04c266e2e31f65042d5ada43c79e06662cf429c5203d2e5edd5820f6f1853",
+  "floor_divoted/DivotedTile.png": "ca2b0f2081b6a8c76f7f1c4f32cbe9499ba47934dd99e7cea85ec44097ca226e",
+  "floor_grate/XGrate.png": "668b5b8cb18a9dde5daa88f875e07b6110e1e98c336e578c95c08118cd612512",
+  "floor_panels/DoomgiverTile.png": "4372184f2b860c5aba0cca16c9e860d2f69d46cb43b4196cc7d6ea6bada8f931",
+  "floor_panels/DreadnaughtCabinTile_black.png": "422360fd21983a72cd695a714a15d60d60bd8694fb8ca89386b97ee887450fef",
+  "floor_panels/DreadnaughtCabinTile_blue.png": "017c2d356e2dae37f4e445121b5dbe943070d3e06b80a178b31068e6fc47988b",
+  "floor_panels/ImpHangarTile.png": "18a30f28a57eae502600dc82f9293e99cf183c823e35cc26e6e7efea9afac41d",
+  "icon_stealth_off/KotOR_Icon_Stealth_off.png": "14ea8e37f2681822619e1d410263272b7204fa8b59b1a2481d1f27601c1ade11",
+  "water_tank/watertank.png": "a05ff8eecc14efad39a994ab65823207349dce80a186ef3d648e4bb3c30db689",
+  "slitherhorn/slitherhorn.png": "00c07303c5cd114af97d7ff397236055b9f9fce08f7c89f703d00e32b23cc902"
+ }
+}

@@ -328,7 +328,7 @@ TEXT.update({
     "floor_doomgiver": _made("floor_pair", ["part_floor_doomgiver"], [f"{_F}/DoomgiverTile_H.png", f"{_F}/DoomgiverTile_V.png"]),
     "floor_dreadnaught": _made("floor_pair", ["part_floor_dreadnaught"], [f"{_F}/DreadnaughtCabinTile_H.png", f"{_F}/DreadnaughtCabinTile_V.png"]),
     "floor_hangar": _made("floor_pair", ["part_floor_hangar"], [f"{_F}/ImpHangarTileSmaller_H.png", f"{_F}/ImpHangarTileSmaller_V.png"]),
-    "floor_metal": _made("floor_soft", ["part_floor_metal"], [f"{_F}/FoorMetal2.png", f"{_F}/FoorMetal2_LowContrast.png"]),
+    "floor_metal": _made("floor_soft", ["part_floor_metal"], [f"{_F}/FoorMetal2.png", f"{_F}/FoorMetal2_LowContrast.png"], plates=True),
     "floor_divoted": _made("floor_soft", ["part_floor_divoted"], [f"{_F}/DivotedTile.png"]),
     "floor_grate": _made("floor_soft", ["part_floor_grate"], [f"{_F}/XGrate.png"]),
     "floor_hutt": _own(f"{_F}/HuttOfficeTile", "ground", "plain square dull olive green stone tiles in a grid with thin paler joints, slightly worn"),

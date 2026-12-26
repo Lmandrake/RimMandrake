@@ -34,23 +34,60 @@ def grey(a, mean: float | None = None):
     return np.concatenate([np.repeat(v[..., None], 3, 2), a[..., 3:]], 2)
 
 
-def repeat_x(a, blend: float = 0.12):
-    """The picture made to repeat from left to right: its right end fades into what lies left of its beginning."""
+def period(a, b: int) -> tuple[int, int]:
+    """Where to cut a picture so that its pattern goes on across the join: (start, length). The `b` columns at the start look most
+    like the `b` columns that follow the length; of cuts that are nearly as good, the longest."""
     w = a.shape[1]
-    b = max(int(w * blend), 1)
-    t = np.linspace(0, 1, b)[None, :, None]
-    out = a[:, b:].copy()
-    out[:, -b:] = out[:, -b:] * (1 - t) + a[:, :b] * t
+    k = max(w // 256, 1)                    # searched small first, then column by column around the best
+    g = (a[..., :3].mean(2) * a[..., 3])[::max(a.shape[0] // 256, 1)]
+
+    def off(s, n, step=1):
+        return float(((g[:, s:s + b:step] - g[:, s + n:s + n + b:step]) ** 2).mean())
+    cuts = [(off(s, n, k), s, n) for n in range(int(w * 0.7), w - b + 1, k) for s in range(0, w - b - n + 1, 2 * k)]
+    least = min(cuts)[0]
+    _, s0, n0 = max((c for c in cuts if c[0] <= least * 1.1 + 1e-6), key=lambda c: c[2])
+    near = [(off(s, n), s, n) for n in range(max(n0 - k, 1), min(n0 + k, w - b) + 1) for s in range(max(s0 - 2 * k, 0), min(s0 + 2 * k, w - b - n) + 1)]
+    return min(near)[1:]
+
+
+def repeat_x(a, seen: float = 0.12, blend: float = 0.03):
+    """The picture made to repeat from left to right: cut to a whole number of its pattern's own periods (judged on a strip of
+    `seen` of its width), and joined by a short fade at the place in that strip where its two ends differ least."""
+    w = a.shape[1]
+    b, f = max(int(w * seen), 2), max(int(w * blend), 1)
+    s, n = period(a, b)
+    d = ((a[:, s:s + b] - a[:, s + n:s + n + b]) ** 2).mean((0, 2))
+    e = s + int(np.convolve(d, np.ones(f), "valid").argmin()) + f       # the column after the fade
+    t = np.linspace(0, 1, f)[None, :, None]
+    out = a[:, e:e + n].copy()
+    out[:, -f:] = out[:, -f:] * (1 - t) + a[:, e - f:e] * t
     return out
+
+
+def courses(a):
+    """Plates laid in courses: cut from one long joint to another, a whole number of courses lower, so no upright joint is cut."""
+    v = a[..., :3].mean((1, 2))
+    dark = np.convolve(np.pad(v, 40, mode="edge"), np.ones(81) / 81, "valid") - v
+    lines = [y for y in range(20, len(v) - 20) if dark[y] == dark[y - 20:y + 21].max() and dark[y] > 0.35 * dark[20:-20].max()]
+    if len(lines) < 3:
+        raise ValueError(f"no courses to cut between: {len(lines)} joint(s) seen")
+    return a[lines[0]:lines[-1]]
 
 
 def repeat_both(a):
     return repeat_x(repeat_x(a).swapaxes(0, 1)).swapaxes(0, 1)
 
 
+def scaled(a, w: int, h: int):
+    """A repeating picture at another size; its edges are read together with what lies beyond them, so that it still repeats."""
+    q = 16
+    big = pic(np.pad(a, ((q, q), (q, q), (0, 0)), mode="wrap"))
+    return rgba(big.resize((w, h), Image.LANCZOS, box=(q, q, q + a.shape[1], q + a.shape[0])))
+
+
 def tile_of(a, wide: int, high: int):
     """A material square as one map cell of texture."""
-    return rgba(pic(repeat_both(a)).resize((wide, high), Image.LANCZOS))
+    return scaled(repeat_both(a), wide, high)
 
 
 def strip_of(a, high: int, cells: int = 1):
@@ -223,9 +260,12 @@ def door(r, parts):
     return res
 
 
-def floor(a, like, soft: float = 1.0):
+def floor(a, like, soft: float = 1.0, plates: bool = False):
     """A floor of 1024 pixels that repeats, at the average brightness of the shipped one (its def's colour was chosen for that)."""
-    t = rgba(pic(repeat_both(a)).resize((1024, 1024), Image.LANCZOS))
+    t = scaled(repeat_x(courses(a)) if plates else repeat_both(a), 1024, 1024)
+    for ax in (0, 1):                       # the edge of the tile where the pattern is calm, not along a joint or a row of dots
+        step = np.abs(t[..., :3] - np.roll(t[..., :3], 1, ax)).mean((1 - ax, 2))
+        t = np.roll(t, -int(np.convolve(np.r_[step[-4:], step, step[:4]], np.ones(9), "valid").argmin()), ax)
     m = t[..., :3].mean()
     t[..., :3] = np.clip(like + (t[..., :3] - m) * soft, 0, 1)
     t[..., 3] = 1
@@ -238,7 +278,7 @@ def floor_pair(r, parts):
 
 
 def floor_soft(r, parts):
-    return [floor(parts[0], m, 1.0 if i == 0 else 0.45) for i, m in enumerate(r["means"])]
+    return [floor(parts[0], m, 1.0 if i == 0 else 0.45, r.get("plates", False)) for i, m in enumerate(r["means"])]
 
 
 def panels(r, parts):
@@ -246,7 +286,7 @@ def panels(r, parts):
     dg, dn, hg = parts
     res = []
     for src, c in zip((dg, dn, dn, hg), r["colours"]):
-        t = rgba(pic(repeat_both(src)).resize((768, 768), Image.LANCZOS))[60:700, 128:554]
+        t = scaled(repeat_both(src), 768, 768)[60:700, 128:554]
         if c:
             t[..., :3] = grey(t, 0.80)[..., :3] * np.array(c, dtype=np.float32) / 255
         h, w = t.shape[:2]

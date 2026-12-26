@@ -603,9 +603,30 @@ def shas(rs, rnd: int) -> dict:
             if (p := data() / "fit" / k / f"v{rnd}" / Path(f).name).is_file()}
 
 
+PLAN = ("######", "#..#.#", "#..###", "####..", "#...#.")
+
+
+def built(p: Path, colour=None, cell: int = 64):
+    """A sheet of joining tiles as the game lays it on a map: the plan above, each cell the middle of its own tile."""
+    import fixture_made as M
+    import numpy as np
+    from PIL import Image
+    src = np.asarray(Image.open(p).convert("RGBA"), dtype=np.float32) / 255
+    if colour:
+        src = src * np.array([*(c / 255 for c in colour), 1], dtype=np.float32)
+    src = Image.fromarray((src * 255).astype(np.uint8))
+    page = Image.new("RGBA", (len(PLAN[0]) * cell, len(PLAN) * cell))
+    on = {(x, y) for y, row in enumerate(PLAN) for x, c in enumerate(row) if c == "#"}
+    for x, y in on:
+        n = sum(b for b, q in ((1, (x, y - 1)), (2, (x + 1, y)), (4, (x, y + 1)), (8, (x - 1, y))) if q in on)
+        u, v = n % 4 * M.S + M.PAD, (3 - n // 4) * M.S + M.PAD
+        page.paste(src.crop((u, v, u + M.CELL, v + M.CELL)).resize((cell, cell), Image.LANCZOS), (x * cell, y * cell))
+    return page
+
+
 def cmd_sheet(a) -> int:
     """Each row: a vanilla person, then the row's pictures at the size the game draws them, 64 px for each cell, then the
-    first picture large. The name above it is the key that the verdict file uses."""
+    first picture large (a sheet of joining tiles: as it stands built). The name above it is the key that the verdict file uses."""
     from PIL import Image, ImageDraw
     import numpy as np
     cell, high, tiles = 64, 300, []
@@ -635,14 +656,15 @@ def cmd_sheet(a) -> int:
                 x += 262
                 continue
             if r["kind"] == "made":
-                w, h = im.width / 180, im.height / 180
+                w, h = (1.7, 1.7) if im.width == 1280 else (1, 1) if im.width == im.height else (im.width / 180, im.height / 180)
             k_ = min(1.0, 4.4 / w)
             s = im.resize((round(w * cell * k_), round(h * cell * k_)), Image.LANCZOS)
             t.paste(s, (x, high + 8 - s.height), s)
             x += s.width + 6
-        big = Image.open(ps[0]).convert("RGBA")
-        big.thumbnail((280, 280), Image.LANCZOS)
-        t.paste(big, (880 - 290, 16), big)
+        joins = next((p for p in ps if r.get("make") in ("wall", "rough", "pipes") and Image_size(p)[0] == 1280 and "Blueprint" not in p.name), None)
+        big = built(joins, next(iter(r["colours"]), None) if r.get("colours") else None) if joins else Image.open(ps[0]).convert("RGBA")
+        big.thumbnail((400, 290) if joins else (280, 280), Image.LANCZOS)
+        t.paste(big, (870 - big.width, 16), big)
         tiles.append(t)
     if not tiles:
         print("nothing fitted")

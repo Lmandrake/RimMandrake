@@ -407,6 +407,30 @@ def without_crumbs(im):
     return im
 
 
+def without_loose(im, part: float = 0.12):
+    """An open garment without the small pieces (under `part` of its largest one) that hang loose beside it: a painter who leaves
+    the torso out still paints its neck opening."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    h, w = im.shape[:2]
+    k = max(max(h, w) // 200, 1)
+    mask = np.zeros((-(-h // k), -(-w // k)), bool)
+    ys, xs = np.nonzero(im[..., 3] > 0.03)
+    mask[ys // k, xs // k] = True
+    page, n = Image.fromarray(mask.astype(np.uint8) * 255).copy(), 0       # copied: a picture made from an array cannot be painted on
+    while (left := np.argwhere((got := np.asarray(page)) == 255)).size and n < 250:
+        n += 1
+        ImageDraw.floodfill(page, (int(left[0][1]), int(left[0][0])), n)
+    sizes = np.bincount(got[(got > 0) & (got < 255)], minlength=2)
+    small = [i for i in range(1, len(sizes)) if sizes[i] < part * sizes[1:].max()]
+    if not small:
+        return im
+    gone = np.repeat(np.repeat(np.isin(got, small), k, 0), k, 1)[:h, :w]
+    im = im.copy()
+    im[gone] = 0
+    return im
+
+
 def face_hole(donor_alpha, ours, facing: str):
     """The see-through opening of headgear in the shipped picture (0..1, soft edge) where the wearer's eyes look out of it
     and `ours` would hide them. The rest of the shipped picture's gaps (a chin notch, a bare nape) are its own cut and
@@ -647,7 +671,7 @@ def fit_slot(s: dict, rnd: int) -> dict:
         im = _rgba(p)
         if (clear := without_key(im)) is not im:
             raw[f] = out / "keyed" / f"{f}.png"
-            Image.fromarray((np.clip(clear, 0, 1) * 255 + 0.5).astype(np.uint8)).save(raw[f])
+            Image.fromarray((np.clip(without_loose(clear), 0, 1) * 255 + 0.5).astype(np.uint8)).save(raw[f])
     if not coloured(s):     # greyscale at the lit tone of the shipped set: the material's colour multiplies it
         gain = D.level_gain(raw.values(), min(D.peak(outline_of(p) for p in pictures(s).values()), D.SKIN_WHITE))
         (out / "tone").mkdir(exist_ok=True)
