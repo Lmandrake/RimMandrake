@@ -22,8 +22,8 @@ ExecStartPre=/bin/mkdir -p /home/mandrake/rmbig/artaway/sqlite
 ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 4 --work-dir /home/mandrake/rmbig/artaway/work'
 # The stop signal goes to the service alone: it finishes the pictures being drawn, then ends.
 KillMode=mixed
-# budget: danger=a hung drawing holds the stop for ever; longest=a picture call with its own deadline of 420 s; twice that
-TimeoutStopSec=15min
+# budget: danger=a hung drawing holds the stop for ever; longest=334.8s (one picture, Guardian's log of the Codex door, 2026-12-25)
+TimeoutStopSec=60min
 Restart=always
 RestartSec=30
 
