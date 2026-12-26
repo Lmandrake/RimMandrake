@@ -61,16 +61,37 @@ namespace RimMandrake.CreatureBehaviors.EmitterFieldSelfTest
                 DefDatabase<ThingDef>.AllDefsListForReading.Add(def);
                 var emitter = new ThingWithComps { def = def, Map = map };
                 var field = new TestEmitter { parent = emitter };
+                emitter.AllComps.Add(new ThingComp());
                 emitter.AllComps.Add(field);
                 map.listerThings.all.Add(emitter);
 
+                var emitter2 = new ThingWithComps { def = def, Map = map, x = 20 };
+                var field2 = new TestEmitter { parent = emitter2 };
+                emitter2.AllComps.Add(new ThingComp());
+                emitter2.AllComps.Add(field2);
+                map.listerThings.all.Add(emitter2);
+
                 Check("a hull in the field heals", Healed(Hull(map, 5)) == 12 + 3 + 12);
+                Check("a hull covered only by a second emitter heals", Healed(Hull(map, 20)) == 12 + 3 + 12);
                 Check("a hull outside the field does not heal", Healed(Hull(map, 6)) == 0);
                 Check("a hull on another map does not heal", Healed(Hull(new Map(), 0)) == 0);
                 Check("a thing that is not on a map is in no field", !RM_EmitterField.Covers(Hull(null, 0)));
                 Check("nothing is in no field", !RM_EmitterField.Covers(null));
+
+                ThingWithComps strideHull = Hull(map, 5);
+                for (int i = 0; i < 600; i++) strideHull.AllComps[0].CompTickInterval(10);
+                Check("CompTickInterval forwards delta > 1", strideHull.HitPoints - 10 == 12);
+
                 field.on = false;
-                Check("an emitter that is off heals nothing", Healed(Hull(map, 5)) == 0);
+                Check("a hull covered by a second emitter heals when the first is off", Healed(Hull(map, 20)) == 12 + 3 + 12);
+                ThingWithComps waiting = Hull(map, 5);
+                Check("an emitter that is off heals nothing", Healed(waiting) == 0);
+                for (int i = 0; i < 499; i++) waiting.AllComps[0].CompTickInterval(1);
+                field.on = true;
+                waiting.AllComps[0].CompTickInterval(1);
+                bool noCarry = waiting.HitPoints == 10;
+                for (int i = 0; i < 499; i++) waiting.AllComps[0].CompTickInterval(1);
+                Check("ticks outside a field do not count toward the next hit point", noCarry && waiting.HitPoints == 11);
             }
             Console.WriteLine("{0}/{1} passed", cases - fails, cases);
             return fails == 0 ? 0 : 1;

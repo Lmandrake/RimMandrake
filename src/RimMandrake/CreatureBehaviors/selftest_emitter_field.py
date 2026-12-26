@@ -25,14 +25,44 @@ HEAL = "CompProperties_SelfhealHitpoints"
 GATED = "RimMandrake.CreatureBehaviors.RM_CompSelfhealInEmitterField"
 
 
-def heals_everywhere(root):
+def heals_everywhere(roots):
     """-> (defNames made of orichalc whose self-healing is not held to a field, defNames that are held to one)"""
+    if isinstance(roots, ET.Element):
+        roots = [roots]
+    defs = [d for root in roots for d in root.iter("ThingDef")]
+    by_name = {d.get("Name"): d for d in defs if d.get("Name")}
     free, held = [], []
-    for d in root.iter("ThingDef"):
-        made_of = {c.tag for c in d.findall("costList/*")} | {(d.findtext("stuff") or "").strip()}
+    for d in defs:
+        if (d.get("Abstract") or "").lower() == "true":
+            continue
+        chain, cur, seen = [], d, set()
+        while cur is not None and id(cur) not in seen:
+            seen.add(id(cur))
+            chain.append(cur)
+            parent = cur.get("ParentName")
+            cur = by_name.get(parent) if parent else None
+        made_of = set()
+        for node in chain:
+            cl = node.find("costList")
+            if cl is not None:
+                made_of |= {c.tag for c in cl}
+                if (cl.get("Inherit") or "").lower() == "false":
+                    break
+        for node in chain:
+            stuff = (node.findtext("stuff") or "").strip()
+            if stuff:
+                made_of.add(stuff)
+                break
         if not made_of & ORICHALC:
             continue
-        for li in d.findall("comps/li"):
+        comp_lis = []
+        for node in chain:
+            comps = node.find("comps")
+            if comps is not None:
+                comp_lis.extend(comps.findall("li"))
+                if (comps.get("Inherit") or "").lower() == "false":
+                    break
+        for li in comp_lis:
             if li.get("Class", "").split(".")[-1] == HEAL:
                 ok = (li.findtext("compClass") or "").strip() == GATED
                 (held if ok else free).append(d.findtext("defName"))
@@ -43,13 +73,31 @@ def defs_half():
     bad = ET.fromstring("<Defs><ThingDef><defName>X</defName><costList><RM_LivePatternMetal>1</RM_LivePatternMetal>"
                         "</costList><comps><li Class='%s'/></comps></ThingDef></Defs>" % HEAL)
     assert heals_everywhere(bad) == (["X"], []), "the def check cannot see a hull that heals everywhere"
-    free, held = [], []
+    inh_base = ET.fromstring("<Defs><ThingDef Name='Base' Abstract='True'><comps><li Class='%s'/></comps>"
+                             "</ThingDef></Defs>" % HEAL)
+    inh_child = ET.fromstring("<Defs><ThingDef ParentName='Base'><defName>Y</defName><costList>"
+                              "<RM_LivePatternMetal>1</RM_LivePatternMetal></costList></ThingDef></Defs>")
+    assert heals_everywhere([inh_base, inh_child]) == (["Y"], []), \
+        "the def check cannot see an orichalc def inheriting self-healing from ParentName"
+    inh_mat_base = ET.fromstring("<Defs><ThingDef Name='MatBase' Abstract='True'><costList>"
+                                 "<RM_DeadSmartsteel>1</RM_DeadSmartsteel></costList></ThingDef></Defs>")
+    inh_mat_child = ET.fromstring("<Defs><ThingDef ParentName='MatBase'><defName>Z</defName>"
+                                  "<comps><li Class='%s'/></comps></ThingDef></Defs>" % HEAL)
+    assert heals_everywhere([inh_mat_base, inh_mat_child]) == (["Z"], []), \
+        "the def check cannot see a def inheriting orichalc costList from ParentName"
+    override_child = ET.fromstring(
+        "<Defs><ThingDef ParentName='Base'><defName>W</defName><costList><RM_LivePatternMetal>1</RM_LivePatternMetal>"
+        "</costList><comps Inherit='False'><li Class='%s'><compClass>%s</compClass></li></comps></ThingDef></Defs>"
+        % (HEAL, GATED))
+    assert heals_everywhere([inh_base, override_child]) == ([], ["W"]), \
+        "the def check did not respect Inherit='False' on comps"
+    roots = []
     for path in glob.glob(os.path.join(SRC, "*", "*", "Defs", "**", "*.xml"), recursive=True):
         with open(path, "rb") as f:
             text = f.read()
-        if HEAL.encode() in text:
-            a, b = heals_everywhere(ET.fromstring(text))
-            free, held = free + a, held + b
+        if b"ThingDef" in text:
+            roots.append(ET.fromstring(text))
+    free, held = heals_everywhere(roots)
     ok = not free and "RM_PatternHull" in held
     print("%s defs: orichalc heals only in a field (held: %s; heals everywhere: %s)"
           % ("PASS" if ok else "FAIL", held or "none", free or "none"))
