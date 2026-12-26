@@ -85,11 +85,12 @@ def main():
         (cli_mod / "Textures/T").mkdir(parents=True)
         Image.new("RGB", (256, 256), (40, 70, 80)).save(cli_mod / "Textures/T/painted.png")
         (cli_mod / "Textures/T/torn.png").write_bytes(b"not a picture")
-        kept_name = sorted(W.KEPT)[0]
+        kept_name = "RM_KeptForTheTest"
 
         def run_main(xml_body, argv=()):
             (cli_mod / "Defs/c.xml").write_text("<Defs>" + xml_body + "</Defs>")
-            with mock.patch.object(W, "REPO", cli_repo), contextlib.redirect_stdout(io.StringIO()):
+            with mock.patch.object(W, "REPO", cli_repo), mock.patch.object(W, "KEPT", {kept_name}), \
+                    contextlib.redirect_stdout(io.StringIO()):
                 return W.main(list(argv))
 
         ok(run_main(t("Bad", "T/painted")) == 1, "main exits 1 on a painted water")

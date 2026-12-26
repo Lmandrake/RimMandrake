@@ -26,7 +26,7 @@ RAMP_MAX = 64            # px a side: every water ramp of the game is 64x64, eve
 LIFT = 9.0               # brightness levels from a ramp's darkest to its brightest part: the span of the game's WaterDeepRamp
 
 # A painted tile that the user kept is his to replace: it is reported as OWED and does not fail the lint.
-KEPT = {"RM_WaterThin", "RM_WaterVeryShallow"}
+KEPT: set[str] = set()  # empty since 2026-12-26: the user said yes to ramps for RM_WaterThin and RM_WaterVeryShallow
 
 
 def terrains(src: Path) -> dict:
