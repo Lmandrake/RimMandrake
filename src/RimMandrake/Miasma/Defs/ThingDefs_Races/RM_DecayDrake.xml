@@ -265,8 +265,8 @@
     <label>fermented mash mound</label>
     <description>A soft heap of greenery a fermatalis has breathed on: fermenting fast, reeking of rot and alcohol.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/PlantFoodRaw/RawFungus</texPath>
-      <color>(150,110,70)</color>
+      <texPath>Things/Item/Resource/PlantFoodRaw/RM_FermentedMound/RM_FermentedMound</texPath>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>85</MaxHitPoints>

@@ -30,9 +30,9 @@
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <!-- PLACEHOLDER texture: vanilla wood, tinted. Real art awaits art install. -->
-      <texPath>Things/Item/Resource/WoodLog</texPath>
+      <texPath>Things/Item/Resource/RM_StellockBranch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(92, 70, 44)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <tickerType>Rare</tickerType>
     <stackLimit>10</stackLimit>
@@ -75,10 +75,10 @@
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <!-- PLACEHOLDER texture: vanilla medicine, tinted amber-green. Real art awaits art install. -->
-      <texPath>Things/Item/Resource/Medicine/MedicineIndustrial</texPath>
+      <texPath>Things/Item/Resource/RM_StellockLace</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
       <drawSize>0.8</drawSize>
-      <color>(170, 180, 90)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>10</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>

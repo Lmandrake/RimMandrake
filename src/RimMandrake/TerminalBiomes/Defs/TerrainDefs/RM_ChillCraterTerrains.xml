@@ -12,8 +12,8 @@
     <defName>RM_ChillCraterGlass</defName>
     <label>crater glass</label>
     <description>Where the Chill was. The detonation flash-burned everything that lived on the floor and the melt refroze into one black pane of glass — fused, faintly translucent, cracked in long pale seams, and dead all the way down.</description>
-    <texturePath>Terrain/Surfaces/Ice</texturePath>
-    <color>(34,37,48)</color>
+    <texturePath>Terrain/Surfaces/RM_ChillCraterGlass/RM_ChillCraterGlass</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>352</renderPrecedence>
     <fertility>0</fertility>

@@ -64,7 +64,7 @@
     <label>tar-sealed meat</label>
     <description>A jar of meat plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged meat. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>Things/Item/Resource/RM_TarSealedMeat/RM_TarSealedMeat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -89,7 +89,7 @@
     <label>pitch-aged meat</label>
     <description>Tar-sealed meat left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>Things/Item/Resource/RM_PitchAgedMeat</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <thingCategories>
@@ -130,7 +130,7 @@
     <label>tar-sealed fish</label>
     <description>A jar of fish plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged fish. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>Things/Item/Resource/RM_TarSealedFish/RM_TarSealedFish</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -155,7 +155,7 @@
     <label>pitch-aged fish</label>
     <description>Tar-sealed fish left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>Things/Item/Resource/RM_PitchAgedFish</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <thingCategories>
@@ -196,7 +196,7 @@
     <label>tar-sealed eggs</label>
     <description>A jar of eggs plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged eggs. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>Things/Item/Resource/RM_TarSealedEgg/RM_TarSealedEgg</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -221,7 +221,7 @@
     <label>pitch-aged eggs</label>
     <description>Tar-sealed eggs left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>Things/Item/Resource/RM_PitchAgedEgg</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <thingCategories>
@@ -262,7 +262,7 @@
     <label>tar-sealed produce</label>
     <description>A jar of produce plugged with tar. It will not spoil while the seal holds, and in about thirty days it turns to pitch-aged produce. A poor seal can fail and ruin it. Break the seal to eat it; after that it rots like fresh food.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>Things/Item/Resource/RM_TarSealedProduce/RM_TarSealedProduce</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <ingestible>
@@ -287,7 +287,7 @@
     <label>pitch-aged produce</label>
     <description>Tar-sealed produce left to age. Smoky and mineral, with a dark depth no other method gives; the best ingredient in the larder. Most people love it; a few find it strange.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chocolate</texPath>
+      <texPath>Things/Item/Resource/RM_PitchAgedProduce</texPath>
       <drawSize>0.88</drawSize>
     </graphicData>
     <thingCategories>

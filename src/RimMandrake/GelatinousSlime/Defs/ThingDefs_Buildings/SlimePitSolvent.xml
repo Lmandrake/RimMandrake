@@ -133,8 +133,8 @@
     <label>slime-steeped ambrosyx</label>
     <description>Ambrosyx shrooms steeped in living slime until the habit-forming chemistry is gone and only the taste is left, then dressed and plated. It is a feast dish and a trade good: all of the wonder of ambrosyx, none of the craving.</description>
     <graphicData>
-      <texPath>Things/Item/Meal/Lavish</texPath>
-      <graphicClass>Graphic_MealVariants</graphicClass>
+      <texPath>Things/Item/Meal/RM_Meal_SlimeAmbrosyx</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>
       <MarketValue>90</MarketValue>

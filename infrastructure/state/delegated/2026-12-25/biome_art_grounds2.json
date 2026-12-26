@@ -1,0 +1,19 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (grounds2)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "dregen_RM_PumiceRubble_Gravel_v1",
+   "row": "dregen_RM_PumiceRubble_Gravel_v1",
+   "picture": "RM_PumiceRubble",
+   "sha256": "62bc9e89a2050e4177ab40762e8a8f5cf56112dc23738d6ec0dacf771800faf6",
+   "verdict": "REDO",
+   "violated": "B1",
+   "seen": "A seamless 2x2 tiled top-down texture of porous grey-tan pumice rubble and fine grit that looks like a crisp, high-detail photograph rather than painterly RimWorld art.",
+   "redo_brief": "A hand-painted vanilla-RimWorld ground texture of sharp-edged, frothy pumice chunks scattered evenly in dusty grit, painted with soft visible brushwork, simplified rock shapes, and muted low-contrast shading.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

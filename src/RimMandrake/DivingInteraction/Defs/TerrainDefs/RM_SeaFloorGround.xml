@@ -24,7 +24,7 @@
     <defName>RM_SeaFloorGround</defName>
     <label>sea floor sediment</label>
     <description>Fine sediment settled on the bottom, compacted enough under a weighted belt to walk on. Above, the whole weight of the sea.</description>
-    <texturePath>Terrain/Surfaces/Sand</texturePath>
+    <texturePath>Terrain/Surfaces/RM_SeaFloorGround/RM_SeaFloorGround</texturePath>
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>350</renderPrecedence>

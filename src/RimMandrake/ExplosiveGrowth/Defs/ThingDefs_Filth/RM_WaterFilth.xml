@@ -19,8 +19,8 @@
       <Cleanliness>-1</Cleanliness>
     </statBases>
     <graphicData>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(80, 110, 150, 140)</color>
+      <texPath>Things/Filth/RM_Filth_WaterSpill</texPath>
+      <color>(255,255,255,140)</color>
     </graphicData>
     <filth>
       <disappearsInDays>0.5~1</disappearsInDays>
@@ -43,8 +43,8 @@
       <Cleanliness>0</Cleanliness>
     </statBases>
     <graphicData>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(90, 120, 160, 110)</color>
+      <texPath>Things/Filth/RM_Filth_RainPuddle</texPath>
+      <color>(255,255,255,110)</color>
     </graphicData>
     <filth>
       <disappearsInDays>0.1~0.15</disappearsInDays>

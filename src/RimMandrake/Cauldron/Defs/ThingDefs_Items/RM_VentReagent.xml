@@ -11,10 +11,10 @@
     <label>vent reagent</label>
     <description>Sealed vials of a clear, faintly green reagent boiled out of the Cauldron's vent condensate. Laboratories and drug-makers pay well for it; nobody is quite sure what else it is good for.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Neutroamine</texPath>
+      <texPath>Things/Item/Resource/RM_VentReagent</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
       <drawSize>0.9</drawSize>
-      <color>(0.78,0.92,0.62)</color>
+      <color>(1,1,1)</color>
     </graphicData>
     <stackLimit>75</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>

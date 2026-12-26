@@ -108,8 +108,8 @@
     <label>cleaver shards</label>
     <description>Sharp blue crystal fragments shed by a Cleaver as it fractures its way across the floor.</description>
     <graphicData>
-      <texPath>Things/Filth/RubbleRock</texPath>
-      <color>(120,170,230)</color>
+      <texPath>Things/Filth/RM_Filth_CleaverShards</texPath>
+      <color>(255,255,255)</color>
     </graphicData>
     <filth>
       <disappearsInDays>8~12</disappearsInDays>

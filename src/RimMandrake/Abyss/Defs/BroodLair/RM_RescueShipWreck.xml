@@ -118,7 +118,7 @@
     <defName>RM_ShipPart_HullPlating</defName>
     <label>rescue-ship hull plating</label>
     <description>Curved hull plates cut from the rescue ship, the same old pattern as your own. Your ship will take them: fitted, they restore worn plating and fittings aboard.</description>
-    <graphicData><texPath>Things/Item/Resource/Plasteel</texPath><color>(170,170,185)</color></graphicData>
+    <graphicData><texPath>Things/Item/Resource/RM_ShipPart_HullPlating</texPath><color>(255,255,255)</color></graphicData>
     <statBases><MarketValue>420</MarketValue></statBases>
     <modExtensions><li Class="RimMandrake.Abyss.RM_ShipPartExtension"><greed>0.12</greed></li></modExtensions>
   </ThingDef>

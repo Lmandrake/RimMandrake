@@ -20,7 +20,7 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/ComponentIndustrial</texPath>
+      <texPath>Things/Item/Resource/RM_CathedralRoachShell</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <stackLimit>75</stackLimit>

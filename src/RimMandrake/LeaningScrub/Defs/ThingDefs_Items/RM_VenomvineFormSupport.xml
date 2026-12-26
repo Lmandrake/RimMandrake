@@ -126,8 +126,8 @@
     <label>thorn litter</label>
     <description>Rust-coloured venomvine thorns torn off by the Gale. They still carry a little venom; walking through them scratches.</description>
     <graphicData>
-      <texPath>Things/Filth/Grainy</texPath>
-      <color>(150,72,40,170)</color>
+      <texPath>Things/Filth/RM_ThornLitter</texPath>
+      <color>(255,255,255,170)</color>
     </graphicData>
     <statBases>
       <Beauty>-8</Beauty>

@@ -57,11 +57,11 @@
     <label>boughway</label>
     <description>A living lane grown across the crown — bark and root woven flat and firm well above the black pools below. Fast, safe, and never quite where the map says it was last season.</description>
     <renderPrecedence>326</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
+    <texturePath>Terrain/Surfaces/RM_Boughway/RM_Boughway</texturePath>
     <pathCost>1</pathCost>
     <fertility>0</fertility>
     <edgeType>FadeRough</edgeType>
-    <color>(87,66,38)</color>
+    <color>(255,255,255)</color>
     <affordances>
       <li>Light</li>
       <li>Medium</li>

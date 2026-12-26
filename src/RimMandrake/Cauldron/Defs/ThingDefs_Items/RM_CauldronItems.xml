@@ -90,9 +90,9 @@
     <label>zisska meat</label>
     <description>Dense, dark meat off a zisska, carrying every ring of mineral the animal rasped off the forest's stone. Nobody eats it plain -- a cook works it the way you'd work a fish that could kill you, and the reputation for surviving the dish travels further than the dish itself does.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_ZisskaMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(78,66,84)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>

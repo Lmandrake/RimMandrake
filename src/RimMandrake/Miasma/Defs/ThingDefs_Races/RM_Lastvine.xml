@@ -241,7 +241,7 @@
     <defName>RM_LastvineSpit</defName>
     <label>acid spit</label>
     <description>Spit a glob of burning acid at something out of reach.</description>
-    <iconPath>UI/Abilities/AcidSpray</iconPath>
+    <iconPath>UI/Abilities/RM_LastvineSpit/RM_LastvineSpit</iconPath>
     <cooldownTicksRange>180</cooldownTicksRange>
     <aiCanUse>true</aiCanUse>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>

@@ -13,7 +13,7 @@
     <defName>RM_GlareAdapted</defName>
     <label>glare-adapted eyes</label>
     <description>Carriers of this gene have eyes shaded by a dense pigment layer and a reflex that narrows the pupil to a slit. They are never glare-blinded, however bright the sand.</description>
-    <iconPath>UI/Icons/Genes/Gene_Darkvision</iconPath>
+    <iconPath>UI/Icons/Genes/RM_GlareAdapted/RM_GlareAdapted</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <displayOrderInCategory>61</displayOrderInCategory>
     <biostatCpx>1</biostatCpx>

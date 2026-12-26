@@ -6,8 +6,8 @@
     <label>bone filth</label>
     <statBases><Beauty>-10</Beauty><Cleanliness>-10</Cleanliness></statBases>
     <graphicData>
-      <texPath>Things/Filth/Ash</texPath>
-      <color>(222, 214, 190, 235)</color>
+      <texPath>Things/Filth/RM_FilthBone</texPath>
+      <color>(255,255,255,235)</color>
       <drawSize>2.2</drawSize>
     </graphicData>
     <filth>

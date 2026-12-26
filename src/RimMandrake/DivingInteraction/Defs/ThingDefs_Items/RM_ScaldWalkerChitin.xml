@@ -15,9 +15,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_ScaldWalkerChitin</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(93, 140, 138)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>

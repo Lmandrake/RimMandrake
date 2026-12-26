@@ -13,8 +13,8 @@
       <Cleanliness>-4</Cleanliness>
     </statBases>
     <graphicData>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(96, 150, 78, 180)</color>
+      <texPath>Things/Filth/RM_Filth_SlimeSmear</texPath>
+      <color>(255,255,255,180)</color>
     </graphicData>
     <filth>
       <disappearsInDays>12~20</disappearsInDays>

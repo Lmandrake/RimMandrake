@@ -169,7 +169,7 @@
     <defName>RM_DuskfireSpit</defName>
     <label>duskfire spit</label>
     <description>Mix the two gland chemicals and hurl the result: a glob of burning fluid that bursts on impact and leaves fuel burning where it lands.</description>
-    <iconPath>UI/Abilities/FireSpew</iconPath>
+    <iconPath>UI/Abilities/RM_DuskfireSpit/RM_DuskfireSpit</iconPath>
     <cooldownTicksRange>180</cooldownTicksRange>
     <aiCanUse>true</aiCanUse>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>

@@ -17,7 +17,7 @@
     <description>A small tissue sample drawn from a colonist, ready to be injected into a Contagion amoeba host. The amoeba will use it to gestate a batch of organs matched to whoever it was drawn from.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
-      <texPath>Things/Item/Special/Genepack</texPath>
+      <texPath>Things/Item/Special/RM_GenomeSample</texPath>
       <!-- Graphic_Genepack (a folder of gene-count variants); a non-Genepack thing draws variant 0 (RimSage SubGraphicFor) -->
       <graphicClass>Graphic_Genepack</graphicClass>
       <drawSize>(0.75, 0.75)</drawSize>

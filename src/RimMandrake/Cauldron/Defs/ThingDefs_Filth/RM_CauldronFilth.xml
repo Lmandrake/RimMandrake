@@ -30,8 +30,8 @@
     <graphicData>
       <graphicClass>Graphic_Cluster</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(176, 224, 52, 200)</color>
+      <texPath>Things/Filth/RM_Filth_DewBeads</texPath>
+      <color>(255,255,255,200)</color>
     </graphicData>
     <statBases>
       <Beauty>-2</Beauty>

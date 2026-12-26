@@ -42,7 +42,7 @@
     <description>A silver-blue schooling scalefish with a single line of bioluminescent dots along the flank, netted whole. The bulk protein of every river that has them.</description>
     <graphicData>
       <!-- TEMPORARY: vanilla small-meat sprite until phfix_RSW_MeeCatch_a/_b paints its own (Things/Item/Fish/RSW_MeeCatch); was borrowing Things/Pawn/Animal/SeaBeasts/Mee/Mee_south. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RSW_MeeCatch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
   </ThingDef>
@@ -64,7 +64,7 @@
     <description>The big ornate scalefish, striped and streamer-finned, netted whole. Prized on every table that can get one; hard to net for the same reason it is hard to eat.</description>
     <graphicData>
       <!-- TEMPORARY: vanilla small-meat sprite until phfix_RSW_LaaCatch_a/_b paints its own (Things/Item/Fish/RSW_LaaCatch); was borrowing Things/Pawn/Animal/SeaBeasts/Laa/Laa_south. -->
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RSW_LaaCatch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>

@@ -11,8 +11,8 @@
     <label>surrik exit hole</label>
     <description>A ragged hole torn up through the root-bound crust, the mat folded back around it. Something came up from underneath here.</description>
     <graphicData>
-      <texPath>Things/Filth/RubbleRock</texPath>
-      <color>(120, 96, 70, 230)</color>
+      <texPath>Things/Filth/RM_Filth_SurrikExitHole</texPath>
+      <color>(255,255,255,230)</color>
       <drawSize>1.2</drawSize>
     </graphicData>
     <filth>

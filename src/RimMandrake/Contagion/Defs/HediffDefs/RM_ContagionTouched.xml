@@ -321,7 +321,7 @@
     <label>Contagion-unstable genome</label>
     <labelShortAdj>unstable</labelShortAdj>
     <description>The Contagion has written itself into this genome, badly. The body keeps half-starting repairs it never finishes: wounds close slowly, sickness takes longer to beat, and the mind frays under the strain.</description>
-    <iconPath>UI/Icons/Genes/Gene_WeakImmunity</iconPath>
+    <iconPath>UI/Icons/Genes/RM_ContagionUnstableGenome/RM_ContagionUnstableGenome</iconPath>
     <displayCategory>Miscellaneous</displayCategory>
     <canGenerateInGeneSet>false</canGenerateInGeneSet>
     <selectionWeight>0</selectionWeight>

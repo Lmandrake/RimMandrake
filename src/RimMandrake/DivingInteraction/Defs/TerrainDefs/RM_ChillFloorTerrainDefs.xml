@@ -61,7 +61,7 @@
     <defName>RM_ChillIceBedrock</defName>
     <label>ice bedrock</label>
     <description>Water ice, and at these temperatures water ice is harder than most rock. The floor of the Chill is a single sheet of it, sparkling faintly under the aurora, veined here and there with something that reacts to the frozen hydrocarbon above it in ways nobody down here has explained yet.</description>
-    <texturePath>Terrain/Surfaces/Ice</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ChillIceBedrock/RM_ChillIceBedrock</texturePath>
     <!-- PLACEHOLDER ART — see header. -->
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>
@@ -90,7 +90,7 @@
     <defName>RM_ChillRimeTerrace</defName>
     <label>rime terrace</label>
     <description>A stepped dune of shed hydrocarbon frost, glittering and loose underfoot -- the Krellik have been molting their plates here every night for ten thousand years, and the drift is deep enough now to slow a walking stride. It is snow made of shed armor.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ChillRimeTerrace/RM_ChillRimeTerrace</texturePath>
     <!-- PLACEHOLDER ART — see header. -->
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>

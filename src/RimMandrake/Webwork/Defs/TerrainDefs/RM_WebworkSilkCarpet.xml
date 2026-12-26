@@ -18,8 +18,8 @@
     <defName>RM_Webwork_SilkCarpet</defName>
     <label>silk carpet</label>
     <description>Layer on layer of fine silk, packed flat across the ground where the owners rest and feed. Soft underfoot, and every footfall on it carries.</description>
-    <texturePath>Terrain/Surfaces/Carpet</texturePath>
-    <color>(0.90, 0.87, 0.78)</color>
+    <texturePath>Terrain/Surfaces/RM_Webwork_SilkCarpet/RM_Webwork_SilkCarpet</texturePath>
+    <color>(1,1,1)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>335</renderPrecedence>
     <pathCost>0</pathCost>

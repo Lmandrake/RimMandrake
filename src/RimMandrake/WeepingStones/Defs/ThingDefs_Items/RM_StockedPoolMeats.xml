@@ -28,9 +28,9 @@
     <label>murrin meat</label>
     <description>Raw meat from a murrin, the stocked pool's gentle baseline. Good ordinary fish-flesh.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_MurrinMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150, 140, 110)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -65,9 +65,9 @@
     <label>skarrin meat</label>
     <description>Raw meat from a skarrin — the volume line, taken at real cost in face-strikes and torn nets. No doubt at all, which is why farmers keep stocking them despite everything.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_SkarrinMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(200, 200, 210)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -102,9 +102,9 @@
     <label>iaala meat</label>
     <description>Raw meat from an iaala swarm — individually nothing, rendered by the basketful into a rich paste that keeps (see: iaala paste). Doubt-free, handler-hostile to gather.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_KarrekMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120, 90, 60)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -139,9 +139,9 @@
     <label>fan eel meat</label>
     <description>Raw meat from a fan eel. Excellent eating, and the pens keep breeding them because they keep arriving on their own. The mild doubt is where it's been — nobody eats a fan eel pulled from the cistern without thinking about the cistern.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_VizhikMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(190, 195, 170)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -176,9 +176,9 @@
     <label>vhorrin meat</label>
     <description>An enormous single harvest of rich flesh from a culled vhorrin. The doubt is arithmetic, not flavor: everyone at the feast knows what it grew fat on. See: the Cull Feast.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Big</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_VhorrinMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(90, 95, 80)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -213,9 +213,9 @@
     <label>loomu meat</label>
     <description>The tenderest meat in the biome, faintly sweet. It learned the whistle, and it answered the whistle, and it was netted with the whistle. Some farms keep one loomu only as the caller for the rest and swear they would never eat that one.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_LoomuMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150, 150, 158)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -252,9 +252,9 @@
     <label>huldu meat</label>
     <description>Rich and fatty, the winter-feast meat, renders a fine cooking fat (see: rendered huldu fat). It is warm, it clings, it has something like breath, and it was quiet all the way to the kitchen.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_HulduMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(170, 110, 70)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -291,9 +291,9 @@
     <label>ivvol meat</label>
     <description>Dense, mild, good keeping-meat. When finally netted it did not struggle — it went still, and the whole ridge of eyes turned to the farmer, and it watched. Eating the thing that ran your pool better than you did feels like eating the foreman.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_IvvolMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120, 115, 100)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>

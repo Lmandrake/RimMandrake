@@ -71,7 +71,7 @@
     <possessionCount>10</possessionCount>
     <graphicData>
       <!-- TEMP placeholder (vanilla) -->
-      <texPath>Things/Item/Resource/PlantFoodRaw/Berries</texPath>
+      <texPath>Things/Item/Resource/PlantFoodRaw/RM_RawLumbrelFruit/RM_RawLumbrelFruit</texPath>
     </graphicData>
     <statBases>
       <MarketValue>2.6</MarketValue>

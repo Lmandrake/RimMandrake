@@ -46,7 +46,7 @@
     <label>furnaceblood</label>
     <labelShortAdj>furnacebled</labelShortAdj>
     <description>Carriers run a second metabolism in the gut wall — a slow fungal-style burn that does nothing useful except make heat, constantly. They steam faintly in cold air, sleep uncovered on nights that would kill a colonist, and eat like two people to pay for it.</description>
-    <iconPath>UI/Icons/Genes/Gene_Furskin</iconPath>
+    <iconPath>UI/Icons/Genes/RM_Gene_Furnaceblood/RM_Gene_Furnaceblood</iconPath>
     <displayCategory>ResistanceAndWeakness</displayCategory>
     <displayOrderInCategory>90</displayOrderInCategory>
     <customEffectDescriptions>

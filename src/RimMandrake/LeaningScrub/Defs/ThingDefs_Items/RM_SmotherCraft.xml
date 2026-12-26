@@ -29,9 +29,9 @@
     <label>fuzz fiber</label>
     <description>Fine silver-green fronds combed from the fuzz and twisted into loose hanks. Too short and slick to spin into good cloth on its own, but felted with something coarser it makes a dense, light-proof weave.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Cloth</texPath>
+      <texPath>Things/Item/Resource/RM_FuzzFiber</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150,168,140)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>0.6</MarketValue>
@@ -73,9 +73,9 @@
     <label>dead venomvine</label>
     <description>Cane from a venomvine stand smothered until it died - wood that spent its life refusing to burn and, dry at last, burns long and hot. The finest fuel on the plain, and years in the making.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/WoodLog</texPath>
+      <texPath>Things/Item/Resource/RM_DeadVenomvine</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(60,52,48)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <soundInteract>Wood_Drop</soundInteract>
     <soundDrop>Wood_Drop</soundDrop>

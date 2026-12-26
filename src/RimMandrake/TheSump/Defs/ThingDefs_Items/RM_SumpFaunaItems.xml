@@ -87,9 +87,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_ThrummelChitin</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(58, 46, 34)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>
@@ -109,9 +109,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_DredgelChitin</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(90, 80, 62)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
@@ -131,9 +131,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_SkellarnChitin</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(40, 34, 30)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>

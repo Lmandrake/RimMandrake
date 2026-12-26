@@ -38,9 +38,9 @@
     <label>chatrak plate</label>
     <description>Scutes cut from a chatrak's back and cured hard. Heavy and unevenly pocked, it will not take dye, but it is the one light-armour leather that turns bullets. Balanced by its weight and by how rarely a chatrak is brought down.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_ChatrakPlate</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(92,106,128)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>7.5</MarketValue>

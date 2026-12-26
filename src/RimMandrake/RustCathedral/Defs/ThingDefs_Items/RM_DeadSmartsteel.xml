@@ -41,9 +41,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>Things/Item/Resource/RM_DeadSmartsteel</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150,145,168)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>75</stackLimit>
     <statBases>

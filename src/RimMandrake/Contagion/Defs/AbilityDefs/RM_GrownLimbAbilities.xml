@@ -13,7 +13,7 @@
     <defName>RM_CaudalLeap</defName>
     <label>caudal leap</label>
     <description>Uncoil the caudal spring and leap to a distant spot, over walls and water. It takes a day to recoil.</description>
-    <iconPath>UI/Abilities/Longjump</iconPath>
+    <iconPath>UI/Abilities/RM_CaudalLeap/RM_CaudalLeap</iconPath>
     <cooldownTicksRange>60000</cooldownTicksRange>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -40,7 +40,7 @@
     <defName>RM_BellowsExhale</defName>
     <label>exhale smoke</label>
     <description>Blow a cloud of blinding smoke out of the bellows. Smoke blocks ranged fire in both directions, so it covers a retreat and does not win a fight. It takes two days to refill.</description>
-    <iconPath>UI/Abilities/ReleaseDeadlifeDust</iconPath>
+    <iconPath>UI/Abilities/RM_BellowsExhale/RM_BellowsExhale</iconPath>
     <cooldownTicksRange>120000</cooldownTicksRange>
     <showPsycastEffects>false</showPsycastEffects>
     <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>

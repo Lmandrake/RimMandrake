@@ -58,7 +58,7 @@
     <possessionCount>10</possessionCount>
     <graphicData>
       <!-- TEMP placeholder (vanilla) -->
-      <texPath>Things/Item/Resource/PlantFoodRaw/Hay</texPath>
+      <texPath>Things/Item/Resource/PlantFoodRaw/RM_RawSalvessa</texPath>
     <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>

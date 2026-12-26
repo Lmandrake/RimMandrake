@@ -24,8 +24,8 @@
     <description>A single hexagonal plate cut from a mature tellurox's permanent shell. Unlike a molted carapace, this plate never regrew — the beast wore it for its whole working life, and it shows: dense, weather-scarred, harder than any farmed chitin. That is the whole point of keeping tellurox: a shell the animal grows into rather than sheds, armor that outlives the beast wearing it.</description>
     <possessionCount>10</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
-      <color>(74,68,60)</color>
+      <texPath>Things/Item/Resource/RM_TelluroxShell</texPath>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>6.2</MarketValue>

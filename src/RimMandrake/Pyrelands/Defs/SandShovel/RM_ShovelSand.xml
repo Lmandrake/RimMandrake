@@ -5,7 +5,7 @@
 
   <DesignationDef>
     <defName>RM_ShovelTerrain</defName>
-    <texturePath>UI/Designators/Mine</texturePath>
+    <texturePath>UI/Designators/RM_ShovelTerrain/RM_ShovelTerrain</texturePath>
     <targetType>Cell</targetType>
     <removeIfBuildingDespawned>false</removeIfBuildingDespawned>
     <designateCancelable>true</designateCancelable>

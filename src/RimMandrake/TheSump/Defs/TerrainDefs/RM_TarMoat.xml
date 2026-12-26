@@ -57,7 +57,7 @@
     <label>poured tar moat</label>
     <description>Tar poured and packed flat, a black band nothing wants to cross. Unlit, it is just brutally slow going and grip that does not let go easily. Lit, on command, it is a wall of fire and blinding smoke a day's travel can see burning.</description>
     <renderPrecedence>250</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_TarMoat/RM_TarMoat</texturePath>
     <edgeType>FadeRough</edgeType>
     <fertility>0</fertility>
     <layerable>true</layerable>
@@ -86,7 +86,7 @@
     <label>spent tar</label>
     <description>Tar burned down to a dark, cracked crust. Walkable, worthless as a barrier, and ready to be poured over again.</description>
     <renderPrecedence>251</renderPrecedence>
-    <texturePath>Terrain/Surfaces/BurnedWoodFloor</texturePath>
+    <texturePath>Terrain/Surfaces/RM_TarSpent/RM_TarSpent</texturePath>
     <edgeType>FadeRough</edgeType>
     <fertility>0</fertility>
     <layerable>true</layerable>

@@ -208,7 +208,7 @@
     <defName>RM_ThunderbeastArc</defName>
     <label>static arc</label>
     <description>Discharge the current stored in the crest plates in one long, crackling arc that burns whatever it strikes.</description>
-    <iconPath>UI/Abilities/BlindingPulse</iconPath>
+    <iconPath>UI/Abilities/RM_ThunderbeastArc/RM_ThunderbeastArc</iconPath>
     <cooldownTicksRange>300</cooldownTicksRange>
     <aiCanUse>true</aiCanUse>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>

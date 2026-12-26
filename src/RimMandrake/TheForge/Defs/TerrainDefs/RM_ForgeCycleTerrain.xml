@@ -22,8 +22,8 @@
     <defName>RM_BasaltShingle</defName>
     <label>basalt shingle</label>
     <description>A fresh skin of black basalt plates over lava the boiling rain has quenched. Walkable, still warm, and temporary: the fire underneath has not gone anywhere.</description>
-    <texturePath>Terrain/Surfaces/CooledLava</texturePath>
-    <color>(0.72, 0.70, 0.72)</color>
+    <texturePath>Terrain/Surfaces/RM_BasaltShingle/RM_BasaltShingle</texturePath>
+    <color>(1,1,1)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>395</renderPrecedence>
     <pathCost>4</pathCost>
@@ -73,8 +73,8 @@
     <defName>RM_GlowingCrackCrust</defName>
     <label>glowing cracks</label>
     <description>The crust is splitting from below, red light showing in every seam. It will melt back into open lava soon. Do not stand here.</description>
-    <texturePath>Terrain/Surfaces/CooledLava</texturePath>
-    <color>(1.0, 0.55, 0.35)</color>
+    <texturePath>Terrain/Surfaces/RM_GlowingCrackCrust/RM_GlowingCrackCrust</texturePath>
+    <color>(1,1,1)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>397</renderPrecedence>
     <pathCost>8</pathCost>

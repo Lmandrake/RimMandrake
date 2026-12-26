@@ -20,8 +20,8 @@
     <label>frost glaze</label>
     <description>A refrozen, glassy sheen in the ice — the ghost of something warm that stood or walked here. It will not melt again on its own.</description>
     <graphicData>
-      <texPath>Things/Filth/PoolSoft</texPath>
-      <color>(215, 236, 248, 210)</color>
+      <texPath>Things/Filth/RM_Filth_ChillFrostGlaze</texPath>
+      <color>(255,255,255,210)</color>
       <drawSize>2</drawSize>
     </graphicData>
     <filth>

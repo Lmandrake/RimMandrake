@@ -14,9 +14,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Jade</texPath>
+      <texPath>Things/Item/Resource/RM_SapResin</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(168, 122, 42)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>40</MaxHitPoints>

@@ -86,8 +86,8 @@
     <defName>RM_SaltCrustShore</defName>
     <label>salt crust</label>
     <description>Salt grown over the stones at the waterline in knobbly white heads, layer on popcorn layer, until the beach underneath is only a shape you can still make out. It crunches, it holds a footprint, and it comes back within a season of being broken. Every shore of this sea has it, and the band of it gets wider every year the sea gets smaller.</description>
-    <texturePath>Terrain/Surfaces/RoughStone</texturePath>
-    <color>(238,236,228)</color>
+    <texturePath>Terrain/Surfaces/RM_SaltCrustShore/RM_SaltCrustShore</texturePath>
+    <color>(255,255,255)</color>
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>355</renderPrecedence>
@@ -219,8 +219,8 @@
     <label>brine pool</label>
     <description>Ultra-dense brine filling the deepest basin of the floor, so much heavier than the sea above it that the boundary between the two is a surface you can see and things float on. Nothing lives in it. Nothing rots in it. Whatever the pool has taken is still exactly where it fell, jacketed in salt, in the dark, waiting for someone to work out how to get it back.</description>
     <renderPrecedence>397</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
-    <color>(196,206,198)</color>
+    <texturePath>Terrain/Surfaces/RM_BrinePoolDeep/RM_BrinePoolDeep</texturePath>
+    <color>(255,255,255)</color>
     <waterBodyType>Saltwater</waterBodyType>
     <tags>
       <li>Water</li>

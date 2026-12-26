@@ -19,9 +19,9 @@
     <label>murrin-and-korrim broth</label>
     <description>The pilgrim's comfort dish: murrin simmered thin with a pinch of korrim. Nothing fancy — it tastes like the pool is well.</description>
     <graphicData>
-      <texPath>Things/Item/Meal/Simple</texPath>
-      <graphicClass>Graphic_MealVariants</graphicClass>
-      <color>(180, 160, 120)</color>
+      <texPath>Things/Item/Meal/RM_MealMurrinBroth</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>16</MarketValue>
@@ -81,9 +81,9 @@
     <label>cull feast</label>
     <description>The set-piece dish of a working stocked pool: one culled vhorrin, dressed and served whole to the table that saved the farm for another season. Relief and unease in one dish — everyone eating it knows what it grew fat on.</description>
     <graphicData>
-      <texPath>Things/Item/Meal/Fine</texPath>
-      <graphicClass>Graphic_MealVariants</graphicClass>
-      <color>(90, 95, 80)</color>
+      <texPath>Things/Item/Meal/RM_MealCullFeast</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>26</MarketValue>

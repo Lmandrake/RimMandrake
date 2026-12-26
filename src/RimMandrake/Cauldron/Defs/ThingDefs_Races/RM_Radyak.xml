@@ -218,9 +218,9 @@
     <label>ossrith crystal</label>
     <description>Hard green crystal broken off an ossrith's spine ridge: the poison it could not digest, pushed out through its plates. Refined at a biofuel refinery, it yields uranium.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Uranium</texPath>
+      <texPath>Things/Item/Resource/RM_OssrithCrystal</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120,200,110)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <tradeability>Sellable</tradeability>
     <resourceReadoutPriority>Middle</resourceReadoutPriority>

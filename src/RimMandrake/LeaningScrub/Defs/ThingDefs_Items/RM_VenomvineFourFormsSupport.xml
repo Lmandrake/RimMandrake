@@ -12,8 +12,8 @@
     <label>venom pool</label>
     <description>A dark, amber-edged pool of venom wept onto the ground by a weeper venomvine. The soil under it is sick.</description>
     <graphicData>
-      <texPath>Things/Filth/Grainy</texPath>
-      <color>(176,128,28,200)</color>
+      <texPath>Things/Filth/RM_VenomPool</texPath>
+      <color>(255,255,255,200)</color>
     </graphicData>
     <statBases>
       <Beauty>-10</Beauty>
@@ -32,8 +32,8 @@
     <label>lure fruit</label>
     <description>A pale, soft fruit as sweet as sugar, grown on a lure venomvine. Anything that eats fruit will cross a field for it. It rots in three days.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/PlantFoodRaw/Berries</texPath>
-      <color>(235,225,190)</color>
+      <texPath>Things/Item/Resource/PlantFoodRaw/RM_LureFruit/RM_LureFruit</texPath>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>2</MarketValue>

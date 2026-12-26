@@ -24,9 +24,9 @@
     <label>murrin breeding stock</label>
     <description>A handful of live murrin, netted at a wild oasis and carried home in a wet skin. Release into a stocked pool pen to found or reinforce a stock.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_MurrinBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150, 140, 110)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -52,9 +52,9 @@
     <label>skarrin breeding stock</label>
     <description>Live skarrin, netted mid-air at a wild oasis, carried home snapping in a wet skin. Release into a stocked pool pen; handle carefully.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_SkarrinBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(200, 200, 210)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -80,9 +80,9 @@
     <label>iaala breeding stock</label>
     <description>A basket-trapped swarm of live iaala, carried home in a wet skin. Release into a stocked pool pen — bandage before you do.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_KarrekBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120, 90, 60)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -108,9 +108,9 @@
     <label>fan eel breeding stock</label>
     <description>Live fan eels, netted at a pool and carried home in a wet skin, gloved. Release into a stocked pool pen.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_VizhikBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(190, 195, 170)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -136,9 +136,9 @@
     <label>loomu breeding stock</label>
     <description>A live loomu, called in with a whistle and carried home in a wet skin, already murmuring back what it heard on the way. Release into a stocked pool pen.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_LoomuBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150, 150, 158)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -164,9 +164,9 @@
     <label>huldu breeding stock</label>
     <description>A live huldu, picked up and carried home in a wet skin, clinging and warm the whole way. Release into a stocked pool pen.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_HulduBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(170, 110, 70)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -192,9 +192,9 @@
     <label>ivvol breeding stock</label>
     <description>A live ivvol, lifted from the floor at night and carried home in a wet skin. Release into a stocked pool pen; a pen is said to run better with one.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_IvvolBreedingStock</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120, 115, 100)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>ResourcesRaw</li>

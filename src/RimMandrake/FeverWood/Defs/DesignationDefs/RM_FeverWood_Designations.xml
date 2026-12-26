@@ -10,7 +10,7 @@
   <DesignationDef>
     <defName>RM_Designation_FoulPool</defName>
     <targetType>Cell</targetType>
-    <texturePath>Designations/Mine</texturePath>
+    <texturePath>Designations/RM_Designation_FoulPool/RM_Designation_FoulPool</texturePath>
   </DesignationDef>
 
 </Defs>

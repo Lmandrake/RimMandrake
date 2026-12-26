@@ -12,8 +12,8 @@
     <defName>RM_MiasmaSaltCrust</defName>
     <label>salt crust</label>
     <description>A hard white pan of salt left behind where the brine drew back. It is flat, blinding in the light, and takes a footprint like chalk. Nothing will grow in it until the water comes again.</description>
-    <texturePath>Terrain/Surfaces/DryLakeBed</texturePath>
-    <color>(232, 230, 218)</color>
+    <texturePath>Terrain/Surfaces/RM_MiasmaSaltCrust/RM_MiasmaSaltCrust</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <categoryType>Sand</categoryType>
     <renderPrecedence>351</renderPrecedence>

@@ -142,7 +142,7 @@
     <label>deep boiling water</label>
     <description>Deep water at the boil, kept liquid by heat rather than by depth. From the beach it looks dead calm; underneath it scalds. Only what can stand the temperature swims here, and nothing wades in without paying for it.</description>
     <renderPrecedence>395</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterDeep/RM_ScaldWaterDeep</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
     <forcePassableByFlyingPawns>true</forcePassableByFlyingPawns>
     <gravshipReplacementTerrain>RM_ScaldWaterShallow</gravshipReplacementTerrain>
@@ -225,7 +225,7 @@
     <label>chest-deep boiling water</label>
     <description>Fast, chest-deep water, hot enough to scald skin through soaked cloth. Crossing it is a choice, not an accident.</description>
     <renderPrecedence>399</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterChestDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterMovingChestDeep/RM_ScaldWaterMovingChestDeep</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterChestDeepRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <affordances>
@@ -306,7 +306,7 @@
     <label>shallow boiling water</label>
     <description>Shallow water at the boil. Steam stands off it even under the high, unmoving sun, and the mud at its edge is baked hard.</description>
     <renderPrecedence>396</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterOceanShallow/RM_ScaldWaterOceanShallow</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <driesTo>Gravel</driesTo>
@@ -360,7 +360,7 @@
     <label>shallow boiling water</label>
     <description>Shallow, moving water at the boil — a scald-fed reach, running down off the Scald Spine and still hot enough to blister at the ankle.</description>
     <renderPrecedence>398</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterMovingShallow/RM_ScaldWaterMovingShallow</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <affordances>

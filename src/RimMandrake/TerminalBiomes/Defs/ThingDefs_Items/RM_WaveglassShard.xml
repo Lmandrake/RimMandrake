@@ -23,9 +23,9 @@
     <label>waveglass shard</label>
     <description>A broken piece of the lid, dense and faintly luminous, cool to the touch even fresh from a fall. It holds light the way the whole sky does, in miniature.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>Things/Item/Resource/RM_WaveglassShard</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150,215,198)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>60</MaxHitPoints>

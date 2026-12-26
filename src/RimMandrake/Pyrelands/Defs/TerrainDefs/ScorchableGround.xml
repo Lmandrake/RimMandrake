@@ -45,8 +45,8 @@
     <defName>RM_FE_Ground_Sand</defName>
     <label>sand</label>
     <description>Loose, pale sand. Dry enough to carry a grass fire's heat straight down into it.</description>
-    <texturePath>Terrain/Surfaces/Sand</texturePath>
-    <color>(240, 220, 130)</color>
+    <texturePath>Terrain/Surfaces/RM_FE_Ground_Sand/RM_FE_Ground_Sand</texturePath>
+    <color>(255,255,255)</color>
     <affordances Inherit="False">
       <li>Walkable</li>
       <li>Light</li>
@@ -74,10 +74,10 @@
     <defName>RM_FE_Ground_Gravel</defName>
     <label>gravel</label>
     <description>Loose stone chips over hardpan. Sparse fuel, but what grows in it still burns.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
+    <texturePath>Terrain/Surfaces/RM_FE_Ground_Gravel/RM_FE_Ground_Gravel</texturePath>
     <!-- 2026-11-08: was (140,130,120), which drew a pale grey-green slab like poured concrete against the deep ash (map w,
          first_look_2). A darker, warmer stony brown still reads as unburned ground beside the ash without glaring. -->
-    <color>(110, 98, 84)</color>
+    <color>(255,255,255)</color>
     <fertility>0.28</fertility>
     <passability>Standable</passability>
     <pathCost>2</pathCost>
@@ -91,8 +91,8 @@
     <defName>RM_FE_Ground_Soil</defName>
     <label>soil</label>
     <description>Ordinary dirt, thick with dry grass roots that carry a fire's heat into the ground itself.</description>
-    <texturePath>Terrain/Surfaces/Soil</texturePath>
-    <color>(119, 96, 64)</color>
+    <texturePath>Terrain/Surfaces/RM_FE_Ground_Soil/RM_FE_Ground_Soil</texturePath>
+    <color>(255,255,255)</color>
     <fertility>0.7</fertility>
     <passability>Standable</passability>
     <pathCost>1</pathCost>
@@ -106,8 +106,8 @@
     <defName>RM_FE_Ground_SoilRich</defName>
     <label>rich soil</label>
     <description>Dark, fertile dirt, ash-fertilized and thick with growth — the richest fuel bed on the savanna.</description>
-    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
-    <color>(90, 69, 46)</color>
+    <texturePath>Terrain/Surfaces/RM_FE_Ground_SoilRich/RM_FE_Ground_SoilRich</texturePath>
+    <color>(255,255,255)</color>
     <fertility>1.4</fertility>
     <passability>Standable</passability>
     <pathCost>1</pathCost>

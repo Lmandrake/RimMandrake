@@ -10,9 +10,9 @@
       <li>Manufactured</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_ImmersionSchematic</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120,150,160)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>40</MaxHitPoints>
@@ -32,9 +32,9 @@
       <li>Manufactured</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_CathedralHeatLog</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(150,120,100)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>40</MaxHitPoints>

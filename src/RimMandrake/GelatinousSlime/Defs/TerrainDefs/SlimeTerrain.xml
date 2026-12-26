@@ -49,8 +49,8 @@
     <defName>RM_Slime_Hardened</defName>
     <label>hardened slime</label>
     <description>Slime that has set. Out at the body's dry margins the film thickens, skins over and goes hard as cold tallow, firm enough to stand a wall on and dull enough underfoot that you forget what it is. It is still the body. It is still reading you, just more slowly.</description>
-    <texturePath>Terrain/Surfaces/Soil</texturePath>
-    <color>(122, 150, 104)</color>
+    <texturePath>Terrain/Surfaces/RM_Slime_Hardened/RM_Slime_Hardened</texturePath>
+    <color>(255,255,255)</color>
     <fertility>0.12</fertility>
     <passability>Standable</passability>
     <pathCost>4</pathCost>
@@ -66,8 +66,8 @@
     <defName>RM_Slime_Rich</defName>
     <label>rich slime</label>
     <description>The body proper: a deep green mat, warm to the touch, giving half an inch under a boot and closing again behind it. Things move inside it that are not animals and are not weather. Walking here is being read.</description>
-    <texturePath>Terrain/Surfaces/Mossy</texturePath>
-    <color>(84, 132, 74)</color>
+    <texturePath>Terrain/Surfaces/RM_Slime_Rich/RM_Slime_Rich</texturePath>
+    <color>(255,255,255)</color>
     <fertility>0.85</fertility>
     <passability>Standable</passability>
     <pathCost>10</pathCost>
@@ -84,8 +84,8 @@
     <defName>RM_Slime_Grass</defName>
     <label>slime-grass</label>
     <description>Where the body has decided to grow something, it grows this: a fine green nap over ground richer than any loam you have ever turned. Crops love it. It loves them back, and what it does to them it calls filing.</description>
-    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
-    <color>(96, 148, 72)</color>
+    <texturePath>Terrain/Surfaces/RM_Slime_Grass/RM_Slime_Grass</texturePath>
+    <color>(255,255,255)</color>
     <fertility>1.0</fertility>
     <passability>Standable</passability>
     <pathCost>6</pathCost>
@@ -98,8 +98,8 @@
     <defName>RM_Slime_Mud</defName>
     <label>slimy mud</label>
     <description>Where the flow has taken up the last of the dirt beneath it. Ankle-deep, sucking, and slower to cross than open water. It clings; every step carries a little more of the body away with you.</description>
-    <texturePath>Terrain/Surfaces/Mud</texturePath>
-    <color>(92, 112, 66)</color>
+    <texturePath>Terrain/Surfaces/RM_Slime_Mud/RM_Slime_Mud</texturePath>
+    <color>(255,255,255)</color>
     <fertility>0.45</fertility>
     <passability>Standable</passability>
     <pathCost>16</pathCost>

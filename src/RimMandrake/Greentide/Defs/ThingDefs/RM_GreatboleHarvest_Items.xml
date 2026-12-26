@@ -111,9 +111,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RM_RoyalRind</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(110, 40, 120)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>

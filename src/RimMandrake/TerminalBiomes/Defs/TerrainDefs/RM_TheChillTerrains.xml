@@ -82,7 +82,7 @@
     <label>frozen propane crust</label>
     <description>Propane frozen solid at the lake's cold margin — a standable crust over the liquid centre, cracked in places, crunching underfoot.</description>
     <renderPrecedence>398</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_SolidPropane/RM_SolidPropane</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
     <waterBodyType>None</waterBodyType>
     <canFreeze>false</canFreeze>

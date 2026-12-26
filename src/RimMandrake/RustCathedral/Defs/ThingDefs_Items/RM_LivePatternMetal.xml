@@ -57,9 +57,9 @@
       <li>ResourcesRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>Things/Item/Resource/RM_LivePatternMetal</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(196,168,74)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>75</stackLimit>
     <deepCommonality>4</deepCommonality>

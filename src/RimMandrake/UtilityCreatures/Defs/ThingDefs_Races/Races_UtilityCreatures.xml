@@ -114,34 +114,34 @@
       <li>
         <bodyGraphicData>
           <!-- PLACEHOLDER ART awaiting species design sitting (plan.md) -->
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(138,106,76)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityDigger/RM_UtilityDigger</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.1</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityDigger/RM_UtilityDigger</texPath>
           <drawSize>1.1</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(138,106,76)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityDigger/RM_UtilityDigger</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityDigger/RM_UtilityDigger</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(138,106,76)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityDigger/RM_UtilityDigger</texPath>
+          <color>(255,255,255)</color>
           <drawSize>2.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityDigger/RM_UtilityDigger</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -249,34 +249,34 @@
       <li>
         <bodyGraphicData>
           <!-- PLACEHOLDER ART awaiting species design sitting (plan.md) -->
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(92,128,86)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityFeller/RM_UtilityFeller</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.15</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityFeller/RM_UtilityFeller</texPath>
           <drawSize>1.15</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(92,128,86)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityFeller/RM_UtilityFeller</texPath>
+          <color>(255,255,255)</color>
           <drawSize>1.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityFeller/RM_UtilityFeller</texPath>
           <drawSize>1.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Bear</texPath>
-          <color>(92,128,86)</color>
+          <texPath>Things/Pawn/Animal/RM_UtilityFeller/RM_UtilityFeller</texPath>
+          <color>(255,255,255)</color>
           <drawSize>2.15</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/Bear/RM_UtilityFeller/RM_UtilityFeller</texPath>
           <drawSize>2.15</drawSize>
         </dessicatedBodyGraphicData>
       </li>

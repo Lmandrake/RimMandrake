@@ -55,9 +55,9 @@
     <label>black mirror pool</label>
     <description>Still, black water, deep and unrippled. Big animals wander in to drink and are sometimes simply gone. Nothing sane touches it, and nothing explains why.</description>
     <renderPrecedence>395</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_FeverWoodMirrorPool/RM_FeverWoodMirrorPool</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
-    <color>(18,20,24)</color>
+    <color>(255,255,255)</color>
     <tags>
       <li>Water</li>
     </tags>
