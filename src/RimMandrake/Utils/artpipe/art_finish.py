@@ -16,6 +16,7 @@ from pathlib import Path
 
 DUST = 8            # alpha at or under this shows nowhere; one render in two is covered with it (measured 2026-12-25)
 SOLID = 24          # the subject's box is measured on alpha above this: a faint fringe must not shrink the subject
+FOG = 0.05          # share of the canvas edge under a faint grey fog; 193 good renders of 198 read 0.014 or less, 5 foggy ones 0.09 up
 FILL = 0.94         # the subject's longer side on the canvas: the prompt asks for a margin of three percent on every side
 
 _EDGES = re.compile(r"\b(?:enters?|comes in|leaves?) (?:[\w ]{0,30} )?at the (?:left|right|top|bottom) edge|"
@@ -76,6 +77,8 @@ def finish(render: Path, job: dict, out: Path, master: Path | None = None) -> di
         if how in ("fit", "half", "turned") and all(a.getpixel(c) > SOLID for c in
                                                     ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1))):
             raise ValueError("the render has a solid ground where the job asked for a transparent one")
+        if _wants_margin(job) and how != "strip" and _foggy(a):
+            raise ValueError("a grey fog stands round the subject of the render, out to the edge of the canvas")
     tall = _master_height(master) if how == "turned" and master else None
     if tall and abs((box[3] - box[1]) / im.height / tall - 1) <= SNAP:
         done["height"] = round(tall, 3)
@@ -102,6 +105,16 @@ def _solid(alpha):
     return alpha.point([255 if v > SOLID else 0 for v in range(256)]).getbbox()
 
 
+def _foggy(alpha) -> bool:
+    """The image tool left part of the ground it was to clear. A subject at the edge is solid there; a cloud has no solid part."""
+    w, h = alpha.size
+    edge = [0] * 256
+    for strip in ((0, 0, w, 1), (0, h - 1, w, h), (0, 0, 1, h), (w - 1, 0, w, h)):
+        edge = [n + m for n, m in zip(edge, alpha.crop(strip).histogram())]
+    return (sum(edge[DUST + 1:]) >= FOG * sum(edge) and not sum(edge[200:])
+            and sum(alpha.histogram()[251:]) >= 0.03 * w * h)
+
+
 def _master_height(master: Path) -> float | None:
     """How much of its canvas the subject of the master fills from top to bottom."""
     from PIL import Image
@@ -121,7 +134,7 @@ def _strip_ends(im, box):
 
 def _wants_margin(job: dict) -> bool:
     words = "%s %s" % (job["prompt"], job.get("style_notes") or "")
-    return not (_EDGES.search(words) or re.search(r"\bseamless\b", words, re.I))
+    return not (_EDGES.search(words) or re.search(r"\bseamless\b", words, re.I) or _KEY.search(job["prompt"]))
 
 
 def _frame(im, box, tw, th, margin):
@@ -136,7 +149,12 @@ def _frame(im, box, tw, th, margin):
     if margin:
         room = min(FILL * tw / ((box[2] - box[0]) * s), FILL * th / ((box[3] - box[1]) * s))
         if room < 1:
-            return _place(im, box, tw, th, FILL)
+            s2 = min(s * room, 1.0)
+            hw, hh = (box[2] - box[0]) * s2 / 2, (box[3] - box[1]) * s2 / 2
+            mx, my = (1 - FILL) * tw / 2, (1 - FILL) * th / 2
+            cx = min(max(((box[0] + box[2]) / 2 - whole[0]) * s, mx + hw), tw - mx - hw)
+            cy = min(max(((box[1] + box[3]) / 2 - whole[1]) * s, my + hh), th - my - hh)
+            return _put(im, box, tw, th, s2, (cx, cy))
     return im.resize((tw, th), Image.Resampling.LANCZOS, box=whole)
 
 
@@ -145,12 +163,13 @@ def _place(im, box, tw, th, share):
     return _put(im, box, tw, th, min(share * tw / (box[2] - box[0]), share * th / (box[3] - box[1]), 1.0))
 
 
-def _put(im, box, tw, th, s):
-    """The render at scale `s`, the middle of its subject on the middle of the canvas."""
+def _put(im, box, tw, th, s, at=None):
+    """The render at scale `s`, the middle of its subject on `at` (default: the middle of the canvas)."""
     from PIL import Image
+    cx, cy = at or (tw / 2, th / 2)
     small = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.Resampling.LANCZOS)
     pic = Image.new("RGBA", (tw, th))
-    pic.paste(small, (round(tw / 2 - (box[0] + box[2]) / 2 * s), round(th / 2 - (box[1] + box[3]) / 2 * s)))
+    pic.paste(small, (round(cx - (box[0] + box[2]) / 2 * s), round(cy - (box[1] + box[3]) / 2 * s)))
     return pic
 
 

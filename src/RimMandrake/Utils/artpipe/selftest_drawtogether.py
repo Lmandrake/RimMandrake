@@ -94,6 +94,10 @@ def t_a_change_of_a_picture_keeps_its_frame():
             done, im, box = finished(tmp, r, job(words, derive_from="m"))
             eq(done["rule"], "frame", words)
             near(box, (20, 20, 102, 143))
+        r_tall = render(tmp, (100, 10, 500, 1244))
+        done, im, box = finished(tmp, r_tall, job("the view is unchanged, now it is open", derive_from="m"))
+        eq(done["rule"], "frame")
+        near((box[0] + box[2], box[1], box[3]), (122, 8, 248))          # shrunk into margin, kept at its own x centre (61)
 
 
 def t_a_turned_view_is_as_tall_as_its_master():
@@ -118,15 +122,20 @@ def t_a_ground_covers_its_canvas_and_tinted_art_is_grey():
         assert len(set(im.getpixel((128, 128))[:3])) == 1, "the hue stayed"
         _, im, _ = finished(tmp, r, job("a beard in neutral greyscale on #ff00ff"))
         eq(im.getpixel((128, 128))[:3], (200, 40, 40), "the key colour is cut out later by its hue")
+        im_key = Image.new("RGBA", (1254, 1254), (255, 0, 255, 255))
+        ImageDraw.Draw(im_key).rectangle((300, 300, 899, 899), fill=(200, 40, 40, 255))
+        im_key.save(tmp / "rk.png")
+        done, im, _ = finished(tmp, tmp / "rk.png", job("a beard in neutral greyscale on #ff00ff", derive_from="m"))
+        eq((done["rule"], im.getpixel((0, 0)), im.getpixel((128, 128))[:3]), ("frame", (255, 0, 255, 255), (200, 40, 40)))
 
 
 def t_dust_goes_and_a_useless_render_is_refused():
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        im = Image.open(render(tmp, (400, 400, 800, 800)))
-        im.putpixel((3, 3), (0, 0, 0, F.DUST))
+        im = Image.new("RGBA", (1254, 1254), (0, 0, 0, F.DUST))
+        ImageDraw.Draw(im).rectangle((400, 400, 799, 799), fill=(200, 40, 40, 255))
         im.save(tmp / "r.png")
-        near(finished(tmp, tmp / "r.png", job())[2], (67, 67, 189, 189), 60)
+        near(finished(tmp, tmp / "r.png", job())[2], (8, 8, 248, 248))
         eq(Image.open(tmp / "o.png").getpixel((1, 1))[3], 0)
         for box, why in ((None, "empty"), ((0, 0, 1254, 1254), "solid ground")):
             (tmp / "o.png").unlink(missing_ok=True)
@@ -137,6 +146,20 @@ def t_dust_goes_and_a_useless_render_is_refused():
             else:
                 raise AssertionError("a render that is %s was taken" % why)
             assert not (tmp / "o.png").exists()
+        def fogged(solid, foot=1254):
+            im = Image.new("RGBA", (1254, 1254), (200, 200, 200, 0))
+            im.paste((210, 210, 210, 30), (0, 0, 1254, 500))
+            im.paste((90, 60, 30, solid), (400, 200, 900, foot))
+            im.save(tmp / "fog.png")
+            return tmp / "fog.png"
+        try:
+            F.finish(fogged(255, 1000), job(), tmp / "o.png")
+        except ValueError as e:
+            assert "fog" in str(e), e
+        else:
+            raise AssertionError("a subject in a grey fog was taken")
+        F.finish(fogged(240, 1000), job(), tmp / "o.png")          # a cloud, soft all over, is what the job asked for
+        F.finish(fogged(255), job(), tmp / "o.png")                # a subject that meets the edge of its render
 
 
 # -------------------------------------------------------------------------------------------------- who goes with whom
@@ -406,7 +429,7 @@ def t_a_turned_view_is_left_to_the_agent_and_a_change_is_not():
 
 def t_guardian_draws_several_to_a_request_too():
     ids = ["j%d" % i for i in range(9)]
-    with scene({i: {"behavior": "ok", "sleep_s": 0.3} for i in ids}) as q:
+    with scene({i: {"behavior": "ok", "sleep_s": 1.0} for i in ids}) as q:
         for n, i in enumerate(ids):
             SA.make_job(q.pending, i, q.reference if n == 8 else None, prompt="the view is unchanged" if n == 8 else None)
         q.serve(1)
