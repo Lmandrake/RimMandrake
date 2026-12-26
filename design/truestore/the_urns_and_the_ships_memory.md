@@ -40,7 +40,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 | CARTOGRAPHY | 12 | the hidden places; the vaults show on the map, each with a phrase that lets one crew in once |
 | VOICE | 15 | how to speak to a living maker, who then stands down and leaves |
 
-- The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10). [DESIGN:162-168] [CARDS:272]
+- The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10, which does not say who of the nine gods and the Narrator answers). [DESIGN:162-168] [CARDS:272]
 - Each stage but CARTOGRAPHY also opens the next rite of the ship. The ship cannot hold a rite in a language that the clan has not yet read to it. [DESIGN:111-121]
 - An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2077-2083] [DESIGN:398-408]
 - The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2085-2087]
@@ -69,7 +69,7 @@ What is true now, on 2026-12-26. One road, from the burned libraries to a ship t
 
 - What the ship learns only repairs what it had: "the tech learned from the ship only REPAIR factory modules, not build new ones (can't scale beyond ship... just restore it)." (2026-09-04) [CANON:2130-2132]
 - **The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: "they lock what they unlock. Author it fully." The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2135-2139]
-- **The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab. The great parts come home in any order: "Works in order, great parts free". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]
+- **The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab, a dungeon of `the_story.md`. The great parts come home in any order: "Works in order, great parts free". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]
 - Now and then a read piece also gives a lesson for a part of the ship: an engine, a weapon, a repair. Such a lesson is rare: "a gift, not a faucet" (words of the design). [DESIGN:149-155] [CANON:2124-2125]
 - **The healing comes from the same road.** Asked when the ship begins to heal itself, he wrote: "The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal." (Card of 2026-12-26, 12:21 AM PST; "the is" are the urns.) [ANSWERS:3-6]
 - So the steps are: the clan finds urns; the reader shows what the pictures say; each piece read into the ship rebuilds a little of its memory; the ship remembers how emitters were made; the ship builds them; an emitter fills the metal in its field with energy; that metal heals. Nothing aboard heals before the emitters. [ANSWERS:6-10]

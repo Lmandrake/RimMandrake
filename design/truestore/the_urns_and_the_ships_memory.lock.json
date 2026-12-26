@@ -386,7 +386,7 @@
    }
   },
   {
-   "statement": "The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10). [DESIGN:162-168] [CARDS:272]",
+   "statement": "The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10, which does not say who of the nine gods and the Narrator answers). [DESIGN:162-168] [CARDS:272]",
    "sources": {
     "DESIGN:162-168": {
      "file": "design/Jawa/antiquities_design.md",
@@ -905,7 +905,7 @@
    }
   },
   {
-   "statement": "**The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab. The great parts come home in any order: \"Works in order, great parts free\". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]",
+   "statement": "**The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab, a dungeon of `the_story.md`. The great parts come home in any order: \"Works in order, great parts free\". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]",
    "sources": {
     "ANSWERS:11": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
