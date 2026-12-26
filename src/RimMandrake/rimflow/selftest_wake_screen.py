@@ -217,7 +217,7 @@ def t_ledger_decisions_are_records():
                     why="delegated: waste: it redrew a kept picture"))
         f.write(_ev(seat="CONDUCTOR", event="note", id="H_I_J", ts="2026-12-05T10:05:00Z", text="helper progress",
                     why="detached run", role_unit="rm-detached-x"))
-        f.write(_ev(seat="CONDUCTOR", event="lease", id="A_B_C", ts="2026-12-05T10:06:00Z", action="take"))
+        f.write(_ev(seat="CONDUCTOR", event="lease", id="A_B_C", ts="2026-12-05T10:06:00Z", action="take", why="taken"))
         f.write(_ev(seat="CONDUCTOR", event="note", id="K_L_M", ts="2026-12-05T10:07:00Z", text="clone returned",
                     why="detached run clone returned"))
         f.write("not json\n")
@@ -242,8 +242,10 @@ def t_ledger_decisions_are_records():
     rows, notes = CR.newest_rows(5, path=p, ledger=os.path.join(d, "missing"))
     check(len(rows) == 1 and any("COULD NOT LOOK" in x for x in notes),
           "ledger: a ledger that cannot be read says COULD NOT LOOK beside the hand records (%s %s)" % (rows, notes))
-    rows, notes = CR.newest_rows(5, path=p)
-    check(len(rows) == 1, "ledger: a call with its own records file reads no ledger unless asked (%s)" % rows)
+    with patch.dict(os.environ, {"RM_CONDUCTOR_LEDGER_DIR": led}):
+        rows, notes = CR.newest_rows(5, path=p)
+    check(len(rows) == 1 and not notes,
+          "ledger: a call with its own records file reads no ledger unless asked (%s %s)" % (rows, notes))
 
 
 def t_solo_reads_the_runs_needs():
