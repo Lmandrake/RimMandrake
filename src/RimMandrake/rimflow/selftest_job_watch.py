@@ -152,8 +152,9 @@ def t_a_wait_on_a_held_game_is_named_once(self):
 
 
 def t_a_long_sleep_ends_and_the_run_lives(self):
-    root = self.stage("sleep 733; echo NEXT PART RAN; sleep 1; echo LAST")
-    s, c = self.sleep_case(root, "sleep 733; echo NEXT PART RAN")
+    cmd = "sleep 733; echo NEXT PART RAN; sleep 3 && echo LAST"
+    root = self.stage(cmd)
+    s, c = self.sleep_case(root, cmd)
     got = W.end_sleep(s, c, time.time())
     self.assertEqual(got["act"], "ENDED", got)
     self.assertEqual(root.wait(timeout=20), 0)
@@ -164,6 +165,11 @@ def t_a_long_sleep_ends_and_the_run_lives(self):
     self.assertIn("LAST", out)
     note, = os.listdir(os.path.join(self.d, "inbox"))
     self.assertIn("project", read(self.d, "inbox", note))
+    procs = lambda args: {10: (1, 5, "bash /tmp/shell-snapshots/s.sh"), 11: (10, 5, args)}  # noqa: E731
+    self.assertEqual(W.find_sleep(procs("sleep 10"), {10}, 5, "sleep 733; sleep 10"), [])
+    self.assertEqual(W.find_sleep(procs("sleep 15"), {10}, 5, "sleep 15m; ./check.sh"), [])
+    self.assertEqual(W.find_sleep(procs("sleep 600"), {10}, 5, "sleep 600m; ./check.sh"), [])
+    self.assertEqual(W.find_sleep(procs("sleep 15m"), {10}, 5, "sleep 15m; ./check.sh"), [11])
 
 
 def t_each_long_sleep_of_one_command_ends(self):
@@ -216,6 +222,43 @@ def t_a_dead_art_daemon_starts_again(self):
     held = dict(dead, covered="stop family art")
     W.art_cases(held, seen, NOW)
     self.assertEqual(W.art_cases(held, seen, NOW + 9999), [])
+
+    for sub in ("pending", "active"):
+        os.makedirs(os.path.join(self.d, "artpipe", sub), exist_ok=True)
+    open(os.path.join(self.d, "artpipe", "pending", "one.json"), "w").close()
+    old_data, old_ctl, old_tg = W.DATA, sys.modules.get("control"), sys.modules.get("timers_guard")
+    self.addCleanup(lambda: setattr(W, "DATA", old_data))
+    self.addCleanup(lambda: sys.modules.__setitem__("control", old_ctl) if old_ctl is not None else sys.modules.pop("control", None))
+    self.addCleanup(lambda: sys.modules.__setitem__("timers_guard", old_tg) if old_tg is not None else sys.modules.pop("timers_guard", None))
+    W.DATA = self.d
+    ctl, tg = types.ModuleType("control"), types.ModuleType("timers_guard")
+    sys.modules["control"], sys.modules["timers_guard"] = ctl, tg
+
+    def runner(a, *r, **k):
+        unit = a[-1]
+        out = "active" if unit == "timer-resume-1.timer" else "inactive"
+        return subprocess.CompletedProcess(a, 0, out + "\n", "")
+
+    art_fn = W.real_fx(runner, act=False)["art"]
+    ctl.blocked = lambda spec: None
+    tg.load_pauses = lambda: {}
+    tg.load_held = lambda: {W.DAEMON: {"until": "stop:family:x", "why": "hold"}}
+    f = art_fn()
+    self.assertTrue(f["covered"], "a recorded hold on DAEMON must cover it")
+    seen = {}
+    W.art_cases(f, seen, NOW)
+    self.assertEqual(W.art_cases(f, seen, NOW + 9999), [])
+
+    tg.load_held = lambda: {}
+    tg.load_pauses = lambda: {"timer-resume-1.timer": [W.DAEMON]}
+    self.assertTrue(art_fn()["covered"], "an active pause on DAEMON must cover it")
+
+    tg.load_pauses = lambda: {}
+    ctl.blocked = lambda spec: "unit stopped" if spec.get("unit") == W.DAEMON else None
+    self.assertTrue(art_fn()["covered"], "a pipe stop on DAEMON must cover it")
+
+    ctl.blocked = lambda spec: None
+    self.assertFalse(art_fn()["covered"])
 
 
 def t_quota_near_its_reset_is_named(self):
@@ -313,7 +356,17 @@ def t_the_switch_stops_every_act(self):
 
 
 def t_monolith_is_never_reached(self):
-    argv = []
+    argv, seen_machines = [], []
+    old_sq = sys.modules.get("shared_queue")
+    self.addCleanup(lambda: sys.modules.__setitem__("shared_queue", old_sq) if old_sq is not None else sys.modules.pop("shared_queue", None))
+    sq = types.ModuleType("shared_queue")
+    sq.load_machines = lambda: [{"name": "archmagi"}, {"name": "stevedesktop"}, {"name": "monolith"}, {"name": "mt-515497"}]
+
+    def fake_look(ms):
+        seen_machines.extend(m["name"] for m in ms)
+        return {"machines": {}, "starved": []}
+    sq.look = fake_look
+    sys.modules["shared_queue"] = sq
 
     def runner(a, *r, **k):
         argv.append(" ".join(a) if isinstance(a, (list, tuple)) else a)
@@ -324,6 +377,7 @@ def t_monolith_is_never_reached(self):
             fx[part](*([NOW] if part in ("far", "steps") else []))
         except Exception:  # noqa: BLE001  the fake answers are not real ones; only the commands are judged
             pass
+    self.assertEqual(seen_machines, ["archmagi", "stevedesktop"])
     self.assertTrue(any("stevedesktop" in a for a in argv), argv)
     for word in ("monolith", "mt-515497", "nomad", "mt-400028"):
         self.assertFalse([a for a in argv if word in a.lower()], word)

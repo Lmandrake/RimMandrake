@@ -154,17 +154,23 @@ def table():
 
 def find_sleep(procs, roots, age, cmd):
     """-> the pids of the sleeps that this command runs: below the run's process, in a Claude shell as old as the call."""
-    hits = []
+    hits, floor = [], long_wait().BLIND_SLEEP_S
+    units = {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400}
     for pid, (ppid, _age, args) in procs.items():
-        m = re.fullmatch(r"(?:\S*/)?sleep (\d[\d.]*[smhd]?)", args)
-        if not m or not re.search(r"\bsleep\s+%s(?![\d.])" % re.escape(m.group(1)), cmd):
+        m = re.fullmatch(r"(?:\S*/)?sleep (\d[\d.]*)([smhd]?)", args)
+        if not m or float(m.group(1)) * units[m.group(2)] < floor:
+            continue
+        if not re.search(r"\bsleep\s+%s(?![\d.smhd])" % re.escape(m.group(1) + m.group(2)), cmd):
             continue
         above, p = [], ppid
         while p in procs and p not in above:
             above.append(p)
             p = procs[p][0]
-        shells = [p for p in above if "shell-snapshots" in procs[p][2]]
-        if shells and roots.intersection(above) and abs(procs[shells[-1]][1] - age) <= SHELL_AGE_S:
+        in_run = [i for i, x in enumerate(above) if x in roots]
+        if not in_run:
+            continue
+        shells = [p for p in above[:in_run[-1] + 1] if "shell-snapshots" in procs[p][2]]
+        if shells and abs(procs[shells[-1]][1] - age) <= SHELL_AGE_S:
             hits.append(pid)
     return hits
 
@@ -398,11 +404,14 @@ def real_fx(runner=subprocess.run, act=True):
         import timers_guard as TG
         box = os.path.join(DATA, "artpipe")
         count = lambda d: sum(n.endswith(".json") for n in os.listdir(os.path.join(box, d)))  # noqa: E731
-        back = [u for u, names in TG.load_pauses().items() if FEEDER in names and state(u) == "active"]
+        pauses, held = TG.load_pauses(), TG.load_held()
+        back = [u for u, names in pauses.items() if FEEDER in names and state(u) == "active"]
         why = state(back[0], "Description") if back else ""
-        hold = TG.load_held().get(FEEDER)
+        hold = held.get(FEEDER)
+        covered = (control.blocked({"unit": DAEMON}) or held.get(DAEMON)
+                   or next((u for u, names in pauses.items() if DAEMON in names and state(u) == "active"), None))
         return {"pending": count("pending"), "active": count("active"), "feeder": state(FEEDER), "daemon": state(DAEMON),
-                "covered": control.blocked({}), "back": "held until %s: %s" % (hold["until"], hold["why"]) if hold else
+                "covered": covered, "back": "held until %s: %s" % (hold["until"], hold["why"]) if hold else
                 "%s starts it again; %s" % (back[0], why if why.startswith("paused: ") else "no reason was recorded") if back else "nothing will start it again"}
 
     def accounts():
