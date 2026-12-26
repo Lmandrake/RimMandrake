@@ -10,6 +10,7 @@ lr=2 while ignoring lr=1, fell through into wait_for_pid for 60 s, and emitted t
 Here up() is extracted from rw_game.sh with stubbed helpers; no real game is touched.
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -133,8 +134,8 @@ def main():
 
     # 2. PowerShell Start-Process command sets $ErrorActionPreference='Stop' so PS-level errors return non-zero.
     check(
-        "up: Start-Process PowerShell command sets ErrorActionPreference=Stop",
-        "ErrorActionPreference='Stop'" in lr_args or 'ErrorActionPreference="Stop"' in lr_args,
+        "up: Start-Process PowerShell command sets $ErrorActionPreference=Stop",
+        bool(re.search(r'(?<!\\)\$ErrorActionPreference=[\'"]Stop[\'"]', lr_args)),
         "lr_args=%r" % (lr_args,),
     )
 

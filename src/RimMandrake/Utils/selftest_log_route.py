@@ -418,22 +418,27 @@ def t_readers_read_each_games_own_log():
 def t_window_cli_failed_start_command():
     reset()
     seen_kwargs = {}
+    seen_targets = []
     real_run = R.subprocess.run
 
     def capture_run(cmd, **kwargs):
         seen_kwargs.update(kwargs)
+        seen_targets.append(R.target(LINK))
         return real_run(cmd, **kwargs)
 
     from io import StringIO
     from contextlib import redirect_stdout
     buf = StringIO()
     with patch.object(R.subprocess, "run", side_effect=capture_run), redirect_stdout(buf):
-        rc = R.main(["window", "a", "--for", "selftest", "--", sys.executable, "-c", "import sys; sys.exit(1)"])
+        rc = R.main(["window", "b", "--for", "selftest", "--", sys.executable, "-c", "import sys; sys.exit(2)"])
     out = buf.getvalue()
-    check(rc == R.EX_FAIL and "start command exited 1" in out and seen_kwargs.get("stdin") == R.subprocess.DEVNULL
-          and R.target(LINK) == os.path.realpath(A_DIR),
-          "window-ends-when-the-log-opens-or-the-game-is-gone: failed start command uses DEVNULL, exits 1, names "
-          "exit code, and restores Logs -> Logs.a (rc=%s stdin=%r out=%r)" % (rc, seen_kwargs.get("stdin"), out))
+    check(rc == R.EX_FAIL and "start command exited 2" in out and seen_kwargs.get("stdin") == R.subprocess.DEVNULL
+          and seen_targets == [os.path.realpath(B_DIR)]
+          and R.target(LINK) == os.path.realpath(A_DIR)
+          and not os.path.exists(os.path.join(SHARED, R.LOCK)),
+          "window-ends-when-the-log-opens-or-the-game-is-gone: failed start command uses DEVNULL, exits EX_FAIL, names "
+          "exit code, restores Logs -> Logs.a, and releases lock (rc=%s stdin=%r targets=%r target=%r out=%r)" % (
+              rc, seen_kwargs.get("stdin"), seen_targets, R.target(LINK), out))
 
 
 def main():
