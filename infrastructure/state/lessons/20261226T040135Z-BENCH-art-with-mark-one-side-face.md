@@ -1,0 +1,2 @@
+Art with a mark on one side of a face: the game's east picture shows the RIGHT side of the pawn, so in the front picture the mark belongs at the LEFT side of the picture. Give each view its own sentence with the size, place and number of marks in it; one text for both views gave marks that did not match in 12 of 41 human parts and 1 Kaleesh mask. A mark on the wrong side needs no redraw: mirror the front layer about the middle of its head (human_heads.mirrored).
+distinct: which side the east view shows, and the mirror repair

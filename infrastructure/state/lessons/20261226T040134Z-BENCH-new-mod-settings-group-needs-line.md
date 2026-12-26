@@ -1,0 +1,2 @@
+A new Mod Settings group needs a line in the audit EXPECTED table of src/RimMandrake/Utils/selftest_settings_screens.py in the same commit. Without it the tip check takes the whole commit back out of origin/main 15 minutes after the landing, and the next ./publish of that clone stops on a conflict (2026-12-25, StarWarsRaces group Looks). Way back: branch from origin/main, git revert the eject, cherry-pick, repair, publish.
+distinct: names the settings audit and the way back after a tip-check eject
