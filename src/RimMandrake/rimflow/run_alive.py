@@ -8,12 +8,12 @@
     run_alive.py beat --dry      decide and print; renew nothing, end nothing, write nothing
     run_alive.py show            the last reading
     run_alive.py lanes           this machine's lane looks of the last hour, one JSON line: what another host's beat
-                                 relays (relay_host_lanes; SteveDesktop has no Conductor log)
+                                 relays (relay_host_lanes; Guardian holds a local log.md that no Conductor window reads)
 
 Its look at a detached run launches nothing, stops nothing, files nothing and writes no rimflow note. The lane look's only
 acts are one NEEDS CONDUCTOR line per hung job (with its hand-off record, writer run_alive) and the end of a Windows
-child that never ran; the lane relay writes that line here for a hung job of a host with no Conductor log (page
-§PROMISES). It renews a live run's mod lease with the
+child that never ran; worker hosts suppress local lane-look log writes, and Archmagi's lane relay writes that one line
+in Archmagi's Conductor log (page §PROMISES). It renews a live run's mod lease with the
 run's own writer and token, in the run's own clone, and keeps `<unit>.alive.json` beside the run record.
 """
 import argparse
@@ -1061,18 +1061,32 @@ def win_kill(wpid, runner=subprocess.run):
     return r.returncode == 0, " ".join(((r.stdout or "") + (r.stderr or "")).split())
 
 
-def lane_fx(runner=subprocess.run):
-    """The real readers and acts of the lane look."""
+def _lane_log_path(me=None):
+    """-> the Conductor log path for local lane-look lines, or None on a worker host in run_host.HOSTS (Guardian holds a
+    local D:\\ClaudeWork\\rimmandrake\\conductor\\log.md that no Conductor window reads, so worker hosts suppress local
+    lane-look log writes and Archmagi's relay_host_lanes writes the single line without duplication)."""
+    import run_host
+    import socket
+    host = (me or os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
+    if run_host._norm(host) in run_host.HOSTS:
+        return None
     import publish_watchdog as PW
+    return PW.conductor_log_path()
+
+
+def lane_fx(runner=subprocess.run, me=None):
+    """The real readers and acts of the lane look."""
     return {"units": lambda: lane_units(runner), "pids": lambda unit: cgroup_pids(unit + ".service", runner),
             "proc": read_proc_cpu, "newest": newest_file, "win": lambda images: win_procs(images, runner),
-            "kill": lambda wpid: win_kill(wpid, runner), "log": PW.conductor_log_path()}
+            "kill": lambda wpid: win_kill(wpid, runner), "log": _lane_log_path(me=me)}
 
 
 def _tell(text, now, log, head="NEEDS CONDUCTOR", owed=True):
-    """One line (head NEEDS CONDUCTOR), where this machine has a Conductor log. -> what happened, in words."""
-    if not log or not os.path.isdir(os.path.dirname(log)):
-        return "not written: this machine has no Conductor log (%s)" % log
+    """One line (head NEEDS CONDUCTOR), where this machine writes local lane-look lines. -> what happened, in words."""
+    if not log:
+        return "not written: worker host relays lane-look lines to Archmagi's Conductor log"
+    if not os.path.isdir(os.path.dirname(log)):
+        return "not written: Conductor log directory is absent (%s)" % log
     try:
         DH.conductor_line(text, now, log, head=head, owed=owed)
     except Exception as e:  # noqa: BLE001  a log that cannot be written never stops the look
@@ -1088,8 +1102,10 @@ def _tell_lane(text, now, log, reading, unit, evidence):
     """One lane-look NEEDS CONDUCTOR line with its hand-off record (writer run_alive; page §PROMISES
     a-lane-line-has-its-own-handoff-record): the record first, carrying the line's own text so the census matches it,
     then the line while handoff_record.old_line_owed. A record that cannot be written never stops the line. -> as _tell."""
-    if not log or not os.path.isdir(os.path.dirname(log)):
-        return "not written: this machine has no Conductor log (%s)" % log
+    if not log:
+        return "not written: worker host relays lane-look lines to Archmagi's Conductor log"
+    if not os.path.isdir(os.path.dirname(log)):
+        return "not written: Conductor log directory is absent (%s)" % log
     rec = None
     try:
         import handoff_record as HR
@@ -1280,9 +1296,11 @@ def with_lane_notes(text, now=None, root=None):
 
 
 # ---- the lane relay -----------------------------------------------------------------------------------------------
-# SteveDesktop has no Conductor log, so its lane look's NEEDS CONDUCTOR line was "not written" and the Conductor on
-# Archmagi never learned of a hang there (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS). The machine with
-# the log reads the host's looks through the host's ssh door, as run_host.relay_ends reads its run ends.
+# Guardian (old name SteveDesktop) holds its own local D:\ClaudeWork\rimmandrake\conductor\log.md, but no Conductor
+# window reads it, so the Conductor on Archmagi never learned of a hang there
+# (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS). Worker hosts suppress local lane-look log writes
+# (_lane_log_path -> None) so no duplicate line is written there, and Archmagi reads the host's looks through its ssh
+# door, as run_host.relay_ends reads its run ends.
 
 # budget: danger=a relayed file kept for every lane job ever relayed (growth with no bound); ends no work: a hung job is
 # budget: relayed again at each beat, so its file is never older than one beat, and a file a day old is of a job the host

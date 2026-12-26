@@ -6,7 +6,9 @@ the `ALIVE:` part of `detached_helper.finish` and `detached_helper.status`, and 
 Item: `RIMMANDRAKE_TIE_LIFE_SIGN_TO_PROCESS_484_HAND_NOTES`. Version 0.2.0 adds the lane look (a `codex_lane.py work`
 job's sign of work): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_A_DEAD_CHILD`; its reading also goes into the tick's
 "waiting on" line (`maturation_autonomy._klass`, through `run_alive.with_lane_notes`). Version 0.2.1 relays the lane
-look of a host with no Conductor log (SteveDesktop) to the machine that has one (`run_alive.relay_host_lanes`, in the
+look of a worker host whose local Conductor log has no Conductor window reading it (Guardian, old name SteveDesktop; it
+holds its own local `D:\ClaudeWork\rimmandrake\conductor\log.md`, so worker hosts suppress local lane-look log writes to
+avoid duplicate lines) to Archmagi (`run_alive.relay_host_lanes`, in the
 beat's host relay beside `run_host.relay_ends`): line `RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS`.
 Version 0.2.2 reads each lane unit's freezer state (`FreezerState` or cgroup `cgroup.events`) so a frozen unit reads
 `FROZEN` instead of `NO SIGN OF WORK`. The reading names the freeze record that owns it or alarms once when none does.
@@ -112,7 +114,8 @@ Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_al
 - **a-lane-reading-never-guesses-the-windows-side.** An interop command whose Windows side cannot be read holds the
   reading at UNDECIDED at most, with the cause, and nothing is ended.
 - **a-lane-hang-tells-the-conductor-once.** The first `NO SIGN OF WORK` look of a job writes one `NEEDS CONDUCTOR` line in
-  the Conductor log (where this machine has one); later looks of that job write none.
+  Archmagi's Conductor log (on a worker host in `run_host.HOSTS`, `lane_fx` suppresses local writes so Archmagi's relay
+  writes the single line without duplication); later looks of that job write none.
 - **a-lane-hang-ends-only-a-windows-child-that-never-ran.** On `NO SIGN OF WORK`, an interop command whose Windows CPU
   stands on the never-ran side of its two readings and whose age stands on the hanging side is ended on the Windows
   side (`taskkill.exe /PID <n> /F`), once, so that the job's own command returns with an error and the job goes on. The

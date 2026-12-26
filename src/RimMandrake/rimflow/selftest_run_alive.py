@@ -866,7 +866,8 @@ def t_the_tick_line_shows_the_lane_reading():
 
 
 # ---- the lane relay (RIMMANDRAKE_A_LANE_JOB_THAT_HANGS_ON_STEVEDESKTOP_WRITES_ITS) ---------------------------------
-# SteveDesktop has no Conductor log: its lane look's NEEDS CONDUCTOR line was "not written" and nobody on Archmagi saw it.
+# Guardian (SteveDesktop) holds its own local Conductor log, but no Conductor window reads it. Worker hosts suppress
+# local lane-look Conductor log writes so Archmagi's relay writes the single NEEDS CONDUCTOR line without duplication.
 
 class Ssh:
     """A fake ssh door to the host: `run_alive.py lanes` answered from the host's own lane looks (RA.lane_looks on the
@@ -944,6 +945,41 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
     hrec = RA.read_relayed("host.SteveDesktop", fresh)
     check("an empty host reading on a fresh state folder writes the host record without failing",
           "0 lane job(s)" in etext and hrec and hrec.get("ok") is True and hrec.get("units") == [], (etext, hrec))
+
+    # Worker host with an existing local Conductor log directory: lane_fx suppresses local writes so no duplicate line is made
+    dhost, dhere = lane_root("dup_host"), lane_root("dup_here")
+    dhost_log = os.path.join(dhost, "conductor.md")
+    dhere_log = os.path.join(dhere, "conductor.md")
+    prev_host, prev_clog = os.environ.get("RM_HOST"), os.environ.get("RM_CONDUCTOR_LOG")
+    try:
+        os.environ["RM_CONDUCTOR_LOG"] = dhost_log
+        os.environ["RM_HOST"] = "stevedesktop"
+        worker_log = RA.lane_fx()["log"]
+        os.environ["RM_HOST"] = "archmagi"
+        arch_log = RA.lane_fx()["log"]
+    finally:
+        if prev_host is None:
+            os.environ.pop("RM_HOST", None)
+        else:
+            os.environ["RM_HOST"] = prev_host
+        if prev_clog is None:
+            os.environ.pop("RM_CONDUCTOR_LOG", None)
+        else:
+            os.environ["RM_CONDUCTOR_LOG"] = prev_clog
+    check("on Archmagi, lane_fx keeps the Conductor log path", arch_log == dhost_log, arch_log)
+    check("on Guardian (SteveDesktop), lane_fx suppresses local Conductor log writes even when the folder exists",
+          worker_log is None, worker_log)
+    dlane = Lane()
+    t = CHILD_AT + 125
+    while t <= HAND_FIND:
+        RA.lane_beat(now=t, root=dhost, fx=dlane.fx(worker_log))
+        dlane.unit_cpu += 0.4
+        dlane.procs[1043982]["cpu_s"] += 0.4
+        t += 300
+    RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(dhost, HAND_FIND), log=dhere_log, root=dhere)
+    check("a hang on Guardian with an existing local log folder writes zero local lines and one relayed line on Archmagi",
+          not lane_lines(dhost_log) and len([ln for ln in lane_lines(dhere_log) if "NEEDS CONDUCTOR" in ln]) == 1,
+          (lane_lines(dhost_log), lane_lines(dhere_log)))
 
 
 def t_a_relay_failure_reads_could_not_relay():
