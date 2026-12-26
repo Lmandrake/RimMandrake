@@ -106,6 +106,7 @@ def t_provisioned_by_default():
 
 def t_placed_where_a_pawn_can_take_it():
     g = Game()
+    g.things.append({"id": "Item1", "def": "Steel", "x": 20, "z": 21, "stackCount": 10, "kind": "item"})
     P.provide(g.call)
     cells = [(t["x"], t["z"]) for t in g.spawned()]
     check("stacks_were_placed", bool(cells), cells)
@@ -114,6 +115,7 @@ def t_placed_where_a_pawn_can_take_it():
     blocked = {(t["x"] + dx, t["z"] + dz) for t in g.things if t["kind"] == "building" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
     check("no_stack_in_or_beside_a_building", not (set(cells) & blocked), sorted(set(cells) & blocked))
     check("no_stack_on_a_plant", (19, 20) not in cells, cells)
+    check("no_stack_on_an_item", (20, 21) not in cells, cells)
     sent = [kw for t, kw in g.log if t == "jawa/spawn_batch"]
     check("the_bottles_name_their_material", sent and all(kw.get("stuff") == P.BOTTLE_STUFF for kw in sent), sent)
     check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
@@ -192,6 +194,14 @@ def t_scene_open_provisions():
         S()._provision(p, scene._provision_off("off: tests hunger"), rec)
     check("scene_open_provisions_when_needs_say_nothing", seen[:1] == [None], seen)
     check("scene_open_passes_the_opt_out_with_its_why", seen[1:] == ["tests hunger"], seen)
+    for state, rep in ((P.SHORT, {"state": P.SHORT, "colonists": 1, "want": {P.MEAL: 14}, "have": {P.MEAL: 0}, "did": []}),
+                       (P.COULD_NOT_LOOK, {"state": P.COULD_NOT_LOOK, "why": "planted read failure", "did": []})):
+        rec2, p2 = scene.Receipt("scene.open", None), {"did": []}
+        with patch.object(P, "provide", lambda call, days=P.DAYS, off=None, _r=rep: _r):
+            S()._provision(p2, None, rec2)
+        check("scene_open_%s_is_could_not_look" % state.lower(),
+              P.line(rep) in rec2.could_not_look and not p2["did"],
+              {"could_not_look": rec2.could_not_look, "did": p2["did"]})
     for bad in (False, "off:", "no", 3):
         try:
             scene._provision_off(bad)
@@ -226,12 +236,15 @@ def t_walk_stage_provisions_and_refuses_short():
             return {"success": True, "killed": 0}
         return {"success": True}
     job = {"action": "load", "save": "WALK", "mod": "M", "stations": [{"name": "a", "rect": [0, 0, 5, 5]}]}
-    res, steps = {}, []
+    res, steps, reached = {}, [], False
     try:
         W._stage(job, call, res, lambda n, w: steps.append((n, w)))
-    except (Done, W._Done):
+    except Done:
+        reached = True
+    except W._Done:
         pass
-    check("walk_stage_provisions_its_crew", (res.get("provision") or {}).get("state") == P.PROVISIONED and g.spawned(), res)
+    check("walk_stage_provisions_its_crew",
+          reached and res.get("ok") is not False and (res.get("provision") or {}).get("state") == P.PROVISIONED and g.spawned(), res)
     g2 = Game()
     g2.fail.add("jawa/spawn_batch")
     g, res = g2, {}
@@ -239,13 +252,27 @@ def t_walk_stage_provisions_and_refuses_short():
         W._stage(job, call, res, lambda n, w: None)
     except (Done, W._Done):
         pass
-    check("walk_stage_refuses_a_short_crew", res.get("ok") is False and res.get("step") == "provision", res)
-    g, res = Game(), {}
+    check("walk_stage_refuses_a_short_crew",
+          res.get("ok") is False and res.get("step") == "provision" and (res.get("provision") or {}).get("state") == P.SHORT, res)
+    g3 = Game()
+    g3.fail.add("jawa/pawn_need")
+    g, res = g3, {}
     try:
-        W._stage(dict(job, provision="off: shows the crew going thirsty"), call, res, lambda n, w: None)
+        W._stage(job, call, res, lambda n, w: None)
     except (Done, W._Done):
         pass
-    check("walk_stage_honours_the_opt_out", (res.get("provision") or {}).get("state") == P.OFF and not g.spawned(), res)
+    check("walk_stage_refuses_could_not_look_provision",
+          res.get("ok") is False and res.get("step") == "provision" and res.get("blind") is True
+          and (res.get("provision") or {}).get("state") == P.COULD_NOT_LOOK, res)
+    g, res, reached = Game(), {}, False
+    try:
+        W._stage(dict(job, provision="off: shows the crew going thirsty"), call, res, lambda n, w: None)
+    except Done:
+        reached = True
+    except W._Done:
+        pass
+    check("walk_stage_honours_the_opt_out",
+          reached and res.get("ok") is not False and (res.get("provision") or {}).get("state") == P.OFF and not g.spawned(), res)
 
 
 def main():
