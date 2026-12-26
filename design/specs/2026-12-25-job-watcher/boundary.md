@@ -39,7 +39,8 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_long_sleep_ends_and_the_run_lives.** The watcher ends only the `sleep` process of that one command. The command's next part
   runs, and the run reads in that command's own output what was ended and that it must project from a short
   measurement. A HanSolo run also gets the line in its `inbox/`.
-- **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told. When the sleep's whole length has passed, the
+- **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told. A sleep
+  that runs below `game_lock.py run` holds a game for its run, so it is never ended. When the sleep's whole length has passed, the
   command's next part works, and that is no case.
 - **a_wait_for_another_jobs_game_passes.** A wait that `long_wait.LOCK_WAIT` marks is no case.
 - **a_wait_on_a_held_game_is_named_once.** One line per session, however long it goes on. A run whose turn has
@@ -66,12 +67,37 @@ always wait in shorter steps. 3 hours for a claim: a fix pass by hand takes one 
 
 ## LEFT OUT
 
-- A general paused timer: `timers_guard.py` already alarms when a timer is off and nothing will start it again. Its `pause` keeps
-  no reason, so no program can know that the reason is over; `hold --until` keeps one and ends by itself.
+- A general paused timer: `timers_guard.py` already alarms when a timer is off and nothing will start it again. Its
+  `pause --why` keeps the reason as words for a person; no program can know from the words that the reason is over, so the
+  art queue's line shows them. `hold --until` ends by itself.
 - A loop that waits on its run's own script is told (WAIT), never ended: a script that checks the game looks the same from outside
   as one that lets game years pass. `long_wait.py` refuses the second kind at its start.
 - Runs of the test lane and of Codex: `run_alive.py` looks at them.
 
 ## REPLAY
 
-The week to 2026-12-25 is replayed with `job_watch_replay.py`; its counts follow with the first live reading.
+The week to 2026-12-25 5 PM PST, looked at every 5 minutes with `job_watch_replay.py`: 1017 sessions on the two machines.
+
+| kind | cases in the week | what would have happened |
+|---|---|---|
+| SLEEP | 69 (47 in HanSolo runs, 22 in detached runs) | the sleep ends |
+| SLEEP AGAIN | 2 | one line |
+| WAIT | 48, HanSolo runs only (no history shows which detached run held a game) | one line |
+
+The three cases of 2026-12-25, all PST:
+
+- The art queue was empty from Dec 24 1:17 PM. It is named at 1:30 PM, 13 minutes later. The person found it a day later.
+- Contagion is named as WAIT at 12:10 PM; its sleeps end at 1:10, 1:55, 2:20, 2:50 and 3:05 PM.
+- Expert Offers is named as WAIT at 1:25, 3:30 and about 7:20 AM; its sleeps end at 11:15 AM, 12:00, 12:35 and 1:00 PM.
+
+Ten cases were taken by a seeded random draw, five SLEEP and five WAIT, and read in their transcripts:
+
+- SLEEP: 0 of 5 false. Each run slept on a script or helper that it had started itself. In two of them the script had already
+  finished or finished within a minute while the sleep went on for up to 9 more minutes.
+- WAIT: 3 of 5 false. A script of real checks ran for 13, 19 and 24 minutes (ShipStory, LanternDeepsReview004, Bestiary).
+  The two right ones sat for 30 and 38 minutes: a street watched hour by hour until its script's own time limit, and the same
+  walk repeated ten times with one result.
+
+So WAIT is the weak kind: 48 lines a week, and about half of them may be needless (a sample of five, so a rough share).
+It only tells; it ends nothing. In the sample, a line of 30 minutes in one command separates right from false. Five
+cases are too few to move the line; the live record decides it.
