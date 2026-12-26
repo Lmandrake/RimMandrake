@@ -805,7 +805,124 @@ def t_a_codex_stop_of_the_user_is_no_stall_of_reserve_work():
             exempt_blocked_filed, exempt_signals, r_ex, exempt_state)
 
 
+def t_reserve_collect_includes_reserve_runs_for_progress_and_retirement():
+    # Danger: work_router.collect(scope="plan", reserve=True) dropped all non-mod-builder detached runs and skipped
+    # codex_runs(), so reserve_work.pass_once() always saw snap["runs"] == [] for reserve jobs, losing both run
+    # progress evidence and live-run retirement protection.
+    iid_sent = RW.PREFIX + "STALE_DESIGN_1111111111111111"
+    iid_ended = RW.PREFIX + "OLD_TICKETS_2222222222222222"
+    iid_det = RW.PREFIX + "STALE_DESIGN_3333333333333333"
+    iid_det_ended = RW.PREFIX + "OLD_TICKETS_4444444444444444"
+    iid_unclaimed = RW.PREFIX + "OLD_TICKETS_5555555555555555"
+    orig_iterdir = Path.iterdir
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        jobs_dir = root / "codex_lane" / "jobs"
+        jobs_dir.mkdir(parents=True)
+        sent_dir = jobs_dir / (iid_sent + "-run1")
+        sent_dir.mkdir()
+        (sent_dir / "job.json").write_text(json.dumps(dict(
+            item=iid_sent, provider="gemini", account="agy", model="gemini-pro", at=RW.AP.iso(NOW - 60))))
+        ended_dir = jobs_dir / (iid_ended + "-run2")
+        ended_dir.mkdir()
+        (ended_dir / "job.json").write_text(json.dumps(dict(
+            item=iid_ended, provider="gemini", account="agy", model="gemini-pro", at=RW.AP.iso(NOW - 90000))))
+        ended_res = ended_dir / "result.json"
+        ended_res.write_text(json.dumps(dict(state="whole_returned")))
+        os.utime(ended_res, (NOW - 86400, NOW - 86400))
+        normal_dir = jobs_dir / "NORMAL_ITEM-run3"
+        normal_dir.mkdir()
+        (normal_dir / "job.json").write_text(json.dumps(dict(
+            item="NORMAL_ITEM", provider="codex", at=RW.AP.iso(NOW - 120))))
+        normal_res = normal_dir / "result.json"
+        normal_res.write_text(json.dumps(dict(state="whole_returned")))
+        os.utime(normal_res, (NOW - 30, NOW - 30))
+        cl_state = {"items": {
+            iid_sent: {"state": "sent", "unit": "rm-gemini-job-live1", "job": str(sent_dir)},
+            iid_ended: {"state": "whole_returned", "unit": "rm-gemini-job-done2", "job": str(ended_dir)},
+            "NORMAL_ITEM": {"state": "whole_returned", "unit": "rm-codex-job-norm3", "job": str(normal_dir)},
+        }}
+        det_recs = [
+            dict(item="MOD_BUILD", unit="u-build", status="running", at=NOW - 120, host=WR.ARCH,
+                 env={"RM_CONTROL_STAGE": "offline_build", "RM_CONTROL_MOD": "M"}),
+            dict(item=iid_det, unit="rm-detached-res-live", status="running", at=NOW - 60, host=WR.ARCH, env={}),
+            dict(item=iid_det_ended, unit="rm-detached-res-old", status="finished", at=NOW - 90000,
+                 ended=NOW - 86400, host=WR.ARCH, env={}),
+            dict(item="OTHER_ITEM", unit="u-other", status="finished", at=NOW - 120, ended=NOW - 30,
+                 host=WR.ARCH, env={}),
+        ]
+        open_items = {
+            iid_sent: SimpleNamespace(state="proposed", lease=None),
+            iid_ended: SimpleNamespace(state="ready", lease=None),
+            iid_det: SimpleNamespace(state="proposed", lease=None),
+            iid_det_ended: SimpleNamespace(state="ready", lease=None),
+            iid_unclaimed: SimpleNamespace(state="proposed", lease=None),
+        }
+        with SWR.fixture_collection() as reads, \
+             patch.object(Path, "iterdir", orig_iterdir), \
+             patch.object(WR.DH, "unit_reading", return_value="live"), \
+             patch.object(WR.CL, "unit_alive", return_value=True), \
+             patch.object(WR.AP, "burn_mode", return_value=burn()), \
+             patch.object(WR.WS, "policy", return_value={"enabled": False}):
+            reads[WR.LD, "sdir"].return_value = str(root)
+            reads[WR.CL, "saved_status"].return_value = cl_state
+            reads[WR, "detached_records"].return_value = [dict(r) for r in det_recs]
+            reads[WR.model, "replay"].return_value = SimpleNamespace(items=open_items)
+            reads[WR, "object_file"].side_effect = (
+                lambda p: json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else {"account": "steven", "at": NOW}
+            )
+            scoped = WR.collect(scope="plan")
+            assert {r["item"] for r in scoped["runs"]} == {"MOD_BUILD"}, scoped["runs"]
+            snap = WR.collect(scope="plan", reserve=True)
+        seen_items = {r["item"] for r in snap["runs"]}
+        assert seen_items == {"MOD_BUILD", iid_sent, iid_ended, iid_det, iid_det_ended}, snap["runs"]
+        assert "NORMAL_ITEM" not in seen_items and "OTHER_ITEM" not in seen_items, snap["runs"]
+        # Real snap['runs'] protects expired jobs that already have a live/ended run while retiring an unclaimed one.
+        src_root = setup(tmp)
+        past = RW.AP.iso(NOW - 60)
+        retire_state = dict(
+            jobs={
+                iid_sent: dict(item=iid_sent, account="agy", provider="gemini", ends=past, entry="docs"),
+                iid_det: dict(item=iid_det, account="steven", provider="claude", ends=past, entry="docs"),
+                iid_unclaimed: dict(item=iid_unclaimed, account="agy", provider="gemini", ends=past, entry="docs"),
+            },
+            windows={},
+        )
+        retired = []
+        RW.step(config(), burn(NOW, state="off"), snap, retire_state, open_items, NOW,
+                root=src_root, file_job=lambda j: None, route=route, retire_job=lambda j: retired.append(j["item"]))
+        assert retired == [iid_unclaimed] and iid_sent in retire_state["jobs"] and iid_det in retire_state["jobs"], (
+            retired, retire_state["jobs"])
+        # Real snap['runs'] also records progress when a filed job starts a Gemini/Codex run before ledger claim.
+        bm_agy = dict(at=RW.AP.iso(NOW), accounts={"agy": dict(state="on", at_risk_pts=12, ends=RW.AP.iso(NOW + 7200))})
+        prog_state = dict(
+            jobs={iid_sent: dict(item=iid_sent, account="agy", provider="gemini", ends=RW.AP.iso(NOW + 7200), entry="docs")},
+            windows={"agy": dict(ends=RW.AP.iso(NOW + 7200), since=NOW - 1300, progress={}, incident=0, alarm=False)},
+        )
+        sig = []
+        r_prog = RW.step(config(), bm_agy, snap, prog_state, {iid_sent: open_items[iid_sent]}, NOW,
+                         root=src_root, file_job=lambda j: None,
+                         route=lambda o, s: dict(item=o["item"], provider=None, why="busy"),
+                         signal=lambda *a: sig.append(a))
+        assert r_prog["accounts"]["agy"]["progress"] is True and not r_prog["accounts"]["agy"]["stalled"] and not sig, (
+            r_prog, sig, prog_state)
+        # Correct case: an unstarted job with no run record still records no progress and rings Operations after stalled_s.
+        idle_state = dict(
+            jobs={iid_unclaimed: dict(item=iid_unclaimed, account="agy", provider="gemini", ends=RW.AP.iso(NOW + 7200), entry="docs")},
+            windows={"agy": dict(ends=RW.AP.iso(NOW + 7200), since=NOW - 1300, progress={}, incident=0, alarm=False)},
+        )
+        idle_sig = []
+        r_idle = RW.step(config(), bm_agy, snap, idle_state, {iid_unclaimed: open_items[iid_unclaimed]}, NOW,
+                         root=src_root, file_job=lambda j: None,
+                         route=lambda o, s: dict(item=o["item"], provider=None, why="busy"),
+                         signal=lambda *a: idle_sig.append(a))
+        assert r_idle["accounts"]["agy"]["progress"] is False and r_idle["accounts"]["agy"]["stalled"] is True and len(idle_sig) == 1, (
+            r_idle, idle_sig, idle_state)
+
+
 def main():
+    t_reserve_collect_includes_reserve_runs_for_progress_and_retirement()
+    print("PASS t_reserve_collect_includes_reserve_runs_for_progress_and_retirement")
     t_filing_from_inside_a_helper_run_names_its_program()
     print("PASS t_filing_from_inside_a_helper_run_names_its_program")
     t_unreadable_control_store_config_reports_could_not_look()

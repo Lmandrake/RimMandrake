@@ -2349,7 +2349,7 @@ def finished_today(ended, now):
     return number(ended) and day_start(now) <= ended <= now
 
 
-def run_rows(records, reasons, now, errors, *, spend=True):
+def run_rows(records, reasons, now, errors, *, spend=True, keep_items=None):
     import machine_route as MR
     from whole_jobs import local_host
 
@@ -2365,7 +2365,7 @@ def run_rows(records, reasons, now, errors, *, spend=True):
                 source = f"{record.get('host') or ARCH} detached status"
                 errors[source] = f"{CNL}: only the stored running state is available for some units"
                 status = "recorded live"
-        elif not finished_today(ended, now):
+        elif not finished_today(ended, now) and record.get("item") not in (keep_items or ()):
             continue
         try:
             tokens, basis = RL.tokens_v2(record) if spend else (None, UNMEASURED)
@@ -2388,12 +2388,12 @@ def run_rows(records, reasons, now, errors, *, spend=True):
     return rows
 
 
-def codex_runs(state, reasons, now, errors):
+def codex_runs(state, reasons, now, errors, *, only_prefix=None, keep_items=None):
     items = state.get("items")
     if items is None:
         # A saved Codex lane can omit items until its first tracked job.
         items = {}
-    tracked = {str(Path(r["job"])): r for r in items.values() if r.get("job")}
+    tracked = {str(Path(r["job"])): (iid, r) for iid, r in items.items() if r.get("job")}
     path = Path(LD.sdir(create=False)) / "codex_lane/jobs"
     try:
         jobs = sorted(path.iterdir())
@@ -2404,8 +2404,16 @@ def codex_runs(state, reasons, now, errors):
         jobs = []
     rows = []
     for job in jobs:
-        rec = tracked.get(str(job), {})
+        tracked_iid, rec = tracked.get(str(job), (None, {}))
         sent = rec.get("state") == "sent"
+        if only_prefix and not (job.name.startswith(only_prefix)
+                                or str(tracked_iid or "").startswith(only_prefix)):
+            continue
+        in_keep = (keep_items is not None
+                   and (tracked_iid in keep_items
+                        or any(job.name == iid or job.name.startswith(iid + "-") for iid in keep_items)))
+        if keep_items is not None and not sent and not in_keep:
+            continue
         if not job.is_dir():
             continue
         # A result can finish today even when the run started before midnight.
@@ -2419,10 +2427,12 @@ def codex_runs(state, reasons, now, errors):
             continue
         if rec.get("remote_finished_at"):
             end = rec["remote_finished_at"]
-        if not sent and not finished_today(end, now):
+        if not sent and not in_keep and not finished_today(end, now):
             continue
         launch = read_value(errors, f"Codex run {job.name}", object_file, job / "job.json")
         if launch is None:
+            continue
+        if only_prefix and not str(launch.get("item") or "").startswith(only_prefix):
             continue
         result = rec.get("remote_result") if rec.get("host") else (CL.result_of(job) if end is not None else None)
         if end is not None and result is None:
@@ -2573,20 +2583,33 @@ def collect(*, scope="page", reserve=False):
     lane_rows = dispatch["items"] if cl_state is not None else None
     reasons = {r["unit"]: r["why"] for r in (lane_rows.values() if lane_rows is not None else ())
                if r.get("unit") and r.get("why") and r.get("decision") in ("launched", "codex_sent", "codex_landing")}
+    import reserve_work as RW
+    open_reserve = ({iid for iid, it in items.items()
+                     if RW.is_reserve(iid) and getattr(it, "state", None) not in RW.CLOSED}
+                    if reserve and not history and items is not None else None)
     records = read_value(errors, "Detached records", detached_records, errors)
     runs = []
     if records is not None:
         if not history:
-            records = [r for r in records if r.get("status") in ACTIVE
-                       and (r.get("env") or {}).get("RM_CONTROL_STAGE") in ("offline_build", "in_game")]
+            records = [r for r in records if (
+                (r.get("status") in ACTIVE
+                 and (r.get("env") or {}).get("RM_CONTROL_STAGE") in ("offline_build", "in_game"))
+                or (reserve and RW.is_reserve(r.get("item"))
+                    and (r.get("status") in ACTIVE or open_reserve is None or r.get("item") in open_reserve))
+            )]
         for rec in records:
             if rec.get("status") in ACTIVE:
                 rec["observed"] = DH.unit_reading(rec, now=now)
-        detached = read_source(errors, "Detached records", lambda: run_rows(records, reasons, now, errors, spend=history))
+        detached = read_source(errors, "Detached records",
+                               lambda: run_rows(records, reasons, now, errors, spend=history, keep_items=open_reserve))
         if detached.ok:
             runs.extend(detached.value)
-    if history and state is not None:
-        codex_records = read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors)
+    if state is not None and (history or reserve):
+        codex_records = (read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors)
+                         if history else
+                         read_source(errors, "Codex run records",
+                                     lambda: codex_runs(state, reasons, now, errors,
+                                                        only_prefix=RW.PREFIX, keep_items=open_reserve)))
         if codex_records.ok:
             runs.extend(codex_records.value)
     if history:

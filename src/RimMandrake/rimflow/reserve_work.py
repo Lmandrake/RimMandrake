@@ -190,7 +190,9 @@ def step(cfg, burn, snap, state, items, now, *, root=REPO, file_job=None, route=
             stamp = progress(job, items.get(iid), snap)
             # The initial projection of a filed-but-unstarted job is no progress.
             if stamp is not None and stamp != old['progress'].get(iid):
-                if old['progress'].get(iid) is not None or getattr(items.get(iid), 'state', None) not in ('proposed','ready'):
+                if (old['progress'].get(iid) is not None
+                        or getattr(items.get(iid), 'state', None) not in ('proposed', 'ready')
+                        or any(r.get('item') == iid for r in snap.get('runs') or ())):
                     advanced = True
                 old['progress'][iid] = stamp
         advanced_by[account] = advanced
