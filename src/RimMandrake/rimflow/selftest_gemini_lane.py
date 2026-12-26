@@ -846,7 +846,7 @@ def t_failed_gemini_reviews_go_to_codex_not_opus():
 
 def t_graphics_keep_their_route():
     import codex_lane as CL
-    art = {"G1": _item(group="art", home="game:art-canon"),
+    art = {"G1": _item(group="art"),
            "G2": _item(home="game:art-canon"),
            "G5": _item(title="Redraw the sprites of the tank"),
            "G6": _item(product="sprite")}
@@ -1174,7 +1174,10 @@ def t_gemini_work_goes_to_the_work_desktop_when_archmagi_has_no_room():
     t = _Tick(lean=True, gemini=G_LINE, desktop=DESK)
     rd = _tick({"P": _item(effect=NOTEST)}, t, apply=True)
     assert _waits(rd, "P")[0] and t.remote == [] and t.codex == [], (rd["items"]["P"], t.remote)
-    assert CL.CS.setting("ticket_lane.gemini_desktop_max_live") >= 1
+    import control as C
+    with TemporaryDirectory() as tmp:
+        desktop_cap = CL.CS.setting("ticket_lane.gemini_desktop_max_live", C.init(os.path.join(tmp, "control.db")))
+    assert desktop_cap >= 1, desktop_cap
 
 
 def t_the_work_desktop_takes_no_mod_or_live_work():
