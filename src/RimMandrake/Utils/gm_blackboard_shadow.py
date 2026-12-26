@@ -1226,13 +1226,29 @@ class ShadowBlackboard:
             # list shows it ended: a player who accepts it first is still tracked as in progress, so no second
             # request overlaps it (QuestUnique would refuse one anyway) and its completion is still read.
             qid = offer["quest_id"]
+            bridge_call = (
+                {
+                    "tool": "jawa/quest_lifecycle",
+                    "params": {
+                        "action": "end",
+                        "questId": qid,
+                        "outcome": "unknown",
+                        "sendLetter": False,
+                        "playSound": False,
+                    },
+                }
+                if qid is not None
+                else None
+            )
             would_fire.append({"type": "cathedral_mission_offer_withdrawn", "quest_def": offer["quest_def"],
                                "quest_id": qid, "reason": closed_reason,
+                               "bridge_call": bridge_call,
                                "detail": "missions closed (%s) while %s was on offer -- SHADOW MODE: %s; no letter "
                                          "(the request simply is not repeated); fired nothing." % (
                                              closed_reason, offer["quest_def"],
                                              "would end quest %s via jawa/quest_lifecycle action=end "
-                                             "sendLetter=false" % qid if qid is not None else
+                                             "outcome=unknown sendLetter=false playSound=false" % qid
+                                             if qid is not None else
                                              "never reached the quest list, so the offer just lapses")})
             if qid is None:
                 self.mission_offer, self.mission_last_resolved_tick = None, ticks
@@ -1258,6 +1274,10 @@ class ShadowBlackboard:
                 "type": "cathedral_mission_offer", "incident_def": m["incident_def"], "quest_def": m["quest_def"],
                 "letter": {"label": m["offer_letter_label"], "quest_name": m["quest_names"][0],
                            "text": m["quest_description"]},
+                "bridge_call": {
+                    "tool": "jawa/storyteller_fire",
+                    "params": {"incidentDef": m["incident_def"], "dryRun": False},
+                },
                 "detail": "SHADOW MODE: would fire %s through jawa/storyteller_fire (dryRun=false); fired nothing."
                           % m["incident_def"]})
 
@@ -1289,6 +1309,10 @@ class ShadowBlackboard:
                 "type": "cathedral_boon_offer", "incident_def": boon["incident_def"], "gifts": boon["gifts"],
                 "heat_at_offer": round(self.heat, 3), "heat_ceiling": boon["heat_ceiling"],
                 "letter": {"label": boon["letter_label"], "text": boon["letter_text"]},
+                "bridge_call": {
+                    "tool": "jawa/storyteller_fire",
+                    "params": {"incidentDef": boon["incident_def"], "dryRun": False},
+                },
                 "detail": "SHADOW MODE: would fire %s through jawa/storyteller_fire (dryRun=false); fired nothing."
                           % boon["incident_def"]})
 

@@ -522,6 +522,174 @@ def reviewed():
           shown and not any(LINT.findings(t, 1) for t in shown))
 
 
+def executor_and_bridge_call_checks():
+    print("\n[E] structured bridge_call payloads and fail-closed bridge executor (cathedral_offer_letters.py)")
+    COL = _load("cathedral_offer_letters", os.path.join(UTILS, "cathedral_offer_letters.py"))
+
+    # 1. Ordinary-play fixture log carries structured bridge_call on every mission offer, boon offer, and withdrawal
+    with open(FIXTURE, encoding="utf-8") as f:
+        fo = json.load(f)
+    _, recs, _ = run(fo, pursuit_event_on_poll=fo["board"]["pursuit_event_on_poll"],
+                     exposure_godark_threshold=fo["board"]["exposure_godark_threshold"])
+    mission_evs = [e for r in recs for e in r["would_fire"] if e["type"] == "cathedral_mission_offer"]
+    boon_evs = [e for r in recs for e in r["would_fire"] if e["type"] == "cathedral_boon_offer"]
+    check("E every mission offer carries a jawa/storyteller_fire bridge_call with dryRun=False",
+          mission_evs and all(e.get("bridge_call") == {"tool": "jawa/storyteller_fire",
+                                                       "params": {"incidentDef": e["incident_def"], "dryRun": False}}
+                              for e in mission_evs))
+    check("E every boon offer carries a jawa/storyteller_fire bridge_call with dryRun=False",
+          boon_evs and all(e.get("bridge_call") == {"tool": "jawa/storyteller_fire",
+                                                    "params": {"incidentDef": e["incident_def"], "dryRun": False}}
+                           for e in boon_evs))
+
+    # Posted-quest withdrawal emits jawa/quest_lifecycle action=end, outcome=unknown, sendLetter=False, playSound=False
+    _, W, _ = run(_fast_vouched(polls=15), story_flags=VOUCHED_FAST,
+                  pursuit_event_on_poll=10, exposure_godark_threshold=15.0)
+    wd_posted = next(e for e in W[9]["would_fire"] if e["type"] == "cathedral_mission_offer_withdrawn")
+    check("E posted-quest withdrawal emits exact silent jawa/quest_lifecycle bridge_call",
+          wd_posted["quest_id"] is not None and wd_posted.get("bridge_call") == {
+              "tool": "jawa/quest_lifecycle",
+              "params": {
+                  "action": "end",
+                  "questId": wd_posted["quest_id"],
+                  "outcome": "unknown",
+                  "sendLetter": False,
+                  "playSound": False,
+              },
+          }, wd_posted.get("bridge_call"))
+
+    # Pure-shadow withdrawal (quest_id is None) emits bridge_call=None and produces zero planned bridge calls for it
+    pure_dark = _fast_vouched(polls=15)
+    del pure_dark["player"]
+    _, WP, _ = run(pure_dark, story_flags=VOUCHED_FAST,
+                   pursuit_event_on_poll=10, exposure_godark_threshold=15.0)
+    wd_unseen = next(e for e in WP[9]["would_fire"] if e["type"] == "cathedral_mission_offer_withdrawn")
+    check("E unseen-quest withdrawal (quest_id=None) emits bridge_call=None",
+          wd_unseen["quest_id"] is None and wd_unseen.get("bridge_call") is None)
+    unseen_calls = COL.extract_offer_calls([WP[9]], CAT)
+    check("E extract_offer_calls skips unseen withdrawal cleanly (0 calls on that poll)", unseen_calls == [])
+
+    # 2. Dry-run and --apply over a combined log containing missions, boons, and a posted-quest withdrawal
+    combined = recs + [W[9]]
+    dry = COL.apply_offer_calls(combined, CAT, dry_run=True)
+    planned_types = [c["event_type"] for c in dry["planned"]]
+    check("E dry-run validates and lints all mission, boon, and withdrawal calls with 0 applied",
+          dry["dry_run"] is True and dry["applied"] == 0
+          and len(dry["planned"]) == len(mission_evs) + len(boon_evs) + 1
+          and "cathedral_mission_offer" in planned_types
+          and "cathedral_boon_offer" in planned_types
+          and "cathedral_mission_offer_withdrawn" in planned_types, planned_types)
+
+    # Deduplication: duplicating the records list does not duplicate offers or withdrawals
+    dup_dry = COL.apply_offer_calls(combined + combined, CAT, dry_run=True)
+    check("E deduplication keeps identical call count when log lines repeat",
+          len(dup_dry["planned"]) == len(dry["planned"]))
+
+    # Apply against a stub RimBridge executes the exact tool + params in order
+    class StubBridge:
+        def __init__(self, reply=None):
+            self.calls = []
+            self.reply = reply or {"success": True}
+
+        def call(self, tool, params):
+            self.calls.append((tool, copy.deepcopy(params)))
+            return dict(self.reply)
+
+    stub = StubBridge()
+    applied = COL.apply_offer_calls(combined, CAT, rb=stub, dry_run=False)
+    check("E apply invokes every planned bridge call in exact order",
+          applied["dry_run"] is False and applied["applied"] == len(dry["planned"])
+          and stub.calls == [(c["tool"], c["params"]) for c in dry["planned"]])
+
+    # 3. Fail-closed guards: every bad payload raises BEFORE calling the bridge once
+    sample_mission = copy.deepcopy(next(r for r in recs if any(e["type"] == "cathedral_mission_offer" for e in r["would_fire"])))
+    sample_boon = copy.deepcopy(next(r for r in recs if any(e["type"] == "cathedral_boon_offer" for e in r["would_fire"])))
+    sample_wd = copy.deepcopy(W[9])
+
+    def mut(rec, etype, fn):
+        r2 = copy.deepcopy(rec)
+        ev = next(e for e in r2["would_fire"] if e["type"] == etype)
+        fn(ev)
+        return [r2]
+
+    bad_cases = [
+        ("disallowed incidentDef RaidEnemy",
+         mut(sample_mission, "cathedral_mission_offer", lambda e: (
+             e.__setitem__("incident_def", "RaidEnemy"),
+             e["bridge_call"]["params"].__setitem__("incidentDef", "RaidEnemy")))),
+        ("mission def stuffed into boon offer",
+         mut(sample_boon, "cathedral_boon_offer", lambda e: (
+             e.__setitem__("incident_def", CAT["missions"][0]["incident_def"]),
+             e["bridge_call"]["params"].__setitem__("incidentDef", CAT["missions"][0]["incident_def"])))),
+        ("storyteller_fire dryRun=True refused",
+         mut(sample_mission, "cathedral_mission_offer", lambda e: e["bridge_call"]["params"].__setitem__("dryRun", True))),
+        ("storyteller_fire extra param refused",
+         mut(sample_boon, "cathedral_boon_offer", lambda e: e["bridge_call"]["params"].__setitem__("points", 999))),
+        ("storyteller_fire wrong tool refused",
+         mut(sample_boon, "cathedral_boon_offer", lambda e: e["bridge_call"].__setitem__("tool", "jawa/fire_incident"))),
+        ("missing bridge_call refused",
+         mut(sample_mission, "cathedral_mission_offer", lambda e: e.pop("bridge_call"))),
+        ("withdrawal action=accept refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e["bridge_call"]["params"].__setitem__("action", "accept"))),
+        ("withdrawal outcome=success refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e["bridge_call"]["params"].__setitem__("outcome", "success"))),
+        ("withdrawal sendLetter=True refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e["bridge_call"]["params"].__setitem__("sendLetter", True))),
+        ("withdrawal playSound=True refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: e["bridge_call"]["params"].__setitem__("playSound", True))),
+        ("withdrawal bool questId refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: (
+             e.__setitem__("quest_id", True), e["bridge_call"]["params"].__setitem__("questId", True)))),
+        ("withdrawal negative questId refused",
+         mut(sample_wd, "cathedral_mission_offer_withdrawn", lambda e: (
+             e.__setitem__("quest_id", -1), e["bridge_call"]["params"].__setitem__("questId", -1)))),
+        ("unseen withdrawal with non-None bridge_call refused",
+         mut(WP[9], "cathedral_mission_offer_withdrawn", lambda e: e.__setitem__("bridge_call", {
+             "tool": "jawa/quest_lifecycle", "params": {"action": "end", "questId": 1, "outcome": "unknown",
+                                                        "sendLetter": False, "playSound": False}}))),
+        ("planted Cathedral attribution refused by arc linter before bridge call",
+         mut(sample_mission, "cathedral_mission_offer", lambda e: e["letter"].__setitem__(
+             "text", "The Cathedral asked the enclaves to clear this pack."))),
+    ]
+    for label, bad_recs in bad_cases:
+        sb = StubBridge()
+        raised = False
+        try:
+            COL.apply_offer_calls(bad_recs, CAT, rb=sb, dry_run=False)
+        except ValueError:
+            raised = True
+        check("E guard: %s (0 bridge calls)" % label, raised and sb.calls == [], sb.calls)
+
+    # Bridge failure responses raise RuntimeError
+    for label, bad_reply in (
+        ("bridge success=False raises RuntimeError", {"success": False, "error": "refused"}),
+        ("storyteller_fire blockedByDialog=True raises RuntimeError", {"success": True, "blockedByDialog": True}),
+    ):
+        sb = StubBridge(reply=bad_reply)
+        raised = False
+        try:
+            COL.apply_offer_calls([sample_mission], CAT, rb=sb, dry_run=False)
+        except RuntimeError:
+            raised = True
+        check("E guard: %s" % label, raised)
+
+    # 4. CLI --dry-run runs Oracle-absent and emits the transcript; source has no subprocess/LLM call
+    log_path = tempfile.mktemp(suffix=".jsonl")
+    with open(log_path, "w", encoding="utf-8") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+    empty_bin = tempfile.mkdtemp()
+    env = dict(os.environ, PATH=empty_bin)
+    cli = subprocess.run([sys.executable, os.path.join(UTILS, "cathedral_offer_letters.py"), "--dry-run", log_path],
+                         env=env, capture_output=True, text=True, timeout=60)
+    check("E CLI --dry-run exits 0 Oracle-absent and prints offer letters + gifts + go-dark",
+          cli.returncode == 0 and "LETTER  Quest available" in cli.stdout and "[gift:" in cli.stdout
+          and "[GO-DARK:" in cli.stdout, cli.stderr[-300:])
+    col_src = open(os.path.join(UTILS, "cathedral_offer_letters.py"), encoding="utf-8").read()
+    check("E cathedral_offer_letters.py has no subprocess/Popen/os.system/claude call",
+          not re.search(r"\bimport subprocess\b|Popen|os\.system|claude\s+-p", col_src))
+
+
 def main():
     criterion_1_stage_gate()
     criterion_2_text()
@@ -532,6 +700,7 @@ def main():
     guards()
     broadened()
     reviewed()
+    executor_and_bridge_call_checks()
     print("\n%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0
 
