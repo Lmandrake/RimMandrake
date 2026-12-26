@@ -105,6 +105,12 @@ def main() -> int:
     check(abs(half[8, 2, 3] - 0.6) < 0.02 and half[8, 12, 3] == 1,
           "coloured glass turns half clear and its metal stays solid")
     check("Transparent" in F.wire(xml, "B", dict(kind="single", tex="Ours/B", see=dict(part=0.6))), "a see-through picture gets the shader that can draw it")
+    again = F.repaint_rows([("fuel_refinery", TEXT["fuel_refinery"])], 3, 1, "", 20)
+    check({(q["id"], q["derive_from"], q["canvas_w"]) for q in again} == {(f"fixt_fuel_refinery_v3_{f}", f"fixt_fuel_refinery_v1_{f}", 1024) for f in ("south", "east", "north")}, "a repaint takes each side from its own earlier picture, at the finer size")
+    bars = np.zeros((600, 4, 4), np.float32)
+    bars[200:350] = 1
+    wide = int((F.pressed(bars, 200 / 600, 350 / 600, 0.74)[:, 0, 0] > 0.5).sum())
+    check(abs(wide - 111) <= 2, f"a pressed part ends at its named share of its height ({wide} of 150 rows, 111 wanted)")
     # --- a wall sheet
     rng = np.random.default_rng(1)
     mat = np.dstack([rng.random((256, 256)).astype(np.float32)] * 3 + [np.ones((256, 256), np.float32)])

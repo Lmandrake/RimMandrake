@@ -87,7 +87,7 @@
     <label>resin jar shelf</label>
     <description>A shelf of clay jars and a pot of warm resin. Food is packed into a jar and sealed under a coat of resin, which keeps it until the seal is broken and slowly ages it into something sweet.</description>
     <graphicData>
-      <texPath>Things/Building/Misc/ToolCabinet</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_ResinSealingJarShelf</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2,1)</drawSize>
     </graphicData>

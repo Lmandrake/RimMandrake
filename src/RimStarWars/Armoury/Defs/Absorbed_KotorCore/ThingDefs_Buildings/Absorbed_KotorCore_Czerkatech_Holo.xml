@@ -84,6 +84,7 @@
     <label>Holo Terminal ( Dancer F )</label>
     <graphicData>
       <texPath>recreation/holo_entertainment/dancerF</texPath>
+      <shaderType>Transparent</shaderType>
     </graphicData>
   </ThingDef>
 
@@ -92,6 +93,7 @@
     <label>Holo Terminal ( Dancer M )</label>
     <graphicData>
       <texPath>recreation/holo_entertainment/dancerM</texPath>
+      <shaderType>Transparent</shaderType>
     </graphicData>
   </ThingDef>
 
@@ -100,6 +102,7 @@
     <label>Holo Terminal ( Music )</label>
     <graphicData>
       <texPath>recreation/holo_entertainment/holo_bith</texPath>
+      <shaderType>Transparent</shaderType>
     </graphicData>
   </ThingDef>
 

@@ -403,9 +403,10 @@ for _k, _sq in dict(    # boxes drawn with a vanishing point: (far edge, near ed
         pazaak_table=dict(east=(0.08, 0.82, 270 / 293), south=(0.15, 0.68, 437 / 461), north=(0.15, 0.68, 437 / 462)),
         armorers_forge=dict(east=(0.10, 0.81, 122 / 150)),
         resin_jar_shelf=dict(east=(0.18, 0.80, 153 / 185), south=(0.23, 0.61, 428 / 491), north=(0.24, 0.61, 427 / 490)),
-        screen_green=dict(east=(0.29, 0.76, 51 / 77)), drugs_bench=dict(east=(0.16, 0.70, 113 / 130))).items():
+        screen_green=dict(east=(0.29, 0.76, 51 / 77))).items():
     TEXT[_k]["square"] = _sq
 TEXT["shot_needle"].update(like=False, wider=2, px=(256, 256))       # at half a cell a true needle is a third of a pixel wide
 for _k, _d, _see in (("holo_dancer_f", "kotor_holo_dancerF", dict(part=0.62, scan=True)), ("holo_dancer_m", "kotor_holo_dancerM", dict(part=0.62, scan=True)),
                      ("holo_bith", "kotor_holo_bith", dict(part=0.62, scan=True)), ("screen_green", "guy762_decor_BigRebelScreen", dict(part=0.6))):
     TEXT[_k].update(defs=[_d], see=_see)
+TEXT["armorers_forge"]["press"] = dict(east=(195 / 597, 343 / 597, 0.74))     # its well was drawn from higher up than the bench

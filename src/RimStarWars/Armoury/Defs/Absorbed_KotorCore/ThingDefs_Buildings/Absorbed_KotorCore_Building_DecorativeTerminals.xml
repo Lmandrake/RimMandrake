@@ -56,6 +56,7 @@
     <label>large display screen (green)</label>
     <graphicData>
       <texPath>Buildings/DecorativeTerminals/bigrebelscreen_green</texPath>
+      <shaderType>Transparent</shaderType>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2,2)</drawSize>
       <drawOffsetSouth>(0,0,0.5)</drawOffsetSouth>

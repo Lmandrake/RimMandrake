@@ -390,6 +390,19 @@ def worker_side(pics: dict, order: tuple) -> list:
     return [turned[f] for f in order]
 
 
+def pressed(im, top: float, bottom: float, part: float):
+    """A round thing on a long top that was drawn from too high: the rows from `top` to `bottom` end at `part` of their height, and the
+    rest of the picture grows evenly to fill the canvas again."""
+    import numpy as np
+    h, share = im.shape[0], bottom - top
+    k = part * (1 - share) / (1 - part * share)          # before the whole grows back
+    whole = 1 - share * (1 - k)
+    at = np.interp(np.arange(h) / (h - 1) * whole, [0, top, top + share * k, whole], [0, top, bottom, 1]) * (h - 1)
+    i = np.minimum(at.astype(int), h - 2)
+    f = (at - i)[:, None, None]
+    return (im[i] * (1 - f) + im[i + 1] * f).astype(np.float32)
+
+
 def halo(im, small: float = 0.6, wide: float = 0.04):
     """The picture smaller, with a soft white glow close round it."""
     import numpy as np
@@ -442,6 +455,7 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
     elif r["kind"] == "multi":
         pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f), r.get("tall", False)) for f in facings(r)]
         pics = [squared(q, *r["square"][f]) if f in r.get("square", {}) else q for q, f in zip(pics, facings(r))]
+        pics = [pressed(q, *r["press"][f]) if f in r.get("press", {}) else q for q, f in zip(pics, facings(r))]
         if r.get("see"):
             pics = [see_through(q, **r["see"]) for q in pics]
         if r.get("work"):
@@ -530,8 +544,27 @@ def cmd_list(a) -> int:
     return 0
 
 
+FINER = ("Paint the attached picture again, finer: the same object, seen by the same camera from the same height, with the same shapes, parts, proportions, "
+         "colours and light, every part where it is, now with crisp painted detail at twice the size. Transparent background.")
+
+
+def repaint_rows(todo, rnd: int, old: int, fix: str, priority: int) -> list[dict]:
+    """Every side of a building painted again at a finer size, each from its own finished picture of round `old`."""
+    out = []
+    for k, r in todo:
+        was = jobs_of(k, r, old)
+        for f, base in jobs_of(k, r, rnd).items():
+            row = queue_row(r, base, "", was, "", priority)
+            out.append({**row, "prompt": f"{FINER} {fix}".strip(), "derive_from": was[f]})
+    return out
+
+
 def cmd_file(a) -> int:
     todo = rows(a.keys, a.group)
+    if a.repaint:
+        q = repaint_rows(todo, a.round, a.repaint, a.fix or "", a.priority)
+        print(f"{len(q)} drawings")
+        return W.send_rows(q, f"fixtures_v{a.round}_{len(q)}_{q[0]['id']}.json", a.dry_run)
     if not a.keys:
         todo = [(k, r) for k, r in todo if not installed(k, r)]
     q = queue_rows(todo, a.round, a.fix or "", a.priority, a.sides, a.only or (), a.front)
@@ -685,7 +718,7 @@ def main(argv=None) -> int:
         p.add_argument("--round", type=int, required=True)
         p.add_argument("keys", nargs="*")
         if name == "file":
-            p.add_argument("--fix"); p.add_argument("--sides", action="store_true"); p.add_argument("--only", nargs="*", help="these sides alone"); p.add_argument("--front", type=int, default=0, help="the round of the finished front"); p.add_argument("--priority", type=int, default=20, help="lower is drawn sooner")
+            p.add_argument("--fix"); p.add_argument("--sides", action="store_true"); p.add_argument("--repaint", type=int, default=0, help="paint each side again, finer, from this round's picture"); p.add_argument("--only", nargs="*", help="these sides alone"); p.add_argument("--front", type=int, default=0, help="the round of the finished front"); p.add_argument("--priority", type=int, default=20, help="lower is drawn sooner")
         if name in ("file", "install"):
             p.add_argument("--dry-run", action="store_true")
         if name == "sheet":
