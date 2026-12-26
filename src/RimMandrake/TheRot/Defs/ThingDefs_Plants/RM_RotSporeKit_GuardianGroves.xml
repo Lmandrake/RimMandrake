@@ -57,7 +57,7 @@
     <label>choking spores</label>
     <description>A dense violet cloud vented by an ageless cap disturbed too closely. Breathing it brings on the same toxic buildup as the Rot's other guardian spores.</description>
     <graphicData>
-      <texPath>RotSporeKit/Things/Item/BoomSpore/BoomSpore_A</texPath>
+      <texPath>Things/Gas/Puff</texPath>
       <color>(140,60,150,150)</color>
     </graphicData>
     <gas>

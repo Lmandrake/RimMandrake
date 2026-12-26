@@ -17,7 +17,7 @@
     <label>living mat root</label>
     <description>A knot of the Rot's living mat, cut with its root-heart still beating. Set down anywhere - on a gravship's deck as well as on the ground - and fed raw food, it creeps out across the bare floor around it, and a room mostly floored in its mat stays warmer than the cold outside, though never above 21 °C. It will not grow past a few strides from the root, and it never climbs onto a floor someone built. Starved, it goes cold at once, and after a couple of days the mat it grew dies back to bare ground. In the Rot it needs nothing: it joins the living ground's network and the ground feeds it. Kept well fed for long enough, it now and then buds a second root in its own mat.</description>
     <graphicData>
-      <texPath>RotSporeKit/Terrains/MycelialMatting</texPath>
+      <texPath>Things/Building/RM_LivingMatRoot/RM_LivingMatRoot</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

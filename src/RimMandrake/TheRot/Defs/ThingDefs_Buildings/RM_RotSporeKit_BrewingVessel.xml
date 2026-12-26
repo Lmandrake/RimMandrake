@@ -25,9 +25,13 @@
       <texPath>Things/Building/RM_BrewingVessel/RM_BrewingVessel</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1.9,1.9)</drawSize>
+      <shadowData>
+        <volume>(1.3, 0.3, 0.5)</volume>
+        <offset>(0,0,-0.4)</offset>
+      </shadowData>
     </graphicData>
-    <castEdgeShadows>true</castEdgeShadows>
-    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>  <!-- the game shades the whole footprint of a building with a height; this picture is narrower than its two cells -->
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.45</fillPercent>
     <useHitPoints>true</useHitPoints>

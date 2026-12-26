@@ -66,6 +66,13 @@ namespace RimMandrake.MovingDunes
 
         public static float Clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
+        /// <summary>True when deep sand or snow hides the whole plant. Sand and snow lie knee deep at most, so they cover
+        /// grass and small bushes; a tree, or a plant whose grown picture is taller than maxHeight cells, stands out of them.</summary>
+        public static bool PlantIsBuried(bool isTree, float grownSize, float drawHeight, float maxHeight)
+        {
+            return !isTree && grownSize * drawHeight <= maxHeight;
+        }
+
         public static bool InBounds(IDuneField f, int x, int z) { return x >= 0 && z >= 0 && x < f.Width && z < f.Height; }
 
         // ── scale ──

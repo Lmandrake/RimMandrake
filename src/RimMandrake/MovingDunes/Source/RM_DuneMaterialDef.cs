@@ -257,6 +257,10 @@ namespace RimMandrake.MovingDunes
         /// <summary>Applied to plants still carrying the vanilla default.</summary>
         public float plantHideDepth = 0.55f;
 
+        /// <summary>A plant whose grown picture is taller than this many cells, and every tree, stands out of the sand
+        /// or snow and always draws.</summary>
+        public float plantHideMaxHeight = 1.5f;
+
         /// <summary>Applied to filth still carrying the vanilla default.</summary>
         public float filthHideDepth = 0.2f;
 

@@ -183,7 +183,8 @@
     <label>deep boiling water</label>
     <description>Deep water at the boil, kept liquid by heat rather than by depth. From the beach it looks dead calm; underneath it scalds. Only what can stand the temperature swims here, and nothing wades in without paying for it.</description>
     <renderPrecedence>397</renderPrecedence>
-    <texturePath>Terrain/Surfaces/RM_ScaldWaterOceanDeep/RM_ScaldWaterOceanDeep</texturePath>
+    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <color>(148,241,213)</color>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
     <waterBodyType>Saltwater</waterBodyType>
     <gravshipReplacementTerrain>RM_ScaldWaterOceanShallow</gravshipReplacementTerrain>
@@ -225,7 +226,8 @@
     <label>chest-deep boiling water</label>
     <description>Fast, chest-deep water, hot enough to scald skin through soaked cloth. Crossing it is a choice, not an accident.</description>
     <renderPrecedence>399</renderPrecedence>
-    <texturePath>Terrain/Surfaces/RM_ScaldWaterMovingChestDeep/RM_ScaldWaterMovingChestDeep</texturePath>
+    <texturePath>Terrain/Surfaces/WaterChestDeepRamp</texturePath>
+    <color>(248,255,223)</color>
     <pollutedTexturePath>Terrain/Surfaces/WaterChestDeepRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <affordances>

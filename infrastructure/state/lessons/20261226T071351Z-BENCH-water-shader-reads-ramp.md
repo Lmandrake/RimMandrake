@@ -1,0 +1,3 @@
+A TerrainDef with edgeType Water (every child of WaterBase) does not show its picture as a ground: the shader Map/TerrainWater looks a colour up in it, so a painted 1024 tile draws rings twenty cells wide over the whole sea. Give a water a 64x64 ramp (water_ramp_lint.py ramp <painted> <out>) or the game's own ramp with a <color>; give a frozen or solid ground <edgeType>FadeRough</edgeType>. Eleven waters were installed as tiles on 2026-12-25 because the art judge saw each tile alone. water_ramp_lint.py finds them.
+item: RIMMANDRAKE_LOOK_AT_THE_472_NEW_BIOME_PICTURES_IN_A
+home: skills/generating-rimworld-sprites/SKILL.md

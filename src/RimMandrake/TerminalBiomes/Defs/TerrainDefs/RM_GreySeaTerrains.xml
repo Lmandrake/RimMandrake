@@ -219,8 +219,8 @@
     <label>brine pool</label>
     <description>Ultra-dense brine filling the deepest basin of the floor, so much heavier than the sea above it that the boundary between the two is a surface you can see and things float on. Nothing lives in it. Nothing rots in it. Whatever the pool has taken is still exactly where it fell, jacketed in salt, in the dark, waiting for someone to work out how to get it back.</description>
     <renderPrecedence>397</renderPrecedence>
-    <texturePath>Terrain/Surfaces/RM_BrinePoolDeep/RM_BrinePoolDeep</texturePath>
-    <color>(255,255,255)</color>
+    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <color>(133,223,199)</color>
     <waterBodyType>Saltwater</waterBodyType>
     <tags>
       <li>Water</li>

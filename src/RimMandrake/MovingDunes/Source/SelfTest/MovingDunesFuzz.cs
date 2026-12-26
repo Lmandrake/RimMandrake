@@ -618,6 +618,24 @@ namespace RimMandrake.MovingDunes.SelfTest
             return f;
         }
 
+        // ── which plants deep sand or snow hides (a hidden tree leaves only its shade on the ground) ──
+        private static List<string> BurialUnits()
+        {
+            var fails = new List<string>();
+            void Is(bool want, bool tree, float grown, float draw, string what)
+            {
+                Cases++;
+                if (RM_DuneKernel.PlantIsBuried(tree, grown, draw, 1.5f) != want) fails.Add(what + (want ? " must be hidden" : " must keep drawing"));
+            }
+            Is(false, true, 4f, 1f, "a cracked thornwood (tree, 4 cells)");
+            Is(false, true, 1.2f, 1f, "a dwarf tree");
+            Is(false, false, 2.5f, 1f, "a tall cactus that is no tree");
+            Is(false, false, 1f, 2f, "a plant with a picture of 2 cells");
+            Is(true, false, 0.6f, 1.15f, "grass");
+            Is(true, false, 1.5f, 1f, "a bush of exactly the limit");
+            return fails;
+        }
+
         public static bool Run(double scale, int? oneSeed, string only)
         {
             var sw = Stopwatch.StartNew();
@@ -630,6 +648,7 @@ namespace RimMandrake.MovingDunes.SelfTest
                 ("influx", () => Family("influx", N(1500), S(1), s => Drive(s, rr => GenActs(rr, 8, 60, new[] { 40, 6, 20, 5, 8 }, InNames), RunInflux) ?? InfluxUnits(s))),
                 ("wind", () => Family("wind", N(3000), S(1), WindCase)),
                 ("provider", ProviderUnits),
+                ("burial", BurialUnits),
                 ("cache", () => Family("cache", N(3000), S(1), s => Drive(s, rr => GenActs(rr, 10, 90, new[] { 35, 15, 10, 5, 12, 4, 0 }, CcNames), RunCache) ?? CacheUnits(s))),
             };
             foreach (var f in fam)

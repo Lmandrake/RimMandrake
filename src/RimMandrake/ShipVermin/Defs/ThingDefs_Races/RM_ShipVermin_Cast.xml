@@ -158,6 +158,10 @@
           <color>(255,255,255)</color>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/Dessicated_RM_Skivvik</texPath>
+          <drawSize>0.35</drawSize>
+        </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
@@ -165,6 +169,10 @@
           <color>(255,255,255)</color>
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/Dessicated_RM_Skivvik</texPath>
+          <drawSize>0.5</drawSize>
+        </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
@@ -172,6 +180,10 @@
           <color>(255,255,255)</color>
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/Dessicated_RM_Skivvik</texPath>
+          <drawSize>0.6</drawSize>
+        </dessicatedBodyGraphicData>
       </li>
     </lifeStages>
   </PawnKindDef>

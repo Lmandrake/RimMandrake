@@ -50,7 +50,7 @@
     <graphicData>
       <texPath>Things/Item/RM_LilianaEgg</texPath>
       <color>(117,63,63)</color>
-      <drawSize>1.2</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>25.0</MarketValue>
@@ -63,7 +63,7 @@
     <graphicData>
       <texPath>Things/Item/RM_LilianaEgg</texPath>
       <color>(127,73,73)</color>
-      <drawSize>1.2</drawSize>
+      <drawSize>0.8</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>50</MarketValue>

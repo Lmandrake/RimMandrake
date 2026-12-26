@@ -24,6 +24,8 @@
     -->
     <itemHideDepth>0.45</itemHideDepth>
     <plantHideDepth>0.55</plantHideDepth>
+    <!-- Trees, and plants that grow taller than this many cells, stand out of the sand and the snow. -->
+    <plantHideMaxHeight>1.5</plantHideMaxHeight>
     <filthHideDepth>0.2</filthHideDepth>
   </RimMandrake.MovingDunes.RM_DuneGlobalsDef>
 

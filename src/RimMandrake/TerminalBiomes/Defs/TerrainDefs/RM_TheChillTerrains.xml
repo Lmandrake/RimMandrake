@@ -57,7 +57,8 @@
     <label>liquid propane</label>
     <description>A black mirror of liquid fuel, cold enough to kill and still enough to read the sky in. Nothing drinks it and nothing should try to cross it.</description>
     <renderPrecedence>399</renderPrecedence>
-    <texturePath>Terrain/Surfaces/RM_TheChillDeep/RM_TheChillDeep</texturePath>
+    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <color>(102,169,232)</color>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
     <waterBodyType>None</waterBodyType>
     <canFreeze>false</canFreeze>
@@ -83,7 +84,9 @@
     <description>Propane frozen solid at the lake's cold margin — a standable crust over the liquid centre, cracked in places, crunching underfoot.</description>
     <renderPrecedence>398</renderPrecedence>
     <texturePath>Terrain/Surfaces/RM_SolidPropane/RM_SolidPropane</texturePath>
-    <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
+    <!-- A solid crust, not a liquid: the water shader reads its picture as a colour ramp and drew this one as rings. -->
+    <edgeType>FadeRough</edgeType>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearBurn</pollutionShaderType>
     <waterBodyType>None</waterBodyType>
     <canFreeze>false</canFreeze>
     <pathCost>12</pathCost>

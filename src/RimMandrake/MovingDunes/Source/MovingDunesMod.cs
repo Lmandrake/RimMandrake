@@ -169,7 +169,7 @@ namespace RimMandrake.MovingDunes
             }
 
             const float VanillaDefault = 99999f;
-            int items = 0, plants = 0, filth = 0;
+            int items = 0, plants = 0, tall = 0, filth = 0;
             List<ThingDef> all = DefDatabase<ThingDef>.AllDefsListForReading;
             for (int i = 0; i < all.Count; i++)
             {
@@ -180,6 +180,12 @@ namespace RimMandrake.MovingDunes
                 }
                 if (d.category == ThingCategory.Plant)
                 {
+                    if (!RM_DuneKernel.PlantIsBuried(d.plant != null && d.plant.IsTree, d.plant?.visualSizeRange.max ?? 1f,
+                                                     d.graphicData?.drawSize.y ?? 1f, globals.plantHideMaxHeight))
+                    {
+                        tall++;
+                        continue;
+                    }
                     d.hideAtSnowOrSandDepth = globals.plantHideDepth;
                     plants++;
                 }
@@ -204,6 +210,7 @@ namespace RimMandrake.MovingDunes
             }
             Log.Message(LogPrefix + "hide-depths: " + items + " items @" + globals.itemHideDepth
                         + ", " + plants + " plants @" + globals.plantHideDepth
+                        + " (" + tall + " trees and tall plants always draw)"
                         + ", " + filth + " filth @" + globals.filthHideDepth
                         + " (of " + all.Count + " ThingDefs; defs with their own value untouched).");
         }

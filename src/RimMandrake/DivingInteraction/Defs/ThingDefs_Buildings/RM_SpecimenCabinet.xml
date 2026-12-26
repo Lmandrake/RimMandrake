@@ -16,13 +16,17 @@
       <texPath>Things/Building/RM_SpecimenCabinet/RM_SpecimenCabinet</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(0.8, 0.3, 0.5)</volume>
+        <offset>(0,0,-0.1)</offset>
+      </shadowData>
     </graphicData>
     <size>(2,1)</size>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>
     <pathCost>50</pathCost>
-    <castEdgeShadows>true</castEdgeShadows>
+    <castEdgeShadows>false</castEdgeShadows>
     <defaultPlacingRot>South</defaultPlacingRot>
     <rotatable>true</rotatable>
     <designationCategory>Furniture</designationCategory>
@@ -30,7 +34,7 @@
     <thingCategories>
       <li>BuildingsFurniture</li>
     </thingCategories>
-    <staticSunShadowHeight>0.5</staticSunShadowHeight>
+    <staticSunShadowHeight>0</staticSunShadowHeight>  <!-- the game shades the whole footprint of a building with a height; turned, this picture is narrower than its two cells -->
     <surfaceType>Item</surfaceType>
     <canOverlapZones>false</canOverlapZones>
     <stuffCategories>

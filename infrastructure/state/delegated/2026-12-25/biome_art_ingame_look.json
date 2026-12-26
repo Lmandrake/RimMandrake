@@ -1,0 +1,74 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "redraws of the pictures that a running game showed to be another thing than their siblings (the siblings stood beside each new drawing)",
+ "item": "RIMMANDRAKE_LOOK_AT_THE_472_NEW_BIOME_PICTURES_IN_A",
+ "verdicts": [
+  {
+   "job": "redo_RM_IllothLarvae_Smogapillar_v2_east",
+   "row": "redo_RM_IllothLarvae_Smogapillar_v2_east",
+   "picture": "RM_IllothLarvae",
+   "sha256": "4af6cba8830986c02a9864d9e8d40db918dbc4edb0c6759186f45cbbdb8dd5a6",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly, right-facing true side view of the same stout, segmented dark olive-grey larva with matching pale cream face plate, curved dark dorsal horns, pale side spots, and stubby legs, whole and clean against the background at about 1.5x the front view's width.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "redo_RM_TwistingThornweed_b_v2",
+   "row": "redo_RM_TwistingThornweed_b_v2",
+   "picture": "RM_TwistingThornweed",
+   "sha256": "aa0f2fa1ad57464fe8dc326bebbc1c620afc0389980df5057e06e92995c79939",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Variant b matches the painterly style and thorny twisting form, but its stems and leaves are far darker and murkier olive-green than the light warm sandy-tan palette of a and c, making it stand out as a dark silhouette at the small game size.",
+   "redo_brief": "Lighten and warm variant b's colours to match a and c, with pale sun-bleached tan stems, bright cream thorns, and lighter yellow-olive leaves so it blends seamlessly in the same patch.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "redo_RM_TwistingThornweed_b_v3",
+   "row": "redo_RM_TwistingThornweed_b_v3",
+   "picture": "RM_TwistingThornweed",
+   "sha256": "7ab87c68e3ed0f737f119eb8865e466133b8656d02a0b00b8022baae26679009",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Variant b is a whole, cleanly isolated painterly twisting thornweed with no black outline or ground patch, matching the installed variants' twisted thorny stems, basal olive leaves, and colour family in a distinct pose that reads clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "new_RM_LivingMatRoot_v1",
+   "row": "new_RM_LivingMatRoot_v1",
+   "picture": "RM_LivingMatRoot",
+   "sha256": "76e4e84098b4d6678599fc13f31572818565a20b49076f4a5b21cbf77baf89d8",
+   "verdict": "REDO",
+   "violated": "E4",
+   "seen": "A round knot of fibrous pinkish fungal mat with pale creeping tendrils holds a literal, symmetrical glossy red Valentine-shaped heart in its center.",
+   "redo_brief": "Replace the literal Valentine heart symbol with an organic, asymmetrical fleshy fungal core, bulb, or knotted root-organ that looks genuinely biological rather than like a heart icon.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "new_RM_LivingMatRoot_v2",
+   "row": "new_RM_LivingMatRoot_v2",
+   "picture": "RM_LivingMatRoot",
+   "sha256": "d32acee7c1b82faf9793919419194648856b9ab0169de57ac6de67eb07ad0274",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly, cleanly cut knot of fibrous pinkish-mauve fungal mat with curling outer tendrils and a dark veined crimson root-heart nestled in its center, reading clearly both alone and at player size over the matching mat ground.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "new_RM_Skivvik_Dessicated_v1_east",
+   "row": "new_RM_Skivvik_Dessicated_v1_east",
+   "picture": "RM_Skivvik",
+   "sha256": "fe57c0bbbf62cfcea1d46806e6125a6fa0bd528f81290a3f03b19f41b558583d",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly, cleanly isolated dried-out husk matching the living skivvik's flat arched silhouette, faded camo markings, sunken eye socket, and toothed mouth, with shriveled torn hide that reads clearly at the small game size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}
