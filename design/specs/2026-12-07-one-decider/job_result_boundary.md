@@ -1,11 +1,12 @@
 # Job result template check and non-refusing end-step read
 
 Design: `result_template.md`, `records_stand_alone_boundary.md`, and `tickets.md`
-(`RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END`) beside this page.
+(`RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END`) beside this page;
+`design/specs/2026-12-23-truestore-in-use/boundary.md` (Truestore page line check).
 
-Code: `src/RimMandrake/rimflow/job_result.py` (`check_text`, `check_file`, `check_landed`, `read_text`, `read_file`,
-`read_for_end`, `classify_reading`, `_end_source`, `format_evidence`, `parse_evidence`, `end_reading`, `end_faults`,
-`none_reason`, `no_code_reading`, `needs_the_writer`, `main`),
+Code: `src/RimMandrake/rimflow/job_result.py` (`check_text`, `check_file`, `check_landed`, `truestore_errors`,
+`read_text`, `read_file`, `read_for_end`, `classify_reading`, `_end_source`, `format_evidence`, `parse_evidence`,
+`end_reading`, `end_faults`, `none_reason`, `no_code_reading`, `needs_the_writer`, `main`),
 `src/RimMandrake/rimflow/whole_jobs.py` (`job_prompt`, `local_result_reading`, `result_reading`, `record_end`,
 `main` `read-result`), `src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`, `DIRECT_FOOTER`, `write_end_record`,
 `finish`, `form_repair_plan`, `form_repair_line`, `form_repair_start`, `form_repair_carried`),
@@ -23,9 +24,10 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
   `result_template.md` and `src/RimMandrake/Utils/guiding_prose.py`, prints every missing or malformed line with its
   repair, and exits 1. A complete, valid file exits 0. The check also fetches origin and reads each sha of a `LANDED`
   line against `origin/main`. `--repo <clone>` names the clone, defaulting to the clone that holds `job_result.py`.
-  When the only fault is a reading that could not be taken (a failed fetch or git read), `check` prints
-  `NOT READ LANDED ...` and exits 3, never 0. For an `ACCEPTANCE: none` of a `DONE` job, the `OK` line also says what
-  `no_code_reading` read (`; ACCEPTANCE none: ...`).
+  When `$RM_BRIEF` names Truestore pages, `truestore_errors` checks each page for a `TRUESTORE PAGE:` line and exits 1
+  on any missing page. When the only fault is a reading that could not be taken (a failed fetch or git read), `check`
+  prints `NOT READ LANDED ...` and exits 3, never 0. For an `ACCEPTANCE: none` of a `DONE` job, the `OK` line also says
+  what `no_code_reading` read (`; ACCEPTANCE none: ...`).
 - `python3 src/RimMandrake/rimflow/job_result.py read <file> [--classify]`: prints the 17 template fields as one JSON
   object on stdout and exits 0. Missing or empty fields read `COULD NOT LOOK`. Repeated keys read as a JSON array of
   strings. With `--classify`, each field returns its reading class (`not-read` or `value`) and cause. `read` never
@@ -39,22 +41,25 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
 - `whole_jobs.record_end` and `detached_helper.write_end_record` read the job's result with `job_result` and append the
   parsed fields to the hand-off record's `evidence` (`result_fields: <json>`). Neither end step ever refuses a hand-off
   record for missing or malformed template fields.
-- `job_result.end_reading` is the launcher's check of the result form at the joint. `end_reading` runs `check_text`
-  with no `LANDED` fetch and refuses nothing. The line reads `RESULT FORM: OK (<where>)` (and `; ACCEPTANCE none: <what
-  was read>` for an `ACCEPTANCE: none` of a `DONE` job; the commits are read in the clone that holds the result file, else
-  in the clone of `job_result.py`),
+- `job_result.end_reading` is the launcher's check of the result form at the joint. `end_reading` runs `_end_check`
+  (`_check` with no `LANDED` fetch and no `truestore_errors`) and refuses nothing. When `no_code_reading` reads clean
+  commits, `_end_check` settles a bare `ACCEPTANCE: none`. The line reads `RESULT FORM: OK (<where>)` (and
+  `; ACCEPTANCE none: <what was read>` for an `ACCEPTANCE: none` of a `DONE` job; the commits are read in the clone
+  that holds the result file, else in the clone of `job_result.py`),
   `RESULT FORM: <n> fault[s] (<where>): <fault heads>[ and <m> more]; repair: <command>` (singular `1 fault`; up to
   `END_FORM_FAULTS_SHOWN = 3` fault heads), or `RESULT FORM: NOT READ: <plain cause>`.
   - `detached_helper.finish` checks `Transient/RESULT.md` or `RESULT.md` in the clone, else the run's last message
     (`rep_full`). `finish` writes the line on the run record (`result_form`), on the finish steps, and on the run's end
     line in the Conductor log (`D:\ClaudeWork\rimmandrake\conductor\log.md`, written when the end reaches the
-    Conductor).
+    Conductor). `finish` also records Truestore page answers via `_truestore().keep_answer` without blocking the end.
   - `whole_jobs.record_end` calls `whole_jobs.result_reading(host, result_path, job_dir)`. For a remote WSL host
-    (`Archmagi` or `SteveDesktop`), `result_reading` calls `whole_jobs.py read-result` on that host; for local hosts
-    and Work Desktop's returned files, `result_reading` calls `whole_jobs.local_result_reading` (using
-    `job_result._end_source`, `read_text`, and `end_reading` on result files only, with no last-message fallback). A
-    remote read failure returns `RESULT FORM: NOT READ: <host>: <plain cause>` and empty `COULD NOT LOOK` fields
-    without blocking the end. `record_end` places `result_form` and `result_fields` on `ended["handoff"]`, appends
+    (stored `Archmagi` or `SteveDesktop`, shown to people as `Archmagi` or `Guardian`), `result_reading` calls
+    `whole_jobs.py read-result` on that host. For local hosts and Work Desktop's returned files, `result_reading` calls
+    `whole_jobs.local_result_reading`, which runs `job_result._end_source`, `read_text`, and `end_reading` on result
+    files only with no last-message fallback, and reads `truestore_pages` from `prompt.md`. A remote read failure
+    returns `RESULT FORM: NOT READ: <shown host>: <plain cause>` (via `run_host.show(host)`, so `SteveDesktop` prints
+    `Guardian`) and empty `COULD NOT LOOK` fields without blocking the end. `record_end` records any Truestore page
+    answers via `_truestore().keep_answer`, places `result_form` and `result_fields` on `ended["handoff"]`, appends
     `result_fields` to hand-off `evidence`, and writes `{result_form}. STATUS: <status>; SUMMARY: <summary>` on the
     `NEEDS CONDUCTOR` line and hand-off record `text` (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`).
 
@@ -124,8 +129,8 @@ launchers, and forked overlapping steps. No separate simulator is needed.
   acceptance_none_needs_a_reason_and_no_code_change. `RESULT`, `STATUS`,
   `SUMMARY`, and `FRESH READ` (`NEVER_NONE_KEYS`) never accept `none`.
 - **acceptance_none_needs_a_reason_and_no_code_change.** For a `DONE` job, `ACCEPTANCE: none, <reason>` is valid when
-  every readable commit on the `LANDED` lines changes no code (a ledger, state, text, art or data commit) and no
-  `CHANGED` line names a code file. A commit that adds, changes or deletes a code file or a door script
+  every readable commit on the `LANDED` lines changes no code (ledger, state, text, art, or data). No `CHANGED` line
+  may name a code file. A commit that adds, changes or deletes a code file or a door script
   (`./publish`, a git hook) keeps the refusal, with or without a reason, and the fault names the commit and the file. A bare `none`, or a reason that is a
   placeholder, gets one repair that shows both valid forms. At the end step, a bare `none` is no fault when at least one
   commit was read and none changes code: the program settles it, says so on the `OK` line, and starts no run. A commit
@@ -137,7 +142,8 @@ launchers, and forked overlapping steps. No separate simulator is needed.
   no named file is code. A `CHANGED` line that names no file (`the Inhabited mod`) refuses the `none`. Where no commit was
   read, the `OK` line says that "changed no code" rests on the job's word.
 - **none_with_a_reason_is_none_on_every_key_that_takes_none.** `none, <reason>`, `none (<reason>)` and `none: <reason>`
-  read as `none` on each key that accepts `none`. A sentence that starts with the word (`none of the tests ran`) does not.
+  read as `none` on each key that accepts `none` (`NEXT` keeps bare `none` as its sentinel so free text may start with
+  `none`). A sentence that starts with the word (`none of the tests ran`) does not.
 - **a_fault_that_a_rewrite_only_rewords_needs_no_writer.** `needs_the_writer` is False for a language fault, a spend
   figure, `COULD NOT LOOK: <cause>`, a raw `fatal:` and a language check that could not run. `needs_the_writer`
   is also False for an empty key that takes `none` (`LANDED` excepted). The same holds for a `STAYS GREEN`,
