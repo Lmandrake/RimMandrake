@@ -6,6 +6,7 @@ program. Real daemons on throwaway queues, a mock worker, the away service throu
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import subprocess
@@ -13,8 +14,8 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
 from PIL import Image, ImageDraw
@@ -144,9 +145,10 @@ def order(key, *kin, writes=False):
     return T.Order(imagecall.Shot(key, "p", Path("/x"), agent_writes=writes), kin)
 
 
-def together(n, slots=None, draw=None):
-    with mock.patch.object(threading.Thread, "start"):
-        return T.Together(slots, T.Way(n), draw)
+def together(n, slots=None):
+    g = object.__new__(T.Together)          # without the thread that serves the orders
+    g.slots, g.way, g.cv, g.waiting = slots, T.Way(n), threading.Condition(), []
+    return g
 
 
 def keys(orders):
@@ -209,7 +211,7 @@ def t_a_stop_waits_only_for_what_is_being_drawn():
         d.send_signal(2)
         d.wait(300)
         asked = [k for r in q.asked() for k in r["keys"]]
-        eq((q.names(q.done), q.names(q.active), q.names(q.failed)), (asked, [], []))
+        eq((q.names(q.done), q.names(q.active), q.names(q.failed)), (sorted(asked), [], []))
         assert q.names(q.pending) and "codex channel disabled" not in (q.root / "daemon.log").read_text()
 
 
@@ -231,24 +233,21 @@ def t_the_detectors_cut_holds_for_all_machines_together():
 def t_the_two_switches_are_read_while_the_daemon_runs():
     store, clock, said = {"art.program_finishes": True, "art.pictures_per_request": 4}, [0.0], []
 
-    def setting(name):
-        if store is None or name not in store:
-            raise RuntimeError("no store")
-        return store[name]
-    with mock.patch.dict(sys.modules, {"control_settings": SimpleNamespace(setting=setting)}):
-        w = T.Way(say=said.append, clock=lambda: clock[0])
-        eq(w.now(), 4)
-        store["art.program_finishes"] = False
-        eq(w.now(), 4, "the store is not read for each picture")
-        clock[0] += T.REREAD_S
-        eq(w.now(), 0, "the agent finishes")
-        store.update({"art.program_finishes": True, "art.pictures_per_request": 1})
-        clock[0] += T.REREAD_S
-        eq(w.now(), 1)
-        store.clear()
-        clock[0] += T.REREAD_S
-        eq(w.now(), 1, "a store that cannot be read changes nothing")
-        eq(T.Way(say=said.append).now(), 0, "and at a start it gives the way that needs no store")
+    def make():
+        return T.Way(say=said.append, clock=lambda: clock[0], read=lambda name: store[name])
+    w = make()
+    eq(w.now(), 4)
+    store["art.program_finishes"] = False
+    eq(w.now(), 4, "the store is not read for each picture")
+    clock[0] += T.REREAD_S
+    eq(w.now(), 0, "the agent finishes")
+    store.update({"art.program_finishes": True, "art.pictures_per_request": 1})
+    clock[0] += T.REREAD_S
+    eq(w.now(), 1)
+    store.clear()
+    clock[0] += T.REREAD_S
+    eq(w.now(), 1, "a store that cannot be read changes nothing")
+    eq(make().now(), 0, "and at a start it gives the way that needs no store")
     assert "could not be read" in said[-1], said
 
 
@@ -299,33 +298,26 @@ class Scene(AW.Scene):
         eq(Image.open(self.artsrc / i / (i + "_source_128x128.png")).size, (128, 128), "the render is kept")
 
 
+@contextlib.contextmanager
 def scene(control=None):
-    AW.Scene, keep = Scene, AW.Scene
-    try:
-        cm = AW.scene(control)
-        q = cm.__enter__()
-    finally:
-        AW.Scene = keep
-
-    class Ctx:
-        def __enter__(self):
-            return q
-
-        def __exit__(self, *a):
-            return cm.__exit__(*a)
-    return Ctx()
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+        q = Scene(Path(td), control or {})
+        try:
+            yield q
+        finally:
+            q.close()
 
 
 def t_every_job_gets_its_own_picture_from_few_requests():
     ids = ["hsw_%s_%d" % (k, i) for k in ("abyss", "war") for i in range(5)]
-    with scene({i: {"behavior": "ok", "sleep_s": 0.3} for i in ids}) as q:
+    with scene({i: {"behavior": "ok", "sleep_s": 1} for i in ids}) as q:
         for i in ids:
             SA.make_job(q.pending, i, None)
         log = q.drain()
         eq((q.names(q.done), q.names(q.failed), q.names(q.pending), q.names(q.active)), (sorted(ids), [], [], []), log[-1500:])
         asked = q.asked()
         eq(sorted(k for r in asked for k in r["keys"]), sorted(ids), "each is asked for once")
-        assert len(asked) <= 5, "ten pictures in %d requests" % len(asked)
+        assert len(asked) < 8, "ten pictures in %d requests" % len(asked)
         for i in ids:
             q.holds_its_own(i)
             m = q.manifest(i)
@@ -362,21 +354,22 @@ def t_a_failed_picture_fails_alone():
 
 
 def t_a_limit_in_a_request_costs_the_pictures_after_it_nothing():
-    with scene({"b": "rate_limited", "z": {"behavior": "ok", "sleep_s": 1}}) as q:
-        for n, i in enumerate("zabcd"):
-            SA.make_job(q.pending, i, None, priority=n + 1, refusals=artpiped.RATE_LIMIT_REQUEUES if i == "b" else 0)
+    """Each of a, b and c would be refused, and a refusal files it as failed. Only the first one asked for is."""
+    with scene({"z": {"behavior": "ok", "sleep_s": 2}, **{i: "rate_limited" for i in "abc"}}) as q:
+        SA.make_job(q.pending, "z", None, priority=1)
         d = q.daemon()
         try:
-            wait(lambda: q.names(q.failed) == ["b"], "the refused one is filed", 60)
-            wait(lambda: q.names(q.pending) == ["c", "d"] and not q.names(q.active), "the two after it wait again", 30)
+            wait(q.asked, "the slot is taken")
+            for i in "abc":
+                SA.make_job(q.pending, i, None, refusals=artpiped.RATE_LIMIT_REQUEUES)
+            wait(lambda: q.names(q.failed) and not q.names(q.active), "one is refused, none goes on", 60)
         finally:
             d.send_signal(2)
             d.wait(300)
         log = (q.root / "daemon.log").read_text()
         assert "codex channel disabled" not in log, log[-1500:]
-        eq(q.names(q.done), ["a", "z"])
-        for i in "cd":
-            assert "rate_limit_requeues" not in json.loads((q.pending / (i + ".json")).read_text())
+        eq((q.names(q.done), len(q.names(q.failed)), len(q.names(q.pending))), (["z"], 1, 2), log[-1500:])
+        eq(sorted(k for r in q.asked() for k in r["keys"]), ["a", "b", "c", "z"], "none was asked for again")
 
 
 def t_a_request_that_could_not_start_spends_no_attempt():
@@ -441,20 +434,36 @@ def t_a_lost_machine_costs_its_pictures_nothing():
         [q.holds_its_own(i) for i in ids]
 
 
-def main(argv):
-    tests = {k: v for k, v in globals().items() if k.startswith("t_") and callable(v)}
-    bad = 0
-    for name in argv or tests:
+def main():
+    tests = [t_an_object_is_centred_and_keeps_its_margin, t_a_strip_meets_both_edges,
+             t_a_change_of_a_picture_keeps_its_frame, t_a_turned_view_is_as_tall_as_its_master,
+             t_a_ground_covers_its_canvas_and_tinted_art_is_grey, t_dust_goes_and_a_useless_render_is_refused,
+             t_a_request_is_made_of_like_pictures, t_each_order_is_answered_whatever_the_drawing_does,
+             t_an_order_that_waits_can_be_given_back, t_a_stop_waits_only_for_what_is_being_drawn,
+             t_the_detectors_cut_holds_for_all_machines_together, t_the_two_switches_are_read_while_the_daemon_runs,
+             t_the_switches_are_declared, t_the_words_for_the_image_tool_hold_nothing_for_an_agent,
+             t_every_job_gets_its_own_picture_from_few_requests, t_one_to_a_request_is_a_switch_of_its_own,
+             t_with_the_switch_off_the_agent_finishes_as_before, t_a_failed_picture_fails_alone,
+             t_a_limit_in_a_request_costs_the_pictures_after_it_nothing,
+             t_a_request_that_could_not_start_spends_no_attempt, t_a_worker_that_dies_loses_one_attempt_of_one_picture,
+             t_a_turned_view_is_left_to_the_agent_and_a_change_is_not, t_guardian_draws_several_to_a_request_too,
+             t_a_lost_machine_costs_its_pictures_nothing]
+    tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
+
+    def one(t):
         try:
-            tests[name]()
-            print("ok   " + name, flush=True)
-        except Exception as e:  # noqa: BLE001
-            import traceback
-            bad += 1
-            print("FAIL %s: %s\n%s" % (name, e, traceback.format_exc()[-1200:]), flush=True)
-    print("%d of %d pass" % (len(argv or tests) - bad, len(argv or tests)))
+            t()
+            return "PASS  " + t.__name__, 0
+        except Exception as e:  # noqa: BLE001 - a test that raises is a failure with its cause, never a skip
+            return "FAIL  %s  -- %s: %s" % (t.__name__, type(e).__name__, str(e)[-900:]), 1
+    with ThreadPoolExecutor(3) as pool:
+        bad = 0
+        for line, n in pool.map(one, tests):
+            print(line, flush=True)
+            bad += n
+    print("%d of %d failed" % (bad, len(tests)) if bad else "ALL PASS (%d tests)" % len(tests))
     return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

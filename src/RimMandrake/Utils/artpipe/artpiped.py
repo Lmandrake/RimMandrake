@@ -2343,6 +2343,7 @@ def _advisory_palette_distance(candidate: Path, master_png: Path) -> float | Non
 # worker_status of a codex job the door could not draw for a reason that is not the job's: retryable, returned to
 # pending/ (imagecall.Call.not_run: it could not start, or its login is dead).
 COULD_NOT_START = "could_not_start"
+UNASKED_PAUSE_S = 5.0       # danger: a job is asked for again before the refusal that ended its request is known here
 
 
 def _kin(job: dict, attach_image) -> tuple:
@@ -3492,6 +3493,7 @@ def main(argv=None) -> int:
     auth_probe_required = False
     auth_probe = None
     readings = QueueReadings()
+    unasked_until = 0.0
 
     try:
         with ThreadPoolExecutor(max_workers=(args.workers + (awaydraw.MAX_OFFER if args.away else 0))
@@ -3510,7 +3512,7 @@ def main(argv=None) -> int:
                             if ch == "gemini":
                                 return gemini_budget.admission_blocked()
                             return ((not codex_ok) or detector.admission_blocked()
-                                    or _in_flight >= _cap or leave_line.held())
+                                    or _in_flight >= _cap or leave_line.held() or time.monotonic() < unasked_until)
 
                         job_path = claim_next(args.pending_dir, args.active_dir,
                                               channel_blocked=_claim_blocked,
@@ -3654,6 +3656,7 @@ def main(argv=None) -> int:
                             # status file shows this job running forever (ARTPIPED_STATUS_FIX_PHANTOM_INFLIGHT).
                             console_obj.job_requeued(job_path.stem)
                             if result.get("door_outcome") == imagecall.NOT_ASKED:
+                                unasked_until = time.monotonic() + UNASKED_PAUSE_S
                                 continue    # its request ended at another picture, whose own result says what is wrong
                             if away:        # that machine's own trouble: only its slots go, until it offers them again
                                 if slots.offer(away, 0):

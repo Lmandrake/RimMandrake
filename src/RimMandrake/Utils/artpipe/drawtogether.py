@@ -30,11 +30,16 @@ VIEWS_TOGETHER = 2      # an agent that writes the prompts of turned views was m
 REREAD_S = 30.0         # danger: a store read before each picture; a switch works within this time
 
 
+def _stored(name: str):
+    import control_settings
+    return control_settings.setting(name)
+
+
 class Way:
     """How pictures are drawn now. 0: the Codex agent finishes each picture itself. n: a program does, n to a request."""
 
-    def __init__(self, fixed: int | None = None, say=print, clock=time.monotonic):
-        self.fixed, self.say, self.clock = fixed, say, clock
+    def __init__(self, fixed: int | None = None, say=print, clock=time.monotonic, read=None):
+        self.fixed, self.say, self.clock, self.read = fixed, say, clock, read or _stored
         self.lock, self.at, self.value = threading.Lock(), None, 0
 
     def now(self) -> int:
@@ -44,8 +49,7 @@ class Way:
             if self.at is None or self.clock() - self.at >= REREAD_S:
                 self.at = self.clock()
                 try:
-                    import control_settings
-                    on, n = (control_settings.setting(s) for s in SETTINGS)
+                    on, n = (self.read(s) for s in SETTINGS)
                     value, why = (max(1, min(int(n), MAX_TOGETHER)) if on else 0), ""
                 except Exception as exc:  # noqa: BLE001 - an unreadable store changes nothing in a running daemon
                     value, why = self.value, " (the control store could not be read: %s)" % str(exc)[:200]
