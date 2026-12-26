@@ -162,7 +162,7 @@ def run_real(rel, brk=()):
                 if "drift" in brk:
                     vals = dict((f, v if f == "defName" else "drifted-" + v) for f, v in vals.items())
                 rows.append({"defName": spec.split("/", 1)[1], "fields": vals})
-        return {"success": True, "foundCount": len(rows), "notFound": [x.split("/", 1)[1] for x in want if x in drop],
+        return {"success": True, "foundCount": len(rows), "notFound": [x for x in want if x in drop],      # as asked, like the live tool
                 "defs": rows}
 
     suite = Suite("Real_" + rel.replace("/", "_"))
@@ -225,6 +225,11 @@ def main():
     check("a guarded def lost while its guard sibling loaded reddens the loaded component", part == [LOADED], part)
     dlc = reds(run(("dlc_missing",), fields_by_type=rec))
     check("a DLC-guarded def missing is a real loss (every DLC is assumed present)", dlc == [LOADED], dlc)
+    twins = [("Race", "Same", {}), ("EyeList", "Same", {})]
+    lost, groups = shipped_defs.classify_missing(twins, {("EyeList", "Same"): "eye.mod"}, ["EyeList/Same"])
+    check("a def of another type with the name of a missing guarded one is not lost", lost == [] and groups == {"eye.mod": (0, 1)}, (lost, groups))
+    lost, _g = shipped_defs.classify_missing(twins, {("EyeList", "Same"): "eye.mod"}, ["Race/Same"])
+    check("and it is lost when it is the one that is missing", lost == ["Race/Same"], lost)
     blind = reds(run(sanity=("NotThere",), fields_by_type=rec))
     check("a sanity name the parse cannot see reddens the loaded component", blind == [LOADED], blind)
     small = reds(run(min_count=10, fields_by_type=rec))

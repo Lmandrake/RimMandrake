@@ -117,19 +117,18 @@ def _get_defs(t, specs, fields):
 
 def classify_missing(defs, guard, missing):
     """(lost, groups). `missing` is get_defs' notFound list ('Type/name' or bare name). An unguarded missing
-    def is lost; a guarded one is lost only when another def under the SAME guard did load.
+    def is lost; a guarded one is lost only when another def under the SAME guard did load. A name that comes with its type
+    names that def only: two defs of two types may share a name, and one of them may be guarded.
     groups = {guard: (loaded, total)}."""
-    miss = set()
-    for m in missing:
-        m = str(m)
-        miss.add(m.split("/", 1)[1] if "/" in m else m)
+    miss = {str(m) for m in missing}
+    gone = lambda ty, n: "%s/%s" % (ty, n) in miss or n in miss      # noqa: E731
     groups = {}
     for (ty, n), g in guard.items():
         have, total = groups.get(g, (0, 0))
-        groups[g] = (have + (0 if n in miss else 1), total + 1)
+        groups[g] = (have + (0 if gone(ty, n) else 1), total + 1)
     lost = []
     for ty, n, _l in defs:
-        if n not in miss:
+        if not gone(ty, n):
             continue
         g = guard.get((ty, n))
         if not g or groups[g][0] > 0:
@@ -163,7 +162,7 @@ def add_chain(suite, validation_file, fields_by_type=None, sanity=(), min_count=
             lost, groups = classify_missing(defs, guard, missing)
             for g, (have, total) in groups.items():
                 if have == 0:
-                    absent |= {n for (ty, n), gg in guard.items() if gg == g}
+                    absent |= {k for k, gg in guard.items() if gg == g}
             if lost:
                 raise ExpectationFailed("%d of %d shipped defs are not loaded by the game: %s" % (
                     len(lost), len(defs), lost[:20]))
@@ -182,7 +181,7 @@ def add_chain(suite, validation_file, fields_by_type=None, sanity=(), min_count=
                 if not _live(t):
                     continue
                 for n, leaf in by_type[ty]:
-                    if n in absent:
+                    if (ty, n) in absent:
                         continue
                     live = (rows.get(n) or {}).get("fields") or {}
                     for f in fields:
