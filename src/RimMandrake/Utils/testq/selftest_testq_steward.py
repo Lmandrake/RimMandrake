@@ -667,6 +667,15 @@ def t_an_unreadable_steward_json_has_no_made_up_age(W, T, now, tmp):
     t_dump_syncs_before_the_rename(W.S, tmp)
     run, _restarts, undo = reboot_runner(W, T, now)
     try:
+        # the watcher itself keeps the write it read: its own steward_watch.json carries it into the torn pass
+        run("a good steward.json, written 20 s ago", False, 900000, write=20)
+        kept = (T.read_json(T.q("steward_watch.json")) or {}).get("last_write")
+        check(kept == now - 20, "the watcher saves the last write it read: %s (want %s)" % (kept, now - 20))
+        with open(T.q("steward.json"), "wb") as f:
+            f.write(b"\0" * 900)
+        inc = W.watch_pass(now=now + 412).get("incident") or {}
+        check(inc.get("state") == "STALE_HEARTBEAT" and inc.get("unowned_s") == 432,
+              "then torn: the clock runs from the write the watcher saved, 432 s: %s" % inc)
         run("2026-12-25: steward.json torn, boot 228 s ago, first tick running", False, 228, tick=60, last_write=271)
         got, _ = run("torn with no boot near: the clock runs from the last write the watcher read", True, 900000, last_write=432)
         inc = got.get("incident") or {}
