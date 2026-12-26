@@ -125,6 +125,92 @@ def t_unread_workshop_does_not_mean_absent():
               "unread Workshop leaves known mods present and unseen mods unmeasured")
 
 
+def t_a_dropped_windows_python_launch_is_retried_and_named():
+    """STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_ULZUZP: 48/403 reads in 3 days hit WSL UtilAcceptVsock (empty stdout,
+    rc=1) on python.exe, logged 'Windows python: list index out of range' and wrote python: null, holding the lane."""
+    import contextlib
+    import io
+    import subprocess
+    from pathlib import Path
+    from unittest.mock import patch
+
+    def run_probe_with(responses):
+        calls = []
+        sleeps = []
+
+        def fake_run(cmd, **kw):
+            calls.append((cmd, kw))
+            idx = min(len(calls) - 1, len(responses) - 1)
+            resp = responses[idx]
+            if isinstance(resp, Exception):
+                raise resp
+            return resp
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            steam, instances, data = (root / name for name in ("steamapps", "instances", "data"))
+            game = steam / "common/RimWorld"
+            for directory in (game / "Mods", game / "Data", data / "Saves", instances / "b/game/Mods",
+                              instances / "b/game/Data", instances / "b/Saves", steam / "workshop/content/294100"):
+                directory.mkdir(parents=True)
+
+            def run(code):
+                out = io.StringIO()
+                with patch.dict(os.environ, RM_STEAMAPPS=str(steam), RM_INSTANCES_ROOT=str(instances),
+                                RM_GAME_USERDATA=str(data)), \
+                        patch("subprocess.run", side_effect=fake_run), \
+                        patch("time.sleep", side_effect=sleeps.append), \
+                        contextlib.redirect_stdout(out):
+                    exec(code, {})
+                return out.getvalue()
+
+            facts = HF.collect(run)
+        return facts, calls, sleeps
+
+    vsock_err = "<3>WSL (123) ERROR: UtilAcceptVsock:271: accept4 failed 110\n"
+    ok_json = json.dumps({"numpy": True, "lxml": True, "PIL": True}) + "\n"
+
+    # 1. Transient UtilAcceptVsock on try 1, clean JSON on try 2 -> recovered with empty unread and stdin=DEVNULL.
+    f_retry, calls_retry, sleeps_retry = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 1, "", vsock_err),
+        subprocess.CompletedProcess(["python.exe"], 0, ok_json, ""),
+    ])
+    check(f_retry["python"] == {"numpy": True, "lxml": True, "PIL": True} and f_retry["unread"] == []
+          and len(calls_retry) == 2 and all(kw.get("stdin") == subprocess.DEVNULL for _c, kw in calls_retry)
+          and len(sleeps_retry) == 1 and HF.lacks({"python": list(HF.PYTHON)}, f_retry, False) == [],
+          "transient UtilAcceptVsock drop retries with stdin=DEVNULL and recovers python map (%s, calls=%d)"
+          % (f_retry.get("python"), len(calls_retry)))
+
+    # 2. Persistent UtilAcceptVsock on every try -> python stays None, unread names rc and stderr, never IndexError.
+    f_fail, calls_fail, _ = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 1, "", vsock_err),
+    ])
+    unread_fail = " | ".join(f_fail["unread"])
+    check(f_fail["python"] is None and len(calls_fail) == getattr(HF, "PYTHON_TRIES", 3)
+          and "rc=1" in unread_fail and "UtilAcceptVsock" in unread_fail
+          and "list index out of range" not in unread_fail
+          and {w for _, _, w in HF.lacks({"python": list(HF.PYTHON)}, f_fail, False)} == {"could not look"},
+          "persistent drop leaves python unread with rc and stderr, never list index out of range (%s)" % unread_fail)
+
+    # 3. Empty stdout even at rc=0 -> named cleanly, never list index out of range.
+    f_empty, _calls_empty, _ = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 0, "", ""),
+    ])
+    unread_empty = " | ".join(f_empty["unread"])
+    check(f_empty["python"] is None and "rc=0" in unread_empty and "empty output" in unread_empty
+          and "list index out of range" not in unread_empty,
+          "empty stdout at rc=0 names rc and empty output, never list index out of range (%s)" % unread_empty)
+
+    # 4. Stay-green normal case: first-try package map with one absent package makes one call and reports absent.
+    f_ok, calls_ok, sleeps_ok = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 0, json.dumps({"numpy": True, "lxml": False, "PIL": True}) + "\n", ""),
+    ])
+    check(f_ok["python"] == {"numpy": True, "lxml": False, "PIL": True} and f_ok["unread"] == []
+          and len(calls_ok) == 1 and not sleeps_ok
+          and HF.lacks({"python": list(HF.PYTHON)}, f_ok, False) == [("python", "lxml", "absent")],
+          "first-try package map succeeds in one call with no retry and preserves absent reading")
+
+
 def t_a_refresh_that_fails_writes_nothing():
     p = os.path.join(tempfile.mkdtemp(), "f.json")
 
@@ -247,7 +333,9 @@ def t_facts_written_during_a_pass_are_never_read_as_stale():
 
 def main():
     os.environ["TESTQ_QUEUE_SSH"] = ""          # a submit here never leaves this fixture
-    for t in (t_an_unread_part_is_never_absent, t_unread_workshop_does_not_mean_absent, t_a_refresh_that_fails_writes_nothing, t_each_clause_goes_to_its_own_list,
+    for t in (t_an_unread_part_is_never_absent, t_unread_workshop_does_not_mean_absent,
+              t_a_dropped_windows_python_launch_is_retried_and_named, t_a_refresh_that_fails_writes_nothing,
+              t_each_clause_goes_to_its_own_list,
               t_ask_submits_once_per_tier, t_a_held_companion_is_queued_not_dropped, t_a_check_the_host_cannot_run_is_not_sent,
               t_old_facts_are_stale, t_facts_written_during_a_pass_are_never_read_as_stale, t_absent_is_measured, t_stale_never_says_absent, t_no_driver_is_cannot, t_a_missing_tier_mod_is_cannot,
               t_stale_facts_are_could_not_look, t_an_ask_is_the_whole_line, t_a_login_low_on_time_is_named):

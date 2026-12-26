@@ -46,9 +46,14 @@ The gate in `visit_feed.py` (`facts_gate`) is tested in `src/RimMandrake/Utils/s
 - **A login low on time is named.** Under 3 days left names the account.
 - **A check the host cannot run is not sent.** The visit feed and the filler hold a check on stale, unread or absent facts, and the step's
   record says which. A check with whole facts is sent.
+- **A dropped Windows Python launch is retried and named.** `PROBE` runs `python.exe` with `stdin=subprocess.DEVNULL` and retries up to
+  `PYTHON_TRIES` times on a non-zero exit, empty stdout, invalid JSON or exception. When a later try returns a package map, `facts["python"]`
+  holds it and `facts["unread"]` stays empty. When every try fails, `facts["python"]` is `None` and `facts["unread"]` records the exit code
+  and stderr (or exception) instead of `list index out of range`.
 
 ## LIMITS
 
-- `MAX_FUTURE_S` is 13860 s, 10 times the longest `testq-tick` pass measured (1386 s). It guards against facts of a broken clock read as current.
-- `MAX_AGE_S` is 2 hours. It guards against sending work on facts that may have changed. The half-hour refresh leaves three missed reads.
+- `MAX_FUTURE_S` is 13860 s, 10 times the longest `testq-tick` pass measured (1386 s). `MAX_FUTURE_S` guards against facts of a broken clock read as current.
+- `MAX_AGE_S` is 2 hours. `MAX_AGE_S` guards against sending work on facts that may have changed. The half-hour refresh leaves three missed reads.
+- `PYTHON_TRIES` is 3 and `PYTHON_RETRY_WAIT_S` is 2 s (waits 2 s, 4 s between tries). The retry limit and wait guard against transient WSL `UtilAcceptVsock` drops (48 of 403 reads over 3 days on SteveDesktop) writing `python: null` and holding the Guardian lane `IDLE_EMPTY`, while keeping three 10 s drops (~36 s) inside `_ssh`'s 180 s hang guard.
 - `_ssh` ends after 180 s: a hang guard. A read takes about 10 s.

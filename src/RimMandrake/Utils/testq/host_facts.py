@@ -32,10 +32,13 @@ MAX_FUTURE_S = 10 * 1386
 KINDS = ("mods", "saves", "python", "companion")
 PART = {"companion": "companions"}      # the facts key of a kind that is not its own name
 PYTHON = ("numpy", "lxml", "PIL")       # Windows python: each was missing once and its jobs measured nothing (RUNBOOK)
+PYTHON_TRIES = 3
+# budget: danger=retrying python.exe without pause hits the same busy WSL interop; ends no work: pauses 2 s then 4 s between retries (48/403 UtilAcceptVsock drops in 3 d on SteveDesktop)
+PYTHON_RETRY_WAIT_S = 2
 
 # Runs in SteveDesktop's WSL, whose ~/.bashrc sources testcentre_env.sh. A part that cannot be read is null, never empty.
 PROBE = r"""
-import json, os, shutil, subprocess, xml.etree.ElementTree as ET
+import json, os, shutil, subprocess, time, xml.etree.ElementTree as ET
 out = {"games": {}, "unread": [], "mods_partial": False}
 steam = os.environ["RM_STEAMAPPS"] + "/common/RimWorld"
 inst = os.environ["RM_INSTANCES_ROOT"]
@@ -76,8 +79,33 @@ for name, root, data, extra in rows:
         out["unread"].append("%s: %s" % (name, e))
 try:
     code = "import importlib.util as u,json;print(json.dumps({m: u.find_spec(m) is not None for m in %r}))" % (PYTHON,)
-    r = subprocess.run(["python.exe", "-c", code], capture_output=True, text=True, timeout=60)
-    out["python"] = json.loads(r.stdout.strip().splitlines()[-1])
+    py_tries = max(1, int(globals().get("PYTHON_TRIES", 3)))
+    py_wait = float(globals().get("PYTHON_RETRY_WAIT_S", 2))
+    out["python"] = None
+    py_err = None
+    for attempt in range(py_tries):
+        try:
+            r = subprocess.run(["python.exe", "-c", code], stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True, timeout=60)
+            lines = (r.stdout or "").strip().splitlines()
+            if r.returncode == 0 and lines:
+                got = json.loads(lines[-1])
+                if isinstance(got, dict):
+                    out["python"] = got
+                    py_err = None
+                    break
+                py_err = "expected dict, got %s" % type(got).__name__
+            else:
+                err_lines = [ln.strip() for ln in (r.stderr or "").splitlines() if ln.strip()]
+                out_lines = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip()]
+                detail = (" | ".join(err_lines[-2:]) if err_lines else (out_lines[-1] if out_lines else "empty output"))[:200]
+                py_err = "rc=%d %s" % (r.returncode, detail)
+        except Exception as e:
+            py_err = "%s: %s" % (type(e).__name__, e)
+        if attempt + 1 < py_tries and py_wait > 0:
+            time.sleep(py_wait * (attempt + 1))
+    if out["python"] is None:
+        out["unread"].append("Windows python: %s" % (py_err or "empty output"))
 except Exception as e:
     out["python"] = None
     out["unread"].append("Windows python: %s" % e)
@@ -169,7 +197,9 @@ def logins_low(facts, days=3):
 
 def collect(run):
     """The host's facts. A mod or save counts as there when one lane game has it; `games` says which."""
-    d = json.loads(run("PYTHON = %r\n" % (PYTHON,) + PROBE).strip().splitlines()[-1])
+    prefix = "PYTHON = %r\nPYTHON_TRIES = %d\nPYTHON_RETRY_WAIT_S = %r\n" % (
+        PYTHON, PYTHON_TRIES, PYTHON_RETRY_WAIT_S)
+    d = json.loads(run(prefix + PROBE).strip().splitlines()[-1])
     games = d["games"]
     seen = [g for g in games.values() if g]
     for kind in ("mods", "saves"):
