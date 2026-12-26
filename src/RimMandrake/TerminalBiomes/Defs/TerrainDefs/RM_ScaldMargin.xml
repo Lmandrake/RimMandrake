@@ -57,7 +57,7 @@
     <label>bathing margin</label>
     <description>The one ring of the Scald that only comforts. Rainbow mineral mats band the shallows, and the water here is cool enough to drink, draw, and swim without paying the boil's price.</description>
     <renderPrecedence>393</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldMargin/RM_ScaldMargin</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <driesTo>Gravel</driesTo>

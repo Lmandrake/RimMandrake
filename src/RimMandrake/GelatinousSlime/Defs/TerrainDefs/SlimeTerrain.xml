@@ -126,8 +126,8 @@
     <defName>RM_Slime_Liquid</defName>
     <label>liquid slime</label>
     <description>An open channel of the body, moving at its own pace in a direction that has nothing to do with the ground's slope. Wading it is like wading warm syrup. This is where the currents run, and where anything in circulation eventually passes.</description>
-    <texturePath>Terrain/Surfaces/MarshyTerrain</texturePath>
-    <color>(70, 126, 62)</color>
+    <texturePath>Terrain/Surfaces/RM_Slime_Liquid/RM_Slime_Liquid</texturePath>
+    <color>(255,255,255)</color>
     <fertility>0</fertility>
     <passability>Standable</passability>
     <pathCost>25</pathCost>

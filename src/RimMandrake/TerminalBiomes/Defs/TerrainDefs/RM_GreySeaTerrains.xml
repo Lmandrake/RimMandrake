@@ -127,8 +127,8 @@
     <defName>RM_BrineChannel</defName>
     <label>brine channel</label>
     <description>A shallow groove in the sea floor carrying brine heavier than the sea it lies in — a river inside the water, running downhill to the pools with a visible surface of its own. Walking it is like wading a second, denser sea. Everything worth avoiding down here is somewhere at the bottom of one of these.</description>
-    <texturePath>Terrain/Surfaces/Sand</texturePath>
-    <color>(198,214,210)</color>
+    <texturePath>Terrain/Surfaces/RM_BrineChannel/RM_BrineChannel</texturePath>
+    <color>(255,255,255)</color>
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>360</renderPrecedence>
@@ -165,8 +165,8 @@
     <defName>RM_ChimneySeepFloor</defName>
     <label>seep apron</label>
     <description>The skirt of floor around a salt chimney, caked hard with everything the vent has dropped since it started: pale mineral over black vent rock, warm underfoot, and the only warm thing on this floor. Nothing grows anywhere near it except what has learned to live off what is coming out.</description>
-    <texturePath>Terrain/Surfaces/RoughStone</texturePath>
-    <color>(202,196,182)</color>
+    <texturePath>Terrain/Surfaces/RM_ChimneySeepFloor/RM_ChimneySeepFloor</texturePath>
+    <color>(255,255,255)</color>
     <isPaintable>false</isPaintable>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>358</renderPrecedence>
@@ -204,8 +204,8 @@
     <label>brine pool margin</label>
     <description>The shore of a pool: brine so concentrated it will not mix with the sea standing on top of it, lying still in its basin with a visible skin. This is as close as anyone gets on purpose. Everything valuable in the Grey Sea was dropped into one of these at some point, and everything that went in after it is still standing in there.</description>
     <renderPrecedence>396</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
-    <color>(214,222,214)</color>
+    <texturePath>Terrain/Surfaces/RM_BrinePoolShallow/RM_BrinePoolShallow</texturePath>
+    <color>(255,255,255)</color>
     <waterBodyType>Saltwater</waterBodyType>
     <pathCost>60</pathCost>
     <tags>

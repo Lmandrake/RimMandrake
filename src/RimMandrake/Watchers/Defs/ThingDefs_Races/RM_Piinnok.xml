@@ -135,11 +135,11 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath>
           <drawSize>0.3</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA_Stationary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok_Stationary</texPath>
           <drawSize>0.3</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>
@@ -149,11 +149,11 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath>
           <drawSize>0.38</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA_Stationary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok_Stationary</texPath>
           <drawSize>0.38</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>
@@ -163,11 +163,11 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok</texPath>
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
         <stationaryGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/HermitCrabA_Stationary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/RM_Piinnok_Stationary</texPath>
           <drawSize>0.45</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>

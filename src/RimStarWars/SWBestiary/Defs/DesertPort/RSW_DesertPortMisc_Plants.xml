@@ -37,8 +37,8 @@ RSW_Thornscrub ports ReGrowth 2's bare-named Plant_Brambles (ParentName
 RG_BramblesBase, itself abstract - both the child and the parent's stats were
 read and merged here, since RimSage/the def dump does not carry statBases).
 Its own donor texPath (Things/Plant/RG_Brambles) does not exist as a loose
-file either - same AB_Aaklac mismatched-but-non-magenta placeholder as the
-five rows above, loudly commented at its own site.
+file either; since 2026-12-25 it draws three pictures of its own
+(Things/Plant/RSW_Thornscrub).
 -->
 <!-- PLANT_TIERS_RECONCILE_MOST_ARE_BAROQUE (owner, 2026-10-16): RSW_SurraGrass and RSW_VellaraBloom
      (invented, not canon) moved to Baroque Biomes as RM_SurraGrass / RM_VellaraBloom
@@ -153,9 +153,8 @@ five rows above, loudly commented at its own site.
 			<Nutrition>0.50</Nutrition>
 		</statBases>
 		<pathCost>14</pathCost>
-		<!-- TEMP PLACEHOLDER: donor texPath (ReGrowth's own "Things/Plant/RG_Brambles") does not exist as a loose file - falling back to a CONFIRMED-valid texture (Alpha Biomes' AB_Aaklac) so this does not render magenta. Mismatched art until fill_queue.py renders land. -->
 		<graphicData>
-			<texPath>Things/Plants/AB_Aaklac</texPath>
+			<texPath>Things/Plant/RSW_Thornscrub</texPath>
 			<graphicClass>Graphic_Random</graphicClass>
 			<drawSize>1.7</drawSize>
 		</graphicData>

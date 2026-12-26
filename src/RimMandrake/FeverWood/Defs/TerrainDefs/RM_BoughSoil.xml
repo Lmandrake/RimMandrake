@@ -43,11 +43,11 @@
     <label>bough-soil</label>
     <description>A living bed of silt and scale-mat, thick along the boughways and heaped where the trunks crown out — the only ground in the Fever Wood's canopy where anything can put down roots.</description>
     <renderPrecedence>330</renderPrecedence>
-    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
+    <texturePath>Terrain/Surfaces/RM_BoughSoil/RM_BoughSoil</texturePath>
     <pathCost>3</pathCost>
     <fertility>1.4</fertility>
     <edgeType>FadeRough</edgeType>
-    <color>(74,84,58)</color>
+    <color>(255,255,255)</color>
     <affordances>
       <li>Light</li>
       <li>Medium</li>

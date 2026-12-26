@@ -48,8 +48,8 @@
     <defName>RM_PumiceRubble</defName>
     <label>pumice rubble</label>
     <description>Frothed, glassy pumice chunks where the quenched melt boiled as it set. Light, sharp-edged, crunching underfoot, and gone again at the next melt.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
-    <color>(0.93, 0.90, 0.84)</color>
+    <texturePath>Terrain/Surfaces/RM_PumiceRubble/RM_PumiceRubble</texturePath>
+    <color>(1,1,1)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>396</renderPrecedence>
     <pathCost>9</pathCost>

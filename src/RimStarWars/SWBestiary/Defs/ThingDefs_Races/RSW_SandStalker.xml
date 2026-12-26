@@ -32,16 +32,8 @@
   family should NOT be sited in the dune sea proper (θ<40), which frozen-bans
   medium-sized fauna outright.
 
-  ART — PLACEHOLDER (owed, not generated this pass). validate_patch.py proved a plain
-  vanilla-Core texPath reference (Badger) doesn't check out — Core's art is packed
-  into resources.assets, not loose PNGs, so this repo's static scan can't confirm it,
-  and this project's convention is to reuse art that is physically present in this
-  mod's own Textures/ folder. Reused instead: Things/Pawn/Animal/Skarnix/Skarnix — an
-  existing, already-shipped SWBestiary texture (the skarnix, "a cat-large ambush
-  stalker," now RM_Skarnix in the Abyss mod; this copy stays here) that is thematically the closest thing already on disk to
-  an ambush stalker, and its PawnKindDef pattern (Graphic_Single, no dessicated
-  variant) is copied exactly below. A proper sand-toned, sun-axis-asymmetric analog
-  sprite for the sand stalker specifically is owed.
+  ART: three views of its own (Things/Pawn/Animal/RSW_SandStalker), passed by a second judge 2026-12-25. Until then it
+  drew the skarnix picture that the user had refused. It has no corpse picture.
 
   SOUND — fixed SAND_STALKER_BADGER_SOUNDS_1. The adultLifeStage sound fields
   originally pointed at `Pawn_Badger_Wounded/Death/Call/Angry`, which do not
@@ -168,23 +160,23 @@
       <li>
         <label>sand stalker kit</label>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Skarnix/Skarnix</texPath>
+          <texPath>Things/Pawn/Animal/RSW_SandStalker/RSW_SandStalker</texPath>
           <!-- PLACEHOLDER — see header. -->
-          <graphicClass>Graphic_Single</graphicClass>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>0.85</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Skarnix/Skarnix</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <texPath>Things/Pawn/Animal/RSW_SandStalker/RSW_SandStalker</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.15</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Skarnix/Skarnix</texPath>
-          <graphicClass>Graphic_Single</graphicClass>
+          <texPath>Things/Pawn/Animal/RSW_SandStalker/RSW_SandStalker</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.5</drawSize>
           <shadowData>
             <volume>(0.3, 0.3, 0.25)</volume>

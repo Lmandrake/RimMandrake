@@ -183,7 +183,7 @@
     <label>deep boiling water</label>
     <description>Deep water at the boil, kept liquid by heat rather than by depth. From the beach it looks dead calm; underneath it scalds. Only what can stand the temperature swims here, and nothing wades in without paying for it.</description>
     <renderPrecedence>397</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterOceanDeep/RM_ScaldWaterOceanDeep</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
     <waterBodyType>Saltwater</waterBodyType>
     <gravshipReplacementTerrain>RM_ScaldWaterOceanShallow</gravshipReplacementTerrain>
@@ -272,7 +272,7 @@
     <label>shallow boiling water</label>
     <description>Shallow water at the boil. Steam stands off it even under the high, unmoving sun, and the mud at its edge is baked hard.</description>
     <renderPrecedence>394</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterShallowRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_ScaldWaterShallow/RM_ScaldWaterShallow</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterShallowRampPolluted</pollutedTexturePath>
     <waterDepthShader>Map/WaterDepth</waterDepthShader>
     <driesTo>Gravel</driesTo>
