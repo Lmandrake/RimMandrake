@@ -58,14 +58,15 @@ def main() -> int:
     for st in ("pending", "active", "done", "failed", "_artsrc"):
         (TMP / "artpipe" / st).mkdir(parents=True, exist_ok=True)
     rows = [{"id": f"dregen_RM_{n}_v1", "kind": "item", "prompt": n} for n in ("Seam", "Wrong", "Fine")]
+    rows.append({"id": "dregen_RM_Late_v2", "kind": "item", "prompt": "Late"})       # a list that starts at the second round
     for r in rows:
         (TMP / "artpipe/done" / f"{r['id']}.json").write_text("{}")
         (TMP / "artpipe/_artsrc" / r["id"]).mkdir()
         (TMP / "artpipe/_artsrc" / r["id"] / f"{r['id']}.png").write_bytes(b"x")
-    say = lambda **kw: json.dumps({"verdicts": [dict(row=f"dregen_RM_{n}_v1", job=f"dregen_RM_{n}_v1", verdict=v, redo_brief="Draw it wet.")
+    say = lambda **kw: json.dumps({"verdicts": [dict(row=f"dregen_RM_{n}_v{1 + (n == 'Late')}", job=f"dregen_RM_{n}_v{1 + (n == 'Late')}", verdict=v, redo_brief="Draw it wet.")
                                                 for n, v in kw.items()]})
     a, b, jobs, out = (TMP / n for n in ("a.json", "b.json", "jobs.json", "out.json"))
-    a.write_text(say(Seam="REDO", Wrong="REDO", Fine="KEEP"))
+    a.write_text(say(Seam="REDO", Wrong="REDO", Fine="KEEP", Late="REDO"))
     b.write_text(say(Seam="KEEP"))                         # judged again after the tile was healed
     jobs.write_text(json.dumps({"rows": rows}))
     real, R.BA.A.Index = R.BA.A.Index, lambda: type("Idx", (), {"variants": {}})()
@@ -75,7 +76,8 @@ def main() -> int:
     finally:
         R.BA.A.Index = real
     new = json.loads(out.read_text())
-    check([(r["id"], r["prompt"]) for r in new] == [("dregen_RM_Wrong_v2", "Wrong Draw it wet.")],
+    check([(r["id"], r["prompt"]) for r in new] == [("dregen_RM_Wrong_v2", "Wrong Draw it wet."),
+                                                      ("dregen_RM_Late_v3", "Late Draw it wet.")],
           "only a row whose latest verdict is REDO is drawn again, with the judge's fix", new)
     print("selftest_biome_art_rounds: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

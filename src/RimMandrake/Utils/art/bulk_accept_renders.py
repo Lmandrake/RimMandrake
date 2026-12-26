@@ -316,11 +316,14 @@ def def_is_random(repo: "Repo", dn: str, tp: str) -> bool:
 
 
 def own_path(ext_tp: str, dn: str) -> str:
+    """The def's own path for a borrowed one. A corpse and a second pose keep their mark: they are not the living body."""
     parts = ext_tp.strip("/").split("/")
-    if len(parts) >= 2 and parts[-1].lower().startswith(parts[-2].lower()):
-        parts[-2] = parts[-1] = dn                      # Dromedary/Dromedary, Echeveria/EcheveriaA
+    corpse, pose = "essicated" in parts[-1], re.search(r"_(Stationary|Swimming|Flying\w*)$", parts[-1])
+    name = ("Dessicated_" if corpse else "") + dn + (pose.group(0) if pose else "")
+    if len(parts) >= 2 and re.sub("^dessicated_", "", parts[-1].lower()).startswith(parts[-2].lower()):
+        parts[-2:] = [dn, name]                         # Dromedary/Dromedary, Echeveria/EcheveriaA
     else:
-        parts[-1] = dn + "/" + dn                       # Things/Plant/Grass -> Things/Plant/RM_X/RM_X
+        parts[-1] = dn + "/" + name                     # Things/Plant/Grass -> Things/Plant/RM_X/RM_X
     return "/".join(parts)
 
 

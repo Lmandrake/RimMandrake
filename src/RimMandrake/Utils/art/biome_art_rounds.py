@@ -67,8 +67,8 @@ def ids_of(row: dict) -> list[str]:
 
 
 def versions(row: dict) -> list[dict]:
-    """The row as each round files it: _v1 is the list's own id, later rounds count up."""
-    return [dict(row, id=re.sub(r"_v1$", f"_v{n}", row["id"])) for n in range(1, ROUNDS + 1)]
+    """The row as each round files it: _v1, _v2, _v3, at whichever round the list starts."""
+    return [dict(row, id=re.sub(r"_v\d+$", f"_v{n}", row["id"])) for n in range(1, ROUNDS + 1)]
 
 
 def pictures(idx) -> dict:

@@ -222,8 +222,19 @@ def check_pruned_picture_is_read_from_the_store():
     check("NO PICTURE: lost" in out.getvalue(), "a drawing that is nowhere is named, not dropped", out.getvalue())
 
 
+def check_each_pose_gets_a_path_of_its_own():
+    """The piinnok's resting picture was dropped as a second copy of its body: both got the path RM_X/RM_X."""
+    crab = "Things/Pawn/Animal/HermitCrab/"
+    got = [BA.own_path(crab + n, "RM_X").rsplit("/", 2)[1:] for n in
+           ("HermitCrabA", "HermitCrabA_Stationary", "Dessicated_HermitCrabA", "HermitCrab_Swimming")]
+    got += [BA.own_path("Things/Plant/Grass", "RM_X").split("/")]
+    check(got == [["RM_X", n] for n in ("RM_X", "RM_X_Stationary", "Dessicated_RM_X", "RM_X_Swimming")]
+          + [["Things", "Plant", "RM_X", "RM_X"]], "a corpse and a second pose never take the living body's path", got)
+
+
 def main() -> int:
     check_external_repoint()
+    check_each_pose_gets_a_path_of_its_own()
     check_repoint_drops_the_borrowed_tint()
     check_repoint_keeps_to_the_graphic()
     check_one_picture_for_a_shared_slot()
