@@ -166,14 +166,25 @@ def t_bridge_cut_only_mindful():
                   "take it from him now please", "--for", "a test")
     check(rc != 0, "a helper's --per-ruling of another ruling no longer cuts his fresh hold")
     rc, out = run(win, "bridge", "release", "--per-ruling", "SOME_RULING_ITEM_FOR_TEST", "--why", "release his hold now")
-    check(rc != 0, "the Conductor's --per-ruling of another ruling does not release his fresh hold")
+    check(rc != 0 and CA.RULING in out and "Traceback" not in out,
+          "the Conductor's --per-ruling of another ruling does not release his fresh hold (%s)" % out.strip()[-120:])
     rc, out = run(win, "bridge", "take", "--per-ruling", CA.RULING, "--why",
                   "take the bridge hold he left, he walked away", "--for", "a test")
     check(rc != 0 and "lost:" in out, "the Conductor's cut without lost:/undo: is refused")
     rc, out = run(win, "bridge", "take", "--per-ruling", CA.RULING, "--why", MINDFUL_WHY, "--for", "fly the skarrin")
     check(rc == 0, "the Conductor window's mindful cut takes his fresh hold, a flyer's flight no exception (%s)" % out.strip()[-120:])
     rc, out = run(win, "bridge", "release", "--per-ruling", CA.RULING, "--why", "release the take for the visit, done")
-    check(rc != 0, "his own take still counts: a plain release inside his 45 min is refused again")
+    check(rc != 0 and "lost:" in out and "Traceback" not in out,
+          "his own take still counts: a plain release inside the away interval is refused again (%s)" % out.strip()[-120:])
+    rc, out = run(win, "bridge", "release", "--per-ruling", CA.RULING, "--why", MINDFUL_WHY)
+    check(rc == 0 and "bridge released" in out,
+          "the Conductor window's mindful cut releases his fresh hold (%s)" % out.strip()[-120:])
+    import json
+    with open(os.path.join(T, "events", "OWNER.jsonl"), encoding="utf-8") as fh:
+        last_ev = [json.loads(ln) for ln in fh if ln.strip()][-1]
+    check(last_ev.get("event") == "bridge" and last_ev.get("state") == "released"
+          and str(last_ev.get("override") or "").startswith("the Conductor cut his OWNER hold"),
+          "the Conductor window's mindful release records its override (%r)" % last_ev.get("override"))
 
 
 def t_helper_ruling_take_holds_as_its_seat():

@@ -14,7 +14,7 @@ digest (delegated_digest.py) lists it. The MINDFUL acts also name what is lost i
 `lost: <…>` and `undo: <…>` in the why.
 
   python3 src/RimMandrake/rimflow/conductor_acts.py check "<act>" --why "<why>"   exit 0 allowed, 1 refused (reason)
-  python3 src/RimMandrake/rimflow/conductor_acts.py kept                          the five, one per line
+  python3 src/RimMandrake/rimflow/conductor_acts.py kept                          the kept acts, one per line
 Selftest: selftest_conductor_acts.py.
 """
 import os
@@ -39,7 +39,7 @@ KEPT = {
 # The words that kept each act, where they are not HIS_WORDS (none now: the faction-work act left the list 2026-12-20).
 KEPT_WORDS = {}
 MINDFUL = {
-    "owner bridge hold": "cutting his OWNER bridge hold inside 45 minutes",
+    "owner bridge hold": "cutting his OWNER bridge hold inside the away interval (slot_allocator.presence.afk_min)",
     "account order": "changing the account order or the shared account's leave line",
     "work not ours": "deleting or overwriting work that is not ours",
     "loosen a bar": "loosening or removing a bar",

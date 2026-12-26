@@ -39,10 +39,10 @@ write this page (the helper that wrote it could start none).
   `perRuling` and `why`, never `ownerSaid` or `byCard`, and the digest classes it `conductor act`.
 - **event-check.** `is_conductor_event` accepts an OWNER-shard event only when it carries this ruling, a tagged why,
   hands BENCH or CONDUCTOR and no `role_unit`, and never for a kept act.
-- **bridge-cut-only-mindful.** His OWNER bridge hold, inside 45 minutes of his last interaction, is cut by a
-  ruling-only OWNER take or release only when it is the Conductor window's act under this ruling with `lost:` and
-  `undo:`, and never for a flyer's flight; any other `--per-ruling` refuses (before 2026-11-19 any ruling cut it). The
-  cut take is marked, so it does not restart his 45 minutes.
+- **bridge-cut-only-mindful.** His OWNER bridge hold, inside the away interval (`slot_allocator.presence.afk_min`) of
+  his last interaction, is cut by a ruling-only OWNER take or release only when it is the Conductor window's act under
+  this ruling with `lost:` and `undo:`; any other `--per-ruling` refuses (before 2026-11-19 any ruling cut it). Both a
+  mindful take and a mindful release record the Conductor cut override, and a cut take does not restart his away clock.
 - **helper-ruling-take-holds-as-its-seat.** A launched helper (`RM_ROLE_UNIT` set) whose one owner flag is
   `--per-ruling` takes the bridge as its own seat, never as his OWNER hold, with a note, and releases that take at
   once. Found 2026-12-02: a detached BENCH run's ruling-cited take became his 45-minute hold on ArchSmall.

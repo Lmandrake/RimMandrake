@@ -4726,18 +4726,19 @@ def _bridge_release_locked(seat, w, force=False):
     holds = [("his hold's own event", r.get("since") if r is not None else w2.bridge_since)]
     if r is not None and r.get("seat") == "OWNER":
         holds.append(("his driver lock", r.get("heartbeat")))
+    cut = None
     if holder == "OWNER" and _ruling_only_owner(seat):
         owner = _owner_verdict(_hold_events(w2, evs) if r is None else holds, evs)
         if not owner[0]:
-            _conductor_cut(owner, None, False)
+            cut = _conductor_cut(owner)
     if holder == "OWNER" and seat != "OWNER":
         owner = _owner_verdict(holds, evs)
         if not owner[0]:
             die(_owner_refusal(owner).replace("His hold is takeable", "A seat may release or take his hold", 1))
-    return _bridge_release_write(seat, w, holder, r, force)
+    return _bridge_release_write(seat, w, holder, r, force, cut=cut)
 
 
-def _bridge_release_write(seat, w, holder, r=None, force=False):
+def _bridge_release_write(seat, w, holder, r=None, force=False, cut=None):
     """Free game a's lock when this process tree holds it (or --force, recorded), then write the release as history.
     🔴 A release never says FREE over a lock another live process holds: the 2026-11-21 records disagreed exactly so
     (RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE). A lock whose holder process is gone is already free."""
@@ -4753,6 +4754,8 @@ def _bridge_release_write(seat, w, holder, r=None, force=False):
     if crossed:
         ev["override"] = "released the bridge out from under %s%s" % (
             holder or r.get("seat"), " (--force, its holder process alive)" if live_other else "")
+    if cut:
+        ev["override"] = cut
     _refuse_before_lock(ev)
     kw = _his_dead_lock(seat)
     if live_other and not kw:
