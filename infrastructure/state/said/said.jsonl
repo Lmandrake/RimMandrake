@@ -1931,3 +1931,4 @@
 {"at": "2026-12-26T03:24:18Z", "by": "BENCH", "eid": "S20261226T032006Z-d1cf-a", "ev": "answered", "key": "S20261226T032006Z-d1cf", "why": ""}
 {"at": "2026-12-26T03:30:54Z", "eid": "S20261226T033054Z-113e", "ev": "said", "host": "Archmagi", "key": "S20261226T033054Z-113e", "session": "be71e1dd-890b-4870-af50-57c288d99e93", "source": "typed", "words": "I have plugged it in via both USB C and HDMI, and it's working now."}
 {"at": "2026-12-26T03:31:22Z", "eid": "S20261226T033122Z-d747", "ev": "said", "host": "Archmagi", "key": "S20261226T033122Z-d747", "session": "be71e1dd-890b-4870-af50-57c288d99e93", "source": "typed", "words": "Please record its vital statistics, model, access methods, etc. in machinist please as well as hestia"}
+{"at": "2026-12-26T03:31:24Z", "by": "BENCH", "eid": "S20261226T031145Z-6e9f-b-82150f", "ev": "bind", "key": "S20261226T031145Z-6e9f", "to": ["item:RIMMANDRAKE_TRUESTORE_ORICHALC_HEALS_ONLY_INSIDE_EMITTER"]}
