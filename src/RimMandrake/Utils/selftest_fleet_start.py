@@ -54,9 +54,10 @@ TASK = r"""<?xml version="1.0" encoding="UTF-16"?>
 class Windows:
     """A stand-in Windows: one task slot and two shortcut folders under TMP."""
 
-    def __init__(self, task=None, startup_copy=True, unread=False, refuses=False):
+    def __init__(self, task=None, startup_copy=True, unread=False, refuses=False, after_register=TASK, unread_after=False):
         self.dir = Path(tempfile.mkdtemp(dir=TMP))
         self.task, self.unread, self.refuses, self.calls = task, unread, refuses, []
+        self.after_register, self.unread_after = after_register, unread_after
         for d in ("desktop", "startup"):
             (self.dir / d).mkdir()
         self.copy = self.dir / "startup" / I.NAME
@@ -69,7 +70,9 @@ class Windows:
         if "Register-ScheduledTask" in script:
             if self.refuses:
                 return 1, "", "Access is denied."
-            self.task = TASK
+            self.task = self.after_register
+            if self.unread_after:
+                self.unread = True
             return 0, "", ""
         if "Export-ScheduledTask" in script:
             return (1, "", "the scheduler does not answer") if self.unread else (0, self.task or "ABSENT", "")
@@ -93,7 +96,10 @@ def t_the_logon_task_is_made_or_repaired():
     w = Windows(task=None)
     rc, out = w.install("--apply")
     reg = [c for c in w.wrote() if "Register-ScheduledTask" in c]
-    check(rc == 0 and len(reg) == 1 and "READY" in out, "an absent task is registered and read back (%s): %s" % (rc, out))
+    reg_at = next((i for i, c in enumerate(w.calls) if "Register-ScheduledTask" in c), -1)
+    read_back = reg_at >= 0 and any("Export-ScheduledTask" in c for c in w.calls[reg_at + 1:])
+    check(rc == 0 and len(reg) == 1 and read_back and "READY" in out,
+          "an absent task is registered and read back (%s): %s" % (rc, out))
     check(all(s in reg[0] for s in ("-AtLogOn", "PT30S", "launch_fleet.ps1", "IgnoreNew", "-Priority 4")) and "DelaySec" not in reg[0],
           "the task has the logon trigger, its delay, the launcher and the settings: %s" % reg[0])
     for what, a, b in (("delay", "PT30S", "PT5M"), ("launcher", "launch_fleet.ps1\"", "launch_fleet.ps1\" -DelaySec 45"),
@@ -125,6 +131,14 @@ def t_the_startup_copy_goes_only_when_the_task_stands():
     w = Windows(task=None, refuses=True)
     rc, out = w.install("--apply")
     check(rc == 1 and w.copy.exists() and "Access is denied" in out, "a task that Windows refuses keeps the copy: rc=%s %s" % (rc, out))
+    w = Windows(task=None, after_register=TASK.replace("PT30S", "PT5M"))
+    rc, out = w.install("--apply")
+    check(rc == 1 and w.copy.exists() and "still wrong" in out,
+          "a read-back that is still wrong keeps the copy: rc=%s %s" % (rc, out))
+    w = Windows(task=None, unread_after=True)
+    rc, out = w.install("--apply")
+    check(rc == 1 and w.copy.exists() and "could not be read back" in out,
+          "a task that cannot be read back keeps the copy: rc=%s %s" % (rc, out))
     w = Windows(task=TASK, startup_copy=False)
     check(w.install("--apply")[0] == 0, "no Startup copy is no fault")
 
