@@ -17,6 +17,9 @@ jawa/read_paths inputs in gm_blackboard_shadow.py without a live game or bridge:
                            jawa/cathedral_attitude_set_stage matching tool_schemas.json
   6 guards & C# contract   read-only safe_call allowlist, fail-closed UNMEASURED read_paths,
                            Oracle-absent CLI run, shipped C# field-name cross-check
+  7 stage-sync & fixture   cathedral_stage_sync.py fail-closed executor (--dry-run / --apply /
+                           --allow-absent, read-back verify, REVEALED refusal, Oracle-absent) and
+                           fixtures/cathedral_regard_ordinary_play.json end-to-end CLI pipeline
 """
 import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_gm_cathedral_regard_")
@@ -531,6 +534,234 @@ def section_6_guards_and_csharp_contract():
           and "private RM_BiomeAttitudeDef cachedDef;" in att_cs)
 
 
+def section_7_stage_sync_executor_and_fixture():
+    print("\n[7] Stage-sync bridge executor (cathedral_stage_sync.py) and Regard ordinary-play fixture")
+    S = _load("cathedral_stage_sync", os.path.join(HERE, "cathedral_stage_sync.py"))
+
+    def make_ev(fp=0, tp=1, fl=None, tl=None, tool="jawa/cathedral_attitude_set_stage", params=None, etype="stage_transition"):
+        labels = {0: "WARY", 1: "TOLERATED", 2: "VOUCHED"}
+        return {
+            "type": etype,
+            "from_posture": fp,
+            "to_posture": tp,
+            "from_label": labels.get(fp, "BAD") if fl is None else fl,
+            "to_label": labels.get(tp, "BAD") if tl is None else tl,
+            "bridge_call": {
+                "tool": tool,
+                "params": {"stage": tp} if params is None else params,
+            },
+        }
+
+    # 7a: validate_stage_call accepts valid transitions and rejects every bad/dangerous payload
+    ok_call = S.validate_stage_call(make_ev(2, 0), poll=7)
+    check("7a valid 2->0 go-dark stage_transition accepted",
+          ok_call["tool"] == "jawa/cathedral_attitude_set_stage"
+          and ok_call["params"] == {"stage": 0}
+          and ok_call["from_label"] == "VOUCHED"
+          and ok_call["to_label"] == "WARY")
+
+    bad_cases = [
+        ("non-dict", "not-a-dict"),
+        ("wrong-event-type", make_ev(0, 1, etype="cathedral_go_dark")),
+        ("stage-3-REVEALED", make_ev(2, 3, tl="REVEALED", params={"stage": 3})),
+        ("negative-stage", make_ev(0, -1, tl="WARY", params={"stage": -1})),
+        ("bool-stage-True", make_ev(0, True, tl="TOLERATED", params={"stage": True})),
+        ("bool-params-stage", make_ev(0, 1, params={"stage": True})),
+        ("noop-transition", make_ev(1, 1)),
+        ("mismatched-from-label", make_ev(0, 1, fl="TOLERATED")),
+        ("mismatched-to-label", make_ev(0, 1, tl="VOUCHED")),
+        ("wrong-tool", make_ev(0, 1, tool="jawa/static_call")),
+        ("extra-param", make_ev(0, 1, params={"stage": 1, "dryRun": False})),
+        ("missing-param", make_ev(0, 1, params={})),
+        ("stage-to-posture-mismatch", make_ev(0, 1, params={"stage": 2})),
+        ("missing-bridge-call", {"type": "stage_transition", "from_posture": 0, "to_posture": 1,
+                                 "from_label": "WARY", "to_label": "TOLERATED"}),
+    ]
+    rejected_all = True
+    failed_case = None
+    for name, payload in bad_cases:
+        try:
+            S.validate_stage_call(payload, poll=1)
+            rejected_all = False
+            failed_case = name
+            break
+        except ValueError:
+            pass
+    check("7a validate_stage_call refuses all %d malformed/REVEALED/wrong-tool payloads" % len(bad_cases),
+          rejected_all, failed_case)
+
+    # 7b: extract_stage_calls preserves multi-poll cycles and deduplicates same-poll duplicates only
+    sample_records = [
+        {"poll": 1, "ticksGame": 60000, "cathedral_regard_after": 15.5, "exposure_pressure_after": 0.0,
+         "go_dark_fired_this_poll": False, "knowledge_revealed": False,
+         "would_fire": [make_ev(0, 1), make_ev(0, 1)]},
+        {"poll": 2, "ticksGame": 120000, "cathedral_regard_after": 42.0, "exposure_pressure_after": 0.0,
+         "go_dark_fired_this_poll": False, "knowledge_revealed": True,
+         "would_fire": [make_ev(1, 2)]},
+        {"poll": 3, "ticksGame": 180000, "cathedral_regard_after": 42.5, "exposure_pressure_after": 0.0,
+         "go_dark_fired_this_poll": True, "knowledge_revealed": True,
+         "would_fire": [make_ev(2, 0)]},
+        {"poll": 4, "ticksGame": 240000, "cathedral_regard_after": 43.0, "exposure_pressure_after": 0.0,
+         "go_dark_fired_this_poll": False, "knowledge_revealed": True,
+         "would_fire": [make_ev(0, 1)]},
+    ]
+    extracted = S.extract_stage_calls(sample_records)
+    check("7b extract_stage_calls deduplicates same-poll repeats while preserving cross-poll re-climb",
+          [(c["poll"], c["from_posture"], c["to_posture"], c["go_dark"]) for c in extracted]
+          == [(1, 0, 1, False), (2, 1, 2, False), (3, 2, 0, True), (4, 0, 1, False)],
+          extracted)
+    bad_rec_refused = True
+    for bad_recs in (["not-a-dict"], [{"poll": 1, "would_fire": "not-a-list"}]):
+        try:
+            S.extract_stage_calls(bad_recs)
+            bad_rec_refused = False
+        except ValueError:
+            pass
+    check("7b extract_stage_calls refuses non-dict record and non-list would_fire", bad_rec_refused)
+
+    # 7c: apply_stage_calls dry-run, mock apply with read-back check, absent handling, fail-closed before bridge
+    class MockStageBridge:
+        def __init__(self, replies=None):
+            self.calls = []
+            self.replies = list(replies or [])
+
+        def call(self, tool, params):
+            self.calls.append((tool, copy.deepcopy(params)))
+            if self.replies:
+                return self.replies.pop(0)
+            return {"success": True, "present": True, "stage": params["stage"], "displayBand": 0, "rawBand": 0}
+
+    dry = S.apply_stage_calls(sample_records, dry_run=True)
+    check("7c dry-run plans 4 calls and applies 0",
+          dry["dry_run"] is True and dry["applied"] == 0 and len(dry["planned"]) == 4)
+
+    no_rb_refused = False
+    try:
+        S.apply_stage_calls(sample_records, rb=None, dry_run=False)
+    except ValueError:
+        no_rb_refused = True
+    check("7c apply_stage_calls refuses dry_run=False with rb=None", no_rb_refused)
+
+    mb = MockStageBridge()
+    applied = S.apply_stage_calls(sample_records, rb=mb, dry_run=False)
+    check("7c live apply invokes exact jawa/cathedral_attitude_set_stage sequence and checks read-back",
+          applied["dry_run"] is False
+          and applied["applied"] == 4
+          and applied["skipped_absent"] == 0
+          and mb.calls == [
+              ("jawa/cathedral_attitude_set_stage", {"stage": 1}),
+              ("jawa/cathedral_attitude_set_stage", {"stage": 2}),
+              ("jawa/cathedral_attitude_set_stage", {"stage": 0}),
+              ("jawa/cathedral_attitude_set_stage", {"stage": 1}),
+          ],
+          mb.calls)
+
+    # Fail-closed validation prevents ANY bridge call when a later record is invalid
+    bad_records = sample_records + [{"poll": 5, "ticksGame": 300000, "would_fire": [make_ev(2, 3, tl="REVEALED", params={"stage": 3})]}]
+    mb_never = MockStageBridge()
+    raised_bad = False
+    try:
+        S.apply_stage_calls(bad_records, rb=mb_never, dry_run=False)
+    except ValueError:
+        raised_bad = True
+    check("7c validation failure aborts before making any bridge call",
+          raised_bad and len(mb_never.calls) == 0)
+
+    # Read-back mismatch, success=False, and present=False fail closed
+    for label, reply in (
+        ("success-false", {"success": False, "error": "boom"}),
+        ("present-false-default", {"success": True, "present": False, "reason": "no RM_BiomeAttitudeDef"}),
+        ("present-missing", {"success": True, "stage": 1}),
+        ("readback-mismatch", {"success": True, "present": True, "stage": 0}),
+        ("readback-bool", {"success": True, "present": True, "stage": True}),
+    ):
+        mb_err = MockStageBridge(replies=[reply])
+        err_raised = False
+        try:
+            S.apply_stage_calls(sample_records[:1], rb=mb_err, dry_run=False)
+        except RuntimeError:
+            err_raised = True
+        check("7c apply_stage_calls refuses %s" % label, err_raised)
+
+    # allow-absent (require_present=False) counts skipped_absent without failing
+    mb_abs = MockStageBridge(replies=[
+        {"success": True, "present": False, "reason": "off Cathedral map"},
+        {"success": True, "present": True, "stage": 2, "displayBand": 0, "rawBand": 0},
+    ])
+    res_abs = S.apply_stage_calls(sample_records[:2], rb=mb_abs, dry_run=False, require_present=False)
+    check("7c require_present=False skips present=False cleanly and still applies present=True",
+          res_abs["applied"] == 1 and res_abs["skipped_absent"] == 1,
+          res_abs)
+
+    # 7d: cathedral_stage_sync.py is strictly Oracle-absent
+    sync_path = os.path.join(HERE, "cathedral_stage_sync.py")
+    sync_src = open(sync_path, encoding="utf-8").read()
+    check("7d cathedral_stage_sync.py is Oracle-absent (no subprocess/Popen/os.system/claude)",
+          not re.search(r"\bsubprocess\b|\bPopen\b|os\.system|\bclaude\b", sync_src))
+
+    # 7e: End-to-end CLI pipeline on fixtures/cathedral_regard_ordinary_play.json in Oracle-absent PATH
+    fixture_path = os.path.join(HERE, "fixtures", "cathedral_regard_ordinary_play.json")
+    check("7e fixtures/cathedral_regard_ordinary_play.json exists", os.path.isfile(fixture_path))
+    empty_bin = tempfile.mkdtemp()
+    env = dict(os.environ, PATH=empty_bin)
+    work_dir = tempfile.mkdtemp()
+    log_path = os.path.join(work_dir, "regard_ordinary.jsonl")
+    out_path = os.path.join(work_dir, "regard_stage_transcript.txt")
+    proc_bb = subprocess.run(
+        [sys.executable, os.path.join(HERE, "gm_blackboard_shadow.py"), "--fixture", fixture_path, "--log", log_path],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    recs_fx = S.load_records(log_path) if os.path.exists(log_path) else []
+    proc_sync = subprocess.run(
+        [sys.executable, sync_path, log_path, "--dry-run", "--out", out_path],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    tx_text = open(out_path, encoding="utf-8").read() if os.path.exists(out_path) else ""
+    calls_fx = S.extract_stage_calls(recs_fx) if recs_fx else []
+    pairs_fx = [(c["from_posture"], c["to_posture"]) for c in calls_fx]
+    check("7e ordinary-play fixture exercises crafting=0 sale, band break, bulk eel, standing sacrilege, go-dark, real sale",
+          proc_bb.returncode == 0
+          and len(recs_fx) == 260
+          and recs_fx[9]["kyber_sale_source"] == "trade_ledger"
+          and recs_fx[9]["kyber_inventory_delta_lost"] == 4
+          and recs_fx[9]["kyber_delta_lost"] == 0
+          and recs_fx[19]["manners_proxy_used"] is False
+          and recs_fx[19]["cathedral_attitude_band"] == 2
+          and recs_fx[19]["manners_proxy_clean_streak"] == 0
+          and recs_fx[119]["anomaly_bulk_crossings_this_poll"] == 1
+          and recs_fx[124]["sacrilege_source"] == "biome_attitude_standing"
+          and recs_fx[124]["cathedral_goodwill"] == -100
+          and recs_fx[124]["sacrilege_regard_loss_this_poll"] == 22.0
+          and recs_fx[244]["go_dark_fired_this_poll"] is True
+          and recs_fx[244]["conduct_posture"] == 0
+          and recs_fx[244]["cathedral_regard_after"] > 50.0
+          and recs_fx[251]["kyber_sale_source"] == "trade_ledger"
+          and recs_fx[251]["kyber_delta_lost"] == 2,
+          (proc_bb.returncode, len(recs_fx)))
+    check("7e cathedral_stage_sync.py CLI dry-run validates full 0->1->2->1->0->1->2->0->1->2 cycle with [GO-DARK]",
+          proc_sync.returncode == 0
+          and pairs_fx == [(0, 1), (1, 2), (2, 1), (1, 0), (0, 1), (1, 2), (2, 0), (0, 1), (1, 2)]
+          and all(c["params"]["stage"] in (0, 1, 2) for c in calls_fx)
+          and "[GO-DARK]" in tx_text
+          and '"stage": 3' not in tx_text,
+          (proc_sync.returncode, pairs_fx, proc_sync.stderr[-200:]))
+
+    # 7f: Cross-check JawaBenchCathedralAttitudeTools.cs reply shape and tool_schemas.json
+    att_tool_cs = open(
+        os.path.join(REPO, "src", "RimMandrake", "bridgetools", "JawaBench.BridgeTools", "JawaBenchCathedralAttitudeTools.cs"),
+        encoding="utf-8",
+    ).read()
+    with open(SCHEMA_PATH, encoding="utf-8") as f:
+        schema_entry = json.load(f)["tools"][S.STAGE_BRIDGE_TOOL]
+    check("7f JawaBenchCathedralAttitudeTools.cs and tool_schemas.json match cathedral_stage_sync.py contract",
+          '"jawa/cathedral_attitude_set_stage"' in att_tool_cs
+          and "present = true" in att_tool_cs
+          and "present = false" in att_tool_cs
+          and "stage = readBackStage" in att_tool_cs
+          and set(schema_entry["parameters"]) == {"stage"}
+          and set(schema_entry["required"]) == {"stage"})
+
+
 def main():
     section_1_sold_vs_crafted()
     section_2_manners_band_history()
@@ -538,6 +769,7 @@ def main():
     section_4_regard_inputs_and_anomaly_volume()
     section_5_stage_machine_and_sync_payload()
     section_6_guards_and_csharp_contract()
+    section_7_stage_sync_executor_and_fixture()
     print("\n%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0
 

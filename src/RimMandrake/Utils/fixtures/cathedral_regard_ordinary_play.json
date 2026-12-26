@@ -1,0 +1,111 @@
+{
+  "about": "CATHEDRAL_REGARD_BLACKBOARD_1 ordinary play: a clan parked on Rust Cathedral ground with KyberTradePlot and RustCathedralHum live (quarter-day polls, 65 days). Exercises crafting kyber consumption (zero sales via crystalsSold), irritated band break and calm recovery (RM_MapComponent_BiomeAttitude.currentBand), occasional then bulk RM_CoolantEelCatch volume (A5), Assailant mission completions climbing WARY -> TOLERATED -> VOUCHED, standing sacrilege drops demoting VOUCHED -> TOLERATED -> WARY while permanentEnemy Mechanoid goodwill stays -100, recovery re-climbing WARY -> TOLERATED -> VOUCHED, a synthetic pursuit event firing go-dark VOUCHED -> WARY without erasing Regard/history, and a real kyber trade sale via crystalsSold.",
+  "polls": 260,
+  "tick_step": 15000,
+  "start_tick": 0,
+  "board": {
+    "exposure_godark_threshold": 12.0,
+    "pursuit_event_on_poll": 245
+  },
+  "state": {
+    "mapBiome": "RM_RustCathedral",
+    "tile": 678,
+    "settlement": "Utinni landing (Rust Cathedral plates)",
+    "trader_present": false,
+    "kyber": {
+      "Force_KyberCrystal": 10,
+      "RUT_Mindstone": 0
+    },
+    "kyber_trade": {
+      "crystalsSold": 0
+    },
+    "anomaly": {
+      "RM_CoolantEelCatch": 25
+    },
+    "biome_attitude": {
+      "currentBand": 0,
+      "standing": 0,
+      "standingInitialized": true,
+      "cachedDef": "RM_RustCathedralAttitude"
+    },
+    "factions": {
+      "Mechanoid": {
+        "goodwill": -100,
+        "hostile": true
+      },
+      "RUT_Jawa_HuttCartel": {
+        "goodwill": 0,
+        "hostile": false
+      }
+    }
+  },
+  "changes": {
+    "10": {
+      "kyber": {
+        "Force_KyberCrystal": 6
+      }
+    },
+    "20": {
+      "biome_attitude": {
+        "currentBand": 2
+      }
+    },
+    "21": {
+      "biome_attitude": {
+        "currentBand": 1
+      }
+    },
+    "30": {
+      "anomaly": {
+        "RM_CoolantEelCatch": 20
+      },
+      "trader_present": true
+    },
+    "31": {
+      "trader_present": false
+    },
+    "120": {
+      "anomaly": {
+        "RM_CoolantEelCatch": 4
+      },
+      "trader_present": true
+    },
+    "121": {
+      "trader_present": false
+    },
+    "125": {
+      "biome_attitude": {
+        "standing": -22
+      }
+    },
+    "126": {
+      "biome_attitude": {
+        "standing": -44
+      }
+    },
+    "252": {
+      "kyber": {
+        "Force_KyberCrystal": 4
+      },
+      "kyber_trade": {
+        "crystalsSold": 2
+      },
+      "trader_present": true
+    },
+    "253": {
+      "trader_present": false
+    }
+  },
+  "player": {
+    "mission_responses": [
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "accept_after_ticks": 15000,
+    "finish_after_ticks": 30000
+  }
+}
