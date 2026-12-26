@@ -8,6 +8,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -106,6 +107,14 @@ def main() -> int:
         tops.append(bright[1])
         check(f"frame {k}: it stands on the ground inside the icon", bright[3] == I.SIZE - I.MARGIN and bright[0] >= 0, bright)
     check("frame: each size is taller than the last", tops == sorted(tops, reverse=True) and len(set(tops)) == 5, tops)
+    # --- a second round of one view: the build takes the other views from the round before
+    with tempfile.TemporaryDirectory() as td, mock.patch.object(P, "data", lambda: Path(td)):
+        (Path(td) / "renders").mkdir()
+        for n in ("swpart_x_v1_south", "swpart_x_v1_north", "swpart_x_v2_north", "swpart_y_v1"):
+            (Path(td) / "renders" / f"{n}.png").write_bytes(b"")
+        got = [P.picture(j).stem for j in ("swpart_x_v2_north", "swpart_x_v2_south", "swpart_y_v2", "swpart_x_v1_north", "swpart_x_v2_east")]
+        check("picture: the newest round that drew the view", got == ["swpart_x_v2_north", "swpart_x_v1_south", "swpart_y_v1", "swpart_x_v1_north",
+                                                                      "swpart_x_v2_east"], got)
     # --- an install names the program that made the picture: art install refuses a --why with no file behind it
     cmd = P.install_command("RimMandrakeSW/Parts/Tail_east.png", Path("/x/Tail_east.png"), "the painted tail")
     check("install: the maker is named as a script", "--reason" in cmd and cmd[cmd.index("--reason") + 1] == f"script:{P.SELF}"

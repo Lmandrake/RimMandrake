@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -52,8 +53,9 @@ MASKS = {
               "rubber tubes that run from it along the lower jaw to both sides of the head. The eyes and the brow stay free.",
         east="a small breathing mask over the mouth only: a round grey metal filter at the tip of the mouth and one short ribbed, sand-brown rubber tube that runs "
              "from it back along the lower jaw to behind the head. The eye and the brow stay free.",
-        north="only what is seen from behind of a small breathing mask: two ribbed, sand-brown rubber tubes that come round the lower jaw from both sides and meet in a "
-              "small dull metal bottle at the bottom of the back of the head."),
+        north="the back of the head, with only the two tube ends of a breathing mask that is worn on the far side: two ribbed, sand-brown rubber tubes come round the "
+              "lower jaw from both sides and go into the two ends of one plain, closed, dull metal bottle that lies flat across the bottom of the back of the "
+              "head. The bottle is a smooth cylinder. The round filter with its grille is on the face, out of sight."),
     "mask_gand_harness": dict(
         south="a breathing mask over the mouth only, held by a worn leather harness: a round tarnished brass filter with a grille in the middle, a leather strap "
               "to each side of the head below the eyes, and two ribbed dark tubes along the lower jaw. The eyes and the brow stay free.",
@@ -212,6 +214,13 @@ def data() -> Path:
     return d
 
 
+def picture(job: str) -> Path:
+    """The drawing of a job, or, for a view that this round did not ask for again, the newest one of an earlier round."""
+    head, rnd, view = re.fullmatch(r"(.+_v)(\d+)((?:_.+)?)", job).groups()
+    tries = [data() / "renders" / f"{head}{r}{view}.png" for r in range(int(rnd), 0, -1)]
+    return next((f for f in tries if f.is_file()), tries[0])
+
+
 def wanted(names) -> list[str]:
     every = [*HORNS, *DRAWN, *MASKS, *SIGNS, *CORDS, *BILLS]
     out = [p for n in (names or [*HORNS, *DRAWN, *GROUPS["gand"]]) for p in GROUPS.get(n, (n,))]
@@ -238,7 +247,9 @@ def restore_masters(rr: list[dict]) -> str:
 
 
 def cmd_file(a) -> int:
-    rr = [r for p in wanted(a.parts) for r in rows(p, a.round, a.fix)]
+    rr = [r for p in wanted(a.parts) for r in rows(p, a.round, a.fix) if not a.view or r["id"].endswith(f"_v{a.round}_{a.view}")]
+    if not rr:
+        raise SystemExit(f"no drawing of {a.parts} is a {a.view} view")
     if back := restore_masters(rr):
         print("put back in the queue:", back)
     dest = f"{SH.REMOTE_ROWS}/swpart_v{a.round}_{rr[0]['id']}_{len(rr)}.json"
@@ -420,7 +431,7 @@ def layers(part: str, rnd: int) -> dict:
     moves = HH.head_moves(raw)
     out = {}
     for v, j in zip(CORDS.get(part, VIEWS), jobs(part, rnd)):
-        layer, man = (unmix_colour if part in MASKS else HH.unmix)(Image.open(data() / "renders" / f"{j}.png"))
+        layer, man = (unmix_colour if part in MASKS else HH.unmix)(Image.open(picture(j)))
         h = Image.open(raw[v]).convert("RGBA")
         if layer.size != h.size:
             layer, man = layer.resize(h.size, Image.LANCZOS), man.resize(h.size, Image.LANCZOS)
@@ -503,8 +514,7 @@ def cmd_wire(a) -> int:
 def cmd_build(a) -> int:
     from PIL import Image
     rounds = {k: int(v) for k, v in (p.split("=") for p in a.rounds)}
-    rend = data() / "renders"
-    have = lambda p: all((rend / f"{j}.png").is_file() for j in jobs(p, rounds.get(p, 1)))      # noqa: E731
+    have = lambda p: all(picture(j).is_file() for j in jobs(p, rounds.get(p, 1)))      # noqa: E731
     built = {}
     for p in HORNS:
         if have(p):
@@ -519,9 +529,9 @@ def cmd_build(a) -> int:
                 built[MASK.format(MASK_NAME[p].split("_")[0] + "_Item")] = squared(ims["south"], 256)
     for p in SIGNS:
         if have(p):
-            raw = Image.open(rend / f"{jobs(p, rounds.get(p, 1))[0]}.png").convert("RGBA")
+            raw = Image.open(picture(jobs(p, rounds.get(p, 1))[0])).convert("RGBA")
             built[MASK.format("KelDor_Item") if p == "item_keldor_mask" else f"RimMandrakeSW/Parts/Signs/{p.split('_')[1].title()}"] = squared(raw, 256)
-    one = lambda p: trimmed(rend / f"{jobs(p, rounds.get(p, 1))[0]}.png")      # noqa: E731
+    one = lambda p: trimmed(picture(jobs(p, rounds.get(p, 1))[0]))      # noqa: E731
     if have("spine_side") and have("spine_back"):
         s = lift({"side": one("spine_side"), "back": one("spine_back")})
         for b in BODIES:
@@ -569,6 +579,7 @@ def main(argv=None) -> int:
         q.add_argument("parts", nargs="*")
         q.add_argument("--round", type=int, required=True)
         q.add_argument("--fix", default="")
+        q.add_argument("--view", default="", help="file: ask for this view alone; build takes the other views from the round before")
         q.set_defaults(fn=fn)
     q = sub.add_parser("build")
     q.add_argument("rounds", nargs="*")
