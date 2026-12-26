@@ -19,7 +19,7 @@ def check(name, ok, detail=""):
 
 src = (MOD / "Source/RSW_PaintedHeads.cs").read_text(encoding="utf-8")
 folder = re.search(r'HeadFolder = "([^"]+)"', src).group(1)
-heads = ET.parse(MOD / "Defs/HeadTypeDefs/SW_HeadTypes.xml").getroot().findall("HeadTypeDef")
+heads = [h for f in sorted((MOD / "Defs/HeadTypeDefs").glob("*.xml")) for h in ET.parse(f).getroot().findall("HeadTypeDef")]
 paths = {h.findtext("defName"): h.findtext("graphicPath") for h in heads if h.findtext("defName") and h.findtext("graphicPath")}
 outside = sorted(n for n, p in paths.items() if not p.startswith((folder, "Things/Pawn/Humanlike/Heads/")))      # the game draws tattoos for its own heads
 check(f"every head picture is an alien one under {folder} or the game's own", len(paths) > 40 and not outside, outside or len(paths))
