@@ -38,6 +38,7 @@ column 3, `defs`, names every def the row claims in backticks; a row whose contr
              biome gives the ship. --json carries the full list per biome.
 """
 import argparse
+import functools
 import json
 import os
 import re
@@ -441,6 +442,12 @@ def parent_names(ix, node):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def has_defname_selector(text):
+    """Kept for each patch text: every def asks it of every patch file, and it was most of the check's own time."""
+    return "(defName" in text.replace(" ", "")
+
+
 def patches_touching(dn, parents=()):
     """[(patch file, placement_relevant)] for every shipped patch operation whose xpath names `dn` (either quote
     style). Placement-relevant = that operation removes the def or touches a PLACEMENT_FIELDS field (in its xpath
@@ -459,7 +466,7 @@ def patches_touching(dn, parents=()):
                     for p, rel in mod_files(mod, ".xml") if "Patches" in rel]
     keys = [dn] + list(parents)
     for p, t in _PATCHES:
-        if not any(k in t for k in keys) and "(defName" not in t.replace(" ", ""):
+        if not any(k in t for k in keys) and not has_defname_selector(t):
             continue                                       # cheap prefilter: no name and no defName selector
         for m in re.finditer(r"(contains|starts-with|ends-with)\(\s*defName\s*,\s*[\"']([^\"']*)[\"']", t):
             fn, sub = m.group(1), m.group(2)

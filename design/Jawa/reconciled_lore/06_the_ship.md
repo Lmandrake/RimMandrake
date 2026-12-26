@@ -99,11 +99,21 @@ enemy in from the frozen place, and it remembers the war-containment
 practice below its own decks); eroded archives open by RECONSTRUCTION —
 urns, one piece at a time.
 
+**Nothing aboard heals before the emitters** [owner 2026-12-26]: "The ship must
+remember how to do this... Then the ship builds the emitters that fill the smart
+metal with energy to let it heal." The knowledge lies in the art on the urns: each
+urn read into the ship rebuilds a little of its memory, until it remembers how the
+emitters were made and builds them. This comes late in the campaign. An emitter
+mends Rakatan things only, found guns and shields of the makers too: "It can heal
+rakatan tech only not modern stuff." Modern things are mended by hand. The rule and
+its sources: `design/truestore/the_ship.md`, "Its metal and the emitters".
+
 **Restoration, not manufacture** [owner 2026-09-04]: tech radiated from
 integrations only ever REPAIRS its factory modules — never builds new ones.
 "Can't scale beyond ship... just restore it." The modules wake in a FIXED,
 fully authored order — Mill, Loom, Galley, Farm, Press, Machining Bay,
-Apothecary, Assembler — because the urns lock what they unlock; each stage
+Apothecary, Assembler — because the urns lock what they unlock (the great parts
+come in any order: "Works in order, great parts free" [owner 2026-12-26]); each stage
 carries authored art, permanently placed, a progress meter you can walk
 through (sibling to the running-lights rule below).
 

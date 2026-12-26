@@ -1,6 +1,6 @@
 # Technology and arms
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`. What Star Wars sources say of Rakatan devices, with our proposals (none ruled), is harvested in `design/RimStarWars/canon_references/rakata/technology/HARVEST.md`; it is source material and no statement of this game.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`. What Star Wars sources say of Rakatan devices, with our proposals (none ruled), is harvested in `design/RimStarWars/canon_references/rakata/technology/HARVEST.md`; it is source material and no statement of this game.
 
 ## The laws of harm
 
@@ -64,7 +64,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - Repair comes first: "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]
 - The clan may steal big things from colonies with powerful, strong droids: "A hauler droid that can steal buildings is a fantastic idea! Use that too." Not in the game now. [RESUR:34-36]
 - PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]
-- Refurbishing needs Ancient Components, "a truly scarce and valuable resource", and the technology for it, which comes from the ship. Ancient Components are "Only found in ruins or via plot". At first only refurbishing by hand is possible; later the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38]
+- Refurbishing needs Ancient Components, "a truly scarce and valuable resource", and the technology for it, which comes from the ship. Ancient Components are "Only found in ruins or via plot". At first only refurbishing by hand is possible; later, when the ship has remembered and built the emitters, its own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:3-6]
 - PROPOSED (the Sacred Repair design of 2026-12-15, after his word that the Utinni "would bring in the holy aspects of repairing"): aboard the Utinni, waking a wrecked machine and restoring it are sacraments that please Rekko and Ohm. [SACRED:27-28] [SACRED:113-120]
 
 ## Research and what a tribe may build
@@ -80,7 +80,8 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan technology of the "infinite empire" that existed long, long ago in the Utinni campaign. Its look ("highly angular designs", "blue and yellow glowing lights", "smooth bronze-like materials") is in `deep_history.md`. [SAID:1828]
 - Orichalc is the metal of the Rakata: "some ancient bronze-gold metal". It acts and heals only inside the field of "special field emitters that caused its smart behavior and healing"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: "Orichalc it is.") [WARWORDS:82] [SAID:1927] [SAID:1467]
-- The emitters are technology that the Utinni can "remember": over time they help wrecked machines and its own hull heal. Nobody else has them in any word of his, and nothing of them is built (`the_ship.md`, "Its metal and the emitters"). [WARWORDS:82]
+- The emitters are technology that the Utinni must first remember. The makers hid it in the art on their urns; each urn that is read into the ship rebuilds a little of its memory, and "Then the ship builds the emitters that fill the smart metal with energy to let it heal." Nobody else has them in any word of his, and none is built (`the_ship.md`, "Its metal and the emitters"). [SHIPANSWERS:3-10] [WARWORDS:82]
+- An emitter mends Rakatan things only, found guns and shields of the makers too: "It can heal rakatan tech only not modern stuff." Everything modern is repaired by hand. [SHIPANSWERS:12-13]
 - Older texts say "smart metal", "smartsteel" and "live-pattern metal". They are orichalc: he asked "So should Smartsteel be the new metal we just named?", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]
 - OPEN (older lore beside his newest words): the Sentinels in the open "repair themselves and slowly devolve", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]
 - Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. [RAKATA:123-126] [WARWORDS:82]
@@ -114,6 +115,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |
 | RESUR | `design/Jawa/wrecked_machines_resurrection.md` |
+| SHIPANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
 | ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |

@@ -1,6 +1,6 @@
 # The ship: The Utinni, born Kolyska
 
-What is true now, on 2026-12-24, after his words of 8:06 PM PST that day: "This is part of the false history you keep making!" The mark after a line is its source, `KEY:line`; the keys are at the end. Each RULED line on this page cites his own words. A line that starts PROPOSED holds a claim for which no words of his were found: build nothing on it. BUILT is a fact of the game as it stands, and no ruling. OPEN is his to design. Where each older claim came from is in `audit_2026-12-24_ship_history.md`; his words by topic, and the questions for him, are in `/home/mandrake/hansolo/concepts/ShipRestoration/START.md`. How the ship was stolen is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The page was begun again after his words of 2026-12-24, 8:06 PM PST: "This is part of the false history you keep making!" The mark after a line is its source, `KEY:line`; the keys are at the end. Each RULED line on this page cites his own words. A line that starts PROPOSED holds a claim for which no words of his were found: build nothing on it. BUILT is a fact of the game as it stands, and no ruling. OPEN is his to design. Where each older claim came from is in `audit_2026-12-24_ship_history.md`; his words by topic, and the questions for him, are in `/home/mandrake/hansolo/concepts/ShipRestoration/START.md`. How the ship was stolen is in `the_story.md`; the gods aboard and the Narrator are in `nine_gods.md`; the Empire's search for the ship is in `the_game.md`. Other pages: `INDEX.md`.
 
 ## What the ship is
 
@@ -49,25 +49,26 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The technology learned from the ship only repairs factory modules. It never builds new ones: "can't scale beyond ship... just restore it". [CANON:2130-2132]
 - To repair broken machinery "to its glory" is "MUCH easier than building from scratch, and about all the Jawa can do". [OWNER:10289]
 - A machine is found, brought to a safe place, studied, and then repaired in steps: wrecked, kludged, refurbished. Original is never reached again. [OWNER:10296]
-- Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283]
+- Refurbishment needs Ancient Components, "a truly scarce and valuable resource", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:82]
 - Defunct or weak Rakatan machines are found in the game and added to the ship as "a form of sacred loot". "The ship LOVES these". [OLDLEDGER:8527]
 - Wrecked machine versions of ancient factories can be taken from the Rust Cathedral and put on the ship, as rare valuables, at the risk of angering the Hum. [SAID:1277]
-- The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first; how the two meet is open. [OWNER:140] [OWNER:13403]
+- The ship "only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair." The words of 2026-12-24 add systems that were perhaps not there at first. The ship mends those of the makers and leaves modern ones to the crew. Whether it wants them is open. [OWNER:140] [OWNER:13403] [ANSWERS:12-13]
 - The factory ship can perhaps forge some of the great metals itself. [OWNER:252]
-- The order in which the modules wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." [CANON:2135-2137]
+- The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: "they lock what they unlock. Author it fully." The great parts come in any order: "Works in order, great parts free". [CANON:2135-2137] [ANSWERS:11]
 - PROPOSED (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2138-2139]
 - OPEN, his to design: which pieces there are, in which ruins they lie, what stands in the way, and what each gives. [OWNER:13403]
 
-## Its metal and the emitters (his words of 2026-12-25, 7:09 to 7:12 PM PST)
+## Its metal and the emitters (his words of 2026-12-25 and 2026-12-26)
 
 - "The Utinni ship is made of similar metal" to the builders' dead war machines on the Warscar. The metal is orichalc, the ancient bronze-gold metal of the Rakata; severely corroded, it is "Ancient Orichalc". [WARWORDS:82] [SAID:1467] [SAID:1927]
 - The metal acts and heals only inside the field of special emitters: "I had intended the metal to require special field emitters that caused its smart behavior and healing". With no emitter, nothing made of it mends. [WARWORDS:82]
+- Asked when the ship begins to heal itself, he answered: "The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal." ("The is" are the urns.) So nothing aboard heals before the emitters. [ANSWERS:3-6]
+- The road to the emitters: the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art. The clan finds urns, and the urn reader shows what the pictures say. Each urn that is read into the ship rebuilds a little of its faded memory. So the ship remembers how the emitters were made, and the ship itself builds them. [ANSWERS:7-10] [CANON:2064-2071] [CANON:2108-2114]
 - The emitters are "part of the tech upgrades the Utinni could "remember" in its lore to help auto-heal wrecked machines and its own hull over time". [WARWORDS:82]
 - The ship's own repair is a thing of the late game: "this self-repair capability comes late, it's not an early part of the experience." [ARCHO:267-268]
-- OPEN, his to design: what an emitter is and looks like, how far its field reaches, what it needs, and how the ship remembers it. Nothing of it is built. [RSTART:133-134]
-- OPEN (two words of his that no word of his joins): the ship "is a little self-repairing of its own" from its early flights, and its healing needs emitters that it must first remember, late in the game. No page chooses. [CARDA:4] [ARCHO:267-268] [WARWORDS:82]
-- BUILT, and against his words: the pattern hull of the Rust Cathedral mod regains its hit points on any gravship with no emitter near it. The gap waits for the design of the emitters. [HULL:49-50]
-- PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works (factory modules) run, and the hull plate in the emitters' field heals outward from the hub, a few cells a day. [RESTO:159-162]
+- The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: "It can heal rakatan tech only not modern stuff." Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13]
+- BUILT: the one rule "am I inside an emitter's field" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's running build still heals until that build takes the change. [FIELD:8-10] [HULL:7-10]
+- OPEN, his to design: at which stage of the urn ladder the ship remembers the emitters, what an emitter looks like, how far its field reaches, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]
 
 ## What the ship remembers
 
@@ -86,17 +87,17 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The lights can go fully black with a small writhing motion left, so that it reads as meant and not as a power cut. [XWORDS:72]
 - A landing is a moment of reset: of thought on what was left behind and where the clan now is. [XWORDS:74]
 - Some living bolts of the Rust Cathedral may stay on the ship, where its Rakatan systems keep them alive: "almost like external hull pets", proof against all weather and many kinds of damage. In secret the Cathedral hears through them, and the ship realizes it. One of the gods in time tells the Jawa, who then have a dilemma: "remove it (and anger the Cathedral) or leave it (and be spied upon)." [OWNER:192]
-- PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:122-124]
-- PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:124]
-- PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:125-126]
-- PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:127-128]
-- PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:128-130]
+- PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:132-134]
+- PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:134]
+- PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:135-136]
+- PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:137-138]
+- PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:138-140]
 
 ## Flight and work
 
 - The ship flies in the first hours of the game. [OWNER:13244] [OWNER:13246]
 - Nothing on the stolen hull is roofed. Every room is earned by building it. [CARDA:3]
-- "The ship is a little self-repairing of its own." For that reason a flight after the first costs it less than a flight costs an ordinary ship. How this stands beside the emitters is open ("Its metal and the emitters"). [CARDA:4-5]
+- A flight after the first costs the ship less than a flight costs an ordinary ship. The reason that he gave on 2026-12-23, "the ship is a little self-repairing of its own", is older than his answer of 2026-12-26, so no text gives it as the reason: nothing aboard heals before the emitters. [CARDA:4-5] [ANSWERS:3-6]
 - Only the ship carries the crew to a sea floor and back: "Now the ship just flies to a new planetary layer called sea floor." [XWORDS:37] [BIOMES:49]
 - Everything on the hull is a building, installed like any other. There are no hull sockets. Any art on the ship must turn when the ship turns. [XWORDS:85] [XWORDS:84]
 - The landing site is shown before the ship comes down; the ship never lands blind. [XWORDS:21-23]
@@ -111,7 +112,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Laser weapons are the ship's own: "custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files." [LASERS:6-9]
 - An ancient Rakatan hyperdrive "that will fit the Utinni" lies in the War Lab. [OWNER:410]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
-- BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:140-141]
+- BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:150-151]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
 - PROPOSED: in each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:135] [BIOMES:144]
 
@@ -143,6 +144,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | GWORDS | `/home/mandrake/hansolo/concepts/TheGate/WORDS.md` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
 | ARCHO | `infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md` |
-| RSTART | `/home/mandrake/hansolo/concepts/ShipRestoration/START.md` |
-| HULL | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml` |
+| HULL | `src/RimMandrake/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml` |
+| FIELD | `src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |

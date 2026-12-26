@@ -656,7 +656,7 @@
    }
   },
   {
-   "statement": "Refurbishing needs Ancient Components, \"a truly scarce and valuable resource\", and the technology for it, which comes from the ship. Ancient Components are \"Only found in ruins or via plot\". At first only refurbishing by hand is possible; later the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38]",
+   "statement": "Refurbishing needs Ancient Components, \"a truly scarce and valuable resource\", and the technology for it, which comes from the ship. Ancient Components are \"Only found in ruins or via plot\". At first only refurbishing by hand is possible; later, when the ship has remembered and built the emitters, its own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:3-6]",
    "sources": {
     "SACRED:31-32": {
      "file": "design/concepts/SacredRepair/design.md",
@@ -670,6 +670,15 @@
      "text": [
       "- **2026-11-26 10:39 PM PST (`OWNER:1795761550785045693`, on Ancient Components):**",
       "  > \"Only found in ruins or via plot\""
+     ]
+    },
+    "SHIPANSWERS:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
      ]
     }
    }
@@ -804,12 +813,37 @@
    }
   },
   {
-   "statement": "The emitters are technology that the Utinni can \"remember\": over time they help wrecked machines and its own hull heal. Nobody else has them in any word of his, and nothing of them is built (`the_ship.md`, \"Its metal and the emitters\"). [WARWORDS:82]",
+   "statement": "The emitters are technology that the Utinni must first remember. The makers hid it in the art on their urns; each urn that is read into the ship rebuilds a little of its memory, and \"Then the ship builds the emitters that fill the smart metal with energy to let it heal.\" Nobody else has them in any word of his, and none is built (`the_ship.md`, \"Its metal and the emitters\"). [SHIPANSWERS:3-10] [WARWORDS:82]",
    "sources": {
+    "SHIPANSWERS:3-10": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25).",
+      "   The road, from the lore that he named (`design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
+      "   the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art -> the clan finds urns -> the",
+      "   urn reader (the mod Antiquities) reveals what the pictures say -> each urn that is read into the ship rebuilds a little of its faded memory -> the ship remembers how the emitters",
+      "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."
+     ]
+    },
     "WARWORDS:82": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
      "text": [
       "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An emitter mends Rakatan things only, found guns and shields of the makers too: \"It can heal rakatan tech only not modern stuff.\" Everything modern is repaired by hand. [SHIPANSWERS:12-13]",
+   "sources": {
+    "SHIPANSWERS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
+      "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
      ]
     }
    }

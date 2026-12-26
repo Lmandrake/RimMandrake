@@ -13,6 +13,13 @@
     "design/Jawa/reconciled_lore/03_deep_history.md",
     "design/Jawa/reconciled_lore/06_the_ship.md"
    ]
+  },
+  {
+   "at": "2026-12-26T08:51:27Z",
+   "changed": [
+    "src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs",
+    "src/RimMandrake/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml"
+   ]
   }
  ],
  "statements": [
@@ -528,12 +535,18 @@
    }
   },
   {
-   "statement": "Refurbishment needs Ancient Components, \"a truly scarce and valuable resource\", and the technology from the ship. By hand at first; later the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283]",
+   "statement": "Refurbishment needs Ancient Components, \"a truly scarce and valuable resource\", and the technology from the ship. By hand at first; later, through the emitters, the ship's own auto-repair turns back on, slowly repairs the ship's structure and refurbishes ever larger machines aboard. [OWNER:10283] [WARWORDS:82]",
    "sources": {
     "OWNER:10283": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_ADMIT_WRECKED_MACHINES_FABLE_GENERIC_FIRST\",\"text\":\"His words of 2026-09-15 on Wrecked Machines, copied from infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md, where the seat of that day kept them word for word; the ledger of that date holds no event with them; recorded now so the WreckedMachines design can cite them.\",\"role_unit\":\"rm-role-designer-1795748853\",\"ownerSaid\":\"introduce the concept that refurbishment requires Ancient Components, a truly scarce and valuable resource as well as the tech to do so (from the ship). At first manual refurbishing is all that's possible, but eventually the ship's auto-repair systems will turn back on that slowly repair ship structure and refurbish ever-larger machines onboard automatically.\",\"ranBy\":\"BENCH\",\"ts\":\"2026-11-27T03:17:56Z\",\"tsn\":1795749476635482102}"
+     ]
+    },
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
      ]
     }
    }
@@ -561,7 +574,7 @@
    }
   },
   {
-   "statement": "The ship \"only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair.\" The words of 2026-12-24 add systems that were perhaps not there at first; how the two meet is open. [OWNER:140] [OWNER:13403]",
+   "statement": "The ship \"only wants certain parts. It likes what it is and doesn't want deep redesign. Just repair.\" The words of 2026-12-24 add systems that were perhaps not there at first. The ship mends those of the makers and leaves modern ones to the crew. Whether it wants them is open. [OWNER:140] [OWNER:13403] [ANSWERS:12-13]",
    "sources": {
     "OWNER:140": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -573,6 +586,13 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
+     ]
+    },
+    "ANSWERS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
+      "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
      ]
     }
    }
@@ -589,7 +609,7 @@
    }
   },
   {
-   "statement": "The order in which the modules wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" [CANON:2135-2137]",
+   "statement": "The order in which the works (the factory modules) wake is fixed and authored, with no choice for the player: \"they lock what they unlock. Author it fully.\" The great parts come in any order: \"Works in order, great parts free\". [CANON:2135-2137] [ANSWERS:11]",
    "sources": {
     "CANON:2135-2137": {
      "file": "infrastructure/state/canon.yml",
@@ -597,6 +617,12 @@
       "    ORDER RULED same day: FIXED and fully authored, no player choice -",
       "    \"While I like the player choice, it simply makes no sense from the Urn",
       "    source point of view... they lock what they unlock. Author it fully.\""
+     ]
+    },
+    "ANSWERS:11": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "2. **Does the ship come back in a fixed order?** \"Works in order, great parts free\"."
      ]
     }
    }
@@ -659,6 +685,59 @@
    }
   },
   {
+   "statement": "Asked when the ship begins to heal itself, he answered: \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal.\" (\"The is\" are the urns.) So nothing aboard heals before the emitters. [ANSWERS:3-6]",
+   "sources": {
+    "ANSWERS:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The road to the emitters: the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art. The clan finds urns, and the urn reader shows what the pictures say. Each urn that is read into the ship rebuilds a little of its faded memory. So the ship remembers how the emitters were made, and the ship itself builds them. [ANSWERS:7-10] [CANON:2064-2071] [CANON:2108-2114]",
+   "sources": {
+    "ANSWERS:7-10": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "   The road, from the lore that he named (`design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
+      "   the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art -> the clan finds urns -> the",
+      "   urn reader (the mod Antiquities) reveals what the pictures say -> each urn that is read into the ship rebuilds a little of its faded memory -> the ship remembers how the emitters",
+      "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."
+     ]
+    },
+    "CANON:2064-2071": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  src: >",
+      "    Owner, 2026-09-04, his own concept (\"A research tree concept I will call",
+      "    antiquities\") given whole and then expanded across two sittings; design",
+      "    of record: design/Jawa/antiquities_design.md (all four original cards +",
+      "    the comment pass ingested). THE SYSTEM: the ancients wrote nothing down",
+      "    except on everything they made (the Doctrine of the Unwritten - art was",
+      "    the one thing the Assailant could not parse); every urn/stele/gravegood",
+      "    is a page; a 16th tree \"Antiquities\" advances ONLY by reading physical"
+     ]
+    },
+    "CANON:2108-2114": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
+      "    store is SEVERELY DEGRADED - damaged and faded over time, then rudely",
+      "    overwritten by the damaged, kludged Jawa-mind persona core; a massive",
+      "    archive of fragments and incomprehensible garbage. Each urn offers",
+      "    pattern-matching and a reconstruction framework for a small portion,",
+      "    \"much like seemingly random fragments of correct DNA can start to",
+      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The emitters are \"part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time\". [WARWORDS:82]",
    "sources": {
     "WARWORDS:82": {
@@ -682,63 +761,49 @@
    }
   },
   {
-   "statement": "OPEN, his to design: what an emitter is and looks like, how far its field reaches, what it needs, and how the ship remembers it. Nothing of it is built. [RSTART:133-134]",
+   "statement": "The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: \"It can heal rakatan tech only not modern stuff.\" Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13]",
    "sources": {
-    "RSTART:133-134": {
-     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/START.md",
+    "ANSWERS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
-      "13. The emitters that make orichalc act and heal: how does the ship remember them, what does one look like, how far does its",
-      "    field reach, and what does it need?"
+      "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
+      "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
      ]
     }
    }
   },
   {
-   "statement": "OPEN (two words of his that no word of his joins): the ship \"is a little self-repairing of its own\" from its early flights, and its healing needs emitters that it must first remember, late in the game. No page chooses. [CARDA:4] [ARCHO:267-268] [WARWORDS:82]",
+   "statement": "BUILT: the one rule \"am I inside an emitter's field\" stands in shared code (Creature Behaviors), and it answers no, because no emitter is built. The pattern hull of the Rust Cathedral mod asks it, so that hull does not heal. The copy in the mod's running build still heals until that build takes the change. [FIELD:8-10] [HULL:7-10]",
    "sources": {
-    "CARDA:4": {
-     "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
+    "FIELD:8-10": {
+     "file": "src/RimMandrake/CreatureBehaviors/Source/RM_EmitterField.cs",
      "text": [
-      "11. The launch penalties. His words, no option picked: \"It's milder because the ship is a little self-repairing of its own. Who do I still got with me? Me.\" (The last two sentences look like dictation picked up from the room; do not build on them.)"
+      "    // Orichalc, the metal of the Rakata, acts and heals only inside the field of an emitter (the user, 2026-12-25 and",
+      "    // 2026-12-26; design/truestore/the_ship.md, \"Its metal and the emitters\"). No emitter is built, so today every",
+      "    // answer here is no."
      ]
     },
-    "ARCHO:267-268": {
-     "file": "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md",
+    "HULL:7-10": {
+     "file": "src/RimMandrake/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml",
      "text": [
-      "Verbatim: *\"yes, the ship's floor can get to refurbished in late game. But this",
-      "self-repair capability comes late, it's not an early part of the experience.\"*"
-     ]
-    },
-    "WARWORDS:82": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
-     "text": [
-      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+      "  THE LAW OF THE METAL (the user, 2026-12-25, 7:09 PM PST, and 2026-12-26, 12:21 AM PST; design/truestore/the_ship.md):",
+      "  orichalc heals only inside the field of an emitter. So the hull's self-repair is RM_CompSelfhealInEmitterField, which",
+      "  asks RM_EmitterField (Creature Behaviors). No emitter is built, so the hull does not heal today. No text here says",
+      "  that the metal mends itself."
      ]
     }
    }
   },
   {
-   "statement": "BUILT, and against his words: the pattern hull of the Rust Cathedral mod regains its hit points on any gravship with no emitter near it. The gap waits for the design of the emitters. [HULL:49-50]",
+   "statement": "OPEN, his to design: at which stage of the urn ladder the ship remembers the emitters, what an emitter looks like, how far its field reaches, and what it needs. A proposal of one page is `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`. [ANSWERS:3-6]",
    "sources": {
-    "HULL:49-50": {
-     "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Buildings/RM_PatternHull.xml",
+    "ANSWERS:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
-      "      <li Class=\"CompProperties_SelfhealHitpoints\">",
-      "        <ticksPerHeal>500</ticksPerHeal>"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (the restoration design of 2026-12-24, before these words): the ship's repair wakes when three works (factory modules) run, and the hull plate in the emitters' field heals outward from the hub, a few cells a day. [RESTO:159-162]",
-   "sources": {
-    "RESTO:159-162": {
-     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md",
-     "text": [
-      "2. **It turns on when the line can feed it.** The first three works make what a repair needs (plate, binding,",
-      "   fittings). When all three run, kludged or better, the repair wakes. This is the hinge of the campaign.",
-      "3. **It reaches further as it wakes.** First the plate in the emitters' field heals, outward from the hub, a few cells a day: a player",
-      "   watches corroded deck turn to even bronze. Then it refurbishes machines aboard, the small ones first (2 by 3),"
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
      ]
     }
    }
@@ -907,9 +972,9 @@
    }
   },
   {
-   "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:122-124]",
+   "statement": "PROPOSED (listed as accepted by him on 2026-08-07; his words were not kept, as for the four lines after this one): the honoured dead are frozen in carbonite and enshrined round the core of the grav engine, with one frozen enemy as a trophy. [SHIP:132-134]",
    "sources": {
-    "SHIP:122-124": {
+    "SHIP:132-134": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "Carbonite reliquary heart — the honored dead frozen and enshrined around the",
@@ -920,9 +985,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:124]",
+   "statement": "PROPOSED: the engine is the god; the shrine at the core is no figure of speech. [SHIP:134]",
    "sources": {
-    "SHIP:124": {
+    "SHIP:134": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "funerary use) · the engine IS the god — the shrine-core is not a metaphor ·"
@@ -931,9 +996,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:125-126]",
+   "statement": "PROPOSED: the ship is lopsided. One mandible arm is plainly from another wreck, and one mandible tip is a broken stump until the mast stands there. [SHIP:135-136]",
    "sources": {
-    "SHIP:125-126": {
+    "SHIP:135-136": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "asymmetry as identity — the mandible arm visibly from a different wreck ·",
@@ -943,9 +1008,9 @@
    }
   },
   {
-   "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:127-128]",
+   "statement": "PROPOSED: running lights show the progress of repair; only restored wings glow. [SHIP:137-138]",
    "sources": {
-    "SHIP:127-128": {
+    "SHIP:137-138": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "· **running lights as the repair progress bar** — only restored wings glow;",
@@ -955,9 +1020,9 @@
    }
   },
   {
-   "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:128-130]",
+   "statement": "PROPOSED: the crew sleep in hammocks among the machines, each pod has a small altar to its trade, and glyphs and tallies of raids are painted by the airlocks. [SHIP:138-140]",
    "sources": {
-    "SHIP:128-130": {
+    "SHIP:138-140": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "readable from orbit · a small altar to each pod's trade — the factory floor as temple complex · hull",
@@ -996,13 +1061,22 @@
    }
   },
   {
-   "statement": "\"The ship is a little self-repairing of its own.\" For that reason a flight after the first costs it less than a flight costs an ordinary ship. How this stands beside the emitters is open (\"Its metal and the emitters\"). [CARDA:4-5]",
+   "statement": "A flight after the first costs the ship less than a flight costs an ordinary ship. The reason that he gave on 2026-12-23, \"the ship is a little self-repairing of its own\", is older than his answer of 2026-12-26, so no text gives it as the reason: nothing aboard heals before the emitters. [CARDA:4-5] [ANSWERS:3-6]",
    "sources": {
     "CARDA:4-5": {
      "file": "/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261223T200500Z_owner_card_answers.md",
      "text": [
       "11. The launch penalties. His words, no option picked: \"It's milder because the ship is a little self-repairing of its own. Who do I still got with me? Me.\" (The last two sentences look like dictation picked up from the room; do not build on them.)",
       "   So: the theft flight stays free. Later flights keep a grounding and a mishap risk, but milder than the game's own numbers, and the reason the player is told is that the ship repairs itself a little."
+     ]
+    },
+    "ANSWERS:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
      ]
     }
    }
@@ -1195,9 +1269,9 @@
    }
   },
   {
-   "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:140-141]",
+   "statement": "BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:150-151]",
    "sources": {
-    "SHIP:140-141": {
+    "SHIP:150-151": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "[owner 2026-10-10, card 14b]. Range is entirely thrusters",
