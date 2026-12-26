@@ -301,7 +301,8 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
         if sw_only and "SWBestiary" not in key:
             continue
         for r in v["rows"]:
-            if r["class"] not in ("DONOR", "PLACEHOLDER", "EXTERNAL"):
+            lent = r.get("ext_texpaths") and any("essicated" in t for t in r["texPaths"])   # our body, a game animal's corpse
+            if r["class"] not in ("DONOR", "PLACEHOLDER", "EXTERNAL") and not lent:
                 continue
             dn = r["def"]
             if twin and (dn in roster_biomes) == sw_only:   # sw_only: the no-roster twin defs; else: roster-cast only

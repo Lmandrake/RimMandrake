@@ -160,6 +160,38 @@ def case_a_plant_that_draws_another_plants_picture():
           "a plant that draws another subject's picture is named as owed, never as finished", (made["gaps"], made["skipped"]))
 
 
+def case_a_creature_of_ours_with_a_game_animals_corpse():
+    """58 biome creatures had their own body and a game animal's corpse. The body made the class REGEN, so the build
+    skipped the creature and nobody asked for the corpse."""
+    root = Path(tempfile.mkdtemp(prefix="repo_"))
+    (root / "src/T/M/Textures/A").mkdir(parents=True)
+    (root / "src/T/M/Textures/A/RM_Beast_east.png").write_bytes(b"a")
+    (root / "src/T/M/Defs").mkdir(parents=True)
+    (root / "src/T/M/Defs/a.xml").write_text(
+        "<Defs><PawnKindDef><defName>RM_Beast</defName><label>beast</label><race>RM_Beast</race><lifeStages><li>"
+        "<bodyGraphicData><texPath>A/RM_Beast</texPath><drawSize>2</drawSize></bodyGraphicData>"
+        "<dessicatedBodyGraphicData><texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath><drawSize>2</drawSize>"
+        "</dessicatedBodyGraphicData></li></lifeStages></PawnKindDef></Defs>")
+    audit, census, out = (root / n for n in ("audit.json", "census.json", "out.json"))
+    row = {"def": "RM_Beast", "class": "REGEN", "ext_texpaths": 1,
+           "texPaths": ["A/RM_Beast", "Things/Pawn/Animal/Warg/Dessicated_Warg"]}
+    census.write_text(json.dumps({"biome_order": [], "biomes": {}}))
+    class Cls:
+        of = staticmethod(lambda d: "REGEN")
+        kept = staticmethod(lambda d: False)
+    def asked(row):
+        audit.write_text(json.dumps({"roster": {}, "defs": {"M": {"group": "x", "rows": [row]}}}))
+        out.unlink(missing_ok=True)
+        with swap(DJ, REPO=root, ART=new_art()), swap(DJ.BA, REPO=root, SRC=root / "src", Cls=Cls):
+            with contextlib.redirect_stdout(io.StringIO()):
+                DJ.build(audit, census, None, out)
+        return [r["id"] for r in (json.loads(out.read_text())["rows"] if out.exists() else [])]
+    got = asked(row)
+    check(got == ["dregen_RM_Beast_DessicatedWarg_v1"], "a creature of ours with a game animal's corpse gets its own", got)
+    got = asked(dict(row, ext_texpaths=0))
+    check(got == [], "a creature whose corpse is a file of ours is finished", got)
+
+
 def case_journal():
     def fake(load_state, journal_out):
         def run(cmd, **k):
@@ -304,7 +336,7 @@ def case_submit_partial_facings():
 
 def main() -> int:
     for c in (case_our_deployed_copy_is_no_donor, case_what_a_row_asks_for,
-              case_a_plant_that_draws_another_plants_picture, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
+              case_a_plant_that_draws_another_plants_picture, case_a_creature_of_ours_with_a_game_animals_corpse, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
         try:
             c()
         except Exception as e:                             # noqa: BLE001
