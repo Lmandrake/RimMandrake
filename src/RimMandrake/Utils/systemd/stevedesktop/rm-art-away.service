@@ -1,6 +1,8 @@
 # Guardian draws pictures of the one art queue (src/RimMandrake/Utils/artpipe/awaydraw.py; page
 # design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md). The art daemon on Archmagi (rm-artpiped, --away
 # stevedesktop-wsl) holds the queue and the registry; this service only makes the picture call and sends the picture back.
+# 32: with the 8 of Archmagi 40 requests at once, measured on 2026-12-25 without a refusal and with no slower picture
+# (design/specs/2026-12-25-art-drawn-together/measured.md).
 # To draw more or fewer at once: change --offers and GPT_DOOR_IMAGE_SLOTS (the same number), install, restart. The daemon asks
 # again within 5 minutes; it needs no restart.
 # Watched by rm-job-watch on Archmagi (job_watch.py art_cases), which starts it again and names it when it draws nothing.
@@ -14,7 +16,7 @@ Type=simple
 WorkingDirectory=/home/mandrake/rm/dispatch
 Environment=PYTHONUNBUFFERED=1
 Environment=GPT_DOOR_CALLER=awaydraw
-Environment=GPT_DOOR_IMAGE_SLOTS=12
+Environment=GPT_DOOR_IMAGE_SLOTS=32
 Environment=GPT_DOOR_SLOT_DIR=/home/mandrake/rmbig/artaway/slots
 Environment=GPT_DOOR_THUMB_DIR=/home/mandrake/rmbig/artaway/thumbs
 # What Codex writes for each picture goes to the fast disk too; the sign-in folder stays the one ~/.codex. On the slow disk eight
@@ -29,7 +31,7 @@ BindPaths=/home/mandrake/rmbig/artaway/codex/shell_snapshots:/home/mandrake/.cod
 # deadline, so the service copies the finished index first (9 s).
 Environment=CODEX_SQLITE_HOME=/home/mandrake/rmbig/artaway/sqlite
 # A login shell, so the Linux codex in ~/.local/bin is on PATH.
-ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 12 --work-dir /home/mandrake/rmbig/artaway/work --codex-files /home/mandrake/rmbig/artaway/codex'
+ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 32 --work-dir /home/mandrake/rmbig/artaway/work --codex-files /home/mandrake/rmbig/artaway/codex'
 # The stop signal goes to the service alone: it finishes the pictures being drawn, then ends.
 KillMode=mixed
 # budget: danger=a hung drawing holds the stop for ever; longest=334.8s (one picture, Guardian's log of the Codex door, 2026-12-25)
