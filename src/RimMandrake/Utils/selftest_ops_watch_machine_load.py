@@ -370,6 +370,30 @@ def t_a_jammed_disk_holds_launches_when_windows_cannot_be_read():
     check("jam: the same answer with a working disk is under the line", over is False, why)
 
 
+def _host_text(busy, queue, disk_queue, load1, io_full):
+    """What machine_line.REMOTE_CMD prints on an 18 CPU host with these readings."""
+    return ("WIN\n%.2f %.2f 18 %.2f\n%.2f %.2f %.2f 4/998 1\n18\nsome avg10=0.00 avg60=0.00 avg300=0.27 total=1\n"
+            "full avg10=41.00 avg60=%.2f avg300=12.00 total=1\n" % (busy, queue, disk_queue, load1, load1, load1, io_full))
+
+
+def t_a_stall_beside_a_calm_disk_adds_nothing():
+    """Guardian, 2026-12-25 about 6:50 PM PST: no hand launch holds on its three readings, nor on the worst of each."""
+    cfg = {"machine_load_per_core": 1.25}
+    for busy, queue, stall in ((64.0, 2.3, 13.7), (62.0, 0.0, 13.4), (56.0, 0.0, 20.4), (64.0, 2.3, 20.4)):
+        r = ML.parse(_host_text(busy, queue, 0.9, 7.0, stall))
+        held, _note = ML.hand_hold(r, cfg)
+        check("calm disk: %.0f%% busy with a stall of %.1f reads as its busy CPUs and queue, and holds nothing" % (busy, stall),
+              held is None and abs(r["load1"] - (busy * 0.18 + queue)) < 1e-6, (r, held))
+
+
+def t_a_jammed_disk_closes_the_line_with_idle_cpus():
+    """SteveDesktop, 2026-12-12 12:13 PM PST: 20% busy, stall 68, disk queue 16 to 54; 51 tasks blocked at 11:15 AM."""
+    cfg = {"machine_load_per_core": 1.25}
+    for name, dq, load1 in (("disk queue 16", 16.0, 7.0), ("disk queue 54", 54.0, 7.0), ("51 blocked tasks", 0.9, 54.6)):
+        held, _note = ML.hand_hold(ML.parse(_host_text(20.05, 0.0, dq, load1, 68.01)), cfg)
+        check("jammed disk: %s with idle CPUs holds a hand launch" % name, bool(held), held)
+
+
 def in_process_at(readings, now):
     old = os.environ.get("RM_OPS_LOADAVG")
     os.environ["RM_OPS_LOADAVG"] = json.dumps(readings)
@@ -393,6 +417,8 @@ def main():
     t_one_sample_after_a_gap_rings_nothing()
     t_one_sample_over_the_line_rings_nothing()
     t_a_jammed_disk_holds_launches_when_windows_cannot_be_read()
+    t_a_stall_beside_a_calm_disk_adds_nothing()
+    t_a_jammed_disk_closes_the_line_with_idle_cpus()
     t_a_pass_off_the_live_store_never_reaches_a_real_host()
     t_the_load_series_reaches_the_digest()
     t_the_line_is_the_lanes_own()
