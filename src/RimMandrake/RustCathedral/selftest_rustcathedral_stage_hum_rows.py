@@ -133,6 +133,8 @@ class FakeGame(object):
                 self.settings_writes += 1
             return dict(ok, value=self.settings[kw["field"]])
         if tool == "jawa/map_comp_read":
+            if self.fault == "comp_read_refused":
+                return {"success": False, "error": "comp read refused"}
             have = {
                 "irritation": self.irritation,
                 "standing": self.standing,
@@ -341,6 +343,14 @@ def main():
     got, why, _g = run(v, fault="no_decay")
     check("no_decay: recovery row reads UNMEASURED when baseline WARY does not decay",
           got[TOLERATED_RECOVERY] == "UNMEASURED", (got, why[TOLERATED_RECOVERY]))
+
+    got, why, game = run(v, fault="comp_read_refused")
+    check("comp_read_refused: site PASS and dependent rows UNMEASURED",
+          got.get(SITE) == "PASS" and all(got.get(r) == "UNMEASURED" for r in (WARY_FLAT, TOLERATED_RECOVERY, SAVE_LOAD)),
+          (got, why))
+    check("comp_read_refused: zero settings written and zero save/load calls",
+          game.settings_writes == 0 and game.save_calls == 0 and game.load_calls == 0,
+          (game.settings_writes, game.save_calls, game.load_calls))
 
     print("FAIL %d" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0

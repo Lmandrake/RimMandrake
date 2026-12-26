@@ -1823,6 +1823,9 @@ def _build_suite():
             if not seen.get("on_cathedral"):
                 _unmeasured(t, seen.get("map_reason") or "stage_hum_bridge needs a live %s map: %s" % (BIOME, SITE_COMMAND))
                 return False
+            if seen.get("setup_unmeasured"):
+                _unmeasured(t, seen["setup_unmeasured"])
+                return False
             return _live(t)
 
         def _set_stage_checked(stage):
@@ -1848,13 +1851,16 @@ def _build_suite():
             return int(vals["stage"]), int(vals["displayBand"]), int(vals["currentBand"])
 
         try:
-            if _ready(t):
-                r = _reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="irritation,stage")
-                seen["attitude"] = dict(r.get("values") or {})
-                seen["settings"] = {
-                    f: _raw(t, HUM_SETTINGS, "get", f).get("value")
-                    for f in ("humMechanicEnabled", "irritationDecayRateMultiplier")
-                }
+            if seen.get("on_cathedral") and t.session is not None:
+                r = t.bridge_call("jawa/map_comp_read", comp="BiomeAttitude", members="irritation,stage")
+                if not isinstance(r, dict) or r.get("success") is False or not isinstance(r.get("values"), dict):
+                    seen["setup_unmeasured"] = "jawa/map_comp_read failed before stage_hum_bridge setup: %s" % str(r)[:160]
+                else:
+                    seen["attitude"] = dict(r["values"])
+                    seen["settings"] = {
+                        f: _raw(t, HUM_SETTINGS, "get", f).get("value")
+                        for f in ("humMechanicEnabled", "irritationDecayRateMultiplier")
+                    }
 
             with t.component("wary_stage_flattens_display_band_and_dark_flip_returns_to_flat", toggle="humMechanicEnabled", independent=True):
                 if _ready(t):
