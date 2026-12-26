@@ -2027,3 +2027,4 @@
 {"at": "2026-12-26T18:12:24Z", "by": "BENCH", "eid": "S20261226T181045Z-d235-b-cb9c6b", "ev": "bind", "key": "S20261226T181045Z-d235", "to": ["item:RIMMANDRAKE_SHOW_HIM_THE_DEEPER_DUNES_CHOICES_WINDSWEPT_RUN"]}
 {"at": "2026-12-26T18:12:30Z", "by": "BENCH", "eid": "S20261226T181115Z-1108-a", "ev": "answered", "key": "S20261226T181115Z-1108", "why": ""}
 {"at": "2026-12-26T18:12:37Z", "eid": "S20261226T181237Z-ea31", "ev": "said", "host": "Archmagi", "key": "S20261226T181237Z-ea31", "session": "34b008a2-08e2-498d-8203-3f3a5f26e89b", "source": "typed", "words": "Need some smoothing [Image #1] where sand piles against a wall."}
+{"at": "2026-12-26T18:12:59Z", "by": "BENCH", "eid": "S20261226T181237Z-ea31-b-830100", "ev": "bind", "key": "S20261226T181237Z-ea31", "to": ["item:RIMMANDRAKE_SHOW_HIM_THE_DEEPER_DUNES_CHOICES_WINDSWEPT_RUN"]}
