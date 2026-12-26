@@ -7,7 +7,8 @@ a new hard-wired `/mnt/d/Luke/dev/_rmscratch` (or any sibling) from growing back
 
     python3 src/RimMandrake/Utils/selftest_rmpaths.py
 """
-from contextlib import nullcontext
+from contextlib import nullcontext, redirect_stdout
+import io
 import os
 import re
 import subprocess
@@ -190,22 +191,42 @@ if os.path.isdir(DEV):
     check("no D:\\Luke\\dev\\_* dir is left", not left, ", ".join(left))
 
 pat = r"Luke[/\\]+dev[/\\]+_(artpipe|artstore|obs|rmbuild|rmdashboard|rmscratch)"
-out = subprocess.run(["git", "-C", ROOT, "grep", "-nIE", pat, "--", "src", "skills", "CLAUDE.md",
-                      ":!*.md", ":!*.json", ":!*.jsonl", ":!*.log", ":!**/selftest_rmpaths.py"],
-                     capture_output=True, text=True).stdout.strip()
-check("no code names D:\\Luke\\dev\\_<dir>", not out, out[:800])
-# a skill's references/history.md is a dated design record of its day (35334f9a85), not guidance
-out = subprocess.run(["git", "-C", ROOT, "grep", "-nIE", pat, "--", "CLAUDE.md", "skills",
-                      ":!skills/*/references/history.md"],
-                     capture_output=True, text=True).stdout.strip()
-strict = []
-for hit in out.splitlines():
-    path, _, finding = hit.partition(":")
-    if is_rule_prose(path):
-        print(warning(path, f"old data root at line {finding[:160]}"))
-    else:
-        strict.append(hit)
-check("other skill paths and references name no old dir", not strict, str(strict)[:800])
+
+
+def old_dir_grep(*pathspecs):
+    """git grep's hits for the old dirs, and why it could not search (empty when it did: 0 = hits, 1 = none)."""
+    run = subprocess.run(["git", "-C", ROOT, "grep", "-nIE", pat, "--", *pathspecs], capture_output=True, text=True)
+    error = "" if run.returncode in (0, 1) else "git grep exit %d: %s" % (run.returncode, run.stderr.strip()[:800])
+    return run.stdout.strip(), error
+
+
+def tree_checks():
+    out, error = old_dir_grep("src", "skills", "CLAUDE.md",
+                              ":!*.md", ":!*.json", ":!*.jsonl", ":!*.log", ":!**/selftest_rmpaths.py")
+    check("no code names D:\\Luke\\dev\\_<dir>", not out and not error, error or out[:800])
+    # a skill's references/history.md is a dated design record of its day (35334f9a85), not guidance
+    out, error = old_dir_grep("CLAUDE.md", "skills", ":!skills/*/references/history.md")
+    strict = []
+    for hit in out.splitlines():
+        path, _, finding = hit.partition(":")
+        if is_rule_prose(path):
+            print(warning(path, f"old data root at line {finding[:160]}"))
+        else:
+            strict.append(hit)
+    check("other skill paths and references name no old dir", not strict and not error, error or str(strict)[:800])
+
+
+# a git that could not search (exit 128, nothing on stdout) is no reading of the tree, so neither check may pass on it
+for code, stderr, red in ((128, "fatal: not a git repository", 2), (1, "", 0)):
+    answer = SimpleNamespace(returncode=code, stdout="", stderr=stderr)
+    said = io.StringIO()
+    with patch.object(subprocess, "run", lambda *a, **k: answer), patch.object(sys.modules[__name__], "FAILS", []):
+        with redirect_stdout(said):
+            tree_checks()
+        got = len(FAILS)
+    check("git grep exit %d fails %d tree check(s)" % (code, red),
+          got == red and (not red or said.getvalue().count(stderr) == red), said.getvalue())
+tree_checks()
 
 print("OK" if not FAILS else "%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)
