@@ -123,8 +123,8 @@ def wait_cases(s, now, ended):
             sits = "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])      # cut-ok: a display; the end says what it waits for
             continue
         same = "%s %s" % (s["run"], hashlib.sha1(cmd.encode()).hexdigest()[:8])
-        c = {"run": s["run"], "since": t + LW.BLIND_SLEEP_S, "start": t, "cmd": cmd, "same": same, "act": "TOLD"}
-        short = " ".join(cmd.split())[:110]                 # cut-ok: a display; the transcript holds the command
+        c = {"run": s["run"], "since": t + LW.BLIND_SLEEP_S, "began": t, "cmd": cmd, "same": same, "act": "TOLD"}
+        short = " ".join(cmd[max(cmd.find("sleep "), 0):].split())[:110]                 # cut-ok: a display; the transcript holds the command
         if "SLEEP %s %s" % (s["run"], cid) in ended:         # this very call: its sleep is over, its next part works
             continue
         if same in ended.values():
@@ -170,7 +170,9 @@ def find_sleep(procs, roots, age, cmd):
         if not in_run:
             continue
         shells = [p for p in above[:in_run[-1] + 1] if "shell-snapshots" in procs[p][2]]
-        if shells and abs(procs[shells[-1]][1] - age) <= SHELL_AGE_S:
+        if not shells or abs(procs[shells[-1]][1] - age) > SHELL_AGE_S:
+            continue
+        if not any("game_lock.py run" in procs[p][2] for p in above[:above.index(shells[-1])]):    # else this sleep holds a game
             hits.append(pid)
     return hits
 
@@ -196,7 +198,7 @@ def end_sleep(s, c, now, procs=table):
             % " ".join(c["cmd"].split())[:200])             # cut-ok: a display; the run knows its command
     ended, in_output, stop = [], False, time.time() + 30
     while time.time() < stop:
-        hits = [p for p in find_sleep(procs(), s["roots"], time.time() - c["start"], c["cmd"]) if p not in ended]
+        hits = [p for p in find_sleep(procs(), s["roots"], time.time() - c["began"], c["cmd"]) if p not in ended]
         if len(hits) != 1:
             break
         if not ended:
@@ -205,7 +207,7 @@ def end_sleep(s, c, now, procs=table):
             os.kill(hits[0], signal.SIGTERM)
         ended.append(hits[0])
         time.sleep(1)                        # the command's next part starts; it may be the next long sleep
-    if not ended and not hits and time.time() - c["start"] >= long_wait().sleeps(c["cmd"]):
+    if not ended and not hits and time.time() - c["began"] >= long_wait().sleeps(c["cmd"]):
         return None                          # the command's next part works now
     if not ended:
         return dict(c, act="TOLD", text=c["text"] + ". The watcher ended nothing: it found %d matching processes" % len(hits))
@@ -446,7 +448,7 @@ def real_fx(runner=subprocess.run, act=True):
         out = []
         for r in read_rows(os.path.join(DATA, "dispatcher", "route_journal.jsonl")):
             if r.get("launch_source") == "detached_helper" and r["kind"] in ("direct", "hand_launch") and r.get("unit") not in done \
-                    and 0 <= now - epoch(r["started_at"]) < 3 * 86400:
+                    and r.get("started_at") and 0 <= now - epoch(r["started_at"]) < 3 * 86400:
                 got = runner(["grep", "-rhF", '"id":"%s"' % r["job"], os.path.join(REPO, "infrastructure/state/ledger/events")],
                              capture_output=True, text=True, timeout=SSH_S)
                 times = [epoch(json.loads(ln)["ts"]) for ln in got.stdout.splitlines()]

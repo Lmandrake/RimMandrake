@@ -1,0 +1,1 @@
+A HanSolo fix pass that Monolith has finished does not show in the shared git records until a lander commits it: a claim with no commit reads 'no sign in the shared records', never 'nobody works' (job_watch.py, CLAIM SILENT).

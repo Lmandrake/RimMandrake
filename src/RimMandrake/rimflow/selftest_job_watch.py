@@ -92,7 +92,7 @@ class Case(unittest.TestCase):
         now = time.time()
         s = dict(self.run_of([]), roots={root.pid}, folder=self.d)
         os.makedirs(os.path.join(self.d, "inbox"), exist_ok=True)
-        return s, {"kind": "SLEEP", "start": now, "since": now, "cmd": cmd, "text": "x", "key": "k", "run": "Mod-1"}
+        return s, {"kind": "SLEEP", "began": now, "since": now, "cmd": cmd, "text": "x", "key": "k", "run": "Mod-1"}
 
     def fx(self, **k):
         self.told, self.started = [], []
@@ -170,6 +170,9 @@ def t_a_long_sleep_ends_and_the_run_lives(self):
     self.assertEqual(W.find_sleep(procs("sleep 15"), {10}, 5, "sleep 15m; ./check.sh"), [])
     self.assertEqual(W.find_sleep(procs("sleep 600"), {10}, 5, "sleep 600m; ./check.sh"), [])
     self.assertEqual(W.find_sleep(procs("sleep 15m"), {10}, 5, "sleep 15m; ./check.sh"), [11])
+    hold = {10: (1, 5, "bash /tmp/shell-snapshots/s.sh"), 11: (10, 5, "python3 hs_game_lock.py run Steve1 -- bash -c exec sleep 3600"),
+            12: (11, 5, "sleep 3600")}
+    self.assertEqual(W.find_sleep(hold, {10}, 5, "hs_game_lock.py run Steve1 -- bash -c 'exec sleep 3600'"), [], "this sleep holds a game")
 
 
 def t_each_long_sleep_of_one_command_ends(self):
@@ -185,11 +188,11 @@ def t_an_unsure_sleep_is_never_ended(self):
     self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
     self.assertIsNone(root.poll())
     s, c = self.sleep_case(root, "sleep 733; long_work")
-    self.assertIsNone(W.end_sleep(s, dict(c, start=c["start"] - 740), time.time()), "its sleep is over and its next part works: no case")
+    self.assertIsNone(W.end_sleep(s, dict(c, began=c["began"] - 740), time.time()), "its sleep is over and its next part works: no case")
     s, c = self.sleep_case(root, "sleep 999")
     self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
     s, c = self.sleep_case(root, "sleep 735; x")
-    c["start"] -= 4000                       # the call is an hour older than this shell: another call's sleep
+    c["began"] -= 4000                       # the call is an hour older than this shell: another call's sleep
     self.assertIsNone(W.end_sleep(s, c, time.time()))
     self.assertIsNone(root.poll())
 
@@ -312,6 +315,11 @@ def t_each_case_is_told_once(self):
 
 
 def t_an_ended_sleep_is_recorded_and_wakes_nobody(self):
+    c, = W.wait_cases(self.run_of([(NOW - 700, None, "cat > x.py <<E; sleep 1500; tail log")]), NOW, {})
+    self.assertIn("`sleep 1500; tail log`", c["text"], "the line shows the sleep, not the head of the command")
+    r = W.tick(NOW - 300, self.fx(far=lambda now: [dict(c, act="ENDED")], art=lambda: dict(ART, feeder="active")), self.d)
+    self.assertEqual((r["blind"], self.told, [x["key"] for x in W.cases(self.d)]), ({}, [], [c["key"]]))
+    os.remove(os.path.join(self.d, "cases.jsonl"))
     W.tick(NOW, self.fx(far=lambda now: [self.case("ENDED")], art=lambda: dict(ART, feeder="active")), self.d)
     self.assertEqual((self.told, len(W.cases(self.d))), ([], 1))
 
@@ -404,6 +412,15 @@ def t_a_repeated_sleep_marks_the_end_wrong(self):
 
 
 def t_hand_starts_are_recorded(self):
+    os.makedirs(os.path.join(self.d, "dispatcher"))
+    rows = [{"launch_source": "detached_helper", "kind": "direct", "unit": "u%d" % i, "job": "RIMMANDRAKE_X", "machine": "Archmagi",
+             "started_at": at} for i, at in enumerate((None, iso(NOW - 60)[:19] + "Z", iso(NOW + 9e6)[:19] + "Z"))]
+    with open(os.path.join(self.d, "dispatcher", "route_journal.jsonl"), "w") as fh:
+        fh.write("".join(json.dumps(r) + "\n" for r in rows + [dict(rows[1], kind="build", unit="u9")]))
+    keep, W.DATA, W.ROOT = (W.DATA, W.ROOT), self.d, self.d
+    self.addCleanup(lambda: (setattr(W, "DATA", keep[0]), setattr(W, "ROOT", keep[1])))
+    got = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 1, "", ""), act=False)["hands"](NOW)
+    self.assertEqual([(h["unit"], h["router"]) for h in got], [("u1", "no")])
     row = {"job": "RIMMANDRAKE_X", "kind": "hand_launch", "machine": "Archmagi", "unit": "u", "started_at": iso(NOW)[:19] + "Z"}
     self.assertEqual(W.hand_row(row, NOW - 1201)["router"], "yes")
     self.assertEqual(W.hand_row(row, NOW - 5)["router"], "no")

@@ -1,0 +1,1 @@
+A HanSolo transcript writes tool_progress rows during one long command: a silence measured between any two rows hides a 45-minute sleep. Count only assistant and user rows (long_wait.waited does; the first replay of job_watch.py did not and missed the Contagion sleeps).
