@@ -107,10 +107,27 @@ def t_registry_follows_the_data_root_pointer():
             assert model.registry_path() == str(data / "sync" / "registry.md"), model.registry_path()
             slots, err = model.project_slots()
             assert err is None and "RIMMANDRAKE" in slots, (slots, err)
-            os.environ["LODESTAR_ROOT"] = "/sandbox/lodestar"          # a sandbox beats the live pointer
+            want = str(data / "sync" / "registry.md")
+            os.environ["LODESTAR_ROOT"] = "/sandbox/lodestar"          # an explicit pointer beats LODESTAR_ROOT,
+            assert model.registry_path() == want, model.registry_path()   # as in Lodestar's paths.data_root()
+            os.environ.pop("LODESTAR_DATA_ROOT_POINTER")                # LODESTAR_ROOT alone: never the live pointer
             assert model.registry_path() == "/sandbox/lodestar/sync/registry.md", model.registry_path()
-            os.environ["LODESTAR_DATA_ROOT"] = str(data)               # the data-root env beats both
-            assert model.registry_path() == str(data / "sync" / "registry.md"), model.registry_path()
+            os.environ["LODESTAR_DATA_ROOT_POINTER"] = str(Path(d) / "missing")   # unreadable pointer: the code root
+            assert model.registry_path() == "/sandbox/lodestar/sync/registry.md", model.registry_path()
+            os.environ["LODESTAR_DATA_ROOT"] = str(data)               # the data-root env beats all
+            assert model.registry_path() == want, model.registry_path()
+            sys.path.insert(0, os.path.expanduser("~/dev/Lodestar/bin"))
+            try:                                                        # the same answer as Lodestar's own resolver
+                from lib import paths as lodestar_paths
+            except ImportError:
+                lodestar_paths = None
+            if lodestar_paths is not None:
+                for env in ({"LODESTAR_ROOT": "/sandbox/lodestar", "LODESTAR_DATA_ROOT_POINTER": str(pointer)},
+                            {"LODESTAR_ROOT": "/sandbox/lodestar"}, {"LODESTAR_DATA_ROOT_POINTER": str(pointer)}):
+                    for k in keys:
+                        os.environ.pop(k, None)
+                    os.environ.update(env)
+                    assert model.registry_path() == os.path.join(lodestar_paths.data_root(), "sync", "registry.md"), env
     finally:
         for k, v in old.items():
             if v is None:

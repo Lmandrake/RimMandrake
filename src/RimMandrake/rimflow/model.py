@@ -766,11 +766,10 @@ THROWAWAY_SLOTS = ("PROJNOW", "PROJTEMP")
 _SLOT_CACHE = {}
 
 
-def _pointer_root():
-    """First non-comment line of Lodestar's data-root pointer file, expanded, or '' if absent."""
-    path = os.path.expanduser(os.environ.get("LODESTAR_DATA_ROOT_POINTER") or "~/.config/lodestar/data-root")
+def _read_pointer(path):
+    """First non-comment line of a Lodestar data-root pointer file, expanded, or '' if absent."""
     try:
-        with open(path, encoding="utf-8") as fh:
+        with open(os.path.expanduser(path), encoding="utf-8") as fh:
             for line in fh:
                 line = line.strip()
                 if line and not line.startswith("#"):
@@ -780,15 +779,27 @@ def _pointer_root():
     return ""
 
 
+def _data_root():
+    """Lodestar's data root, in the order of Lodestar's own lib/paths.data_root(), so the two never read two registries:
+    $LODESTAR_DATA_ROOT; else an explicit $LODESTAR_DATA_ROOT_POINTER file (unreadable: the code root); else, when
+    $LODESTAR_ROOT is set, that root (a sandbox never reads the live pointer); else ~/.config/lodestar/data-root; else
+    the code root (~/dev/Lodestar)."""
+    code_root = os.environ.get("LODESTAR_ROOT") or os.path.expanduser("~/dev/Lodestar")
+    env_root = (os.environ.get("LODESTAR_DATA_ROOT") or "").strip()
+    if env_root:
+        return os.path.abspath(os.path.expanduser(env_root))
+    explicit = (os.environ.get("LODESTAR_DATA_ROOT_POINTER") or "").strip()
+    if explicit:
+        return _read_pointer(explicit) or code_root
+    if os.environ.get("LODESTAR_ROOT"):
+        return code_root
+    return _read_pointer("~/.config/lodestar/data-root") or code_root
+
+
 def registry_path():
-    """Lodestar's registry, <data root>/sync/registry.md, named in every error. The data root is found
-    as Lodestar's own lib/paths.data_root() finds it: $LODESTAR_DATA_ROOT, then $LODESTAR_ROOT (a
-    sandbox that sets it never reads the live pointer), then the pointer file
-    ~/.config/lodestar/data-root, then ~/dev/Lodestar. The registry left ~/dev/Lodestar for
-    ~/dev/MandrakePrivateData/lodestar on 2026-12-25; only the pointer file says so."""
-    root = ((os.environ.get("LODESTAR_DATA_ROOT") or "").strip() or os.environ.get("LODESTAR_ROOT")
-            or _pointer_root() or os.path.expanduser("~/dev/Lodestar"))
-    return os.path.join(os.path.expanduser(root), "sync", "registry.md")
+    """Lodestar's registry, <data root>/sync/registry.md, named in every error. The registry left ~/dev/Lodestar for
+    ~/dev/MandrakePrivateData/lodestar on 2026-12-25; only the data-root pointer says so."""
+    return os.path.join(_data_root(), "sync", "registry.md")
 
 
 def project_slots():

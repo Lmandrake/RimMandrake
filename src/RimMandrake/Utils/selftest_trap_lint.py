@@ -59,7 +59,8 @@ def tree(extra=None):
     subprocess.run(["git", "-C", root, "add", "-A"], check=True, capture_output=True)
     # A case-insensitive disk (macOS) writes src/tools/c.py into src/Tools/, so the index then holds no case twin.
     # Put each planted path in the index under its exact case, as a case-sensitive disk (Linux) would.
-    listed = subprocess.run(["git", "-C", root, "ls-files"], check=True, capture_output=True, text=True).stdout.split()
+    listed = subprocess.run(["git", "-C", root, "ls-files", "-z"], check=True, capture_output=True,
+                            text=True).stdout.split("\0")
     for rel, text in (extra or {}).items():
         wrong = [x for x in listed if x.lower() == rel.lower() and x != rel]
         if not wrong:

@@ -131,6 +131,13 @@ def main():
                            env=dict(os.environ, RM_POOL_ROOT=POOL))
         bad += r.returncode != want
         print("%s cwd %s -> %d" % ("PASS" if r.returncode == want else "FAIL", cwd, r.returncode))
+    if os.path.expanduser("~") == "/home/mandrake":    # the hook's own default pool root, with no RM_POOL_ROOT
+        env = {k: v for k, v in os.environ.items() if k != "RM_POOL_ROOT"}
+        cmd = "git clone --sparse url /home/mandrake/rm/runs/clones/mine"
+        r = subprocess.run([sys.executable, HOOK], input=json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}}),
+                           capture_output=True, text=True, timeout=60, env=env)
+        bad += r.returncode != 2
+        print("%s default pool root refused -> %d" % ("PASS" if r.returncode == 2 else "FAIL", r.returncode))
     rc, _ = run(RED[0][1], tool="Read")
     bad += rc != 0
     print("%s another tool is never read" % ("PASS" if rc == 0 else "FAIL"))
