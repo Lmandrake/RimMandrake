@@ -148,7 +148,8 @@ OWN = {
         "deep creases in the cheeks, a wide downturned mouth and a heavy jaw; short thick fleshy barbels hanging from the chin "
         "and the jaw; leathery, wrinkled skin. No ears and no hair.")),
     "Yoda": dict(canon="yoda_species", ref="wookieepedia_yoda_infobox.jpg", heads=MF, xenotypes=(X + "YoderForceGremlin",),
-        drops=("RSW_Eyes_Big", "Outland_Ears_BigEars"), adds=("Ears_Human",), text=(
+        drops=("RSW_Eyes_Big", "Outland_Ears_BigEars"),        # bald: the game's hair is made for a human skull and covered the low eyes
+        adds=("Hair_BaldOnly", "Beard_NoBeardOnly", "Ears_Human"), text=(
         "The head of an adult of Yoda's species, an invented individual who is not Yoda: a broad, flat, old face on a round skull; two "
         "enormous, broad-based ears held almost level, sweeping out and slightly back to a fine point, each longer than the face "
         "is wide; a dense net of fine wrinkles and low ridges over the scalp and forehead; modest, heavily hooded eyes with a "

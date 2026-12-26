@@ -1,6 +1,6 @@
 {
  "subject": "RSW_Kaleesh__Head",
- "pick": "keep",
- "ruling": "{\"pick\": \"keep\", \"why\": \"Both r1 and r3 read as a round-headed fantasy orc or goblin with a short ape-like snout rather than a long, narrow, wedge-faced reptilian Kaleesh, and r1's side view breaks profile with a far tusk jutting past the chin while r3 has malformed double downward-curving tusks.\"}",
+ "pick": "r4",
+ "ruling": "{\"pick\": \"r4\", \"why\": \"r4 is the only round that clearly reads as an unmasked Kaleesh at RimWorld size\u2014with a reptilian wedge face, flat slit-nostril plate, bright slit-pupil eyes, flaring lower tusks, and long bat-like ears in clean front, profile, and back views\u2014making it far better than the placeholder human head despite a slightly flatter, pointier side profile and tusks not showing from behind.\"}",
  "judge": "picture_judge.py: gemini gemini-4-neon-high"
 }

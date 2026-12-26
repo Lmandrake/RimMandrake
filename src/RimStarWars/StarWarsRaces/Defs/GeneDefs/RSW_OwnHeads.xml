@@ -252,6 +252,25 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_KaleeshHead</defName>
+    <label>kaleesh head</label>
+    <description>Carriers of this gene have the Kaleesh racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KaleeshHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Kaleesh_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>kaleesh</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_IridonianHead</defName>
     <label>iridonian head</label>
     <description>Carriers of this gene have the Iridonian racial head type.</description>

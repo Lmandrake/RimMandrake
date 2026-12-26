@@ -291,17 +291,26 @@ def head_moves(files: dict) -> dict:
     van = env["vanilla_skull"]
     meas = {v: FH.measure_image(Image.open(p)) for v, p in files.items()}
     s, _ = FH.fit_scale(meas, {v: 1.0 for v in files}, {v: 1.0 for v in files}, env, 1.0)
+    tall = {v: drawn_height(Image.open(p)) for v, p in files.items()}
     out = {}
     for v, p in files.items():
         w, h = Image.open(p).size
         k = meas[v]["skull"]
-        own = min(max(van[v]["h"] / (k["h"] * s), 1 / VIEW_SCALE), VIEW_SCALE)
-        f = s * own * CANVAS / w
+        r = tall["south"] / tall[v]       # a bald head is as tall from every side: another height is a view drawn at another size
+        s_v = s if 1 / VIEW_SCALE <= r <= VIEW_SCALE else s * r
+        own = min(max(van[v]["h"] / (k["h"] * s_v), 1 / VIEW_SCALE), VIEW_SCALE)
+        f = s_v * own * CANVAS / w
         out[v] = (f, van[v]["cx"] * CANVAS - k["cx"] * w * f, van[v]["b"] * CANVAS - k["b"] * h * f)
     return out
 
 
 VIEW_SCALE = 1.08
+
+
+def drawn_height(im) -> float:
+    """How much of the canvas height the drawing fills, 0 to 1."""
+    box = im.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+    return (box[3] - box[1]) / im.height
 
 
 def move(im, m: tuple):
@@ -357,6 +366,15 @@ def seat(head, man, layer) -> tuple:
     return (f, dx * size[0] / n, dy * size[1] / n), q
 
 
+def mirrored(layer, head):
+    """The layer turned left to right about the middle of its head."""
+    from PIL import Image
+    a, _, b, _ = head.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+    out = Image.new("RGBA", layer.size)
+    out.paste(layer.transpose(Image.FLIP_LEFT_RIGHT), (a + b - layer.width, 0))
+    return out
+
+
 def feather(im, px: float):
     """A layer whose edges fade: the painter cuts every layer hard against the magenta, but pigment smeared on skin fades out.
     The edge is eaten inward, so that nothing spreads into the eyes."""
@@ -386,7 +404,16 @@ SEAT_MIN = 0.93     # below it the painter moved or reshaped the head: the layer
 # nose), hair_loose 1 front and back (a crown; ears left out), hair_topknot 1 side (knot too low), hair_bob 1 front (bleached
 # mannequin), beard_forked 1 (hung under the chin), stache_drooping 1 side (a floating far half), makeup_kohl 2 (a hard mask).
 ROUNDS = {"man_elder": 2, "hair_loose": 2, "hair_loose_east": 1, "hair_topknot_east": 2, "hair_bob_south": 2, "beard_forked": 2,
-          "stache_drooping_east": 2, "makeup_clan_east": 2}
+          "stache_drooping_east": 2, "makeup_clan_east": 2, "hair_buzz_east": 2, "beard_long_south": 2}
+
+
+# a view with a mark on the other side of the person than the right-facing view, which shows the right side
+MIRRORED = {"man_guard_south", "hair_undercut_south", "hair_undercut_north", "makeup_oil_thumb_south", "makeup_debt_mark_south", "makeup_rank_bars_south"}
+
+
+def is_empty(layer) -> bool:
+    """The painter returned the bare mannequin: under 0.05% of the canvas is painted (a trimmed moustache fills 0.3%)."""
+    return sum(layer.getchannel("A").histogram()[65:]) < layer.width * layer.height * 0.0005
 
 
 def cmd_build(a) -> int:
@@ -409,7 +436,8 @@ def cmd_build(a) -> int:
             for v, p in files.items():
                 g = out / f"{key}_{v}.png"
                 SH.grey(p, g, gain)
-                move(Image.open(g), moves[key][v]).save(g)
+                im = move(Image.open(g), moves[key][v])
+                (mirrored(im, im) if f"{key}_{v}" in MIRRORED else im).save(g)
             print(f"ok        {key}: gain {gain:.2f}, scale " + " ".join(f"{v} {m[0]:.2f}" for v, m in moves[key].items()))
             continue
         base = KINDS[kind][key]["base"]
@@ -420,6 +448,9 @@ def cmd_build(a) -> int:
         cut, fits = {}, {}
         for v, p in files.items():
             layer, man = unmix(Image.open(p))
+            if is_empty(layer):
+                print(f"EMPTY LAYER {key} {v}: the painter returned the bare mannequin; refile this view")
+                bad += 1
             head = Image.open(raw(base, v)).convert("RGBA")
             if layer.size != head.size:
                 layer, man = layer.resize(head.size, Image.LANCZOS), man.resize(head.size, Image.LANCZOS)
@@ -430,7 +461,7 @@ def cmd_build(a) -> int:
         tmp = {}
         for v, im in cut.items():
             tmp[v] = out / f"{key}_{v}.png"
-            im.save(tmp[v])
+            (mirrored(im, Image.open(out / f"{base}_{v}.png").convert("RGBA")) if f"{key}_{v}" in MIRRORED else im).save(tmp[v])
         gain = SH.level_gain(tmp.values())
         for v, p in tmp.items():
             SH.grey(p, p, gain)

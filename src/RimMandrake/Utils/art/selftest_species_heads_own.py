@@ -66,10 +66,18 @@ for sp, o in O.OWN.items():
     check(f"{sp}: its gene forces exactly its own heads", {li.text for li in heads.findall("GeneDef/forcedHeadTypes/li")} == named)
 
 # --- hair is drawn over the head picture, so a crown of horns painted on the scalp needs a bald pawn (an Iridonian lost its horns, live 2026-12-25)
-crowned = {x: held for sp in ("Iridonian", "Chagrian", "Gamorrean", "Feeorin", "Nautolan") for x in O.OWN[sp]["xenotypes"]
+crowned = {x: held for sp in ("Iridonian", "Chagrian", "Gamorrean", "Feeorin", "Nautolan", "Yoda") for x in O.OWN[sp]["xenotypes"]
            for held in [{li.text for li in next(e for e in every if e.findtext("defName") == x).findall("genes/li")} | set(O.OWN[sp]["adds"])]}
-check("no hair hides horns or head-tails that are painted on the scalp", all("Hair_BaldOnly" in g for g in crowned.values()),
+check("no hair hides horns or head-tails that are painted on the scalp, or the low eyes of Yoda's kind", all("Hair_BaldOnly" in g for g in crowned.values()),
       [x for x, g in crowned.items() if "Hair_BaldOnly" not in g])
+
+# --- the game's drawn beards are outlined and made for a human jaw: a painted head bans them, or its gene list says which beard is the race's own
+beards = {x: held[x] for held in [{x.findtext("defName"): {li.text for li in x.findall("genes/li")} for x in every}] for o in O.OWN.values() for x in o["xenotypes"]}
+open_chins = [x for x, g in beards.items() if not any("Beard" in i for i in g)]
+check("no painted head grows a beard of the game by chance", not open_chins, open_chins)
+patched = [p.name for p in (Path(__file__).resolve().parents[3]).glob("RimStarWars/*/Patches/*.xml") if "RSW_RimMandrakeYoderForceGremlin" in p.read_text()
+           and "Hair_BaldOnly" in p.read_text()]
+check("the race itself says so, once: no patch of another mod adds the genes a second time", not patched, patched)
 
 # --- one pair of eyes: nothing draws eyes on a head whose own eyes are painted, and no race of ours gets a random eye colour
 painted = {**{n: [O.X + x for x in xs] for n, (*_, xs) in I.HEADS.items()}, **{sp: list(o["xenotypes"]) for sp, o in O.OWN.items() if O.installed(sp)}}

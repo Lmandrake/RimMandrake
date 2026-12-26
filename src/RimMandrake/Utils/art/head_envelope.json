@@ -102,7 +102,7 @@
    "below_chin_max": 0.25,
    "facing_height_tol": 0.3
   },
-  "_doc_own": "Chagrian: a tall cranium, about one and a half times as high as wide (canon; the reviewer asked for it), so at vanilla height it is 0.64 to 0.68 as wide. Falleen: a narrow face (front skull 0.75 of vanilla) has a profile 1.3x as wide. Weequay: the braid hangs over the back of the neck, so its north skull reads 1.24x the south; the back view stands on the crown line (anchor north-crown, the Ortolan case). PROPOSED (BENCH 2026-12-25): the species of species_heads_own.py whose canon parts leave the general allowance: ears as long as the face (ChadraFan, Yoda, Defel, Kaleesh, Togorian), horns and stalks above the crown (Rodian, Devaronian, Chagrian), tendrils, lobes and a muzzle in profile (Nautolan, Feeorin, Gamorrean, Klatoonian, Snivvian). The skull stays sized and seated to vanilla; only the parts hang free.",
+  "_doc_own": "Kaleesh: a long, flat wedge (canon): the snout hangs below the jaw in front and points forward in profile, so the side and back skull is up to 0.84 as high as the front. Chagrian: a tall cranium, about one and a half times as high as wide (canon; the reviewer asked for it), so at vanilla height it is 0.64 to 0.68 as wide. Falleen: a narrow face (front skull 0.75 of vanilla) has a profile 1.3x as wide. Weequay: the braid hangs over the back of the neck, so its north skull reads 1.24x the south; the back view stands on the crown line (anchor north-crown, the Ortolan case). PROPOSED (BENCH 2026-12-25): the species of species_heads_own.py whose canon parts leave the general allowance: ears as long as the face (ChadraFan, Yoda, Defel, Kaleesh, Togorian), horns and stalks above the crown (Rodian, Devaronian, Chagrian), tendrils, lobes and a muzzle in profile (Nautolan, Feeorin, Gamorrean, Klatoonian, Snivvian). The skull stays sized and seated to vanilla; only the parts hang free.",
   "Rodian": {
    "width_ratio_max": 1.45,
    "top_overhang_max": 0.45,
@@ -183,7 +183,9 @@
    "height_ratio_min": 0.8
   },
   "Kaleesh": {
-   "width_ratio_max": 1.8,
+   "width_ratio_max": 2.2,
+   "height_ratio_min": 0.74,
+   "facing_height_tol": 0.16,
    "top_overhang_max": 0.45,
    "east_width_vs_south_max": 1.6,
    "north_width_tol": 0.3,

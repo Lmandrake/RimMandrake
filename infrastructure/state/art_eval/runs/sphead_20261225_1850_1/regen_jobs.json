@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Kaleesh__Head_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaleesh__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted entirely in neutral greyscale values, light skin as near-white and shading as soft mid greys, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nostrils and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the looseness of the rest of the head.\n\nThe unmasked head of a Kaleesh: a long wedge of a reptile face with a long muzzle that tapers forward to a broad, blunt, rounded tip, with a thick visible lower lip and a rounded chin. A broad, flat, faceted plate with two nostril slits lies between and below the eyes. Two large, wide-set, very light eyes with vertical slit pupils sit under a heavy arched brow and are the brightest part of the face. Two long pale tusks curve up and outward from the lower jaw, frame the mouth and flare wide past the cheeks, their tips just below the ears. Long, pointed, triangular, bat-like ear flaps at the sides. Matte bare scaly skin with darker channels over the brow, temples and cheeks. A weathered, serious, lifelike adult creature.\n\nThe front, side and rear views show one and the same skull: a tall, full, domed scaly crown and a deep lower jaw. The top of the crown sits at the same height on the canvas in all three views, and the bottom of the chin or jaw sits at the same height in all three, so the head is equally tall in each.\n\nFront view, eyes toward the viewer: the domed crown, both eyes, both ear flaps, both tusks flaring past the cheeks, the broad blunt mouth and rounded chin.\n\nSide view, the head in profile: the same tall domed crown and deep jaw; the long muzzle ends in a blunt, rounded, thick tip with a visible lower lip and a rounded chin, matching the front view; the tusk curves up from the lower jaw.\n\nRear view, seen from behind: the back of the same tall domed skull, eyes and mouth hidden behind it, both ear flaps at the sides, and the pale tip of each tusk showing clearly just beyond the left and right edges of the jaw, just below the ears, at the same height as in the front view.\n\nIt is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: pebbles, wrinkles and scales are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every ear, tusk and crest is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the rear view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, F_INCONSISTENT, F_SIZE_JUMP; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1850_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Kaleesh/Kaleesh_Head"
+ }
+]

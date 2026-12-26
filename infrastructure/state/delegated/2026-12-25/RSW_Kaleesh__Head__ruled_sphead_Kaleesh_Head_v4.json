@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Kaleesh__Head",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Kaleesh__Head.json",
+ "artpipe_job": "sphead_Kaleesh_Head_v4",
+ "source_sha256": {
+  "south": "d860404f1a5124b66958a5306dad8c51dbecb72ac1c5b623b5bb814760393b7d",
+  "east": "c8a5e6ae277949372ba2fd845059c4700adbf2b2a4e06c4d7e2c23976e7c50d1",
+  "north": "8b23d72f2e8c6f6e7468063125ffdcd021e38718120e6a54cf4d1602b90b1cb0"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

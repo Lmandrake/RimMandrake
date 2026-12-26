@@ -120,6 +120,13 @@
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Kaleesh_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Kaleesh/Kaleesh_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_KaleeshHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>RSW_Iridonian_OwnHead_Male</defName>
     <graphicPath>RimMandrakeSW/Heads/Iridonian/Iridonian_Male</graphicPath>
     <gender>Male</gender>

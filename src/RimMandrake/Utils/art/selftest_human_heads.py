@@ -119,6 +119,30 @@ with tempfile.TemporaryDirectory() as td:
                         makeup=[("makeup_kohl", (200, 40, 40), 1.0)], hair_rgb=(60, 80, 100), at=tp)
     check(st_n.getpixel((255, 160)) == (60, 80, 100, 255), "head_stack north skips beard/makeup and draws hair")
 
+# --- a view that the painter drew at another size stands as tall as the others after the fit
+with tempfile.TemporaryDirectory() as td:
+    from PIL import ImageDraw
+    files = {}
+    for v, half in (("south", 130), ("east", 130), ("north", 89)):      # north at 68%, as the heavy-jawed man's back view came
+        im = Image.new("RGBA", (512, 512))
+        ImageDraw.Draw(im).ellipse((256 - round(half * 0.85), 256 - half, 256 + round(half * 0.85), 256 + half), fill=(150, 150, 150, 255))
+        files[v] = Path(td) / f"{v}.png"
+        im.save(files[v])
+    mv = H.head_moves(files)
+    high = {v: H.drawn_height(H.move(Image.open(p), mv[v])) for v, p in files.items()}
+    check(abs(high["north"] / high["south"] - 1) < 0.05, f"a back view drawn small is fitted as tall as the front: {high}")
+
+# --- a bare mannequin is an empty layer, a small moustache is not
+bare = Image.new("RGBA", (512, 512), (255, 0, 255, 255))
+stache = bare.copy()
+stache.paste((150, 150, 150, 255), (240, 300, 272, 312))
+check(H.is_empty(H.unmix(bare)[0]) and not H.is_empty(H.unmix(stache)[0]), "a view without its part is told from one with a small part")
+
+# --- the right-facing view shows the right side: a one-sided mark asked for at the right of the front picture is mirrored
+known = {f"{k}_{v}" for kind, xs in H.KINDS.items() for k in xs for v in H.VIEWS[kind]}
+sided = {f"{k}_south" for xs in H.KINDS.values() for k, p in xs.items() if isinstance(p["text"], dict) and "at the right side of the picture" in p["text"].get("south", "")}
+check(H.MIRRORED <= known and sided <= H.MIRRORED, f"every one-sided mark is on the same side in all views {sided - H.MIRRORED}")
+
 # --- cmd_build --rounds: a CLI part-level override takes precedence over per-view entries in ROUNDS
 orig_data = H.data
 try:

@@ -44,7 +44,7 @@ HORNS = {
 # Masks come off by surgery, so each is a layer in its own colours. The painted Kel Dor head wears its mask always (his ruling of
 # 2026-10-17 keeps no unmasked picture), so it needs none.
 MASK_BASE = {"mask_gand_tube": ("Gand_Head", 2), "mask_gand_harness": ("Gand_Head", 2),
-             "mask_kaleesh_plain": ("Kaleesh_Head", 1), "mask_kaleesh_split": ("Kaleesh_Head", 1), "mask_kaleesh_eye": ("Kaleesh_Head", 1)}
+             "mask_kaleesh_plain": ("Kaleesh_Head", 4), "mask_kaleesh_split": ("Kaleesh_Head", 4), "mask_kaleesh_eye": ("Kaleesh_Head", 4)}
 BONE = ("a mask carved from one piece of old bone, a long wedge-shaped beast's skull that covers the whole face from the crown of the brow to the end of "
         "the muzzle, with two slanted eye holes through which the eyes stay visible, long bone cheek plates at the sides, and the head's own tusks "
         "left free; dull ivory with brown cracks; ")
@@ -468,12 +468,25 @@ def base_of(part: str) -> str:
     return f"sphead_{head}_v{hr}"
 
 
+# A head whose side and back view were scaled on their own to stand level with the front: its mask takes the move of the shipped picture.
+SHIPPED_HEAD = {"sphead_Kaleesh_Head_v4": "RimMandrakeSW/Heads/Kaleesh/Kaleesh_Head"}
+
+
+# the painter put the ring on the pawn's left eye; the game's side view shows the right one
+MIRRORED = {("mask_kaleesh_eye", "south")}
+
+
 def layers(part: str, rnd: int) -> dict:
     """{view: the layer cut from its mannequin and moved with its head to the vanilla skull}."""
     from PIL import Image
     root = HH.data() if part in CORDS else SH.data()
     raw = {v: root / "renders" / f"{base_of(part)}_{v}.png" for v in VIEWS}
-    moves = HH.head_moves(raw)
+    tex = SHIPPED_HEAD.get(base_of(part))
+    at = {v: SH.TEX / f"{tex}_{v}.png" for v in VIEWS} if tex else {}
+    if at and all(p.is_file() for p in at.values()):
+        moves = {v: shipped_move(Image.open(raw[v]).convert("RGBA"), Image.open(at[v]).convert("RGBA")) for v in VIEWS}
+    else:
+        moves = HH.head_moves(raw)
     out = {}
     for v, j in zip(CORDS.get(part, VIEWS), jobs(part, rnd)):
         layer, man = (unmix_colour if part in MASKS else HH.unmix)(Image.open(picture(j)))
@@ -484,6 +497,8 @@ def layers(part: str, rnd: int) -> dict:
         if q < HH.SEAT_MIN:
             print(f"POOR SEAT {j}: {q:.3f}: the painter moved the head; refile it")
         out[v] = HH.move(layer, HH.compose_moves(m, moves[v]))
+        if (part, v) in MIRRORED:
+            out[v] = HH.mirrored(out[v], HH.move(h, moves[v]))
     return out
 
 
@@ -594,9 +609,14 @@ def cmd_wire(a) -> int:
     return 0
 
 
+# the round of each part that the judge passed, where it is not the first: a bare build gives the installed pictures
+PASSED_ROUND = {"mask_gand_tube": 3, "anzati_cords": 4, "item_keldor_mask": 2, "sign_ink": 3, "sign_predator": 2, "sign_sideburns": 2,
+                "sign_yelloweye": 2, "sign_stomach": 3, "sign_gaunt": 3}
+
+
 def cmd_build(a) -> int:
     from PIL import Image
-    rounds = {k: int(v) for k, v in (p.split("=") for p in a.rounds)}
+    rounds = PASSED_ROUND | {k: int(v) for k, v in (p.split("=") for p in a.rounds)}
     have = lambda p: all(picture(j).is_file() for j in jobs(p, rounds.get(p, 1)))      # noqa: E731
     built = {}
     for p in HORNS:

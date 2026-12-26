@@ -141,6 +141,16 @@ def main() -> int:
     want = (0.6, 90.0, 70.0)
     got = P.shipped_move(raw, P.HH.move(raw, want))
     check("bills: the move of the shipped head is found again", all(abs(g - w) < t for g, w, t in zip(got, want, (0.005, 1.5, 1.5))), got)
+    # --- a mark painted on one eye is on the same eye from the front as in the side view, which shows the pawn's right eye
+    head = Image.new("RGBA", (512, 512))
+    ImageDraw.Draw(head).ellipse((120, 150, 420, 400), fill=(180, 180, 180, 255))
+    mark = Image.new("RGBA", (512, 512))
+    ImageDraw.Draw(mark).ellipse((340, 200, 380, 240), fill=(200, 0, 0, 255))
+    box = P.HH.mirrored(mark, head).getchannel("A").getbbox()
+    check("mirror: the mark moves to the other eye, about the middle of the head", box and abs(box[0] - 160) <= 1 and abs(box[2] - 201) <= 1 and box[1] == 200, box)
+    check("mirror: the one-eyed Kaleesh mask is mirrored from the front only", P.MIRRORED == {("mask_kaleesh_eye", "south")})
+    check("build: a passed round is named only for a part that is drawn", set(P.PASSED_ROUND) <= {p for g in P.GROUPS.values() for p in g} | {"item_keldor_mask"}
+          and min(P.PASSED_ROUND.values()) > 1, P.PASSED_ROUND)
     # --- an install names the program that made the picture: art install refuses a --why with no file behind it
     cmd = P.install_command("RimMandrakeSW/Parts/Tail_east.png", Path("/x/Tail_east.png"), "the painted tail")
     check("install: the maker is named as a script", "--reason" in cmd and cmd[cmd.index("--reason") + 1] == f"script:{P.SELF}"

@@ -944,12 +944,15 @@
     <defName>RSW_RimMandrakeKaleesh</defName>
     <label>Kaleesh</label>
     <description>Kaleesh are a reptillian species from the planet Kelee, typically known to be formidable warriors, frequently found wearing masks crafted from the skulls of beasts from their homeworld.</description>
-    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Kaleesh</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Kaleesh</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerKaleesh</nameMaker>
     <genes>
+      <li>Ears_Human</li>
+      <li>Hair_BaldOnly</li>
+      <li>RSW_KaleeshHead</li>
       <li>RSW_statgene_predator</li>
       <li>RSW_HeadAttachment_kaleeshmask</li>
       <li>RSW_butchergene_lizardskin</li>
@@ -958,21 +961,13 @@
       <li>MaxTemp_SmallIncrease</li>
       <li>BS_Diet_Carnivore</li>
       <li>Aggression_Aggressive</li>
-      <li>Hair_LongOnly</li>
       <li>Beard_NoBeardOnly</li>
-      <li>Outland_BaldMale</li>
-      <li>Outland_ChinHorns</li>
-      <li>Outland_JawTusks</li>
-      <li>Outland_EyeVisual_Recessed</li>
-      <li>Outland_Nose_NoseSlits</li>
       <li>Body_Thin</li>
       <li>Hair_DarkReddish</li>
       <li>Hair_MidBlack</li>
       <li>Hair_DarkBlack</li>
       <li>Hair_InkBlack</li>
       <li>Skin_DeepRed</li>
-      <li>Outland_Ears_Akhkharu</li>
-      <li>Outland_Eye_Yellow</li>
       <li>Outland_Scalebody</li>
       <li>Outland_ThickSkin</li>
       <li>Outland_Evasive</li>
@@ -2120,6 +2115,8 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerYoder</nameMaker>
     <genes>
+      <li>Beard_NoBeardOnly</li>
+      <li>Hair_BaldOnly</li>
       <li>Ears_Human</li>
       <li>RSW_YodaHead</li>
       <li>DiseaseFree</li>

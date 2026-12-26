@@ -2158,7 +2158,7 @@
     <descriptionHyperlinks>
       <HediffDef>RSW_GeneHediff_kaleeshmask</HediffDef>
     </descriptionHyperlinks>
-    <iconPath>RimMandrakeSW/SWX/UI/Icons/Genes/Gene_KaleeshMask</iconPath>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_KaleeshMask</iconPath>
     <displayOrderInCategory>799</displayOrderInCategory>
     <displayCategory>RSW_SWparts_Category</displayCategory>
     <modExtensions>

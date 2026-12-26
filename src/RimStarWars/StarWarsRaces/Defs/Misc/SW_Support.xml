@@ -49,7 +49,7 @@
       <RecipeDef>RSW_InstallHediff_gandmask</RecipeDef>
     </descriptionHyperlinks>
     <graphicData>
-      <texPath>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/gand_mask_item</texPath>
+      <texPath>RimMandrakeSW/Parts/Masks/Gand_Item</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
@@ -78,7 +78,7 @@
       </triggerFlags>
       <texturePaths>
         <li>RimMandrakeSW/Parts/Masks/Gand_Harness</li>
-        <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_yuun</li>
+        <li>RimMandrakeSW/Parts/Masks/Gand_Tube</li>
       </texturePaths>
     </conditionalGraphics>
   </BigAndSmall.GraphicSetDef>
@@ -91,7 +91,7 @@
         </whitelist>
       </triggerFlags>
       <texturePaths>
-        <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_yuun</li>
+        <li>RimMandrakeSW/Parts/Masks/Gand_Tube</li>
       </texturePaths>
     </conditionalGraphics>
   </BigAndSmall.GraphicSetDef>
@@ -224,7 +224,7 @@
         <conditionalGraphics>
           <texturePaths>
             <li>RimMandrakeSW/Parts/Masks/Gand_Harness</li>
-            <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_yuun</li>
+            <li>RimMandrakeSW/Parts/Masks/Gand_Tube</li>
           </texturePaths>
           <altDefs>
             <li>RSW_GandMaskCustomization_default</li>
@@ -266,13 +266,9 @@
         <nodeClass>PawnRenderNode_AttachmentHead</nodeClass>
         <workerClass>PawnRenderNodeWorker_FlipWhenCrawling</workerClass>
         <texPaths>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_xalek</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_qymaen</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_ronderu</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_saes</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_kaleesh1</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_kaleesh2</li>
-          <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/mask_kaleesh3</li>
+          <li>RimMandrakeSW/Parts/Masks/Kaleesh_Plain</li>
+          <li>RimMandrakeSW/Parts/Masks/Kaleesh_Split</li>
+          <li>RimMandrakeSW/Parts/Masks/Kaleesh_Eye</li>
         </texPaths>
         <parentTagDef>Head</parentTagDef>
         <drawData>
@@ -455,7 +451,7 @@
       <RecipeDef>RSW_InstallHediff_kaleeshmask</RecipeDef>
     </descriptionHyperlinks>
     <graphicData>
-      <texPath>RimMandrakeSW/SWX/Pawn/HeadAttachments/kaleesh/kaleesh_mask_item</texPath>
+      <texPath>RimMandrakeSW/Parts/Masks/Kaleesh_Item</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
