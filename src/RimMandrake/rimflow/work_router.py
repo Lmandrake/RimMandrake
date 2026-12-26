@@ -1687,11 +1687,15 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
             waits = []
             for name in destinations:
                 host = machines.get(name) or {}
-                account = host.get("live_account")
-                cmark = _route_mark_for(marks, name, "Claude", account)
-                quota = accounts.get(account) or {}
+                live_account = host.get("live_account")
+                live_mark = _route_mark_for(marks, name, "Claude", live_account)
+                if live_mark and live_mark.get("reason_kind") in ("missing_program", "canary_failed"):
+                    waits.append(f"{_shown(name)}: {live_mark['cause']}")
+                    continue
+                quota = accounts.get(live_account) or {}
                 builders = _look_builder_units(offer, snapshot, name)
                 account, own, w = _model_account(name, host, accounts, p["model"], marks)
+                cmark = _route_mark_for(marks, name, "Claude", account) if account else None
                 w = w or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                 if w is None:
                     route.update(machine=name, provider="Claude", account=account,
@@ -1977,14 +1981,18 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                             claude_detail_waits.append(_load_wait_text(name, host) if host.get("load_open") is False
                                                        else f"{_shown(name)}: machine load reading is unreadable")
                             continue
-                    account = host.get("live_account")
-                    cmark = _route_mark_for(marks, name, "Claude", account)
+                    live_account = host.get("live_account")
+                    live_mark = _route_mark_for(marks, name, "Claude", live_account)
+                    if live_mark and live_mark.get("reason_kind") in ("missing_program", "canary_failed"):
+                        claude_mark_waits.append(f"{_shown(name)}: {live_mark['cause']}")
+                        continue
+                    quota = accounts.get(live_account) or {}
+                    builders = _look_builder_units(offer, snapshot, name)
+                    account, own, cwait = _model_account(name, host, accounts, cl_model, marks)
+                    cmark = _route_mark_for(marks, name, "Claude", account) if account else None
                     if cmark:
                         claude_mark_waits.append(f"{_shown(name)}: {cmark['cause']}")
                         continue
-                    quota = accounts.get(account) or {}
-                    builders = _look_builder_units(offer, snapshot, name)
-                    account, own, cwait = _model_account(name, host, accounts, cl_model, marks)
                     cwait = cwait or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                     if cwait is None:
                         route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)
