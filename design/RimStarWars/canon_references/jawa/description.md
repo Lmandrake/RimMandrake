@@ -126,6 +126,36 @@ the hood with a black void interior, the hem grammar, the crossed bandoliers —
 **does not exist as art yet.** For the player's own species that is the largest
 art gap in the roster.
 
+## Breadth
+*Added 2026-12-26 on the owner's words: "I suppose Jawa are just as important here, right?"* The 15 pictures are in `breadth/`, not in the entry folder, on purpose: `wookieepedia_four_jawas_reference.jpg` stays THE reference (ruling below), and the canon check reads the first four pictures of the entry folder as its models. The `breadth/` pictures show **what may vary from one Jawa to the next inside that look**.
+
+**What never varies, in all 15:** the black hood with no face in it, two lamps, dark gloves or mitts, coarse cloth. Because the face is gone, one Jawa differs from the next only by hood shape, cloth, wear and kit.
+
+**Not found:** no picture shows a Jawa at a full run or in a strong wind. The nearest are a slow walk (`two_in_market_sun`), a trailing hem (`pair_full_robes_arms_out`), a robe that lifts at the back (`shaman_elder_staff`, a painting) and folds from behind (`kef_kneeling_back_view`, a painting). What they show together: the cloth is heavy. It does not flutter like silk; it swings as one piece, and only the torn threads and the hood point move by themselves.
+
+| what varies | the range | pictures that show it |
+|---|---|---|
+| Robe colour | Russet and red-brown (film); chocolate; near-black brown; sun-bleached dusty pink-tan; grey-mauve and grey-brown (off-world tribes only). The four-figure reference sets the default: warm mid-brown | `two_in_market_sun`, `pinota_dark_robe_pouch_bandolier`, `dathcha_pale_dusty_robe_belt`, `arvala7_tribe_grey_robes_red_eyes` |
+| Cloth | Coarse open weave; clear ribs across hood and sleeves; heavy wool; rubbed pale on each fold and knee | `arvala7_tribe_grey_robes_red_eyes`, `nebit_red_ribbed_hood_closeup` |
+| Hood shape | Tall sharp point straight up; point folded to the back; low and round with no point; very tall and narrow with a centre seam; a thick rolled lip | `arvala7_tribe_grey_robes_red_eyes`, `teeka_peaked_hood_torn_cuff`, `nebit_red_ribbed_hood_closeup`, `chettkap_chief_eating_egg`, `pinota_dark_robe_pouch_bandolier` |
+| Neck | Hood runs straight into the robe; a separate wrap closes the neck; a short shoulder cape knotted in front | `two_in_market_sun`, `arvala7_tribe_grey_robes_red_eyes`, `uutkik_tied_cape_no_gear` |
+| Robe cut | Straight to the ground; gathered at a belt so that the skirt pleats; an open over-robe; a train that drags behind | `two_in_market_sun`, `dathcha_pale_dusty_robe_belt`, `leader_over_robe_and_kit`, `pair_full_robes_arms_out` |
+| Sleeves | Wide, and they end above the glove. An arm that points turns the sleeve into a deep triangle. Ends torn to threads, or torn to strings | `nebit_arm_out_wide_sleeve`, `teeka_peaked_hood_torn_cuff`, `arvala7_tribe_grey_robes_red_eyes` |
+| Straps | None; one pouch belt; one bandolier; two crossed; two of different colours; low on the belly | `uutkik_tied_cape_no_gear`, `dathcha_pale_dusty_robe_belt`, `two_in_market_sun`, `pinota_dark_robe_pouch_bandolier`, `pair_carrying_launcher` |
+| Tools on the body | Three-lens device, big knife, small tools on loops, hip bags, holster | `arvala7_tribe_grey_robes_red_eyes`, `leader_over_robe_and_kit`, `pair_full_robes_arms_out` |
+| Patches | A torn pale hide worn as an apron over the robe. Small sewn patches were not seen in any film picture | `pachwenko_torn_leather_apron` |
+| Chiefs | On film a chief wears the same robe as the rest: Nebit and Chettkap have no badge. Only paintings mark a leader, by more kit and an over-robe | `nebit_arm_out_wide_sleeve`, `chettkap_chief_eating_egg`, `leader_over_robe_and_kit` |
+| Elders | One painting: bent back, crooked staff with a charm, robe rubbed pale | `shaman_elder_staff` |
+| Eyes | Yellow to amber is the default; red on the off-world tribe. Round lamps, flat slots, or two small sparks far back in the hood | `pair_full_robes_arms_out`, `arvala7_tribe_grey_robes_red_eyes`, `nebit_red_ribbed_hood_closeup` |
+| From behind | A plain cone of cloth: hood point, folds that fan from the belt, a strap across the back, hem on the floor | `kef_kneeling_back_view` |
+
+### Five looks that a painter can draw at 128 pixels
+
+- **The plain scavenger** (`two_in_market_sun`): Warm mid-brown robe straight to the ground, hood point up and slightly back, amber eyes, one band of leather pouches from shoulder to hip. The everyday Jawa: the other four are read against this one.
+- **The round-hood haggler** (`nebit_red_ribbed_hood_closeup`): Russet ribbed robe rubbed pale on every fold. Low round hood with no point. Eyes are two small sparks set deep. One arm out: the sleeve hangs as a triangle. The outline is a dome, not a cone.
+- **The sun-bleached one** (`dathcha_pale_dusty_robe_belt`): Dusty pink-tan robe, the palest in the clan, pulled in by a belt with one pouch so that the skirt pleats and the body has a waist. Yellow eyes, short hood fold.
+- **The hide-apron breaker** (`pachwenko_torn_leather_apron`): Dark red-brown robe with a big torn pale hide over the front and shoulders, ragged at every edge, and one dark bandolier across it. The pale hide is the largest shape and reads at any size.
+- **The bent elder** (`shaman_elder_staff`): Back bent so that the hood sits forward of the feet; robe rubbed to gold-brown on the ridges; a crooked staff taller than the Jawa, with one charm on a string. Several old hem lines low on the robe.
 
 ## Must show
 *Rewritten 2026-10-09 to the canon_check leniency lesson (`Transient/canon_check_leniency_2026-10-09.md`): body plan, colour layout and a negative, each checkable on a 256px sprite. Updated 2026-10-17: follows the four-figure reference (`wookieepedia_four_jawas_reference.jpg`), THE canon reference per the owner, with the other two live-action images as support.*
@@ -152,6 +182,8 @@ not a rendering constraint.
 - NOT fetched this pass: https://www.starwars.com/databank/jawa (official Databank; the
   Databank route worked for the anooba entry and should be tried in a later pass
   for a second independent text source).
+- starwars.com Databank page https://www.starwars.com/databank/jawa (read 2026-12-26 for its pictures; one kept)
+- Breadth pictures, 2026-12-26: found through the Wookieepedia API (`list=categorymembers`, `Category:Images of Jawas`); the address of each file stands beside it in §Candidate images.
 
 ## Candidate images
 - `wookieepedia_four_jawas_reference.jpg` — the Wookieepedia infobox image
@@ -166,6 +198,23 @@ not a rendering constraint.
   crossed-bandolier gear rig (three-lens device, blade, canteen).
 - `wookieepedia_tall_jawas.jpg` — taller-than-normal individuals, confirming the
   lore's abnormal-height Jawas keep the identical silhouette at larger scale.
+
+Breadth pictures (variety only, never the model of the canon check):
+- `breadth/starwarscom_two_in_market_sun.jpg` — photo, starwars.com Databank; The plainest view of the cloth in daylight: red-brown, torn sleeve ends, folds that fall straight, one foot out as it walks, pouches across the chest; 1280x853; starwars.com — https://lumiere-a.akamaihd.net/v1/images/jawas-main_a668013b.jpeg
+- `breadth/wookieepedia_arvala7_tribe_grey_robes_red_eyes.webp` — photo, *The Mandalorian* ch. 2; Grey-mauve heavy wool, red eyes, a tall point on each hood, a neck wrap, wide sleeves torn to strings, tools hung on the chest; 747x821; file `Arvala-7-Jawa-Tribe-TheMandalorian.png` — https://static.wikia.nocookie.net/starwars/images/5/57/Arvala-7-Jawa-Tribe-TheMandalorian.png/revision/latest?cb=20250122064150
+- `breadth/wookieepedia_chettkap_chief_eating_egg.webp` — photo, *The Mandalorian* ch. 2; The chief of the off-world tribe. A very tall narrow hood with a centre seam; no badge of rank; a string of yolk at the hood; 1600x810; file `ChettkapEatsEgg-TMCh2.png` — https://static.wikia.nocookie.net/starwars/images/5/52/ChettkapEatsEgg-TMCh2.png/revision/latest?cb=20220214053848
+- `breadth/wookieepedia_dathcha_pale_dusty_robe_belt.webp` — painted photo card, *Galaxies* TCG; Robe bleached to dusty pink-tan; a belt gathers it at the waist so that the skirt pleats; one pouch; ion blaster; 2000x1952; file `Dathcha.jpg` — https://static.wikia.nocookie.net/starwars/images/0/0a/Dathcha.jpg/revision/latest?cb=20120612032354
+- `breadth/wookieepedia_teeka_peaked_hood_torn_cuff.webp` — photo, *Obi-Wan Kenobi*; Hood stands in a sharp fold behind the head; the front edge shades the eyes; a cuff torn to threads; many small tools; 536x756; file `Teeka-2023Base.png` — https://static.wikia.nocookie.net/starwars/images/c/c1/Teeka-2023Base.png/revision/latest?cb=20251201044037
+- `breadth/wookieepedia_pinota_dark_robe_pouch_bandolier.webp` — game render, *Star Wars Outlaws*; Near-black brown ribbed cloth; a thick round hood lip; one band of dark pouches crosses a plain light strap; 956x948; file `PinotaPikinota-Outlaws.png` — https://static.wikia.nocookie.net/starwars/images/b/b0/PinotaPikinota-Outlaws.png/revision/latest?cb=20241012233503
+- `breadth/wookieepedia_pair_full_robes_arms_out.webp` — photo, *A New Hope*; The film robe whole, cut out: wide sleeves, a skirt that trails behind on the ground; one hood pointed and one round; 1100x1280; file `Jawas.png` — https://static.wikia.nocookie.net/starwars/images/5/56/Jawas.png/revision/latest?cb=20240212023312
+- `breadth/wookieepedia_uutkik_tied_cape_no_gear.webp` — photo, CCG card (Legends); A short shoulder cape tied in one big knot, over a robe with no gear at all; 514x374; file `Uutkik.jpg` — https://static.wikia.nocookie.net/starwars/images/9/97/Uutkik.jpg/revision/latest?cb=20191118192419
+- `breadth/wookieepedia_pachwenko_torn_leather_apron.webp` — photo, *A New Hope*; A pale torn hide worn over the robe as an apron, with ragged edges; the strongest patch of a second colour on any film Jawa; 612x816; file `Pachwenko.png` — https://static.wikia.nocookie.net/starwars/images/a/a8/Pachwenko.png/revision/latest?cb=20130226042719
+- `breadth/wookieepedia_nebit_red_ribbed_hood_closeup.webp` — photo, *A New Hope*; The chief of the sandcrawler clan. Ribbed russet cloth rubbed pale on every fold; round hood with no point; eyes only two small sparks; 610x720; file `NebitHS-ANH.png` — https://static.wikia.nocookie.net/starwars/images/0/04/NebitHS-ANH.png/revision/latest?cb=20130226042239
+- `breadth/wookieepedia_nebit_arm_out_wide_sleeve.webp` — photo, *A New Hope*; The arm stretched out: the sleeve hangs as a deep triangle; his hood reaches the ribs of a grown man; 1475x816; file `Nebit.png` — https://static.wikia.nocookie.net/starwars/images/3/3e/Nebit.png/revision/latest?cb=20130226042423
+- `breadth/wookieepedia_kef_kneeling_back_view.webp` — painting, *Lords of Nal Hutta* (Legends); The back: folds fan out from a belt, a strap crosses the back, the hem pools on the floor; 590x720; file `Kef LoNH.png` — https://static.wikia.nocookie.net/starwars/images/3/35/Kef_LoNH.png/revision/latest?cb=20200820042838
+- `breadth/wookieepedia_pair_carrying_launcher.webp` — photo, *The Book of Boba Fett* ch. 5; Two carry one long part between them; cold grey-brown robes; bandoliers low, almost at the belly; 800x600; file `CryogenicDensityCombustionBooster.png` — https://static.wikia.nocookie.net/starwars/images/3/36/CryogenicDensityCombustionBooster.png/revision/latest?cb=20220130211916
+- `breadth/wookieepedia_leader_over_robe_and_kit.webp` — painting, *Star Wars Galaxies* TCG; A leader shown by how much kit he wears: two bandoliers, three hip bags, a rifle taller than himself, an open over-robe; 800x800; file `Jawa Leader GH by Drew Baker.jpg` — https://static.wikia.nocookie.net/starwars/images/3/30/Jawa_Leader_GH_by_Drew_Baker.jpg/revision/latest?cb=20131020154513
+- `breadth/wookieepedia_shaman_elder_staff.webp` — painting, *Star Wars Galaxies* TCG; An elder: bent back, a crooked staff with a hanging charm, a robe rubbed pale; the robe lifts at the back in the wind; 932x1068; file `Jawa Shaman.jpg` — https://static.wikia.nocookie.net/starwars/images/6/6f/Jawa_Shaman.jpg/revision/latest?cb=20141220054511
 
 ## ruling
 

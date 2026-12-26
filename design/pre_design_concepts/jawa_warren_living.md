@@ -20,7 +20,7 @@
 ## His words (Dec 25 2026, 12:33 PM PST)
 "So the duct mod should have two modes: one in which it simply has a "material" duct type that works just like walls and takes all the regular materials/colors just like a wall. But then there should be the special Jawa materials that look specially like the scavvers look already used for technology but for Jawas, drawing from the canon lore of what their homes look like plus the techno-warren vibe they seem to invite. Plus some special floor tile types, hanging cables that glint with lights and occasional sparks, and other special decor of being uniquely Jawa. We should settle how Jawa's sleep (furry piles? I can't see them in organized barracks in a row to be honest. They seem quite communical and yet squabbling, so we should do a design discussion about this to make it fun.) And their special furniture should be part of an expanded Jawa support pack that works with ducts to have very space-dense living and basic working areas. Let's have a LOT of great ideas."
 
-His three pictures: `design/RimStarWars/canon_references/jawa/his_home_1_plank_and_plate_deck.png`, `his_home_2_clay_wall_of_niches.png`, `his_home_3_rust_hall_and_grate_floor.png`.
+His three pictures: `design/RimStarWars/canon_references/jawa/home/his_home_1_plank_and_plate_deck.png`, `his_home_2_clay_wall_of_niches.png`, `his_home_3_rust_hall_and_grate_floor.png`.
 
 ## His second message (Dec 25 2026, 12:35 PM PST)
 "They seem to actually like rusted brown/patina metal as their native decor, and they also seem to use a lot of native desert stucco to smooth over some surfaces when they make nooks for art objects or storage."

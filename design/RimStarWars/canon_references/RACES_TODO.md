@@ -66,7 +66,7 @@ how a race LOOKS lands on a gene, never on the XenotypeDef.
   gone completely, every version"*). There is no Miraluka def and no entry is owed. Recorded
   so a later pass does not "restore" them.
 - **`Baseliner`** appears in the matrix (and is the Empire's dominant xenotype at ~77%) but is
-  vanilla-human, not a Star Wars species. No entry owed.
+  vanilla-human, not a Star Wars species. No correction entry owed; `human/` (2026-12-26) holds the breadth of faces and clothes.
 
 ## Roster
 
@@ -149,6 +149,7 @@ player actually sees walking around.
 | ✅ | `dathomirian` | Dathomirian | `RSW_RimMandrakeDathomirian` | — | (none — empty in prefill) |
 | ✅ | `jawa` | Jawa | `RSW_RimMandrakeJawa` | — | (none — empty in prefill) |
 | ✅ | `yoda_species` | Yoder | `RSW_RimMandrakeYoderForceGremlin` | — | (none — empty in prefill) |
+| ✅ | `human` | Human | `Baseliner` | — | (vanilla xenotype, not one of the 70 shipped; breadth entry only) |
 
 ## Progress log — appended as each entry lands
 
