@@ -26,7 +26,9 @@ show the player is read for a promised hose instead. The clean copy, a hose
 COMMENT and the slide-under setting's "pipe or hose port" text must stay green.
 Exit 0 green, 1 red, 2 instrument broke (a mutant that never applied, or the clean copy read red).
 """
+import contextlib
 import hashlib
+import io
 import re
 import shutil
 import sys
@@ -43,7 +45,7 @@ DEFNAME = re.compile(r"^(?:RM|RSW|RUT)_\w+$")
 # the literal is a translation key where it stands: "KEY".Translate(...)
 TRANSLATED = re.compile(r"\s*\.\s*(?:Translate|TranslateSimple|CanTranslate)\s*\(")
 # blind cycle 5: a hose or reel as a name part, never inside "those" (bare literals, assembly identifiers, player text)
-HOSE_PART = re.compile(r"(?<![a-z])(?i:hose|reel)|Hose|Reel")
+HOSE_PART = re.compile(r"(?<![A-Za-z])(?i:hose|reel)|Hose|Reel")
 # player-facing text that says this mod draws a hose or flexible pipe; text about a port (the slide-under setting) or
 # naming FlowWorks (where the hose went) is not such a claim
 CLAIM = re.compile(r"(?i)\bhoses?\b|\breels?\b|\bflexible pipes?\b")
@@ -176,13 +178,13 @@ def scan(mod):
     return hits
 
 
-def _copy(dst):
-    tops = ["Defs", "Patches", "Textures", "Source", "Assemblies", "About", "Languages"] + [r.name for r in content_roots(HERE)[1:]]
+def _copy(dst, src=HERE):
+    tops = ["Defs", "Patches", "Textures", "Source", "Assemblies", "About", "Languages"] + [r.name for r in content_roots(src)[1:]]
     for top in tops:
-        if (HERE / top).is_dir():
-            shutil.copytree(HERE / top, Path(dst) / top, ignore=shutil.ignore_patterns("bin", "obj"))
-    if (HERE / "LoadFolders.xml").is_file():
-        shutil.copy(HERE / "LoadFolders.xml", Path(dst) / "LoadFolders.xml")
+        if (src / top).is_dir():
+            shutil.copytree(src / top, Path(dst) / top, ignore=shutil.ignore_patterns("bin", "obj"))
+    if (src / "LoadFolders.xml").is_file():
+        shutil.copy(src / "LoadFolders.xml", Path(dst) / "LoadFolders.xml")
     return Path(dst)
 
 
@@ -367,6 +369,17 @@ def _plant_key_as_def(m):
     return "defname-literal: RM_HoseReel"
 
 
+def _green_capitalized_subword(m):
+    (m / "Source" / "PlantedCapitalized.cs").write_text(
+        'namespace X { static class D { const string A = "Those"; const string B = "Whose"; const string C = "Chosen"; } }\n',
+        encoding="utf-8",
+    )
+    d = m / "Assemblies"
+    d.mkdir(exist_ok=True)
+    (d / "PlantedInnocent.dll").write_bytes(b"MZ\x90\x00\x03\x00WhosePower\x00ChosenStyle\x00Freelance\x00")
+    return None
+
+
 def _green_translation_key(m):
     _keyed(m, "RM_GSS_Planted_WhosePipes", "Whose power")
     (m / "Source" / "PlantedKeyed.cs").write_text('namespace X { static class D { static string S() => "RM_GSS_Planted_WhosePipes".Translate(); } }\n',
@@ -393,15 +406,16 @@ def _green_comment(m):
     return None
 
 
-def main():
-    if not (HERE / "Defs").is_dir():
+def main(here=HERE, _check_dirty_exit=True):
+    if not (here / "Defs").is_dir():
         print("UNMEASURED: no Defs folder beside the selftest"); return 2
     if not hose_pictures():
         print("UNMEASURED: no hose, reel or pipe picture under %s, so a copied one could not be seen" % FLOWWORKS_TEXTURES); return 2
-    real = scan(HERE)
+    real = scan(here)
     ok = True
     print("%s  T1_tree_ships_no_hose  %s" % ("PASS" if not real else "FAIL", real or "0 hose/reel/pipe defs, textures or types"))
-    ok &= not real
+    if real:
+        return 1
     for name, plant in (("M1_planted_thingdef", _plant_def), ("M2_planted_texture", _plant_tex), ("M3_planted_class", _plant_type),
                         ("M4_planted_patch_def", _plant_patch),
                         ("M5_planted_texture_folder", _plant_tex_folder), ("M6_planted_comp_class_attr", _plant_class_attr), ("M7_planted_pipe_def", _plant_pipe),
@@ -415,12 +429,14 @@ def main():
                         ("M20_planted_settings_text_hoses", _plant_settings_text), ("M21_planted_hose_picture_copied", _plant_copied_picture),
                         ("M22_planted_description_hose", _plant_description),
                         ("M23_planted_language_text_hose", _plant_language_text), ("M24_planted_undeclared_key", _plant_undeclared_key),
-                        ("M25_planted_key_used_as_def", _plant_key_as_def), ("G4_translation_key_stays_green", _green_translation_key),
+                        ("M25_planted_key_used_as_def", _plant_key_as_def),
+                        ("G5_capitalized_subword_stays_green", _green_capitalized_subword),
+                        ("G4_translation_key_stays_green", _green_translation_key),
                         ("G3_port_text_stays_green", _green_port_text),
                         ("G2_selftest_literal_stays_green", _green_selftest_literal),
                         ("G1_hose_comment_stays_green", _green_comment), ("G0_clean_copy", None)):
         with tempfile.TemporaryDirectory(prefix="gss_nohose_") as tmp:
-            m = _copy(tmp)
+            m = _copy(tmp, here)
             before = scan(m)
             if before:                      # the clean copy must read green, or no mutant result means anything
                 print("UNMEASURED  %s  clean copy read red: %s" % (name, before)); return 2
@@ -431,6 +447,16 @@ def main():
         else:
             good = any(h.startswith(want) for h in got)
         print("%s  %s  want=%s got=%s" % ("PASS" if good else "FAIL", name, want or "green", got))
+        ok &= good
+    if _check_dirty_exit:
+        with tempfile.TemporaryDirectory(prefix="gss_nohose_rc_") as tmp:
+            dm = _copy(tmp, here)
+            _plant_def(dm)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = main(dm, _check_dirty_exit=False)
+        good = (rc == 1) and "FAIL  T1_tree_ships_no_hose" in buf.getvalue() and "UNMEASURED" not in buf.getvalue()
+        print("%s  M26_dirty_tree_exits_1  want=1 got=%d" % ("PASS" if good else "FAIL", rc))
         ok &= good
     return 0 if ok else 1
 
