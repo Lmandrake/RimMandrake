@@ -1,3 +1,5 @@
 On Guardian a headless conhost.exe whose Windows program has ended can spin one thread for ever and take nearly one CPU. Measured 2026-12-25 7:27 PM PST: five of them (conhost.exe --headless --width 80 --height 24, started 11:56 PM Dec 24 to 12:27 AM Dec 25, about 62,500 to 63,300 CPU seconds each) took about 4.6 of the 18 CPUs, so the load read over the line of 22.5 with a calm disk. Their parent is the wsl.exe of the keep-alive (sleep infinity) that carries every WSL call to Windows; whether that wsl.exe survives the end of such a conhost is not tested. When Guardian's load is high, list conhost.exe by CPU time before you look for a heavy run.
+
+2026-12-25 8:10 PM PST: all five were ended with Stop-Process, one first and then the rest. The WSL keep-alive, 6 runs, 5 tmux sessions and Windows calls read the same before and after. A headless conhost that is younger than its parent wsl.exe and has no children is safe to end.
 item: RIMMANDRAKE_THE_LOAD_READING_CLOSES_GUARDIAN_WHILE_IT_HAS
 home: skills/using-stevedesktop/SKILL.md
