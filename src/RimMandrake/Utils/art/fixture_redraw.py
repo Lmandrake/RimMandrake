@@ -224,7 +224,8 @@ def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = No
     tall: the height of the box alone decides, so a figure with spread arms is as big from the front as from the side."""
     import numpy as np
     from PIL import Image
-    im = Image.fromarray((np.clip(W.without_crumbs(src), 0, 1) * 255 + 0.5).astype(np.uint8)).crop(C.box(src[..., 3]))
+    clean = W.without_crumbs(src)
+    im = Image.fromarray((np.clip(clean, 0, 1) * 255 + 0.5).astype(np.uint8)).crop(C.box(clean[..., 3]))
     x0, y0, x1, y1 = box or ((1 - fill) / 2, (1 - fill) / 2, (1 + fill) / 2, (1 + fill) / 2)
     k = min(wh[0] * (1 if tall else x1 - x0) / im.width, wh[1] * (y1 - y0) / im.height)
     im = im.resize((max(round(im.width * k), 1), max(round(im.height * k), 1)), Image.LANCZOS)
@@ -327,9 +328,6 @@ def made(k: str, r: dict, raw: dict, out: Path) -> list[Path]:
             if bad := terrain_wrap.problems(q):
                 raise ValueError(f"{k}: {q.name} does not repeat cleanly: {bad}")
         res.append(q)
-    if r.get("mask"):
-        res.append(out / Path(files_of(k, r)[1]).name)
-        Image.fromarray(colour_mask(W._rgba(res[0]))).save(res[1])
     return res
 
 
@@ -492,6 +490,9 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
         if r.get("tint"):
             D.grey(q, q, D.level_gain([q]))
         res.append(q)
+    if r.get("mask"):
+        res.append(out / Path(files_of(k, r)[1]).name)
+        Image.fromarray(colour_mask(W._rgba(res[0]))).save(res[1])
     return res
 
 

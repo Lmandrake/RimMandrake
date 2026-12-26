@@ -168,7 +168,7 @@ def rough(r, parts):
 
     def ragged(n):
         v = np.array(Image.fromarray((rng.random(14) * 255).astype(np.uint8)[None]).resize((n, 1), Image.BICUBIC), dtype=np.float32)[0] / 255
-        return v * np.clip(np.minimum(np.arange(n), n - 1 - np.arange(n)) / 30, 0, 1) * 20      # nothing at the tile's ends: neighbours meet
+        return v * np.clip(np.minimum(np.arange(n) - PAD, n - PAD - 1 - np.arange(n)) / 30, 0, 1) * 20      # nothing at the cell's ends: neighbours meet
 
     cuts = [[ragged(S) for _ in range(4)] for _ in range(16)]
     yy, xx = np.mgrid[0:S, 0:S]

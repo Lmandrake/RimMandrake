@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -69,7 +71,11 @@ def main() -> int:
     check(xs.min() >= 255 and abs(xs.max() - 511) < 3 and abs((ys.min() + ys.max()) / 2 - 127.5) < 2, "a drawing lands in the box of the shipped picture, evenly scaled and centred")
     ys, xs = np.nonzero(F.fit_box(box, (512, 256), box=(0.5, 0.1, 1.0, 0.9), foot=True)[..., 3] > 0.5)
     check(abs(ys.max() + 1 - 230) <= 1, "a building stands where the foot of the old picture stood")
-    import fixture_made as M
+    crumb = box.copy()
+    crumb[4:7, 4:7] = (0.5, 0.4, 0.3, 1)
+    ys, xs = np.nonzero(F.fit_box(crumb, (512, 256), box=(0.5, 0.0, 1.0, 1.0))[..., 3] > 0.5)
+    check(abs(xs.min() - 256) < 3 and abs(xs.max() - 511) < 3 and abs((ys.min() + ys.max()) / 2 - 127.5) < 2,
+          "a stray crumb removed by without_crumbs does not inflate the crop box")
     yy, xx = np.mgrid[0:300, 0:500]
     bars = np.dstack([0.5 + 0.5 * np.sign(np.sin(2 * np.pi * xx / 47))] * 3 + [np.ones((300, 500))]).astype(np.float32)
     row = M.repeat_x(bars)[150, :, 0]
@@ -102,6 +108,22 @@ def main() -> int:
     ship[20:36, 20:108, :3], ship[92:108, 20:108, :3] = 0.05, 0.95
     m = F.colour_mask(ship)
     check([tuple(int(c) for c in m[y, 64]) for y in (5, 24, 64, 104)] == [(0, 0, 0), (0, 0, 0), (255, 0, 0), (0, 255, 0)], "a hull's plates take the first colour, its bright plates the second, dark parts and empty ground none")
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        (tmp / "renders").mkdir()
+        Image.fromarray((ship * 255 + 0.5).astype(np.uint8), "RGBA").save(tmp / "renders" / "fixt_freighter_dynamic_v1.png")
+        old_data = F.data
+        F.data = lambda: tmp
+        try:
+            row = {**TEXT["freighter_dynamic"], "like": False, "px": (128, 128)}
+            fitted = F.fit("freighter_dynamic", row, 1)
+            want_names = [Path(f).name for f in F.files_of("freighter_dynamic", row)]
+            mask_ok = len(fitted) == 2 and fitted[1].is_file() and (
+                (ma := np.asarray(Image.open(fitted[1])))[..., 0].max() == 255 and ma[..., 1].max() == 255)
+            check([p.name for p in fitted] == want_names and all(p.is_file() for p in fitted) and mask_ok,
+                  f"fit writes every file of a masked ship, mask included ({[p.name for p in fitted]} vs {want_names})")
+        finally:
+            F.data = old_data
     trap = np.zeros((100, 100, 4), np.float32)
     for y in range(100):
         e = round(10 * (1 - min(y / 60, 1)))
@@ -149,6 +171,11 @@ def main() -> int:
     check(all((tile(i)[:, 0, 3].max() > 0.9) == bool(i & M.WEST) and (tile(i)[0, :, 3].max() > 0.9) == bool(i & M.N) for i in range(16)), "a tile runs on only on the sides it joins")
     front, top = tile(0)[hi - 30:hi - 4, lo + 20:hi - 20, 0].mean(), tile(0)[lo + 40:lo + 100, lo + 20:hi - 20, 0].mean()
     check(front < 0.85 * top, "the upright front is darker than the top")
+    rpage = M.rgba(M.rough(dict(files=["raw_resources/junk.png"]), [mat])[0])
+    rtile = lambda i: rpage[(3 - i // 4) * M.S:(4 - i // 4) * M.S, i % 4 * M.S:(i % 4 + 1) * M.S]  # noqa: E731
+    check(np.abs(rtile(M.E)[:, hi - 1, 3] - rtile(M.WEST)[:, lo, 3]).max() < 0.05
+          and np.abs(rtile(M.SOUTH)[hi - 1, :, 3] - rtile(M.N)[lo, :, 3]).max() < 0.05,
+          "joined rough tiles meet cleanly at their displayed cell edges")
     print(f"selftest_fixture_redraw: {len(FAILED)} failed")
     return 1 if FAILED else 0
 
