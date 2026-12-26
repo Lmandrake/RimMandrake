@@ -25,6 +25,11 @@ CHAINS
   base_finish         RUSTCATHEDRAL_BASE_FINISH_BUILD_1 A5, A7, A8, A9: the line-cycle's one-band drop, the edge strays and the
                       canal eels, each with its toggle off. It regenerates the map three times, so it runs only on a
                       map that is already the Cathedral (SITE_COMMAND makes one); elsewhere it reads UNMEASURED.
+  commentary_pools    CATHEDRAL_STAGE_COMMENTARY_POOLS_1 A4: droid commentary fires on band transitions per stage key
+                      (0 WARY, 1 TOLERATED, 2 VOUCHED, 3 REVEALED), falls back to any-stage when
+                      stageKeyedCommentaryEnabled is off (shipped default), stays silent when commentaryEnabled is off,
+                      and honours the 12h cooldown. Runs only on a map that is already the Cathedral; elsewhere it reads
+                      UNMEASURED.
 
 STATIC: `python3 validation.py` -> `STATIC: PASS (0 findings)`; needs no game.
 """
@@ -164,6 +169,34 @@ def commentary_problems(mod_root=None):
     lint = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(lint)
     return lint.pool_problems(mod_root or HERE)
+
+
+def commentary_pools_map(mod_root=None):
+    """{(band, stage): [line, ...]} parsed from RM_RustCathedralAttitude.xml (stage -1 = any-stage)."""
+    path = os.path.join(mod_root or HERE, "Defs", "RM_BiomeAttitudeDefs", "RM_RustCathedralAttitude.xml")
+    pools = {}
+    for el in ET.parse(path).getroot():
+        if el.tag == "RimMandrake.RustCathedral.Hum.RM_BiomeAttitudeDef" and (el.findtext("defName") or "").strip() == "RM_RustCathedralAttitude":
+            for entry in el.findall("commentary/li"):
+                band = int((entry.findtext("band") or "-99").strip())
+                stage = int((entry.findtext("stage") or "-1").strip())
+                pools[(band, stage)] = [(li.text or "").strip() for li in entry.findall("lines/li") if (li.text or "").strip()]
+            break
+    return pools
+
+
+def _commentary_new_lines(before, after):
+    """Newly added message lines in `after` relative to `before` (multiset difference, preserving order)."""
+    counts = {}
+    for s in before:
+        counts[s] = counts.get(s, 0) + 1
+    out = []
+    for s in after:
+        if counts.get(s, 0) > 0:
+            counts[s] -= 1
+        else:
+            out.append(s)
+    return out
 
 
 # ---- the borehulk (RUSTCATHEDRAL_BOREHULK_GIANT_BUILD_1), L0 half of its criteria -------------------------------
@@ -1462,6 +1495,159 @@ def _build_suite():
                 _unmeasured(t, "the strays row never read its map, so no map with the eels off was read")
             elif _live(t) and seen["eels_when_off"]:
                 raise ExpectationFailed("coolantEelsEnabled off, and the fresh map still holds %d eels" % seen["eels_when_off"])
+
+    def _msg_list(t):
+        r = _reply(t, "rimworld/list_messages", limit=100)
+        msgs = r.get("messages")
+        if not isinstance(msgs, list):
+            _unmeasured(t, "rimworld/list_messages returned no messages list: %s" % str(r)[:160])
+            raise RowDone
+        out = []
+        for m in msgs:
+            txt = m.get("text", "") if isinstance(m, dict) else (str(m) if m is not None else "")
+            if txt:
+                out.append(txt)
+        return out
+
+    @suite.chain("commentary_pools", tick_cap=5000)
+    def commentary_pools(t):
+        """CATHEDRAL_STAGE_COMMENTARY_POOLS_1 A4: droid commentary fires on band transitions per stage key (0..3),
+        uses the any-stage pool when stageKeyedCommentaryEnabled is off (shipped default), stays silent when
+        commentaryEnabled is off, and honours the 12h cooldown. Runs on a map that is already RM_RustCathedral."""
+        pools = commentary_pools_map()
+        all_lines = set(ln for lines in pools.values() for ln in lines)
+        seen = {}
+        with t.component("commentary_pools_stands_on_a_cathedral_map", beyond_toggle=True):
+            if t.session is None:
+                _unmeasured(t, "commentary_pools needs a live %s map: %s" % (BIOME, SITE_COMMAND))
+            elif _live(t):
+                info = _reply(t, "jawa/map_info")
+                biome = info.get("mapBiome")
+                if biome != BIOME:
+                    seen["map_reason"] = (
+                        "the map is %s and commentary_pools reads the Cathedral's own attitude component, so it runs "
+                        "only where that is already the biome: %s" % (biome, SITE_COMMAND)
+                    )
+                    _unmeasured(t, seen["map_reason"])
+                else:
+                    missing = [s for s in (-1, 0, 1, 2, 3) if not pools.get((2, s))]
+                    if missing:
+                        raise ExpectationFailed("RM_RustCathedralAttitude.xml lacks band 2 commentary pools for stages %s" % missing)
+                    seen["on_cathedral"] = True
+                    seen["size"] = (int(info["sizeX"]), int(info["sizeZ"]))
+
+        def _ready(t):
+            if t.session is None:
+                return False
+            if not seen.get("on_cathedral"):
+                _unmeasured(t, seen.get("map_reason") or "commentary_pools needs a live %s map: %s" % (BIOME, SITE_COMMAND))
+                return False
+            if seen.get("setup_unmeasured"):
+                _unmeasured(t, seen["setup_unmeasured"])
+                return False
+            return _live(t)
+
+        def _probe_transition(stage, commentary_on, stage_keyed_on, reset_cooldown=True,
+                              from_comp=20.0, from_band=1, to_comp=42.0, to_band=2):
+            _toggle(t, HUM_SETTINGS, "humMechanicEnabled", True)
+            if reset_cooldown:
+                _toggle(t, HUM_SETTINGS, "commentaryEnabled", False)
+                _seat_band(t, from_comp, from_band)
+                _reply(t, "jawa/map_comp_set", comp="BiomeAttitude", member="lastCommentaryTick", value="-999999")
+            st = _reply(t, "jawa/cathedral_attitude_set_stage", stage=stage)
+            if not st.get("present"):
+                _unmeasured(t, "the map has no Cathedral attitude to read")
+                raise RowDone
+            if st.get("stage") is not None and int(st["stage"]) != stage:
+                raise ExpectationFailed("jawa/cathedral_attitude_set_stage(%d) read back stage %r" % (stage, st.get("stage")))
+            _toggle(t, HUM_SETTINGS, "stageKeyedCommentaryEnabled", stage_keyed_on)
+            _toggle(t, HUM_SETTINGS, "commentaryEnabled", commentary_on)
+            tb = int(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="lastCommentaryTick")["values"]["lastCommentaryTick"])
+            before = _msg_list(t)
+            _seat_band(t, to_comp, to_band)
+            ta = int(_reply(t, "jawa/map_comp_read", comp="BiomeAttitude", members="lastCommentaryTick")["values"]["lastCommentaryTick"])
+            after = _msg_list(t)
+            return tb, ta, _commentary_new_lines(before, after)
+
+        try:
+            if seen.get("on_cathedral") and t.session is not None:
+                r = t.bridge_call("jawa/map_comp_read", comp="BiomeAttitude", members="irritation,stage,lastCommentaryTick,standing")
+                if not isinstance(r, dict) or r.get("success") is False or not isinstance(r.get("values"), dict):
+                    seen["setup_unmeasured"] = "jawa/map_comp_read failed before commentary setup: %s" % str(r)[:160]
+                else:
+                    seen["attitude"] = dict(r["values"])
+                    seen["settings"] = {
+                        f: _raw(t, HUM_SETTINGS, "get", f).get("value")
+                        for f in ("humMechanicEnabled", "commentaryEnabled", "stageKeyedCommentaryEnabled")
+                    }
+                    sp = t.bridge_call("jawa/spawn_pawn", kindDef="Mech_Lifter",
+                                       x=seen["size"][0] // 2, z=seen["size"][1] // 2, faction="player", count=1)
+                    pawns = (sp or {}).get("pawns") if isinstance(sp, dict) else None
+                    if not isinstance(sp, dict) or sp.get("success") is False or not pawns or not isinstance(pawns[0], dict) or not pawns[0].get("id"):
+                        seen["setup_unmeasured"] = "jawa/spawn_pawn could not spawn a player Mech_Lifter: %s" % str(sp)[:160]
+                    else:
+                        seen["droid_id"] = pawns[0]["id"]
+
+            with t.component("commentary_off_stays_silent_on_band_transition", toggle="commentaryEnabled", independent=True):
+                if _ready(t):
+                    tb, ta, new = _probe_transition(stage=2, commentary_on=False, stage_keyed_on=True)
+                    hits = [m for m in new if m in all_lines]
+                    if ta != tb or hits:
+                        raise ExpectationFailed("commentaryEnabled off still fired commentary (lastCommentaryTick %d -> %d, lines=%r)"
+                                                % (tb, ta, hits))
+
+            with t.component("stage_keyed_off_uses_any_stage_pool", toggle="stageKeyedCommentaryEnabled", independent=True):
+                if _ready(t):
+                    tb, ta, new = _probe_transition(stage=2, commentary_on=True, stage_keyed_on=False)
+                    want = set(pools[(2, -1)])
+                    hits = [m for m in new if m in all_lines]
+                    if ta <= tb:
+                        raise ExpectationFailed("stageKeyedCommentaryEnabled off: band 1 -> 2 did not advance lastCommentaryTick (%d -> %d)"
+                                                % (tb, ta))
+                    if not hits or any(m not in want for m in hits):
+                        raise ExpectationFailed("stageKeyedCommentaryEnabled off at stage 2 emitted %r, expected any-stage band 2 pool %r"
+                                                % (hits, sorted(want)))
+
+            with t.component("stage_keyed_on_fires_each_stage_pool", toggle="stageKeyedCommentaryEnabled", independent=True):
+                if _ready(t):
+                    for stage in (0, 1, 2, 3):
+                        tb, ta, new = _probe_transition(stage=stage, commentary_on=True, stage_keyed_on=True)
+                        want = set(pools[(2, stage)])
+                        hits = [m for m in new if m in all_lines]
+                        if ta <= tb:
+                            raise ExpectationFailed("stageKeyedCommentaryEnabled on at stage %d: band 1 -> 2 did not advance lastCommentaryTick (%d -> %d)"
+                                                    % (stage, tb, ta))
+                        if not hits or any(m not in want for m in hits):
+                            raise ExpectationFailed("stageKeyedCommentaryEnabled on at stage %d emitted %r, expected stage %d band 2 pool"
+                                                    % (stage, hits, stage))
+
+            with t.component("commentary_cooldown_suppresses_immediate_repeat", toggle="commentaryEnabled", independent=True):
+                if _ready(t):
+                    tb1, ta1, new1 = _probe_transition(stage=2, commentary_on=True, stage_keyed_on=False,
+                                                       reset_cooldown=True, from_comp=20.0, from_band=1, to_comp=42.0, to_band=2)
+                    if ta1 <= tb1 or not any(m in all_lines for m in new1):
+                        _unmeasured(t, "baseline band 1 -> 2 did not fire before cooldown check (tick %d -> %d)" % (tb1, ta1))
+                        raise RowDone
+                    tb2, ta2, new2 = _probe_transition(stage=2, commentary_on=True, stage_keyed_on=False,
+                                                       reset_cooldown=False, to_comp=67.0, to_band=3)
+                    hits2 = [m for m in new2 if m in all_lines]
+                    if ta2 != tb2 or hits2:
+                        raise ExpectationFailed("immediate band 2 -> 3 inside 12h cooldown still fired commentary (tick %d -> %d, lines=%r)"
+                                                % (tb2, ta2, hits2))
+        finally:
+            if t.session is not None:
+                if seen.get("droid_id"):
+                    t.session.call("jawa/pawn_force_incapacitate", pawn=seen["droid_id"], action="vanish")
+                att = seen.get("attitude") or {}
+                if att.get("irritation") is not None:
+                    t.session.call("jawa/map_comp_set", comp="BiomeAttitude", member="irritation", value=str(att["irritation"]))
+                if att.get("lastCommentaryTick") is not None:
+                    t.session.call("jawa/map_comp_set", comp="BiomeAttitude", member="lastCommentaryTick", value=str(att["lastCommentaryTick"]))
+                if att.get("stage") is not None:
+                    t.session.call("jawa/cathedral_attitude_set_stage", stage=int(att["stage"]))
+                for field, old in (seen.get("settings") or {}).items():
+                    if old is not None:
+                        t.session.call("jawa/mod_settings_field", typeName=HUM_SETTINGS, action="set", field=field, value=str(old))
 
     return suite
 
