@@ -28,10 +28,13 @@ SETTING = 'router.reserve_work'
 REPO = HERE.parents[2]
 CLOSED = ('done', 'dropped', 'superseded')
 # The ticket lane's decisions that start nothing now, whatever route the router would give the ticket. A decision that
-# only waits for room (pool_full, slots_full, account_hold) stays ready work. 'reshape' and 'chain_stop' wait for a hand;
-# 'bundle_live' waits for its home's live bundle to end, 'bundle_hold' for a larger bundle.
+# only waits for room (pool_full, slots_full, account_hold, router_waits) stays ready work. 'reshape' and 'chain_stop'
+# wait for a hand; 'bundle_live' waits for its home's live bundle to end, 'bundle_hold' for a larger bundle;
+# 'waits_game' and 'judge_waits_game' wait for a free live game; 'pool_wait', 'provider_waits', 'no_cap',
+# 'handoff_park', and 'climb_tried' refuse the launch without consuming the expiring pool.
 LANE_REFUSES = ('blocked', 'held', 'stopped', 'system_wait', 'unseen', 'waiting', 'waits_on', 'handoff_wait',
-                'reshape', 'chain_stop', 'bundle_live', 'bundle_hold')
+                'handoff_park', 'reshape', 'chain_stop', 'bundle_live', 'bundle_hold',
+                'waits_game', 'judge_waits_game', 'pool_wait', 'provider_waits', 'no_cap', 'climb_tried')
 
 
 def state_path():

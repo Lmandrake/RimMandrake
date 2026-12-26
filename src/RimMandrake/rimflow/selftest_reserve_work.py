@@ -98,10 +98,15 @@ def t_a_ready_row_the_ticket_lane_refuses_does_not_block_reserve_work():
     for iid in ("HELD", "LAUNCH"):
         item=WR.model.Item(iid, 0); item.title="Ready work"; item.home={"home": "pipeline:test"}; items[iid]=item
     # "reshape" and "chain_stop" launch nothing until a hand acts; "bundle_live" waits for its home's live bundle to end
-    # and "bundle_hold" for a larger bundle, hours each; "pool_full" is ready work that waits for room.
-    for decision, blocks in (("held", False), ("handoff_wait", False), ("reshape", False), ("chain_stop", False),
-                             ("bundle_live", False), ("bundle_hold", False), ("pool_full", True), ("slots_full", True),
-                             ("launch", True)):
+    # and "bundle_hold" for a larger bundle, hours each; "waits_game" and "judge_waits_game" wait for a free live game;
+    # "pool_wait", "provider_waits", "no_cap", "handoff_park", and "climb_tried" start nothing on the expiring pool;
+    # "pool_full", "slots_full", "account_hold", "router_waits", and "launch" wait only for room or launch now.
+    for decision, blocks in (("held", False), ("handoff_wait", False), ("handoff_park", False), ("reshape", False),
+                             ("chain_stop", False), ("bundle_live", False), ("bundle_hold", False),
+                             ("waits_game", False), ("judge_waits_game", False), ("pool_wait", False),
+                             ("provider_waits", False), ("no_cap", False), ("climb_tried", False),
+                             ("pool_full", True), ("slots_full", True), ("account_hold", True),
+                             ("router_waits", True), ("launch", True)):
         iid="LAUNCH" if blocks else "HELD"
         lane={"items": {iid: {"decision": decision, "stage": "ready", "why": "the lane's reason"}}}
         with patch.object(WR.MW, "mods", return_value=set()), patch.object(WR.order_signals, "prose_text", return_value=""):

@@ -39,10 +39,10 @@ adds no trial runner, art workflow or second account policy.
   source revision is not filed again.
 - **burn_mode_starts_only_on_its_pool_after_ready_work.** Only an account
   whose fresh Burn Mode reading is `on`, with usable capacity, generates jobs. Normal ready work on that account
-  goes first; a ticket that the last Workshop tick (`list_dispatch.py`) refuses (`LANE_REFUSES`:
-  held, waiting (also for the live bundle of its home, or for a larger bundle), or launched only after a run
-  names the ticket with `rimflow shape <ID> --enter` or the Conductor lifts its stop with
-  `list_dispatch.py clear`) is not ready work.
+  goes first; a ticket that the last Workshop tick (`list_dispatch.py`) refuses (`LANE_REFUSES`) is not ready work.
+  Refused rows include held or waiting rows (also waiting for the live bundle of its home, a larger bundle, a free live
+  game, or a bridge pool or provider). Refused rows also include rows blocked by a missing spend cap, a climb conflict,
+  or a bundle handoff park, and rows that wait for `rimflow shape <ID> --enter` or `list_dispatch.py clear`.
   A ticket that waits only for room stays ready work. Existing reserve offers
   park when Burn Mode ends, `router.reserve_work` has `enabled` false, `router.binds`
   is off, or normal work can use the same account. Routing checks the account again
