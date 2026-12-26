@@ -1,0 +1,10 @@
+{
+  "test": "infrastructure/stevedesktop/selftest_steve_worker_attest_enomem.py",
+  "seconds": 15,
+  "inputs": [
+    "infrastructure/stevedesktop/worker.py",
+    "infrastructure/stevedesktop/deploy_memo.py",
+    "infrastructure/stevedesktop/selftest_steve_worker_attest_enomem.py"
+  ],
+  "_why": "HARNESS_REPAIR_CAUSE_78CDF8FD: verify worker sha256_file, Attempt.attest, and deploy_memo retry transient drvfs ENOMEM without silent truncation and fail closed when exhausted"
+}

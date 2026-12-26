@@ -15,13 +15,56 @@ file in the game folder written, added or removed by anyone (the game, a hand ed
 job deploys and attests exactly as before. The companion DLL check is not memoised (it is cheap and has its own verdict).
 Off unless TESTQ_DEPLOY_MEMO=1 or the lane's TESTQ_HOME has a deploy_memo.on file; TESTQ_DEPLOY_MEMO=0, or neither, behaves as the code did before this module.
 """
+import errno
 import hashlib
 import json
 import os
+import stat
 import subprocess
+import time
 
 DEPLOY_TOOL = "src/RimMandrake/Utils/deploy_custom_mods.py"
 DEPLOY_HOLD = "src/DEPLOY_HOLD.txt"
+# HARNESS_REPAIR_CAUSE_78CDF8FD: WSL2 9p drvfs transient ENOMEM schedule (matches worker.ENOMEM_WAITS / deploy_listing).
+ENOMEM_WAITS = (0.5, 1, 2, 4, 8)
+
+
+def _retry_enomem(fn, *args, **kwargs):
+    """Run one drvfs file/directory operation, waiting out transient ENOMEM; persistent ENOMEM or other errors raise."""
+    for wait in ENOMEM_WAITS + (None,):
+        try:
+            return fn(*args, **kwargs)
+        except OSError as e:
+            if e.errno != errno.ENOMEM or wait is None:
+                raise
+            time.sleep(wait)
+
+
+def _scandir_list(path):
+    with os.scandir(path) as it:
+        return list(it)
+
+
+def _walk_topdown(root):
+    """Top-down walk matching os.walk(root) sorted order, retrying transient drvfs ENOMEM; raises on persistent error."""
+    stack = [root]
+    while stack:
+        dp = stack.pop()
+        entries = _retry_enomem(_scandir_list, dp)
+        dn, recurse, fn = [], [], []
+        for e in entries:
+            if _retry_enomem(e.is_dir):
+                dn.append(e.name)
+                if not _retry_enomem(e.is_symlink):
+                    recurse.append(e.name)
+            else:
+                fn.append(e.name)
+        dn.sort()
+        recurse.sort()
+        fn.sort()
+        yield dp, dn, fn
+        for name in reversed(recurse):
+            stack.append(os.path.join(dp, name))
 
 
 def enabled(env=None, home=None):
@@ -30,7 +73,12 @@ def enabled(env=None, home=None):
     v = (os.environ if env is None else env).get("TESTQ_DEPLOY_MEMO")
     if v in ("0", "1"):
         return v == "1"
-    return bool(home) and os.path.isfile(os.path.join(home, "deploy_memo.on"))
+    if not home:
+        return False
+    try:
+        return stat.S_ISREG(_retry_enomem(os.stat, os.path.join(home, "deploy_memo.on")).st_mode)
+    except OSError:
+        return False
 
 
 def _git(clone, *a):
@@ -82,40 +130,51 @@ def key_for(S, clone, sha, mods, src_root):
 
 
 def game_sig(mods_dir, names):
-    """-> sha256 over (rel path, size, mtime_ns) of every file under each mod folder; None when a folder is absent."""
+    """-> sha256 over (rel path, size, mtime_ns) of every file under each mod folder; None when a folder is absent
+    or any directory/file cannot be read after ENOMEM retries (never returns a partial-tree signature)."""
     h = hashlib.sha256()
     for m in sorted(names):
         root = os.path.join(mods_dir, m)
-        if not os.path.isdir(root):
+        try:
+            st_root = _retry_enomem(os.stat, root)
+        except OSError:
+            return None
+        if not stat.S_ISDIR(st_root.st_mode):
             return None
         h.update(b"\0mod\0" + m.encode())
-        for dp, dn, fn in os.walk(root):
-            dn.sort()
-            for f in sorted(fn):
-                full = os.path.join(dp, f)
-                try:
-                    st = os.stat(full)
-                except OSError:
-                    return None
-                h.update(("%s\0%d\0%d\n" % (os.path.relpath(full, root).replace(os.sep, "/"), st.st_size,
-                                            st.st_mtime_ns)).encode())
+        try:
+            for dp, _dn, fn in _walk_topdown(root):
+                for f in fn:
+                    full = os.path.join(dp, f)
+                    st = _retry_enomem(os.stat, full)
+                    h.update(("%s\0%d\0%d\n" % (os.path.relpath(full, root).replace(os.sep, "/"), st.st_size,
+                                                st.st_mtime_ns)).encode())
+        except OSError:
+            return None
     return h.hexdigest()
 
 
 def load(path):
+    def _read():
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
     try:
-        with open(path) as fh:
-            m = json.load(fh)
+        m = _retry_enomem(_read)
         return m if isinstance(m, dict) else None
     except (OSError, ValueError):
         return None
 
 
 def save(path, key, sig, dep_mods, job_id=None):
+    payload = json.dumps({"key": key, "sig": sig, "mods": dep_mods, "job": job_id})
     tmp = path + ".tmp"
-    with open(tmp, "w") as fh:
-        json.dump({"key": key, "sig": sig, "mods": dep_mods, "job": job_id}, fh)
-    os.replace(tmp, path)
+
+    def _write():
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+        os.replace(tmp, path)
+
+    _retry_enomem(_write)
 
 
 def lookup(path, key, sig):

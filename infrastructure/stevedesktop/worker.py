@@ -63,6 +63,7 @@ command strings; RUN gets the modcheck arguments appended) and the bridge client
 pull with TESTQ_SKIP_PULL=1, and may set TESTQ_SHEET_DIR, TESTQ_MODS_DIR, TESTQ_RUN_TIMEOUT_S and TESTQ_NO_SYSTEMD=1.
 """
 import argparse
+import errno
 import fcntl
 import glob
 import hashlib
@@ -73,6 +74,7 @@ import re
 import shlex
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import threading
@@ -278,10 +280,83 @@ def write_text(path, text):
     os.replace(tmp, path)
 
 
+# HARNESS_REPAIR_CAUSE_78CDF8FD: WSL2 9p drvfs (/mnt/c, /mnt/d) transiently refuses order-4 buffer allocations with
+# errno.ENOMEM under load (same schedule and unbuffered 16 KiB chunk as deploy_custom_mods._read_retry / deploy_listing).
+ENOMEM_WAITS = (0.5, 1, 2, 4, 8)
+SHA256_CHUNK = 1 << 14
+
+
+def _retry_enomem(fn, *args, **kwargs):
+    """Run one drvfs file/directory operation, waiting out transient ENOMEM; persistent ENOMEM or other errors raise."""
+    for wait in ENOMEM_WAITS + (None,):
+        try:
+            return fn(*args, **kwargs)
+        except OSError as e:
+            if e.errno != errno.ENOMEM or wait is None:
+                raise
+            time.sleep(wait)
+
+
+def _scandir_list(path):
+    with os.scandir(path) as it:
+        return list(it)
+
+
+def _is_file_retry(path):
+    """Regular file check that retries transient drvfs ENOMEM and fails closed if ENOMEM persists."""
+    try:
+        return stat.S_ISREG(_retry_enomem(os.stat, path).st_mode)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+
+
+def _walk_files(root):
+    """All non-hidden regular files under `root` in sorted order, retrying transient drvfs ENOMEM.
+
+    A missing root returns []; persistent ENOMEM or other unreadable directories raise instead of silently
+    truncating the tree (unlike glob.glob and os.path.isfile, which swallow OSError)."""
+    try:
+        st = _retry_enomem(os.stat, root)
+    except (FileNotFoundError, NotADirectoryError):
+        return []
+    if not stat.S_ISDIR(st.st_mode):
+        return []
+    files = []
+    stack = [(root, frozenset(((st.st_dev, st.st_ino),)))]
+    while stack:
+        d, seen = stack.pop()
+        for e in _retry_enomem(_scandir_list, d):
+            if e.name.startswith("."):
+                continue
+            try:
+                is_dir = _retry_enomem(e.is_dir, follow_symlinks=True)
+            except FileNotFoundError:
+                continue
+            if is_dir:
+                try:
+                    dst = _retry_enomem(e.stat, follow_symlinks=True)
+                except FileNotFoundError:
+                    continue
+                ident = (dst.st_dev, dst.st_ino)
+                if ident not in seen:
+                    stack.append((e.path, seen | {ident}))
+                continue
+            try:
+                is_file = _retry_enomem(e.is_file, follow_symlinks=True)
+            except FileNotFoundError:
+                continue
+            if is_file:
+                files.append(e.path)
+    return sorted(files)
+
+
 def sha256_file(path):
     h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
+    with _retry_enomem(lambda: open(path, "rb", buffering=0)) as f:
+        while True:
+            block = _retry_enomem(f.read, SHA256_CHUNK)
+            if not block:
+                break
             h.update(block)
     return h.hexdigest()
 
@@ -1837,10 +1912,8 @@ class Attempt:
             m = folded.get(m, m)                   # a folded source is deployed as its composed target
             root = os.path.join(mods_dir, m)
             dll, defs, n = hashlib.sha256(), hashlib.sha256(), 0
-            for f in sorted(glob.glob(os.path.join(root, "**", "*"), recursive=True)):
+            for f in _walk_files(root):
                 rel = os.path.relpath(f, root).replace(os.sep, "/")
-                if not os.path.isfile(f):
-                    continue
                 n += 1
                 if f.endswith(".dll"):
                     dll.update(rel.encode() + b"\0" + sha256_file(f).encode())
@@ -1852,7 +1925,7 @@ class Attempt:
         else:
             self.memo_save(dep["mods"])
         mc = os.path.join(os.environ.get("RM_GAME_USERDATA", ""), "Config", "ModsConfig.xml")
-        dep["modsconfig_sha256_prerun"] = sha256_file(mc) if os.path.isfile(mc) else None
+        dep["modsconfig_sha256_prerun"] = sha256_file(mc) if _is_file_retry(mc) else None
         self.res["deployed"] = dep
         return True
 
