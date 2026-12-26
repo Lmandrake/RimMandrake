@@ -104,5 +104,8 @@ grain), worst chain 0, touched 0. The zeros are not blind: each plant reads its 
   sweep reports it as an error case.
 - **root_removed_when_an_importer_exits.** A process that imports the sweep and never calls `main()` leaves no
   `tick_sweep_*` folder in the temp dir when it exits.
+- **sweep_isolates_data_root_and_reservations.** Importing and running the sweep with `RM_DATA_ROOT` unset,
+  `RM_PATHS_CACHE=""` and a caller `RIMFLOW_DRIVER_LOCK` sets `RM_DATA_ROOT` inside the sweep's temp folder,
+  leaves the caller's reservation file untouched, and finishes with zero world calls.
 - **sweep_is_deterministic.** The same regime twice gives the same events and cases.
 - **shipped_tick_sweeps_clean.** The quick grid over the shipped code reads no STUCK case and touches nothing.

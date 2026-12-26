@@ -83,6 +83,61 @@ if not rmpaths.IS_WIN:
                     os.environ[k] = v
         check("posix: a drive-form AGENT_STORAGE_ROOT reaches the helper as /mnt/<d>",
               got == "/mnt/d/ClaudeWork/rimmandrake", got)
+
+    # Split Lodestar installs keep machines.md in a separate data root (LODESTAR_DATA_ROOT or
+    # ~/.config/lodestar/data-root, overridable via LODESTAR_DATA_ROOT_POINTER) rather than ~/dev/Lodestar.
+    # _cache_key() must follow that data root so rmpaths hits its ext4 cache instead of spawning agent_storage.py.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="rmpaths-cache-") as td:
+        code_dir = os.path.join(td, "Lodestar")
+        data_dir = os.path.join(td, "private-lodestar")
+        os.makedirs(code_dir)
+        os.makedirs(data_dir)
+        machines = os.path.join(data_dir, "machines.md")
+        with open(machines, "w", encoding="utf-8") as fh:
+            fh.write("| Key | Storage |\n")
+        pointer = os.path.join(td, "data-root")
+        with open(pointer, "w", encoding="utf-8") as fh:
+            fh.write("# split store\n%s\n" % data_dir)
+        calls = os.path.join(td, "helper-calls.log")
+        helper = os.path.join(td, "agent_storage.py")
+        target_root = os.path.join(td, "rimmandrake-root")
+        with open(helper, "w", encoding="utf-8") as fh:
+            fh.write(
+                "with open(%r, 'a', encoding='utf-8') as f: f.write('1\\n')\n"
+                "print(%r)\n" % (calls, target_root)
+            )
+        cache = os.path.join(td, "rmpaths_root.json")
+        with patch.object(rmpaths, "AGENT_STORAGE", helper), patch.dict(os.environ, {
+            rmpaths.CACHE_ENV: cache,
+            "LODESTAR_DATA_ROOT_POINTER": pointer,
+        }):
+            os.environ.pop("LODESTAR_ROOT", None)
+            os.environ.pop("LODESTAR_DATA_ROOT", None)
+            got1 = resolve("", "")
+            got2 = resolve("", "")
+            count_pointer = len(open(calls, encoding="utf-8").read().splitlines()) if os.path.exists(calls) else 0
+            check("posix: cache hits via LODESTAR_DATA_ROOT_POINTER for split Lodestar data root",
+                  got1 == target_root and got2 == target_root and count_pointer == 1,
+                  "got=(%r, %r) calls=%d key=%r" % (got1, got2, count_pointer, rmpaths._cache_key()))
+            with open(machines, "a", encoding="utf-8") as fh:
+                fh.write("| archmagi | /mnt/d/ClaudeWork |\n")
+            got3 = resolve("", "")
+            count_edit = len(open(calls, encoding="utf-8").read().splitlines())
+            check("posix: editing split machines.md invalidates cache",
+                  got3 == target_root and count_edit == 2,
+                  "got=%r calls=%d" % (got3, count_edit))
+            os.environ["LODESTAR_ROOT"] = code_dir
+            os.environ["LODESTAR_DATA_ROOT"] = data_dir
+            os.environ.pop("LODESTAR_DATA_ROOT_POINTER", None)
+            got4 = resolve("", "")
+            count_env = len(open(calls, encoding="utf-8").read().splitlines())
+            check("posix: LODESTAR_DATA_ROOT reuses the same cache key as the pointer to that data root",
+                  got4 == target_root and count_env == 2,
+                  "got=%r calls=%d" % (got4, count_env))
+            os.environ.pop("LODESTAR_DATA_ROOT", None)
+            check("posix: explicit LODESTAR_ROOT without machines.md ignores pointer and does not cache",
+                  rmpaths._cache_key() is None, repr(rmpaths._cache_key()))
 rmpaths._resolve.cache_clear()
 
 # Windows python with both names emptied by the shell (live 2026-12-11, Archmagi: .claude/settings.json's WSLENV names

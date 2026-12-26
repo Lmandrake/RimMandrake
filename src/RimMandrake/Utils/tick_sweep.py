@@ -38,7 +38,7 @@ RIMFLOW = HERE.parent / "rimflow"
 ROOT = Path(tempfile.mkdtemp(prefix="tick_sweep_"))
 atexit.register(shutil.rmtree, ROOT, ignore_errors=True)    # an importer that never calls main() too
 # the scratch world, set before the tick's code is imported (several modules read their folders at import)
-_ENV = {"RM_MATURATION_DISPATCH_DIR": "state", "RM_WORK_BUNDLE_DIR": "state/work_bundle",
+_ENV = {"RM_DATA_ROOT": "data", "RM_MATURATION_DISPATCH_DIR": "state", "RM_WORK_BUNDLE_DIR": "state/work_bundle",
         "RM_CONTROL_DB": "control.db", "RM_DISPATCHER_STATE": "dispatcher",
         "RM_REFUSAL_DIR": "refusals", "RM_OPS_WATCH_DIR": "ops_watch", "RM_JUDGE_CALIBRATION": "no_calibration.json",
         "RM_OWNER_HOLD_FILE": "owner_hold.json", "MATURATION_BRIEF_DIR": "briefs", "RM_LIST_DISPATCH_DIR": "list_dispatch",
@@ -366,6 +366,7 @@ def stand_ins(w):
         "repair_launch": lambda *a, **k: (0, "repaired in place (sweep)", None),
         "bridge": lambda purpose, game=None: (False, "both games are taken by another lane (sweep)") if w.bridge_busy(
             w.t) else (True, "free"),
+        "reservations": lambda games: {},
         "hands": {"lane_units": lambda: set(), "caused_by": lambda ids: set(), "events": lambda: [],
                   "known": lambda: set(filed)},
         "rescue": {}, "shortfall": {},

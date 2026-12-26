@@ -139,16 +139,42 @@ def _cache_file() -> str:
         os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "rimmandrake", "rmpaths_root.json")
 
 
+def _read_pointer(path: str) -> str:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip()
+                if line and not line.startswith("#"):
+                    return os.path.abspath(os.path.expanduser(line))
+    except OSError:
+        return ""
+    return ""
+
+
+def _lodestar_data_root() -> str:
+    """Match Lodestar's bin/lib/paths.py:data_root() so _cache_key() finds machines.md on split installs."""
+    env_root = (os.environ.get("LODESTAR_DATA_ROOT") or "").strip()
+    if env_root:
+        return os.path.abspath(os.path.expanduser(env_root))
+    lodestar = os.environ.get("LODESTAR_ROOT") or os.path.expanduser("~/dev/Lodestar")
+    pointer = (os.environ.get("LODESTAR_DATA_ROOT_POINTER") or "").strip()
+    if pointer:
+        return _read_pointer(os.path.expanduser(pointer)) or lodestar
+    if os.environ.get("LODESTAR_ROOT"):
+        return lodestar
+    return _read_pointer(os.path.expanduser("~/.config/lodestar/data-root")) or lodestar
+
+
 def _cache_key():
     import socket
-    lodestar = os.environ.get("LODESTAR_ROOT") or os.path.expanduser("~/dev/Lodestar")
+    data_root = _lodestar_data_root()
     try:
-        st = os.stat(os.path.join(lodestar, "machines.md"))
+        st = os.stat(os.path.join(data_root, "machines.md"))
         md = [st.st_size, st.st_mtime_ns]
     except OSError:
         return None                                    # nothing to key on: never cache
     return [socket.gethostname(), os.environ.get(LODESTAR_ENV, ""), os.environ.get("LODESTAR_MACHINE", ""),
-            lodestar, AGENT_STORAGE, md]
+            data_root, AGENT_STORAGE, md]
 
 
 def _cache_read(key):

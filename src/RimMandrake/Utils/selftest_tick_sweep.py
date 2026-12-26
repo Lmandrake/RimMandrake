@@ -9,6 +9,8 @@ clean over the quick grid.
                                                                   fault: every one must FAIL (exit 0 when all do)
 """
 import contextlib
+import json
+import os
 import shutil
 import socket
 import subprocess
@@ -154,6 +156,38 @@ def t_root_removed_when_an_importer_exits():
           "rc %s, root %s exists %s %s" % (child.returncode, root, root.exists() if root else None, child.stderr[-300:]))
 
 
+def t_sweep_isolates_data_root_and_reservations():
+    # With RM_DATA_ROOT unset, rmpaths's cache disabled, and a caller RIMFLOW_DRIVER_LOCK reservation present,
+    # importing and running tick_sweep must stay inside its own temp folder (never spawning agent_storage.py)
+    # and leave the caller's reservation untouched.
+    allowed = {"subprocess.Popen", "_posixsubprocess.fork_exec", "os.posix_spawn", "os.fork", "os.exec"}
+    held = TS.WORLD_EVENTS & allowed
+    TS.WORLD_EVENTS.difference_update(held)
+    caller_lock = TS.ROOT / "caller_driver_lock.json"
+    caller_res = Path(str(caller_lock) + ".reserved")
+    caller_res.write_text(json.dumps({"mod": "CallerMod", "at": TS.T0 - 7200, "until": TS.T0 - 3600}), encoding="utf-8")
+    env = dict(os.environ, RM_PATHS_CACHE="", RIMFLOW_DRIVER_LOCK=str(caller_lock))
+    env.pop("RM_DATA_ROOT", None)
+    probe = (
+        "import os, sys; sys.path.insert(0, sys.argv[1]); import tick_sweep as TS\n"
+        "root = os.environ.get('RM_DATA_ROOT', '')\n"
+        "assert root and os.path.commonpath([root, str(TS.ROOT)]) == str(TS.ROOT), (root, str(TS.ROOT))\n"
+        "out = TS.sweep([TS.regime('stale', 'calm', 0, hours=1)])\n"
+        "assert out['touched'] == 0 and out['stuck'] == 0, (out['touched'], out['stuck'])\n"
+        "print('ISOLATED', root)\n"
+    )
+    try:
+        child = subprocess.run([sys.executable, "-c", probe, str(HERE)], env=env,
+                               capture_output=True, text=True, timeout=time_budget.CALL_S)
+    finally:
+        TS.WORLD_EVENTS.update(held)
+    res_kept = caller_res.exists()
+    caller_res.unlink(missing_ok=True)
+    check("sweep_isolates_data_root_and_reservations: cold cache and caller driver lock touch nothing",
+          child.returncode == 0 and "ISOLATED " in child.stdout and res_kept,
+          "rc %s res_kept=%s %s" % (child.returncode, res_kept, (child.stdout + child.stderr)[-400:]))
+
+
 def t_sweep_is_deterministic():
     a, b = run("mixed.lane_refuses_1h.0", None), run("mixed.lane_refuses_1h.0", None)
     ea, eb = a["results"][0]["events"], b["results"][0]["events"]
@@ -275,7 +309,8 @@ def main(argv):
                   t_refused_load_counted_as_visit_failure_found,
                   t_deploy_given_to_a_steward_that_may_not_stop_the_game_found,
                   t_road_back_hold_read_blocked_with_games_free_found, t_relaunch_loop_that_never_leaves_found,
-                  t_swallowed_exception_found, t_root_removed_when_an_importer_exits, t_sweep_is_deterministic,
+                  t_swallowed_exception_found, t_root_removed_when_an_importer_exits,
+                  t_sweep_isolates_data_root_and_reservations, t_sweep_is_deterministic,
                   t_shipped_tick_sweeps_clean):
             try:
                 t()
