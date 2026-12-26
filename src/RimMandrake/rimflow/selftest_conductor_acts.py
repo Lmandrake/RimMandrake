@@ -30,9 +30,11 @@ def t_four_acts_refused():
     check(ok, "the Conductor window may resume faction work after the owner lifted the hold")
     for act in sorted(expected):
         ok, txt = CA.check(act, WHY + " " + MINDFUL_WHY, env=WINDOW)
-        check(not ok and "stays his" in txt, "the Conductor window is refused the kept act %r" % act)
-        ok, _ = CA.is_conductor_event(_event(), act=act)
-        check(not ok, "a recorded Conductor act never stands for the kept act %r" % act)
+        check(not ok and "stays his" in txt and "replacing art I kept" in txt and '(owner 2026-11-19: "")' not in txt,
+              "the Conductor window is refused the kept act %r with his quoted words (%r)" % (act, txt))
+        ok, ev_txt = CA.is_conductor_event(_event(), act=act)
+        check(not ok and "replacing art I kept" in ev_txt and '(owner 2026-11-19: "")' not in ev_txt,
+              "a recorded Conductor act never stands for the kept act %r (%r)" % (act, ev_txt))
 
 
 def t_only_the_window():
@@ -68,7 +70,9 @@ def t_why_states_act_and_reason():
 
 
 def t_mindful_names_loss_and_undo():
-    for act in CA.MINDFUL:
+    expected = {"owner bridge hold", "account order", "work not ours", "loosen a bar"}
+    check(set(CA.MINDFUL) == expected, "the mindful acts match the boundary page")
+    for act in sorted(expected):
         ok, _ = CA.check(act, WHY, env=WINDOW)
         check(not ok, "%r is refused without lost: and undo:" % act)
         ok, _ = CA.check(act, "x y z w; lost: it; undo: redo", env=WINDOW)
@@ -181,7 +185,11 @@ def t_bridge_cut_only_mindful():
           "the Conductor window's mindful cut releases his fresh hold (%s)" % out.strip()[-120:])
     import json
     with open(os.path.join(T, "events", "OWNER.jsonl"), encoding="utf-8") as fh:
-        last_ev = [json.loads(ln) for ln in fh if ln.strip()][-1]
+        evs = [json.loads(ln) for ln in fh if ln.strip()]
+    take_ev, last_ev = evs[-2], evs[-1]
+    check(take_ev.get("event") == "bridge" and take_ev.get("state") == "taken"
+          and str(take_ev.get("override") or "").startswith("the Conductor cut his OWNER hold"),
+          "the Conductor window's mindful take records its override (%r)" % take_ev.get("override"))
     check(last_ev.get("event") == "bridge" and last_ev.get("state") == "released"
           and str(last_ev.get("override") or "").startswith("the Conductor cut his OWNER hold"),
           "the Conductor window's mindful release records its override (%r)" % last_ev.get("override"))

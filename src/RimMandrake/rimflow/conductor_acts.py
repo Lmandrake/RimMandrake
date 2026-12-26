@@ -98,7 +98,7 @@ def kept_refusal(act):
     """-> the refusal text when act is one of his four, else None."""
     a = str(act or "").strip().lower()
     if a in KEPT:
-        day, words = KEPT_WORDS.get(a, ("2026-11-19", HIS_WORDS.split(".")[0]))
+        day, words = KEPT_WORDS.get(a, ("2026-11-19", re.split(r"(?<!\.)\.\s+", HIS_WORDS, maxsplit=1)[0]))
         return ("refused: %s stays his (owner %s: \"%s\"); no Conductor act, --why or --per-ruling does it"
                 % (KEPT[a], day, words))
     return None
