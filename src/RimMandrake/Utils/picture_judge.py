@@ -144,7 +144,8 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
     import job_title as JT
     import judge_beside
     import time_budget
-    from agy_transport import agy_args, local_agy, parse_reply, prompt_file_instruction, prompt_fits
+    from agy_transport import (agy_args, command_env, local_agy, parse_reply, prompt_file_instruction, prompt_fits,
+                               remote_command_env)
     names = room_names(images)
     model = model or GL.DEFAULT_MODEL
     # the title names the pictures, never `name`: a caller's job name can say what a blind judge must not know
@@ -157,7 +158,7 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
         with tempfile.TemporaryDirectory(prefix="rm-picture-judge-") as room:
             for p, f in zip(images, names):
                 Path(room, f).write_bytes(Path(p).read_bytes())
-            result = runner([exe, *agy_args(text, model, folder=room)], cwd=room, env=env, stdin=subprocess.DEVNULL,
+            result = runner([exe, *agy_args(text, model, folder=room)], cwd=room, env=command_env(env), stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, timeout=time_budget.JUDGE_S)
     else:
         host = FG.agy_host()
@@ -172,8 +173,8 @@ def ask_gemini(prompt, images, *, name, model=None, schema=None, runner=subproce
                 _add(t, PROMPT_FILE, text.encode("utf-8"))
         said = prompt_file_instruction(room + "/" + PROMPT_FILE, text) if spill else text
         script = ('d=%s; mkdir -m 700 "$d" || exit 97; trap \'rm -rf "$d"\' EXIT; cd "$d" && tar xf - && '
-                  'AUGUR_JOB_NAME=%s PATH="$HOME/.local/bin:$PATH" agy %s'
-                  % (shlex.quote(room), shlex.quote(env["AUGUR_JOB_NAME"]),
+                  'AUGUR_JOB_NAME=%s PATH="$HOME/.local/bin:$PATH" %s agy %s'
+                  % (shlex.quote(room), shlex.quote(env["AUGUR_JOB_NAME"]), remote_command_env(FG.agy_clone()),
                      " ".join(shlex.quote(a) for a in agy_args(said, model))))
         r = runner(_ssh(host, script), input=tar.getvalue(), capture_output=True, timeout=time_budget.JUDGE_S)
         result = subprocess.CompletedProcess(r.args, r.returncode, _text(r.stdout), _text(r.stderr))

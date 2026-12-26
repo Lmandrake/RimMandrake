@@ -741,7 +741,7 @@ def run(clone, prompt, model, job, effect, *, effort=None, runner=subprocess.run
                 "--dangerously-skip-permissions"]
         try:
             result = runner(argv, cwd=clone, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                            timeout=RUN_HANG_S)
+                            timeout=RUN_HANG_S, env=AT.command_env())
         except (OSError, subprocess.SubprocessError) as exc:
             force = "missing_program" if isinstance(exc, FileNotFoundError) else None
             msg = "agy program not found" if isinstance(exc, FileNotFoundError) else str(exc)

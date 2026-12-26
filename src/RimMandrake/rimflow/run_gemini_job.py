@@ -124,7 +124,7 @@ def run_rounds(job, clone, model):
                 rc = subprocess.run([AGY, "--print", AT.prompt_argument(prompt, job), "--model", model,
                                      "--dangerously-skip-permissions"],
                                     cwd=clone, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
-                                    timeout=remaining).returncode
+                                    timeout=remaining, env=AT.command_env()).returncode
             except subprocess.TimeoutExpired:
                 return rnd, "timed out: whole-job hang guard"
         after = count_lines(progress)

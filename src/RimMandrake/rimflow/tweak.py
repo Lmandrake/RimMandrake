@@ -865,6 +865,8 @@ def provider_read(provider, packet):
         if provider == "gemini":
             import job_title as JT
             import role_models as RM
+            from agy_transport import command_env
+            env = command_env()
             argv = ["agy", "--print", JT.titled(prompt_text, "Tweak review", "blind read of one changed patch"),
                     "--model", RM.model("gemini-lane"), "--mode", "plan", "--sandbox"]
             prompt = None

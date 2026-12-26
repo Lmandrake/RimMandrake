@@ -188,8 +188,10 @@ def _call_provider(provider, cal, out_path, model=None, runner=subprocess.run, c
         else:
             return 2, "", "unknown provider %r" % provider, "", model
         cmd_text = " ".join(cmd if provider == "codex" else [cmd[0], "<prompt>", *cmd[3:]])
+        env = agy_transport.command_env() if provider == "gemini" else None
         try:
-            p = runner(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=CONSULT_S + 30)
+            p = runner(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                       timeout=CONSULT_S + 30)
         except (OSError, subprocess.SubprocessError) as exc:
             return 22, "", "%s: %s" % (type(exc).__name__, exc), cmd_text, use_model
     if p.returncode != 0:

@@ -43,7 +43,8 @@ def reader_model():
     return (os.environ.get("FRESH_READER_GEMINI_MODEL") or "").strip() or GL.DEFAULT_MODEL
 
 
-from agy_transport import PROMPT_FILE, agy_args, local_agy, prompt_file_instruction, prompt_fits
+from agy_transport import (PROMPT_FILE, agy_args, command_env, local_agy, prompt_file_instruction, prompt_fits,
+                           remote_command_env)
 # A resumed agy conversation runs its commands in the directory where it began, and fails when that directory is gone
 # (measured on Archmagi 2026-12-19: "Command failed to run: /tmp/rmtest-A: no such directory" until the path existed
 # again; a repair of 9f98120f9d82 ended so, RIMMANDRAKE_FIX_GEMINI_REPAIR_RESUME_LOST_ITS_ROOM). So the read's room has
@@ -159,7 +160,7 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
         store.mkdir(mode=0o700, parents=True, exist_ok=True)
         with _room(room_path(store, digest)) as room:
             Path(room, PACKET_FILE).write_text(body, encoding="utf-8")
-            result = run_agy(runner, [exe, *agy_args(prompt, model)], "Gemini reader (agy)", cwd=room, env=env,
+            result = run_agy(runner, [exe, *agy_args(prompt, model)], "Gemini reader (agy)", cwd=room, env=command_env(env),
                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=time_budget.JUDGE_S)
     else:
         host = carried or agy_host()
@@ -167,7 +168,8 @@ def read_with_gemini(store, packet, *, brief=None, name=None, model=None, runner
             raise CouldNotLook("no agy here and no host that holds it (set RM_FRESH_READER_AGY_HOST to its ssh target)")
         # the room starts empty (a blind read), and goes when the read ends
         script = ('d=%s; rm -rf "$d" && mkdir -m 700 "$d" || exit 97; trap \'rm -rf "$d"\' EXIT; cd "$d" && cat > %s && '
-                  'PATH="$HOME/.local/bin:$PATH" agy %s' % (shlex.quote(room_path(room_base(host), digest)), PACKET_FILE,
+                  'PATH="$HOME/.local/bin:$PATH" %s agy %s' % (shlex.quote(room_path(room_base(host), digest)), PACKET_FILE,
+                                                            remote_command_env(agy_clone()),
                                                             " ".join(shlex.quote(a) for a in agy_args(prompt, model))))
         result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
                          "Gemini reader (agy over ssh to %s)" % host, input=body, capture_output=True, text=True,
@@ -188,7 +190,7 @@ src=%(src)s; url=$(git -C "$src" remote get-url origin) || exit 98
 key=$(git -C "$src" config core.sshCommand)
 git clone -q --shared --no-checkout "$src" "$d/r" && cd "$d/r" && git remote set-url origin "$url" \
   && { [ -z "$key" ] || git config core.sshCommand "$key"; } && git fetch -q origin main && git checkout -q %(sha)s || exit 99
-%(spill)sPATH="$HOME/.local/bin:$PATH" agy %(args)s > "$d/reply.json" 2> "$d/err.txt"; rc=$?
+%(spill)sPATH="$HOME/.local/bin:$PATH" %(env)s agy %(args)s > "$d/reply.json" 2> "$d/err.txt"; rc=$?
 git add -A >/dev/null 2>&1
 printf '\n===REPLY===\n'; cat "$d/reply.json"; printf '\n===ERR===\n'; cat "$d/err.txt"; printf '\n===RC %%s===\n===PATCH===\n' "$rc"
 git diff --cached --binary %(sha)s
@@ -326,6 +328,7 @@ def patch_back(root, store, record, findings, sha, stops, runner=subprocess.run)
         prompt = prompt_file_instruction(room + "/" + PROMPT_FILE if room else "../" + PROMPT_FILE, prompt)
     args = " ".join(shlex.quote(a) for a in agy_args(prompt, model, resume=record["session"]))
     script = REMOTE_REPAIR % {"src": shlex.quote(agy_clone()), "sha": shlex.quote(sha), "args": args, "spill": spill,
+                              "env": remote_command_env(agy_clone()),
                               "room": shlex.quote(room) if room else "$(mktemp -d)"}
     result = run_agy(runner, ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host, script],
                      "Gemini repair (agy over ssh to %s)" % host, capture_output=True, text=True,
@@ -370,7 +373,8 @@ def repair_with_gemini(root, store, records, hand=None, runner=subprocess.run):
     with tempfile.TemporaryDirectory(prefix="gemini-repair-") as folder, \
             (_room(room) if room else contextlib.nullcontext()):   # the conversation's commands run in the read's room
         result = run_agy(runner, [exe, *agy_args(prompt, model, resume=record["session"], folder=folder)],
-                         "Gemini repair (agy)", cwd=str(root), env=env, stdin=subprocess.DEVNULL,
+                         "Gemini repair (agy)", cwd=str(root), env=command_env(env),
+                         stdin=subprocess.DEVNULL,
                          capture_output=True, text=True, timeout=time_budget.PUBLISH_S)
     session, answer = parse_reply(result, "Gemini repair (agy)")
     return beside.finish_repair(root, branch, head, record, session, contract_lines(answer))

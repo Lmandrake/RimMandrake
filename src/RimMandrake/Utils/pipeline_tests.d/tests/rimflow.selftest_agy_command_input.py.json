@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_agy_command_input.py",
+  "seconds": 7,
+  "inputs": [
+    "src/RimMandrake/rimflow/agy_transport.py",
+    "src/RimMandrake/rimflow/no_command_input/bashenv.sh",
+    "src/RimMandrake/rimflow/no_command_input/.zshenv",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/run_gemini_job.py",
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/judge_provider.py",
+    "src/RimMandrake/Utils/picture_judge.py",
+    "src/RimMandrake/rimflow/fresh_read_gemini.py",
+    "src/RimMandrake/rimflow/tweak.py",
+    "src/RimMandrake/rimflow/code_review_calibration.py"
+  ],
+  "_why": "a new or changed door that starts agy without the empty command input lets a command wait for hours (2026-12-25)"
+}

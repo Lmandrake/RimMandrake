@@ -1,6 +1,7 @@
-"""Pure agy argv/discovery/reply transport, shared by independent readers and judges."""
+"""Pure agy argv/environment/discovery/reply transport, shared by independent readers and judges."""
 import json
 import os
+import shlex
 import shutil
 
 def local_agy():
@@ -44,6 +45,36 @@ def prompt_argument(prompt, folder, name=PROMPT_FILE):
     with open(path, "w", encoding="utf-8") as f:
         f.write(prompt)
     return prompt_file_instruction(path, prompt)
+
+
+# agy starts each command of a run as `<shell> -c <command>` with a terminal as input, whatever input agy itself has
+# (measured, agy 1.6.4, 2026-12-25: bash on Archmagi and Guardian, zsh on the Work Desktop). A command that reads its input then
+# waits for good. These two variables make that shell replace a terminal with an empty input. Every door that starts
+# agy takes its environment from command_env (selftest_agy_command_input.py).
+NO_INPUT_DIR = "no_command_input"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _no_input(folder):
+    """-> the variables for the start files in `folder` (the no_command_input folder of a checkout)."""
+    return {"BASH_ENV": os.path.join(folder, "bashenv.sh"), "ZDOTDIR": folder}
+
+
+def command_env(env=None):
+    """-> a copy of `env` (default: this process's environment) for an agy process."""
+    env = dict(os.environ if env is None else env)
+    before = env.get("ZDOTDIR")
+    if before and os.path.basename(before) != NO_INPUT_DIR:
+        env["RM_ZDOTDIR_BEFORE"] = before        # no_command_input/.zshenv gives it back to the command
+    env.update(_no_input(os.path.join(_HERE, NO_INPUT_DIR)))
+    return env
+
+
+def remote_command_env(clone):
+    """-> the same variables as shell assignments, for the script that starts agy on the agy host; `clone` is the
+    checkout on that host."""
+    folder = "%s/src/RimMandrake/rimflow/%s" % (clone, NO_INPUT_DIR)
+    return " ".join("%s=%s" % (k, shlex.quote(v)) for k, v in _no_input(folder).items())
 
 
 def agy_args(prompt, model, resume=None, folder=None):

@@ -300,11 +300,11 @@ def native_command(provider, model, effort, prompt_file, *, env, clone=None):
         argv+=['-']
         return argv,child
     if provider=='gemini':
-        from agy_transport import local_agy,agy_args
+        from agy_transport import local_agy,agy_args,command_env
         exe=local_agy()
         if not exe:raise EvidenceFault('the routed machine has no agy executable')
         said='Read '+str(prompt_file)+' whole. It contains your complete independent judge instructions and packet. Follow those instructions.'
-        return [exe,*agy_args(JT.titled(said,'Independent judge',env.get('RM_JUDGE_KIND') or 'sealed room evidence'),model)],env
+        return [exe,*agy_args(JT.titled(said,'Independent judge',env.get('RM_JUDGE_KIND') or 'sealed room evidence'),model)],command_env(env)
     raise EvidenceFault('unsupported provider '+str(provider))
 
 

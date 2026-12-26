@@ -63,6 +63,7 @@ class _FallbackTimeBudget:
 _REQUIRED_TOP_IMPORTS = (
     ("BC", "boundary_check"),
     ("CRS", "code_review_status"),
+    ("AT", "agy_transport"),
     ("CC", "control_copy"),
     ("GL", "gemini_lane"),
     ("LE", "list_effect"),
@@ -3062,7 +3063,7 @@ def invoke_agy_session(prompt, model, cwd, session_dir, agy_bin=None, timeout=WH
     stop_reason = None
     with open(os.path.join(session_dir, "answer.md"), "w", encoding="utf-8") as out, \
             open(os.path.join(session_dir, "err.log"), "w", encoding="utf-8") as err:
-        session_env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+        session_env = AT.command_env(dict(os.environ, GIT_OPTIONAL_LOCKS="0"))
         with subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                               start_new_session=True, env=session_env) as proc:
             if stop_check is None:
