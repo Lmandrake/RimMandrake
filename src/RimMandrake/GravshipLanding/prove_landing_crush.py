@@ -79,6 +79,17 @@ def live(cutscene=False):
     def setting(field, value):
         need((call("jawa/mod_settings_field", typeName=SETTINGS, action="set", field=field, value=str(value)) or {}).get("success"), "%s=%s" % (field, value))
         time.sleep(0.6)     # RM_LandingJudge keeps an answer for half a second
+
+    def held_at(field, value, read):
+        """read() with one setting changed; the value that stood before is written back on every way out."""
+        was = (call("jawa/mod_settings_field", typeName=SETTINGS, action="get", field=field) or {}).get("value")
+        need(was is not None, "setting %s reads" % field)
+        try:
+            setting(field, value)
+            return read()
+        finally:
+            setting(field, was)
+
     PA.fresh_quicktest(call)
     call("jawa/quiet_site", action="calm", clear=True, minutes=60)
     PA.build_ship(call)
@@ -108,15 +119,9 @@ def live(cutscene=False):
     # The jungle as it grew: the same 100 places with the rule and with the base game's rule.
     grid = [(x, z) for x in range(30, size - 29, (size - 60) // 9) for z in range(30, size - 29, (size - 60) // 9)]
     on = {p: ask(*p) for p in grid}
-    setting("crushOnLanding", "False")
-    off = {p: ask(*p) for p in grid}
-    setting("crushOnLanding", "True")
+    off = held_at("crushOnLanding", "False", lambda: {p: ask(*p) for p in grid})
     count = lambda d: sum(1 for v in d.values() if v["accepted"])
-    wider = {}
-    for limit in (12,):
-        setting("trunkRefusalSize", limit)
-        wider[limit] = count({p: ask(*p) for p in grid})
-    setting("trunkRefusalSize", 6)
+    wider = {12: held_at("trunkRefusalSize", 12, lambda: count({p: ask(*p) for p in grid}))}
     why = collections.Counter(r for v in on.values() if not v["accepted"] for r in str(v.get("reason")).split("\n"))
     print("places of the jungle that let the ship down, of %d: rule %d; base game %d; trunk limit raised %s; refusals %s" % (len(grid), count(on), count(off), wider, why.most_common(8)), flush=True)
     mark = PA.thing_cells(call, "GravshipLandingMarker")
@@ -155,9 +160,7 @@ def live(cutscene=False):
     staged = {k: there.get(k, 0) for k in ("Wall", "Turret_MiniTurret", "ShipChunk", "ChunkGranite", "Plant_TreeOak", "Granite", "Battery")}
     need(all(staged.values()) and staged["Granite"] >= 9, "staged %s" % staged)
     v = ask(px, pz, True)
-    setting("crushOnLanding", "False")
-    base = ask(px, pz)
-    setting("crushOnLanding", "True")
+    base = held_at("crushOnLanding", "False", lambda: ask(px, pz))
     row("crush_accepted", v["accepted"] and (gravship_expanded or not base["accepted"]), "%s and %d kinds in all; the base game's rule: %s" % (staged, len(there), base.get("reason")))
 
     # What refuses: staged one at a time on one spot, then taken away.
@@ -256,10 +259,7 @@ def live(cutscene=False):
     lines = lambda: " / ".join(ln for t in (call("jawa/inspect_string", defName="SmallThruster").get("things") or []) for ln in (t.get("inspect") or []))
     call("rimworld/step_game_ticks", ticks=600)
     opened = lines()
-    setting("thrustersNeverBlocked", "False")
-    call("rimworld/step_game_ticks", ticks=600)
-    shut = lines()
-    setting("thrustersNeverBlocked", "True")
+    shut = held_at("thrustersNeverBlocked", "False", lambda: (call("rimworld/step_game_ticks", ticks=600), lines())[1])
     row("thruster_open", bool(opened) and "Blocked" not in opened and "Blocked" in shut, "on: %s | off: %s" % (opened, shut))
 
     errors = [str(m.get("text"))[:200] for m in call("jawa/drain_log", limit=200, errorsOnly=True, contains="GravshipLanding").get("messages") or []]
