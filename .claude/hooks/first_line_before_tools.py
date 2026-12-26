@@ -34,10 +34,9 @@ sys.path.append(RIMFLOW)  # appended: shadows nothing
 
 SEAT = "BENCH"
 TAIL = 4 << 20       # bytes read from the end of the transcript: a turn's records since his message fit in it
-# budget: danger=a message that goes on after this call (more calls) holds the call until the message ends;
-# evidence=the record came 0.06 to 0.08 s after the hook's start for the last call of a message, 0.63 and 1.18 s for
-# earlier calls of a three-call message; longest=0.083s for a last call (5 calls measured 2026-12-26, claude 2.1.358)
-WAIT_S = 1.0
+# WAIT_S, measured 2026-12-26 (5 calls, claude 2.1.358): the record came 0.06 to 0.08 s after the hook's start for the
+# last call of a message, and after 0.63 and 1.18 s for the earlier calls of a three-call message.
+WAIT_S = 1.0  # budget: danger=a message that goes on with more calls holds this call until the message ends; evidence=an earlier call of a message waited 1.18 s for its record; longest=0.083s (one measured run 2026-12-26, a last call)
 POLL_S = 0.05
 UNREAD = object()    # the call's own message is not in the transcript yet: whether a line stands before it is unknown
 PASS_TOOLS = ("AskUserQuestion",)
