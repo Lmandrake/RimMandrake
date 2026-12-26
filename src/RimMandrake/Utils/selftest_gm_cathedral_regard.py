@@ -245,12 +245,18 @@ def section_3_standing_sacrilege_mirror():
     print("\n[3] Sacrilege mirror reads RM_MapComponent_BiomeAttitude.standing (RUSTCATHEDRAL_GOODWILL_FLOOR_1)")
     _, recs, _ = run_fixture(
         state_over={
+            "anomaly": {"RM_CoolantEelCatch": 20},
             "biome_attitude": {"currentBand": 0, "standing": 0, "standingInitialized": True, "cachedDef": "RM_RustCathedralAttitude"},
         },
         changes={
             "2": {"biome_attitude": {"standing": -15}},
             "3": {"biome_attitude": {"standing": -10}},
-            "4": {"tile": 999, "biome_attitude": {"standing": -40}},
+            "4": {
+                "tile": 999,
+                "kyber": {"Force_KyberCrystal": 0, "RUT_Mindstone": 0},
+                "anomaly": {"RM_CoolantEelCatch": 0},
+                "biome_attitude": {"standing": -40},
+            },
         },
         polls=4,
     )
@@ -267,11 +273,17 @@ def section_3_standing_sacrilege_mirror():
           recs[2]["cathedral_standing_delta"] == 5
           and recs[2]["sacrilege_regard_loss_this_poll"] == 0.0
           and not any(e["type"] == "sacrilege_mirror" for e in recs[2]["would_fire"]))
-    check("3c map tile switch re-baselines standing without cross-map sacrilege delta",
+    check("3c map tile switch re-baselines standing and map-local inventory without cross-map deltas",
           recs[3]["cathedral_standing_delta"] is None
           and recs[3]["sacrilege_regard_loss_this_poll"] == 0.0
-          and not any(e["type"] == "sacrilege_mirror" for e in recs[3]["would_fire"]),
-          (recs[3]["cathedral_standing_delta"], recs[3]["sacrilege_regard_loss_this_poll"]))
+          and recs[3]["anomaly_delta_lost"] == 0
+          and recs[3]["anomaly_bulk_crossings_this_poll"] == 0
+          and recs[3]["kyber_inventory_delta_lost"] == 0
+          and recs[3]["kyber_delta_lost"] == 0
+          and not any(e["type"] in ("sacrilege_mirror", "anomaly_bulk_exposure", "heat_bump")
+                      for e in recs[3]["would_fire"]),
+          (recs[3]["cathedral_standing_delta"], recs[3]["anomaly_delta_lost"],
+           recs[3]["anomaly_bulk_crossings_this_poll"], recs[3]["kyber_delta_lost"]))
 
     # Fallback to faction goodwill when BiomeAttitude standing is unavailable
     _, recs_fb, _ = run_fixture(
@@ -341,8 +353,12 @@ def section_4_regard_inputs_and_anomaly_volume():
           and eel_recs[3]["anomaly_cumulative_sold_volume"] == 20
           and eel_recs[3]["anomaly_bulk_crossings_this_poll"] == 1
           and eel_recs[3]["exposure_pressure_after"] == G.CATHEDRAL_EXPOSURE_GAIN_ANOMALY_BULK_CROSSING
+          and eel_recs[3]["cathedral_regard_delta_this_poll"] < -2.0
+          and abs((eel_recs[2]["cathedral_regard_delta_this_poll"] - eel_recs[3]["cathedral_regard_delta_this_poll"])
+                  - G.CATHEDRAL_REGARD_LOSS_ANOMALY_BULK_SALE) < 1e-3
           and any(e["type"] == "anomaly_bulk_exposure" for e in eel_recs[3]["would_fire"]),
-          [(r["anomaly_cumulative_sold_volume"], r["anomaly_bulk_crossings_this_poll"], r["exposure_pressure_after"]) for r in eel_recs])
+          [(r["anomaly_cumulative_sold_volume"], r["anomaly_bulk_crossings_this_poll"],
+            r["exposure_pressure_after"], r["cathedral_regard_delta_this_poll"]) for r in eel_recs])
 
     # Never-movers: no salvage/mining/kill counter exists in gm_blackboard_shadow.py
     src = open(os.path.join(HERE, "gm_blackboard_shadow.py"), encoding="utf-8").read()

@@ -1604,6 +1604,14 @@ class ShadowBlackboard:
             "trader_probe_reason": trader_probe_reason,
         }
 
+        # Re-baseline per-map counters on map tile changes: jawa/list_things and
+        # RM_MapComponent_BiomeAttitude.standing read Find.CurrentMap, so switching
+        # maps must never emit bogus cross-map inventory or standing deltas.
+        if self.prev_tile is not None and current_tile != self.prev_tile:
+            self.prev_kyber_total = None
+            self.prev_anomaly_total = None
+            self.prev_cathedral_standing = None
+
         # --- Heat: prefer GameComponent_KyberTrade.state.crystalsSold (TradeDeal.TryExecute hook in
         # KyberTradePlot, built 2026-11-11) when present so crafting consumption, theft, gifts, and
         # Rebellion donations move zero sale counters (A3). When KyberTradePlot is absent (unbound),
@@ -1719,10 +1727,8 @@ class ShadowBlackboard:
         # (RUSTCATHEDRAL_GOODWILL_FLOOR_1: vanilla Mechanoid is permanentEnemy
         # so its faction goodwill never moves; worst-band drain, eel fishing,
         # drill response, and worn-bit sacrilege all move BiomeAttitude.standing).
-        # Re-baseline on map tile changes so switching maps never emits a bogus
-        # delta. Fall back to Mechanoid faction goodwill when standing is absent.
-        if self.prev_tile is not None and current_tile != self.prev_tile:
-            self.prev_cathedral_standing = None
+        # Per-map prev_cathedral_standing is re-baselined above on map tile changes.
+        # Fall back to Mechanoid faction goodwill when standing is absent.
         cathedral_goodwill_delta = None
         if self.prev_cathedral_goodwill is not None and cathedral_goodwill is not None:
             cathedral_goodwill_delta = cathedral_goodwill - self.prev_cathedral_goodwill
