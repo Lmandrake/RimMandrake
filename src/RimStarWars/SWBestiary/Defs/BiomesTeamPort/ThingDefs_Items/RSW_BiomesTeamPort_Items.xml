@@ -318,8 +318,8 @@ copied verbatim from the donor mods' own Textures trees.
       <Cleanliness>-15</Cleanliness>
     </statBases>
     <graphicData>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(170, 182, 120, 170)</color>
+      <texPath>Things/Filth/RSW_Filth_Acidic_Snail_Slime</texPath><graphicClass>Graphic_Random</graphicClass>
+      <color>(255,255,255,170)</color>
     </graphicData>
     <filth>
       <disappearsInDays>0.01~0.02</disappearsInDays>
@@ -536,8 +536,8 @@ copied verbatim from the donor mods' own Textures trees.
       <Cleanliness>-5</Cleanliness>
     </statBases>
     <graphicData>
-      <texPath>Things/Filth/Spatter</texPath>
-      <color>(130, 142, 120, 170)</color>
+      <texPath>Things/Filth/RSW_Filth_Snail_Slime</texPath><graphicClass>Graphic_Random</graphicClass>
+      <color>(255,255,255,170)</color>
     </graphicData>
     <filth>
       <disappearsInDays>0.01~0.02</disappearsInDays>
@@ -706,7 +706,7 @@ copied verbatim from the donor mods' own Textures trees.
     <label>crested dragon egg (unfert.)</label>
     <description>An unfertilized crested dragon egg. It can be eaten raw, but it's much, much better cooked.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/EggRound</texPath>
+      <texPath>Things/Item/Resource/AnimalProductRaw/RSW_EggCrestedDragonUnfertilized</texPath><graphicClass>Graphic_Single</graphicClass>
       <drawSize>1</drawSize>
     </graphicData>
     <statBases>
@@ -776,7 +776,7 @@ copied verbatim from the donor mods' own Textures trees.
     <label>crested dragon egg (fert.)</label>
     <description>A fertilized crested dragon egg. If all goes well, it should hatch into a tiny lizard. It can be eaten raw, but it's much better cooked.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/AnimalProductRaw/EggRound</texPath>
+      <texPath>Things/Item/Resource/AnimalProductRaw/RSW_EggCrestedDragonFertilized</texPath><graphicClass>Graphic_Single</graphicClass>
       <drawSize>1</drawSize>
     </graphicData>
     <statBases>

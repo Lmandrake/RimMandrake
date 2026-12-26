@@ -36,9 +36,7 @@
   ingestible/comps/thingCategories rather than a nonexistent "MeatBase"
   parent) and VAEWaste_ToxicMeat's outcomeDoer wiring above it.
 
-  Placeholder art: vanilla meat stack textures (Meat_Small/Meat_Big by body
-  size, same convention ThingDefGenerator_Meat itself and RM_StockedPoolMeats
-  both use), retinted per species — no new PNGs, no artpipe job needed.
+  Art: each meat has its own stack picture under Things/Item/Resource/MeatFoodRaw/<defName>/.
 -->
 <Defs>
 
@@ -47,9 +45,9 @@
     <label>neebray meat</label>
     <description>Thin, silica-veined meat off a neebray, carrying the same metal-rich tailings the whole biome sweats out. Nobody eats it plain — a cook works it the way you'd work a fish that could kill you, and the reputation for surviving the dish travels further than the dish itself does.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RUT_NeebrayMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(70, 60, 75)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -91,9 +89,9 @@
     <label>screecher meat</label>
     <description>Dark, stringy meat off a poison forest screecher, still faintly acrid from whatever it last stunned and ate. The toxin is real; so is the reputation the dish carries when it's cooked right.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Big</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RUT_ScreecherMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(55, 50, 60)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -135,9 +133,9 @@
     <label>visceral meat</label>
     <description>Dense insectoid meat off a visceral, the biome's sealed-horror predator. It carries the same bio-accumulated metal load every other carcass here does, cooked out just enough to be a delicacy instead of a coroner's report.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Big</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RUT_VisceralMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(80, 40, 45)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>
@@ -179,9 +177,9 @@
     <label>helixien meat</label>
     <description>A whole haul of thick, marbled meat off a helixien, the biome's giant. One carcass carries a metal load worth talking about for a year, and a cut of it cooked right is the closest thing this forest has to a feast dish.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Big</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RUT_HelixienMeat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(90, 70, 55)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <thingCategories>
       <li>MeatRaw</li>

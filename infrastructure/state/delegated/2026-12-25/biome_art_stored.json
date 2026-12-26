@@ -1,0 +1,107 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (stored)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "dregen_RSW_KilnClay_Leather_v1",
+   "row": "dregen_RSW_KilnClay_Leather_v1",
+   "picture": "RSW_KilnClay",
+   "sha256": "e593bce999be93e092b47398c704cb1d26515a558bac8d4b39df8ce3033a5e27",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly lump of reddish-orange raw clay mixed with sandy grit and pale white silica chunks, cleanly separated from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_CrackedCeramicShards_StoneBlocks_v1",
+   "row": "dregen_RSW_CrackedCeramicShards_StoneBlocks_v1",
+   "picture": "RSW_CrackedCeramicShards",
+   "sha256": "7941f5b5d7e43b1796a9a409da02dffa2fa834b905f9d86fff1f243e169a5ad2",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A small pile of pale beige cracked and shattered ceramic vessel shards with jagged fracture lines that reads clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_EggCrestedDragonUnfertilized_EggRound_v1",
+   "row": "dregen_RSW_EggCrestedDragonUnfertilized_EggRound_v1",
+   "picture": "RSW_EggCrestedDragonUnfertilized",
+   "sha256": "b3ab3495705aea68247dd455231ced55e7e2113ec276e45e91d5174feaf970e8",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly upright dragon egg with a cream shell mottled in sage and rust and crowned with curved orange-tan crest plates.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_EggCrestedDragonFertilized_EggRound_v1",
+   "row": "dregen_RSW_EggCrestedDragonFertilized_EggRound_v1",
+   "picture": "RSW_EggCrestedDragonFertilized",
+   "sha256": "0c307a8e963458558997a0d1efb3e10182ce7e61b14aa927368b101328f0c9a0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly upright dragon egg covered in textured olive-and-cream segmented plates topped with a curved golden-brown crest.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_Filth_Acidic_Snail_Slime_Spatter_v1",
+   "row": "dregen_RSW_Filth_Acidic_Snail_Slime_Spatter_v1",
+   "picture": "RSW_Filth_Acidic_Snail_Slime",
+   "sha256": "3bae92dc3aee0ea792cfc618eebe35bc9ee0dfb8504d230cdc667d14d94aac3e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A glossy bright yellow-green splatter of wet slime with radiating lobes and small surrounding droplets that stands out cleanly against the ground.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RSW_Filth_Snail_Slime_Spatter_v1",
+   "row": "dregen_RSW_Filth_Snail_Slime_Spatter_v1",
+   "picture": "RSW_Filth_Snail_Slime",
+   "sha256": "ea7450956410c72943b959e4225da81f096c5fd3879ccf8acc9c38b5661a102b",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A glossy translucent olive-green splatter and smear of wet snail slime with scattered droplets, whole in the frame and clear at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "artfeed_RUT_NeebrayMeat_v1",
+   "row": "artfeed_RUT_NeebrayMeat_v1",
+   "picture": "RUT_NeebrayMeat",
+   "sha256": "4c40fd3b5fc3dc5125e85ebce6ddd083089d805cff8f5be538f23e6663d521b9",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly stack of thin raw red meat slices with pale crystalline silica veins and dark metallic grit running through them, clearly legible at small size against the ground.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "artfeed_RUT_ScreecherMeat_v1",
+   "row": "artfeed_RUT_ScreecherMeat_v1",
+   "picture": "RUT_ScreecherMeat",
+   "sha256": "90954459679c4b52bcafa7b0308911f2bb613195bf81eb2344664c1c48034f2d",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly pile of dark maroon stringy meat strips with visible muscle fibers and a faint yellowish-green acrid sheen, reading cleanly against the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "artfeed_RUT_Jawa_SaltCrust_v1",
+   "row": "artfeed_RUT_Jawa_SaltCrust_v1",
+   "picture": "RUT_Jawa_SaltCrust",
+   "sha256": "d5a3d6c4d8beb5ac3580f91c095965871b2e6e49b28a3d652fd0a442f065ed50",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A pale chalk-like cracked evaporite salt crust ground texture tiled seamlessly across four panels with no visible seams, borders, or obvious repeating features.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

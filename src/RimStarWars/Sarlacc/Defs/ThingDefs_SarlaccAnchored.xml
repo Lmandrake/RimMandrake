@@ -11,9 +11,6 @@
     immovable" framing (§2.2) and Fork 3 (anchoring is one-way; it never walks
     again either way).
 
-    Placeholder art: RevenantFleshChunk (Anomaly) tinted dark, a real shipped
-    flesh-textured item icon reused for a flesh-grown pit — not final art (owed).
-
     Tribal stage label (Fork 9, DRAFT pending the owner's yes): "the Debtor."
   -->
 
@@ -37,10 +34,10 @@
     </statBases>
     <size>(1,1)</size>
     <graphicData>
-      <texPath>Things/Item/Resource/RevenantFleshChunk</texPath>
+      <texPath>Things/Building/Natural/RSW_SarlaccAnchored</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>2.2</drawSize>
-      <color>(80, 55, 40)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <building>
       <isEdifice>true</isEdifice>

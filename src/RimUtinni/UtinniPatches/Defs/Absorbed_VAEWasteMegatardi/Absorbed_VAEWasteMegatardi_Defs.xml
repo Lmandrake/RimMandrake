@@ -350,9 +350,9 @@
     <label>wasteleather</label>
     <description>A poor, dark-greenish brown coloured leather that flakes quite easily. Very flammable.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/VAEWaste_ToxicLeather</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(87,70,14)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>

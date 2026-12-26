@@ -23,10 +23,7 @@
      note for why NOT to pre-multiply by bodySize); the engine's own
      StatPart_BodySize produces the real ~66 kg.
 
-     Feed and product items reuse validated vanilla texPaths with distinct
-     tints, same placeholder-art discipline karrask's own ShedRaw/Plate
-     already use (Things/Item/Resource/Leather) - no bespoke icon art this
-     pass, only the animal body gets a generated sprite. RSW_FiredCeramicware
+     The feed, the shards and the animal have their own pictures. RSW_FiredCeramicware
      is deliberately a real Stuff (StoneBlocksBase, positive Beauty) per the
      owner's "art material... beautiful bricks" ruling, and its name is
      kept generic per this item's own spec note so the cuisine mod's
@@ -42,10 +39,10 @@
     <description>Clay-rich sand and raw silica, the only thing an onnik will actually digest into ceramic. Dumped in all at once it fires cold and cracked; fed to a hungry onnik in small, spaced handfuls across a day, it comes out glazed and sellable.</description>
     <possessionCount>10</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
+      <texPath>Things/Item/Resource/RSW_KilnClay</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
       <drawSize>0.9</drawSize>
-      <color>(194,161,116)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>150</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -108,9 +105,9 @@
     <description>What an onnik's gut produces when it was dumped a whole day's clay at once instead of fed in spaced doses - fired too fast, cracked through, and worthless for building or crafting. Good for nothing but the trash heap.</description>
     <possessionCount>4</possessionCount>
     <graphicData>
-      <texPath>Things/Item/Resource/StoneBlocks</texPath>
+      <texPath>Things/Item/Resource/RSW_CrackedCeramicShards</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120,116,110)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>75</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>

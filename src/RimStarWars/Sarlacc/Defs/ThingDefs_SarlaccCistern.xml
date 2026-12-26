@@ -45,10 +45,10 @@
     </statBases>
     <size>(3,3)</size>
     <graphicData>
-      <texPath>Things/Item/Resource/RevenantFleshChunk</texPath>
+      <texPath>Things/Building/Natural/RSW_SarlaccCistern</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>4.5</drawSize>
-      <color>(60, 40, 30)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <building>
       <isEdifice>true</isEdifice>
@@ -106,10 +106,10 @@
     </statBases>
     <size>(3,3)</size>
     <graphicData>
-      <texPath>Things/Item/Resource/RevenantFleshChunk</texPath>
+      <texPath>Things/Building/Natural/RSW_SarlaccThroat</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>4.5</drawSize>
-      <color>(140, 120, 95)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <building>
       <isEdifice>true</isEdifice>

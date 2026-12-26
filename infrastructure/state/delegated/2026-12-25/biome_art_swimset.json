@@ -1,0 +1,40 @@
+{
+ "judge_model": "picture_judge.py",
+ "subject": "the swimming sarlacc: the east and south views of round 3 with the north view of round 2, judged as one set",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v3_east",
+   "row": "own_RSW_SarlaccSwimmer_swimming_set",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "762a9b28c868e40ee083964e34f0dd90a6da75da70846a9cfadbb41a90553b95",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a consistent warm tan-brown, thick segmented grub half-buried along a flat horizontal edge with five sturdy tentacles and a wide toothed mouth, whereas the north view shows a paler, slender, sharply pointed diagonal cone with thin stringy tentacles and a narrow rim.",
+   "redo_brief": "Draw the north view as the same thick, warm tan-brown segmented grub body half-buried along a flat horizontal lower edge and facing away from the viewer, with the same wide pink-red mouth rim at the far end and five thick ridged tan tentacles arching back over its plated back.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v3_south",
+   "row": "own_RSW_SarlaccSwimmer_swimming_set",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "ab226a34cfe173c200297111fc51fe4ecab3c4775aaf2bb377a4ccc0a818f059",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a consistent warm tan-brown, thick segmented grub half-buried along a flat horizontal edge with five sturdy tentacles and a wide toothed mouth, whereas the north view shows a paler, slender, sharply pointed diagonal cone with thin stringy tentacles and a narrow rim.",
+   "redo_brief": "Draw the north view as the same thick, warm tan-brown segmented grub body half-buried along a flat horizontal lower edge and facing away from the viewer, with the same wide pink-red mouth rim at the far end and five thick ridged tan tentacles arching back over its plated back.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v2_north",
+   "row": "own_RSW_SarlaccSwimmer_swimming_set",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "91df602c2e5105454300822f66a86a9879a7db1306f67a553d7ee4830aa466fd",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "The east and south views show a consistent warm tan-brown, thick segmented grub half-buried along a flat horizontal edge with five sturdy tentacles and a wide toothed mouth, whereas the north view shows a paler, slender, sharply pointed diagonal cone with thin stringy tentacles and a narrow rim.",
+   "redo_brief": "Draw the north view as the same thick, warm tan-brown segmented grub body half-buried along a flat horizontal lower edge and facing away from the viewer, with the same wide pink-red mouth rim at the far end and five thick ridged tan tentacles arching back over its plated back.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

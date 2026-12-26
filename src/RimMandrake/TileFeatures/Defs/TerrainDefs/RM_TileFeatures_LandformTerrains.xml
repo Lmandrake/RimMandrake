@@ -3,9 +3,9 @@
      landform tile features lay, ported from Vanilla Exploration Expanded's terrains of the same purpose (VEE_<Stem> ->
      RM_<Stem>; VEE_PebbleDunes -> RM_LoosePebbles and VEE_VolcanicAsh "impact regolith" -> RM_ImpactRegolith so a terrain
      never shares a name with a tile feature). Numbers (path cost, fertility, affordances) follow VEE's defs; Walkable comes from NaturalTerrainBase.
-     PLACEHOLDER ART: every texture is vanilla's, tinted with <color> (the colour multiplies the texture, as in
-     FlowWorks' RM_ColoredWater.xml and RM_SaltCrustShore). Whether a tint survives vanilla's water-depth overlay is
-     unverified offline (the same open question RM_ColoredWater.xml records). New art is delegated to the art judge.
+     The dry grounds have their own textures (Terrain/Surfaces/RM_*); the waters use vanilla's depth ramps, tinted with <color>
+     as in FlowWorks' RM_ColoredWater.xml. Whether a tint survives vanilla's water-depth overlay is
+     unverified offline (the same open question RM_ColoredWater.xml records).
      The quicksand of RM_QuicksandDunes is FlowWorks' RM_DeepSand and the sinkhole pit is FlowWorks' RM_Channel_Superdeep
      (a pit is a superdeep cell), so neither is redefined here. -->
 <Defs>
@@ -14,8 +14,8 @@
     <defName>RM_Salt</defName>
     <label>salt</label>
     <description>A hard, glaring crust of salt left where an inland sea dried away. Nothing grows in it, and it is slow, crunching going.</description>
-    <texturePath>Terrain/Surfaces/DryLakeBed</texturePath>
-    <color>(245,243,236)</color>
+    <texturePath>Terrain/Surfaces/RM_Salt</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>352</renderPrecedence>
     <pathCost>28</pathCost>
@@ -28,8 +28,8 @@
     <defName>RM_SaltySand</defName>
     <label>salty sand</label>
     <description>Sand laced with salt. Plants will not take root in it.</description>
-    <texturePath>Terrain/Surfaces/Sand</texturePath>
-    <color>(232,226,214)</color>
+    <texturePath>Terrain/Surfaces/RM_SaltySand</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>350</renderPrecedence>
     <pathCost>14</pathCost>
@@ -42,8 +42,8 @@
     <defName>RM_DryRiverBed</defName>
     <label>dry river bed</label>
     <description>Cracked silt and pebbles where a river used to run.</description>
-    <texturePath>Terrain/Surfaces/DryLakeBed</texturePath>
-    <color>(196,170,134)</color>
+    <texturePath>Terrain/Surfaces/RM_DryRiverBed</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>352</renderPrecedence>
     <pathCost>4</pathCost>
@@ -56,8 +56,8 @@
     <defName>RM_DryRiverBank</defName>
     <label>dry river bank</label>
     <description>Baked mud along the edge of a dead river.</description>
-    <texturePath>Terrain/Surfaces/DryLakeBed</texturePath>
-    <color>(176,150,118)</color>
+    <texturePath>Terrain/Surfaces/RM_DryRiverBank</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>351</renderPrecedence>
     <pathCost>3</pathCost>
@@ -70,8 +70,8 @@
     <defName>RM_FertileRiverbank</defName>
     <label>fertile riverbank</label>
     <description>Dark silt left behind by floods. It is very fertile.</description>
-    <texturePath>Terrain/Surfaces/SoilRich</texturePath>
-    <color>(150,128,104)</color>
+    <texturePath>Terrain/Surfaces/RM_FertileRiverbank</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>339</renderPrecedence>
     <pathCost>4</pathCost>
@@ -84,8 +84,8 @@
     <defName>RM_IrradiatedSoil</defName>
     <label>irradiated soil</label>
     <description>Ground soaked in leaked nuclear waste. Nothing grows in it.</description>
-    <texturePath>Terrain/Surfaces/Soil</texturePath>
-    <color>(150,170,96)</color>
+    <texturePath>Terrain/Surfaces/RM_IrradiatedSoil</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>340</renderPrecedence>
     <pathCost>3</pathCost>
@@ -98,8 +98,8 @@
     <defName>RM_GravelBeach</defName>
     <label>gravel beach</label>
     <description>A shore of loose gravel and rounded stones ground against each other by the waves.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
-    <color>(168,164,156)</color>
+    <texturePath>Terrain/Surfaces/RM_GravelBeach</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>320</renderPrecedence>
     <pathCost>2</pathCost>
@@ -112,8 +112,8 @@
     <defName>RM_LoosePebbles</defName>
     <label>loose pebbles</label>
     <description>Low dunes of rounded pebbles shaped by the wind. They roll underfoot.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
-    <color>(206,188,160)</color>
+    <texturePath>Terrain/Surfaces/RM_LoosePebbles</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>321</renderPrecedence>
     <pathCost>10</pathCost>
@@ -126,8 +126,8 @@
     <defName>RM_RedSand</defName>
     <label>red sand</label>
     <description>Iron-rich sand stained red by the slow grinding of ancient stone.</description>
-    <texturePath>Terrain/Surfaces/Sand</texturePath>
-    <color>(214,140,104)</color>
+    <texturePath>Terrain/Surfaces/RM_RedSand</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>350</renderPrecedence>
     <pathCost>4</pathCost>
@@ -140,8 +140,8 @@
     <defName>RM_RedSoftSand</defName>
     <label>red soft sand</label>
     <description>Loose, deep red sand. Slow going.</description>
-    <texturePath>Terrain/Surfaces/SoftSand</texturePath>
-    <color>(208,128,94)</color>
+    <texturePath>Terrain/Surfaces/RM_RedSoftSand</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>352</renderPrecedence>
     <pathCost>14</pathCost>
@@ -154,8 +154,8 @@
     <defName>RM_ImpactRegolith</defName>
     <label>impact regolith</label>
     <description>Crushed rock and glassy grit thrown out by an impact.</description>
-    <texturePath>Terrain/Surfaces/Gravel</texturePath>
-    <color>(120,112,104)</color>
+    <texturePath>Terrain/Surfaces/RM_ImpactRegolith</texturePath>
+    <color>(255,255,255)</color>
     <edgeType>FadeRough</edgeType>
     <renderPrecedence>322</renderPrecedence>
     <pathCost>3</pathCost>

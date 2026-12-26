@@ -92,11 +92,6 @@
   Cracked-Lands-only fish-family siting note this header used to carry is UNCHANGED
   and untouched by this pass; it targets a different biome than the two this ruling touches.
 
-  ART — PLACEHOLDER. texturePath below points at the vanilla `Terrain/Surfaces/SoftSand`
-  texture as a deliberate stand-in so this never renders magenta; a real "sunken,
-  rippled sand pool, visibly deeper/darker than surrounding sand" texture is OWED
-  (generating-rimworld-sprites skill) and is not part of this pass.
-
   ANTI-EXPONENTIAL: this def carries no yield lever of its own (that lives in a
   biome's own fishTypes/maxFishPopulation) — it only makes cells fishable, it does not
   make fish more common.
@@ -107,8 +102,7 @@
     <defName>RM_DeepSand</defName>
     <label>deep sand</label>
     <description>A pool of sand deep enough to swallow a person whole. The surface looks like any other dune, but there is nothing solid beneath it -- step out onto it and you sink, slowly, fighting for every stride. Nothing crosses deep sand quickly. Some things live in it.</description>
-    <texturePath>Terrain/Surfaces/SoftSand</texturePath>
-    <!-- PLACEHOLDER ART — see header. -->
+    <texturePath>Terrain/Surfaces/RM_DeepSand</texturePath>
     <edgeType>FadeRough</edgeType>
     <categoryType>Sand</categoryType>
     <renderPrecedence>353</renderPrecedence>

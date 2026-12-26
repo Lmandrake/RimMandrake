@@ -1,0 +1,118 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (fourteenth)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RM_DryRiverBed_ground_v2",
+   "row": "own_RM_DryRiverBed_ground_v2",
+   "picture": "RM_DryRiverBed",
+   "sha256": "ccd9d6aad7871d2f421a8c50b2c233759e9c4dd8c56759b47313411e1a711f33",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A seamless four-by-four tiled terrain of soft-edged cracked tan silt plates and small muted rounded pebbles with even lighting and no visible seams, borders, or standout repeating landmarks.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_Shell_BrainWormEgg_v2",
+   "row": "own_RSW_Shell_BrainWormEgg_v2",
+   "picture": "RSW_Shell_BrainWormEgg",
+   "sha256": "be1222c443638bb1b228ea3254faf102c48770c00d6bfd4a4876e7be973015e0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A matte painted upright steel mortar shell with fins, a knurled top fuse cap, and a slotted middle window revealing translucent bone-coloured leathery eggs packed in fibre padding on a clean transparent background.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_WatcherSign_SandDimple_v2",
+   "row": "own_RM_WatcherSign_SandDimple_v2",
+   "picture": "RM_WatcherSign_SandDimple",
+   "sha256": "5e7215a724bcb2d95c07f5382a6ebb237f679aaec441961efd03297330ac4aeb",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A centred, shallow circular dimple in painted tan sand with a soft raised rim and faint concentric grain lines that fades smoothly to full transparency well inside the frame.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v2_east",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "a9b4323934593b6b0b364a944b18c6a7bf3678917004bcb28810619c752c2a77",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a half-buried tan plated young sarlacc with ridged tentacles and an open toothed mouth, where the south view carries a visible pale whitish-grey hazy halo along its bottom and lower-left edge with the dark beak poking below it.",
+   "redo_brief": "In the south view, fade the lower edge of the tan plated body and the pink mouth rim directly into full transparency at the ground line like the east and north views, with the dark beak ending at that line.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v2_south",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "f2391486b47508a9afecb98943d60e3548b42482e44ad5d10f42e5132725eaba",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a half-buried tan plated young sarlacc with ridged tentacles and an open toothed mouth, where the south view carries a visible pale whitish-grey hazy halo along its bottom and lower-left edge with the dark beak poking below it.",
+   "redo_brief": "In the south view, fade the lower edge of the tan plated body and the pink mouth rim directly into full transparency at the ground line like the east and north views, with the dark beak ending at that line.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v2_north",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "91df602c2e5105454300822f66a86a9879a7db1306f67a553d7ee4830aa466fd",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a half-buried tan plated young sarlacc with ridged tentacles and an open toothed mouth, where the south view carries a visible pale whitish-grey hazy halo along its bottom and lower-left edge with the dark beak poking below it.",
+   "redo_brief": "In the south view, fade the lower edge of the tan plated body and the pink mouth rim directly into full transparency at the ground line like the east and north views, with the dark beak ending at that line.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccThroat_v2",
+   "row": "own_RSW_SarlaccThroat_v2",
+   "picture": "RSW_SarlaccThroat",
+   "sha256": "a740f5017085292cee7bb1437175d4c4f37130a5fb4c7a435dfce4a67881834f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A large painterly top-down pit of a long-dead dry sarlacc with split grey-tan leathery flesh, broken bleached teeth, a cracked beak fallen to one side, withered tentacle ropes extending past the softly fading sand rim, and ribbed dry folds descending into darkness.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_closed_v2_east",
+   "row": "own_RSW_SarlaccSwimmer_closed_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "82b023b2d4aef465ef54a6fb12f90d0406f0fe60a06c0c519fa92d8d3355132f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views of a bulging, segmented tan-brown plated young sarlacc with ridged tan tentacles and a tightly closed radial disc of inward bone-white teeth on a clean transparent background.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_closed_v2_south",
+   "row": "own_RSW_SarlaccSwimmer_closed_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "5cc07dd7d2e2c41cb881f481cd1e9cfa3d09f0d19cd42be529486c436c8ca8ad",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views of a bulging, segmented tan-brown plated young sarlacc with ridged tan tentacles and a tightly closed radial disc of inward bone-white teeth on a clean transparent background.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_closed_v2_north",
+   "row": "own_RSW_SarlaccSwimmer_closed_v2",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "7752e607ab08bb2f23119120c7315300d34704a88d1df6f2a5a5d2aebaaeeba3",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly views of a bulging, segmented tan-brown plated young sarlacc with ridged tan tentacles and a tightly closed radial disc of inward bone-white teeth on a clean transparent background.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

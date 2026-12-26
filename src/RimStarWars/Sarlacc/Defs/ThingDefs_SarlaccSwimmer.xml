@@ -10,10 +10,9 @@
     reads (label, description, messages) is re-themed as a PRESS wringing a
     drink, never digestion/eating — draft §1's "it does not digest, it wrings."
 
-    Placeholder art: every texPath below is Devourer's own real, already-shipped
-    art (reused, not duplicated) so nothing renders magenta. Real sprite art is
-    the draft's own §Owed line ("the swimmer's silhouette... still owed") and is
-    NOT invented here.
+    Art: our own pictures after the canon infant sarlacc (design/RimStarWars/canon_references/sarlacc). The Devourer
+    render tree also loads <body texPath>_Closed while it presses a victim. It has no swimming picture, so the body
+    is drawn in water: three drawings of the half-buried pose were refused on 2026-12-25.
 
     Tribal stage label (Fork 9, DRAFT pending the owner's yes): the Sun-Debt
     tribes call this stage "the Seeker."
@@ -30,17 +29,12 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Devourer/Devourer</texPath>
+          <texPath>Things/Pawn/RSW_SarlaccSwimmer/RSW_SarlaccSwimmer</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.6</drawSize>
         </bodyGraphicData>
-        <swimmingGraphicData>
-          <texPath>Things/Pawn/Devourer/Swimming_Devourer</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.6</drawSize>
-        </swimmingGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Devourer/Dessicated_Devourer</texPath>
+          <texPath>Things/Pawn/RSW_SarlaccSwimmer/Dessicated_RSW_SarlaccSwimmer</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.6</drawSize>
           <attachPoints>

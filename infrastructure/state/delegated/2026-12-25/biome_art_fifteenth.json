@@ -1,0 +1,41 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (fifteenth)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v3_east",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v3",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "762a9b28c868e40ee083964e34f0dd90a6da75da70846a9cfadbb41a90553b95",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "A half-buried tan segmented sarlacc swimmer with inward spear-like teeth, a dark beak, a fleshy pink mouth rim, and streaming tan tentacles in east, south, and north views, where the north view has a visible grey checkerboard pattern and pale fuzzy halo around the body and between the tentacles.",
+   "redo_brief": "Paint the north view of the half-buried tan plated sarlacc body and streaming tentacles isolated on a completely clean transparent background with crisp natural edges and empty transparent space between every tentacle.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v3_south",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v3",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "ab226a34cfe173c200297111fc51fe4ecab3c4775aaf2bb377a4ccc0a818f059",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "A half-buried tan segmented sarlacc swimmer with inward spear-like teeth, a dark beak, a fleshy pink mouth rim, and streaming tan tentacles in east, south, and north views, where the north view has a visible grey checkerboard pattern and pale fuzzy halo around the body and between the tentacles.",
+   "redo_brief": "Paint the north view of the half-buried tan plated sarlacc body and streaming tentacles isolated on a completely clean transparent background with crisp natural edges and empty transparent space between every tentacle.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RSW_SarlaccSwimmer_swimming_v3_north",
+   "row": "own_RSW_SarlaccSwimmer_swimming_v3",
+   "picture": "RSW_SarlaccSwimmer",
+   "sha256": "f68687f2bd817ce2663e58a432da1a1b46fd099993e0d0323761e780f3002c19",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "A half-buried tan segmented sarlacc swimmer with inward spear-like teeth, a dark beak, a fleshy pink mouth rim, and streaming tan tentacles in east, south, and north views, where the north view has a visible grey checkerboard pattern and pale fuzzy halo around the body and between the tentacles.",
+   "redo_brief": "Paint the north view of the half-buried tan plated sarlacc body and streaming tentacles isolated on a completely clean transparent background with crisp natural edges and empty transparent space between every tentacle.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}
