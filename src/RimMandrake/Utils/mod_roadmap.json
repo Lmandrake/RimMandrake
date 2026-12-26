@@ -7,7 +7,7 @@
   "Property": "Inhabited", "Stranded": "Inhabited", "Inhabited on Ash'karr": "Inhabited",
   "Aftermath": "Factions", "Raid Redesigner": "Factions", "Pawn Flavor": "Factions", "Aftermath on Ash'karr": "Factions",
   "Star Wars Races": "Living Faces", "Star Wars Faces": "Living Faces",
-  "Landing Reveal": "Shipworks", "Acoustic Scanner": "Shipworks", "Keel Hoist": "Shipworks", "Mine Shaft": "Shipworks",
+  "Gravship Landing": "Shipworks", "Acoustic Scanner": "Shipworks", "Keel Hoist": "Shipworks", "Mine Shaft": "Shipworks",
   "Deep Drill": "Shipworks", "Solar Mirrors": "Shipworks", "Atmospheric Base": "Shipworks",
   "Salvation Rites": "Ship's Story", "Ship Memory": "Ship's Story",
   "Sarlacc": "Bestiary", "Shokk": "Bestiary", "Brain Worms": "Bestiary", "Gizka Stowaway": "Bestiary",
@@ -131,7 +131,7 @@
    ["Jawa Rules", "", "People", "", "", ["JawaRules"]]
   ]},
   {"title": "5. Ship and workshop", "mods": [
-   ["Landing Reveal", "", "Ship", "", "", ["GravshipLanding"]],
+   ["Gravship Landing", "", "Ship", "", "", ["GravshipLanding"]],
    ["Acoustic Scanner", "", "Items", "", "", ["AcousticScanner"]],
    ["Keel Hoist", "", "Items", "", "", ["KeelHoist"]],
    ["Ship Shields", "", "Ship", "", "", ["ShipShields"]],

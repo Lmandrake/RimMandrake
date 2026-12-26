@@ -41,7 +41,11 @@
     <Compile Include="GravshipLandingMod.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
+    <Compile Include="Kernel\RM_CrushKernel.cs" />
     <Compile Include="Patch_GenStep_GravshipMarker.cs" />
+    <Compile Include="RM_LandingJudge.cs" />
+    <Compile Include="RM_Crusher.cs" />
+    <Compile Include="Patches_LandingRule.cs" />
     <Compile Include="GravshipLandingProof.cs" />
   </ItemGroup>
 
@@ -60,6 +64,10 @@
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(RimWorldManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(RimWorldManaged)\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="0Harmony">

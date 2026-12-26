@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RM_GravshipLanding_Trunk>A great trunk stands here: {0}, {1} cells wide.</RM_GravshipLanding_Trunk>
+  <RM_GravshipLanding_Rock>Mountain rock stands here: {0}.</RM_GravshipLanding_Rock>
+  <RM_GravshipLanding_Heart>Too great to crush: {0}.</RM_GravshipLanding_Heart>
+  <RM_GravshipLanding_Mountain>A mountain hangs over this ground.</RM_GravshipLanding_Mountain>
+  <RM_GravshipLanding_Occupied>Someone is inside: {0}.</RM_GravshipLanding_Occupied>
+  <RM_GravshipLanding_Unbreakable>Nothing can break this: {0}.</RM_GravshipLanding_Unbreakable>
+  <RM_GravshipLanding_TooMuchWater>Too much of the hull hangs over deep water: {0}, and {1} is the most it can bear.</RM_GravshipLanding_TooMuchWater>
+  <RM_GravshipLanding_WillDestroy>The landing will destroy: {0}.</RM_GravshipLanding_WillDestroy>
+  <RM_GravshipLanding_QuestMark>(quest)</RM_GravshipLanding_QuestMark>
+  <RM_GravshipLanding_AndMore>and {0} more kinds</RM_GravshipLanding_AndMore>
+</LanguageData>

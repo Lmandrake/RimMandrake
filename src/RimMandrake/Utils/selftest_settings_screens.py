@@ -523,6 +523,8 @@ MODS = {
         "Beggars from displaced people": "NextPulse",
     }, ()),
     "GravshipLanding": ("GravshipLandingMod.cs", "RM_GravshipLanding.csproj", {
+        "Landing on rough ground": "Now",
+        "Take-off": "Now",
         "Landing reveal (WORLDGEN-AFFECTING)": "NewMapsOnly",
     }, ()),
     "StarWarsRaces": ("RSW_StarWarsRacesMod.cs", "RSW_StarWarsRaces.csproj", {

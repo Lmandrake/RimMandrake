@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <Compile Include="..\Kernel\RM_LandingKernel.cs" />
+    <Compile Include="..\Kernel\RM_CrushKernel.cs" />
+    <Compile Include="CrushRuleTests.cs" />
     <Compile Include="GravshipLandingFuzz.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>

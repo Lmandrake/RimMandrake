@@ -4,7 +4,7 @@
 Seeded fuzz of the root walk against a model of the engine's FloodUnfog (one flood per fogged unroofed component, sealed roofed rooms stay
 fogged, idempotent, never refogs) plus the gate tables. Built through winbuild.stage_build (dotnet.exe is Windows-native), then run.
 
-    python3 src/RimMandrake/Utils/selftest_gravshiplanding_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only gate|world|units]
+    python3 src/RimMandrake/Utils/selftest_gravshiplanding_fuzz.py [--fuzz-scale F] [--fuzz-seed N] [--fuzz-only gate|world|units|crush]
 """
 import os
 import subprocess

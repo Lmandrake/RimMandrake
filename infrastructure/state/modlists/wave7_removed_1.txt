@@ -1,0 +1,2 @@
+# Retirement Wave 7 (2026-12-25). packageId<TAB>name<TAB>why. Removed from SHIP.RULED_2026-10-20 and FULL.LATEST. Item RIMMANDRAKE_GRAVSHIP_LANDING_CRUSHES_ORDINARY_THINGS_ONLY.
+nep.landonanything	Land On Anything	our own GravshipLanding mod owns the landing gate and the blocked thrusters; two mods on one gate contradict each other

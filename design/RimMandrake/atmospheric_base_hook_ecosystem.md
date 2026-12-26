@@ -77,11 +77,9 @@ landing RESET has nothing to reset *to*.
 
 ### 1.3 `GravshipLanding` is the wrong mod for the landing hook.
 
-`src/RimMandrake/GravshipLanding` is **94 lines total**. It ships one Harmony postfix on
-`GenStep_GravshipMarker.Generate` that flood-unfogs the outdoors before landing
-(`Patch_GenStep_GravshipMarker.cs`). A gen step runs only when a map is **generated**, so it
-cannot see a gravship landing back on an already-generated map at all. It carries no landing
-event, no notification, and nothing to hook.
+`src/RimMandrake/GravshipLanding` holds the landing rule (what a landing ship crushes and what
+refuses it) and the reveal of the outdoors on a new map. It patches the choice of place, the confirm
+and the touchdown. It raises no landing event for other mods, so it gives them nothing to hook.
 
 **The landing hook already exists, in `src/RimMandrake/Visibility`.**
 `ColonyVisibilityRaidPatch.cs:100-124` patches **both** `GravshipUtility.ArriveExistingMap`
@@ -558,8 +556,8 @@ a third-party pack, so it is evidence, not proof. `UNMEASURED — owed a Desktop
    three selects on") is downstream of this and cannot be answered first.
 5. 🟠 **The Narrator gesture is hung on the wrong mod, and that mod's kill switch defaults off**
    (§1.4). `OracleSettings.enabled = false`. Wire the gesture to the letter layer.
-6. 🟠 **`GravshipLanding` cannot deliver the landing RESET** (§1.3). It is a 94-line fog patch on
-   a gen step. §6 of the design doc lists it as the landing hook; that will send someone to the
+6. 🟠 **`GravshipLanding` cannot deliver the landing RESET** (§1.3). It holds the landing rule and
+   the reveal, and raises no event. §6 of the design doc lists it as the landing hook; that will send someone to the
    wrong file. `Visibility` has the working pattern.
 7. 🟠 **Canon's landing reckoning does not exist** (§1.2). "Landing is a RESET, no persistence
    machinery is owed" is only true because there is nothing to persist *yet* — the moment the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_gravshiplanding.py -- offline proof for GravshipLanding's arrival_map_reveal chain (GRAVSHIPLANDING_COVERAGE_GAPS_1).
+"""selftest_gravshiplanding.py -- offline proof for GravshipLanding's arrival_map_reveal and landing_rule chains.
 
 Run bare: python3 src/RimMandrake/GravshipLanding/selftest_gravshiplanding.py   (exit 0 = clean)
 
@@ -34,6 +34,8 @@ def check(name, cond, detail=""):
 
 def make_ext(brk):
     def ext(game, tool, p):
+        if tool == "jawa/harmony_patches":
+            return {"success": True, "methods": [{"postfixes": [] if "thruster" in brk else [{"owner": V.HARMONY_ID}]}]}
         if tool != "jawa/static_call" or p.get("type") != V.PROOF_TYPE:
             return None
         if "stale" in brk:
@@ -42,15 +44,19 @@ def make_ext(brk):
             return {"success": True, "result": "REFUSED: no open unroofed 21x21 rect within 60 cells of the map centre"}
         if "error" in brk:
             return {"success": True, "result": "ERROR NullReferenceException: x"}
+        if p.get("method") == "ProofLandingRule":
+            return {"success": True, "result": "soft=%d/13 mountain=%d/16 lava=%d/1 trunk=%d/1 boulder0=1/1 off=%d/1 crushed=%d/13 left=%d" % (
+                12 if "soft" in brk else 13, 0 if "mountain" in brk else 16, 0 if "lava" in brk else 1, 0 if "trunk" in brk else 1,
+                0 if "gate" in brk else 1, 12 if "crushed" in brk else 13, 1 if "rubble" in brk else 0)}
         return {"success": True, "result": "outdoor=%d/416 interiorFogged=%d/9 off_unfogged=%d nonarrival_unfogged=%d" % (
             200 if "partial" in brk else 416, 4 if "leak" in brk else 9,
             416 if "ungated" in brk else 0, 416 if "nonarrival" in brk else 0)}
     return ext
 
 
-def run(brk=()):
-    suite = Suite("GravshipLandingReveal")
-    suite.chain("arrival_map_reveal")(dict(V.suite.chains)["arrival_map_reveal"])
+def run(brk=(), chain="arrival_map_reveal"):
+    suite = Suite("GravshipLanding")
+    suite.chain(chain)(dict(V.suite.chains)[chain])
     game = MockGame()
     game.ext = make_ext(set(brk))
     s = FastSession(transport=MockTransport(game), strict=False)
@@ -75,6 +81,12 @@ def main():
     for brk, idx in (("partial", 0), ("leak", 1), ("ungated", 2), ("nonarrival", 3), ("error", 0), ("stale", 0)):
         got = run((brk,))
         check("break %-10s reddens bar %d" % (brk, idx), got[idx] == "FAIL", got)
+    rule = lambda *b: run(b, "landing_rule")
+    check("landing rule clean: all PASS", rule() == ["PASS"] * 8, rule())
+    for brk, idx in (("soft", 0), ("mountain", 1), ("lava", 2), ("trunk", 3), ("gate", 5), ("crushed", 6), ("rubble", 6), ("thruster", 7), ("error", 0), ("stale", 0)):
+        got = rule(brk)
+        check("break %-10s reddens landing bar %d" % (brk, idx), got[idx] == "FAIL", got)
+    check("landing rule REFUSED reads UNMEASURED, never PASS", set(rule("refused")) == {"UNMEASURED"}, rule("refused"))
     got = run(("refused",))
     check("REFUSED reads UNMEASURED on every bar, never PASS", got == ["UNMEASURED"] * 4, got)
 

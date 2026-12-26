@@ -1,285 +1,95 @@
-# GRAVSHIP_LANDING_CRUSH_1 — relaxing gravship landing and launch
+# The gravship landing rule: the ship crushes ordinary things
 
-Research + design pass, 2026-09-05. **Nothing built, nothing deployed.** Awaiting the
-owner's approval of the approach.
+- **Built:** `src/RimMandrake/GravshipLanding` (packageId `mandrake.rm.gravshiplanding`). The rule is in `Source/Kernel/RM_CrushKernel.cs`; the facts it reads from the map are in `Source/RM_LandingJudge.cs`; the touchdown is in `Source/RM_Crusher.cs`; the patches are in `Source/Patches_LandingRule.cs`.
+- **Tests:** `src/RimMandrake/Utils/selftest_gravshiplanding_fuzz.py` (family `crush`), `src/RimMandrake/GravshipLanding/validation.py` (chain `landing_rule`), and one real flight: `src/RimMandrake/GravshipLanding/prove_landing_crush.py`.
+- The gate facts below were read in the source of RimWorld 1.7.
 
-Owner's requirement, verbatim (2026-09-05):
+## The user's words
 
-> "We absolutely need mods that let the ship just plop down on top of small barriers and
-> blockages or a ship that size will never find clear landing. Major mountains should be a
-> no no as is deep water or lava but otherwise it should just crush stuff and be done with
-> it. Also we should let it take off even if the thrusters are blocked. The grav engine
-> just goes straight up before the thrusters are even needed."
+2026-12-25:
 
----
+> "We must ensure that the Utinni vessel when landing can utterly crush most things without inconvenience so that it can land in complex ecosystems like this. Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it. Machines get destroyed, smaller plants are crushed, boulders are pressed into the ground (all of this just reads "destroyed" in the game, not tracked). Of course you can't land on a great bole or on significant bodies of water, though extending a little over them is ok. Otherwise we have to make big panding pads in every distant jungle, and that makes no sense."
 
-## 1. The gates
+2026-09-05:
 
-### 1.1 Landing — one method, and it is the whole gate
+> "We absolutely need mods that let the ship just plop down on top of small barriers and blockages or a ship that size will never find clear landing. Major mountains should be a no no as is deep water or lava but otherwise it should just crush stuff and be done with it. Also we should let it take off even if the thrusters are blocked. The grav engine just goes straight up before the thrusters are even needed."
 
-`RimWorld.Designator_MoveGravship.IsValidCell(IntVec3 cell, Map map)` —
-`Source/RimWorld/Designator_MoveGravship.cs:113-158`, `private static`, returns
-`AcceptanceReport`. It is called per-cell over the ship's footprint by
-`ValidGravshipLocation` (`:76`), which is called by `CanDesignateCell` (`:71`) and by
-`SelectedUpdate` (`:204`) for the red/white ghost.
+## The rule
 
-It is the **sole** landing gate. The "Confirm landing" button
-(`Source/Verse/WorldComponent_GravshipController.cs:570-583`) only checks
-`landingMarker.Spawned`, and the marker is spawned solely by
-`Designator_MoveGravship.DesignateSingleCell`, which the `Designator` base class calls only
-after `CanDesignateCell` accepted. There is no second validation at commit time.
+The rule reads properties of a thing, never a def name, so it works in every biome and with every mod.
 
-Its refusals, in order:
+| under the hull | the ship |
+|---|---|
+| machines, buildings, walls, ruins, turrets, conduits, items, chunks, corpses | crushes it: gone, with no rubble and no drops |
+| a plant with no trunk, at any size | crushes it |
+| a tree drawn less than 6 cells wide now | crushes it |
+| a tree drawn 6 cells wide or more now | **refuses**, and names it |
+| a rock of 9 joined cells or fewer, with no mountain above it | crushes it: a boulder |
+| any larger rock mass, or a cell under a thick mountain roof | **refuses** |
+| a thin rock roof or a built roof | removes it |
+| the heart of a great bole, and its heartwood | **refuses** |
+| lava, shallow lava too | **refuses** |
+| water that a person can wade | lands, as in the base game |
+| deep water under 10% of the hull or less | lands |
+| deep water under more than 10% of the hull | **refuses** |
+| a steam geyser | crushes it |
+| a thing that nothing can destroy | **refuses**, and names it |
+| a casket or a pod with a living person inside | **refuses** |
+| a person or an enemy at the choice of place | **refuses**, as in the base game |
 
-| # | Condition | Message | Owner's ruling |
-|---|---|---|---|
-| 1 | `!cell.InBounds(map)` | `GravshipOutOfBounds` | KEEP |
-| 2 | `!cell.InBounds(map, 1) \|\| cell.InNoBuildEdgeArea(map)` | `GravshipInNoBuildArea` | KEEP |
-| 3 | cell inside any `map.landingBlockers` rect | `GravshipInBlockedArea` | KEEP (quest/scenario no-land zones) |
-| 4 | `cell.Roofed(map)` — **ANY** roof | `GravshipBlockedByRoof` | **RELAX** → refuse only `RoofDef.isThickRoof` (= overhead mountain) |
-| 5 | `cell.Fogged(map)` | `GravshipBlockedByFog` | KEEP |
-| 6 | any `Thing` with `def.preventGravshipLandingOn`, **or** a `Building` whose `def.building.canLandGravshipOn` is false | `GravshipBlockedBy(thing)` | **RELAX** → this is the whole complaint |
-| 6b | a `Pawn` that is `RaceProps.Humanlike` **or** hostile to the player | `GravshipBlockedBy(pawn)` | RELAX for hostiles; keep for player humanlikes |
-| 7 | `!GenConstruct.CanBuildOnTerrain(TerrainDefOf.Substructure, cell, map, Rot4.North)` | `GravshipBlockedByTerrain` | **KEEP — already exactly right** |
+The agent's readings of the user's words, each open to correction:
 
-**Gate 7 already implements two of the three hard refusals.** `Substructure`
-(`Defs/Odyssey/TerrainDefs/Terrain_Foundation.xml:5`) declares
-`<terrainAffordanceNeeded>Walkable</terrainAffordanceNeeded>`. Deep water, ocean and lava do
-not carry the `Walkable` affordance, so `GenConstruct.CanBuildOnTerrain`
-(`Source/RimWorld/GenConstruct.cs:207`) already refuses them. **Do not touch gate 7.**
+- **Size** is the size that the plant is drawn at now, not the size of its def. The sapling of a giant is crushed if it is small.
+- **A trunk** is a plant that the game calls a tree, or that is cut for wood, or that no roof can cover. A very large leaf plant has no trunk and is crushed.
+- **Mountain rock and boulders.** The September words let the ship land on "small barriers"; the December words stop it at "mountain rock". The rule joins them: a rock of 9 joined cells or fewer with no mountain above it is a boulder. Anything larger is mountain rock.
+- **Great roots** lie flat, are ground that bears weight, and have no trunk. The ship lands on them.
+- **A great trunk beside the hull stays standing.** The ship may stand under its crown, never on its trunk. The base game removes every tree within two cells of the hull; the rule keeps the great ones.
+- **A great bole** refuses because of what it is made of: its heartwood is a large rock mass, and its core is an impassable thing that draws nothing and holds a roof.
 
-**Gate 4 is the mountain rule, wrongly generalised.** `RoofDef`
-(`Source/Verse/RoofDef.cs:5-7`) has both `isNatural` and `isThickRoof`. Vanilla refuses on
-*any* roof, so a constructed shack roof or a thin rock outcrop refuses the same as an
-overhead mountain. `isThickRoof` is the "major mountain" the owner means.
+## What this gives in a full-grown jungle
 
-**Gate 6 is why nothing is ever landable.** `BuildingProperties.canLandGravshipOn` defaults
-to **false**, and across all of Core + the DLCs only ~25 defs opt in (Ancient ruins rubble,
-a handful of Buildings_Misc / _Security / _Power entries). Natural rock is a Building →
-refuses. Every wall, every ruin, every piece of ancient junk → refuses. What *already*
-passes: plants and trees (`thing.def.building == null` → `continue`), chunks, filth, items,
-corpses, non-humanlike friendly animals. Only `Wastepack`
-(`Data/Biotech/.../Items_Resource_Manufactured.xml:280`) sets `preventGravshipLandingOn`.
+Measured in a game on 2026-12-25, on seven full-grown maps of our jungle biome Greentide (`RM_Greentide`). The hull was 20 by 20 cells, and 100 places were asked on each map:
 
-### 1.2 Launch — thrusters, one property
+- **With the default of 6 cells, almost no place outside the arrival clearing let the ship down: 0 of 100 on six maps and 1 of 100 on one.** Nearly every tall tree of Greentide is drawn 7 to 11.5 cells wide, and one trunk under the hull is enough to refuse. The base game's rule, which crushes every tree, gave 29 to 66 places.
+- With the trunk limit at 12 cells, 31 to 58 places let the ship down (six maps).
+- With Vanilla Gravship Expanded the hull is a disc of 252 cells. Three full-grown maps gave 0, 0 and 15 places with the default, and 47 to 57 with the trunk limit at 12 cells.
+- On two maps where the trees had not grown, the rule gave 85 and 91 places and the base game's rule 67 and 54.
+- **A new map always keeps one clearing for the ship.** The mod takes the great trunks out of that clearing, and the ship may land there: seen on each map that was asked. No landing pad is needed.
+- A map that already stood before the ship came (a map that a caravan opened, for example) keeps no clearing. In a full-grown jungle the ship will probably find no place there with the default. Nobody has yet flown the ship to such a map in a test.
 
-`RimWorld.Building_GravEngine.CanLaunch(CompPilotConsole)` —
-`Source/RimWorld/Building_GravEngine.cs:299-327`. It has **no thruster-obstruction check of
-its own**. The refusal is indirect:
+## What the player sees
 
-```
-Building_GravEngine.cs:318   if (MaxLaunchDistance <= 0) return "CannotLaunchNoThrusters";
-Building_GravEngine.cs:105   MaxLaunchDistance => (int)this.GetStatValue(StatDefOf.GravshipRange);
-```
+- The ghost shows each refused cell in red. The message names what refuses, up to three things.
+- Before the confirm, a panel over the button lists what the landing destroys of the player's own things and of a quest's things. The same things have a yellow outline. A quest hears "destroyed" and can fail, so a quest thing is marked.
+- The confirm asks the rule once more. When something now refuses, the ship stays in the air and the player chooses again.
+- People, and the animals of the player and of friends, are moved out from under the hull at touchdown. **The base game destroys a colony animal that stands there**; the rule does not.
+- Ground under fog is not refused for the fog. If the fog hides something that refuses, the message says only that the area is undiscovered.
 
-`GravshipRange` is contributed by thrusters as a facility `statOffset`
-(`Source/RimWorld/CompProperties_Facility.cs:78`), and a facility only contributes while it
-is active — `CompAffectedByFacilities.cs:545` → `CompFacility.CanBeActive`.
+## Mod Settings
 
-`RimWorld.CompGravshipThruster` (`Source/RimWorld/CompGravshipThruster.cs`):
+| setting | default |
+|---|---|
+| Crush what is in the way | on |
+| Trees this wide stop the ship | 6 cells |
+| Hull that may hang over deep water | 10% |
+| Largest rock that counts as a boulder | 9 cells |
+| Thrusters are never blocked | on |
+| Reveal the outdoors before choosing a landing spot | on |
 
-- `Blocked` (`:24-38`) is true when `blockedBy != null` **or** `blockedBySubstructure`
-  **or** `outdoors == false`.
-- `CanBeActive` (`:40-60`) early-returns false `if (Blocked)`, and finally returns
-  `outdoors == true`.
-- `CanLink()` (`:83-93`) returns false `if (Blocked)` — a blocked thruster does not even
-  link to the engine.
-- `IsBlocked(...)` static (`:120-149`) walks the thruster's exclusion zone and sets
-  `blockedBy` on the first `Thing` with `def.blockWind` that is not a `Plant`, or
-  `blockedBySubstructure` if any exclusion cell has substructure foundation.
-- `IsOutdoors(...)` static (`:151-167`) — false if any cell along the exhaust edge is in a
-  room that does not use outdoor temperature (i.e. someone roofed the thruster bay).
+"Crush what is in the way" off gives the base game's rule back.
 
-So: block every thruster → range 0 → `CannotLaunchNoThrusters`. Nothing else refuses launch
-for obstruction.
+## How the base game decides (1.7)
 
-*(The same static `IsBlocked` also drives `PlaceWorker_GravshipThruster`
-(`Source/RimWorld/PlaceWorker_GravshipThruster.cs:23`) — the build-time ghost. Leave that
-alone so the build warning stays honest.)*
+- `RimWorld.Designator_MoveGravship.IsValidCell` (private static) is the one gate. `ValidGravshipLocation` asks it about each hull cell. The confirm button checks only that the marker is on the map.
+- The gate refuses any roof, any fog, and each building whose def does not say `canLandGravshipOn`. The default of that field is false, so nearly every building refuses. The gate lets plants of every size, chunks and items through.
+- The ground test is the `Walkable` affordance. Deep water and deep lava have none and refuse. **Shallow lava has it, so the base game lets the ship land on shallow lava.** The rule refuses it by the terrain's own `dangerous` field.
+- Some living ground of our biomes (deep mud, for example) has no `Walkable`, so the base game refuses it. The rule lets the ship down on ground that is passable, is not water and does not burn.
+- `GravshipPlacementUtility.PlaceGravshipInMap` destroys what stands on each foundation cell. That method never clears the roof, because the base game's gate lets no wall and no roof under the hull. `RM_Crusher` clears both first.
+- A blocked thruster gives no range, and a ship with no range cannot launch. `CompGravshipThruster.IsBlocked` and `IsOutdoors` are the two answers that the setting "Thrusters are never blocked" opens. `Building_GravEngine.CanLaunch` is not patched: a forced yes there gives a ship with range 0.
 
----
+## Other mods on the same gate
 
-## 2. The crush path already exists — and it is total
-
-🔑 **The engine already destroys everything under the ship's footprint.** No new destruction
-code is needed. The validator is simply far more conservative than the placement code that
-follows it.
-
-```
-WorldComponent_GravshipController.cs:531  GravshipPlacementUtility.PlaceGravshipInMap(...)
-GravshipPlacementUtility.cs:20            → SpawnFoundations(gravship, map, root)
-GravshipPlacementUtility.cs:48            →   SpawnTerrain(map, root, gravship.Foundations, clear: true)
-GravshipPlacementUtility.cs:204           →     ClearThingsAt(cell, map, ClearMode.All)
-GravshipPlacementUtility.cs:327           →       thing.Destroy()   // every destroyable thing
-```
-
-`ClearMode` (`GravshipPlacementUtility.cs:10-16`) is a four-value ladder already used
-elsewhere by map generation: `All`, `AllButNonTreePlants` (used by
-`ClearAreaForGravship`, `:228`), `BlockingBuildingsOnly` (`GenStep_GravshipMarker.cs:22`),
-`NaturalRockOnly` (`GenStep_ReserveGravshipArea.cs:57`).
-
-`ClearArea` (`:233-275`) additionally:
-- replaces impassable/dangerous terrain via `GetReplacementTerrain` (`:296-312`), which
-  honours `TerrainDef.gravshipReplacementTerrain`;
-- **removes the roof** — `ShouldRemoveRoof` (`:278-294`) returns true for every mode except
-  `NaturalRockOnly`;
-- unfogs and de-pollutes.
-
-**The one real gap:** the player-driven landing path calls `SpawnTerrain(clear: true)`,
-which clears *things* but never touches `map.roofGrid`. Destroy a rock wall under a thin
-rock roof and RimWorld's roof-collapse checker drops rock on the ship you just landed. So
-relaxing gate 4 requires a matching roof clear — which is one call to the engine's own
-`ClearArea(..., ClearMode.All)`.
-
----
-
-## 3. Existing mod
-
-**Yes — "Land On Anything", Steam Workshop `3545384484`, by Nepenthe.**
-<https://steamcommunity.com/sharedfiles/filedetails/?id=3545384484> · updated 2025-09-29 ·
-declares RimWorld 1.6 · requires Odyssey. **NOT currently installed** in the owner's set.
-
-It covers **both halves**:
-
-- **Landing** — "land on top of whatever you want. Walls? Roofs? Buildings? Hostiles?" By
-  default things on the gravship take up to 50% max-health damage on landing; adjustable, or
-  removable entirely.
-- **Launch** — "unblock-able engines … eliminates the pain of not being able to launch
-  because your idiot colonists built a roof over your enclosed thruster zone."
-- Has mod settings: choose what you can and cannot land on, optionally clear everything
-  within two tiles of the ship, adjust or remove the damage.
-
-⚠️ Feature list is the mod page's own claim; not verified in-game or against its IL.
-
-Nothing in the owner's 595 installed mods does either half. The gravship mods he already has
-are adjacent but unrelated: `planetace.nondestructivegravlaunch` (stops the old-tile crater),
-`qwertaii.SubstructureAnywhere` (substructure outside engine range),
-`nep.enginesunlimited` (engine count cap), `RedMattis.BiggerGravship` (size/range sliders).
-`Land Ship On Any Tile` (`3547652788`) removes the *world-tile* "occupied" refusal only —
-a different gate (`TileFinder.IsValidTileForNewSettlement`, `Source/RimWorld/Planet/TileFinder.cs:65`)
-and not what is being asked for.
-
-**Recommendation: try Land On Anything first.** It is a subscribe, it has the settings the
-owner would otherwise ask us to build, and it is somebody else's maintenance burden across
-1.7. Build ours only if its defaults cannot be tuned to the ruling (in particular: keep deep
-water and lava refused, and set landing damage to zero).
-
----
-
-## 4. If we build it: the minimal patch
-
-New mod `src/RimMandrake/GravshipLandingRelax/`, packageId `mandrake.rm.gravshiplandingrelax`,
-namespace `RimMandrake.GravshipLandingRelax`, prefix `RM_`. Tier is **RimMandrake** — this is
-a general RimWorld fix, not campaign content. No new defs, no saved state, no ThingComp.
-
-No existing mod of ours is the right home: `GravshipAstronautFix` is textures-only with no
-assembly, `MandrakePatches` is XML-only, and `RimUtinni/ShipMemory` is the Anomaly
-memory-core mod despite the name. Three Harmony patches, all postfix/prefix — **no
-transpilers**.
-
-### Patch 1 — landing validator (postfix, widen)
-
-```
-target: AccessTools.Method(typeof(Designator_MoveGravship), "IsValidCell")   // private static
-kind:   Postfix
-sig:    static void Postfix(IntVec3 cell, Map map, ref AcceptanceReport __result)
-```
-
-Vanilla returns on the *first* failing condition, so the postfix cannot learn which one
-fired. It must re-derive the hard refusals — six cheap checks, and doing so makes the patch
-independent of vanilla's ordering:
-
-```
-if (__result.Accepted) return;
-if (!cell.InBounds(map)) return;                                    // gate 1
-if (!cell.InBounds(map, 1) || cell.InNoBuildEdgeArea(map)) return;  // gate 2
-if (map.landingBlockers != null && any rect contains cell) return;  // gate 3
-if (cell.Fogged(map)) return;                                       // gate 5
-var roof = map.roofGrid.RoofAt(cell);
-if (roof != null && roof.isThickRoof) return;                       // gate 4, NARROWED
-if (!GenConstruct.CanBuildOnTerrain(TerrainDefOf.Substructure, cell, map, Rot4.North))
-    return;                                                         // gate 7, untouched
-if (setting_protectColonists)
-    foreach (Thing t in cell.GetThingList(map))
-        if (t is Pawn p && p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer) return;
-__result = true;                                                    // everything else: crush it
-```
-
-This is the whole landing change. It keeps all three of the owner's hard refusals — thick
-roof (major mountain), and deep water / lava via the untouched terrain affordance — and it
-widens nothing else.
-
-### Patch 2 — clear the roof so the crush is survivable (prefix, reuse engine code)
-
-```
-target: GravshipPlacementUtility.PlaceGravshipInMap(Gravship, IntVec3, Map, out List<Thing>)
-kind:   Prefix, [HarmonyPriority(Priority.First)]
-body:   GravshipPlacementUtility.ClearArea(map, root, new HashSet<IntVec3>(gravship.Foundations.Keys),
-                                           GravshipPlacementUtility.ClearMode.All);
-```
-
-That is one call to the engine's own public method. We write no destruction logic. It clears
-things, clears the roof (`ShouldRemoveRoof` returns true for `ClearMode.All`), replaces
-impassable terrain and unfogs — before any gravship thing is spawned, so nothing of ours is
-at risk. Consider expanding the cell set with
-`GravshipPlacementUtility.GetCellsAdjacentToSubstructure(gravship.OccupiedRects, 1)` so the
-ship is not born wedged against a wall.
-
-### Patch 3 — thrusters (postfix, two one-liners)
-
-```
-target: CompGravshipThruster.get_Blocked      Postfix: __result = false;
-target: CompGravshipThruster.IsOutdoors       Postfix: __result = true;   // optional, same setting
-```
-
-`Blocked` is the single choke point: it gates `CanBeActive` and `CanLink()`, so forcing it
-false relinks the thruster and restores its `GravshipRange` statOffset, and
-`Building_GravEngine.CanLaunch`'s `MaxLaunchDistance <= 0` no longer fires. `IsOutdoors`
-covers the roofed-thruster-bay case, which the owner's word "blocked" also reaches; ship
-both behind one setting.
-
-⛔ **Do not patch `Building_GravEngine.CanLaunch` directly.** Forcing it to accept does not
-restore range, so the ship would launch with range 0 and no reachable destination tile.
-
-### Settings (all default ON except the last)
-
-`relaxLanding` · `crushRoofs` · `unblockThrusters` · `protectPlayerColonists`
-· `confirmWhenCrushingPlayerBuildings`
-
----
-
-## 5. Risk
-
-- **Duplicate patching.** "Land On Anything" patches this exact area. If the owner installs
-  it, do not also ship ours — two postfixes on `get_Blocked` are harmless, but two different
-  landing validators are not worth debugging.
-- **Unverified against the 595 stack.** The mod census read About.xml text, not IL. Some
-  installed assembly could already patch `Designator_MoveGravship.IsValidCell`.
-- **Private-method target.** `IsValidCell` is private static. `AccessTools.Method` finds it
-  today; a 1.7 rename makes it null. Guard the `Harmony.Patch` call and `Log.Error` with the
-  method name if it resolves null, so it fails loudly rather than silently.
-- **Save compatibility: none at risk.** No defs, no `ExposeData`, no comps. Uninstalling
-  leaves nothing behind. The only durable effect is whatever was destroyed — and a ship
-  parked where vanilla would not have allowed it, which is harmless because validation only
-  runs at landing time.
-- **Irreversible crush.** The clear is unconditional and covers player buildings. Landing on
-  your own base eats it. Hence the confirmation setting.
-- **Big holes.** Clearing thin rock roof over a whole footprint opens a large hole in a
-  mountain — cosmetic, but it changes room temperature and can invite raids indoors.
-- **Roof collapse timing.** If patch 2 is wrong about when the collapse checker runs, the
-  first live test drops rock on the ship. Test on a quicktest map, not the campaign.
-
----
-
-## 6. Least sure
-
-1. **`GravshipRange` delivery.** I inferred the thruster contributes range as a
-   `CompProperties_Facility.statOffset` gated by `CanBeActive`, from
-   `CompProperties_Facility.cs:78` and `CompAffectedByFacilities.cs:545`. I did not read the
-   StatPart itself. If it arrives another way, patch 3 may not restore range.
-2. **Whether patch 2 is needed at all.** `GravshipPlacementUtility.placingGravship` already
-   suppresses room and temperature updates (`Room.cs:699`, `RoomTempTracker.cs:73`) during
-   placement; there may be an existing suppression that makes roof collapse a non-issue.
-3. **Land On Anything's actual behaviour** — whether it keeps deep water and lava refused by
-   default, and whether landing damage really can be set to zero. Page claim only.
-4. **Whether any installed assembly already patches these members.** Not checked at IL level.
+- **Our mod owns the rule.** Its patch runs first and answers alone.
+- **Land On Anything** (`nep.landonanything`, Workshop 3545384484) does the same work with other limits, and damages the ship. Our mod replaces Land On Anything, which is on none of our lists.
+- **Vanilla Gravship Expanded** (`vanillaexpanded.gravship`) lets the ship land on anything that can be destroyed and then asks for a "crash landing" with damage. Our rule answers the two checks `HasIndestructibleBuilding` and `GetBlockingThingsInCell` of Vanilla Gravship Expanded with "nothing there", so the ship takes no damage. That mod also turns off the base game's clearing on a new map. Our mod then makes the clearing itself (`Patch_ReserveGravshipArea`); without it a ship over a full-grown jungle had no place to land. The two mods were run together in a game (2026-12-25, 19 of 19 rows of `prove_landing_crush.py --live --cutscene`, through that mod's own button).
+- Five other Workshop mods name the class `Designator_MoveGravship`: JustFKLanding, BTD Gravship Blueprints, Ocean Biome, GravTide, and Vanilla Gravship Expanded Chapter 2. None of them is on our lists.

@@ -1,6 +1,6 @@
 {
  "name": "FULL",
- "captured": "2026-12-23T10:58:13",
+ "captured": "2026-12-25T15:20:54",
  "source": "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
  "count": 312,
  "ids": [
@@ -111,7 +111,6 @@
   "mandrake.rsw.jawarules",
   "jecrell.jecstools",
   "kikohi.jewelry",
-  "nep.landonanything",
   "mlie.justputitoverthere",
   "linnun.keepconverting",
   "vaguelysexual.modpackageid.goeshere",
@@ -299,6 +298,7 @@
   "mandrake.rm.gravshiplanding",
   "kutte.stairs",
   "mandrake.rm.hugethings",
+  "mandrake.rm.ignition",
   "mandrake.rm.biomes",
   "mandrake.rm.property",
   "mandrake.rut.injections",
@@ -317,5 +317,5 @@
   "mandrake.rut.pawnflavor",
   "mandrake.rut.pyrelandsmechanics"
  ],
- "modsconfig_sha256": "5ab50287da48a22271ca7869e7ebe1dcd66d71d6b1b17de4ee66d83c3e8e5fae"
+ "modsconfig_sha256": "46195aa8179d28d743477348193574e3b491fb1e36469ba03a54cda19c0fb0dc"
 }

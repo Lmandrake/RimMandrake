@@ -9,11 +9,22 @@ namespace RimMandrake.GravshipLanding
     public class GravshipLandingSettings : ModSettings
     {
         public static bool revealOutdoorsBeforeLanding = true;
+        // The landing rule (the owner, 2026-12-25). Each default is his rule.
+        public static bool crushOnLanding = true;
+        public static float trunkRefusalSize = 6f;
+        public static float waterOverhangShare = 0.1f;
+        public static int boulderCells = 9;
+        public static bool thrustersNeverBlocked = true;
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref revealOutdoorsBeforeLanding, "revealOutdoorsBeforeLanding", true);
+            Scribe_Values.Look(ref crushOnLanding, "crushOnLanding", true);
+            Scribe_Values.Look(ref trunkRefusalSize, "trunkRefusalSize", 6f);
+            Scribe_Values.Look(ref waterOverhangShare, "waterOverhangShare", 0.1f);
+            Scribe_Values.Look(ref boulderCells, "boulderCells", 9);
+            Scribe_Values.Look(ref thrustersNeverBlocked, "thrustersNeverBlocked", true);
         }
 
         public void DoWindowContents(Rect inRect)
@@ -23,6 +34,35 @@ namespace RimMandrake.GravshipLanding
             Listing_Standard list = new Listing_Standard { ColumnWidth = view.width, maxOneColumn = true };
             list.Begin(view);
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
+
+            if (Group(list, "Landing on rough ground", RimMandrake.Shared.SettingScope.Now, new[] { "crushOnLanding", "trunkRefusalSize", "waterOverhangShare", "boulderCells" }))
+            {
+                list.CheckboxLabeled("Crush what is in the way", ref crushOnLanding,
+                    "The ship destroys what stands under its hull: machines, buildings, ruins, plants, small trees, boulders, steam geysers. "
+                  + "Great trees, mountain rock, lava, deep water and people still stop it. You see which of your own things would go before you confirm. "
+                  + "Off: the base game's rule, which refuses almost any building.");
+                if (crushOnLanding)
+                {
+                    list.Label((TaggedString)("Trees this wide stop the ship: " + trunkRefusalSize.ToString("0.#") + " cells"), -1f,
+                        "Measured as the tree is drawn now, so the sapling of a giant is crushed.");
+                    trunkRefusalSize = Mathf.Round(list.Slider(trunkRefusalSize, 2f, 20f) * 2f) / 2f;
+                    list.Label((TaggedString)("Hull that may hang over deep water: " + waterOverhangShare.ToStringPercent()), -1f,
+                        "The share of the ship's cells that may stand over water too deep to walk in. More than this, and the ship refuses.");
+                    waterOverhangShare = Mathf.Round(list.Slider(waterOverhangShare, 0f, 0.5f) * 100f) / 100f;
+                    list.Label((TaggedString)("Largest rock that counts as a boulder: " + boulderCells + " cells"), -1f,
+                        "A rock of this many joined cells or fewer, with no mountain above it, is pressed into the ground. Anything larger is mountain. 0: every rock wall stops the ship.");
+                    boulderCells = Mathf.RoundToInt(list.Slider(boulderCells, 0f, 40f));
+                }
+                list.GapLine();
+            }
+
+            if (Group(list, "Take-off", RimMandrake.Shared.SettingScope.Now, new[] { "thrustersNeverBlocked" }))
+            {
+                list.CheckboxLabeled("Thrusters are never blocked", ref thrustersNeverBlocked,
+                    "The grav engine lifts the ship straight up before the thrusters fire, so a wall, a rock or a roof behind a thruster does not stop a launch. "
+                  + "Off: the base game's rule.");
+                list.GapLine();
+            }
 
             if (Group(list, "Landing reveal (WORLDGEN-AFFECTING)", RimMandrake.Shared.SettingScope.NewMapsOnly, new[] { "revealOutdoorsBeforeLanding" }))
             {
@@ -104,12 +144,13 @@ namespace RimMandrake.GravshipLanding
         {
             settings = GetSettings<GravshipLandingSettings>();
             RimMandrake.Shared.PatchApplier.Apply(new Harmony(HarmonyId), Assembly.GetExecutingAssembly(), "RimMandrake.GravshipLanding");
+            GravshipExpandedBridge.Apply(new Harmony(HarmonyId));
             Log.Message("[RimMandrake.GravshipLanding] ready.");
         }
 
         public override string SettingsCategory()
         {
-            return "Gravship Landing Reveal";
+            return "Gravship Landing";
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

@@ -1,5 +1,5 @@
 // GravshipLanding offline fuzz entry. Knobs (forwarded by selftest_gravshiplanding_fuzz.py): --fuzz-scale F (multiplies every
-// case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (gate|world|units).
+// case count, 0 skips), --fuzz-seed N (replay one seed of every family), --fuzz-only NAME (gate|world|units|crush).
 using System;
 
 namespace RimMandrake.GravshipLanding.SelfTest

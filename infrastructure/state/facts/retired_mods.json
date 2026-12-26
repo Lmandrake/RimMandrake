@@ -214,6 +214,14 @@
       "outOf": "every list",
       "commit": "RIMMANDRAKE_TAKE_THE_TEN_OLD_FACE_MODS_OUT_NOW",
       "why": "one of the ten old face mods; user card 2026-12-23 about 10:35 AM PST, when do they leave: \"Now\" (\"Why: a clean start with fewer strange faults. Buys: the build never works around old code. Costs: humans look plain until ours are painted.\"); our own Faces mod replaces them, nothing of theirs is copied"
+    },
+    {
+      "packageId": "nep.landonanything",
+      "modNames": ["Land On Anything"],
+      "retiredOn": "2026-12-25",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_GRAVSHIP_LANDING_CRUSHES_ORDINARY_THINGS_ONLY",
+      "why": "Mandrake 2026-12-25: \"Do we need that person's mod, or should we just incorporate ths into our rules inspired by what they did?\"; our own GravshipLanding mod does the landing and the blocked thrusters by the rule of the same day, and two mods on one landing gate contradict each other. Nothing of it is copied"
     }
   ]
 }

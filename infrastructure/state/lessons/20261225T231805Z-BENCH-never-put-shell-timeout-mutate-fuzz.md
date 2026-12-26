@@ -1,0 +1,2 @@
+Never put a shell timeout on a mutate_*_fuzz.py run (mutate_explosivegrowth_fuzz.run_mutations): the kill lands between plant and restore and leaves the production kernel mutated. Seen 2026-12-25: RM_CrushKernel.cs lost its GreatHeart line; git diff showed nothing because the file was untracked. After any killed run, check that every mutation's old string is in the file once.
+item: RIMMANDRAKE_GRAVSHIP_LANDING_CRUSHES_ORDINARY_THINGS_ONLY

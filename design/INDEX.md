@@ -369,7 +369,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `genepack_mods_plunder.md` | Genepack mods plunder — GENEPACK_MODS_PLUNDER_1 | — |
 | `graphics_pipeline_recommendation.md` | Graphics generation channel — review & recommendation | — |
 | `gravship_flight_invariants.md` | gravship_flight_invariants.md — what a gravship must satisfy to fly |  |
-| `gravship_landing_relaxation.md` | GRAVSHIP_LANDING_CRUSH_1 — relaxing gravship landing and launch | — |
+| `gravship_landing_relaxation.md` | The gravship landing rule: the ship crushes ordinary things | — |
 | `gravship_pursuer_mechanism.md` | The gravship pursuer — can it be changed from mechanoids? |  |
 | `hiding_the_gravship.md` | Hiding the gravship — the third verb |  |
 | `horrorwastes_dissolve_execution.md` | HorrorWastes dissolve — execution record (HORRORWASTES_BIOME_DISSOLVE_1 + NIGHTSIDE_ICE_DEF_1) | — |
@@ -11886,7 +11886,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `GimmeSomeSlack.md` | GimmeSomeSlack (was MessyConduit) — validation walk | 📜 names a retired era |
 | `Graffiti.md` | RimMandrake: Graffiti Framework — validation walk | — |
 | `GravshipAstronautFix.md` | Missing North Facings — Vanilla Gravship Expanded — validation walk | — |
-| `GravshipLanding.md` | RimMandrake: Gravship Landing Reveal — validation walk | — |
+| `GravshipLanding.md` | RimMandrake: Gravship Landing — validation walk | — |
 | `Greentide.md` | RimMandrake: Greentide — validation walk | — |
 | `HostileFlora.md` | RimMandrake: Hostile Flora — validation walk | — |
 | `HugeThings.md` | RimMandrake: Huge Things — validation walk | — |

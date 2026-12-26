@@ -270,16 +270,25 @@ def letters_since(call, tick):
     return sum(1 for r in rows if str(r.get("label")) == LABEL and (r.get("arrivalTick") or 0) >= tick)
 
 
+def wait_for_arrival(call, seconds=300):
+    """Run the flight until the ship waits over the new map -> True, or False at the end of the time. A step that is under way when the old
+    map goes away is aborted and leaves the game paused, and with no map every later step is refused: the clock must run by itself then."""
+    end = time.time() + seconds
+    while time.time() < end:
+        step = call("rimworld/step_game_ticks", ticks=250) or {}
+        if call("jawa/gravship_status").get("landingConfirmationPending"):
+            return True
+        if not step.get("success"):
+            call("rimworld/set_time_speed", speed="Normal")
+        time.sleep(1)
+    return False
+
+
 def fly(call, target):
     t0 = call("rimworld/get_game_info").get("ticksGame") or 0
     go = call("jawa/gravship_launch", targetTile=target, dryRun=False)
     need(go.get("launched") is True, "launched to tile %s" % target)
-    deadline = time.time() + 300
-    while time.time() < deadline:
-        call("rimworld/step_game_ticks", ticks=250)
-        if call("jawa/gravship_status").get("landingConfirmationPending"):
-            break
-        time.sleep(2)
+    wait_for_arrival(call)
     land = call("jawa/gravship_land")
     if not land.get("success"):
         return {"landed": False, "why": land.get("error") or land}

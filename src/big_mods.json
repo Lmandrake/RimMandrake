@@ -115,7 +115,7 @@
       "joined": false,
       "description": "Machines and landings for a ship and its crew.",
       "parts": [
-        {"folder": "RimMandrake/GravshipLanding", "name": "Landing Reveal"},
+        {"folder": "RimMandrake/GravshipLanding", "name": "Gravship Landing"},
         {"folder": "RimMandrake/AcousticScanner", "name": "Acoustic Scanner"},
         {"folder": "RimMandrake/KeelHoist", "name": "Keel Hoist"},
         {"folder": "RimMandrake/MineShaft", "name": "Mine Shaft"},

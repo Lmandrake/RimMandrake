@@ -76,5 +76,130 @@ namespace RimMandrake.GravshipLanding
                 }
             }
         }
+
+        /// <summary>What the player reads over the confirm button for the ship that waits now: the refusal, or what the landing destroys.</summary>
+        public static string PendingReport(string args)
+        {
+            foreach (Map map in Find.Maps)
+                foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.GravshipLandingMarker))
+                    if (t is GravshipLandingMarker m && m.gravship != null)
+                    {
+                        RM_LandingJudge.Forget();
+                        LandingReport r = RM_LandingJudge.Report(m.GravshipCells, m.Position, map);
+                        return (r.Accepted ? "ACCEPTED " : "REFUSED: " + r.Reason) + (r.losses.Count > 0 ? LossText.For(r) : "");
+                    }
+            return "NO MARKER";
+        }
+
+        /// <summary>What a click on the game's own "Confirm landing" button does, for the ship that waits: the landing begins, and the
+        /// controller forgets its marker. Vanilla Gravship Expanded puts its own method behind the button, so that one is called there.</summary>
+        public static string PressConfirm(string args)
+        {
+            var controller = Find.GravshipController;
+            var field = HarmonyLib.AccessTools.Field(typeof(WorldComponent_GravshipController), "landingMarker");
+            var marker = field?.GetValue(controller) as GravshipLandingMarker;
+            if (marker == null || !marker.Spawned) return "REFUSED: no ship waits with a place chosen";
+            System.Type other = HarmonyLib.AccessTools.TypeByName("VanillaGravshipExpanded.WorldComponent_GravshipController_WorldComponentOnGUI_Patch");
+            if (other != null)
+            {
+                HarmonyLib.AccessTools.Method(other, "TryBeginLanding").Invoke(null, new object[] { marker, controller });
+                return "pressed, by Vanilla Gravship Expanded's button";
+            }
+            marker.BeginLanding(controller);
+            field.SetValue(controller, null);
+            return "pressed";
+        }
+
+        /// <summary>The landing rule on staged ground, asked through the base game's own gate (so an unattached patch reads as the
+        /// base game), then the touchdown crush of the same ground. Each key is got/wanted. Everything staged is taken away.</summary>
+        public static string ProofLandingRule(string args)
+        {
+            Map map = Find.CurrentMap;
+            if (map == null) return "REFUSED: no current map";
+            CellRect rect = CellRect.Empty;
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(map.Center, 60f, true))
+            {
+                CellRect r = CellRect.CenteredOn(c, 10);
+                if (!r.FullyContainedWithin(map.BoundsRect().ContractedBy(15))) continue;
+                if (r.Cells.All(x => x.Standable(map) && !x.Roofed(map) && x.GetEdifice(map) == null && x.GetFirstPawn(map) == null
+                    && map.terrainGrid.FoundationAt(x) == null && GenConstruct.CanBuildOnTerrain(TerrainDefOf.Substructure, x, map, Rot4.North)))
+                { rect = r; break; }
+            }
+            if (rect.IsEmpty) return "REFUSED: no open 21x21 rect of buildable ground within 60 cells of the map centre";
+            var gate = HarmonyLib.AccessTools.Method(typeof(Designator_MoveGravship), "IsValidCell");
+            if (gate == null) return "ERROR: Designator_MoveGravship.IsValidCell is gone";
+            ThingDef rock = DefDatabase<ThingDef>.AllDefsListForReading.FirstOrDefault(d => d.building != null && d.building.isNaturalRock && !d.building.isResourceRock && d.modContentPack != null && d.modContentPack.IsOfficialMod);
+            TerrainDef lava = DefDatabase<TerrainDef>.AllDefsListForReading.FirstOrDefault(d => d.dangerous && !d.IsWater);
+            ThingDef tree = ThingDefOf.Plant_TreeOak;
+            if (rock == null || lava == null || tree == null) return "REFUSED: no rock, lava or oak def";
+            bool wasOn = GravshipLandingSettings.crushOnLanding;
+            float wasTrunk = GravshipLandingSettings.trunkRefusalSize, wasWater = GravshipLandingSettings.waterOverhangShare;
+            int wasBoulder = GravshipLandingSettings.boulderCells;
+            var terrain = new Dictionary<IntVec3, TerrainDef>();
+            var staged = new List<Thing>();
+            try
+            {
+                GravshipLandingSettings.crushOnLanding = true;
+                GravshipLandingSettings.trunkRefusalSize = 6f;
+                GravshipLandingSettings.boulderCells = 9;
+                foreach (IntVec3 c in rect) foreach (Thing t in c.GetThingList(map).ToList()) if (t.def.destroyable && !(t is Pawn)) t.Destroy();
+                System.Func<ThingDef, ThingDef, int, int, Thing> put = (d, stuff, x, z) =>
+                {
+                    Thing t = GenSpawn.Spawn(ThingMaker.MakeThing(d, stuff), new IntVec3(rect.minX + x, 0, rect.minZ + z), map);
+                    staged.Add(t);
+                    return t;
+                };
+                System.Func<Thing, bool> lets = t =>
+                {
+                    RM_LandingJudge.Forget();
+                    return ((AcceptanceReport)gate.Invoke(null, new object[] { t.Position, map })).Accepted;
+                };
+                Thing wall = put(ThingDefOf.Wall, ThingDefOf.Steel, 2, 2);
+                Thing machine = put(ThingDefOf.Battery, null, 5, 2);
+                Thing chunk = put(ThingDefOf.ShipChunk, null, 8, 2);
+                var oak = (Plant)put(tree, null, 12, 2);
+                oak.Growth = 1f;
+                var soft = new List<Thing> { wall, machine, chunk, oak };
+                for (int i = 0; i < 9; i++) soft.Add(put(rock, null, 2 + i % 3, 6 + i / 3));
+                var mountain = new List<Thing>();
+                for (int i = 0; i < 16; i++) mountain.Add(put(rock, null, 12 + i % 4, 12 + i / 4));
+                IntVec3 lavaCell = new IntVec3(rect.minX + 4, 0, rect.minZ + 15);
+                terrain[lavaCell] = lavaCell.GetTerrain(map);
+                map.terrainGrid.SetTerrain(lavaCell, lava);
+
+                int softLet = soft.Count(lets), rockStops = mountain.Count(t => !lets(t));
+                RM_LandingJudge.Forget();
+                bool lavaStops = !((AcceptanceReport)gate.Invoke(null, new object[] { lavaCell, map })).Accepted;
+                GravshipLandingSettings.trunkRefusalSize = 1f;
+                bool trunkStops = !lets(oak);
+                GravshipLandingSettings.trunkRefusalSize = 6f;
+                GravshipLandingSettings.boulderCells = 0;
+                bool noBoulder = !lets(soft[4]);
+                GravshipLandingSettings.boulderCells = 9;
+                GravshipLandingSettings.crushOnLanding = false;
+                bool offStops = !lets(wall);
+                GravshipLandingSettings.crushOnLanding = true;
+
+                var hull = new List<IntVec3>();
+                foreach (IntVec3 c in new CellRect(rect.minX, rect.minZ, 21, 10)) hull.Add(c);
+                RM_Crusher.Crush(hull, map);
+                int gone = soft.Count(t => t.Destroyed);
+                int left = hull.Sum(c => c.GetThingList(map).Count(t => !(t is Pawn)));
+                return "soft=" + softLet + "/" + soft.Count + " mountain=" + rockStops + "/" + mountain.Count + " lava=" + (lavaStops ? 1 : 0) + "/1"
+                    + " trunk=" + (trunkStops ? 1 : 0) + "/1 boulder0=" + (noBoulder ? 1 : 0) + "/1 off=" + (offStops ? 1 : 0) + "/1"
+                    + " crushed=" + gone + "/" + soft.Count + " left=" + left;
+            }
+            catch (System.Exception e) { return "ERROR " + e.GetType().Name + ": " + (e.InnerException ?? e).Message; }
+            finally
+            {
+                GravshipLandingSettings.crushOnLanding = wasOn;
+                GravshipLandingSettings.trunkRefusalSize = wasTrunk;
+                GravshipLandingSettings.waterOverhangShare = wasWater;
+                GravshipLandingSettings.boulderCells = wasBoulder;
+                foreach (Thing t in staged) if (!t.Destroyed) t.Destroy(DestroyMode.Vanish);
+                foreach (var kv in terrain) map.terrainGrid.SetTerrain(kv.Key, kv.Value);
+                RM_LandingJudge.Forget();
+            }
+        }
     }
 }
