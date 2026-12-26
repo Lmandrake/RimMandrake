@@ -27,6 +27,7 @@ presentation must never abort a job or crash the daemon.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import platform
@@ -456,6 +457,13 @@ class Console:
         self._stopped = False
 
     # ---------------------------------------------------------------- main-thread mutations
+
+    def set_workers(self, n: int) -> None:
+        """The number of drawing slots changed (a second machine came or went). That is no quota event."""
+        with self._lock:
+            was, self._configured_n = self._configured_n, n
+            if self._quota is not None and self._quota.current_n == was:
+                self._quota = dataclasses.replace(self._quota, current_n=n)
 
     def job_started(self, job_id: str, mode: str, channel: str, timeout_s: int) -> None:
         try:

@@ -1,0 +1,47 @@
+# BOUNDARY: Guardian draws pictures of the one art queue
+
+Code: `src/RimMandrake/Utils/artpipe/awaydraw.py` (both ends of the call), `Slots` and `--away` in `artpiped.py`, the unit
+`src/RimMandrake/Utils/systemd/stevedesktop/rm-art-away.service`. Tests: `src/RimMandrake/Utils/artpipe/selftest_awaydraw.py`.
+The picture call itself: `design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md`. The watch on it:
+`design/specs/2026-12-25-job-watcher/boundary.md`.
+
+The split: the art daemon on Archmagi keeps the queue, the claim, the prompt, every gate, the retries, the Codex leave line
+and the registry. Guardian only makes the picture call, through the Codex door on Guardian, and sends the picture back. So there is
+one queue, one record and one reader of the account, and no job can be claimed twice. A daemon of its own on Guardian was not
+built: it would need the queue folder over the network, where two machines append to one registry, and the reference
+pictures of the jobs are paths on Archmagi's disks.
+
+The way: `ssh -W` from Archmagi to a port on Guardian's loopback address. One connection is one drawing.
+
+Offline simulation: yes. The tests run the real daemon and the real service on one machine, with a fake worker and a fake `ssh`.
+
+## ACCEPTS
+
+- `artpiped.py --away HOST`: an ssh name of a machine that runs `awaydraw.py serve`.
+- `--offers N` of the service: how many drawings at once. The number lives on Guardian, in the unit.
+
+## PROMISES
+
+- **a_picture_drawn_away_arrives_like_one_drawn_here.** Same place, same manifest, same registry line, same gates; each job is drawn
+  once; both machines draw at the same time. The manifest and `throughput.jsonl` say where in `drawn_on` (null: Archmagi).
+- **a_dropped_drawing_goes_back_to_pending.** The service dies or the line breaks: the job waits again with no attempt spent.
+- **a_machine_that_does_not_answer_holds_nothing.** Archmagi draws on alone.
+- **a_dead_login_away_stops_only_that_machine.** Guardian has its own sign-in file. Only its slots go, until it offers them again.
+- **a_changed_offer_is_taken_without_a_restart.** The daemon asks at every `PREFLIGHT_RECHECK_S` (300 s).
+- **no_signin_offers_nothing.**
+- **a_lost_caller_ends_its_drawing.** No allowance is spent on a picture that nobody waits for, and no folder stays.
+- **a_stop_finishes_the_running_drawing.** A restart of the service loses no picture.
+- **the_unit_draws_on_the_work_disk_and_comes_back.** Its files and Codex's
+  thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again.
+
+## LIMITS
+
+- `MAX_OFFER` 32: danger: an offer above the daemon's thread pool would claim jobs that no thread draws.
+- `READY_S` 60 s: danger: a hung ssh stops the claims, which wait for this answer; a measured one takes 0.3 s.
+- A drawing has the door's own deadline. The outer end is that deadline, the slot wait and `READY_S`.
+- `ServerAlive` 15 s x 8: danger: a dead Guardian holds its jobs in `active/`; after 2 minutes they go back.
+
+## DOES NOT SURVIVE
+
+- A picture that is finished when the line breaks is drawn again: the job had no record of it.
+- The pictures that Codex keeps in `~/.codex/generated_images` are on Guardian's slow disk, with its sign-in folder.

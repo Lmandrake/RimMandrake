@@ -51,7 +51,6 @@ import filecmp
 import hashlib
 import json
 import os
-import queue
 import re
 import shutil
 import signal
@@ -91,6 +90,7 @@ import artreg  # noqa: E402 — ART_REGEN_REGISTRY_1: sole writer of registry.js
 common.image_skills.add_to_path()
 import codex_grumpiness  # noqa: E402
 import imagecall  # noqa: E402 — the one Codex door: the picture call and the ready check
+import awaydraw  # noqa: E402 — the same call, made on a second machine (--away)
 
 # Month-long measured median for a cold `generate` (design addendum §A) —
 # the baseline row 4's wall-clock guard compares against. `edit` (a
@@ -1454,6 +1454,43 @@ def repair(active_dir: Path, done_dir: Path, failed_dir: Path) -> list[tuple[str
 # running one job
 # --------------------------------------------------------------------------
 
+class Slots:
+    """Where a codex picture can be drawn now: `here` slots on this machine, and what the machine `away` offers. A slot is
+    the name of the machine, None for this one. This machine is used first."""
+
+    def __init__(self, here: int):
+        self.cv = threading.Condition()
+        self.total: dict = {None: here}
+        self.taken: dict = {None: 0}
+
+    def offer(self, away: str, n: int) -> bool:
+        """`away` offers n slots from now on; True when that is a change. A picture being drawn there goes on."""
+        with self.cv:
+            changed = self.total.get(away, 0) != n
+            self.total[away] = n
+            self.taken.setdefault(away, 0)
+            self.cv.notify_all()
+            return changed
+
+    def count(self) -> int:
+        with self.cv:
+            return sum(self.total.values())
+
+    def get(self):
+        with self.cv:
+            while True:
+                for place, n in self.total.items():
+                    if self.taken[place] < n:
+                        self.taken[place] += 1
+                        return place
+                self.cv.wait()
+
+    def put(self, place) -> None:
+        with self.cv:
+            self.taken[place] -= 1
+            self.cv.notify_all()
+
+
 class RunCtx:
     """Immutable-for-the-run configuration handed to every worker thread."""
 
@@ -1481,7 +1518,7 @@ class RunCtx:
         self.timeout_edit = timeout_edit
         self.reasoning_effort = reasoning_effort
         self.verbose = verbose
-        self.slots = slots  # queue.Queue of free worker-slot ints (codex channel only)
+        self.slots = slots  # Slots: which machine draws the next picture (codex channel only)
         # 🔴 Script bytes are read ONCE here and fed to every spawn via
         # stdin (`python - <args>`). Measured 2026-09-09 (mantrap_improve_b
         # r2/r3/r4/r6): drvfs intermittently served a minutes-STALE copy of
@@ -2282,7 +2319,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
     timeout = ctx.timeout_edit if is_edit else ctx.timeout_generate
     last_msg_path = ctx.active_dir / f"{job_id}.worker_last_message.json"
 
-    slot = ctx.slots.get()
+    away = ctx.slots.get()      # None: drawn on this machine
     try:
         meter_before = codex_grumpiness.read_meters(ctx.meter_home())
         prompt = build_job_prompt(job)
@@ -2308,15 +2345,19 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
                     stale.unlink()
                 except FileNotFoundError:
                     pass
-            made = imagecall.call(
-                ctx.worker_script, subcmd, prompt, out_png, timeout,
-                ctx.manifest_schema, last_msg_path, attach_image, job.get("model"),
-                ctx.reasoning_effort, ctx.verbose, ctx.codex_home,
-                job_name=display_name)
+            if away:
+                made = awaydraw.call(away, subcmd, prompt, out_png, timeout, ctx.manifest_schema, last_msg_path,
+                                     attach_image, ctx.reasoning_effort, display_name)
+            else:
+                made = imagecall.call(
+                    ctx.worker_script, subcmd, prompt, out_png, timeout,
+                    ctx.manifest_schema, last_msg_path, attach_image, job.get("model"),
+                    ctx.reasoning_effort, ctx.verbose, ctx.codex_home,
+                    job_name=display_name)
             if made.not_run:
                 return {"id": job_id, "channel": "codex", "status": "failed", "cost_usd": 0.0,
                         "worker_status": COULD_NOT_START, "validator": "not_run", "door_outcome": made.outcome,
-                        "note": f"no picture asked for: {made.outcome or made.kind}: {(made.err or '')[-400:].strip()}"}
+                        "drawn_on": away, "note": f"no picture asked for: {made.outcome or made.kind}: {(made.err or '')[-400:].strip()}"}
             code, out, err, elapsed, timed_out = made.code, made.out, made.err, made.elapsed, made.timed_out
             elapsed_total += elapsed
             last_attempt_elapsed = elapsed  # PER-ATTEMPT, not summed — see note_wall_clock's
@@ -2366,8 +2407,8 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
         # failure, a malformed job, or any other exception in between still
         # returns the slot. An exception here used to leak the slot
         # permanently; with -N 1 that deadlocked the daemon with no SIGTERM
-        # escape (queue.Queue.get() has no timeout).
-        ctx.slots.put(slot)
+        # escape (Slots.get() has no timeout).
+        ctx.slots.put(away)
 
     # `after_mtime=job_started_at` is the fix for a real bug: without a
     # floor, a worker that died before writing its own rollout would leave
@@ -2391,7 +2432,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
 
     result = {"id": job_id, "channel": "codex", "elapsed_s": elapsed_total,
               "attempt_elapsed_s": last_attempt_elapsed, "mode": subcmd,
-              "timed_out": timed_out, "door_outcome": made.outcome, "meter_before": meter_before,
+              "timed_out": timed_out, "door_outcome": made.outcome, "drawn_on": away, "meter_before": meter_before,
               "meter_after": meter_after, "daemon_attempts": attempts,
               "attempt_log": attempt_log, "no_image_retries": no_image_retries,
               "firm_retry_prompt": firm_prompt_used,
@@ -2744,6 +2785,7 @@ def finalize_job(job_path: Path, result: dict, done_dir: Path, failed_dir: Path,
         "cost_usd": result.get("cost_usd"),
         "model": result.get("model"),
         "daemon_attempts": result.get("daemon_attempts"),
+        "drawn_on": result.get("drawn_on"),
     })
 
     # ART_REGEN_REGISTRY_1: emit generated+validated through artreg — best
@@ -2918,6 +2960,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--validator-script", type=Path, default=common.DEFAULT_VALIDATOR)
     ap.add_argument("--manifest-schema", type=Path, default=common.MANIFEST_SCHEMA)
     ap.add_argument("-N", "--workers", type=int, default=3)
+    ap.add_argument("--away", default=None, metavar="HOST",
+                     help="also draw on HOST (an ssh name), as many at once as its awaydraw.py service offers")
     ap.add_argument("--timeout-generate", type=int, default=DEFAULT_TIMEOUT_GENERATE_S)
     ap.add_argument("--timeout-edit", type=int, default=DEFAULT_TIMEOUT_EDIT_S)
     ap.add_argument("--reasoning-effort", default="low")
@@ -3282,9 +3326,13 @@ def main(argv=None) -> int:
         console_obj.close()
         return 0
 
-    slots: "queue.Queue[int]" = queue.Queue()
-    for i in range(args.workers):
-        slots.put(i)
+    slots = Slots(args.workers)
+
+    def ask_away() -> None:
+        n, why = awaydraw.ready(args.away)
+        if slots.offer(args.away, n):
+            console_obj.set_workers(slots.count())
+            console_obj.info(f"{args.away} offers {n} drawing slot(s) - {why}")
 
     gemini_spent, gemini_skipped_at_start = read_gemini_spend(args.throughput_log)
     gemini_budget = GeminiBudget(args.gemini_budget_usd, args.throughput_log, gemini_spent,
@@ -3352,6 +3400,9 @@ def main(argv=None) -> int:
             return gemini_budget.admission_blocked()
         return (not codex_ok) or detector.admission_blocked() or leave_line.held()
 
+    if args.away:
+        ask_away()
+    last_away = time.monotonic()
     last_meter_refresh = 0.0
     last_housekeeping = time.monotonic()
     last_preflight = 0.0
@@ -3361,12 +3412,12 @@ def main(argv=None) -> int:
     auth_probe = None
 
     try:
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        with ThreadPoolExecutor(max_workers=args.workers + (awaydraw.MAX_OFFER if args.away else 0)) as pool:
             while True:
                 if not stop_event.is_set():
-                    while len(futures) < args.workers:
+                    while len(futures) < slots.count():
                         codex_in_flight = sum(1 for _, ch, _r in futures.values() if ch == "codex")
-                        current_codex_n = 1 if auth_probe_required else detector.current_n(args.workers)
+                        current_codex_n = 1 if auth_probe_required else detector.current_n(slots.count())
 
                         def _claim_blocked(ch, _in_flight=codex_in_flight, _cap=current_codex_n):
                             if ch == "gemini":
@@ -3457,6 +3508,9 @@ def main(argv=None) -> int:
                                 codex_ok = True
                                 console_obj.mark_codex_channel_enabled()
                                 console_obj.info(f"codex channel re-enabled - {msg_now}")
+                        if args.away and time.monotonic() - last_away >= PREFLIGHT_RECHECK_S:
+                            last_away = time.monotonic()
+                            ask_away()
                     except Exception as exc:  # housekeeping must never kill the daemon
                         console_obj.warn(f"housekeeping failed: {type(exc).__name__}: {exc}")
 
@@ -3478,7 +3532,7 @@ def main(argv=None) -> int:
                         if _codex_jobs_pending(args.pending_dir):
                             detector.note_meters(codex_grumpiness.read_meters(ctx.meter_home()),
                                                   warn=console_obj.warn)
-                            console_obj.quota(quota_state(detector, args.workers))
+                            console_obj.quota(quota_state(detector, slots.count()))
 
                 if not futures:
                     exhausted = (_queue_empty(args.pending_dir) or
@@ -3494,7 +3548,8 @@ def main(argv=None) -> int:
                     job_path, ch, reserved_usd = futures.pop(fut)
                     try:
                         result = fut.result()
-                        if result.get("door_outcome") == "AUTH":
+                        away = result.get("drawn_on")
+                        if result.get("door_outcome") == "AUTH" and not away:
                             auth_probe_required = True
                         if result.get("worker_status") == COULD_NOT_START:
                             if job_path == auth_probe:
@@ -3511,6 +3566,12 @@ def main(argv=None) -> int:
                             # finalize_job is skipped below, so clear the in-flight entry here or the
                             # status file shows this job running forever (ARTPIPED_STATUS_FIX_PHANTOM_INFLIGHT).
                             console_obj.job_requeued(job_path.stem)
+                            if away:        # that machine's own trouble: only its slots go, until it offers them again
+                                if slots.offer(away, 0):
+                                    last_away = time.monotonic()
+                                    console_obj.set_workers(slots.count())
+                                    console_obj.warn(f"{away} draws nothing until it answers again - {result.get('note')}")
+                                continue
                             if codex_ok:
                                 codex_ok = False
                                 console_obj.warn(f"codex channel disabled until the ready check passes — {result.get('note')}")
@@ -3541,11 +3602,11 @@ def main(argv=None) -> int:
                     if result.get("detector_row") == 1 and requeue_refused(job_path, args.pending_dir):
                         detector.note_rate_limited()
                         console_obj.job_requeued(job_path.stem)
-                        console_obj.quota(quota_state(detector, args.workers))
+                        console_obj.quota(quota_state(detector, slots.count()))
                         continue
                     finalize_job(job_path, result, args.done_dir, args.failed_dir,
                                  args.active_dir, args.throughput_log, detector,
-                                 gemini_budget, args.workers, reserved_usd,
+                                 gemini_budget, slots.count(), reserved_usd,
                                  console_obj=console_obj)
 
                 if stop_event.is_set() and not futures:

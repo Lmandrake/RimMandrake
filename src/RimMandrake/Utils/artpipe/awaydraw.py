@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""awaydraw.py: pictures of the one art queue drawn on a second machine.
+
+The daemon (artpiped.py --away HOST, on Archmagi) keeps the queue, the prompt, the gates and the registry. This service on
+the other machine (rm-art-away.service on Guardian) only makes the picture call, the same imagecall.call, and sends the
+picture back. The two talk through `ssh -W` to a port on the loopback address: one connection is one drawing, a line of JSON
+each way. A connection that ends early ends its drawing. Page: design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md.
+
+    awaydraw.py serve --offers N      the service: it tells the daemon to use N slots; SIGTERM finishes what is being drawn
+    awaydraw.py ready HOST            what HOST offers now
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import contextlib
+import json
+import os
+import shutil
+import signal
+import socketserver
+import subprocess
+import sys
+import tempfile
+import threading
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imagecall  # noqa: E402
+import image_skills  # noqa: E402
+
+PORT = 47631
+MAX_OFFER = 32          # the daemon's thread pool has room for this many; the service refuses to offer more
+READY_S = 60            # danger: a hung ssh stops the daemon's claims, which wait on this answer; a measured one takes 0.3 s
+ALIVE = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=8")
+
+
+# ------------------------------------------------------------------------------------------------- the daemon's side
+
+def ask(host: str, msg: dict, timeout: float) -> tuple[dict | None, str]:
+    """-> (the answer, "") or (None, why)."""
+    p = subprocess.Popen(["ssh", *ALIVE, "-W", "127.0.0.1:%d" % PORT, host],
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    kill = threading.Timer(timeout, p.kill)
+    kill.start()
+    try:
+        p.stdin.write(json.dumps(msg).encode() + b"\n")
+        p.stdin.flush()                     # and stays open: its end tells the service that nobody waits any more
+        return json.loads(p.stdout.readline()), ""
+    except (OSError, ValueError) as exc:
+        p.kill()
+        return None, "%s did not answer: %s %s" % (host, exc, p.stderr.read().decode(errors="replace").strip()[-300:])
+    finally:
+        kill.cancel()
+        p.kill()
+        for pipe in (p.stdin, p.stdout, p.stderr):
+            with contextlib.suppress(OSError):          # what was not sent is lost with the line
+                pipe.close()
+        p.wait()
+
+
+def ready(host: str) -> tuple[int, str]:
+    """-> (how many slots the machine offers now, why)."""
+    r, why = ask(host, {"ask": "ready"}, READY_S)
+    return (min(int(r["offers"]), MAX_OFFER), r["why"]) if r else (0, why)
+
+
+def call(host: str, subcmd: str, prompt: str, out_png: Path, timeout: int, schema_path: Path, last_msg_path: Path,
+         reference, reasoning_effort: str, job_name: str | None) -> imagecall.Call:
+    """imagecall.call, made on `host`. No answer is `could_not_start`: the job is not at fault."""
+    r, why = ask(host, {"ask": "draw", "subcmd": subcmd, "prompt": prompt, "name": out_png.name, "timeout": timeout,
+                        "schema": Path(schema_path).read_text(), "effort": reasoning_effort, "job_name": job_name,
+                        "image": [Path(reference).name, _b64(Path(reference))] if reference else None},
+                 imagecall.worst_case_s(timeout) + READY_S)
+    if r is None or "error" in r:
+        return imagecall.Call(2, "", why or r["error"], 0.0, False, "AWAY", "could_not_start")
+    if r["message"] is not None:
+        Path(last_msg_path).write_text(r["message"])
+    if r["png"]:
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        part = out_png.with_name("." + out_png.name + ".part")
+        part.write_bytes(base64.b64decode(r["png"]))
+        os.replace(part, out_png)
+    return imagecall.Call(*(r[k] for k in ("code", "out", "err", "elapsed", "timed_out", "outcome", "kind")))
+
+
+def _b64(p: Path) -> str | None:
+    return base64.b64encode(p.read_bytes()).decode() if p.is_file() else None
+
+
+# ----------------------------------------------------------------------------------------------- the other machine's side
+
+class Service(socketserver.ForkingTCPServer):
+    allow_reuse_address = True
+    block_on_close = True       # a stop waits for the pictures being drawn
+    max_children = 4 * MAX_OFFER
+    request_queue_size = MAX_OFFER
+
+
+class Handler(socketserver.StreamRequestHandler):
+    """One connection, in a process of its own."""
+
+    def handle(self):
+        a = self.server.args
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        self.server.socket.close()          # else the port stays open here after the service stopped listening
+        msg = json.loads(self.rfile.readline() or b"{}")
+        if msg.get("ask") == "ready":
+            ok, why = imagecall.ready(a.codex_home)
+            return self.answer({"offers": a.offers if ok else 0, "why": why})
+        if msg.get("ask") != "draw":
+            return None
+        os.setpgid(0, 0)
+        tmp = Path(tempfile.mkdtemp(prefix="draw_", dir=a.work_dir))
+        threading.Thread(target=self.end_with_the_caller, args=(tmp,), daemon=True).start()
+        try:
+            r = draw(msg, tmp, a.worker_script, a.codex_home)
+        except Exception:  # noqa: BLE001 - whatever broke here is this machine's fault, never the job's
+            r = {"error": traceback.format_exc()[-1500:]}
+        shutil.rmtree(tmp, ignore_errors=True)
+        print("%s %s" % (msg.get("name"), r.get("outcome") or r.get("error") or r.get("code")), flush=True)
+        return self.answer(r)
+
+    def answer(self, r):
+        self.wfile.write(json.dumps(r).encode() + b"\n")
+
+    def end_with_the_caller(self, tmp):
+        """The caller sends nothing after its request, so the end of its line means that nobody waits for the picture. The
+        image command dies with this group, and Codex dies with the image command (gpt_door._tied)."""
+        try:
+            self.connection.recv(1)
+        except OSError:
+            pass
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.killpg(0, signal.SIGKILL)
+
+
+def draw(msg: dict, tmp: Path, worker_script: Path, codex_home) -> dict:
+    out, last, schema, ref = tmp / Path(msg["name"]).name, tmp / "last_message.json", tmp / "schema.json", None
+    schema.write_text(msg["schema"])
+    if msg["image"]:
+        name, data = msg["image"]
+        ref = tmp / "in" / Path(name).name
+        ref.parent.mkdir()
+        if data is not None:                # a reference that is not there is BAD_INPUT, the door's own word
+            ref.write_bytes(base64.b64decode(data))
+    os.environ["GPT_DOOR_SCRATCH"] = str(tmp / "door")
+    c = imagecall.call(worker_script, msg["subcmd"], msg["prompt"], out, msg["timeout"], schema, last, ref, None,
+                       msg["effort"], False, codex_home, job_name=msg["job_name"])
+    return {"code": c.code, "out": c.out, "err": c.err, "elapsed": c.elapsed, "timed_out": c.timed_out, "outcome": c.outcome,
+            "kind": c.kind, "png": _b64(out), "message": last.read_text() if last.is_file() else None}
+
+
+def serve(a) -> int:
+    if not 1 <= a.offers <= MAX_OFFER:
+        raise SystemExit("--offers %d is not 1 to %d" % (a.offers, MAX_OFFER))
+    shutil.rmtree(a.work_dir, ignore_errors=True)       # what a killed service left; nothing here outlives a drawing
+    a.work_dir.mkdir(parents=True)
+    with Service(("127.0.0.1", a.port), Handler) as s:
+        s.args = a
+        signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=s.shutdown).start())
+        print("awaydraw: offers %d on port %d, work in %s" % (a.offers, a.port, a.work_dir), flush=True)
+        s.serve_forever()
+        print("awaydraw: stopped listening; the pictures being drawn are finished first", flush=True)
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("serve")
+    s.add_argument("--offers", type=int, required=True)
+    s.add_argument("--work-dir", type=Path, required=True)
+    s.add_argument("--port", type=int, default=PORT)
+    s.add_argument("--worker-script", type=Path, default=image_skills.CODEX_IMAGE)
+    s.add_argument("--codex-home", type=Path, default=None, help="tests only")
+    r = sub.add_parser("ready")
+    r.add_argument("host")
+    a = ap.parse_args(argv)
+    if a.cmd == "serve":
+        return serve(a)
+    n, why = ready(a.host)
+    print("%s offers %d: %s" % (a.host, n, why))
+    return 0 if n else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

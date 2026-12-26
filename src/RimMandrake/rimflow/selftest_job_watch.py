@@ -35,6 +35,7 @@ import job_watch as W  # noqa: E402
 
 
 ART = {"pending": 0, "active": 0, "feeder": "inactive", "back": "Sat 2:10 PM", "daemon": "active", "covered": None}
+AWAY = {"pending": 9, "daemon": "active", "away": "active", "covered": None, "behind": 0}
 
 
 def iso(t):
@@ -96,7 +97,7 @@ class Case(unittest.TestCase):
 
     def fx(self, **k):
         self.told, self.started = [], []
-        base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART,
+        base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART, "away": lambda: AWAY,
                 "accounts": lambda: ({}, {"window_h": 24, "min_at_risk_pts": 5}), "queue": lambda: [],
                 "steps": lambda now: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
                 "start": lambda unit: self.started.append(unit)}
@@ -264,6 +265,47 @@ def t_a_dead_art_daemon_starts_again(self):
 
     ctl.blocked = lambda spec: None
     self.assertFalse(art_fn()["covered"])
+
+
+def t_a_dead_away_service_starts_again(self):
+    dead, seen = dict(AWAY, away="failed"), {}
+    self.assertEqual(W.away_cases(dead, seen, NOW), [])
+    c, = W.away_cases(dead, seen, NOW + 600)
+    self.assertEqual((c["kind"], c["start"]), ("GUARDIAN DRAWS NOTHING", "rm-art-away.service"))
+    c, = W.away_cases(dead, seen, NOW + 1200)
+    self.assertNotIn("start", c, "a start that did not help is told")
+    for fine in ({"covered": "stop"}, {"pending": 0}, {"away": "active"}, {"away": "activating"}):
+        s2 = {}
+        W.away_cases(dict(dead, **fine), s2, NOW)
+        self.assertEqual(W.away_cases(dict(dead, **fine), s2, NOW + 9999), [], fine)
+    ran = []
+    W.real_fx(lambda a, *r, **k: ran.append(a) or subprocess.CompletedProcess(a, 0, "", ""))["start"](W.AWAY)
+    self.assertEqual((ran[0][0], "systemctl --user start rm-art-away.service" in ran[0][-1]), ("ssh", True), "it starts on Guardian")
+    seen = {"art guardian": NOW - 600}
+    W.write_json(os.path.join(self.d, "seen.json"), seen)
+
+    def blind():
+        raise OSError("Guardian did not answer")
+    r = W.tick(NOW, self.fx(away=blind, art=lambda: dict(ART, pending=5, daemon="failed")), self.d)
+    self.assertEqual(list(r["blind"]), ["the drawing on Guardian"], "the daemon on Archmagi is still looked at")
+
+
+def t_a_guardian_that_draws_nothing_is_named(self):
+    seen = {}
+    W.away_cases(dict(AWAY, behind=60), seen, NOW)
+    c, = W.away_cases(dict(AWAY, behind=75), seen, NOW + 600)
+    self.assertEqual((c["kind"], c.get("start")), ("GUARDIAN DRAWS NOTHING", None))
+    self.assertIn("75 pictures", c["text"])
+    for fine in ({"behind": 59}, {"daemon": "inactive"}, {"pending": 0}, {"covered": "stop"}):
+        s2 = {}
+        W.away_cases(dict(AWAY, **dict({"behind": 75}, **fine)), s2, NOW)
+        self.assertEqual(W.away_cases(dict(AWAY, **dict({"behind": 75}, **fine)), s2, NOW + 9999), [], fine)
+    log = os.path.join(self.d, "throughput.jsonl")
+    with open(log, "w") as fh:
+        for on in (None, "stevedesktop-wsl", None, None):
+            fh.write(json.dumps({"channel": "codex", "status": "ok", "drawn_on": on}) + "\n")
+        fh.write("{torn\n" + json.dumps({"channel": "codex", "status": "failed", "drawn_on": "stevedesktop-wsl"}) + "\n")
+    self.assertEqual(W.behind(log), 2)
 
 
 def t_quota_near_its_reset_is_named(self):

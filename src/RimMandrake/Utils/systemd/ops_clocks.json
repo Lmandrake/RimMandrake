@@ -67,6 +67,7 @@
     "rm-streams-collect": "RimPulse streams, outside Operations",
     "rm-pulse": "RimPulse (retired 2026-11-03)",
     "rm-artpiped": "art pipeline (strategy §2 'Stay outside')",
+    "rm-art-away": "art pipeline, Guardian only: draws pictures for rm-artpiped (src/RimMandrake/Utils/systemd/stevedesktop/rm-art-away.service; watched by rm-job-watch)",
     "rm-artpipe-idle-fill": "art pipeline",
     "rm-arteval-autojudge": "art pipeline",
     "rm-telemetry-export": "telemetry export (strategy §2 'Stay outside')",

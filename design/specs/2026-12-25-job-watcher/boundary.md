@@ -28,6 +28,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 | WAIT | a run that holds a game has waited more than half of its last hour on its own work (`long_wait.py`'s line), and now sits in one command for 10 minutes or more | tells once per session of the run |
 | ART QUEUE EMPTY | nothing waits or draws, and the feeder timer does not run, for 10 minutes | tells once per empty time |
 | ART QUEUE STOPPED | pictures wait and the drawing service has been off for 10 minutes | starts it, unless a switch or a hold covers it |
+| GUARDIAN DRAWS NOTHING | pictures wait and Guardian's drawing service `rm-art-away` has been off for 10 minutes; or it runs, and Archmagi has drawn 60 pictures alone | starts it; the second is told |
 | ACCOUNT | an account resets within the burn window and at least the burn floor of its week would end unused (`account_plan.numbers.burn_mode`) | tells once per reset |
 | FREE GAME | `shared_queue.look` names a run that starves while a game is free | tells once per wait |
 | STEP NOT TAKEN | the next step of an active mod has been due for 30 minutes and did not start | tells once per step |
@@ -47,6 +48,9 @@ and queue records. Only the end of a sleep and the start of a service need a liv
   ended while its script works in the game is no case: that is how a scripted check should be waited for.
 - **an_empty_art_queue_names_its_stopped_feeder.** The line says since when, and when the feeder comes back.
 - **a_dead_art_daemon_starts_again.** Never while `./pipe` or a recorded hold stops it.
+- **a_dead_away_service_starts_again.** On Guardian, over ssh, never under a `./pipe` stop. A Guardian that does not answer hides
+  nothing about the daemon on Archmagi.
+- **a_guardian_that_draws_nothing_is_named.** Its service runs, but no picture comes from it.
 - **quota_near_its_reset_is_named.** A meter that cannot be read is no case; it is never read as zero.
 - **a_step_or_claim_left_standing_is_named.** Mods off the active list are no case. A claim's line says "no sign in the shared records", never "nobody works".
 - **each_case_is_told_once.** The record of cases is the memory: a case in it is never told again.

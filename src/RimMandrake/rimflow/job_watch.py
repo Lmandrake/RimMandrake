@@ -43,6 +43,8 @@ ROOT = os.path.join(DATA, "job_watch")
 LOCAL = os.path.expanduser("~/.local/state/rimmandrake/job_watch")      # per machine: the sleeps ended there
 FAMILY = "job_watch"
 FEEDER, DAEMON = "rm-artpipe-idle-fill.timer", "rm-artpiped.service"
+AWAY = "rm-art-away.service"                      # Guardian's part of the drawing (artpipe/awaydraw.py)
+BEHIND = 60              # danger: a slow hour on Guardian is named; it draws at least one picture of each four when it draws
 
 # Each number names waste; it ends no work except the one sleep of a command (page, LIMITS).
 QUEUE_S = 600            # danger: a queue that is only between two batches is named; a batch is filled in seconds
@@ -320,6 +322,47 @@ def art_cases(f, seen, now):
     return out
 
 
+def behind(log):
+    """How many pictures were drawn on Archmagi since the last one from Guardian, in the end of the daemon's record."""
+    with open(log, "rb") as fh:
+        fh.seek(max(0, os.path.getsize(log) - 400000))
+        rows = fh.read().decode(errors="replace").splitlines()[::-1]
+    n = 0
+    for ln in rows:
+        try:
+            r = json.loads(ln)
+            if r["status"] == "ok" and r["channel"] == "codex":
+                if r.get("drawn_on"):
+                    break
+                n += 1
+        except (ValueError, KeyError, TypeError):
+            continue
+    return n
+
+
+def away_cases(f, seen, now):
+    """f: {pending, daemon, away, covered, behind}: Guardian's part of the drawing."""
+    if not f["pending"] or f["covered"]:
+        f = dict(f, away="", behind=0)
+    out, kind = [], "GUARDIAN DRAWS NOTHING"
+    if aged(seen, "art guardian", f["away"] in ("inactive", "failed"), now, QUEUE_S):
+        t = seen["art guardian"]
+        c = {"kind": kind, "run": "art queue", "key": "%s %d" % (kind, t), "since": t + QUEUE_S, "act": "TOLD",
+             "text": "%d pictures waited and Guardian's drawing service %s was %s since %s" % (f["pending"], AWAY, f["away"], pacific(t))}
+        if now - t < 2 * QUEUE_S:
+            c["start"] = AWAY
+        else:
+            c.update(key=c["key"] + " still", text=c["text"] + "; the watcher's start did not help")
+        out.append(c)
+    idle = f["away"] == "active" and f["daemon"] == "active" and f["behind"] >= BEHIND
+    if aged(seen, "art guardian idle", idle, now, QUEUE_S):
+        t = seen["art guardian idle"]
+        out.append({"kind": kind, "run": "art queue", "key": "%s idle %d" % (kind, t), "since": t + QUEUE_S, "act": "TOLD",
+                    "text": "%s runs on Guardian, but Archmagi drew the last %d pictures alone. Ask it why, on Archmagi: python3 "
+                    "src/RimMandrake/Utils/artpipe/awaydraw.py ready stevedesktop-wsl" % (AWAY, f["behind"])})
+    return out
+
+
 def account_cases(accounts, burn, now):
     out = []
     for name, a in sorted(accounts.items()):
@@ -395,21 +438,34 @@ def real_fx(runner=subprocess.run, act=True):
         return control.blocked({"family": FAMILY})
 
     def far(now):
-        import run_host
-        cmd = "cd ~/rm/dispatch && python3 src/RimMandrake/rimflow/job_watch.py runs" + (" --act" if act else "")
-        out = run_cmd(run_host._ssh(run_host.HOSTS[MACHINES[1]], cmd), runner)
+        out = guardian("cd ~/rm/dispatch && python3 src/RimMandrake/rimflow/job_watch.py runs" + (" --act" if act else ""))
         return json.loads(out[out.index("["):])
 
+    def state(unit, field="ActiveState"):
+        r = runner(["systemctl", "--user", "show", "-p", field, "--value", unit], capture_output=True, text=True, timeout=SSH_S)
+        if r.returncode or not r.stdout.strip():
+            raise OSError("systemctl show %s: %s" % (unit, r.stderr))
+        return r.stdout.strip()
+
+    def count(d):
+        return sum(n.endswith(".json") for n in os.listdir(os.path.join(DATA, "artpipe", d)))
+
+    def guardian(cmd):
+        import run_host
+        return run_cmd(run_host._ssh(run_host.HOSTS[MACHINES[1]], cmd), runner)
+
+    def away():
+        import control
+        return {"pending": count("pending"), "daemon": state(DAEMON), "covered": control.blocked({"unit": AWAY}),
+                "away": guardian("systemctl --user show -p ActiveState --value " + AWAY).split()[-1],
+                "behind": behind(os.path.join(DATA, "artpipe", "throughput.jsonl"))}
+
+    def start(unit):
+        return guardian("systemctl --user start " + unit) if unit == AWAY else run_cmd(["systemctl", "--user", "start", unit], runner)
+
     def art():
-        def state(unit, field="ActiveState"):
-            r = runner(["systemctl", "--user", "show", "-p", field, "--value", unit], capture_output=True, text=True, timeout=SSH_S)
-            if r.returncode or not r.stdout.strip():
-                raise OSError("systemctl show %s: %s" % (unit, r.stderr))
-            return r.stdout.strip()
         import control
         import timers_guard as TG
-        box = os.path.join(DATA, "artpipe")
-        count = lambda d: sum(n.endswith(".json") for n in os.listdir(os.path.join(box, d)))  # noqa: E731
         pauses, held = TG.load_pauses(), TG.load_held()
         back = [u for u, names in pauses.items() if FEEDER in names and state(u) == "active"]
         why = state(back[0], "Description") if back else ""
@@ -458,8 +514,8 @@ def real_fx(runner=subprocess.run, act=True):
     def tell(text, now):
         import detached_helper as DH
         DH.conductor_line(text, now, head="NEEDS CONDUCTOR")      # the tag that run_end_wake.py wakes the window on
-    return {"off": off, "here": lambda now: runs_here(now, act, runner), "far": far, "art": art, "accounts": accounts, "queue": queue,
-            "steps": steps, "hands": hands, "tell": tell, "start": lambda u: run_cmd(["systemctl", "--user", "start", u], runner)}
+    return {"off": off, "here": lambda now: runs_here(now, act, runner), "far": far, "art": art, "away": away, "accounts": accounts, "queue": queue,
+            "steps": steps, "hands": hands, "tell": tell, "start": start}
 
 
 # ------------------------------------------------------------------------------------------------- the record and tick
@@ -532,6 +588,7 @@ def tick(now, fx, root=ROOT, dry=False):
     look("the runs of Archmagi", lambda: fx["here"](now))
     look("the runs of Guardian", lambda: fx["far"](now))
     look("the art queue", lambda: art_cases(fx["art"](), seen, now))
+    look("the drawing on Guardian", lambda: away_cases(fx["away"](), seen, now))
     look("the accounts", lambda: account_cases(*fx["accounts"](), now))
     look("the game queue", lambda: queue_cases(fx["queue"](), now))
     look("the next steps", lambda: fx["steps"](now))
