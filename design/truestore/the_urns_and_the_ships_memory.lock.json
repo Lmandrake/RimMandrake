@@ -1,0 +1,1097 @@
+{
+ "page": "the_urns_and_the_ships_memory.md",
+ "repairs": [],
+ "statements": [
+  {
+   "statement": "The enemy, the Assailant, beat armies, and it beat records too. It was built to read: it infested every store of data, used the makers' own pass-words, and spoke in the voices of the dead. Every library was a weapon in its hand. [HIST:63-65] [DESIGN:44-47]",
+   "sources": {
+    "HIST:63-65": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "The Assailant defeated armies, and it defeated *records* too — it was built to",
+      "read, to infest datastores, replay authentication, speak in the voices of the",
+      "dead. So the Rakata burned their own libraries and adopted the **Doctrine of"
+     ]
+    },
+    "DESIGN:44-47": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "The Assailant did not defeat armies; it defeated *records*. It was built to",
+      "read — to infest datastores, learn access codes, replay authentication,",
+      "speak in the voices of the dead. Every archive was a weapon handed to the",
+      "enemy. Within a generation the ancients burned their own libraries and"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So the makers, the Rakata, burned their own libraries. Their rule from then on is called the Doctrine of the Unwritten: nothing stored, nothing listed, nothing that a machine can read. [HIST:65-66] [DESIGN:47-49]",
+   "sources": {
+    "HIST:65-66": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "dead. So the Rakata burned their own libraries and adopted the **Doctrine of",
+      "the Unwritten**: nothing stored, nothing indexed, nothing machine-readable."
+     ]
+    },
+    "DESIGN:47-49": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "enemy. Within a generation the ancients burned their own libraries and",
+      "adopted the **Doctrine of the Unwritten**: nothing stored, nothing indexed,",
+      "nothing machine-readable. Knowledge would live in two places only — in minds,"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Knowledge lived on in two places: in minds, and in art. Art was the one thing that the weapon could not read. The weapon could take a store of data apart in seconds, and \"stare at a glazed urn forever\" (words of the design). [HIST:67-68] [DESIGN:52-56]",
+   "sources": {
+    "HIST:67-68": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "Knowledge lived in two places only — in minds, and in **art**, the one thing",
+      "the weapon provably could not parse. Everything that mattered — liturgy,"
+     ]
+    },
+    "DESIGN:52-56": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Because art was the one thing the Assailant provably could not parse. It",
+      "could dissolve a data-lattice in seconds and stare at a glazed urn forever.",
+      "Metaphor, allusion, deliberate error, sacred repetition, meaning carried in",
+      "the *choice* of what not to depict — the bioweapon's mad completeness had no",
+      "purchase on any of it. So the ancients encoded everything that mattered —"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "All of this is what the losing side says of itself, painted on clay. No label, tooltip or talk in the game states as plain fact what the Assailant could do. The urns say it. [HIST:76-81]",
+   "sources": {
+    "HIST:76-81": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "⚠️ **Register guard, extended**: everything above about the Assailant's",
+      "capabilities is the *Rakata's own testimony*, fired into clay by the losing",
+      "side — in-world unverifiable. No def, tooltip or dialogue states Assailant",
+      "capabilities as narrator-fact; the urns say it, and urns are grief-stricken",
+      "witnesses. The one place the player gets near the thing itself is the flesh",
+      "dungeon, which stays wordless."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Everything that mattered went into the art: rites, family lines, ways in, and the places of the vaults. Every decorated thing is a sentence, and only a person who knows the culture can read it. [HIST:68-71] [DESIGN:56-59]",
+   "sources": {
+    "HIST:68-71": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "the weapon provably could not parse. Everything that mattered — liturgy,",
+      "genealogy, access, the coordinates of the vaults — went into a",
+      "civilization-wide artistic canon in which every decorated object is a",
+      "sentence, distributed across ten thousand urns on purpose so that no single"
+     ]
+    },
+    "DESIGN:56-59": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "purchase on any of it. So the ancients encoded everything that mattered —",
+      "their liturgy, their genealogies, their door-codes, the coordinates of their",
+      "vaults — into a civilization-wide artistic canon in which **every decorated",
+      "object is a sentence** and only the cultured can read."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The knowledge was spread over ten thousand urns on purpose, so that no one mind and no one object was worth taking. The world itself is the library, and it is read back one piece at a time. [HIST:71-74] [DESIGN:66-68]",
+   "sources": {
+    "HIST:71-74": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "sentence, distributed across ten thousand urns on purpose so that no single",
+      "mind or object was worth capturing. This is the ground of the **Antiquities",
+      "tree** (`design/Jawa/antiquities_design.md`): the world itself is the archive,",
+      "read back one piece at a time."
+     ]
+    },
+    "DESIGN:66-68": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Assailant would wear as a skin. The full canon existed only distributed:",
+      "across ten thousand urns, on purpose, so that no single mind or object was",
+      "worth capturing."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The makers' children were not taught it. A child was the likeliest skin for the enemy to wear, so each fortress taught its children one fragment and no more. A maker who wakes from a casket today can fight, grieve and leave; it cannot say where the vaults are. What the ancients knew as a whole people is found only on the urns. [HIST:102-107] [DESIGN:61-66]",
+   "sources": {
+    "HIST:102-107": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "over. **And they were deliberately never taught the full canon** [owner",
+      "2026-09-04]: children were the most likely thing the Assailant would wear as",
+      "a skin, so each garrison's children learned only its fragment. Wake one and",
+      "it can fight, grieve, and leave — it cannot tell you where the vaults are,",
+      "because its parents made sure it never could. The sleepers are the wrong",
+      "ancients; the right ones exist only distributed, on the urns. PROPOSED (an"
+     ]
+    },
+    "DESIGN:61-66": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Then they died, or slept. And the sleepers are the wrong ancients: the **war",
+      "children**, decanted mid-crisis, raised inside single fortresses, taught only",
+      "their garrison's fragment of the canon. Wake one and it can fight, grieve,",
+      "and leave. It cannot tell you where the vaults are, because *its parents",
+      "deliberately never told it* — children were the most likely thing the",
+      "Assailant would wear as a skin. The full canon existed only distributed:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An urn never looks like a plain pot. Its picture hides far more than it shows: edges that go on in ever finer detail, holes that throw a star map in sunlight, a thin coat of diamond against the centuries. His own example, of 2026-09-04, is an urn of nine hundred birds: \"The sky we kept / The Sky we fed / The Sky we lost.\" [DESIGN:239-250] [DESIGN:257-264]",
+   "sources": {
+    "DESIGN:239-250": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- **E. Data-density tell** (owner's revision — every narrative carries at",
+      "  least one): a fractal edge that keeps resolving past every magnification ·",
+      "  detail sharp to the finest resolution of the clan's scanning instruments,",
+      "  and clearly not exhausted there · a thin diamond coating sealing the work",
+      "  against the centuries · a second reading channel in a physical medium",
+      "  (sunlight, fire-flicker, touch, tilt, magnification, temperature) ·",
+      "  halos, borders or grounds that are visibly *structured information in an",
+      "  unknown format* rather than ornament. The tell is what makes an urn feel",
+      "  like **massive data encrypted in subtle ways** — a terabyte wearing a",
+      "  pot's shape — and it is also the mechanism the Shattered Vault event",
+      "  (§8.1) relies on: fractal encoding means a shard still carries a",
+      "  readable fraction of the whole."
+     ]
+    },
+    "DESIGN:257-264": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "1. *Nine hundred birds in nine bands, and every bird's eye is a punched hole",
+      "   with a surprising fractal edge. Held to the sun, the holes form a star",
+      "   map. Held to a fire, the flickering motion surrounds each star with a",
+      "   halo of encrypted information in an unknown format. The rim repeats a",
+      "   phrase your reader renders as: \"The sky we kept / The Sky we fed / The",
+      "   Sky we lost.\" The glaze patterns are extremely detailed and sharp to the",
+      "   finest resolution of your scanning instruments, and a thin coating of",
+      "   diamond has been used to seal away the centuries.*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Because the detail repeats at every size, a broken shard still holds a part of the whole. [DESIGN:245-250] [CANON:2086-2089]",
+   "sources": {
+    "DESIGN:245-250": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "  halos, borders or grounds that are visibly *structured information in an",
+      "  unknown format* rather than ornament. The tell is what makes an urn feel",
+      "  like **massive data encrypted in subtle ways** — a terabyte wearing a",
+      "  pot's shape — and it is also the mechanism the Shattered Vault event",
+      "  (§8.1) relies on: fractal encoding means a shard still carries a",
+      "  readable fraction of the whole."
+     ]
+    },
+    "CANON:2086-2089": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    game: the Empire hunts urns to destroy them (thinking them a morale",
+      "    fetish) and the Shattered Vault event pre-raids one revealed vault -",
+      "    its shards partially readable (fractal encoding) via droid compute in",
+      "    Rust Cathedral partnership."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Three kinds of piece carry the writing: the urn, common; the stele, a boundary stone that leans to maps; the grave gift, a personal thing that leans to daily life. [DESIGN:184-186]",
+   "sources": {
+    "DESIGN:184-186": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- `RUT_Antiquity_Urn` (common, ~70% of generation) — the ubiquitous form.",
+      "- `RUT_Antiquity_Stele` (uncommon) — boundary-stones; cartography-weighted.",
+      "- `RUT_Antiquity_Gravegood` (uncommon) — personal items; culture-weighted."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The same urn is read twice. \"Sympathetic Urn interpretation is the easy one, the naive one... but as the players grow more nuanced, they begin to see the inherent hostility in the deeper, more fractal layers.\" (2026-09-04) [CANON:2093-2095]",
+   "sources": {
+    "CANON:2093-2095": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    \"Sympathetic Urn interpretation is the easy one, the naive one... but as",
+      "    the players grow more nuanced, they begin to see the inherent hostility",
+      "    in the deeper, more fractal layers. 'The stars we lost' are found to"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "His example: \"The stars we lost\" is first a lament. Later the same map is found to hold \"the casualties inflicted and resources spent subduing the population\". [CANON:2095-2097]",
+   "sources": {
+    "CANON:2095-2097": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    in the deeper, more fractal layers. 'The stars we lost' are found to",
+      "    later include 'the casualties inflicted and resources spent subduing the",
+      "    population' encoded in that same map.\" => the SAME urns re-read darker:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The makers have the reader's sympathy through the first two stages, language and religion. The sympathy turns at the third stage, culture. A few urns may sound cruel earlier, as a warning. The flesh dungeon, the place in the story where the crew meets the enemy's flesh, stays the strongest shock of all. [HIST:83-89]",
+   "sources": {
+    "HIST:83-89": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "**The reversal now arrives through re-reading** [owner 2026-09-04]: the urn",
+      "corpus's sympathetic interpretation is the easy, naive one. As fluency",
+      "deepens, the same pieces reveal the inherent hostility one fractal layer",
+      "down — \"the stars we lost\" later found to encode the casualties inflicted",
+      "and resources spent subduing them. Sympathy at LANGUAGE/RELIGION; the turn",
+      "at CULTURE; the flesh dungeon keeps visceral primacy. Aggressive urns may",
+      "appear early, sparingly — foreshadowing."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A better reader opens pieces again that were already read. The stage of the reader hides the dark layer and never the piece itself. [CANON:2097-2103]",
+   "sources": {
+    "CANON:2097-2103": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    population' encoded in that same map.\" => the SAME urns re-read darker:",
+      "    every fragment carries a naive reading and a fluent reading one fractal",
+      "    layer down; stage progress re-opens already-catalogued pieces. The",
+      "    Rakata reversal (victims_and_tyrants_src) is thereby staged through the",
+      "    tree itself; the flesh dungeon keeps visceral primacy. Aggressive urns",
+      "    may appear early, sparingly - foreshadowing. minStage gates the FLUENT",
+      "    layer, never the object. DOOR-MUSIC IS REMOVED (owner, same day: \"I"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan reads an urn at the Urn Reading Station. The station turns the piece slowly in a cradle while light crawls over the glaze. The station belongs at the heart of the shrine in the ship, and it is the centrepiece of the whole campaign. [DESIGN:194-203] [CANON:2075-2077]",
+   "sources": {
+    "DESIGN:194-203": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "### 4.2 Reading — the loop, and the Urn Reading Station",
+      "",
+      "Reading happens at the **Urn Reading Station** — a custom piece of ritual",
+      "furniture, authored with real art effort and **animation**, placed at the",
+      "center of the shrine where the god holograms begin to appear. It is the",
+      "physical centerpiece of the whole progression meter: the station turning an",
+      "urn slowly in a scanning cradle while glyph-light crawls its glaze is the",
+      "image the campaign wants burned into the player. (Art + animation is its own",
+      "slice in §9 and worth the spend — this object is on screen for the entire",
+      "campaign.) The Scrap Shrine hosts it; the station is the instrument."
+     ]
+    },
+    "CANON:2075-2077": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    revealed-not-bought gate IS Antiquities progress). Reading happens at",
+      "    the Urn Reading Station (authored, animated, the campaign's centerpiece",
+      "    object). Selling an unread piece writes a permanent LOST ledger entry;"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Reading does the piece no harm. What was read is known for good, and the piece can still be kept or sold. [DESIGN:205-210]",
+   "sources": {
+    "DESIGN:205-210": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "The job (`RUT_ExamineAntiquity`, Intellectual + Artistic average, ~1 in-game",
+      "day per piece) is **non-destructive**: the piece gains a `Catalogued` flag",
+      "(comp state), fires its read narrative as a letter, triggers the gods'",
+      "integration reactions (§2.1), and contributes one techprint-application to",
+      "the current stage node. A catalogued piece is *spent for knowledge but",
+      "intact for silver* — the whole Helix tension in one flag (§6)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No study in a laboratory replaces a piece: the world holds this knowledge, and only read pieces move it forward. [DESIGN:100-105] [CANON:2071-2073]",
+   "sources": {
+    "DESIGN:100-105": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "**Recommendation: Antiquities is its own tree** (the 17th slide), locked —",
+      "but its gate is not a faction: it is the **world itself**. Every node is",
+      "`source_gate: antiquity` — advanced only by applying read artifacts, never by",
+      "lab-hours alone. This uses the ruled general mechanism verbatim: *\"the",
+      "techprint economy IS the gate\"* (canon research-access classes) — urns are",
+      "techprints that the planet holds instead of a faction."
+     ]
+    },
+    "CANON:2071-2073": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    is a page; a 16th tree \"Antiquities\" advances ONLY by reading physical",
+      "    artifacts (48 needed of ~70-90 world pieces) through five stages -",
+      "    LANGUAGE / RELIGION / CULTURE / CARTOGRAPHY / VOICE - each stage"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are five stages in a fixed order, and 48 pieces to read of some 70 to 90 in the world. So a clan can lose or sell a third of them and still finish, and it cannot both finish and sell freely. [DESIGN:162-171] [DESIGN:337-341]",
+   "sources": {
+    "DESIGN:162-171": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "| stage | tier | node (defName) | artifacts to complete | what completing it means |",
+      "|---|---|---|---|---|",
+      "| **LANGUAGE** | T0 · 500 | `RUT_Antiq_Language` | 4 | The glyph-grammar cracks. Every later urn read yields MORE (see §4 yield curve). Map: ancient sites get true-name labels. |",
+      "| **RELIGION** | T1 · 1200 | `RUT_Antiq_Religion` | 7 | The liturgical register. Shrine sites revealed on the world map; Conduit Choir unhidden; ancient \"graves\" become readable (mood buffs for respectful handling, debuffs for looting-without-reading). |",
+      "| **CULTURE** | T2 · 2400 | `RUT_Antiq_Culture` | 10 | Daily life, law, grief. War children become *identifiable* (inspect shows name, fortress, generation). Xenobiology unhidden. God-Speaker Array unhidden. |",
+      "| **CARTOGRAPHY** | T3 · 4000 | `RUT_Antiq_Cartography` | 12 | The secret geography. Vault sites revealed (the 5–7 of VAULT_DUNGEON_CONCEPT_1), each with its *access phrase* — a read-open route that bypasses the siege turrets for one crew, once. Liturgy of the Hull unhidden. |",
+      "| **VOICE** | T4 · 6000 | `RUT_Antiq_Voice` | 15 | The living register — how to *address* an ancient. Enables the Call-Out (§7). The Gods Speak Back unhidden. The ship's last partitions accept the challenge phrases. |",
+      "",
+      "Total: **48 artifacts read** across the campaign (of a world population of",
+      "~70–90 generated pieces — scarcity real but not brutal; see §5). Theology"
+     ]
+    },
+    "DESIGN:337-341": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "World supply ~70–90 pieces vs 48 needed: the player can miss, sell, or lose",
+      "a third of the world's art and still finish — but *cannot both finish and",
+      "sell freely*. That arithmetic is the whole point and should be discoverable",
+      "in-game (the tree UI shows `pieces read / pieces known to exist / pieces",
+      "LOST` once LANGUAGE completes — urn #6 above is the in-fiction census)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10). [DESIGN:162-168] [CARDS:272]",
+   "sources": {
+    "DESIGN:162-168": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "| stage | tier | node (defName) | artifacts to complete | what completing it means |",
+      "|---|---|---|---|---|",
+      "| **LANGUAGE** | T0 · 500 | `RUT_Antiq_Language` | 4 | The glyph-grammar cracks. Every later urn read yields MORE (see §4 yield curve). Map: ancient sites get true-name labels. |",
+      "| **RELIGION** | T1 · 1200 | `RUT_Antiq_Religion` | 7 | The liturgical register. Shrine sites revealed on the world map; Conduit Choir unhidden; ancient \"graves\" become readable (mood buffs for respectful handling, debuffs for looting-without-reading). |",
+      "| **CULTURE** | T2 · 2400 | `RUT_Antiq_Culture` | 10 | Daily life, law, grief. War children become *identifiable* (inspect shows name, fortress, generation). Xenobiology unhidden. God-Speaker Array unhidden. |",
+      "| **CARTOGRAPHY** | T3 · 4000 | `RUT_Antiq_Cartography` | 12 | The secret geography. Vault sites revealed (the 5–7 of VAULT_DUNGEON_CONCEPT_1), each with its *access phrase* — a read-open route that bypasses the siege turrets for one crew, once. Liturgy of the Hull unhidden. |",
+      "| **VOICE** | T4 · 6000 | `RUT_Antiq_Voice` | 15 | The living register — how to *address* an ancient. Enables the Call-Out (§7). The Gods Speak Back unhidden. The ship's last partitions accept the challenge phrases. |"
+     ]
+    },
+    "CARDS:272": {
+     "file": "design/Jawa/story_sitting_cards_2026-10-10.md",
+     "text": [
+      "- **Card 15 (ladder stages):** the ship's mind reacts at each of the five stages (the ladder becomes the ship's character arc). Decision taken by question card."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each stage but CARTOGRAPHY also opens the next rite of the ship. The ship cannot hold a rite in a language that the clan has not yet read to it. [DESIGN:111-121]",
+   "sources": {
+    "DESIGN:111-121": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- They interlock as **hidden prereqs**: each Rites tier past the Scrap Shrine",
+      "  carries a hidden prereq on an Antiquities stage (Conduit Choir needs",
+      "  LANGUAGE; God-Speaker Array needs RELIGION; Liturgy of the Hull needs",
+      "  CULTURE; The Gods Speak Back needs VOICE). The mechanism, precisely: **the",
+      "  Rites are authorization** — they permit the ship to allocate her own",
+      "  resources to the database restoration/reintegration, and they permit the",
+      "  gods to alter their own existence to come into harmony with what returns.",
+      "  The ship cannot perform a liturgy in a language the clan has not yet",
+      "  taught her to read; the gods cannot integrate what no rite has authorized.",
+      "  This also solves the Rites' missing revealed-not-bought gate — the reveal",
+      "  channel is Antiquities progress."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2077-2083] [DESIGN:398-408]",
+   "sources": {
+    "CANON:2077-2083": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    object). Selling an unread piece writes a permanent LOST ledger entry;",
+      "    the Helix pays premium for unread pieces; god-mood ladder is",
+      "    Helix-directed (INFURIATED unread-to-Helix / UNHAPPY read-to-Helix /",
+      "    neutral to all others - \"they cannot understand them\"). Failability is",
+      "    APPARENT: the gods rage and intone hopelessness, but the Recovery Raid",
+      "    (attack the randomized settlement holding sold urns) converts LOST to",
+      "    RECLAIMED at the cost of a chosen war. VOICE enables the Call-Out"
+     ]
+    },
+    "DESIGN:398-408": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- **Apparent failability, and the Recovery Raid** (owner's revision,",
+      "  superseding the earlier \"permanently failable\" card). When the ledger is",
+      "  over threshold, the campaign is designed to *feel* lost: the gods grow",
+      "  angry, the Narrator intones in the register of finality, no UI promises a",
+      "  way back. But one exists — **attack the faction the urns were sold to.**",
+      "  The sold pieces persist, tracked to a randomized settlement of the buying",
+      "  faction; a raid can take them back, converting LOST entries to RECLAIMED",
+      "  at the cost of a war the clan chose. The error can be paid back — at",
+      "  great cost, in the open, against a faction the player made rich. (A fun",
+      "  consequence, not a fail state; the hopeless *tone* is part of the",
+      "  design and must not leak the mechanism early.)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2085-2087]",
+   "sources": {
+    "DESIGN:92-96": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "The Helix knows none of this. They buy urns because their gene-cults",
+      "correctly suspect Rakata bioscience is written *somewhere*, and they are",
+      "methodically buying the planet's art in the hope of brute-forcing a canon",
+      "that was specifically engineered to resist exactly that approach. They are",
+      "the Assailant's error, repeated politely, with silver."
+     ]
+    },
+    "CANON:2085-2087": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    the Testament, tone RULED ambivalent - gratitude without warmth. Late",
+      "    game: the Empire hunts urns to destroy them (thinking them a morale",
+      "    fetish) and the Shattered Vault event pre-raids one revealed vault -"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: the five stages with their counts, the three kinds of piece, the reading station and the work of reading are in the mod. A piece takes about a day, half a day after LANGUAGE, and now and then one counts double. [RESEARCH:48-59] [RESEARCH:119-131] [JOB:56-60] [JOB:113-122]",
+   "sources": {
+    "RESEARCH:48-59": {
+     "file": "src/RimUtinni/Antiquities/Defs/ResearchProjectDefs/RUT_Antiquities_Research.xml",
+     "text": [
+      "    <defName>RUT_Antiq_Language</defName>",
+      "    <label>language</label>",
+      "    <description>The glyph-grammar cracks. Every later urn read yields more, and the ship starts naming the places you have already found.</description>",
+      "    <baseCost>500</baseCost>",
+      "    <techLevel>Neolithic</techLevel>",
+      "    <tab>RUT_Antiquities</tab>",
+      "    <requiredResearchBuilding>RUT_AntiquityCipherBench</requiredResearchBuilding>",
+      "    <researchViewX>0</researchViewX>",
+      "    <researchViewY>1</researchViewY>",
+      "    <modExtensions>",
+      "      <li Class=\"RimMandrake.Utinni.Antiquities.AntiquityStageExtension\">",
+      "        <artifactsRequired>4</artifactsRequired>"
+     ]
+    },
+    "RESEARCH:119-131": {
+     "file": "src/RimUtinni/Antiquities/Defs/ResearchProjectDefs/RUT_Antiquities_Research.xml",
+     "text": [
+      "    <defName>RUT_Antiq_Voice</defName>",
+      "    <label>voice</label>",
+      "    <description>The living register — how to address an ancient, not just read one. The last partitions accept a challenge phrase instead of a challenge.</description>",
+      "    <baseCost>6000</baseCost>",
+      "    <techLevel>Ultra</techLevel>",
+      "    <tab>RUT_Antiquities</tab>",
+      "    <requiredResearchBuilding>RUT_AntiquityCipherBench</requiredResearchBuilding>",
+      "    <prerequisites><li>RUT_Antiq_Cartography</li></prerequisites>",
+      "    <researchViewX>4</researchViewX>",
+      "    <researchViewY>1</researchViewY>",
+      "    <modExtensions>",
+      "      <li Class=\"RimMandrake.Utinni.Antiquities.AntiquityStageExtension\">",
+      "        <artifactsRequired>15</artifactsRequired>"
+     ]
+    },
+    "JOB:56-60": {
+     "file": "src/RimUtinni/Antiquities/Source/JobDriver_ExamineAntiquity.cs",
+     "text": [
+      "            float skillAvg = pawn.skills?.AverageOfRelevantSkillsFor(WorkTypeDefOf_Antiquities.RUT_ExamineAntiquities) ?? 0f;",
+      "            float skillFactor = Mathf.Lerp(1.5f, 0.5f, Mathf.Clamp01(skillAvg / 20f));",
+      "            int duration = Mathf.RoundToInt((AntiquityUtility.LanguageDone ? HalfDayTicks : FullDayTicks)",
+      "                * skillFactor * AntiquitiesSettings.durationMultiplier);",
+      "            Toil examine = Toils_General.Wait(duration, TargetIndex.B)"
+     ]
+    },
+    "JOB:113-122": {
+     "file": "src/RimUtinni/Antiquities/Source/JobDriver_ExamineAntiquity.cs",
+     "text": [
+      "            bool keyText = false;",
+      "            if (AntiquitiesSettings.keyTextBonusEnabled && AntiquityUtility.LanguageDone)",
+      "            {",
+      "                float chance = Mathf.Min(0.15f + 0.05f * AntiquityUtility.StagesCompletedBeyondLanguage(), 0.5f);",
+      "                chance = Mathf.Clamp01(chance * AntiquitiesSettings.keyTextChanceScale);",
+      "                keyText = Rand.Chance(chance);",
+      "            }",
+      "            float amount = keyText ? perRead * 2f : perRead;",
+      "",
+      "            Find.ResearchManager.AddProgress(stage, amount, pawn);"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT: four of the stages open a rite, and CARTOGRAPHY opens the quests to the vaults. [RITES:51] [RITES:64] [RITES:77] [RITES:90] [THAW:41]",
+   "sources": {
+    "RITES:51": {
+     "file": "src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml",
+     "text": [
+      "    <hiddenPrerequisites><li>RUT_Antiq_Language</li></hiddenPrerequisites>"
+     ]
+    },
+    "RITES:64": {
+     "file": "src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml",
+     "text": [
+      "    <hiddenPrerequisites><li>RUT_Antiq_Religion</li></hiddenPrerequisites>"
+     ]
+    },
+    "RITES:77": {
+     "file": "src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml",
+     "text": [
+      "    <hiddenPrerequisites><li>RUT_Antiq_Culture</li></hiddenPrerequisites>"
+     ]
+    },
+    "RITES:90": {
+     "file": "src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml",
+     "text": [
+      "    <hiddenPrerequisites><li>RUT_Antiq_Voice</li></hiddenPrerequisites>"
+     ]
+    },
+    "THAW:41": {
+     "file": "src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/QuestScriptDefs/RUT_VaultThaw.xml",
+     "text": [
+      "          <reserach>RUT_Antiq_Cartography</reserach>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the pictures are stand-ins; a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9-17] [JOB:124-130] [STATION:48]",
+   "sources": {
+    "ITEMS:9-17": {
+     "file": "src/RimUtinni/Antiquities/Defs/ThingDefs_Items/RUT_Antiquities_Items.xml",
+     "text": [
+      "  🖼 PLACEHOLDER ART: texPath reuses the vanilla AIPersonaCore texture",
+      "  (already a safe, non-magenta stand-in elsewhere in this repo — see",
+      "  src/RimUtinni/ShipMemory/Defs/ThingDefs_Items/RUT_ShipMemory.xml).",
+      "  The real art + animation is slice 8's Urn Reading Station work; these",
+      "  three items themselves were never scoped for bespoke art in slice 1.",
+      "",
+      "  📜 PLACEHOLDER TEXT: one flavor description per family, not per",
+      "  instance. The combinatorial narrative generator (four-axis grammar,",
+      "  design doc section 4.3) is slice 2 and is not built here — CompAntiquity"
+     ]
+    },
+    "JOB:124-130": {
+     "file": "src/RimUtinni/Antiquities/Source/JobDriver_ExamineAntiquity.cs",
+     "text": [
+      "            // Placeholder letter text -- the Narrator's actual intoned register",
+      "            // (design doc section 2.1) and the per-god integration reactions are",
+      "            // slice 9's job, not this one. This just proves the loop end to end.",
+      "            string label = \"RUT_Antiquity_LetterLabel\".Translate();",
+      "            string keyTextNote = keyText ? \" \" + \"RUT_Antiquity_KeyText\".Translate() : \"\";",
+      "            string text = \"RUT_Antiquity_LetterText\".Translate(pawn.LabelShort, Antiquity.LabelCap, stage.LabelCap) + keyTextNote;",
+      "            Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, Antiquity);"
+     ]
+    },
+    "STATION:48": {
+     "file": "src/RimUtinni/Antiquities/Defs/ThingDefs_Buildings/RUT_Antiquities_Buildings.xml",
+     "text": [
+      "    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship is \"a temple remembering when it was whole but now there are nine dwelling within it speaking and there is no unified voice remaining.\" (2026-08-29) [CANON:1956-1959]",
+   "sources": {
+    "CANON:1956-1959": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    unfold. And the ship will only remember when it was once whole and one as",
+      "    though that is a temple remembering when it was whole but now there are",
+      "    nine dwelling within it speaking and there is no unified voice remaining.",
+      "    Nor do any of them seek unity as much as any group of people wish to"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its store of knowledge was hurt twice. Age wore it away; then the crude, damaged persona core with a Jawa mind, which the clan's founders put aboard, was laid over what was left. What remains is a huge heap of fragments and noise. [CANON:2108-2111] [SHIP:82-86]",
+   "sources": {
+    "CANON:2108-2111": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
+      "    store is SEVERELY DEGRADED - damaged and faded over time, then rudely",
+      "    overwritten by the damaged, kludged Jawa-mind persona core; a massive",
+      "    archive of fragments and incomprehensible garbage. Each urn offers"
+     ]
+    },
+    "SHIP:82-86": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "",
+      "**What the substrate actually holds** [owner 2026-09-04, canon.yml",
+      "antiquities.ship_archive]: the mechanism under cradle_memory. Its knowledge",
+      "store is severely degraded — damaged and faded across the centuries, then",
+      "rudely overwritten by the kludged Jawa-mind core — a massive archive of"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So the ship remembers THAT it was whole. The ship does not remember WHAT it held. [SHIP:87-88]",
+   "sources": {
+    "SHIP:87-88": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "fragments and incomprehensible garbage. It remembers THAT it was whole,",
+      "not WHAT it held. Each urn read into it (the Antiquities loop) offers"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An urn is no copy of a lost page. The urn gives the ship a pattern to lay its own fragments against, and a small part grows together again: \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold.\" (2026-09-04) [CANON:2111-2114]",
+   "sources": {
+    "CANON:2111-2114": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    archive of fragments and incomprehensible garbage. Each urn offers",
+      "    pattern-matching and a reconstruction framework for a small portion,",
+      "    \"much like seemingly random fragments of correct DNA can start to",
+      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship forgets in two ways. **Sealed rooms**: a hurt shut them, and they open when the ship recognises something, such as a chained beast, or one of the enemy's creatures carried aboard out of a frozen place. **Worn archives**: age ate them, and they come back only by rebuilding, urn by urn. (His comment of 2026-09-04, written down near word for word.) [CANON:2107-2108] [CANON:2125-2127] [SHIP:96-100]",
+   "sources": {
+    "CANON:2107-2108": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "  ship_archive_src: >",
+      "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge"
+     ]
+    },
+    "CANON:2125-2127": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    function/manufacturing/repair. Two kinds of forgetting, one sentence:",
+      "    trauma-sealed rooms open by RECOGNITION (the ShipMemory Memory-Core",
+      "    event); eroded archives open by RECONSTRUCTION (urns)."
+     ]
+    },
+    "SHIP:96-100": {
+     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
+     "text": [
+      "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
+      "Memory-Core event (`ShipMemory` mod: show it a chained beast, or carry the",
+      "enemy in from the frozen place, and it remembers the war-containment",
+      "practice below its own decks); eroded archives open by RECONSTRUCTION —",
+      "urns, one piece at a time."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When something returns, nobody explains it. The Narrator, the voice that tells the campaign (`nine_gods.md`), gives it as a change that the gods feel. The user's model for such a line: \"As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw.\" The model ends: \"To remember one thing is to remember others too, or at least recognize their absence.\" [KNOWING:16-27] [CANON:2121-2124]",
+   "sources": {
+    "KNOWING:16-27": {
+     "file": "design/Jawa/narrator_corpus/the_knowing.md",
+     "text": [
+      "**The ship never explains it in this language** — no letter, tooltip or bar",
+      "may say \"database,\" \"restoration,\" \"pattern-match,\" \"techprint\" or any",
+      "systems word. The Narrator intones what the mechanism does as what the gods",
+      "FEEL. The owner's exemplar, verbatim, the tone target for every integration",
+      "letter:",
+      "",
+      "> *\"As the ancient lore enters the collective Knowing of the gods, its",
+      "> truths radiate outward like an organizing principle. Where they are",
+      "> needed, they bind and mend. Where there is dissent, they withdraw. What",
+      "> is left is less cracked, less fragmented, and the patterns restored find",
+      "> yet other places where relevance guides. To remember one thing is to",
+      "> remember others too, or at least recognize their absence.\"*"
+     ]
+    },
+    "CANON:2121-2124": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    integration yields per-god reactions (free to be pleased or displeased",
+      "    by content, net positive for wholeness) narrated ONLY in the Knowing",
+      "    register (design/Jawa/narrator_corpus/the_knowing.md) - the ship never",
+      "    explains in systems language. Occasional techprints radiate to ship"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A returned memory can never overwrite the nine gods. The urns do not hold the workings of the ship or of any machine that runs; only the makers' knowledge of their own people and powers returns. [CANON:2114-2116] [DESIGN:83-87]",
+   "sources": {
+    "CANON:2114-2116": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
+      "    encode the OS, so nothing restored can overwrite the Jawa-born gods",
+      "    (only the racial/faction database regenerates); and the record returns"
+     ]
+    },
+    "DESIGN:83-87": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Two hard limits keep the soul of the campaign safe: the urns do not encode",
+      "the ship's operating system or any live system, so **nothing they restore",
+      "can ever overwrite the Jawa-born gods** — it is the *racial and faction",
+      "database* of the Rakata that is being regenerated, nothing else. And the",
+      "record comes back incomplete by nature: what the restoration yields is"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rites allow it. Without the rite, the ship gives nothing to the rebuilding, and the gods cannot take in what came. With it, the gods change themselves until they are in tune with what returned. [CANON:2119-2121] [DESIGN:114-119]",
+   "sources": {
+    "CANON:2119-2121": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration",
+      "    (resources) and permit the gods to alter themselves into harmony; each",
+      "    integration yields per-god reactions (free to be pleased or displeased"
+     ]
+    },
+    "DESIGN:114-119": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "  CULTURE; The Gods Speak Back needs VOICE). The mechanism, precisely: **the",
+      "  Rites are authorization** — they permit the ship to allocate her own",
+      "  resources to the database restoration/reintegration, and they permit the",
+      "  gods to alter their own existence to come into harmony with what returns.",
+      "  The ship cannot perform a liturgy in a language the clan has not yet",
+      "  taught her to read; the gods cannot integrate what no rite has authorized."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each god likes or dislikes what a piece says, and every one of them is glad that the ship is more whole. The sum is always a gain. [DESIGN:130-136] [CANON:2121-2122]",
+   "sources": {
+    "DESIGN:130-136": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Every integration (an urn read out into the ship) produces **per-god",
+      "reactions from each god's own vantage**: they are free to be pleased or",
+      "displeased by the *content* — a war-grief text may sadden the gentle and",
+      "vindicate the wrathful — but all are pleased, to varying degrees, by the",
+      "**wholeness** it brings. Net mood is always positive; the spread between",
+      "gods is flavor and characterization, rolled off the narrative's axes (§4.3",
+      "register + imagery domain map naturally onto god temperaments)."
+     ]
+    },
+    "CANON:2121-2122": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    integration yields per-god reactions (free to be pleased or displeased",
+      "    by content, net positive for wholeness) narrated ONLY in the Knowing"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A returned memory is never a finished lesson: \"not a simple Primer... but an incomplete record that must be restored through trial, error, and testing.\" Jawa hands and minds must still prove it. (2026-09-04) [CANON:2116-2119] [DESIGN:86-90]",
+   "sources": {
+    "CANON:2116-2119": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    (only the racial/faction database regenerates); and the record returns",
+      "    incomplete - real research with Jawa hands and minds is still required,",
+      "    \"not a simple Primer... but an incomplete record that must be restored",
+      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
+     ]
+    },
+    "DESIGN:86-90": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "database* of the Rakata that is being regenerated, nothing else. And the",
+      "record comes back incomplete by nature: what the restoration yields is",
+      "never a primer, always a damaged text that must still be proven out by",
+      "trial, error, and testing **with Jawa hands and minds participating** — the",
+      "research is real research, seeded rather than skipped."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:63-68] [HIST:76-79] [CANON:2116-2119]",
+   "sources": {
+    "HIST:63-68": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "The Assailant defeated armies, and it defeated *records* too — it was built to",
+      "read, to infest datastores, replay authentication, speak in the voices of the",
+      "dead. So the Rakata burned their own libraries and adopted the **Doctrine of",
+      "the Unwritten**: nothing stored, nothing indexed, nothing machine-readable.",
+      "Knowledge lived in two places only — in minds, and in **art**, the one thing",
+      "the weapon provably could not parse. Everything that mattered — liturgy,"
+     ]
+    },
+    "HIST:76-79": {
+     "file": "design/Jawa/reconciled_lore/03_deep_history.md",
+     "text": [
+      "⚠️ **Register guard, extended**: everything above about the Assailant's",
+      "capabilities is the *Rakata's own testimony*, fired into clay by the losing",
+      "side — in-world unverifiable. No def, tooltip or dialogue states Assailant",
+      "capabilities as narrator-fact; the urns say it, and urns are grief-stricken"
+     ]
+    },
+    "CANON:2116-2119": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    (only the racial/faction database regenerates); and the record returns",
+      "    incomplete - real research with Jawa hands and minds is still required,",
+      "    \"not a simple Primer... but an incomplete record that must be restored",
+      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What the ship learns only repairs what it had: \"the tech learned from the ship only REPAIR factory modules, not build new ones (can't scale beyond ship... just restore it).\" (2026-09-04) [CANON:2130-2132]",
+   "sources": {
+    "CANON:2130-2132": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Owner, 2026-09-04, verbatim: \"the tech learned from the ship only REPAIR",
+      "    factory modules, not build new ones (can't scale beyond ship... just",
+      "    restore it).\" The VFEFactory machine roster becomes damaged installations"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: \"they lock what they unlock. Author it fully.\" The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2135-2139]",
+   "sources": {
+    "CANON:2135-2139": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    ORDER RULED same day: FIXED and fully authored, no player choice -",
+      "    \"While I like the player choice, it simply makes no sense from the Urn",
+      "    source point of view... they lock what they unlock. Author it fully.\"",
+      "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
+      "    Apothecary -> Assembler (conveyors/hoppers/factory floor ride the Mill)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab. The great parts come home in any order: \"Works in order, great parts free\". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]",
+   "sources": {
+    "ANSWERS:11": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "2. **Does the ship come back in a fixed order?** \"Works in order, great parts free\"."
+     ]
+    },
+    "OWNER:410": {
+     "file": "infrastructure/state/ledger/events/OWNER.jsonl",
+     "text": [
+      "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"CRADLE_STRIKE_RECONCILE_WITH_LAB_DIVE\",\"text\":\"Ruled 2026-10-12: one or the other — strike (full Cathedral trust, lab lost) OR go in and defy the Cathedral. Hook for going in: Rakatan tech — an ancient Rakatan hyperdrive that fits the Utinni, the way off the planet.\",\"ownerSaid\":\"You're right. (2) and now we need to build a hook as to why the players would go in there. Rakatan technology I'd say. It's got the Hyperdrive needed for the Utinni to finally leave the planet, an ancient Rakatan one that will fit the Utinni.\",\"ts\":\"2026-10-12T15:26:49Z\",\"tsn\":1791818809823101079}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Now and then a read piece also gives a lesson for a part of the ship: an engine, a weapon, a repair. Such a lesson is rare: \"a gift, not a faucet\" (words of the design). [DESIGN:149-155] [CANON:2124-2125]",
+   "sources": {
+    "DESIGN:149-155": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "**Techprint radiation**: occasionally an integration emits a techprint for",
+      "ship function, manufacturing capability, or ship repair — weapons, engines,",
+      "systems — because as one portion of the database learns to repair itself,",
+      "the same lesson applies elsewhere. These land as ordinary techprints into",
+      "THE SHIP tree's economy: the knowledge *seeds* the research, and Jawa hands",
+      "still do the proving. Frequency is a tuning knob; the feel target is",
+      "\"a gift, not a faucet.\""
+     ]
+    },
+    "CANON:2124-2125": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    explains in systems language. Occasional techprints radiate to ship",
+      "    function/manufacturing/repair. Two kinds of forgetting, one sentence:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "**The healing comes from the same road.** Asked when the ship begins to heal itself, he wrote: \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal.\" (Card of 2026-12-26, 12:21 AM PST; \"the is\" are the urns.) [ANSWERS:3-6]",
+   "sources": {
+    "ANSWERS:3-6": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "So the steps are: the clan finds urns; the reader shows what the pictures say; each piece read into the ship rebuilds a little of its memory; the ship remembers how emitters were made; the ship builds them; an emitter fills the metal in its field with energy; that metal heals. Nothing aboard heals before the emitters. [ANSWERS:6-10]",
+   "sources": {
+    "ANSWERS:6-10": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25).",
+      "   The road, from the lore that he named (`design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
+      "   the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art -> the clan finds urns -> the",
+      "   urn reader (the mod Antiquities) reveals what the pictures say -> each urn that is read into the ship rebuilds a little of its faded memory -> the ship remembers how the emitters",
+      "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The healing comes late: \"this self-repair capability comes late, it's not an early part of the experience.\" (2026-09-20) [ARCHO:267-268]",
+   "sources": {
+    "ARCHO:267-268": {
+     "file": "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md",
+     "text": [
+      "Verbatim: *\"yes, the ship's floor can get to refurbished in late game. But this",
+      "self-repair capability comes late, it's not an early part of the experience.\"*"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The emitters mend the makers' things only, found guns and shields of theirs too: \"It can heal rakatan tech only not modern stuff.\" Modern things are kept alive by the crew's own hands. (Card of 2026-12-26) The metal, its names and what is built of the emitters are in `the_ship.md`, \"Its metal and the emitters\". [ANSWERS:12-13]",
+   "sources": {
+    "ANSWERS:12-13": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
+     "text": [
+      "3. **Does the ship also repair guns and shields that were never part of it?** \"It can heal rakatan tech only not modern stuff.\" So the emitters mend every Rakatan thing aboard, found guns and",
+      "   shields of the makers too. Everything modern is kept alive by the crew's own hands."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2116-2119]",
+   "sources": {
+    "CANON:2116-2119": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    (only the racial/faction database regenerates); and the record returns",
+      "    incomplete - real research with Jawa hands and minds is still required,",
+      "    \"not a simple Primer... but an incomplete record that must be restored",
+      "    through trial, error, and testing.\" The Rites AUTHORIZE the restoration"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: at which stage the ship remembers the emitters. He said only \"late\". PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: at the end of CARTOGRAPHY, the fourth of five. [ARCHO:267-268] [EMIT:8-9]",
+   "sources": {
+    "ARCHO:267-268": {
+     "file": "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md",
+     "text": [
+      "Verbatim: *\"yes, the ship's floor can get to refurbished in late game. But this",
+      "self-repair capability comes late, it's not an early part of the experience.\"*"
+     ]
+    },
+    "EMIT:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md",
+     "text": [
+      "## When: at the end of CARTOGRAPHY, the fourth of five stages",
+      "The mod Antiquities has five stages, read in a fixed order. Urns to read, added up: LANGUAGE 4, RELIGION 11, CULTURE 21, **CARTOGRAPHY 33**, VOICE 48."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2135-2139]",
+   "sources": {
+    "CANON:2135-2139": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    ORDER RULED same day: FIXED and fully authored, no player choice -",
+      "    \"While I like the player choice, it simply makes no sense from the Urn",
+      "    source point of view... they lock what they unlock. Author it fully.\"",
+      "    The order: Mill -> Loom -> Galley -> Farm -> Press -> Machining Bay ->",
+      "    Apothecary -> Assembler (conveyors/hoppers/factory floor ride the Mill)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: where the pieces lie, one by one. The design says one to three in each ancient ruin, and eight to fifteen in a vault; no list exists. [DESIGN:326-333]",
+   "sources": {
+    "DESIGN:326-333": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "- **Ancient shrines/ruin map-gen** on the frozen world: 1–3 per ancient",
+      "  structure (patch existing ruin prefabs and the vanilla ancient-complex",
+      "  loot tables; the \"ubiquitous urns RimWorld always puts there\" become THIS",
+      "  item on Ash'karr).",
+      "- **Vault set pieces** (§8): hoards of 8–15.",
+      "- **Quests/traders** (§5): rare, priced absurdly once word spreads.",
+      "- The map is FROZEN — the world-map placement pass is authored once via the",
+      "  bridge, like everything else on Ash'karr."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: how often a read piece gives a lesson for the ship; \"a gift, not a faucet\" needs a number. [DESIGN:491]",
+   "sources": {
+    "DESIGN:491": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "2. **Techprint radiation rate** — \"a gift, not a faucet\" needs a number."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN: must a piece be read aboard the ship to count for the ship's memory? The design puts the station in the ship's shrine; no words of his say that a reading elsewhere is lost. [DESIGN:196-203]",
+   "sources": {
+    "DESIGN:196-203": {
+     "file": "design/Jawa/antiquities_design.md",
+     "text": [
+      "Reading happens at the **Urn Reading Station** — a custom piece of ritual",
+      "furniture, authored with real art effort and **animation**, placed at the",
+      "center of the shrine where the god holograms begin to appear. It is the",
+      "physical centerpiece of the whole progression meter: the station turning an",
+      "urn slowly in a scanning cradle while glyph-light crawls its glaze is the",
+      "image the campaign wants burned into the player. (Art + animation is its own",
+      "slice in §9 and worth the spend — this object is on screen for the entire",
+      "campaign.) The Scrap Shrine hosts it; the station is the instrument."
+     ]
+    }
+   }
+  }
+ ]
+}

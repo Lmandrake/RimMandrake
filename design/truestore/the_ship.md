@@ -63,7 +63,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - "The Utinni ship is made of similar metal" to the builders' dead war machines on the Warscar. The metal is orichalc, the ancient bronze-gold metal of the Rakata; severely corroded, it is "Ancient Orichalc". [WARWORDS:82] [SAID:1467] [SAID:1927]
 - The metal acts and heals only inside the field of special emitters: "I had intended the metal to require special field emitters that caused its smart behavior and healing". With no emitter, nothing made of it mends. [WARWORDS:82]
 - Asked when the ship begins to heal itself, he answered: "The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal." ("The is" are the urns.) So nothing aboard heals before the emitters. [ANSWERS:3-6]
-- The road to the emitters: the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art. The clan finds urns, and the urn reader shows what the pictures say. Each urn that is read into the ship rebuilds a little of its faded memory. So the ship remembers how the emitters were made, and the ship itself builds them. [ANSWERS:7-10] [CANON:2064-2071] [CANON:2108-2114]
+- The road to the emitters runs from the burned libraries over the art on the urns to what the ship remembers, and the ship itself builds them. `the_urns_and_the_ships_memory.md` tells it whole. [ANSWERS:3-10]
 - The emitters are "part of the tech upgrades the Utinni could "remember" in its lore to help auto-heal wrecked machines and its own hull over time". [WARWORDS:82]
 - The ship's own repair is a thing of the late game: "this self-repair capability comes late, it's not an early part of the experience." [ARCHO:267-268]
 - The emitters mend every Rakatan thing aboard, found guns and shields of the makers too, and nothing else: "It can heal rakatan tech only not modern stuff." Everything modern is kept alive by the crew's own hands. [ANSWERS:12-13]
@@ -73,11 +73,9 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 ## What the ship remembers
 
 - The ship is "a temple remembering when it was whole". The crew learn the ancient story from the ship as events unfold. [CANON:1954-1960]
-- The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, "much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold". [CANON:2108-2114]
-- The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is "an incomplete record that must be restored through trial, error, and testing". [CANON:2114-2119]
+- The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it ("much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2108-2119]
 - The Anomaly content was not cut. Only the player's power to research that tree was cut. [SWORDS:56-57]
 - OPEN, his to design: what the ship or the Narrator remembers when a factory piece comes home. [OWNER:13403]
-- PROPOSED: the ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]
 - PROPOSED (a written default that was not put to him): a memory, when it returns, is a page in a book with torn edges and no count, and no sealed part of the hull opens with it. [SWORDS:149-151]
 
 ## What marks the ship

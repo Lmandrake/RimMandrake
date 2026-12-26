@@ -28,6 +28,7 @@ State of a page: **written** (the file exists and its check is green) or **owed*
 | `jawa_clan.md` | The Jawa clan: its people, its society and its faith | written |
 | `nine_gods.md` | The nine gods and the Narrator: who they are, what they want, how their favour shows | written |
 | `the_ship.md` | The Utinni: what it is (a factory ship and a wreck), its mind, whose will it is, its factory pieces, what it remembers, its flight; each RULED line cites his own words | written |
+| `the_urns_and_the_ships_memory.md` | The tale of the urns, told as one road: the burned libraries, the art on ten thousand urns and its second reading, the urn reader and its five stages, what the ship forgot and how it comes back, and what comes with it: the works, the great parts, the emitters | written |
 | `factions.md` | The thirteen factions and the peoples in them: who they are, what they hold, how they treat the clan and each other | written |
 | `droids.md` | Droids: the five states, the shop, the brain, capture, the restraining bolt | written |
 | `technology_and_arms.md` | The laws of harm, ion, weapons, turrets, explosions, the Force, research, wrecked machines | written |

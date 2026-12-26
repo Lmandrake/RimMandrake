@@ -47,7 +47,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:67-72]
 - The world itself is therefore the archive, read back one piece at a time. [HIST:73-74]
 - All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:76-79]
-- The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. [HIST:83-87]
+- The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:83-87]
 
 ## The war and the sleepers
 

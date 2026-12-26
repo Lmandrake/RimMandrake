@@ -1,0 +1,107 @@
+# The tale of the urns, and the ship's memory
+
+What is true now, on 2026-12-26. One road, from the burned libraries to a ship that heals: why the makers wrote on pots, how the clan reads them, what the ship forgot, what comes back, and what it is good for. The mark after a line is its source, `KEY:line`; the keys are at the end. Words in quotation marks are the user's own, unless the line says otherwise; the date of the words stands in the line or at the head of its section. Every statement is RULED (his words, a design that he ruled, or a shipped fact) unless it starts with PROPOSED, BUILT or OPEN. BUILT is what the game does today, and no ruling. The war and the makers are in `deep_history.md`; the ship and its emitters are in `the_ship.md`; the gods and the rites are in `nine_gods.md`; what a machine needs to be repaired is in `technology_and_arms.md`; the arcs are in `the_story.md`. Other pages: `INDEX.md`.
+
+## Why the makers burned their libraries (ruled 2026-09-04)
+
+- The enemy, the Assailant, beat armies, and it beat records too. It was built to read: it infested every store of data, used the makers' own pass-words, and spoke in the voices of the dead. Every library was a weapon in its hand. [HIST:63-65] [DESIGN:44-47]
+- So the makers, the Rakata, burned their own libraries. Their rule from then on is called the Doctrine of the Unwritten: nothing stored, nothing listed, nothing that a machine can read. [HIST:65-66] [DESIGN:47-49]
+- Knowledge lived on in two places: in minds, and in art. Art was the one thing that the weapon could not read. The weapon could take a store of data apart in seconds, and "stare at a glazed urn forever" (words of the design). [HIST:67-68] [DESIGN:52-56]
+- All of this is what the losing side says of itself, painted on clay. No label, tooltip or talk in the game states as plain fact what the Assailant could do. The urns say it. [HIST:76-81]
+
+## The urns: what is on them
+
+- Everything that mattered went into the art: rites, family lines, ways in, and the places of the vaults. Every decorated thing is a sentence, and only a person who knows the culture can read it. [HIST:68-71] [DESIGN:56-59]
+- The knowledge was spread over ten thousand urns on purpose, so that no one mind and no one object was worth taking. The world itself is the library, and it is read back one piece at a time. [HIST:71-74] [DESIGN:66-68]
+- The makers' children were not taught it. A child was the likeliest skin for the enemy to wear, so each fortress taught its children one fragment and no more. A maker who wakes from a casket today can fight, grieve and leave; it cannot say where the vaults are. What the ancients knew as a whole people is found only on the urns. [HIST:102-107] [DESIGN:61-66]
+- An urn never looks like a plain pot. Its picture hides far more than it shows: edges that go on in ever finer detail, holes that throw a star map in sunlight, a thin coat of diamond against the centuries. His own example, of 2026-09-04, is an urn of nine hundred birds: "The sky we kept / The Sky we fed / The Sky we lost." [DESIGN:239-250] [DESIGN:257-264]
+- Because the detail repeats at every size, a broken shard still holds a part of the whole. [DESIGN:245-250] [CANON:2086-2089]
+- Three kinds of piece carry the writing: the urn, common; the stele, a boundary stone that leans to maps; the grave gift, a personal thing that leans to daily life. [DESIGN:184-186]
+
+## The second reading, which shows the makers' cruelty
+
+- The same urn is read twice. "Sympathetic Urn interpretation is the easy one, the naive one... but as the players grow more nuanced, they begin to see the inherent hostility in the deeper, more fractal layers." (2026-09-04) [CANON:2093-2095]
+- His example: "The stars we lost" is first a lament. Later the same map is found to hold "the casualties inflicted and resources spent subduing the population". [CANON:2095-2097]
+- The makers have the reader's sympathy through the first two stages, language and religion. The sympathy turns at the third stage, culture. A few urns may sound cruel earlier, as a warning. The flesh dungeon, the place in the story where the crew meets the enemy's flesh, stays the strongest shock of all. [HIST:83-89]
+- A better reader opens pieces again that were already read. The stage of the reader hides the dark layer and never the piece itself. [CANON:2097-2103]
+
+## Reading: the urn reader and its five stages (the mod Antiquities)
+
+- The clan reads an urn at the Urn Reading Station. The station turns the piece slowly in a cradle while light crawls over the glaze. The station belongs at the heart of the shrine in the ship, and it is the centrepiece of the whole campaign. [DESIGN:194-203] [CANON:2075-2077]
+- Reading does the piece no harm. What was read is known for good, and the piece can still be kept or sold. [DESIGN:205-210]
+- No study in a laboratory replaces a piece: the world holds this knowledge, and only read pieces move it forward. [DESIGN:100-105] [CANON:2071-2073]
+- There are five stages in a fixed order, and 48 pieces to read of some 70 to 90 in the world. So a clan can lose or sell a third of them and still finish, and it cannot both finish and sell freely. [DESIGN:162-171] [DESIGN:337-341]
+
+| stage | pieces | what the clan gains |
+|---|---|---|
+| LANGUAGE | 4 | the signs can be read; reading goes faster from here |
+| RELIGION | 7 | the makers' rites; the shrines show on the map |
+| CULTURE | 10 | daily life, law and grief; the woken get names; the dark layer opens |
+| CARTOGRAPHY | 12 | the hidden places; the vaults show on the map, each with a phrase that lets one crew in once |
+| VOICE | 15 | how to speak to a living maker, who then stands down and leaves |
+
+- The table is of the design that he ruled on 2026-09-04. The ship's mind reacts at each of the five stages (his card of 2026-10-10). [DESIGN:162-168] [CARDS:272]
+- Each stage but CARTOGRAPHY also opens the next rite of the ship. The ship cannot hold a rite in a language that the clan has not yet read to it. [DESIGN:111-121]
+- An unread piece that is sold is lost to the ship, and the count of the lost stays. The gods rage and speak as if all hope is gone; yet a raid on the town that holds the sold urns brings them back, at the cost of a war. [CANON:2077-2083] [DESIGN:398-408]
+- The Helix, the faction of gene-cults, buys every piece it can and learns nothing from them: it repeats the Assailant's error, with silver. Late in the game the Empire hunts urns to destroy them, because it takes them for a charm. [DESIGN:92-96] [CANON:2085-2087]
+- BUILT: the five stages with their counts, the three kinds of piece, the reading station and the work of reading are in the mod. A piece takes about a day, half a day after LANGUAGE, and now and then one counts double. [RESEARCH:48-59] [RESEARCH:119-131] [JOB:56-60] [JOB:113-122]
+- BUILT: four of the stages open a rite, and CARTOGRAPHY opens the quests to the vaults. [RITES:51] [RITES:64] [RITES:77] [RITES:90] [THAW:41]
+- BUILT, and short of the design: no map, trader or quest puts a piece in the world (searched on 2026-12-26); each kind has one text for all its pieces; the pictures are stand-ins; a finished piece sends one plain letter, and no god reacts; the station may stand anywhere, on the ship or off it. [ITEMS:9-17] [JOB:124-130] [STATION:48]
+
+## The ship's memory: what is whole and what is not
+
+- The ship is "a temple remembering when it was whole but now there are nine dwelling within it speaking and there is no unified voice remaining." (2026-08-29) [CANON:1956-1959]
+- Its store of knowledge was hurt twice. Age wore it away; then the crude, damaged persona core with a Jawa mind, which the clan's founders put aboard, was laid over what was left. What remains is a huge heap of fragments and noise. [CANON:2108-2111] [SHIP:82-86]
+- So the ship remembers THAT it was whole. The ship does not remember WHAT it held. [SHIP:87-88]
+- An urn is no copy of a lost page. The urn gives the ship a pattern to lay its own fragments against, and a small part grows together again: "much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold." (2026-09-04) [CANON:2111-2114]
+- The ship forgets in two ways. **Sealed rooms**: a hurt shut them, and they open when the ship recognises something, such as a chained beast, or one of the enemy's creatures carried aboard out of a frozen place. **Worn archives**: age ate them, and they come back only by rebuilding, urn by urn. (His comment of 2026-09-04, written down near word for word.) [CANON:2107-2108] [CANON:2125-2127] [SHIP:96-100]
+- When something returns, nobody explains it. The Narrator, the voice that tells the campaign (`nine_gods.md`), gives it as a change that the gods feel. The user's model for such a line: "As the ancient lore enters the collective Knowing of the gods, its truths radiate outward like an organizing principle. Where they are needed, they bind and mend. Where there is dissent, they withdraw." The model ends: "To remember one thing is to remember others too, or at least recognize their absence." [KNOWING:16-27] [CANON:2121-2124]
+
+## What a returned memory can and cannot do
+
+- A returned memory can never overwrite the nine gods. The urns do not hold the workings of the ship or of any machine that runs; only the makers' knowledge of their own people and powers returns. [CANON:2114-2116] [DESIGN:83-87]
+- The rites allow it. Without the rite, the ship gives nothing to the rebuilding, and the gods cannot take in what came. With it, the gods change themselves until they are in tune with what returned. [CANON:2119-2121] [DESIGN:114-119]
+- Each god likes or dislikes what a piece says, and every one of them is glad that the ship is more whole. The sum is always a gain. [DESIGN:130-136] [CANON:2121-2122]
+- A returned memory is never a finished lesson: "not a simple Primer... but an incomplete record that must be restored through trial, error, and testing." Jawa hands and minds must still prove it. (2026-09-04) [CANON:2116-2119] [DESIGN:86-90]
+- **May a memory that returns be false, or be the enemy's? `unknown`: no source says.** Searched on 2026-12-26: the lore files, the design of Antiquities, `canon.yml`, the Truestore, and the concept pages `ShipStory` and `ShipRestoration` in `/home/mandrake/hansolo/concepts/`. Three things stand near it and none answers it: the enemy could speak in the voices of the dead through records; by the makers' own word it could not read art; and a returned record is incomplete, so the Jawa test it. No page may turn these into a rule. [HIST:63-68] [HIST:76-79] [CANON:2116-2119]
+
+## What comes back: the works, the great parts, the emitters
+
+- What the ship learns only repairs what it had: "the tech learned from the ship only REPAIR factory modules, not build new ones (can't scale beyond ship... just restore it)." (2026-09-04) [CANON:2130-2132]
+- **The works** are the machines of the factory aboard. The works wake in one fixed order, with no choice for the player, because the urns set it: "they lock what they unlock. Author it fully." The order written down with that ruling (no quoted words of his hold the list): Mill, Loom, Galley, Farm, Press, Machining Bay, Apothecary, Assembler. [CANON:2135-2139]
+- **The great parts** are the one-of-a-kind machines of the makers, such as the hyperdrive that lies in the War Lab. The great parts come home in any order: "Works in order, great parts free". (Card of 2026-12-26, 12:21 AM PST) [ANSWERS:11] [OWNER:410]
+- Now and then a read piece also gives a lesson for a part of the ship: an engine, a weapon, a repair. Such a lesson is rare: "a gift, not a faucet" (words of the design). [DESIGN:149-155] [CANON:2124-2125]
+- **The healing comes from the same road.** Asked when the ship begins to heal itself, he wrote: "The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal." (Card of 2026-12-26, 12:21 AM PST; "the is" are the urns.) [ANSWERS:3-6]
+- So the steps are: the clan finds urns; the reader shows what the pictures say; each piece read into the ship rebuilds a little of its memory; the ship remembers how emitters were made; the ship builds them; an emitter fills the metal in its field with energy; that metal heals. Nothing aboard heals before the emitters. [ANSWERS:6-10]
+- The healing comes late: "this self-repair capability comes late, it's not an early part of the experience." (2026-09-20) [ARCHO:267-268]
+- The emitters mend the makers' things only, found guns and shields of theirs too: "It can heal rakatan tech only not modern stuff." Modern things are kept alive by the crew's own hands. (Card of 2026-12-26) The metal, its names and what is built of the emitters are in `the_ship.md`, "Its metal and the emitters". [ANSWERS:12-13]
+
+## What no source settles
+
+- OPEN: whether a returned memory can be false or the enemy's, and how a player would find out. [CANON:2116-2119]
+- OPEN: at which stage the ship remembers the emitters. He said only "late". PROPOSED, in `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md`: at the end of CARTOGRAPHY, the fourth of five. [ARCHO:267-268] [EMIT:8-9]
+- OPEN: which stage or which urn wakes which of the eight works. The order is ruled; no ruling links a work to a stage. [CANON:2135-2139]
+- OPEN: where the pieces lie, one by one. The design says one to three in each ancient ruin, and eight to fifteen in a vault; no list exists. [DESIGN:326-333]
+- OPEN: how often a read piece gives a lesson for the ship; "a gift, not a faucet" needs a number. [DESIGN:491]
+- OPEN: must a piece be read aboard the ship to count for the ship's memory? The design puts the station in the ship's shrine; no words of his say that a reading elsewhere is lost. [DESIGN:196-203]
+
+## Keys
+
+| key | file |
+|---|---|
+| HIST | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| SHIP | `design/Jawa/reconciled_lore/06_the_ship.md` |
+| DESIGN | `design/Jawa/antiquities_design.md` |
+| CANON | `infrastructure/state/canon.yml` |
+| CARDS | `design/Jawa/story_sitting_cards_2026-10-10.md` |
+| KNOWING | `design/Jawa/narrator_corpus/the_knowing.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md` |
+| EMIT | `/home/mandrake/hansolo/concepts/ShipRestoration/EMITTERS.md` |
+| OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| ARCHO | `infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md` |
+| RESEARCH | `src/RimUtinni/Antiquities/Defs/ResearchProjectDefs/RUT_Antiquities_Research.xml` |
+| ITEMS | `src/RimUtinni/Antiquities/Defs/ThingDefs_Items/RUT_Antiquities_Items.xml` |
+| STATION | `src/RimUtinni/Antiquities/Defs/ThingDefs_Buildings/RUT_Antiquities_Buildings.xml` |
+| JOB | `src/RimUtinni/Antiquities/Source/JobDriver_ExamineAntiquity.cs` |
+| RITES | `src/RimUtinni/Rites/Defs/RUT_Rites_Research.xml` |
+| THAW | `src/RimUtinni/StructureInjectionsRUT/Defs/VaultDungeons/QuestScriptDefs/RUT_VaultThaw.xml` |

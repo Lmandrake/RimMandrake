@@ -538,7 +538,7 @@
    }
   },
   {
-   "statement": "The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. [HIST:83-87]",
+   "statement": "The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:83-87]",
    "sources": {
     "HIST:83-87": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",

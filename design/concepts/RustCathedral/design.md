@@ -291,8 +291,8 @@ the crew sold while they were watching; what the eels do to the one who eats the
 - **A standing with the Free Droid Enclaves** that goes with the ship to every other stop, for better or worse.
 - *0.2.0:* a refurbished bit and the choice it buys;
   and **the pattern hull,** this biome's gift on his ship register (an agent's pick of 2026-11-11): hull plate
-  cut from dead smartsteel, each section seeded with one ingot of live metal, on which dents slowly close. (The metal
-  is orichalc, and it heals only inside the field of special emitters: his words of 2026-12-25. The build has none.)
+  cut from dead smartsteel, each section seeded with one ingot of live metal, airtight and proof against fire. (The metal
+  is orichalc. Dents in it close only inside the field of an emitter, his words of 2026-12-25 and 2026-12-26, and no emitter is built.)
 
 ## Fuel, and what this place does to the ship
 
@@ -326,7 +326,7 @@ already has two hazards to see, so nothing here is new work.
    particulate test reads a polluted tile. *The answer by shield:* the particulate screen. His ruling on that
    screen says it *"repels small animals"*, and the living bolts are very small machines that he later ruled
    climb aboard. Whether a screened ship keeps its stowaways off is `Answered on 2026-11-19` 4.
-3. *The answer by armour, to both:* **the pattern hull**, which regains 120 hit points a day (provisional; as built it needs no emitter, against his words of 2026-12-25).
+3. *The answer by armour, to both:* **the pattern hull**, which regains 120 hit points a day (provisional), and only inside the field of an emitter (his words of 2026-12-25 and 2026-12-26). No emitter is built, so today it does not heal.
    It is built and switched off; this design places it in 0.2.0. Each section needs an ingot of the live metal,
    and the live metal comes only from a deep drill, which brings machines. A crew that wants the hull has to
    decide how many ingots it dares to raise.

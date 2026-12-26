@@ -699,40 +699,19 @@
    }
   },
   {
-   "statement": "The road to the emitters: the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art. The clan finds urns, and the urn reader shows what the pictures say. Each urn that is read into the ship rebuilds a little of its faded memory. So the ship remembers how the emitters were made, and the ship itself builds them. [ANSWERS:7-10] [CANON:2064-2071] [CANON:2108-2114]",
+   "statement": "The road to the emitters runs from the burned libraries over the art on the urns to what the ship remembers, and the ship itself builds them. `the_urns_and_the_ships_memory.md` tells it whole. [ANSWERS:3-10]",
    "sources": {
-    "ANSWERS:7-10": {
+    "ANSWERS:3-10": {
      "file": "/home/mandrake/hansolo/concepts/ShipRestoration/ANSWERS.md",
      "text": [
+      "1. **When does the ship begin to heal itself?** \"The ship must remember how to do this. Look up the lore of the is and the urn reader revealing encoded Rakatan lore in an artistic",
+      "   format the assailants would never discover. Then the ship builds the emitters that fill the smart metal with energy to let it heal. Look it up.\"",
+      "   (\"the is\": the urns, as the lore shows.) He took none of the options. **So nothing heals before the emitters.** This is newer than \"a little self-repairing of its own\" (Dec 23) and it",
+      "   agrees with \"comes late\" (Sep 20) and with the emitters (Dec 25).",
       "   The road, from the lore that he named (`design/Jawa/reconciled_lore/03_deep_history.md` \"Doctrine of the Unwritten\"; `06_the_ship.md` \"What the substrate actually holds\"):",
       "   the makers burned their libraries and hid all that mattered in art, a piece on each of ten thousand urns, because the enemy's weapon could not read art -> the clan finds urns -> the",
       "   urn reader (the mod Antiquities) reveals what the pictures say -> each urn that is read into the ship rebuilds a little of its faded memory -> the ship remembers how the emitters",
       "   were made -> the ship builds emitters -> an emitter fills orichalc, the smart metal, with energy -> metal in its field heals."
-     ]
-    },
-    "CANON:2064-2071": {
-     "file": "infrastructure/state/canon.yml",
-     "text": [
-      "  src: >",
-      "    Owner, 2026-09-04, his own concept (\"A research tree concept I will call",
-      "    antiquities\") given whole and then expanded across two sittings; design",
-      "    of record: design/Jawa/antiquities_design.md (all four original cards +",
-      "    the comment pass ingested). THE SYSTEM: the ancients wrote nothing down",
-      "    except on everything they made (the Doctrine of the Unwritten - art was",
-      "    the one thing the Assailant could not parse); every urn/stele/gravegood",
-      "    is a page; a 16th tree \"Antiquities\" advances ONLY by reading physical"
-     ]
-    },
-    "CANON:2108-2114": {
-     "file": "infrastructure/state/canon.yml",
-     "text": [
-      "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
-      "    store is SEVERELY DEGRADED - damaged and faded over time, then rudely",
-      "    overwritten by the damaged, kludged Jawa-mind persona core; a massive",
-      "    archive of fragments and incomprehensible garbage. Each urn offers",
-      "    pattern-matching and a reconstruction framework for a small portion,",
-      "    \"much like seemingly random fragments of correct DNA can start to",
-      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never"
      ]
     }
    }
@@ -826,9 +805,9 @@
    }
   },
   {
-   "statement": "The ship's store of knowledge is badly degraded: faded over time, then overwritten by the crude Jawa core. Each urn lets a small part be rebuilt, \"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\". [CANON:2108-2114]",
+   "statement": "The ship's store of knowledge is worn by age and overwritten by the crude Jawa mind. What it forgot, how the urns rebuild it (\"much like seemingly random fragments of correct DNA can start to re-assemble on even a poor scaffold\"), its two ways of forgetting, and why nothing that returns can overwrite the gods: `the_urns_and_the_ships_memory.md`. [CANON:2108-2119]",
    "sources": {
-    "CANON:2108-2114": {
+    "CANON:2108-2119": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-04, comment pass, near-verbatim: the ship's knowledge",
@@ -837,17 +816,6 @@
       "    archive of fragments and incomprehensible garbage. Each urn offers",
       "    pattern-matching and a reconstruction framework for a small portion,",
       "    \"much like seemingly random fragments of correct DNA can start to",
-      "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "The urns never hold the ship's operating system, so nothing restored can overwrite the gods. What returns is \"an incomplete record that must be restored through trial, error, and testing\". [CANON:2114-2119]",
-   "sources": {
-    "CANON:2114-2119": {
-     "file": "infrastructure/state/canon.yml",
-     "text": [
       "    re-assemble on even a poor scaffold.\" TWO HARD LIMITS: the urns never",
       "    encode the OS, so nothing restored can overwrite the Jawa-born gods",
       "    (only the racial/faction database regenerates); and the record returns",
@@ -877,21 +845,6 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"kind\":\"direct\",\"title\":\"Design talk with him: the first-generation Rakatans of the War Lab, hostile, powerful, hateful (his card words, Dec 24); then the ship restored from its wrecked machine factory pieces in ancient ruins. Starts from HanSolo concepts/ShipRestoration/START.md when that page lands\",\"for\":\"OWNER\",\"mark\":\"mine\",\"byCard\":\"Ship wounds → This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The fourteen small builder places are being built now. Each stands in its own land and holds one 'heart', a part that can heal the ship. Your lore says the ship made this world fit to live on, that she has wounds, and that old parts of her makers heal them. It does not say if these are one story. There are only two answers: the hearts were hers, or they were not. No game text would ever say it either way. (Hard to read? Type STE, Binding or Both for a rewrite.) Are the hearts pieces of the ship herself?\",\"header\":\"Ship wounds\",\"answer\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"picked\":[],\"his_words\":\"This is part of the false history you keep making! Please halt all “she” ship building and stories and restart those processes starting with our lore. What our version of this would be finding the wrecked machine factory pieces to restore the factory ship utinni and maybe some extra ancient guns and shields and other systems that may not have originally been there. Rakatan tech. Not held by random settlements. More like ancient ruins.\",\"others\":[\"Yes, she gave herself away (Recommended)\",\"No, only parts she knows\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-25T04:17:49Z\",\"tsn\":1798172269567348784}"
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED: the ship forgets in two ways. Rooms sealed by trauma open when it recognises something: show it a chained beast, or carry the enemy in from the frozen place. Worn archives open by rebuilding, urn by urn. [SHIP:96-100]",
-   "sources": {
-    "SHIP:96-100": {
-     "file": "design/Jawa/reconciled_lore/06_the_ship.md",
-     "text": [
-      "**Two kinds of forgetting**: trauma-sealed rooms open by RECOGNITION — the",
-      "Memory-Core event (`ShipMemory` mod: show it a chained beast, or carry the",
-      "enemy in from the frozen place, and it remembers the war-containment",
-      "practice below its own decks); eroded archives open by RECONSTRUCTION —",
-      "urns, one piece at a time."
      ]
     }
    }

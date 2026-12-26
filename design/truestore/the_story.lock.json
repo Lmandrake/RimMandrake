@@ -19,9 +19,9 @@
  ],
  "statements": [
   {
-   "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-145]",
+   "statement": "Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:156-157]",
    "sources": {
-    "SHIP:144-145": {
+    "SHIP:156-157": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "The Jawa CLANS stole the **sandcrawlers** from the collapsed silicax oxalate",
@@ -31,9 +31,9 @@
    }
   },
   {
-   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:145-148]",
+   "statement": "Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:157-160]",
    "sources": {
-    "SHIP:145-148": {
+    "SHIP:157-160": {
      "file": "design/Jawa/reconciled_lore/06_the_ship.md",
      "text": [
       "mining holdings — the founding wealth of the Jawa as a people. Much later, the",
@@ -178,7 +178,7 @@
    }
   },
   {
-   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1961-1970]",
+   "statement": "**The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1985-1994]",
    "sources": {
     "ARCS:8-10": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
@@ -188,7 +188,7 @@
       "   tyrant technology (`03_deep_history.md`). Register guard: pre-reveal content"
      ]
     },
-    "CANON:1961-1970": {
+    "CANON:1985-1994": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-08-29, verbatim: \"The Rakata were the victims, absolutely...",
@@ -206,7 +206,7 @@
    }
   },
   {
-   "statement": "**Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. [ARCS:15-16] [CARDS:272] [ARCS:11-13]",
+   "statement": "**Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. The stages, and what each gives, are in `the_urns_and_the_ships_memory.md`. [ARCS:15-16] [CARDS:272] [ARCS:11-13]",
    "sources": {
     "ARCS:15-16": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",

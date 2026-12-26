@@ -4,8 +4,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 ## The two thefts
 
-- Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:144-145]
-- Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:145-148]
+- Long ago the Jawa clans stole the sandcrawlers from the collapsed silicax oxalate mines. That made the Jawa a people with wealth. [SHIP:156-157]
+- Much later the player's clan steals the ship from a Hutt salvage yard. It is another theft, in another place, in another generation; the two are never one. [SHIP:157-160]
 
 ## The opening
 
@@ -27,8 +27,8 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 ## The arcs
 
 - **The nine in the ship.** Feeding a god grows a tenant of the ship. The endgame is which god's programme wins the hull, and keeping all nine small is the most Jawa ending. [ARCS:43-45]
-- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1961-1970]
-- **Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. [ARCS:15-16] [CARDS:272] [ARCS:11-13]
+- **The Rakata reversal.** The player first pities the ancients, through the stories of the sleepers, and then learns what they were. The twist is that the player's own ship is the technology of tyrants. [ARCS:8-10] [CANON:1985-1994]
+- **Antiquities.** The clan reads the old world back one urn at a time, in five steps: language, religion, culture, cartography, voice. The ship's mind reacts at each step. The same pieces read darker as the clan grows fluent. The stages, and what each gives, are in `the_urns_and_the_ships_memory.md`. [ARCS:15-16] [CARDS:272] [ARCS:11-13]
 - Urns that the clan sold stay at a settlement of the buyer and can be raided back at great cost. At the step of voice the clan can call out woken ancients, who stand down and leave. [ARCS:18-22]
 - The Empire hunts urns and destroys what it cannot read. One vault is found already raided, with its shards partly readable. [ARCS:24-27]
 - **The Geonosian alliance.** The Hive will trade a strong protected base for ship and urn technology. It begins to work, and then the Empire learns of it and destroys their settlements. [ARCS:27-29]
