@@ -5,10 +5,13 @@ The daemon keeps the queue, the prompt, the gates and the retries; everything ab
 design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -82,6 +85,75 @@ def call(worker_script: Path, subcmd: str, prompt: str, out_png: Path, timeout: 
         code, out, err, timed_out = 124, text(exc.stdout), text(exc.stderr), True
     outcome, kind = verdict(err)
     return Call(code, out, err, time.monotonic() - t0, timed_out or kind == "no_answer_in_time", outcome, kind)
+
+
+@dataclass
+class Shot:
+    """One picture of a request (Dispatch's door_images.Shot)."""
+    key: str
+    prompt: str                     # goes to the image tool word for word
+    out: Path                       # gets the render as the image tool made it
+    image: Path | None = None       # the picture to change or to follow
+    transparent: bool = True
+    agent_writes: bool = False      # `prompt` is an order: the agent looks at `image` and writes the image prompt
+    name: str = ""                  # for people: the name of its Codex job
+
+
+NOT_ASKED = "NOT_ASKED"             # the request ended before this picture was asked for: it cost nothing
+
+
+def call_many(worker_script: Path, shots: list[Shot], timeout: int, reasoning_effort: str, codex_home, job_name: str | None,
+              on_result) -> None:
+    """Several pictures from one request (`codex_image.py many`). `on_result(key, Call)` is called once for each shot, as soon
+    as it is known."""
+    cmd = [sys.executable, str(worker_script), "many", "--timeout", str(timeout), "--slot-wait", str(SLOT_WAIT_S),
+           "--reasoning-effort", reasoning_effort, "--model", codex_art_model.art_model()]
+    if codex_home:
+        cmd += ["--codex-home", str(codex_home)]
+    if job_name:
+        cmd += ["--job-name", job_name]
+    left, t0 = {s.key: s for s in shots}, time.monotonic()
+    for s in shots:
+        s.out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryFile("w+") as err:
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True)
+        hung = threading.Event()
+        kill = threading.Timer(worst_case_s(timeout * len(shots)), lambda: (hung.set(), p.kill()))
+        kill.start()
+        try:
+            try:
+                json.dump({"shots": [{"key": s.key, "prompt": s.prompt, "out": str(s.out), "transparent": s.transparent,
+                                      "images": [str(s.image)] if s.image else [], "agent_writes": s.agent_writes}
+                                     for s in shots]}, p.stdin)
+                p.stdin.close()
+            except OSError:                 # it ended before it read them; its verdict says why
+                pass
+            for line in p.stdout:
+                try:
+                    r = json.loads(line)
+                    key, outcome, kind = r["key"], r["outcome"], r["kind"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if left.pop(key, None):
+                    on_result(key, Call({"answered": 0, "could_not_start": 2}.get(kind, 1), "", str(r.get("detail") or ""),
+                                        float(r.get("seconds") or 0), kind == "no_answer_in_time", outcome, kind))
+            code = p.wait()
+        finally:
+            kill.cancel()
+            p.kill()
+            p.wait()
+        err.seek(0)
+        text = err.read()[-4000:]
+    outcome, kind = verdict(text)
+    if kind == "answered":                  # and yet a picture is missing: the line about it never came
+        outcome = kind = None
+    for i, key in enumerate(list(left)):
+        if i and kind != "could_not_start":
+            on_result(key, Call(2, "", "the request ended before this picture: " + text[-500:], 0.0, False, NOT_ASKED,
+                                "could_not_start"))
+        else:
+            on_result(key, Call(124 if hung.is_set() else code or 1, "", text, time.monotonic() - t0,
+                                hung.is_set() or kind == "no_answer_in_time", outcome, kind))
 
 
 def home(override=None) -> Path:

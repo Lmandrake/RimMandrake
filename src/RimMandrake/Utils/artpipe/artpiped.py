@@ -91,6 +91,8 @@ common.image_skills.add_to_path()
 import codex_grumpiness  # noqa: E402
 import imagecall  # noqa: E402 — the one Codex door: the picture call and the ready check
 import awaydraw  # noqa: E402 — the same call, made on a second machine (--away)
+import art_finish  # noqa: E402 — a program makes the job's picture from the render
+import drawtogether  # noqa: E402 — several pictures from one request
 
 # Month-long measured median for a cold `generate` (design addendum §A) —
 # the baseline row 4's wall-clock guard compares against. `edit` (a
@@ -1486,6 +1488,13 @@ class Slots:
         self.cv = threading.Condition()
         self.total: dict = {None: here}
         self.taken: dict = {None: 0}
+        self.limit: int | None = None       # the detector's cut: no more than this many at once on all machines together
+
+    def cut(self, n: int) -> None:
+        with self.cv:
+            if n != self.limit:
+                self.limit = n
+                self.cv.notify_all()
 
     def offer(self, away: str, n: int) -> bool:
         """`away` offers n slots from now on; True when that is a change. A picture being drawn there goes on."""
@@ -1504,7 +1513,7 @@ class Slots:
         with self.cv:
             while True:
                 for place, n in self.total.items():
-                    if self.taken[place] < n:
+                    if self.taken[place] < n and (self.limit is None or sum(self.taken.values()) < self.limit):
                         self.taken[place] += 1
                         return place
                 self.cv.wait()
@@ -1522,8 +1531,10 @@ class RunCtx:
                  artsrc_dir, active_dir, codex_home, workers_count,
                  timeout_generate, timeout_edit, reasoning_effort, verbose, slots,
                  gemini_worker_script, gemini_timeout, throughput_log=None,
-                 done_dir=None, failed_dir=None, canon_vision=None):
+                 done_dir=None, failed_dir=None, canon_vision=None, way=None):
         self.worker_script = worker_script
+        self.way = way or drawtogether.Way(0)       # how pictures are drawn; a caller that names none gets the agent's way
+        self.together = drawtogether.Together(slots, self.way, self.request) if way else None
         # canon ADVISOR: callable(prompt, images, schema=, name=) -> str, or None = advisor off.
         self.canon_vision = canon_vision
         self.validator_script = validator_script
@@ -1564,6 +1575,15 @@ class RunCtx:
         self.throughput_log = throughput_log
         # No `dry_run` field: --dry-run is handled entirely in main()'s
         # run_dry_run(), before a RunCtx is ever built.
+
+    def request(self, place, shots, on_result) -> None:
+        """One request for several pictures, on this machine or on the one that `place` names."""
+        timeout = self.timeout_edit if any(s.image for s in shots) else self.timeout_generate
+        name = "Art: " + "; ".join(s.name for s in shots)
+        if place:
+            awaydraw.call_many(place, shots, timeout, self.reasoning_effort, name, on_result)
+        else:
+            imagecall.call_many(self.worker_script, shots, timeout, self.reasoning_effort, self.codex_home, name, on_result)
 
     def meter_home(self) -> Path:
         """Where Codex writes the account meter (its rollouts): the one sign-in folder."""
@@ -1636,9 +1656,10 @@ def _body_plan_clause(job: dict, swimmer_text: str, swimmer_known: str) -> str:
     return swimmer_known if m == "swimmer" else ""
 
 
-def build_job_prompt(job: dict) -> str:
+def build_job_prompt(job: dict, to_tool: bool = False) -> str:
     """The whole prompt of one job. The Codex door runs it in a private folder and puts the finished picture at
-    _artsrc/<job_id>/<job_id>.png."""
+    _artsrc/<job_id>/<job_id>.png. `to_tool`: the words go to the image tool as they stand, so nothing in them speaks to an
+    agent or about the queue."""
     canvas = job["canvas"]
     # ART_VERSION_WRANGLING_1 (owner, 2026-10-04): the retired "Heavy, clean
     # black outline" clause is scrubbed at render time too, so a job filed
@@ -1646,9 +1667,11 @@ def build_job_prompt(job: dict) -> str:
     # the current register.
     prompt, _n = common.scrub_stale_outline(job["prompt"])
     style, _m = common.scrub_stale_outline(job.get("style_notes") or "")
-    parts = [f"[artpipe job {job['id']}] {prompt}",
-             f"Canvas: exactly {canvas['width']}x{canvas['height']} pixels.",
-             common.size_clause(job)]
+    size = common.size_clause(job)
+    parts = [prompt if to_tool else f"[artpipe job {job['id']}] {prompt}",
+             f"Canvas: exactly {canvas['width']}x{canvas['height']} pixels."]
+    if not (to_tool and size.startswith("In-game size: none")):
+        parts.append(size)
     bg = job.get("background") or "transparent"
     if bg == "transparent":
         parts.append("Background: a genuinely transparent alpha channel — "
@@ -1732,7 +1755,8 @@ def build_job_prompt(job: dict) -> str:
             facing_direction.update(north=_swimmer_facing("north"), south=_swimmer_facing("south"))
         parts.append(facing_direction.get(str(job["facing"]).lower(),
                                           f"Facing: {job['facing']}."))
-    parts.append(NO_PREAMBLE_LINE)
+    if not to_tool:
+        parts.append(NO_PREAMBLE_LINE)
     return " ".join(parts)
 
 
@@ -2321,6 +2345,12 @@ def _advisory_palette_distance(candidate: Path, master_png: Path) -> float | Non
 COULD_NOT_START = "could_not_start"
 
 
+def _kin(job: dict, attach_image) -> tuple:
+    """Pictures of one master first, then of one kind of thing (`hsw_warscar_...`), then of one family (`hsw_...`)."""
+    words = job["id"].split("_")
+    return ("_".join(words[:1]), "_".join(words[:2]), str(attach_image or ""))
+
+
 def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: RunCtx,
                        derive_master_png: Path | None = None) -> dict:
     """Runs in a worker thread. Returns a result dict; touches no shared
@@ -2343,10 +2373,13 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
     timeout = ctx.timeout_edit if is_edit else ctx.timeout_generate
     last_msg_path = ctx.active_dir / f"{job_id}.worker_last_message.json"
 
-    away = ctx.slots.get()      # None: drawn on this machine
+    way = ctx.way.now()         # 0: the agent finishes the picture; n: a program does, up to n pictures to a request
+    raw_png = out_png.with_name(f"{job_id}_render.png")
+    finished, together = None, 0
+    away = None if way else ctx.slots.get()      # None: drawn on this machine
     try:
         meter_before = codex_grumpiness.read_meters(ctx.meter_home())
-        prompt = build_job_prompt(job)
+        prompt = build_job_prompt(job, to_tool=bool(way))
         display_name = art_job_name.from_artpipe_job(job)
         art_job_name.write_item_txt(out_png.parent, display_name)
 
@@ -2364,12 +2397,24 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
             # A stale PNG/manifest at these exact paths, left by a PREVIOUS
             # attempt (this retry, or a requeue after a fix), must never be
             # mistaken for THIS attempt's output.
-            for stale in (out_png, last_msg_path):
+            for stale in (out_png, last_msg_path, raw_png):
                 try:
                     stale.unlink()
                 except FileNotFoundError:
                     pass
-            if away:
+            if way:
+                o = ctx.together.draw(drawtogether.Order(
+                    imagecall.Shot(job_id, prompt, raw_png, Path(attach_image) if attach_image else None,
+                                   (job.get("background") or "transparent") == "transparent",
+                                   bool(attach_image) and not art_finish.same_view(job), display_name.removeprefix("Art: ")),
+                    _kin(job, attach_image)))
+                away, made, together = o.place, o.call, o.of
+                if made.code == 0:
+                    try:
+                        finished = art_finish.finish(raw_png, job, out_png, Path(attach_image) if attach_image else None)
+                    except (OSError, ValueError) as exc:    # what came back cannot be used: a failed attempt
+                        made.code, made.err = 1, f"the render cannot be finished: {exc}"
+            elif away:
                 made = awaydraw.call(away, subcmd, prompt, out_png, timeout, ctx.manifest_schema, last_msg_path,
                                      attach_image, ctx.reasoning_effort, display_name)
             else:
@@ -2423,7 +2468,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
             # class (ARTPIPE_NO_IMAGE_RETRY) gets two, with a firmer prompt.
             if no_image_now:
                 no_image_retries += 1
-                if not firm_prompt_used:
+                if not firm_prompt_used and not way:
                     prompt = prompt + " " + NO_IMAGE_RETRY_LINE
                     firm_prompt_used = True
     finally:
@@ -2432,7 +2477,8 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
         # returns the slot. An exception here used to leak the slot
         # permanently; with -N 1 that deadlocked the daemon with no SIGTERM
         # escape (Slots.get() has no timeout).
-        ctx.slots.put(away)
+        if not way:
+            ctx.slots.put(away)
 
     # `after_mtime=job_started_at` is the fix for a real bug: without a
     # floor, a worker that died before writing its own rollout would leave
@@ -2460,6 +2506,7 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
               "meter_after": meter_after, "daemon_attempts": attempts,
               "attempt_log": attempt_log, "no_image_retries": no_image_retries,
               "firm_retry_prompt": firm_prompt_used,
+              "way": way, "pictures_in_request": together, "finish": finished,
               "worker_self_report": worker_self_report,
               # Symmetric with process_gemini_job's own worker_stdout_tail/
               # worker_stderr_tail (CODEX_WORKER_SANDBOX_WRITE_1): every
@@ -2474,6 +2521,9 @@ def process_codex_job(job: dict, job_id: str, reference, out_png: Path, ctx: Run
               # ERROR line), so this tail is wider than gemini's 300.
               "worker_stdout_tail": (out or "")[-300:],
               "worker_stderr_tail": (err or "")[-2500:]}
+
+    if finished:            # the render stays beside the picture, under the name that a downscaled one always had
+        os.replace(raw_png, out_png.with_name(f"{job_id}_source_{finished['render']}.png"))
 
     image_present = out_png.is_file()
     # A worker that RECOVERED from a throttle — its own internal first
@@ -2810,6 +2860,8 @@ def finalize_job(job_path: Path, result: dict, done_dir: Path, failed_dir: Path,
         "model": result.get("model"),
         "daemon_attempts": result.get("daemon_attempts"),
         "drawn_on": result.get("drawn_on"),
+        "way": result.get("way"),
+        "pictures_in_request": result.get("pictures_in_request"),
     })
 
     # ART_REGEN_REGISTRY_1: emit generated+validated through artreg — best
@@ -2988,6 +3040,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("-N", "--workers", type=int, default=3)
     ap.add_argument("--away", default=None, metavar="HOST",
                      help="also draw on HOST (an ssh name), as many at once as its awaydraw.py service offers")
+    ap.add_argument("--way", type=int, default=None, metavar="N",
+                     help="0: the Codex agent finishes each picture; N: a program does, N pictures to a request. Default: the "
+                          "control store says it (./pipe set art.program_finishes / art.pictures_per_request)")
     ap.add_argument("--timeout-generate", type=int, default=DEFAULT_TIMEOUT_GENERATE_S)
     ap.add_argument("--timeout-edit", type=int, default=DEFAULT_TIMEOUT_EDIT_S)
     ap.add_argument("--reasoning-effort", default="low")
@@ -3392,7 +3447,7 @@ def main(argv=None) -> int:
                  args.verbose, slots, args.gemini_worker_script, args.gemini_timeout,
                  throughput_log=args.throughput_log,
                  done_dir=args.done_dir, failed_dir=args.failed_dir,
-                 canon_vision=_canon_vision_for(args))
+                 canon_vision=_canon_vision_for(args), way=drawtogether.Way(args.way, say=console_obj.info))
     if ctx.canon_vision is None:
         console_obj.info("canon advisor OFF for this run")
     else:
@@ -3439,12 +3494,17 @@ def main(argv=None) -> int:
     readings = QueueReadings()
 
     try:
-        with ThreadPoolExecutor(max_workers=args.workers + (awaydraw.MAX_OFFER if args.away else 0)) as pool:
+        with ThreadPoolExecutor(max_workers=(args.workers + (awaydraw.MAX_OFFER if args.away else 0))
+                                * drawtogether.MAX_TOGETHER) as pool:
             while True:
+                if ctx.together and (stop_event.is_set() or _channel_permanently_blocked("codex")):
+                    ctx.together.give_back("no new picture is asked for now")
                 if not stop_event.is_set():
-                    while len(futures) < slots.count():
+                    each = max(1, ctx.way.now())        # jobs that wait for a slot are what a request is made of
+                    while len(futures) < slots.count() * each:
                         codex_in_flight = sum(1 for _, ch, _r in futures.values() if ch == "codex")
-                        current_codex_n = 1 if auth_probe_required else detector.current_n(slots.count())
+                        slots.cut(detector.current_n(slots.count()))
+                        current_codex_n = 1 if auth_probe_required else detector.current_n(slots.count()) * each
 
                         def _claim_blocked(ch, _in_flight=codex_in_flight, _cap=current_codex_n):
                             if ch == "gemini":
@@ -3593,6 +3653,8 @@ def main(argv=None) -> int:
                             # finalize_job is skipped below, so clear the in-flight entry here or the
                             # status file shows this job running forever (ARTPIPED_STATUS_FIX_PHANTOM_INFLIGHT).
                             console_obj.job_requeued(job_path.stem)
+                            if result.get("door_outcome") == imagecall.NOT_ASKED:
+                                continue    # its request ended at another picture, whose own result says what is wrong
                             if away:        # that machine's own trouble: only its slots go, until it offers them again
                                 if slots.offer(away, 0):
                                     last_away = time.monotonic()

@@ -11,7 +11,8 @@ one queue, one record and one reader of the account, and no job can be claimed t
 built: it would need the queue folder over the network, where two machines append to one registry, and the reference
 pictures of the jobs are paths on Archmagi's disks.
 
-The way: `ssh -W` from Archmagi to a port on Guardian's loopback address. One connection is one drawing.
+The way: `ssh -W` from Archmagi to a port on Guardian's loopback address. One connection is one drawing, or one request for several
+pictures (`draw_many`, `design/specs/2026-12-25-art-drawn-together/boundary.md`).
 
 Offline simulation: yes. The tests run the real daemon and the real service on one machine, with a fake worker and a fake `ssh`.
 

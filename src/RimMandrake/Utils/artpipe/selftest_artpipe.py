@@ -156,7 +156,7 @@ class Queue:
                 "--validator-script", str(VALIDATOR),
                 "--manifest-schema", str(SCHEMA), "--poll-interval", "0.1",
                 "--logs-dir", str(self.logs_dir), "--status-dir", str(self.status_dir),
-                *extra]
+                "--way", "0", *extra]       # never the live store's way; selftest_drawtogether.py tests the others
 
     def run(self, control: dict, *extra: str, timeout: float = 60) -> subprocess.CompletedProcess:
         control_path = self.root / "control.json"

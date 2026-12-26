@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-25-art-drawn-together/boundary.md",
+  "tests": "src/RimMandrake/Utils/artpipe/selftest_drawtogether.py"
+}

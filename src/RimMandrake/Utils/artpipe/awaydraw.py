@@ -41,8 +41,12 @@ ALIVE = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInt
 
 # ------------------------------------------------------------------------------------------------- the daemon's side
 
-def ask(host: str, msg: dict, timeout: float) -> tuple[dict | None, str]:
-    """-> (the answer, "") or (None, why)."""
+class Lost(Exception):
+    """The other machine did not answer, or stopped in the middle."""
+
+
+def answers(host: str, msg: dict, timeout: float):
+    """Each line that the service sends about `msg`, as it comes. Close it to end the connection. Raises Lost."""
     p = subprocess.Popen(["ssh", *ALIVE, "-W", "127.0.0.1:%d" % PORT, host],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     kill = threading.Timer(timeout, p.kill)
@@ -50,10 +54,11 @@ def ask(host: str, msg: dict, timeout: float) -> tuple[dict | None, str]:
     try:
         p.stdin.write(json.dumps(msg).encode() + b"\n")
         p.stdin.flush()                     # and stays open: its end tells the service that nobody waits any more
-        return json.loads(p.stdout.readline()), ""
+        while True:
+            yield json.loads(p.stdout.readline())
     except (OSError, ValueError) as exc:
         p.kill()
-        return None, "%s did not answer: %s %s" % (host, exc, p.stderr.read().decode(errors="replace").strip()[-300:])
+        raise Lost("%s did not answer: %s %s" % (host, exc, p.stderr.read().decode(errors="replace").strip()[-300:])) from exc
     finally:
         kill.cancel()
         p.kill()
@@ -61,6 +66,15 @@ def ask(host: str, msg: dict, timeout: float) -> tuple[dict | None, str]:
             with contextlib.suppress(OSError):          # what was not sent is lost with the line
                 pipe.close()
         p.wait()
+
+
+def ask(host: str, msg: dict, timeout: float) -> tuple[dict | None, str]:
+    """-> (the one answer, "") or (None, why)."""
+    try:
+        with contextlib.closing(answers(host, msg, timeout)) as lines:
+            return next(lines), ""
+    except Lost as exc:
+        return None, str(exc)
 
 
 def ready(host: str) -> tuple[int, str]:
@@ -80,6 +94,38 @@ def call(host: str, subcmd: str, prompt: str, out_png: Path, timeout: int, schem
         return imagecall.Call(2, "", why or r["error"], 0.0, False, "AWAY", "could_not_start")
     if r["message"] is not None:
         Path(last_msg_path).write_text(r["message"])
+    return _taken(r, out_png)
+
+
+def call_many(host: str, shots: list, timeout: int, reasoning_effort: str, job_name: str | None, on_result) -> None:
+    """imagecall.call_many, made on `host`. A picture without an answer is `could_not_start`: its job is not at fault."""
+    left = {s.key: s for s in shots}
+    images = list(dict.fromkeys(str(s.image) for s in shots if s.image))
+    msg = {"ask": "draw_many", "timeout": timeout, "effort": reasoning_effort, "job_name": job_name,
+           "images": [[Path(i).name, _b64(Path(i))] for i in images],
+           "shots": [{"key": s.key, "prompt": s.prompt, "image": images.index(str(s.image)) if s.image else None,
+                      "transparent": s.transparent, "agent_writes": s.agent_writes} for s in shots]}
+    why = "%s ended its answer early" % host
+    try:
+        with contextlib.closing(answers(host, msg, imagecall.worst_case_s(timeout * len(shots)) + READY_S)) as lines:
+            for r in lines:
+                if "key" not in r:                      # the end of the request, or what broke there
+                    why = r.get("error") or why
+                    break
+                if r["key"] in left:
+                    on_result(r["key"], _taken(r, left.pop(r["key"]).out))
+    except Lost as exc:
+        why = str(exc)
+    for key in left:
+        on_result(key, imagecall.Call(2, "", why, 0.0, False, "AWAY", "could_not_start"))
+
+
+def _told(c: imagecall.Call, png: Path) -> dict:
+    return {"code": c.code, "out": c.out, "err": c.err, "elapsed": c.elapsed, "timed_out": c.timed_out, "outcome": c.outcome,
+            "kind": c.kind, "png": _b64(png)}
+
+
+def _taken(r: dict, out_png: Path) -> imagecall.Call:
     if r["png"]:
         out_png.parent.mkdir(parents=True, exist_ok=True)
         part = out_png.with_name("." + out_png.name + ".part")
@@ -133,7 +179,7 @@ class Handler(socketserver.StreamRequestHandler):
         if msg.get("ask") == "ready":
             ok, why = imagecall.ready(a.codex_home)
             return self.answer({"offers": a.offers if ok else 0, "why": why})
-        if msg.get("ask") != "draw":
+        if msg.get("ask") not in ("draw", "draw_many"):
             return None
         tmp = Path(tempfile.mkdtemp(prefix="draw_", dir=a.work_dir))
         pid = os.fork()
@@ -141,11 +187,15 @@ class Handler(socketserver.StreamRequestHandler):
             try:
                 os.setpgid(0, 0)
                 try:
-                    r = draw(msg, tmp, a.worker_script, a.codex_home)
+                    if msg["ask"] == "draw_many":
+                        r = draw_many(msg, tmp, a.worker_script, a.codex_home, self.answer)
+                    else:
+                        r = draw(msg, tmp, a.worker_script, a.codex_home)
                 except Exception:  # noqa: BLE001 - whatever broke here is this machine's fault, never the job's
                     r = {"error": traceback.format_exc()[-1500:]}
                 shutil.rmtree(tmp, ignore_errors=True)
-                print("%s %s" % (msg.get("name"), r.get("outcome") or r.get("error") or r.get("code")), flush=True)
+                print("%s %s" % (msg.get("name") or "a request of %d" % len(msg["shots"]),
+                                 r.get("outcome") or r.get("error") or r.get("code") or "ended"), flush=True)
                 with contextlib.suppress(OSError):
                     self.answer(r)
             finally:
@@ -197,8 +247,27 @@ def draw(msg: dict, tmp: Path, worker_script: Path, codex_home) -> dict:
     os.environ["GPT_DOOR_SCRATCH"] = str(tmp / "door")
     c = imagecall.call(worker_script, msg["subcmd"], msg["prompt"], out, msg["timeout"], schema, last, ref, None,
                        msg["effort"], False, codex_home, job_name=msg["job_name"])
-    return {"code": c.code, "out": c.out, "err": c.err, "elapsed": c.elapsed, "timed_out": c.timed_out, "outcome": c.outcome,
-            "kind": c.kind, "png": _b64(out), "message": last.read_text() if last.is_file() else None}
+    return {**_told(c, out), "message": last.read_text() if last.is_file() else None}
+
+
+def draw_many(msg: dict, tmp: Path, worker_script: Path, codex_home, answer) -> dict:
+    """Each picture goes back in a line of its own as soon as it is there. -> the line that ends the answer."""
+    images = []
+    for i, (name, data) in enumerate(msg["images"]):
+        images.append(tmp / "in" / str(i) / Path(name).name)
+        images[-1].parent.mkdir(parents=True)
+        if data is not None:                # a picture that is not there is BAD_INPUT, the door's own word
+            images[-1].write_bytes(base64.b64decode(data))
+    shots = {s["key"]: imagecall.Shot(s["key"], s["prompt"], tmp / "out" / ("%d.png" % n), None if s["image"] is None else
+                                      images[s["image"]], s["transparent"], s["agent_writes"]) for n, s in enumerate(msg["shots"])}
+    os.environ["GPT_DOOR_SCRATCH"] = str(tmp / "door")
+
+    def settled(key, c):
+        print("%s %s" % (key, c.outcome or c.code), flush=True)
+        answer({"key": key, **_told(c, shots[key].out)})
+        shots[key].out.unlink(missing_ok=True)
+    imagecall.call_many(worker_script, list(shots.values()), msg["timeout"], msg["effort"], codex_home, msg["job_name"], settled)
+    return {"end": True}
 
 
 def seed_index(home: Path) -> None:

@@ -105,8 +105,12 @@ Behaviors:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
+import io
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -206,7 +210,56 @@ def bump_invocation_counter(out: Path) -> int:
     return n
 
 
-def main(argv=None) -> int:
+def many(args) -> int:
+    """codex_image.py many: each shot behaves as its key says. A picture without a reference is a square in a colour of its own
+    (`colour_of`), so a test can tell whose render it holds. `crash` ends the worker in the middle, without a word."""
+    shots = json.load(sys.stdin)["shots"]
+    if os.environ.get("ARTPIPE_MOCK_REQUESTS"):
+        with open(os.environ["ARTPIPE_MOCK_REQUESTS"], "a") as fh:
+            fh.write(json.dumps({"keys": [s["key"] for s in shots], "home": args.codex_home, "job_name": args.job_name,
+                                 "shots": shots}) + "\n")
+    first, stopped = None, False
+    for s in shots:
+        behavior = control_for(s["key"]).get("behavior", "ok")
+        if behavior == "crash":
+            os._exit(3)
+        t0, err = time.time(), io.StringIO()
+        if stopped:
+            outcome, kind = "NOT_ASKED", "could_not_start"
+        else:
+            image = [x for i in s["images"] for x in ("--image", i)]
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                rc = main(["edit" if image else "generate", "--out", s["out"], "--prompt", s["prompt"], *image,
+                           *(["--codex-home", args.codex_home] if args.codex_home else [])], job_id=s["key"])
+            if rc == 0 and not image and behavior == "ok":
+                write_square(Path(s["out"]), colour_of(s["key"]))
+            said = re.search(r"VERDICT=(\w+) KIND=(\w+)", err.getvalue())
+            outcome, kind = said.groups() if said else ("ANSWERED", "answered") if rc == 0 else ("NO_IMAGE", "failed")
+            stopped = behavior == "rate_limited"
+        first = first or (None if kind == "answered" else (outcome, kind))
+        print(json.dumps({"key": s["key"], "outcome": outcome, "kind": kind, "seconds": round(time.time() - t0, 2),
+                          "detail": err.getvalue(), "thread": "mock"}), flush=True)
+    outcome, kind = first or ("ANSWERED", "answered")
+    print(f"[image] VERDICT={outcome} KIND={kind} exit=0", file=sys.stderr)
+    return 0 if first is None else 2 if kind == "could_not_start" else 1
+
+
+def colour_of(key: str) -> tuple:
+    return tuple(40 + b % 170 for b in hashlib.sha256(key.encode()).digest()[:3])
+
+
+def write_square(out: Path, colour: tuple, n: int = 128) -> None:
+    """A square with speckled bands above and below a plain middle: a wholly flat one is refused as a placeholder."""
+    import random
+    r, px = random.Random(0), bytearray(4 * n * n)
+    for y in range(n // 4, 3 * n // 4):
+        for x in range(n // 4, 3 * n // 4):
+            d = 0 if abs(y - n // 2) < n // 8 else r.randrange(-40, 40)
+            px[4 * (y * n + x):4 * (y * n + x) + 4] = bytes((*(c + d for c in colour), 255))
+    pnglib.write_rgba(str(out), n, n, bytes(px))
+
+
+def main(argv=None, job_id=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -233,7 +286,13 @@ def main(argv=None) -> int:
     common_args(e)
     e.add_argument("--image", action="append", required=True)
 
+    m = sub.add_parser("many")
+    for flag in ("--timeout", "--slot-wait", "--model", "--reasoning-effort", "--codex-home", "--job-name"):
+        m.add_argument(flag, default=None)
+
     args = ap.parse_args(argv)
+    if args.cmd == "many":
+        return many(args)
 
     if args.dry_run:
         print(f"mock: would run {args.cmd} -> {args.out}")
@@ -241,7 +300,7 @@ def main(argv=None) -> int:
 
     out = Path(args.out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
-    job_id = out.stem
+    job_id = job_id or out.stem
     ctrl = control_for(job_id)
     behavior = ctrl.get("behavior", "ok")
     # Any behavior may carry {"sleep_s": X}: hold the "codex run" open that

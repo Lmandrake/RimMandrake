@@ -66,6 +66,7 @@ STEPS = {
     "role-model-fresh-reader-claude": 2,
     "role-model-codex-art": 2,
     "lane-flags": 2,
+    "art-drawing": 2,
 }
 SCOPE = "settings"
 # budget: danger=a locked store holds a launch decision or a settings read; its reach leaves no record; no record of its run
@@ -1000,6 +1001,18 @@ DECLARATIONS = registry((
                 "Owner ruling 2026-12-07 (design/specs/2026-12-07-one-decider/design.md §2 and §6.6): only Codex makes "
                 "graphics; a job that listens to audio goes to Gemini. Each reservation names its job, provider, evidence and date.",
                 "router-reservations", _LANE, ("router_reservations",)),
+    # How the art daemon draws (design/specs/2026-12-25-art-drawn-together/boundary.md). Read by drawtogether.Way while the
+    # daemon runs; no restart.
+    Declaration("art.program_finishes", ValueType("bool"), 2,
+                "The Codex agent spends three to five turns on each picture to copy, resize and look at it.",
+                "Measured 2026-12-25 over 1571 pictures: 64 s and 89k input tokens for each, of which the image tool took 38 s. "
+                "Off: the agent finishes each picture itself, one picture to a request.",
+                "art-drawing", _LANE, ("art", "program_finishes")),
+    Declaration("art.pictures_per_request", ValueType("int", bounds=(1, 8)), 2,
+                "Each request pays for its start and its context again; and a request that dies early sends its later pictures back.",
+                "Measured 2026-12-25 with 4 to a request: design/specs/2026-12-25-art-drawn-together/measured.md. 1: one picture "
+                "to a request. It counts only while art.program_finishes is on.",
+                "art-drawing", _LANE, ("art", "pictures_per_request")),
     Declaration("mod_pipeline.cap_tokens", ValueType("int", bounds=(1_000_000, 250_000_000)), 2,
                 "Runaway unattended builder burn spends an entire account in one run.",
                 "Owner 2026-11-12: do not let any burn reach 90M; 37.5M weighted_v2 tokens bounds Opus builds.",
@@ -2374,6 +2387,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     (_LANE, ("router_route_marks",)): True,
     # Evidenced provider reservations (RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO): graphics->codex, audio->gemini.
     (_LANE, ("router_reservations",)): [dict(r) for r in DEFAULT_ROUTER_RESERVATIONS],
+    # How the art daemon draws: both ship on; `./pipe set art.program_finishes false --why "..."` gives the old way back.
+    (_LANE, ("art", "program_finishes")): True,
+    (_LANE, ("art", "pictures_per_request")): 4,
     # Closed machines (design/specs/2026-12-12-machine-closed/boundary.md): ships empty; machine_closed.py close/open writes it.
     (_LANE, ("machines_closed",)): [],
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
