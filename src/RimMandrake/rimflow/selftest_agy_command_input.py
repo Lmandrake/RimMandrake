@@ -224,6 +224,10 @@ def stays_green(env):
         r = subprocess.run([shell, "-c", "cat"], input='{"hook": 1}', env=env, capture_output=True, text=True,
                            timeout=BACK_S)
         check("stays green under %s: input handed to the shell itself" % shell, r.stdout == '{"hook": 1}', r.stdout)
+        r = subprocess.run([shell, "-c", "echo $?"], input="", env=env, capture_output=True, text=True,
+                           timeout=BACK_S)
+        check("stays green under %s: the exit status before the first command with non-terminal input" % shell,
+              r.returncode == 0 and r.stdout == "0\n", "exit %s out %r" % (r.returncode, r.stdout))
 
 
 def zsh_keeps_the_callers_files(tmp):

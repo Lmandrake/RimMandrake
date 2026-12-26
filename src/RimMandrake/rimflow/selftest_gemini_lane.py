@@ -37,10 +37,12 @@ def t_a_gemini_run_requires_a_gemini_model():
 
 def t_a_gemini_command_that_reads_its_input_ends_at_once():
     """The lane's door only; every door and the cases that keep their input: selftest_agy_command_input.py."""
+    from unittest.mock import patch
     import selftest_agy_command_input as CI
 
-    with TemporaryDirectory() as work:
+    with TemporaryDirectory() as work, patch.dict(os.environ, CI.bare_env(), clear=True):
         env = CI.door_gemini_lane(Path(work))
+    assert env is not None, "gemini_lane.run passed no env to agy"
     for shell in CI.SHELLS:
         back, rc, _out = CI.as_agy(env, CI.HANGS, shell)
         assert back and rc == 0, "under %s the command waited for input" % shell
