@@ -778,6 +778,31 @@ def t_a_codex_stop_of_the_user_is_no_stall_of_reserve_work():
         # A stop that starts during the incident ends it.
         RW.step(config(), burn(NOW+2700), held, state, {}, NOW+2700, **kw)
         assert len(signals)==1 and state["windows"]["codex"]["alarm"] is False, (signals, state)
+        # Without a route stub (real router), held files no Codex job and names the stop while free does file onto codex.
+        real_filed=[]; real_signals=[]
+        r_held=RW.step(config(), burn(NOW), held, {}, {}, NOW, root=root, file_job=real_filed.append,
+                       signal=lambda *a: real_signals.append(a))["accounts"]["codex"]
+        assert not real_filed and not real_signals and not r_held["stalled"] and "ct_001265" in r_held["blocker"], (
+            real_filed, real_signals, r_held)
+        free_filed=[]
+        RW.step(config(), burn(NOW), free, {}, {}, NOW, root=root, file_job=free_filed.append)
+        assert len(free_filed)==1 and free_filed[0]["account"]=="codex", free_filed
+        # Even if a route hook would place on codex, RW.step itself refuses to file while codex_stop holds this kind.
+        forced_filed=[]
+        r_forced=RW.step(config(), burn(NOW), held, {}, {}, NOW, root=root, file_job=forced_filed.append, route=route)["accounts"]["codex"]
+        assert not forced_filed and "ct_001265" in r_forced["blocker"], (forced_filed, r_forced)
+        # A stop whose except_kind exempts the reserve offer's job kind neither blocks filing nor excuses a real stall.
+        reserve_kind=WR.offer_kind(RW.offer(dict(item=RW.PREFIX, provider="codex")))
+        exempt=snapshot(codex_stop=dict(act="ct_001266", why="Codex is for other jobs only", except_kind=[reserve_kind]))
+        exempt_filed=[]
+        RW.step(config(), burn(NOW), exempt, {}, {}, NOW, root=root, file_job=exempt_filed.append)
+        assert len(exempt_filed)==1 and exempt_filed[0]["account"]=="codex", exempt_filed
+        exempt_state={}; exempt_signals=[]; exempt_blocked_filed=[]
+        ekw=dict(root=root, file_job=exempt_blocked_filed.append, route=elsewhere, signal=lambda *a: exempt_signals.append(a))
+        RW.step(config(), burn(NOW), exempt, exempt_state, {}, NOW, **ekw)
+        r_ex=RW.step(config(), burn(NOW+1300), exempt, exempt_state, {}, NOW+1300, **ekw)["accounts"]["codex"]
+        assert not exempt_blocked_filed and len(exempt_signals)==1 and r_ex["stalled"] and exempt_state["windows"]["codex"]["alarm"] is True, (
+            exempt_blocked_filed, exempt_signals, r_ex, exempt_state)
 
 
 def main():
