@@ -304,32 +304,81 @@ def criterion_4_clan_verbs():
           (vouched_hot_rec["cathedral_pass"], grants_hot))
 
     # 4e: stage demotion revokes held pass once (no goodwill/raid/manhunt)
+    revoke_call = {"tool": "jawa/static_call", "params": {"type": G.CATHEDRAL_PASS_CLASS, "method": "RevokeFromAll", "args": ""}}
+
     def demote_after_grant(b, poll):
         if poll == first_vouched + 4:
             b.cathedral_regard = 5.0
 
     board_dem, recs_dem, _ = _run(_ordinary(polls=first_vouched + 10), restore=False, inject=demote_after_grant)
     revs_dem = _evs(recs_dem, "cathedral_pass_revoke")
-    check("4e stage demotion revokes clan pass once with no_manhunt_or_raid and goodwill_unchanged",
+    check("4e stage demotion revokes clan pass once with exact RevokeFromAll payload, no_manhunt_or_raid, goodwill_unchanged, war_lab_affected=False",
           len(revs_dem) == 1 and revs_dem[0][1]["reason"] == "stage_demotion"
+          and revs_dem[0][1]["bridge_call"] == revoke_call
+          and revs_dem[0][1]["war_lab_affected"] is False
           and revs_dem[0][1]["no_manhunt_or_raid"] is True and revs_dem[0][1]["goodwill_unchanged"] is True
           and not board_dem.clan_pass_held, revs_dem)
 
-    # 4f: go-dark flip revokes held pass
-    board_gd, recs_gd, _ = _run(
-        _ordinary(polls=first_vouched + 6), restore=False,
-        exposure_godark_threshold=10.0, pursuit_event_on_poll=first_vouched + 3,
+    # 4f: go-dark flip revokes held pass, holds GRANT shut for the full 10-day dark hold even after VOUCHED re-climbs, then resumes
+    fx_gd = _ordinary(polls=first_vouched + 55)
+    fx_gd["changes"] = {}
+    dark_poll = first_vouched + 3
+    board_gd, recs_gd, gd_log_path = _run(
+        fx_gd, restore=False,
+        exposure_godark_threshold=10.0, pursuit_event_on_poll=dark_poll,
     )
     revs_gd = _evs(recs_gd, "cathedral_pass_revoke")
-    check("4f go-dark flip revokes held clan pass (reason=go_dark)",
-          len(revs_gd) == 1 and revs_gd[0][0] == first_vouched + 3 and revs_gd[0][1]["reason"] == "go_dark"
-          and not board_gd.clan_pass_held, revs_gd)
+    dark_tick = recs_gd[dark_poll - 1]["ticksGame"]
+    hold_recs = [r for r in recs_gd[dark_poll:] if r["ticksGame"] - dark_tick < G.CATHEDRAL_FAVOURS_DARK_HOLD_TICKS]
+    hold_vouched = [r for r in hold_recs if r["conduct_posture"] == 2]
+    after_hold_recs = [r for r in recs_gd[dark_poll:] if r["ticksGame"] - dark_tick >= G.CATHEDRAL_FAVOURS_DARK_HOLD_TICKS]
+    check("4f go-dark flip revokes held clan pass (reason=go_dark) with exact RevokeFromAll payload and war_lab_affected=False",
+          len(revs_gd) == 1 and revs_gd[0][0] == dark_poll and revs_gd[0][1]["reason"] == "go_dark"
+          and revs_gd[0][1]["bridge_call"] == revoke_call
+          and revs_gd[0][1]["war_lab_affected"] is False
+          and not recs_gd[dark_poll - 1]["cathedral_pass"]["clan_pass_held"], revs_gd)
+    check("4f dark hold suppresses re-GRANT across all 10 days even after posture re-climbs to VOUCHED, then resumes",
+          bool(hold_vouched)
+          and all(r["cathedral_pass"]["clan_gate_reason"] == "dark_hold" for r in hold_vouched)
+          and not _evs(hold_recs, "cathedral_pass_grant")
+          and len(_evs(after_hold_recs, "cathedral_pass_grant")) == 1
+          and board_gd.clan_pass_held,
+          (len(hold_vouched), _evs(hold_recs, "cathedral_pass_grant"), _evs(after_hold_recs, "cathedral_pass_grant")))
 
     # 4g: --disable-cathedral-pass suppresses GRANT
     board_off, recs_off, _ = _run(_ordinary(polls=first_vouched + 5), restore=False, pass_enabled=False)
     check("4g pass_enabled=False suppresses GRANT completely",
           not _evs(recs_off, "cathedral_pass_grant") and not board_off.clan_pass_held
           and recs_off[-1]["cathedral_pass"]["clan_gate_reason"] == "pass_disabled")
+
+    # 4h: full_discovery revokes a held clan pass with reason=full_discovery and suppresses GRANT permanently
+    fx_fd = _ordinary(polls=first_vouched + 58)
+    fx_fd["changes"] = {}
+    fd_poll = first_vouched + 50
+
+    def trigger_full_discovery(b, poll):
+        if poll == fd_poll:
+            b.exposure_pressure = 25.0
+
+    board_fd, recs_fd, _ = _run(
+        fx_fd, restore=False,
+        exposure_godark_threshold=10.0, full_discovery_threshold=20.0,
+        pursuit_event_on_poll=dark_poll, inject=trigger_full_discovery,
+    )
+    fd_revs = [(p, e) for p, e in _evs(recs_fd, "cathedral_pass_revoke") if p == fd_poll]
+    after_fd = recs_fd[fd_poll:]
+    check("4h full_discovery revokes re-granted clan pass on the discovery poll (reason=full_discovery) and suppresses re-GRANT",
+          recs_fd[fd_poll - 2]["cathedral_pass"]["clan_pass_held"] is True
+          and recs_fd[fd_poll - 1]["full_discovery"] is True
+          and len(fd_revs) == 1 and fd_revs[0][1]["reason"] == "full_discovery"
+          and fd_revs[0][1]["bridge_call"] == revoke_call
+          and fd_revs[0][1]["war_lab_affected"] is False
+          and not board_fd.clan_pass_held
+          and bool(after_fd)
+          and all(r["cathedral_pass"]["clan_gate_reason"] == "full_discovery" for r in after_fd)
+          and not _evs(after_fd, "cathedral_pass_grant"),
+          (fd_revs, [r["cathedral_pass"] for r in recs_fd[fd_poll - 2:fd_poll + 2]]))
+    return gd_log_path
 
 
 def criterion_5_helix_revoke():
@@ -365,7 +414,7 @@ def criterion_5_helix_revoke():
     return log_path
 
 
-def criterion_6_executor_and_readonly(log_path):
+def criterion_6_executor_and_readonly(log_path, revoke_log_path):
     print("\n[6] Bridge verb executor (cathedral_pass_verbs.py) and read-only guard")
     records = V.load_records(log_path)
     dry = V.apply_pass_verbs(records, dry_run=True)
@@ -374,14 +423,12 @@ def criterion_6_executor_and_readonly(log_path):
           dry["dry_run"] is True and dry["applied"] == 0
           and types_planned == ["cathedral_pass_grant", "cathedral_helix_pass_revoke"], dry)
 
-    # Include a clan revoke record too and apply against a mock bridge
-    synthetic = list(records) + [{
-        "poll": 999, "ticksGame": 999000,
-        "would_fire": [{
-            "type": "cathedral_pass_revoke", "verb": "REVOKE", "target": "clan", "reason": "go_dark",
-            "bridge_call": {"tool": "jawa/static_call", "params": {"type": G.CATHEDRAL_PASS_CLASS, "method": "RevokeFromAll", "args": ""}},
-        }],
-    }]
+    # Combine with the real clan-revoke record emitted by gm_blackboard_shadow.py in 4f and apply against a mock bridge
+    real_revoke_records = [
+        r for r in V.load_records(revoke_log_path)
+        if any(e.get("type") == "cathedral_pass_revoke" for e in r.get("would_fire") or [])
+    ]
+    combined = list(records) + real_revoke_records
 
     class MockBridge:
         def __init__(self, fail_on=None):
@@ -395,9 +442,12 @@ def criterion_6_executor_and_readonly(log_path):
             return {"success": True}
 
     mb = MockBridge()
-    applied = V.apply_pass_verbs(synthetic, rb=mb, dry_run=False)
-    check("6b mock apply executes all 3 ruled verbs in order",
-          applied["applied"] == 3 and [c[0] for c in mb.calls] == ["jawa/static_call", "jawa/faction_relations_set", "jawa/static_call"],
+    applied = V.apply_pass_verbs(combined, rb=mb, dry_run=False)
+    check("6b mock apply executes all 3 ruled verbs from real shadow logs in order",
+          len(real_revoke_records) == 1
+          and applied["applied"] == 3
+          and [c[0] for c in mb.calls] == ["jawa/static_call", "jawa/faction_relations_set", "jawa/static_call"]
+          and mb.calls[2][1]["method"] == "RevokeFromAll",
           mb.calls)
 
     # Fail-closed guards: never touch Player, wrong method, or War Lab
@@ -423,7 +473,7 @@ def criterion_6_executor_and_readonly(log_path):
     mb_err = MockBridge(fail_on="jawa/faction_relations_set")
     raised = False
     try:
-        V.apply_pass_verbs(synthetic, rb=mb_err, dry_run=False)
+        V.apply_pass_verbs(combined, rb=mb_err, dry_run=False)
     except RuntimeError:
         raised = True
     check("6d bridge success=False raises RuntimeError", raised)
@@ -454,9 +504,9 @@ def main():
     criterion_1_harmony_and_scope()
     criterion_2_warlab_isolation()
     criterion_3_gate_matrix()
-    criterion_4_clan_verbs()
+    revoke_log_path = criterion_4_clan_verbs()
     log_path = criterion_5_helix_revoke()
-    criterion_6_executor_and_readonly(log_path)
+    criterion_6_executor_and_readonly(log_path, revoke_log_path)
     print("\n%d/%d checks passed" % (len(RAN) - len(FAILS), len(RAN)))
     return 1 if FAILS else 0
 
