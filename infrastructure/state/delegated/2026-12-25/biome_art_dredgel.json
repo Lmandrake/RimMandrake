@@ -1,0 +1,30 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (dredgel)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "thesump_Dredgel_v2_south",
+   "row": "thesump_Dredgel_v2",
+   "picture": "RM_Dredgel",
+   "sha256": "39e45d48506d58e91b161f6687ebae9023d4a517ae8146ef4108862dda534b4e",
+   "verdict": "REDO",
+   "violated": "B1a",
+   "seen": "Front and back views of a weathered bronze-brown armoured arthropod with a plated tail, six clawed legs, and two wire-thin comb-tipped fore-limbs, enclosed by a continuous drawn dark black outline around the entire silhouette, carapace plates, legs, and comb tines.",
+   "redo_brief": "Paint the same front and back views of the armoured dredgel with clean painterly edges where the carapace plates, plated tail, legs, and wire-thin comb fore-limbs meet the background through natural lighting and surface value contrast.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "thesump_Dredgel_v2_north",
+   "row": "thesump_Dredgel_v2",
+   "picture": "RM_Dredgel",
+   "sha256": "f2a5b3f5ea110a81b54d22be44c3e634ed7571fa23c1a7c97bb0056393a8fde5",
+   "verdict": "REDO",
+   "violated": "B1a",
+   "seen": "Front and back views of a weathered bronze-brown armoured arthropod with a plated tail, six clawed legs, and two wire-thin comb-tipped fore-limbs, enclosed by a continuous drawn dark black outline around the entire silhouette, carapace plates, legs, and comb tines.",
+   "redo_brief": "Paint the same front and back views of the armoured dredgel with clean painterly edges where the carapace plates, plated tail, legs, and wire-thin comb fore-limbs meet the background through natural lighting and surface value contrast.",
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

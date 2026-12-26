@@ -38,14 +38,14 @@
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>RotSporeKit/Things/Building/GlowGooTorch</texPath>
+      <texPath>Things/Building/RM_GrownFurnace</texPath>
       <graphicClass>Graphic_Random</graphicClass>
       <drawSize>1.2</drawSize>
       <damageData>
         <rect>(0.2,0,0.6,0.1)</rect>
       </damageData>
     </graphicData>
-    <uiIconPath>RotSporeKit/Things/Building/GlowGooTorch/GlowGooTorch</uiIconPath>
+    <uiIconPath>Things/Building/RM_GrownFurnace/RM_GrownFurnace_a</uiIconPath>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>42</pathCost>

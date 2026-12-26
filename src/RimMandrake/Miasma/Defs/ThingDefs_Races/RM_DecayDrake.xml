@@ -231,7 +231,7 @@
           <shadowData><volume>(0.30, 0.25, 0.20)</volume></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <texPath>Things/Pawn/Animal/RM_DecayDrake/Dessicated_RM_DecayDrake</texPath>
           <drawSize>1.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -242,7 +242,7 @@
           <shadowData><volume>(0.375, 0.375, 0.375)</volume></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <texPath>Things/Pawn/Animal/RM_DecayDrake/Dessicated_RM_DecayDrake</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -253,7 +253,7 @@
           <shadowData><volume>(0.5, 0.5, 0.4)</volume><offset>(0,0,-0.05)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Iguana/Dessicated_Iguana</texPath>
+          <texPath>Things/Pawn/Animal/RM_DecayDrake/Dessicated_RM_DecayDrake</texPath>
           <drawSize>2.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>

@@ -1,0 +1,206 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (third)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RM_ChitinPlating_v1",
+   "row": "own_RM_ChitinPlating_v1",
+   "picture": "RM_ChitinPlating",
+   "sha256": "a26dc480e9d8a31eaee2477c4ec34ac38c831376dc31de7c01d216bbeb520b98",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly short stack of three curved dark brown chitin plates with a faint green-violet sheen, soft edges, and clear layered readability at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_LiveIngredient_RegenerantVeil_v1",
+   "row": "own_RM_LiveIngredient_RegenerantVeil_v1",
+   "picture": "RM_LiveIngredient_RegenerantVeil",
+   "sha256": "be83ac0209e45b31f6426eb377004c0c5ef5b2e8df9a869dc84b7890beab347c",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A folded strip of moist, translucent mauve-pink fungal membrane veined in pale lines, painted with soft edges and readable folds at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_LivePrep_ToxicInjection_v1",
+   "row": "own_RM_LivePrep_ToxicInjection_v1",
+   "picture": "RM_LivePrep_ToxicInjection",
+   "sha256": "644a24a1a7ef9444ecf31d7d838ed4e69d9b608003ee8ee439e6cebc4c53ca1a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A swollen veined gut-bladder stretched over murky yellow-green fluid, bound at the neck with brown cord around a short hollow thorn needle, clearly readable at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Symbiont_Mycoid_v1",
+   "row": "own_RM_Symbiont_Mycoid_v1",
+   "picture": "RM_Symbiont_Mycoid",
+   "sha256": "feade5d835c86380b149d3f4f1dcd30ead3f660f88d41242ad4880faab80e273",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A dense round grey fungal button with a folded, felt-like top and a pale underside rim, cleanly framed and distinct against the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Symbiont_Nightwake_v1",
+   "row": "own_RM_Symbiont_Nightwake_v1",
+   "picture": "RM_Symbiont_Nightwake",
+   "sha256": "87597c201876933d62f3831b6503326f0948656d13920ffc5fa62a26f9c44268",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A thick pale living thread coiled in a spiral inside a cupped translucent grey-green veil leaf, painted with soft edges and strong contrast at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Symbiont_Quickflesh_v1",
+   "row": "own_RM_Symbiont_Quickflesh_v1",
+   "picture": "RM_Symbiont_Quickflesh",
+   "sha256": "a5bd59b3d0493d5221f10c8f444873c57018fa0534379e6e5d06131aef0a5495",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A moist, glossy fold of flesh-pink living tissue doubled over on itself with soft darker creases, cleanly framed and readable at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Symbiont_Sheenblood_v1",
+   "row": "own_RM_Symbiont_Sheenblood_v1",
+   "picture": "RM_Symbiont_Sheenblood",
+   "sha256": "131c56e1e73aa1a2b877eb91caa74a22b261ba4ba8888d3812396491c3636073",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly dark wine-red bead suspended inside a translucent pearly teardrop of thick fluid resting in a wavy curl of pale fungus, clearly readable at small size with soft outline-free edges.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Tea_AgeReversal_v1",
+   "row": "own_RM_Tea_AgeReversal_v1",
+   "picture": "RM_Tea_AgeReversal",
+   "sha256": "860bed2a5b7ea868c8dbf363abc16ded9a38000fd3b525a85886025bc8c0312a",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly rough handleless clay cup filled with pale amber liquid and topped with an ivory mushroom cap slice perched on the rim, cleanly separated from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Tea_Bioregeneration_v1",
+   "row": "own_RM_Tea_Bioregeneration_v1",
+   "picture": "RM_Tea_Bioregeneration",
+   "sha256": "1f15bd954c90002c6a3d42d23f0d6a517017a2cd7d04579b4bba58cc67965b82",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly squat rough-hewn grey stone cup without a handle filled with mauve broth and three wavy strips of pale veil tissue floating on top, reading clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Tea_Pleasure_v1",
+   "row": "own_RM_Tea_Pleasure_v1",
+   "picture": "RM_Tea_Pleasure",
+   "sha256": "5f0580b89ab5df635b5a6ba6a783958bc048083e868d72323989915096a3041e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly dark fluted fungus-cap cup half-filled with rich golden-orange liquid with one bright yellow-gold petal resting beside its base, bold and distinct at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_GrownFurnace_v1",
+   "row": "own_RM_GrownFurnace_v1",
+   "picture": "RM_GrownFurnace",
+   "sha256": "8e780f244297b75a7b2535605a71971a42888f037517ac17d83720f0d49c4676",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly low square dark grown-wood furnace frame with a dark unlit front opening packed tightly with overlapping moist rust-red and brown fungus caps seen from an elevated three-quarter view.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_InfectedAerofleet_corpse_v1",
+   "row": "own_RM_InfectedAerofleet_corpse_v1",
+   "picture": "RM_InfectedAerofleet",
+   "sha256": "dc5ce1328d1f2a3b6383a99e09e78bb294fe529e9e8cd33bab503df5c5eaf1f8",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly collapsed, wrinkled, torn sac of matte dusty maroon skin lying flat in low folds with four thin dried brown string feelers trailing to the left, whole and legible at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_OcularJelly_corpse_v1",
+   "row": "own_RM_OcularJelly_corpse_v1",
+   "picture": "RM_OcularJelly",
+   "sha256": "d90d291a4c8ab3de2b82d4f74317d9c09ff29524c8269d49900f637820bbff7b",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A matte, deflated, wrinkled papery sac in dusty parchment-tan and faded rose-brown with dried veins, a closed eye-like fold on the right, and thin dried feelers trailing to the left, cleanly framed and readable at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Ssurr_corpse_v1",
+   "row": "own_RM_Ssurr_corpse_v1",
+   "picture": "RM_Ssurr",
+   "sha256": "122bd480904ad5d7c0f40e8826eff9350dcab6522ecd4562c8045c38b2aeb839",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A sun-dried, slender quadrupedal lizard carcass slumped flat on its belly facing right with bleached exposed ribs, hollow eye socket, faded parchment-grey hide, curled tail, and a tall curved rust-red head crest, reading clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_DecayDrake_corpse_v1",
+   "row": "own_RM_DecayDrake_corpse_v1",
+   "picture": "RM_DecayDrake",
+   "sha256": "fdc0bd1d0bacb2edbdce6407a5e74e1afdc661d3f87689c9686474599ceb0695",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A heavy-bodied dessicated drake slumped on its belly facing right with dusty olive-ochre scales, dorsal spines, a dried orange-brown wing, a gaping dark flank showing individual bleached ribs, and a bare horned skull with hollow eye socket, bold and legible at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "redo_RSW_Kybuck_Dessicated_v1",
+   "row": "redo_RSW_Kybuck_Dessicated_v1",
+   "picture": "RSW_Kybuck",
+   "sha256": "a1c28ded7e630744960f9bbf0ef0d17bd25b424f35111aa5fc84e61f484ec425",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A sun-dried, bleached antelope skeleton slumped flat on its belly facing right with swept-back dark horns, hollow eye socket, exposed ribcage, folded hooved legs, and tattered strips of faded dusty-brown hide, clearly separated from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_TheChillDeep_WaterDeepRamp_v3",
+   "row": "dregen_RM_TheChillDeep_WaterDeepRamp_v3",
+   "picture": "RM_TheChillDeep",
+   "sha256": "0cbf59f143706e90f500f99db606ba1aa60cb763f5a02287e59845e725803ca4",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A seamless 2x2 dark navy-to-slate blue liquid terrain texture with even, broad soft swells and lighter steel-blue crests, showing no visible seams, borders, vignettes, or standout repeating features.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_Dredgel_RMDredgel_v3_east",
+   "row": "dregen_RM_Dredgel_RMDredgel_v3",
+   "picture": "RM_Dredgel",
+   "sha256": "103f7c231f21512a88a4d2afef57dff9dcddcf6a5b10770f25b878324a9680b8",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side view facing right of a low-arched armored creature with dark slate-brown pale-rimmed plates, a pointed wedge head shield with a small dark eye, two comb-tipped fore-limbs, five near-black clawed legs, and a long tapered ring-plated tail, cleanly framed without black outlines.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

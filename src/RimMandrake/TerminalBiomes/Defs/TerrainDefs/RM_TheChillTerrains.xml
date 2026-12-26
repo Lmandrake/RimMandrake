@@ -57,7 +57,7 @@
     <label>liquid propane</label>
     <description>A black mirror of liquid fuel, cold enough to kill and still enough to read the sky in. Nothing drinks it and nothing should try to cross it.</description>
     <renderPrecedence>399</renderPrecedence>
-    <texturePath>Terrain/Surfaces/WaterDeepRamp</texturePath>
+    <texturePath>Terrain/Surfaces/RM_TheChillDeep/RM_TheChillDeep</texturePath>
     <pollutedTexturePath>Terrain/Surfaces/WaterDeepRampPolluted</pollutedTexturePath>
     <waterBodyType>None</waterBodyType>
     <canFreeze>false</canFreeze>

@@ -231,7 +231,7 @@
     <label>chitin plating</label>
     <description>Cured plates of insectoid chitin, layered and bonded for armor. Light, tough, and faintly iridescent.</description>
     <graphicData>
-      <texPath>RotSporeKit/Things/Item/SpiderHead/SpiderHead</texPath>
+      <texPath>Things/Item/RM_ChitinPlating/RM_ChitinPlating</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>75</stackLimit>

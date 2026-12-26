@@ -84,7 +84,7 @@
     <label>mirrash veil tissue</label>
     <description>A cut strip of living veil tissue, still faintly pulsing. It has to reach a brewing vessel fast, or it's worthless.</description>
     <graphicData>
-      <texPath>RotSporeKit/Things/Item/GlowGoo/GlowGoo_A</texPath>
+      <texPath>Things/Item/RM_LiveIngredient_RegenerantVeil/RM_LiveIngredient_RegenerantVeil</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>
