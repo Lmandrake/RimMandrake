@@ -236,7 +236,7 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Soffeth</defName>
     <label>soffeth</label>
-    <description>Ankle-high pale stalks tipped with soft gas-bladders, growing only in rings around seep-mouths where the tar breathes. They nod when a bubble passes below — the only plant here that moves. A soffeth ring means gas below: don't dig here, don't pour a moat here, don't ground a lamp here. ⚠️ Precise seep-keyed placement is a follow-on GenStep scatter rule (sump_flora_roster_2026-09-24.md §6, NEW) — this plant spawns through the biome's ordinary terrain match until that lands.</description>
+    <description>Ankle-high pale stalks tipped with soft gas-bladders, growing only in rings around seep-mouths where the tar breathes. They nod when a bubble passes below — the only plant here that moves. A soffeth ring means gas below: don't dig here, don't pour a moat here, don't ground a lamp here.</description>
     <graphicData>
       <texPath>Things/Plant/RM_Soffeth/RM_Soffeth_a</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -265,7 +265,8 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Tolleth</defName>
     <label>tolleth</label>
-    <description>One waxy off-white bell on a bare black stem, head bowed, growing alone or in twos — never in beds. The only flower in the biome, and it only grows where the tar is holding something: tolleth roots down to entombed organics and feeds on the slow seep of what the tar keeps, so a tolleth marks a body, a hide, a find. Not valuable itself — its worth is where it stands. ⚠️ Placement biased to dig-lottery-rich cells (sump_flora_roster_2026-09-24.md §6, PARTIAL) is a follow-on GenStep — this plant spawns through the biome's ordinary terrain match until that lands.</description>
+    <description>One waxy off-white bell on a bare black stem, head bowed, growing alone or in twos — never in beds. The only flower in the biome, and it only grows where the tar is holding something: tolleth roots down to entombed organics and feeds on the slow seep of what the tar keeps, so a tolleth marks a body, a hide, a find. Not valuable itself — its worth is where it stands.</description>
+    <!-- Placement biased to dig-lottery-rich cells (sump_flora_roster_2026-09-24.md §6, PARTIAL) is a follow-on GenStep — this plant spawns through the biome's ordinary terrain match until that lands. -->
     <graphicData>
       <texPath>Things/Plant/RM_Tolleth/RM_Tolleth_a</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -298,7 +299,8 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Velloch</defName>
     <label>velloch</label>
-    <description>A living sheen on the still pools — matte rainbow-on-black patches whose edges curl and flake like old paint. Not a plant you notice until you notice it is everywhere. The tar's own micro-flora, the base of the whole chemotroph chain: ungatherable, unkillable, atmospheric. It makes the black read alive. Replaces the donor Alpha Biomes tar puddle this def used to carry (sump_flora_roster_2026-09-24.md §5) — same job, same commonality, ours now.</description>
+    <description>A living sheen on the still pools — matte rainbow-on-black patches whose edges curl and flake like old paint. Not a plant you notice until you notice it is everywhere. The tar's own micro-flora, the base of the whole chemotroph chain: ungatherable, unkillable, atmospheric. It makes the black read alive.</description>
+    <!-- Replaces the donor Alpha Biomes tar puddle this def used to carry (sump_flora_roster_2026-09-24.md §5) — same job, same commonality, ours now. -->
     <graphicData>
       <texPath>Things/Plant/RM_Velloch/RM_Velloch_a</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -336,7 +338,8 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Mirrelin</defName>
     <label>mirrelin</label>
-    <description>A frost-like lace of pale grey crust growing flat on the cooled sheet-tar of the glass reaches, in patches the size of rooms. Mouse-gnawed at every edge. The glass-reach graze — what the sump-mice actually eat out there, and its gnawed trails are half of how a mouse-line forms. Walkable ground grows it; soft tar never does. ⚠️ A dedicated "cooled tar" terrain gate is owed once RM_TarPan is authored (sump_flora_roster_2026-09-24.md §5) — this plant spawns through the biome's ordinary terrain match until then.</description>
+    <description>A frost-like lace of pale grey crust growing flat on the cooled sheet-tar of the glass reaches, in patches the size of rooms. Mouse-gnawed at every edge. The glass-reach graze — what the sump-mice actually eat out there, and its gnawed trails are half of how a mouse-line forms. Walkable ground grows it; soft tar never does.</description>
+    <!-- A dedicated "cooled tar" terrain gate is owed once RM_TarPan is authored (sump_flora_roster_2026-09-24.md §5) — this plant spawns through the biome's ordinary terrain match until then. -->
     <graphicData>
       <texPath>Things/Plant/RM_Mirrelin/RM_Mirrelin_a</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -366,7 +369,8 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_Pallick</defName>
     <label>pallick</label>
-    <description>A pale crust-mat almost indistinguishable from mirrelin — but uniform, ungnawed, unbroken: a perfect skin. Because under a pallick mat there is no cooled glass, only soft deep tar the plant has roofed over. The biome's one lying plant: step on it and the skin fails. The tell is the fauna — mice do not cross pallick, so an unbroken pale patch no mouse-line touches is the lie. 🔴 The false-floor collapse comp (on pawn entry: deep-tar terrain + mire, never lethal alone) is NOT built this pass — sump_flora_roster_2026-09-24.md §6 marks it new gameplay-mechanism work, out of this flora-def item's scope. The plant is fully authored and safe to ship inert until that lands.</description>
+    <description>A pale crust-mat almost indistinguishable from mirrelin — but uniform, ungnawed, unbroken: a perfect skin. Because under a pallick mat there is no cooled glass, only soft deep tar the plant has roofed over. The biome's one lying plant: step on it and the skin fails. The tell is the fauna — mice do not cross pallick, so an unbroken pale patch no mouse-line touches is the lie.</description>
+    <!-- The false-floor collapse comp (on pawn entry: deep-tar terrain + mire, never lethal alone) is NOT built this pass — sump_flora_roster_2026-09-24.md §6 marks it new gameplay-mechanism work, out of this flora-def item's scope. The plant is fully authored and safe to ship inert until that lands. -->
     <graphicData>
       <texPath>Things/Plant/RM_Pallick/RM_Pallick_a</texPath>
       <graphicClass>Graphic_Random</graphicClass>

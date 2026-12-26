@@ -591,7 +591,8 @@
     <defName>RM_Skimmel</defName>
 <altitudeLayer>FloorEmplacement</altitudeLayer>  <!-- ground cover: under every LowPlant plant (owner 2026-10-14) -->
     <label>skimmel</label>
-    <description>A continuous pale-green film lying perfectly flat over the mud, indistinguishable from firm ground until it is stepped on. Its only tell is that it is too even — no texture, no debris, and it never grows on ground that is actually solid. Disguises the sink-mud beneath it. ⚠️ Deliberately deceptive to the eye — do not "fix" this into looking safer or less like ground.</description>
+    <description>A continuous pale-green film lying perfectly flat over the mud, indistinguishable from firm ground until it is stepped on. Its only tell is that it is too even — no texture, no debris, and it never grows on ground that is actually solid. Disguises the sink-mud beneath it.</description>
+    <!-- Deliberately deceptive to the eye — do not "fix" this into looking safer or less like ground. -->
     <statBases>
       <MaxHitPoints>20</MaxHitPoints>
       <Flammability>0.3</Flammability>
