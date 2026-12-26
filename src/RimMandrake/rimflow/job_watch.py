@@ -48,7 +48,8 @@ FEEDER, DAEMON = "rm-artpipe-idle-fill.timer", "rm-artpiped.service"
 QUEUE_S = 600            # danger: a queue that is only between two batches is named; a batch is filled in seconds
 STEP_S = 1800            # danger: a step that its own program takes at its next tick is named; that tick runs each 5 min
 CLAIM_S = 3 * 3600       # danger: a fix pass by hand that still goes on is named; it takes one to three hours
-BLIND_S = 1800           # danger: one lost ssh call wakes the Conductor
+# budget: danger=one lost ssh call wakes the Conductor; ends no work: six ticks in a row must fail before he is told
+BLIND_S = 1800
 FILED_S = 1200           # danger: a ticket filed for a start by hand counts as one that a program could have started
 SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
 SSH_S = 300              # danger: a hung ssh holds each later tick; longest measured look 1.3 s (2026-12-25)
@@ -144,7 +145,7 @@ def wait_cases(s, now, ended):
 def table():
     """{pid: (ppid, age in seconds, argv text)} of this machine."""
     out = {}
-    for ln in run_cmd(["ps", "-eo", "pid=,ppid=,etimes=,args="], timeout=60).splitlines():
+    for ln in run_cmd(["ps", "-eo", "pid=,ppid=,etimes=,args="]).splitlines():
         p = ln.split(None, 3)
         if len(p) == 4:
             out[int(p[0])] = (int(p[1]), int(p[2]), p[3])
@@ -347,7 +348,7 @@ def step_cases(rows, sign, now):
 def last_sign(builder, since, repo=HANSOLO):
     """The time of the last commit after `since` that touched the builder's folder outside its inbox, or None."""
     s = run_cmd(["git", "-C", repo, "log", "-1", "--format=%ct", "--since=@%d" % since, "--", "runs/%s" % builder,
-                 ":(exclude)runs/%s/inbox" % builder], timeout=120).strip()
+                 ":(exclude)runs/%s/inbox" % builder]).strip()
     return int(s) if s else None
 
 
@@ -389,7 +390,7 @@ def real_fx(runner=subprocess.run, act=True):
 
     def art():
         def state(unit, field="ActiveState"):
-            r = runner(["systemctl", "--user", "show", "-p", field, "--value", unit], capture_output=True, text=True, timeout=60)
+            r = runner(["systemctl", "--user", "show", "-p", field, "--value", unit], capture_output=True, text=True, timeout=SSH_S)
             if r.returncode or not r.stdout.strip():
                 raise OSError("systemctl show %s: %s" % (unit, r.stderr))
             return r.stdout.strip()
