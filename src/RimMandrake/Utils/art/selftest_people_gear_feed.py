@@ -241,7 +241,7 @@ def main() -> int:
               patch.object(R, "spec", lambda k, todo: ([], list(todo))),
               patch.object(R, "verdicts", lambda _runs: {}),
               patch.object(R.subprocess, "run", side_effect=fake_subproc)):
-            R.cmd_run(argparse.Namespace(sets=4, at_once=1))
+            R.cmd_run(argparse.Namespace(sets=4, at_once=1, only=None))
         file_cmds = [c for c in filed_calls if "file" in c]
         file_cmd = file_cmds[0] if file_cmds else []
         fix_text = file_cmd[file_cmd.index("--fix") + 1] if "--fix" in file_cmd else ""
@@ -530,6 +530,12 @@ def main() -> int:
         check("worn_gear spec NOT SENT removes any stale prior-round spec before judge",
               not stale.exists() and judge_rc == 2 and not runner.called,
               (stale.exists(), judge_rc, runner.call_count))
+    sizes = {n: [len(c) for c in R.spread(list(range(n)), 4)] for n in (0, 1, 3, 4, 6, 16, 17, 48)}
+    check("a judge batch uses every judge before one takes a second set",
+          [sizes[n] for n in (0, 1, 3, 4, 6)] == [[], [1], [1] * 3, [1] * 4, [2, 2, 1, 1]], sizes)
+    check("no judge process holds more than PER_RUN sets, and no set is lost or judged twice",
+          all(max(v, default=0) <= R.PER_RUN and sum(v) == n for n, v in sizes.items())
+          and sorted(sum(R.spread(list(range(17)), 4), [])) == list(range(17)), sizes)
     print(f"selftest_people_gear_feed: {len(FAILS)} failed")
     return 1 if FAILS else 0
 

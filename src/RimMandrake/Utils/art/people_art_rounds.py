@@ -209,6 +209,13 @@ def install(kind: Kind, runs: list) -> int:
     return bad
 
 
+def spread(sets: list, at_once: int) -> list[list]:
+    """`sets` in judge processes: no more than PER_RUN in one, and as many processes as may work at once before one takes a
+    second set (a judge reads its sets one after the other, about 3 minutes each: 3 sets in one process took 9)."""
+    n = min(len(sets), max(at_once, -(-len(sets) // PER_RUN)))
+    return [sets[i::n] for i in range(n)]
+
+
 def cmd_run(a) -> int:
     room, stamp, bad = a.sets, time.strftime("%Y%m%d_%H%M"), 0
     for kind in (k for k in KINDS if a.only in (None, k.name)):
@@ -217,7 +224,7 @@ def cmd_run(a) -> int:
         good, refused = spec(kind, judge[:max(room, 0)])
         room -= len(good)
         prefix = PREFIX[kind.name]
-        chunks = [good[i:i + PER_RUN] for i in range(0, len(good), PER_RUN)]
+        chunks = spread(good, a.at_once)
         runs = [f"{prefix}_{stamp}_{i + 1}" for i in range(len(chunks))]
         with ThreadPoolExecutor(a.at_once) as pool:
             list(pool.map(lambda x: tool(kind, "judge", "--run-id", x[0], *[kind.arg(s) for s, _ in x[1]]), zip(runs, chunks)))
