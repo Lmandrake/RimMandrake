@@ -34,7 +34,7 @@
     <description>A spout and a cup set against a tree trunk. It slowly draws the tree's sap, which hardens into sealing resin. Place it next to a tree: a bigger tree gives more, and a tree native to this land gives twice as much.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/Hopper</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_ResinTap</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -117,7 +117,7 @@
     <label>sand-drying box</label>
     <description>A low wooden box full of sand, left out in the sun. Strips of meat, fruit or fungus buried in the hot sand dry into light food that keeps a long time. It only works under the open sky, and only while the day outside is hot.</description>
     <graphicData>
-      <texPath>Things/Building/Misc/EggBox</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_SandDryingBox</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>

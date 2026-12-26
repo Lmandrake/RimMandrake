@@ -37,6 +37,8 @@ def main() -> int:
     check(all(q.get("derive_from", "").endswith("_south") for q in sides) and not any("derive_from" in q for q in todo),
           "a building's front is drawn first and its other sides from the finished front")
     check(not [q["id"] for q in todo + sides if any(w in q["prompt"].lower() for w in ("black outline", "keyline"))], "no prompt asks for an outline")
+    coarse = [k for k, r in TEXT.items() if r["kind"] in ("multi", "single") and max(F.size_px(r)) < 0.9 * min(1024, 128 * max(r.get("draw", r["cells"])))]
+    check(not coarse, f"no building is drawn coarser than 128 px for each cell: {coarse}")
     # --- the def that names the picture
     xml = ("<Defs>\n<ThingDef>\n<defName>A</defName><graphicData><texPath>Vanilla/A</texPath><graphicClass>Graphic_Multi</graphicClass>"
            "<color>(1,2,3)</color></graphicData>\n</ThingDef>\n<ThingDef>\n<defName>B</defName><graphicData><texPath>Vanilla/B</texPath>"
@@ -89,6 +91,20 @@ def main() -> int:
     multi = [("armorers_forge", TEXT["armorers_forge"])]
     one = F.queue_rows(multi, 3, "", 20, True, ("east",), 2)
     check([(q["id"], q["derive_from"]) for q in one] == [("fixt_armorers_forge_v3_east", "fixt_armorers_forge_v2_south")], "one side alone is drawn again from the finished front of an earlier round")
+    sides = {f: np.full((4, 6, 4), i, np.float32) for i, f in enumerate(("south", "east", "north"))}
+    sides["east"][:, 0] = 9
+    got = F.worker_side(sides, ("east", "south", "north"))
+    check(got[0][0, -1, 0] == 9 and got[1][0, 0, 0] == 2 and got[2][0, 0, 0] == 0, "a bench shows its front on the game's north picture, its back on south, and its front at the left on east")
+    arms = np.zeros((100, 100, 4), np.float32)
+    arms[10:90, 45:55] = arms[20:25, 5:95] = 1
+    tall = F.fit_box(arms, (200, 200), box=(0.4, 0.2, 0.6, 0.7), tall=True)[..., 3] > 0.5
+    check(abs(int(tall.any(1).sum()) - 100) <= 2, "a figure with spread arms keeps the height of its box")
+    pane = np.ones((16, 16, 4), np.float32)
+    pane[:, :8, :3], pane[:, 8:, :3] = (0.1, 0.6, 0.2), 0.4
+    half = F.see_through(pane, 0.6)
+    check(abs(half[8, 2, 3] - 0.6) < 0.02 and half[8, 12, 3] == 1,
+          "coloured glass turns half clear and its metal stays solid")
+    check("Transparent" in F.wire(xml, "B", dict(kind="single", tex="Ours/B", see=dict(part=0.6))), "a see-through picture gets the shader that can draw it")
     # --- a wall sheet
     rng = np.random.default_rng(1)
     mat = np.dstack([rng.random((256, 256)).astype(np.float32)] * 3 + [np.ones((256, 256), np.float32)])

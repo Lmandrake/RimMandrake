@@ -79,7 +79,7 @@ VIEWS = {               # a building is drawn front first; its other sides are p
     "south": "It is seen from its front: the front wall stands upright across the lower part of the picture and the top face lies above it.",
     "east": ("Paint the object of the attached picture again as it stands after a quarter turn on the ground, seen by the same fixed camera from the same height. Its front "
              "now faces the right edge of the canvas. The end that was at the left of the attached picture is now nearest to the viewer, at the bottom; the end that "
-             "was at the right is farthest away, at the top. The near end wall stands upright at the bottom of the picture and the top face runs away above it. "
+             "was at the right is farthest away, at the top. The near end wall stands upright at the bottom of the picture and the top face runs away above it, its two long edges parallel, as wide at the far end as at the near end. "
              "Everything that stands on the object still stands upright, bases down, seen from its side. This is a new view with new shapes, not the attached picture turned round."),
     "north": ("Paint the object of the attached picture again as seen from behind, by the same fixed camera from the same height. Left and right change places. Its plain back wall "
               "stands upright across the lower part of the picture, without the doors, screens and handles of the front, and the top face lies above it. Everything "
@@ -123,6 +123,10 @@ def size_px(r: dict, facing: str = "") -> tuple[int, int]:
     elif r.get("like") and r["kind"] != "ground":
         w, h = max((Image_size(p) for p in shipped(r)), default=(256, 256))
         w, h = (max(256, w), max(256, h)) if w == h else (w, h)
+        if r["kind"] in ("multi", "single", "tank", "shot", "flat"):       # never coarser than the brief's 128 px for each cell (D2)
+            need = min(1024, 128 * max(r.get("draw", r.get("cells", (1, 1)))))
+            if (k := need / max(w, h)) > 1.1:
+                w, h = round(w * k), round(h * k)
         return (w, h)
     elif r["kind"] in ("item", "worn", "icon", "glow"):
         w = h = 256
@@ -150,14 +154,15 @@ def shipped(r: dict, facing: str = "") -> list[Path]:
 
 def donor_box(r: dict, facing: str = "") -> tuple | None:
     """Where the shipped picture stood on its canvas, as four parts of one. A light that lies on black is measured by its brightness."""
-    ps = [p for p in shipped(r, facing) or shipped(r, "south") or shipped(r) if min(Image_size(p)) > 16]
+    turned = facing == "east" and not shipped(r, "east") and shipped(r, "west")       # the old set drew the other side only
+    ps = [p for p in shipped(r, facing) or turned or shipped(r, "south") or shipped(r) if min(Image_size(p)) > 16]
     if not r.get("like") or not ps:
         return None
     a = W._rgba(W.outline_of(ps[0]))
     seen = a[..., 3] * (a[..., :3].max(2) if r.get("beam") else 1)
     x0, y0, x1, y1 = C.box(seen)
     h, w = seen.shape
-    return x0 / w, y0 / h, x1 / w, y1 / h
+    return (1 - x1 / w, y0 / h, 1 - x0 / w, y1 / h) if turned else (x0 / w, y0 / h, x1 / w, y1 / h)
 
 
 def prompt_for(r: dict) -> str:
@@ -213,13 +218,14 @@ def data() -> Path:
     return p
 
 
-def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = None):
-    """The drawing trimmed, scaled evenly and centred in `box` (parts of the canvas `wh`), or in the middle `fill` of the canvas."""
+def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = None, tall: bool = False):
+    """The drawing trimmed, scaled evenly and centred in `box` (parts of the canvas `wh`), or in the middle `fill` of the canvas.
+    tall: the height of the box alone decides, so a figure with spread arms is as big from the front as from the side."""
     import numpy as np
     from PIL import Image
     im = Image.fromarray((np.clip(W.without_crumbs(src), 0, 1) * 255 + 0.5).astype(np.uint8)).crop(C.box(src[..., 3]))
     x0, y0, x1, y1 = box or ((1 - fill) / 2, (1 - fill) / 2, (1 + fill) / 2, (1 + fill) / 2)
-    k = min(wh[0] * (x1 - x0) / im.width, wh[1] * (y1 - y0) / im.height)
+    k = min(wh[0] * (1 if tall else x1 - x0) / im.width, wh[1] * (y1 - y0) / im.height)
     im = im.resize((max(round(im.width * k), 1), max(round(im.height * k), 1)), Image.LANCZOS)
     out = Image.new("RGBA", wh)
     out.paste(im, (round(wh[0] * (x0 + x1) / 2 - im.width / 2), round(wh[1] * (y0 + y1) / 2 - im.height / 2)))
@@ -281,8 +287,8 @@ def files_of(k: str, r: dict) -> list[str]:
 
 
 def west(r: dict) -> bool:
-    """A west file stands beside the shipped set, so the game would go on showing the old one: ours is the east picture mirrored."""
-    return bool(r.get("like") and "east" in facings(r) and shipped(r, "west"))
+    """An old west picture stands at the path: ours must replace it, or the game goes on showing it."""
+    return r["kind"] == "multi" and bool(shipped(r, "west"))
 
 
 def glass(pic):
@@ -363,6 +369,27 @@ def squared(im, back: float, front: float, narrow: float, middle: float = 0.5):
     return out
 
 
+def see_through(im, part: float, scan: bool = False):
+    """The strongly coloured light or glass of a picture made half clear, its brightest lines less so; its grey metal stays solid.
+    scan: every fourth pair of rows fainter, as a hologram shows."""
+    import numpy as np
+    out, rgb = im.copy(), im[..., :3]
+    top = rgb.max(2)
+    hue = np.clip(((top - rgb.min(2)) / np.maximum(top, 1e-3) - 0.25) / 0.15, 0, 1) * np.clip((top - 0.12) / 0.1, 0, 1)
+    clear = part + (1 - part) * 0.6 * np.clip((rgb.min(2) - 0.45) / 0.3, 0, 1)
+    if scan:
+        clear = clear * np.where(np.arange(im.shape[0]) % 8 < 2, 0.7, 1.0)[:, None]
+    out[..., 3] *= 1 - hue * (1 - clear)
+    return out
+
+
+def worker_side(pics: dict, order: tuple) -> list:
+    """The pictures of a bench in the game's order. Unturned (rotation north) its worker stands south of it, so the game's `north`
+    picture shows the front, `south` the back, and `east` the front at the left."""
+    turned = dict(north=pics["south"], south=pics["north"], east=pics["east"][:, ::-1])
+    return [turned[f] for f in order]
+
+
 def halo(im, small: float = 0.6, wide: float = 0.04):
     """The picture smaller, with a soft white glow close round it."""
     import numpy as np
@@ -408,11 +435,17 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
     src = {f: W._rgba(p) for f, p in raw.items()}
     if r["kind"] == "shot":
         src = {f: without_haze(im) for f, im in src.items()}
+    if r.get("wider"):
+        src = {f: np.repeat(im, round(r["wider"]), axis=1) for f, im in src.items()}
     if r["kind"] == "glow":
         pics = [light(src[""], r["colour"], size_px(r), donor_box(r), r.get("beam", False), r.get("rings", 1), r.get("double", False), r.get("thick", 0))]
     elif r["kind"] == "multi":
-        pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f)) for f in facings(r)]
+        pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f), r.get("tall", False)) for f in facings(r)]
         pics = [squared(q, *r["square"][f]) if f in r.get("square", {}) else q for q, f in zip(pics, facings(r))]
+        if r.get("see"):
+            pics = [see_through(q, **r["see"]) for q in pics]
+        if r.get("work"):
+            pics = worker_side(dict(zip(facings(r), pics)), facings(r))
         if west(r):
             pics.append(pics[facings(r).index("east")][:, ::-1])
     else:
@@ -452,6 +485,9 @@ def wire(text: str, name: str, r: dict) -> str:
         new = re.sub(r"\s*<color>[^<]*</color>", "", new)
         # The old picture's two-colour mask went with it: without a mask the game would paint ours in the mask colours.
         new = re.sub(r"\s*(<colorTwo>[^<]*</colorTwo>|<shaderType>CutoutComplex</shaderType>|<maskPath>[^<]*</maskPath>)", "", new)
+    if r.get("see"):                # the game's plain shader draws no half-clear pixel
+        new = re.sub(r"\s*<shaderType>[^<]*</shaderType>", "", new)
+        new = re.sub(r"(\s*)(<texPath>[^<]*</texPath>)", r"\1\2\1<shaderType>Transparent</shaderType>", new, count=1)
     if r.get("draw"):
         new = re.sub(r"<drawSize>[^<]*</drawSize>", "<drawSize>({:g},{:g})</drawSize>".format(*r["draw"]), new)
     body = m.group(0).replace(g.group(0), new, 1)

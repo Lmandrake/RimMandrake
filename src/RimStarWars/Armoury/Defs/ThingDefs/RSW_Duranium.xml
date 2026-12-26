@@ -17,9 +17,8 @@
     <label>duranium</label>
     <description>A tough, military-grade metal, stronger than titanium. The frames of war droids, the keels of large ships and the bones of whole factories are built from it. It is made offworld and almost never sold; most of it is cut out of wrecks.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Duranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120,125,135)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>

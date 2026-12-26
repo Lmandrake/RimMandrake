@@ -125,7 +125,7 @@
         <li>Legs</li>
         <li>Waist</li>
       </bodyPartGroups>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Vacsuit/Vacsuit</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RM_Warcasket/RM_Warcasket</wornGraphicPath>
       <layers>
         <li>Middle</li>
         <li>Shell</li>

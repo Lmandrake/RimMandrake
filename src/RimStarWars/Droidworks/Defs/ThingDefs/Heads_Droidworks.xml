@@ -246,7 +246,7 @@
     <label>mindstone head</label>
     <description>A droid head casing built around something that is not the usual imported brain trio - a mindstone, humming with a presence that answers when addressed. Not really a droid mind any more.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/Mechlink</texPath>
+      <texPath>RimStarWars/Droidworks/RSW_DW_Head_Mindstone</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

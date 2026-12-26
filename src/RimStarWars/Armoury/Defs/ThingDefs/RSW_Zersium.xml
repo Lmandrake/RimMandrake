@@ -19,11 +19,8 @@
     <label>zersium</label>
     <description>A dense, dull grey-green mineral ore, heavy for its size and oddly cold to the touch. On its own it is little use; smelted into steel it is what makes durasteel, the hard structural alloy of walls, blast doors and starship plating. It is found in only a few places, and here only in the mountain forge's rock.</description>
     <graphicData>
-      <!-- PLACEHOLDER until our render lands through the art ledger (art.py install): vanilla steel's
-           stack sprites, tinted. Zero art existed for zersium on 2026-10-09 (artpipe_state.py find). -->
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Zersium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(120,160,140)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

@@ -88,7 +88,7 @@ TEXT = {
     "hutt_pit_shaft": dict(mod=UP, tex="RimUtinni/UtinniPatches/Buildings/RUT_HuttSlavePitShaft", defs=["RUT_HuttSlavePitShaft"], kind="single", cells=(3, 3), group="jawa",
         what="a Hutt dungeon shaft: a wide round well mouth with a low ring wall of heavy sand-coloured stone blocks bound with a dark bronze band, closed by a thick round grate of rusted bars over black depth, a winch frame with a chain and an empty iron hook at its back"),
     "armorers_forge": dict(mod=BA, tex="RimUtinni/BeskarArmorer/RUT_ArmorerForge", defs=["RUT_ArmorerForge"], kind="multi", cells=(3, 1), draw=(3.5, 1.5), group="jawa",
-        what="the Armorer's forge of the Mandalorian covert: a long low bench of dark bronze-grey metal carrying a round deep forge well with a ring of small nozzles in its middle, an anvil block at its left end and a rack of tongs and hammers at its right end, cold and unlit"),
+        what="the Armorer's forge of the Mandalorian covert: a long low bench of dark bronze-grey metal carrying a round deep forge well with a ring of small nozzles in its middle, an anvil block at its left end and a rack of tongs and hammers at its right end, cold and unlit", work=True),
     # ------------------------------------------------------------------ the food-keeping stations and what they make
     "stasis_locker_wreck": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_AncientStasisLocker_Wrecked", defs=["RSW_AncientStasisLocker_Wrecked"], kind="multi", cells=(1, 1), draw=(1.25, 1.25), group="keeping", drop_colour=True,
         what="a wrecked waist-high ancient storage locker of pitted grey alloy, squarer and heavier than a fridge, its thick door hanging ajar on cracked seals, scorched coils showing in the dark inside, dust and rust streaks"),
@@ -206,28 +206,28 @@ TEXT.update({
     "crystal_kyber_a": _own("Things/Building/CrystalFormation/KyberCrystalFormation", "single", f"a cluster of four {_ALIEN}, colourless and milky white", cells=(1.5, 1.5)),
     "crystal_kyber_b": _own("Things/Building/CrystalFormation/KyberCrystalFormation2", "single", f"one tall crystal with three small ones at its side, {_ALIEN}, colourless and milky white", cells=(1.5, 1.5)),
     "drugs_bench": _own("Buildings/Czerkatech_DrugsBench/Czerkatech_DrugsBench", "multi", "a long clean laboratory bench of pale brushed metal on a dark base, a rack of small coloured vials and two glass flasks at one end, a flat blue "
-                        "screen and a covered centrifuge at the other", cells=(3, 1), draw=(3, 3)),
-    "console_tower": _own(f"{_T}/JKtowerconsole", "multi", "a tall dark grey computer cabinet with a slanted desk of keys at waist height, small green and red screens above it and a deep hood", cells=(2, 1), draw=(2, 2)),
+                        "screen and a covered centrifuge at the other", cells=(3, 1), draw=(3, 3), work=True),
+    "console_tower": _own(f"{_T}/JKtowerconsole", "multi", "a tall upright dark grey computer cabinet, the height of a grown person and almost twice as tall as it is wide, with a slanted desk of keys at waist height, small green and red screens above it and a deep hood", cells=(1, 1), draw=(2, 2)),
     "screen_green": _own(f"{_T}/bigrebelscreen_green", "multi", "a large upright flat pane of green glass, clear enough to see through, showing thin pale tactical rings and lines, held in a heavy grey metal foot", cells=(2, 1), draw=(2, 2)),
     "console_standing": _own(f"{_T}/detentionconsole", "multi", "a waist-high grey metal pedestal that widens to a slanted control face with a dark panel of small red and blue keys", cells=(1, 1), draw=(2, 2)),
     "moisture_vaporator": _own("Buildings/MoistureVaporators/moisturevaporator_1", "single", "a tall slim moisture vaporator of the Tatooine farms: a banded pale metal mast on a round ribbed foot, four thin upright condenser rods "
                                "around it, a small vane at the top, sand-worn pale metal", cells=(3, 3)),
     "water_tank": _own("Buildings/MoistureVaporators/watertank", "single", "a stout upright pressed-metal water tank with ribbed bands, a round lid with a small bent vent pipe, pale sand-worn metal with rust at the seams", cells=(2, 2)),
-    "gonk": _own("Buildings/gonk/gonk", "multi", "a gonk power droid: a boxy walking battery, a tall ribbed rectangular box body of grey metal with a small square lamp panel high on its front and two short thick jointed legs under it", cells=(1, 1), draw=(2, 2)),
+    "gonk": _own("Buildings/gonk/gonk", "multi", "a GNK gonk power droid as in the attached photograph: a walking battery of stacked weathered grey-tan metal blocks, widest at a ledge round its middle, with a dull yellow stripe under that ledge, rows of bolts and a few knobs on the upper block, a small recessed panel high on the front with one red and one green lamp, no head and no arms, standing on two short thick black ribbed bellows legs with flat angular grey feet", cells=(1, 1), draw=(2, 2), tall=True, canon="design/RimStarWars/canon_references/droid_gnk/wookieepedia_canon_databank.png"),
     "ship_chunk_0": _own("Buildings/shipchunk_blank/shipchunk_blank_0", "single", "two torn curved plates of starship hull lying over a few snapped frame ribs", cells=(2, 2), tint=True),
     "ship_chunk_1": _own("Buildings/shipchunk_blank/shipchunk_blank_1", "single", "one large torn curved hull plate lying across a grid of bent frame ribs", cells=(2, 2), tint=True),
     "ship_chunk_2": _own("Buildings/shipchunk_blank/shipchunk_blank_2", "single", "a broken corner of starship hull, crossed frame ribs with one jagged plate still fixed on top", cells=(2, 2), tint=True),
     "slag_0": _own("raw_resources/slag_blank/slag_blank_0", "single", "two crumpled strips of scrap plate lying crossed", cells=(1, 1), tint=True),
     "slag_1": _own("raw_resources/slag_blank/slag_blank_1", "single", "one square buckled scrap plate with torn rivet edges", cells=(1, 1), tint=True),
     "slag_2": _own("raw_resources/slag_blank/slag_blank_2", "single", "a small torn scrap plate beside a long bent strip of metal", cells=(1, 1), tint=True),
-    "holo_dancer_f": _own("recreation/holo_entertainment/dancerF", "multi", "a small round grey projector plate with a see-through cyan hologram of a slender Twi'lek dancer in a long wrapped gown above it, two head-tails, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True),
-    "holo_dancer_m": _own("recreation/holo_entertainment/dancerM", "multi", "a small round grey projector plate with a see-through cyan hologram of a broad-shouldered Twi'lek dancer in a sleeved coat above it, two head-tails, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True),
-    "holo_bith": _own("recreation/holo_entertainment/holo_bith", "multi", "a small round grey projector plate with a see-through cyan hologram of a Bith musician above it, a tall bald domed head and large round eyes, playing a straight pipe, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True),
+    "holo_dancer_f": _own("recreation/holo_entertainment/dancerF", "multi", "a small round grey projector plate with a see-through cyan hologram of a slender Twi'lek dancer in a long wrapped gown above it, two long smooth head-tails of one plain even tone from root to tip, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True, tall=True),
+    "holo_dancer_m": _own("recreation/holo_entertainment/dancerM", "multi", "a small round grey projector plate with a see-through cyan hologram of a broad-shouldered Twi'lek dancer in a sleeved coat floating above it with his feet close together inside the light of the plate, the plate as wide as his shoulders, two long smooth head-tails of one plain even tone from root to tip, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True, tall=True),
+    "holo_bith": _own("recreation/holo_entertainment/holo_bith", "multi", "a small round grey projector plate with a see-through cyan hologram of a Bith musician above it, a tall bald domed head with one clear furrow running down the middle of its crown and a soft lobe at each side of it, large round eyes, playing a straight pipe, thin scan lines", cells=(1, 1), draw=(2.5, 2.5), lit=True, tall=True),
     "nalargon": _own("recreation/instruments/Nalargon", "single", "a nalargon, a ring-shaped keyboard instrument the size of a cart: a round console with keys along its inner rim, orange trim and a thick curved horn pipe rising at its back", cells=(3, 3)),
     "bandfill": _own("recreation/instruments/bandfill", "single", "a bandfill, an upright horn instrument: a brown lacquered body with one small silver horn bell and short pipes, on a slim metal stand", cells=(1.5, 1.5)),
     "ommni_box": _own("recreation/instruments/ommnibox", "single", "an ommni box, an instrument played standing: a grey box with a sloped front, a round gauge and a ribbed bellows, on a post with a round pedal plate", cells=(1.5, 1.5)),
     "slitherhorn": _own("recreation/instruments/slitherhorn", "single", "a slitherhorn, a long straight dark metal wind instrument with silver bands and finger keys, standing upright", cells=(1, 1)),
-    "pazaak_table": _own("recreation/pazaaktable", "multi", "a low square card table with a grey metal rim and a flat pale blue glass top, two hands of small coloured playing cards laid out in rows on opposite sides", cells=(2, 2), draw=(3, 3)),
+    "pazaak_table": _own("recreation/pazaaktable", "multi", "a low oblong card table, half as long again as it is wide, with a grey metal rim and a flat pale blue glass top, two hands of small coloured playing cards laid out in rows at its two long sides", cells=(3, 2), draw=(3, 3)),
     "banner_cult": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerCult", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a ring crossed by two long lines", cells=(2.5, 2.5), tint=True),
     "banner_forge": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerForge", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a winged hammer", cells=(2.5, 2.5), tint=True),
     "banner_star": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerStar", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a tall eight-pointed star", cells=(2.5, 2.5), tint=True),
@@ -256,7 +256,7 @@ TEXT.update({
                            "and a teal service hatch on its sides", cells=(3, 3), draw=(4, 4)),
     "reactor_small": _own(f"{_R}/RhydoniumReactor_small", "single", "a squat eight-sided white-plated reactor with a recessed grey hatch on top and three narrow upright red glass windows around its front", cells=(3, 3)),
     "fuel_refinery": _own(f"{_R}/Fuel_Refinery/FuelRefinery", "multi", "a compact fuel refinery: two huge eight-sided grey metal processing towers with round hatches on top, joined by thick black hoses, three small pressure tanks with red gauge glasses beside "
-                          "them on one deck", cells=(7, 7), draw=(8, 8)),
+                          "them on one deck", cells=(7, 7), draw=(8, 8), work=True),
     "eweb_display": _own("Things/Building/Security/eWeb/eWeb_Display", "shot", "a heavy repeating blaster cannon on its folded tripod seen from straight above, the long ribbed barrel pointing straight up, dark gunmetal", cells=(2, 2)),
     "eweb_tripod": _own("Things/Building/Security/eWeb/eWeb_Tripod", "shot", "an empty heavy gun tripod seen from straight above, three spread dark steel legs with flat feet and a small round pivot head in the middle", cells=(2, 2)),
     "eweb_ammo": _own("UI/eWebAmmoCan", "item", "a dark olive metal ammunition can with a hinged lid, a folding handle and a side latch, scuffed paint", pile=1),
@@ -265,10 +265,10 @@ TEXT.update({
     "freighter_kt400": _own("Gravships/KT400/KT400", "shot", "a lean military light space freighter seen from straight above, nose pointing up: a long central spine with a narrow cockpit, two swept shoulder wings with forward gun pods and two "
                             "tail fins, engines at the rear", cells=(32, 32), tint=True, mask=True),
     "secret_locker": _own("Things/Pawn/Animal/Iguana/Dessicated_Iguana", "shot", "the bare dry skeleton of a small long-tailed lizard lying on its belly seen from its side, skull to the right, curved ribs, long thin tail", cells=(1, 1), suffix="_east"),
-    "charge_dock": _own("OuterRim/Building/DroidBay/DroidBay", "multi", "a droid charging bay: a deep upright booth of pale grey and tan metal with a rounded floor plate in front, two rust-red padded clamps inside and a cable arm, open to the front", mod=DW, cells=(1, 2), draw=(1, 2)),
+    "charge_dock": _own("OuterRim/Building/DroidBay/DroidBay", "multi", "a droid charging bay: a deep upright booth of pale grey and tan metal with a rounded floor plate in front, two rust-red padded clamps inside and a cable arm, open to the front", mod=DW, cells=(1, 2), draw=(1, 2), px=(256, 512)),
     "charge_plate": _own("OuterRim/Building/DroidChargePlatform", "single", "a round low charging plate set on the floor: a ring of dark grey metal, a dull brass contact disc in its middle and a row of small unlit lamps along the front rim", mod=DW, cells=(1, 1)),
     "reassembly_harness": _own("OuterRim/Building/DroidBay/DroidAssembly_HK47", "multi", "a droid rebuilding rig: an open steel frame with a padded cradle, chain hoists and jointed clamp arms, holding an unfinished rust-brown droid torso with no head, "
-                               "loose limbs hung on hooks at the sides", mod=DW, cells=(3, 3), draw=(3, 3)),
+                               "loose limbs hung on hooks at the sides", mod=DW, cells=(3, 3), draw=(3, 3), work=True),
 })
 TEXT["ysalamir_bones"] = TEXT.pop("secret_locker")
 
@@ -398,3 +398,14 @@ TEXT["sith_holocron"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_SithHolocron"
 TEXT["anzati_casket"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_AnzatiDeathrestCasket", defs=["RSW_AnzatiDeathrestCasket"], kind="multi", cells=(1, 2), draw=(1.3, 2.3), group="metal", what=(
     "an Anzati deathrest casket: a long closed one-person med-casket of dark plum-black lacquered metal with worn brass edging, a curved lid with one narrow dark "
     "smoked window over the face end, thin tubes along its side to a small brass connector at the foot end"))
+TEXT["charge_dock"]["like"] = False     # the old pictures were square and the def squeezed them; ours have the shape of its two cells
+for _k, _sq in dict(    # boxes drawn with a vanishing point: (far edge, near edge, far width over near width), measured on the fitted pictures
+        pazaak_table=dict(east=(0.08, 0.82, 270 / 293), south=(0.15, 0.68, 437 / 461), north=(0.15, 0.68, 437 / 462)),
+        armorers_forge=dict(east=(0.10, 0.81, 122 / 150)),
+        resin_jar_shelf=dict(east=(0.18, 0.80, 153 / 185), south=(0.23, 0.61, 428 / 491), north=(0.24, 0.61, 427 / 490)),
+        screen_green=dict(east=(0.29, 0.76, 51 / 77)), drugs_bench=dict(east=(0.16, 0.70, 113 / 130))).items():
+    TEXT[_k]["square"] = _sq
+TEXT["shot_needle"].update(like=False, wider=2, px=(256, 256))       # at half a cell a true needle is a third of a pixel wide
+for _k, _d, _see in (("holo_dancer_f", "kotor_holo_dancerF", dict(part=0.62, scan=True)), ("holo_dancer_m", "kotor_holo_dancerM", dict(part=0.62, scan=True)),
+                     ("holo_bith", "kotor_holo_bith", dict(part=0.62, scan=True)), ("screen_green", "guy762_decor_BigRebelScreen", dict(part=0.6))):
+    TEXT[_k].update(defs=[_d], see=_see)

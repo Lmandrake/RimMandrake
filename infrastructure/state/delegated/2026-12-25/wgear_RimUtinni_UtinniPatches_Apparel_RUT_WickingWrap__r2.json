@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 34.3,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4196328
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 309.5
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_RimUtinni_UtinniPatches_Apparel_RUT_WickingWrap",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['WEARER_UNCOVERED', 'STYLE_OFF']; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e5a0d34a5dc0fbd55f62ebab60c0ff1d6db76ad7594a97639a370121837fca3c",
+  "east.png": "9ca3386b06bd8b5f0fde987d57b06c1ab73d836aef666df6d3b31e9474c4daec",
+  "north.png": "e6bf81db51e2f10bb20ee514c017df201cd0538cc673d55c7acacc4286739f2b",
+  "assembled_1.png": "6963bc7e07dd55dc891ad1975b502c530911a356a229d07b8fc0de1789d619a8",
+  "facings.png": "8d791d8f02040f71a7eba4df6552e9c20907952b756104a0da7f9364a50d9097"
+ },
+ "source_sha256": {
+  "south": "e5a0d34a5dc0fbd55f62ebab60c0ff1d6db76ad7594a97639a370121837fca3c",
+  "east": "9ca3386b06bd8b5f0fde987d57b06c1ab73d836aef666df6d3b31e9474c4daec",
+  "north": "e6bf81db51e2f10bb20ee514c017df201cd0538cc673d55c7acacc4286739f2b",
+  "assembled_1": "6963bc7e07dd55dc891ad1975b502c530911a356a229d07b8fc0de1789d619a8"
+ }
+}

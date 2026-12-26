@@ -17,9 +17,8 @@
     <label>phrik</label>
     <description>A rare, robust alloy that a lightsaber cannot easily cut. It is hammered into staffs and blades for those who must parry a saber, and it is mined, smelted from phrikite, in only a few desert places.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Phrik</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(140,145,150)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
@@ -46,9 +45,8 @@
     <label>phrikite</label>
     <description>Raw phrikite, a dull greyish ore with a pale lustre. It is smelted into phrik, the saber-resistant alloy.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Phrikite</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(165,170,175)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

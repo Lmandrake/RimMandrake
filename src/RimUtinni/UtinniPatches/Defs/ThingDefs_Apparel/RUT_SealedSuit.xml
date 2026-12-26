@@ -59,7 +59,7 @@
         <li>Arms</li>
         <li>Legs</li>
       </bodyPartGroups>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Vacsuit/Vacsuit</wornGraphicPath>
+      <wornGraphicPath>RimUtinni/UtinniPatches/Apparel/RUT_SealedSuit/RUT_SealedSuit</wornGraphicPath>
       <layers>
         <li>Middle</li>
         <li>Shell</li>

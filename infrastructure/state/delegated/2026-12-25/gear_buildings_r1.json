@@ -1,0 +1,832 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear_buildings (Star Wars buildings, metals, two items, corrected shots and stands), round 1",
+ "pages": [
+  "Transient/judge/b1.png",
+  "Transient/judge/mt.png",
+  "Transient/judge/m1.png",
+  "Transient/judge/m2.png"
+ ],
+ "words": "Transient/judge/b1_words.md",
+ "contract_sha_is": "sha256 of Transient/judge/b1.sha256.json",
+ "verdicts": [
+  {
+   "picture": "drugs_bench",
+   "files": {
+    "Czerkatech_DrugsBench_east.png": "d3061f8bccb98e0eca2f1ff09b3d1ec41d275edc9e2a6442bc053204c4196400",
+    "Czerkatech_DrugsBench_north.png": "60cf97c6416e08752cfd7f6c19c8594487a5fcfeb9fd2e6fefe99a8891770538",
+    "Czerkatech_DrugsBench_south.png": "5dc6ebeddaa5b554519e4b0934545cf5bc4e41821188f2c2b00f58ecbb1a1f76",
+    "Czerkatech_DrugsBench_west.png": "fba60d1669b60d46b550c3ac31ec53b8f71e8b9d8848b73850b8147d11ea27a3"
+   },
+   "facing": "east",
+   "verdict": "REDO",
+   "notes": "South and north are good and agree. East is refused: the bench narrows toward the back, and the things on it are much larger than on the other sides.",
+   "violated": "C3",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35°; a round top is an ellipse 0.56 tall for its width).",
+   "seen": "east: the bench top is about 132 px wide at the front (y=364) and 115 px at the back (y=100), 12 % narrower, so it is a vanishing-point view. Also against C2: on east the centrifuge is about 97 px wide against 58 px on north, and the vial rack about 106 px against 68 px",
+   "redo_brief": "Redraw east only (west is its mirror), with north as the reference: the long sides straight up the picture and parallel, and the rack, flasks, screen and centrifuge at the size that they have on north."
+  },
+  {
+   "picture": "screen_green",
+   "files": {
+    "bigrebelscreen_green_east.png": "683417c311434b6dd7c7a07fa423345f33d075cc68b07494fecfd997c5da5bb3",
+    "bigrebelscreen_green_north.png": "6afab1fa5ba8f1d96975e42cd20332e5fc8cc65dd05588eaf42603b95e1d340a",
+    "bigrebelscreen_green_south.png": "cfb467d18df838953662910add94531729e853d21fef74a0b70f9223228d25d9"
+   },
+   "facing": "east, south, north",
+   "verdict": "REDO",
+   "notes": "The foot, the pane shape and the tactical rings are right. The pane is not see-through, and the east foot narrows strongly toward the back.",
+   "violated": "WORK_ORDER.see_through",
+   "quote": "a large upright flat pane of green glass, clear enough to see through",
+   "seen": "the pane is nearly solid: on north 97 % of its pixels are opaque (alpha 250 or more of 255) and on south the middle alpha is about 238; on a chequered ground north shows nothing through it, and south shows only a faint trace in the upper right. Also against C3: on east the foot is about 77 px wide at the front (y=194) and 50 px at the back (y=71), a third narrower",
+   "redo_brief": "In code, bring the alpha of the green pane down to about 60 % on south, north and east, evenly, and keep the rings and the edge stronger. Redraw or stretch the east foot so that its two long sides are parallel. The def guy762_decor_BigRebelScreen sets no shaderType, so it needs <shaderType>Transparent</shaderType> too."
+  },
+  {
+   "picture": "console_standing",
+   "files": {
+    "detentionconsole_east.png": "63d563e49f285fcc90263a519cc7ca73d2f841c60e33d419ce841b6ffa34b6ec",
+    "detentionconsole_north.png": "683e4f9e97d4e134b15f00f76938351fe909a6c0dfaf1066db2185c8b3d6b752",
+    "detentionconsole_south.png": "d8ee9e4667e1462948fba3551fb1da2846e8484f5b0fd8e2ea43978d0ac6e327"
+   },
+   "verdict": "KEEP",
+   "notes": "Grey metal pedestal, slanted face with a dark panel of red and blue keys on the front, plain back on north, side view on east. The lid is narrower at its far edge on south and north; it reads as a bevelled lid. See proposals."
+  },
+  {
+   "picture": "gonk",
+   "files": {
+    "gonk_east.png": "067c42095eb05cb1098deb4c8fef67f3c91b31e101ee69e359bd12ff61341ae6",
+    "gonk_north.png": "512013f93fd6883352521d7763d8a4dd978fe7780de2662ff9b212a95c9e5d11",
+    "gonk_south.png": "411f965e0e6a7c4d5520fc2e115ba0a9693d177f1d7fbe84fa7c615e3b6bcc9d",
+    "gonk_west.png": "6b25be77c5dadb044207b33a961f78e2c90b2527807116c68702719e315dbfba"
+   },
+   "facing": "all",
+   "verdict": "REDO",
+   "notes": "A clean ribbed box on thin hinged struts. It reads as a metal bin on legs, not as a gonk.",
+   "violated": "A2",
+   "quote": "Every `## Must show` line is a yes/no check against the picture.",
+   "seen": "droid_gnk, Must show: legs NO (thin smooth hinged struts, no ribbed bellows); stripe at the mid-body seam NO; stacked blocks NO (one upright ribbed box); greeblies NO (plain ribs and four bolts); lamp panel NO (one amber lamp, no small red and green lamps); colour, boxy body and no head or arms YES. The words also ask for thick legs",
+   "redo_brief": "Redraw all sides from the canon photographs: stacked weathered grey-tan blocks, widest at the seam in the middle, a yellow stripe under that seam, knobs and bolt rows, a small recessed panel with one red and one green lamp high on the front, two short thick black ribbed bellows legs with flat angular grey feet. Keep the same height on each side (now 350 px south, 395 px east)."
+  },
+  {
+   "picture": "holo_dancer_f",
+   "files": {
+    "dancerF_east.png": "c170b5bf4dbfa04fe8438b3b5fef30bdbefc5609b367ee2fc3c14648620c383a",
+    "dancerF_north.png": "6eee076b73b312dfdb980434e5c9380f0f4e25c212627dc5649b48687e90ca8e",
+    "dancerF_south.png": "ff89ea912d3c9e0b4e7f57d5427653bbfd10f24353ded044bc11b47fd93cad71",
+    "dancerF_west.png": "4f83d1fb814520aaebf4b1b470d240dc476961c01bc9bcdebf8feb5807aa996a"
+   },
+   "facing": "all",
+   "verdict": "REDO",
+   "notes": "Pose, wrapped gown, plate and side views are good. Refused for the striped head-tails and because the hologram is solid.",
+   "violated": "A2",
+   "quote": "Every `## Must show` line is a yes/no check against the picture.",
+   "seen": "regular dark and light bands run across both head-tails on every side. twilek, Must show: \"Lekku smooth and completely unbanded — no transverse stripes ... banding is the Togruta cue, not Twi'lek\". Also against the words \"a see-through cyan hologram\": the middle alpha of the figure is 252 of 255, and a chequered ground does not show through",
+   "redo_brief": "Edit all sides: paint the head-tails one plain tone with no cross bands, then in code bring the alpha of the figure (not the plate) down to about 65 % with thin even scan lines. Take the bright fill out from behind the arms on north, which south and east do not have. The hologram defs set no shaderType (Absorbed_KotorCore_Czerkatech_Holo.xml), so add <shaderType>Transparent</shaderType> to HoloTerminalBase; with the default cutout shader the lower alpha would not show in game."
+  },
+  {
+   "picture": "holo_dancer_m",
+   "files": {
+    "dancerM_east.png": "4723bc135ef57666b670a73be7fd005707727d551dae4101e6edbd47fa1c7b59",
+    "dancerM_north.png": "318d2a83cd122259c6dcb4dab6b6725bc4fde11d6820c7ea4622cc51cb404765",
+    "dancerM_south.png": "b6cd83bde2e4553b7789d3af2edb13bc9de0abd1b707849ab2b7625d433bfc78",
+    "dancerM_west.png": "5da78f0b18b79e4ee12ca6c172a30b143753b8a5d9874a49b336a60939c231ff"
+   },
+   "facing": "all",
+   "verdict": "REDO",
+   "notes": "Broad-shouldered dancer in a sleeved coat, right in build. Refused for the striped head-tails, the solid hologram, and feet that stand on the ground.",
+   "violated": "A2",
+   "quote": "Every `## Must show` line is a yes/no check against the picture.",
+   "seen": "regular dark and light bands run across both head-tails on every side, against the twilek line \"Lekku smooth and completely unbanded — no transverse stripes\". Also against the words: the middle alpha of the figure is 252 of 255, so it is not see-through, and scan lines hardly show; the plate is about 124 px wide, and on south and north the feet span about 275 px and both stand outside it, level with its rim, so the dancer straddles the projector and is not above it",
+   "redo_brief": "Redraw all sides: plain head-tails with no cross bands; feet close together above the plate, inside its light; plate about 160 px wide like the female dancer's; then in code the alpha of the figure down to about 65 % with thin even scan lines. The hologram defs set no shaderType (Absorbed_KotorCore_Czerkatech_Holo.xml), so add <shaderType>Transparent</shaderType> to HoloTerminalBase; with the default cutout shader the lower alpha would not show in game."
+  },
+  {
+   "picture": "holo_bith",
+   "files": {
+    "holo_bith_east.png": "94d21b39eb4a94e71c833098b36af5b1d0326bc5f541c5f68480a89975fa2002",
+    "holo_bith_north.png": "64eaffda6c67ae8cb6b5c675d4aacd9b9a8f0bb23728d12b06121431e61e5ce4",
+    "holo_bith_south.png": "ddba540b65448315d81c40a2f5b291a9cb7aedd3bff3439cb4c8acdaf79d8b3d",
+    "holo_bith_west.png": "a69794211ab6003142273a0b3ae62af2fd9b3b1f23aad20aeded04a7b2f9dea8"
+   },
+   "facing": "all",
+   "verdict": "REDO",
+   "notes": "Head, eyes, face folds, pipe and scan lines are good and the sides agree. Refused because the hologram is solid; the crown also lacks its crease.",
+   "violated": "WORK_ORDER.see_through",
+   "quote": "a see-through cyan hologram of a Bith musician",
+   "seen": "97 % of the figure's pixels are opaque (alpha 250 or more of 255), and a chequered ground does not show through on any side. Also against A2, bith, Must show \"Distinct vertical crease/furrow down the centre of the crown, with soft lumpy lobes either side\": north is a smooth egg with no crease, and south has only two faint shadows",
+   "redo_brief": "Edit south, east and north: one clear furrow down the middle of the crown with a soft lobe at each side. Then in code bring the alpha of the figure (not the plate) down to about 65 %. The hologram defs set no shaderType (Absorbed_KotorCore_Czerkatech_Holo.xml), so add <shaderType>Transparent</shaderType> to HoloTerminalBase; with the default cutout shader the lower alpha would not show in game."
+  },
+  {
+   "picture": "fuel_drum",
+   "files": {
+    "Fuel_east.png": "aa4a0b1a7a42fec7d9c5a0285cc6c3752f23095e19755e5737aacd8b8aca0f0e",
+    "Fuel_north.png": "a299b01f5e0bbb5c19fe3dec515cf7a007666892b4fa069126d85ed88e7369ec",
+    "Fuel_south.png": "28cda44561aa2f6489e51901d67fda15388aef1c3212b282bf0f93bdd38ab230"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark red drum, grey band, rim clamps, round grey lid; the lid cap moves correctly from side to side. The lid is a little flat (about 0.43 tall for its width)."
+  },
+  {
+   "picture": "reactor_medium",
+   "files": {
+    "NewRhydoniumReactor_east.png": "b16e88bae64eacb37029040438b3bf8ea110bcef9f27e200f58cf2f3e1852b84",
+    "NewRhydoniumReactor_north.png": "bcaba646800a060094b38f8803717c4a60379034b6aabaf97fe536c079b6815b",
+    "NewRhydoniumReactor_south.png": "683d9b2237cbcfd9f949f3d5e6ee94370c743979082913124a3ce883c902cf1d"
+   },
+   "verdict": "KEEP",
+   "notes": "Squat block with cut corners, nine orange-capped rods in three rows, grille, dials and teal hatch on south, grille on east, plain back on north. Clear at 32 px on five grounds. The sides lean in by about 4 %; see proposals."
+  },
+  {
+   "picture": "fuel_refinery",
+   "files": {
+    "FuelRefinery_east.png": "427ec4457dc49a57ee612a0d4167281635d761d42fc9684e3dcd7cbbf0a06be1",
+    "FuelRefinery_north.png": "da8fe66bb89fa253f6f2958b56c1dd1898daa4fd752fd16a0cccd0012ab2b291",
+    "FuelRefinery_south.png": "04cedb28aab2943c0cc5d5669adb68e1dfdb7f133da1c51afba69de05bfb69a6",
+    "FuelRefinery_west.png": "2acf4e2523f9b4a66e4f0d3b4002037ea4299124f7f2d58aa744a94f92262ba8"
+   },
+   "verdict": "UNSURE",
+   "notes": "The drawing itself is good and I refuse nothing in it. Two huge eight-sided towers with hatches, black hoses, three tanks on one deck; the gauges and the door are on north, the worker's side, which is right. West is the mirrored east. The deck narrows by 3 to 5 % toward the back; see proposals. At 128 px/cell it is a little soft but every part is clear.",
+   "why": "brief does not decide whether D2 (\"The canvas errs generous (drawSize × 128 px per cell)\") binds a redraw that keeps the canvas of the installed picture. The building is drawn 8 cells wide, so D2 asks for 1024 px; every side is 512 px, which is 64 px per cell."
+  },
+  {
+   "picture": "charge_dock",
+   "files": {
+    "DroidBay_east.png": "ab6379451f331bc453f0c5cfc67f49dc92f3a46beee14faf11985d465e683930",
+    "DroidBay_north.png": "ae06d7d06c936ba3c33aac7c58c201d87feec5e3d91502a49f1a97820202815b",
+    "DroidBay_south.png": "42223f4ef6d8a8a5ba6fde600e8ba4c480910e0f2ef3db75cbc08825e95f3361",
+    "DroidBay_west.png": "89ff310c66e5eb3b86738d27b71b84487cad85770957b82c2f6dbaa53908a2a7"
+   },
+   "verdict": "KEEP",
+   "notes": "Pale grey and tan booth, rounded floor plate, two rust-red clamps, cable arm; west is the mirrored east. North is a plain back, drawn taller than the booth is on east; see proposals."
+  },
+  {
+   "picture": "throne",
+   "files": {
+    "Palp_south.png": "bf42132cd84f62122985e8ec767ae806f7c27f4eae6279c8cc1fbd8e740eb73b"
+   },
+   "verdict": "KEEP",
+   "notes": "Round-backed shell of black metal, deep plain seat, low round foot, facing the viewer. The def does not turn, so one side is enough. Same width as the old picture."
+  },
+  {
+   "picture": "sand_drying_box",
+   "files": {
+    "RSW_SandDryingBox.png": "116b50ecd6b0383122c13bcf7ab31502c578cd38b0c113d959cd21b608cc8162"
+   },
+   "verdict": "KEEP",
+   "notes": "The repair holds: the outline is 245 px wide at the back rim and 245 to 246 px at the front. Sand, rows of meat and fruit and the rake are as before."
+  },
+  {
+   "picture": "resin_tap",
+   "files": {
+    "RSW_ResinTap_east.png": "33cc4057d1b0e91aa0b12a96c4522bd530040f34ad4da4797cefa91c89481608",
+    "RSW_ResinTap_north.png": "f5c37daab94e283efcc1a53e370f367ef8883dddc9c6fa251b5c9fe3be534853",
+    "RSW_ResinTap_south.png": "5f1adc4ff3dbb803b67cf689a8e73fc6c8008ad3cd5e26141c3b78ecefebbe62"
+   },
+   "verdict": "KEEP",
+   "notes": "The repair holds: on all three sides the top slab no longer narrows toward the back and its straps are parallel. Stand, spout, half-full cup and amber drips are there."
+  },
+  {
+   "picture": "shot_sonic",
+   "files": {
+    "sonic.png": "44acf7a2894e6bb8a65475111d705439e7afff418c5147d56002a64790402493"
+   },
+   "verdict": "KEEP",
+   "notes": "The repair holds: thick solid white rings, clear at one cell and 32 px/cell on brown, dark brown, green, sand and grey."
+  },
+  {
+   "picture": "shot_sonic_heavy",
+   "files": {
+    "sonic_heavy.png": "68082f98c756d8bc42afeb859f4d319b1ba4d63493aa411dbfa873d122523ac4"
+   },
+   "verdict": "KEEP",
+   "notes": "The thicker rings are clear at one cell and 32 px/cell on five grounds, sand too."
+  },
+  {
+   "picture": "grenade_launcher_frag",
+   "files": {
+    "grenade_flechettelauncher.png": "04ea39f238d72f2813afb9921f4f7d6de263ec42e4991761c25ce167578fb479"
+   },
+   "verdict": "KEEP",
+   "notes": "The repair holds: olive plated sphere with the button at the left and a soft white glow all round it. At 0.5 cell and 32 px/cell a light ring shows on brown, green and grey; it is weak on sand."
+  },
+  {
+   "picture": "metal_doonium",
+   "files": {
+    "RSW_Doonium_a.png": "4dafc5a4e767e556285c03773a6330a8900553036c4c5e1c0634adf4793389c7",
+    "RSW_Doonium_b.png": "8e56fb930642dd1b14a200461ac995b0e7e25bc9d18a50ef5ce21b7dddaad672",
+    "RSW_Doonium_c.png": "e64c98f1c75b6a991c09cf7f2d4db62fa7f140ecba69b9b7c477995d6d0d5f5f"
+   },
+   "verdict": "KEEP",
+   "notes": "Three thick bevelled ingots, olive bronze, with grain and pits; the larger stacks show more of them."
+  },
+  {
+   "picture": "metal_dooniumore",
+   "files": {
+    "RSW_DooniumOre_a.png": "beacf962cd195999a84eac84ca72ea0a1d0e5c4d0bdf4443f905e928b1b97085",
+    "RSW_DooniumOre_b.png": "578d19d8138066084dcd55802d02db23f0b270735c9bce5aa09051bf9b1542f9",
+    "RSW_DooniumOre_c.png": "b06e1b797f892e0dbcdfed165485a83f8078a4fffdc4f1b95eff1fe67d4f227e"
+   },
+   "verdict": "KEEP",
+   "notes": "Brown-olive lumps with bronze metal in the breaks. The metal is a little orange, but it reads as ore."
+  },
+  {
+   "picture": "metal_duranium",
+   "files": {
+    "RSW_Duranium_a.png": "d6f40a7dbdb733243357562be7341127f44a3a0435f39acc31724666c46a6630",
+    "RSW_Duranium_b.png": "ce3f2116824571a880f48ebc2fa107e47a995f437da6fb47ab7919de5ffb1794",
+    "RSW_Duranium_c.png": "3b721ca68175b7f1f601cc0f67fc22718bd11741cb52c543c1c595888f3f5371"
+   },
+   "verdict": "KEEP",
+   "notes": "Three very dark ingots with a blue-black sheen and crisp edges."
+  },
+  {
+   "picture": "metal_durasteel",
+   "files": {
+    "RSW_Durasteel_a.png": "47076ae3bca325b55f8f58b84537647b6b2856348df40f693a2f01726143b2e9",
+    "RSW_Durasteel_b.png": "984bd469e23e22dbe4e1116a3bc9b44808ff6ca0b4cc50f7ad6e2b2a35a25a69",
+    "RSW_Durasteel_c.png": "452281a75e224fb6fbdd1adfe649058414dae2a8856c1f2c091899564f370a1f"
+   },
+   "verdict": "KEEP",
+   "notes": "Three broad flat grey-green slabs with a brushed face and square edges; clearly another metal than the others."
+  },
+  {
+   "picture": "metal_phrik",
+   "files": {
+    "RSW_Phrik_a.png": "ebc5563944c7298c08eb2a944ae6eeb2539d4cb063d4c4e6a62db20e5d67c0fe",
+    "RSW_Phrik_b.png": "c1b52dfe55505a70baaf06b0a0a418099ede4abb0db1d5539641de00ca8af4ea",
+    "RSW_Phrik_c.png": "e1b231988fb65d900d4f652d930e0debbc36ea6befdf9e8e17eb15979544b4ae"
+   },
+   "verdict": "KEEP",
+   "notes": "Three slender pale silver ingots with a soft sheen."
+  },
+  {
+   "picture": "metal_phrikite",
+   "files": {
+    "RSW_Phrikite_a.png": "fe1fc895d72ff2a334cfd4f5a55abe3d4e2ef105f2f15ce25e40071c77739ca4",
+    "RSW_Phrikite_b.png": "c3338f62808ffe2a9279b9766ea524cf48e6941c5ec354c6fa497d6eda9fb52f",
+    "RSW_Phrikite_c.png": "4909194e842124ef41f641938696ddd6f6ab9ca577f63cb119483fbe086fc1d2"
+   },
+   "verdict": "KEEP",
+   "notes": "Pale grey angular lumps with a faint pearly lustre on the broken faces."
+  },
+  {
+   "picture": "metal_zersium",
+   "files": {
+    "RSW_Zersium_a.png": "f1e9a00870ee9cf8c74072d87918291d4a4b8cce439360d2db6ec677d332a167",
+    "RSW_Zersium_b.png": "d6f2978747bf127a0e61a803a96a7371db4ecf1a2c34274de3301094c114a8b8",
+    "RSW_Zersium_c.png": "54e1435b1468b966efed3722f737a8be9563ddd79880aafaec74c9c957436a50"
+   },
+   "verdict": "KEEP",
+   "notes": "Dense angular grey-green lumps with flat cleaved faces."
+  },
+  {
+   "picture": "metal_coaxium",
+   "files": {
+    "RSW_Coaxium.png": "3b5916c612dc30f2f4ec958b38c6f04492bf9cce8a34b7a081d0b65ee787546b"
+   },
+   "verdict": "KEEP",
+   "notes": "Frosted metal frame with three glass vials of blue-white fuel, thick caps with gauges."
+  },
+  {
+   "picture": "mindstone_head",
+   "files": {
+    "RSW_DW_Head_Mindstone.png": "1d5e355d2181188462698995666dfb4d5d3cd4d4b1e90574d396607e0516cf8b"
+   },
+   "verdict": "KEEP",
+   "notes": "Scuffed brown-grey head casing on its neck ring, faceplate open, dark violet stone in bent copper claws. The inner light is very faint, as asked."
+  },
+  {
+   "picture": "sith_holocron",
+   "files": {
+    "RSW_SithHolocron.png": "9d969f94a5724fd335745a9e5c41f9cd3956d51db429acf9ef10629d72f1d8b4"
+   },
+   "verdict": "KEEP",
+   "notes": "Four-sided pyramid of black crystal, bronze edge frames, angular lines with dim red light."
+  }
+ ],
+ "proposals": [
+  "C3 gives no tolerance. reactor_medium (330 px at y=137 to 345 px at y=344, about 4 %) and fuel_refinery (south 419 to 433, east 401 to 420, north 398 to 415 px, 3 to 5 %) lean in toward the back a little. I did not refuse them, because a player does not see it. The row stretch that repaired sand_drying_box would also straighten them. Proposed tolerance: 5 %.",
+  "console_standing: the lid is about 20 % narrower at its far edge on both south and north. It reads as a bevelled lid; a later redraw could make the far edge as wide as the near one.",
+  "charge_dock north: the plain back is drawn about 1.8 cells tall, while on east the booth stands about 0.9 cell tall, and the rounded front plate shows at the near end. It reads as the back of a booth, so I kept it.",
+  "holo_bith has a plate about 280 px wide, against 160 px for the female dancer and 124 px for the male one, at the same draw size. One plate size for the set would look better.",
+  "fuel_drum: the lid is about 0.43 tall for its width, and the measured camera gives 0.56.",
+  "D2 against fuel_refinery: decide if a redraw may keep the installed canvas. If D2 binds, the three sides need new 1024 px renders, because the renders themselves are 512 px; an enlargement would add nothing.",
+  "The see-through clause needs a def change besides the alpha edit: neither the hologram defs nor the green screen def sets a shaderType. I read this in the defs and did not see it in a running game.",
+  "Corrections to the submitted contract text, which I left as submitted: in WORK_ORDER.above_plate the male dancer's plate is about 124 px wide (not 117) and the feet span about 275 px (not 260). The finding is the same. D2 is in neither list; see fuel_refinery."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_buildings_r1",
+  "family": "art_judge_brief",
+  "sha": "602713e9e4bb55efce702cf00678d5803fc651583802f64c46c6391c7238fefb",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "E1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png"
+    ]
+   },
+   {
+    "clause": "WORK_ORDER.white_haze",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "A2",
+    "criterion_hash": "5b27f97d4a260011",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_south.png"
+    ],
+    "observed": "(1) gonk: droid_gnk, Must show: legs NO (thin smooth hinged struts, no ribbed bellows); stripe at the mid-body seam NO; stacked blocks NO (one upright ribbed box); greeblies NO (plain ribs and four bolts); lamp panel NO (one amber lamp, no small red and green lamps); colour, boxy body and no head or arms YES. The words also ask for thick legs. (2) holo_dancer_f and holo_dancer_m: regular dark and light bands run across both head-tails on every side; the canon line says smooth and completely unbanded. (3) holo_bith: no crease down the crown on north and only two faint shadows on south.",
+    "would_pass": "(1) The gonk has ribbed bellows legs, flat angular feet, stacked blocks with knobs and bolt rows, a stripe at the middle seam and a small panel with a red and a green lamp. (2) Each head-tail is one plain tone from root to tip; thin level scan lines over the whole figure are allowed. (3) One furrow down the middle of the Bith's crown can be seen on south and north.",
+    "smallest_fix": {
+     "what": "(1) Redraw all sides from the canon photographs: stacked weathered grey-tan blocks, widest at the seam in the middle, a yellow stripe under that seam, knobs and bolt rows, a small recessed panel with one red and one green lamp high on the front, two short thick black ribbed bellows legs with flat angular grey feet. Keep the same height on each side (now 350 px south, 395 px east). (2) Paint out the cross bands on the head-tails of both dancers on every side. (3) Add the furrow to the Bith's crown on south, east and north.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The photographs show each of these marks clearly, and each can be drawn at this size. On the gonk, the prose says wider at the bottom, but the photographs show the widest part at the middle seam, so the photographs decide (A3). The def's label is SP-series power droid while the work order asks for a gonk, and I judged against the work order.",
+    "new_since": "first"
+   },
+   {
+    "clause": "C3",
+    "criterion_hash": "4b3894b84346523d",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png"
+    ],
+    "observed": "(1) drugs_bench east: the top is about 132 px wide at the front (y=364) and 115 px at the back (y=100), 12 % narrower. (2) screen_green east: the foot is about 77 px wide at the front (y=194) and 50 px at the back (y=71), a third narrower. Both are vanishing-point views.",
+    "would_pass": "The two long sides are parallel and run straight up the picture: the width at the back edge equals the width at the front edge within about 3 %.",
+    "smallest_fix": {
+     "what": "(1) In the redraw of the drugs_bench east picture, draw the long sides parallel. (2) Stretch the rows of the screen_green east foot about its centre until its sides are parallel, or redraw it; the pane keeps its width.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "All buildings on the map share one camera without a vanishing point, and a row stretch already repaired sand_drying_box and resin_tap. The clause names only the south view, but the same camera sees each side.",
+    "new_since": "first"
+   },
+   {
+    "clause": "C2",
+    "criterion_hash": "0c1311ff289aa024",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_north.png"
+    ],
+    "observed": "On east the centrifuge is about 97 px wide against 58 px on north, the vial rack about 106 px against 68 px, and the large flask about 44 px against 30 px, at the same draw size. The things on the bench grow by about 1.6 times when the bench is turned.",
+    "would_pass": "The centrifuge, rack, flasks and screen on east are within about 15 % of their size on north.",
+    "smallest_fix": {
+     "what": "Redraw the drugs_bench east picture only, with north as the reference for the size of each thing on the bench; mirror it for west.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "A player who turns the bench sees both views at the same scale, and the sizes can be copied from north.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.see_through",
+    "criterion_hash": "4b54d9b9ea8f8dbc",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_south.png"
+    ],
+    "observed": "The words ask for see-through holograms and for glass clear enough to see through. The pictures are nearly solid: the middle alpha is 252 to 253 of 255 on all three holograms, 253 on the north pane and about 238 on the south pane. On a chequered ground nothing shows through the figures or the north pane.",
+    "would_pass": "On a chequered ground the squares can be seen through the body of each figure and through the whole pane, on every side; a middle alpha of about 55 to 75 % does it. The plates and the metal foot stay solid.",
+    "smallest_fix": {
+     "what": "In the fitting code, multiply the alpha of the cyan figure (not the plate) and of the green pane (not the foot) by about 0.65 on every side, and keep thin scan lines on the figures. No redraw is needed for this clause.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The game draws partial alpha when the def uses a transparent shader. If the def uses a cutout shader, the def needs Transparent as well, or the picture will still be drawn solid.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.above_plate",
+    "criterion_hash": "e3b0c44298fc1c14",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_south.png"
+    ],
+    "observed": "The words ask for the hologram above a small projector plate. The plate is about 117 px wide, and on south and north both feet stand far outside it, level with its rim, about 260 px apart. The dancer stands on the ground astride the projector.",
+    "would_pass": "Both feet are above the plate and inside its light on every side, as on the female dancer.",
+    "smallest_fix": {
+     "what": "In the same redraw of holo_dancer_m, close the stance so that both feet are over the plate, and draw the plate about 160 px wide.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "A hologram stands in the light of its projector, and the other two holograms of the set already do so.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_dock/v1/DroidBay_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/console_standing/v1/detentionconsole_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/drugs_bench/v1/Czerkatech_DrugsBench_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_drum/v1/Fuel_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/fuel_refinery/v1/FuelRefinery_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/gonk/v1/gonk_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v2/grenade_flechettelauncher.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_bith/v1/holo_bith_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_f/v1/dancerF_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/holo_dancer_m/v1/dancerM_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_coaxium/v1/RSW_Coaxium.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_doonium/v1/RSW_Doonium_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_dooniumore/v1/RSW_DooniumOre_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_duranium/v1/RSW_Duranium_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_durasteel/v1/RSW_Durasteel_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrik/v1/RSW_Phrik_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_phrikite/v1/RSW_Phrikite_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/metal_zersium/v1/RSW_Zersium_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/mindstone_head/v1/RSW_DW_Head_Mindstone.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_medium/v1/NewRhydoniumReactor_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/resin_tap/v3/RSW_ResinTap_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sand_drying_box/v3/RSW_SandDryingBox.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/screen_green/v1/bigrebelscreen_green_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v2/sonic.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v2/sonic_heavy.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/sith_holocron/v1/RSW_SithHolocron.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/throne/v1/Palp_south.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. — the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. — the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. — Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. — Lesson (`colour-with-material-not-paint`)",
+    "C1": "- C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated. A mouth, teeth or an open throat is part of the face: on north, the back of the head is drawn closed, never as a toothed opening with the ground showing through it. For some animals, a head-on view shrinks the long body to its cross-section (a fish, an eel, a serpent, a long low walker). Such an animal may show south and north with the body turned a little diagonal, seen from above, at the side view's size. Such a diagonal view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face. A front or back that reads as a tilted side view is REDO. — the user 2026-09-15 (`rimworld-sprite-facings`); the closed back: calibration case Danglemaw r1, which the user purged (2026-10-24); the diagonal: the user 2026-12-02 (\"If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps.\"; Vizhik, Heemin, Murrin and Vhakk)",
+    "C3a": "- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground contact, so it never reads as the building turned. Never make, offer or install such a facing. — the user 2026-12-12 (\"doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that\")",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128–256 px/cell, and at 32 px/cell. — the user 2026-10-04 (req 2)",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. — `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. — `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. — the user's card 2026-10-22 (\"How should we resolve the side walls? → Keep side walls, add a shadow\")",
+    "E1": "- E1. Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and the slot still owes our own art. — the user 2026-10-05, card 2026-10-05, 2026-10-18 (memory `no-donor-art-kept`)",
+    "WORK_ORDER.white_haze": "",
+    "A2": "- A2. Every `## Must show` line is a yes/no check against the picture. — the user 2026-09-15 / 2026-10-04",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35°; a round top is an ellipse 0.56 tall for its width). — `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. — `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")",
+    "WORK_ORDER.see_through": "a see-through cyan hologram of a Bith musician",
+    "WORK_ORDER.above_plate": ""
+   }
+  }
+ },
+ "sha256": {
+  "drugs_bench/Czerkatech_DrugsBench_east.png": "d3061f8bccb98e0eca2f1ff09b3d1ec41d275edc9e2a6442bc053204c4196400",
+  "drugs_bench/Czerkatech_DrugsBench_south.png": "5dc6ebeddaa5b554519e4b0934545cf5bc4e41821188f2c2b00f58ecbb1a1f76",
+  "drugs_bench/Czerkatech_DrugsBench_north.png": "60cf97c6416e08752cfd7f6c19c8594487a5fcfeb9fd2e6fefe99a8891770538",
+  "drugs_bench/Czerkatech_DrugsBench_west.png": "fba60d1669b60d46b550c3ac31ec53b8f71e8b9d8848b73850b8147d11ea27a3",
+  "screen_green/bigrebelscreen_green_east.png": "683417c311434b6dd7c7a07fa423345f33d075cc68b07494fecfd997c5da5bb3",
+  "screen_green/bigrebelscreen_green_south.png": "cfb467d18df838953662910add94531729e853d21fef74a0b70f9223228d25d9",
+  "screen_green/bigrebelscreen_green_north.png": "6afab1fa5ba8f1d96975e42cd20332e5fc8cc65dd05588eaf42603b95e1d340a",
+  "console_standing/detentionconsole_east.png": "63d563e49f285fcc90263a519cc7ca73d2f841c60e33d419ce841b6ffa34b6ec",
+  "console_standing/detentionconsole_south.png": "d8ee9e4667e1462948fba3551fb1da2846e8484f5b0fd8e2ea43978d0ac6e327",
+  "console_standing/detentionconsole_north.png": "683e4f9e97d4e134b15f00f76938351fe909a6c0dfaf1066db2185c8b3d6b752",
+  "gonk/gonk_east.png": "067c42095eb05cb1098deb4c8fef67f3c91b31e101ee69e359bd12ff61341ae6",
+  "gonk/gonk_south.png": "411f965e0e6a7c4d5520fc2e115ba0a9693d177f1d7fbe84fa7c615e3b6bcc9d",
+  "gonk/gonk_north.png": "512013f93fd6883352521d7763d8a4dd978fe7780de2662ff9b212a95c9e5d11",
+  "gonk/gonk_west.png": "6b25be77c5dadb044207b33a961f78e2c90b2527807116c68702719e315dbfba",
+  "holo_dancer_f/dancerF_east.png": "c170b5bf4dbfa04fe8438b3b5fef30bdbefc5609b367ee2fc3c14648620c383a",
+  "holo_dancer_f/dancerF_south.png": "ff89ea912d3c9e0b4e7f57d5427653bbfd10f24353ded044bc11b47fd93cad71",
+  "holo_dancer_f/dancerF_north.png": "6eee076b73b312dfdb980434e5c9380f0f4e25c212627dc5649b48687e90ca8e",
+  "holo_dancer_f/dancerF_west.png": "4f83d1fb814520aaebf4b1b470d240dc476961c01bc9bcdebf8feb5807aa996a",
+  "holo_dancer_m/dancerM_east.png": "4723bc135ef57666b670a73be7fd005707727d551dae4101e6edbd47fa1c7b59",
+  "holo_dancer_m/dancerM_south.png": "b6cd83bde2e4553b7789d3af2edb13bc9de0abd1b707849ab2b7625d433bfc78",
+  "holo_dancer_m/dancerM_north.png": "318d2a83cd122259c6dcb4dab6b6725bc4fde11d6820c7ea4622cc51cb404765",
+  "holo_dancer_m/dancerM_west.png": "5da78f0b18b79e4ee12ca6c172a30b143753b8a5d9874a49b336a60939c231ff",
+  "holo_bith/holo_bith_east.png": "94d21b39eb4a94e71c833098b36af5b1d0326bc5f541c5f68480a89975fa2002",
+  "holo_bith/holo_bith_south.png": "ddba540b65448315d81c40a2f5b291a9cb7aedd3bff3439cb4c8acdaf79d8b3d",
+  "holo_bith/holo_bith_north.png": "64eaffda6c67ae8cb6b5c675d4aacd9b9a8f0bb23728d12b06121431e61e5ce4",
+  "holo_bith/holo_bith_west.png": "a69794211ab6003142273a0b3ae62af2fd9b3b1f23aad20aeded04a7b2f9dea8",
+  "throne/Palp_south.png": "bf42132cd84f62122985e8ec767ae806f7c27f4eae6279c8cc1fbd8e740eb73b",
+  "fuel_drum/Fuel_east.png": "aa4a0b1a7a42fec7d9c5a0285cc6c3752f23095e19755e5737aacd8b8aca0f0e",
+  "fuel_drum/Fuel_south.png": "28cda44561aa2f6489e51901d67fda15388aef1c3212b282bf0f93bdd38ab230",
+  "fuel_drum/Fuel_north.png": "a299b01f5e0bbb5c19fe3dec515cf7a007666892b4fa069126d85ed88e7369ec",
+  "reactor_medium/NewRhydoniumReactor_east.png": "b16e88bae64eacb37029040438b3bf8ea110bcef9f27e200f58cf2f3e1852b84",
+  "reactor_medium/NewRhydoniumReactor_south.png": "683d9b2237cbcfd9f949f3d5e6ee94370c743979082913124a3ce883c902cf1d",
+  "reactor_medium/NewRhydoniumReactor_north.png": "bcaba646800a060094b38f8803717c4a60379034b6aabaf97fe536c079b6815b",
+  "fuel_refinery/FuelRefinery_east.png": "427ec4457dc49a57ee612a0d4167281635d761d42fc9684e3dcd7cbbf0a06be1",
+  "fuel_refinery/FuelRefinery_south.png": "04cedb28aab2943c0cc5d5669adb68e1dfdb7f133da1c51afba69de05bfb69a6",
+  "fuel_refinery/FuelRefinery_north.png": "da8fe66bb89fa253f6f2958b56c1dd1898daa4fd752fd16a0cccd0012ab2b291",
+  "fuel_refinery/FuelRefinery_west.png": "2acf4e2523f9b4a66e4f0d3b4002037ea4299124f7f2d58aa744a94f92262ba8",
+  "charge_dock/DroidBay_east.png": "ab6379451f331bc453f0c5cfc67f49dc92f3a46beee14faf11985d465e683930",
+  "charge_dock/DroidBay_south.png": "42223f4ef6d8a8a5ba6fde600e8ba4c480910e0f2ef3db75cbc08825e95f3361",
+  "charge_dock/DroidBay_north.png": "ae06d7d06c936ba3c33aac7c58c201d87feec5e3d91502a49f1a97820202815b",
+  "charge_dock/DroidBay_west.png": "89ff310c66e5eb3b86738d27b71b84487cad85770957b82c2f6dbaa53908a2a7",
+  "metal_doonium/RSW_Doonium_a.png": "4dafc5a4e767e556285c03773a6330a8900553036c4c5e1c0634adf4793389c7",
+  "metal_doonium/RSW_Doonium_b.png": "8e56fb930642dd1b14a200461ac995b0e7e25bc9d18a50ef5ce21b7dddaad672",
+  "metal_doonium/RSW_Doonium_c.png": "e64c98f1c75b6a991c09cf7f2d4db62fa7f140ecba69b9b7c477995d6d0d5f5f",
+  "metal_dooniumore/RSW_DooniumOre_a.png": "beacf962cd195999a84eac84ca72ea0a1d0e5c4d0bdf4443f905e928b1b97085",
+  "metal_dooniumore/RSW_DooniumOre_b.png": "578d19d8138066084dcd55802d02db23f0b270735c9bce5aa09051bf9b1542f9",
+  "metal_dooniumore/RSW_DooniumOre_c.png": "b06e1b797f892e0dbcdfed165485a83f8078a4fffdc4f1b95eff1fe67d4f227e",
+  "metal_duranium/RSW_Duranium_a.png": "d6f40a7dbdb733243357562be7341127f44a3a0435f39acc31724666c46a6630",
+  "metal_duranium/RSW_Duranium_b.png": "ce3f2116824571a880f48ebc2fa107e47a995f437da6fb47ab7919de5ffb1794",
+  "metal_duranium/RSW_Duranium_c.png": "3b721ca68175b7f1f601cc0f67fc22718bd11741cb52c543c1c595888f3f5371",
+  "metal_durasteel/RSW_Durasteel_a.png": "47076ae3bca325b55f8f58b84537647b6b2856348df40f693a2f01726143b2e9",
+  "metal_durasteel/RSW_Durasteel_b.png": "984bd469e23e22dbe4e1116a3bc9b44808ff6ca0b4cc50f7ad6e2b2a35a25a69",
+  "metal_durasteel/RSW_Durasteel_c.png": "452281a75e224fb6fbdd1adfe649058414dae2a8856c1f2c091899564f370a1f",
+  "metal_phrik/RSW_Phrik_a.png": "ebc5563944c7298c08eb2a944ae6eeb2539d4cb063d4c4e6a62db20e5d67c0fe",
+  "metal_phrik/RSW_Phrik_b.png": "c1b52dfe55505a70baaf06b0a0a418099ede4abb0db1d5539641de00ca8af4ea",
+  "metal_phrik/RSW_Phrik_c.png": "e1b231988fb65d900d4f652d930e0debbc36ea6befdf9e8e17eb15979544b4ae",
+  "metal_phrikite/RSW_Phrikite_a.png": "fe1fc895d72ff2a334cfd4f5a55abe3d4e2ef105f2f15ce25e40071c77739ca4",
+  "metal_phrikite/RSW_Phrikite_b.png": "c3338f62808ffe2a9279b9766ea524cf48e6941c5ec354c6fa497d6eda9fb52f",
+  "metal_phrikite/RSW_Phrikite_c.png": "4909194e842124ef41f641938696ddd6f6ab9ca577f63cb119483fbe086fc1d2",
+  "metal_zersium/RSW_Zersium_a.png": "f1e9a00870ee9cf8c74072d87918291d4a4b8cce439360d2db6ec677d332a167",
+  "metal_zersium/RSW_Zersium_b.png": "d6f2978747bf127a0e61a803a96a7371db4ecf1a2c34274de3301094c114a8b8",
+  "metal_zersium/RSW_Zersium_c.png": "54e1435b1468b966efed3722f737a8be9563ddd79880aafaec74c9c957436a50",
+  "metal_coaxium/RSW_Coaxium.png": "3b5916c612dc30f2f4ec958b38c6f04492bf9cce8a34b7a081d0b65ee787546b",
+  "mindstone_head/RSW_DW_Head_Mindstone.png": "1d5e355d2181188462698995666dfb4d5d3cd4d4b1e90574d396607e0516cf8b",
+  "sith_holocron/RSW_SithHolocron.png": "9d969f94a5724fd335745a9e5c41f9cd3956d51db429acf9ef10629d72f1d8b4",
+  "sand_drying_box/RSW_SandDryingBox.png": "116b50ecd6b0383122c13bcf7ab31502c578cd38b0c113d959cd21b608cc8162",
+  "resin_tap/RSW_ResinTap_east.png": "33cc4057d1b0e91aa0b12a96c4522bd530040f34ad4da4797cefa91c89481608",
+  "resin_tap/RSW_ResinTap_south.png": "5f1adc4ff3dbb803b67cf689a8e73fc6c8008ad3cd5e26141c3b78ecefebbe62",
+  "resin_tap/RSW_ResinTap_north.png": "f5c37daab94e283efcc1a53e370f367ef8883dddc9c6fa251b5c9fe3be534853",
+  "shot_sonic/sonic.png": "44acf7a2894e6bb8a65475111d705439e7afff418c5147d56002a64790402493",
+  "shot_sonic_heavy/sonic_heavy.png": "68082f98c756d8bc42afeb859f4d319b1ba4d63493aa411dbfa873d122523ac4",
+  "grenade_launcher_frag/grenade_flechettelauncher.png": "04ea39f238d72f2813afb9921f4f7d6de263ec42e4991761c25ce167578fb479"
+ }
+}

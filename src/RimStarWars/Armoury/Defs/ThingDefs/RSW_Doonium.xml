@@ -17,9 +17,8 @@
     <label>doonium</label>
     <description>A heavy, dense metal used above all in starship construction: it shields reactor cores and braces the keels of large ships. It is mined from asteroid fields and smelted with glower crust, or pulled out of wrecks.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Doonium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(95,90,75)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
@@ -46,9 +45,8 @@
     <label>doonium ore</label>
     <description>Raw doonium-bearing rock, dense and dull. It must be smelted with glower crust before it is any use.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_DooniumOre</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(110,100,60)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

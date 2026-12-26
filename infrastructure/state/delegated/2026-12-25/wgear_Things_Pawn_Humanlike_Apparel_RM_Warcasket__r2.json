@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 32.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.453016
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Things_Pawn_Humanlike_Apparel_RM_Warcasket",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e9fb862f7efb940368f2cf2cae21a36fbe9597862f817395f446ffbb3fbaffcb",
+  "east.png": "ed612fda2643316f1efe1af3ce37c575cb59addffdc674d02b4ccf235265f5cc",
+  "north.png": "c92b0fd3d2719ffd886112fc2e8a16795e33976e70da9a217f7f8e17b8585f0b",
+  "assembled_1.png": "e8778c4aeff2f10487d5a42f214a2047f2033d45bad188ce8765853bfaa440c6",
+  "facings.png": "ad9c230aa75ae3840ca46ad80af54de7e0209c5754d80304e673fba41328ace9"
+ },
+ "source_sha256": {
+  "south": "e9fb862f7efb940368f2cf2cae21a36fbe9597862f817395f446ffbb3fbaffcb",
+  "east": "ed612fda2643316f1efe1af3ce37c575cb59addffdc674d02b4ccf235265f5cc",
+  "north": "c92b0fd3d2719ffd886112fc2e8a16795e33976e70da9a217f7f8e17b8585f0b",
+  "assembled_1": "e8778c4aeff2f10487d5a42f214a2047f2033d45bad188ce8765853bfaa440c6"
+ }
+}

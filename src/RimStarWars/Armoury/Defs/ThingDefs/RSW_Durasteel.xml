@@ -16,9 +16,8 @@
     <label>durasteel</label>
     <description>One of the most common alloys in the galaxy: steel hardened with zersium into a heavy, tough, heat-resistant structural metal. It plates starships, walls, blast doors and vaults, and armours everything from soldiers to household droids.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Steel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Durasteel</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(115,125,120)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>

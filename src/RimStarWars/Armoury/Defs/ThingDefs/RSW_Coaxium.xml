@@ -16,9 +16,8 @@
     <label>coaxium</label>
     <description>Raw hypermatter, the rarest of hyperdrive fuels. A charge of it carries a ship far beyond the range of ordinary fuel. Unrefined coaxium is violently unstable: it must be kept cold, and if it warms it explodes. It is never found on this world and comes only from offworld traders.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chemfuel</texPath>
+      <texPath>RimStarWars/Armoury/Resources/RSW_Coaxium</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(110,170,230)</color>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
