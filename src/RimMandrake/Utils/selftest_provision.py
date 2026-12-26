@@ -114,6 +114,8 @@ def t_placed_where_a_pawn_can_take_it():
     blocked = {(t["x"] + dx, t["z"] + dz) for t in g.things if t["kind"] == "building" for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
     check("no_stack_in_or_beside_a_building", not (set(cells) & blocked), sorted(set(cells) & blocked))
     check("no_stack_on_a_plant", (19, 20) not in cells, cells)
+    sent = [kw for t, kw in g.log if t == "jawa/spawn_batch"]
+    check("the_bottles_name_their_material", sent and all(kw.get("stuff") == P.BOTTLE_STUFF for kw in sent), sent)
     check("stacks_within_the_stack_limit", all(t["stackCount"] <= P.STACK[t["def"]] for t in g.spawned()), g.spawned())
     near = max(abs(x - 21) + abs(z - 20) for x, z in cells) if cells else None
     check("stacks_lie_near_the_crew", near is not None and near <= 12, near)

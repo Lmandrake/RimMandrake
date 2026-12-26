@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selftest: four faults of our XML that a cold load logged, read from the files (2026-12-25, a list of 38 mods).
+"""Selftest: five faults of our XML that a live game logged, read from the files (2026-12-25, a list of 38 mods).
 
 Promises:
 1. A def of ours that names a def of an optional donor carries MayRequire for that donor. Without it, each load
@@ -10,6 +10,8 @@ Promises:
 3. UtinniPatches ships no VanillaAnimalsExpandedWaste.dll, and no XML of ours names a class of that assembly. Its DefOf asks
    for 15 defs that we never ported, so it logs 15 errors in each load.
 4. The class that took over from that DLL is in the csproj.
+5. Each name list that a rule of ours reads (Rule_File) is a file with names in a mod of ours. Without it, an animal that gets a
+   name logs "No string files for", and the rule has no word to give.
 
     python3 src/RimMandrake/Utils/selftest_known_load_faults.py
 """
@@ -85,7 +87,23 @@ check(conflicts(terrain_claims(ET.fromstring(A % ""))) == [["RUT_BreaklightClear
       "two rows of one hash are found")
 check(conflicts(terrain_claims(ET.fromstring(A % "<defType>ResearchProjectDef</defType>"))) == [], "a row of another def type passes")
 
-bare, claims, classes, parsed = [], [], [], 0
+
+
+def name_lists(root):
+    """The Languages/English/Strings file of each rule that takes its words from a file."""
+    out = []
+    for li in root.iter("li"):
+        if li.get("Class") == "Rule_File":
+            out += [t.strip() for t in [li.findtext("path")] + [x.text for x in li.iterfind("pathList/li")] if t and t.strip()]
+    return out
+
+
+check(name_lists(ET.fromstring('<Defs><li Class="Rule_File"><path>A/B</path></li></Defs>')) == ["A/B"], "a name list is found")
+shipped = {os.path.relpath(p, SRC).replace(os.sep, "/").split("/Languages/English/Strings/")[1][:-4]
+           for p in glob.glob(os.path.join(SRC, "*", "*", "Languages", "English", "Strings", "**", "*.txt"), recursive=True)
+           if open(p, encoding="utf-8-sig").read().strip()}
+
+bare, claims, classes, wordless, parsed = [], [], [], [], 0
 for p in sorted(glob.glob(os.path.join(SRC, "*", "*", "**", "*.xml"), recursive=True)):
     if os.sep + "Defs" + os.sep not in p and os.sep + "Patches" + os.sep not in p:
         continue
@@ -98,11 +116,13 @@ for p in sorted(glob.glob(os.path.join(SRC, "*", "*", "**", "*.xml"), recursive=
     if os.sep + "Defs" + os.sep in p:
         bare += ["%s %s" % (rel, n) for n in unguarded(root)]
     claims += terrain_claims(root)
+    wordless += ["%s %s" % (rel, n) for n in name_lists(root) if n not in shipped]
     classes += ["%s %s" % (rel, v) for e in root.iter() for v in list(e.attrib.values()) + [(e.text or "").strip()]
                 if v.startswith(DONOR_NS)]
 check(parsed > 500, "the sweep read our XML", "%d files" % parsed)
 check(not bare, "each optional donor's def carries its MayRequire", bare)
 check(len(claims) > 20 and not conflicts(claims), "no two aliases claim one terrain hash", conflicts(claims) or claims)
+check(not wordless, "each name list that a rule reads is shipped, with names in it", wordless)
 check(not classes, "no XML names a class of the donor DLL", classes)
 check(not os.path.exists(os.path.join(UTINNI, "Assemblies", "VanillaAnimalsExpandedWaste.dll")), "the donor DLL is not shipped",
       "it is in Assemblies/")

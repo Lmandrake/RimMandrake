@@ -36,6 +36,7 @@ import sys
 MEAL = "MealSurvivalPack"                 # vanilla packaged survival meal: never rots, stack 10, every pawn eats it
 WATER = "RM_Bottle_FreshWater"            # FlowWorks: a thirsty pawn drinks a bottle off the map (JobGiver_RM_Drink)
 THIRST = "RM_Thirst"                      # the one thirst NeedDef across our mods and the five expansions (2026-12-20)
+BOTTLE_STUFF = "Steel"                    # a bottle is made from a material; with none named the game logs an error for each stack
 STACK = {MEAL: 10, WATER: 25}             # the defs' stackLimit (vanilla MealSurvivalPack; RM_LiquidBottles_Base.xml)
 DAYS = 7                                  # a walk sitting or a review's two-day trial, with room to spare
 MEALS_PER_DAY = 2                         # a pawn eats about 1.6 nutrition a day; a survival meal is 0.9
@@ -209,7 +210,7 @@ def provide(call, days=DAYS, off=None):
             pawns = colonists(call)
             ops, left = plan(before["short"], free_cells(call, middle(pawns)))
             if ops:
-                r = call("jawa/spawn_batch", ops=";".join("%s:%d,%d,%d" % op for op in ops))
+                r = call("jawa/spawn_batch", ops=";".join("%s:%d,%d,%d" % op for op in ops), stuff=BOTTLE_STUFF)
                 if not isinstance(r, dict) or r.get("success") is False:
                     did.append("spawn_batch refused: %s" % ((r or {}).get("message") or (r or {}).get("errors") or r))
                 else:
