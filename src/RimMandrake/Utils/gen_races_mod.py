@@ -2151,7 +2151,7 @@ def main():
     # ⭐ Every refusal guard above has passed; only now does anything touch disk.
     for ap in _STAGED:         # our own parts and icons take the place of the donors' (art/species_parts.py, species_icons.py)
         if ap.endswith(".xml"):
-            _STAGED[ap] = species_icons.point_all(species_parts.wire_text(_STAGED[ap]))
+            _STAGED[ap] = species_icons.point_all(species_parts.wire_text(_species_heads_redraw().plain_heads(_STAGED[ap])[0]))
     if "--check" in sys.argv:
         # Compare-only: report what WOULD change and write nothing (the selftest's mode).
         changed = [ap for ap, t in sorted(_STAGED.items())

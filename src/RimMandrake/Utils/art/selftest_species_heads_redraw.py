@@ -500,6 +500,22 @@ def main() -> int:
 
     # --- wire: the def edit on the real defs (text only), and idempotent
     h0, g0 = D.HEADS_XML.read_text(), D.GENES_XML.read_text()
+    check("wire: no head gene that ships paints its head through a mask that we do not have", not D.BS_HEAD.search(g0), D.BS_HEAD.findall(g0)[:1])
+    gone = D.wire_defs(h0, g0.replace("<forcedHeadTypes>\n      <li>RSW_GandHead</li>\n    </forcedHeadTypes>", """<forcedHeadTypes>
+      <li>RSW_GandHead</li>
+    </forcedHeadTypes>
+    <modExtensions>
+      <li Class="BigAndSmall.PawnExtension">
+        <headPaths>
+          <Male>RimMandrakeSW/x</Male>
+        </headPaths>
+        <headMaterial>
+          <shader>CutoutComplex</shader>
+        </headMaterial>
+      </li>
+    </modExtensions>"""), set())[1]
+    check("wire: a donor's masked head material comes off its gene and nothing else does", "RSW_GandHead" in g0 and not D.BS_HEAD.search(gone)
+          and gone == D.wire_defs(h0, g0, set())[1])
     ours = {x["target_def"] for x in s if x["species"] in ("Togruta", "Dathomirian") and x["module"] == "head"}
     h1, g1, _n = D.wire_defs(h0, g0, ours)
     tb = __import__("re").search(r'<HeadTypeDef Name="RimMandrake_TogrutaHeadBase".*?</HeadTypeDef>', h1, 16).group(0)

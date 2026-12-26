@@ -417,7 +417,7 @@ def head_names(block: str) -> list[str]:
 def skin_defs(heads: str, redrawn: set | None = None) -> set:
     """Names of the head defs that must draw with the skin shader: every redrawn head (it is greyscale and has no colour
     mask), and an abstract base when every head built on it is redrawn. SKIN_BASES are always in."""
-    redrawn = {s["target_def"] for s in redrawn_sets() if s["module"] == "head"} if redrawn is None else redrawn
+    redrawn = {s["target_def"] for s in redrawn_sets() if s["module"] == "head" and not s.get("own")} if redrawn is None else redrawn
     children = {}
     for b in HEAD_BLOCK.findall(heads):
         parent = re.match(r'<HeadTypeDef[^>]*ParentName="(\w+)"', b)
@@ -1261,6 +1261,21 @@ def cmd_install(a) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------- wire
+BS_HEAD = re.compile(r"\s*<modExtensions>\s*<li Class=\"BigAndSmall\.PawnExtension\">\s*<headPaths>(?:(?!</headPaths>).)*</headPaths>\s*"
+                     r"<headMaterial>(?:(?!</headMaterial>).)*CutoutComplex(?:(?!</headMaterial>).)*</headMaterial>\s*</li>\s*</modExtensions>", re.S)
+
+
+def plain_heads(genes: str) -> tuple[str, list]:
+    """(gene def text, genes changed): Big and Small paints a head through a colour mask of its own. Our heads have none, so the head stayed grey on
+    a coloured body (the Gand and the Selkath, live, 2026-12-25). The forced head type alone draws the same picture with the skin shader."""
+    names = []
+    for b in re.findall(r"<GeneDef(?: [^>]*)?>(?:(?!</GeneDef>).)*?</GeneDef>", genes, re.S):
+        if "<forcedHeadTypes>" in b and (plain := BS_HEAD.sub("", b)) != b:
+            genes = genes.replace(b, plain)
+            names.append(re.search("<defName>(.*?)<", b).group(1))
+    return genes, names
+
+
 def wire_defs(heads: str, genes: str, redrawn: set | None = None) -> tuple[str, str, list]:
     """(heads, genes, notes): every redrawn head (skin_defs) without its skin-shader override, and the montrals drawn in
     the skin colour with the skin shader. Idempotent. Raises when a def is not found."""
@@ -1284,6 +1299,8 @@ def wire_defs(heads: str, genes: str, redrawn: set | None = None) -> tuple[str, 
     new = re.sub(r"(\s*)<shaderTypeDef>CutoutComplex</shaderTypeDef>",
                  r"\1<useSkinShader>true</useSkinShader>\1<useRottenColor>true</useRottenColor>", new)
     genes = genes.replace(m.group(1), new)
+    genes, plain = plain_heads(genes)
+    notes += [f"{n}: skin shader, no colour mask of Big and Small" for n in plain]
     notes.append("RSW_TogrutaMontrals: " + ("skin colour, skin shader" if new != m.group(1) else "already skin-coloured"))
     return heads, genes, notes
 
