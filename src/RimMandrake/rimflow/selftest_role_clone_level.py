@@ -428,7 +428,7 @@ REFUSAL = ("REFUSED: 1 untracked file(s) sit where upstream adds a DIFFERENT fil
            "then sync\n")
 
 
-def _supervise_ended(RL, clone, err_text, concept=None, slot=None, done=None, keep=None):
+def _supervise_ended(RL, clone, err_text, concept=None, slot=None, done=None, keep=None, consumed=None, more=None):
     """One Operations run whose unit ended with no claude result and `err_text` as its stderr, through
     supervise_roles with fake observers. -> (acts, run); `keep` gets the role state."""
     now = 1795500000.0
@@ -438,7 +438,9 @@ def _supervise_ended(RL, clone, err_text, concept=None, slot=None, done=None, ke
         run["concept"] = concept
     if slot:
         run.update(slot=slot, mode="run")
-    st = {"roles": {"Operations": {"done": dict(done or {}), "runs": [run]}}}
+    if consumed:
+        run["consumed"] = dict(consumed, unit=run["unit"], mode="run")
+    st = {"roles": {"Operations": dict({"done": dict(done or {}), "runs": [run]}, **(more or {}))}}
     if keep is not None:
         keep.append(st["roles"]["Operations"])
 
@@ -545,6 +547,37 @@ def t_a_parked_repair_gives_the_slot_back():
           "a-parked-repair-gives-the-slot-back (an unrepaired refusal keeps its marks)", "done=%s" % rs2[0]["done"])
 
 
+def t_a_fetch_that_timed_out_gives_the_launch_back():
+    """2026-12-25 5:49 PM PST: one hung `git fetch` ended an incident run before any model started. The run held the
+    19:30 slot as covered and the ask to read an incident; both were lost, though the clone synced again at once."""
+    RC, RL = mods()
+    clone, _p, _o = fixture()
+    hung = "REFUSED: Command '['git', '-C', 'x', 'fetch', '-q', 'origin']' timed out after 300.0 seconds\n"
+    own, cov = "2026-11-24 run-now 2026-11-24T18:00:00Z", "2026-11-24 19:30"
+    ask = {"at": 1, "by": "DISPATCHER", "ids": ["publish-1"], "mode": "run", "covers_slot": True, "why": "w"}
+    took = {"key": own, "done": None, "had_done": False, "covered": [cov, None, False], "run_now": ask}
+    marks = {own: "launch", cov: "covered by " + own}
+
+    def end(text=hung, **more):
+        keep = []
+        _supervise_ended(RL, clone, text, slot=own, done=marks, keep=keep, consumed=took, more=more)
+        return keep[0]
+    rs = end()
+    check(rs["done"] == {} and rs.get("run_now") == ask, "a-fetch-that-timed-out-gives-the-launch-back",
+          "done=%s run_now=%s" % (rs["done"], rs.get("run_now")))
+    newer = dict(ask, ids=["tip-2"])
+    rs = end(run_now=newer)
+    check(rs["done"] == {} and rs.get("run_now") == newer,
+          "a-fetch-that-timed-out-gives-the-launch-back (an ask that came later is kept)", "run_now=%s" % rs.get("run_now"))
+    day = RL.day_of(1795500000.0)
+    rs = end(sync_backs={"day": day, "n": RL.AUTH_BACKS_PER_DAY})
+    check(rs["done"] == marks and not rs.get("run_now"),
+          "a-fetch-that-timed-out-gives-the-launch-back (a fetch that hangs all day cannot loop)", "done=%s" % rs["done"])
+    rs = end("REFUSED: local commit abc is NOT on origin/main\n")
+    check(rs["done"] == marks and not rs.get("run_now"),
+          "a-fetch-that-timed-out-gives-the-launch-back (a refusal that stands gives nothing back)", "done=%s" % rs["done"])
+
+
 def t_a_stranded_clone_is_walked_once_when_nothing_moved_it():
     """Waste read 72 (2026-12-16): level() walked seat_sync.unlanded three times on a clone holding only code commits,
     though no land.sh, fetch or seat_sync ran between the walks; each walk is a git cherry, a git log and per-commit
@@ -587,6 +620,7 @@ def main():
     t_a_sync_refused_run_is_charged_nothing_and_told_by_name()
     t_an_untracked_file_that_blocks_the_sync_is_parked()
     t_a_parked_repair_gives_the_slot_back()
+    t_a_fetch_that_timed_out_gives_the_launch_back()
     t_a_stranded_clone_is_walked_once_when_nothing_moved_it()
     print("%d check(s) failed" % len(FAILS) if FAILS else "all checks passed")
     return 1 if FAILS else 0

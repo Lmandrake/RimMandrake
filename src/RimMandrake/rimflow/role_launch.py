@@ -1162,6 +1162,9 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                               or v == "covered by " + run["slot"])
                 for k in back:
                     dn.pop(k)
+            elif sync_timeout_back(rs, run, refusal, now):
+                p = run["consumed"]
+                back = [k for k in (p.get("key"), (p.get("covered") or [None])[0]) if k]
             act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
                 why="%s %s run %s never started: its clone's ./sync refused (%s); no model ran, 0 tokens%s" % (
                     name, run.get("mode"), run["unit"], refusal,
@@ -1171,10 +1174,11 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
             act(do="alarm", kind="role:%s:not_running" % name, ticket=run.get("item"), note=True, conductor_log=True,
                 raise_first="%s run never started: its clone's ./sync refused%s." % (
                     name, "; the blocking files are parked and the next run syncs" if fixed else
+                    "; a git call of it timed out, and the same run is asked again" if back else
                     "; it stays NOT RUNNING until the refusal is repaired"),
                 blind=blind(name, "failed", run.get("mode"), run["unit"]),
                 why="%s run %s never started: %s; %s" % (
-                    name, run["unit"], refusal, pk.get("why") if fixed else "nothing repaired it (%s: %s): repair "
+                    name, run["unit"], refusal, pk.get("why") if fixed else "its launch is given back" if back else "nothing repaired it (%s: %s): repair "
                     "the clone %s as the refusal says" % (pk.get("state"), pk.get("why"), cfg.get("clone"))))
             continue
         if run.get("concept") and not isinstance(res, dict):
@@ -1535,20 +1539,36 @@ def auth_failed_back(rs, run, text, now):
     """A run killed by a lost login did no work: its slot and alarm mark go back so it runs again
     (10-30: three such runs spent the day's limits). At most AUTH_BACKS_PER_DAY per role, so a login
     that fails only for role runs cannot loop. -> True when given back."""
-    used = rs.get("auth_backs") if (rs.get("auth_backs") or {}).get("day") == day_of(now) else {"day": day_of(now), "n": 0}
+    if not (len(str(text)) <= AUTH_TEXT_MAX and (AUTH_RX.search(str(text)) or CLOUDFLARE_RX.search(str(text)))):
+        return False
+    return launch_back(rs, run, "auth_backs", now)
+
+
+def sync_timeout_back(rs, run, refusal, now):
+    """A run whose own ./sync hung on one git call (a fetch) never started, and the next ./sync may pass: its slot, the
+    slot it covered and its ask go back (2026-12-25 5:49 PM PST: the 19:30 check and the read of an incident were lost
+    to one hung fetch). Bounded per day as auth_failed_back is. -> True when given back."""
+    return "timed out after" in str(refusal) and launch_back(rs, run, "sync_backs", now)
+
+
+def launch_back(rs, run, counter, now):
+    """Undo what the launch of `run` consumed, at most AUTH_BACKS_PER_DAY times a day for one `counter`. An ask that
+    came after the launch is kept. -> True when given back."""
+    used = rs.get(counter) if (rs.get(counter) or {}).get("day") == day_of(now) else {"day": day_of(now), "n": 0}
     p = run.get("consumed")
-    if not (p and len(str(text)) <= AUTH_TEXT_MAX and (AUTH_RX.search(str(text)) or CLOUDFLARE_RX.search(str(text)))) \
-            or run.get("tokens") \
-            or used["n"] >= AUTH_BACKS_PER_DAY or rs.get("pending_launch"):
+    if not p or run.get("tokens") or used["n"] >= AUTH_BACKS_PER_DAY or rs.get("pending_launch"):
         return False
     if any(r.get("at", 0) > run["at"] for r in rs.get("runs") or []):    # a later run already moved the marks
         return False
+    later = rs.get("run_now")
     rs["pending_launch"] = p
     if not unlaunch(rs, run["unit"]):
         rs.pop("pending_launch", None)
         return False
+    if later is not None:
+        rs["run_now"] = later
     used["n"] += 1
-    rs["auth_backs"] = used
+    rs[counter] = used
     run["tokens"] = 0                                    # it did no work: its budget is not spent either
     return True
 

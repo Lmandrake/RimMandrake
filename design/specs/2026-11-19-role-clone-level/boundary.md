@@ -102,5 +102,9 @@ PST. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_ro
   scheduled run and the Conductor's check that waits for it still happen (2026-11-24: the Conductor's 08:00 check was
   missed because the Operations 07:30 slot was covered by a sync-refused run). A refusal that nothing repaired gives
   nothing back: the same refused launch is never sent again unchanged.
+- **a-fetch-that-timed-out-gives-the-launch-back.** When the refusal is a git call that timed out, nothing in the clone
+  stands in the way, so the slot, the slot it covered and the run-now ask go back, at most twice a day for a role
+  (`role_launch.sync_timeout_back`; 2026-12-25 5:49 PM PST: one hung fetch lost the 19:30 check and an incident's
+  read). An ask that came after the launch is kept.
 
 Later lists beside this page: `polish.md`, and `next_version.md` (none yet).
