@@ -30,6 +30,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+import time_budget
+
 WT = r"C:\Users\Mandrake\AppData\Local\Microsoft\WindowsApps\wt.exe"
 PS = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 # The D:\ tree is the exported mirror of origin/main (./mirror sync), so a landed launcher is the one that runs.
@@ -56,7 +58,7 @@ def win_to_wsl(p):
 def powershell(script):
     """-> (exit code, stdout, stderr) of one Windows PowerShell command."""
     r = subprocess.run([win_to_wsl(PS), "-NoProfile", "-NonInteractive", "-Command", script],
-                       capture_output=True, text=True, errors="replace", timeout=120)
+                       capture_output=True, text=True, errors="replace", timeout=time_budget.CALL_S)
     return r.returncode, r.stdout.replace("\r", "").strip(), " ".join(r.stderr.split())
 
 

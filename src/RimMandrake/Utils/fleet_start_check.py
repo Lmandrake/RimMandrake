@@ -21,7 +21,8 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 
 RECORD_NAME = "fleet_launch.jsonl"
 IN_TIME_S = 120          # the promise: the task waits 30 s of it
-SETTLE_S = 300           # a younger logon is not judged yet
+# budget: danger=a logon judged before the launch could begin; ends no work: a younger logon waits for the next pass
+SETTLE_S = 300
 CLOCK_S = 30             # the two clocks (Windows, WSL) may differ by this much
 BY_TASK = "svchost"
 # Event 21 of this log is "Session logon succeeded"; any user may read it (measured 2026-12-25).
