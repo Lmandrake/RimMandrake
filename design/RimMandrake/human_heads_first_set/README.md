@@ -1,5 +1,9 @@
 # The first set of painted human parts (Dec 23 2026)
 
+**REJECTED by the user, 2026-12-25 9:45 PM PST:** "Those images of human heads were embarassing. Work with facial animation right now only, and stop this
+art generation by itself. IT's not useful." Install none of these parts, and draw no more. The sheet of the first set asks nothing any more. Text below this
+line that waits for a pick is out of date.
+
 42 greyscale pictures on the 512 x 512 head canvas, cut, levelled and fitted by `src/RimMandrake/Utils/art/human_heads.py build`:
 4 heads, 6 hairs, 2 beards, 2 moustaches, 2 makeups (`parts/`). They are not installed in any mod: he picks first, on the sheet
 `human_first_set_sheet_2026-12-23`. How to paint, colour and stack them: `~/hansolo/concepts/Faces/HUMAN_ART.md`.
