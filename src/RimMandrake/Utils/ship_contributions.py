@@ -450,15 +450,15 @@ def has_defname_selector(text):
 
 def patches_touching(dn, parents=()):
     """[(patch file, placement_relevant)] for every shipped patch operation whose xpath names `dn` (either quote
-    style). Placement-relevant = that operation removes the def or touches a PLACEMENT_FIELDS field (in its xpath
-    tail or its own value), or rewrites its ParentName: the static verdict cannot see it. Judged per operation
+    style). Placement-relevant = that operation removes or replaces the def, touches a PLACEMENT_FIELDS field (in its
+    xpath tail or its own value), or rewrites its ParentName: the static verdict cannot see it. Judged per operation
     element. KNOWN LIMIT: xpath is matched by pattern (defName=, @Name/@ParentName of an ancestor, contains/
     starts-with/ends-with on defName), not evaluated; a selector on another field (e.g. [designationCategory=..])
     is not seen. The patched tree itself is effective_def_lint.py's job (whole mod list, Windows python)."""
     out = []
     alts = [r"defName\s*=\s*[\"']%s[\"']" % re.escape(dn)]
     alts += [r"@(Parent)?Name\s*=\s*[\"']%s[\"']" % re.escape(n) for n in parents]  # ancestor / its children
-    alts += [r"(?<!not\()(contains|starts-with|ends-with)\(\s*defName\s*,\s*[\"'][^\"']*[\"']"]  # judged below
+    alts += [r"(?<!not\()(contains|starts-with|ends-with)\(\s*defName\s*,\s*[\"'][^\"']*[\"']\s*\)"]  # judged below
     pat = re.compile("|".join(alts))
     global _PATCHES
     if _PATCHES is None:
@@ -468,7 +468,7 @@ def patches_touching(dn, parents=()):
     for p, t in _PATCHES:
         if not any(k in t for k in keys) and not has_defname_selector(t):
             continue                                       # cheap prefilter: no name and no defName selector
-        for m in re.finditer(r"(contains|starts-with|ends-with)\(\s*defName\s*,\s*[\"']([^\"']*)[\"']", t):
+        for m in re.finditer(r"(contains|starts-with|ends-with)\(\s*defName\s*,\s*[\"']([^\"']*)[\"']\s*\)", t):
             fn, sub = m.group(1), m.group(2)
             hit = (sub in dn if fn == "contains" else dn.startswith(sub) if fn == "starts-with"
                    else dn.endswith(sub))
@@ -484,17 +484,22 @@ def patches_touching(dn, parents=()):
         hot = False
         for op in root.iter():
             xp = op.findtext("xpath") if isinstance(op.tag, str) else None
-            if not xp or not pat.search(xp):
+            if not xp:
                 continue
-            tail = xp[pat.search(xp).end():]
+            matches = list(pat.finditer(xp))
+            if not matches:
+                continue
             value = op.find("value")
             vtags = {e.tag for e in value.iter()} if value is not None else set()
             cls = op.get("Class") or ""
-            if any(re.search(r"\b%s\b" % f, tail) for f in PLACEMENT_FIELDS) or any(
-                    f in vtags for f in PLACEMENT_FIELDS) or (
-                    ("Remove" in cls and tail.strip(" ]/") == "") or (
-                    "Attribute" in cls and (op.findtext("attribute") or "").strip() == "ParentName")):
-                hot = True
+            for m in matches:
+                tail = xp[m.end():]
+                whole_def = bool(re.fullmatch(r"[^\]|]*\](?:\s*\[[^\]]*\])*\s*/?", tail.split("|", 1)[0]))
+                if any(re.search(r"\b%s\b" % f, tail) for f in PLACEMENT_FIELDS) or any(
+                        f in vtags for f in PLACEMENT_FIELDS) or (
+                        (("Remove" in cls or "Replace" in cls) and whole_def) or (
+                        "Attribute" in cls and (op.findtext("attribute") or "").strip() == "ParentName")):
+                    hot = True
         out.append((str(p.relative_to(ROOT)), hot))
     return out
 

@@ -76,13 +76,37 @@ def unit_checks(sc, data_dir):
         errs.append("patches_touching(RM_SekkulaathTank): wanted its 3 label/comp patches, none placement: %s" % real)
     saved = sc._PATCHES
     try:
-        sc._PATCHES = [(sc.ROOT / "src/x/Patches/fake.xml",
+        fake = sc.ROOT / "src/x/Patches/fake.xml"
+        fake_rel = str(fake.relative_to(sc.ROOT))
+        sc._PATCHES = [(fake,
                         '<Patch><Operation Class="PatchOperationAdd"><xpath>Defs/ThingDef[defName="RM_FossilCase"]'
                         '/placeWorkers</xpath><value><li>PlaceWorker_OnSteamGeyser</li></value></Operation></Patch>')]
-        if sc.patches_touching("RM_FossilCase") != [(str((sc.ROOT / "src/x/Patches/fake.xml").relative_to(sc.ROOT)), True)]:
+        if sc.patches_touching("RM_FossilCase") != [(fake_rel, True)]:
             errs.append("a synthetic placeWorkers patch on RM_FossilCase was not flagged as placement-relevant")
         if sc.patches_touching("RM_PatternHull"):
             errs.append("a patch on RM_FossilCase was attributed to RM_PatternHull")
+        for label, xml, want_hot in (
+            ("starts-with remove",
+             '<Patch><Operation Class="PatchOperationRemove"><xpath>Defs/ThingDef[starts-with(defName, "RM_Fossil")]'
+             '</xpath></Operation></Patch>', True),
+            ("compound-predicate remove",
+             '<Patch><Operation Class="PatchOperationRemove"><xpath>Defs/ThingDef[defName="RM_FossilCase" or '
+             'defName="RM_Other"]</xpath></Operation></Patch>', True),
+            ("whole-def replace",
+             '<Patch><Operation Class="PatchOperationReplace"><xpath>Defs/ThingDef[defName="RM_FossilCase"]</xpath>'
+             '<value><ThingDef><defName>RM_FossilCase</defName><label>x</label></ThingDef></value></Operation></Patch>',
+             True),
+            ("non-placement child replace",
+             '<Patch><Operation Class="PatchOperationReplace"><xpath>Defs/ThingDef[defName="RM_FossilCase"]/label'
+             '</xpath><value><label>x</label></value></Operation></Patch>', False),
+            ("non-placement child remove",
+             '<Patch><Operation Class="PatchOperationRemove"><xpath>Defs/ThingDef[defName="RM_FossilCase"]/comps/'
+             'li[@Class="CompProperties_Foo"]</xpath></Operation></Patch>', False),
+        ):
+            sc._PATCHES = [(fake, xml)]
+            got = sc.patches_touching("RM_FossilCase")
+            if got != [(fake_rel, want_hot)]:
+                errs.append("synthetic %s: wanted [(%s, %s)], got %s" % (label, fake_rel, want_hot, got))
     finally:
         sc._PATCHES = saved
     if not any("RM_PyrelandsFauna" in h for h in sc.material_sources("RM_FurnaceHide")):
