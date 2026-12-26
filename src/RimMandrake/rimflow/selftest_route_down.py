@@ -125,6 +125,15 @@ def t_first_route_failure_sets_one_mark():
     assert m["marked_at"] == T0 and m["last_failure_at"] == T0 + 60.0 and m["failures"] == 2, m
     assert m["probe"] and "agy" in m["probe"], m
 
+    # Harness alias 'gemini' normalises to 'agy' on both mark_route_down and route_down_mark.
+    r2_alias = C.mark_route_down("Archmagi", "gemini", "agy", "agy program not found",
+                                 reason_kind="missing_program", p=db, now=T0 + 65.0)
+    assert r2_alias["marked"] is True and r2_alias["fresh"] is False, r2_alias
+    assert r2_alias["route"]["harness"] == "agy" and r2_alias["route"]["failures"] == 3, r2_alias
+    assert len(C.route_marks(p=db, only_down=True)) == 1
+    dm_alias = C.route_down_mark("Archmagi", "gemini", "agy", p=db)
+    assert dm_alias is not None and dm_alias["harness"] == "agy", dm_alias
+
     # Also verify missing_signin and canary_failed are accepted route reasons.
     r3 = C.mark_route_down("Archmagi", "codex", "codex", "Codex sign-in missing",
                            reason_kind="missing_signin", p=db, now=T0 + 70.0)
@@ -175,9 +184,9 @@ def t_marked_route_rings_one_alarm():
     r2 = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
                            reason_kind="missing_program", p=db, now=T0 + 30.0, alarm_fn=spy_alarm)
     assert r1["alarm_rung"] is True and r2["alarm_rung"] is False, (r1, r2)
-    assert len(calls) == 1, f"second failure must ring nothing, got {calls}"
+    assert len(calls) == 1 and calls[0][0] == "route_down:Archmagi:agy:agy", f"expected one alarm with route_down subject, got {calls}"
     open_rows = RC.open_alarms()
-    assert len(open_rows) == 1 and open_rows[0]["trips"] == 1, open_rows
+    assert len(open_rows) == 1 and open_rows[0]["trips"] == 1 and open_rows[0]["subject"] == "route_down:Archmagi:agy:agy", open_rows
 
 
 def t_work_failure_never_marks_a_route():
@@ -394,6 +403,18 @@ def t_probe_clears_the_mark():
     assert len(ssh_calls) == 2, ssh_calls
     assert len(res_rem_pass) == 1 and res_rem_pass[0]["action"] == "cleared", res_rem_pass
     assert C.route_marks(p=db_r, only_down=True) == []
+    assert RC.open_alarms() == []
+
+    # Explicit clear_route_down normalises 'Guardian' to stored machine 'SteveDesktop' and closes its alarm.
+    _, db_cg, _ = _fresh("clear_route_down_guardian")
+    r_cg_down = C.mark_route_down("Guardian", "agy", "agy", "agy program not found",
+                                  reason_kind="missing_program", p=db_cg, now=T0)
+    assert r_cg_down["route"]["machine"] == "SteveDesktop", r_cg_down
+    assert len(RC.open_alarms()) == 1
+    r_cg_up = C.clear_route_down("Guardian", "agy", "agy", why="manual clear", p=db_cg, now=T0 + 5.0, by="operator")
+    assert r_cg_up["cleared"] is True and r_cg_up["alarm_closed"] is True, r_cg_up
+    assert r_cg_up["route"]["machine"] == "SteveDesktop" and r_cg_up["route"]["state"] == "up", r_cg_up
+    assert C.route_marks(p=db_cg, only_down=True) == []
     assert RC.open_alarms() == []
 
     # Remote canary_failed on Guardian runs start_canary over SSH, never locally on Archmagi.
