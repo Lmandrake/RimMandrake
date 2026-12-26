@@ -5,6 +5,8 @@ A checker that only ever says PASS proves nothing (grader-validation). Each muta
 real running list into a copy and must flip the verdict to exit 1 with the expected reason; the unmutated copy must
 exit 0. Real defs are used as the bad examples, so the checker's view of the repo is exercised, not a fixture.
 """
+import contextlib
+import io
 import os
 import re
 import subprocess
@@ -24,13 +26,20 @@ def find_game_data(sc):
     return None
 
 
-def run(text, data_dir=None):
+def run(text, data_dir=None, sc=None, ix=None):
+    """The verdict on one list. With `ix` the tool judges in this process against that index: the repo does not
+    change between two lists, and one index costs about 30 s to build. Without it the command line itself runs."""
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
         f.write(text)
     try:
         argv = [sys.executable, str(TOOL), "--item", f.name]
         if data_dir is not None:
             argv += ["--data", str(data_dir)]
+        if ix is not None:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                code = sc.main(argv[2:], ix)
+            return code, buf.getvalue()
         p = subprocess.run(argv, capture_output=True, text=True, timeout=300)
     finally:
         Path(f.name).unlink()
@@ -154,8 +163,9 @@ def main():
         ("joined rows", real.replace("|\n| The Forge", "|| The Forge", 1), "malformed table line"),
     ]
     bad = []
+    ix = sc.build_index(data_dir)
     for name, text, want in cases:
-        code, out = run(text, data_dir)
+        code, out = run(text, data_dir, sc, ix)
         if code != 1 or want not in out:
             bad.append("%s: exit %s, wanted '%s'\n%s" % (name, code, want, out[-800:]))
     if bad:

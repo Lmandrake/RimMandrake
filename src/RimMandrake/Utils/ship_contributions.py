@@ -532,14 +532,15 @@ def norm(s):
     return re.sub(r"[^a-z]", "", s.lower().replace("the ", ""))
 
 
-def main(argv=None):
+def main(argv=None, ix=None):
+    """`ix`: an index the caller already built (the selftest judges many lists against one repo); None builds it."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data")
     ap.add_argument("--inventory", action="store_true")
     ap.add_argument("--json")
     ap.add_argument("--item", help="read the running list from this file instead of the item (selftests)")
     a = ap.parse_args(argv)
-    ix = build_index(find_data(a.data))
+    ix = ix or build_index(find_data(a.data))
     deck = substructure_affordances(ix)
     biomes = shipped_biomes()
     report = {"deck_affordances": sorted(deck), "biomes": []}

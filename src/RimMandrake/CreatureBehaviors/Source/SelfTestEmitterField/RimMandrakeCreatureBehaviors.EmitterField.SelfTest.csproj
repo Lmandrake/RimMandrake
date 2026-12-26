@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline test of RM_EmitterField.cs: the PRODUCTION file, compiled against the few stub Verse and RimWorld types of
+    Stubs.cs (its CompSelfhealHitpoints is the game's own body, 1.7). No game, no RimWorld reference.
+    Run: python3 src/RimMandrake/CreatureBehaviors/selftest_emitter_field.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeCreatureBehaviors.EmitterField.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.CreatureBehaviors.EmitterFieldSelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\RM_EmitterField.cs" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

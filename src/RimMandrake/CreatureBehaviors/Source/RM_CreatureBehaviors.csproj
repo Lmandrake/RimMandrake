@@ -44,6 +44,7 @@
     <Compile Include="RM_CreatureBehaviorsMod.cs" />
     <Compile Include="RM_AirHeat.cs" />
     <Compile Include="RM_DriedBodyPatch.cs" />
+    <Compile Include="RM_EmitterField.cs" />
     <Compile Include="..\..\_Shared\DrawnExtent\DrawnExtentKernel.cs" Link="Shared\DrawnExtentKernel.cs" />
     <Compile Include="..\..\_Shared\PowderEdge\RM_PowderEdgeKernel.cs" Link="Shared\RM_PowderEdgeKernel.cs" />
     <Compile Include="..\..\_Shared\PowderEdge\RM_PowderEdgeDraw.cs" Link="Shared\RM_PowderEdgeDraw.cs" />
