@@ -286,12 +286,20 @@ def case_submit_partial_facings():
                 for arg in (f"--{state}-dir", str(art / state))]
         return run(cmd + dirs, timeout=30, **kwargs)
 
-    with swap(DJ, ART=art), swap(DJ.subprocess, run=isolated_fill):
-        rc = DJ.submit_one(jobs, cap=3, dry=False)
     south = art / "pending" / f"{jid}_south.json"
-    check(rc == 0 and south.is_file() and json.loads(south.read_text()).get("derive_from") == f"{jid}_east"
-          and len(list((art / "pending").glob("*.json"))) == 3,
-          "5 submit fills only the missing facing within the cap and retains its east master", rc)
+    with swap(DJ, ART=art), swap(DJ.subprocess, run=isolated_fill):
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc_full = DJ.submit_one(jobs, cap=2, dry=False)
+        blocked = not south.exists()
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = DJ.submit_one(jobs, cap=3, dry=False)
+    untouched = all(json.loads((art / "pending" / f"{jid}_{f}.json").read_text()) == {"id": f"{jid}_{f}"}
+                    for f in ("east", "north"))
+    check(rc_full == 0 and blocked and rc == 0 and south.is_file()
+          and json.loads(south.read_text()).get("derive_from") == f"{jid}_east"
+          and untouched and len(list((art / "pending").glob("*.json"))) == 3,
+          "5 submit fills only the missing facing within the cap and retains its east master",
+          (rc_full, blocked, rc, untouched))
 
 
 def main() -> int:
