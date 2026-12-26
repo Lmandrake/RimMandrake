@@ -404,11 +404,22 @@ SEAT_MIN = 0.93     # below it the painter moved or reshaped the head: the layer
 # nose), hair_loose 1 front and back (a crown; ears left out), hair_topknot 1 side (knot too low), hair_bob 1 front (bleached
 # mannequin), beard_forked 1 (hung under the chin), stache_drooping 1 side (a floating far half), makeup_kohl 2 (a hard mask).
 ROUNDS = {"man_elder": 2, "hair_loose": 2, "hair_loose_east": 1, "hair_topknot_east": 2, "hair_bob_south": 2, "beard_forked": 2,
-          "stache_drooping_east": 2, "makeup_clan_east": 2, "hair_buzz_east": 2, "beard_long_south": 2}
+          "stache_drooping_east": 2, "makeup_clan_east": 2, "hair_buzz_east": 2, "beard_long_south": 2,
+          "hair_undercut_south": 2, "hair_undercut_north": 2, "hair_locs_south": 2, "hair_locs_north": 2, "hair_long_straight": 2, "hair_cornrows_north": 2,
+          "beard_stubble": 2, "beard_goatee": 2, "beard_braided": 2, "makeup_oil_thumb": 2, "makeup_debt_mark": 2, "makeup_field_paint": 2,
+          "makeup_kill_tally_east": 2, "makeup_mourning_ash_east": 2, "makeup_feast_dots_east": 2}
 
 
 # a view with a mark on the other side of the person than the right-facing view, which shows the right side
-MIRRORED = {"man_guard_south", "hair_undercut_south", "hair_undercut_north", "makeup_oil_thumb_south", "makeup_debt_mark_south", "makeup_rank_bars_south"}
+MIRRORED = {"man_guard_south", "makeup_oil_thumb_south", "makeup_debt_mark_south", "makeup_rank_bars_south"}
+
+
+def layer_gain(paths) -> float:
+    """The tone correction of a layer. A layer with no solid pixel, as SH.peak counts them (stubble), has no lightest solid tone, so it keeps its own."""
+    from PIL import Image
+    if not any(Image.open(p).convert("RGBA").getchannel("A").getextrema()[1] > 200 for p in paths):
+        return 1.0
+    return SH.level_gain(paths)
 
 
 def is_empty(layer) -> bool:
@@ -462,7 +473,7 @@ def cmd_build(a) -> int:
         for v, im in cut.items():
             tmp[v] = out / f"{key}_{v}.png"
             (mirrored(im, Image.open(out / f"{base}_{v}.png").convert("RGBA")) if f"{key}_{v}" in MIRRORED else im).save(tmp[v])
-        gain = SH.level_gain(tmp.values())
+        gain = layer_gain(tmp.values())
         for v, p in tmp.items():
             SH.grey(p, p, gain)
             if KINDS[kind][key].get("soft"):

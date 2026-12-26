@@ -143,6 +143,16 @@ known = {f"{k}_{v}" for kind, xs in H.KINDS.items() for k in xs for v in H.VIEWS
 sided = {f"{k}_south" for xs in H.KINDS.values() for k, p in xs.items() if isinstance(p["text"], dict) and "at the right side of the picture" in p["text"].get("south", "")}
 check(H.MIRRORED <= known and sided <= H.MIRRORED, f"every one-sided mark is on the same side in all views {sided - H.MIRRORED}")
 
+# --- stubble has no solid pixel: it keeps its tone, and the build does not stop on it
+with tempfile.TemporaryDirectory() as td:
+    thin = Path(td) / "thin.png"
+    Image.new("RGBA", (64, 64), (120, 120, 120, 90)).save(thin)
+    try:
+        got = H.layer_gain([thin])
+    except ValueError as e:
+        got = e
+    check(got == 1.0, f"a layer with no solid pixel keeps its tone: {got}")
+
 # --- cmd_build --rounds: a CLI part-level override takes precedence over per-view entries in ROUNDS
 orig_data = H.data
 try:

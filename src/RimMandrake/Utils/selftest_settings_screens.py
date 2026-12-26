@@ -529,6 +529,7 @@ MODS = {
     }, ()),
     "StarWarsRaces": ("RSW_StarWarsRacesMod.cs", "RSW_StarWarsRaces.csproj", {
         "Species character": "Now",
+        "Looks": "Now",
     }, ()),
     "LoreStages": ("RM_LoreStagesMod.cs", "RM_LoreStages.csproj", {
         "Staged lore text": "Now",
