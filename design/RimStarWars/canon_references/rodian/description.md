@@ -101,7 +101,7 @@ to the head — it is not the bony crest.)
 - [ ] BODY PLAN: slender humanoid; domed head tapering forward into a conical snout ending in a small puckered pursed-lipped mouth; pointed swept-back ears at the sides of the head below the antennae
 - [ ] Two stalked, cupped saucer-dish antennae on top of the head, with a crest of small fleshy spines between and behind them
 - [ ] Very large glossy BLACK (or very dark violet) hemispherical eyes, wet and reflective, bulging past the skull profile — the darkest element of the head
-- [ ] COLOUR LAYOUT: green (olive to blue-green) skin, densely pebbled and ridged over the cranium, finer and smoother on the snout; ears and antennae may go yellow-ochre against the green
+- [ ] COLOUR LAYOUT: green (olive to blue-green) skin as a rule; orange, brick red, ochre, slate blue and purple are canon too (§Breadth); the snout paler than the crown; skin densely pebbled and ridged over the cranium, finer and smoother on the snout; ears and antennae may go yellow-ochre against the green
 - [ ] Long fingers with suction-cup tips; ordinary galactic clothing
 - [ ] Realistic rendering: natural rubbery prosthetic-skin texture and lighting, no outlines, no cartoon shading
 - [ ] NEGATIVE: not the game render's look (no pale lavender-white eyes, no two blunt temple nubs in place of saucer antennae), not a human with a tint
