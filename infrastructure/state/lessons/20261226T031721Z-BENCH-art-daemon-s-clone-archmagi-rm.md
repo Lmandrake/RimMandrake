@@ -1,0 +1,1 @@
+The art daemon's clone on Archmagi (~/rm/roles/artpiped) lacks a canon picture that landed after its last sync, and the media of a slim clone, so a queued row whose canon_reference points there fails only when it is drawn: before you file, check the path on Archmagi with ls, and name a clone that holds the file (~/rm/bench/design/RimStarWars/canon_references/...).
