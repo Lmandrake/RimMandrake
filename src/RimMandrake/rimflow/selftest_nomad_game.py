@@ -117,16 +117,20 @@ sys.exit(0)
 # The game: a log that grows, a save and settings written in play, and last words at its end.
 GAME = r'''cd "$RW/save"; mkdir -p Logs; trap 'echo "last words" >> Logs/Player.log; exit 0' TERM
 [ -f ../game/RimWorld ] && [ -f ../token ] || { echo "no game files" >> Logs/Player.log; exit 1; }
-[ -f "$BOX/full_at_load" ] && { cat "$BOX/full_at_load" >> Logs/Player.log; echo 0 > "$BOX/free_kb"; exec sleep 60; }
+[ -f "$BOX/full_at_load" ] && { cat "$BOX/full_at_load" >> Logs/Player.log; [ -s "$BOX/full_at_load" ] || echo 0 > "$BOX/free_kb"; exec sleep 60; }
 echo "GABP server connected to GABS on port $PORT" >> Logs/Player.log
 mkdir -p Saves Config TextureCache; echo played > Saves/made_in_play.rws; echo x > TextureCache/big
 echo game > Config/ModsConfig.xml; echo "<PrefsData>game</PrefsData>" > Config/Prefs.xml
 n=0; while :; do n=$((n+1)); echo "line $n" >> Logs/Player.log; sleep 0.05; done
 '''
 
-# The disk of the game's virtual machine: a file `free_kb` in the folder sets its free room.
+# The disk of the game's virtual machine: a file `free_kb` in the folder sets its free room, and `cache_kb` its cache size.
 DF = r'''#!/bin/sh
 printf '1K-blocks Avail\n6100576 %s\n' "$(cat "$BOX/free_kb" 2>/dev/null || echo 5000000)"
+'''
+DU = r'''#!/bin/sh
+for p; do :; done
+if [ -f "$BOX/cache_kb" ] && [ -e "$p" ]; then printf '%s\t%s\n' "$(cat "$BOX/cache_kb")" "$p"; else exec /usr/bin/du "$@"; fi
 '''
 
 
@@ -144,6 +148,8 @@ for _t in ("colima", "docker"):
     os.chmod(os.path.join(BOX, "bin", _t), 0o755)
 write(os.path.join(BOX, "bin", "df"), DF)
 os.chmod(os.path.join(BOX, "bin", "df"), 0o755)
+write(os.path.join(BOX, "bin", "du"), DU)
+os.chmod(os.path.join(BOX, "bin", "du"), 0o755)
 write(os.path.join(BOX, "game.sh"), GAME)
 VERSION = "1.7.5041 rev1065\n"
 write(os.path.join(STEAM, "common", "RimWorld", "Version.txt"), VERSION)
@@ -223,7 +229,7 @@ def fresh():
             pass
     if os.path.exists(os.path.join(INST, "nomad_answer.json")):
         os.remove(os.path.join(INST, "nomad_answer.json"))
-    for f in ("free_kb", "full_at_load", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
+    for f in ("free_kb", "cache_kb", "full_at_load", "up", "calls.log", "ssh.log", "home/nomadh1/lease", "home/nomadh1/guard.log"):
         if os.path.exists(os.path.join(BOX, f)):
             os.remove(os.path.join(BOX, f))
     if mac()[1]:
@@ -384,20 +390,31 @@ def t_a_start_copies_only_what_changed():
 
 
 def t_a_full_disk_ends_the_launch_wait_with_its_cause():
-    N.LOOK_S = 1.0
-    # the log tells it; and a log that could not take even that line
-    for what, line in (("the log says it", "WARN Texture cache write failed: No space left on device\n"), ("the log says nothing", "")):
-        fresh()
-        claim()
-        write(os.path.join(BOX, "full_at_load"), line)
-        at = time.time()
-        rc, text = GI.launch("NomadH1", wait=True, wait_s=25)
-        check(rc == 1 and time.time() - at < 20 and "no port line" not in text, "the wait ends early: " + what, (time.time() - at, text))
-        check("the disk of NomadH1 on Nomad is full" in text and "0.0 GB free of 6.2 GB" in text and "REPAIR:" in text
-              and "stop --instance NomadH1" in text, "the cause and the repair stand in it: " + what, text)
+    old_look = N.LOOK_S
+    try:
+        # the log tells it (df stays non-full and LOOK_S > wait_s so only the log scan can end the wait);
+        # and a log that could not take even that line (only the periodic df poll can end the wait)
+        for what, line, look_s, free_text in (
+                ("the log says it", "WARN Texture cache write failed: No space left on device\n", 60.0, "5.1 GB free of 6.2 GB"),
+                ("the log says nothing", "", 1.0, "0.0 GB free of 6.2 GB")):
+            N.LOOK_S = look_s
+            fresh()
+            claim()
+            write(os.path.join(BOX, "rw/save/TextureCache/v47/a.zip"), "made by an earlier load")
+            write(os.path.join(BOX, "cache_kb"), "3222656")
+            write(os.path.join(BOX, "full_at_load"), line)
+            at = time.time()
+            rc, text = GI.launch("NomadH1", wait=True, wait_s=25)
+            check(rc == 1 and time.time() - at < 20 and "no port line" not in text, "the wait ends early: " + what, (time.time() - at, text))
+            check("the disk of NomadH1 on Nomad is full" in text and free_text in text
+                  and "its texture cache has 3.3 GB" in text and "REPAIR:" in text and "stop --instance NomadH1" in text,
+                  "the cause, cache size and repair stand in it: " + what, text)
+    finally:
+        N.LOOK_S = old_look
 
 
 def t_a_start_with_little_room_deletes_the_texture_cache():
+    check(4_000_000 <= N.CACHE_ROOM_KB <= (4 << 20), "the texture-cache room threshold is 4 GB", N.CACHE_ROOM_KB)
     cache, save = os.path.join(BOX, "rw/save/TextureCache/v47/a.zip"), os.path.join(BOX, "rw/save/Saves/kept.rws")
     for free, stays in ((N.CACHE_ROOM_KB, True), (N.CACHE_ROOM_KB - 1, False)):
         fresh()
