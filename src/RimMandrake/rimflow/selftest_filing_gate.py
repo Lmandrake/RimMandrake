@@ -1117,12 +1117,13 @@ with patch("test_process.under_test", return_value=False), patch.object(SJ, "jud
 def t_an_agy_run_with_no_transcript_is_not_judged_by_guess():
     import set_down_judge as SJ
     d = scratch("noreader")
+    claude_tp = transcript(os.path.join(d, "claude.jsonl"), tx_rows())
     tp = transcript(os.path.join(d, "rollout.jsonl"), codex_rows())
     env = {"RM_ROLE_UNIT": "rm-gemini-job-X", "ANTIGRAVITY_APP_DATA_DIR": os.path.join(d, "empty_agy")}
-    with patch("harness_transcript._find_claude", return_value=(None, "no recent transcript")), \
+    with patch("harness_transcript._find_claude", return_value=(claude_tp, "")), \
             patch("harness_transcript._find_codex", return_value=(tp, "")):
         path, why = SJ.transcript_of_this_run(env)
-    check("an agy run with no agy transcript never borrows a Codex rollout from the folder",
+    check("an agy run with no agy transcript never borrows a Claude or Codex transcript from the folder",
           path is None and "agy" in why, (path, why))
 
 
