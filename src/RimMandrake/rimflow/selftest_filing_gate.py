@@ -668,9 +668,22 @@ def t_owner_act_names_an_act_not_a_conductor_call():
     for n in (2, 12):
         d = gate(not_now=real(n))
         check("real %d (a Conductor call) is refused, names the user's acts" % n, not d.ok and "owner's acts" in d.text, d)
+    # Flight tests and faction work were lifted from the user's acts (standing_rulings.md); a Conductor call naming
+    # either is still a Conductor call, never an owner-act.
+    for label, txt in (
+        ("lifted flight test", "owner-act: the Conductor decides whether to run a live flight test for this flyer"),
+        ("lifted faction work", "owner-act: waiting on Conductor for faction work on PyrelandsMechanics"),
+    ):
+        d = gate(not_now=txt)
+        check("Conductor call naming %s is refused as not one of the user's acts" % label,
+              not d.ok and "owner's acts" in d.text, d)
     check("real 18 ('only his ear can judge') passes the program", gate(not_now=real(18)).ok)
     check("real 6 (relaxing a bar) passes the program", gate(not_now=real(6)).ok)
     check("the Conductor and a looser bar passes", gate(not_now="owner-act: loosening bar X is the Conductor's act").ok)
+    check("the Conductor and kept art passes the program",
+          gate(not_now="owner-act: Conductor needs a decision on replacing kept art in FlowWorks").ok)
+    check("the Conductor and public publication passes the program",
+          gate(not_now="owner-act: Conductor asks about public publication outside the private repos").ok)
 
 
 def t_a_held_game_is_not_a_reason():

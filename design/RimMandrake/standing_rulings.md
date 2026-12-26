@@ -951,14 +951,14 @@ Enforcement: none, no program reads this section's requirements; the run that ta
 
 - **Single SQLite control store (`~/.local/state/rimmandrake/control/control.db`, WAL, ext4, `src/RimMandrake/rimflow/control.py`):** control state binds immediately on launch with no git commit, publish, or tick (`RM_CONTROL_DB` redirects tests so no test touches the live store; `design/specs/2026-11-18-pipeline-control-surface/03-merged.md`).
 - **One admission point:** every pipeline `systemd-run` launch goes through `control.launch_unit` in one transaction checking scope switches (`all`, `mod`, `stage`, `item`, `family`, `role`, `game`), accounts, and duplicate unit names, attaching an end receipt and an `ExecCondition` recheck so post-admission cancellations exit `REFUSED`. `selftest_control.py` fails any unlisted launch site outside `NOT_PIPELINE`/`BOOKKEEPING`.
-- **Mod holds in store:** `owner_holds.mods` holds mods in the store (mirrored to `mod_owner_hold.json`); `pipe on all` never lifts a mod hold, while `mod_owner_hold.py lift` binds immediately in the store.
+- **Mod holds in store:** `owner_holds.mods` holds mods solely in the control store (no checked-in JSON mirror). `pipe on all` never lifts a mod hold, while `mod_owner_hold.py lift` binds immediately in the store.
 - **Stopping work:** `pipe off` blocks new starts and lists live runs. `pipe stop <scope> --write-now | --at-easy-spot | --kill` blocks new starts, voids live trials, and prints affected units and mode (default `--at-easy-spot`, always printed; agents name the mode explicitly):
   - `--write-now` and `--at-easy-spot` deliver stop orders via `control.py hook` (`--write-now` escalates to `--kill` at its configured deadline, `control.WRITE_NOW_DEADLINE_S`).
   - `--kill` sends `SIGKILL` to the whole cgroup/scope, verifies death (reporting survivors without recording killed), and runs end-record and clone return for detached runs.
 - **Consumables as reservations:** reserve limited grants (such as granted coverage looks) before launching, charge only on a valid verdict, and release as a system fault (`control:system_faults:<mod>`) on missing verdict, crash, or dead holder. `pipe void <run>` refunds charges once and updates `state.json` (`run_void.py`); voiding never moves a stage (`pipe show` flags stages advanced on voided runs).
 - **Unreadable store:** nothing launches, `pipe show` prints `CONTROL UNREADABLE: <cause>`, `pipe doctor` names the repair, and `pipe stop <unit> --kill` still works by unit name.
 - Scope: all pipeline launches, stops, switches, holds, and consumables.
-- Checked by: `src/RimMandrake/rimflow/selftest_control.py` and `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py`.
+- Enforced by: `src/RimMandrake/rimflow/control.py` (each pipeline launch and `pipe` command) and `src/RimMandrake/rimflow/selftest_control.py` (the publish door).
 - Root line: `CLAUDE.md` §Tools (`./pipe`).
 
 ## A ban he states is a Temporary Stop; the count of mods at once is never a stop
@@ -1023,15 +1023,15 @@ control parameter. Ok?"
 
 ## Owner hold
 
-- Authoritative held-mod state lives in the control store (`owner_holds.mods`; `python3 src/RimMandrake/rimflow/mod_owner_hold.py show` lists holds) and is mirrored to `src/RimMandrake/rimflow/mod_owner_hold.json` (`mod_owner_hold.py mirror`).
+- Held-mod state lives only in the control store (`owner_holds.mods`; `python3 src/RimMandrake/rimflow/mod_owner_hold.py show` lists holds). The checked-in `src/RimMandrake/rimflow/mod_owner_hold.json` is a stub; `mod_owner_hold.py` mirrors to a file only when `RM_OWNER_HOLD_FILE` is set.
 - **Effects of a hold:**
   - The Dispatch tick (`maturation_dispatch.py`) launches no builder, judge, live driver, fixer, steward, or holder on a held mod, and does not seed its discovered concept.
   - Designer/DesignerCodex sweeps, harvest chains, and pending run-nows skip held mods. Held mods raise no idle, paused, stalled, or Designer-stall alarms.
   - Status views print `HELD BY OWNER` with the user's words and date.
   - On a held mod with an active run, the tick issues a report-card stop order (`report_cards.observe`): the run finishes the current act, saves state, releases any game, and ends (cut from outside if it records two more acts, voiding only the act in flight).
 - **Adding or lifting a hold:**
-  - Add a hold with `mod_owner_hold.py hold <Mod> --said "<words>"` (writes store and mirror; then publish `mod_owner_hold.json`).
-  - Lift only via the user (`mod_owner_hold.py lift <Mod> --said "<words>"`) or the Conductor window (`mod_owner_hold.py lift <Mod> --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE --why "<reason>"`, logged as `delegated: scope` for the daily digest), then publish `mod_owner_hold.json`. No helper, other seat, tick, or `pipe on` lifts a hold. A lifted mod still waits for a `READY` readiness list (§No mod runs forward on a broken pipeline).
+  - Add a hold with `mod_owner_hold.py hold <Mod> --said "<words>"` (writes the control store and binds immediately; publish no JSON file unless `RM_OWNER_HOLD_FILE` is set).
+  - Lift a hold only via the user (`mod_owner_hold.py lift <Mod> --said "<words>"`) or the Conductor window (`mod_owner_hold.py lift <Mod> --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE --why "<reason>"`, logged as `delegated: scope` for the daily digest; publish the `BENCH.jsonl` ledger note). No helper, other seat, tick, or `pipe on` lifts a hold. A lifted mod still waits for a `READY` readiness list (§No mod runs forward on a broken pipeline).
 - **Lifted 2026-12-19 (`S20261220T002426Z-f5bc`):** the user ruled "Remove the limit of no faction work. Remove the held biome restriction." No hold stands on `PyrelandsMechanics` (the Deep Desert Tribes) or on Cauldron, Contagion, FeverWood, GelatinousSlime and Stillsand; faction work is open and Pyrelands is no longer the only biome mod that advances. Holds that stand for another reason (`./pipe show`) still bind.
 - **Design text on held mods:** held mods are not deprecated and will return. Where a hold allows design passes (`mod_owner_hold.py allow-design`), helpers may write design text (while builds, tests, and live runs stay held) by launching with `--env RM_CONTROL_WORK=design` or `--read-only` (`design/specs/2026-12-01-stages-are-report-cards/boundary.md`, `a-design-pass-on-his-hold-leaves-a-text-run-alone`). Art follows §Art runs on its own schedule.
 - Scope: all mods held under `owner_holds.mods`.
