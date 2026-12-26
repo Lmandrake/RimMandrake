@@ -14,7 +14,7 @@ import xml.parsers.expat
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-TINT_OF = {"iconPath": "iconColor"}                 # a gene's icon has its own tint element; everything else: <color>
+TINT_OF = {"iconPath": "iconColor", "uiIconPath": "uiIconColor", "wornGraphicPath": None}     # everything else: <color>
 
 
 class Node:
@@ -66,7 +66,7 @@ def tree(data: bytes) -> Node:
 def white(tint: str) -> str:
     """White with the tint's own alpha: (40, 34, 30, 200) -> (255,255,255,200); 0-to-1 colours stay 0-to-1."""
     nums = re.findall(r"[\d.]+", tint)
-    one = "1" if any("." in n for n in nums[:3]) and all(float(n) <= 1 for n in nums[:3]) else "255"
+    one = "1" if nums and all(float(n) <= 1 for n in nums) else "255"      # the game's own rule, alpha included
     return "(" + ",".join([one] * 3 + nums[3:4]) + ")"
 
 
@@ -85,14 +85,14 @@ def repoint(data: bytes, defname: str, frm: str, to: str, tags: set, cls: str | 
                     continue
                 edits.append((el.inner, el.end, to.encode()))
                 add, tag = "", TINT_OF.get(el.tag, "color")
-                own, tint = el.up.child("graphicClass"), el.up.child(tag)
+                own, tint = el.up.child("graphicClass"), el.up.child(tag) if tag else None
                 if cls and own is not None:
                     edits.append((own.inner, own.end, cls.encode()))
-                elif cls:
+                elif cls and el.tag == "texPath":
                     add += f"<graphicClass>{cls}</graphicClass>"
                 if tint is not None:
                     edits.append((tint.inner, tint.end, white(tint.text).encode()))
-                elif inherited_tint:
+                elif inherited_tint and tag and el.tag != "uiIconPath":
                     add += f"<{tag}>(255,255,255)</{tag}>"
                 if add:
                     after = data.index(b">", el.end) + 1

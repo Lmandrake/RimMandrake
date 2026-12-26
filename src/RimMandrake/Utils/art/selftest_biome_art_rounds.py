@@ -35,22 +35,34 @@ def check(cond, what, detail=""):
 def main() -> int:
     k = [TMP / "k1.json", TMP / "k2.json"]
     k[0].write_text(json.dumps({"verdicts": [dict(row="A", job="A_east", verdict="KEEP"), dict(row="A", job="A_south", verdict="REDO"),
-                                             dict(row="B", job="B", verdict="REDO"), dict(row="C", job="C", verdict="KEEP")]}))
+                                             dict(row="B", job="B", verdict="REDO"), dict(row="C", job="C", verdict="KEEP"),
+                                             dict(row="D", job="D", verdict="REDO"), dict(row="D", job="D", verdict="KEEP")]}))
     k[1].write_text(json.dumps({"verdicts": [dict(row="B", job="B", verdict="KEEP")]}))
     with contextlib.redirect_stdout(io.StringIO()):
         R.main(["kept", "--verdict", str(k[0]), str(k[1]), "--out", str(TMP / "kept.json")])
     got = json.loads((TMP / "kept.json").read_text())
-    check(got == ["B", "C"], "a row is kept whole or not at all, by the last look", got)
+    check(got == ["B", "C", "D"], "a row is kept whole or not at all, by the last look", got)
     got = R.answers('[{"n":1,"verdict":"KEEP"},{"n":2,"verdict":"REDO"},{"n":3,"verdict":"fine"},{"n":9,"verdict":"KEEP"}]', 3)
     check(sorted(got) == [1] and R.answers("no array", 2) == {}, "an incomplete answer leaves its row unjudged", got)
+    pic = {}
+    for n in ("fresh", "stored", "both"):
+        pic[n] = TMP / f"{n}_store.png"
+        pic[n].write_bytes(b"s")
+        if n != "stored":
+            (TMP / "artpipe/_artsrc" / n).mkdir(parents=True)
+            (TMP / "artpipe/_artsrc" / n / f"{n}.png").write_bytes(b"a")
+    keep, R.BA.stored_renders = R.BA.stored_renders, lambda idx: {n: pic[n] for n in ("stored", "both")}
+    got = {n: p.read_bytes() for n, p in R.pictures(None).items()}
+    R.BA.stored_renders = keep
+    check(got == {"fresh": b"a", "stored": b"s", "both": b"a"}, "a drawing in the queue's own folder wins over its stored copy", got)
     for st in ("pending", "active", "done", "failed", "_artsrc"):
-        (TMP / "artpipe" / st).mkdir(parents=True)
+        (TMP / "artpipe" / st).mkdir(parents=True, exist_ok=True)
     rows = [{"id": f"dregen_RM_{n}_v1", "kind": "item", "prompt": n} for n in ("Seam", "Wrong", "Fine")]
     for r in rows:
         (TMP / "artpipe/done" / f"{r['id']}.json").write_text("{}")
         (TMP / "artpipe/_artsrc" / r["id"]).mkdir()
         (TMP / "artpipe/_artsrc" / r["id"] / f"{r['id']}.png").write_bytes(b"x")
-    say = lambda **kw: json.dumps({"verdicts": [dict(row=f"dregen_RM_{n}_v1", verdict=v, redo_brief="Draw it wet.")
+    say = lambda **kw: json.dumps({"verdicts": [dict(row=f"dregen_RM_{n}_v1", job=f"dregen_RM_{n}_v1", verdict=v, redo_brief="Draw it wet.")
                                                 for n, v in kw.items()]})
     a, b, jobs, out = (TMP / n for n in ("a.json", "b.json", "jobs.json", "out.json"))
     a.write_text(say(Seam="REDO", Wrong="REDO", Fine="KEEP"))

@@ -75,7 +75,9 @@ def pictures(idx) -> dict:
     """job id -> its picture: _artsrc first, else the art store."""
     out = {j: p for j, p in BA.stored_renders(idx).items() if p.is_file()}
     for d in (BA.ART / "_artsrc").iterdir():
-        out.setdefault(d.name, d / f"{d.name}.png")
+        p = d / f"{d.name}.png"
+        if p.is_file():
+            out[d.name] = p
     return out
 
 
@@ -244,8 +246,8 @@ def latest(files: list[Path]) -> dict:
     for p in files:
         rec = {}
         for v in json.loads(p.read_text())["verdicts"]:
-            rec.setdefault(v["row"], []).append(v)
-        out.update(rec)
+            rec.setdefault(v["row"], {})[v["job"]] = v              # a drawing judged twice in one file: the later look
+        out.update({row: list(js.values()) for row, js in rec.items()})
     return out
 
 

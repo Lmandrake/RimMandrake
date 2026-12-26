@@ -102,6 +102,19 @@ def check_repoint_drops_the_borrowed_tint():
           "a tint inherited from a parent def is overridden in the def", c)
 
 
+def check_repoint_keeps_to_the_graphic():
+    """The game reads a colour as 0-to-1 only when no channel is over 1, alpha too; and a class or a tint belongs beside
+    texPath, never in the def itself or in <apparel>, which have no such field."""
+    whites = [BA.RS.white(c) for c in ("(0, 0, 0, 0.5)", "RGBA(1, 0, 0, 1)", "(0.2,0.3,0.4)", "(40,34,30,200)")]
+    check(whites == ["(1,1,1,0.5)", "(1,1,1,1)", "(1,1,1)", "(255,255,255,200)"], "white keeps the tint's own scale", whites)
+    src = ("<Defs><ThingDef><defName>RM_A</defName><uiIconPath>A</uiIconPath><uiIconColor>(9,9,9)</uiIconColor>"
+           "<graphicData><texPath>A</texPath></graphicData><apparel><wornGraphicPath>A</wornGraphicPath></apparel></ThingDef></Defs>")
+    out = BA.repoint_text(src, {"kind": "external", "def": "RM_A", "from": "A", "to": "B", "cls": "Graphic_Single", "tint": True})
+    check(out == src.replace(">A<", ">B<").replace("(9,9,9)", "(255,255,255)").replace(
+        "</texPath>", "</texPath><graphicClass>Graphic_Single</graphicClass><color>(255,255,255)</color>"),
+        "class and tint go in beside texPath only", out)
+
+
 def check_one_picture_for_a_shared_slot():
     """One drawing with no facing is installable wherever the game draws one picture: a terrain, an icon, an inherited
     Graphic_Single, and as the only file of a stack or cluster folder. A Graphic_Multi still needs its facings."""
@@ -212,6 +225,7 @@ def check_pruned_picture_is_read_from_the_store():
 def main() -> int:
     check_external_repoint()
     check_repoint_drops_the_borrowed_tint()
+    check_repoint_keeps_to_the_graphic()
     check_one_picture_for_a_shared_slot()
     check_ground_tile_is_healed_before_it_is_judged_or_installed()
     check_judged_install()
