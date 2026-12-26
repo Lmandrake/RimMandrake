@@ -206,7 +206,7 @@
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/Dessicated_RUT_BurnerAscendant</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -218,7 +218,7 @@
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/Dessicated_RUT_BurnerAscendant</texPath>
           <drawSize>1.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -230,7 +230,7 @@
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RUT_BurnerAscendant/Dessicated_RUT_BurnerAscendant</texPath>
           <drawSize>1.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>

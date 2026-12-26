@@ -18,7 +18,6 @@
     extension) and this gene is the Biotech-side one.
 
     Biotech-only by MayRequire: GeneDef does not exist without it.
-    iconPath reuses a vanilla gene icon — §7's art bill is OWED.
   -->
 
   <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
@@ -26,7 +25,7 @@
     <label>slime-blind</label>
     <labelShortAdj>slime-blind</labelShortAdj>
     <description>Carriers cannot be read. Whatever the gelatinous body uses to recognise tissue as a filing candidate finds nothing here to hold onto — the film settles, fails to bind, and slides off. They can wade the currents all day and walk home dry.\n\nIt costs. The same modified surface chemistry that refuses the slime refuses a good deal of ordinary biology as well, and the carrier burns through food keeping it running.</description>
-    <iconPath>UI/Icons/Genes/Gene_TotalToxicityResistance</iconPath>
+    <iconPath>UI/Icons/Genes/RM_Gene_SlimeResistance</iconPath>
     <displayCategory>ResistanceAndWeakness</displayCategory>
     <displayOrderInCategory>80</displayOrderInCategory>
     <customEffectDescriptions>

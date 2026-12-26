@@ -19,10 +19,9 @@
     <label>clouded piinnok lens</label>
     <description>A small dome of glass-clear flesh gone milky, now that nothing looks out of it. It is still faintly warm. There is barely a mouthful on it, and nobody who has eaten one recommends it. Fine glass grains are left where the lens was.</description>
     <graphicData>
-      <texPath>Things/Pawn/Animal/HermitCrab/Dessicated_HermitCrabA</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Pawn/Animal/RM_Piinnok/Dessicated_RM_Piinnok_east</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.4</drawSize>
-      <color>(220,225,230)</color>
     </graphicData>
     <rotatable>false</rotatable>
     <socialPropernessMatters>true</socialPropernessMatters>

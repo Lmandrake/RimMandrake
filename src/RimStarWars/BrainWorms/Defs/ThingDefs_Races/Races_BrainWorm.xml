@@ -103,7 +103,7 @@
           <drawSize>0.55</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megascarab/Dessicated_Megascarab</texPath>
+          <texPath>Things/Pawn/Animal/RSW_BrainWorm/Dessicated_RSW_BrainWorm</texPath>
           <drawSize>0.55</drawSize>
         </dessicatedBodyGraphicData>
       </li>

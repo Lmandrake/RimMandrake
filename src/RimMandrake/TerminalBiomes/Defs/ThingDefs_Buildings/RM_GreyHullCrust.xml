@@ -10,8 +10,6 @@
                        plating, it never walls a corridor). Chipped by
                        RM_WorkGiver_ChipHullSalt (Mining) for RM_RawSalt — "the sea pays
                        you for evicting it". Counted by the launch gate.
-  PLACEHOLDER ART: vanilla stone chunk and ash cluster tinted salt-white, until
-  crust art lands (white, cauliflower-textured, marred — never perfect).
 -->
 <Defs>
 
@@ -71,8 +69,8 @@
     <graphicData>
       <graphicClass>Graphic_Cluster</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/Ash</texPath>
-      <color>(240,244,242,230)</color>
+      <texPath>Things/Filth/RM_Filth_HullRime</texPath>
+      <color>(255,255,255,230)</color>
       <drawSize>2</drawSize>
     </graphicData>
     <statBases>

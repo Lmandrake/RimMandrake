@@ -1,0 +1,173 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (eleventh)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "dregen_RM_BrewingVessel_FermentingBarrel_v2_east",
+   "row": "dregen_RM_BrewingVessel_FermentingBarrel_v2",
+   "picture": "RM_BrewingVessel",
+   "sha256": "a13aa8c4bad18261801e2f4f4bf8340d3f2ac5cd86a2a6c92d833ee6699fea0e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly high three-quarter views of a wide mottled fungal-leather brewing vat on a low lashed wooden frame filled with dark purplish-red bubbling brew, with the laced seam facing front in south, turned right in east, and hidden in north.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_BrewingVessel_FermentingBarrel_v2_south",
+   "row": "dregen_RM_BrewingVessel_FermentingBarrel_v2",
+   "picture": "RM_BrewingVessel",
+   "sha256": "662a0cbf1aa8a9908183f47c2a9bf1f55d598adb9b6b40754cbf35cb8353f639",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly high three-quarter views of a wide mottled fungal-leather brewing vat on a low lashed wooden frame filled with dark purplish-red bubbling brew, with the laced seam facing front in south, turned right in east, and hidden in north.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_BrewingVessel_FermentingBarrel_v2_north",
+   "row": "dregen_RM_BrewingVessel_FermentingBarrel_v2",
+   "picture": "RM_BrewingVessel",
+   "sha256": "412db7fc738cdeba68c02b077ce0694e276e42b69c767daa0640725c94c70d99",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Three consistent painterly high three-quarter views of a wide mottled fungal-leather brewing vat on a low lashed wooden frame filled with dark purplish-red bubbling brew, with the laced seam facing front in south, turned right in east, and hidden in north.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_HeatedSuitCharger_Battery_v2_east",
+   "row": "dregen_RM_HeatedSuitCharger_Battery_v2",
+   "picture": "RM_HeatedSuitCharger",
+   "sha256": "94f57f830ec24ce204b5eef5508bddaf2ca45fd859076245d963d98e820259ee",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three views of an empty U-shaped grey metal charging rack with a hose, brass fittings, and green indicator light, where the north view is noticeably shorter and smaller than the south view, and the south and north views have thick drawn black outlines that the east view lacks.",
+   "redo_brief": "Draw all three views of the empty metal charging rack at the same size, arm length, and proportions, all finished with clean painted grey bevel edges like the east view.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_HeatedSuitCharger_Battery_v2_south",
+   "row": "dregen_RM_HeatedSuitCharger_Battery_v2",
+   "picture": "RM_HeatedSuitCharger",
+   "sha256": "6599139deedbf36e28aff7634f7bbd94f97401a45c5ca76268d26654bf922108",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three views of an empty U-shaped grey metal charging rack with a hose, brass fittings, and green indicator light, where the north view is noticeably shorter and smaller than the south view, and the south and north views have thick drawn black outlines that the east view lacks.",
+   "redo_brief": "Draw all three views of the empty metal charging rack at the same size, arm length, and proportions, all finished with clean painted grey bevel edges like the east view.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_HeatedSuitCharger_Battery_v2_north",
+   "row": "dregen_RM_HeatedSuitCharger_Battery_v2",
+   "picture": "RM_HeatedSuitCharger",
+   "sha256": "09e225975a5ff3b6edbcfb58dbe5dd7e061bf5424e2def477d2be0bbdec41a4b",
+   "verdict": "REDO",
+   "violated": "C2",
+   "seen": "Three views of an empty U-shaped grey metal charging rack with a hose, brass fittings, and green indicator light, where the north view is noticeably shorter and smaller than the south view, and the south and north views have thick drawn black outlines that the east view lacks.",
+   "redo_brief": "Draw all three views of the empty metal charging rack at the same size, arm length, and proportions, all finished with clean painted grey bevel edges like the east view.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MycoticCollector_Refinery_v2_east",
+   "row": "dregen_RM_MycoticCollector_Refinery_v2",
+   "picture": "RM_MycoticCollector",
+   "sha256": "967991e1b8d6043ff63136672278d3dd88271f78ad456a0e9bc94a16d3b002f0",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a mechanical spore collector with a flared mesh intake funnel, turbine housing, vented control box, and cylindrical tank, where the east view is surrounded by a visible hazy beige rectangular halo against the background.",
+   "redo_brief": "Draw the east view of the mycotic collector cleanly isolated on a fully empty transparent background with crisp painted edges matching the south and north views.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MycoticCollector_Refinery_v2_south",
+   "row": "dregen_RM_MycoticCollector_Refinery_v2",
+   "picture": "RM_MycoticCollector",
+   "sha256": "d7fb5a8d1e1970cc479a52eb503ff62d64afdd639897b1da31e6b92907984ae0",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a mechanical spore collector with a flared mesh intake funnel, turbine housing, vented control box, and cylindrical tank, where the east view is surrounded by a visible hazy beige rectangular halo against the background.",
+   "redo_brief": "Draw the east view of the mycotic collector cleanly isolated on a fully empty transparent background with crisp painted edges matching the south and north views.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MycoticCollector_Refinery_v2_north",
+   "row": "dregen_RM_MycoticCollector_Refinery_v2",
+   "picture": "RM_MycoticCollector",
+   "sha256": "e751c6a531cc813027d72c5c622f6aa90dbb26da95bbdaf20256434ae01f8fb3",
+   "verdict": "REDO",
+   "violated": "D4",
+   "seen": "Three views of a mechanical spore collector with a flared mesh intake funnel, turbine housing, vented control box, and cylindrical tank, where the east view is surrounded by a visible hazy beige rectangular halo against the background.",
+   "redo_brief": "Draw the east view of the mycotic collector cleanly isolated on a fully empty transparent background with crisp painted edges matching the south and north views.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_BlastSpore_BoomSporeB_v2",
+   "row": "dregen_RM_BlastSpore_BoomSporeB_v2",
+   "picture": "RM_BlastSpore",
+   "sha256": "a3ebbeb105509f9dbd43a67a6398b7df0e0b0abea69ebcc5d3479435d5238f06",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly small loose pile of three lumpy cream-and-ochre blast spore sacs with deep dark crater-like pores and short narrow hollow brown stems that reads cleanly at both large and small sizes.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_BlastSpore_BoomSporeC_v2",
+   "row": "dregen_RM_BlastSpore_BoomSporeC_v2",
+   "picture": "RM_BlastSpore",
+   "sha256": "a2df544429a0b36ee7a5ca897260acc5d3d5182ec291c6b649fe29359e3f0ccc",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly full heap of seven lumpy cream-and-ochre blast spore sacs with deep dark crater-like pores and short narrow hollow brown stems, cleanly isolated and clearly readable at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MedicineFungal_HealingMorelB_v2",
+   "row": "dregen_RM_MedicineFungal_HealingMorelB_v2",
+   "picture": "RM_MedicineFungal",
+   "sha256": "e5410292343ebf0fbe12ef243cd1172bef91b2acd16c647bd593c2a387fd3c75",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly small loose pile of three beige cloth-wrapped medicine packs, each marked with a red cross on the front and holding two corked dark-teal bottles beside a golden-brown morel mushroom, cleanly readable at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MedicineFungal_HealingMorelC_v2",
+   "row": "dregen_RM_MedicineFungal_HealingMorelC_v2",
+   "picture": "RM_MedicineFungal",
+   "sha256": "4cf5feef743c474d1f58029d12cd99f310ad67dea040a14e948a0e8ad1fce0c4",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly pyramid heap of six beige cloth-wrapped medicine packs, each painted with a red cross and holding two corked dark-teal bottles and a golden-brown morel mushroom, cleanly isolated and readable at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_ThozzikStinger_HornetStingerb_v2",
+   "row": "dregen_RM_ThozzikStinger_HornetStingerb_v2",
+   "picture": "RM_ThozzikStinger",
+   "sha256": "50b13d068bfd4fcc4fa27528aba2ac509e8737e71bbfa728b1192a682daebdf2",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A cleanly isolated loose pile of three dark brown barbed stingers with ochre collar bands and segmented bases in a painterly style that reads crisply at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_Gene_SlimeResistance_GeneTotalToxicityResistance_v3",
+   "row": "dregen_RM_Gene_SlimeResistance_GeneTotalToxicityResistance_v3",
+   "picture": "RM_Gene_SlimeResistance",
+   "sha256": "ad929d8b0523092cfa71666c72e7713bd845a4e23528cb4abffbf058c5e7ac06",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A self-contained painterly open hand wholly inside the frame with glossy translucent green slime sliding and dripping cleanly off its right edge, readable clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}

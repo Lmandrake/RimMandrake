@@ -15,10 +15,6 @@
 
     Cleanliness -4 and no CompAffectedByFacilities: this is a hot open vat of
     living fungal tissue, not a lab, and no tool cabinet speeds it up.
-
-    ART OWED: texPath/uiIconPath are PLACEHOLDERS — vanilla's brewery sheet
-    tinted toward the kit's pale-violet palette. A bespoke vat sprite is
-    owed to the art pipeline.
   -->
   <ThingDef ParentName="BenchBase">
     <defName>RM_BrewingVessel</defName>
@@ -26,10 +22,9 @@
     <description>A wide fungal-leather vat on a low frame, built to be assembled where the ingredients grow. Everything the Rot gives up that is worth having is still alive when it is cut, and stops being worth having within a couple of days — so the vessel goes to the grove, not the other way round. The brew is drunk standing beside it.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/FermentingBarrel</texPath>
+      <texPath>Things/Building/RM_BrewingVessel/RM_BrewingVessel</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1.9,1.9)</drawSize>
-      <color>(190, 170, 205)</color>
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>

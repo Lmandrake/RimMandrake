@@ -13,7 +13,7 @@
     <label>tar-sealing vat</label>
     <description>A vat of bitumen kept hot over a firebox. Jars of meat, fish, eggs or produce are dipped and plugged with tar; the seal keeps them until it is broken, and in about thirty days the food turns to smoky, mineral pitch-aged food that good cooks prize. Hot tar is dangerous: an unskilled cook ruins some of what they seal.</description>
     <graphicData>
-      <texPath>Things/Building/Misc/ToolCabinet</texPath>
+      <texPath>Things/Building/Misc/RM_TarSealingVat/RM_TarSealingVat</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2,1)</drawSize>
     </graphicData>

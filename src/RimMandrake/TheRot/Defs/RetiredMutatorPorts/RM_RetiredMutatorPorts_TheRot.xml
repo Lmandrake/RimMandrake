@@ -6,7 +6,7 @@
      Mapping, per-row notes and what could not be reproduced: design/RimMandrake/retired_mutators_port_2026-10-19.md.
      Classes named RimMandrake.EnvironmentalHazards.* live in EnvironmentalHazards/Source/RM_WorldMutatorPorts.cs.
      The Ash'karr RUT_ biomes these tiles sit on are added to the whitelists from the Utinni layer
-     (UtinniPatches/Patches/RUT_RetiredMutatorPorts_Biomes.xml). PLACEHOLDER ART: any graphic here is vanilla. -->
+     (UtinniPatches/Patches/RUT_RetiredMutatorPorts_Biomes.xml). -->
 <Defs>
 
   <!-- AB_MoldyEnvironment: a permanent condition plus a -10 mood while under open sky. -->
@@ -66,10 +66,9 @@
     <description>A powered filter that pulls edible micro-fungi straight out of the air and presses them into raw fungus. It only works where such spores drift on the wind: a tile with edible airborne micro-fungi.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/Refinery</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/RM_MycoticCollector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
-      <color>(200,215,170)</color>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>

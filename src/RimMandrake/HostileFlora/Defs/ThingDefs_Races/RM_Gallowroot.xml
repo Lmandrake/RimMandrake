@@ -21,12 +21,7 @@
      scoped to whoever hurt it) rather than vanilla's own fight-back roll, so
      the reaction mechanism is the only thing making it fight at all — a
      direct, honest demonstration of the mechanism rather than two
-     independent aggression paths fighting each other.
-
-     Placeholder texPath: vanilla Tortoise sheet, tinted dark green-brown —
-     the same placeholder-reuse move RM_Gelatid already makes in
-     mandrake.rm.gelatinousslime for "a creature that needs to read as not-
-     quite-animal and has no bespoke art yet." Real art is owed. -->
+     independent aggression paths fighting each other. -->
 <Defs>
 
   <ThingDef ParentName="AnimalThingBase">
@@ -139,34 +134,34 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/RM_Gallowroot</texPath>
           <drawSize>0.8</drawSize>
-          <color>(64,84,42)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/Dessicated_RM_Gallowroot</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/RM_Gallowroot</texPath>
           <drawSize>1.0</drawSize>
-          <color>(64,84,42)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/Dessicated_RM_Gallowroot</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/RM_Gallowroot</texPath>
           <drawSize>1.2</drawSize>
-          <color>(64,84,42)</color>
+          <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gallowroot/Dessicated_RM_Gallowroot</texPath>
           <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>

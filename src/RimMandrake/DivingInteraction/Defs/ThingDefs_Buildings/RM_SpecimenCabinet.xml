@@ -13,9 +13,9 @@
     <description>A glazed shelf for the finds worth keeping: the corpse of a creature nobody has seen before, a stone of an unknown kind. Each different kind on display adds to its beauty, and a colony with a collection to look at is a little happier for it. The Brine Elders pay for novelty; the cabinet is for those who would rather keep it.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
-      <texPath>Things/Building/Furniture/Shelf</texPath>
+      <texPath>Things/Building/RM_SpecimenCabinet/RM_SpecimenCabinet</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,2)</drawSize>
+      <drawSize>(3,3)</drawSize>
     </graphicData>
     <size>(2,1)</size>
     <altitudeLayer>Building</altitudeLayer>

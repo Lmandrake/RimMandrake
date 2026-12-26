@@ -22,11 +22,6 @@
     RM_DeepSand (mandrake.rm.flowworks); the filter-feed extension (ships in mandrake.rm.biomes, where
     CreatureBehaviors and Stillsand are composed).
 
-  🔴 ART PLACEHOLDER: no piinnok art exists (artpipe_state.py find piinnok: 0 hits of 20,592, sanity
-  probe hawkbat found; 2026-10-06). These are vanilla Odyssey hermit-crab textures (every DLC is
-  assumed present), the closest vanilla still/moving pair. Owed, one artpipe job: the peek pose (lens
-  dome + sand rim, iris direction readable N/E/S), the whole-body move sprite, dessicated.
-
   Numbers marked PROVISIONAL are invented for this build; design §7 fixed only bodySize ~0.15,
   group 2-4, flinch 6.
 -->
@@ -143,7 +138,7 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
           <drawSize>0.3</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/Dessicated_HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/Dessicated_RM_Piinnok</texPath>
           <drawSize>0.3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -157,7 +152,7 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
           <drawSize>0.38</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/Dessicated_HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/Dessicated_RM_Piinnok</texPath>
           <drawSize>0.38</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -171,7 +166,7 @@ A piinnok lives only in deep sand and will not stay anywhere else. Nothing can a
           <drawSize>0.45</drawSize>
         </stationaryGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/HermitCrab/Dessicated_HermitCrabA</texPath>
+          <texPath>Things/Pawn/Animal/RM_Piinnok/Dessicated_RM_Piinnok</texPath>
           <drawSize>0.45</drawSize>
         </dessicatedBodyGraphicData>
       </li>

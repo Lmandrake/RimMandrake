@@ -109,9 +109,9 @@
       <li>MeatRaw</li>
     </thingCategories>
     <graphicData>
-      <texPath>Things/Item/Resource/MeatFoodRaw/Meat_Small</texPath>
+      <texPath>Things/Item/Resource/MeatFoodRaw/RM_HulduFat</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(230, 200, 140)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <tickerType>Rare</tickerType>
     <statBases>

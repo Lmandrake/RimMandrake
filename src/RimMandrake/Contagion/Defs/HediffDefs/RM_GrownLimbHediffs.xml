@@ -200,7 +200,7 @@
     Bellows (Lung). Same shape as the limbs above. Stage fields verified
     against decompiled HediffStage (restFallFactor, totalBleedFactor,
     hungerRateFactorOffset, painOffset). Abilities: RM_GrownLimbAbilities.xml.
-    Art: Caudal Spring and Bellows use directional textures. Eyeburst uses the bionic-eye wound texture.
+    Art: Caudal Spring and Bellows use directional textures. Eyeburst has its own eye overlay.
   -->
 
   <HediffDef ParentName="AddedMutationBase">
@@ -223,10 +223,9 @@
     <renderNodeProperties>
       <li Class="PawnRenderNodeProperties_Eye">
         <workerClass>PawnRenderNodeWorker_HediffEye</workerClass>
-        <texPath>Things/Pawn/Wounds/BionicEye</texPath>
+        <texPath>Things/Pawn/Wounds/RM_Eyeburst</texPath>
         <parentTagDef>Head</parentTagDef>
         <drawSize>0.3</drawSize>
-        <color>(0.85, 0.45, 0.6)</color>
         <drawData>
           <defaultData>
             <layer>56</layer>

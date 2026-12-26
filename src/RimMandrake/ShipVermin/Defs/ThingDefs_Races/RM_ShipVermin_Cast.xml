@@ -24,7 +24,7 @@
       wildBiomes belong to those canon species and are not ShipVermin's mechanics.
     - RM_Fethrik carries no leather (the canon mite's RSW_InsectChitin has no vanilla twin).
 
-  ART: rattagh, gorrud and fethrik have their own pictures. PLACEHOLDER: the skivvik (vanilla Sparrow, tinted).
+  ART: every creature here has its own pictures.
 -->
 <Defs>
 
@@ -154,23 +154,22 @@
         <label>skivvik spawnling</label>
         <labelPlural>skivvik spawnlings</labelPlural>
         <bodyGraphicData>
-          <!-- PLACEHOLDER: vanilla sparrow, tinted. Art owed. -->
-          <texPath>Things/Pawn/Animal/Sparrow/Sparrow</texPath>
-          <color>(92,70,78)</color>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/RM_Skivvik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Sparrow/Sparrow</texPath>
-          <color>(92,70,78)</color>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/RM_Skivvik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/Sparrow/Sparrow</texPath>
-          <color>(92,70,78)</color>
+          <texPath>Things/Pawn/Animal/RM_Skivvik/RM_Skivvik</texPath>
+          <color>(255,255,255)</color>
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
       </li>
@@ -479,7 +478,6 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <!-- PLACEHOLDER: vanilla boomrat, tinted. Art owed. -->
           <texPath>Things/Pawn/Animal/RM_Gorrud/RM_Gorrud</texPath>
           <color>(255,255,255)</color>
           <shaderType>CutoutComplex</shaderType>
@@ -600,7 +598,6 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <!-- PLACEHOLDER: vanilla megascarab, tinted. Art owed. -->
           <texPath>Things/Pawn/Animal/RM_Fethrik/RM_Fethrik</texPath>
           <color>(255,255,255)</color>
           <drawSize>1.2</drawSize>

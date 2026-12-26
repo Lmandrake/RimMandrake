@@ -9,9 +9,6 @@
   (RM_VeilFallIncoming/RM_VeilPane, this same commit). ParentName="BaseFilth"
   — same vanilla shape as Filth_Ash. Short disappearsInDays: this is ambient
   dressing, not a buildup mechanic to manage.
-
-  PLACEHOLDER ART: Things/Filth/Ash (vanilla, confirmed present), tinted
-  waveglass blue-green.
   ============================================================================
 -->
 <Defs>
@@ -33,8 +30,8 @@
     <graphicData>
       <graphicClass>Graphic_Cluster</graphicClass>
       <shaderType>Transparent</shaderType>
-      <texPath>Things/Filth/Ash</texPath>
-      <color>(150,215,198,220)</color>
+      <texPath>Things/Filth/RM_Filth_VeilFlakes</texPath>
+      <color>(255,255,255,220)</color>
       <drawSize>3</drawSize>
     </graphicData>
     <statBases>

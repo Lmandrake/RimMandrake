@@ -1,0 +1,41 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (singles)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "dregen_RM_SpecimenCabinet_Shelf_v2_north",
+   "row": "dregen_RM_SpecimenCabinet_Shelf_v2",
+   "picture": "RM_SpecimenCabinet",
+   "sha256": "29238ec7f19264140f41104d253ae02ba2d851faed58179ae33b3178b0062f7f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Two consistent painterly views of a dark-wood and brass-cornered two-tier glazed specimen cabinet displaying a beaked four-legged skeleton in the upper case and a rough green mineral stone on a small stand in the lower shelf, shown in matching long north and short east orientations that read clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_SpecimenCabinet_Shelf_v2_east",
+   "row": "dregen_RM_SpecimenCabinet_Shelf_v2",
+   "picture": "RM_SpecimenCabinet",
+   "sha256": "da13ffa7a4bf1573229cca9792cd8d09acbf50a0afd58ffd83723db37fcbbdde",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "Two consistent painterly views of a dark-wood and brass-cornered two-tier glazed specimen cabinet displaying a beaked four-legged skeleton in the upper case and a rough green mineral stone on a small stand in the lower shelf, shown in matching long north and short east orientations that read clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "dregen_RM_MycoticCollector_Refinery_v2_south",
+   "row": "dregen_RM_MycoticCollector_Refinery_v2_south",
+   "picture": "RM_MycoticCollector",
+   "sha256": "d7fb5a8d1e1970cc479a52eb503ff62d64afdd639897b1da31e6b92907984ae0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A single RimWorld-style mycotic collector seen from a high three-quarter view above on a clean transparent background, with painterly muted shading, restrained edges, and clearly readable shapes comprising a wide mold-stained mesh intake funnel, ribbed turbine, dark pipes, and top cylindrical tank.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high (picture_judge.py asked on this one view: the building never turns; biome_art_eleventh.json refused only the east view of the set)"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (charger)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RM_HeatedSuitCharger_v1",
+   "row": "own_RM_HeatedSuitCharger_v1",
+   "picture": "RM_HeatedSuitCharger",
+   "sha256": "6b6e878ffaedb449e9082206f145ad43ae5ce60c198607a712cb046e0d029063",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A tall, narrow weathered grey steel charging rack in high three-quarter view with chamfered edges, faded ochre stripes on the uprights, an unlit dark indicator lamp on the upper right header, and a dark empty bay holding a single coiled black hose with a brass socket.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}
