@@ -1043,6 +1043,23 @@ def _route_mark_for(marks, machine, provider, account=None):
     return C.route_down_mark(machine, prov_key, account, marks=marks)
 
 
+def _harness_route_mark(marks, machine, provider):
+    """-> a harness-wide down mark (`missing_program` or `canary_failed`) on `(machine, provider)` regardless of account."""
+    if not marks:
+        return None
+    prov_key = str(provider or "").strip().lower()
+    if prov_key not in ("agy", "gemini", "codex", "claude"):
+        return None
+    import control as C
+    h = C.normalize_harness(prov_key)
+    mach = C._machine_id(str(machine or "").strip())
+    for m in marks:
+        if (m.get("state") == "down" and C._machine_id(m.get("machine")) == mach
+                and m.get("harness") == h and m.get("reason_kind") in ("missing_program", "canary_failed")):
+            return m
+    return None
+
+
 NEED_RANK = {"offline": 0, "bridge": 1, "deploy": 2, "game-up": 3}
 
 
@@ -1687,11 +1704,15 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
             waits = []
             for name in destinations:
                 host = machines.get(name) or {}
-                account = host.get("live_account")
-                cmark = _route_mark_for(marks, name, "Claude", account)
-                quota = accounts.get(account) or {}
+                harness_mark = _harness_route_mark(marks, name, "Claude")
+                if harness_mark:
+                    waits.append(f"{_shown(name)}: {harness_mark['cause']}")
+                    continue
+                live_account = host.get("live_account")
+                quota = accounts.get(live_account) or {}
                 builders = _look_builder_units(offer, snapshot, name)
                 account, own, w = _model_account(name, host, accounts, p["model"], marks)
+                cmark = _route_mark_for(marks, name, "Claude", account) if account else None
                 w = w or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                 if w is None:
                     route.update(machine=name, provider="Claude", account=account,
@@ -1977,14 +1998,18 @@ def _route_offer_core(offer, snapshot, marks=None, reservations=None):
                             claude_detail_waits.append(_load_wait_text(name, host) if host.get("load_open") is False
                                                        else f"{_shown(name)}: machine load reading is unreadable")
                             continue
-                    account = host.get("live_account")
-                    cmark = _route_mark_for(marks, name, "Claude", account)
+                    harness_mark = _harness_route_mark(marks, name, "Claude")
+                    if harness_mark:
+                        claude_mark_waits.append(f"{_shown(name)}: {harness_mark['cause']}")
+                        continue
+                    live_account = host.get("live_account")
+                    quota = accounts.get(live_account) or {}
+                    builders = _look_builder_units(offer, snapshot, name)
+                    account, own, cwait = _model_account(name, host, accounts, cl_model, marks)
+                    cmark = _route_mark_for(marks, name, "Claude", account) if account else None
                     if cmark:
                         claude_mark_waits.append(f"{_shown(name)}: {cmark['cause']}")
                         continue
-                    quota = accounts.get(account) or {}
-                    builders = _look_builder_units(offer, snapshot, name)
-                    account, own, cwait = _model_account(name, host, accounts, cl_model, marks)
                     cwait = cwait or _claude_wait_reason(name, host, quota, offer, cmark, builders)
                     if cwait is None:
                         route.update(machine=name, provider="Claude", account=account, model=cl_model, effort=cl_effort)

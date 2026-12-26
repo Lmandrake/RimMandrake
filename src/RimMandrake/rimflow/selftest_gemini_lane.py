@@ -1431,15 +1431,20 @@ def t_a_work_desktop_job_with_no_receipt_whose_ticket_closed_leaves_the_lane():
         codex_remote_read=lambda host, attempt: replies.get(
             attempt, {"alive": None, "why": "NOT READ: no receipt", "no_receipt": True}),
         ledger_state=states.get,
-        clear_alarm_fn=lambda subject, why, now=None, by=None: cleared.append(subject),
+        clear_alarm_fn=lambda subject, why, now=None, by=None: cleared.append((subject, why)),
         alarm_fn=lambda *a, **kw: None,
         routed_files=lambda iid, paths, take: returned.append((iid, list(paths), take)),
     )
     LD.tick(_cfg(), True, fx=fx, now=NOW + 60)
     cst = LD._read(state_path, {})["codex_lane"]
     assert set(cst["items"]) == {"WOPEN", "WBLIND", "WRUN"}, sorted(cst["items"])
+    assert cst["items"]["WRUN"]["state"] == "sent", cst["items"]["WRUN"]
+    assert cst["items"]["WOPEN"]["state"] == "unknown" and cst["items"]["WBLIND"]["state"] == "unknown", cst["items"]
     closed = ("WDONE", "WDROP", "WSUPER")
-    assert sorted(cleared) == [f"unknown_run:{iid}-aa" for iid in closed], cleared
+    cleared_by_subject = dict(cleared)
+    assert sorted(cleared_by_subject) == sorted([f"unknown_run:{iid}-aa" for iid in (*closed, "WRUN")]), cleared
+    assert all("never picked the job up" in cleared_by_subject[f"unknown_run:{iid}-aa"] for iid in closed), cleared
+    assert "sign of life" in cleared_by_subject["unknown_run:WRUN-aa"], cleared
     assert sorted(returned) == [(iid, [f"p/{iid}.py"], False) for iid in closed], returned
     rows = {r["item"]: r for r in cst.get("withdrawn", [])}
     assert set(rows) == set(closed) and all(states[iid] in rows[iid]["why"] for iid in closed), rows
