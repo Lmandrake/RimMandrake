@@ -77,7 +77,7 @@
         </whitelist>
       </triggerFlags>
       <texturePaths>
-        <li>RimMandrakeSW/Parts/Masks/Gand_Harness</li>
+        <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_KotOR2</li>
         <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_yuun</li>
       </texturePaths>
     </conditionalGraphics>
@@ -104,7 +104,7 @@
         </whitelist>
       </triggerFlags>
       <texturePaths>
-        <li>RimMandrakeSW/Parts/Masks/Gand_Harness</li>
+        <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_Zuckuss</li>
       </texturePaths>
     </conditionalGraphics>
   </BigAndSmall.GraphicSetDef>
@@ -115,7 +115,7 @@
     <descriptionHyperlinks>
       <HediffDef>RSW_hediff_ink</HediffDef>
     </descriptionHyperlinks>
-    <iconPath>RimMandrakeSW/Parts/Signs/Ink</iconPath>
+    <iconPath>RimMandrakeSW/SWX/UI/Icons/Ability_InkSpray</iconPath>
     <cooldownTicksRange>30000</cooldownTicksRange>
     <aiCanUse>true</aiCanUse>
     <ai_SearchAOEForTargets>true</ai_SearchAOEForTargets>
@@ -223,7 +223,7 @@
         <baseLayer>67</baseLayer>
         <conditionalGraphics>
           <texturePaths>
-            <li>RimMandrakeSW/Parts/Masks/Gand_Harness</li>
+            <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_KotOR2</li>
             <li>RimMandrakeSW/SWX/Pawn/HeadAttachments/gand/mask_yuun</li>
           </texturePaths>
           <altDefs>
@@ -482,7 +482,7 @@
       <RecipeDef>RSW_InstallHediff_keldormask</RecipeDef>
     </descriptionHyperlinks>
     <graphicData>
-      <texPath>RimMandrakeSW/Parts/Masks/KelDor_Item</texPath>
+      <texPath>RimMandrakeSW/SWX/Pawn/HeadAttachments/keldor/keldor_mask_item</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

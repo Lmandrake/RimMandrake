@@ -492,27 +492,6 @@ def main() -> int:
             got = R.spec(kind, [(n, 1) for n in names])
         check("only the set that the size gate refused counts as refused; the crash is named", got == ([(names[2], 1)], [(names[1], 1)])
               and names[0] in out.getvalue(), (got, out.getvalue()))
-        # one head that the size gate refused kept three good ones waiting, called a fault of the tool (2026-12-25)
-        kind = R.Kind("heads", "x.py", None, None, None, lambda: Path(td))
-        gate = "RSW_A__Head GATE FLAG (not judged; refile): HEAD_ENVELOPE north skull height vs south: 0.805 (limit 0.900)\n"
-        with patch.object(R, "_run_tool", return_value=(1, gate)), contextlib.redirect_stdout(io.StringIO()):
-            got = R.spec(kind, [("RSW_A__Head", 2), ("RSW_B__Head", 2)])
-        check("a head that the envelope gate refused is refused, not a fault of the tool", got == ([], [("RSW_A__Head", 2)]), got)
-    # the ruling sheet shows the views of a head at the size the game shows them: one stray speck made a front view half as big
-    with tempfile.TemporaryDirectory() as td:
-        from PIL import Image as Im, ImageDraw as Dr
-        ps = []
-        for f in D.FACINGS:
-            im = Im.new("RGBA", (512, 512))
-            Dr.Draw(im).ellipse((156, 156, 356, 356), fill=(255, 0, 0, 255))
-            if f == "south":
-                im.putpixel((0, 0), (255, 0, 0, 3))
-            ps.append(Path(td) / f"{f}.png")
-            im.save(ps[-1])
-        kind = R.Kind("heads", "x.py", None, None, lambda s, n: [], lambda: Path(td))
-        sheet = Im.open(R.ruling_sheet(kind, dict(tex="none"), [1], Path(td) / "o.png", {1: ps})).convert("RGB")
-        red = [sum(px[0] > 200 and px[1] < 60 for px in sheet.crop((60 + x * 360, 360, 60 + x * 360 + 360, 720)).getdata()) for x in range(3)]
-        check("the ruling sheet keeps the three views of a head at one scale", min(red) > 0 and max(red) - min(red) < 0.02 * max(red), red)
     odd = W.squared(np.ones((511, 512, 4), np.float32))
     check("a shipped picture that is a pixel off square is made square", odd.shape == (512, 512, 4), odd.shape)
 

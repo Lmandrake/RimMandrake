@@ -293,14 +293,12 @@
     <defName>RSW_RimMandrakeChagrian</defName>
     <label>Chagrian</label>
     <description>Chagrians are a sentian amphibious species of humanoids from the planet Champala. They are most notable for their blueish skin and thick sensory tentacles that grow either side of their head coming forward to rest on their chest and inner shoulders. Males differ from the females of the species in that they have large horns growing from their skull too.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Chagrian</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Chagrian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerChagrian</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_ChagrianHead</li>
       <li>RSW_statgene_metabolismcheat</li>
       <li>FireWeakness</li>
       <li>Libido_High</li>
@@ -311,6 +309,9 @@
       <li>Beard_NoBeardOnly</li>
       <li>Skin_Blue</li>
       <li>Outland_Skin_DeepAzure</li>
+      <li>Outland_Eye_Orange</li>
+      <li>Outland_Eye_LightBlue</li>
+      <li>RSW_ChagrianHorns</li>
       <li>Outland_Blood_Green</li>
       <li>Learning_Fast</li>
       <li>Outland_FamiliarScent</li>
@@ -384,16 +385,15 @@
     <defName>RSW_RimMandrakeDefel</defName>
     <label>Defel</label>
     <description>Defel, sometimes called Wraiths, are a sentient species whose dark fur absorbs light, letting them fade into near invisibility in dim conditions. Most known Defel work the underworld as mercenaries and fortune hunters, trading on a reputation nobody can quite see coming.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Defel</iconPath>
+    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon10</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <combatPowerFactor>0.6000000238418579</combatPowerFactor>
     <nameMaker>RSW_NamerDefel</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_FurOwnHead</li>
-      <li>RSW_DefelHead</li>
+      <li>RSW_Face_pointyteeth</li>
+      <li>RSW_Nose_Dog</li>
       <li>RSW_statgene_predator</li>
       <li>RSW_BodySizeGene_small</li>
       <li>BS_Diet_Carnivore</li>
@@ -404,10 +404,13 @@
       <li>Hair_DarkReddish</li>
       <li>Hair_MidBlack</li>
       <li>Hair_DarkBlack</li>
+      <li>Ears_Pointed</li>
+      <li>Eyes_Red</li>
       <li>StrongStomach</li>
       <li>RobustDigestion</li>
       <li>Nearsighted</li>
       <li>DarkVision</li>
+      <li>Furskin</li>
       <li>AptitudeStrong_Melee</li>
       <li>AptitudeTerrible_Medicine</li>
       <li>AptitudeTerrible_Intellectual</li>
@@ -418,14 +421,12 @@
     <defName>RSW_RimMandrakeDevaronian</defName>
     <label>Devaronian</label>
     <description>Devaronians are a sentient species from the planet Devaron. They exhibit great sexual dimorphisim, with the males being bald and having long horns, while the females have smooth plates where the horns would be and instead have a full head of hair.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Devaronian</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Devaronian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerDevaronian</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_DevaronianHead</li>
       <li>Mood_Pessimist</li>
       <li>MinTemp_SmallIncrease</li>
       <li>BS_Diet_Carnivore</li>
@@ -444,6 +445,7 @@
       <li>Outland_Skin_Red</li>
       <li>Outland_Skin_DeepOrange</li>
       <li>Skin_Orange</li>
+      <li>RSW_DevaronianHorns</li>
       <li>Outland_Blood_Black</li>
       <li>Outland_ThickSkin</li>
     </genes>
@@ -511,15 +513,13 @@
     <defName>RSW_RimMandrakeEwok</defName>
     <label>Ewok</label>
     <description>Ewoks are a small primitive species of furry bipeds from the forest moon of Endor, rarely found elsewhere. Despite their diminutive size, they are highly aggressive and capable predators.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Ewok</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Ewok</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerEwok</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_FurOwnHead</li>
-      <li>RSW_EwokHead</li>
+      <li>RSW_Eyes_Big</li>
       <li>RSW_statgene_predator</li>
       <li>RSW_BodySizeGene_smaller</li>
       <li>Turn_Gene_PruningAccelerated</li>
@@ -532,6 +532,7 @@
       <li>Turn_Gene_LowBeautyStandard</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
+      <li>Outland_Nose_Leathery</li>
       <li>Body_Standard</li>
       <li>Body_Hulk</li>
       <li>Hair_SnowWhite</li>
@@ -544,8 +545,10 @@
       <li>RSW_Hair_SlateRed</li>
       <li>Hair_DarkBlack</li>
       <li>Hair_Gray</li>
+      <li>Outland_Ears_Teddy</li>
       <li>DarkVision</li>
       <li>RSW_GS_Primitive</li>
+      <li>Furskin</li>
       <li>Outland_AcceleratedMaturation</li>
       <li>Outland_UnusualSpeech</li>
     </genes>
@@ -554,14 +557,13 @@
     <defName>RSW_RimMandrakeFalleen</defName>
     <label>Falleen</label>
     <description>The Falleen were a repto-mammalian sentient species who had a distinctive alien appearance. They were distinguished by their mottled greenskin, ridged skulls, and their long, black hair which they typically wore in ponytails. Falleen exuded powerful pheromones which they used to attract mates.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Falleen</iconPath>
+    <iconPath>UI/Icons/Xenotypes/Custom/CustomXenotypeIcon4</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerFalleen</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_FalleenHead</li>
+      <li>RSW_FacialRidges_bumpy</li>
       <li>RSW_statgene_metabolismcheat</li>
       <li>RSW_BodyAttachment_falleen</li>
       <li>RSW_butchergene_lizardskin</li>
@@ -622,16 +624,15 @@
     <defName>RSW_RimMandrakeGamorrean</defName>
     <label>Gamorrean</label>
     <description>A species of tall, strong bipeds, the Gamorreans had porcine traits,like an upturned, large-nostriled cartilaginous snout, jowls, and upturned tusks. Their hulking bodies were covered in green or rarely pink, thick and hairless skin.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gamorrean</iconPath>
+    <iconPath>UI/Icons/Xenotypes/Pigskin</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerGamorrean</nameMaker>
     <chanceToUseNameMaker>0</chanceToUseNameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>Hair_BaldOnly</li>
-      <li>RSW_GamorreanHead</li>
+      <li>RSW_Face_jowls</li>
+      <li>RSW_Face_tusks</li>
       <li>RSW_BodySizeGene_big</li>
       <li>WoundHealing_Slow</li>
       <li>Turn_Gene_HerdMentality</li>
@@ -639,9 +640,14 @@
       <li>Robust</li>
       <li>Beauty_VeryUgly</li>
       <li>Beard_NoBeardOnly</li>
+      <li>Brow_Heavy</li>
+      <li>Outland_BaldMale</li>
+      <li>Nose_Pig</li>
+      <li>Jaw_Heavy</li>
       <li>Body_Fat</li>
       <li>Skin_Green</li>
       <li>RSW_Skin_DarkGreen</li>
+      <li>Headbone_MiniHorns</li>
       <li>VoicePig</li>
       <li>StrongStomach</li>
       <li>RobustDigestion</li>
@@ -855,20 +861,21 @@
     <defName>RSW_RimMandrakeIridonian</defName>
     <label>Iridonian</label>
     <description>Iridonians are a subspecies of Zabrak from the planet Iridonia, besides having a crown of horns they are largely indistinguishable from humans.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Iridonian</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Iridonian</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerIridonian</nameMaker>
     <genes>
-      <li>Hair_BaldOnly</li>
-      <li>Ears_Human</li>
-      <li>RSW_IridonianHead</li>
+      <li>RSW_FacialRidges_iridonian</li>
+      <li>RSW_Headbone_zabrak</li>
       <li>Aggression_Aggressive</li>
       <li>MeleeDamage_Strong</li>
       <li>Turn_Gene_Duelist</li>
       <li>Outland_LowFertility</li>
+      <li>Hair_LongOnly</li>
       <li>Beard_NoBeardOnly</li>
+      <li>Outland_BaldMale</li>
       <li>Body_Standard</li>
       <li>Hair_Gray</li>
     </genes>
@@ -1802,15 +1809,13 @@
     <defName>RSW_RimMandrakeTogorian</defName>
     <label>Togorian</label>
     <description>Togirian were a sentient species of large, feline beings with digitgrade feet.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Togorian</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_Cathar</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_NamerTogorian</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_FurOwnHead</li>
-      <li>RSW_TogorianHead</li>
+      <li>RSW_Furskin_shortfur</li>
       <li>RSW_statgene_predator</li>
       <li>RSW_BodySizeGene_big</li>
       <li>Immunity_Strong</li>
@@ -1830,6 +1835,7 @@
       <li>Hair_MidBlack</li>
       <li>Hair_BrightRed</li>
       <li>Outland_HairColor_DarkOrange</li>
+      <li>Ears_Cat</li>
       <li>Hair_Grayless</li>
       <li>AptitudePoor_Shooting</li>
       <li>AptitudePoor_Social</li>
@@ -2041,19 +2047,20 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeWeequay</defName>
     <label>Weequay</label>
     <description>Weequay possessed tough, leathery skin resistant to desert environments and blaster fire. Some Weequay grew horns on their lower jaw, while others had bumpy extensions of their skin.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Weequay</iconPath>
+    <iconPath>UI/Icons/Xenotypes/Waster</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <combatPowerFactor>1.2000000476837158</combatPowerFactor>
     <nameMaker>RSW_KoTOR_NamerWeequay</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_WeequayHead</li>
+      <li>RSW_FacialRidges_bumpy</li>
+      <li>RSW_Beard_chinspines</li>
       <li>MinTemp_SmallIncrease</li>
       <li>Beauty_Ugly</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
+      <li>Head_Gaunt</li>
       <li>Body_Standard</li>
       <li>Hair_Gray</li>
       <li>Hair_Blonde</li>
@@ -2114,16 +2121,15 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
     <defName>RSW_RimMandrakeYoderForceGremlin</defName>
     <label>Yoder</label>
     <description>An extremely rare and unnamed sentient species, nicknamed 'force gremlins' by at least one group of humans. This species is capable of living for a very long time, but have an equally long period of growth, taking the entire lifetime of some other species just to mature into adulthood. All known examples of this species has been highly force sensitive, making them a dangerous enemy if you were to cross them.</description>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Yoda</iconPath>
+    <iconPath>RimMandrakeSW/OR/OuterRim/XenotypeIcons/Xenotype_ForceGremlin</iconPath>
     <inheritable>true</inheritable>
     <canGenerateAsCombatant>true</canGenerateAsCombatant>
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerYoder</nameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_YodaHead</li>
       <li>DiseaseFree</li>
       <li>RSW_statgene_PsyHarmonize</li>
+      <li>RSW_Eyes_Big</li>
       <li>RSW_BodySizeGene_smaller</li>
       <li>RSW_lifespan_nine</li>
       <li>PsychicAbility_Enhanced</li>
@@ -2139,6 +2145,7 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
       <li>Outland_Skin_DeepLime</li>
       <li>Outland_Skin_DeepGreen</li>
       <li>Skin_Green</li>
+      <li>Outland_Ears_BigEars</li>
       <li>Hands_Pig</li>
       <li>Outland_DeceleratedMaturation</li>
       <li>Outland_Evasive</li>

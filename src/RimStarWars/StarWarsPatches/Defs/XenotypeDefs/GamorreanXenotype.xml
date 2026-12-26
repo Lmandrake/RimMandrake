@@ -83,15 +83,18 @@
     <description>A species of tall, strong bipeds from the Outer Rim world of Gamorr. Gamorreans have porcine traits: an upturned, large-nostriled cartilaginous snout, heavy jowls, drooping ears and upturned tusks. Their hulking bodies are covered in thick, hairless green hide.\n\nSlow of thought and quick to violence, they are prized off-world as muscle. The Hutt kajidics buy them by the crate, arm them with axes their own smiths could not have forged, and post them at every door worth guarding.</description>
     <descriptionShort>Hulking green pig-humanoids from Gamorr. Slow, ugly, hyper-aggressive and enormously strong — the Hutts' preferred door-muscle.</descriptionShort>
     <inheritable>true</inheritable>
-    <iconPath>RimMandrakeSW/Icons/Xenotypes/Xeno_Gamorrean</iconPath>
+    <iconPath>UI/Icons/Xenotypes/Pigskin</iconPath>
     <combatPowerFactor>1.7</combatPowerFactor>
     <nameMaker>RSW_KoTOR_NamerGamorrean</nameMaker>
     <chanceToUseNameMaker>1</chanceToUseNameMaker>
     <genes>
-      <li>Ears_Human</li>
-      <li>RSW_GamorreanHead</li>
       <!-- appearance -->
-      <li>Ears_Pig</li>                          <!-- ADDED: see header -->                         <!-- forces the vanilla heavy-jaw head; replace when our head gene exists -->
+      <li>RSW_Face_jowls</li>
+      <li>RSW_Face_tusks</li>
+      <li>Ears_Pig</li>                          <!-- ADDED: see header -->
+      <li>Nose_Pig</li>
+      <li>Jaw_Heavy</li>                         <!-- forces the vanilla heavy-jaw head; replace when our head gene exists -->
+      <li>Brow_Heavy</li>
       <li>Hair_BaldOnly</li>
       <li>Beard_NoBeardOnly</li>
       <li>Beauty_VeryUgly</li>

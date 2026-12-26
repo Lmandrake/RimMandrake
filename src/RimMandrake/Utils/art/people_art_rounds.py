@@ -20,7 +20,6 @@ import argparse
 import datetime as dt
 import json
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -172,11 +171,6 @@ def tool(kind: Kind, *args) -> str:
     return _run_tool(kind, *args)[1]
 
 
-def gate_said(kind: Kind, subject: str, said: str) -> bool:
-    """Whether the driver's size gate refused this set (worn gear: NOT SENT; heads: GATE FLAG)."""
-    return bool(re.search(rf"^{re.escape(kind.arg(subject))}\b.*(NOT SENT|GATE FLAG)", said, re.M))
-
-
 def spec(kind: Kind, todo: list) -> tuple[list, list]:
     """Fit the sets; (subjects with a fresh spec, subjects whose fit the code gate refused). A set the tool failed on is in
     neither: it is named, and its drawing is not made again for a fault of ours."""
@@ -190,7 +184,7 @@ def spec(kind: Kind, todo: list) -> tuple[list, list]:
             if fresh:
                 (kind.folder() / "specs" / f"{s}.r{n}.refused").unlink(missing_ok=True)
                 good.append((s, n))
-            elif rc == 0 or gate_said(kind, s, said):
+            elif rc == 0 or re.search(rf"^{re.escape(kind.arg(s))}\b.*NOT SENT", said, re.M):
                 refused.append((s, n))
             else:
                 print(f"  {kind.name} {s} r{n} NOT FITTED (a fault of the tool): {said.strip()[-300:]}")
@@ -294,17 +288,8 @@ player would notice (the wrong species or object, a view facing the wrong way, v
 Answer with one JSON object only: {{"pick": "r1" | "r2" | "r3" | "keep", "why": "<one sentence>"}}"""
 
 
-def kept_fit(kind: Kind, subject: str, rnd: int) -> list:
-    """Copies of the fitted views of this round: the next round's fit writes over them."""
-    keep = kind.folder() / "rulings" / "fitted" / f"{subject}_r{rnd}"
-    keep.mkdir(parents=True, exist_ok=True)
-    return [Path(shutil.copy(kind.folder() / "specs" / "fitted" / subject / f"{subject}_{f}.png", keep / f"{f}.png")) for f in D.FACINGS]
-
-
-def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path, shown: dict | None = None) -> Path:
-    """The old picture and every drawn round, one row each, on a mid ground colour. `shown` {round: pictures on the game's canvas}: these keep
-    their size beside each other. Cropped to their own edges, a few stray specks made one view half as big as the others, and three species
-    were refused for a fault of this sheet (2026-12-25)."""
+def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path) -> Path:
+    """The old picture and every drawn round, one row each, on a mid ground colour."""
     from PIL import Image, ImageDraw
     if kind.name == "heads":
         old = [D.TEX / f"{s['tex']}_{f}.png" for f in D.FACINGS]
@@ -315,8 +300,7 @@ def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path, shown: dict | Non
         old = [pics.get(("Male" if s["kind"] == "body" else "", f)) for f in W.FACINGS]
     else:
         old = [C.shipped(s)]
-    rows = [("OLD", old)] + [(f"r{n}", (shown or {}).get(n) or [kind.folder() / "renders" / f"{j}.png" for j in kind.ids(s, n)]) for n in rounds]
-    whole = {p for r in (shown or {}).values() for p in r} | ({p for p in old if p} if shown else set())
+    rows = [("OLD", old)] + [(f"r{n}", [kind.folder() / "renders" / f"{j}.png" for j in kind.ids(s, n)]) for n in rounds]
     cell = 360
     im = Image.new("RGB", (cell * max(len(r) for _, r in rows) + 60, cell * len(rows)), (132, 118, 92))
     d = ImageDraw.Draw(im)
@@ -326,7 +310,7 @@ def ruling_sheet(kind: Kind, s: dict, rounds: list, out: Path, shown: dict | Non
             if p is None or not p.is_file():
                 continue
             a = Image.open(p).convert("RGBA")
-            if p not in whole and (box := a.getchannel("A").getbbox()):
+            if box := a.getchannel("A").getbbox():
                 a = a.crop(box)
             k = (cell - 20) / max(a.size)
             a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.LANCZOS)
@@ -346,12 +330,7 @@ def fits(kind: Kind, subject: str, rnd: int) -> bool:
 def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str, str | None]:
     """(round picked, 0 = keep the old picture, None = no ruling; the judge's answer; the judge). Only rounds that fit are shown."""
     said = verdicts(D.RUNS)
-    rounds, shown = [], {}
-    for n in ROUNDS:
-        if all((kind.folder() / "renders" / f"{j}.png").is_file() for j in kind.ids(s, n)) and fits(kind, subject, n):
-            rounds.append(n)
-            if kind.name == "heads":        # the pictures as the game would show them: each view fitted to one skull size
-                shown[n] = kept_fit(kind, subject, n)
+    rounds = [n for n in ROUNDS if all((kind.folder() / "renders" / f"{j}.png").is_file() for j in kind.ids(s, n)) and fits(kind, subject, n)]
     if not rounds:
         return 0, "no drawn round passes the size gate", "the size gate"
     faults = []
@@ -367,9 +346,7 @@ def rule_one(kind: Kind, s: dict, subject: str) -> tuple[int | None, str, str | 
     desc = {"heads": lambda: sp.get("text"), "droids": lambda: R.words(s), "weapons": lambda: C.text_for(s["key"]), "items": lambda: I.words(s), "worn": lambda: s["desc"]}[kind.name]()
     ask = RULING_ASK.format(what=what, desc=desc, faults="\n".join(faults),
                             canon=" The second image is the canon reference." if canon else "")
-    if s.get("own"):
-        ask += "\nThe row OLD is empty: today this species wears a plain human head with a few borrowed cartoon parts (ears, a nose, horns) laid on it."
-    sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png", shown)
+    sheet = ruling_sheet(kind, s, rounds, kind.folder() / "rulings" / f"{subject}.png")
     try:
         said = PJ.ask(ask, [sheet, *([canon] if canon else [])], name=f"ruling on {subject}")
     except PJ.NotJudged as e:

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
-using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -12,7 +11,6 @@ namespace RimMandrake.StarWars.Races
         public static bool geonosianHiveEnabled = true;
         public static bool bothanWrenduiFurEnabled = true;
         public static bool abednedoTunnelBornEnabled = true;
-        public static bool faceTattoosOnAliens = false;
 
         /// <summary>The switch a species condition names in its XML `setting` field. An unknown or empty name reads
         /// ON, so a typo in a def can never silently disable a mechanic; selftest_species_character_genes checks
@@ -34,7 +32,6 @@ namespace RimMandrake.StarWars.Races
             Scribe_Values.Look(ref geonosianHiveEnabled, "geonosianHiveEnabled", true);
             Scribe_Values.Look(ref bothanWrenduiFurEnabled, "bothanWrenduiFurEnabled", true);
             Scribe_Values.Look(ref abednedoTunnelBornEnabled, "abednedoTunnelBornEnabled", true);
-            Scribe_Values.Look(ref faceTattoosOnAliens, "faceTattoosOnAliens", false);
         }
 
         public void DoWindowContents(Rect inRect)
@@ -60,14 +57,6 @@ namespace RimMandrake.StarWars.Races
                     "Shipped default: ON. Abednedo mine and build faster under an overhead-mountain roof, a nod to their "
                   + "underground ancestry. Off: the gene does nothing (it replaced their old strong-construction "
                   + "aptitude, which does not come back).");
-                list.GapLine();
-            }
-
-            if (Group(list, "Looks", RimMandrake.Shared.SettingScope.Now, new[] { "faceTattoosOnAliens" }))
-            {
-                list.CheckboxLabeled("Face tattoos on alien heads", ref faceTattoosOnAliens,
-                    "Shipped default: OFF. The game's face tattoos are drawn for a human face and lie across the snout, eyes or "
-                  + "mask of an alien one, so they are not shown on it. The pawn keeps its tattoo. On: they are drawn.");
                 list.GapLine();
             }
 
@@ -142,15 +131,6 @@ namespace RimMandrake.StarWars.Races
         {
             settings = GetSettings<RSW_StarWarsRacesSettings>();
             RimMandrake.Shared.PatchApplier.Apply(new Harmony(HarmonyId), Assembly.GetExecutingAssembly(), "RimMandrake.StarWarsRaces");
-        }
-
-        /// <summary>A pawn's pictures are built once, so a changed look needs them built again.</summary>
-        public override void WriteSettings()
-        {
-            base.WriteSettings();
-            if (Current.ProgramState != ProgramState.Playing) return;
-            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
-                if (pawn.RaceProps.Humanlike) pawn.Drawer?.renderer?.SetAllGraphicsDirty();
         }
 
         public override string SettingsCategory()

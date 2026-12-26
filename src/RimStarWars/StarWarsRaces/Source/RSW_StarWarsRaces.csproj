@@ -44,7 +44,6 @@
     <Compile Include="RSW_StarWarsRacesMod.cs" />
     <Compile Include="RSW_SpeciesConditions.cs" />
     <Compile Include="RSW_TuskenLook.cs" />
-    <Compile Include="RSW_PaintedHeads.cs" />
   </ItemGroup>
 
   <ItemGroup>
