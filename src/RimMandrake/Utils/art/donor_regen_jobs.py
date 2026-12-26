@@ -279,6 +279,8 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                 labels.setdefault(dn, r.get("label"))
 
     targets, gaps = {}, defaultdict(list)       # def -> {why:set, src}
+    borrowed = {(r["defName"], z.split(": BORROWED", 1)[0]) for rs in audit["roster"].values() for r in rs
+                for z in r.get("placeholder_reasons") or () if ": BORROWED" in z}
     skip_defs = set()
     if exclude_jobs and exclude_jobs.is_file():
         skip_defs = {r["target_def"] for r in json.loads(exclude_jobs.read_text())["rows"]}
@@ -354,6 +356,9 @@ def build(audit_p: Path, census_p: Path, plan_p: Path | None, out: Path, sw_only
                 bad = [x for x in bad if x not in kept]
             ext = not files
             if not ext and not bad:
+                if (dn, t) in borrowed:             # the files are ours, but they show another subject
+                    gaps["draws another subject's picture (give it a folder of its own first)"].append(f"{dn}:{t}")
+                    any_row = True
                 continue
             if bad and all(dest(m, k) in inst for m, k in bad):
                 skipped["a finished render is installable now (run the installer)"].append(f"{dn}:{t}")

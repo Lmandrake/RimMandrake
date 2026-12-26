@@ -136,6 +136,30 @@ def case_what_a_row_asks_for():
           "a borrowed machine that turns is asked for in three views on the floor canvas", vat)
 
 
+def case_a_plant_that_draws_another_plants_picture():
+    """Four Leaning Scrub plants drew the aaklac's folder. Its files are ours, so the build called the plants finished."""
+    root = Path(tempfile.mkdtemp(prefix="repo_"))
+    (root / "src/T/M/Textures/Aaklac").mkdir(parents=True)
+    (root / "src/T/M/Textures/Aaklac/A.png").write_bytes(b"a")
+    (root / "src/T/M/Defs").mkdir(parents=True)
+    (root / "src/T/M/Defs/a.xml").write_text(
+        "<Defs><ThingDef><defName>RM_Vine</defName><label>vine</label><graphicData><texPath>Aaklac</texPath>"
+        "<graphicClass>Graphic_Random</graphicClass></graphicData><plant/></ThingDef></Defs>")
+    audit, census, out = (root / n for n in ("audit.json", "census.json", "out.json"))
+    audit.write_text(json.dumps({"defs": {}, "roster": {"RM_B": [{"defName": "RM_Vine", "class": "PLACEHOLDER",
+        "placeholder_reasons": ["Aaklac: BORROWED: RM_Vine shares Aaklac with 3 other subject(s)"]}]}}))
+    census.write_text(json.dumps({"biome_order": ["RM_B"], "biomes": {"RM_B": {"rows": [{"key": "RM_Vine"}]}}}))
+    class Cls:
+        of = staticmethod(lambda d: "REGEN")
+        kept = staticmethod(lambda d: False)
+    with swap(DJ, REPO=root, ART=new_art()), swap(DJ.BA, REPO=root, SRC=root / "src", Cls=Cls):
+        with contextlib.redirect_stdout(io.StringIO()):
+            DJ.build(audit, census, None, out)
+    made = json.loads(out.read_text())
+    check([v for v in made["gaps"].values()] == [["RM_Vine:Aaklac"]] and not made["skipped"],
+          "a plant that draws another subject's picture is named as owed, never as finished", (made["gaps"], made["skipped"]))
+
+
 def case_journal():
     def fake(load_state, journal_out):
         def run(cmd, **k):
@@ -271,7 +295,8 @@ def case_submit_partial_facings():
 
 
 def main() -> int:
-    for c in (case_our_deployed_copy_is_no_donor, case_what_a_row_asks_for, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
+    for c in (case_our_deployed_copy_is_no_donor, case_what_a_row_asks_for,
+              case_a_plant_that_draws_another_plants_picture, case_journal, case_manifest_rename, case_build_refuses, case_dry_parity, case_submit_partial_facings):
         try:
             c()
         except Exception as e:                             # noqa: BLE001
