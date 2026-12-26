@@ -1,0 +1,19 @@
+# The job watcher (rimflow/job_watch.py): sees waste after a job has started, on Archmagi and Guardian; no model call.
+# Line RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE; page design/specs/2026-12-25-job-watcher/boundary.md.
+# On Archmagi only: the tick runs the same program on Guardian over ssh, from Guardian's own dispatch clone.
+# Record for a person: D:\ClaudeWork\rimmandrake\job_watch\cases.md . Reading: job_watch/ok.json, written only by a tick that saw everything.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-job-watch --apply --enable
+# Off:      ./pipe off family:job_watch --why "..." --until "..."
+[Unit]
+Description=RimMandrake job watcher: long waits, empty queues, lost quota, steps left standing (job_watch.py)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/mandrake/ClaudeWork/python/py /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/job_watch.py tick
+# exit 1: a look could not be made; the reading names it, and the Conductor is told after 30 minutes
+SuccessExitStatus=1
+Nice=10
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=22s (the first tick with three days of starts by hand, Archmagi 2026-12-25)
+TimeoutStartSec=1200

@@ -1,0 +1,10 @@
+[Unit]
+Description=RimMandrake job watcher, every 5 min
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

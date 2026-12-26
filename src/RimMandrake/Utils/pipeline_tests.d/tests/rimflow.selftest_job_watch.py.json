@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_job_watch.py",
+  "seconds": 8,
+  "inputs": [
+    "design/specs/2026-12-25-job-watcher/boundary.md"
+  ]
+}

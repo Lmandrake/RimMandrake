@@ -11,7 +11,7 @@ timer armed by hand, hand_armed) is tolerated while that restart is pending; if 
 inactive, that is the alarm.
 
     timers_guard.py run [--file-alarms]
-    timers_guard.py pause --hours H TIMER [TIMER...]     arm restart (systemd-run --on-calendar) THEN stop, one step
+    timers_guard.py pause --hours H [--why "..."] TIMER...  arm restart (systemd-run --on-calendar) THEN stop, one step
     timers_guard.py pause --hours H --all                every enabled watched timer
     timers_guard.py hold --until COND --per-ruling ID --why "..." TIMER...   an indefinite planned stop: record it THEN
                                                          stop; each `run` starts them again once COND no longer waits
@@ -355,8 +355,8 @@ def check(now, filer, ids=None, states=None, resume_armed=None):
     return st
 
 
-def pause(names, hours, runner=subprocess.run):
-    """Arm the restart FIRST (a transient timer-resume-* unit, outside the watched glob), then stop. -> {"unit","names"}."""
+def pause(names, hours, runner=subprocess.run, why=""):
+    """why: kept as the description of the unit that ends the pause (job_watch.py shows it). Arm the restart FIRST (a transient timer-resume-* unit, outside the watched glob), then stop. -> {"unit","names"}."""
     names = list(names)
     if not names or not all(WATCH_RE.match(n) for n in names):
         raise ValueError("pause takes rm-*/testq-* .timer names, got %r" % names)
@@ -368,7 +368,7 @@ def pause(names, hours, runner=subprocess.run):
     # OPS_TIMERS_REVIVE_115F), so at this host's reload rate a pause of more than minutes would never come back.
     due = datetime.fromtimestamp(time.time() + secs, timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     r = runner(["systemd-run", "--user", "--on-calendar=" + due, "--timer-property=AccuracySec=1s", "--unit=" + unit,
-                "--collect", "systemctl", "--user", "start"] + names,
+                "--collect"] + (["--description=paused: " + why] if why else []) + ["systemctl", "--user", "start"] + names,
                capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
     if r.returncode:
         raise RuntimeError("could not arm the restart, NOTHING stopped: %s" % (r.stderr or ""))
@@ -389,6 +389,7 @@ def main(argv=None):
     r.add_argument("--file-alarms", action="store_true")
     pp = sub.add_parser("pause")
     pp.add_argument("--hours", type=float, required=True)
+    pp.add_argument("--why", default="", help="the reason, for whoever finds the timer stopped")
     pp.add_argument("--all", action="store_true")
     pp.add_argument("timers", nargs="*")
     hh = sub.add_parser("hold")
@@ -408,7 +409,7 @@ def main(argv=None):
         names = a.timers or []
         if a.all:
             names = sorted(read_states()[0])
-        res = pause(names, a.hours)
+        res = pause(names, a.hours, why=a.why)
         print("paused %d timers; restart armed as %s in %ds" % (len(res["names"]), res["unit"], res["resume_in_s"]))
         return 0
     import ops_watch as OW

@@ -1,0 +1,596 @@
+#!/usr/bin/env python3
+"""job_watch.py: sees waste after a job has started, repairs two simple cases, and wakes the Conductor for the rest.
+
+Page: design/specs/2026-12-25-job-watcher/boundary.md. Tests: selftest_job_watch.py. No model call.
+The user's cards of 2026-12-25: "Watcher first, then the router"; "Fix simple things, tell me the rest".
+
+    job_watch.py tick                 one look at both machines (rm-job-watch.timer, Archmagi, every 5 minutes)
+    job_watch.py look                 the same look; it changes nothing and tells nobody
+    job_watch.py runs [--act]         this machine's runs only, as JSON; --act ends a long sleep (the tick calls it on Guardian)
+    job_watch.py right CASE yes|no [--why "..."]     was the watcher right in this case? CASE is a part of its name
+    job_watch.py show                 the last reading and the path of the record
+
+OFF SWITCH: ./pipe off family:job_watch --why "..." --until "..."
+RECORD: D:\\ClaudeWork\\rimmandrake\\job_watch\\cases.md, for a person; cases.jsonl and hand_starts.jsonl are its rows.
+It never stops, restarts or moves a run, starts a job, touches a game, lifts a stop, or writes to the user. It never reaches
+Monolith: security attacked that machine on 2026-12-25, and its claims are read from the git records on Archmagi only.
+"""
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import glob
+import hashlib
+import json
+import os
+import re
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+for _p in (HERE, os.path.join(os.path.dirname(HERE), "Utils")):
+    if _p not in sys.path:
+        sys.path.append(_p)
+HANSOLO = os.path.expanduser("~/hansolo")
+MACHINES = ("archmagi", "stevedesktop")           # the only machines a look may reach; the second is Guardian
+DATA = "/mnt/d/ClaudeWork/rimmandrake"
+ROOT = os.path.join(DATA, "job_watch")
+LOCAL = os.path.expanduser("~/.local/state/rimmandrake/job_watch")      # per machine: the sleeps ended there
+FAMILY = "job_watch"
+FEEDER, DAEMON = "rm-artpipe-idle-fill.timer", "rm-artpiped.service"
+
+# Each number names waste; it ends no work except the one sleep of a command (page, LIMITS).
+QUEUE_S = 600            # danger: a queue that is only between two batches is named; a batch is filled in seconds
+STEP_S = 1800            # danger: a step that its own program takes at its next tick is named; that tick runs each 5 min
+CLAIM_S = 3 * 3600       # danger: a fix pass by hand that still goes on is named; it takes one to three hours
+BLIND_S = 1800           # danger: one lost ssh call wakes the Conductor
+FILED_S = 1200           # danger: a ticket filed for a start by hand counts as one that a program could have started
+SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
+SSH_S = 300              # danger: a hung ssh holds each later tick; longest measured look 1.3 s (2026-12-25)
+
+
+def pacific(t):
+    from zoneinfo import ZoneInfo
+    return dt.datetime.fromtimestamp(t, ZoneInfo("America/Los_Angeles")).strftime("%b %-d %-I:%M %p PST")
+
+
+def epoch(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def long_wait():
+    """The harness's own reading of what a long wait is. ImportError: this machine's ~/hansolo does not hold it yet."""
+    for p in (os.path.join(HANSOLO, "harness"), os.path.join(HANSOLO, "harness", "hooks")):
+        if p not in sys.path:
+            sys.path.append(p)
+    import long_wait as LW
+    return LW
+
+
+def run_cmd(argv, runner=subprocess.run, timeout=SSH_S):
+    r = runner(argv, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    if r.returncode:
+        raise OSError("%s exited %d: %s" % (" ".join(argv)[:80], r.returncode, (r.stderr or r.stdout or "").strip()[-200:]))
+    return r.stdout
+
+
+# ------------------------------------------------------------------------------------------------ a run that waits
+
+def open_calls(path, now):
+    """-> [(id, start, command)] of the Bash calls that have no answer yet in this transcript."""
+    open_ = {}
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            if '"tool_' not in ln:
+                continue
+            try:
+                d = json.loads(ln)
+                t = epoch(d.get("timestamp") or d["written_at"])
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+            if d.get("type") not in ("assistant", "user") or t > now or not isinstance(d.get("message"), dict):
+                continue
+            body = d["message"].get("content")
+            for c in body if isinstance(body, list) else []:
+                if c.get("type") == "tool_use" and c.get("name") == "Bash" and not c["input"].get("run_in_background"):
+                    open_[c["id"]] = (c["id"], t, str(c["input"].get("command")))
+                elif c.get("type") == "tool_result":
+                    open_.pop(c.get("tool_use_id"), None)
+    return list(open_.values())
+
+
+def waited(s, now):
+    """long_wait.waited over this run's transcript, wherever it lies: that function reads RUN/metrics/<tag>_sNNN.jsonl."""
+    with tempfile.TemporaryDirectory(prefix="job_watch_") as d:
+        os.mkdir(os.path.join(d, "metrics"))
+        os.symlink(os.path.abspath(s["path"]), os.path.join(d, "metrics", "run_s001.jsonl"))
+        return long_wait().waited(d, now)
+
+
+def wait_cases(s, now, ended):
+    """The cases of one live run `s` {run, kind, path, holds}. `ended`: {key: same} of the sleeps ended before."""
+    LW, out, sits = long_wait(), [], None
+    for cid, t, cmd in open_calls(s["path"], now):
+        if now - t < LW.BLIND_SLEEP_S or LW.LOCK_WAIT.search(cmd):
+            continue
+        if LW.sleeps(cmd) < LW.BLIND_SLEEP_S:
+            sits = "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])      # the end says what it waits for
+            continue
+        same = "%s %s" % (s["run"], hashlib.sha1(cmd.encode()).hexdigest()[:8])
+        c = {"run": s["run"], "since": t + LW.BLIND_SLEEP_S, "start": t, "cmd": cmd, "same": same, "act": "TOLD"}
+        short = " ".join(cmd.split())[:110]
+        if "SLEEP %s %s" % (s["run"], cid) in ended:         # this very call: its sleep is over, its next part works
+            continue
+        if same in ended.values():
+            c.update(kind="SLEEP AGAIN", key="SLEEP AGAIN " + same, text="%s started the same long sleep again after the "
+                     "watcher ended it once; it was left alone: `%s`" % (s["run"], short))
+        else:
+            c.update(kind="SLEEP", key="SLEEP %s %s" % (s["run"], cid), text="%s sat in one sleep for %d min: `%s`"
+                     % (s["run"], (now - t) // 60, short))
+        out.append(c)
+    w = waited(s, now) if s["holds"] and sits else None
+    if w and w["seconds"] > LW.HOUR_S / 2 and not w["lock"] and not w["on"].startswith("nothing"):      # "nothing": its turn had ended
+        out.append({"kind": "WAIT", "run": s["run"], "key": "WAIT %s %s" % (s["run"], os.path.basename(s["path"])[:-6]),
+                    "since": now, "act": "TOLD", "text": "%s holds a game and waited %d of its last 60 min on its own work, "
+                    "%s. If it lets game days pass, tell it to project from a short measurement" % (s["run"], w["seconds"] // 60, sits)})
+    return out
+
+
+def table():
+    """{pid: (ppid, age in seconds, argv text)} of this machine."""
+    out = {}
+    for ln in run_cmd(["ps", "-eo", "pid=,ppid=,etimes=,args="], timeout=60).splitlines():
+        p = ln.split(None, 3)
+        if len(p) == 4:
+            out[int(p[0])] = (int(p[1]), int(p[2]), p[3])
+    return out
+
+
+def find_sleep(procs, roots, age, cmd):
+    """-> the pids of the sleeps that this command runs: below the run's process, in a Claude shell as old as the call."""
+    hits = []
+    for pid, (ppid, _age, args) in procs.items():
+        m = re.fullmatch(r"(?:\S*/)?sleep (\d[\d.]*[smhd]?)", args)
+        if not m or not re.search(r"\bsleep\s+%s(?![\d.])" % re.escape(m.group(1)), cmd):
+            continue
+        above, p = [], ppid
+        while p in procs and p not in above:
+            above.append(p)
+            p = procs[p][0]
+        shells = [p for p in above if "shell-snapshots" in procs[p][2]]
+        if shells and roots.intersection(above) and abs(procs[shells[-1]][1] - age) <= SHELL_AGE_S:
+            hits.append(pid)
+    return hits
+
+
+def say_in_output(pid, text):
+    """Write `text` where the sleep's own output goes: the run reads it as the answer of its command. True when written."""
+    try:
+        with open("/proc/%d/fdinfo/1" % pid) as fh:
+            flags = int(re.search(r"flags:\s*(\d+)", fh.read()).group(1), 8)
+        if not flags & os.O_APPEND:          # another open file of the same place would be written over
+            return False
+        with open("/proc/%d/fd/1" % pid, "a", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        return True
+    except (OSError, AttributeError, ValueError):
+        return False
+
+
+def end_sleep(s, c, now, procs=table):
+    """End the sleep of case `c` and leave the run alive. -> the case with what was done."""
+    note = ("JOB WATCHER ended this long sleep (`%s`). Your run goes on. Do not start the sleep again: measure for a short "
+            "time and project the number, or wait with a loop that ends when your script ends."
+            % " ".join(c["cmd"].split())[:200])
+    ended, in_output, stop = [], False, time.time() + 30
+    while time.time() < stop:
+        hits = [p for p in find_sleep(procs(), s["roots"], time.time() - c["start"], c["cmd"]) if p not in ended]
+        if len(hits) != 1:
+            break
+        if not ended:
+            in_output = say_in_output(hits[0], note)
+        with contextlib.suppress(ProcessLookupError):
+            os.kill(hits[0], signal.SIGTERM)
+        ended.append(hits[0])
+        time.sleep(1)                        # the command's next part starts; it may be the next long sleep
+    if not ended:
+        return dict(c, act="TOLD", text=c["text"] + ". The watcher ended nothing: it found %d matching processes" % len(hits))
+    inbox = os.path.join(s["folder"] or "", "inbox")
+    if s["folder"] and os.path.isdir(inbox):
+        name = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(now)) + "_job_watch_ended_a_sleep.md"
+        with open(os.path.join(inbox, name), "w", encoding="utf-8") as fh:
+            fh.write(note + "\n")
+    elif not in_output:
+        c = dict(c, text=c["text"] + ". The run could not be told why")
+    return dict(c, act="ENDED")
+
+
+def held_games(runner=subprocess.run):
+    """The holders of this machine's games: [{purpose, role_unit}]."""
+    d = json.loads(run_cmd([sys.executable, os.path.join(HERE, "game_lock.py"), "query", "all", "--json"], runner))
+    return [g for g in d["games"] + d.get("headless", []) if g.get("state") == "HELD"]
+
+
+def sessions(now, runner=subprocess.run):
+    """-> (the live runs of this machine, [what could not be read])."""
+    out, blind, held, LW = [], [], held_games(runner), long_wait()
+    for meta in glob.glob(os.path.join(HANSOLO, "runs", "*", "metrics", "loop.json")):
+        folder = os.path.dirname(os.path.dirname(meta))
+        paths = sorted(p for p in glob.glob(folder + "/metrics/*.jsonl") if re.search(r"_s\d+\.jsonl$", p))
+        if not LW.live(folder) or not paths:
+            continue
+        try:
+            with open(os.path.join(folder, "LABEL"), encoding="utf-8") as fh:
+                label = fh.read().strip()
+            with open(meta, encoding="utf-8") as fh:
+                pid = json.load(fh).get("pid")
+        except (OSError, ValueError) as e:
+            blind.append("%s: %s" % (os.path.basename(folder), e))
+            continue
+        mine = re.compile(re.escape(label) + r"(?!\w)")
+        out.append({"run": os.path.basename(folder), "kind": "HanSolo", "path": paths[-1], "folder": folder,
+                    "roots": {pid} - {None}, "holds": any(mine.match(str(g.get("purpose"))) for g in held)})
+    import detached_helper as DH
+    import run_alive as RA
+    units = run_cmd(["systemctl", "--user", "list-units", "--plain", "--no-legend", "--state=active,activating", "rm-detached-*.service"], runner)
+    for unit in re.findall(r"^(\S+)\.service", units, re.M):
+        try:
+            rec, pids = DH.read_record(unit), RA.cgroup_pids(unit, runner)
+            if rec and pids:
+                out.append({"run": unit, "kind": "detached", "path": str(RA.transcript(rec)), "folder": None,
+                            "roots": set(pids), "holds": any(g.get("role_unit") == unit for g in held)})
+        except Exception as e:  # noqa: BLE001  one unreadable run never hides the others
+            blind.append("%s: %s" % (unit, e))
+    return out, blind
+
+
+def runs_here(now, act=False, runner=subprocess.run):
+    """This machine's cases. With act, long sleeps are ended; the ended ones of the last day come again, in case an answer was lost."""
+    os.makedirs(LOCAL, exist_ok=True)
+    path = os.path.join(LOCAL, "ended.json")
+    with open(path + ".lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        kept = [c for c in read_json(path, []) if now - c["since"] < 86400]
+        found, blind = [], []
+        live, blind = sessions(now, runner)
+        for s in live:
+            try:
+                for c in wait_cases(s, now, {k["key"]: k["same"] for k in kept}):
+                    if act and c["kind"] == "SLEEP":
+                        c = end_sleep(s, c, now)
+                        if c["act"] == "ENDED":
+                            kept.append(c)
+                            write_json(path, kept)
+                            continue
+                    found.append(c)
+            except Exception as e:  # noqa: BLE001  one unreadable run never hides the others
+                blind.append("%s: %s: %s" % (s["run"], type(e).__name__, e))
+    if blind:
+        found.append({"kind": "BLIND", "run": "-", "key": "", "text": "; ".join(blind)[:600], "since": now, "act": "TOLD"})
+    return found + kept
+
+
+# --------------------------------------------------------------------------------- queues, accounts, steps and claims
+
+def aged(seen, key, true, now, need):
+    """True when `true` has held at each look for `need` seconds. `seen` keeps the first time."""
+    if not true:
+        seen.pop(key, None)
+        return False
+    return now - seen.setdefault(key, now) >= need
+
+
+def art_cases(f, seen, now):
+    """f: {pending, active, feeder, back, daemon, covered}, the art queue as it stands."""
+    out = []
+    empty = f["pending"] + f["active"] == 0 and f["feeder"] != "active"
+    if aged(seen, "art empty", empty, now, QUEUE_S):
+        t = seen["art empty"]
+        out.append({"kind": "ART QUEUE EMPTY", "run": "art queue", "key": "ART QUEUE EMPTY %d" % t, "since": t + QUEUE_S, "act": "TOLD",
+                    "text": "the art queue has been empty since %s, and its feeder %s is stopped (%s). The drawing allowance is "
+                    "not used. Fill the queue, or start the feeder: systemctl --user start %s" % (pacific(t), FEEDER, f["back"], FEEDER)})
+    dead = f["pending"] > 0 and f["daemon"] in ("inactive", "failed") and not f["covered"]
+    if aged(seen, "art stopped", dead, now, QUEUE_S):
+        t = seen["art stopped"]
+        c = {"kind": "ART QUEUE STOPPED", "run": "art queue", "key": "ART QUEUE STOPPED %d" % t, "since": t + QUEUE_S, "act": "TOLD",
+             "text": "%d pictures waited and the drawing service %s was %s since %s" % (f["pending"], DAEMON, f["daemon"], pacific(t))}
+        if now - t < 2 * QUEUE_S:
+            c["start"] = DAEMON
+        else:
+            c.update(key=c["key"] + " still", text=c["text"] + "; the watcher's start did not help")
+        out.append(c)
+    return out
+
+
+def account_cases(accounts, burn, now):
+    out = []
+    for name, a in sorted(accounts.items()):
+        if a.get("expiring_status") != "MEASURED" or a.get("expiring_unused_pts") is None:
+            continue
+        if 0 < a["hours_to_reset"] <= burn["window_h"] and a["expiring_unused_pts"] >= burn["min_at_risk_pts"]:
+            out.append({"kind": "ACCOUNT", "run": name, "key": "ACCOUNT %s %s" % (name, pacific(round(a["reset"] / 3600) * 3600)),
+                        "since": now, "act": "TOLD", "text": "account %s resets %s, and about %d points of its week would end unused. "
+                        "Give it work that fits it" % (name, pacific(a["reset"]), a["expiring_unused_pts"])})
+    return out
+
+
+def queue_cases(starved, now):
+    return [{"kind": "FREE GAME", "run": w["run"], "key": "FREE GAME %s %s" % (w["run"], w["since"]), "since": now, "act": "TOLD",
+             "text": "%s has waited %d min for a game, and %s is free. Move it: python3 ~/hansolo/harness/shared_queue.py move %s"
+             % (w["run"], w["waited_s"] // 60, w["targets"][0]["game"], w["run"])} for w in starved]
+
+
+def step_cases(rows, sign, now):
+    """rows: next_step.py's own; it drops the mods that are not active. sign(builder, since) -> the last commit with work."""
+    out = []
+    for r in rows:
+        who = "%s (%s)" % (r["mod"], r["step"])
+        if r["state"] in ("person", "later", "blind") and r.get("due") and now - r["due"] >= STEP_S:
+            out.append({"kind": "STEP NOT TAKEN", "run": r["builder"], "key": "STEP NOT TAKEN %s %s" % (r["builder"], r["key"]),
+                        "since": r["due"] + STEP_S, "act": "TOLD",
+                        "text": "the next step of %s has been due since %s and did not start: %s" % (who, pacific(r["due"]), r["why"])})
+        elif r["state"] == "claimed" and r.get("claimed_at") and now - r["claimed_at"] >= CLAIM_S:
+            last = sign(r["builder"], r["claimed_at"])
+            if now - (last or r["claimed_at"]) >= CLAIM_S:
+                out.append({"kind": "CLAIM SILENT", "run": r["builder"], "since": (last or r["claimed_at"]) + CLAIM_S, "act": "TOLD",
+                            "key": "CLAIM SILENT %s %d" % (r["builder"], r["claimed_at"]),
+                            "text": "the step of %s is claimed since %s, and there is no sign in the shared records since %s (work that "
+                            "nobody has landed does not show there): %s" % (who, pacific(r["claimed_at"]), pacific(last or r["claimed_at"]), r["why"])})
+    return out
+
+
+def last_sign(builder, since, repo=HANSOLO):
+    """The time of the last commit after `since` that touched the builder's folder outside its inbox, or None."""
+    s = run_cmd(["git", "-C", repo, "log", "-1", "--format=%ct", "--since=@%d" % since, "--", "runs/%s" % builder,
+                 ":(exclude)runs/%s/inbox" % builder], timeout=120).strip()
+    return int(s) if s else None
+
+
+def hand_row(row, filed):
+    """One start by hand. `filed`: when the ledger first held its ticket, or None."""
+    t = epoch(row["started_at"])
+    early = filed is not None and t - filed >= FILED_S
+    return {"at": t, "job": row["job"], "machine": row["machine"], "unit": row["unit"], "router": "yes" if early else "no",
+            "why": "its ticket stood in the ledger %s before the start" % ("%.1f h" % ((t - filed) / 3600)) if early
+            else "its ticket was made for this start" if filed is not None else "it had no ticket"}
+
+
+# ------------------------------------------------------------------------------------------------- the looks and acts
+
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return default
+
+
+def write_json(path, obj):
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def real_fx(runner=subprocess.run, act=True):
+    def off():
+        import control
+        return control.blocked({"family": FAMILY})
+
+    def far(now):
+        import run_host
+        cmd = "cd ~/rm/dispatch && python3 src/RimMandrake/rimflow/job_watch.py runs" + (" --act" if act else "")
+        out = run_cmd(run_host._ssh(run_host.HOSTS[MACHINES[1]], cmd), runner)
+        return json.loads(out[out.index("["):])
+
+    def art():
+        def state(unit, field="ActiveState"):
+            r = runner(["systemctl", "--user", "show", "-p", field, "--value", unit], capture_output=True, text=True, timeout=60)
+            if r.returncode or not r.stdout.strip():
+                raise OSError("systemctl show %s: %s" % (unit, r.stderr))
+            return r.stdout.strip()
+        import control
+        import timers_guard as TG
+        box = os.path.join(DATA, "artpipe")
+        count = lambda d: sum(n.endswith(".json") for n in os.listdir(os.path.join(box, d)))  # noqa: E731
+        back = [u for u, names in TG.load_pauses().items() if FEEDER in names and state(u) == "active"]
+        why = state(back[0], "Description") if back else ""
+        hold = TG.load_held().get(FEEDER)
+        return {"pending": count("pending"), "active": count("active"), "feeder": state(FEEDER), "daemon": state(DAEMON),
+                "covered": control.blocked({}), "back": "held until %s: %s" % (hold["until"], hold["why"]) if hold else
+                "%s starts it again; %s" % (back[0], why if why.startswith("paused: ") else "no reason was recorded") if back else "nothing will start it again"}
+
+    def accounts():
+        import account_plan
+        plan, why = account_plan.load_plan()
+        if plan is None:
+            raise OSError("account plan: %s" % why)
+        d = json.loads(run_cmd([os.path.join(REPO, "acct"), "demand", "--json"], runner))
+        return d["accounts"], plan["numbers"]["burn_mode"]
+
+    def queue():
+        long_wait()
+        import shared_queue as SQ
+        view = SQ.look([m for m in SQ.load_machines() if m["name"] in MACHINES])
+        bad = ["%s: %s" % (n, m.get("why")) for n, m in view["machines"].items() if m.get("blind")]
+        if bad:
+            raise OSError("; ".join(bad))
+        return view["starved"]
+
+    def steps(now):
+        d = read_json(os.path.join(HANSOLO, "state", "next_step.json"), None)
+        if d is None or now - d["at"] > d["stale_s"]:
+            raise OSError("next_step.py has made no tick since %s" % (pacific(d["at"]) if d else "ever"))
+        return step_cases([] if d["off"] else d["rows"], last_sign, now)
+
+    def hands(now):
+        done = {r["unit"] for r in read_rows(os.path.join(ROOT, "hand_starts.jsonl"))}
+        out = []
+        for r in read_rows(os.path.join(DATA, "dispatcher", "route_journal.jsonl")):
+            if r.get("launch_source") == "detached_helper" and r["kind"] in ("direct", "hand_launch") and r.get("unit") not in done \
+                    and 0 <= now - epoch(r["started_at"]) < 3 * 86400:
+                got = runner(["grep", "-rhF", '"id":"%s"' % r["job"], os.path.join(REPO, "infrastructure/state/ledger/events")],
+                             capture_output=True, text=True, timeout=SSH_S)
+                times = [epoch(json.loads(ln)["ts"]) for ln in got.stdout.splitlines()]
+                out.append(hand_row(r, min(times, default=None)))
+        return out
+
+    def tell(text, now):
+        import detached_helper as DH
+        DH.conductor_line(text, now, head="NEEDS CONDUCTOR")      # the tag that run_end_wake.py wakes the window on
+    return {"off": off, "here": lambda now: runs_here(now, act, runner), "far": far, "art": art, "accounts": accounts, "queue": queue,
+            "steps": steps, "hands": hands, "tell": tell, "start": lambda u: run_cmd(["systemctl", "--user", "start", u], runner)}
+
+
+# ------------------------------------------------------------------------------------------------- the record and tick
+
+def read_rows(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(ln) for ln in fh if ln.strip()]
+
+
+def add_row(path, row):
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+
+
+def cases(root=ROOT):
+    """The record: one row for each case, with the last answer to "was it right"."""
+    out = {}
+    for r in read_rows(os.path.join(root, "cases.jsonl")):
+        if "right" in r and r["key"] in out:
+            out[r["key"]]["right"] = r["right"]
+        elif "right" not in r:
+            out.setdefault(r["key"], r)
+    return list(out.values())
+
+
+def page(root):
+    cell = lambda s: str(s).replace("|", "/").replace("\n", " ")  # noqa: E731
+    rows, hands = cases(root), read_rows(os.path.join(root, "hand_starts.jsonl"))
+    yes = sum(h["router"] == "yes" for h in hands)
+    ln = ["# Job watcher: its cases", "",
+          "%d cases. ENDED: the watcher ended a sleep. STARTED: it started a stopped service. TOLD: it told the Conductor. "
+          "\"Right?\" stays empty until somebody has judged the case." % len(rows), "",
+          "| time (Pacific) | run or queue | kind | done | what | right? |", "|---|---|---|---|---|---|"]
+    ln += ["| %s | %s | %s | %s | %s | %s |" % tuple(cell(x) for x in (
+        pacific(r["at"]), r["run"], r["kind"], r["act"], r["text"], r.get("right", ""))) for r in reversed(rows)]
+    ln += ["", "# Starts by hand", "", "%d starts. A program could have made %d: their tickets stood in the ledger for 20 minutes "
+           "or more." % (len(hands), yes), "", "| time (Pacific) | job | machine | could a program? | why |", "|---|---|---|---|---|"]
+    ln += ["| %s | %s | %s | %s | %s |" % (pacific(h["at"]), cell(h["job"]), h["machine"], h["router"], h["why"])
+           for h in sorted(hands, key=lambda h: -h["at"])]
+    with open(os.path.join(root, "cases.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(ln) + "\n")
+
+
+def tick(now, fx, root=ROOT, dry=False):
+    """One look. -> the reading, which is also written to root/reading.json."""
+    os.makedirs(root, exist_ok=True)
+    off = fx["off"]()
+    if off:
+        reading = {"at": now, "off": off}
+        if not dry:
+            write_json(os.path.join(root, "reading.json"), reading)
+            write_json(os.path.join(root, "ok.json"), {"at": now, "off": off})      # switched off by order is not broken
+        return reading
+    seen, found, blind = read_json(os.path.join(root, "seen.json"), {}), [], {}
+
+    def look(name, fn):
+        try:
+            got = fn()
+            unread = [c["text"] for c in got if c["kind"] == "BLIND"]
+            found.extend(c for c in got if c["kind"] != "BLIND")
+        except Exception as e:  # noqa: BLE001  each look stands alone; the cause is said
+            unread = ["%s: %s" % (type(e).__name__, e)]
+        if unread:
+            blind[name] = "COULD NOT LOOK: " + unread[0][:600]
+        if aged(seen, "blind " + name, bool(unread), now, BLIND_S):
+            found.append({"kind": "BLIND", "run": name, "key": "BLIND %s %d" % (name, seen["blind " + name]), "since": now, "act": "TOLD",
+                          "text": "the watcher has not seen %s since %s. %s" % (name, pacific(seen["blind " + name]), blind[name])})
+    look("the runs of Archmagi", lambda: fx["here"](now))
+    look("the runs of Guardian", lambda: fx["far"](now))
+    look("the art queue", lambda: art_cases(fx["art"](), seen, now))
+    look("the accounts", lambda: account_cases(*fx["accounts"](), now))
+    look("the game queue", lambda: queue_cases(fx["queue"](), now))
+    look("the next steps", lambda: fx["steps"](now))
+    known, new, book = {c["key"] for c in cases(root)}, [], os.path.join(root, "cases.jsonl")
+    for c in found:
+        if c["key"] in known or known.add(c["key"]):
+            continue
+        new.append(c)
+        if dry:
+            continue
+        try:
+            if c.get("start"):
+                fx["start"](c["start"])
+                c["act"] = "STARTED"
+            elif c["act"] == "TOLD":
+                fx["tell"]("JOB WATCHER, %s: %s" % (c["kind"], c["text"]), now)
+        except Exception as e:  # noqa: BLE001  the case is not in the record, so the next tick does it again
+            blind["the act on " + c["key"]] = "FAILED: %s: %s" % (type(e).__name__, e)
+            continue
+        add_row(book, {k: c[k] for k in ("kind", "run", "key", "since", "act", "text", "same") if k in c} | {"at": now})
+        if c["kind"] == "SLEEP AGAIN":
+            for old in cases(root):
+                if old["kind"] == "SLEEP" and old.get("same") == c["same"]:
+                    add_row(book, {"key": old["key"], "right": "no: the run started the same sleep again", "at": now})
+    reading = {"at": now, "off": None, "blind": blind, "open": [c["key"] for c in found], "new": [c["key"] for c in new]}
+    if dry:
+        return dict(reading, text=[c["text"] for c in new])
+    try:
+        for h in fx["hands"](now):
+            if h["unit"] not in {r["unit"] for r in read_rows(os.path.join(root, "hand_starts.jsonl"))}:
+                add_row(os.path.join(root, "hand_starts.jsonl"), h)
+    except Exception as e:  # noqa: BLE001
+        blind["the starts by hand"] = "COULD NOT LOOK: %s: %s" % (type(e).__name__, e)
+    write_json(os.path.join(root, "seen.json"), seen)
+    write_json(os.path.join(root, "reading.json"), reading)
+    if not blind:
+        write_json(os.path.join(root, "ok.json"), {"at": now})      # the live promise reads its age
+    page(root)
+    return reading
+
+
+def main(argv=None, root=ROOT):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="verb", required=True)
+    for v in ("tick", "look", "show"):
+        sub.add_parser(v)
+    sub.add_parser("runs").add_argument("--act", action="store_true")
+    p = sub.add_parser("right")
+    p.add_argument("case")
+    p.add_argument("answer", choices=("yes", "no"))
+    p.add_argument("--why", default="")
+    a = ap.parse_args(argv)
+    now = time.time()
+    if a.verb == "runs":
+        print(json.dumps(runs_here(now, a.act)))
+        return 0
+    if a.verb == "show":
+        print(json.dumps(read_json(os.path.join(root, "reading.json"), "no tick yet"), indent=1))
+        print(os.path.join(root, "cases.md"))
+        return 0
+    if a.verb == "right":
+        hits = [c["key"] for c in cases(root) if a.case in c["key"]]
+        if len(hits) != 1:
+            print("%d cases carry %r in their name; name one:\n%s" % (len(hits), a.case, "\n".join(hits or [c["key"] for c in cases(root)])))
+            return 1
+        add_row(os.path.join(root, "cases.jsonl"), {"key": hits[0], "right": a.answer + (": " + a.why if a.why else ""), "at": now})
+        page(root)
+        return 0
+    if a.verb == "tick" and socket.gethostname().lower() != MACHINES[0]:
+        print("the tick runs on Archmagi only; this machine answers `runs`")
+        return 2
+    r = tick(now, real_fx(act=a.verb == "tick"), root, dry=a.verb == "look")
+    print(json.dumps(r, indent=1))
+    return 1 if r.get("blind") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

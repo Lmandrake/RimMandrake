@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-25-job-watcher/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_job_watch.py"
+}

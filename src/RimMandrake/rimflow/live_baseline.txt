@@ -58,3 +58,6 @@ unit=hansolo-next-step.timer reading=/home/mandrake/hansolo/state/next_step.json
 # The reset tracker (RIMMANDRAKE_TRACK_ACCOUNT_RESETS_BEFORE_REDDIT_DOES): the reading is written only by a pass that saw
 # Codex's own count, one Claude account's /usage screen and one feed for each provider; stale means it runs blind
 unit=rm-account-resets.timer reading=/mnt/d/ClaudeWork/rimmandrake/account_resets/ok.json max_age=3h host=archmagi
+# The job watcher (RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE): the reading is written only by a tick that made
+# every look on both machines; stale means long waits and empty queues go unseen again
+unit=rm-job-watch.timer reading=/mnt/d/ClaudeWork/rimmandrake/job_watch/ok.json max_age=1h host=archmagi

@@ -1,0 +1,228 @@
+{
+"_doc": "The long commands (5 minutes and more: start, end, a part of the text) of the two sessions that the user found by hand on 2026-12-25, from their transcripts Contagion-20261222T180407Z s004 (Archmagi) and ExpertOffers-20261225T073953Z s004 (Guardian), and the time of the last drawing before the art queue stood empty (artpipe/throughput.jsonl). Read by selftest_job_watch.py.",
+"Contagion": [
+[
+1798216607,
+1798216911,
+"RDATA=${USERDATA:-/tmp} python3 tools/check104.py sun frail' 2>&1 | tail -30 | cut -c1-330"
+],
+[
+1798218971,
+1798219275,
+".sh RimMandrake.Contagion.RM_ContagionRain Status x | cut -c1-800; bash tools/dump.sh eco2"
+],
+[
+1798222724,
+1798223076,
+"\"; tail -3 $HANSOLO_RUN_WORK/scratch/years.log; ls $HANSOLO_RUN_WORK/scratch | grep dump_y"
+],
+[
+1798223601,
+1798224787,
+"robe MapReport x 2>&1 | sed 's/.*THINGS//' | cut -c1-600; bash tools/logcheck.sh | tail -1"
+],
+[
+1798226136,
+1798226436,
+"python3 ../../harness/text_pass.py check . --apply 2>&1 | tail -25"
+],
+[
+1798227891,
+1798229752,
+"00 $S/years.log; ls /home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox | tail -3"
+],
+[
+1798230254,
+1798230854,
+"sleep 600; cat /tmp/claude-1000/-home-mandrake-hansolo-runs-"
+],
+[
+1798230857,
+1798231277,
+"sleep 420; cat /tmp/claude-1000/-home-mandrake-hansolo-runs-"
+],
+[
+1798231280,
+1798231820,
+"sleep 540; cat /tmp/claude-1000/-home-mandrake-hansolo-runs-"
+],
+[
+1798232284,
+1798234986,
+"sleep 2700; cd /home/mandrake/hansolo/runs/Contagion-2026122"
+],
+[
+1798234988,
+1798236369,
+"sleep 1380; cd /home/mandrake/hansolo/runs/Contagion-2026122"
+],
+[
+1798236484,
+1798237985,
+"agion.RM_ContagionProbe MapReport x | sed 's/.*THINGS//' | cut -c1-200; ls inbox | tail -2"
+],
+[
+1798238151,
+1798239054,
+"sleep 900; cd /home/mandrake/hansolo/runs/Contagion-20261222"
+],
+[
+1798239068,
+1798240965,
+"sleep 2760; cd /home/mandrake/hansolo/runs/Contagion-2026122"
+],
+[
+1798241086,
+1798241567,
+"e MapReport x | sed 's/.*THINGS//' | cut -c1-260; GAME=NomadH3 tools/logcheck.sh | tail -1"
+]
+],
+"ExpertOffers": [
+[
+1798206879,
+1798209301,
+"-300; tail -2 $T/bxkhkdrfj.output | cut -c1-300; tail -2 $T/bld1gdpj4.output | cut -c1-300"
+],
+[
+1798209498,
+1798210816,
+".log | cut -c1-250; tools/rb.sh rimworld/save_game '{\"saveName\":\"EO_day20\"}' | cut -c1-150"
+],
+[
+1798210827,
+1798211210,
+"S|FAIL|ALL GREEN|FAILED|Traceback)\" $HANSOLO_RUN_WORK/scratch/run12_bolt.log | cut -c1-330"
+],
+[
+1798211212,
+1798212018,
+"ratch/part.sh wish run12_wish.log; $HANSOLO_RUN_WORK/scratch/part.sh spark run12_spark.log"
+],
+[
+1798212174,
+1798212474,
+" save, speed\" 2>&1 | tail -2 | cut -c1-200) && tools/fresh.sh 2>&1 | tail -3 | cut -c1-300"
+],
+[
+1798212480,
+1798213247,
+"urce/tests/long_game.py speed 2>&1 | grep -v \"scene-telemetry\\|bridge split\" | cut -c1-700"
+],
+[
+1798213659,
+1798214967,
+"dge split\" | cut -c1-500; tail -3 $HANSOLO_RUN_WORK/scratch/run14_astold.log | cut -c1-200"
+],
+[
+1798215376,
+1798215736,
+"profile '{\"action\":\"read\"}' 2>&1 | grep -q '\"armed\": true' && { echo ARMED; break; }; done"
+],
+[
+1798215756,
+1798216626,
+"WORK/scratch/ab.py 0101100110 2>&1 | grep -v \"scene-telemetry\\|bridge split\" | tr '\\n' ' '"
+],
+[
+1798216641,
+1798217455,
+"telemetry\\|bridge split\" $HANSOLO_RUN_WORK/scratch/walk_stage.log | cut -c1-420 | tail -30"
+],
+[
+1798217753,
+1798219156,
+"lit\\|^ bench\\|cleared 0\" $HANSOLO_RUN_WORK/scratch/walk_stage.log | cut -c1-330 | tail -34"
+],
+[
+1798219357,
+1798219701,
+"tests\") from first_game import D print(D(\"Waits\")); print(D(\"Daily\")); print(D(\"Waits\")) E"
+],
+[
+1798219720,
+1798220778,
+"lit\\|^ bench\\|cleared 0\" $HANSOLO_RUN_WORK/scratch/walk_stage.log | cut -c1-360 | tail -42"
+],
+[
+1798220805,
+1798222144,
+"p waits | cut -c1-400; tail -2 $HANSOLO_RUN_WORK/scratch/run15_astold_go.log | cut -c1-160"
+],
+[
+1798223766,
+1798224369,
+"sleep 600; cd /home/mandrake/rmbig/hansolo-home/hansolo/runs"
+],
+[
+1798224374,
+1798224915,
+"sleep 540; cd /home/mandrake/rmbig/hansolo-home/hansolo/runs"
+],
+[
+1798225024,
+1798225354,
+"o sleep 15; done; grep -v \"^ day\" $HANSOLO_RUN_WORK/scratch/run19_astold.log | cut -c1-240"
+],
+[
+1798225360,
+1798226142,
+"sleep 780; cd /home/mandrake/rmbig/hansolo-home/hansolo/runs"
+],
+[
+1798226149,
+1798226989,
+"sleep 840; cd /home/mandrake/rmbig/hansolo-home/hansolo/runs"
+],
+[
+1798227368,
+1798228189,
+"2_quiet.log | cut -c1-250; tail -1 $HANSOLO_RUN_WORK/scratch/run21_astold.log | cut -c1-90"
+],
+[
+1798228196,
+1798229696,
+"sleep 1500; cd /home/mandrake/rmbig/hansolo-home/hansolo/run"
+],
+[
+1798230080,
+1798230983,
+"sleep 900; cd /home/mandrake/rmbig/hansolo-home/hansolo/runs"
+],
+[
+1798231018,
+1798231701,
+"on\":\"read\"}' 2>/dev/null | grep -o '\"armed\": [a-z]*\\|\"secondsLeft\": [0-9.]*' | tr '\\n' ' '"
+],
+[
+1798231714,
+1798233214,
+"-ExpertOffers-20261225T073953Z/b4dce1bd-7b31-4616-b796-bd347194d38e/tasks/b0lls55f4.output"
+],
+[
+1798233220,
+1798235501,
+"5_quiet.log | cut -c1-330; tail -1 $HANSOLO_RUN_WORK/scratch/run23_astold.log | cut -c1-60"
+],
+[
+1798235697,
+1798236271,
+"t(len(call(\"rimworld/list_colonists\").get(\"colonists\",[])), D(\"Set\",\"dial=AsTold\")[:90]) E"
+],
+[
+1798236509,
+1798237183,
+"_stage2.log | cut -c1-200; tail -2 $HANSOLO_RUN_WORK/scratch/walk_stage2.log | cut -c1-300"
+],
+[
+1798237633,
+1798238802,
+"onists',[])))\" 2>&1 | grep -v \"scene-tele\\|bridge split\"; tools/logcheck.sh 2>&1 | tail -2"
+],
+[
+1798238865,
+1798239848,
+"s=[^;]*', o))\" 2>&1 | grep -v \"scene-tele\\|bridge split\"; tools/logcheck.sh 2>&1 | tail -2"
+]
+],
+"art_last_drawing": 1798147020
+}

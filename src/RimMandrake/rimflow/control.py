@@ -123,6 +123,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "result_form_repair": "result_form_repair.py run unit (<run>-form): a run whose RESULT was faulty in form, resumed once for the form",
     "testq": "testq/steward.py wake unit",
     "probe": "selftest probes (rm-probe-*)",
+    "job_watch": "job_watch.py tick (rm-job-watch): ends a run's long sleep, starts a stopped art queue, tells the Conductor of other waste; launches nothing",
     "list_effect": "list_effect.py tick (rm-list-effect): runs list items' outcome checks, closes what holds; launches nothing",
     "list_dispatch": "list_dispatch.py tick (rm-list-dispatch): one detached helper per list item whose outcome check fails",
     "codex_lane": "codex_lane.py work unit (rm-codex-lane-*): one Codex try of one test-proven list ticket, in its own scratch clone",

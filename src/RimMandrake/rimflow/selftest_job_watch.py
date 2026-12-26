@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""Tests of job_watch.py, one or more for each promise of design/specs/2026-12-25-job-watcher/boundary.md."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+import types
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+NOW = 1798200000.0
+
+
+def fake_long_wait():
+    """The names of ~/hansolo/harness/long_wait.py that the watcher uses, small enough to read here."""
+    import re
+    m = types.ModuleType("long_wait")
+    m.BLIND_SLEEP_S, m.HOUR_S = 600, 3600
+    m.LOCK_WAIT = re.compile(r"wait_lock\.sh|CLAIMED")
+    m.sleeps = lambda c: 0 if "while" in c or "&\n" in c else sum(float(x) for x in re.findall(r"\bsleep (\d+)", c))
+    m.said = {"seconds": 0, "on": "", "lock": False, "tag": "t_s001"}
+    m.waited = lambda run, now: dict(m.said)
+    m.live = lambda run: True
+    return m
+
+
+LW = fake_long_wait()
+sys.modules["long_wait"] = LW
+import job_watch as W  # noqa: E402
+
+
+ART = {"pending": 0, "active": 0, "feeder": "inactive", "back": "Sat 2:10 PM", "daemon": "active", "covered": None}
+
+
+def iso(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(t))
+
+
+def read(*parts):
+    with open(os.path.join(*parts)) as fh:
+        return fh.read()
+
+
+def transcript(folder, calls, name="t_s001.jsonl"):
+    """calls: (start, end or None, command)."""
+    p = os.path.join(folder, name)
+    rows = []
+    for i, (a, b, cmd) in enumerate(calls):
+        rows.append((a, {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Bash", "id": "c%d" % i, "input": {"command": cmd}}]}}))
+        if b:
+            rows.append((b, {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "c%d" % i}]}}))
+    with open(p, "w") as fh:
+        for t, d in sorted(rows, key=lambda r: r[0]):
+            fh.write(json.dumps(dict(d, timestamp=iso(t))) + "\n")
+    return p
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory(prefix="job_watch_")
+        self.addCleanup(d.cleanup)
+        self.d = d.name
+        LW.said = {"seconds": 0, "on": "", "lock": False, "tag": "t_s001"}
+
+    def run_of(self, calls, holds=True):
+        return {"run": "Mod-1", "kind": "HanSolo", "path": transcript(self.d, calls), "holds": holds, "folder": None,
+                "roots": set()}
+
+    def kinds(self, calls, holds=True, ended=()):
+        return [c["kind"] for c in W.wait_cases(self.run_of(calls, holds), NOW, dict(ended))]
+
+    def stage(self, script):
+        """A run root, and below it a shell with the mark of a Claude shell, its output opened for append."""
+        out = open(os.path.join(self.d, "out"), "a")
+        mark = os.path.join(self.d, "shell-snapshots")
+        os.makedirs(mark)
+        with open(os.path.join(mark, "s.sh"), "w") as fh:
+            fh.write(script)
+        root = subprocess.Popen(["bash", "-c", "bash %s/s.sh; true" % mark], stdout=out, stderr=out, start_new_session=True)
+        self.addCleanup(lambda: subprocess.run(["pkill", "-9", "-s", str(root.pid)]))
+        self.addCleanup(out.close)
+        time.sleep(1)
+        return root
+
+    def sleep_case(self, root, cmd):
+        now = time.time()
+        s = dict(self.run_of([]), roots={root.pid}, folder=self.d)
+        os.makedirs(os.path.join(self.d, "inbox"), exist_ok=True)
+        return s, {"kind": "SLEEP", "start": now, "since": now, "cmd": cmd, "text": "x", "key": "k", "run": "Mod-1"}
+
+    def fx(self, **k):
+        self.told, self.started = [], []
+        base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART,
+                "accounts": lambda: ({}, {"window_h": 24, "min_at_risk_pts": 5}), "queue": lambda: [],
+                "steps": lambda now: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
+                "start": lambda unit: self.started.append(unit)}
+        return dict(base, **k)
+
+    def case(self, act="TOLD", key="WAIT Mod-1"):
+        return {"kind": "WAIT", "run": "Mod-1", "key": key, "text": "Mod-1 waits", "since": NOW, "act": act}
+
+
+def t_a_sleep_of_ten_minutes_is_a_case_after_ten_minutes(self):
+    self.assertEqual(self.kinds([(NOW - 601, None, "sleep 2700; tail log")]), ["SLEEP"])
+    self.assertEqual(self.kinds([(NOW - 599, None, "sleep 2700; tail log")]), [])
+    self.assertEqual(self.kinds([(NOW - 900, None, "sleep 540; tail log")]), [])
+    self.assertEqual(self.kinds([(NOW - 900, NOW - 5, "sleep 700")]), [], "the call has ended")
+    self.assertEqual(self.kinds([(NOW - 900, None, "sleep 700")], holds=False), ["SLEEP"])
+
+
+def t_a_line_of_another_shape_is_passed_over(self):
+    s = self.run_of([(NOW - 700, None, "sleep 1500")])
+    with open(s["path"], "a") as fh:
+        for d in ({"type": "system", "message": "a \"tool_use\" word"}, {"type": "user", "message": {"content": "tool_result"}}, []):
+            fh.write(json.dumps(dict(d, timestamp=iso(NOW - 600)) if d else d) + "\n")
+    self.assertEqual([c["kind"] for c in W.wait_cases(s, NOW, {})], ["SLEEP"])
+
+
+def t_a_wait_for_another_jobs_game_passes(self):
+    self.assertEqual(self.kinds([(NOW - 900, None, "sleep 1200; grep CLAIMED wait.log")]), [])
+    LW.said = {"seconds": 3000, "on": "x", "lock": True, "tag": "t_s001"}
+    self.assertEqual(self.kinds([(NOW - 601, None, "until x")]), [])
+
+
+def t_the_same_sleep_again_is_told_not_ended(self):
+    first = W.wait_cases(self.run_of([(NOW - 700, None, "sleep 1500")]), NOW, {})[0]
+    ended = {first["key"]: first["same"]}
+    self.assertEqual(W.wait_cases(self.run_of([(NOW - 700, None, "sleep 1500")]), NOW + 300, ended), [], "the same call goes on")
+    again = W.wait_cases(self.run_of([(NOW - 5000, NOW - 690, "x"), (NOW - 650, None, "sleep 1500")]), NOW + 60, ended)
+    self.assertEqual([c["kind"] for c in again], ["SLEEP AGAIN"])
+
+
+def t_a_wait_on_a_held_game_is_named_once(self):
+    LW.said = {"seconds": 1801, "on": "until grep", "lock": False, "tag": "t_s001"}
+    sits = [(NOW - 601, None, "until grep -q DONE log; do sleep 20; done")]
+    a, = W.wait_cases(self.run_of(sits), NOW, {})
+    b, = W.wait_cases(self.run_of(sits), NOW + 3600, {})
+    self.assertEqual((a["kind"], a["key"]), ("WAIT", b["key"]))
+    self.assertEqual(self.kinds(sits, holds=False), [])
+    self.assertEqual(self.kinds([]), [], "its turn has ended and its script works on: the session waits for nothing")
+    self.assertEqual(self.kinds([(NOW - 599, None, "until x")]), [])
+    LW.said["on"] = "nothing, its turn had ended"
+    self.assertEqual(self.kinds(sits), [])
+    LW.said.update(seconds=1800, on="until grep")
+    self.assertEqual(self.kinds(sits), [])
+
+
+def t_a_long_sleep_ends_and_the_run_lives(self):
+    root = self.stage("sleep 733; echo NEXT PART RAN; sleep 1; echo LAST")
+    s, c = self.sleep_case(root, "sleep 733; echo NEXT PART RAN")
+    got = W.end_sleep(s, c, time.time())
+    self.assertEqual(got["act"], "ENDED", got)
+    self.assertEqual(root.wait(timeout=20), 0)
+    out = read(self.d, "out")
+    self.assertIn("JOB WATCHER ended", out)
+    self.assertIn("project", out)
+    self.assertIn("NEXT PART RAN", out)
+    self.assertIn("LAST", out)
+    note, = os.listdir(os.path.join(self.d, "inbox"))
+    self.assertIn("project", read(self.d, "inbox", note))
+
+
+def t_each_long_sleep_of_one_command_ends(self):
+    root = self.stage("sleep 731; sleep 732; echo DONE")
+    s, c = self.sleep_case(root, "sleep 731; sleep 732; echo DONE")
+    self.assertEqual(W.end_sleep(s, c, time.time())["act"], "ENDED")
+    self.assertEqual(root.wait(timeout=20), 0)
+
+
+def t_an_unsure_sleep_is_never_ended(self):
+    root = self.stage("sleep 734 & sleep 735; echo x")
+    s, c = self.sleep_case(root, "sleep 734 & sleep 735; echo x")
+    self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
+    self.assertIsNone(root.poll())
+    s, c = self.sleep_case(root, "sleep 999")
+    self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
+    s, c = self.sleep_case(root, "sleep 735; x")
+    c["start"] -= 4000                       # the call is an hour older than this shell: another call's sleep
+    self.assertEqual(W.end_sleep(s, c, time.time())["act"], "TOLD")
+    self.assertIsNone(root.poll())
+
+
+def t_an_empty_art_queue_names_its_stopped_feeder(self):
+    seen = {}
+    self.assertEqual(W.art_cases(ART, seen, NOW), [])
+    self.assertEqual(W.art_cases(ART, seen, NOW + 599), [])
+    c, = W.art_cases(ART, seen, NOW + 600)
+    self.assertEqual(c["kind"], "ART QUEUE EMPTY")
+    self.assertIn("Sat 2:10 PM", c["text"])
+    for other in ({"pending": 1}, {"active": 1}, {"feeder": "active"}):
+        s2 = {}
+        W.art_cases(dict(ART, **other), s2, NOW)
+        self.assertEqual(W.art_cases(dict(ART, **other), s2, NOW + 9999), [], other)
+
+
+def t_a_filled_queue_starts_the_clock_again(self):
+    seen = {}
+    W.art_cases(ART, seen, NOW)
+    W.art_cases(dict(ART, pending=3), seen, NOW + 300)
+    self.assertEqual(W.art_cases(ART, seen, NOW + 700), [])
+
+
+def t_a_dead_art_daemon_starts_again(self):
+    dead = dict(ART, pending=5, daemon="failed")
+    seen = {}
+    W.art_cases(dead, seen, NOW)
+    c, = W.art_cases(dead, seen, NOW + 600)
+    self.assertEqual((c["kind"], c["start"]), ("ART QUEUE STOPPED", "rm-artpiped.service"))
+    seen = {}
+    held = dict(dead, covered="stop family art")
+    W.art_cases(held, seen, NOW)
+    self.assertEqual(W.art_cases(held, seen, NOW + 9999), [])
+
+
+def t_quota_near_its_reset_is_named(self):
+    a = {"hours_to_reset": 23.9, "expiring_unused_pts": 5.0, "expiring_status": "MEASURED", "reset": NOW + 86000}
+    near = lambda **k: W.account_cases({"agy": dict(a, **k)}, {"window_h": 24.0, "min_at_risk_pts": 5.0}, NOW)  # noqa: E731
+    self.assertEqual([c["kind"] for c in near()], ["ACCOUNT"])
+    self.assertEqual(near(hours_to_reset=24.1), [])
+    self.assertEqual(near(expiring_unused_pts=4.9), [])
+    self.assertEqual(near(expiring_status="COULD NOT LOOK", expiring_unused_pts=None), [])
+    self.assertEqual(near()[0]["key"], near(hours_to_reset=3, reset=NOW + 86100)[0]["key"], "one reset, one line")
+
+
+def t_a_step_or_claim_left_standing_is_named(self):
+    def row(**k):
+        return dict({"mod": "M", "builder": "M-1", "step": "fix", "key": "fix:1", "why": "refused", "due": NOW - 1801}, **k)
+    got = lambda signs=None, **k: [c["kind"] for c in W.step_cases([row(**k)], lambda b, t: signs, NOW)]  # noqa: E731
+    self.assertEqual(got(state="person"), ["STEP NOT TAKEN"])
+    self.assertEqual(got(state="person", due=NOW - 1799), [])
+    self.assertEqual(got(state="later", due=NOW + 60), [])
+    self.assertEqual(got(state="inactive"), [])
+    self.assertEqual(got(state="started"), [])
+    self.assertEqual(got(state="claimed", claimed_at=NOW - 10801), ["CLAIM SILENT"])
+    self.assertEqual(got(state="claimed", claimed_at=NOW - 10799), [])
+    self.assertEqual(got(signs=NOW - 600, state="claimed", claimed_at=NOW - 20000), [])
+    self.assertEqual(got(signs=NOW - 10801, state="claimed", claimed_at=NOW - 20000), ["CLAIM SILENT"])
+    text = W.step_cases([row(state="claimed", claimed_at=NOW - 10801)], lambda b, t: None, NOW)[0]["text"]
+    self.assertIn("no sign in the shared records", text)
+
+
+def t_a_sign_of_work_is_a_commit_outside_the_inbox(self):
+    g = lambda *a, **k: subprocess.run(["git", "-C", self.d] + list(a), check=True, capture_output=True, env=dict(  # noqa: E731
+        os.environ, GIT_AUTHOR_NAME="x", GIT_AUTHOR_EMAIL="x@x", GIT_COMMITTER_NAME="x", GIT_COMMITTER_EMAIL="x@x", **k))
+    g("init", "-q")
+    for f, t in (("runs/M-1/src/a", 1798100000), ("runs/M-1/inbox/n.md", 1798190000), ("runs/N-1/a", 1798191000)):
+        os.makedirs(os.path.dirname(os.path.join(self.d, f)), exist_ok=True)
+        open(os.path.join(self.d, f), "w").close()
+        g("add", f)
+        g("commit", "-qm", f, GIT_COMMITTER_DATE="%d +0000" % t)
+    self.assertEqual(W.last_sign("M-1", 1798000000, self.d), 1798100000)
+    self.assertIsNone(W.last_sign("M-1", 1798150000, self.d))
+
+
+def t_each_case_is_told_once(self):
+    fx = self.fx(here=lambda now: [self.case()], art=lambda: dict(ART, feeder="active"))
+    for i in range(4):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual(len(self.told), 1)
+    self.assertEqual(len(W.cases(self.d)), 1)
+
+
+def t_an_ended_sleep_is_recorded_and_wakes_nobody(self):
+    W.tick(NOW, self.fx(far=lambda now: [self.case("ENDED")], art=lambda: dict(ART, feeder="active")), self.d)
+    self.assertEqual((self.told, len(W.cases(self.d))), ([], 1))
+
+
+def t_a_line_that_cannot_be_written_is_owed(self):
+    def bad(text, now):
+        raise OSError("full")
+    W.tick(NOW, self.fx(here=lambda now: [self.case()], tell=bad), self.d)
+    self.assertEqual(W.cases(self.d), [])
+    W.tick(NOW + 300, self.fx(here=lambda now: [self.case()]), self.d)
+    self.assertEqual(len(self.told), 1)
+
+
+def t_a_blind_look_is_said(self):
+    def blind(now):
+        raise OSError("ssh: no route")
+    fx = self.fx(far=blind, here=lambda now: [self.case()], art=lambda: dict(ART, feeder="active"))
+    r = W.tick(NOW, fx, self.d)
+    self.assertIn("COULD NOT LOOK", json.dumps(r["blind"]))
+    self.assertEqual(len(self.told), 1, "the other looks go on")
+    self.assertFalse(os.path.exists(os.path.join(self.d, "ok.json")))
+    for i in range(1, 12):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual(len([t for t in self.told if "COULD NOT LOOK" in t]), 1)
+    W.tick(NOW + 9000, self.fx(), self.d)
+    self.assertTrue(os.path.exists(os.path.join(self.d, "ok.json")))
+
+
+def t_a_dead_daemon_is_started_once(self):
+    fx = self.fx(art=lambda: dict(ART, pending=5, daemon="failed"))
+    for i in range(4):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual(self.started, ["rm-artpiped.service"])
+    self.assertEqual(W.cases(self.d)[0]["act"], "STARTED")
+
+
+def t_the_switch_stops_every_act(self):
+    def never(*a):
+        raise AssertionError("looked while off")
+    fx = {k: never for k in self.fx()}
+    fx["off"] = lambda: "off by the Conductor"
+    self.assertIn("off by", W.tick(NOW, fx, self.d)["off"])
+    self.assertIn("off by", read(self.d, "ok.json"))
+
+
+def t_monolith_is_never_reached(self):
+    argv = []
+
+    def runner(a, *r, **k):
+        argv.append(" ".join(a) if isinstance(a, (list, tuple)) else a)
+        return subprocess.CompletedProcess(a, 0, "[]", "")
+    fx = W.real_fx(runner, act=False)
+    for part in ("far", "art", "accounts", "queue", "steps"):
+        try:
+            fx[part](*([NOW] if part in ("far", "steps") else []))
+        except Exception:  # noqa: BLE001  the fake answers are not real ones; only the commands are judged
+            pass
+    self.assertTrue(any("stevedesktop" in a for a in argv), argv)
+    for word in ("monolith", "mt-515497", "nomad", "mt-400028"):
+        self.assertFalse([a for a in argv if word in a.lower()], word)
+    self.assertEqual(W.MACHINES, ("archmagi", "stevedesktop"))
+
+
+def t_a_person_reads_the_record(self):
+    W.tick(NOW, self.fx(here=lambda now: [self.case()]), self.d)
+    self.assertEqual(W.main(["right", "WAIT Mod-1", "no", "--why", "a map load"], root=self.d), 0)
+    page = read(self.d, "cases.md")
+    for word in ("Mod-1 waits", "WAIT", "no: a map load"):
+        self.assertIn(word, page)
+    self.assertEqual(W.main(["right", "nothing like it", "yes"], root=self.d), 1)
+
+
+def t_a_repeated_sleep_marks_the_end_wrong(self):
+    end = dict(self.case("ENDED", "SLEEP a"), kind="SLEEP", same="Mod-1 77")
+    W.tick(NOW, self.fx(here=lambda now: [end]), self.d)
+    again = dict(self.case(key="SLEEP AGAIN Mod-1 77"), kind="SLEEP AGAIN", same="Mod-1 77")
+    W.tick(NOW + 300, self.fx(here=lambda now: [again]), self.d)
+    self.assertIn("no: ", W.cases(self.d)[0]["right"])
+
+
+def t_hand_starts_are_recorded(self):
+    row = {"job": "RIMMANDRAKE_X", "kind": "hand_launch", "machine": "Archmagi", "unit": "u", "started_at": iso(NOW)[:19] + "Z"}
+    self.assertEqual(W.hand_row(row, NOW - 1201)["router"], "yes")
+    self.assertEqual(W.hand_row(row, NOW - 5)["router"], "no")
+    self.assertEqual(W.hand_row(row, None)["router"], "no")
+    W.tick(NOW, self.fx(hands=lambda now: [W.hand_row(row, NOW - 1201)]), self.d)
+    W.tick(NOW + 300, self.fx(hands=lambda now: [W.hand_row(row, NOW - 1201)]), self.d)
+    with open(os.path.join(self.d, "hand_starts.jsonl")) as fh:
+        self.assertEqual(len(fh.readlines()), 1)
+    self.assertIn("Starts by hand", read(self.d, "cases.md"))
+
+
+def t_the_week_replays(self):
+    """The three cases that the user found by hand on 2026-12-25, from their records: each is named within 15 minutes."""
+    import re
+    with open(os.path.join(HERE, "acceptance", "job_watch_cases.json")) as fh:
+        rec = json.load(fh)
+
+    def first(calls, kind):
+        path, cmds = transcript(self.d, calls), [(a, b) for a, b, _ in calls]
+        spent = lambda now: sum(max(0, min(b, now) - max(a, now - 3600)) for a, b in cmds)  # noqa: E731
+        LW.waited = lambda run, now: {"seconds": spent(now), "on": "x", "lock": False}
+        LW.sleeps = lambda c: 0 if re.search(r"\b(for|while|until)\b", c) else sum(float(x) for x in re.findall(r"\bsleep (\d+)", c))
+        crossed = next(t for t in range(calls[0][0], calls[-1][1], 60) if spent(t) > 1800)
+        for t in range(calls[0][0] // 300 * 300, calls[-1][1], 300):
+            for c in W.wait_cases({"run": "M-1", "kind": "HanSolo", "path": path, "holds": True}, t, {}):
+                if c["kind"] == kind:
+                    return t, crossed if kind == "WAIT" else c["since"]
+    keep = LW.waited, LW.sleeps
+    try:
+        for run, kind in (("Contagion", "WAIT"), ("Contagion", "SLEEP"), ("ExpertOffers", "WAIT"), ("ExpertOffers", "SLEEP")):
+            named, waste = first(rec[run], kind)
+            self.assertLessEqual(named - waste, 900, (run, kind, named, waste))
+    finally:
+        LW.waited, LW.sleeps = keep
+    seen, t = {}, rec["art_last_drawing"]
+    while not W.art_cases(ART, seen, t):
+        t += 300
+    self.assertLessEqual(t - rec["art_last_drawing"], 900)
+
+
+def main():
+    bad = 0
+    for f in (t_a_sleep_of_ten_minutes_is_a_case_after_ten_minutes,
+              t_a_line_of_another_shape_is_passed_over,
+              t_a_wait_for_another_jobs_game_passes,
+              t_the_same_sleep_again_is_told_not_ended,
+              t_a_wait_on_a_held_game_is_named_once,
+              t_a_long_sleep_ends_and_the_run_lives,
+              t_each_long_sleep_of_one_command_ends,
+              t_an_unsure_sleep_is_never_ended,
+              t_an_empty_art_queue_names_its_stopped_feeder,
+              t_a_filled_queue_starts_the_clock_again,
+              t_a_dead_art_daemon_starts_again,
+              t_quota_near_its_reset_is_named,
+              t_a_step_or_claim_left_standing_is_named,
+              t_a_sign_of_work_is_a_commit_outside_the_inbox,
+              t_each_case_is_told_once,
+              t_an_ended_sleep_is_recorded_and_wakes_nobody,
+              t_a_line_that_cannot_be_written_is_owed,
+              t_a_blind_look_is_said,
+              t_a_dead_daemon_is_started_once,
+              t_the_switch_stops_every_act,
+              t_monolith_is_never_reached,
+              t_a_person_reads_the_record,
+              t_a_repeated_sleep_marks_the_end_wrong,
+              t_hand_starts_are_recorded,
+              t_the_week_replays,):
+        c = Case()
+        c.setUp()
+        try:
+            f(c)
+            print("PASS " + f.__name__)
+        except Exception:  # noqa: BLE001
+            bad += 1
+            print("FAIL " + f.__name__ + "\n" + traceback.format_exc())
+        finally:
+            c.doCleanups()
+    print("%d failed" % bad)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

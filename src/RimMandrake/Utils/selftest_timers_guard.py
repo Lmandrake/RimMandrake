@@ -146,6 +146,11 @@ def main():
         except ValueError:
             check(True, "hours %r refused" % bad_h)
     check(any("rm-x.timer" in v for v in TG.load_pauses().values()), "pause records which timers its restart covers")
+    # the art feeder stood paused for three days in December 2026 and no record said why (job_watch.py reads it now)
+    cmds.clear()
+    TG.pause(["rm-x.timer"], 2, why="Codex is kept for the biome art",
+             runner=lambda argv, **kw: (cmds.append(argv), SP.CompletedProcess(argv, 0, "", ""))[1])
+    check("--description=paused: Codex is kept for the biome art" in cmds[0], "a pause keeps its reason on the unit that ends it")
     try:
         TG.pause(["foo.service"], 1, runner=lambda *a, **k: SP.CompletedProcess(a, 0, "", ""))
         check(False, "non-timer name refused")
