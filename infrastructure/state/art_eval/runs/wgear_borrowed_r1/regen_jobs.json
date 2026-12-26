@@ -1,0 +1,59 @@
+[
+ {
+  "id": "arteval_wgear_RimUtinni_UtinniPatches_Apparel_RUT_WickingWrap_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RimUtinni_UtinniPatches_Apparel_RUT_WickingWrap",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a loose garment of thin, airy, layered cloth bands wound about the torso and over one shoulder, tied at the waist, with two loose ends hanging. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso piece from the base of the neck down over the hips, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. The top of the garment is high, broad and full: the cloth reaches over the tops of both shoulders to their outer edges, and the collar sits snugly up at the base of the neck, level with the very top of the garment, so the wrap sits high, right under the wearer's head. One broad band passes clearly over a single shoulder as the uppermost layer and slants diagonally across the body to the opposite hip, standing out with a thick, slightly lifted edge and a soft shadow beneath it. This band lies on the right side of the picture in the front view and on the left side of the picture in the rear view. The other shoulder is fully wrapped in flatter, thinner under-layers that sit beneath the broad band. The bands hang loosely, slack and relaxed, in soft sagging folds with thin, slightly lifted edges, and further layers of cloth fill every space between them. The lower wraps are full and wide, reaching slightly past both hips and covering the whole of each side down to the hem. A soft knotted tie gathers the waist, and its two loose ends hang down over the lower wraps. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. In the front view the collar opening is narrow and shallow, showing a thin, small crescent of its dark inside at the very top edge; the side view shows the same high, close collar. In the rear view, seen from behind, the collar is a closed band that sits high and shows only its outer face. Painted in neutral greyscale values only, the cloth pale and near-white with soft mid-grey shading and the tie darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: WEARER_UNCOVERED, DESC_MISS, WEARER_UNCOVERED; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_borrowed_r1",
+  "module": "partial",
+  "target_texpath": "RimUtinni/UtinniPatches/Apparel/RUT_WickingWrap/RUT_WickingWrap"
+ },
+ {
+  "id": "arteval_wgear_RimUtinni_UtinniPatches_Apparel_RUT_SealedSuit_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_RimUtinni_UtinniPatches_Apparel_RUT_SealedSuit",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: the body of a full rubberized cloth suit, cinched with straps at the chest and waist, with a round neck sealing ring, one small round breather valve and patched seams. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact torso shell from the shoulders to the hips, rounded at the shoulders, about as wide as three quarters of its height, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: the game supplies head, neck, arms, hands and legs. The garment ends at the shoulder seams and at the hips.\n\nNeck ring: the collar ends in a firm, round, molded rubber sealing ring with a thick raised flange, in darker grey than the suit, crisp and rigid in form with a soft highlight along its upper left rim. It sits snug between the shoulders, within the compact shape of the torso. From the front and the side the dark inside of the ring shows at the neck; from behind the ring is a closed rigid band that shows only its outer face.\n\nStraps and valve: the chest strap runs across the upper chest and the waist strap cinches low near the hips, leaving an open band of torso between them. The one small round breather valve sits in that band, below the chest strap, centred at about the middle of the garment's height, its whole circle clear, with a broad stretch of cloth between the neck ring and the top of the valve. The front view shows the full round face of the valve at mid-torso. The side view shows the valve in profile on the front of the torso at the same height. The rear view, seen from behind, shows the back of the suit with its straps, seams and patches.\n\nPatched seams: clearly visible stitched and taped seams run along the shoulders, sides and back. A few large rubber patches, each a step darker than the cloth with chunky stitching around its edge, straddle those seams: on the shoulder and side seams on the front view, on the shoulder and side seams on the side view, and on the shoulder, side and back seams on the rear view. The patches are bold enough to read at small size.\n\nPainted in neutral greyscale values only, the main material pale and near-white with soft mid-grey shading, the neck ring, valve, straps and patches darker grey, every surface free of hue, because the game multiplies the picture by the material's colour. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds and patches, simplified detail that reads at small size, softly blended painted edges, value contrast carrying the silhouette, soft light from the upper left.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: DESC_MISS, LAYER_ORDER, DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_borrowed_r1",
+  "module": "garment",
+  "target_texpath": "RimUtinni/UtinniPatches/Apparel/RUT_SealedSuit/RUT_SealedSuit"
+ },
+ {
+  "id": "arteval_wgear_Things_Pawn_Humanlike_Apparel_RM_Warcasket_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_Things_Pawn_Humanlike_Apparel_RM_Warcasket",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a crude massive riveted shell of scavenged brown and grey plate over black rubber joints, a square sealed chest unit, a thick neck ring, over-built weld seams. It is shown exactly as the game wears it, an empty garment that keeps its worn shape: one compact, bulky torso shell from the shoulders to the hips, rounded at the shoulders, its silhouette one simple smooth closed shape. Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the game. The garment ends at the shoulder seams and at the hips.\n\nThe whole garment turns as one solid object, so the chest unit, its gauge and the front waist band always face the same way as the front of the torso.\n\nFront view, facing the viewer: the shell is about as wide as three quarters of its height. The square face of the chest unit sits flat and centred on the front of the torso, carrying one round gauge with its full dial and needle. The dark inside of the collar shows at the neck.\n\nSide view, a strict ninety-degree profile facing the screen's right: the viewer looks squarely at the near side of the body. The middle of the shell is broad riveted side plating with the shoulder seam centred on it. The front of the torso is the right edge of the picture and the back is the left edge. The chest unit is a box projecting from that right edge, and the viewer sees its plain flat riveted side wall. The gauge is mounted on the box's right-facing front and reads only as a thin upright sliver of metal rim, edge-on. The front waist band also runs to the right edge and is seen end-on from the side. The shell stays deep and massive in this view, and the dark inside of the collar shows at the neck.\n\nRear view, seen from behind: heavy riveted back plates and weld seams, with the collar as a closed band that shows only its outer face.\n\nPainted in full natural colour, rich but matte. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: realistic, broad matte painted value planes with soft visible brushstrokes that follow the folds and plates, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left, transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_EAST_NOT_PROFILE, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_borrowed_r1",
+  "module": "garment",
+  "target_texpath": "Things/Pawn/Humanlike/Apparel/RM_Warcasket/RM_Warcasket"
+ }
+]

@@ -48,10 +48,9 @@
     <label>wrecked stasis locker</label>
     <description>An ancient stasis locker whose field went dark long ago. The seals are cracked and the field coils are scorched, and whatever it held has long since turned to dust. The coils are not ruined past saving.\n\nStudy it to learn how to restore it, then build a better grade over it.</description>
     <graphicData>
-      <texPath>Things/Building/Ancient/House/RustedFridge</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_AncientStasisLocker_Wrecked</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,2)</drawSize>
-      <color>(105,98,90)</color>
+      <drawSize>(1.25,1.25)</drawSize>
     </graphicData>
     <size>(1,1)</size>
     <rotatable>true</rotatable>

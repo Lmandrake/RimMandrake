@@ -70,6 +70,25 @@ def main() -> int:
     key[40:50, 10:90] = (0.5, 0.4, 0.3, 1)
     clear = W.without_key(key)
     check(clear[20, 20, 3] == 0 and clear[45, 45, 3] == 1 and W.without_key(box) is box, "the magenta torso goes, the strap over it stays, a picture without it is untouched")
+    veil = np.full((40, 40, 4), 0.1, np.float32)
+    veil[10:30, 10:30, 3] = 1
+    check(F.without_haze(veil)[0, 0, 3] == 0 and F.without_haze(veil)[20, 20, 3] == 1 and veil[0, 0, 3] > 0, "the faint veil round a shot goes and the shot stays solid")
+    ship = np.zeros((128, 128, 4), np.float32)
+    ship[20:108, 20:108] = (0.5, 0.5, 0.5, 1)
+    ship[20:36, 20:108, :3], ship[92:108, 20:108, :3] = 0.05, 0.95
+    m = F.colour_mask(ship)
+    check([tuple(int(c) for c in m[y, 64]) for y in (5, 24, 64, 104)] == [(0, 0, 0), (0, 0, 0), (255, 0, 0), (0, 255, 0)], "a hull's plates take the first colour, its bright plates the second, dark parts and empty ground none")
+    trap = np.zeros((100, 100, 4), np.float32)
+    for y in range(100):
+        e = round(10 * (1 - min(y / 60, 1)))
+        trap[y, 10 + e:90 - e] = 1
+    wide = (F.squared(trap, 0.0, 0.6, 60 / 80)[..., 3] > 0.5).sum(1)
+    check(abs(int(wide[2]) - int(wide[80])) <= 3 and wide[80] == 80, f"a box drawn with a vanishing point comes out with parallel sides ({wide[2]} and {wide[80]} wide)")
+    glow = F.halo(np.dstack([np.zeros((128, 128, 3), np.float32), np.ones((128, 128), np.float32)]))
+    check(0.1 < glow[64, 22, 3] < 0.95 and glow[64, 22, 0] > 0.9 and glow[64, 64, 0] == 0 and glow[64, 0, 3] < 0.05, "a halo is white, soft, and ends before the edge")
+    multi = [("armorers_forge", TEXT["armorers_forge"])]
+    one = F.queue_rows(multi, 3, "", 20, True, ("east",), 2)
+    check([(q["id"], q["derive_from"]) for q in one] == [("fixt_armorers_forge_v3_east", "fixt_armorers_forge_v2_south")], "one side alone is drawn again from the finished front of an earlier round")
     # --- a wall sheet
     rng = np.random.default_rng(1)
     mat = np.dstack([rng.random((256, 256)).astype(np.float32)] * 3 + [np.ones((256, 256), np.float32)])

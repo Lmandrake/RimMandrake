@@ -1,0 +1,482 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear_keeping_r2",
+ "pages": [
+  "Transient/judge/k3.png",
+  "Transient/judge/k4.png"
+ ],
+ "words": "Transient/judge/k34_words.md",
+ "verdicts": [
+  {
+   "picture": "PickledEgg",
+   "files": {
+    "RSW_PickledEgg_a.png": "6cda5cf31c957aaf191bb01c5179558c9ed90b75fc9d006686d7f594a958e7e1",
+    "RSW_PickledEgg_b.png": "011489fa49d954719af86c83e335e58dbe91f7fe310398b83708007fc3efb8ea",
+    "RSW_PickledEgg_c.png": "80322d2cf94bdea7b47ceb5785b5338ab2a8e1015eb4875cc318b8bd57af470b"
+   },
+   "verdict": "KEEP",
+   "notes": "Short wide jar, whole pale eggs in cloudy yellow brine, wooden stopper with a metal neck band. One, two and three jars read apart at play size."
+  },
+  {
+   "picture": "PickledFish",
+   "files": {
+    "RSW_PickledFish_a.png": "20c9bc5df4953c24bc34ee632571bdfc8510214db3dc6283a7d0f9450b70ee61",
+    "RSW_PickledFish_b.png": "e974a710f4603f0a608cab4d4397c15308bd2cea4e10734496ea4f35c5689731",
+    "RSW_PickledFish_c.png": "9dad495054f98844b047fb269f59786bbabc6dd5baa6953a23fdc41d827c4ed3"
+   },
+   "verdict": "KEEP",
+   "notes": "Two whole small silver fish and part of a third in cloudy green-yellow brine, wooden stopper. The silver bodies still read at play size."
+  },
+  {
+   "picture": "PickledMeat",
+   "files": {
+    "RSW_PickledMeat_a.png": "5768c622cc709296dd9a1997a99241c3a89b9e0850be5720eda949f9fadfbfb9",
+    "RSW_PickledMeat_b.png": "7054568751e1786c8748c488868cccb375270d6f24b9c2bcc2ffd5471a98a9e1",
+    "RSW_PickledMeat_c.png": "23c32f334a36dd416076e121a2c8606967af2fd2ca5d5b9858c7c416d30459d7"
+   },
+   "verdict": "KEEP",
+   "notes": "Pink-brown chunks with pale fat bands in cloudy brine, wooden stopper. Clear beside the other four jars."
+  },
+  {
+   "picture": "PickledRoe",
+   "files": {
+    "RSW_PickledRoe_a.png": "6e16d756ca9387561f5f664d8e9ca6636ea421201710aac976aedc4596a58b04",
+    "RSW_PickledRoe_b.png": "37fbe7dea51c226554f129ef36582ba2d170b86539f385b299636a5a5dd9ea2c",
+    "RSW_PickledRoe_c.png": "3f61bdf287bef1ba273146f4f99047f5308fc100d939caa6b8eb8a147edf85eb"
+   },
+   "verdict": "KEEP",
+   "notes": "Glossy orange beads in a pale cloudy brine, wooden stopper. Jar a little squatter than the other four, same style and palette."
+  },
+  {
+   "picture": "PickledVeg",
+   "files": {
+    "RSW_PickledVeg_a.png": "a0b3909cc3fbbd907b5bd684174f46e4aefc6590de3c4118cfba9fdfd3f1eb41",
+    "RSW_PickledVeg_b.png": "d45b6057316b703b7eb7671ce92cfddde535308308b209da8711515737b8d980",
+    "RSW_PickledVeg_c.png": "f3dc84984bf0ed2debf89c63d968f282e5374c8a98ae9c50d62d86cd12e4bfd6"
+   },
+   "verdict": "KEEP",
+   "notes": "Green cucumber-like pieces and yellow wedges in cloudy brine, wooden stopper. Clear at play size."
+  },
+  {
+   "picture": "warren_floor_grate",
+   "files": {
+    "Floor_SlattedGrate.png": "f90ac8062fb3e5f8778d184b36d3ff4c58c220822e13cdeb6feb681c60aea726"
+   },
+   "verdict": "KEEP",
+   "notes": "Round 1 fault fixed: on a two by two repeat of the 1024 px file the riveted bars stand at one even step of about 205 px, across the join too. The slat step of 36 to 37 px also carries over the side join. No join is visible."
+  },
+  {
+   "picture": "stasis_locker_wreck",
+   "files": {
+    "RSW_AncientStasisLocker_Wrecked_east.png": "b2388f515efff5d670bc145daf440eb61ad9f8ea8b283f857d9d26fa60844a8e",
+    "RSW_AncientStasisLocker_Wrecked_south.png": "a3505b8d1b74e59d62431650e1dace22d995e137e67e87200ade379f6d8d0ebb",
+    "RSW_AncientStasisLocker_Wrecked_north.png": "c968a387ea4a3a7199f1de92c52c76a827bd03d1fb65428a9c3f4a9d5dfd321b"
+   },
+   "verdict": "KEEP",
+   "notes": "Heavy square locker of pitted pale grey alloy with rust streaks; thick door ajar on its left hinges, dark scorched coils inside. East shows the same door standing out at the front edge, north a closed back. Body sides are straight and parallel; only the lid narrows, by about 5 %."
+  },
+  {
+   "picture": "resin_jar_shelf",
+   "files": {
+    "RSW_ResinSealingJarShelf_east.png": "7d1e20c6af1fba12adfdd318e926ae96e29b9ac3e7579ff2a7522433192398cd",
+    "RSW_ResinSealingJarShelf_south.png": "05f356e50c8e29a2950d6d8f7e52b53a0d78090debbc4f163ded65633917a778",
+    "RSW_ResinSealingJarShelf_north.png": "aaabed705eb9c56b8f34f0ce72b656192081a19033792f595b3465a9c34eaf5f"
+   },
+   "facing": "east",
+   "verdict": "REDO",
+   "notes": "South and north are good and agree (the resin pot changes end correctly). East is another object: a thin strip with tall narrow jars, and it narrows toward the back.",
+   "violated": "C2",
+   "quote": "Facings agree on size, proportions and palette.",
+   "seen": "east: the front red jar is about 47 px wide and 109 px tall, while the same kind of jar on south is about 92 px wide and 94 px tall, so squat jars became tall bottles. The bench top is about 80 px deep on east against about 135 px on south (76 px drawn at the 35 degree camera), so the shelf fills a third of its one-cell width. Its top also narrows from about 79 px at the front to 61 px at the back",
+   "redo_brief": "Redraw east only: the same bench seen from its end, about 130 px wide in the 256 px canvas, sides parallel, with the same round squat jars as south, as wide as they are tall, in two staggered rows, resin pot and brush at the far end."
+  },
+  {
+   "picture": "brine_crock",
+   "files": {
+    "RSW_BrineCrock_east.png": "b2e610daab159281e47804fbaa929b2fd8b30bb82fdf1a6a26d9fd268a0cb8a0",
+    "RSW_BrineCrock_south.png": "ad25b100832af86fac8839d9be93f9e1047b225d09e3feb7195fd8a2e87b36c0",
+    "RSW_BrineCrock_north.png": "5b2a17398a1744189d5b4107c8710369090311c45367664756e785650ecdef24"
+   },
+   "verdict": "KEEP",
+   "notes": "Brown and grey glazed crock, wooden lid, flat stone, white salt rim, ladle on the right. The ladle hook moves correctly to the back right on east and back left on north, and the lid boards and stone turn too. Lid is a proper ellipse, sides parallel."
+  },
+  {
+   "picture": "resin_tap",
+   "files": {
+    "RSW_ResinTap_east.png": "bfa98a02fe02501fd1577f0649cfa9c15908fa0db674883f1252a54c32a5ab0e",
+    "RSW_ResinTap_south.png": "f8d383015945b15ccbae354b787981f2a675d82b3e6372f5f8b4c97eb28099af",
+    "RSW_ResinTap_north.png": "251523f31d61cd49a5227311c7d56c13f804ca8ac40cf0b3138a0be4dd4a49c3"
+   },
+   "facing": "south",
+   "verdict": "REDO",
+   "notes": "The object is right: stand, carved spout, half-full clay cup, amber drips, and the three sides agree. Refused only because the top converges toward the back on every side.",
+   "violated": "C3",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width).",
+   "seen": "the top slab is a trapezoid: on south about 176 px wide near its back edge (y=18 to 24) and 210 px at its front edge (y=72), 14 to 16 % narrower; north goes from 179 to 208 px. The two metal straps lean toward each other as well, so it is a vanishing-point view",
+   "redo_brief": "Same stand, spout, cup and straps on all three sides, but with the top slab as wide at the back as at the front and the straps parallel. The splayed legs may stay."
+  },
+  {
+   "picture": "armorers_forge",
+   "files": {
+    "RUT_ArmorerForge_east.png": "0ab24567c259c0a729508c8c1bfbd5a3c77b5a9f08ae0c9e51e44fd4746b98b8",
+    "RUT_ArmorerForge_south.png": "aa5033f972fa33ba7001a572cc76c011547e4bc99e0625d3f4541f5d51c3d8af",
+    "RUT_ArmorerForge_north.png": "c9c8562b2f938b21bd7a6cf67e16a99ce7112459cea7c4fb1d90b56d7e14daa5"
+   },
+   "facing": "east",
+   "verdict": "REDO",
+   "notes": "South and north are good and agree: anvil, well with nozzles, tool rack, cold. The parts change ends correctly on east, but east is drawn by another camera.",
+   "violated": "C3",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width).",
+   "seen": "east: the bench narrows from about 154 px wide at the front (y=441) to 129 px at the back (y=63), 16 %. The round well is a full circle, about 137 px wide and 141 px tall, as if seen from straight above, while on south the same well is an ellipse about 189 px wide and 110 px tall (0.58)",
+   "redo_brief": "Redraw east only: same bench, parts and order, long sides parallel, the well an ellipse about 0.56 as tall as it is wide and near the south well in width."
+  },
+  {
+   "picture": "sand_drying_box",
+   "files": {
+    "RSW_SandDryingBox.png": "efa001019b46f94e18e928783b469b35283bc859550f88586921dce5b0336a86"
+   },
+   "facing": "south",
+   "verdict": "REDO",
+   "notes": "Much better than round 1 (about 19 % narrower at the back on this measure, now 4.5 %), but the sides still lean in and miss the 3 px limit that round 1 set. Everything else in the words is there.",
+   "violated": "C3",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width).",
+   "seen": "the two long sides still lean in toward the back: the outline is 234 px wide at the back rim (y=63) and 245 px at the front rim (y=189) of a 256 px picture, about 5 px on each side",
+   "redo_brief": "Keep this picture. Widen each row above the front rim about its centre, so that the back rim is as wide as the front rim; no redraw is needed."
+  },
+  {
+   "picture": "warren_heap",
+   "files": {
+    "Heap.png": "c539c3ba72688edfb6da310e46d00c9dcf2307b5abfd7bc0bc4377cea3660765"
+   },
+   "verdict": "KEEP",
+   "notes": "Round 1 fault fixed: one wide low mound of rags, brown cloth and grey fur with many pressed hollows and loose rags at the edge. No metal, no doorway, nobody in it. About 2.4 times as wide as high."
+  },
+  {
+   "picture": "warren_round_table",
+   "files": {
+    "RoundTable.png": "5e1bdfe767de5dac0d570528ddb697d4abdd5630721d8281170f198406e61f3e"
+   },
+   "verdict": "KEEP",
+   "notes": "Round 1 fault fixed: a flat round hatch with a thin ring of scrap plate under it. From the top of the rim to the ground is about 47 px of 384, 0.37 map cell, one eighth of the width as the words ask. Tools, screws and an opened droid part lie at the rim."
+  }
+ ],
+ "proposals": [
+  "C3 names only the south facing and gives no limit for boxy things. Propose: every facing uses the orthographic camera, and depth edges are parallel within a stated tolerance. Here the narrowing runs from about 4 % (forge south, noted only) and 5 % (locker lid, noted only) to 16 % and more (refused). The sand box at 4.5 % was refused because round 1 gave it a 3 px limit.",
+  "warren_heap has no def yet. The mound is about 3.8 cells wide but only 1.6 cells deep in its 4x4 canvas, so on a 4x4 bed the sleepers at the back and front would lie off the rags. Choose the def footprint to fit (about 4x2), or ask for a deeper mound.",
+  "The one C3 record covers four things, because the contract allows one record for each clause. `unfixed:C3` is true of sand_drying_box only; for resin_jar_shelf, resin_tap and armorers_forge this is the first refusal. sand_drying_box and resin_tap need an edit, the other two a redraw.",
+  "Polish: on armorers_forge east the tongs read as a length of chain."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_keeping_r2",
+  "family": "art_judge_brief",
+  "sha": "efa001019b46f94e18e928783b469b35283bc859550f88586921dce5b0336a86",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "PickledEgg",
+     "PickledFish",
+     "PickledMeat",
+     "PickledRoe",
+     "PickledVeg",
+     "warren_floor_grate",
+     "stasis_locker_wreck",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge",
+     "sand_drying_box",
+     "warren_heap",
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "stasis_locker_wreck",
+     "resin_jar_shelf",
+     "brine_crock",
+     "resin_tap",
+     "armorers_forge"
+    ]
+   },
+   {
+    "clause": "E4",
+    "evidence": [
+     "warren_heap"
+    ]
+   },
+   {
+    "clause": "WORK_ORDER.low_table",
+    "evidence": [
+     "warren_round_table"
+    ]
+   },
+   {
+    "clause": "WORK_ORDER.even_steps",
+    "evidence": [
+     "warren_floor_grate"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "C3",
+    "criterion_hash": "4b3894b84346523d",
+    "evidence": [
+     "sand_drying_box/v2/RSW_SandDryingBox.png",
+     "resin_jar_shelf/v2/RSW_ResinSealingJarShelf_east.png",
+     "resin_tap/v2/RSW_ResinTap_south.png",
+     "resin_tap/v2/RSW_ResinTap_east.png",
+     "resin_tap/v2/RSW_ResinTap_north.png",
+     "armorers_forge/v2/RUT_ArmorerForge_east.png",
+     "armorers_forge/v2/RUT_ArmorerForge_south.png"
+    ],
+    "observed": "(1) sand_drying_box: the outline is 234 px wide at the back rim (y=63) and 245 px wide at the front rim (y=189); the two sides lean in about 5 px each, against the limit of about 3 px in total that the first refusal set. (2) resin_jar_shelf: the east bench narrows from about 79 px wide at the front (y=396) to 61 px at the back (y=90), a vanishing-point view. (3) resin_tap: the top slab narrows toward the back: south 210 px at the front edge to 180 px at y=18, north 208 to 179 px, east about 125 to 111 px, and the metal straps lean toward each other. (4) armorers_forge: the east bench narrows from about 154 px at y=441 to 129 px at y=63, and its round well is about 137 px wide and 141 px tall, while the south well is about 189 px wide and 110 px tall.",
+    "would_pass": "(1) sand_drying_box: the outline at the back rim, rake left out, is as wide as at the front rim within about 3 px at 256 px. (2) resin_jar_shelf: the left and right sides of the east bench top are parallel, within about 3 px from front to back, uneven board ends left out. (3) resin_tap: on each side the top slab is as wide at its back edge as at its front edge, within about 3 px at 256 px with rounded corners left out, and the two straps are parallel. (4) armorers_forge: on east the long sides of the bench are parallel within about 3 px, and the outer ring of the well is an ellipse 0.48 to 0.64 as tall as it is wide.",
+    "smallest_fix": {
+     "what": "(1) sand_drying_box: Edit RSW_SandDryingBox.png: stretch each row above the front rim sideways about its centre, by 245/234 at the back rim falling to 1 at the front rim, so both sides stand vertical. (2) resin_jar_shelf: In the same redraw of RSW_ResinSealingJarShelf_east.png, draw the two long sides straight up the picture and parallel. (3) resin_tap: Edit the three resin_tap pictures: stretch the rows of the top slab sideways about its centre until its sides and straps stand vertical; on east stretch the slab only, not the spout or the cup. (4) armorers_forge: Redraw RUT_ArmorerForge_east.png only, with south as the reference: parallel long sides, well drawn as the same flat ellipse, anvil at the near end and tool rack at the far end as now.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "All buildings on the map share one camera without a vanishing point, and parallel sides are easy to draw or to reach by a row stretch. The clause names only the south view; the work order asks for the same camera on each side.",
+    "new_since": "unfixed:C3"
+   },
+   {
+    "clause": "C2",
+    "criterion_hash": "0c1311ff289aa024",
+    "evidence": [
+     "resin_jar_shelf/v2/RSW_ResinSealingJarShelf_east.png",
+     "resin_jar_shelf/v2/RSW_ResinSealingJarShelf_south.png"
+    ],
+    "observed": "on east the front red jar is about 47 px wide and 109 px tall, on south such a jar is about 92 px wide and 94 px tall; the bench is about 80 px deep on east and about 135 px deep on south",
+    "would_pass": "the east jars are squat like the south jars, about as wide as they are tall and near the same size, and the east bench is about 120 to 140 px wide in its 256 px canvas",
+    "smallest_fix": {
+     "what": "Redraw RSW_ResinSealingJarShelf_east.png only, with south as the reference: wider bench of about 130 px, round squat jars in two staggered rows, pot and brush at the far end.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "A player who turns the shelf sees both views of one thing, and a one-cell canvas has room for a bench of 130 px with squat jars.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "PickledEgg",
+    "PickledFish",
+    "PickledMeat",
+    "PickledRoe",
+    "PickledVeg",
+    "armorers_forge",
+    "armorers_forge/v2/RUT_ArmorerForge_east.png",
+    "armorers_forge/v2/RUT_ArmorerForge_south.png",
+    "brine_crock",
+    "resin_jar_shelf",
+    "resin_jar_shelf/v2/RSW_ResinSealingJarShelf_east.png",
+    "resin_jar_shelf/v2/RSW_ResinSealingJarShelf_south.png",
+    "resin_tap",
+    "resin_tap/v2/RSW_ResinTap_east.png",
+    "resin_tap/v2/RSW_ResinTap_north.png",
+    "resin_tap/v2/RSW_ResinTap_south.png",
+    "sand_drying_box",
+    "sand_drying_box/v2/RSW_SandDryingBox.png",
+    "stasis_locker_wreck",
+    "warren_floor_grate",
+    "warren_heap",
+    "warren_round_table"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "C1": "- C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated. A mouth, teeth or an open throat is part of the face: on north, the back of the head is drawn closed, never as a toothed opening with the ground showing through it. For some animals, a head-on view shrinks the long body to its cross-section (a fish, an eel, a serpent, a long low walker). Such an animal may show south and north with the body turned a little diagonal, seen from above, at the side view's size. Such a diagonal view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face. A front or back that reads as a tilted side view is REDO. \u2014 the user 2026-09-15 (`rimworld-sprite-facings`); the closed back: calibration case Danglemaw r1, which the user purged (2026-10-24); the diagonal: the user 2026-12-02 (\"If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps.\"; Vizhik, Heemin, Murrin and Vhakk)",
+    "C3a": "- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground contact, so it never reads as the building turned. Never make, offer or install such a facing. \u2014 the user 2026-12-12 (\"doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that\")",
+    "E4": "- E4. The user's note on a subject is a requirement, quoted verbatim. A candidate that ignores the user's note is REDO. \u2014 The user (req 9)",
+    "WORK_ORDER.low_table": "",
+    "WORK_ORDER.even_steps": "",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")"
+   }
+  }
+ },
+ "sha256": {
+  "warren_floor_grate/Floor_SlattedGrate.png": "f90ac8062fb3e5f8778d184b36d3ff4c58c220822e13cdeb6feb681c60aea726",
+  "PickledEgg/RSW_PickledEgg_a.png": "6cda5cf31c957aaf191bb01c5179558c9ed90b75fc9d006686d7f594a958e7e1",
+  "PickledEgg/RSW_PickledEgg_b.png": "011489fa49d954719af86c83e335e58dbe91f7fe310398b83708007fc3efb8ea",
+  "PickledEgg/RSW_PickledEgg_c.png": "80322d2cf94bdea7b47ceb5785b5338ab2a8e1015eb4875cc318b8bd57af470b",
+  "PickledFish/RSW_PickledFish_a.png": "20c9bc5df4953c24bc34ee632571bdfc8510214db3dc6283a7d0f9450b70ee61",
+  "PickledFish/RSW_PickledFish_b.png": "e974a710f4603f0a608cab4d4397c15308bd2cea4e10734496ea4f35c5689731",
+  "PickledFish/RSW_PickledFish_c.png": "9dad495054f98844b047fb269f59786bbabc6dd5baa6953a23fdc41d827c4ed3",
+  "PickledMeat/RSW_PickledMeat_a.png": "5768c622cc709296dd9a1997a99241c3a89b9e0850be5720eda949f9fadfbfb9",
+  "PickledMeat/RSW_PickledMeat_b.png": "7054568751e1786c8748c488868cccb375270d6f24b9c2bcc2ffd5471a98a9e1",
+  "PickledMeat/RSW_PickledMeat_c.png": "23c32f334a36dd416076e121a2c8606967af2fd2ca5d5b9858c7c416d30459d7",
+  "PickledRoe/RSW_PickledRoe_a.png": "6e16d756ca9387561f5f664d8e9ca6636ea421201710aac976aedc4596a58b04",
+  "PickledRoe/RSW_PickledRoe_b.png": "37fbe7dea51c226554f129ef36582ba2d170b86539f385b299636a5a5dd9ea2c",
+  "PickledRoe/RSW_PickledRoe_c.png": "3f61bdf287bef1ba273146f4f99047f5308fc100d939caa6b8eb8a147edf85eb",
+  "PickledVeg/RSW_PickledVeg_a.png": "a0b3909cc3fbbd907b5bd684174f46e4aefc6590de3c4118cfba9fdfd3f1eb41",
+  "PickledVeg/RSW_PickledVeg_b.png": "d45b6057316b703b7eb7671ce92cfddde535308308b209da8711515737b8d980",
+  "PickledVeg/RSW_PickledVeg_c.png": "f3dc84984bf0ed2debf89c63d968f282e5374c8a98ae9c50d62d86cd12e4bfd6",
+  "warren_heap/Heap.png": "c539c3ba72688edfb6da310e46d00c9dcf2307b5abfd7bc0bc4377cea3660765",
+  "warren_round_table/RoundTable.png": "5e1bdfe767de5dac0d570528ddb697d4abdd5630721d8281170f198406e61f3e",
+  "armorers_forge/RUT_ArmorerForge_east.png": "0ab24567c259c0a729508c8c1bfbd5a3c77b5a9f08ae0c9e51e44fd4746b98b8",
+  "armorers_forge/RUT_ArmorerForge_south.png": "aa5033f972fa33ba7001a572cc76c011547e4bc99e0625d3f4541f5d51c3d8af",
+  "armorers_forge/RUT_ArmorerForge_north.png": "c9c8562b2f938b21bd7a6cf67e16a99ce7112459cea7c4fb1d90b56d7e14daa5",
+  "stasis_locker_wreck/RSW_AncientStasisLocker_Wrecked_east.png": "b2388f515efff5d670bc145daf440eb61ad9f8ea8b283f857d9d26fa60844a8e",
+  "stasis_locker_wreck/RSW_AncientStasisLocker_Wrecked_south.png": "a3505b8d1b74e59d62431650e1dace22d995e137e67e87200ade379f6d8d0ebb",
+  "stasis_locker_wreck/RSW_AncientStasisLocker_Wrecked_north.png": "c968a387ea4a3a7199f1de92c52c76a827bd03d1fb65428a9c3f4a9d5dfd321b",
+  "sand_drying_box/RSW_SandDryingBox.png": "efa001019b46f94e18e928783b469b35283bc859550f88586921dce5b0336a86",
+  "resin_jar_shelf/RSW_ResinSealingJarShelf_east.png": "7d1e20c6af1fba12adfdd318e926ae96e29b9ac3e7579ff2a7522433192398cd",
+  "resin_jar_shelf/RSW_ResinSealingJarShelf_south.png": "05f356e50c8e29a2950d6d8f7e52b53a0d78090debbc4f163ded65633917a778",
+  "resin_jar_shelf/RSW_ResinSealingJarShelf_north.png": "aaabed705eb9c56b8f34f0ce72b656192081a19033792f595b3465a9c34eaf5f",
+  "brine_crock/RSW_BrineCrock_east.png": "b2e610daab159281e47804fbaa929b2fd8b30bb82fdf1a6a26d9fd268a0cb8a0",
+  "brine_crock/RSW_BrineCrock_south.png": "ad25b100832af86fac8839d9be93f9e1047b225d09e3feb7195fd8a2e87b36c0",
+  "brine_crock/RSW_BrineCrock_north.png": "5b2a17398a1744189d5b4107c8710369090311c45367664756e785650ecdef24",
+  "resin_tap/RSW_ResinTap_east.png": "bfa98a02fe02501fd1577f0649cfa9c15908fa0db674883f1252a54c32a5ab0e",
+  "resin_tap/RSW_ResinTap_south.png": "f8d383015945b15ccbae354b787981f2a675d82b3e6372f5f8b4c97eb28099af",
+  "resin_tap/RSW_ResinTap_north.png": "251523f31d61cd49a5227311c7d56c13f804ca8ac40cf0b3138a0be4dd4a49c3"
+ }
+}

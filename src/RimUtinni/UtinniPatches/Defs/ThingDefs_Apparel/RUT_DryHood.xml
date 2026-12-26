@@ -41,7 +41,7 @@
       <SocialImpact>-0.1</SocialImpact>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/Hood/Hood</wornGraphicPath>
+      <wornGraphicPath>RimUtinni/UtinniPatches/Apparel/RUT_DryHood/RUT_DryHood</wornGraphicPath>
       <bodyPartGroups>
         <li>UpperHead</li>
       </bodyPartGroups>

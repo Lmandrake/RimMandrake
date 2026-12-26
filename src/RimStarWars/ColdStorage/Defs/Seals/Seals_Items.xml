@@ -345,7 +345,7 @@
     <label>pickled meat</label>
     <description>Food kept in a crock of brine. It spoils very slowly and tastes sharp and salty.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_PickledMeat</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
@@ -372,7 +372,7 @@
     <label>pickled fish</label>
     <description>Food kept in a crock of brine. It spoils very slowly and tastes sharp and salty.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_PickledFish</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
@@ -399,7 +399,7 @@
     <label>pickled roe</label>
     <description>Food kept in a crock of brine. It spoils very slowly and tastes sharp and salty.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_PickledRoe</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>
@@ -426,7 +426,7 @@
     <label>pickles</label>
     <description>Food kept in a crock of brine. It spoils very slowly and tastes sharp and salty.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_PickledVeg</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatVegetarian</ingestEffect>
@@ -453,7 +453,7 @@
     <label>pickled eggs</label>
     <description>Food kept in a crock of brine. It spoils very slowly and tastes sharp and salty.</description>
     <graphicData>
-      <texPath>Things/Item/Drug/Beer</texPath>
+      <texPath>RimStarWars/ColdStorage/Food/RSW_PickledEgg</texPath>
     </graphicData>
     <ingestible>
       <ingestEffect>EatMeat</ingestEffect>

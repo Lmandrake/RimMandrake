@@ -92,13 +92,13 @@ TEXT = {
     # ------------------------------------------------------------------ the food-keeping stations and what they make
     "stasis_locker_wreck": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_AncientStasisLocker_Wrecked", defs=["RSW_AncientStasisLocker_Wrecked"], kind="multi", cells=(1, 1), draw=(1.25, 1.25), group="keeping", drop_colour=True,
         what="a wrecked waist-high ancient storage locker of pitted grey alloy, squarer and heavier than a fridge, its thick door hanging ajar on cracked seals, scorched coils showing in the dark inside, dust and rust streaks"),
-    "sand_drying_box": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_SandDryingBox", defs=["RSW_SandDryingBox"], kind="single", cells=(2, 2), group="keeping",
+    "sand_drying_box": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_SandDryingBox", defs=["RSW_SandDryingBox"], kind="single", cells=(2, 2), group="keeping", square={"": (63 / 256, 189 / 256, 234 / 245)},
         what="a wide low open box of weathered boards full of pale hot sand, strips of meat and slices of fruit half buried in rows in the sand, a small wooden rake resting on one edge"),
     "resin_jar_shelf": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_ResinSealingJarShelf", defs=["RSW_ResinSealingJarShelf"], kind="multi", cells=(2, 1), group="keeping",
         what="a long low shelf bench of scrap boards and metal brackets, lined with squat clay jars, several capped with glossy amber resin, a small pot of resin with a brush at one end"),
     "brine_crock": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_BrineCrock", defs=["RSW_BrineCrock"], kind="multi", cells=(1, 1), group="keeping",
         what="a heavy waist-high glazed stoneware crock in dull brown and grey, closed with a wooden lid weighted by a flat stone, white salt crust around its rim, a ladle hung on its right side"),
-    "resin_tap": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_ResinTap", defs=["RSW_ResinTap"], kind="multi", cells=(1, 1), group="keeping",
+    "resin_tap": dict(mod=CS, tex="RimStarWars/ColdStorage/Buildings/RSW_ResinTap", defs=["RSW_ResinTap"], kind="multi", cells=(1, 1), group="keeping", square={"east": (0.04, 0.48, 0.87, 0.55), "south": (21 / 256, 72 / 256, 176 / 210), "north": (21 / 256, 72 / 256, 179 / 208)},
         what="a small wooden stand holding a carved wooden spout that points forward over a clay cup half full of slow golden resin, amber drips dried down the spout"),
     "SealingResin": _food("RSW_SealingResin", "two or three rough lumps of hardened amber-gold tree resin, translucent at the edges, a little bark grit stuck in one", 1),
     "ResinSealedFruit": _food("RSW_ResinSealedFruit", "one small squat clay jar, its mouth sealed under a thick glossy cap of amber resin that dribbles down the neck, a red-orange fruit painted on its side as a simple dab"),
@@ -151,7 +151,7 @@ for _n, _shape, _rgb, _more in (
         ("doubleblaster_red", "lance", RED, dict(double=True)), ("IonDisruptor", "bolt", (30, 240, 170), {}), ("gauss", "lance", (165, 215, 255), {}),
         ("metalbolt", "bolt", (255, 240, 190), {}), ("slug", "lance", (255, 240, 200), {}), ("nadd", "lance", (255, 150, 30), {}),
         ("plasma", "bolt", (255, 170, 40), {}), ("pulse", "ball", PURPLE, {}), ("pulse_yellow", "ball", (255, 225, 120), {}),
-        ("setforSTUN", "ring", (30, 200, 250), {}), ("sonic", "ring", WHITE, dict(rings=4)), ("sonic_heavy", "ring", WHITE, dict(rings=4)),
+        ("setforSTUN", "ring", (30, 200, 250), {}), ("sonic", "ring", WHITE, dict(rings=4, thick=0.022)), ("sonic_heavy", "ring", WHITE, dict(rings=4, thick=0.018)),
         ("zap", "arc", (120, 130, 255), {}), ("zapbeam_blue", "arc", (70, 120, 255), dict(beam=True))):
     TEXT[f"shot_{_n}"] = _light(f"{SHOTS}/{_n}", _shape, _rgb, **_more)
 for _n, _tex, _shape, _rgb in (
@@ -165,7 +165,7 @@ TEXT.update({
     "shot_rocket_orange": _own(f"{SHOTS}/rocket_orange", "shot", f"a small slim grey rocket {_UP}, with a short bright orange flame trailing straight down from its tail", "weapon"),
     "shot_e60r": _own("Things/Projectile/E-60R_Missile", "shot", f"a dark grey rocket with a rust-red nose and small folded silver tail fins, {_UP}, with a short red flame trailing straight down from its tail", "weapon"),
     "shot_flechette": _own(f"{SHOTS}/flechette", "shot", f"a needle-thin steel dart {_UP}, its tail glowing hot orange and fading downward", "weapon"),
-    "shot_needle": _own("Things/Projectile/Needle", "shot", f"one fine bright steel needle dart {_UP}, with a tiny flared tail", "weapon"),
+    "shot_needle": _own("Things/Projectile/Needle", "shot", f"one stout needle dart of very bright near-white steel {_UP}, a long thin spike about one fifteenth as wide as it is long, with a small flared tail, almost as tall as the picture", "weapon"),
     "shot_throwing_knife": _own(f"{SHOTS}/throwingknife", "shot", f"a plain steel throwing knife, blade {_UP}, dark wrapped grip below", "weapon"),
     "op_turret_base": _own("OPArchotechTurret/OPArchotechTurretBase", "shot", "the square base of an ancient alien gun mount seen from straight above: a chamfered block of dark green-black metal with a round socket in its middle, "
                            "raised corner blocks and fine worn gold-green channels between them", "weapon"),
@@ -178,7 +178,7 @@ for _n, _what in (("frag", "olive brown metal, scuffed"), ("ion", "steel blue me
                   ("stun", "near-black metal with one thin red band"), ("thermaldet", "plain bare silver-grey metal, smooth and polished by handling")):
     TEXT[f"grenade_{_n}"] = _own(f"{SHOTS}/Grenades/grenade_{_n}", "shot", _G + _what, "weapon")
 TEXT.update({
-    "grenade_launcher_frag": _own(f"{SHOTS}/Grenades/grenade_flechettelauncher", "shot", _G + "olive brown metal, with a soft white haze of light close around it", "weapon"),
+    "grenade_launcher_frag": _own(f"{SHOTS}/Grenades/grenade_flechettelauncher", "shot", _G + "olive brown metal, with a soft white haze of light close around it", "weapon", halo=True),
     "grenade_proton": _own(f"{SHOTS}/Grenades/grenade_mortarlauncher_proton", "shot", _G + "dark plum metal, wrapped in a ragged halo of hot pink light", "weapon"),
     "grenade_ecd": _own("Things/Projectile/ECD_Grenade_Thowable", "shot", "a palm-sized round thrown charge, an olive brass sphere with ribs from top to bottom, a flat band around its middle with three small yellow lights and a red "
                         "button at the top", "weapon"),
@@ -261,9 +261,9 @@ TEXT.update({
     "eweb_tripod": _own("Things/Building/Security/eWeb/eWeb_Tripod", "shot", "an empty heavy gun tripod seen from straight above, three spread dark steel legs with flat feet and a small round pivot head in the middle", cells=(2, 2)),
     "eweb_ammo": _own("UI/eWebAmmoCan", "item", "a dark olive metal ammunition can with a hinged lid, a folding handle and a side latch, scuffed paint", pile=1),
     "freighter_dynamic": _own("Gravships/Dynamic/Dynamic", "shot", "a bulky old round-bodied light space freighter seen from straight above, nose pointing up: a broad half-disc hull of many plates, two square cargo prongs and a long "
-                              "offset cockpit spine at the front, engines along the round rear edge", cells=(32, 32), tint=True),
+                              "offset cockpit spine at the front, engines along the round rear edge", cells=(32, 32), tint=True, mask=True),
     "freighter_kt400": _own("Gravships/KT400/KT400", "shot", "a lean military light space freighter seen from straight above, nose pointing up: a long central spine with a narrow cockpit, two swept shoulder wings with forward gun pods and two "
-                            "tail fins, engines at the rear", cells=(32, 32), tint=True),
+                            "tail fins, engines at the rear", cells=(32, 32), tint=True, mask=True),
     "secret_locker": _own("Things/Pawn/Animal/Iguana/Dessicated_Iguana", "shot", "the bare dry skeleton of a small long-tailed lizard lying on its belly seen from its side, skull to the right, curved ribs, long thin tail", cells=(1, 1), suffix="_east"),
     "charge_dock": _own("OuterRim/Building/DroidBay/DroidBay", "multi", "a droid charging bay: a deep upright booth of pale grey and tan metal with a rounded floor plate in front, two rust-red padded clamps inside and a cable arm, open to the front", mod=DW, cells=(1, 2), draw=(1, 2)),
     "charge_plate": _own("OuterRim/Building/DroidChargePlatform", "single", "a round low charging plate set on the floor: a ring of dark grey metal, a dull brass contact disc in its middle and a row of small unlit lamps along the front rim", mod=DW, cells=(1, 1)),
@@ -377,3 +377,24 @@ for _n, _tex, _sides in (
             north="a long tied black ponytail with a brass ring at its root, hanging straight down, grey tips"))):
     for _f, _what in _sides.items():
         TEXT[f"head_{_n}_{_f}"] = _own(_tex, "shot", _what + _NOBODY, "head", suffix=f"_{_f}")
+
+# ------------------------------------------------------------------ things of ours that still show a picture of the game
+_BARS = "a short stack of three rough-cast metal ingots with bevelled sides, "
+for _n, _pile, _what in (
+        ("Doonium", 3, _BARS + "thick and heavy, of doonium: dull olive bronze with a slightly rough grain and a few casting pits"),
+        ("DooniumOre", 3, "a few heavy broken lumps of dull brown-olive rock with dense dark bronze metal showing in the breaks, raw doonium ore"),
+        ("Duranium", 3, _BARS + "of duranium: very dark gunmetal grey with a faint blue-black sheen, crisp edges"),
+        ("Durasteel", 3, _BARS + "of durasteel: mid grey-green steel with a brushed face and sharp square edges, broader and flatter than the others"),
+        ("Phrik", 3, _BARS + "of phrik: cool pale silver grey with a soft polished sheen, slender"),
+        ("Phrikite", 3, "a few angular lumps of dull pale grey ore with a faint pearly lustre on the broken faces, raw phrikite"),
+        ("Zersium", 3, "a few dense angular lumps of dull grey-green mineral ore with flat cleaved faces, raw zersium"),
+        ("Coaxium", 1, "a frosted metal carrying frame that holds three sealed glass vials of blue-white shining fuel, thick caps with small gauges, frost on the metal")):
+    TEXT[f"metal_{_n.lower()}"] = dict(mod=AR, tex=f"RimStarWars/Armoury/Resources/RSW_{_n}", defs=[f"RSW_{_n}"], kind="item", what=_what, pile=_pile, group="metal")
+TEXT["mindstone_head"] = dict(mod=DW, tex="RimStarWars/Droidworks/RSW_DW_Head_Mindstone", defs=["RSW_DW_Head_Mindstone"], kind="item", group="metal", what=(
+    "an old droid's head casing of scuffed brown-grey metal lying on its neck ring, its faceplate opened, and where the works should be a rough fist-sized "
+    "stone of dark violet crystal held by hand-bent copper claws, a very faint inner light in it"))
+TEXT["sith_holocron"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_SithHolocron", defs=["RSW_SithHolocron"], kind="item", group="metal", what=(
+    "a Sith holocron: a small four-sided pyramid of black crystal in thin dark bronze edge frames, angular engraved lines on its faces with a dim deep red light inside them"))
+TEXT["anzati_casket"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_AnzatiDeathrestCasket", defs=["RSW_AnzatiDeathrestCasket"], kind="multi", cells=(1, 2), draw=(1.3, 2.3), group="metal", what=(
+    "an Anzati deathrest casket: a long closed one-person med-casket of dark plum-black lacquered metal with worn brass edging, a curved lid with one narrow dark "
+    "smoked window over the face end, thin tubes along its side to a small brass connector at the foot end"))

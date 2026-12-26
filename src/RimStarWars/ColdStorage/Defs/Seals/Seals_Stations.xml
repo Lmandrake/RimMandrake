@@ -151,7 +151,7 @@
     <label>brine crock</label>
     <description>A heavy crock of brine with a weighted lid. Meat, fish, roe, vegetables or eggs kept in it turn sharp and salty and spoil very slowly.</description>
     <graphicData>
-      <texPath>Things/Building/Production/FermentingBarrel</texPath>
+      <texPath>RimStarWars/ColdStorage/Buildings/RSW_BrineCrock</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

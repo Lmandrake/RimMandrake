@@ -170,18 +170,19 @@ def prompt_for(r: dict) -> str:
     return f"{text} {paint}{'' if r['kind'] in ('ground', 'icon', 'shot', 'part') or r.get('lit') else TONE}"
 
 
-def queue_rows(todo, rnd: int, fix: str, priority: int, sides: bool = False) -> list[dict]:
-    """The queue rows of a round. A building gives its front, or with `sides` its other sides, made after the finished front."""
+def queue_rows(todo, rnd: int, fix: str, priority: int, sides: bool = False, only=(), front: int = 0) -> list[dict]:
+    """The queue rows of a round. A building gives its front, or with `sides` its other sides, made after the finished front
+    (that of round `front`, when this round draws no new one); `only`: these sides alone."""
     out, seen = [], set()
     for k, r in todo:
         if r["kind"] == "made":         # its parts are rows of their own
             continue
         ids = jobs_of(k, r, rnd)
         for f, base in ids.items():
-            if base in seen or (sides if f in ("", "south") else not sides):
+            if base in seen or (sides if f in ("", "south") else not sides) or (only and f not in only):
                 continue
             seen.add(base)
-            out.append(queue_row(r, base, f, ids, fix, priority))
+            out.append(queue_row(r, base, f, jobs_of(k, r, front or rnd), fix, priority))
     return out
 
 
@@ -225,12 +226,19 @@ def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = No
     return np.asarray(out, dtype=np.float32) / 255.0
 
 
-def light(src, colour, wh, box: tuple | None = None, on_black: bool = False, rings: int = 1, double: bool = False):
+def without_haze(im, floor: float = 0.16):
+    """The picture without its faintest alpha. A painter leaves a thin veil round a flying thing, which shows as a pale box in the game."""
+    im = im.copy()
+    im[..., 3] = ((im[..., 3] - floor) / (1 - floor)).clip(0, 1)
+    return im
+
+
+def light(src, colour, wh, box: tuple | None = None, on_black: bool = False, rings: int = 1, double: bool = False, thick: float = 0):
     """White light on black, coloured and laid in `box`: a white core that falls to `colour` at the edge. rings: that many of it, one
     below the other and each smaller; double: two side by side. Alpha is the light itself, so no dark
     fringe shows; on_black keeps it opaque on black for a shader that adds light."""
     import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageFilter
     v = src[..., :3].max(2) * src[..., 3]
     v = np.clip((v - 0.03) / max(float(np.percentile(v[v > 0.03], 99)) - 0.03, 1e-3), 0, 1) if (v > 0.03).any() else v * 0
     y, x = np.nonzero(v > 0.04)
@@ -249,6 +257,9 @@ def light(src, colour, wh, box: tuple | None = None, on_black: bool = False, rin
         page = Image.new("L", wh)
         page.paste(im.resize((max(w, 1), max(h, 1)), Image.LANCZOS), (x, y))
         v = np.maximum(v, np.asarray(page, dtype=np.float32) / 255.0)
+    if thick:                       # a line widened to this part of the page's width, with a soft edge
+        n = 2 * round(wh[0] * thick / 2) + 1
+        v = np.asarray(Image.fromarray((v * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(n)).filter(ImageFilter.GaussianBlur(n / 4)), dtype=np.float32) / 255.0
     v = np.clip((v - 0.06) / 0.94, 0, 1)[..., None]      # the light ends at nothing before the edge of its box: no square shows
     core = np.clip((v - 0.55) / 0.4, 0, 1)
     rgb = np.array(colour, dtype=np.float32) / 255.0 * (1 - core) + core
@@ -266,7 +277,7 @@ def files_of(k: str, r: dict) -> list[str]:
     if r["kind"] == "item" and r.get("pile", 1) > 1:
         name = r["tex"].split("/")[-1]
         return [f"{r['tex']}/{name}_{c}.png" for c in "abcdef"[:r["pile"]]]
-    return [f"{r['tex']}{r.get('suffix', '')}.png"]
+    return [f"{r['tex']}{r.get('suffix', '')}.png"] + ([f"{r['tex']}_m.png"] if r.get("mask") else [])
 
 
 def west(r: dict) -> bool:
@@ -309,16 +320,73 @@ def made(k: str, r: dict, raw: dict, out: Path) -> list[Path]:
             if bad := terrain_wrap.problems(q):
                 raise ValueError(f"{k}: {q.name} does not repeat cleanly: {bad}")
         res.append(q)
+    if r.get("mask"):
+        res.append(out / Path(files_of(k, r)[1]).name)
+        Image.fromarray(colour_mask(W._rgba(res[0]))).save(res[1])
     return res
 
 
-def fit(k: str, r: dict, rnd: int) -> list[Path]:
+def colour_mask(im):
+    """The two-colour shader's mask of a grey hull: its plates (red) take the ship's first colour, its brightest plates (green) the
+    second, and the dark parts (cockpit, vents, engines) keep the drawing's own."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    solid = im[..., 3] > 0.5
+    v = np.asarray(Image.fromarray((im[..., :3].mean(-1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(im.shape[0] / 128)), np.float32)
+    dark, bright = np.percentile(v[solid], (15, 85))
+    out = np.zeros((*v.shape, 3), np.uint8)
+    out[..., 0] = np.where(v > dark, 255, 0)
+    out[v > bright] = (0, 255, 0)
+    out[im[..., 3] == 0] = 0
+    return out
+
+
+def last_drawing(p: Path) -> Path:
+    """This round's drawing, or the newest earlier one: a round that redraws one side, or changes the fitting only, keeps the rest."""
+    stem, n, tail = re.fullmatch(r"(.*_v)(\d+)(.*)", p.name).groups()
+    return next((q for i in range(int(n), 0, -1) if (q := p.with_name(f"{stem}{i}{tail}")).is_file()), p)
+
+
+def squared(im, back: float, front: float, narrow: float, middle: float = 0.5):
+    """A box drawn with a vanishing point, made parallel: `narrow` is the width at the part `back` of the height over the width at the part
+    `front`. Each row above `front` is widened about `middle` by its share."""
+    import numpy as np
+    h, w = im.shape[:2]
+    mid = (w - 1) * middle
+    out, at = im.copy(), np.arange(w) - mid
+    for y in range(round(front * h)):
+        t = min((front - y / h) / (front - back), 1)
+        x = np.clip(at * (1 - t * (1 - narrow)) + mid, 0, w - 1)
+        i = np.minimum(x.astype(int), w - 2)
+        f = (x - i)[:, None]
+        out[y] = im[y, i] * (1 - f) + im[y, i + 1] * f
+    return out
+
+
+def halo(im, small: float = 0.6, wide: float = 0.04):
+    """The picture smaller, with a soft white glow close round it."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    h, w = im.shape[:2]
+    a = Image.fromarray((im * 255 + 0.5).astype(np.uint8)).resize((round(w * small), round(h * small)), Image.LANCZOS)
+    page = Image.new("RGBA", (w, h))
+    page.paste(a, ((w - a.width) // 2, (h - a.height) // 2))
+    v = np.asarray(page.getchannel("A").filter(ImageFilter.MaxFilter(2 * round(w * wide / 2) + 1)).filter(ImageFilter.GaussianBlur(w * wide / 1.5)), np.float32) / 255 * 0.8
+    top = np.asarray(page, np.float32) / 255
+    al = top[..., 3] + v * (1 - top[..., 3])
+    rgb = (top[..., :3] * top[..., 3:] + (v * (1 - top[..., 3]))[..., None]) / np.maximum(al, 1e-4)[..., None]
+    return np.dstack([rgb, al]).astype(np.float32)
+
+
+def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
     import numpy as np
     from PIL import Image
     import item_icon_redraw as I
     if r["kind"] == "part":
         return []
     raw = {f: render(j) if r["kind"] == "made" else data() / "renders" / f"{j}.png" for f, j in jobs_of(k, r, rnd).items()}
+    if earlier:
+        raw = {f: last_drawing(p) for f, p in raw.items()}
     if gone := [p.name for p in raw.values() if not p.is_file()]:
         raise FileNotFoundError(f"{k}: not drawn yet: {gone}")
     out = data() / "fit" / k / f"v{rnd}"
@@ -338,14 +406,21 @@ def fit(k: str, r: dict, rnd: int) -> list[Path]:
             D.grey(b, b)
         return [b]
     src = {f: W._rgba(p) for f, p in raw.items()}
+    if r["kind"] == "shot":
+        src = {f: without_haze(im) for f, im in src.items()}
     if r["kind"] == "glow":
-        pics = [light(src[""], r["colour"], size_px(r), donor_box(r), r.get("beam", False), r.get("rings", 1), r.get("double", False))]
+        pics = [light(src[""], r["colour"], size_px(r), donor_box(r), r.get("beam", False), r.get("rings", 1), r.get("double", False), r.get("thick", 0))]
     elif r["kind"] == "multi":
         pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f)) for f in facings(r)]
+        pics = [squared(q, *r["square"][f]) if f in r.get("square", {}) else q for q, f in zip(pics, facings(r))]
         if west(r):
             pics.append(pics[facings(r).index("east")][:, ::-1])
     else:
         unit = fit_box(src[""], size_px(r) if r["kind"] != "item" or r.get("pile", 1) == 1 else (I.CANVAS,) * 2, r.get("fill", FILL), donor_box(r))
+        if "" in r.get("square", {}):
+            unit = squared(unit, *r["square"][""])
+        if r.get("halo"):
+            unit = halo(unit)
         if r["kind"] == "tank":
             unit = glass(unit)
         pics = [I.pile(unit, i + 1) for i in range(r["pile"])] if r.get("pile", 1) > 1 else [unit]
@@ -423,7 +498,7 @@ def cmd_file(a) -> int:
     todo = rows(a.keys, a.group)
     if not a.keys:
         todo = [(k, r) for k, r in todo if not installed(k, r)]
-    q = queue_rows(todo, a.round, a.fix or "", a.priority, a.sides)
+    q = queue_rows(todo, a.round, a.fix or "", a.priority, a.sides, a.only or (), a.front)
     print(f"{len(q)} drawings")
     return W.send_rows(q, f"fixtures_v{a.round}_{len(q)}_{q[0]['id']}.json", a.dry_run) if q else 0
 
@@ -436,7 +511,7 @@ def cmd_fit(a) -> int:
     bad = 0
     for k, r in rows(a.keys, a.group):
         try:
-            print(k, *(p.name for p in fit(k, r, a.round)))
+            print(k, *(p.name for p in fit(k, r, a.round, bool(a.keys))))
         except (FileNotFoundError, ValueError) as e:
             bad += 1
             print("NOT FITTED", e)
@@ -574,7 +649,7 @@ def main(argv=None) -> int:
         p.add_argument("--round", type=int, required=True)
         p.add_argument("keys", nargs="*")
         if name == "file":
-            p.add_argument("--fix"); p.add_argument("--sides", action="store_true"); p.add_argument("--priority", type=int, default=20, help="lower is drawn sooner")
+            p.add_argument("--fix"); p.add_argument("--sides", action="store_true"); p.add_argument("--only", nargs="*", help="these sides alone"); p.add_argument("--front", type=int, default=0, help="the round of the finished front"); p.add_argument("--priority", type=int, default=20, help="lower is drawn sooner")
         if name in ("file", "install"):
             p.add_argument("--dry-run", action="store_true")
         if name == "sheet":

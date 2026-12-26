@@ -1,0 +1,1124 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@2c5ff39c469",
+ "subject": "gear_weapon (shots, lights, grenades, one turret, kolto), round 1",
+ "pages": [
+  "Transient/judge/w1_1.png",
+  "Transient/judge/w1_2.png",
+  "Transient/judge/w1_3.png"
+ ],
+ "words": "Transient/judge/weapon_words.md",
+ "contract_sha_is": "sha256 of Transient/judge/w1.sha256.json, which lists the sha256 of all 74 pictures",
+ "verdicts": [
+  {
+   "picture": "shot_blaster_blue",
+   "files": {
+    "blaster_blue.png": "a2d7fc2664c6f6ed55c404c70ae8c3d31392f62dde39f09174ca354724cb6bd8"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_cyan",
+   "files": {
+    "blaster_cyan.png": "577be8273cdd773b6323a859d75396dcf6fb6a49316b22eb28a5a9080d4cb7b4"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_green",
+   "files": {
+    "blaster_green.png": "a5df01c24f619c480a449212df9ca0266cdb2fe0f7eb11d9de08589c960055c5"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_orange",
+   "files": {
+    "blaster_orange.png": "724d5be31fd8b0b6a711a21a0deccf02ed7bd3960c6eb4929406854bef23008e"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_purple",
+   "files": {
+    "blaster_purple.png": "157a8cf7454b4bb4a631d982a0938608378de1755599a03f0074c17860601051"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_red",
+   "files": {
+    "blaster_red.png": "8c2ec56ad506c3c80f555e61e9c3530dd2f4b82e6acaea21b853725594920441"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_blaster_yellow",
+   "files": {
+    "blaster_yellow.png": "757189c4390f63430f58450ac437d8acdc4bd0e24324360390bed3c745cfd384"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_sniper_blue",
+   "files": {
+    "sniper_blue.png": "1a53f75cd5613aa8049745deb17b1e77ff72b8f9a755cd2e9d4f22ae2303af19"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_sniper_orange",
+   "files": {
+    "sniper_orange.png": "6eb9927635e771164eadc3a01633b9d7285d72e1d41d8f372f2029851f5f38da"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_sniper_plasma",
+   "files": {
+    "sniper_plasma.png": "3b4aade76a72740cffefcabf09d0c48d8560706c7f61d69c638786e4d7b435e4"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_sniper_red",
+   "files": {
+    "sniper_red.png": "4dc885f7ad9563e221e37ade6d022d995aa0c20396e041e55eb71686aaaf2535"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_sniper_yellow",
+   "files": {
+    "sniper_yellow.png": "c77131d26c55cedd9442041421d39ab2a645d152712728809f8f5f570f6732b6"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_heavyblaster_blue",
+   "files": {
+    "heavyblaster_blue.png": "96b506d3c7ead4b96a21b6aa468dd781753e94f9b62ee3135d308fd574c306ce"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_heavyblaster_cyan",
+   "files": {
+    "heavyblaster_cyan.png": "69c3cd2a26335f1202b0e0741bf0a886dd07e568a7c054d9da9d1aec47f4e0ec"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_heavyblaster_orange",
+   "files": {
+    "heavyblaster_orange.png": "06c35eb547fb309ce47c6ad2f42fece1e98d0c191d68b2b37b636c923b966716"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_heavyblaster_red",
+   "files": {
+    "heavyblaster_red.png": "ea367edddbd54293ad1272d3df1985ee78587a9805e919efe6aea4e1862ca25a"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_heavyblaster_yellow",
+   "files": {
+    "heavyblaster_yellow.png": "ec008514b7816a65e7ebe091fc250e4f8bf56041bd1d594745ba501dca11b3dc"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_advheavyblaster_blue",
+   "files": {
+    "advheavyblaster_blue.png": "f4022664c3092c8080041321b59a2479c4f4185c9ee2b803c33db903c2f84b1f"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_advheavyblaster_green",
+   "files": {
+    "advheavyblaster_green.png": "1095d777a6271692d4cfb9b2ab7866a328e844257b7224ce08a7afdcfad0a1d2"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_advheavyblaster_orange",
+   "files": {
+    "advheavyblaster_orange.png": "42c8d145a9546beea55db438948fef1af21f16119779277b7b9a0619370129fb"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_advheavyblaster_red",
+   "files": {
+    "advheavyblaster_red.png": "fb7c4f4d1900d0122fb69c5a22194ef69bfb8b7cbfa0bd695f7ad3ec30f6140e"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_advheavyblaster_yellow",
+   "files": {
+    "advheavyblaster_yellow.png": "3df2f127a79e3e984f9bdde28a4379c8bed45e34fc60aff81a05c955e3b0d0c3"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_mstheavyblaster_blue",
+   "files": {
+    "mstheavyblaster_blue.png": "a657a4c30047acb01871eb0798a25f50aca326f2ed0cd667a18f14865baa50fd"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_mstheavyblaster_orange",
+   "files": {
+    "mstheavyblaster_orange.png": "3558d6a6bce22907790484444bcea71f307563967dd77d97b378742029a829bc"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_mstheavyblaster_red",
+   "files": {
+    "mstheavyblaster_red.png": "e6fde2b492e9d3fc2ca6f738122f33033dd7687e0bea8a4106dc79d1da943750"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_mstheavyblaster_yellow",
+   "files": {
+    "mstheavyblaster_yellow.png": "5e47d0a9cccc6b1d7bea75e6d4f7986f84d7b89cf2576913b5c297a92abe7afe"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_beam_blue",
+   "files": {
+    "beam_blue.png": "c822d541774a993f8a5c606b8cadcc7183bface575497cc3bec5f5f8260e2ecc"
+   },
+   "verdict": "KEEP",
+   "notes": "Narrow bolt of the named colour with a white core on plain black, right for the additive beam shader; head at the top."
+  },
+  {
+   "picture": "shot_beam_jade",
+   "files": {
+    "beam_jade.png": "71aa13d102163a4ca86d87fece79db7491b8c65f5521990435d87e1598ab9e6d"
+   },
+   "verdict": "KEEP",
+   "notes": "Narrow bolt of the named colour with a white core on plain black, right for the additive beam shader; head at the top."
+  },
+  {
+   "picture": "shot_beam_orange",
+   "files": {
+    "beam_orange.png": "2a2c09918b2c789b3de8d468fa0acfc8ca7ca49725bef309ae98657fde5e6f2d"
+   },
+   "verdict": "KEEP",
+   "notes": "Narrow bolt of the named colour with a white core on plain black, right for the additive beam shader; head at the top."
+  },
+  {
+   "picture": "shot_beam_red",
+   "files": {
+    "beam_red.png": "df6e137ec09fbb1317dd0dc80384e1ce1331705cfa7b9fd8f884e49cded6dec9"
+   },
+   "verdict": "KEEP",
+   "notes": "Narrow bolt of the named colour with a white core on plain black, right for the additive beam shader; head at the top."
+  },
+  {
+   "picture": "shot_beam_yellow",
+   "files": {
+    "beam_yellow.png": "46e1d76ae67972239cf412d62d43538380aac15ee5089125e440d1220031863d"
+   },
+   "verdict": "KEEP",
+   "notes": "Narrow bolt of the named colour with a white core on plain black, right for the additive beam shader; head at the top."
+  },
+  {
+   "picture": "shot_doubleblaster_red",
+   "files": {
+    "doubleblaster_red.png": "3ece93bf8ee0cdee3bbe336efb041644ac3dab889fb0d737a0913a089c291d48"
+   },
+   "verdict": "KEEP",
+   "notes": "Two equal red bolts side by side, white cores, heads at the top. Reads as a pair at 32 px."
+  },
+  {
+   "picture": "shot_IonDisruptor",
+   "files": {
+    "IonDisruptor.png": "c0500c647f11154ef21e112f6c03cf7325621640d6c0d12ac57d417c0460dc29"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_gauss",
+   "files": {
+    "gauss.png": "605e996d163705418c278cbcc145b3889827013de422aa74a86dea4975ba0809"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_metalbolt",
+   "files": {
+    "metalbolt.png": "deb27a21bfb4ae153b517ca9abc0bf6179eec97d8686e287d6349c8905d573df"
+   },
+   "verdict": "KEEP",
+   "notes": "Small cream-white teardrop, head at the top. Still bright and clear at its def size of 0.75 cell."
+  },
+  {
+   "picture": "shot_slug",
+   "files": {
+    "slug.png": "5a53d4d8650a5ffe237a6786d75354d09a2bb58531a1f39642d1b2d852808dcb"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_nadd",
+   "files": {
+    "nadd.png": "3a80f7e2477d1d25ef529faad2c5c8814491d2e1539b0fb28124d365a57f7b6a"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_plasma",
+   "files": {
+    "plasma.png": "535a90a7d35db7d6fe66312a8719e1f75fbf1ed972766be0f28777ad9f65735d"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_pulse",
+   "files": {
+    "pulse.png": "9bd86245b3b9ccb13c3b2be9b938303dcd4b785a9ec2889df4d5aace286e0a66"
+   },
+   "verdict": "KEEP",
+   "notes": "Ragged round ball of purple light with a white middle."
+  },
+  {
+   "picture": "shot_pulse_yellow",
+   "files": {
+    "pulse_yellow.png": "d931fbaca2984644a6af45e0c45f0335b35ebe5883ffccad6ebd4fb64a46a178"
+   },
+   "verdict": "KEEP",
+   "notes": "Ragged round ball of pale yellow light with a white middle; same form as the purple one."
+  },
+  {
+   "picture": "shot_setforSTUN",
+   "files": {
+    "setforSTUN.png": "e68ec8f41b466dbcc0fd0d6ed6337a378ddd6fa557187dcb2111d2f73be1cc76"
+   },
+   "verdict": "KEEP",
+   "notes": "One flat cyan ring. The line is thin, but the colour keeps it apart from every ground at its def size of 1.5 cells."
+  },
+  {
+   "picture": "shot_sonic",
+   "files": {
+    "sonic.png": "ca6a6c255d791ee909725d67ba16bd5d7a4029bb12d385e5af1c1f605e7a2fde"
+   },
+   "verdict": "REDO",
+   "notes": "Four hairline white rings, each line about 0.6 % of the picture width (3 px of 512). At one cell and 32 px/cell the lines wash out to a faint grey, and on sand ground the shot nearly disappears. There is no bold shape.",
+   "violated": "B2",
+   "quote": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground.",
+   "seen": "Four hairline white rings, each line about 0.6 % of the picture width (3 px of 512). At one cell and 32 px/cell the lines wash out to a faint grey, and on sand ground the shot nearly disappears. There is no bold shape",
+   "redo_brief": "Same four rings, widest at the top, but each ring line about five times as thick (about 15 px of 512) with a solid white core and a soft glow, and a clear gap between rings, so the cone shows on sand at 32 px/cell."
+  },
+  {
+   "picture": "shot_sonic_heavy",
+   "files": {
+    "sonic_heavy.png": "ea6f6b87ae36556385c38b19dea118f5d6220696bd631be465e8c2592efb8b04"
+   },
+   "verdict": "KEEP",
+   "notes": "Four white rings, widest at the front. Lines are thin, faint on sand at 32 px when drawn at 1 cell, clear at 1.25 and 2 cells. Kept; see proposals."
+  },
+  {
+   "picture": "shot_zap",
+   "files": {
+    "zap.png": "1f2365769edf0192c870afc0ab4ffb88540521841deb096160566f35aab0f7ae"
+   },
+   "verdict": "KEEP",
+   "notes": "Upright jagged violet-blue arc, white core, small side branches."
+  },
+  {
+   "picture": "shot_zapbeam_blue",
+   "files": {
+    "zapbeam_blue.png": "b554cbaaf79ae5846f960aab70b82c881c3c7e3c79d68b8fe0f5fee85e42d71e"
+   },
+   "verdict": "KEEP",
+   "notes": "Upright jagged blue arc on plain black, right for the additive beam shader; runs nearly the full height, so the beam has no gap."
+  },
+  {
+   "picture": "shot_blue_laser",
+   "files": {
+    "Blue_Laser.png": "b11ae07cd9a4ba5e162202aa8295229fd67444437ee7fab50affd4c3fdaef915"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_red_laser",
+   "files": {
+    "Red_Laser.png": "9d767c99cb8abb464f0011f0cf60b722ddef35a02f80b07dd634f95b700c5113"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_yellow_laser",
+   "files": {
+    "Yellow_Laser.png": "7f3e85350896b7a24ee7dff44ebdda27192b5101df277ef33b1f2b6e9bc6a73f"
+   },
+   "verdict": "KEEP",
+   "notes": "Straight narrow bolt, white core, rounded head at the top, tapering tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_red_cannon",
+   "files": {
+    "Red_Bullet_cannon.png": "051a4dca4b275f549adf34e5cfa71ad460bb4a694acf8c201d2fa8a930df8d47"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_red_laser_thin",
+   "files": {
+    "Red_Laser.png": "ce86fe51930ac1f7f1028122b80e0b59a0338374e134f3262f2f06178cc7dadb"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_op_turret_charge",
+   "files": {
+    "OPArchotechTurretCharge.png": "9896e1afed17dd0dd135fa81499cf527350a399cdfaa88ddb9e8a4f28df22f24"
+   },
+   "verdict": "KEEP",
+   "notes": "Teardrop bolt, white core, round head at the top, fading tail; the edge is the named colour. No box or fringe."
+  },
+  {
+   "picture": "shot_rocket_orange",
+   "files": {
+    "rocket_orange.png": "d6b40b24cffbeb24cae51410aa9688171d20560dff587ddd6b65bfdc4513f3e1"
+   },
+   "verdict": "KEEP",
+   "notes": "Slim grey rocket, nose up, short orange flame straight down. Small at its def size of 0.5 cell, but body and flame still show."
+  },
+  {
+   "picture": "shot_e60r",
+   "files": {
+    "E-60R_Missile.png": "897af116c7349f37675c0c3616206da981e355109ca3d757171c220cb3b2c8b5"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark grey rocket, rust-red nose up, small silver fins, short red-orange flame straight down."
+  },
+  {
+   "picture": "shot_flechette",
+   "files": {
+    "flechette.png": "76310df48d57fc4b0675ea21983a052fb323621cc3b0ab164781b406adee6b13"
+   },
+   "verdict": "KEEP",
+   "notes": "Thin steel dart pointing up, tail end and fins glowing orange. At its def size of 0.75 cell the orange tail carries it."
+  },
+  {
+   "picture": "shot_needle",
+   "files": {
+    "Needle.png": "d70b96dfffafa36543b102615acdf6e5eb98ed4643e8ffdc7ec0a473c78f99fa"
+   },
+   "verdict": "REDO",
+   "notes": "The shaft is about 1 to 2 % of the picture width and mid grey, and the whole needle fills under half of the picture height. Its def draws it at 0.5 cell, so at 32 px/cell the shaft is about a quarter of a pixel wide: I drew it at that size on brown, dark brown, green and sand ground and saw almost nothing, and on sand nothing at all. Even at 64 px/cell it is a faint scratch.",
+   "violated": "B2",
+   "quote": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground.",
+   "seen": "The shaft is about 1 to 2 % of the picture width and mid grey, and the whole needle fills under half of the picture height. Its def draws it at 0.5 cell, so at 32 px/cell the shaft is about a quarter of a pixel wide: I drew it at that size on brown, dark brown, green and sand ground and saw almost nothing, and on sand nothing at all. Even at 64 px/cell it is a faint scratch",
+   "redo_brief": "Same steel needle pointing straight up with a small flared tail, but bright near-white steel and three to four times as thick (about 6 % of the picture width), and longer, about 85 % of the picture height, so it shows as a clear light stroke when drawn at half a cell."
+  },
+  {
+   "picture": "shot_throwing_knife",
+   "files": {
+    "throwingknife.png": "390ac2c719d2f80e31bdf36657a0ef91a85a6098a745b08eb6991c404987a11a"
+   },
+   "verdict": "KEEP",
+   "notes": "Plain steel leaf blade pointing up, dark wrapped grip and ring below. Blade reads at 32 px."
+  },
+  {
+   "picture": "op_turret_base",
+   "files": {
+    "OPArchotechTurretBase.png": "7c80137b32cb3c4359cbfc175c2657f20127c8e68d8fc701bb2c624198486fa8"
+   },
+   "verdict": "KEEP",
+   "notes": "Square chamfered dark green block from straight above, raised corner blocks, round socket in the middle, worn gold-green channels. Fills its one cell."
+  },
+  {
+   "picture": "op_turret_gun",
+   "files": {
+    "OPArchotechTurretGun.png": "6088de0ca17d732795698f5f5eefbeb225ccc6877f5990a38e438825a90fd4a1"
+   },
+   "verdict": "KEEP",
+   "notes": "From straight above, forked two-pronged muzzle to the right, blunt dark green housing, dull gold round core. Same metal as the base and it fits over the socket."
+  },
+  {
+   "picture": "grenade_frag",
+   "files": {
+    "grenade_frag.png": "c0363ad2cb7633bc70c3d348da3bfd7ef6b50455d72d48256ff3ae1c5057b724"
+   },
+   "verdict": "KEEP",
+   "notes": "Olive brown plated sphere, steel button on the left, scuffed. Nearest of the set to brown ground, but the light top and dark rim keep the ball clear at 32 px."
+  },
+  {
+   "picture": "grenade_ion",
+   "files": {
+    "grenade_ion.png": "c3fdd55dc580f48c2b660a5dee09efb41d8df6b497409b20ec5610236df2d9b5"
+   },
+   "verdict": "KEEP",
+   "notes": "Steel blue plated sphere, steel button left, yellow wire along the seam."
+  },
+  {
+   "picture": "grenade_plasma",
+   "files": {
+    "grenade_plasma.png": "bef8e0b45c357e0fe25706ff51ac0d6489631ed66ce40d69a524695c6e945566"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark red plated sphere, steel button left, bright worn edges."
+  },
+  {
+   "picture": "grenade_poison",
+   "files": {
+    "grenade_poison.png": "bd9527980259a084ff7e3405d40da23efbfaf6bf3d21227e842a950f677ab49d"
+   },
+   "verdict": "KEEP",
+   "notes": "Dull green plated sphere, steel button left, one narrow red band."
+  },
+  {
+   "picture": "grenade_sonic",
+   "files": {
+    "grenade_sonic.png": "e21c7eb6432dcbb48b33a03bc704ad32ddfc54a7ecbf914db2b3f5b9434f67f8"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark violet plated sphere, steel button left, a ring of grille slots round the middle."
+  },
+  {
+   "picture": "grenade_stun",
+   "files": {
+    "grenade_stun.png": "9f87d8d4223cf068f8511857c3a8b36028ca37a715506ec2a82f564d841b8137"
+   },
+   "verdict": "KEEP",
+   "notes": "Near-black plated sphere, steel button left, one thin red band."
+  },
+  {
+   "picture": "grenade_thermaldet",
+   "files": {
+    "grenade_thermaldet.png": "8d0ceef52a3f346edc4301da7fc965c0d7d78483f6213d3f5ba777abb03613db"
+   },
+   "verdict": "KEEP",
+   "notes": "Smooth silver-grey plated sphere, steel button left, no marks."
+  },
+  {
+   "picture": "grenade_launcher_frag",
+   "files": {
+    "grenade_flechettelauncher.png": "de751fe737c031b863314f93157865dfac236f2f135d0f3f0820f4a249e075f8"
+   },
+   "verdict": "REDO",
+   "notes": "The olive plated sphere and the button are right, but there is no haze: only a pale rim about one pixel wide at the edge. At its def size of 0.5 cell it is a plain brown ball, the same as grenade_frag.",
+   "violated": "WORK_ORDER.white_haze",
+   "quote": "with a soft white haze of light close around it",
+   "seen": "The olive plated sphere and the button are right, but there is no haze: only a pale rim about one pixel wide at the edge. At its def size of 0.5 cell it is a plain brown ball, the same as grenade_frag",
+   "redo_brief": "Same olive plated sphere, drawn smaller (about 60 % of its present width), with a clear soft white glow round it about a quarter of the ball's width, fading out to nothing. The step without_haze in fixture_redraw.py cuts faint alpha from every `shot`, so add the glow after that step."
+  },
+  {
+   "picture": "grenade_proton",
+   "files": {
+    "grenade_mortarlauncher_proton.png": "43b2545d833fed3030c7e2b23ba3ead7d27d376c610bcb855dafc957c0622820"
+   },
+   "verdict": "KEEP",
+   "notes": "Dark plum plated sphere, steel button left, ragged hot pink edge of light all round. The pink still shows at 32 px at its def size of 0.5 cell."
+  },
+  {
+   "picture": "grenade_ecd",
+   "files": {
+    "ECD_Grenade_Thowable.png": "c34144bca95377072df44694906afd49b2dc859390187782040103ba42e53e48"
+   },
+   "verdict": "KEEP",
+   "notes": "Olive brass sphere, ribs top to bottom, flat band with three yellow lights, red button on top."
+  },
+  {
+   "picture": "grenade_thermal_jds",
+   "files": {
+    "Thermal_Detonator_Thowable.png": "151b50e9feb284f29cac77b54b0d425e11400c09693e76d7d7f4fc31877e1d52"
+   },
+   "verdict": "KEEP",
+   "notes": "Silver sphere, dark flat band, three yellow lights in a row, red thumb switch on top. The canon library has no entry for it."
+  },
+  {
+   "picture": "kolto_splash_a",
+   "files": {
+    "kolto_a.png": "d71dfd88f76b4a286c0687c352c56caabd636a853c35aea69fd3b24f5a549fd8"
+   },
+   "verdict": "KEEP",
+   "notes": "Flat teal puddle with ragged edge and loose drops. The file itself is opaque; the filth def draws it at half strength (color 1,1,1,0.5), so the floor shows through. Outline is rather square; see proposals."
+  },
+  {
+   "picture": "kolto_splash_b",
+   "files": {
+    "kolto_b.png": "9afcd4c99dee3f3f048438adfbda151f90bfef56df394dc182fa681806489fa6"
+   },
+   "verdict": "KEEP",
+   "notes": "Long teal smear in two parts with loose drops, floor showing through it."
+  },
+  {
+   "picture": "kolto_drop_a",
+   "files": {
+    "kolto_a.png": "ede1592ec7e519d3c29bb4ae4b9fa70383198ad7bd1ec05316789d39e8af8797"
+   },
+   "verdict": "KEEP",
+   "notes": "Six teal drops of different size with tails. Dark bodies turn see-through under the def's additive shader (MoteGlow). The heads point down-left; see proposals."
+  },
+  {
+   "picture": "kolto_drop_b",
+   "files": {
+    "kolto_b.png": "04742bc2987b5aa01bc1c421714d4872c851b3b597aca6958d37cbf45acb30fe"
+   },
+   "verdict": "KEEP",
+   "notes": "One stretched teal blob breaking into drops at its tail, gaps in the body."
+  },
+  {
+   "picture": "kolto_drop_c",
+   "files": {
+    "kolto_c.png": "f9fd3493122888953cf25106dd53052af11d8c6020a38a5771488751116a8ee4"
+   },
+   "verdict": "KEEP",
+   "notes": "Spray of teal droplets, large at upper right, thinning to lower left. See-through under the def's additive shader."
+  }
+ ],
+ "proposals": [
+  "Page scale: the words give (1, 1) map cells for every key, but the defs draw some at other sizes: Needle 0.5, rocket_orange 0.5 and 1, flechette 0.75, metalbolt 0.75, the two launcher grenades 0.5, setforSTUN and gauss 1.5, E-60R 1.3, the two Thowable grenades 1.2, sonic_heavy 1 to 2, kolto drops and splashes 2.5. A page at the def's drawSize would show the judge what the player sees. The three refusals here were judged at the def size.",
+  "shot_sonic_heavy: when shot_sonic gets thicker rings, give the heavy one the same line, so the two stay one family.",
+  "kolto_drop_a: the game turns a shot so that its top leads, and these drops would fly tail first (heads down-left). Turning the finished picture about 135 degrees clockwise puts the heads at the top; b and c are about 45 degrees off, heads leading. No refusal: the only projectile that uses them, guy762_throwngrenade_kolto, is named nowhere else in src, so I found no way for a player to see it.",
+  "kolto_splash_a: at 2.5 cells its body is a near-square mat about 1.6 cells wide. A rounder or more broken outline would look more like a spill."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_weapon_r1",
+  "family": "art_judge_brief",
+  "sha": "b07e812117a84404d4293b4f8a91dbd9edb543266449551ea32db07d5b05a5df",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_blue/v1/blaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_cyan/v1/blaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_green/v1/blaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_orange/v1/blaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_purple/v1/blaster_purple.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_red/v1/blaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_yellow/v1/blaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_blue/v1/sniper_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_orange/v1/sniper_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_plasma/v1/sniper_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_red/v1/sniper_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_yellow/v1/sniper_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_blue/v1/heavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_cyan/v1/heavyblaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_orange/v1/heavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_red/v1/heavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_yellow/v1/heavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_blue/v1/advheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_green/v1/advheavyblaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_orange/v1/advheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_red/v1/advheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_yellow/v1/advheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_blue/v1/mstheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_orange/v1/mstheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_red/v1/mstheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_yellow/v1/mstheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_blue/v1/beam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_jade/v1/beam_jade.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_orange/v1/beam_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_red/v1/beam_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_yellow/v1/beam_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_doubleblaster_red/v1/doubleblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_IonDisruptor/v1/IonDisruptor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_gauss/v1/gauss.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_metalbolt/v1/metalbolt.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_slug/v1/slug.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_nadd/v1/nadd.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_plasma/v1/plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse/v1/pulse.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse_yellow/v1/pulse_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_setforSTUN/v1/setforSTUN.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v1/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v1/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zap/v1/zap.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zapbeam_blue/v1/zapbeam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blue_laser/v1/Blue_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_yellow_laser/v1/Yellow_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_cannon/v1/Red_Bullet_cannon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser_thin/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_op_turret_charge/v1/OPArchotechTurretCharge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png"
+    ]
+   },
+   {
+    "clause": "D3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_blue/v1/blaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_cyan/v1/blaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_green/v1/blaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_orange/v1/blaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_purple/v1/blaster_purple.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_red/v1/blaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_yellow/v1/blaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_blue/v1/sniper_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_orange/v1/sniper_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_plasma/v1/sniper_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_red/v1/sniper_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_yellow/v1/sniper_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_blue/v1/heavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_cyan/v1/heavyblaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_orange/v1/heavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_red/v1/heavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_yellow/v1/heavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_blue/v1/advheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_green/v1/advheavyblaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_orange/v1/advheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_red/v1/advheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_yellow/v1/advheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_blue/v1/mstheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_orange/v1/mstheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_red/v1/mstheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_yellow/v1/mstheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_blue/v1/beam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_jade/v1/beam_jade.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_orange/v1/beam_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_red/v1/beam_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_yellow/v1/beam_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_doubleblaster_red/v1/doubleblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_IonDisruptor/v1/IonDisruptor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_gauss/v1/gauss.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_metalbolt/v1/metalbolt.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_slug/v1/slug.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_nadd/v1/nadd.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_plasma/v1/plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse/v1/pulse.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse_yellow/v1/pulse_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_setforSTUN/v1/setforSTUN.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v1/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v1/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zap/v1/zap.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zapbeam_blue/v1/zapbeam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blue_laser/v1/Blue_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_yellow_laser/v1/Yellow_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_cannon/v1/Red_Bullet_cannon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser_thin/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_op_turret_charge/v1/OPArchotechTurretCharge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_blue/v1/blaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_cyan/v1/blaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_green/v1/blaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_orange/v1/blaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_purple/v1/blaster_purple.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_red/v1/blaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_yellow/v1/blaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_blue/v1/sniper_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_orange/v1/sniper_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_plasma/v1/sniper_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_red/v1/sniper_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_yellow/v1/sniper_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_blue/v1/heavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_cyan/v1/heavyblaster_cyan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_orange/v1/heavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_red/v1/heavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_yellow/v1/heavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_blue/v1/advheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_green/v1/advheavyblaster_green.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_orange/v1/advheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_red/v1/advheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_yellow/v1/advheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_blue/v1/mstheavyblaster_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_orange/v1/mstheavyblaster_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_red/v1/mstheavyblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_yellow/v1/mstheavyblaster_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_blue/v1/beam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_jade/v1/beam_jade.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_orange/v1/beam_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_red/v1/beam_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_yellow/v1/beam_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_doubleblaster_red/v1/doubleblaster_red.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_IonDisruptor/v1/IonDisruptor.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_gauss/v1/gauss.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_metalbolt/v1/metalbolt.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_slug/v1/slug.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_nadd/v1/nadd.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_plasma/v1/plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse/v1/pulse.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse_yellow/v1/pulse_yellow.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_setforSTUN/v1/setforSTUN.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v1/sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v1/sonic_heavy.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zap/v1/zap.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zapbeam_blue/v1/zapbeam_blue.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blue_laser/v1/Blue_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_yellow_laser/v1/Yellow_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_cannon/v1/Red_Bullet_cannon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser_thin/v1/Red_Laser.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_op_turret_charge/v1/OPArchotechTurretCharge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "B2",
+    "criterion_hash": "e498aef83afb0cec",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v1/sonic.png"
+    ],
+    "observed": "shot_needle: The shaft is about 1 to 2 % of the picture width and mid grey, and the whole needle fills under half of the picture height. Its def draws it at 0.5 cell, so at 32 px/cell the shaft is about a quarter of a pixel wide: I drew it at that size on brown, dark brown, green and sand ground and saw almost nothing, and on sand nothing at all. Even at 64 px/cell it is a faint scratch. shot_sonic: Four hairline white rings, each line about 0.6 % of the picture width (3 px of 512). At one cell and 32 px/cell the lines wash out to a faint grey, and on sand ground the shot nearly disappears. There is no bold shape.",
+    "would_pass": "At 32 px/cell on brown, green and sand ground: the needle, drawn at 0.5 cell, shows as one clear light stroke; the sonic shot, drawn at 1 cell, shows separate clear white bands.",
+    "smallest_fix": {
+     "what": "shot_needle: Same steel needle pointing straight up with a small flared tail, but bright near-white steel and three to four times as thick (about 6 % of the picture width), and longer, about 85 % of the picture height, so it shows as a clear light stroke when drawn at half a cell. shot_sonic: Same four rings, widest at the top, but each ring line about five times as thick (about 15 px of 512) with a solid white core and a soft glow, and a clear gap between rings, so the cone shows on sand at 32 px/cell.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "A shot must be seen in flight, and both designs stay the same when their lines are thicker and brighter.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.white_haze",
+    "criterion_hash": "250e4654b161d067",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png"
+    ],
+    "observed": "The olive plated sphere and the button are right, but there is no haze: only a pale rim about one pixel wide at the edge. At its def size of 0.5 cell it is a plain brown ball, the same as grenade_frag.",
+    "would_pass": "A soft white glow is visible all round the ball on the page and still shows as a light ring at 0.5 cell and 32 px/cell.",
+    "smallest_fix": {
+     "what": "Same olive plated sphere, drawn smaller (about 60 % of its present width), with a clear soft white glow round it about a quarter of the ball's width, fading out to nothing. The step without_haze in fixture_redraw.py cuts faint alpha from every `shot`, so add the glow after that step.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The words ask for the haze, and it is the only thing that tells this shot from the plain frag grenade; grenade_proton shows that a halo can be made.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ecd/v1/ECD_Grenade_Thowable.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_frag/v1/grenade_frag.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_ion/v1/grenade_ion.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_launcher_frag/v1/grenade_flechettelauncher.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_plasma/v1/grenade_plasma.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_poison/v1/grenade_poison.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_proton/v1/grenade_mortarlauncher_proton.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_sonic/v1/grenade_sonic.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_stun/v1/grenade_stun.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermal_jds/v1/Thermal_Detonator_Thowable.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/grenade_thermaldet/v1/grenade_thermaldet.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_a/v1/kolto_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_b/v1/kolto_b.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_drop_c/v1/kolto_c.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_a/v1/kolto_a.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/kolto_splash_b/v1/kolto_b.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_base/v1/OPArchotechTurretBase.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/op_turret_gun/v1/OPArchotechTurretGun.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_IonDisruptor/v1/IonDisruptor.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_blue/v1/advheavyblaster_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_green/v1/advheavyblaster_green.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_orange/v1/advheavyblaster_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_red/v1/advheavyblaster_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_advheavyblaster_yellow/v1/advheavyblaster_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_blue/v1/beam_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_jade/v1/beam_jade.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_orange/v1/beam_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_red/v1/beam_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_beam_yellow/v1/beam_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_blue/v1/blaster_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_cyan/v1/blaster_cyan.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_green/v1/blaster_green.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_orange/v1/blaster_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_purple/v1/blaster_purple.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_red/v1/blaster_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blaster_yellow/v1/blaster_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_blue_laser/v1/Blue_Laser.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_doubleblaster_red/v1/doubleblaster_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_e60r/v1/E-60R_Missile.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_flechette/v1/flechette.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_gauss/v1/gauss.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_blue/v1/heavyblaster_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_cyan/v1/heavyblaster_cyan.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_orange/v1/heavyblaster_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_red/v1/heavyblaster_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_heavyblaster_yellow/v1/heavyblaster_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_metalbolt/v1/metalbolt.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_blue/v1/mstheavyblaster_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_orange/v1/mstheavyblaster_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_red/v1/mstheavyblaster_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_mstheavyblaster_yellow/v1/mstheavyblaster_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_nadd/v1/nadd.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_needle/v1/Needle.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_op_turret_charge/v1/OPArchotechTurretCharge.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_plasma/v1/plasma.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse/v1/pulse.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_pulse_yellow/v1/pulse_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_cannon/v1/Red_Bullet_cannon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser/v1/Red_Laser.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_red_laser_thin/v1/Red_Laser.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_rocket_orange/v1/rocket_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_setforSTUN/v1/setforSTUN.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_slug/v1/slug.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_blue/v1/sniper_blue.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_orange/v1/sniper_orange.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_plasma/v1/sniper_plasma.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_red/v1/sniper_red.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sniper_yellow/v1/sniper_yellow.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic/v1/sonic.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_sonic_heavy/v1/sonic_heavy.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_throwing_knife/v1/throwingknife.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_yellow_laser/v1/Yellow_Laser.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zap/v1/zap.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/shot_zapbeam_blue/v1/zapbeam_blue.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "WORK_ORDER.white_haze": "with a soft white haze of light close around it"
+   }
+  }
+ },
+ "sha256": {
+  "shot_blaster_blue/blaster_blue.png": "a2d7fc2664c6f6ed55c404c70ae8c3d31392f62dde39f09174ca354724cb6bd8",
+  "shot_blaster_cyan/blaster_cyan.png": "577be8273cdd773b6323a859d75396dcf6fb6a49316b22eb28a5a9080d4cb7b4",
+  "shot_blaster_green/blaster_green.png": "a5df01c24f619c480a449212df9ca0266cdb2fe0f7eb11d9de08589c960055c5",
+  "shot_blaster_orange/blaster_orange.png": "724d5be31fd8b0b6a711a21a0deccf02ed7bd3960c6eb4929406854bef23008e",
+  "shot_blaster_purple/blaster_purple.png": "157a8cf7454b4bb4a631d982a0938608378de1755599a03f0074c17860601051",
+  "shot_blaster_red/blaster_red.png": "8c2ec56ad506c3c80f555e61e9c3530dd2f4b82e6acaea21b853725594920441",
+  "shot_blaster_yellow/blaster_yellow.png": "757189c4390f63430f58450ac437d8acdc4bd0e24324360390bed3c745cfd384",
+  "shot_sniper_blue/sniper_blue.png": "1a53f75cd5613aa8049745deb17b1e77ff72b8f9a755cd2e9d4f22ae2303af19",
+  "shot_sniper_orange/sniper_orange.png": "6eb9927635e771164eadc3a01633b9d7285d72e1d41d8f372f2029851f5f38da",
+  "shot_sniper_plasma/sniper_plasma.png": "3b4aade76a72740cffefcabf09d0c48d8560706c7f61d69c638786e4d7b435e4",
+  "shot_sniper_red/sniper_red.png": "4dc885f7ad9563e221e37ade6d022d995aa0c20396e041e55eb71686aaaf2535",
+  "shot_sniper_yellow/sniper_yellow.png": "c77131d26c55cedd9442041421d39ab2a645d152712728809f8f5f570f6732b6",
+  "shot_heavyblaster_blue/heavyblaster_blue.png": "96b506d3c7ead4b96a21b6aa468dd781753e94f9b62ee3135d308fd574c306ce",
+  "shot_heavyblaster_cyan/heavyblaster_cyan.png": "69c3cd2a26335f1202b0e0741bf0a886dd07e568a7c054d9da9d1aec47f4e0ec",
+  "shot_heavyblaster_orange/heavyblaster_orange.png": "06c35eb547fb309ce47c6ad2f42fece1e98d0c191d68b2b37b636c923b966716",
+  "shot_heavyblaster_red/heavyblaster_red.png": "ea367edddbd54293ad1272d3df1985ee78587a9805e919efe6aea4e1862ca25a",
+  "shot_heavyblaster_yellow/heavyblaster_yellow.png": "ec008514b7816a65e7ebe091fc250e4f8bf56041bd1d594745ba501dca11b3dc",
+  "shot_advheavyblaster_blue/advheavyblaster_blue.png": "f4022664c3092c8080041321b59a2479c4f4185c9ee2b803c33db903c2f84b1f",
+  "shot_advheavyblaster_green/advheavyblaster_green.png": "1095d777a6271692d4cfb9b2ab7866a328e844257b7224ce08a7afdcfad0a1d2",
+  "shot_advheavyblaster_orange/advheavyblaster_orange.png": "42c8d145a9546beea55db438948fef1af21f16119779277b7b9a0619370129fb",
+  "shot_advheavyblaster_red/advheavyblaster_red.png": "fb7c4f4d1900d0122fb69c5a22194ef69bfb8b7cbfa0bd695f7ad3ec30f6140e",
+  "shot_advheavyblaster_yellow/advheavyblaster_yellow.png": "3df2f127a79e3e984f9bdde28a4379c8bed45e34fc60aff81a05c955e3b0d0c3",
+  "shot_mstheavyblaster_blue/mstheavyblaster_blue.png": "a657a4c30047acb01871eb0798a25f50aca326f2ed0cd667a18f14865baa50fd",
+  "shot_mstheavyblaster_orange/mstheavyblaster_orange.png": "3558d6a6bce22907790484444bcea71f307563967dd77d97b378742029a829bc",
+  "shot_mstheavyblaster_red/mstheavyblaster_red.png": "e6fde2b492e9d3fc2ca6f738122f33033dd7687e0bea8a4106dc79d1da943750",
+  "shot_mstheavyblaster_yellow/mstheavyblaster_yellow.png": "5e47d0a9cccc6b1d7bea75e6d4f7986f84d7b89cf2576913b5c297a92abe7afe",
+  "shot_beam_blue/beam_blue.png": "c822d541774a993f8a5c606b8cadcc7183bface575497cc3bec5f5f8260e2ecc",
+  "shot_beam_jade/beam_jade.png": "71aa13d102163a4ca86d87fece79db7491b8c65f5521990435d87e1598ab9e6d",
+  "shot_beam_orange/beam_orange.png": "2a2c09918b2c789b3de8d468fa0acfc8ca7ca49725bef309ae98657fde5e6f2d",
+  "shot_beam_red/beam_red.png": "df6e137ec09fbb1317dd0dc80384e1ce1331705cfa7b9fd8f884e49cded6dec9",
+  "shot_beam_yellow/beam_yellow.png": "46e1d76ae67972239cf412d62d43538380aac15ee5089125e440d1220031863d",
+  "shot_doubleblaster_red/doubleblaster_red.png": "3ece93bf8ee0cdee3bbe336efb041644ac3dab889fb0d737a0913a089c291d48",
+  "shot_IonDisruptor/IonDisruptor.png": "c0500c647f11154ef21e112f6c03cf7325621640d6c0d12ac57d417c0460dc29",
+  "shot_gauss/gauss.png": "605e996d163705418c278cbcc145b3889827013de422aa74a86dea4975ba0809",
+  "shot_metalbolt/metalbolt.png": "deb27a21bfb4ae153b517ca9abc0bf6179eec97d8686e287d6349c8905d573df",
+  "shot_slug/slug.png": "5a53d4d8650a5ffe237a6786d75354d09a2bb58531a1f39642d1b2d852808dcb",
+  "shot_nadd/nadd.png": "3a80f7e2477d1d25ef529faad2c5c8814491d2e1539b0fb28124d365a57f7b6a",
+  "shot_plasma/plasma.png": "535a90a7d35db7d6fe66312a8719e1f75fbf1ed972766be0f28777ad9f65735d",
+  "shot_pulse/pulse.png": "9bd86245b3b9ccb13c3b2be9b938303dcd4b785a9ec2889df4d5aace286e0a66",
+  "shot_pulse_yellow/pulse_yellow.png": "d931fbaca2984644a6af45e0c45f0335b35ebe5883ffccad6ebd4fb64a46a178",
+  "shot_setforSTUN/setforSTUN.png": "e68ec8f41b466dbcc0fd0d6ed6337a378ddd6fa557187dcb2111d2f73be1cc76",
+  "shot_sonic/sonic.png": "ca6a6c255d791ee909725d67ba16bd5d7a4029bb12d385e5af1c1f605e7a2fde",
+  "shot_sonic_heavy/sonic_heavy.png": "ea6f6b87ae36556385c38b19dea118f5d6220696bd631be465e8c2592efb8b04",
+  "shot_zap/zap.png": "1f2365769edf0192c870afc0ab4ffb88540521841deb096160566f35aab0f7ae",
+  "shot_zapbeam_blue/zapbeam_blue.png": "b554cbaaf79ae5846f960aab70b82c881c3c7e3c79d68b8fe0f5fee85e42d71e",
+  "shot_blue_laser/Blue_Laser.png": "b11ae07cd9a4ba5e162202aa8295229fd67444437ee7fab50affd4c3fdaef915",
+  "shot_red_laser/Red_Laser.png": "9d767c99cb8abb464f0011f0cf60b722ddef35a02f80b07dd634f95b700c5113",
+  "shot_yellow_laser/Yellow_Laser.png": "7f3e85350896b7a24ee7dff44ebdda27192b5101df277ef33b1f2b6e9bc6a73f",
+  "shot_red_cannon/Red_Bullet_cannon.png": "051a4dca4b275f549adf34e5cfa71ad460bb4a694acf8c201d2fa8a930df8d47",
+  "shot_red_laser_thin/Red_Laser.png": "ce86fe51930ac1f7f1028122b80e0b59a0338374e134f3262f2f06178cc7dadb",
+  "shot_op_turret_charge/OPArchotechTurretCharge.png": "9896e1afed17dd0dd135fa81499cf527350a399cdfaa88ddb9e8a4f28df22f24",
+  "shot_rocket_orange/rocket_orange.png": "d6b40b24cffbeb24cae51410aa9688171d20560dff587ddd6b65bfdc4513f3e1",
+  "shot_e60r/E-60R_Missile.png": "897af116c7349f37675c0c3616206da981e355109ca3d757171c220cb3b2c8b5",
+  "shot_flechette/flechette.png": "76310df48d57fc4b0675ea21983a052fb323621cc3b0ab164781b406adee6b13",
+  "shot_needle/Needle.png": "d70b96dfffafa36543b102615acdf6e5eb98ed4643e8ffdc7ec0a473c78f99fa",
+  "shot_throwing_knife/throwingknife.png": "390ac2c719d2f80e31bdf36657a0ef91a85a6098a745b08eb6991c404987a11a",
+  "op_turret_base/OPArchotechTurretBase.png": "7c80137b32cb3c4359cbfc175c2657f20127c8e68d8fc701bb2c624198486fa8",
+  "op_turret_gun/OPArchotechTurretGun.png": "6088de0ca17d732795698f5f5eefbeb225ccc6877f5990a38e438825a90fd4a1",
+  "grenade_frag/grenade_frag.png": "c0363ad2cb7633bc70c3d348da3bfd7ef6b50455d72d48256ff3ae1c5057b724",
+  "grenade_ion/grenade_ion.png": "c3fdd55dc580f48c2b660a5dee09efb41d8df6b497409b20ec5610236df2d9b5",
+  "grenade_plasma/grenade_plasma.png": "bef8e0b45c357e0fe25706ff51ac0d6489631ed66ce40d69a524695c6e945566",
+  "grenade_poison/grenade_poison.png": "bd9527980259a084ff7e3405d40da23efbfaf6bf3d21227e842a950f677ab49d",
+  "grenade_sonic/grenade_sonic.png": "e21c7eb6432dcbb48b33a03bc704ad32ddfc54a7ecbf914db2b3f5b9434f67f8",
+  "grenade_stun/grenade_stun.png": "9f87d8d4223cf068f8511857c3a8b36028ca37a715506ec2a82f564d841b8137",
+  "grenade_thermaldet/grenade_thermaldet.png": "8d0ceef52a3f346edc4301da7fc965c0d7d78483f6213d3f5ba777abb03613db",
+  "grenade_launcher_frag/grenade_flechettelauncher.png": "de751fe737c031b863314f93157865dfac236f2f135d0f3f0820f4a249e075f8",
+  "grenade_proton/grenade_mortarlauncher_proton.png": "43b2545d833fed3030c7e2b23ba3ead7d27d376c610bcb855dafc957c0622820",
+  "grenade_ecd/ECD_Grenade_Thowable.png": "c34144bca95377072df44694906afd49b2dc859390187782040103ba42e53e48",
+  "grenade_thermal_jds/Thermal_Detonator_Thowable.png": "151b50e9feb284f29cac77b54b0d425e11400c09693e76d7d7f4fc31877e1d52",
+  "kolto_splash_a/kolto_a.png": "d71dfd88f76b4a286c0687c352c56caabd636a853c35aea69fd3b24f5a549fd8",
+  "kolto_splash_b/kolto_b.png": "9afcd4c99dee3f3f048438adfbda151f90bfef56df394dc182fa681806489fa6",
+  "kolto_drop_a/kolto_a.png": "ede1592ec7e519d3c29bb4ae4b9fa70383198ad7bd1ec05316789d39e8af8797",
+  "kolto_drop_b/kolto_b.png": "04742bc2987b5aa01bc1c421714d4872c851b3b597aca6958d37cbf45acb30fe",
+  "kolto_drop_c/kolto_c.png": "f9fd3493122888953cf25106dd53052af11d8c6020a38a5771488751116a8ee4"
+ }
+}

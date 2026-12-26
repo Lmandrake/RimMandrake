@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 19.9,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.383907
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 50.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_RimUtinni_UtinniPatches_Apparel_RUT_DryHood",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['STYLE_OFF']; polish ['GARMENT_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "e2d0927e7505219fe943489aaeb6ecb530492ea3ab431842ab2ee38e963adb55",
+  "east.png": "8aa0282fdad5e5cd4656012df5a5d5aa7486830cf59a24e03634c5500b02fb04",
+  "north.png": "2be23363c83d7aae5737160e4e71aa9f0350a088ecc461595dba1f2a1b82d374",
+  "assembled_1.png": "ebe46d47d00f175147c8887caa79ae3259d042a08f3a7057064d9367dbaf3aa3",
+  "facings.png": "66ef1220f0137668dadf0781d1482f731b3ea7267e385883a1acf06e5b85def6"
+ },
+ "source_sha256": {
+  "south": "e2d0927e7505219fe943489aaeb6ecb530492ea3ab431842ab2ee38e963adb55",
+  "east": "8aa0282fdad5e5cd4656012df5a5d5aa7486830cf59a24e03634c5500b02fb04",
+  "north": "2be23363c83d7aae5737160e4e71aa9f0350a088ecc461595dba1f2a1b82d374",
+  "assembled_1": "ebe46d47d00f175147c8887caa79ae3259d042a08f3a7057064d9367dbaf3aa3"
+ }
+}
