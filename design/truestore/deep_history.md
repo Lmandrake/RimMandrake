@@ -1,6 +1,6 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
@@ -27,7 +27,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Those flesh creatures were war children of the Rakata. They went into stasis too slowly, and the weapon had already reached their bodies. In the casket the body became a weakened, twisted mutant, which attacks whoever opens the danger. [SAID:1667]
 - The mutants do not survive long in the hostile sands of this world. [SAID:1667]
 - Sunlight kills such a flesh creature in about a minute. This holds on the Warscar, and also for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]
-- PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:514-525]
+- PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:503-514]
 - The Rot grew out of the weapon. A player can work that out from what is found; no text of the game says it. [HIST:42-43]
 - The creatures of the night side are the war's escapees, adapted to cold: things that the weapon made, or made from, that walked into the dark where nothing hunts them. [HIST:43-45]
 - The Abyss is not part of this. Its life is a chemistry that was always there. [HIST:46-48]
@@ -103,7 +103,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Whatever the ancients made is named once, in one register. A claim that "the ancients made it" which is not in the register is either new and must be added with its ruling, or is wrong. [LEGACY:3-8] [LEGACY:20-23]
 - Quickgrass: an engineered forage crop gone feral, on which the fire of the Pyrelands is built (`biome_pyrelands.md`). [LEGACY:12]
 - Scaria: a madness that they wrote into the wildlife. Half the animals of the Scarlands carry it, and the Cathedral's strays die mad with it. [LEGACY:13]
-- Smart metal: the substance of the Rust Cathedral, metal that assembles itself and is still working toward something. [LEGACY:14]
+- Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, "Its metal and the emitters"). [LEGACY:14] [WORDS:82]
 - The dark tower of the Scald, which is the Spire and the Forge's Tall Tower: their high command on the ground, with the engineered shape of the Scald itself (`the_story.md`). [LEGACY:15]
 - Terramanufacture: the planet was to be one factory, with the dynamo at the point under the sun, the Cathedral as what is left of it, and the unplanned war lab at the point farthest from the sun. [LEGACY:17]
 - The spiders of the Webwork are not their work: they are the wyyyschokk of Kashyyyk, somehow on Ash'karr. [LEGACY:16]

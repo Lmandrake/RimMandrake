@@ -134,6 +134,11 @@ and sufficient in aggregate**. The `Rakata/Legends` technology section says the
 same thing independently: "**Like many Rakatan technologies, the Star Maps were
 self-sustaining and capable of regeneration.**"
 
+**In our game his words narrow this** (2026-12-25, 7:09 PM PST): the Rakatan metal,
+orichalc, needs "special field emitters that caused its smart behavior and healing".
+A wreck with no emitter near it does not mend. See `design/truestore/the_ship.md`,
+"Its metal and the emitters".
+
 Other durability evidence, each with its own source:
 - **The Kashyyyk Builder Forge** (a terraforming computer) "**lost contact with
   the Rakata in 33,598 BBY**, and **over two hundred years later it

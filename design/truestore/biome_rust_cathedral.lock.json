@@ -243,6 +243,104 @@
    }
   },
   {
+   "statement": "The metal of the city is orichalc. He named it at the walk of 2026-12-24: \"Orichalc it is. Ancient Orichalc (meant to say severely corroded)\". What stands in the open is ancient orichalc. [SAID:1467]",
+   "sources": {
+    "SAID:1467": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:21:01Z\", \"eid\": \"S20261224T182101Z-ae2f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182101Z-ae2f\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"Orichalc it is. Ancient Orichalc (meant to say severely corroded)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the Conductor's reading of that day; no correction of his is on record): plain \"orichalc\" is only the clean, bright metal inside sealed places, and no forge of the crew can make or work the metal. [RCNAME:5]",
+   "sources": {
+    "RCNAME:5": {
+     "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T182121Z_owner_walk_words_part3.md",
+     "text": [
+      "The metal of the city is orichalc. What stands in the open, severely corroded, is \"ancient orichalc\": ancient orichalc wall, ancient orichalc pillar, and so on through every label and text that says bronze for the builders' metal. Plain \"orichalc\" is only the clean, bright metal inside sealed places (the bright bronze that a crew may not take). Keep the defNames, so that saves load. The wall's text says that no forge of the crew can make or work it, for example: \"No forge you own will take it. It was poured once, by people who are gone.\" The one-click text rule of today holds: what a person senses first, then at most one or two facts; the i card tells the rest."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (answered to him as a yes unless he objects): smartsteel is orichalc. \"Dead smartsteel\" is now ancient orichalc scrap, and \"live-pattern metal\" is living orichalc. [SAID:1475] [RCWALK:9]",
+   "sources": {
+    "SAID:1475": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:29:47Z\", \"eid\": \"S20261224T182947Z-d906\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182947Z-d906\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"I'm freaked out that the water is just terrain. Please use FlowWorks here and put proper liquid in these channels, and make them depth-based real channels. It will look so much better. And the coolant eels don't swim, they just move around boringly. S4: yes I like your sealed vaults and the enigmatic signs, though they should be placed more symmetrically or meaningfully, they're a bit randomly scattered right now. The sealed slab reads as a lighter painted wall, not a sealed slab. So should Smartsteel be the new metal we just named?\"}"
+     ]
+    },
+    "RCWALK:9": {
+     "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md",
+     "text": [
+      "5. One metal, answered to him as a yes unless he objects: smartsteel is orichalc. \"Ancient orichalc\" is the dead, corroded metal (walls, plates, seams, and the item now called dead smartsteel); \"orichalc\" is clean and whole, behind sealed doors only; \"living orichalc\" is the live pattern metal that still mends itself, the great prize, and what heals a ship. Change labels and texts, keep defNames."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Orichalc acts and heals only inside the field of special emitters. The sentence in the older notes that living orichalc \"still mends itself\" is void where no emitter stands. [WARWORDS:82]",
+   "sources": {
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The older lore: the metal was smart metal, which assembled itself through flowing micromachines, \"the technology long defunct\"; the city lost it and went on \"assembling itself the slow way\", with its machines as hands. [SHEET:193-194] [SHEET:259-260]",
+   "sources": {
+    "SHEET:193-194": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **The metal was smart metal** — self-assembling through flowing",
+      "  micromachines, the technology long defunct. The whole Cathedral was a"
+     ]
+    },
+    "SHEET:259-260": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "  walls, stacks and channels with Sentinels as hands — a self-assembling",
+      "  factory that lost its smart metal and kept assembling itself the slow way."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal is \"not dead\". [SHEET:193-194] [LIVE:55]",
+   "sources": {
+    "SHEET:193-194": {
+     "file": "design/Jawa/worldbuilding/biomes/the_rust_cathedral.md",
+     "text": [
+      "- **The metal was smart metal** — self-assembling through flowing",
+      "  micromachines, the technology long defunct. The whole Cathedral was a"
+     ]
+    },
+    "LIVE:55": {
+     "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Items/RM_LivePatternMetal.xml",
+     "text": [
+      "    <description>An ingot from deep under the deck, bronze and gold, with a faint glow in the lines that run across it. This metal is not dead like the rest. One ingot set into each section of a ship's hull, with ancient orichalc scrap around it, makes pattern hull, whose dents slowly close. Drilling for it sours the hum, and before long very large machines are moving.</description>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A bar of orichalc from a wreck elsewhere would not anger the hum: \"its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit.\" So no such bar is built. [WARWORDS:82]",
+   "sources": {
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Keeper has no explanation: only rules and strange behaviour that can be learned and bargained with, more hostile as the hum grows worse. The user praised it. [WALK:17] [WALK:20]",
    "sources": {
     "WALK:17": {
@@ -510,9 +608,9 @@
    }
   },
   {
-   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1910-1926]",
+   "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1934-1950]",
    "sources": {
-    "CANON:1910-1926": {
+    "CANON:1934-1950": {
      "file": "infrastructure/state/canon.yml",
      "text": [
       "    Owner, 2026-09-11, verbatim: \"The cathedral voice should be bizarre.",
@@ -549,7 +647,7 @@
    }
   },
   {
-   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]",
+   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, living orichalc (\"live-pattern metal\" in the source) from under the plate, beside steel by the hold-full and ancient orichalc scrap (\"dead smartsteel\"). [VISIT:33]",
    "sources": {
     "VISIT:33": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",

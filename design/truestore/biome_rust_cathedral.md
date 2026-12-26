@@ -1,6 +1,6 @@
 # The Rust Cathedral: the place and the mind in it
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
+What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. The Free Droid Enclaves are in `factions.md`; the war that broke the mind is in `deep_history.md`.
 
 ## The place
 
@@ -19,6 +19,16 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Damage to what is sacred must be repaid, at a real cost, before easy access returns. No rite is needed for it. [WORDS:15-16]
 - It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:143-148]
 - PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
+
+## Its metal: orichalc
+
+- The metal of the city is orichalc. He named it at the walk of 2026-12-24: "Orichalc it is. Ancient Orichalc (meant to say severely corroded)". What stands in the open is ancient orichalc. [SAID:1467]
+- DELEGATED (the Conductor's reading of that day; no correction of his is on record): plain "orichalc" is only the clean, bright metal inside sealed places, and no forge of the crew can make or work the metal. [RCNAME:5]
+- DELEGATED (answered to him as a yes unless he objects): smartsteel is orichalc. "Dead smartsteel" is now ancient orichalc scrap, and "live-pattern metal" is living orichalc. [SAID:1475] [RCWALK:9]
+- Orichalc acts and heals only inside the field of special emitters. The sentence in the older notes that living orichalc "still mends itself" is void where no emitter stands. [WARWORDS:82]
+- The older lore: the metal was smart metal, which assembled itself through flowing micromachines, "the technology long defunct"; the city lost it and went on "assembling itself the slow way", with its machines as hands. [SHEET:193-194] [SHEET:259-260]
+- OPEN (no word of his settles it): whether an emitter still works anywhere under the Cathedral, which would be why the deep metal is "not dead". [SHEET:193-194] [LIVE:55]
+- A bar of orichalc from a wreck elsewhere would not anger the hum: "its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit." So no such bar is built. [WARWORDS:82]
 
 ## Its machines
 
@@ -42,12 +52,12 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Late in the game the ship leads the crew to the one reveal: the descent under the plates. [HISTORY:214-217]
 - The descent is "a plot point not a true dungeon. A setting." The descent leads to a special control building, where Archon shows some of its true power, surrounds the crew with mechanoids under its control, and tells them things like the true nature of the Spire (the tall tower on the Forge) and the history of the war. That changes for good how the clan stands with the Helix and the ancients (his words of 2026-12-24). [SAID:1628]
 - A crew gains its pleasure "by helping the free droids that have become its favored pets." [SAID:1630]
-- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1910-1926]
+- When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1934-1950]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
 
 ## What a crew takes away
 
-- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, live-pattern metal from under the plate, beside steel by the hold-full and dead smartsteel. [VISIT:33]
+- DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, living orichalc ("live-pattern metal" in the source) from under the plate, beside steel by the hold-full and ancient orichalc scrap ("dead smartsteel"). [VISIT:33]
 - PROPOSED (the design): salvage from the wrecks; eels to sell; roach shell; hull bolts, which come unchosen and do not leave; and a standing with the Free Droid Enclaves that goes with the ship to every other stop. [DESIGN:286-291]
 
 ## What he switched off, and what stays
@@ -72,6 +82,11 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | SECOND | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_2.md` |
 | THIRD | `/home/mandrake/hansolo/concepts/RustCathedral/DESIGN_PASS_3.md` |
 | HISTORY | `design/Jawa/reconciled_lore/03_deep_history.md` |
+| WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
+| RCNAME | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T182121Z_owner_walk_words_part3.md` |
+| RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
+| SHEET | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
+| LIVE | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/mod/RustCathedral/Defs/ThingDefs_Items/RM_LivePatternMetal.xml` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CANON | `infrastructure/state/canon.yml` |

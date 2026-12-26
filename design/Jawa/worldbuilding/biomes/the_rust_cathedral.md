@@ -199,6 +199,12 @@ know what it feels. So will you if you just listen."**
   greater purpose — **all of it gone before it was ever even half complete.**
   (The Propane Lakes' collapsing megastructures are this program's far end —
   `TERRAMANUFACTURE_CANON_1`.)
+- ⭐ **AMENDMENT 2026-12-25 (owner, by card, 7:09 PM PST): the metal is
+  orichalc, and it never acted or healed alone.** *"I had intended the metal to
+  require special field emitters that caused its smart behavior and healing."*
+  The emitters are technology that the Utinni can "remember". Whether one still
+  works under the Cathedral is not ruled (`design/truestore/the_ship.md`, "Its
+  metal and the emitters").
 - ⭐ **AMENDMENT 2026-09-11 (`TERRAMANUFACTURE_CANON_1`, propagating the
   owner's 2026-09-06 ruling, `the_propane_lakes.md` §3 — adds detail, changes
   no ruling): the "something bigger still" has a name.** The planet's fate was

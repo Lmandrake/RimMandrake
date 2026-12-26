@@ -12,6 +12,13 @@
    "changed": [
     "design/concepts/LanternDeeps/design.md"
    ]
+  },
+  {
+   "at": "2026-12-26T04:16:04Z",
+   "changed": [
+    "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml",
+    "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs"
+   ]
   }
  ],
  "statements": [
@@ -240,14 +247,14 @@
     "AIR:10": {
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/About/About.xml",
      "text": [
-      "  <description>Under the coldest maps there are caves. On a map whose land is -40 C or colder a mouth opens in the rock; your people can go down it into a still cave, colder even than the ice above (-105 C, more than any wool or armour holds: a vacsuit buys hours, a heated room more), lit from inside by blue lanternstone, and come back to the same cave every time."
+      "  <description>Under the coldest maps there are caves. Where the land is -40 C or colder, a mouth opens in the rock, and your people can go down it into a still cave lit by blue crystal. The air there is -105 C. A vacsuit with its helmet keeps a person alive for some hours, and a heated room for longer. The way back is always open, and the same cave is there next time."
      ]
     },
     "AIRCODE:62-63": {
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs",
      "text": [
       "        public const float CaveAirTemperature = -105f;",
-      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Colder than any wool or power armour holds; a vacsuit with its helmet holds it off for hours to a day, and only a heated, walled room makes a longer stay possible. Fixed: it is not read from a file.\";"
+      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Wool and power armour do not hold it off. A vacsuit with its helmet does, for some hours up to a day, and only a heated, walled room makes a longer stay possible. This figure cannot be changed.\";"
      ]
     }
    }
@@ -259,7 +266,7 @@
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/mod/LanternDeeps/Source/LanternDeepsMod.cs",
      "text": [
       "        public const float CaveAirTemperature = -105f;",
-      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Colder than any wool or power armour holds; a vacsuit with its helmet holds it off for hours to a day, and only a heated, walled room makes a longer stay possible. Fixed: it is not read from a file.\";"
+      "        public const string CaveAirTip = \"The air of every Lantern Deeps cave, day and night. Wool and power armour do not hold it off. A vacsuit with its helmet does, for some hours up to a day, and only a heated, walled room makes a longer stay possible. This figure cannot be changed.\";"
      ]
     },
     "WALK:15": {

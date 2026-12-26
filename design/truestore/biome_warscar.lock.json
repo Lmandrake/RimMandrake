@@ -12,6 +12,12 @@
    "changed": [
     "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md"
    ]
+  },
+  {
+   "at": "2026-12-26T04:16:05Z",
+   "changed": [
+    "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md"
+   ]
   }
  ],
  "statements": [
@@ -395,6 +401,78 @@
    }
   },
   {
+   "statement": "Nothing on the Warscar mends. The dead machines are of orichalc, which heals only inside the field of special emitters (`the_ship.md`, \"Its metal and the emitters\"), so a dead machine is wholly dark. The proposal that its metal still grows is void. [WORDS:82] [FOURTH:345-350]",
+   "sources": {
+    "WORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    },
+    "FOURTH:345-350": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
+     "text": [
+      "**Nothing mends** (his card of 2026-12-25, 7:09 PM PST, `WORDS.md`, the last part). The metal of the machines is",
+      "orichalc. It acts and heals only inside the field of special emitters, and no emitter works on this land, so a dead",
+      "machine is wholly dark: no new bronze, no cage of bars, no lit window. The proposal that stood here (the metal still",
+      "grows with no mind to guide it) is void, and so is its picture `mockups_5/machine_mending_proposal.jpg`. One wreck of",
+      "a map holds a wrecked device or two, or the special components that a salvaged machine needs. No bars of orichalc are",
+      "taken from a wreck: he judged that too much work for a small benefit."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "ONE wreck of a map may hold \"a wrecked device or two that could be salvaged and repaired as per wrecked machines\", \"such as power cells or small turrets\". It \"could make it worthwhile to search those ships\". [WORDS:82]",
+   "sources": {
+    "WORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Or the special components required to restore most functionality to a salvaged machine...\" may lie in that one wreck instead. [WORDS:84] [SAID:1926]",
+   "sources": {
+    "WORDS:84": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "And at 7:11 PM PST: \"Or the special components required to restore most functionality to a salvaged machine...\""
+     ]
+    },
+    "SAID:1926": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-26T03:11:45Z\", \"eid\": \"S20261226T031145Z-6e9f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261226T031145Z-6e9f\", \"session\": \"be71e1dd-890b-4870-af50-57c288d99e93\", \"source\": \"typed\", \"words\": \"Or the special components required to restore most functionality to a salvaged machine...\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rest of the metal has \"decayed to uselessless\". A few bars might still be serviceable, and would not anger the hum of the Cathedral, \"But that seems a lot of work to go through for a small benefit\": no bars are taken from a wreck. [WORDS:82]",
+   "sources": {
+    "WORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "DELEGATED (the Conductor's reading, for the build): the special components are the Ancient Component of Wrecked Machines; no text tells which wreck it is; without that mod the wreck gives nothing and says nothing. [ONEWRECK:11]",
+   "sources": {
+    "ONEWRECK:11": {
+     "file": "/home/mandrake/hansolo/runs/Warscar-20261226T024735Z/inbox/20261226T031222Z_his_answer_dead_machines_and_one_wreck.md",
+     "text": [
+      "3. **New: one wreck of a map is worth the search.** ONE of the big dead machines holds a wrecked device or two: a power cell, a small turret, or one or two of the special components that Wrecked Machines needs to bring a salvaged machine back to most of its function (its Ancient Component). They are repaired by the Wrecked Machines rules (Wrecked, Kludged, Refurbished, Pristine). Use what Wrecked Machines has; when that mod is not loaded, the wreck gives nothing and says nothing. A crew finds out by searching, and no text tells which wreck it is. Every other wreck stays stripped."
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:48-50]",
    "sources": {
     "FOURTH:48-50": {
@@ -467,9 +545,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:376-380] [FOURTH:388]",
+   "statement": "PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:365-369] [FOURTH:377]",
    "sources": {
-    "FOURTH:376-380": {
+    "FOURTH:365-369": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "- **Straight slabs.** Long, flat-sided, with cut-square ends and chamfered edges. Where two slabs meet, one",
@@ -479,7 +557,7 @@
       "- **Light is yellow or cyan-blue.** Yellow is a band of windows round a sphere. Cyan-blue is a slit. On this"
      ]
     },
-    "FOURTH:388": {
+    "FOURTH:377": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "| the poured wall (21 to 30) | as it was: lumpy, run and set. It is the exception, and that is its meaning |"
@@ -488,32 +566,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the fifth pass; a proposal that he has not judged): the metal of a dead machine still mends itself, and no mind tells it into what. It scabs the bore holes with square terraces of bright new bronze and builds a cage of straight bars where the shell of the sphere is gone, and one window still glows faintly yellow. [FOURTH:345-357]",
+   "statement": "PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:501-514]",
    "sources": {
-    "FOURTH:345-357": {
-     "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
-     "text": [
-      "**A proposal: the metal still mends, and no mind tells it into what.** `(proposed)`",
-      "",
-      "![The same machine, still mending](mockups_5/machine_mending_proposal.jpg)",
-      "",
-      "The canon says that all Rakatan engineering repaired itself over ages, and that it did no work without a mind to",
-      "run it (`design/RimStarWars/canon_references/rakata/description.md`, \"Technology\"). So on a dead machine the",
-      "metal still grows, and nothing tells it what to make:",
-      "",
-      "- Every bore hole is scabbed over with square terraces of bright new bronze.",
-      "- Where the shell of the sphere is gone, the same growth builds a cage of straight bars at right angles. It",
-      "  never makes a sphere, a mind or a working part.",
-      "- One window of the band glows faintly yellow: the growth draws the last power. It is the one light on a dead",
-      "  machine, and it has this reason."
-     ]
-    }
-   }
-  },
-  {
-   "statement": "PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:512-525]",
-   "sources": {
-    "FOURTH:512-525": {
+    "FOURTH:501-514": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "**The shared rule: strong sun kills a flesh beast in about a minute, on every map.**",

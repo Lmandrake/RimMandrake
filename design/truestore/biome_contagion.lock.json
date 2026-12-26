@@ -6,6 +6,12 @@
    "changed": [
     "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs"
    ]
+  },
+  {
+   "at": "2026-12-26T04:16:16Z",
+   "changed": [
+    "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs"
+   ]
   }
  ],
  "statements": [
@@ -104,9 +110,9 @@
    }
   },
   {
-   "statement": "The storm tears open about once in three days, and the tear, the Burn, lasts 1500 to 4000 ticks, which is 36 to 96 minutes of the game's day. [BIOME:158-159]",
+   "statement": "The storm tears open about once in three days, and the tear, the Burn, lasts 1500 to 4000 ticks, which is 36 to 96 minutes of the game's day. [BIOME:157-158]",
    "sources": {
-    "BIOME:158-159": {
+    "BIOME:157-158": {
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Defs/BiomeDefs/RM_Contagion.xml",
      "text": [
       "        <meanDaysBetweenBurns>3</meanDaysBetweenBurns>",
@@ -116,9 +122,9 @@
    }
   },
   {
-   "statement": "The warning before the first Burn on a map comes 1000 ticks ahead: 24 minutes of the game's day, about 17 seconds at normal speed. Before every later Burn on that map it comes 500 ticks ahead: 12 minutes, about 8 seconds. A person 10 steps from cover gets in on the short warning; a person 25 steps away does not. [BIOME:160-161]",
+   "statement": "The warning before the first Burn on a map comes 1000 ticks ahead: 24 minutes of the game's day, about 17 seconds at normal speed. Before every later Burn on that map it comes 500 ticks ahead: 12 minutes, about 8 seconds. A person 10 steps from cover gets in on the short warning; a person 25 steps away does not. [BIOME:159-160]",
    "sources": {
-    "BIOME:160-161": {
+    "BIOME:159-160": {
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Defs/BiomeDefs/RM_Contagion.xml",
      "text": [
       "        <tellLeadTicks>1000</tellLeadTicks>  <!-- review 001 CO1-3: was 600; with the letter, the message and the drop to 1x -->",
@@ -128,13 +134,13 @@
    }
   },
   {
-   "statement": "The warning is the valley's own life: the eye-bags stop and sink as one, the rattling plants shake, red puffs rise. A letter the first time, and a message later, says what comes, and the game drops to normal speed. The valley gives no other forecast. [MODPAGE:237-239]",
+   "statement": "The warning is the valley's own life: the eye-bags stop and sink as one, the rattling plants shake, red puffs rise. A letter the first time, and a message later, says what comes, and the game drops to normal speed. The valley gives no other forecast. [MODPAGE:243-245]",
    "sources": {
-    "MODPAGE:237-239": {
+    "MODPAGE:243-245": {
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/mod/Contagion/Source/RM_ContagionMod.cs",
      "text": [
-      "                    \"Shortly before a tear the gawpsacks stop and sink as one, the rattlegropes shake and red puffs rise, \"",
-      "                    + \"a letter (the first time) or a message says what comes, and the game drops to normal speed: the only \"",
+      "                    \"Shortly before the Burn the gawpsacks stop and sink as one, the rattlegropes shake and red puffs rise, \"",
+      "                    + \"a letter (the first time) or a message says what is coming, and the game drops to normal speed. It is the only \"",
       "                    + \"forecast the valley gives. Off: the sun comes unannounced; no gawpsack sinks, no native runs early, \""
      ]
     }

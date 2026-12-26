@@ -48,6 +48,14 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - The glass is "Coloured by what melted": green, turquoise, honey. [WORDS:62]
 - Sunlight on the remnants "Kills in about a minute". This also holds for one that climbs out of an ancient danger elsewhere on the day side. [WORDS:63]
 
+## His answers of 2026-12-25, 7:09 to 7:12 PM PST: nothing mends, and one wreck is worth a search
+
+- Nothing on the Warscar mends. The dead machines are of orichalc, which heals only inside the field of special emitters (`the_ship.md`, "Its metal and the emitters"), so a dead machine is wholly dark. The proposal that its metal still grows is void. [WORDS:82] [FOURTH:345-350]
+- ONE wreck of a map may hold "a wrecked device or two that could be salvaged and repaired as per wrecked machines", "such as power cells or small turrets". It "could make it worthwhile to search those ships". [WORDS:82]
+- "Or the special components required to restore most functionality to a salvaged machine..." may lie in that one wreck instead. [WORDS:84] [SAID:1926]
+- The rest of the metal has "decayed to uselessless". A few bars might still be serviceable, and would not anger the hum of the Cathedral, "But that seems a lot of work to go through for a small benefit": no bars are taken from a wreck. [WORDS:82]
+- DELEGATED (the Conductor's reading, for the build): the special components are the Ancient Component of Wrecked Machines; no text tells which wreck it is; without that mod the wreck gives nothing and says nothing. [ONEWRECK:11]
+
 ## Proposed: the Retreat (the fourth pass of 2026-12-25, closed the same day by the fifth)
 
 - PROPOSED (the fourth pass of 2026-12-25, on his answers of that day): the Warscar is a retreat written in walls. The belt of tiles round the Rust Cathedral holds the whole series, the oldest and most broken farthest out, and every tile holds a stretch of one wall. [FOURTH:48-50]
@@ -55,9 +63,8 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - PROPOSED (the same pass): a tile that touches only the outside holds one of walls 1 to 10, a tile that touches neither side one of 11 to 20, and a tile that touches the Cathedral one of 21 to 30. [FOURTH:85-87]
 - PROPOSED (the same pass): the land, the beasts of today and a few pathetic remnants in the dark are the danger. [FOURTH:58-60]
 - PROPOSED (the fifth pass of 2026-12-25, on his card and his words on Rakatan technology): there are two war machines. The heavy machine is three long slabs round one sphere and 6 cells long. The rank machine is two slabs round one sphere and 2 cells. Both hovered, and neither has a leg, a wheel, a joint or a soft segment. A dead machine fell where it hovered and is dark. [FOURTH:293-296] [FOURTH:314]
-- PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:376-380] [FOURTH:388]
-- PROPOSED (the fifth pass; a proposal that he has not judged): the metal of a dead machine still mends itself, and no mind tells it into what. It scabs the bore holes with square terraces of bright new bronze and builds a cage of straight bars where the shell of the sphere is gone, and one window still glows faintly yellow. [FOURTH:345-357]
-- PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:512-525]
+- PROPOSED (the fifth pass): everything else that the builders made on this land has the same look: straight slabs of smooth dark bronze, a sphere or a ribbed drum held between them, light in yellow or cyan-blue. That is towers, guns, gates, hatches, the doors of casket halls, roads and the first walls. The poured last walls are the exception and stay lumpy. [FOURTH:365-369] [FOURTH:377]
+- PROPOSED (the fifth pass; written as one shared rule on the Conductor's order): the rule of the sun holds on every map. Strong sun is Direct Sun stronger than 0.45 on the body, the line of the Contagion's infection. [FOURTH:501-514]
 - The earlier proposal of 2026-12-23 ("the Last Day, written on a drill") said that both hands on this ground were the defence's and that the line fell in one day. His words of 2026-12-24 void those parts: the flesh took the embankments. [SAID:1659]
 
 ## Facts that builders asked for and did not find (taken in on 2026-12-24 by the run that designed the biome)
@@ -88,6 +95,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T024025Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Warscar-20261222T175911Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | SAID | `infrastructure/state/said/said.jsonl` |
+| ONEWRECK | `/home/mandrake/hansolo/runs/Warscar-20261226T024735Z/inbox/20261226T031222Z_his_answer_dead_machines_and_one_wreck.md` |
 | THIRD | `/home/mandrake/hansolo/concepts/Warscar/BIOME_3.md` |
 | FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
 | CARRIED | `design/concepts/Warscar/old_text_carried_2026-11-28.md` |

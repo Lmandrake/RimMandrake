@@ -1,6 +1,6 @@
 # Technology and arms
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
 
 ## The laws of harm
 
@@ -79,6 +79,11 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - Rakatan technology is robust: it survives, and it degrades gracefully. Rakatan ships are ancient and still partly work; Rakatan batteries slowly lose capacity over millennia and still work. [OLDLEDGER:8527]
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan technology of the "infinite empire" that existed long, long ago in the Utinni campaign. Its look ("highly angular designs", "blue and yellow glowing lights", "smooth bronze-like materials") is in `deep_history.md`. [SAID:1828]
+- Orichalc is the metal of the Rakata: "some ancient bronze-gold metal". It acts and heals only inside the field of "special field emitters that caused its smart behavior and healing"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: "Orichalc it is.") [WARWORDS:82] [SAID:1927] [SAID:1467]
+- The emitters are technology that the Utinni can "remember": over time they help wrecked machines and its own hull heal. Nobody else has them in any word of his, and nothing of them is built (`the_ship.md`, "Its metal and the emitters"). [WARWORDS:82]
+- Older texts say "smart metal", "smartsteel" and "live-pattern metal". They are orichalc: he asked "So should Smartsteel be the new metal we just named?", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]
+- OPEN (older lore beside his newest words): the Sentinels in the open "repair themselves and slowly devolve", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]
+- Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps "slowly repaired themselves" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. [RAKATA:123-126] [WARWORDS:82]
 - Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]
 - Nobody steps into a trap of his own side: colonists and guests never into the colony's traps, and a faction's people never into that faction's traps. [CARDA:5-6]
 
@@ -109,6 +114,10 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/Webwork-20261222T180358Z/inbox/20261223T224622Z_owner_card_monolith.md` |
 | RESUR | `design/Jawa/wrecked_machines_resurrection.md` |
+| WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
+| RCWALK | `/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md` |
+| ORIGIN | `design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md` |
+| RAKATA | `design/RimStarWars/canon_references/rakata/description.md` |
 | WVISION | `/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md` |
 | CARBON | `design/Jawa/carbonite_trophy_mod.md` |
 | SACRED | `design/concepts/SacredRepair/design.md` |

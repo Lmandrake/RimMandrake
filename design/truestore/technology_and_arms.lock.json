@@ -781,6 +781,94 @@
    }
   },
   {
+   "statement": "Orichalc is the metal of the Rakata: \"some ancient bronze-gold metal\". It acts and heals only inside the field of \"special field emitters that caused its smart behavior and healing\"; away from an emitter it is only metal, and no wreck of theirs mends by itself. (His words of 2026-12-25; the name is his of 2026-12-24: \"Orichalc it is.\") [WARWORDS:82] [SAID:1927] [SAID:1467]",
+   "sources": {
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    },
+    "SAID:1927": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-26T03:12:06Z\", \"eid\": \"S20261226T031206Z-9cff\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261226T031206Z-9cff\", \"session\": \"be71e1dd-890b-4870-af50-57c288d99e93\", \"source\": \"typed\", \"words\": \"No, we named it something like orechault... some ancient bronze-gold metal that was already in lore?\"}"
+     ]
+    },
+    "SAID:1467": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:21:01Z\", \"eid\": \"S20261224T182101Z-ae2f\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182101Z-ae2f\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"Orichalc it is. Ancient Orichalc (meant to say severely corroded)\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The emitters are technology that the Utinni can \"remember\": over time they help wrecked machines and its own hull heal. Nobody else has them in any word of his, and nothing of them is built (`the_ship.md`, \"Its metal and the emitters\"). [WARWORDS:82]",
+   "sources": {
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Older texts say \"smart metal\", \"smartsteel\" and \"live-pattern metal\". They are orichalc: he asked \"So should Smartsteel be the new metal we just named?\", and the Conductor answered yes unless he objects. No objection is on record. [SAID:1475] [RCWALK:9]",
+   "sources": {
+    "SAID:1475": {
+     "file": "infrastructure/state/said/said.jsonl",
+     "text": [
+      "{\"at\": \"2026-12-24T18:29:47Z\", \"eid\": \"S20261224T182947Z-d906\", \"ev\": \"said\", \"host\": \"Archmagi\", \"key\": \"S20261224T182947Z-d906\", \"session\": \"5a10570e-c3ca-4224-b442-c00b44e314f3\", \"source\": \"typed\", \"words\": \"I'm freaked out that the water is just terrain. Please use FlowWorks here and put proper liquid in these channels, and make them depth-based real channels. It will look so much better. And the coolant eels don't swim, they just move around boringly. S4: yes I like your sealed vaults and the enigmatic signs, though they should be placed more symmetrically or meaningfully, they're a bit randomly scattered right now. The sealed slab reads as a lighter painted wall, not a sealed slab. So should Smartsteel be the new metal we just named?\"}"
+     ]
+    },
+    "RCWALK:9": {
+     "file": "/home/mandrake/hansolo/runs/RustCathedral-20261222T175928Z/inbox/20261224T183041Z_owner_walk_words_part6.md",
+     "text": [
+      "5. One metal, answered to him as a yes unless he objects: smartsteel is orichalc. \"Ancient orichalc\" is the dead, corroded metal (walls, plates, seams, and the item now called dead smartsteel); \"orichalc\" is clean and whole, behind sealed doors only; \"living orichalc\" is the live pattern metal that still mends itself, the great prize, and what heals a ship. Change labels and texts, keep defNames."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "OPEN (older lore beside his newest words): the Sentinels in the open \"repair themselves and slowly devolve\", and no text says by what. No word of his says that a Sentinel is made of orichalc or needs an emitter. [ORIGIN:278-284]",
+   "sources": {
+    "ORIGIN:278-284": {
+     "file": "design/Jawa/worldbuilding/creatures/RUT_mechanoid_origin_canon.md",
+     "text": [
+      "  vaults and supply lines — NEVER the surface. Surface Sentinels are SPARSE",
+      "  (battle-signs and battlements ubiquitous, standing warriors uncommon), are",
+      "  units the Cathedral has LOST control of and cannot recall, and are NOT",
+      "  replenished: they SELF-REPAIR and slowly devolve — that technology being",
+      "  lost is why it looks like replenishment. Surface strays malfunction and",
+      "  hide in plain sight; a night-wanderer reads as harmless old junk while",
+      "  some are fully operational."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Star Wars canon has Rakatan works that repaired themselves over ages: the broken Star Maps \"slowly repaired themselves\" with the technology of the Star Forge. For the orichalc of this world his words rule: no emitter, no healing. [RAKATA:123-126] [WARWORDS:82]",
+   "sources": {
+    "RAKATA:123-126": {
+     "file": "design/RimStarWars/canon_references/rakata/description.md",
+     "text": [
+      "> automated repair systems**. This trait was replicated in certain artifacts,",
+      "> such as the **Star Map**s. The Rakatan Builders **destroyed** the Star Maps",
+      "> during the collapse of their Empire, but **these slowly repaired themselves**",
+      "> with the Star Forge's technology. While **the data in each one was incomplete**"
+     ]
+    },
+    "WARWORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Heat-resistant clothing comes in several technologies, from different factions at different levels of skill. [SAID:1419]",
    "sources": {
     "SAID:1419": {

@@ -24,6 +24,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/03_deep_history.md"
    ]
+  },
+  {
+   "at": "2026-12-26T04:16:05Z",
+   "changed": [
+    "design/Jawa/worldbuilding/rakatan_legacy_index.md"
+   ]
   }
  ],
  "statements": [
@@ -292,9 +298,9 @@
    }
   },
   {
-   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:514-525]",
+   "statement": "PROPOSED (the plan of the Warscar, closed on 2026-12-25; written as one shared rule on the Conductor's order): strong sun is Direct Sun stronger than 0.45 on the body, the same reading and the same line at which sunlight burns the Contagion's touch out of a person. Above that line a flesh beast is dead in about a minute of play at normal speed, about 3,600 ticks, on every map. The rule is a property of the creature in the shared engine and names no biome. Nothing builds it yet. [FOURTH:503-514]",
    "sources": {
-    "FOURTH:514-525": {
+    "FOURTH:503-514": {
      "file": "/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md",
      "text": [
       "- **What is measured** is the strength of Direct Sun on the body: the same reading that the Contagion's builder",
@@ -1277,12 +1283,18 @@
    }
   },
   {
-   "statement": "Smart metal: the substance of the Rust Cathedral, metal that assembles itself and is still working toward something. [LEGACY:14]",
+   "statement": "Orichalc, which older texts call smart metal: the substance of the Rust Cathedral, of their war machines and, in a similar metal, of the Utinni. It acts and heals only inside the field of special emitters (`the_ship.md`, \"Its metal and the emitters\"). [LEGACY:14] [WORDS:82]",
    "sources": {
     "LEGACY:14": {
      "file": "design/Jawa/worldbuilding/rakatan_legacy_index.md",
      "text": [
-      "| 3 | **Smart metal** | The Cathedral's substance: self-assembling metal, magnetic dynamos, structure that is still working toward something. | ✅ RULED (nature); mechanics owed | `biomes/the_rust_cathedral.md` §the metal; `RUST_CATHEDRAL_MECHANICS_1` |"
+      "| 3 | **Orichalc** (\"smart metal\", \"smartsteel\" in older texts) | The Cathedral's substance, and the metal of their war machines; the Utinni is of similar metal. It assembled and healed itself only inside the field of special emitters; with no emitter it is only metal (owner, 2026-12-25). With it: the magnetic dynamos. | ✅ RULED (nature, name, emitters); the emitters are not designed | `design/truestore/the_ship.md` §Its metal and the emitters; `biomes/the_rust_cathedral.md` §the metal; `RUST_CATHEDRAL_MECHANICS_1` |"
+     ]
+    },
+    "WORDS:82": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "\"The Utinni ship is made of similar metal, so this would have to be significant if it existed. I had intended the metal to require special field emitters that caused its smart behavior and healing, and this was part of the tech upgrades the Utinni could \"remember\" in its lore to help auto-heal wrecked machines and its own hull over time (please see deep lore to reclaim this into the truestore now). These ships might have a few \"bars\" that could be extracted of the smartmetal (we gave this a name) that might still be servicable, while the rest have decayed to uselessless... and its advantage would be that it's not going to anger the hum in the cathedral. But that seems a lot of work to go through for a small benefit. And there's going to be some rakatan tech in the ancient dangers anyway to exploit, so this feels small. However, ONE of the crashed ships might have a wrecked device or two that could be salvaged and repaired as per wrecked machines. This could make it worthwhile to search those ships looking for such things, such as power cells or small turrets.\""
      ]
     }
    }
