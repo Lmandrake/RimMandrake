@@ -77,7 +77,7 @@ Enforced by: `src/RimMandrake/rimflow/conductor_acts.py` (refuses the Conductor 
 - The altitude of the map's tile makes Direct Sun a little stronger, by one formula for every tile of the planet. A cloud that opens (the Contagion's Burn) only lets Direct Sun through: it has no harm of its own.
 - Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`.
 - Shade gear is parasols and roof structures (a tent is any quick roof); the standing sun shield is not a shade item.
-- Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never reduces ambient air temperature.
+- Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never changes the thermometer. One exception, by the user's card of 2026-12-22 ("Keep the heat, make shade save you"): where a land adds heat to its own air and asks for it in its def, a person under great tree crowns does not feel that added heat.
 - For hot water as physics (not a Scald exception), read `design/RimMandrake/biome_rulings.md` §No biome-specific sun or heat.
 - Ensure no animal or pawn ever vanishes without a readable sign.
 - Where Direct Sun ships (merged into Baroque Biomes or stand-alone) is the user's open question, kept in `design/concepts/DirectSun/plan.md`. Baroque Biomes requires Direct Sun either way; until the user decides, no work builds the stand-alone split or removes that option.
