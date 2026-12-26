@@ -422,13 +422,15 @@ def read_json(path, default):
     try:
         with open(path, encoding="utf-8") as fh:
             return json.load(fh)
-    except FileNotFoundError:
+    except (FileNotFoundError, ValueError):     # a damaged file is a missing one: the count of its waits starts again
         return default
 
 
 def write_json(path, obj):
     with open(path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(obj, fh, indent=1)
+        fh.flush()
+        os.fsync(fh.fileno())       # Archmagi's Linux stopped on 2026-12-25 and left seen.json as two zero bytes
     os.replace(path + ".tmp", path)
 
 
@@ -523,8 +525,12 @@ def real_fx(runner=subprocess.run, act=True):
 def read_rows(path):
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as fh:
-        return [json.loads(ln) for ln in fh if ln.strip()]
+    out = []
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            with contextlib.suppress(ValueError):       # a row that a crash cut short, or an empty line
+                out.append(json.loads(ln))
+    return out
 
 
 def add_row(path, row):

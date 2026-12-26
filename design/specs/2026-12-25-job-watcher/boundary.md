@@ -40,6 +40,8 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_long_sleep_ends_and_the_run_lives.** The watcher ends only the `sleep` process of that one command. The command's next part
   runs, and the run reads in that command's own output what was ended and that it must project from a short
   measurement. A HanSolo run also gets the line in its `inbox/`.
+- **a_damaged_state_file_does_not_stop_the_watch.** Its count of waits starts again and its readable cases stay. Each state file is on the
+  disk before it takes the place of the old one.
 - **an_unsure_sleep_is_never_ended.** With no matching process, or more than one, nothing is ended and the Conductor is told. A sleep
   that runs below `game_lock.py run` holds a game for its run, so it is never ended. When the sleep's whole length has passed, the
   command's next part works, and that is no case.

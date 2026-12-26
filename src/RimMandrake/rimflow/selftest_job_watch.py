@@ -9,6 +9,7 @@ import time
 import traceback
 import types
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -290,6 +291,24 @@ def t_a_dead_away_service_starts_again(self):
     self.assertEqual(list(r["blind"]), ["the drawing on Guardian"], "the daemon on Archmagi is still looked at")
 
 
+OLD_ROW = b'{"key": "OLD", "kind": "WAIT", "run": "r", "act": "TOLD", "text": "t", "at": 1798000000}'
+
+
+def t_a_damaged_state_file_does_not_stop_the_watch(self):
+    for name, bad in (("seen.json", b"\0\0"), ("cases.jsonl", OLD_ROW + b'\n\0\0\0\n{"key": "CU')):
+        with open(os.path.join(self.d, name), "wb") as fh:
+            fh.write(bad)
+    r = W.tick(NOW, self.fx(art=lambda: dict(ART, pending=5, daemon="failed")), self.d)
+    self.assertEqual(r["blind"], {})
+    self.assertEqual([c["key"] for c in W.cases(self.d)], ["OLD"], "the readable cases stay")
+    self.assertIn("art stopped", json.loads(read(self.d, "seen.json")), "the count starts again")
+    done = []
+    with unittest.mock.patch.object(os, "fsync", lambda fd: done.append("on disk")), \
+            unittest.mock.patch.object(os, "replace", lambda a, b: done.append("in place")):
+        W.write_json(os.path.join(self.d, "seen.json"), {})
+    self.assertEqual(done, ["on disk", "in place"], "a crash of the machine leaves the old file or the new one")
+
+
 def t_a_guardian_that_draws_nothing_is_named(self):
     seen = {}
     W.away_cases(dict(AWAY, behind=60), seen, NOW)
@@ -550,6 +569,7 @@ def main():
               t_an_ended_sleep_is_recorded_and_wakes_nobody,
               t_a_line_that_cannot_be_written_is_owed,
               t_a_dead_away_service_starts_again,
+              t_a_damaged_state_file_does_not_stop_the_watch,
               t_a_guardian_that_draws_nothing_is_named,
               t_a_blind_look_is_said,
               t_a_dead_daemon_is_started_once,
