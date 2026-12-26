@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 24.8,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.39638439999999997
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "wgear_Accessories_bandolier_knife",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['GARMENT_DRIFT', 'GARMENT_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "apparel@v1",
+   "sha": "ade4e15d1fb1"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "c3ba351bc891fb47d9ccb81c4f4f977ed9d3d61dc64381384fb295a45666c59d",
+  "east.png": "18f5b8da0acda09482a445dab1065e1116c2a37a1e19d03a2197003b44f4f23d",
+  "north.png": "86d80f73c657f34739d16bb82c5747167f42ad3704cbd0ab00b8a8e284e0bd27",
+  "assembled_1.png": "cdc9d8c570aa9e33f3a4ef6b1979b151a3599f987d8609669b375cd9e2103594",
+  "facings.png": "52d5409b450f079452ffa6b6dc994e2266dfd1289d7c797a7ac29c9e8deb41dc"
+ },
+ "source_sha256": {
+  "south": "c3ba351bc891fb47d9ccb81c4f4f977ed9d3d61dc64381384fb295a45666c59d",
+  "east": "18f5b8da0acda09482a445dab1065e1116c2a37a1e19d03a2197003b44f4f23d",
+  "north": "86d80f73c657f34739d16bb82c5747167f42ad3704cbd0ab00b8a8e284e0bd27",
+  "assembled_1": "cdc9d8c570aa9e33f3a4ef6b1979b151a3599f987d8609669b375cd9e2103594"
+ }
+}

@@ -66,6 +66,7 @@ BODY = ("A RimWorld worn-clothing texture for the game's apparel layer: {what}. 
         "Everything that is a person is empty transparent background: head, neck, arms, hands and legs are drawn by the "
         "game. The garment ends at the shoulder seams and at the hips. From the front and the side the "
         "dark inside of the collar shows at the neck; from behind the collar is a closed band that shows only its outer face.")
+CLOSED = ("HeavyBattleArmor/durasteel",)     # the shipped picture left the back bare; two judges of 2026-12-25 want it closed
 OPEN = ("A RimWorld worn-gear texture for the game's apparel layer: {what}. It is shown exactly as the game wears it, "
         "empty, hanging in its worn shape as if on an invisible torso from the shoulders to the hips. Every gap in it is "
         "empty transparent background, and so is everything that is a person: the game draws the wearer underneath.")
@@ -267,7 +268,7 @@ def solidity(alpha) -> float:
 
 def is_open(s: dict) -> bool:
     """A harness, an open vest, a cloak: something with the wearer visible through it."""
-    if s["kind"] == "head":
+    if s["kind"] == "head" or any(h in s["worn"] for h in CLOSED):
         return False
     return solidity(_rgba(pictures(s)[("Male", "south")])[..., 3]) < SOLID_MIN
 
@@ -659,6 +660,17 @@ def without_key(im):
     return out
 
 
+def on_body(im, body):
+    """Straps lie on the body they are worn on: what stands out past its outline by more than a hundredth of the canvas is cut."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    r = max(round(im.shape[0] / 100), 1)
+    wide = Image.fromarray((np.clip(body, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * r + 1))
+    out = im.copy()
+    out[..., 3] *= np.asarray(wide, dtype=np.float32) / 255
+    return out
+
+
 def fit_slot(s: dict, rnd: int) -> dict:
     """{(body, facing): fitted file} plus the icon, under <data>/fit/<slot>/v<rnd>/. Raises when a drawing is missing."""
     import numpy as np
@@ -686,6 +698,8 @@ def fit_slot(s: dict, rnd: int) -> dict:
         donor = donors[(b, f)] = outline(p)
         body = vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3] if closed and b else None
         done[(b, f)] = fit_picture(src[f], donor, solid, f if on_head(s) else "", f != "east", body)
+        if b and "Accessories/" in s["worn"] and not solid:
+            done[(b, f)] = on_body(done[(b, f)], vanilla(f"Bodies/Naked_{b}_{f}.png", donor.shape[0])[..., 3])
     if on_head(s):
         done = {("", f): im for f, im in onto_head({f: im for (_, f), im in done.items()}, {f: x for (_, f), x in donors.items()}, {
             f: vanilla(f"Heads/Male/Male_Average_Normal_{f}.png", x.shape[0])[..., 3] for (_, f), x in donors.items()}).items()}

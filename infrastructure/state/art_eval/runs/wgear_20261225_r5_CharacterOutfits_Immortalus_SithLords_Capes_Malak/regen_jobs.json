@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "wgear_CharacterOutfits_Immortalus_SithLords_Capes_Malak",
+  "prompt": "A RimWorld worn-clothing texture for the game's apparel layer: a short dark plum cape slung over the wearer's left shoulder. It is shown exactly as the game wears it, an empty garment that keeps its worn shape. Everything that is a person is empty transparent background: head, neck, arms, hands, legs and any part of the torso the cloth leaves uncovered are supplied by the game.\n\nIt is one and the same cape in every view. It is compact, from the shoulders to the hips, about as wide as three quarters of its height, with a simple smooth silhouette and a rounded shoulder. At the top is a low, narrow standing collar band that hugs the neck closely, the same height and width in every view and well inside the width of the shoulders. At the bottom is one level, lightly frayed hem at hip height, the same length all the way round. The cloth is gathered into a bunch of folds on the wearer's left shoulder, and every fold hangs from that gather.\n\nFront view, facing the viewer: the gathered shoulder is on the right side of the picture. A clear, straight diagonal front edge starts at the collar on the wearer's right side, crosses the chest and runs down to the hem just past the middle of the body. The cloth falls broadly down the wearer's left side to the hip and ends in the wide level hem. The lower chest on the left side of the picture is open transparent background. The dark inside of the collar shows at the neck.\n\nRear view, seen from behind: the gathered shoulder is on the left side of the picture. The cape covers the back at full width, with long folds sweeping diagonally down from that shoulder to the level frayed hem. The collar is a closed narrow band that shows only its outer face.\n\nSide view, the wearer facing the right edge of the picture: the near side is the wearer's right, so the gathered left shoulder is the far one, with its folds just showing at the top. The cloth sits snug against the chest beneath the chin, with the front edge slanting down across the body, and it hangs down the back on the left of the picture to the same level frayed hem. The dark inside of the narrow collar shows at the neck.\n\nPainted in full natural colour, rich but matte. A realistic hand-painted oil illustration in the manner of vanilla RimWorld pawn art: broad matte painted value planes with soft visible brushstrokes that follow the folds, simplified detail that reads at small size, soft painted edges, value and colour contrast carrying the silhouette, soft light from the upper left. Transparent background.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: F_INCONSISTENT, DESC_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "wgear_20261225_r5_CharacterOutfits_Immortalus_SithLords_Capes_Malak",
+  "module": "partial",
+  "target_texpath": "SWApparel/CharacterOutfits/Immortalus_SithLords/Capes/Malak/apparel"
+ }
+]

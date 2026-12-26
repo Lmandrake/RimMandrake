@@ -82,6 +82,12 @@ def main() -> int:
     neck[30:110, 40:60] = 1
     neck[6:11, 50:80] = 1
     left = W.without_loose(neck)
+    belt = np.zeros((200, 200, 4), np.float32)
+    belt[100:110, 20:180] = 1
+    trunk = np.zeros((200, 200), np.float32)
+    trunk[40:180, 60:140] = 1
+    xs = np.nonzero(W.on_body(belt, trunk)[105, :, 3] > 0.5)[0]
+    check((xs.min(), xs.max()) == (58, 141), f"a belt ends where the body it is worn on ends {xs.min(), xs.max()}")
     check(left[8, 60, 3] == 0 and left[50, 50, 3] == 1, "a small piece that hangs loose beside an open garment goes")
     key = np.zeros((100, 100, 4), np.float32)
     key[10:90, 10:90] = (1, 0, 1, 1)
