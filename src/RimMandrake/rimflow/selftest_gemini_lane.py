@@ -35,6 +35,17 @@ def t_a_gemini_run_requires_a_gemini_model():
             assert GL.run(work, "blind brief", model, work, None, runner=never)["state"] == "refused"
 
 
+def t_a_gemini_command_that_reads_its_input_ends_at_once():
+    """The lane's door only; every door and the cases that keep their input: selftest_agy_command_input.py."""
+    import selftest_agy_command_input as CI
+
+    with TemporaryDirectory() as work:
+        env = CI.door_gemini_lane(Path(work))
+    for shell in CI.SHELLS:
+        back, rc, _out = CI.as_agy(env, CI.HANGS, shell)
+        assert back and rc == 0, "under %s the command waited for input" % shell
+
+
 def t_live_model_list_controls_admission():
     from unittest.mock import patch
 
@@ -1744,7 +1755,8 @@ def t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_
 
 
 def main():
-    tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
+    tests = (t_a_gemini_run_requires_a_gemini_model, t_a_gemini_command_that_reads_its_input_ends_at_once,
+             t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
              t_unpublished_head_fails_while_unread_git_spends_no_try,
              t_last_claim_reads_only_the_tail_and_keeps_long_records,
