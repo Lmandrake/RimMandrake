@@ -34,6 +34,7 @@
       <texPath>OuterRim/Building/DroidChargePlatform</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
+      <drawRotated>false</drawRotated>
     </graphicData>
     <size>(1,1)</size>
     <hasInteractionCell>true</hasInteractionCell>

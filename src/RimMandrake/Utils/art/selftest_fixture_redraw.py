@@ -106,8 +106,8 @@ def main() -> int:
     ship = np.zeros((128, 128, 4), np.float32)
     ship[20:108, 20:108] = (0.5, 0.5, 0.5, 1)
     ship[20:36, 20:108, :3], ship[92:108, 20:108, :3] = 0.05, 0.95
-    m = F.colour_mask(ship)
-    check([tuple(int(c) for c in m[y, 64]) for y in (5, 24, 64, 104)] == [(0, 0, 0), (0, 0, 0), (255, 0, 0), (0, 255, 0)], "a hull's plates take the first colour, its bright plates the second, dark parts and empty ground none")
+    m = np.asarray(F.colour_mask(128, [[(0, 70), (100, 70), (100, 90), (0, 90)]], [[(40, 10), (60, 10), (60, 30), (40, 30)]]))
+    check([tuple(int(c) for c in m[y, 64]) for y in (25, 64, 100)] == [(0, 0, 0), (255, 0, 0), (0, 255, 0)], "a hull takes the first colour, its named plates the second, its glass none")
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         (tmp / "renders").mkdir()

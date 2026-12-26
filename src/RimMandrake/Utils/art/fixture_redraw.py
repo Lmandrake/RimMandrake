@@ -156,6 +156,8 @@ def donor_box(r: dict, facing: str = "") -> tuple | None:
     """Where the shipped picture stood on its canvas, as four parts of one. A light that lies on black is measured by its brightness."""
     turned = facing == "east" and not shipped(r, "east") and shipped(r, "west")       # the old set drew the other side only
     ps = [p for p in shipped(r, facing) or turned or shipped(r, "south") or shipped(r) if min(Image_size(p)) > 16]
+    if "box" in r:
+        return r["box"]
     if not r.get("like") or not ps:
         return None
     a = W._rgba(W.outline_of(ps[0]))
@@ -331,19 +333,16 @@ def made(k: str, r: dict, raw: dict, out: Path) -> list[Path]:
     return res
 
 
-def colour_mask(im):
-    """The two-colour shader's mask of a grey hull: its plates (red) take the ship's first colour, its brightest plates (green) the
-    second, and the dark parts (cockpit, vents, engines) keep the drawing's own."""
-    import numpy as np
-    from PIL import Image, ImageFilter
-    solid = im[..., 3] > 0.5
-    v = np.asarray(Image.fromarray((im[..., :3].mean(-1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(im.shape[0] / 128)), np.float32)
-    dark, bright = np.percentile(v[solid], (15, 85))
-    out = np.zeros((*v.shape, 3), np.uint8)
-    out[..., 0] = np.where(v > dark, 255, 0)
-    out[v > bright] = (0, 255, 0)
-    out[im[..., 3] == 0] = 0
-    return out
+def colour_mask(size: int, second, bare):
+    """The two-colour shader's mask of a grey hull. All of it takes the ship's first colour (red), the plates `second` take the second
+    (green), and `bare` (cockpit glass, vents, engines) keep the drawing's own. Each is a list of outlines in hundredths of the canvas."""
+    from PIL import Image, ImageDraw
+    page = Image.new("RGB", (size * 2, size * 2), (255, 0, 0))
+    d = ImageDraw.Draw(page)
+    for shapes, c in ((second, (0, 255, 0)), (bare, (0, 0, 0))):
+        for shape in shapes:
+            d.polygon([(x * size / 50, y * size / 50) for x, y in shape], fill=c)
+    return page.resize((size, size), Image.LANCZOS)
 
 
 def last_drawing(p: Path) -> Path:
@@ -492,7 +491,7 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
         res.append(q)
     if r.get("mask"):
         res.append(out / Path(files_of(k, r)[1]).name)
-        Image.fromarray(colour_mask(W._rgba(res[0]))).save(res[1])
+        colour_mask(Image_size(res[0])[0], **r["mask"]).save(res[1])
     return res
 
 

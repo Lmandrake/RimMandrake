@@ -1,0 +1,462 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear buildings, ships and icons, round 5",
+ "pages": [
+  "Transient/judge/u0.png",
+  "Transient/judge/u1.png",
+  "Transient/judge/u_ships.png"
+ ],
+ "words": [
+  "Transient/judge/words_u.txt"
+ ],
+ "contract_sha_is": "sha256 of u0.sha256.json followed by u1.sha256.json, as bytes",
+ "verdicts": [
+  {
+   "picture": "rhydonium_valve",
+   "files": {
+    "RhydoniumValve.png": "c449f1081966482b21fafd08df87a308bbf89313d9fb6745a634b894971ed443"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark red crossing of pipes seen from straight above, silver bands, a dark hand wheel in the middle. The arms reach all four edges of the cell and are about as wide as those of tibanna_valve (0.30 against 0.27 cell)."
+  },
+  {
+   "picture": "reactor_small",
+   "files": {
+    "RhydoniumReactor_small.png": "2d362ae05627487d76b2e2e8583ea056387fe347bc7a07df2b7531ebbed772dd"
+   },
+   "verdict": "KEEP",
+   "notes": "A squat eight-sided block of white plates with a recessed grey hatch on top (ellipse about 0.57) and three narrow dark red windows. It is 2.0 cells wide and stands on its 2 by 2 footprint."
+  },
+  {
+   "picture": "eweb_display",
+   "files": {
+    "eWeb_Display.png": "6e7c9b5445c3ef1598ae57d23ef90de5e3b5720845d51ddc058289ea91d97479"
+   },
+   "verdict": "KEEP",
+   "notes": "A heavy blaster on its folded tripod, ribbed barrel, dark gunmetal, one small red-orange coil window. It is a menu picture and reads at once at menu size."
+  },
+  {
+   "picture": "eweb_tripod",
+   "files": {
+    "eWeb_Tripod.png": "1970fdaf03df78f33f9c479c80ae8782b1c450057a63c1661a53450763f231cd"
+   },
+   "verdict": "REDO",
+   "notes": "The drawing is good: three legs, a pivot head, worn dark metal, in the same paint as the gun. It is much too small in its canvas and not under the point where the gun turns.",
+   "violated": "D3",
+   "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+   "seen": "The tripod is 0.59 by 0.58 cell in a canvas that the def draws 2 by 2 cells, and its pivot is about 0.3 cell south of the middle, where the game turns the gun. The gun on top is 1.9 cells long. With the gun pointing north only two foot ends show (about a quarter of the tripod); with it pointing east a toy tripod hangs below the gun. The old tripod was about 1 cell wide.",
+   "redo_brief": "Do not redraw. Fit the same drawing again from the large render fixtures/renders/fixt_eweb_tripod_v1.png at about 384 of 512 px wide (1.5 cells), with the pivot head at the middle of the canvas (256, 256). I tried this with the gun on top: the three legs then show round the gun in each direction."
+  },
+  {
+   "picture": "eweb_ammo",
+   "files": {
+    "eWebAmmoCan.png": "9b161c388dac3160bf8286fb3ff33900cc646ebf88586355c5e370b7e8439f02"
+   },
+   "verdict": "KEEP",
+   "notes": "An olive can with a hinged lid, folding handle, side latch and scuffed paint. It reads as an ammunition can at icon size."
+  },
+  {
+   "picture": "freighter_dynamic",
+   "files": {
+    "Dynamic.png": "0d1e30944d2aeb44e6a080b388b91e15c077627db34448d3a8c6585b2fde12f4",
+    "Dynamic_m.png": "a0ea81e29bf7af3ba4d373732e503b50742b1ada7a8d6fa8c207f8bb52aa4cbb"
+   },
+   "verdict": "REDO",
+   "notes": "The grey hull is good and shows its words: half-disc of plates, two square prongs, long offset cockpit spine, five engines. The red and green file is not: it marks blotches, not parts of the ship.",
+   "violated": "WORK_ORDER.mask_parts",
+   "quote": "a red and green file that only tells the game which parts take the ship's first and second colour",
+   "seen": "The green parts are 18 loose round-edged blotches that follow no plate or panel line and differ between left and right (a mirrored copy agrees by 10 %; in the old file 83 %). They also dot the engines and the cockpit. In the def's colours it is a brown ship with white splashes. An uncoloured grey rim runs round the hull: 87 % of the outer band and 16 % of the whole hull take no colour (old file: 0 % and about 4 %).",
+   "redo_brief": "Keep the grey hull. Make only Dynamic_m.png again: red over the whole hull out to its edge, green on whole chosen plates cut on the drawn panel lines and the same on both sides (for example the tops of the two prongs, the cockpit spine and a ring of hull plates), black only on cockpit glass, vents and engine nozzles."
+  },
+  {
+   "picture": "freighter_kt400",
+   "files": {
+    "KT400.png": "fe8c66c230bc6b03a25586af04d0ccdb3a67ecfb50d0d512c4f1c21033f51e9c",
+    "KT400_m.png": "675973beaa1cf56e37e794659ba572a8211c9959c42a375c17627e9194c244f9"
+   },
+   "verdict": "REDO",
+   "notes": "The grey hull is good and shows its words: long spine, narrow cockpit, two swept wings, gun pods, tail fins, two engines. The red and green file is not: it marks blotches, not parts of the ship.",
+   "violated": "WORK_ORDER.mask_parts",
+   "quote": "a red and green file that only tells the game which parts take the ship's first and second colour",
+   "seen": "The green parts are 10 loose round-edged blotches that follow no plate or panel line (a mirrored copy agrees by 39 %; in the old file 100 %). In the def's colours there are yellow splashes on the left shoulder without a match on the right. An uncoloured grey rim runs round the hull: 65 % of the outer band and 16 % of the whole hull take no colour (old file: 24 % and about 4 %).",
+   "redo_brief": "Keep the grey hull. Make only KT400_m.png again: red over the whole hull out to its edge, green on whole chosen plates cut on the drawn panel lines and the same on both sides (for example a stripe along the nose and spine, and the same panels on each wing), black only on cockpit glass, vents and engine nozzles."
+  },
+  {
+   "picture": "charge_plate",
+   "files": {
+    "DroidChargePlatform.png": "46196b7f0a8e81af2fe21702e550bc136e63743235bfa4351b1e80332d98d58a"
+   },
+   "verdict": "KEEP",
+   "notes": "A dark grey ring, a dull brass disc (ellipse about 0.56) and five unlit lamps on the front rim. It fills its cell, foot on the south edge. See the first proposal: the def still lets the game turn this picture."
+  },
+  {
+   "picture": "ysalamir_bones",
+   "files": {
+    "Dessicated_Iguana_east.png": "ade131917952b4c557fee29883605c0dfa9ba8d87bf9520af4d1ccf5c018f899"
+   },
+   "verdict": "KEEP",
+   "notes": "A bare skeleton from the side: skull at the right, curved ribs, a long thin curling tail. The proportions agree with the canon folder (small slim lizard, long curling tail)."
+  },
+  {
+   "picture": "icons_command",
+   "files": {
+    "CommandTier_I.png": "9a91a6c1e54dafb09077476632323d42aec153acaee614ee63d1c52845d76fc4",
+    "CommandTier_II.png": "bbbb295a90db1eda2cda4ead51edb539b0d5930f1fa0e4e1fe2d2bcd86eed0b7",
+    "CommandTier_III.png": "c4b80da59eb4e31bd241bbe2e7b0026ce4eda8091716f8e17190965cb2c9848c",
+    "CommandTier_IV.png": "5b8051941e12ec95c9365cf83a4e9f009edee19fd8b31a4fae75dc49cdb8455a",
+    "CommandTier_V.png": "652097cc578cced96fade841efd3f711e69336ac059f04287ccdb74d23f8d6aa",
+    "CommandTierOff.png": "41f35ccdb6a02b876b8e2cb72754e3089c8adfdb7f305251f3af52136084410a"
+   },
+   "verdict": "KEEP",
+   "notes": "Six 128 px buttons: ribbons yellow, pale blue, red, green and blue with one to five studs, and a grey one struck out by a red bar. The five ranks and the struck-out one are told apart at 75 px and smaller."
+  },
+  {
+   "picture": "anzati_casket",
+   "files": {
+    "RSW_AnzatiDeathrestCasket_east.png": "d27cf6b6559ae9f3f129945a25cfb5ed99232aeee778c3dc3c10b07fd58b7d98",
+    "RSW_AnzatiDeathrestCasket_south.png": "4afa12559139a9688b94503dcb4eacdcfd343f6d61c66d9bdf2aa80a661e01cb",
+    "RSW_AnzatiDeathrestCasket_north.png": "beb46476f31be3c192678377bb2e09cba0b5635db7f3ed71baef92f135c3d746"
+   },
+   "verdict": "REDO",
+   "notes": "Plum-black lacquer, brass edging, dark window at the head end and tubes on a consistent side are all right. The camera is not: south and north narrow away from the viewer, and east is seen from the side at a smaller size.",
+   "violated": "C3, C2",
+   "quote": "A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). / Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO.",
+   "seen": "South and north are drawn with a vanishing point. On south the box is 187 px wide at the near end and 162 px at the far end, 13 % narrower; on north 182 and 159, also 13 %. Each picture narrows away from the viewer, so it is the camera and not a tapered coffin. East is drawn almost level from the side: 0.58 cell tall, with no lid top seen from above, while south shows the same casket 0.95 cell wide. The upper half of its cells is bare floor. When the player turns it, the casket seems to shrink.",
+   "redo_brief": "South and north: straighten with the row stretch that fixture_text.py has (\"square\"), so that the far edge is as wide as the near edge; an edit. East: draw again from the ~35 degree building camera so that the curved lid is seen from above, about 0.85 to 1.0 cell tall, foot on the same line, head end and window at the left and tubes on the far side as now."
+  },
+  {
+   "picture": "wall_junk",
+   "files": {
+    "junk.png": "289f73fb09255f5f22e06bb15e7860226ca4c9243122d08cac47d0dfe53d089a"
+   },
+   "verdict": "KEEP",
+   "notes": "The small step where two cells meet is gone: edges meet at the same depth along runs, corners and crossings. Packed scrap on top, a darker south face."
+  },
+  {
+   "picture": "wall_compacted_metal",
+   "files": {
+    "compacted_metal.png": "e420b7d3ca030577fc8e803dccfe8e215c68af0f9abf3a057dde1488dcd8c841"
+   },
+   "verdict": "KEEP",
+   "notes": "The small step where two cells meet is gone. Pressed metal on top, a darker south face. It is grey on purpose, because the game colours it."
+  }
+ ],
+ "proposals": [
+  "charge_plate: RSW_DW_ChargeSocket (Buildings_Charging.xml) is rotatable with a Graphic_Single, and has no drawRotated line. The game therefore turns this picture with the building. The old picture was a flat disc, so nobody saw it; the new one has a front, so a turned socket shows an ellipse on end or its lamps upside down at the back. Add <drawRotated>false</drawRotated> to its graphicData when the picture is installed.",
+  "freighter_kt400: the new ship covers about 21 by 22 cells; the old one covered 21 by 30. It hides less of a ship that is built beneath it. A fit by length, or a longer spine, would close this. freighter_dynamic covers the same cells as before.",
+  "The two freighters are described to the judge as world-map ships, but their defs draw them as hull overlays of 32 by 32 cells on the map. Show each one on the judge page in its def's own colours, not in example colours.",
+  "The fit step still sizes a new drawing by the box of the old picture. eweb_tripod is the same kind of fault as slitherhorn in round 3. A size in cells for each key would stop it.",
+  "anzati_casket: its def still points to the game's own casket picture at 2 by 2 cells. On install it needs the new path and the draw size of the new canvas.",
+  "icons_command: the medal stands a little right of the middle to make room for the studs. Polish only."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_buildings_r5",
+  "family": "art_judge_brief",
+  "sha": "a074386b22590fcb6dced876fe5bc6350c72689686f03679cc3e9f9c758284a6",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "D3",
+    "criterion_hash": "68b1825f88e549ee",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png"
+    ],
+    "observed": "eweb_tripod: The tripod is 0.59 by 0.58 cell in a canvas that the def draws 2 by 2 cells, and its pivot is about 0.3 cell south of the middle, where the game turns the gun. The gun on top is 1.9 cells long. With the gun pointing north only two foot ends show (about a quarter of the tripod); with it pointing east a toy tripod hangs below the gun. The old tripod was about 1 cell wide.",
+    "would_pass": "The tripod is 1.3 to 1.7 cells wide (333 to 435 of 512 px), its pivot head is within 10 px of the middle of the canvas (256, 256), and all of it is inside the canvas. The drawing is unchanged.",
+    "smallest_fix": {
+     "what": "Do not redraw. Fit the same drawing again from the large render fixtures/renders/fixt_eweb_tripod_v1.png at about 384 of 512 px wide (1.5 cells), with the pivot head at the middle of the canvas (256, 256). I tried this with the gun on top: the three legs then show round the gun in each direction.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The player sees the gun float on a stand that is too small for it, and the def's 2 by 2 cell canvas has the room.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.mask_parts",
+    "criterion_hash": "8d1746e6b7aa79f9",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png"
+    ],
+    "observed": "freighter_dynamic: The green parts are 18 loose round-edged blotches that follow no plate or panel line and differ between left and right (a mirrored copy agrees by 10 %; in the old file 83 %). They also dot the engines and the cockpit. In the def's colours it is a brown ship with white splashes. An uncoloured grey rim runs round the hull: 87 % of the outer band and 16 % of the whole hull take no colour (old file: 0 % and about 4 %). freighter_kt400: The green parts are 10 loose round-edged blotches that follow no plate or panel line (a mirrored copy agrees by 39 %; in the old file 100 %). In the def's colours there are yellow splashes on the left shoulder without a match on the right. An uncoloured grey rim runs round the hull: 65 % of the outer band and 16 % of the whole hull take no colour (old file: 24 % and about 4 %).",
+    "would_pass": "On each ship every border between red and green lies on a drawn panel line or on the hull edge, the coloured parts are the same on both sides where the ship is, there are no loose spots, and less than about 6 % of the hull takes no colour. The grey hulls stay as they are.",
+    "smallest_fix": {
+     "what": "freighter_dynamic: Keep the grey hull. Make only Dynamic_m.png again: red over the whole hull out to its edge, green on whole chosen plates cut on the drawn panel lines and the same on both sides (for example the tops of the two prongs, the cockpit spine and a ring of hull plates), black only on cockpit glass, vents and engine nozzles. freighter_kt400: Keep the grey hull. Make only KT400_m.png again: red over the whole hull out to its edge, green on whole chosen plates cut on the drawn panel lines and the same on both sides (for example a stripe along the nose and spine, and the same panels on each wing), black only on cockpit glass, vents and engine nozzles.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The files they replace mark whole clean plates, so it can be done, and the defs draw these hulls 32 by 32 cells on the map, where each blotch is several cells wide.",
+    "new_since": "first"
+   },
+   {
+    "clause": "C3",
+    "criterion_hash": "4b3894b84346523d",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png"
+    ],
+    "observed": "anzati_casket: South and north are drawn with a vanishing point. On south the box is 187 px wide at the near end and 162 px at the far end, 13 % narrower; on north 182 and 159, also 13 %. Each picture narrows away from the viewer, so it is the camera and not a tapered coffin.",
+    "would_pass": "On south and on north the far edge of the box is at least 0.96 times as wide as the near edge. The rest of the drawing is unchanged.",
+    "smallest_fix": {
+     "what": "South and north: straighten with the row stretch that fixture_text.py has (\"square\"), so that the far edge is as wide as the near edge; an edit.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The game's camera has no vanishing point, so a box that narrows looks tilted beside the walls and beds; the same fault was refused at 12 % in round 1.",
+    "new_since": "first"
+   },
+   {
+    "clause": "C2",
+    "criterion_hash": "0c1311ff289aa024",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png"
+    ],
+    "observed": "anzati_casket: East is drawn almost level from the side: 0.58 cell tall, with no lid top seen from above, while south shows the same casket 0.95 cell wide. The upper half of its cells is bare floor. When the player turns it, the casket seems to shrink.",
+    "would_pass": "East is 0.85 to 1.0 cell tall, the top of the curved lid is seen from above, its foot is on the same line as now, and the head end, window and tubes stay on the sides where they are now.",
+    "smallest_fix": {
+     "what": "East: draw again from the ~35 degree building camera so that the curved lid is seen from above, about 0.85 to 1.0 cell tall, foot on the same line, head end and window at the left and tubes on the far side as now.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The player turns the casket when he places it and sees it change its size.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/anzati_casket/v1/RSW_AnzatiDeathrestCasket_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/charge_plate/v1/DroidChargePlatform.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_ammo/v1/eWebAmmoCan.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_display/v1/eWeb_Display.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/eweb_tripod/v1/eWeb_Tripod.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_dynamic/v1/Dynamic_m.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/freighter_kt400/v1/KT400_m.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTierOff.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_I.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_II.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_III.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_IV.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_command/v1/CommandTier_V.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reactor_small/v1/RhydoniumReactor_small.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/rhydonium_valve/v1/RhydoniumValve.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_compacted_metal/v2/compacted_metal.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/wall_junk/v2/junk.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ysalamir_bones/v1/Dessicated_Iguana_east.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "WORK_ORDER.mask_parts": "a red and green file that only tells the game which parts take the ship's first and second colour",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")"
+   }
+  }
+ },
+ "sha256": {
+  "rhydonium_valve/RhydoniumValve.png": "c449f1081966482b21fafd08df87a308bbf89313d9fb6745a634b894971ed443",
+  "reactor_small/RhydoniumReactor_small.png": "2d362ae05627487d76b2e2e8583ea056387fe347bc7a07df2b7531ebbed772dd",
+  "eweb_display/eWeb_Display.png": "6e7c9b5445c3ef1598ae57d23ef90de5e3b5720845d51ddc058289ea91d97479",
+  "eweb_tripod/eWeb_Tripod.png": "1970fdaf03df78f33f9c479c80ae8782b1c450057a63c1661a53450763f231cd",
+  "eweb_ammo/eWebAmmoCan.png": "9b161c388dac3160bf8286fb3ff33900cc646ebf88586355c5e370b7e8439f02",
+  "freighter_dynamic/Dynamic.png": "0d1e30944d2aeb44e6a080b388b91e15c077627db34448d3a8c6585b2fde12f4",
+  "freighter_dynamic/Dynamic_m.png": "a0ea81e29bf7af3ba4d373732e503b50742b1ada7a8d6fa8c207f8bb52aa4cbb",
+  "freighter_kt400/KT400.png": "fe8c66c230bc6b03a25586af04d0ccdb3a67ecfb50d0d512c4f1c21033f51e9c",
+  "freighter_kt400/KT400_m.png": "675973beaa1cf56e37e794659ba572a8211c9959c42a375c17627e9194c244f9",
+  "charge_plate/DroidChargePlatform.png": "46196b7f0a8e81af2fe21702e550bc136e63743235bfa4351b1e80332d98d58a",
+  "ysalamir_bones/Dessicated_Iguana_east.png": "ade131917952b4c557fee29883605c0dfa9ba8d87bf9520af4d1ccf5c018f899",
+  "icons_command/CommandTier_I.png": "9a91a6c1e54dafb09077476632323d42aec153acaee614ee63d1c52845d76fc4",
+  "icons_command/CommandTier_II.png": "bbbb295a90db1eda2cda4ead51edb539b0d5930f1fa0e4e1fe2d2bcd86eed0b7",
+  "icons_command/CommandTier_III.png": "c4b80da59eb4e31bd241bbe2e7b0026ce4eda8091716f8e17190965cb2c9848c",
+  "icons_command/CommandTier_IV.png": "5b8051941e12ec95c9365cf83a4e9f009edee19fd8b31a4fae75dc49cdb8455a",
+  "icons_command/CommandTier_V.png": "652097cc578cced96fade841efd3f711e69336ac059f04287ccdb74d23f8d6aa",
+  "icons_command/CommandTierOff.png": "41f35ccdb6a02b876b8e2cb72754e3089c8adfdb7f305251f3af52136084410a",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_east.png": "d27cf6b6559ae9f3f129945a25cfb5ed99232aeee778c3dc3c10b07fd58b7d98",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_south.png": "4afa12559139a9688b94503dcb4eacdcfd343f6d61c66d9bdf2aa80a661e01cb",
+  "anzati_casket/RSW_AnzatiDeathrestCasket_north.png": "beb46476f31be3c192678377bb2e09cba0b5635db7f3ed71baef92f135c3d746",
+  "wall_junk/junk.png": "289f73fb09255f5f22e06bb15e7860226ca4c9243122d08cac47d0dfe53d089a",
+  "wall_compacted_metal/compacted_metal.png": "e420b7d3ca030577fc8e803dccfe8e215c68af0f9abf3a057dde1488dcd8c841"
+ }
+}

@@ -261,9 +261,9 @@ TEXT.update({
     "eweb_tripod": _own("Things/Building/Security/eWeb/eWeb_Tripod", "shot", "an empty heavy gun tripod seen from straight above, three spread dark steel legs with flat feet and a small round pivot head in the middle", cells=(2, 2)),
     "eweb_ammo": _own("UI/eWebAmmoCan", "item", "a dark olive metal ammunition can with a hinged lid, a folding handle and a side latch, scuffed paint", pile=1),
     "freighter_dynamic": _own("Gravships/Dynamic/Dynamic", "shot", "a bulky old round-bodied light space freighter seen from straight above, nose pointing up: a broad half-disc hull of many plates, two square cargo prongs and a long "
-                              "offset cockpit spine at the front, engines along the round rear edge", cells=(32, 32), tint=True, mask=True),
+                              "offset cockpit spine at the front, engines along the round rear edge", cells=(32, 32), tint=True),
     "freighter_kt400": _own("Gravships/KT400/KT400", "shot", "a lean military light space freighter seen from straight above, nose pointing up: a long central spine with a narrow cockpit, two swept shoulder wings with forward gun pods and two "
-                            "tail fins, engines at the rear", cells=(32, 32), tint=True, mask=True),
+                            "tail fins, engines at the rear", cells=(32, 32), tint=True),
     "secret_locker": _own("Things/Pawn/Animal/Iguana/Dessicated_Iguana", "shot", "the bare dry skeleton of a small long-tailed lizard lying on its belly seen from its side, skull to the right, curved ribs, long thin tail", cells=(1, 1), suffix="_east"),
     "charge_dock": _own("OuterRim/Building/DroidBay/DroidBay", "multi", "a droid charging bay: a deep upright booth of pale grey and tan metal with a rounded floor plate in front, two rust-red padded clamps inside and a cable arm, open to the front", mod=DW, cells=(1, 2), draw=(1, 2), px=(256, 512)),
     "charge_plate": _own("OuterRim/Building/DroidChargePlatform", "single", "a round low charging plate set on the floor: a ring of dark grey metal, a dull brass contact disc in its middle and a row of small unlit lamps along the front rim", mod=DW, cells=(1, 1)),
@@ -398,6 +398,29 @@ TEXT["sith_holocron"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_SithHolocron"
 TEXT["anzati_casket"] = dict(mod=SL, tex="RimStarWars/SithLine/RSW_AnzatiDeathrestCasket", defs=["RSW_AnzatiDeathrestCasket"], kind="multi", cells=(1, 2), draw=(1.3, 2.3), group="metal", what=(
     "an Anzati deathrest casket: a long closed one-person med-casket of dark plum-black lacquered metal with worn brass edging, a curved lid with one narrow dark "
     "smoked window over the face end, thin tubes along its side to a small brass connector at the foot end"))
+TEXT["anzati_casket"]["square"] = {"south": (0.10, 0.93, 162 / 187), "north": (0.10, 0.93, 159 / 182)}
+TEXT["eweb_tripod"].update(px=(512, 512), box=(0.125, 0.072, 0.875, 0.822))       # one and a half cells, its pivot in the middle, where the gun turns
+
+
+def _both(*shapes):
+    """Outlines on the left side of a ship, and the same on the right."""
+    return [*shapes, *([(100 - x, y) for x, y in s] for s in shapes)]
+
+
+# Which plates of a freighter take the ship's second colour, and what takes none: outlines on the fitted picture, in hundredths
+TEXT["freighter_dynamic"]["mask"] = dict(
+    second=[[(26.3, 37.5), (15.5, 44.3), (11.5, 45.6), (10.6, 55.2), (22, 49.5), (26.3, 47)], [(67.4, 38), (82.5, 45.2), (87.6, 46), (89.2, 55.4), (75, 48.8), (67.4, 43.6)],
+            [(36, 26.6), (44.8, 26.6), (44.8, 32.6), (42.4, 32.8), (41.8, 33.8), (36, 33.8)], [(55.6, 26.6), (67, 26.6), (67, 33.8), (58, 33.8), (57.2, 32.8), (55.6, 32.6)],
+            [(28.3, 30), (34.6, 30), (34.6, 43.7), (26.6, 43.7), (26.6, 33.6)]],
+    bare=[[(29.6, 12), (33.2, 12), (35.7, 17), (35.4, 21.2), (33.8, 20), (28.8, 20), (27.2, 21), (26.6, 17.4)], [(23, 79.8), (30.6, 80.8), (29.6, 85), (23.4, 84)],
+          [(32.8, 84.8), (41.6, 85.4), (40.6, 89.6), (33.4, 89)], [(45, 84), (55, 84), (54, 90.6), (46, 90.6)], [(58.4, 85.4), (66.8, 84.8), (66.2, 89), (59, 89.6)],
+          [(69.2, 80.8), (77, 79.8), (76.4, 84), (70.2, 85)]])
+TEXT["freighter_kt400"]["mask"] = dict(
+    second=[[(48.6, 15), (51.4, 15), (52.2, 21.5), (47.8, 21.5)], [(47.6, 32), (52.4, 32), (53, 41.5), (47, 41.5)], [(47.2, 52.4), (52.8, 52.4), (54.3, 54), (54.3, 64.6), (53.4, 65.6), (46.6, 65.6), (45.7, 64.6), (45.7, 54)],
+            *_both([(16, 62), (24, 55.3), (24, 66), (16, 68.4)], [(34.6, 43.6), (39.2, 43.6), (39.4, 49.6), (37.8, 50.9), (35.6, 50.9), (34.3, 49)])],
+    bare=[[(48.4, 21.8), (51.6, 21.8), (53.2, 26.6), (52.2, 29.4), (47.8, 29.4), (46.8, 26.6)], *_both([(41.8, 54), (44.7, 52.4), (44.7, 58.4), (41.8, 59)], [(42.2, 75.2), (49.4, 75.2), (49.4, 81), (43, 81)])])
+# As long as the old ship, 30 cells: it lies over the ship that the player built. Its plates above were read at 72.5 % of that size.
+TEXT["freighter_kt400"].update(box=(0.03, 0.03, 0.97, 0.97), mask={n: [[(50 + (x - 49.95) * 1.379, 50 + (y - 49.8) * 1.379) for x, y in q] for q in v] for n, v in TEXT["freighter_kt400"]["mask"].items()})
 TEXT["charge_dock"]["like"] = False     # the old pictures were square and the def squeezed them; ours have the shape of its two cells
 for _k, _sq in dict(    # boxes drawn with a vanishing point: (far edge, near edge, far width over near width), measured on the fitted pictures
         pazaak_table=dict(east=(0.08, 0.82, 270 / 293), south=(0.15, 0.68, 437 / 461), north=(0.15, 0.68, 437 / 462)),
