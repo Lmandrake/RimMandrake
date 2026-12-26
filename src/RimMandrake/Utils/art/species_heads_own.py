@@ -135,7 +135,8 @@ OWN = {
         "and outward from the lower jaw and frame the mouth; long, pointed, triangular, bat-like ear flaps at the sides; "
         "matte skin with darker channels over the brow, temples and cheeks. No hair.")),
     "Iridonian": dict(canon="zabrak", ref="wookieepedia_iridonian_eeth_koth.jpg", heads=MF, xenotypes=(X + "Iridonian",),
-        drops=("RSW_FacialRidges_iridonian", "RSW_Headbone_zabrak"), adds=("Ears_Human",), text=(
+        drops=("RSW_FacialRidges_iridonian", "RSW_Headbone_zabrak", "Hair_LongOnly", "Outland_BaldMale"),       # hair hid the painted crown of horns
+        adds=("Hair_BaldOnly", "Ears_Human"), text=(
         "The head of an Iridonian Zabrak: an entirely human face with human eyes, nose, ears and mouth, and a bare scalp; a crown of about "
         "eight short, blunt, pale horns, stumpy cones rooted in the skull, in an arc across the top of the brow and round the "
         "sides of the head, clearly lighter than the skin; fine, thin, symmetrical dark tattoo lines on the chin and lower cheeks.")),

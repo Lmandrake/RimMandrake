@@ -9,6 +9,13 @@
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Gamorrean_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Gamorrean/Gamorrean_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_GamorreanHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>RSW_Nautolan_OwnHead_Male</defName>
     <graphicPath>RimMandrakeSW/Heads/Nautolan/Nautolan_Male</graphicPath>
     <gender>Male</gender>
@@ -32,10 +39,49 @@
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Weequay_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Weequay/Weequay_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_WeequayHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>RSW_Klatoonian_OwnHead</defName>
     <graphicPath>RimMandrakeSW/Heads/Klatoonian/Klatoonian_Head</graphicPath>
     <requiredGenes>
       <li>RSW_KlatoonianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Devaronian_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Devaronian/Devaronian_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_DevaronianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Devaronian_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Devaronian/Devaronian_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_DevaronianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Chagrian_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Chagrian/Chagrian_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_ChagrianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Chagrian_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Chagrian/Chagrian_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_ChagrianHead</li>
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
@@ -46,10 +92,24 @@
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Ewok_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Ewok/Ewok_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_EwokHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>RSW_ChadraFan_OwnHead</defName>
     <graphicPath>RimMandrakeSW/Heads/ChadraFan/ChadraFan_Head</graphicPath>
     <requiredGenes>
       <li>RSW_ChadraFanHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Defel_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Defel/Defel_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_DefelHead</li>
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
@@ -60,10 +120,65 @@
     </requiredGenes>
   </HeadTypeDef>
   <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Iridonian_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Iridonian/Iridonian_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_IridonianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Iridonian_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Iridonian/Iridonian_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_IridonianHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
     <defName>RSW_Feeorin_OwnHead</defName>
     <graphicPath>RimMandrakeSW/Heads/Feeorin/Feeorin_Head</graphicPath>
     <requiredGenes>
       <li>RSW_FeeorinHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Yoda_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Yoda/Yoda_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_YodaHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Yoda_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Yoda/Yoda_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_YodaHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Falleen_OwnHead_Male</defName>
+    <graphicPath>RimMandrakeSW/Heads/Falleen/Falleen_Male</graphicPath>
+    <gender>Male</gender>
+    <requiredGenes>
+      <li>RSW_FalleenHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Falleen_OwnHead_Female</defName>
+    <graphicPath>RimMandrakeSW/Heads/Falleen/Falleen_Female</graphicPath>
+    <gender>Female</gender>
+    <requiredGenes>
+      <li>RSW_FalleenHead</li>
+    </requiredGenes>
+  </HeadTypeDef>
+  <HeadTypeDef ParentName="AverageBase">
+    <defName>RSW_Togorian_OwnHead</defName>
+    <graphicPath>RimMandrakeSW/Heads/Togorian/Togorian_Head</graphicPath>
+    <requiredGenes>
+      <li>RSW_TogorianHead</li>
     </requiredGenes>
   </HeadTypeDef>
 </Defs>
