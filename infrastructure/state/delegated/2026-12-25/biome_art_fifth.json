@@ -1,0 +1,248 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (fifth)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "own_RM_Blisterfloat_corpse_v2",
+   "row": "own_RM_Blisterfloat_corpse_v2",
+   "picture": "RM_Blisterfloat",
+   "sha256": "0b87bc150acc6677cc6376bd3b09778b45f0bec793ea25b3beb0e0822532cf74",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view mound of collapsed, torn parchment-tan and dusty-mauve dried sacs with withered tendrils trailing left, reading clearly against the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_ContagionIkee_corpse_v2",
+   "row": "own_RM_ContagionIkee_corpse_v2",
+   "picture": "RM_ContagionIkee",
+   "sha256": "dea50e8b3c70d3d7098bbfc120b9f5d73b28ffd5d7f60283db8f6cf0390ba06c",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated parchment-tan hollow eye-socket shell facing right over withered reddish-brown tendrils, remaining distinct against the ground even at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Danglemaw_corpse_v2",
+   "row": "own_RM_Danglemaw_corpse_v2",
+   "picture": "RM_Danglemaw",
+   "sha256": "3b2579baaf63432cf36a7f2e5692d7faac1ed69fd6c840b2874da7eb41910086",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view dried gaping toothed jaw facing right attached to a coiled, sinewy dried muscle-and-tendon knot wrapped in peeling parchment skin, bold and unmistakable at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Doublemaw_corpse_v2",
+   "row": "own_RM_Doublemaw_corpse_v2",
+   "picture": "RM_Doublemaw",
+   "sha256": "3a35f33d88f826836827d1ee73d9aaab6c3c4c674260a7fab740e3a950b8cf06",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view slumped skeletal quadruped facing right with a bleached skull showing two lower jaws, exposed pale ribs, dark dorsal plates, and dried tan hide, readable against the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Peeper_corpse_v2",
+   "row": "own_RM_Peeper_corpse_v2",
+   "picture": "RM_Peeper",
+   "sha256": "1aea8d4add78e19ac4829222bc9a5a074a1ba2e13902363a9c660ee306064f95",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view slumped, spiky-backed desiccated creature facing right with clustered hollow eye sockets along its tapered head, exposed pale ribs, and withered dusty-pink hide, clearly distinct at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Dunejelly_corpse_v2",
+   "row": "own_RM_Dunejelly_corpse_v2",
+   "picture": "RM_Dunejelly",
+   "sha256": "c05f1efefb234c7b9cd6742a2e3eeb238ed545006a1141259a69c19e9fd17bce",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view deflated, hollow sun-dried sage-green and parchment dome slumped flat with a torn opening and a small shriveled brown tip to the right, clearly separate from the ground at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_GalledRhossak_corpse_v2",
+   "row": "own_RM_GalledRhossak_corpse_v2",
+   "picture": "RM_GalledRhossak",
+   "sha256": "d3a79e78b5fec4d2ada68ca8663d5d46b245f6fe3617b72a9ce64fec9c259262",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly desiccated antlered carcass slumped on its belly facing right, with a bleached skull and exposed ribs, dry tattered hide, and shriveled dusty-pink galls filling the frame width.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Huldu_corpse_v2",
+   "row": "own_RM_Huldu_corpse_v2",
+   "picture": "RM_Huldu",
+   "sha256": "92cab77b6a253ef32c9c387d54b2e99acbaf95a479eae1edf3f7fc04291f3e4f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly long, sleek aquatic carcass facing right with a bleached skull, exposed spine and ribs, dried brown hide, folded forelimbs, and forked tail fluke spanning the frame width.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Ivvol_corpse_v2",
+   "row": "own_RM_Ivvol_corpse_v2",
+   "picture": "RM_Ivvol",
+   "sha256": "bf8981e5d82e8dd3913b8aafea3151b4315f2d6b19ae9612d281ae6c855bd385",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly low-domed bottom-dweller carcass spanning the frame width, with a row of dry pale-rimmed hollow openings along its arched ridge over torn, hollow dusty-mauve and parchment hide.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Loomu_corpse_v2",
+   "row": "own_RM_Loomu_corpse_v2",
+   "picture": "RM_Loomu",
+   "sha256": "7030ea50c355b5c0506f3df67e8090677624171ba61b48d8241fa7c0c916505d",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly slumped, boneless four-limbed carcass facing right, covered in flaking dove-grey and olive-tan parchment hide over sunken wrinkled flanks and a hollow eye socket filling the frame width.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Protosolpuga_corpse_v2",
+   "row": "own_RM_Protosolpuga_corpse_v2",
+   "picture": "RM_Protosolpuga",
+   "sha256": "a5b66e420a36e63fc52f72dab4bb6f677556595b2c7a872c310481cd1d7facb0",
+   "verdict": "REDO",
+   "violated": "D3",
+   "seen": "A tiny desiccated arachnid carcass with a cracked hollow abdomen, tucked rust-orange legs, and outstretched front appendages facing right, lost in the middle of a mostly empty frame and tiny beside the one-cell bar.",
+   "redo_brief": "The desiccated Protosolpuga carcass spans nearly the entire width of the frame from left to right, centred, showing its cracked hollow abdomen, dry head with hollow eye socket, tucked legs, and outstretched front appendages at full scale.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Protovermes_corpse_v2",
+   "row": "own_RM_Protovermes_corpse_v2",
+   "picture": "RM_Protovermes",
+   "sha256": "5a49be293f4866de2955941ca6327972817ecbb86daa42c0c27feacfc6ad317c",
+   "verdict": "REDO",
+   "violated": "D3",
+   "seen": "A small desiccated worm-like carcass with a reddish upper back, exposed pale ribs, and a hollow front socket facing right, filling only about half the frame width and reading as a tiny speck beside the one-cell bar.",
+   "redo_brief": "The desiccated Protovermes carcass spans nearly the entire width of the frame from left to right, centred, showing its weathered dried hide, exposed pale ribs, and hollow front socket at full scale.",
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Skarrin_corpse_v2",
+   "row": "own_RM_Skarrin_corpse_v2",
+   "picture": "RM_Skarrin",
+   "sha256": "0cb5f04195bc4b650c2e0e089ad3da5875c1f95a271fb93edb45bc1fd5fe9807",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated corpse of a slender, curved, spine-ridged skarrin facing right, showing bleached ribs in a hollow flank, a dark eye socket, and dried tan hide, reading cleanly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Thunderbeast_corpse_v2",
+   "row": "own_RM_Thunderbeast_corpse_v2",
+   "picture": "RM_Thunderbeast",
+   "sha256": "2fbf302ddb2e69c16df2f26ffdf02b3954a10cef62842fd1449279b1f0faf4f0",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated corpse of a domed, pale blue-grey armored thunderbeast slumped on its belly facing right, with dorsal crests, three visible stubby legs, and bleached ribs inside a caved-in flank, reading clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Vekkit_corpse_v2",
+   "row": "own_RM_Vekkit_corpse_v2",
+   "picture": "RM_Vekkit",
+   "sha256": "fd0b7c45e610bda31d84360a58aa733fc4e84b851f201cd6e4dd3e7cffa5a1e1",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated corpse of a low, segmented grey-carapaced vekkit slumped on its belly facing right, with folded rear legs, long outstretched hooked forelimbs, and a hollow split shell lined with dried tan hide.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Webwork_SiegeCocoon_v2",
+   "row": "own_RM_Webwork_SiegeCocoon_v2",
+   "picture": "RM_Webwork_SiegeCocoon",
+   "sha256": "d540c7115a47b2b9ecd28d350719334bfd4069b872899d2083c9a6511d4da8f8",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly person-sized cocoon wrapped tightly in dirty-white spider silk lying diagonally with faint shoulder and knee contours, loose silk strands at both ends, and a clean silhouette that stands out at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_ConstellationCageSphere_v2",
+   "row": "own_RM_ConstellationCageSphere_v2",
+   "picture": "RM_ConstellationCageSphere",
+   "sha256": "5e328ad44beac8097b524ca4db18e12c0bf050571ef9ffd09dd9cb9f1e37811f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly spherical cage of light grey-blue alloy hoops symmetrically fitted with unbroken translucent pale sea-green glass panes beneath a top ring and short chain, empty and unlit, reading boldly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Dorrak_corpse_v1",
+   "row": "own_RM_Dorrak_corpse_v1",
+   "picture": "RM_Dorrak",
+   "sha256": "d6e436047ab52845b63f56aa2257fa59eb24e6d30768b1acf8a4882ba4327622",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view desiccated corpse of a low, slab-like dusty slate-blue plated dorrak slumped on three visible short legs facing right, with a hollow eye socket and bleached ribs exposed in a caved-in flank, reading clearly at small size.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "own_RM_Krissek_corpse_v1",
+   "row": "own_RM_Krissek_corpse_v1",
+   "picture": "RM_Krissek",
+   "sha256": "ac9c24aeed8809e1d8c4a65a0c5203a4e2d8a0110115c6257bd58d09b7ca3fb9",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly side-view dessicated carcass facing right, slumped low on its belly with a bleached fanged skull, hollow eye socket, exposed ribcage, taut parchment-tan hide over heavy haunches, and tattered dusty slate-blue skin strips along the back, reading clearly at small scale.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "redo_RM_Dredgel_v2_north",
+   "row": "redo_RM_Dredgel_v2",
+   "picture": "RM_Dredgel",
+   "sha256": "5a153bc5a532e604827ebb506e2ef8eae4731894b5185eb80da7a9ab6c2c2b44",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly rear north view of a low cool grey-brown armoured creature walking away with broad smooth pointed back plates, two tiny comb-tipped fore-limb tips peeking past the top, four pairs of slender dark-clawed segmented legs, and a long ring-plated tail tapering to a needle point at the bottom, with soft unlined edges.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "redo_RM_Dredgel_v1_south",
+   "row": "redo_RM_Dredgel_v1",
+   "picture": "RM_Dredgel",
+   "sha256": "c0247d1802744065d0c3dcde0a2b96e1885a947176e9a4ff8b2e804a9f19b2fa",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "The front view matches the accepted side view: painterly, no black outline, same plates, legs, fore-limbs and tail.",
+   "redo_brief": null,
+   "judge": "picture_judge.py, gemini-4-neon-high: the three views side by side"
+  }
+ ],
+ "second_look": [
+  {
+   "job": "redo_RM_Dredgel_v2_north",
+   "verdict": "REDO",
+   "seen": "A wide flat front shield, thinner legs and a longer tail than the side view.",
+   "judge": "picture_judge.py, gemini-4-neon-high: the three views side by side",
+   "installed": "yes: the full-brief judge kept it, its three rounds are spent, and it replaces a front view that was shown from behind"
+  }
+ ]
+}

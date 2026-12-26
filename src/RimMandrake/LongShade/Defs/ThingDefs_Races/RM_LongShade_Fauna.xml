@@ -767,7 +767,7 @@
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Spelopede/Dessicated_Spelopede</texPath>
+          <texPath>Things/Pawn/Animal/RM_Dunejelly/Dessicated_RM_Dunejelly</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -777,7 +777,7 @@
           <drawSize>0.75</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Spelopede/Dessicated_Spelopede</texPath>
+          <texPath>Things/Pawn/Animal/RM_Dunejelly/Dessicated_RM_Dunejelly</texPath>
           <drawSize>0.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -791,7 +791,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Spelopede/Dessicated_Spelopede</texPath>
+          <texPath>Things/Pawn/Animal/RM_Dunejelly/Dessicated_RM_Dunejelly</texPath>
           <drawSize>1</drawSize>
         </dessicatedBodyGraphicData>
       </li>

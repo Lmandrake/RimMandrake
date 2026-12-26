@@ -95,7 +95,7 @@
     <description>Someone the ollathrix caught, wrapped tight in silk where they fell. They are alive in there, for now. Cut them out before a day is gone.</description>
     <thingClass>RimMandrake.Webwork.RM_Building_SiegeCocoon</thingClass>
     <graphicData>
-      <texPath>Things/Building/Natural/RM_Urraveth/RM_Urraveth_LimbPile_Wrapped</texPath>
+      <texPath>Things/Item/RM_Webwork_SiegeCocoon/RM_Webwork_SiegeCocoon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.3</drawSize>
     </graphicData>

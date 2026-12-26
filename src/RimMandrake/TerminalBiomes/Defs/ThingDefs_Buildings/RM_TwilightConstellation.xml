@@ -17,13 +17,6 @@
   RM_TwilightPassabilityApplier per the "cages passable-beneath" Mod
   Setting (default PassThroughOnly, matching his own "floats above you").
 
-  PLACEHOLDER ART: RM_GlowTank's own texture (mandrake.rm.luminouspigment, a
-  hard dependency) for the cages — a glass-vessel silhouette tinted
-  differently per piece — and Things/Mote/BeamGlow tinted
-  for the lamps (same family as RM_Skylight's placeholder, dimmer and
-  smaller; validate_patch.py, pointed at the real 629-mod install and Data
-  folders, confirms both textures exist and resolve). Real art owed
-  alongside the rest of this pass.
   ============================================================================
 -->
 <Defs>
@@ -78,10 +71,10 @@
     <label>sphere cage</label>
     <description>A round frame of light alloy strung with waveglass panes, hung from a single tether-chain. Whatever grows inside it grows just the same whether it's over open water, a channel bed, or nothing at all — it floats above you, and moving it costs an afternoon, not a season.</description>
     <graphicData>
-      <texPath>Things/Building/Production/RM_GlowTank</texPath>
+      <texPath>Things/Item/RM_ConstellationCageSphere/RM_ConstellationCageSphere</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
-      <color>(150,210,220)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <building>
       <sowTag>RM_ConstellationCage</sowTag>

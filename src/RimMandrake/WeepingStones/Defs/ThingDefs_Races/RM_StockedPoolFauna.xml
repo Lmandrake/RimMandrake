@@ -227,7 +227,7 @@
           <color>(200, 200, 210)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skarrin/Dessicated_RM_Skarrin</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -238,7 +238,7 @@
           <color>(200, 200, 210)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skarrin/Dessicated_RM_Skarrin</texPath>
           <drawSize>0.725</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -249,7 +249,7 @@
           <color>(200, 200, 210)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skarrin/Dessicated_RM_Skarrin</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -673,7 +673,7 @@
           <color>(150, 150, 158)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Loomu/Dessicated_RM_Loomu</texPath>
           <drawSize>0.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -684,7 +684,7 @@
           <color>(150, 150, 158)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Loomu/Dessicated_RM_Loomu</texPath>
           <drawSize>0.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -695,7 +695,7 @@
           <color>(150, 150, 158)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Loomu/Dessicated_RM_Loomu</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -781,7 +781,7 @@
           <color>(170, 110, 70)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Huldu/Dessicated_RM_Huldu</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -792,7 +792,7 @@
           <color>(170, 110, 70)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Huldu/Dessicated_RM_Huldu</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -803,7 +803,7 @@
           <color>(170, 110, 70)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Huldu/Dessicated_RM_Huldu</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -888,7 +888,7 @@
           <drawSize>0.7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Ivvol/Dessicated_RM_Ivvol</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -898,7 +898,7 @@
           <drawSize>0.825</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Ivvol/Dessicated_RM_Ivvol</texPath>
           <drawSize>0.825</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -908,7 +908,7 @@
           <drawSize>0.95</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Ivvol/Dessicated_RM_Ivvol</texPath>
           <drawSize>0.95</drawSize>
         </dessicatedBodyGraphicData>
       </li>
