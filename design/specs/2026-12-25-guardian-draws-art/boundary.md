@@ -33,12 +33,16 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
 - **a_stop_finishes_the_running_drawing.** A restart of the service loses no picture.
 - **the_thread_index_is_there_before_a_drawing.** Codex reads its thread index at each start and rebuilds a missing one from
   every old session, which takes longer than a picture's deadline. The service copies the finished one first.
+- **a_claim_does_not_read_the_whole_queue_again.** The order of the waiting jobs is kept for `QUEUE_READ_FRESH_S`, so many slots
+  stay full. A job that arrives counts at once, and the job to take is read again first.
 - **the_unit_draws_on_the_work_disk_and_comes_back.** Its files and Codex's
   thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again.
 
 ## LIMITS
 
 - `MAX_OFFER` 32: danger: an offer above the daemon's thread pool would claim jobs that no thread draws.
+- `QUEUE_READ_FRESH_S` 300 s: danger: a changed priority of a waiting job is never seen. With 1,240 waiting jobs one reading of
+  the queue took 5 to 20 s.
 - `READY_S` 60 s: danger: a hung ssh stops the claims, which wait for this answer; a measured one takes 0.3 s.
 - A drawing has the door's own deadline. The outer end is that deadline, the slot wait and `READY_S`.
 - `ServerAlive` 15 s x 8: danger: a dead Guardian holds its jobs in `active/`; after 2 minutes they go back.

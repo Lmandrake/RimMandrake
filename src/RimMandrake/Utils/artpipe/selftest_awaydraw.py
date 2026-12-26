@@ -257,6 +257,35 @@ def t_a_lost_caller_ends_its_drawing():
         wait(lambda: not alive(pid), "the drawing went on for nobody", 10)
         wait(lambda: not list((q.root / "away_work").iterdir()), "its folder stayed", 10)
         eq(q.ask({"ask": "ready"})["offers"], 1, "the service goes on")
+    # A worker actively writing into its scratch folder must be killed before the folder is removed, else rmtree
+    # races with live writes (ENOTEMPTY) and leaves draw_* behind after SIGKILL.
+    with scene() as q:
+        q.worker.write_text(
+            "import json, os\n"
+            "door = os.environ['GPT_DOOR_SCRATCH']\n"
+            "os.makedirs(door, exist_ok=True)\n"
+            "for i in range(400):\n"
+            "    open(os.path.join(door, 'f%d' % i), 'wb').close()\n"
+            "with open(os.environ['CALLS'], 'a') as f:\n"
+            "    f.write(json.dumps({'pid': os.getpid()}) + '\\n')\n"
+            "i = 0\n"
+            "while True:\n"
+            "    os.makedirs(door, exist_ok=True)\n"
+            "    try:\n"
+            "        open(os.path.join(door, 'live_%d' % (i % 64)), 'wb').close()\n"
+            "    except OSError:\n"
+            "        pass\n"
+            "    i += 1\n"
+        )
+        q.serve(1)
+        s, f = q.connect()
+        f.write(json.dumps(draw_request("busy")).encode() + b"\n")
+        f.flush()
+        pid = wait(q.rows, "the busy drawing never started")[0]["pid"]
+        f.close()
+        s.close()
+        wait(lambda: not alive(pid), "the busy drawing went on for nobody", 10)
+        wait(lambda: not list((q.root / "away_work").iterdir()), "its folder stayed while the worker was writing", 10)
 
 
 def t_a_stop_finishes_the_running_drawing():
@@ -304,8 +333,43 @@ def t_the_unit_draws_on_the_work_disk_and_comes_back():
     assert "--away stevedesktop-wsl" in drop, "the daemon's unit names the other machine"
 
 
+def t_a_claim_does_not_read_the_whole_queue_again():
+    import artpiped  # noqa: PLC0415 - only this test needs the daemon's module
+    with tempfile.TemporaryDirectory() as tmp:
+        d = {n: Path(tmp) / n for n in ("pending", "active", "done", "failed", "art")}
+        for p in d.values():
+            p.mkdir()
+
+        def put(name, **kw):
+            (d["pending"] / (name + ".json")).write_text(json.dumps(dict(
+                {"id": name, "priority": 5, "created": "2026-12-25T00:00:00Z"}, **kw)))
+        for i in range(60):
+            put("j%02d" % i)
+        now, reads, real = [0.0], [], artpiped._job_text
+        seen = artpiped.QueueReadings(clock=lambda: now[0])
+
+        def claim():
+            return artpiped.claim_next(d["pending"], d["active"], channel_blocked=lambda ch: False, done_dir=d["done"],
+                                       failed_dir=d["failed"], artsrc_dir=d["art"], readings=seen).stem
+        artpiped._job_text = lambda path: (reads.append(path.name), real(path))[1]
+        try:
+            eq([claim() for _ in range(5)], ["j00", "j01", "j02", "j03", "j04"], "the claim order")
+            assert len(reads) <= 60 + 5 * 3, "5 claims from 60 waiting jobs read %d files" % len(reads)
+            put("late", priority=0)
+            eq(claim(), "late", "a job that arrives is seen at the next claim")
+            put("j59", priority=0)
+            now[0] = artpiped.QUEUE_READ_FRESH_S + 1
+            eq(claim(), "j59", "a changed priority is seen after QUEUE_READ_FRESH_S")
+            eq(claim(), "j05", "the order goes on")
+            put("j06", derive_from="nobody_drew_this")
+            eq(claim(), "j07", "the job is read again before it is taken: a hold set a moment ago holds")
+        finally:
+            artpiped._job_text = real
+
+
 def main() -> int:
-    tests = [t_a_changed_offer_is_taken_without_a_restart, t_a_dead_login_away_stops_only_that_machine,
+    tests = [t_a_changed_offer_is_taken_without_a_restart, t_a_claim_does_not_read_the_whole_queue_again,
+             t_a_dead_login_away_stops_only_that_machine,
              t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
              t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
              t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing,

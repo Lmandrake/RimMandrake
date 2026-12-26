@@ -1013,6 +1013,10 @@ def _looks_rate_limited(text: str, prompt: str | None = None) -> bool:
 # queue mechanics
 # --------------------------------------------------------------------------
 
+def _job_text(path: Path) -> str:
+    return path.read_text()
+
+
 def _queue_key(path: Path) -> tuple:
     """Claim order for pending jobs: (priority, ruled-first, age, name).
 
@@ -1025,7 +1029,7 @@ def _queue_key(path: Path) -> tuple:
     queue at 0 a ruled redraw sat behind every alphabetically-earlier bulk job
     (Transient/art_pipeline_latency_2026-10-08.md, B2)."""
     try:
-        job = json.loads(path.read_text())
+        job = json.loads(_job_text(path))
         if not isinstance(job, dict):
             raise ValueError("not an object")
     except (OSError, ValueError):
@@ -1050,9 +1054,29 @@ def _queue_key(path: Path) -> tuple:
     return (priority, ruled, created_s, path.name)
 
 
+QUEUE_READ_FRESH_S = 300.0  # a changed priority of a waiting job counts after this; a job that arrives counts at once
+
+
+class QueueReadings:
+    """The claim order without a read of every waiting job at every claim. Measured on 2026-12-25: 1,240 waiting jobs on
+    the D: disk took 5 to 20 s for each claim, so 12 drawing slots could not be kept full. Only the order is
+    remembered: claim_next reads the job it is about to take."""
+
+    def __init__(self, clock=time.monotonic):
+        self._clock, self._keys, self._since = clock, {}, None
+
+    def order(self, paths) -> list[Path]:
+        now = self._clock()
+        if self._since is None or now - self._since >= QUEUE_READ_FRESH_S:
+            self._keys, self._since = {}, now
+        paths = list(paths)
+        self._keys = {p.name: self._keys.get(p.name) or _queue_key(p) for p in paths}
+        return sorted(paths, key=lambda p: self._keys[p.name])
+
+
 def _channel_of(path: Path) -> str:
     try:
-        ch = json.loads(path.read_text()).get("channel") or "codex"
+        ch = json.loads(_job_text(path)).get("channel") or "codex"
         return ch if isinstance(ch, str) else "codex"
     except (OSError, ValueError, TypeError):
         return "codex"
@@ -1082,7 +1106,7 @@ def _derive_from_of(path: Path) -> str | None:
     (ARTPIPE_FACING_COHERENCE_1 §2), before `common.load_job`'s real
     validation ever runs on it."""
     try:
-        v = json.loads(path.read_text()).get("derive_from")
+        v = json.loads(_job_text(path)).get("derive_from")
         return v if isinstance(v, str) and v else None
     except (OSError, ValueError, TypeError):
         return None
@@ -1128,7 +1152,7 @@ PREFLIGHT_RECHECK_S = float(os.environ.get("ARTPIPE_PREFLIGHT_RECHECK_S", "300")
 
 def claim_next(pending_dir: Path, active_dir: Path, channel_blocked=None,
                 done_dir: Path | None = None, failed_dir: Path | None = None,
-                artsrc_dir: Path | None = None) -> Path | None:
+                artsrc_dir: Path | None = None, readings: QueueReadings | None = None) -> Path | None:
     """Atomic claim = rename pending/<id>.json -> active/<id>.json.
 
     `os.rename` removing the SOURCE is the atomic event: if another daemon
@@ -1165,7 +1189,7 @@ def claim_next(pending_dir: Path, active_dir: Path, channel_blocked=None,
     every existing caller that never heard of `derive_from` is unaffected.
     """
     try:
-        candidates = sorted(pending_dir.glob("*.json"), key=_queue_key)
+        candidates = (readings or QueueReadings()).order(pending_dir.glob("*.json"))
     except OSError:
         return None
     derive_check = done_dir is not None and failed_dir is not None and artsrc_dir is not None
@@ -3410,6 +3434,7 @@ def main(argv=None) -> int:
     # claimed after the ready recheck can confirm recovery.
     auth_probe_required = False
     auth_probe = None
+    readings = QueueReadings()
 
     try:
         with ThreadPoolExecutor(max_workers=args.workers + (awaydraw.MAX_OFFER if args.away else 0)) as pool:
@@ -3428,7 +3453,7 @@ def main(argv=None) -> int:
                         job_path = claim_next(args.pending_dir, args.active_dir,
                                               channel_blocked=_claim_blocked,
                                               done_dir=args.done_dir, failed_dir=args.failed_dir,
-                                              artsrc_dir=args.artsrc_dir)
+                                              artsrc_dir=args.artsrc_dir, readings=readings)
                         if job_path is None:
                             break
                         ch = _channel_of(job_path)
