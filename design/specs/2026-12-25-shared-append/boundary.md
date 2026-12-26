@@ -39,8 +39,8 @@ Offline simulation: yes. A kept size that lags is a fake `fstat` in the tests. F
 - **a_torn_tail_stays_alone_on_its_line.** After a crash in the middle of a record the next record starts its own line.
 - **a_write_that_is_cut_short_goes_on**, and a write that stops raises `OSError`. It is never silent.
 - **a_file_and_its_folder_are_made.**
-- **torn_lines_are_counted_once_and_taken_out.** The file as it was stays beside it. A run of zero bytes is a lost record, and the
-  whole record that follows it on the same line stays.
+- **torn_lines_are_counted_once_and_taken_out.** The file as it was stays beside it. A run of zero bytes is counted too: the kept
+  size was past the real end, and a record may be lost there. The whole record that follows it on the same line stays.
 - **the_command_line_adds_what_comes_in.** For a program of another machine that writes over ssh.
 - **every_writer_of_the_conductor_log_goes_this_way.** `conductor_log_guard.append` is the way in; the test finds a bare `open(log, "a")`.
 
@@ -71,4 +71,5 @@ The job watcher counts the torn lines of the art files, the journals and the bea
 
 - A writer that does not use this module, for example an old clone that still runs. It can cover a record of a program that does.
 - Windows Python: it has no `flock`, so there `append` is a plain append.
+- Lines that were lost before 2026-12-25 11:21 PM PST in files other than the art registry: three beats of the metronome are gone.
 - A record of the same length that covers another leaves no torn line. `artreg.py restore` finds it for the art registry; no other file has such a check.
