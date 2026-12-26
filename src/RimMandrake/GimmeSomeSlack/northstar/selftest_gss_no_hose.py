@@ -19,7 +19,10 @@ reaches into a hose reel's drawing) must each go red BY NAME; and five blind cyc
 hose texture under Common/, folders the game loads beside the root; a leftover assembly in Assemblies/ holding hose types; a
 hose texture path joined from slash-free pieces; Mod Settings text saying the mod draws Mod Settings text saying the mod draws hoses); and two the 0.2.0 blind
 cycle 1 saw pass (a FlowWorks hose picture copied in under an innocent name, read by its bytes; a def description promising a
-hose, player text like the settings header that shipped one). The clean copy, a hose
+hose, player text like the settings header that shipped one). A translation key is not a defName (nightly red of 2026-12-26: the
+information card's "RM_GSS_Card_Pipes_Label" and "RM_GSS_Card_Whose_Label" read as hose defs): a RM_ literal is passed only when
+this mod's own Keyed file declares the key AND the literal is translated on the spot, and the text that the Languages files
+show the player is read for a promised hose instead. The clean copy, a hose
 COMMENT and the slide-under setting's "pipe or hose port" text must stay green.
 Exit 0 green, 1 red, 2 instrument broke (a mutant that never applied, or the clean copy read red).
 """
@@ -37,6 +40,8 @@ LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"')   # a C# string literal; one holding 
 TYPE = re.compile(r"\b(?:class|struct|enum|interface|record)\s+(\w*(?:Hose|Reel|Pipe|hose|reel|pipe)\w*)")
 # a defName literal by the naming scheme (RM_/RSW_/RUT_), e.g. DefDatabase lookups: no "/" in it (blind cycle 4)
 DEFNAME = re.compile(r"^(?:RM|RSW|RUT)_\w+$")
+# the literal is a translation key where it stands: "KEY".Translate(...)
+TRANSLATED = re.compile(r"\s*\.\s*(?:Translate|TranslateSimple|CanTranslate)\s*\(")
 # blind cycle 5: a hose or reel as a name part, never inside "those" (bare literals, assembly identifiers, player text)
 HOSE_PART = re.compile(r"(?<![a-z])(?i:hose|reel)|Hose|Reel")
 # player-facing text that says this mod draws a hose or flexible pipe; text about a port (the slide-under setting) or
@@ -123,6 +128,22 @@ def scan(mod):
                 copied = hose_pictures().get(hashlib.sha256(f.read_bytes()).hexdigest())
                 if copied:
                     hits.append("picture: %s is FlowWorks' %s" % (f.relative_to(mod), copied))
+    # player text in the language files: it may not promise a hose, a reel or a flexible pipe; the Keyed tags are this mod's keys
+    keys = set()
+    for lang in [r / "Languages" for r in roots]:
+        for f in sorted(lang.rglob("*.xml")) if lang.is_dir() else []:
+            try:
+                root = ET.parse(f).getroot()
+            except ET.ParseError as e:
+                hits.append("unparsable: %s (%s)" % (f.name, e))
+                continue
+            for el in root.iter():
+                if not isinstance(el.tag, str):
+                    continue
+                if el is not root and "Keyed" in f.relative_to(lang).parts:
+                    keys.add(el.tag)
+                if el.text and CLAIM.search(el.text) and not re.search(r"(?i)\bports?\b|FlowWorks", el.text):
+                    hits.append("language: %s (%s)" % (el.text.strip()[:120], f.relative_to(mod)))
     # what ships as code: every assembly the game loads, read for hose and reel type and member names (blind cycle 5: a
     # leftover hose DLL in Assemblies/ ships its classes whatever Source/ holds)
     for asm in [r / "Assemblies" for r in roots]:
@@ -142,6 +163,8 @@ def scan(mod):
             lit = m.group(1)
             if "/" in lit and WORD.search(lit):
                 hits.append("texpath: %s (%s)" % (lit[:80], f.relative_to(mod)))
+            elif DEFNAME.match(lit) and lit in keys and TRANSLATED.match(text, m.end()):
+                continue                    # a translation key of this mod, not a defName; its text is read above
             elif DEFNAME.match(lit) and WORD.search(lit):
                 hits.append("defname-literal: %s (%s)" % (lit[:80], f.relative_to(mod)))
             elif not re.search(r"\s", lit) and HOSE_PART.search(lit) and lit not in ALLOWED_NAMES:
@@ -154,7 +177,7 @@ def scan(mod):
 
 
 def _copy(dst):
-    tops = ["Defs", "Patches", "Textures", "Source", "Assemblies", "About"] + [r.name for r in content_roots(HERE)[1:]]
+    tops = ["Defs", "Patches", "Textures", "Source", "Assemblies", "About", "Languages"] + [r.name for r in content_roots(HERE)[1:]]
     for top in tops:
         if (HERE / top).is_dir():
             shutil.copytree(HERE / top, Path(dst) / top, ignore=shutil.ignore_patterns("bin", "obj"))
@@ -319,6 +342,38 @@ def _plant_description(m):
     return "prose: A wheeled fire hose"
 
 
+def _keyed(m, key, text):
+    d = m / "Languages" / "English" / "Keyed"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "RM_Planted.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<LanguageData><%s>%s</%s></LanguageData>\n'
+                                      % (key, text, key), encoding="utf-8")
+
+
+def _plant_language_text(m):
+    _keyed(m, "RM_GSS_Planted_Coil", "A fire hose lies coiled here.")
+    return "language: A fire hose lies coiled here."
+
+
+def _plant_undeclared_key(m):
+    (m / "Source" / "PlantedKey.cs").write_text('namespace X { static class D { static string S() => "RM_GSS_Planted_HoseReel".Translate(); } }\n',
+                                                encoding="utf-8")
+    return "defname-literal: RM_GSS_Planted_HoseReel"
+
+
+def _plant_key_as_def(m):
+    _keyed(m, "RM_HoseReel", "Coil")
+    (m / "Source" / "PlantedKeyDef.cs").write_text('namespace X { static class D { static string S() => "RM_HoseReel".Translate(); '
+                                                   'static object T() => DefDatabase<ThingDef>.GetNamed("RM_HoseReel"); } }\n', encoding="utf-8")
+    return "defname-literal: RM_HoseReel"
+
+
+def _green_translation_key(m):
+    _keyed(m, "RM_GSS_Planted_WhosePipes", "Whose power")
+    (m / "Source" / "PlantedKeyed.cs").write_text('namespace X { static class D { static string S() => "RM_GSS_Planted_WhosePipes".Translate(); } }\n',
+                                                  encoding="utf-8")
+    return None
+
+
 def _green_port_text(m):
     (m / "Source" / "PlantedPort.cs").write_text('namespace X { static class D { const string L = "Cords slide under buildings at a '
                                                  'diagonal (never onto a pipe or hose port)"; } }\n', encoding="utf-8")
@@ -358,7 +413,10 @@ def main():
                         ("M16_planted_version_folder_def", _plant_version_folder_def), ("M17_planted_common_texture", _plant_common_texture),
                         ("M18_planted_assembly_hose_types", _plant_assembly), ("M19_planted_joined_path_pieces", _plant_joined_path),
                         ("M20_planted_settings_text_hoses", _plant_settings_text), ("M21_planted_hose_picture_copied", _plant_copied_picture),
-                        ("M22_planted_description_hose", _plant_description), ("G3_port_text_stays_green", _green_port_text),
+                        ("M22_planted_description_hose", _plant_description),
+                        ("M23_planted_language_text_hose", _plant_language_text), ("M24_planted_undeclared_key", _plant_undeclared_key),
+                        ("M25_planted_key_used_as_def", _plant_key_as_def), ("G4_translation_key_stays_green", _green_translation_key),
+                        ("G3_port_text_stays_green", _green_port_text),
                         ("G2_selftest_literal_stays_green", _green_selftest_literal),
                         ("G1_hose_comment_stays_green", _green_comment), ("G0_clean_copy", None)):
         with tempfile.TemporaryDirectory(prefix="gss_nohose_") as tmp:
