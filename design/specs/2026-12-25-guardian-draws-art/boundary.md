@@ -27,6 +27,8 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
 - **a_dropped_drawing_goes_back_to_pending.** The service dies or the line breaks: the job waits again with no attempt spent.
 - **a_machine_that_does_not_answer_holds_nothing.** Archmagi draws on alone.
 - **a_dead_login_away_stops_only_that_machine.** Guardian has its own sign-in file. Only its slots go, until it offers them again.
+- **a_slow_machine_away_does_not_slow_this_one.** The daemon halves its count for good when Codex gets slow. It judges that by the
+  pictures drawn on Archmagi only: a stall of Guardian's disk is not a slow Codex.
 - **a_changed_offer_is_taken_without_a_restart.** The daemon asks at every `PREFLIGHT_RECHECK_S` (300 s).
 - **no_signin_offers_nothing.**
 - **a_lost_caller_ends_its_drawing.** No allowance is spent on a picture that nobody waits for, and no folder stays.

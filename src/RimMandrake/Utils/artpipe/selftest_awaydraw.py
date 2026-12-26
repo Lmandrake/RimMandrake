@@ -367,12 +367,30 @@ def t_a_claim_does_not_read_the_whole_queue_again():
             artpiped._job_text = real
 
 
+def t_a_slow_machine_away_does_not_slow_this_one():
+    import artpiped  # noqa: PLC0415 - only these tests need the daemon's module
+
+    def after_eight(place):
+        with tempfile.TemporaryDirectory() as tmp:
+            q, d = SA.Queue(Path(tmp)), artpiped.Detector()
+            for i in range(8):
+                SA.make_job(q.pending, "j%d" % i, q.reference, channel="codex")
+                row = {"id": "j%d" % i, "channel": "codex", "status": "ok", "worker_status": "ok", "validator": "PASS",
+                       "elapsed_s": 307.0, "attempt_elapsed_s": 307.0, "mode": "generate", "meter_before": None,
+                       "meter_after": None, "daemon_attempts": 1, "drawn_on": place}
+                artpiped.finalize_job(artpiped.claim_next(q.pending, q.active), row, q.done, q.failed, q.active,
+                                      q.throughput_log, d, artpiped.GeminiBudget(1.0, q.throughput_log), 16)
+            return d.current_n(16)
+    eq(after_eight("guardian"), 16, "eight slow pictures of the other machine cut the count of both")
+    assert after_eight(None) < 16, "a slowdown here still cuts the count"
+
+
 def main() -> int:
     tests = [t_a_changed_offer_is_taken_without_a_restart, t_a_claim_does_not_read_the_whole_queue_again,
              t_a_dead_login_away_stops_only_that_machine,
              t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
              t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
-             t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing,
+             t_a_slow_machine_away_does_not_slow_this_one, t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing,
              t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
     tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
 

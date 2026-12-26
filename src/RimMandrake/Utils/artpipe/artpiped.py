@@ -2908,7 +2908,9 @@ def finalize_job(job_path: Path, result: dict, done_dir: Path, failed_dir: Path,
     # bad_job_file/daemon_error fallbacks never reach this branch at all
     # since they're channel=="codex" but carry no elapsed_s).
     attempt_elapsed = result.get("attempt_elapsed_s", result.get("elapsed_s"))
-    if attempt_elapsed is not None:
+    # A picture drawn on the other machine says how busy that machine is, and the cut below is for both and for good: on
+    # 2026-12-25 one stall of Guardian's disk (eight pictures of 307 s) cut 16 slots to 4.
+    if attempt_elapsed is not None and not result.get("drawn_on"):
         detector.note_wall_clock(attempt_elapsed, configured_n, mode=result.get("mode", "generate"))
         if console_obj is not None:
             console_obj.quota(quota_state(detector, configured_n, slowdown=True))
