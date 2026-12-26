@@ -60,9 +60,9 @@
     <description>A small clay pot of raw venom cooked down with sworn-vine sap into a smell, not a poison. Daubed on skin and clothes it marks the wearer as the hedge's own for about two days: sworn venomvine will let them pass. Anyone can wear it - including whoever steals it.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
-      <texPath>Things/Item/Resource/RM_RawVenom</texPath>
+      <texPath>Things/Item/RM_SwornSapMark</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(176,150,112)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <statBases>
       <MarketValue>18</MarketValue>

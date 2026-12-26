@@ -28,7 +28,7 @@
     <label>dorvel</label>
     <description>A fist-sized grey-green barrel harvested from a dorvel plant — bland, dense, and reliable. The reason a Sump colony can eat at all.</description>
     <graphicData>
-      <texPath>Things/Plant/RM_Dorvel/RM_Dorvel_a</texPath>
+      <texPath>Things/Item/RM_RawDorvel/RM_RawDorvel</texPath>
     </graphicData>
     <statBases>
       <MarketValue>0.7</MarketValue>
@@ -51,7 +51,7 @@
     <label>skelver</label>
     <description>A waxy, dinner-plate-sized rosette leaf with an oily dark heart, torn from a skelver plant at a pool's edge. Edible raw at the usual penalty — the forage staple of the Sump.</description>
     <graphicData>
-      <texPath>Things/Plant/RM_Skelver/RM_Skelver_a</texPath>
+      <texPath>Things/Item/RM_RawSkelver/RM_RawSkelver</texPath>
     </graphicData>
     <statBases>
       <MarketValue>0.6</MarketValue>
@@ -74,7 +74,7 @@
     <label>korveth pitch</label>
     <description>A hard black nodule of concentrated bitumen, harvested from a korveth shrub's swollen branches. Waterproofing, adhesive, torch-fuel — small-scale pitch trade without sinking a dig.</description>
     <graphicData>
-      <texPath>Things/Plant/RM_Korveth/RM_Korveth_a</texPath>
+      <texPath>Things/Item/RM_KorvethPitch</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <statBases>

@@ -125,7 +125,7 @@
           <drawSize>2.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Elephant/Dessicated_Elephant</texPath>
+          <texPath>Things/Pawn/Animal/RM_ColossalAerofleet/Dessicated_RM_ColossalAerofleet</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>

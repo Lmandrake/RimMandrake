@@ -180,7 +180,7 @@ A therizinosauroid theropod covered in multicoloured feathers. Despite their rat
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Ostrich/Dessicated_Ostrich</texPath>
+          <texPath>Things/Pawn/Animal/RM_Segnosaurus/Dessicated_RM_Segnosaurus</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -194,7 +194,7 @@ A therizinosauroid theropod covered in multicoloured feathers. Despite their rat
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Ostrich/Dessicated_Ostrich</texPath>
+          <texPath>Things/Pawn/Animal/RM_Segnosaurus/Dessicated_RM_Segnosaurus</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -208,7 +208,7 @@ A therizinosauroid theropod covered in multicoloured feathers. Despite their rat
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Ostrich/Dessicated_Ostrich</texPath>
+          <texPath>Things/Pawn/Animal/RM_Segnosaurus/Dessicated_RM_Segnosaurus</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

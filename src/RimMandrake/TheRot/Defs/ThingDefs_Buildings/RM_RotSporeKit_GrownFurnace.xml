@@ -26,9 +26,6 @@
     LIFESPAN. 15 days = 15 * 60000 = 900000 ticks (the spec's INVENTED
     number, ruled as drafted). No fuel, no power, no upkeep: owner card 3 —
     free heating forever is the MAT; the furnace is the thing you replant.
-
-    ART OWED: texPath and uiIconPath are PLACEHOLDERS reusing RotSporeKit's
-    glow-goo torch art.
   -->
 
   <ThingDef ParentName="BuildingBase">

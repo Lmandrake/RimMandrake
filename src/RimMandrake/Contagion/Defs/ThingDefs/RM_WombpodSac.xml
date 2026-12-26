@@ -14,7 +14,7 @@
     <thingClass>ThingWithComps</thingClass>
     <tickerType>Normal</tickerType>   <!-- CompHatcher hatches in CompTick only (Core EggFertBase is Normal); ResourceBase leaves Never -->
     <graphicData>
-      <texPath>Things/Plant/RM_Wombpod/RM_Wombpod</texPath>
+      <texPath>Things/Item/RM_WombpodSac/RM_WombpodSac</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.6, 0.6)</drawSize>
     </graphicData>

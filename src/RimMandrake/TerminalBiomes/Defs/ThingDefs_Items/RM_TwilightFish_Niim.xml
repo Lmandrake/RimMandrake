@@ -37,16 +37,6 @@
   as `Patches/BiomeFishTypes_TwilightDeep.xml`, held via `DEPLOY_HOLD.txt`
   exactly as the doc's own build sketch (§5.2) names it.
 
-  Placeholder art: per the commission's own §0 exception, niim is the ONE
-  entry allowed to look like a fish (the Naboo scalefish precedent) — but
-  the PLACEHOLDER still follows the general "no fish silhouette in
-  placeholder art" convention (the general rule names no exception for
-  niim specifically), so this reuses a non-fish sprite already in this
-  mod's own Textures/ until real art lands. The 7 new species below follow
-  the same placeholder convention as every other water's items file: a
-  non-fish sprite physically present in this mod's own Textures/, distinct
-  within this table (including niim's own `BloddleA`) per §0's "Art" law.
-
   Register stats per the commission's own §0 envelope table (floater 0.10/3/
   0.2/1d; crustacean 0.20/7/0.6/3d; cucumber 0.20/5/0.5/4d; squid 0.25/6/
   0.4/1.5d; jellyfish 0.08/4/0.3/1d + FoodPoisonChanceFixedHuman 0.05;
@@ -228,7 +218,7 @@
     <label>lamp-black</label>
     <description>Thick, lightfast ink pressed from a kellu's own sac — black as the Grey, and the only black the Compact trusts for a chart that has to survive salt water and a decade in a tube. Dye-houses on the surface pay for it sight unseen; the deep's own dock kitchens will not touch a squid that hasn't already given its ink up.</description>
     <graphicData>
-      <texPath>Things/Plants/AB_CrystalHorn/AB_CrystalHornA</texPath>
+      <texPath>Things/Item/RM_LampBlack/RM_LampBlack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <thingCategories>

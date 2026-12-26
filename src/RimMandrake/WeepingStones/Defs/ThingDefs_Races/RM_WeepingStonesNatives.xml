@@ -13,16 +13,7 @@
   (RM_StockedPoolFauna.xml, this same mod) and is wired into the biome's
   wildAnimals and fishTypes by WEEPINGSTONES_MURRIN_CATCH_WIRING_1.
 
-  Placeholder art only (marked, not a considered choice — same precedent as
-  RM_StockedPoolFauna.xml): every row below reuses a vanilla Core body
-  texture retinted, chosen for silhouette fit, not for the pun. Real art
-  rides the art queue as of this wave
-  (infrastructure/artpipe/pending/weepingstones2_<name>_{south,east,north}.json
-  for fauna, bare `weepingstones2_<name>.json` for flora — filed after a
-  done/_artsrc/registry sweep found nothing existing for any of these 19
-  names 2026-09-24).
-
-  Sound cues and vanilla texPaths below are all MEASURED against the
+  Sound cues below are all MEASURED against the
   installed game's Data/Core (and Data/Odyssey for Alligator), not guessed:
   Pawn_Rodent_*, Pawn_Spelopede_*, Pawn_Iguana_*, Pawn_Muffalo_*,
   Pawn_Warg_*, Pawn_Pinniped_* (Alligator's own, despite the group file's
@@ -146,7 +137,7 @@
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Squirrel/Dessicated_Squirrel</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sillik/Dessicated_RM_Sillik</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -156,7 +147,7 @@
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Squirrel/Dessicated_Squirrel</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sillik/Dessicated_RM_Sillik</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -166,7 +157,7 @@
           <drawSize>0.7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Squirrel/Dessicated_Squirrel</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sillik/Dessicated_RM_Sillik</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -535,7 +526,7 @@
           <drawSize>2.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tirbak/Dessicated_RM_Tirbak</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -545,7 +536,7 @@
           <drawSize>2.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tirbak/Dessicated_RM_Tirbak</texPath>
           <drawSize>2.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -555,7 +546,7 @@
           <drawSize>2.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tirbak/Dessicated_RM_Tirbak</texPath>
           <drawSize>2.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -657,7 +648,7 @@
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RM_Burrak/Dessicated_RM_Burrak</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -667,7 +658,7 @@
           <drawSize>1.7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RM_Burrak/Dessicated_RM_Burrak</texPath>
           <drawSize>1.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -677,7 +668,7 @@
           <drawSize>1.9</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <texPath>Things/Pawn/Animal/RM_Burrak/Dessicated_RM_Burrak</texPath>
           <drawSize>1.9</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -782,7 +773,7 @@
           <color>(150, 130, 100)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alligator/Dessicated_Alligator</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vhakk/Dessicated_RM_Vhakk</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -793,7 +784,7 @@
           <color>(150, 130, 100)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alligator/Dessicated_Alligator</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vhakk/Dessicated_RM_Vhakk</texPath>
           <drawSize>1.675</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -804,7 +795,7 @@
           <color>(150, 130, 100)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alligator/Dessicated_Alligator</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vhakk/Dessicated_RM_Vhakk</texPath>
           <drawSize>1.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -897,7 +888,7 @@
           <color>(215, 200, 175)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vellak/Dessicated_RM_Vellak</texPath>
           <drawSize>1.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -908,7 +899,7 @@
           <color>(215, 200, 175)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vellak/Dessicated_RM_Vellak</texPath>
           <drawSize>1.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -919,7 +910,7 @@
           <color>(215, 200, 175)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vellak/Dessicated_RM_Vellak</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1039,7 +1030,7 @@
           <color>(120,115,110)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Kirruk/Dessicated_RM_Kirruk</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1050,7 +1041,7 @@
           <color>(120,115,109)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Kirruk/Dessicated_RM_Kirruk</texPath>
           <drawSize>0.775</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1061,7 +1052,7 @@
           <color>(120,115,108)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Kirruk/Dessicated_RM_Kirruk</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>

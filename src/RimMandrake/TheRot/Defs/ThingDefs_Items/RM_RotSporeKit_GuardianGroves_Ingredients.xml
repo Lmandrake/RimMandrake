@@ -31,9 +31,6 @@
     MarketValue-per-unit but nonzero, matching card 1/M6's "keep yields low,
     darned hard to obtain" ruling — the plant's own harvestYield (3) is the
     real scarcity lever, this is just "don't let it stack into a warehouse".
-
-    Placeholder texPaths only, reused from already-shipped RotSporeKit item
-    art. Owed to the art pipeline: bespoke sprites for all three.
   -->
 
   <ThingDef ParentName="ResourceBase">
@@ -41,7 +38,7 @@
     <label>orlath cap flesh</label>
     <description>Freshly cut flesh from an ageless cap, still faintly warm. It has to reach a brewing vessel fast, or it's worthless.</description>
     <graphicData>
-      <texPath>RotSporeKit/Things/Item/MushroomLog/MushroomlLog_a</texPath>
+      <texPath>Things/Item/RM_LiveIngredient_AgelessCap/RM_LiveIngredient_AgelessCap</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>
@@ -127,7 +124,7 @@
     <label>lussa crown cap</label>
     <description>A whole cap cut from a euphoric crown, still faintly luminous. It has to reach a brewing vessel fast, or it's worthless.</description>
     <graphicData>
-      <texPath>RotSporeKit/Things/Item/ThrumbungusShroom/ThrumbungusShroom</texPath>
+      <texPath>Things/Item/RM_LiveIngredient_EuphoricCrown/RM_LiveIngredient_EuphoricCrown</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>10</stackLimit>

@@ -134,7 +134,7 @@
           <drawSize>1.2</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thermadon/Dessicated_RM_Thermadon</texPath>
           <drawSize>1.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -144,7 +144,7 @@
           <drawSize>2</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thermadon/Dessicated_RM_Thermadon</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -158,7 +158,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thermadon/Dessicated_RM_Thermadon</texPath>
           <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
       </li>

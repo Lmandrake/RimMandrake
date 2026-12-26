@@ -3,7 +3,6 @@
   STILLSAND_RETURN_REMAINDER_1 spec 4: the duumma's prize, "drink you can carry" (stillsand_roster_fillout_2026-09-27.md
   §duumma). A fresh duumma butchers into three of these (RM_Stillsand_Fillout.xml).
   Under Dubs Bad Hygiene a thirsty pawn seeks it (WaterExt, the egg's figure). Not a solar-still feed: it already is water.
-  PLACEHOLDER ART: CreatureBehaviors' RM_DrainedFluids blob, tinted pale.
 -->
 <Defs>
   <ThingDef ParentName="ResourceBase">
@@ -11,9 +10,9 @@
     <label>duumma water sac</label>
     <description>A tough bladder cut from a duumma, still sloshing with the water it was ferrying between buried pockets. Six litres, a little warm and faintly earthy. Drink it or sell it.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/RM_DrainedFluids/RM_DrainedFluids</texPath>
+      <texPath>Things/Item/RM_DuummaWaterSac/RM_DuummaWaterSac</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(185,200,190)</color>
+      <color>(255,255,255)</color>
       <drawSize>0.95</drawSize>
     </graphicData>
     <stackLimit>10</stackLimit>

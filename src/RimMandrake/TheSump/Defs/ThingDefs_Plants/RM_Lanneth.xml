@@ -64,7 +64,7 @@
     <label>lanneth pods</label>
     <description>Amber wax pods picked from a lanneth: sticky, sweet and faintly smoky. Edible raw at the usual penalty; better seared over a fire, where the wax skin blisters and the inside turns to syrup.</description>
     <graphicData>
-      <texPath>Things/Plant/RM_Lanneth/RM_Lanneth</texPath>
+      <texPath>Things/Item/RM_RawLanneth/RM_RawLanneth</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

@@ -122,7 +122,7 @@
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alpaca/Dessicated_Alpaca</texPath>
+          <texPath>Things/Pawn/Animal/RM_Brogg/Dessicated_RM_Brogg</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -133,7 +133,7 @@
           <drawSize>2.25</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alpaca/Dessicated_Alpaca</texPath>
+          <texPath>Things/Pawn/Animal/RM_Brogg/Dessicated_RM_Brogg</texPath>
           <drawSize>2.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -148,7 +148,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Alpaca/Dessicated_Alpaca</texPath>
+          <texPath>Things/Pawn/Animal/RM_Brogg/Dessicated_RM_Brogg</texPath>
           <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
       </li>

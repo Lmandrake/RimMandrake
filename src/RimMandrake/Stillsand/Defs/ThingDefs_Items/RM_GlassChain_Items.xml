@@ -139,9 +139,9 @@
     <description>Water-clear glass melted from fine sand, with no bubbles and no streaks in it. A lens bench grinds it into precision optics.</description>
     <graphicData>
       <!-- no job of its own: the sun-glass icon, cooled to a clear blue-white -->
-      <texPath>Things/Item/Resource/RM_SunGlass</texPath>
+      <texPath>Things/Item/RM_LensGlass/RM_LensGlass</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(215,235,255)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <soundInteract>Stone_Drop</soundInteract>
     <soundDrop>Stone_Drop</soundDrop>

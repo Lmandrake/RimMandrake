@@ -146,7 +146,7 @@
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dryad_Gaumaker/Dessicated_DryadGaumaker</texPath>
+          <texPath>Things/Pawn/Animal/RM_Rhossak/Dessicated_RM_Rhossak</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>

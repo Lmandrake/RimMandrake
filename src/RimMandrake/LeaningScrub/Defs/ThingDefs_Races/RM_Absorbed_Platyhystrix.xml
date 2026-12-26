@@ -187,7 +187,7 @@ A temnospondyl amphibian with a distinctive sail along its back, similar to syna
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Platyhystrix/Dessicated_RM_Platyhystrix</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -201,7 +201,7 @@ A temnospondyl amphibian with a distinctive sail along its back, similar to syna
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Platyhystrix/Dessicated_RM_Platyhystrix</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -215,7 +215,7 @@ A temnospondyl amphibian with a distinctive sail along its back, similar to syna
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Platyhystrix/Dessicated_RM_Platyhystrix</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

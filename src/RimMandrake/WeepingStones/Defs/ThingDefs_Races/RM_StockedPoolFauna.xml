@@ -19,15 +19,6 @@
   manhunter chances (a handling accident can turn ugly) and flavor tools,
   never as a hunting-AI predator that stalks the truce line — violence here
   lives in the HANDLING, per the spec's own law.
-
-  Placeholder art only (marked, not a considered choice — precedent:
-  RM_Gelatid, src/RimMandrake/GelatinousSlime/Defs/ThingDefs_Races/Gelatid.xml):
-  the four fish rows reuse vanilla Cobra's Snake body/texture retinted; the
-  three beast rows reuse vanilla Tortoise's TurtleLike body/texture
-  retinted. Real art for all eight rides the art queue as of this wave
-  (infrastructure/artpipe/pending/weepingstones_<species>_{south,east,north}.json,
-  filed 2026-09-24 after a done/_artsrc/registry sweep found nothing
-  existing for any of the eight names).
 -->
 <Defs>
 
@@ -111,7 +102,7 @@
           <color>(150, 140, 110)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Murrin/Dessicated_RM_Murrin</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -122,7 +113,7 @@
           <color>(150, 140, 110)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Murrin/Dessicated_RM_Murrin</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -133,7 +124,7 @@
           <color>(150, 140, 110)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Murrin/Dessicated_RM_Murrin</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -361,7 +352,7 @@
           <drawSize>0.35</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Karrek/Dessicated_RM_Karrek</texPath>
           <drawSize>0.35</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -371,7 +362,7 @@
           <drawSize>0.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Karrek/Dessicated_RM_Karrek</texPath>
           <drawSize>0.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -381,7 +372,7 @@
           <drawSize>0.45</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Karrek/Dessicated_RM_Karrek</texPath>
           <drawSize>0.45</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -484,7 +475,7 @@
           <color>(190, 195, 170)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vizhik/Dessicated_RM_Vizhik</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -495,7 +486,7 @@
           <color>(190, 195, 170)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vizhik/Dessicated_RM_Vizhik</texPath>
           <drawSize>0.575</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -506,7 +497,7 @@
           <color>(190, 195, 170)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Vizhik/Dessicated_RM_Vizhik</texPath>
           <drawSize>0.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>

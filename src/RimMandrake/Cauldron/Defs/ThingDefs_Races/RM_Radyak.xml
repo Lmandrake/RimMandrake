@@ -152,7 +152,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Yak/Dessicated_YakMale</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/Dessicated_RM_Radyak</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -174,11 +174,11 @@
           </shadowData>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Yak/Dessicated_YakMale</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/Dessicated_RM_Radyak</texPath>
           <drawSize>2.25</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Yak/Dessicated_YakFemale</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/Dessicated_RM_Radyak</texPath>
           <drawSize>2</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
@@ -200,19 +200,18 @@
           </shadowData>
         </femaleGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Yak/Dessicated_YakMale</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/Dessicated_RM_Radyak</texPath>
           <drawSize>3</drawSize>
         </dessicatedBodyGraphicData>
         <femaleDessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Yak/Dessicated_YakFemale</texPath>
+          <texPath>Things/Pawn/Animal/RM_Radyak/Dessicated_RM_Radyak</texPath>
           <drawSize>2.75</drawSize>
         </femaleDessicatedBodyGraphicData>
       </li>
     </lifeStages>
   </PawnKindDef>
 
-  <!-- The crystal the ossrith sheds. Placeholder art: vanilla uranium tinted crystal-green
-       (no ossrith-crystal render exists yet; art owed with the creature's). -->
+  <!-- The crystal the ossrith sheds. -->
   <ThingDef ParentName="ResourceBase">
     <defName>RM_OssrithCrystal</defName>
     <label>ossrith crystal</label>

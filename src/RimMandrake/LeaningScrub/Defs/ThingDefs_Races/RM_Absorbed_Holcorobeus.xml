@@ -172,7 +172,7 @@ A large extinct rhinoceros beetle that has a brilliant purple hue. Primitive, bu
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Holcorobeus/Dessicated_RM_Holcorobeus</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -186,7 +186,7 @@ A large extinct rhinoceros beetle that has a brilliant purple hue. Primitive, bu
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Holcorobeus/Dessicated_RM_Holcorobeus</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -200,7 +200,7 @@ A large extinct rhinoceros beetle that has a brilliant purple hue. Primitive, bu
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Megaspider/Dessicated_Megaspider</texPath>
+          <texPath>Things/Pawn/Animal/RM_Holcorobeus/Dessicated_RM_Holcorobeus</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

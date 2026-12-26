@@ -159,7 +159,6 @@ Not wired into any biome by this file - see the item for the wiring/dedup step.
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Dessicated_Maguana</texPath>
-          <color>(100,60,70)</color>
           <drawSize>2.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -174,7 +173,6 @@ Not wired into any biome by this file - see the item for the wiring/dedup step.
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Dessicated_Maguana</texPath>
-          <color>(100,60,70)</color>
           <drawSize>2.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -189,7 +187,6 @@ Not wired into any biome by this file - see the item for the wiring/dedup step.
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
           <texPath>swanimals/BiomesTeam/BMT_Caverns/Things/Animal/Maguana/Dessicated_Maguana</texPath>
-          <color>(100,60,70)</color>
           <drawSize>2.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>

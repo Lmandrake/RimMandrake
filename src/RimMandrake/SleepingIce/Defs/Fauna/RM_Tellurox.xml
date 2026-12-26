@@ -168,7 +168,7 @@
           <drawSize>1.3</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tellurox/Dessicated_RM_Tellurox</texPath>
           <drawSize>1.3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -179,7 +179,7 @@
           <drawSize>2.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tellurox/Dessicated_RM_Tellurox</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -194,7 +194,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Tellurox/Dessicated_RM_Tellurox</texPath>
           <drawSize>2.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>

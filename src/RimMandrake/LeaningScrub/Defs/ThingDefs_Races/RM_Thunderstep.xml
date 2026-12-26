@@ -138,7 +138,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cow/Dessicated_Bull</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thunderstep/Dessicated_RM_Thunderstep</texPath>
           <drawSize>2.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -152,7 +152,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cow/Dessicated_Bull</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thunderstep/Dessicated_RM_Thunderstep</texPath>
           <drawSize>4.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -166,7 +166,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cow/Dessicated_Bull</texPath>
+          <texPath>Things/Pawn/Animal/RM_Thunderstep/Dessicated_RM_Thunderstep</texPath>
           <drawSize>8.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

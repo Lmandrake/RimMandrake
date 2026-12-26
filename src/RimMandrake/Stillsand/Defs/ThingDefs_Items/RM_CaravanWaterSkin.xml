@@ -3,7 +3,6 @@
   STILLSAND_DUNE_GALE_LIVE_1 spec 2: the mummified caravan's water skins, "its most valuable thing" (the
   RM_DuneGale emergence row mummifiedCaravan, Defs/WeatherDefs/RM_DuneGale.xml). Sealed leather, so the water
   outlived the riders. Under Dubs Bad Hygiene a thirsty pawn seeks it.
-  PLACEHOLDER ART: CreatureBehaviors' RM_DrainedFluids blob, tinted leather-brown (no water-skin sprite exists yet).
 -->
 <Defs>
   <ThingDef ParentName="ResourceBase">
@@ -11,9 +10,9 @@
     <label>caravan water skin</label>
     <description>A sealed leather water skin from a caravan the dunes swallowed. The riders dried to leather around it; the skin kept its water. Eight litres, stale and tasting of hide, worth more in the Stillsand than anything else the caravan carried. Drink it or sell it.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/RM_DrainedFluids/RM_DrainedFluids</texPath>
+      <texPath>Things/Item/RM_CaravanWaterSkin/RM_CaravanWaterSkin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(150,110,75)</color>
+      <color>(255,255,255)</color>
       <drawSize>0.95</drawSize>
     </graphicData>
     <stackLimit>10</stackLimit>

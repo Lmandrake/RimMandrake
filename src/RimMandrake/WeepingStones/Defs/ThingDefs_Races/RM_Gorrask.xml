@@ -30,12 +30,6 @@
   so the def loads, tests and is huntable/tamable-checkable now; true
   landform-scale occupation is a follow-on mechanics item, not silently
   dropped.
-
-  Placeholder art: reuses vanilla Tortoise body/texture retinted huge, same
-  precedent as RM_StockedPoolFauna.xml's beast rows. Real art job filed
-  this wave (infrastructure/artpipe/pending/weepingstones2_gorrask_{south,
-  east,north}.json) after a done/_artsrc/registry sweep found nothing
-  existing for "gorrask" 2026-09-24.
 -->
 <Defs>
 
@@ -135,7 +129,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrask/Dessicated_RM_Gorrask</texPath>
           <drawSize>3.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -150,7 +144,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrask/Dessicated_RM_Gorrask</texPath>
           <drawSize>4.25</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -165,7 +159,7 @@
           </shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorrask/Dessicated_RM_Gorrask</texPath>
           <drawSize>5.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

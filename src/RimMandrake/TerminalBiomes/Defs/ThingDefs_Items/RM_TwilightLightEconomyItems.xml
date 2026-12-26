@@ -25,16 +25,6 @@
                       material. Does not rot on its own (it is not lit or
                       used until clipped to a chain, unlike the bladder).
 
-  PLACEHOLDER ART: RM_LampBladder/RM_NoothelmBulb reuse Things/Mote/BeamGlow
-  (small, tinted) — both are "a piece of living light you can hold." The
-  chain reuses this mod's own existing item icon (RM_ElderUnknownWeapon,
-  Textures/Things/Item/RM_GreySea/ — a real, confirmed-present file), since
-  no chain/link art exists anywhere in this repo yet.
-  validate_patch.py, pointed at the real 629-mod install and Data folders,
-  confirms RM_ElderUnknownWeapon as a real local file;
-  Things/Mote/BeamGlow is vanilla, packed in an AssetBundle and so
-  unverifiable by that scanner either way (WARN, not ERROR — same as every
-  other vanilla-texture reuse in this pass).
   ============================================================================
 -->
 <Defs>
@@ -47,12 +37,12 @@
     <label>tether-chain</label>
     <description>An alloy-and-bladder chain, the Compact's own showcase work: light enough to haul one-handed, strong enough to hold a cage or a lamp against the current. Nothing in the constellation moves without one clipped to it, and the Compact sells them one or two at a time.</description>
     <graphicData>
-      <texPath>Things/Item/RM_GreySea/RM_ElderUnknownWeapon</texPath>
+      <texPath>Things/Item/RM_TetherChain/RM_TetherChain</texPath>
       <!-- Graphic_Single: the borrowed icon is ONE png, not a folder. Graphic_StackCount
            here logged "Collection cannot init: No textures found at path
            Things/Item/RM_GreySea/RM_ElderUnknownWeapon" and drew nothing. -->
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(70,74,80)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <soundInteract>Standard_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

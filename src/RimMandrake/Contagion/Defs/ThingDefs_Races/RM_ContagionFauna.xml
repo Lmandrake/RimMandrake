@@ -131,7 +131,7 @@
           <drawSize>0.7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_BloodyMess/Dessicated_RM_BloodyMess</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -142,7 +142,7 @@
           <drawSize>0.9</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_BloodyMess/Dessicated_RM_BloodyMess</texPath>
           <drawSize>0.9</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -153,7 +153,7 @@
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Dromedary/Dessicated_Dromedary</texPath>
+          <texPath>Things/Pawn/Animal/RM_BloodyMess/Dessicated_RM_BloodyMess</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -243,7 +243,7 @@
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gawpsack/Dessicated_RM_Gawpsack</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -254,7 +254,7 @@
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gawpsack/Dessicated_RM_Gawpsack</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -265,7 +265,7 @@
           <drawSize>0.7</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Chicken/Dessicated_Chicken</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gawpsack/Dessicated_RM_Gawpsack</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -465,7 +465,7 @@
           <drawSize>0.4</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scorchpod/Dessicated_RM_Scorchpod</texPath>
           <drawSize>0.4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -476,7 +476,7 @@
           <drawSize>0.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scorchpod/Dessicated_RM_Scorchpod</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -487,7 +487,7 @@
           <drawSize>0.55</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scorchpod/Dessicated_RM_Scorchpod</texPath>
           <drawSize>0.55</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -585,7 +585,7 @@
           <drawSize>0.65</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Monkey/Dessicated_Monkey</texPath>
+          <texPath>Things/Pawn/Animal/RM_Bloodlurk/Dessicated_RM_Bloodlurk</texPath>
           <drawSize>0.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -596,7 +596,7 @@
           <drawSize>0.78</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Monkey/Dessicated_Monkey</texPath>
+          <texPath>Things/Pawn/Animal/RM_Bloodlurk/Dessicated_RM_Bloodlurk</texPath>
           <drawSize>0.78</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -607,7 +607,7 @@
           <drawSize>0.85</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Monkey/Dessicated_Monkey</texPath>
+          <texPath>Things/Pawn/Animal/RM_Bloodlurk/Dessicated_RM_Bloodlurk</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -795,7 +795,7 @@
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sparkleech/Dessicated_RM_Sparkleech</texPath>
           <drawSize>0.35</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -807,7 +807,7 @@
           <color>(254,254,254)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sparkleech/Dessicated_RM_Sparkleech</texPath>
           <drawSize>0.45</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -819,7 +819,7 @@
           <color>(253,253,253)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Cobra/Dessicated_Cobra</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sparkleech/Dessicated_RM_Sparkleech</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -898,7 +898,7 @@
           <drawSize>0.2</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_SparkleechGrub/Dessicated_RM_SparkleechGrub</texPath>
           <drawSize>0.2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -909,7 +909,7 @@
           <drawSize>0.28</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_SparkleechGrub/Dessicated_RM_SparkleechGrub</texPath>
           <drawSize>0.28</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -920,7 +920,7 @@
           <drawSize>0.32</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_SparkleechGrub/Dessicated_RM_SparkleechGrub</texPath>
           <drawSize>0.32</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1003,7 +1003,7 @@
           <drawSize>0.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scaldhide/Dessicated_RM_Scaldhide</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1014,7 +1014,7 @@
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scaldhide/Dessicated_RM_Scaldhide</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1025,7 +1025,7 @@
           <drawSize>1.15</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Tortoise/Dessicated_Tortoise</texPath>
+          <texPath>Things/Pawn/Animal/RM_Scaldhide/Dessicated_RM_Scaldhide</texPath>
           <drawSize>1.15</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1217,7 +1217,7 @@
           <drawSize>0.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gnashling/Dessicated_RM_Gnashling</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1228,7 +1228,7 @@
           <drawSize>0.91</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gnashling/Dessicated_RM_Gnashling</texPath>
           <drawSize>0.91</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1239,7 +1239,7 @@
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gnashling/Dessicated_RM_Gnashling</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1641,7 +1641,7 @@
           <drawSize>0.62</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fleshsop/Dessicated_RM_Fleshsop</texPath>
           <drawSize>0.62</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1652,7 +1652,7 @@
           <drawSize>0.74</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fleshsop/Dessicated_RM_Fleshsop</texPath>
           <drawSize>0.74</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1663,7 +1663,7 @@
           <drawSize>0.85</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Rat/Dessicated_Rat</texPath>
+          <texPath>Things/Pawn/Animal/RM_Fleshsop/Dessicated_RM_Fleshsop</texPath>
           <drawSize>0.85</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1741,7 +1741,7 @@
           <color>(255,255,255)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skinflap/Dessicated_RM_Skinflap</texPath>
           <drawSize>0.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1753,7 +1753,7 @@
           <color>(254,254,254)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skinflap/Dessicated_RM_Skinflap</texPath>
           <drawSize>0.65</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1765,7 +1765,7 @@
           <color>(253,253,253)</color>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Skinflap/Dessicated_RM_Skinflap</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1829,7 +1829,7 @@
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorekite/Dessicated_RM_Gorekite</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1840,7 +1840,7 @@
           <drawSize>1.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorekite/Dessicated_RM_Gorekite</texPath>
           <drawSize>1.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1851,7 +1851,7 @@
           <drawSize>2.3</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Gorekite/Dessicated_RM_Gorekite</texPath>
           <drawSize>2.3</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -1994,7 +1994,7 @@
           <drawSize>0.55</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Crispling/Dessicated_RM_Crispling</texPath>
           <drawSize>0.55</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -2005,7 +2005,7 @@
           <drawSize>0.75</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Crispling/Dessicated_RM_Crispling</texPath>
           <drawSize>0.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -2016,7 +2016,7 @@
           <drawSize>0.95</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Crispling/Dessicated_RM_Crispling</texPath>
           <drawSize>0.95</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -2077,7 +2077,7 @@
           <drawSize>0.6</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sloshbelly/Dessicated_RM_Sloshbelly</texPath>
           <drawSize>0.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -2088,7 +2088,7 @@
           <drawSize>0.8</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sloshbelly/Dessicated_RM_Sloshbelly</texPath>
           <drawSize>0.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -2099,7 +2099,7 @@
           <drawSize>1.0</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Muffalo/Dessicated_Muffalo</texPath>
+          <texPath>Things/Pawn/Animal/RM_Sloshbelly/Dessicated_RM_Sloshbelly</texPath>
           <drawSize>1.0</drawSize>
         </dessicatedBodyGraphicData>
       </li>

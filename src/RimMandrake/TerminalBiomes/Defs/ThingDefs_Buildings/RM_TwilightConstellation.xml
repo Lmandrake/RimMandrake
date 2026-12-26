@@ -93,10 +93,10 @@
     <label>cube cage</label>
     <description>A boxed frame of light alloy strung with waveglass panes, hung from a single tether-chain. Squarer and a little roomier than its sphere sibling, otherwise the same trade: an afternoon's haul instead of a season's regrowth.</description>
     <graphicData>
-      <texPath>Things/Building/Production/RM_GlowTank</texPath>
+      <texPath>Things/Item/RM_ConstellationCageCube/RM_ConstellationCageCube</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2.2,2.2)</drawSize>
-      <color>(190,180,220)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <building>
       <sowTag>RM_ConstellationCage</sowTag>

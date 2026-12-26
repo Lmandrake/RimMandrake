@@ -11,7 +11,7 @@
     <label>red sap</label>
     <description>Thick red sap harvested from a sapblister's weeping skin. Not food -- it keeps insects at bay and seals a wound.</description>
     <graphicData>
-      <texPath>Things/Plant/RM_Sapblister/RM_Sapblister</texPath>
+      <texPath>Things/Item/RM_RedSap/RM_RedSap</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.6, 0.6)</drawSize>
     </graphicData>

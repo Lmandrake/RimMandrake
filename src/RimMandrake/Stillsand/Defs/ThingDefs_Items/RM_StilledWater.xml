@@ -13,9 +13,9 @@
     <label>stilled water</label>
     <description>A stoppered flask of water, clean and faintly flat. One flask is one litre. Where Dubs Bad Hygiene is present, a still fills ordinary water bottles instead.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/RM_SunGlass</texPath>
+      <texPath>Things/Item/RM_StilledWater/RM_StilledWater</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(190,215,225)</color>
+      <color>(255,255,255)</color>
     </graphicData>
     <stackLimit>25</stackLimit>
     <statBases>

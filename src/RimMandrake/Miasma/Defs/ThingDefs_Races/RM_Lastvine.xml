@@ -141,7 +141,7 @@
           <drawSize>1.5</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Mantrap/Dessicated_RM_Mantrap</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -151,7 +151,7 @@
           <drawSize>1.75</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Mantrap/Dessicated_RM_Mantrap</texPath>
           <drawSize>1.75</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -161,7 +161,7 @@
           <drawSize>2</drawSize>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Mantrap/Dessicated_RM_Mantrap</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>

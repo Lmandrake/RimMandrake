@@ -117,8 +117,8 @@
     <drawGUIOverlay>true</drawGUIOverlay>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
-      <texPath>Things/Item/Resource/RM_FE_ScorchFruit</texPath>
-      <color>(150, 70, 40)</color>
+      <texPath>Things/Item/RM_FE_ScorchFruitYield/RM_FE_ScorchFruitYield</texPath>
+      <color>(255,255,255)</color>
     </graphicData>
     <healthAffectsPrice>false</healthAffectsPrice>
     <ingestible>

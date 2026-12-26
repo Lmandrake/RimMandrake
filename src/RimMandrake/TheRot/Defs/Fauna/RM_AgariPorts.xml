@@ -160,7 +160,7 @@
           <shadowData><volume>(0.4, 0.3, 0.3)</volume><offset>(0,0,-0.2)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripawn/Dessicated_RM_Agaripawn</texPath>
           <drawSize>0.7</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -171,7 +171,7 @@
           <shadowData><volume>(0.6, 0.45, 0.45)</volume><offset>(0,0,-0.25)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripawn/Dessicated_RM_Agaripawn</texPath>
           <drawSize>1.5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -182,7 +182,7 @@
           <shadowData><volume>(0.8, 0.6, 0.6)</volume><offset>(0,0,-0.3)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripawn/Dessicated_RM_Agaripawn</texPath>
           <drawSize>2</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -311,7 +311,7 @@
           <shadowData><volume>(0.4, 0.3, 0.3)</volume><offset>(0,0,-0.2)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Elephant/Dessicated_Elephant</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripod/Dessicated_RM_Agaripod</texPath>
           <drawSize>1.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -322,7 +322,7 @@
           <shadowData><volume>(0.6, 0.45, 0.45)</volume><offset>(0,0,-0.25)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Elephant/Dessicated_Elephant</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripod/Dessicated_RM_Agaripod</texPath>
           <drawSize>2.6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -333,7 +333,7 @@
           <shadowData><volume>(0.8, 0.6, 0.6)</volume><offset>(0,0,-0.3)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Elephant/Dessicated_Elephant</texPath>
+          <texPath>Things/Pawn/Animal/RM_Agaripod/Dessicated_RM_Agaripod</texPath>
           <drawSize>3.8</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -437,7 +437,7 @@
           <shadowData><volume>(0.30, 0.25, 0.20)</volume></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/RM_MycoidColossus/Dessicated_RM_MycoidColossus</texPath>
           <drawSize>4</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -448,7 +448,7 @@
           <shadowData><volume>(0.375, 0.375, 0.375)</volume></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/RM_MycoidColossus/Dessicated_RM_MycoidColossus</texPath>
           <drawSize>5</drawSize>
         </dessicatedBodyGraphicData>
       </li>
@@ -459,7 +459,7 @@
           <shadowData><volume>(0.5, 0.5, 0.4)</volume><offset>(0,0,-0.05)</offset></shadowData>
         </bodyGraphicData>
         <dessicatedBodyGraphicData>
-          <texPath>Things/Pawn/Animal/Thrumbo/Dessicated_Thrumbo</texPath>
+          <texPath>Things/Pawn/Animal/RM_MycoidColossus/Dessicated_RM_MycoidColossus</texPath>
           <drawSize>6</drawSize>
         </dessicatedBodyGraphicData>
       </li>
