@@ -521,8 +521,10 @@ def t_the_drop_line_names_the_refusal():
     cli(launch_argv("SOME_ITEM_TO_BUILD"))
     said = "WARNING: a\ndirect line X (mine): j\n  close it in one line: c\nPUBLISHED 38 (s)\nREMOTE: launch\nREFUSED: the pool is shut"
     HQ.drain(runner=lambda *a, **k: type("R", (), {"returncode": 2, "stdout": said, "stderr": ""})())
-    check("REFUSED: the pool is shut" in log_text() and not HQ.entries(),
-          "drop: the line in the Conductor log names the refusal, not the launch's first lines (%r)" % log_text()[-300:])
+    log = log_text()
+    check("QUEUED LAUNCH DROPPED" in log and "REFUSED: the pool is shut" in log
+          and "WARNING: a" not in log and "direct line X" not in log and not HQ.entries(),
+          "drop: the line in the Conductor log names the refusal, not the launch's first lines (%r)" % log[-300:])
 
 
 def _run(t):
