@@ -169,6 +169,9 @@ def t_a_dropped_windows_python_launch_is_retried_and_named():
 
     vsock_err = "<3>WSL (123) ERROR: UtilAcceptVsock:271: accept4 failed 110\n"
     ok_json = json.dumps({"numpy": True, "lxml": True, "PIL": True}) + "\n"
+    check(HF.PYTHON_TRIES == 3 and HF.PYTHON_RETRY_WAIT_S == 2,
+          "Windows python retry limits are PYTHON_TRIES=3 and PYTHON_RETRY_WAIT_S=2 (%r, %r)"
+          % (HF.PYTHON_TRIES, HF.PYTHON_RETRY_WAIT_S))
 
     # 1. Transient UtilAcceptVsock on try 1, clean JSON on try 2 -> recovered with empty unread and stdin=DEVNULL.
     f_retry, calls_retry, sleeps_retry = run_probe_with([
@@ -177,31 +180,73 @@ def t_a_dropped_windows_python_launch_is_retried_and_named():
     ])
     check(f_retry["python"] == {"numpy": True, "lxml": True, "PIL": True} and f_retry["unread"] == []
           and len(calls_retry) == 2 and all(kw.get("stdin") == subprocess.DEVNULL for _c, kw in calls_retry)
-          and len(sleeps_retry) == 1 and HF.lacks({"python": list(HF.PYTHON)}, f_retry, False) == [],
-          "transient UtilAcceptVsock drop retries with stdin=DEVNULL and recovers python map (%s, calls=%d)"
-          % (f_retry.get("python"), len(calls_retry)))
+          and sleeps_retry == [2] and HF.lacks({"python": list(HF.PYTHON)}, f_retry, False) == [],
+          "transient UtilAcceptVsock drop retries with stdin=DEVNULL and recovers python map (%s, calls=%d, sleeps=%s)"
+          % (f_retry.get("python"), len(calls_retry), sleeps_retry))
 
     # 2. Persistent UtilAcceptVsock on every try -> python stays None, unread names rc and stderr, never IndexError.
-    f_fail, calls_fail, _ = run_probe_with([
+    f_fail, calls_fail, sleeps_fail = run_probe_with([
         subprocess.CompletedProcess(["python.exe"], 1, "", vsock_err),
     ])
     unread_fail = " | ".join(f_fail["unread"])
-    check(f_fail["python"] is None and len(calls_fail) == getattr(HF, "PYTHON_TRIES", 3)
+    check(f_fail["python"] is None and len(calls_fail) == 3 and sleeps_fail == [2, 4]
           and "rc=1" in unread_fail and "UtilAcceptVsock" in unread_fail
           and "list index out of range" not in unread_fail
           and {w for _, _, w in HF.lacks({"python": list(HF.PYTHON)}, f_fail, False)} == {"could not look"},
-          "persistent drop leaves python unread with rc and stderr, never list index out of range (%s)" % unread_fail)
+          "persistent drop leaves python unread with rc and stderr, never list index out of range (%s, sleeps=%s)"
+          % (unread_fail, sleeps_fail))
 
-    # 3. Empty stdout even at rc=0 -> named cleanly, never list index out of range.
-    f_empty, _calls_empty, _ = run_probe_with([
+    # 3. Empty stdout even at rc=0 -> retries PYTHON_TRIES times and names cleanly, never list index out of range.
+    f_empty, calls_empty, sleeps_empty = run_probe_with([
         subprocess.CompletedProcess(["python.exe"], 0, "", ""),
     ])
     unread_empty = " | ".join(f_empty["unread"])
-    check(f_empty["python"] is None and "rc=0" in unread_empty and "empty output" in unread_empty
+    check(f_empty["python"] is None and len(calls_empty) == 3 and sleeps_empty == [2, 4]
+          and "rc=0" in unread_empty and "empty output" in unread_empty
           and "list index out of range" not in unread_empty,
-          "empty stdout at rc=0 names rc and empty output, never list index out of range (%s)" % unread_empty)
+          "empty stdout at rc=0 retries 3 times and names rc and empty output (%s, calls=%d)"
+          % (unread_empty, len(calls_empty)))
 
-    # 4. Stay-green normal case: first-try package map with one absent package makes one call and reports absent.
+    # 4. Invalid JSON stdout -> transient recovers on retry; persistent fails after 3 tries and names parse error.
+    f_bad_ok, calls_bad_ok, sleeps_bad_ok = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 0, "not-json\n", ""),
+        subprocess.CompletedProcess(["python.exe"], 0, ok_json, ""),
+    ])
+    check(f_bad_ok["python"] == {"numpy": True, "lxml": True, "PIL": True} and f_bad_ok["unread"] == []
+          and len(calls_bad_ok) == 2 and sleeps_bad_ok == [2],
+          "transient invalid JSON retries and recovers python map (%s, calls=%d, sleeps=%s)"
+          % (f_bad_ok.get("python"), len(calls_bad_ok), sleeps_bad_ok))
+
+    f_bad_fail, calls_bad_fail, sleeps_bad_fail = run_probe_with([
+        subprocess.CompletedProcess(["python.exe"], 0, "not-json\n", ""),
+    ])
+    unread_bad = " | ".join(f_bad_fail["unread"])
+    check(f_bad_fail["python"] is None and len(calls_bad_fail) == 3 and sleeps_bad_fail == [2, 4]
+          and "JSONDecodeError" in unread_bad and "list index out of range" not in unread_bad,
+          "persistent invalid JSON retries 3 times and names JSONDecodeError (%s, calls=%d)"
+          % (unread_bad, len(calls_bad_fail)))
+
+    # 5. Raised exception -> transient recovers on retry; persistent fails after 3 tries and names the exception.
+    f_exc_ok, calls_exc_ok, sleeps_exc_ok = run_probe_with([
+        OSError("exec failed"),
+        subprocess.CompletedProcess(["python.exe"], 0, ok_json, ""),
+    ])
+    check(f_exc_ok["python"] == {"numpy": True, "lxml": True, "PIL": True} and f_exc_ok["unread"] == []
+          and len(calls_exc_ok) == 2 and sleeps_exc_ok == [2],
+          "transient subprocess exception retries and recovers python map (%s, calls=%d, sleeps=%s)"
+          % (f_exc_ok.get("python"), len(calls_exc_ok), sleeps_exc_ok))
+
+    f_exc_fail, calls_exc_fail, sleeps_exc_fail = run_probe_with([
+        OSError("exec failed"),
+    ])
+    unread_exc = " | ".join(f_exc_fail["unread"])
+    check(f_exc_fail["python"] is None and len(calls_exc_fail) == 3 and sleeps_exc_fail == [2, 4]
+          and "OSError" in unread_exc and "exec failed" in unread_exc
+          and "list index out of range" not in unread_exc,
+          "persistent subprocess exception retries 3 times and names exception (%s, calls=%d)"
+          % (unread_exc, len(calls_exc_fail)))
+
+    # 6. Stay-green normal case: first-try package map with one absent package makes one call and reports absent.
     f_ok, calls_ok, sleeps_ok = run_probe_with([
         subprocess.CompletedProcess(["python.exe"], 0, json.dumps({"numpy": True, "lxml": False, "PIL": True}) + "\n", ""),
     ])
