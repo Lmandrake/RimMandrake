@@ -194,6 +194,64 @@ with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object
 check(len(split_jammed) == 3 and all(near(v, 8.0 + 0.7 + 3.5 * W) for v in split_jammed),
       f"local reading scales WSL CPU pressure and disk stall by os.cpu_count() (7), not Windows' 14 (got {split_jammed!r})")
 
+# the-disk-counts-only-beside-a-jam. Guardian, 2026-12-25 about 6:50 PM PST, line 22.5: Windows' deepest disk queue was
+# 0.9 and WSL's load average 7, and the stall of one waiting git or cp added 6 to 9 to a machine with seven idle CPUs.
+LINE = 22.5
+CALM = [(64.0, 2.3, 13.7), (62.0, 0.0, 13.4), (56.0, 0.0, 20.4)]     # busy percent, processor queue, io full avg60
+
+
+def text_of(busy, queue, dq, load1, io_full, cpus=18):
+    win = "%.2f %.2f %d" % (busy, queue, cpus) + ("" if dq is None else " %.2f" % dq)
+    return "%s\n%s\n%.2f %.2f %.2f 4/998 3434043\n%d\nsome avg10=0.00 avg60=0.00 avg300=0.27 total=1\nfull avg10=41.00 avg60=%.2f avg300=11.00 total=1\n" % (
+        M.WIN_MARK, win, load1, load1, load1, cpus, io_full)
+
+
+for busy, queue, stall in CALM:
+    got = M.parse(text_of(busy, queue, 0.9, 7.0, stall)).get("load1", 99.0)
+    check(near(got, busy / 100 * 18 + queue) and got < LINE,
+          "calm: %.0f%% busy, stall %.1f, disk queue 0.9, WSL load 7: the disk adds nothing (got %.2f)" % (busy, stall, got))
+worst = M.parse(text_of(64.0, 2.3, 0.9, 7.0, 20.4)).get("load1", 99.0)
+check(worst < LINE, "calm: the worst figure of each of the three readings together leaves Guardian open (got %.2f)" % worst)
+one_cp = M.parse(text_of(30.0, 0.0, 1.25, 2.0, 95.0)).get("load1", 99.0)
+check(one_cp < LINE, "calm: one copy that waits on the disk nearly all the time does not close an idle machine (got %.2f)" % one_cp)
+# the jam of 2026-12-12: closed on each evidence alone
+for dq in (16.0, 54.0):
+    got = M.parse(text_of(20.05, 0.0, dq, 7.0, 68.01)).get("load1", 0.0)
+    check(got >= LINE, "jam: 12:13 PM, 20%% busy, stall 68, disk queue %.0f closes the line (got %.2f)" % (dq, got))
+got = M.parse(text_of(20.05, 0.0, 0.9, 51.0 + 3.6, 68.01)).get("load1", 0.0)
+check(got >= LINE, "jam: 51 blocked tasks close the line even beside a short disk queue (got %.2f)" % got)
+got = M.parse(text_of(20.05, 0.0, None, 7.0, 68.01)).get("load1", 0.0)
+check(got >= LINE, "jam: a disk queue that could not be read is no calm disk: the stall counts (got %.2f)" % got)
+# tasks that run are not tasks that wait: a WSL load that the busy CPUs explain is no jam
+got = M.parse(text_of(90.0, 0.0, 0.9, 19.0, 12.0)).get("load1", 99.0)
+check(near(got, 16.2), "busy: a WSL load of 19 beside 16 busy CPUs is work, not blocked tasks (got %.2f)" % got)
+r_dq = M.parse(text_of(64.0, 2.3, 0.9, 7.0, 13.7))
+check(r_dq.get("disk_queue") == 0.9 and r_dq.get("cores") == 18, "the reading names the disk queue")
+
+
+def local_jam(dq, load1):
+    """The local reader on one sample: 20% busy, stall 68, this disk queue and this WSL load average."""
+    keep = os.getloadavg
+    os.getloadavg = lambda: (load1, load1, load1)
+    try:
+        with patch.object(M, "_wsl_wait_pct", return_value=PR.value(0.0)), patch.object(M.os, "cpu_count", return_value=18), \
+                patch.object(M, "_wsl_io_full_pct", return_value=PR.value(68.01)), tempfile.TemporaryDirectory() as jd:
+            pth = os.path.join(jd, "machine_load.json")
+            v = M.machine_loadavg(now=1000.0, read_windows=lambda: PR.value((20.05, 0.0, 18, dq)), path=pth)
+            with open(pth, encoding="utf-8") as fh:
+                return v[0], json.load(fh)
+    finally:
+        os.getloadavg = keep
+
+
+calm_v, calm_rec = local_jam(0.9, 7.0)
+check(near(calm_v, 0.2005 * 18) and calm_rec.get("disk_queue") == 0.9 and calm_rec.get("wsl_load1") == 7.0,
+      "local: a stall beside a calm disk adds nothing, and the cache keeps the evidence (got %.2f, %r)" % (calm_v, calm_rec))
+check(local_jam(16.0, 7.0)[0] >= LINE and local_jam(0.9, 55.0)[0] >= LINE,
+      "local: a deep disk queue, or many blocked tasks, closes the line")
+check("PhysicalDisk" in M.WIN_SCRIPT and "processor queue length" in M.WIN_SCRIPT,
+      "Windows' read takes the disk queue, and its processor queue filter does not take the disk's counter")
+
 # the local disk reader itself, on a faked file: which file, which line, which average
 opened = []
 

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_hand_queue.py",
+  "seconds": 3,
+  "inputs": [
+    "design/specs/2026-12-15-hand-launch-queue/boundary.md",
+    "src/RimMandrake/rimflow/hand_queue.py",
+    "src/RimMandrake/rimflow/detached_helper.py"
+  ],
+  "_why": "RIMMANDRAKE_THE_LOAD_READING_CLOSES_GUARDIAN_WHILE_IT_HAS: a queued launch that its host holds at the host's load line stays queued"
+}

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_machine_load_whole.py",
+  "seconds": 1,
+  "inputs": [
+    "design/specs/2026-11-29-machine-load-watch/boundary.md",
+    "src/RimMandrake/rimflow/machine_line.py"
+  ],
+  "_why": "RIMMANDRAKE_THE_LOAD_READING_CLOSES_GUARDIAN_WHILE_IT_HAS: a disk stall beside a calm disk adds nothing, and the jam of 2026-12-12 closes the line"
+}

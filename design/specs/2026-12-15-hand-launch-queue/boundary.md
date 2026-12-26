@@ -1,9 +1,9 @@
 # Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it
 
-Version 0.2.0.
+Version 0.3.0.
 
 Code: `src/RimMandrake/rimflow/hand_queue.py` (the queue and its drain), `src/RimMandrake/rimflow/detached_helper.py`
-(`capacity_queue`, `forget_queued`, `main`'s two refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
+(`capacity_queue`, `forget_queued`, `open_direct`, `main`'s three refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
 (`drain_hand_queue`, called by `main` before an applied tick). Tests: `src/RimMandrake/rimflow/selftest_hand_queue.py`.
 Line: `RIMMANDRAKE_ROUTER_DISPATCHER_FORM_ERROR_A_HAND_LAUNCH`.
 
@@ -15,11 +15,14 @@ had to retry each one by hand. The owner's order is to let the Router/Dispatcher
 ## The rule
 
 A hand launch (no `--by-program`) is refused for room when the work router's wait names, for some machine, a full
-Claude slot count or a load line, or when this machine's own hand load hold (`machine_line.hand_hold`) holds it. Such a
+Claude slot count or a load line, when this machine's own hand load hold (`machine_line.hand_hold`) holds it, or when
+the launcher of its `--host` machine holds it at that machine's load line (that launcher reads the load itself, after the
+router placed the launch). Such a
 launch is kept in the hand queue (`<dispatcher state>/hand_queue/`, one JSON entry and one brief file each) with its
 argv, its brief as given and the principal's environment (`RM_ROLE_UNIT`, `RIMFLOW_SEAT`, `AGENT_SEAT`,
 `RM_PICKED_ACCOUNT`), and the launch exits 3 with a `QUEUED:` line that names the entry. Nothing is written to the
-ledger: a direct line opens only when its launch starts.
+ledger: a direct line opens only when its launch starts. The one exception is a launch that its host then holds: its line
+is open by then, so the entry keeps the line (`line`), and each later try starts on that line and opens none.
 
 Each applied `list_dispatch.py tick --apply` (rm-list-dispatch.timer) first drains the queue: it runs each entry's
 launch again, oldest first. A start (exit 0) takes the entry out and writes one `QUEUED LAUNCH STARTED` line in the
@@ -64,6 +67,12 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   nothing; once it routes, the drain starts the launch with its queued brief and model, takes the entry out and
   writes one Conductor log line; a second drain starts nothing more. The replay runs with the launcher's principal
   environment, never the tick's own `RM_ROLE_UNIT`, so the Conductor's launch stays the Conductor's.
+- **a-hosts-own-load-hold-keeps-the-queued-launch.** A replay that the host's launcher holds at the host's load line stays
+  queued, and the later start uses the direct line (or the marked ticket) of the first try, with one ledger write in all.
+  Danger: at 2026-12-26T02:40:51Z the drain read Guardian's hold as a refusal that room does not end and dropped the launch.
+- **a-hand-launch-held-by-its-host-is-queued.** The same hold on the first try by hand queues the launch with its open
+  line; a start of the same job by hand uses that line. A host's refusal of another kind is not queued.
+- **the-drop-line-names-the-refusal.** The `QUEUED LAUNCH DROPPED` line holds the refusal, not the launch's first lines.
 - **first-come-first-served.** While the oldest entry waits, no later one is tried; with room they start oldest first.
 - **a-wait-for-one-machine-holds-only-its-own-line.** An entry pinned to a machine by `--host` that waits for room holds
   the later entries pinned to the same machine, and no other. An entry with no `--host` that waits holds each later

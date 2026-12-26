@@ -407,6 +407,124 @@ def t_the_list_tick_drains_first():
           "tick: a drain that raises is said and the lane tick goes on (%r)" % got)
 
 
+HOST_HELD = ("HELD: the load on Guardian (1.34 per CPU (load 24.06, 18 CPUs); averages 1 min 24.1, 5 min 21.0, 15 min 19.0) "
+             "is at or over its line of 22.5 (1.25 per core, list_dispatch.json machine_load_per_core), and a hand launch "
+             "waits while it is.\nNOTE: not queued: no dispatcher drains the hand queue on this machine")
+
+
+def _host_world(answers, opened):
+    """Stand-ins for a --host launch: the host's launcher answers with each of `answers` in turn (rc, text), and each
+    call that would write the direct line in the ledger is kept in `opened`. -> an undo function."""
+    import run_host
+    saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held, DH.router_claim_refusal)
+    saved_rh = (run_host.plan, run_host.read_facts, run_host.record, DH.write_record, DH._journal_detached_start)
+    real = DH._launch_on_host
+
+    def opener(argv):
+        opened.append(list(argv))
+        n = sum(1 for a in opened if a[1] == "open")
+        iid = argv[2] if argv[1] == "mark" else "OPENED_DIRECT_LINE" + ("_%d" % n if n > 1 else "")
+        return 0, "direct line %s (mine): the job\n  close it in one line: x\nPUBLISHED 384a39d (BENCH.jsonl)" % iid
+
+    def host(args, brief, env, runner, reader, extra=None):
+        rc, text = answers.pop(0)
+        if rc == 0:
+            W.starts.append(((None, args.item, brief), {}))
+            text = "DETACHED rm-detached-bench-x-1 started"
+        return real(args, brief, env, lambda *a, **k: type("R", (), {"returncode": rc, "stdout": text, "stderr": ""})(),
+                    lambda *a, **k: {"account": None}, extra=extra)
+    DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host = opener, (lambda: {"A_FILED_TICKET"}), host
+    DH.origin_gate = DH.item_held = DH.router_claim_refusal = lambda *a, **k: None
+    run_host.plan = lambda *a, **k: {"verdict": "REMOTE", "why": "launch on Guardian", "argv": ["ssh"]}
+    run_host.read_facts = lambda *a, **k: {}
+    run_host.record = lambda host_, item, unit, *a, **k: {"unit": unit, "item": item, "host": host_, "at": 1}
+    DH.write_record = lambda rec, *a, **k: None
+    DH._journal_detached_start = lambda *a, **k: None
+
+    def undo():
+        (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH._launch_on_host, DH.origin_gate, DH.item_held, DH.router_claim_refusal) = saved
+        (run_host.plan, run_host.read_facts, run_host.record, DH.write_record, DH._journal_detached_start) = saved_rh
+    return undo
+
+
+def _conductor(argv, env=None):
+    import principal
+    keep = principal.conductor_window
+    principal.conductor_window = lambda *a, **k: (True, "the stood-in Conductor window")
+    try:
+        return cli(argv, env)
+    finally:
+        principal.conductor_window = keep
+
+
+def t_a_hosts_own_load_hold_keeps_the_queued_launch():
+    """2026-12-26T02:40:51Z: the drain's second start opened its direct line, Guardian's own launcher then held it at
+    Guardian's load line with exit 2, and the drain dropped it as a refusal that room does not end."""
+    direct = ["launch", "--seat", "BENCH", "--direct", "Guardian draws art", "--brief", "draw", "--budget-usd", "0",
+              "--host", "Guardian"]
+
+    def drained(argv, env=None, **k):
+        i = next(n for n, a in enumerate(argv) if a.endswith("detached_helper.py"))
+        rc, out = _conductor(argv[i + 1:], {k2: v for k2, v in (env or {}).items() if k2.startswith("RM_HAND_QUEUE_")
+                                            and k2 != "RM_HAND_QUEUE_DIR"})
+        return type("R", (), {"returncode": rc, "stdout": out, "stderr": ""})()
+    for name, extra, line, writes in (("a new line", [], "OPENED_DIRECT_LINE", "open"),
+                                      ("a filed ticket", ["--item", "A_FILED_TICKET"], "A_FILED_TICKET", "mark")):
+        reset()
+        opened = []
+        undo = _host_world([(2, HOST_HELD), (2, HOST_HELD), (0, "")], opened)
+        try:
+            W.route_why = REAL_WAIT
+            _conductor(direct + extra)
+            W.route_why = None
+            out = HQ.drain(runner=drained)
+            check(len(HQ.entries()) == 1 and "DROPPED" not in log_text() and not W.starts and "HELD: the load on Guardian" in out,
+                  "host hold, %s: the entry waits for Guardian's room (%d entries, %r)" % (name, len(HQ.entries()), out[-300:]))
+            HQ.drain(runner=drained)
+            HQ.drain(runner=drained)
+        finally:
+            undo()
+        check([a[1] for a, k in W.starts] == [line] and not HQ.entries() and [a[1] for a in opened] == [writes],
+              "host hold, %s: the later start uses the line of the first try; the ledger is written once (%r, %r)"
+              % (name, [a[1] for a, k in W.starts], opened))
+
+
+def t_a_hand_launch_held_by_its_host_is_queued():
+    reset()
+    opened = []
+    undo = _host_world([(2, HOST_HELD)], opened)
+    try:
+        rc, text = _conductor(["launch", "--seat", "BENCH", "--direct", "Guardian draws art", "--brief", "draw", "--budget-usd",
+                               "0", "--host", "Guardian"])
+        q = HQ.entries()
+        check(rc == HQ.QUEUED_RC and len(q) == 1 and q[0].get("line") == "OPENED_DIRECT_LINE" and "QUEUED:" in text,
+              "host hold: the first try by hand is queued with its open line (rc %s, %r)" % (rc, q))
+        undo()
+        undo = _host_world([(0, "")], opened)
+        rc, text = _conductor(["launch", "--seat", "BENCH", "--direct", "Guardian draws art", "--brief", "draw", "--budget-usd",
+                               "0", "--host", "Guardian", "--despite-load", "now"])
+        check(rc == 0 and len(opened) == 1 and [a[1] for a, k in W.starts] == ["OPENED_DIRECT_LINE"] and not HQ.entries(),
+              "host hold: the same job started by hand uses the queued launch's line and takes its entry out (rc %s, %r, %r)"
+              % (rc, opened, HQ.entries()))
+        undo()
+        reset()
+        undo = _host_world([(2, "REFUSED: ONE LIVE RUN PER ITEM: rm-x is live")], opened)
+        rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", extra=["--host", "Guardian"]))
+        check(rc == 2 and not HQ.entries(), "host refusal of another kind is not queued (rc %s, %d)" % (rc, len(HQ.entries())))
+    finally:
+        undo()
+
+
+def t_the_drop_line_names_the_refusal():
+    reset()
+    W.route_why = REAL_WAIT
+    cli(launch_argv("SOME_ITEM_TO_BUILD"))
+    said = "WARNING: a\ndirect line X (mine): j\n  close it in one line: c\nPUBLISHED 38 (s)\nREMOTE: launch\nREFUSED: the pool is shut"
+    HQ.drain(runner=lambda *a, **k: type("R", (), {"returncode": 2, "stdout": said, "stderr": ""})())
+    check("REFUSED: the pool is shut" in log_text() and not HQ.entries(),
+          "drop: the line in the Conductor log names the refusal, not the launch's first lines (%r)" % log_text()[-300:])
+
+
 def _run(t):
     try:
         t()
@@ -432,6 +550,9 @@ def main():
     _run(t_a_relaunch_from_the_queue_adds_no_entry)
     _run(t_capacity_reading)
     _run(t_the_list_tick_drains_first)
+    _run(t_a_hosts_own_load_hold_keeps_the_queued_launch)
+    _run(t_a_hand_launch_held_by_its_host_is_queued)
+    _run(t_the_drop_line_names_the_refusal)
     print("selftest_hand_queue: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

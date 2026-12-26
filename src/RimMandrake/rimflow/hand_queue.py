@@ -190,10 +190,11 @@ def _take(eid):
     return e
 
 
-def put(argv, brief, item, direct, why, now=None, environ=None):
+def put(argv, brief, item, direct, why, now=None, environ=None, line=None):
     """Keep a refused hand launch. argv: the launch's own argv (from "launch" on); brief: its brief as given (before
     --said's block, which the replay adds again). One entry per item (or per direct line's text): a second launch of
-    a queued item replaces the argv and brief and keeps the first one's place. -> (entry, replaced, ahead)."""
+    a queued item replaces the argv and brief and keeps the first one's place. line: the direct line that this launch
+    opened before its machine had no room (line_of reads it); a replaced entry's line stays. -> (entry, replaced, ahead)."""
     now = time.time() if now is None else now
     environ = os.environ if environ is None else environ
     key = key_of(item, direct)
@@ -216,10 +217,25 @@ def put(argv, brief, item, direct, why, now=None, environ=None):
              "argv": _without_brief(list(argv)) + ["--brief-file", brief_file], "brief_file": brief_file,
              "env": {k: environ[k] for k in REPLAY_KEYS if environ.get(k)}, "why": why, "cwd": os.getcwd(),
              "tries": (old or {}).get("tries", 0), "last_try": (old or {}).get("last_try"),
-             "last_why": (old or {}).get("last_why")}
+             "last_why": (old or {}).get("last_why"), "line": line or (old or {}).get("line")}
         _write(e)
         ahead = sum(1 for x in entries() if (x["queued_at"], x["id"]) < (e["queued_at"], e["id"]))
     return e, bool(old), ahead
+
+
+def keep_line(eid, line):
+    """Keep on entry `eid` the direct line that its replay opened before its machine had no room."""
+    return _update(eid, line=line)
+
+
+def line_of(direct, item=None, eid=None):
+    """-> the direct line that an earlier try of this queued launch opened, or None: the entry `eid` when the drain runs
+    it, else the entry of the same one-line job (and the same --item, when one is given)."""
+    want = (direct or "").strip()
+    for e in entries():
+        if e["id"] == eid if eid else ((e.get("direct") or "").strip() == want and item in (None, e.get("item"), e.get("line"))):
+            return e.get("line")
+    return None
 
 
 def forget(item, direct=None):
@@ -231,7 +247,7 @@ def forget(item, direct=None):
         return gone
     with _Lock():
         for e in entries():
-            if e.get("key") in keys or (item and e.get("item") == item):
+            if e.get("key") in keys or (item and item in (e.get("item"), e.get("line"))):
                 _remove(e)
                 gone.append(e["id"])
     return gone
@@ -249,6 +265,18 @@ def _say(head, text, now):
 def _first_lines(out, n=3):
     lines = [ln.strip() for ln in (out or "").splitlines() if ln.strip()]
     return " | ".join(lines[:n]) or "no output"
+
+
+REFUSAL_LINE = re.compile(r"(?i)^(refused|held|still waiting|launch_failed|could not look|guiding prose: returned)\b")
+
+
+def _refusal_lines(out, n=3):
+    """-> the lines that say why a launch did not start: from its first refusal line on, or its last lines when none is
+    marked. The first lines of a direct launch only name the line it opened (2026-12-26T02:40:51Z: the drop line held no
+    word of the refusal). Pure."""
+    lines = [ln.strip() for ln in (out or "").splitlines() if ln.strip()]
+    at = next((i for i, ln in enumerate(lines) if REFUSAL_LINE.match(ln)), None)
+    return " | ".join(lines[-n:] if at is None else lines[at:at + n]) or "no output"
 
 
 def drain(apply=True, runner=subprocess.run, now=None):
@@ -294,7 +322,7 @@ def drain(apply=True, runner=subprocess.run, now=None):
                     e["key"], waited, tries, _first_lines(text)), now))
                 continue
             if r.returncode == QUEUED_RC:
-                why = _first_lines(text, 1)
+                why = _refusal_lines(text, 1)
                 _update(e["id"], tries=tries, last_try=now, last_why=why)
                 out.append("%s still waits for room (queued %s ago): %s; %s wait behind it" % (
                     e["id"], waited, why[:300],     # cut-ok: the tick's printed line; the entry keeps it whole
@@ -306,7 +334,7 @@ def drain(apply=True, runner=subprocess.run, now=None):
             _take(e["id"])
             out.append(_say("QUEUED LAUNCH DROPPED", "%s (queued %s ago) was refused for a reason that room does not end "
                             "(exit %d), so it left the queue; launch it again when that reason is gone: %s" % (
-                                e["key"], waited, r.returncode, _first_lines(text)), now))
+                                e["key"], waited, r.returncode, _refusal_lines(text)), now))
     return "\n".join(out) or "hand queue: empty"
 
 

@@ -4714,6 +4714,8 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
     sync_failed = r.returncode == run_host.SYNC_RC and run_host.SYNC_FAILED in out
     if sync_failed or r.returncode == 2:    # the host's sync failed or its launcher refused this request
         pending_path.unlink(missing_ok=True)
+        if not sync_failed:
+            args.host_refusal = out     # main queues a refusal that room ends (its own load line there)
         print(out)
         return 5 if sync_failed else 2
     unit = run_host.parse_unit(r.stdout) if r.returncode == 0 else None
@@ -5138,8 +5140,13 @@ def open_direct(args):
     opens `open`, and the list lane starts it once -> (0, text, id). --item names a filed ticket: it takes the mark
     instead (rimflow direct mark), so the Conductor can take a ticket into his window. A rimflow call that failed ->
     (its rc, its text, None): no line, so nothing starts."""
+    import hand_queue as HQ
     import principal
     ok, why = principal.conductor_window(seat=args.seat)
+    eid = os.environ.get(HQ.ENTRY_ENV)
+    stands = HQ.line_of(args.direct, args.item, eid) if ok or eid else None
+    if stands:      # an earlier try of this queued launch opened the line and its machine had no room: one job, one line
+        return None, "direct line %s: open since this queued launch's earlier try" % stands, stands
     mark = "mine" if ok else "open"
     seat = "BENCH" if ok else args.seat
     line = args.direct.strip()
@@ -5166,24 +5173,29 @@ def open_direct(args):
     return None, text, iid
 
 
-def capacity_queue(args, raw_argv, brief, text, env=None):
+def capacity_queue(args, raw_argv, brief, text, env=None, line=None):
     """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
     exits hand_queue.QUEUED_RC; the list-dispatch tick starts it when a host has room, first come first served, so the
     Conductor never retries it by hand (owner 2026-12-15: "let the Router/Dispatcher handle machine load, you shouldn't
     have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits exits QUEUED_RC and adds no
     entry. On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
+    line: the direct line that this launch opened before its host refused it; the entry keeps it for the next try.
     Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
     import hand_queue as HQ
     env = os.environ if env is None else env
     if getattr(args, "by_program", None) or not HQ.capacity_wait(text):
         return 2, text
     if env.get(HQ.ENTRY_ENV):
+        if line:
+            HQ.keep_line(env[HQ.ENTRY_ENV], line)
         return HQ.QUEUED_RC, "STILL WAITING (queued launch %s): %s" % (env[HQ.ENTRY_ENV], text)
     ok, why = HQ.drainer_running()
     if not ok:
         return 2, "%s\nNOTE: not queued: no dispatcher drains the hand queue on this machine (%s)" % (text, why)
-    e, replaced, ahead = HQ.put(raw_argv, brief, args.item, args.direct, text, environ=env)
+    # a line that this launch opened is no --item it was given: the entry keeps the key of its one-line job
+    item = args.item if line is None or any(a.split("=")[0] == "--item" for a in raw_argv) else None
+    e, replaced, ahead = HQ.put(raw_argv, brief, item, args.direct, text, environ=env, line=line)
     return HQ.QUEUED_RC, (
         "QUEUED: kept as %s%s: %s\nThe list-dispatch tick (%s) starts it when a host has room, first come first served "
         "(%d ahead of it), and writes one line in the Conductor log when it starts; nothing to retry. See it: "
@@ -5555,6 +5567,12 @@ def _main(argv=None):
                 msg = forget_queued(args)
                 if msg:
                     print(msg.lstrip("\n"))
+            if rc_h == 2 and getattr(args, "host_refusal", None):
+                # the host's launcher reads the host's load itself, and can hold at its line what the router placed
+                rc_h, text_h = capacity_queue(args, raw_argv, brief_given, args.host_refusal,
+                                              line=args.item if direct_extra else None)
+                if text_h != args.host_refusal:     # else launch_on_host printed it
+                    print(text_h)
             return rc_h
         budget, carried = args.budget_usd, ""
         if budget is None and args.resume:

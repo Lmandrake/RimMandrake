@@ -50,21 +50,41 @@ CFG = _DEFAULT_CFG
 # between 11:39 and 11:57. With 2.5 a disk stalled half of the last minute reads 1.25 per WSL CPU by itself (the launch
 # line set 2026-12-02); the stalls measured in that jam were 46 to 78. A stall of 26, read at 11:40 while the jam
 # eased, adds 0.65 per CPU and closes the line only with busy CPUs beside it.
+# The stall counts only beside a jam (disk_jam). "full" is the share of time in which every WAITING task waits on the
+# disk, so on a WSL with few tasks one git or cp makes it high while the CPUs and the disk have room. Guardian,
+# 2026-12-25 about 6:50 PM PST: full avg60 13.4 to 20.4, 62% busy, WSL load average 7, and Windows' disk queue 0.9 on D:
+# and 0.3 on C:; the stall added 6 to 9 to the load, and launches were refused at 24.06 and 26.58 against 22.5. In 40
+# samples taken there at 6:55 PM, 0 to 2 tasks were blocked while full avg60 read 7 to 9. The jam of 2026-12-12 had a
+# disk queue of 16 to 54, 51 blocked tasks and a WSL load average of 72 on 18 CPUs.
 DISK_WEIGHT = 2.5
+# a jam by the disk itself: the deepest of Windows' physical disks (Avg. Disk Queue Length, mean of the read's samples)
+# is at or over this. The shortest queue read in the jam was 16, the longest on a calm disk 1.25: half of the shortest jam.
+# A queue can be deep while few tasks wait on it (Guardian, 2026-12-25 7:03 PM PST: queue 16.3, full avg60 6.9): the
+# stall then counts, and its own small size keeps it small (3.1 of the 20.4 read)
+JAM_DISK_QUEUE = 8.0
+# a jam by the tasks: WSL's 1 minute load average less the CPUs that are busy (the tasks that wait) is at or over this
+# many for each WSL CPU. 2026-12-12: 72 - 14 = 58 on 18 CPUs; the calm evening of 2026-12-25: 7 - 11, none. The count of
+# blocked tasks at one instant is no evidence: it read 0, 19, 3 and 18 within 8 s on a calm disk
+JAM_BLOCKED_PER_CPU = 1.0
 WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
-WIN_SCRIPT = ("$s=(Get-Counter '\\Processor(_Total)\\% Processor Time','\\System\\Processor Queue Length' "
+WIN_SCRIPT = ("$s=(Get-Counter '\\Processor(_Total)\\% Processor Time','\\System\\Processor Queue Length',"
+              "'\\PhysicalDisk(*)\\Avg. Disk Queue Length' "
               "-SampleInterval 1 -MaxSamples 3).CounterSamples; "
               "$b=($s | Where-Object { $_.Path -like '*processor time' } | Measure-Object CookedValue -Average).Average; "
-              "$q=($s | Where-Object { $_.Path -like '*queue length' } | Measure-Object CookedValue -Average).Average; "
-              "'{0:F2} {1:F2} {2}' -f $b,$q,[Environment]::ProcessorCount")
+              "$q=($s | Where-Object { $_.Path -like '*processor queue length' } | Measure-Object CookedValue -Average).Average; "
+              "$d=($s | Where-Object { $_.Path -like '*disk queue length' -and $_.InstanceName -ne '_total' } | "
+              "Group-Object InstanceName | ForEach-Object { ($_.Group | Measure-Object CookedValue -Average).Average } | "
+              "Measure-Object -Maximum).Maximum; "
+              "'{0:F2} {1:F2} {2} {3:F2}' -f $b,$q,[Environment]::ProcessorCount,$d")
 WIN_B64 = base64.b64encode(WIN_SCRIPT.encode("utf-16-le")).decode("ascii")
 # budget: danger=a Windows counter read that never answers holds each launch and tick that asks for the load;
-# budget: evidence=the read took 4.1 s and 4.4 s on Archmagi and SteveDesktop (2026-12-10); 45 s is 10 times that; a
+# budget: evidence=the read took 4.1 s and 4.4 s on Archmagi and SteveDesktop (2026-12-10), and 5.7 s with the disk
+# budget: counter on SteveDesktop at 100% busy (2026-12-25); 60 s is 10 times that; a
 # budget: read that this limit ends is no reading of the machine: the WSL load stands in, and the reading says so
-WIN_READ_S = 45
+WIN_READ_S = 60
 WIN_MARK = "WIN"
-# what a host prints for its reading over ssh: the mark and Windows' line (busy percent, queue length, CPUs; absent
-# when Windows cannot be read), then /proc/loadavg's line, WSL's CPU count, WSL's CPU pressure line and the "full"
+# what a host prints for its reading over ssh: the mark and Windows' line (busy percent, queue length, CPUs, disk
+# queue; absent when Windows cannot be read), then /proc/loadavg's line, WSL's CPU count, WSL's CPU pressure line and the "full"
 # line of WSL's disk pressure
 REMOTE_CMD = ("echo %s; timeout %d %s -NoProfile -EncodedCommand %s 2>/dev/null | tail -n 1; "
               "cat /proc/loadavg; nproc; head -n 1 /proc/pressure/cpu; sed -n 2p /proc/pressure/io" % (WIN_MARK, WIN_READ_S, WIN_POWERSHELL, WIN_B64))
@@ -153,10 +173,31 @@ def alarm_line_of(cores, cfg=None):
     return float(per) * cores, float(per), None
 
 
-def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, wsl_io_full_pct=None):
+def _figure(v):
+    """-> v as a float when it is a finite number at or over 0, else None. Pure."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
+        return None
+    return float(v)
+
+
+def disk_jam(disk_queue, wsl_load1, busy_cpus, wsl_cpus):
+    """-> True when the disk is jammed: its queue is deep (JAM_DISK_QUEUE), or many WSL tasks wait (WSL's 1 minute load
+    average less the busy CPUs, at or over JAM_BLOCKED_PER_CPU for each WSL CPU). False when both read calm. None when
+    neither shows a jam and one could not be read: no reading of a calm disk. Pure."""
+    dq, l1 = _figure(disk_queue), _figure(wsl_load1)
+    if dq is not None and dq >= JAM_DISK_QUEUE:
+        return True
+    if l1 is not None and l1 - busy_cpus >= JAM_BLOCKED_PER_CPU * wsl_cpus:
+        return True
+    return None if dq is None or l1 is None else False
+
+
+def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, wsl_io_full_pct=None, disk_queue=None,
+                 wsl_load1=None):
     """-> the whole machine's load: busy CPUs + Windows' ready queue + WSL's CPU pressure (percent of time a task
     waited) times WSL's CPUs + DISK_WEIGHT times WSL's disk stall (percent of time every waiting task was stalled on
-    the disk) times WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
+    the disk) times WSL's CPUs, or None when the Windows figures are not finite numbers in range. The stall counts
+    beside a jam, or when the evidence of a jam could not be read (disk_jam); beside a calm disk it adds nothing. Pure."""
     try:
         b, q, n = float(busy_pct), float(queue), int(win_cpus)
     except (TypeError, ValueError):
@@ -169,7 +210,8 @@ def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, ws
         extra = float(wsl_wait_pct) / 100.0 * wsl_cpus
     if (isinstance(wsl_io_full_pct, (int, float)) and not isinstance(wsl_io_full_pct, bool)
             and math.isfinite(wsl_io_full_pct) and 0 <= wsl_io_full_pct <= 100
-            and isinstance(wsl_cpus, int) and wsl_cpus > 0):
+            and isinstance(wsl_cpus, int) and wsl_cpus > 0
+            and disk_jam(disk_queue, wsl_load1, b / 100.0 * n, wsl_cpus) is not False):
         extra += DISK_WEIGHT * float(wsl_io_full_pct) / 100.0 * wsl_cpus
     return b / 100.0 * n + q + extra
 
@@ -201,15 +243,20 @@ def _pressure_pct(line, kind="some", avg="avg10"):
 
 
 def _win_line(line):
-    """-> (busy percent, queue length, CPUs) from Windows' line, or None when it is not that line. Pure."""
+    """-> (busy percent, queue length, CPUs, deepest disk queue) from Windows' line, or None when it is not that line.
+    The disk queue is None when the line has no such figure (its counter could not be read). Pure."""
     f = (line or "").split()
-    if len(f) != 3:
+    if len(f) not in (3, 4):
         return None
     try:
         b, q, n = float(f[0]), float(f[1]), int(f[2])
     except ValueError:
         return None
-    return (b, q, n) if machine_load(b, q, n) is not None else None
+    try:
+        dq = _figure(float(f[3])) if len(f) == 4 else None
+    except ValueError:
+        dq = None
+    return (b, q, n, dq) if machine_load(b, q, n) is not None else None
 
 
 def parse(text):
@@ -242,11 +289,13 @@ def parse(text):
         if io_full is not None:
             out["io_full_pct"] = io_full
         return out
-    total = machine_load(win[0], win[1], win[2], wait, cores, io_full)
+    total = machine_load(win[0], win[1], win[2], wait, cores, io_full, win[3], l1)
     out = {"load1": total, "load5": total, "load15": total, "cores": win[2], "source": "machine",
            "busy_pct": win[0], "queue": win[1], "wsl_load1": l1}
     if io_full is not None:
         out["io_full_pct"] = io_full
+    if win[3] is not None:
+        out["disk_queue"] = win[3]
     return out
 
 
@@ -283,7 +332,7 @@ def _probe():
 
 
 def _read_windows(runner=None):
-    """-> probe_result: (busy percent, queue length, CPUs) read from Windows now, or could_not_look/failed(cause)."""
+    """-> probe_result: (busy percent, queue length, CPUs, disk queue or None) read from Windows now, or could_not_look/failed(cause)."""
     import subprocess
     PR = _probe()
     try:
@@ -350,13 +399,20 @@ def machine_loadavg(now=None, read_windows=_read_windows, path=None):
         l1, l5, l15 = (float(v) for v in os.getloadavg())
         return (stand_in_load1(l1, wait.value if wait.ok else None, os.cpu_count(), io.value if io.ok else None), l5, l15)
     win = got.value
+    disk_queue = win[3] if len(win) > 3 else None
+    try:
+        wsl_load1 = float(os.getloadavg()[0])
+    except OSError as e:
+        wsl_load1, load1_why = None, "could not look: %s" % e
     x = machine_load(win[0], win[1], win[2], wait.value if wait.ok else None, os.cpu_count(),
-                     io.value if io.ok else None)
+                     io.value if io.ok else None, disk_queue, wsl_load1)
     prev = tuple(float(v) for v in rec["avg"]) if ok and rec.get("source") == "machine" else None
     avg = smooth(prev, x, (now - rec["at"]) if prev is not None else None)
     _write_cache(path, {"at": now, "avg": list(avg), "source": "machine", "busy_pct": win[0], "queue": win[1],
                         "cpus": win[2], "now": x, "wsl_wait": wait.value if wait.ok else "could not look: %s" % wait.cause,
-                        "wsl_io_full": io.value if io.ok else "could not look: %s" % io.cause})
+                        "wsl_io_full": io.value if io.ok else "could not look: %s" % io.cause,
+                        "disk_queue": disk_queue if disk_queue is not None else "could not look: no figure in Windows' line",
+                        "wsl_load1": wsl_load1 if wsl_load1 is not None else load1_why})
     return avg
 
 

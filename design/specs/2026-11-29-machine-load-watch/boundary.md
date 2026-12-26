@@ -1,6 +1,6 @@
 # Machine load watch: ops watch rings when a machine stays over its load line, and a hand launch holds there, boundary page
 
-Version 0.2.0.
+Version 0.3.0.
 
 Code: `src/RimMandrake/rimflow/machine_line.py` (the line and the two verdicts), with its seams in
 `src/RimMandrake/Utils/ops_watch.py` (`load_hosts`, `load_text`, `load_reading`, called from `c_disk`; the target
@@ -46,9 +46,18 @@ Offline simulation: yes. The ops watch test runs the real `ops_watch.py run --fa
 with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms file. The launch test runs the real
 `detached_helper.main` with the load reader and `launch()` stood in.
 
+## The disk in the load
+
+The disk stall (`/proc/pressure/io`, the "full" line's avg60) is the share of time in which every WAITING task waits on
+the disk. On a WSL with few tasks, one `git` or `cp` makes the stall high while the CPUs and the disk have room. So
+`machine_line.machine_load` counts the stall (`DISK_WEIGHT` times) only when `machine_line.disk_jam` finds a jam:
+Windows' deepest physical disk queue is at or over `JAM_DISK_QUEUE`, or WSL's 1 minute load average less the busy CPUs is
+at or over `JAM_BLOCKED_PER_CPU` for each WSL CPU. Beside a calm disk the stall adds nothing. A disk queue or a WSL load
+that could not be read is no calm disk: the stall counts, as it does when Windows cannot be read at all.
+
 ## ACCEPTS
 
-- `machine_line.parse(text)`: `REMOTE_CMD`'s output (optional `WIN` mark and Windows busy/queue/CPUs line, then
+- `machine_line.parse(text)`: `REMOTE_CMD`'s output (optional `WIN` mark and Windows busy/queue/CPUs/disk queue line, whose fourth figure can be absent, then
   `/proc/loadavg`, `nproc`, and optional `/proc/pressure/cpu` and `/proc/pressure/io` lines; also accepts the plain
   two-line `cat /proc/loadavg; nproc` output as a WSL-only reading).
 - `machine_line.read_local()`: this machine's whole-machine load (`machine_line.loadavg()`, which smooths Windows' CPU
@@ -90,6 +99,13 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 - **a-jammed-disk-holds-launches-when-windows-cannot-be-read.** With no Windows reading, the 1 minute load is WSL's own
   or WSL's weighted CPU and disk stall, whichever is larger (`machine_line.stand_in_load1`), here and on a host. Test:
   `selftest_machine_load_whole.py`.
+- **a-stall-beside-a-calm-disk-adds-nothing.** The three readings of Guardian of 2026-12-25 about 6:50 PM PST (62% busy,
+  stall 13 to 20, disk queue 0.9, WSL load 7) read as busy CPUs plus Windows' queue, under the line of 22.5, here and on
+  a host. Danger: the stall added 6 to 9 there, and launches waited on a machine with seven idle CPUs. Test:
+  `selftest_machine_load_whole.py`, the `calm:`, `busy:` and `local:` checks.
+- **a-jammed-disk-closes-the-line-with-idle-cpus.** The jam of 2026-12-12 (20% busy, stall 68) reads at or over 22.5 with a
+  disk queue of 16 or of 54, with 51 blocked tasks beside a short queue, and with a disk queue that could not be read.
+  Test: `selftest_machine_load_whole.py`, the `jam:` checks.
 - **a-machine-that-cannot-be-read-is-unmeasured-never-zero.** A machine with no reading reads UNMEASURED and is named
   under `unread`; with no machine read, `disk.load_over_line` is UNMEASURED and holds no alarm.
 - **each-host-is-read-at-its-own-line.** A host of `list_dispatch.json` `hosts` is read too, against its own cores: a
@@ -108,6 +124,10 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 - **the-alarm-name-mints.** The target's name mints as an item name.
 
 ## LIMITS
+
+- `machine_line.JAM_DISK_QUEUE` (8) and `JAM_BLOCKED_PER_CPU` (1.0): where a disk stall starts to count. Danger: under a jam
+  each new run joins the stall (2026-12-12: 16 to 24 runs on one hard disk). Evidence: the shortest queue read in that jam
+  was 16 and the longest on a calm disk 1.25; the jam's WSL load was 58 over the busy CPUs on 18 CPUs, a calm one is under 0.
 
 - `list_dispatch.json` `alarm_load_per_core`: the alarm's line. Danger: on 2026-11-29 Archmagi ran at 37 to 50 on 14
   cores for hours, rm on D: returned ENOMEM (4:02 AM PST) and a copy to D: ran out of memory (5:00 AM PST); at 50 timing
