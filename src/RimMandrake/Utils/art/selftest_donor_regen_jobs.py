@@ -98,7 +98,7 @@ def case_what_a_row_asks_for():
     """A corpse is asked for with its living animal beside it; a machine that turns gets three views; nothing under 256."""
     root = Path(tempfile.mkdtemp(prefix="repo_"))
     tex, defs = root / "src/T/M/Textures", root / "src/T/M/Defs"
-    for k in ("A/RM_Beast_east", "A/Dessicated_east", "A/RM_BeastYoung_east"):
+    for k in ("A/RM_Beast_east", "A/Dessicated_east", "A/RM_BeastYoung_east", "Kept/K"):
         (tex / k).parent.mkdir(parents=True, exist_ok=True)
         (tex / f"{k}.png").write_bytes(k.encode())
     for k in "abc":
@@ -113,27 +113,35 @@ def case_what_a_row_asks_for():
         "<ThingDef><defName>RM_Vat</defName><label>vat</label><category>Building</category><graphicData>"
         "<texPath>Things/Vat</texPath><graphicClass>Graphic_Multi</graphicClass></graphicData></ThingDef>"
         "<ThingDef><defName>RM_Log</defName><label>log</label><graphicData><texPath>Log</texPath>"
-        "<graphicClass>Graphic_StackCount</graphicClass></graphicData></ThingDef></Defs>")
+        "<graphicClass>Graphic_StackCount</graphicClass></graphicData></ThingDef>"
+        "<ThingDef><defName>RM_Kept</defName><label>kept</label><graphicData><texPath>Kept/K</texPath>"
+        "</graphicData></ThingDef></Defs>")
     audit, census, out = (root / n for n in ("audit.json", "census.json", "out.json"))
     audit.write_text(json.dumps({"roster": {}, "defs": {"M": {"group": "x", "rows": [
-        {"def": d, "class": "DONOR"} for d in ("RM_Beast", "RM_Vat", "RM_Log")]}}}))
+        {"def": d, "class": "DONOR"} for d in ("RM_Beast", "RM_Vat", "RM_Log", "RM_Kept")]}}}))
     census.write_text(json.dumps({"biome_order": [], "biomes": {}}))
     class Cls:
-        of = staticmethod(lambda d: "DONOR" if "Dessicated" in d or "Log/" in d else "REGEN")
-        kept = staticmethod(lambda d: False)
+        of = staticmethod(lambda d: "DONOR" if "Dessicated" in d or "Log/" in d or "Kept/" in d else "REGEN")
+        kept = staticmethod(lambda d: "Kept/" in d)
     with swap(DJ, REPO=root, ART=new_art()), swap(DJ.BA, REPO=root, SRC=root / "src", Cls=Cls):
         with contextlib.redirect_stdout(io.StringIO()):
             DJ.build(audit, census, None, out)
-    made = json.loads(out.read_text())["rows"] if out.exists() else []
-    rows = {r["target_def"]: r for r in made}
+    built = json.loads(out.read_text()) if out.exists() else {}
+    made = built.get("rows", [])
     logs = [r["prompt"].rsplit("shows ", 1)[-1][:12] for r in sorted(made, key=lambda r: r["id"]) if r["target_def"] == "RM_Log"]
     check(logs == ["a single one", "a small loos", "a full heap "], "the pictures of a stack are one, a few and a heap", logs)
-    dead, vat = rows.get("RM_Beast", {}), rows.get("RM_Vat", {})
-    check([Path(p).name for p in dead.get("canon_reference", [])] == ["RM_Beast_east.png"]
+    beasts = [r for r in made if r["target_def"] == "RM_Beast"]
+    vats = [r for r in made if r["target_def"] == "RM_Vat"]
+    kept_rows = [r for r in made if r["target_def"] == "RM_Kept"]
+    dead, vat = (beasts[0] if len(beasts) == 1 else {}), (vats[0] if len(vats) == 1 else {})
+    check(len(beasts) == 1 and [Path(p).name for p in dead.get("canon_reference", [])] == ["RM_Beast_east.png"]
           and "sun-dried remains" in dead["prompt"] and dead["drawsize"] == 2 and "canon" not in dead,
-          "a corpse is drawn from its living adult, at the adult's size", dead)
-    check(vat.get("facings") == ["east", "south", "north"] and vat["canvas_w"] == 256,
-          "a borrowed machine that turns is asked for in three views on the floor canvas", vat)
+          "a corpse is drawn from its living adult, at the adult's size, once", beasts)
+    check(len(vats) == 1 and vat.get("facings") == ["east", "south", "north"] and vat["canvas_w"] == 256,
+          "a borrowed machine that turns is asked for in three views on the floor canvas", vats)
+    check(not kept_rows and any("RM_Kept:Kept/K" in v for v in built.get("skipped", {}).values()),
+          "a borrowed picture that the user kept is skipped, never queued for redraw",
+          (kept_rows, built.get("skipped", {})))
 
 
 def case_a_plant_that_draws_another_plants_picture():
@@ -211,6 +219,12 @@ def case_journal():
         except OSError as e:
             n = e
         check(n == 2, "1b a loaded unit's journal is counted", n)
+    with swap(DJ.subprocess, run=fake("loaded", "")):
+        try:
+            n = DJ.recent_429s()
+        except OSError as e:
+            n = e
+        check(n == 0, "1d a loaded unit's empty journal is 429-free (0)", n)
     art = new_art()
     failjob(art, "dregen_RM_X_a_v1")
     with swap(DJ.subprocess, run=fake("not-found", "")):
