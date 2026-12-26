@@ -1,0 +1,713 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear_buildings (Star Wars and Jawa buildings, one shot), round 3: 28 new keys on their first look, and armorers_forge at v4 back from a refusal",
+ "pages": [
+  "Transient/judge/p1_1.png",
+  "Transient/judge/p1_2.png",
+  "Transient/judge/o1.png"
+ ],
+ "words": "Transient/judge/p1_words.md",
+ "contract_sha_is": "sha256 of p1.sha256.json followed by o1.sha256.json, as bytes",
+ "verdicts": [
+  {
+   "picture": "crystal_large_cool",
+   "files": {
+    "large_cool.png": "76acfd8f435e79613e1523e14f60a2ff8a18c5b20b7c4a4cb5768c22a81a26fb"
+   },
+   "verdict": "KEEP",
+   "notes": "Five pointed crystals on one rough grey rock foot, deep blue tips to sea green foot, clear facets. Fills 2 by 2.4 cells of its 2 by 3 cells."
+  },
+  {
+   "picture": "crystal_large_warm",
+   "files": {
+    "large_warm.png": "5fcb209e4472b1c196ca18e67d4455837a2525939cf9f275c57671badfc8f5d7"
+   },
+   "verdict": "KEEP",
+   "notes": "Five crystals on one grey rock foot, amber tips to deep crimson foot, facets lit from inside. Their tops are cut flat; see proposals."
+  },
+  {
+   "picture": "crystal_medium_cool",
+   "files": {
+    "medium_cool.png": "9ad0b01c8e62512f218b999c8c036bc826ed40f93dd60ce9bf001720a5f7a502"
+   },
+   "verdict": "KEEP",
+   "notes": "A leaning pair on one rock foot, violet tips to deep blue foot, clear facets. It is about one cell tall on a cell pair; see proposals."
+  },
+  {
+   "picture": "crystal_medium_soft",
+   "files": {
+    "medium_soft.png": "f1e74f3df225727a8b1924fae0056cd26b4dadd7c353d8972b5393d430820cfc"
+   },
+   "verdict": "KEEP",
+   "notes": "A leaning pair on one rock foot, leaf green tips to soft yellow foot, clear facets."
+  },
+  {
+   "picture": "crystal_medium_warm",
+   "files": {
+    "medium_warm.png": "d9d343433825244e16c2928a5446a55d27830644cc6f29bf077702ce7a1bc572"
+   },
+   "verdict": "KEEP",
+   "notes": "A leaning pair on one rock foot, copper orange tips to red foot, clear facets."
+  },
+  {
+   "picture": "crystal_stygium",
+   "files": {
+    "medium_stygium.png": "ab5cfe0501729fd8a1c8a40b5d0ea150addf71efd63412af6dbe05a1b6542a39"
+   },
+   "verdict": "KEEP",
+   "notes": "A leaning pair, smoky black glass with pale grey edges and soft streaks of light inside. The pale edges hold it apart from brown ground."
+  },
+  {
+   "picture": "crystal_kyber_a",
+   "files": {
+    "KyberCrystalFormation.png": "63b4dd62c3d3a73ff887e7287e9c8f3b647d778f2dc85ea5e3e5de9cec259d20"
+   },
+   "verdict": "KEEP",
+   "notes": "Four milky white crystals on one grey rock foot; bright and clear at play size. The inside reads a little like marble; see proposals."
+  },
+  {
+   "picture": "crystal_kyber_b",
+   "files": {
+    "KyberCrystalFormation2.png": "93ec82007188197e9ac139b3e5f38ce65d40e135d4e0ac07fd148f3e95c1994d"
+   },
+   "verdict": "KEEP",
+   "notes": "One tall pointed crystal with three small ones, milky white, on one grey rock foot. No halo on dark ground."
+  },
+  {
+   "picture": "moisture_vaporator",
+   "files": {
+    "moisturevaporator_1.png": "1238c4029c25f577a249d4367916838dc096cef397c476b28a89ba1a3c571287"
+   },
+   "verdict": "KEEP",
+   "notes": "Tall slim banded mast, round ribbed foot, four thin rods, small vane at the top, sand-worn pale metal. Its place over the cell is the one that the def asks for in its own comment."
+  },
+  {
+   "picture": "water_tank",
+   "files": {
+    "watertank.png": "6521bbfdc572e9080da6801c7efb6c84798fa4b34b7d2d88ec24527f31312988"
+   },
+   "verdict": "REDO",
+   "notes": "The drawing is good: ribbed bands, round lid at about 0.57, bent vent pipe, rust at the seams. Its place in the canvas is wrong: it stands about 0.4 cell too far north.",
+   "violated": "D3",
+   "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+   "seen": "The tank fills only y 20 to 80 % of its canvas. The def draws it 2 by 2 cells, moved 0.5 cell north, on a 1 by 1 cell. So its foot lands 0.4 cell above the south edge of its own cell, and 0.6 cell of the 1.2 cells of tank stands in the cell to the north. The front 0.4 of its own cell is bare ground.",
+   "redo_brief": "Do not redraw. Move the same drawing down in its canvas by about 100 of 512 px, so that the foot ends at about y 508. The tank then stands on its own cell and only its lid reaches over the next one."
+  },
+  {
+   "picture": "ship_chunk_0",
+   "files": {
+    "shipchunk_blank_0.png": "f3effe7b08e2bd6abbd7cac0c230e9abc20a3723b4802bba1dc25333b7185a7f"
+   },
+   "verdict": "KEEP",
+   "notes": "Two torn curved hull plates over snapped ribs, grey for the material colour, clear at play size."
+  },
+  {
+   "picture": "ship_chunk_1",
+   "files": {
+    "shipchunk_blank_1.png": "cc47cb33c1cdec36635c6137400e6af750271c533b99a49533cbb5a6f38fac25"
+   },
+   "verdict": "KEEP",
+   "notes": "One large torn curved hull plate over a grid of bent ribs, grey for the material colour, clear at play size."
+  },
+  {
+   "picture": "ship_chunk_2",
+   "files": {
+    "shipchunk_blank_2.png": "1364f910aecd2e43e4c1c4e0c98d3a8e0b8a4b17fe99dafc02e4cae70b7c85b0"
+   },
+   "verdict": "KEEP",
+   "notes": "Crossed ribs with one jagged plate still fixed on top, grey for the material colour. It is more square than its two siblings; see proposals."
+  },
+  {
+   "picture": "slag_0",
+   "files": {
+    "slag_blank_0.png": "2b0f8907a2815dcd95432e5167a41b6d4f980321cdecc48d8f0c67c1c66c61ee"
+   },
+   "verdict": "KEEP",
+   "notes": "Two crumpled strips lying crossed, clear at one cell."
+  },
+  {
+   "picture": "slag_1",
+   "files": {
+    "slag_blank_1.png": "e57eb8a8bdb1de8aef91ae3930a7cd08cbb4ce2dbb65890c27aa9c664b44cb02"
+   },
+   "verdict": "KEEP",
+   "notes": "One square buckled plate with torn edges and rivets, clear at one cell."
+  },
+  {
+   "picture": "slag_2",
+   "files": {
+    "slag_blank_2.png": "21ea0cffad7ee53bf10c9d18ec3711602f4711cb9d07382752ab2669f769520e"
+   },
+   "verdict": "KEEP",
+   "notes": "A small torn plate beside a long bent strip, clear at one cell."
+  },
+  {
+   "picture": "nalargon",
+   "files": {
+    "Nalargon.png": "606a996f7c67ce2d23a45c0d125067570a55d33855cde8eeb77833742289d30d"
+   },
+   "verdict": "KEEP",
+   "notes": "Round console with a ring of keys, orange trim and a thick curved horn at its back. The round top is about 0.59 as tall as wide. Sits well on its 2 by 2 cells."
+  },
+  {
+   "picture": "bandfill",
+   "files": {
+    "bandfill.png": "db5c651517991e0bddb818f847dd47237c8380814ff0e3febc73173e3eba060c"
+   },
+   "verdict": "KEEP",
+   "notes": "Brown lacquered body, one small silver horn bell, short pipes, slim metal stand on feet. Clear at play size."
+  },
+  {
+   "picture": "ommni_box",
+   "files": {
+    "ommnibox.png": "cee7a3b6af2833ee1ed200dda80295458469c526d42a9970e75b46d87daf06e0"
+   },
+   "verdict": "KEEP",
+   "notes": "Grey box with a sloped front, round gauge and ribbed bellows, on a post with a round pedal plate. Clear at play size."
+  },
+  {
+   "picture": "slitherhorn",
+   "files": {
+    "slitherhorn.png": "6ffa7c5297236c29c98b6fc6af47b4478cdad9e4b4787895cf0312fb54ecf6b6"
+   },
+   "verdict": "REDO",
+   "notes": "The horn itself is right: dark metal, silver bands, finger keys, upright. It is far too small for its cell.",
+   "violated": "D3",
+   "quote": "The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO.",
+   "seen": "The horn is 0.13 cell wide and 0.43 cell long in the middle of a 1 by 1 cell: about 8 by 28 px at 64 px for each cell. Bare ground is all round it, and the bands and keys are lost. The picture it replaces has the same width but fills the cell from top to bottom (0.98 cell).",
+   "redo_brief": "Do not redraw. Fit the same drawing by its length and not by its width: about 460 of 512 px long, centred, which makes it about 0.28 cell wide. Take it from the large render, not from the small fitted file."
+  },
+  {
+   "picture": "banner_cult",
+   "files": {
+    "BannerCult.png": "6e2e94ce243cfbeaf47d94629edff88265b8c98ecd3fa7ffd0dae91c9f4e79cb"
+   },
+   "verdict": "REDO",
+   "notes": "Pale cloth on a dark bar, pointed end, faint ring crossed by two long lines. The cloth is not long: 1.4 times its width.",
+   "violated": "WORK_ORDER.long_banner",
+   "quote": "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end",
+   "seen": "The cloth is about 124 px wide and 172 px long from the lower edge of the bar to its point: 1.4 times its width. It reads as a short pennant. Its sibling banner_forge is 1.9.",
+   "redo_brief": "Redraw on the pattern of BannerForge.png: the same bar, a cloth about twice as long as it is wide, pointed end, with the same faint ring crossed by two long lines whole on the cloth."
+  },
+  {
+   "picture": "banner_forge",
+   "files": {
+    "BannerForge.png": "11079597b62b656824c57b5bde5927409938a562ba998e9aa12d124964e30933"
+   },
+   "verdict": "KEEP",
+   "notes": "Long narrow pale cloth, 1.9 times as long as wide, on a dark bar, pointed end, faint winged hammer. The sign still shows under a dark red material colour."
+  },
+  {
+   "picture": "banner_star",
+   "files": {
+    "BannerStar.png": "2cd428c79c24add3f974c840cdfada050456c5e5c7a06bc8f20a7eabf0560e0d"
+   },
+   "verdict": "REDO",
+   "notes": "Pale cloth on a dark bar, pointed end, faint tall eight-pointed star. The cloth is nearly square: 1.2 times its width.",
+   "violated": "WORK_ORDER.long_banner",
+   "quote": "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end",
+   "seen": "The cloth is about 149 px wide and 178 px long from the lower edge of the bar to its point: 1.2 times its width, nearly square. It is almost twice as wide as the cloth of its sibling banner_forge (83 px).",
+   "redo_brief": "Redraw on the pattern of BannerForge.png: the same bar, a cloth about twice as long as it is wide, pointed end, with the same faint tall eight-pointed star whole on the cloth."
+  },
+  {
+   "picture": "carpet_cult",
+   "files": {
+    "CarpetCult.png": "28172d54daa16272a99431c45eb669de7c6a0ba86f2eb8f403737fe03bb91024"
+   },
+   "verdict": "KEEP",
+   "notes": "Tall pale carpet, thin border, one large faint ring crossed by two long lines."
+  },
+  {
+   "picture": "carpet_forge",
+   "files": {
+    "CarpetForge.png": "8b6e724cc22bb3a139cedffc7007adfe18dfb4cf3ac269de6e5c6eff395d1814"
+   },
+   "verdict": "KEEP",
+   "notes": "Tall pale carpet, two long side stripes, one large faint winged hammer."
+  },
+  {
+   "picture": "carpet_star",
+   "files": {
+    "CarpetStar.png": "f4d050e015b6c41c02dc0d6d0053b2c5ba062f6580b3287f895a14ef36b29844"
+   },
+   "verdict": "KEEP",
+   "notes": "Tall pale carpet, small corner ornaments, one large faint tall eight-pointed star."
+  },
+  {
+   "picture": "reassembly_harness",
+   "files": {
+    "DroidAssembly_HK47_east.png": "275a1fa80f39c80c10021d5b8261fecdaa6cf1c859b41a204fe0248c2355e33e",
+    "DroidAssembly_HK47_north.png": "a2bc7d2f1211ea120afc0bdeb132a9bc73ae0d5a08661a2c03608cf8d7ecf7e3",
+    "DroidAssembly_HK47_south.png": "f1bd6ebdf4b97c7ba4516d66106dc84bf12a50890b6c15ae4de0c24adb55bcf2",
+    "DroidAssembly_HK47_west.png": "907551facc073823e60f35d073577b0c2f77355b576b6033260f219991aa8c01"
+   },
+   "verdict": "KEEP",
+   "notes": "Steel frame, padded cradle, chain hoists, jointed clamp arms, headless rust-brown torso, loose limbs on hooks. Chest and front on north, spine on south, front at the left on east; west is the exact mirror. Torso size agrees on all sides. The roof narrows toward the back; see proposals."
+  },
+  {
+   "picture": "armorers_forge",
+   "files": {
+    "RUT_ArmorerForge_east.png": "c282a5c210dc958c47d6da6bb535a3b21b47079cc238fc9e6ae89d78edd83167",
+    "RUT_ArmorerForge_north.png": "aa5033f972fa33ba7001a572cc76c011547e4bc99e0625d3f4541f5d51c3d8af",
+    "RUT_ArmorerForge_south.png": "c9c8562b2f938b21bd7a6cf67e16a99ce7112459cea7c4fb1d90b56d7e14daa5"
+   },
+   "verdict": "KEEP",
+   "notes": "The old fault is gone. On east the flat top of the well's ring is now about 169 px wide and 94 px tall, 0.56, against 0.76 before and 0.53 on south. The bench sides stay parallel (146 to 152 px), and no seam shows where the well was pressed. South and north are the same files as before."
+  },
+  {
+   "picture": "icons_shots",
+   "files": {
+    "Bowcaster_Power_Blast.png": "66b91a37545dcf053eb7d41b58c03dde01e6791c660848d61e667e5c9aed6c0d",
+    "Improved_Rapid_Shot.png": "695871a9d8d79ba88dfe9b20884c1208b858138ce866df981fdc07f1cb5dc818",
+    "Master_Rapid_Shot.png": "1c0b3baca104f504b65a40cabde68c85eb3226386ed517656fcb966fa20887e8",
+    "Power_Blast.png": "43a3de68474a9f923b6c65acae2752ad9763467263325bf7ae8324e1c38e5061",
+    "Spread_Shot.png": "a634184543df05dffa43f4955525be97c581a3ed17e9969fff30d2d8605bb7a6",
+    "ship_movement_waypoint.png": "c0f7d57eb96f2457638e8b5fb873a24a385d4b9796ddd7557c6783f16eab5292"
+   },
+   "verdict": "KEEP",
+   "notes": "All six read as named at button size: three bolts, six bolts, three fanned, one heavy red, one heavy green, a thin pale blue ring. The bolts point right."
+  }
+ ],
+ "proposals": [
+  "The fit step: many of these pictures were fitted to the WIDTH of the picture they replace, so each one that is squatter came out shorter. The two D3 refusals come from this. A fit that uses the footprint, and puts the foot where the old foot was, would stop it.",
+  "crystal_medium_cool, _soft, _warm and crystal_stygium: the def gives them 1 by 2 cells, and the crystals are now 0.9 to 1.0 cell tall where the old ones were 1.5. They stand inside their cells and read well, so I keep them. Two longer crystals would fill the cells better.",
+  "crystal_large_warm, the three medium pairs and crystal_kyber_a: the tops are cut flat, like sawn rods. crystal_large_cool, crystal_stygium and crystal_kyber_b have pointed tips and look more like natural crystals.",
+  "crystal_kyber_a and _b: the inside is cloudy white, a little like marble. A few sharper light and dark planes would look more like clear crystal.",
+  "The three banners: the old pictures were about 2 cells long and the new ones are about 0.9 cell. If the two refused ones are redrawn, all three could be made longer together.",
+  "The three carpets: the def gives them 3 by 5 cells and draws them on a 4 by 4 canvas, so a carpet covers about 2.3 to 2.6 by 4 cells. The old ones did the same. The canvas size in the def is the cause, not the drawing.",
+  "ship_chunk_2: the four corner posts make it look like a whole square crate frame more than a broken corner. The torn plate and crossed ribs carry it.",
+  "reassembly_harness: on every side the roof is 7 to 11 % narrower than the base. I read it as the shape of the frame, whose posts bend inward.",
+  "armorers_forge east: the anvil now touches the rim of the well. On south there is a small gap between them.",
+  "icons_shots Master_Rapid_Shot: the bolts of each pair touch end to end, and the tail of the left middle bolt is cut a little by the edge of the picture. A gap of about 6 px and a margin would make the six easier to count."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_buildings_r3",
+  "family": "art_judge_brief",
+  "sha": "a3a39dad41a8683d7ae774a4e7c7645f6f20a202054c5dec92d29da82c86c2d7",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "C2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "C3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "D2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Bowcaster_Power_Blast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Improved_Rapid_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Master_Rapid_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Power_Blast.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Spread_Shot.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/ship_movement_waypoint.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "D3",
+    "criterion_hash": "68b1825f88e549ee",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png"
+    ],
+    "observed": "water_tank: The tank fills only y 20 to 80 % of its canvas. The def draws it 2 by 2 cells, moved 0.5 cell north, on a 1 by 1 cell. So its foot lands 0.4 cell above the south edge of its own cell, and 0.6 cell of the 1.2 cells of tank stands in the cell to the north. The front 0.4 of its own cell is bare ground. slitherhorn: The horn is 0.13 cell wide and 0.43 cell long in the middle of a 1 by 1 cell: about 8 by 28 px at 64 px for each cell. Bare ground is all round it, and the bands and keys are lost. The picture it replaces has the same width but fills the cell from top to bottom (0.98 cell).",
+    "would_pass": "water_tank: the lowest pixel of the foot is between y 485 and y 511 of the 512 px canvas, with the drawing unchanged. slitherhorn: the horn is 0.85 to 1.0 cell long (435 to 511 of 512 px), centred, and not wider than 0.35 cell.",
+    "smallest_fix": {
+     "what": "water_tank: move the same drawing down by about 100 px in its canvas. slitherhorn: fit the same drawing by its length, about 460 of 512 px, from the large render. No new drawing is needed for either.",
+     "attainable": "yes",
+     "cost": "edit"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The player sees which cell a building stands in by where its foot is, and both older pictures reached the foot of their cell, so the canvas has the room.",
+    "new_since": "first"
+   },
+   {
+    "clause": "WORK_ORDER.long_banner",
+    "criterion_hash": "ad8bdb77e2a51b36",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png"
+    ],
+    "observed": "The words ask for a long cloth banner. banner_cult: The cloth is about 124 px wide and 172 px long from the lower edge of the bar to its point: 1.4 times its width. It reads as a short pennant. Its sibling banner_forge is 1.9. banner_star: The cloth is about 149 px wide and 178 px long from the lower edge of the bar to its point: 1.2 times its width, nearly square. It is almost twice as wide as the cloth of its sibling banner_forge (83 px).",
+    "would_pass": "On each of the two pictures the cloth, measured from the lower edge of the bar to its point, is at least 1.8 times as long as it is wide (banner_forge is 1.9), and the whole sign is on it. Bar, colour and pointed end stay as they are.",
+    "smallest_fix": {
+     "what": "Redraw BannerCult.png and BannerStar.png on the pattern of BannerForge.png, which passes: the same bar, a narrow cloth about twice as long as wide, each with its own faint sign.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "The sibling banner_forge came from the same words and has a long cloth, so the words can be met.",
+    "new_since": "first"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/armorers_forge/v4/RUT_ArmorerForge_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/bandfill/v1/bandfill.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v1/BannerCult.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v1/BannerForge.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_star/v1/BannerStar.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v1/CarpetCult.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_forge/v1/CarpetForge.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_star/v1/CarpetStar.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_a/v1/KyberCrystalFormation.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_kyber_b/v1/KyberCrystalFormation2.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_cool/v1/large_cool.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_large_warm/v1/large_warm.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_cool/v1/medium_cool.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_soft/v1/medium_soft.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_medium_warm/v1/medium_warm.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/crystal_stygium/v1/medium_stygium.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Bowcaster_Power_Blast.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Improved_Rapid_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Master_Rapid_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Power_Blast.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/Spread_Shot.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/icons_shots/v2/ship_movement_waypoint.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/moisture_vaporator/v1/moisturevaporator_1.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/nalargon/v1/Nalargon.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ommni_box/v1/ommnibox.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/reassembly_harness/v1/DroidAssembly_HK47_west.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_0/v1/shipchunk_blank_0.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_1/v1/shipchunk_blank_1.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/ship_chunk_2/v1/shipchunk_blank_2.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_0/v1/slag_blank_0.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_1/v1/slag_blank_1.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slag_2/v1/slag_blank_2.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/slitherhorn/v1/slitherhorn.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/water_tank/v1/watertank.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")",
+    "C3": "- C3. A building's south facing is drawn from the measured building camera (orthographic, ~35\u00b0; a round top is an ellipse 0.56 tall for its width). \u2014 `design/RimMandrake/building_camera_perspective_2026-10-14.md`",
+    "C3a": "- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground contact, so it never reads as the building turned. Never make, offer or install such a facing. \u2014 the user 2026-12-12 (\"doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that\")",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D2": "- D2. The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14, 2026-10-04",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "D3": "- D3. The silhouette sits inside the def's footprint. A picture that overflows the footprint, or floats inside it, is REDO. \u2014 `generating-rimworld-sprites`",
+    "WORK_ORDER.long_banner": "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end"
+   }
+  }
+ },
+ "sha256": {
+  "crystal_large_cool/large_cool.png": "76acfd8f435e79613e1523e14f60a2ff8a18c5b20b7c4a4cb5768c22a81a26fb",
+  "crystal_large_warm/large_warm.png": "5fcb209e4472b1c196ca18e67d4455837a2525939cf9f275c57671badfc8f5d7",
+  "crystal_medium_cool/medium_cool.png": "9ad0b01c8e62512f218b999c8c036bc826ed40f93dd60ce9bf001720a5f7a502",
+  "crystal_medium_soft/medium_soft.png": "f1e74f3df225727a8b1924fae0056cd26b4dadd7c353d8972b5393d430820cfc",
+  "crystal_medium_warm/medium_warm.png": "d9d343433825244e16c2928a5446a55d27830644cc6f29bf077702ce7a1bc572",
+  "crystal_stygium/medium_stygium.png": "ab5cfe0501729fd8a1c8a40b5d0ea150addf71efd63412af6dbe05a1b6542a39",
+  "crystal_kyber_a/KyberCrystalFormation.png": "63b4dd62c3d3a73ff887e7287e9c8f3b647d778f2dc85ea5e3e5de9cec259d20",
+  "crystal_kyber_b/KyberCrystalFormation2.png": "93ec82007188197e9ac139b3e5f38ce65d40e135d4e0ac07fd148f3e95c1994d",
+  "moisture_vaporator/moisturevaporator_1.png": "1238c4029c25f577a249d4367916838dc096cef397c476b28a89ba1a3c571287",
+  "water_tank/watertank.png": "6521bbfdc572e9080da6801c7efb6c84798fa4b34b7d2d88ec24527f31312988",
+  "ship_chunk_0/shipchunk_blank_0.png": "f3effe7b08e2bd6abbd7cac0c230e9abc20a3723b4802bba1dc25333b7185a7f",
+  "ship_chunk_1/shipchunk_blank_1.png": "cc47cb33c1cdec36635c6137400e6af750271c533b99a49533cbb5a6f38fac25",
+  "ship_chunk_2/shipchunk_blank_2.png": "1364f910aecd2e43e4c1c4e0c98d3a8e0b8a4b17fe99dafc02e4cae70b7c85b0",
+  "slag_0/slag_blank_0.png": "2b0f8907a2815dcd95432e5167a41b6d4f980321cdecc48d8f0c67c1c66c61ee",
+  "slag_1/slag_blank_1.png": "e57eb8a8bdb1de8aef91ae3930a7cd08cbb4ce2dbb65890c27aa9c664b44cb02",
+  "slag_2/slag_blank_2.png": "21ea0cffad7ee53bf10c9d18ec3711602f4711cb9d07382752ab2669f769520e",
+  "nalargon/Nalargon.png": "606a996f7c67ce2d23a45c0d125067570a55d33855cde8eeb77833742289d30d",
+  "bandfill/bandfill.png": "db5c651517991e0bddb818f847dd47237c8380814ff0e3febc73173e3eba060c",
+  "ommni_box/ommnibox.png": "cee7a3b6af2833ee1ed200dda80295458469c526d42a9970e75b46d87daf06e0",
+  "slitherhorn/slitherhorn.png": "6ffa7c5297236c29c98b6fc6af47b4478cdad9e4b4787895cf0312fb54ecf6b6",
+  "banner_cult/BannerCult.png": "6e2e94ce243cfbeaf47d94629edff88265b8c98ecd3fa7ffd0dae91c9f4e79cb",
+  "banner_forge/BannerForge.png": "11079597b62b656824c57b5bde5927409938a562ba998e9aa12d124964e30933",
+  "banner_star/BannerStar.png": "2cd428c79c24add3f974c840cdfada050456c5e5c7a06bc8f20a7eabf0560e0d",
+  "carpet_cult/CarpetCult.png": "28172d54daa16272a99431c45eb669de7c6a0ba86f2eb8f403737fe03bb91024",
+  "carpet_forge/CarpetForge.png": "8b6e724cc22bb3a139cedffc7007adfe18dfb4cf3ac269de6e5c6eff395d1814",
+  "carpet_star/CarpetStar.png": "f4d050e015b6c41c02dc0d6d0053b2c5ba062f6580b3287f895a14ef36b29844",
+  "reassembly_harness/DroidAssembly_HK47_east.png": "275a1fa80f39c80c10021d5b8261fecdaa6cf1c859b41a204fe0248c2355e33e",
+  "reassembly_harness/DroidAssembly_HK47_south.png": "f1bd6ebdf4b97c7ba4516d66106dc84bf12a50890b6c15ae4de0c24adb55bcf2",
+  "reassembly_harness/DroidAssembly_HK47_north.png": "a2bc7d2f1211ea120afc0bdeb132a9bc73ae0d5a08661a2c03608cf8d7ecf7e3",
+  "reassembly_harness/DroidAssembly_HK47_west.png": "907551facc073823e60f35d073577b0c2f77355b576b6033260f219991aa8c01",
+  "icons_shots/Improved_Rapid_Shot.png": "695871a9d8d79ba88dfe9b20884c1208b858138ce866df981fdc07f1cb5dc818",
+  "icons_shots/Master_Rapid_Shot.png": "1c0b3baca104f504b65a40cabde68c85eb3226386ed517656fcb966fa20887e8",
+  "icons_shots/Spread_Shot.png": "a634184543df05dffa43f4955525be97c581a3ed17e9969fff30d2d8605bb7a6",
+  "icons_shots/Power_Blast.png": "43a3de68474a9f923b6c65acae2752ad9763467263325bf7ae8324e1c38e5061",
+  "icons_shots/Bowcaster_Power_Blast.png": "66b91a37545dcf053eb7d41b58c03dde01e6791c660848d61e667e5c9aed6c0d",
+  "icons_shots/ship_movement_waypoint.png": "c0f7d57eb96f2457638e8b5fb873a24a385d4b9796ddd7557c6783f16eab5292",
+  "armorers_forge/RUT_ArmorerForge_east.png": "c282a5c210dc958c47d6da6bb535a3b21b47079cc238fc9e6ae89d78edd83167",
+  "armorers_forge/RUT_ArmorerForge_south.png": "c9c8562b2f938b21bd7a6cf67e16a99ce7112459cea7c4fb1d90b56d7e14daa5",
+  "armorers_forge/RUT_ArmorerForge_north.png": "aa5033f972fa33ba7001a572cc76c011547e4bc99e0625d3f4541f5d51c3d8af"
+ }
+}

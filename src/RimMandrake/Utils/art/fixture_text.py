@@ -228,9 +228,9 @@ TEXT.update({
     "ommni_box": _own("recreation/instruments/ommnibox", "single", "an ommni box, an instrument played standing: a grey box with a sloped front, a round gauge and a ribbed bellows, on a post with a round pedal plate", cells=(1.5, 1.5)),
     "slitherhorn": _own("recreation/instruments/slitherhorn", "single", "a slitherhorn, a long straight dark metal wind instrument with silver bands and finger keys, standing upright", cells=(1, 1)),
     "pazaak_table": _own("recreation/pazaaktable", "multi", "a low oblong card table, half as long again as it is wide, with a grey metal rim and a flat pale blue glass top, two hands of small coloured playing cards laid out in rows at its two long sides", cells=(3, 2), draw=(3, 3)),
-    "banner_cult": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerCult", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a ring crossed by two long lines", cells=(2.5, 2.5), tint=True),
-    "banner_forge": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerForge", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a winged hammer", cells=(2.5, 2.5), tint=True),
-    "banner_star": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerStar", "single", "a long pale cloth wall banner hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a tall eight-pointed star", cells=(2.5, 2.5), tint=True),
+    "banner_cult": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerCult", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a ring crossed by two long lines", cells=(2.5, 2.5), tint=True),
+    "banner_forge": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerForge", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a winged hammer", cells=(2.5, 2.5), tint=True),
+    "banner_star": _own("Furniture/Sovereign_ImperialDecor/Banner/BannerStar", "single", "a long narrow pale cloth wall banner, twice as long as it is wide, hung from a dark metal bar, pointed at its lower end, woven with a faint sign of a tall eight-pointed star", cells=(2.5, 2.5), tint=True),
     "carpet_cult": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetCult", "flat", "a tall rectangular pale carpet with a thin border, woven with one large faint sign of a ring crossed by two long lines", cells=(4, 4), tint=True),
     "carpet_forge": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetForge", "flat", "a tall rectangular pale carpet with two long side stripes, woven with one large faint sign of a winged hammer", cells=(4, 4), tint=True),
     "carpet_star": _own("Furniture/Sovereign_ImperialDecor/Carpet/CarpetStar", "flat", "a tall rectangular pale carpet with small corner ornaments, woven with one large faint tall eight-pointed star", cells=(4, 4), tint=True),
@@ -410,3 +410,6 @@ for _k, _d, _see in (("holo_dancer_f", "kotor_holo_dancerF", dict(part=0.62, sca
                      ("holo_bith", "kotor_holo_bith", dict(part=0.62, scan=True)), ("screen_green", "guy762_decor_BigRebelScreen", dict(part=0.6))):
     TEXT[_k].update(defs=[_d], see=_see)
 TEXT["armorers_forge"]["press"] = dict(east=(195 / 597, 343 / 597, 0.74))     # its well was drawn from higher up than the bench
+TEXT["reassembly_harness"]["like"] = False     # the old set was one small droid with a blank front; ours is the whole rig on its nine cells
+TEXT["water_tank"]["stand"] = True
+TEXT["slitherhorn"]["like"] = False      # it floated small in its cell

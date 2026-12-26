@@ -218,8 +218,9 @@ def data() -> Path:
     return p
 
 
-def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = None, tall: bool = False):
+def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = None, tall: bool = False, foot: bool = False):
     """The drawing trimmed, scaled evenly and centred in `box` (parts of the canvas `wh`), or in the middle `fill` of the canvas.
+    foot: it stands on the lower edge of `box`, where the old picture stood.
     tall: the height of the box alone decides, so a figure with spread arms is as big from the front as from the side."""
     import numpy as np
     from PIL import Image
@@ -228,7 +229,7 @@ def fit_box(src, wh: tuple[int, int], fill: float = FILL, box: tuple | None = No
     k = min(wh[0] * (1 if tall else x1 - x0) / im.width, wh[1] * (y1 - y0) / im.height)
     im = im.resize((max(round(im.width * k), 1), max(round(im.height * k), 1)), Image.LANCZOS)
     out = Image.new("RGBA", wh)
-    out.paste(im, (round(wh[0] * (x0 + x1) / 2 - im.width / 2), round(wh[1] * (y0 + y1) / 2 - im.height / 2)))
+    out.paste(im, (round(wh[0] * (x0 + x1) / 2 - im.width / 2), round(wh[1] * y1 - im.height if foot else wh[1] * (y0 + y1) / 2 - im.height / 2)))
     return np.asarray(out, dtype=np.float32) / 255.0
 
 
@@ -403,6 +404,14 @@ def pressed(im, top: float, bottom: float, part: float):
     return (im[i] * (1 - f) + im[i + 1] * f).astype(np.float32)
 
 
+def standing(im, r: dict):
+    """The picture moved down until its foot stands just inside the south edge of its own cells."""
+    import numpy as np
+    h, cells, draw = im.shape[0], r["cells"][1], r.get("draw", r["cells"])[1]
+    foot, edge = int(np.nonzero(im[..., 3].max(1) > 0.5)[0][-1]) + 1, round(h * (0.5 + cells / draw / 2 - 0.03))
+    return np.roll(im, max(min(edge, h) - foot, 0), axis=0)
+
+
 def halo(im, small: float = 0.6, wide: float = 0.04):
     """The picture smaller, with a soft white glow close round it."""
     import numpy as np
@@ -453,7 +462,7 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
     if r["kind"] == "glow":
         pics = [light(src[""], r["colour"], size_px(r), donor_box(r), r.get("beam", False), r.get("rings", 1), r.get("double", False), r.get("thick", 0))]
     elif r["kind"] == "multi":
-        pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f), r.get("tall", False)) for f in facings(r)]
+        pics = [fit_box(src[f], size_px(r, f), r.get("fill", FILL), donor_box(r, f), r.get("tall", False), foot=True) for f in facings(r)]
         pics = [squared(q, *r["square"][f]) if f in r.get("square", {}) else q for q, f in zip(pics, facings(r))]
         pics = [pressed(q, *r["press"][f]) if f in r.get("press", {}) else q for q, f in zip(pics, facings(r))]
         if r.get("see"):
@@ -463,7 +472,9 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
         if west(r):
             pics.append(pics[facings(r).index("east")][:, ::-1])
     else:
-        unit = fit_box(src[""], size_px(r) if r["kind"] != "item" or r.get("pile", 1) == 1 else (I.CANVAS,) * 2, r.get("fill", FILL), donor_box(r))
+        unit = fit_box(src[""], size_px(r) if r["kind"] != "item" or r.get("pile", 1) == 1 else (I.CANVAS,) * 2, r.get("fill", FILL), donor_box(r), foot=r["kind"] in ("single", "tank"))
+        if r.get("stand"):
+            unit = standing(unit, r)
         if "" in r.get("square", {}):
             unit = squared(unit, *r["square"][""])
         if r.get("halo"):

@@ -67,6 +67,8 @@ def main() -> int:
     box[50:150, 20:180] = (0.5, 0.4, 0.3, 1)
     ys, xs = np.nonzero(F.fit_box(box, (512, 256), box=(0.5, 0.0, 1.0, 1.0))[..., 3] > 0.5)
     check(xs.min() >= 255 and abs(xs.max() - 511) < 3 and abs((ys.min() + ys.max()) / 2 - 127.5) < 2, "a drawing lands in the box of the shipped picture, evenly scaled and centred")
+    ys, xs = np.nonzero(F.fit_box(box, (512, 256), box=(0.5, 0.1, 1.0, 0.9), foot=True)[..., 3] > 0.5)
+    check(abs(ys.max() + 1 - 230) <= 1, "a building stands where the foot of the old picture stood")
     key = np.zeros((100, 100, 4), np.float32)
     key[10:90, 10:90] = (1, 0, 1, 1)
     key[40:50, 10:90] = (0.5, 0.4, 0.3, 1)

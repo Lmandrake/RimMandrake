@@ -126,7 +126,7 @@
     <description>A cryo-furnace older than the Empire. Beskar answers to it and to the one who keeps it. Only she works here: leave a bill and your beskar, and wait.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
-      <texPath>Things/Building/Production/ElectricSmelter</texPath>
+      <texPath>RimUtinni/BeskarArmorer/RUT_ArmorerForge</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3.5,1.5)</drawSize>
     </graphicData>
