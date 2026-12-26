@@ -180,6 +180,61 @@
    }
   },
   {
+   "statement": "The Assailant was \"a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)\". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]",
+   "sources": {
+    "CONTAGION:28": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The red slime is not the original. It is \"a mutated descendent of the Assailant\". [CONTAGION:28]",
+   "sources": {
+    "CONTAGION:28": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No jar, vessel or vault of the original is left: \"there are no jars of the original left here, or the world would be doomed right now.\" The one place that still holds the originals is the War Lab, frozen: \"The War Lab is that jar writ large later in the story, not from here.\" [CONTAGION:28] [WORDS:51] [CANON:1622-1632]",
+   "sources": {
+    "CONTAGION:28": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\""
+     ]
+    },
+    "WORDS:51": {
+     "file": "/home/mandrake/hansolo/concepts/Warscar/WORDS.md",
+     "text": [
+      "Is anything of the flesh alive? \"The War Lab is that jar writ large later in the story, not from here. There can still be dangers aplenty in the Warscar, but they are not the Assailant enemies, or we would all be doomed. Even the fleshy abberations may be present, but those are pathetic remnants of the old Assailants, just as the Rakatan survivor children who emerge from statis in the ancient dangers are but pale reflections of their ancestors.\""
+     ]
+    },
+    "CANON:1622-1632": {
+     "file": "infrastructure/state/canon.yml",
+     "text": [
+      "    Assailants. Card 1, typed: \"The assailants have effectively been",
+      "    neutralized by time and the slow efforts of the rust cathedral over",
+      "    millennia already. The Rakatan lost the war, but the rust cathedral",
+      "    ensured the assailants also lost over time too. Except the original",
+      "    assailants left in the war lab. They remain fully armed and capable of",
+      "    reinfecting the entire planet just like before and starting it all over",
+      "    again. The rust cathedral wants to complete its revenge: destroy them",
+      "    once and for all. Only the sad shattered remains of the assailants will",
+      "    survive as homages to patient hatred. Then there is the fear that the",
+      "    empire might get ahold of it and use it against civilian populations",
+      "    like they did with the Death Star.\" How the strike and the player's own"
+     ]
+    }
+   }
+  },
+  {
    "statement": "What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]",
    "sources": {
     "HIST:28-31": {
@@ -218,7 +273,7 @@
    }
   },
   {
-   "statement": "Its weapon was flesh that copies itself, and the weapon still runs: held in breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]",
+   "statement": "Its weapon was flesh that copies itself, and the weapon still runs: broken out of breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]",
    "sources": {
     "HIST:39-42": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -444,7 +499,7 @@
    }
   },
   {
-   "statement": "The red slime of the Contagion is a living remnant of the weapon. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]",
+   "statement": "The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]",
    "sources": {
     "HIST:52-55": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -458,9 +513,9 @@
    }
   },
   {
-   "statement": "Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:57-58]",
+   "statement": "Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:66-67]",
    "sources": {
-    "HIST:57-58": {
+    "HIST:66-67": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Bright sunlight cleanses the slime when the exposure lasts for a significant time. So the slime exists only in sealed",
@@ -470,9 +525,9 @@
    }
   },
   {
-   "statement": "The game shows what the slime does and never says that it is a weapon. [HIST:58-59]",
+   "statement": "The game shows what the slime does and never says that it is a weapon. [HIST:67-68]",
    "sources": {
-    "HIST:58-59": {
+    "HIST:67-68": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "containers, or under the perpetual stormclouds of the Contagion's tall mountain sites. The register guard below applies:",
@@ -482,9 +537,9 @@
    }
   },
   {
-   "statement": "The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:63-66]",
+   "statement": "The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:72-75]",
    "sources": {
-    "HIST:63-66": {
+    "HIST:72-75": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The Assailant defeated armies, and it defeated *records* too — it was built to",
@@ -496,9 +551,9 @@
    }
   },
   {
-   "statement": "Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:67-72]",
+   "statement": "Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:76-81]",
    "sources": {
-    "HIST:67-72": {
+    "HIST:76-81": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Knowledge lived in two places only — in minds, and in **art**, the one thing",
@@ -512,9 +567,9 @@
    }
   },
   {
-   "statement": "The world itself is therefore the archive, read back one piece at a time. [HIST:73-74]",
+   "statement": "The world itself is therefore the archive, read back one piece at a time. [HIST:82-83]",
    "sources": {
-    "HIST:73-74": {
+    "HIST:82-83": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "tree** (`design/Jawa/antiquities_design.md`): the world itself is the archive,",
@@ -524,9 +579,9 @@
    }
   },
   {
-   "statement": "All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:76-79]",
+   "statement": "All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]",
    "sources": {
-    "HIST:76-79": {
+    "HIST:85-88": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "⚠️ **Register guard, extended**: everything above about the Assailant's",
@@ -538,9 +593,9 @@
    }
   },
   {
-   "statement": "The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:83-87]",
+   "statement": "The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:92-96]",
    "sources": {
-    "HIST:83-87": {
+    "HIST:92-96": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "**The reversal now arrives through re-reading** [owner 2026-09-04]: the urn",
@@ -553,9 +608,9 @@
    }
   },
   {
-   "statement": "The fall took nearly a generation of fighting and losing. [HIST:93]",
+   "statement": "The fall took nearly a generation of fighting and losing. [HIST:102]",
    "sources": {
-    "HIST:93": {
+    "HIST:102": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The fall took **nearly a generation** of fighting and losing. The casket"
@@ -564,9 +619,9 @@
    }
   },
   {
-   "statement": "The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:93-99]",
+   "statement": "The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:102-108]",
    "sources": {
-    "HIST:93-99": {
+    "HIST:102-108": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "The fall took **nearly a generation** of fighting and losing. The casket",
@@ -581,9 +636,9 @@
    }
   },
   {
-   "statement": "They wake believing that the war is still on, because nobody told them it ended. [HIST:101-102]",
+   "statement": "They wake believing that the war is still on, because nobody told them it ended. [HIST:110-111]",
    "sources": {
-    "HIST:101-102": {
+    "HIST:110-111": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "They wake believing the war is still on, because nobody ever told them it was",
@@ -593,9 +648,9 @@
    }
   },
   {
-   "statement": "They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:102-106]",
+   "statement": "They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:111-115]",
    "sources": {
-    "HIST:102-106": {
+    "HIST:111-115": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "over. **And they were deliberately never taught the full canon** [owner",
@@ -608,9 +663,9 @@
    }
   },
   {
-   "statement": "PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]",
+   "statement": "PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:116-118]",
    "sources": {
-    "HIST:107-109": {
+    "HIST:116-118": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "ancients; the right ones exist only distributed, on the urns. PROPOSED (an",
@@ -621,9 +676,9 @@
    }
   },
   {
-   "statement": "The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say \"Forsaken\". [HIST:111-113]",
+   "statement": "The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say \"Forsaken\". [HIST:120-122]",
    "sources": {
-    "HIST:111-113": {
+    "HIST:120-122": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Sleepers are an APPEARANCE + encounter surface, not a faction: vanilla ancients",
@@ -634,9 +689,9 @@
    }
   },
   {
-   "statement": "The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:230-232]",
+   "statement": "The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:239-241]",
    "sources": {
-    "HIST:230-232": {
+    "HIST:239-241": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> His words: *The original Rakatan are already in Star Wars canon as a violent and conquering race",
@@ -647,9 +702,9 @@
    }
   },
   {
-   "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1974-1978]",
+   "statement": "A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1974-1978]",
    "sources": {
-    "HIST:232-233": {
+    "HIST:241-242": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> but not their self centered callous nature. They do not respect the Jawa or any modern race, but",
@@ -669,9 +724,9 @@
    }
   },
   {
-   "statement": "Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:233-235]",
+   "statement": "Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]",
    "sources": {
-    "HIST:233-235": {
+    "HIST:242-244": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> they are pragmatic and will try to simply leave and strike out on their own. But eventually when",
@@ -682,7 +737,7 @@
    }
   },
   {
-   "statement": "The makers, in the War Lab, are the first generation and far more hostile: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" To them the clan are thieves of their vessel: \"surrender as slaves or be destroyed.\" What a crew may do with one is open, his to design. [OWNER:13405] [HIST:235-236]",
+   "statement": "The makers, in the War Lab, are the first generation and far more hostile: \"first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\" To them the clan are thieves of their vessel: \"surrender as slaves or be destroyed.\" What a crew may do with one is open, his to design. [OWNER:13405] [HIST:244-245]",
    "sources": {
     "OWNER:13405": {
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
@@ -690,7 +745,7 @@
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_DESIGN_TALK_WITH_HIM_THE_FIRST_GENERATION\",\"byCard\":\"Woken maker → We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the file that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-25T04:10:53Z\",\"session\":\"7eb7213c-0fde-446e-baa6-cb0f0c276e65\",\"key\":\"toolu_01DF51bFw9jiEHXtuLFpLbn3\",\"questions\":[{\"question\":\"The War Lab, in the frozen Chill, holds about 125 of the earlier generation of builders, frozen but alive. Warmth wakes them. What may a crew do with one it has woken?\",\"header\":\"Woken maker\",\"answer\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"picked\":[],\"his_words\":\"We need to do design about this. These would be first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful.\",\"others\":[\"Nothing: the cold retakes them (Recommended)\",\"One can be kept alive\"]}]},\"ts\":\"2026-12-25T04:17:54Z\",\"tsn\":1798172274228234529}"
      ]
     },
-    "HIST:235-236": {
+    "HIST:244-245": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "> flying around one of our ancient colonizer ships?\" But the original rakatan makers would be far",
@@ -985,9 +1040,9 @@
    }
   },
   {
-   "statement": "A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:131-133]",
+   "statement": "A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:140-142]",
    "sources": {
-    "HIST:131-133": {
+    "HIST:140-142": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "| ① mechanoid garrisons (the bulk) | the vault did its job; everything still switched on |",
@@ -998,9 +1053,9 @@
    }
   },
   {
-   "statement": "The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:118-121]",
+   "statement": "The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:127-130]",
    "sources": {
-    "HIST:118-121": {
+    "HIST:127-130": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "`FactionDef Mechanoid`, relabelled — **a class of thing, not an army**:",
@@ -1031,9 +1086,9 @@
    }
   },
   {
-   "statement": "Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:123-125]",
+   "statement": "Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]",
    "sources": {
-    "HIST:123-125": {
+    "HIST:132-134": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Lore wall: Arsenal mechanoids are ancient self-replicating tech, **utterly",

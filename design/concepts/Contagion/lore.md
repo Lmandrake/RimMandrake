@@ -14,6 +14,19 @@ Player-facing text shows what the slime and the valley do. It never says weapon 
 - 8:51 PM PST, on the lore: "including the red waterfalls that turn clear by the time they reach the jungle far below. That should be associated
   with the mod."
 
+## The user's words, 2026-12-26: where the slime comes from
+
+Typed on a card between Dec 25, 11:19 PM and Dec 26, 3:26 PM PST. The card had called the slime an old weapon of the builders:
+
+> LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the
+> Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust
+> cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.
+
+- The Assailant came from outside, against the builders. They never made it, owned it, used it or kept it as a stock.
+- The slime is what the Assailant's flesh became after ages of drift. It is not the original.
+- No jar, vessel or vault of the original is on this mountain. The "sealed containers" of Dec 22 say where slime can last out of
+  the sun. They are not a thing to place on a map.
+
 ## The red falls
 
 Red water leaves the storm valleys over the mountain edge as red waterfalls. The sun kills what the water carries on the long way down. The falls

@@ -187,9 +187,9 @@ the ship-mind's remnant, within and beyond the world, humour, no fixed name for 
 
 > The surprisingly hairy creatures have tied something to the deck that will
 > not stop moving. It is not the first time. When this hull was called Kolyska
-> the old masters kept such things below, chained at four corners on plates of
-> their own grown metal, and drew from them what they needed — the fibre and
-> the current.
+> such things came against the old masters in the war. The ones they took they
+> chained below, at four corners, on plates of dark grown metal, and bled of
+> their fibre and their current.
 >
 > The Utinni has remembered how. Holding platforms, inhibitors, the harvesters
 > and the bioferrite generator can now be built. The beast-metal taken from it
@@ -199,9 +199,10 @@ the ship-mind's remnant, within and beyond the world, humour, no fixed name for 
 **Text (Assailant-core signal), swap the first paragraph:**
 
 > Something the salvagers carried out of the frozen place has woken a room the
-> Utinni had sealed off from herself. When this hull was called Kolyska the old
-> masters kept the flesh below, chained at four corners on plates of their own
-> grown metal, and drew from it what they needed — the fibre and the current.
+> Utinni had sealed off from herself. When this hull was called Kolyska the flesh
+> came against the old masters in the war. What they took of it they chained
+> below, at four corners, on plates of its own grown metal, and bled of its
+> fibre and its current.
 
 Keyed strings, `Languages/English/Keyed/RUT_ShipMemory.xml`:
 `RUT_ShipMemory_Containment_Label`, `RUT_ShipMemory_Containment_Text`,

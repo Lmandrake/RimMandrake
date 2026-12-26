@@ -41,6 +41,17 @@
    }
   },
   {
+   "statement": "The slime is \"a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata\". It is no weapon of the Rakata, and no jar, vessel or vault of the original stands here. [ANSWERS:28]",
+   "sources": {
+    "ANSWERS:28": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\""
+     ]
+    }
+   }
+  },
+  {
    "statement": "Bright sunlight cleanses it. So it lives only in sealed containers or under the unending storm clouds of the Contagion's high mountain sites. [LORE:12-13]",
    "sources": {
     "LORE:12-13": {
@@ -358,6 +369,56 @@
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261225T153619Z_walk_words_map_reads_as_random_scatter.md",
      "text": [
       "His words: \"[Image #12] I'm noticing that this place doesn't look like a biome. It looks like a random scattering of various plants and objects. We need to significantly change the generator so it makes \"terrain.\" the same kind of plant should occur in patches like real plants grow. More plants should cluster around red slime pools, while a few strange plants only occur far from the red slime against rocks or mountainside or walls. Things like that. Please do a design pass on the map generator to make a realistic ecosystem portrayal here.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The look of the valley is settled: he said yes to the maps on dark volcanic ground, on which a crew reads the land from the ship. Red means wet, grey means shade, black means bare. [ANSWERS:8-9]",
+   "sources": {
+    "ANSWERS:8-9": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **He took: A. Yes, build this.** \"The work goes on at once, and a crew can read the land from the ship: red means wet, grey means shade, black means bare. You see it in the game on the next walk.\"",
+      "- **His words:** \"(A) yes.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Shallow water hides nobody from the Burn. Only deep water covers a body, and it changes whoever swallows it and drowns them in time. People run for a roof, a tree or a rock. [ANSWERS:15-16]",
+   "sources": {
+    "ANSWERS:15-16": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **He took: A. No, only deep water covers a body.** \"The Burn stays frightening, and people must run for a roof, a tree or a rock. Deep water does hide a person, but it changes whoever swallows it and drowns them in time.\"",
+      "- **His words:** \"(A) No.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thirsty crew that came unprepared is infected on the second day. That stays. [ANSWERS:21-22]",
+   "sources": {
+    "ANSWERS:21-22": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **He took: A. Keep it as it is.** \"The valley punishes a crew that came unprepared, and the story is remembered. A new player may lose people before the danger is understood.\"",
+      "- **His words:** \"(A) Yes.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The First Lids, five sealed vessels in the open, are out of the plan. Nothing takes their place until he says what does. [ANSWERS:27-30]",
+   "sources": {
+    "ANSWERS:27-30": {
+     "file": "/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md",
+     "text": [
+      "- **He took none of the options. The answer is no: no vessels, and the question held a lore error.**",
+      "- **His words:** \"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original left here, or the world would be doomed right now.\"",
+      "- **Date:** Dec 26 2026 (saved 3:26 PM PST).",
+      "- **What follows.** The First Lids are out of the plan, with their pictures. Nothing takes their place until he says what does. No jar, vessel or vault that holds or held the original stands on any map of this place."
      ]
     }
    }

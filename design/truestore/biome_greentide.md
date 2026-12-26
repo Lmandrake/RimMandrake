@@ -1,6 +1,6 @@
 # The Greentide
 
-What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`.
 
 ## The place
 
@@ -29,11 +29,10 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The great tree stands still
 
 - The great tree stands still, round, as built. The user picked this on 2026-12-24 and turned down a tree that creeps with rare lurches, a tree that creeps and is never seen moving, and a tree that leans but has never moved. [DEEP:6-8]
-- PROPOSED (the deep pass of 2026-12-24): the light forgets and the dark keeps. The great tree is one round dark that has never moved. Outside it the leaf takes ground in days and has forgotten it in a lifetime; inside it, roots come down on whatever stands still. [DEEP:46]
-- PROPOSED (the same pass): what the roots build toward is a closed room round a still thing, and what is in the room stays whole. [DEEP:184-185]
-- PROPOSED (the same pass): a second map lies under the tree, about as wide as its shade, where what sank long ago hangs among the roots. [DEEP:228]
+- PROPOSED (the deep pass of 2026-12-24): the light forgets and the dark keeps. The great tree is one round dark that has never moved. Outside it the leaf takes ground in days and has forgotten it in a lifetime; inside it, roots come down on whatever stands still. [DEEP:49]
+- PROPOSED (the same pass): what the roots build toward is a closed room round a still thing, and what is in the room stays whole. [DEEP:182-183]
 
-## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
+## His later answers (2026-12-22 to 2026-12-26, and older rulings found by the comb of 2026-12-24)
 
 - The heat stays, and shade is what matters: under the great trees the added heat drops away, and clearings stay deadly. [CARDA:5-6]
 - The place is so hot and miserable that the peoples of Star Wars who cannot bear dry heat live here, and they still cool themselves aggressively. "Fortunately cooling tech is abundant." [CARDB:4]
@@ -41,6 +40,9 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Deep mud is half hidden. The clue is the bare bank, which a careful player learns. [CARDD:2]
 - The steam of the Roil is thin threads. The floor stays in sight. [CARDD:3]
 - A room in the living wood of the great tree is cut, and its cut faces are painted with a toxin; that keeps the room open. Fire does not do it: "Burning won't work. But cutting and painting with a toxin does as the lore of the place says." [WILDWORDS:13]
+- Roots grow into every dark room on bare soil, the crew's own too, and slowly: nothing for a week, then one square at a time. A switch turns it off. [ANSWERS:8-9]
+- There is no second place under the great tree: "We don't need more dungeons to make right now." Sunk things stay near the top of the mud. The tree is two places, its foot and its crown. [ANSWERS:14-15]
+- The black mud becomes a real, thick liquid that creeps: a crew can ditch it, drain a patch to build on, or flood an attacker's path. It needs one more design, and it comes with the jungle's next version. [ANSWERS:20-21]
 
 ## Keys
 
@@ -51,6 +53,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Greentide/WORDS.md` |
 | DEEP | `/home/mandrake/hansolo/concepts/Greentide/DEEP_PASS.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Greentide/ANSWERS.md` |
 | WILDWORDS | `/home/mandrake/hansolo/concepts/Wildsteam/WORDS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261222T225157Z_owner_card_answer_heat_and_shade.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md` |

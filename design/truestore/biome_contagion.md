@@ -1,11 +1,12 @@
 # The Contagion
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED or DELEGATED. What is true of every biome is in `biomes_overview.md`. Other pages: `INDEX.md`. What made the red slime is in `deep_history.md`.
 
 ## The place
 
 - The user's line for it: "A mutation engine under a red lid, where nothing is finished, including you. When the sky clears, run." [DESIGN:41-42]
 - The red slime does not burn and is not an acid. It is violently alive: it infests a person at the level of the genes, mutates them, and steadily turns them into part of itself, at random. Over the ages it has drifted: it is far too active, mutates too fast, and is useless now as a weapon of war. [LORE:9-11]
+- The slime is "a mutated descendent of the Assailant, a bioweapon sent AGAINST the Rakata". It is no weapon of the Rakata, and no jar, vessel or vault of the original stands here. [ANSWERS:28]
 - Bright sunlight cleanses it. So it lives only in sealed containers or under the unending storm clouds of the Contagion's high mountain sites. [LORE:12-13]
 - Red waterfalls leave the Contagion and turn clear before they reach the jungle far below. [LORE:14-15]
 - Nothing that the player reads calls it a weapon. [LORE:5]
@@ -31,7 +32,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - Off since 2026-12-22: bodyprints; Contagion mulch, mulched soil and seed-fist fertilizer (dead flesh leaves only a stain); tapping red water from a sloshbelly and cleaning it by sun; the Kept Mistake, the Sunning and the Unfinished Laid Down rites. [OFF:82]
 - Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea); the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. [OFF:83-84]
 
-## His later answers (2026-12-22 to 2026-12-25, and older rulings found by the comb of 2026-12-24)
+## His later answers (2026-12-22 to 2026-12-26, and older rulings found by the comb of 2026-12-24)
 
 - Shade is rare everywhere in the valley, so every trip outside is a plan. One dash between two refuges stays possible and hurts. [CARDA:3-4]
 - The red pools are red slime, a liquid that looks like blood. They are not painted ground. [CARDB:4-6]
@@ -41,6 +42,10 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - The Burn is Direct Sun, so it burns the touch out and does not strengthen it; his word of 2026-10-15, "stronger in burn", no longer holds. The harm of an open sky here is "nothing more than the natural consequences of DirectSun, beefed up a little because of the altitude". [WALKA:3] [WALKB:3]
 - What sunlight does to the touch, in his words: "Intense sunlight burns it out but leaves the changes in place." Any place with very strong direct sun does it, so the Contagion does not spread. The Helix sunbeam is the device that does it on command, anywhere. [WALKB:3]
 - The land reads as a real ecosystem, not a random scatter: one kind of plant grows in patches, more plants cluster round the red slime pools, and a few strange plants grow only far from the slime, against rocks, mountainside or walls. [WALKC:3]
+- The look of the valley is settled: he said yes to the maps on dark volcanic ground, on which a crew reads the land from the ship. Red means wet, grey means shade, black means bare. [ANSWERS:8-9]
+- Shallow water hides nobody from the Burn. Only deep water covers a body, and it changes whoever swallows it and drowns them in time. People run for a roof, a tree or a rock. [ANSWERS:15-16]
+- A thirsty crew that came unprepared is infected on the second day. That stays. [ANSWERS:21-22]
+- The First Lids, five sealed vessels in the open, are out of the plan. Nothing takes their place until he says what does. [ANSWERS:27-30]
 
 ## Keys
 
@@ -51,6 +56,7 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Contagion/WORDS.md` |
 | LORE | `/home/mandrake/hansolo/concepts/Contagion/LORE.md` |
+| ANSWERS | `/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261222T225736Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T044242Z_owner_card_red_pools_are_flowworks_red_slime.md` |
 | CARDC | `/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261223T193649Z_owner_card_answers.md` |

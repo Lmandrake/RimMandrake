@@ -54,6 +54,15 @@ active: it infests a person at the genetic level, mutates them, and converts the
 conversion is random. The slime has drifted over the years, so it is far too active, mutates too fast, and cannot be
 controlled: it no longer works as a weapon of war.
 
+**The slime was never the Rakata's** [owner 2026-12-26, on a card that had called it an old weapon of the builders]:
+*"LORE ERROR! The slime is NOT an ancient weapon of the Rakata! It is a mutated descendent of the Assailant, a bioweapon
+sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its
+greatmind Archon (now the rust cathedral). It is the opposite of what you said. NO, there are no jars of the original
+left here, or the world would be doomed right now."* So no jar, vessel or vault of the original stands on any map. The
+flesh in a breached vault is what the weapon left there, worn down and changed. The one place that still holds the
+originals is the War Lab, frozen [owner 2026-12-25: *"The War Lab is that jar writ large later in the story, not from
+here."*].
+
 Bright sunlight cleanses the slime when the exposure lasts for a significant time. So the slime exists only in sealed
 containers, or under the perpetual stormclouds of the Contagion's tall mountain sites. The register guard below applies:
 player-facing text shows what the slime does and never states that it is a weapon.

@@ -1,6 +1,6 @@
 # Deep history: the Rakata, the Assailant, and what still runs
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. The Rust Cathedral and its mind are in `biome_rust_cathedral.md`; the War Lab and what the player does with this history are in `the_story.md`. Other pages: `INDEX.md`.
 
 ## One people, two names
 
@@ -17,10 +17,13 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 ## The Assailant
 
+- The Assailant was "a bioweapon sent AGAINST the Rakata that eventually destroyed them and stopped their building of the great production machine and its greatmind Archon (now the rust cathedral)". It was never a weapon, a tool or a stock of the Rakata. [CONTAGION:28]
+- The red slime is not the original. It is "a mutated descendent of the Assailant". [CONTAGION:28]
+- No jar, vessel or vault of the original is left: "there are no jars of the original left here, or the world would be doomed right now." The one place that still holds the originals is the War Lab, frozen: "The War Lab is that jar writ large later in the story, not from here." [CONTAGION:28] [WORDS:51] [CANON:1622-1632]
 - What destroyed the Rakata has no name and cannot be known in the world: its technology rots and leaves little to study. A rumour, never confirmed anywhere in the game, says Sith. [HIST:28-31]
 - Because the enemy's works rotted, the ancient salvage that can be found is Rakatan. [HIST:31-32]
 - The Assailant never becomes sympathetic. The point is that something could do this to the Rakata. [HIST:35-36]
-- Its weapon was flesh that copies itself, and the weapon still runs: held in breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]
+- Its weapon was flesh that copies itself, and the weapon still runs: broken out of breached vaults, and gone wild in the strange biomes at the terminator and beyond. The genetics of those biomes are what is left of the weapon. [HIST:39-42]
 - The weapon attacked the planet from the night side to the day side. It took over all flesh and made battle flesh as powerful as the mechanoids of the Rakatan defenders. [SAID:1659]
 - The Assailants turned into the Contagion, the Rot and the horrors of the night side. [SAID:1662]
 - The flesh creatures that the Anomaly expansion brings are, in our game, weakened, pathetic versions of the Assailant, met in the ancient dangers. [SAID:1663]
@@ -37,30 +40,30 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 - The Horrors are a raiding faction and not a settlement faction: no bases and no settlements on the world. A crew that lands on the night side meets them. Their lairs belong in night-side dungeons. [REMNANTS:55-56] [REMNANTS:60-62]
 - The Rust Cathedral hates the weapon in frenzy: a mechanoid cathedral and a biological weapon are natural enemies. [REMNANTS:69-70]
 - In the War Lab the creatures of Anomaly are the core of the body horror, and the Assailant's own emplacements are the Geonosian living turrets in one sickly-pale reskin, so that a player never takes them for the Hive's. [DUNGEONS:242-246]
-- The red slime of the Contagion is a living remnant of the weapon. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]
-- Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:57-58]
-- The game shows what the slime does and never says that it is a weapon. [HIST:58-59]
+- The red slime of the Contagion is what that weapon became, a living remnant of it. It is not acid. It infests a person's genes, mutates them, and turns them step by step into part of the weapon, at random. It has drifted so far that it can no longer serve as a weapon of war. [HIST:52-55]
+- Bright sunlight, over a good length of time, cleanses the red slime. So it lives only in sealed containers and under the standing storm clouds of the Contagion's mountains. [HIST:66-67]
+- The game shows what the slime does and never says that it is a weapon. [HIST:67-68]
 
 ## The Doctrine of the Unwritten
 
-- The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:63-66]
-- Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:67-72]
-- The world itself is therefore the archive, read back one piece at a time. [HIST:73-74]
-- All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:76-79]
-- The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:83-87]
+- The Assailant beat armies, and it beat records too. It read, infested stores of data, and spoke in the voices of the dead. So the Rakata burned their libraries and stored nothing that a machine could read. [HIST:72-75]
+- Knowledge then lived in minds and in art, which the weapon could not read. Liturgy, descent, access and the places of the vaults were spread over ten thousand decorated urns, so that no one mind or thing was worth taking. [HIST:76-81]
+- The world itself is therefore the archive, read back one piece at a time. [HIST:82-83]
+- All of this is the testimony of the losing side, fired into clay. Nothing in the game states what the Assailant could do as plain fact. [HIST:85-88]
+- The kind reading of the urns is the easy one. As the clan reads better, the same urns show the Rakata's own hostility one layer down. The whole tale, from the urns to the ship that heals, is in `the_urns_and_the_ships_memory.md`. [HIST:92-96]
 
 ## The war and the sleepers
 
-- The fall took nearly a generation of fighting and losing. [HIST:93]
-- The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:93-99]
-- They wake believing that the war is still on, because nobody told them it ended. [HIST:101-102]
-- They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:102-106]
-- PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:107-109]
-- The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:111-113]
-- The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:230-232]
-- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:232-233] [CANON:1974-1978]
-- Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:233-235]
-- The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one is open, his to design. [OWNER:13405] [HIST:235-236]
+- The fall took nearly a generation of fighting and losing. [HIST:102]
+- The sleepers in the caskets are the war generation: hardened, scarred survivors, superb at research and at frightening weapons, and violently against genetic change and the technology that makes it. [HIST:102-108]
+- They wake believing that the war is still on, because nobody told them it ended. [HIST:110-111]
+- They were never taught the whole canon. Children were what the Assailant was most likely to wear as a skin, so each garrison's children learned one fragment. A woken sleeper can fight, grieve and leave; it cannot say where the vaults are. [HIST:111-115]
+- PROPOSED (an agent's sentence): the machines and the sleepers that the Forsaken left still carry out their last instruction. The ship is no part of that. [HIST:116-118]
+- The sleepers are not a faction. They are the ancient soldiers of the base game given the Rakatan body, and their labels say "Forsaken". [HIST:120-122]
+- The first Rakata were a violent, conquering, cruel race. Losing again and again crushed the pride of the war children, but not their self-centered, callous nature. [HIST:239-241]
+- A woken war child gives no thanks and respects neither the Jawa nor any modern race. It is pragmatic: it tries to simply leave and strike out on its own. [HIST:241-242] [CANON:1974-1978]
+- Once the war children can be spoken with, they ask why the clan flies one of their ancient colonizer ships. [HIST:242-244]
+- The makers, in the War Lab, are the first generation and far more hostile: "first generation Rakatans not the sad war children in the ancient dangers. Hostile. Powerful. Hateful." To them the clan are thieves of their vessel: "surrender as slaves or be destroyed." What a crew may do with one is open, his to design. [OWNER:13405] [HIST:244-245]
 - The Helix carry a thin thread of true Rakatan descent and forged the rest into their own germ line. The woken ancestors do not accept them. [FACTIONS:143-149]
 
 ## The Reclamation: the war children come back for the ship
@@ -82,10 +85,10 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 
 ## The vaults and the Forgotten Arsenal
 
-- A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:131-133]
-- The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:118-121]
+- A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:140-142]
+- The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:127-130]
 - No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]
-- Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:123-125]
+- Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]
 - The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; "Forgotten Sentries" and "Forsaken Sentinels" are only how people in the world say it. [ORIGIN:258-264]
 - Three kinds of made being exist, in his words: "Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind." The third would be a mechanical body of parts with a crystal mind wired in by hand: "New life form." [ORIGIN:245-249]
 - So the mechanoids and the Rust Cathedral are "a very different form of AI, not so artificial after all", and the crystal minds of the Lantern Deeps are their "wild cousins". [ORIGIN:8-11]
@@ -128,4 +131,5 @@ What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`
 | DUNGEONS | `design/Jawa/worldbuilding/dungeons_arc_spec.md` |
 | LOOK | `design/RimStarWars/canon_references/rakata/technology/README.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
+| CONTAGION | `/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md` |
 | FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
