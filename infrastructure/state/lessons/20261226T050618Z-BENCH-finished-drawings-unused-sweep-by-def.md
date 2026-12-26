@@ -1,0 +1,3 @@
+Finished drawings can lie in the art store for months while the def still draws a game or donor picture, because no check compares the two. To find them, list every texPath, texturePath and iconPath of a mod's Defs that has no file in our own Textures folders, by def and not by path (many defs share one borrowed path, and a list by path shows only the first), then look each subject up in the store and the queue before a new drawing is filed. The donor job list missed the dry grounds, the sarlacc, two eggs and four meats in exactly this way on 2026-12-25.
+item: RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY
+home: skills/generating-rimworld-sprites
