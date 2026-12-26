@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by src/RimMandrake/Utils/art/species_heads_own.py wire. No random eye colour for these races.
+     The mod [LFS] Genes Expanded - Eyes gives every pawn whose people it does not know one random eye-colour gene. On a head with painted
+     eyes that is a second pair, on the cheeks; on a Duros it switches the red eyes of its own gene off. An empty list under the name of the
+     xenotype takes the place of that mod's own default list. -->
+<Defs>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_Jawa_Xeno_Gamorrean</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_MandrakeJawa</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeAbednedo</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeAqualish</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeArkanian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeBith</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeBothan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeCathar</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeCerean</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeChadraFan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeChagrian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeChiss</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeDathomirian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeDefel</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeDevaronian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeDuros</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeEchani</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeEwok</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeFalleen</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeFeeorin</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeGamorrean</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeGand</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeGeonosianVariants</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeGungan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeHerglic</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeHutt</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeIktotchi</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeIridonian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeIthorian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeJawa</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeKaleesh</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeKaminoan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeKelDor</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeKlatoonian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeKubaz</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeLasat</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeMimbanese</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeMirialan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeMonCalamari</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeMuun</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeNagai</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeNautolan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeNeimoidian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeNelvaanian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeNikto</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeOrtolan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakePantoran</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakePyke</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeQuarren</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeRakata</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeRodian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSelkath</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSithKissai</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSithMassassi</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSithZ</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSnivvian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeSullustan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTaung</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTogorian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTogruta</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTrandoshan</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTusken</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeTwilek</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeUgnaught</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeUmbaran</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeWeequay</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeWookiee</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeYoderForceGremlin</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">
+    <defName>RSW_RimMandrakeZygerrian</defName>
+    <geneGroups />
+  </LFS_GenesExpandedEyes.GeneGroups>
+</Defs>

@@ -222,9 +222,6 @@
       <li>Outland_Skin_DeepBrown</li>
       <li>Outland_Skin_PaleBrown</li>
       <li>Skin_SlateGray</li>
-      <li>Outland_Eye_Orange</li>
-      <li>Outland_Eye_Green</li>
-      <li>Outland_Eye_Yellow</li>
       <li>AptitudeStrong_Shooting</li>
       <li>AptitudeStrong_Melee</li>
       <li>AptitudePoor_Cooking</li>
@@ -1110,7 +1107,6 @@
       <li>Beard_NoBeardOnly</li>
       <li>RSW_Skin_DarkGreen</li>
       <li>Skin_SlateGray</li>
-      <li>Eyes_Gray</li>
       <li>Outland_Voice_Insect</li>
       <li>StrongStomach</li>
       <li>RobustDigestion</li>
@@ -1539,7 +1535,6 @@
       <li>Skin_Melanin3</li>
       <li>RSW_Skin_PaleOrange</li>
       <li>RSW_Skin_DarkGreen</li>
-      <li>Outland_Eye_Cyan</li>
       <li>Hands_Pig</li>
     </genes>
   </XenotypeDef>
@@ -1583,6 +1578,7 @@
     <factionlessGenerationWeight>0</factionlessGenerationWeight>
     <nameMaker>RSW_KoTOR_NamerRodian</nameMaker>
     <genes>
+      <li>RSW_ScaleSkinOwnHead</li>
       <li>Ears_Human</li>
       <li>Hair_BaldOnly</li>
       <li>RSW_RodianHead</li>
@@ -1605,7 +1601,6 @@
       <li>ElongatedFingers</li>
       <li>Outland_Blood_Green</li>
       <li>DarkVision</li>
-      <li>Outland_ScaleSkin</li>
       <li>Outland_FamiliarScent</li>
       <li>Outland_Evasive</li>
       <li>AptitudeStrong_Shooting</li>
@@ -1667,7 +1662,6 @@
       <li>Outland_Skin_DeepOrange</li>
       <li>Skin_Orange</li>
       <li>Skin_SlateGray</li>
-      <li>Outland_Eye_Yellow</li>
       <li>Outland_RidgedSkin</li>
       <li>Outland_ThickSkin</li>
       <li>Outland_Evasive</li>
@@ -1697,7 +1691,6 @@
       <li>Outland_Skin_Red</li>
       <li>Outland_Skin_DeepOrange</li>
       <li>RSW_Skin_SlateRed</li>
-      <li>Outland_Eye_Yellow</li>
       <li>Outland_RidgedSkin</li>
       <li>Outland_FamiliarScent</li>
       <li>AptitudeRemarkable_Melee</li>
@@ -1725,7 +1718,6 @@
       <li>Skin_Orange</li>
       <li>Outland_Skin_Brown</li>
       <li>Outland_Skin_PaleBrown</li>
-      <li>Outland_Eye_Yellow</li>
       <li>ElongatedFingers</li>
       <li>Outland_RidgedSkin</li>
       <li>Outland_FamiliarScent</li>
@@ -2226,8 +2218,6 @@ Note: The appearance of Tuskens under their wrappings is not absolutely confirme
       <li>Body_Thin</li>
       <li>Outland_Skin_PaleBrown</li>
       <li>Skin_LightGray</li>
-      <li>Outland_Eye_LightBlue</li>
-      <li>Outland_Eye_Yellow</li>
       <li>Outland_AcceleratedMaturation</li>
     </genes>
   </XenotypeDef>

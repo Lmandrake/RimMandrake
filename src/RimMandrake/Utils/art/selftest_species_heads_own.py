@@ -8,9 +8,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import species_heads_own as O  # noqa: E402
+import species_icons as I  # noqa: E402
 
 fails = 0
-VANILLA_HEADS = {"Furskin", "Head_Gaunt", "Jaw_Heavy", "Jaw_Baby", "Outland_SvelteHead"}    # genes of other mods that force a head
+# genes of the game and of other mods that force a head, read in the files of the game's 1.7 mods on 2026-12-25 (Outland's scaleskin put its
+# own outlined head on two Rodians of two in the first live look)
+VANILLA_HEADS = {"Furskin", "Head_Gaunt", "Jaw_Heavy", "Jaw_Baby", "Outland_ScaleSkin", "Outland_ChitinousSkin", "Outland_ChitinousSkinTinted", "Outland_DestinyMarks",
+                 *(f"Outland_{h}Head" for h in ("Svelte", "Moth", "Insect", "Termite", "Draconic", "Ratty", "Monocular", "Cephalomorph", "Trencher", "LesserGoblinoid",
+                                                "GreaterGoblinoid", "Canid", "Arachnid", "Feybark", "Feline", "Bovine"))}
 
 
 def check(what, ok, detail=None):
@@ -31,9 +36,10 @@ every = [x for r in roots for x in r.iter("XenotypeDef")]
 check("the shipped xenotypes and head genes are read", len(every) > 60 and "RSW_WookieeHead" in forces, (len(every), len(forces)))
 check("no xenotype carries two genes that force a head (the game picks one by lot, pawn by pawn)", not two_heads(every, forces),
       two_heads(every, forces))
-fur = next(g for r in roots for g in r.iter("GeneDef") if g.findtext("defName") == O.FUR)
-check("our fur forces no head and does not fight the no-hair and no-beard genes", fur.find("forcedHeadTypes") is None
-      and [li.text for li in fur.findall("exclusionTags/li")] == ["Fur"])
+for skin in (O.FUR, O.SCALES):
+    fur = next((g for r in roots for g in r.iter("GeneDef") if g.findtext("defName") == skin), None)
+    check(f"{skin} forces no head and does not fight the no-hair and no-beard genes", fur is not None and fur.find("forcedHeadTypes") is None
+          and [li.text for li in fur.findall("exclusionTags/li")] == ["Fur"])
 
 texts = [f.read_text(encoding="utf-8") for f in O.REPO.glob("src/RimStarWars/*/Defs/XenotypeDefs/*.xml")]
 for x, (drops, adds) in O.SWAPS.items():
@@ -53,11 +59,22 @@ for sp, o in O.OWN.items():
         check(f"{x}: wired once, no painted part left, one head gene, nobody else changed",
               twice == once and not notes and mine.count(O.gene_name(sp)) == 1 and not set(mine) & set(o["drops"])
               and all(mine.count(g) == 1 for g in o["adds"]) and len([g for g in mine if g in forces | {O.gene_name(sp)}]) == 1
-              and set(before[x]) - set(o["drops"]) <= set(mine) and all(after[k] == v for k, v in before.items() if k != x),
+              and set(before[x]) - set(o["drops"]) - set(O.GENE_EYES) <= set(mine) and all(after[k] == v for k, v in before.items() if k != x),
               [g for g in mine if g in forces])
     heads = ET.fromstring(f"<D>{O.head_xml(sp)}{O.gene_xml(sp, sp)}</D>")
     named = {h.findtext("defName") for h in heads.iter("HeadTypeDef")}
     check(f"{sp}: its gene forces exactly its own heads", {li.text for li in heads.findall("GeneDef/forcedHeadTypes/li")} == named)
 
+# --- one pair of eyes: nothing draws eyes on a head whose own eyes are painted, and no race of ours gets a random eye colour
+painted = {**{n: [O.X + x for x in xs] for n, (*_, xs) in I.HEADS.items()}, **{sp: list(o["xenotypes"]) for sp, o in O.OWN.items() if O.installed(sp)}}
+held = {x.findtext("defName"): [li.text for li in x.findall("genes/li")] for x in every}
+two = {x: [g for g in held[x] if g in O.GENE_EYES or "Eye" in g] for xs in painted.values() for x in xs if x not in O.KEEPS_GENE_EYES}
+check("no painted head has a gene that draws a second pair of eyes", not any(two.values()), {x: g for x, g in two.items() if g})
+quiet = {g.findtext("defName"): g for r in roots for g in r.iter("LFS_GenesExpandedEyes.GeneGroups")}
+owed = {x for x in held if x and x not in O.RANDOM_EYES}
+check("every race of ours tells the eye-colour mod to add no random eyes", owed == set(quiet) and all(not g.findall("geneGroups/li") for g in quiet.values()),
+      sorted(owed ^ set(quiet))[:8])
+check("the races left with random human eyes have a human face and no eye gene", all(not any("Eye" in g for g in held[x]) for x in O.RANDOM_EYES)
+      and not O.RANDOM_EYES & {x for xs in painted.values() for x in xs})
 print(f"selftest_species_heads_own: {fails} failed")
 sys.exit(1 if fails else 0)

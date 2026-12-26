@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -33,12 +34,20 @@ LOOK = (" A weathered, serious, lifelike adult creature, never a toy, a doll or 
         "planes of paint, the face painted as loosely as the back of the skull: pebbles, wrinkles, scales and fur are a few loosely dabbed marks of varied size, "
         "gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every horn, stalk, ear, crest and spine is rooted at the same "
         "place on the skull, at the same size and the same spacing, in the front, the side and the back view.")
+# Genes that draw eyes on a head. Our heads have their eyes painted in, and a gene's pair lands on the cheeks: two pairs (live, 2026-12-25).
+GENE_EYES = ("Eyes_Red", "Eyes_Gray", "Outland_Eye_Yellow", "Outland_Eye_Orange", "Outland_Eye_Green", "Outland_Eye_LightBlue", "Outland_Eye_Cyan",
+             "Outland_Eye_White", "Outland_EyeVisual_Recessed", "RSW_Eyes_Big")
+# The big red eyes of a Duros lie exactly over its painted ones; the size and kind of a Hutt's gene eyes are the user's own (HuttEyes_DrawSize.xml).
+KEEPS_GENE_EYES = {"RSW_RimMandrakeDuros", "RSW_RimMandrakeNeimoidian", "RSW_RimMandrakeHutt"}
+# Human faces of the game with no eye gene of their own: the eye-colour mod may give them a human eye colour, as it gives every human.
+RANDOM_EYES = {"RSW_RimMandrakeAnzati", "RSW_RimMandrakeZeltron"}
+SCALES = "RSW_ScaleSkinOwnHead"     # Outland's scaleskin without its head, for the same reason as FUR
 FUR = "RSW_FurOwnHead"      # vanilla Furskin without its heads: two genes that force a head are drawn by lot, pawn by pawn
 
 OWN = {
     "Rodian": dict(canon="rodian", ref="wookieepedia_officer_mando.jpg", heads={"Head": "None"}, xenotypes=(X + "Rodian",),
         drops=("RSW_Headbone_rodian", "RSW_Eyes_Big", "Outland_BaldMale", "Outland_DistinctCheekbones", "Outland_LongMouth",
-               "Outland_Ears_Curved"), adds=("Hair_BaldOnly", "Ears_Human"), text=(
+               "Outland_Ears_Curved", "Outland_ScaleSkin"), adds=("Hair_BaldOnly", "Ears_Human", SCALES), text=(
         "The head of a Rodian: a long domed skull, taller than wide, with lean cheeks, that tapers forward into a heavy, creased, conical snout ending in a small puckered, "
         "pursed mouth; two very large, glossy, solid black, domed eyes that bulge past the outline of the skull, by far the "
         "darkest part of the head, each with one soft highlight, set so wide that in the front view they are the widest part of the face; two short stalks on top of the head, each ending in a "
@@ -172,7 +181,8 @@ SWAPS = {
     # his picked Lasat has its own ridges, ears and whiskers; without a beard gene the game would draw a random human beard
     X + "Lasat": (("RSW_FacialRidges_bumpy", "RSW_Beard_Chops"), ("Beard_NoBeardOnly",)),
     # the third Sith caste wore a gaunt human head with parts; the painted Sith head of the other two has them painted in
-    X + "SithZ": (("RSW_FacialRidges_bumpy", "RSW_Beard_chintendril", "Head_Gaunt"), ("RSW_Head_Bone",)),
+    X + "SithZ": (("RSW_FacialRidges_bumpy", "RSW_Beard_chintendril", "Head_Gaunt", *GENE_EYES), ("RSW_Head_Bone",)),
+    **{X + x: (GENE_EYES, ()) for x in ("SithKissai", "SithMassassi", "Cathar", "Zygerrian", "Quarren", "Kubaz")},
 }
 
 
@@ -259,7 +269,7 @@ def swap(text: str, x: str, drops, adds) -> tuple[str, list[str]]:
 
 def wire_xenotypes(text: str, sp: str, x: str) -> tuple[str, list[str]]:
     """Xenotype `x` with the painted head's gene of `sp` and without the genes whose part it paints."""
-    return swap(text, x, OWN[sp]["drops"], (gene_name(sp), *OWN[sp]["adds"]))
+    return swap(text, x, (*OWN[sp]["drops"], *GENE_EYES), (gene_name(sp), *OWN[sp]["adds"]))
 
 
 def label_of(text: str, sp: str) -> str:
@@ -270,7 +280,28 @@ def label_of(text: str, sp: str) -> str:
 def gene_changes() -> dict:
     """{xenotype: (genes to drop, genes to add)} of every species whose painted head is installed, for gen_races_mod.py: a
     re-run of the generator keeps what `wire` did."""
-    return {**SWAPS, **{x: (OWN[sp]["drops"], (gene_name(sp), *OWN[sp]["adds"])) for sp in OWN if installed(sp) for x in OWN[sp]["xenotypes"]}}
+    return {**SWAPS, **{x: ((*OWN[sp]["drops"], *GENE_EYES), (gene_name(sp), *OWN[sp]["adds"])) for sp in OWN if installed(sp) for x in OWN[sp]["xenotypes"]}}
+
+
+QUIET_EYES = REPO / MOD / "Defs/Misc/RSW_NoRandomEyes.xml"
+
+
+def no_random_eyes_xml() -> str:
+    """The defs that keep the random eye colours of [LFS] Genes Expanded - Eyes off our races. That mod gives every pawn whose
+    xenotype it does not know an eye gene; a group list of the xenotype's own name takes its place, and ours is empty."""
+    names = sorted({x.findtext("defName") for f in REPO.glob("src/RimStarWars/*/Defs/**/*.xml") for x in ET.parse(f).getroot().iter("XenotypeDef")
+                    if x.findtext("defName")} - RANDOM_EYES)
+    rows = "\n".join(f'  <LFS_GenesExpandedEyes.GeneGroups MayRequire="lazyfridaystudio.genesexpandedeyes">\n    <defName>{n}</defName>\n'
+                     "    <geneGroups />\n  </LFS_GenesExpandedEyes.GeneGroups>" for n in names)
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by src/RimMandrake/Utils/art/species_heads_own.py wire. No random eye colour for these races.
+     The mod [LFS] Genes Expanded - Eyes gives every pawn whose people it does not know one random eye-colour gene. On a head with painted
+     eyes that is a second pair, on the cheeks; on a Duros it switches the red eyes of its own gene off. An empty list under the name of the
+     xenotype takes the place of that mod's own default list. -->
+<Defs>
+{rows}
+</Defs>
+"""
 
 
 def cmd_wire(a) -> int:
@@ -294,6 +325,7 @@ def cmd_wire(a) -> int:
         new[GENE_DEFS] = HEADER + "".join(gene_xml(sp, labels[sp]) for sp in ready) + "</Defs>\n"
     if "KelDor" in ready:
         new[MASK_PATCH] = MASK_PATCH_XML
+    new[QUIET_EYES] = no_random_eyes_xml()
     print("\n".join(notes) or "every ready species already wears its own head")
     print(f"ready: {ready}\nwaiting for pictures: {[sp for sp in OWN if sp not in ready]}")
     if no_icon := [sp for sp in ready if not (TEX / f"{ICONS}/Gene_{sp}Head.png").is_file()]:

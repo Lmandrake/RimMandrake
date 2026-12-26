@@ -169,9 +169,14 @@ class Stage(object):
         z = z0
         while z < z0 + h:
             hh = min(band, z0 + h - z)
-            res = self.call("rimworld/get_cells_info",
-                            {"x": x0, "z": z, "width": w, "height": hh})
-            for c in (res.get("cells") or []):
+            cells, offset = [], 0
+            while offset is not None:       # a big answer comes in pages; the first alone read half a grid as blocked
+                res = self.call("rimworld/get_cells_info",
+                                {"x": x0, "z": z, "width": w, "height": hh, "offset": offset})
+                cells += res.get("cells") or []
+                more = (res.get("page") or {}).get("nextOffset")
+                offset = more if more and more > offset else None
+            for c in cells:
                 if c.get("walkable") is False:
                     continue
                 terr = (c.get("terrain") or c.get("terrainDef") or "")

@@ -42,4 +42,40 @@
       </li>
     </renderNodeProperties>
   </GeneDef>
+  <!-- Outland's scaleskin (Outland_ScaleSkin) without its forced head, for the same reason: the first live look (2026-12-25) showed two
+       Rodians of two with Outland's outlined scaly head in place of the painted one. The scaled body, the colours and the 5% less damage are
+       the same. RSW_RodianHead and Outland_ScaleSkin never go on one xenotype. -->
+  <GeneDef>
+    <defName>RSW_ScaleSkinOwnHead</defName>
+    <label>species scaleskin</label>
+    <labelShortAdj>scaleskinned</labelShortAdj>
+    <description>Carriers of this gene grow hard scales all over their body, which lower the damage they take. The head keeps the shape of its own species.</description>
+    <iconPath>Outland/GeneIcons/Gene_ScaleSkin</iconPath>
+    <iconColor>(0.75, 0.75, 0.75)</iconColor>
+    <displayCategory>Miscellaneous</displayCategory>
+    <displayOrderInCategory>402</displayOrderInCategory>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <fur>Outland_ScaleSkin</fur>
+    <skinIsHairColor>false</skinIsHairColor>
+    <tattoosVisible>true</tattoosVisible>
+    <missingGeneRomanceChanceFactor>0.2</missingGeneRomanceChanceFactor>
+    <exclusionTags>
+      <li>Fur</li>
+    </exclusionTags>
+    <statFactors>
+      <IncomingDamageFactor>0.95</IncomingDamageFactor>
+    </statFactors>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>Scale skin</debugLabel>
+        <nodeClass>TabulaRasa.PawnRenderNode_FurCustom</nodeClass>
+        <workerClass>PawnRenderNodeWorker_Fur</workerClass>
+        <baseLayer>5</baseLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <colorType>Skin</colorType>
+        <parentTagDef>Body</parentTagDef>
+      </li>
+    </renderNodeProperties>
+  </GeneDef>
 </Defs>
