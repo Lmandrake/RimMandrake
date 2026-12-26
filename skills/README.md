@@ -64,7 +64,7 @@ everywhere:
 
 - General skills live in `~/dev/MandrakeWorkflows/skills/` (`D:\Luke\dev\MandrakeWorkflows\skills\`) or in their own
   repos.
-- `~/dev/Lodestar/claude/skills.md` is the cross-machine table. The table declares which of these skills have a link in
+- `~/dev/MandrakePrivateData/lodestar/claude/skills.md` is the cross-machine table. The table declares which of these skills have a link in
   `~/.claude/skills/`. A skill with a link there loads for every project, unless the settings of that project hide the
   skill.
 - A machine can also hold a link that the table does not declare. Archmagi holds many. So a skill that loads here can be

@@ -11,7 +11,7 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 - Read a skill when you are about to do the work, not before.
 - Paths in this repo are relative to the clone root (on the mirror: `D:\Luke\dev\RimMandrake\skills\...`).
 - Paths that start with `~/dev/` are skills outside this repo (`D:\Luke\dev\...`). Read them by path too. Most of them
-  are not registered machine-wide. `~/dev/Lodestar/claude/skills.md` says which are. A machine can also hold a link that
+  are not registered machine-wide. `~/dev/MandrakePrivateData/lodestar/claude/skills.md` says which are. A machine can also hold a link that
   `skills.md` does not declare (Archmagi does).
 - The table at the end gives the registration of each skill of this repo.
 - `src/RimMandrake/Utils/selftest_skills_by_work.py` refuses a skill folder that this page does not name. The selftest

@@ -9,7 +9,7 @@
 
 ## The seat models
 
-- The fleet model ladder is `~/dev/Lodestar/claude/rules/subagents.md`. This file holds only how that ladder applies here: which of this repo's seats and jobs go to which rung. No other file in this repo holds it.
+- The fleet model ladder is `~/dev/MandrakePrivateData/lodestar/claude/rules/subagents.md`. This file holds only how that ladder applies here: which of this repo's seats and jobs go to which rung. No other file in this repo holds it.
 - The Conductor window runs on Opus 5.6 and orchestrates. Its model is the control-store setting `seat_windows.conductor.model` (`./pipe model conductor <model>`).
 - The Conductor does not grind.
 - The headless quick checks of the Conductor role run on Opus. Their model is the role `conductor-check` in the control store.
@@ -45,7 +45,7 @@
 
 ## The ladder
 
-- The fleet model ladder is `~/dev/Lodestar/claude/rules/subagents.md`.
+- The fleet model ladder is `~/dev/MandrakePrivateData/lodestar/claude/rules/subagents.md`.
 
 | | Alias | For |
 |---|---|---|

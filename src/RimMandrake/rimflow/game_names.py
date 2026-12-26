@@ -49,7 +49,7 @@ RUNS_ON = {n: "Nomad" for n, _k, _m, _l in HEADLESS if n.startswith("Nomad")}
 ALL = GAMES + HEADLESS                  # every game a name can reach; the lists below stay GAMES
 MACHINES = ("archmagi", "stevedesktop")
 # Machine key -> (the name a person reads, the name that records, settings and switches store). The user named the
-# machines (2026-12-22; ~/dev/Lodestar/machines.md §Fleet names). The stored name of Guardian is its old name,
+# machines (2026-12-22; ~/dev/MandrakePrivateData/lodestar/machines.md §Fleet names). The stored name of Guardian is its old name,
 # SteveDesktop: programs compare it. Print show_machine(...); read an input with machine_id(...) or machine_key(...).
 MACHINE_NAMES = {"archmagi": ("Archmagi", "Archmagi"), "stevedesktop": ("Guardian", "SteveDesktop")}
 DEFAULT_MACHINE = "archmagi"            # absent means Archmagi, as model.DEFAULT_BRIDGE_HOST

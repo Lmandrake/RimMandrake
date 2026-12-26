@@ -65,8 +65,8 @@ Known faults of the skill (Lodestar deleted `docs/crystallize/` in `01739915`; r
 - When `ledger.py plant` cannot plant in a small file, the inspector is unproved: say UNMEASURED for that check.
 - The briefs of a ledger pass are the PREP, REVIEW, LAND and INSPECT sections of the skill's `references/briefs.md`.
   Read them before job 4.
-- The user-level rules keep a short loaded core in `~/dev/Lodestar/claude/global/` and their full text in
-  `~/dev/Lodestar/claude/rules/<name>.md`. A line here that only restates a user-level rule is a repeat: put the
+- The user-level rules keep a short loaded core in `~/dev/MandrakePrivateData/lodestar/claude/global/` and their full text in
+  `~/dev/MandrakePrivateData/lodestar/claude/rules/<name>.md`. A line here that only restates a user-level rule is a repeat: put the
   repeat on his sheet as a pointer to the rule doc's path, and keep only what is particular to RimMandrake.
 
 The report has these sections: 1 the last pass's change and its verdict; 2 what each job did, before and after, with
