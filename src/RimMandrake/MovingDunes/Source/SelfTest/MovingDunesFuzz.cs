@@ -325,6 +325,19 @@ namespace RimMandrake.MovingDunes.SelfTest
                 Check(moved == 2, "a second accepted write did not raise exactly one more event");
                 RM_DuneKernel.SetDepthHysteretic(e, 1, 1, 7f, 0.012f);
                 Check(moved == 2, "a clamped-to-same write raised an event");
+                // An in-place blocked hop (wall, roof, or water directly downwind) moves no sand: zero writes, zero DepthMoved, unchanged depth.
+                for (int obs = 0; obs < 3; obs++)
+                {
+                    var blk = new ArrField(4, 4); blk.Max = 1f; blk.d[5] = 0.5f;
+                    if (obs == 0) { blk.wall[6] = true; blk.canHold[6] = false; }
+                    else if (obs == 1) { blk.roofed[6] = true; }
+                    else { blk.canHold[6] = false; }
+                    int beforeMoved = moved;
+                    var br = RM_DuneKernel.RunTransport(blk, 1, 0, 1, p, RM_DuneKernel.BoundaryHysteresis, (lo, hi) => 1, (lo, hi) => 2, null);
+                    Check(br.InPlace == 1 && br.Moves == 0, "blocked hop did not count as in-place");
+                    Check(moved == beforeMoved, $"in-place blocked hop (obstacle {obs}) raised {moved - beforeMoved} DepthMoved events");
+                    Check(blk.d[5] == 0.5f, $"in-place blocked hop (obstacle {obs}) changed depth 0.5 -> {blk.d[5]}");
+                }
             }
             finally { RM_DuneKernel.DepthMoved -= h; }
             return null;
@@ -622,17 +635,21 @@ namespace RimMandrake.MovingDunes.SelfTest
         private static List<string> BurialUnits()
         {
             var fails = new List<string>();
-            void Is(bool want, bool tree, float grown, float draw, string what)
+            void IsAt(bool want, bool tree, float grown, float draw, float maxHeight, string what)
             {
                 Cases++;
-                if (RM_DuneKernel.PlantIsBuried(tree, grown, draw, 1.5f) != want) fails.Add(what + (want ? " must be hidden" : " must keep drawing"));
+                if (RM_DuneKernel.PlantIsBuried(tree, grown, draw, maxHeight) != want) fails.Add(what + (want ? " must be hidden" : " must keep drawing"));
             }
+            void Is(bool want, bool tree, float grown, float draw, string what) { IsAt(want, tree, grown, draw, 1.5f, what); }
             Is(false, true, 4f, 1f, "a cracked thornwood (tree, 4 cells)");
             Is(false, true, 1.2f, 1f, "a dwarf tree");
             Is(false, false, 2.5f, 1f, "a tall cactus that is no tree");
             Is(false, false, 1f, 2f, "a plant with a picture of 2 cells");
             Is(true, false, 0.6f, 1.15f, "grass");
             Is(true, false, 1.5f, 1f, "a bush of exactly the limit");
+            Is(false, false, 1.2f, 1.4f, "a plant whose grown size times draw height exceeds the limit");
+            IsAt(false, false, 1.2f, 1f, 1.0f, "a plant taller than a lower maxHeight");
+            IsAt(true, false, 1.2f, 1f, 2.0f, "a plant shorter than a higher maxHeight");
             return fails;
         }
 

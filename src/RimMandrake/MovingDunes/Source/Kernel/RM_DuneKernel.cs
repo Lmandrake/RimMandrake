@@ -197,21 +197,22 @@ namespace RimMandrake.MovingDunes
                     px = nx; pz = nz;
                 }
 
+                if (!offMap)
+                {
+                    if (!haveLanding) { lx = px; lz = pz; }
+                    if (lx == cx && lz == cz)
+                    {
+                        // Erode-and-replace-in-place is a no-op: skip before writing so DepthMoved and mesh dirty never fire.
+                        b.InPlace++;
+                        continue;
+                    }
+                }
                 SetDepthHysteretic(f, cx, cz, here - slab, hysteresis);
                 float removed = here - f.GetDepth(cx, cz);
                 if (offMap)
                 {
                     b.Lost += slab; b.OffMap++; b.Moves++;
                     b.ErodeError += removed - slab;
-                    continue;
-                }
-                if (!haveLanding) { lx = px; lz = pz; }
-                if (lx == cx && lz == cz)
-                {
-                    // Erode-and-replace-in-place is a no-op that still costs a mesh dirty; put the slab back.
-                    SetDepthHysteretic(f, cx, cz, here, hysteresis);
-                    b.InPlaceDelta += f.GetDepth(cx, cz) - here;
-                    b.InPlace++;
                     continue;
                 }
                 b.Moves++;
