@@ -58,7 +58,8 @@ def field(defs: dict, name: str | None, key: str) -> str | None:
 def faults(src: Path) -> tuple[list[str], list[str]]:
     """(waters with a painted tile, pictures that could not be read)"""
     defs = terrains(src)
-    pics = {str(p).split("/Textures/", 1)[1][:-4]: p for p in src.glob("*/*/Textures/**/*.png")}
+    pics = {p.relative_to(src).as_posix().split("/Textures/", 1)[1][:-4]: p
+            for p in sorted(src.glob("*/*/**/Textures/**/*.png"))}
     bad, unread = [], []
     for name, (t, f) in sorted(defs.items()):
         if (t.findtext("defName") or "").strip() != name or field(defs, name, "edgeType") != "Water":
@@ -87,7 +88,7 @@ def ramp(painted: Path) -> Image.Image:
     b = np.real(np.fft.ifft2(np.fft.fft2(a, axes=(0, 1)) * keep[..., None], axes=(0, 1)))
     mean = b.mean(axis=(0, 1))
     b -= mean
-    span = np.ptp(b.mean(axis=2)) or 1.0
+    span = max(float(np.ptp(b, axis=(0, 1)).max()), 1e-6)
     return Image.fromarray(np.clip(mean + b * (LIFT / span), 0, 255).round().astype(np.uint8), "RGB")
 
 
