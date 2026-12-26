@@ -226,5 +226,25 @@ f = BlindInfo(ui=["Playing"])
 r = A.await_leaving(f, "playing", deadline_s=2, poll_s=1, clock=f.clock, sleep=f.sleep)
 check("a blind game info call does not prove departure from Playing", not r.ok, repr(r))
 
+
+class RefusedInfo(Seq):
+    def __call__(self, tool, **params):
+        if tool == "rimworld/get_game_info":
+            return {"content": [{"text": json.dumps({
+                "success": False,
+                "message": "RimWorld's main thread did not start this call within 30 seconds, so the bridge cancelled it.",
+            })}]}
+        return super().__call__(tool, **params)
+
+
+f = RefusedInfo(ui=["Playing"])
+r = A.await_leaving(f, "map_ready", deadline_s=2, poll_s=1, clock=f.clock, sleep=f.sleep)
+check("a success=False game info envelope does not prove departure from map_ready",
+      not r.ok and r.phase == "loading" and "30 seconds" in r.last.get("gameInfoError", ""), repr(r))
+f = RefusedInfo(ui=["Playing"])
+r = A.await_lifecycle(f, "map_ready", deadline_s=2, poll_s=1, clock=f.clock, sleep=f.sleep)
+check("a success=False game info envelope times out as loading, not missing_map",
+      not r.ok and r.phase == "loading" and "30 seconds" in r.last.get("gameInfoError", ""), repr(r))
+
 print("RESULT %s (%d failures)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)

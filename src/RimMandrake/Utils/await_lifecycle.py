@@ -84,6 +84,8 @@ def phase_of(call, settle=False, new_map_of=None):
         gi = _open(call("rimworld/get_game_info"))
     except Exception as ex:  # noqa: BLE001
         return "loading", dict(ui, gameInfoError=str(ex))
+    if gi.get("success") is False:
+        return "loading", dict(ui, gameInfoError=str(gi.get("error") or gi.get("message") or gi))
     n = gi.get("mapCount")
     if not (isinstance(n, int) and n >= 1):
         return "missing_map", dict(ui, mapCount=n)
