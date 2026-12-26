@@ -1412,7 +1412,7 @@
    "refusals": {},
    "save_biome": "?18404",
    "save_biome_hash": 18404,
-   "sheet": "design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)",
+   "sheet": "design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; \u00a78 and \u00a710 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)",
    "shortfall": 0,
    "tiles": 1853,
    "why": {
@@ -1432,13 +1432,15 @@
   "AncientRuins": {
    "averageTemperatureRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
-    "min": -3.40282347e+38
+    "max": 3.4028235e+38,
+    "min": -3.4028235e+38
    },
    "biomeBlacklist": [
     "SeaIce",
     "IceSheet",
-    "GlacialPlain"
+    "GlacialPlain",
+    "ZBiome_Sandbar_NoBeach",
+    "ZBiome_Iceberg_NoBeach"
    ],
    "biomeWhitelist": null,
    "categories": [],
@@ -1452,15 +1454,15 @@
    "modName": "Odyssey",
    "pollutionRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
+    "max": 3.4028235e+38,
     "min": 0
    }
   },
   "Caves": {
    "averageTemperatureRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
-    "min": -3.40282347e+38
+    "max": 3.4028235e+38,
+    "min": -3.4028235e+38
    },
    "biomeBlacklist": null,
    "biomeWhitelist": null,
@@ -1478,15 +1480,15 @@
    "modName": "Core",
    "pollutionRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
+    "max": 3.4028235e+38,
     "min": 0
    }
   },
   "Junkyard": {
    "averageTemperatureRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
-    "min": -3.40282347e+38
+    "max": 3.4028235e+38,
+    "min": -3.4028235e+38
    },
    "biomeBlacklist": null,
    "biomeWhitelist": null,
@@ -1501,19 +1503,21 @@
    "modName": "Odyssey",
    "pollutionRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
+    "max": 3.4028235e+38,
     "min": 0
    }
   },
   "MineralRich": {
    "averageTemperatureRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
-    "min": -3.40282347e+38
+    "max": 3.4028235e+38,
+    "min": -3.4028235e+38
    },
    "biomeBlacklist": [
     "IceSheet",
-    "SeaIce"
+    "SeaIce",
+    "ZBiome_Sandbar_NoBeach",
+    "ZBiome_Iceberg_NoBeach"
    ],
    "biomeWhitelist": null,
    "categories": [
@@ -1529,18 +1533,20 @@
    "modName": "Odyssey",
    "pollutionRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
+    "max": 3.4028235e+38,
     "min": 0
    }
   },
   "Stockpile": {
    "averageTemperatureRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
-    "min": -3.40282347e+38
+    "max": 3.4028235e+38,
+    "min": -3.4028235e+38
    },
    "biomeBlacklist": [
-    "SeaIce"
+    "SeaIce",
+    "ZBiome_Sandbar_NoBeach",
+    "ZBiome_Iceberg_NoBeach"
    ],
    "biomeWhitelist": null,
    "categories": [],
@@ -1554,14 +1560,14 @@
    "modName": "Odyssey",
    "pollutionRange": {
     "$type": "FloatRange",
-    "max": 3.40282347e+38,
+    "max": 3.4028235e+38,
     "min": 0
    }
   }
  },
  "inputs": {
   "links_csv": "world/ASHKARR_PARITY_U4_links_mouthfirst_2026-10-20.csv",
-  "mutator_capture": "2026-11-24T15-48-33Z",
+  "mutator_capture": "2026-12-20T11-30-40Z",
   "save": "world/ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R3.rws",
   "save_sha256": "0a4f2eee6338ad34c53a2524c34330383e841c9136fd78a72cac39a1e5d49620",
   "tiles_csv": "world/ASHKARR_WORLDMAP_tiles.csv"
