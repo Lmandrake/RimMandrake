@@ -2017,3 +2017,4 @@
 {"at": "2026-12-26T08:59:25Z", "eid": "S20261226T085925Z-193b", "ev": "said", "host": "Archmagi", "key": "S20261226T085925Z-193b", "session": "26baa1c9-73ea-4c65-b50e-0f0e4241b90c", "source": "typed", "words": "Yes"}
 {"at": "2026-12-26T09:01:41Z", "by": "BENCH", "eid": "S20261226T085925Z-193b-a", "ev": "answered", "key": "S20261226T085925Z-193b", "why": ""}
 {"at": "2026-12-26T17:56:37Z", "eid": "S20261226T175637Z-e41c", "ev": "said", "host": "Archmagi", "key": "S20261226T175637Z-e41c", "session": "34b008a2-08e2-498d-8203-3f3a5f26e89b", "source": "typed", "words": "I am back at the keyboard on archmagi. Prepare review materials and get any walks ready that are needed."}
+{"at": "2026-12-26T17:57:19Z", "by": "BENCH", "eid": "S20261226T175637Z-e41c-b-a021c9", "ev": "bind", "key": "S20261226T175637Z-e41c", "to": ["item:RIMMANDRAKE_SHOW_HIM_THE_FACES_RUN_PICTURES_OF_TEN_GAMORREANS"]}
