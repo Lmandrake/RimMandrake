@@ -2,7 +2,7 @@
 subject: src/RimMandrake/GravshipLanding  (packageId `mandrake.rm.gravshiplanding`)
 deps: `brrainz.harmony`, `Ludeon.RimWorld.Odyssey` (modDependencies)
 list: standalone Harmony mod; ships no defs
-status-hint: run live 2026-12-25 on Steve2: modcheck 23 of 23 rows, `prove_landing_crush.py --live --cutscene` 19 of 19 with and without Vanilla Gravship Expanded
+status-hint: run live 2026-12-25 on Steve2: modcheck 23 of 23 rows (landing_rule and arrival_map_reveal again on Steve3 on the build of c98cf4a16e9, 13 of 13), `prove_landing_crush.py --live --cutscene` 19 of 19 with and without Vanilla Gravship Expanded
 
 Sources: `src/RimMandrake/GravshipLanding/About/About.xml` description, `Source/GravshipLandingMod.cs`, `Source/Patch_GenStep_GravshipMarker.cs`, `Source/Patches_LandingRule.cs`; design: `design/Jawa/worldbuilding/gravship_landing_relaxation.md`.
 

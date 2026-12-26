@@ -48,10 +48,10 @@ The agent's readings of the user's words, each open to correction:
 
 ## What this gives in a full-grown jungle
 
-Measured in a game on 2026-12-25, on seven full-grown maps of our jungle biome Greentide (`RM_Greentide`). The hull was 20 by 20 cells, and 100 places were asked on each map:
+Measured in a game on 2026-12-25, on eight full-grown maps of our jungle biome Greentide (`RM_Greentide`). The hull was 20 by 20 cells, and 100 places were asked on each map:
 
-- **With the default of 6 cells, almost no place outside the arrival clearing let the ship down: 0 of 100 on six maps and 1 of 100 on one.** Nearly every tall tree of Greentide is drawn 7 to 11.5 cells wide, and one trunk under the hull is enough to refuse. The base game's rule, which crushes every tree, gave 29 to 66 places.
-- With the trunk limit at 12 cells, 31 to 58 places let the ship down (six maps).
+- **With the default of 6 cells, almost no place outside the arrival clearing let the ship down: 0 of 100 on seven maps and 1 of 100 on one.** Nearly every tall tree of Greentide is drawn 7 to 11.5 cells wide, and one trunk under the hull is enough to refuse. The base game's rule, which crushes every tree, gave 29 to 66 places.
+- With the trunk limit at 12 cells, 31 to 58 places let the ship down (seven maps).
 - With Vanilla Gravship Expanded the hull is a disc of 252 cells. Three full-grown maps gave 0, 0 and 15 places with the default, and 47 to 57 with the trunk limit at 12 cells.
 - On two maps where the trees had not grown, the rule gave 85 and 91 places and the base game's rule 67 and 54.
 - **A new map always keeps one clearing for the ship.** The mod takes the great trunks out of that clearing, and the ship may land there: seen on each map that was asked. No landing pad is needed.
