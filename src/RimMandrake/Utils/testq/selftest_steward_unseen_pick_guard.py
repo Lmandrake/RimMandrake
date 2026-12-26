@@ -108,6 +108,7 @@ def main():
               "the steward under test is the one of %s: %s" % (a.at or "this checkout", W.__file__))
         W.tick_timer_state = lambda: "active"      # the real ones ask this machine's systemd
         W.tick_run_start = lambda: W.NOT_RUNNING
+        W.boot_epoch = lambda: None                # this machine's boot: a fresh one would excuse a stale case
         T.ensure_dirs()
         now = time.time()
         T.fill_plan = lambda *a, **k: {"verdict": "pick", "pick": ["toggle_river_steam"],

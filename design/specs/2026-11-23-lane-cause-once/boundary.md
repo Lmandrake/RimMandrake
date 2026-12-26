@@ -44,6 +44,14 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
 - **the-steward-outwaits-a-watcher-pass.** The steward's pass and the watcher's pass share one lock. A skipped steward
   pass writes no heartbeat, so the steward's pass waits for the lock up to `STEWARD_LOCK_WAIT_S`, longer than the
   watcher unit's `TimeoutStartSec`; the watcher still skips after `LOCK_WAIT_S` and looks again at its next beat.
+- **a-reboot-is-no-stopped-steward.** No tick can write while the machine is off, so the watcher counts the age of
+  `steward.json` from the later of its last write and the boot. The first tick after a boot is thus excused like any
+  running tick, and a tick that dies each time is not. An incident that was open before the boot is held: it ends only on
+  a real write. Evidence: the alarms of 2026-12-16T07:48:59Z (442 s) and 2026-12-26T02:56:37Z came 3 min after a boot.
+- **an-unreadable-steward-json-has-no-made-up-age.** `schema.dump` syncs the bytes before the rename, so a crash leaves the
+  old record or the new one. When `steward.json` still cannot be read, the watcher uses `last_write`, the last write that
+  it read. With none on record the reason says that the last write is unknown. The lane's first day is never the write
+  time (on 2026-12-26 it read as 60 days and fired three rungs at once).
 - **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket when the unowned clock reaches 10 minutes (`L1_S`).
 - **pick-the-filler-has-not-seen.** A pick that the filler's last pass did not see (its `fill_seen.json` record names another verdict) is not a fault until `FILL_PASS_GRACE_S` passes with no newer filler pass. A pick that the filler chose and did not queue, or one with no filler record, is a fault at once.
 - **pick-of-a-mod-the-filler-did-not-walk-this-tick.** A filler record older than the last steward pass (`steward.json`
@@ -59,4 +67,5 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   A spawn begins a live incident, so the events of a ticket's copies can be read as one record.
   Tested in `selftest_list_dispatch.py` (the ticket lane acts on it). The steward still blocks the ticket at each recovery.
 
+The two reboot promises are tested in `selftest_testq_steward_watch_long_tick.py`.
 `selftest_testq_steward.py` exercises pure key identity and incident timing. The Operations clock and ingest threshold are exercised in `selftest_ops_watch.py` and `selftest_ingest.py`.

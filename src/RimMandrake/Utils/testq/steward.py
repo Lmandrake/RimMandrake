@@ -105,7 +105,8 @@ the item is unpublished: a blocked publish can be the very fault the session has
 
 Files (QHOME): steward.json {ts, epoch (the pass's start), written (its end: the watcher's heartbeat), state, fault, reason,
 jobs, incident, last_item} every pass; steward.jsonl one
-line per state change or escalation; steward_watch.json the watcher's own state.
+line per state change or escalation; steward_watch.json the watcher's own state {incident (its `from`: the epoch its unowned
+clock runs from), last_write (the last write of steward.json it read), age_s (null: no write ever read)}.
 """
 import fcntl
 import glob
@@ -629,6 +630,15 @@ def tick_run_start():
     try:
         return float(f.get("InactiveExitTimestamp", "").lstrip("@"))
     except ValueError:
+        return None
+
+
+def boot_epoch():
+    """-> the epoch this machine booted, or None when it cannot be read."""
+    try:
+        with open("/proc/stat", encoding="ascii") as f:
+            return float(next(ln for ln in f if ln.startswith("btime ")).split()[1])
+    except (OSError, ValueError, IndexError, StopIteration):
         return None
 
 
@@ -1357,8 +1367,9 @@ def _steward_pass(now, mods):
 # ---------------------------------------------------------------- the heartbeat watcher
 
 def watch_pass(now=None):
-    """steward.json older than STALE_S -> STALE_HEARTBEAT: restart the tick timer once, then escalate on the
-    stale age (the steward's own ladder cannot run while it is the thing that stopped). None if locked out."""
+    """steward.json older than STALE_S, counted from the boot when that is later -> STALE_HEARTBEAT: restart the tick
+    timer once, then escalate on the stale age (the steward's own ladder cannot run while it is the thing that stopped).
+    None if locked out."""
     T.ensure_dirs()
     lk = lock_open()
     if lk is None:
@@ -1373,10 +1384,20 @@ def _watch_pass(now):
     now = time.time() if now is None else now
     wst = T.read_json(path("steward_watch.json")) or {"first_seen": now}
     sj = T.read_json(path("steward.json"))
-    # the write, not the pass's start: a pass of minutes read 241 s old as it was written (2026-11-28 23:43 PST)
-    seen = (sj.get("written") or sj["epoch"]) if sj and sj.get("epoch") else wst.get("first_seen", now)
-    age = now - seen
+    # the write, not the pass's start: a pass of minutes read 241 s old as it was written (2026-11-28 23:43 PST). A crash
+    # can tear steward.json (2026-12-25): then the last write this watcher read, never the lane's first day as a write
+    if sj and sj.get("epoch"):
+        wst["last_write"] = sj.get("written") or sj["epoch"]
+    wrote = wst.get("last_write")
+    write_age = None if wrote is None else int(now - wrote)
+    seen = wrote or wst.get("first_seen", now)
     inc = wst.get("incident")
+    if inc:
+        inc.setdefault("from", seen)    # the outage's start, for its unowned clock: a later boot does not reset it
+    boot = boot_epoch()
+    if boot and seen < boot <= now:
+        seen = boot         # no tick can write while the machine is off: the clock starts at the boot
+    age = now - seen
     settle_wake(inc, now, src="steward-watch")
     if age > STALE_S:
         start = tick_run_start()
@@ -1384,9 +1405,14 @@ def _watch_pass(now):
         # no rung) until that pass writes or the tick hangs. Only when the last tick wrote steward.json (within STALE_S
         # and the 60 s timer beat before this tick started): else a steward step that dies each tick hides behind it
         if start and now - start <= TICK_HUNG_S and start - seen <= STALE_S + 65:
-            wst.update(ts=iso(now), epoch=now, age_s=int(age), tick_running_s=int(now - start))
+            wst.update(ts=iso(now), epoch=now, age_s=write_age, tick_running_s=int(now - start))
             S.dump(wst, path("steward_watch.json"))
             return wst
+    elif inc and (write_age is None or write_age > STALE_S):
+        # booted within STALE_S and nothing written yet: the open incident is neither over nor climbing
+        wst.update(ts=iso(now), epoch=now, age_s=write_age)
+        S.dump(wst, path("steward_watch.json"))
+        return wst
     if age <= STALE_S:
         if inc:
             if not (sj or {}).get("incident"):      # the steward's own incident keeps the shared row failed
@@ -1399,16 +1425,17 @@ def _watch_pass(now):
             jlog({"ts": iso(now), "event": "recovered", "by": "watch", "incident": inc})
         wst["incident"] = None
     else:
-        reason = "steward.json not written for %d s (the tick or the steward stopped)" % age
+        reason = "steward.json %s (the tick or the steward stopped)" % (
+            "missing or unreadable, its last write unknown" if wrote is None else "not written for %d s" % write_age)
         if not inc:
             inc = {"state": "STALE_HEARTBEAT", "since": iso(now), "unowned_s": 0, "level": 0, "item": None,
-                   "told": None, "restarted": None}
+                   "told": None, "restarted": None, "from": seen}
             jlog({"ts": iso(now), "event": "state", "state": "STALE_HEARTBEAT", "fault": True, "reason": reason,
                   "by": "watch"})
-        prev_t = wst.get("epoch") or now
-        capped_cover(inc, prev_t, now)
+        began = max(inc["from"], wrote or 0)
+        capped_cover(inc, max(wst.get("epoch") or now, began), now)
         inc["impact_s"] = int(now - S.parse_ts(inc["since"]))
-        inc["unowned_s"] = int(age - inc["claim_paused_s"])
+        inc["unowned_s"] = int(now - began - inc["claim_paused_s"])
         if not inc.get("restarted"):
             inc["restarted"] = "%s %s" % (iso(now), restart_tick())
             jlog({"ts": iso(now), "event": "restart", "by": "watch", "result": inc["restarted"]})
@@ -1424,7 +1451,7 @@ def _watch_pass(now):
     pending = [i for i in wst.get("to_retire") or [] if i != (wst["incident"] or {}).get("item")]
     wst["to_retire"] = retire(pending, "steward-watch: the steward is writing again", now)
     flush_bench()       # the watch has its own timer, so this retry outlives a stopped tick
-    wst.update(ts=iso(now), epoch=now, age_s=int(age))
+    wst.update(ts=iso(now), epoch=now, age_s=write_age)
     S.dump(wst, path("steward_watch.json"))
     return wst
 
@@ -1448,7 +1475,8 @@ def cmd_watch(_a):
         print("steward-watch: another pass holds the lock; skipped")
         return 0
     inc = w.get("incident")
-    print("steward-watch: steward.json age %d s%s" % (w["age_s"], "; STALE, level %d" % inc["level"] if inc else ""))
+    print("steward-watch: steward.json age %s%s" % ("unknown" if w["age_s"] is None else "%d s" % w["age_s"],
+                                                    "; STALE, level %d" % inc["level"] if inc else ""))
     return 0
 
 

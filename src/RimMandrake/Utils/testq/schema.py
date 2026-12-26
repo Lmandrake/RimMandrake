@@ -439,11 +439,15 @@ def json_schema():
 
 def dump(obj, path):
     """Write JSON atomically (temp file + rename in the same directory). The temp name is per thread too: a worker has
-    two threads, and two writers sharing one temp file lose it to each other (HARNESS_REPAIR_CAUSE_B338C64C)."""
+    two threads, and two writers sharing one temp file lose it to each other (HARNESS_REPAIR_CAUSE_B338C64C). The bytes
+    are synced before the rename: a machine crash seconds after an unsynced one left steward.json unreadable
+    (2026-12-25; the sync costs about 1 ms on D:)."""
     tmp = "%s.tmp.%d.%d" % (path, os.getpid(), threading.get_ident())
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1, sort_keys=True, default=str)
         f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, path)
 
 

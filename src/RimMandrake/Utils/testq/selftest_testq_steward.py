@@ -610,6 +610,7 @@ def main():
         t_tick_unit_absent(W)
         W.tick_timer_state = lambda: "active"      # the real one asks this machine's systemd
         W.tick_run_start = lambda: W.NOT_RUNNING   # the real one asks this machine's systemd: a live tick would excuse a stale case
+        W.boot_epoch = lambda: None                # this machine's boot: a fresh one would excuse a stale case
 
         def cli(*a, seat="BENCH"):
             r = subprocess.run([sys.executable, CLI] + list(a) + ["--seat", seat], capture_output=True, text=True,
@@ -996,6 +997,7 @@ def main():
             f.write("hi")
         seen = {}
         real_run = W.subprocess.run
+        __import__("rmpaths").rm_data_root()       # resolved before the stub: with a cold cache (a reboot) it runs a helper itself
 
         def grab(argv, **k):
             seen["argv"] = argv
