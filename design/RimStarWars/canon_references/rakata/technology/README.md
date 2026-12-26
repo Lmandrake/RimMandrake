@@ -19,3 +19,8 @@ The user gave these five pictures on 2026-12-25, 10:04 AM PST, with these words:
 - `ruin_in_snow_bronze_slabs_cyan_light.png`: chamfered bronze blocks, stepped edges, a tapering floor of strips, ribbed drums held in square frames, a tall slit of cyan light in a six-sided block, one small yellow light.
 - `rakata_face_front.png`: the high ridged head, eyes on side stalks, a high collar with angular bronze trim.
 - So the one round thing is a sphere or drum, held inside straight slabs.
+
+## The devices themselves
+
+[HARVEST.md](HARVEST.md) lists the Rakatan devices and practices that the sources name, what each does and costs, and
+proposals of ours for the game. Its pictures are in [harvest/](harvest/SOURCES.md). The rules above outrank any of them.

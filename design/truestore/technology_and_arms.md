@@ -1,6 +1,6 @@
 # Technology and arms
 
-What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`.
+What is true now, on 2026-12-25. The mark after a line is its source, `KEY:line`; the keys are at the end. Every statement is RULED (the user's words or a shipped fact) unless it says PROPOSED. Droids are in `droids.md`; who owns which turret is in `factions.md`; the ship's own machines are in `the_ship.md`. Other pages: `INDEX.md`. What Star Wars sources say of Rakatan devices, with our proposals (none ruled), is harvested in `design/RimStarWars/canon_references/rakata/technology/HARVEST.md`; it is source material and no statement of this game.
 
 ## The laws of harm
 
