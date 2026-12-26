@@ -67,5 +67,4 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   A spawn begins a live incident, so the events of a ticket's copies can be read as one record.
   Tested in `selftest_list_dispatch.py` (the ticket lane acts on it). The steward still blocks the ticket at each recovery.
 
-The two reboot promises are tested in `selftest_testq_steward_watch_long_tick.py`.
 `selftest_testq_steward.py` exercises pure key identity and incident timing. The Operations clock and ingest threshold are exercised in `selftest_ops_watch.py` and `selftest_ingest.py`.

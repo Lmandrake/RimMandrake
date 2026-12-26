@@ -576,6 +576,109 @@ def t_an_already_imported_testq_stops_the_run_before_it_deletes():
               % (r.returncode, os.path.exists(kept)))
 
 
+def t_dump_syncs_before_the_rename(S, tmp):
+    """The crash of 2026-12-25 came seconds after steward.json's rename: the name was on the disk, the bytes were not."""
+    calls, real = [], (os.fsync, os.replace)
+    p = os.path.join(tmp, "durable.json")
+
+    def fsync(fd):
+        calls.append(("fsync", os.fstat(fd).st_size))
+        return real[0](fd)
+
+    def replace(a, b):
+        calls.append(("replace", os.path.getsize(a)))
+        return real[1](a, b)
+    try:
+        os.fsync, os.replace = fsync, replace
+        S.dump({"a": "x" * 500}, p)
+    finally:
+        os.fsync, os.replace = real
+    size = os.path.getsize(p)
+    check(calls == [("fsync", size), ("replace", size)], "schema.dump: every byte synced, then renamed: %s" % calls)
+
+
+def reboot_runner(W, T, now):
+    """-> (run, restarts, undo): run() stages one watch pass after a boot, on the temp queue, systemd and the boot stubbed."""
+    S, restarts, real = W.S, [], (W.restart_tick, W.tick_run_start, W.boot_epoch)
+    W.restart_tick = lambda: restarts.append(1) or "exit 0"
+    day0 = now - 5210395
+
+    def run(name, want_stale, boot, tick=None, write=None, last_write=None, inc=None):
+        """WRITE: seconds since the readable steward.json's write, None = the file is torn (NUL bytes)."""
+        restarts.clear()
+        wst = {"first_seen": day0, "epoch": now - boot - 60, "incident": inc}
+        if last_write is not None:
+            wst["last_write"] = now - last_write
+        S.dump(wst, T.q("steward_watch.json"))
+        if write is None:
+            with open(T.q("steward.json"), "wb") as f:
+                f.write(b"\0" * 900)
+        else:
+            S.dump({"epoch": now - write, "written": now - write, "state": "READY", "fault": False}, T.q("steward.json"))
+        W.boot_epoch = lambda: now - boot
+        W.tick_run_start = lambda: W.NOT_RUNNING if tick is None else now - tick
+        n0 = len(open(T.q("steward.jsonl")).readlines()) if os.path.exists(T.q("steward.jsonl")) else 0
+        try:
+            got, died = W.watch_pass(now=now), None
+        except Exception as e:  # noqa: BLE001  the defect under test may be a crash
+            got, died = {}, e
+        new = open(T.q("steward.jsonl")).read().splitlines()[n0:] if os.path.exists(T.q("steward.jsonl")) else []
+        check(died is None and bool(got.get("incident")) == want_stale,
+              "reboot, %s -> %s (got %s, died %s)" % (name, "stale" if want_stale else "not stale", got.get("incident"), died))
+        return got, "\n".join(new)
+
+    def undo():
+        W.restart_tick, W.tick_run_start, W.boot_epoch = real
+        for name in ("steward.json", "steward_watch.json"):
+            os.remove(T.q(name))
+    return run, restarts, undo
+
+
+def t_a_reboot_is_no_stopped_steward(W, T, now):
+    """2026-12-15 23:48:59 PST on Archmagi: the last write 442 s old, the boot 181 s ago, its first tick running for 60 s:
+    a 382 s gap that the machine was mostly off for rang as a stopped steward
+    (STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R3)."""
+    with open("/proc/uptime", encoding="ascii") as f:
+        up = float(f.read().split()[0])
+    got = W.real_boot_epoch()
+    check(got is not None and abs(time.time() - up - got) < 30, "boot_epoch reads this machine's boot: %s" % got)
+    old_inc = {"state": "STALE_HEARTBEAT", "since": W.iso(now - 900),
+               "unowned_s": 500, "level": 0, "item": None, "told": None, "restarted": "already"}
+    run, restarts, undo = reboot_runner(W, T, now)
+    try:
+        run("2026-12-15: write 442 s old, boot 181 s ago, first tick running", False, 181, tick=60, write=442)
+        run("the machine off for a day, the first tick not started yet", False, 100, write=86400)
+        run("a long first tick after a day off", False, 1000, tick=880, write=86400)
+        run("no tick since a boot 400 s ago", True, 400, write=600)
+        run("a tick that dies each time: boot 900 s ago, this tick started 60 s ago", True, 900, tick=60, write=2000)
+        got, log = run("an open incident is not over because the machine booted", True, 100, write=900, inc=dict(old_inc))
+        check("recovered" not in log and (got.get("incident") or {}).get("unowned_s") == 500 and not restarts,
+              "no write since the boot: the incident is kept as it is, not recovered: %s %s" % (got.get("incident"), log))
+        got, log = run("an open incident ends on a real write", False, 100, write=20, inc=dict(old_inc))
+        check('"recovered"' in log, "a write after the boot recovers it: %s" % log)
+        run("a boot stamp ahead of the clock is no boot", True, -5000, write=900)
+    finally:
+        undo()
+
+
+def t_an_unreadable_steward_json_has_no_made_up_age(W, T, now, tmp):
+    """2026-12-25 18:56:37 PST: a crash tore steward.json, so the watcher aged it from the lane's first day: 5210395 s
+    (60 days), and rungs 1 to 3 fired at once."""
+    t_dump_syncs_before_the_rename(W.S, tmp)
+    run, _restarts, undo = reboot_runner(W, T, now)
+    try:
+        run("2026-12-25: steward.json torn, boot 228 s ago, first tick running", False, 228, tick=60, last_write=271)
+        got, _ = run("torn with no boot near: the clock runs from the last write the watcher read", True, 900000, last_write=432)
+        inc = got.get("incident") or {}
+        check(inc.get("unowned_s") == 432, "a torn steward.json is 432 s unowned, not the lane's age: %s" % inc.get("unowned_s"))
+        got, log = run("torn, no write on record", True, 400)
+        inc = got.get("incident") or {}
+        check(inc.get("unowned_s") == 400 and "5210395" not in log and "unknown" in log and got.get("age_s", 0) is None,
+              "an unread write time is said to be unknown, never a number: %s %s" % (inc, log[-300:]))
+    finally:
+        undo()
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_steward_")
     try:
@@ -610,7 +713,7 @@ def main():
         t_tick_unit_absent(W)
         W.tick_timer_state = lambda: "active"      # the real one asks this machine's systemd
         W.tick_run_start = lambda: W.NOT_RUNNING   # the real one asks this machine's systemd: a live tick would excuse a stale case
-        W.boot_epoch = lambda: None                # this machine's boot: a fresh one would excuse a stale case
+        W.real_boot_epoch, W.boot_epoch = W.boot_epoch, lambda: None    # this machine's boot: a fresh one would excuse a stale case
 
         def cli(*a, seat="BENCH"):
             r = subprocess.run([sys.executable, CLI] + list(a) + ["--seat", seat], capture_output=True, text=True,
@@ -1503,6 +1606,8 @@ def main():
         # the unit texts live in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone: one home for every unit text)
         udir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systemd")
         t_the_steward_outwaits_a_watcher_pass(W, base + 40800, udir)
+        t_a_reboot_is_no_stopped_steward(W, T, base + 41000)
+        t_an_unreadable_steward_json_has_no_made_up_age(W, T, base + 41200, tmp)
         UNITS = {n: open(os.path.join(udir, n)).read() for n in os.listdir(udir)
                  if n.startswith("testq-") and os.path.isfile(os.path.join(udir, n))}     # testq-.service.d is a folder of drop-ins
         units = UNITS.get("testq-tick.service", "")
