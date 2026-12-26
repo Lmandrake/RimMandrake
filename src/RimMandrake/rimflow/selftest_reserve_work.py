@@ -292,7 +292,7 @@ def t_store_migration_and_runtime_intents_are_isolated():
         with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW.time,'time',return_value=NOW), \
              patch.object(RW,'policy',return_value=config()), patch.object(CS,'setting',return_value=True), \
              patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items=items)), \
-             patch.object(WR,'collect',return_value=snapshot()), patch.object(WR,'_route_offer_core',side_effect=lambda o,s,*a:route(o,s)), \
+             patch.object(WR,'collect',return_value=snapshot()) as collect_mock, patch.object(WR,'_route_offer_core',side_effect=lambda o,s,*a:route(o,s)), \
              patch.object(RW,'REPO',root), patch.object(RW,'file_normal',side_effect=file_job):
             # root is explicit through a temporary step adapter; no repo source is consumed.
             actual=RW.step
@@ -300,6 +300,10 @@ def t_store_migration_and_runtime_intents_are_isolated():
                 dry=RW.pass_once(); assert dry['would_admit'] and not called and not (plan/'reserve_work.json').exists()
                 live=RW.pass_once(apply=True); assert live['admitted'] and len(called)==1
                 RW.pass_once(apply=True); assert len(called)==1
+            assert collect_mock.call_args_list and all(
+                c.kwargs.get('scope') == 'plan' and c.kwargs.get('reserve') is True
+                for c in collect_mock.call_args_list
+            ), collect_mock.call_args_list
         # CLI filing is published at its ordinary home act, with no custom launcher.
         with patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items={})), \
              patch.object(RW.subprocess,'run',return_value=SimpleNamespace(returncode=0)) as cli:
@@ -419,10 +423,11 @@ def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
         with patch.object(RW.AP,'plan_dir',return_value=plan), patch.object(RW.time,'time',return_value=after_window), \
              patch.object(RW,'policy',return_value=config()), patch.object(CS,'setting',return_value=True), \
              patch.object(model,'read',return_value=[]), patch.object(model,'replay',return_value=SimpleNamespace(items=off_items)), \
-             patch.object(WR,'collect',return_value=snapshot()), \
+             patch.object(WR,'collect',return_value=snapshot()) as collect_mock, \
              patch.object(RW,'retire_normal',side_effect=lambda j:retired_live.append(j['item'])):
             assert RW.standing(after_window) is False, RW.standing(after_window)
             RW.pass_once(apply=True)
+            collect_mock.assert_called_once_with(scope='plan', reserve=True)
             assert retired_live==[iid], retired_live
             assert RW.standing(after_window)==[], RW.standing(after_window)
             persisted=json.loads((plan/'reserve_work.json').read_text())
@@ -883,7 +888,9 @@ def t_reserve_collect_includes_reserve_runs_for_progress_and_retirement():
         retire_state = dict(
             jobs={
                 iid_sent: dict(item=iid_sent, account="agy", provider="gemini", ends=past, entry="docs"),
+                iid_ended: dict(item=iid_ended, account="agy", provider="gemini", ends=past, entry="docs"),
                 iid_det: dict(item=iid_det, account="steven", provider="claude", ends=past, entry="docs"),
+                iid_det_ended: dict(item=iid_det_ended, account="steven", provider="claude", ends=past, entry="docs"),
                 iid_unclaimed: dict(item=iid_unclaimed, account="agy", provider="gemini", ends=past, entry="docs"),
             },
             windows={},
@@ -891,7 +898,7 @@ def t_reserve_collect_includes_reserve_runs_for_progress_and_retirement():
         retired = []
         RW.step(config(), burn(NOW, state="off"), snap, retire_state, open_items, NOW,
                 root=src_root, file_job=lambda j: None, route=route, retire_job=lambda j: retired.append(j["item"]))
-        assert retired == [iid_unclaimed] and iid_sent in retire_state["jobs"] and iid_det in retire_state["jobs"], (
+        assert retired == [iid_unclaimed] and {iid_sent, iid_ended, iid_det, iid_det_ended}.issubset(retire_state["jobs"]), (
             retired, retire_state["jobs"])
         # Real snap['runs'] also records progress when a filed job starts a Gemini/Codex run before ledger claim.
         bm_agy = dict(at=RW.AP.iso(NOW), accounts={"agy": dict(state="on", at_risk_pts=12, ends=RW.AP.iso(NOW + 7200))})
