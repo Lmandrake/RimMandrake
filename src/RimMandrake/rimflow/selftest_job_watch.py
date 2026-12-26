@@ -276,6 +276,27 @@ def t_quota_near_its_reset_is_named(self):
     self.assertEqual(near()[0]["key"], near(hours_to_reset=3, reset=NOW + 86100)[0]["key"], "one reset, one line")
 
 
+def t_a_free_game_is_named_once(self):
+    starved = [{"run": "Mod-1", "since": "2026-12-25T18:00:00Z", "waited_s": 900, "targets": [{"game": "Steve2"}]}]
+    old_sq = sys.modules.get("shared_queue")
+    self.addCleanup(lambda: sys.modules.__setitem__("shared_queue", old_sq) if old_sq is not None else sys.modules.pop("shared_queue", None))
+    sq = types.ModuleType("shared_queue")
+    sq.load_machines = lambda: [{"name": "archmagi"}, {"name": "stevedesktop"}]
+    sq.look = lambda ms: {"machines": {}, "starved": starved}
+    sys.modules["shared_queue"] = sq
+    queue_fn = W.real_fx(lambda a, *r, **k: subprocess.CompletedProcess(a, 0, "", ""), act=False)["queue"]
+    fx = self.fx(queue=queue_fn, art=lambda: dict(ART, feeder="active"))
+    for i in range(3):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual([c["kind"] for c in W.cases(self.d)], ["FREE GAME"])
+    self.assertEqual(len(self.told), 1)
+    self.assertIn("Steve2", self.told[0])
+    self.assertIn("Mod-1", self.told[0])
+    starved[0] = dict(starved[0], since="2026-12-25T19:00:00Z")
+    W.tick(NOW + 900, fx, self.d)
+    self.assertEqual(len(self.told), 2)
+
+
 def t_a_step_or_claim_left_standing_is_named(self):
     def row(**k):
         return dict({"mod": "M", "builder": "M-1", "step": "fix", "key": "fix:1", "why": "refused", "due": NOW - 1801}, **k)
@@ -341,7 +362,12 @@ def t_a_blind_look_is_said(self):
     self.assertIn("COULD NOT LOOK", json.dumps(r["blind"]))
     self.assertEqual(len(self.told), 1, "the other looks go on")
     self.assertFalse(os.path.exists(os.path.join(self.d, "ok.json")))
-    for i in range(1, 12):
+    for i in range(1, 6):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual([t for t in self.told if "COULD NOT LOOK" in t], [], "blind is told only after 30 min")
+    W.tick(NOW + 1800, fx, self.d)
+    self.assertEqual(len([t for t in self.told if "COULD NOT LOOK" in t]), 1)
+    for i in range(7, 12):
         W.tick(NOW + 300 * i, fx, self.d)
     self.assertEqual(len([t for t in self.told if "COULD NOT LOOK" in t]), 1)
     W.tick(NOW + 9000, self.fx(), self.d)
@@ -475,6 +501,7 @@ def main():
               t_a_filled_queue_starts_the_clock_again,
               t_a_dead_art_daemon_starts_again,
               t_quota_near_its_reset_is_named,
+              t_a_free_game_is_named_once,
               t_a_step_or_claim_left_standing_is_named,
               t_a_sign_of_work_is_a_commit_outside_the_inbox,
               t_each_case_is_told_once,
