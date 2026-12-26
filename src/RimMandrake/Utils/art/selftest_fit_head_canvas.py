@@ -332,6 +332,18 @@ try:
         _, ext = F.measure_dir(out)
         hr = ext["south"]["skull"]["h"] / env["vanilla_skull"]["south"]["h"]
         check(rc == 0 and abs(hr - ct) < 0.02, "fit --species with a target sizes the skull to the canvas target", (rc, hr, ct))
+        # a braid or nape that hangs below the back of the head: the species' own anchor stands the back view on the crown
+        # line of the front; without it the same head is pushed up by the length of the braid
+        n = os.path.join(td, "t_long_north.png")
+        head(n, van["north"]["w"], van["north"]["h"] * 1.24, bottom=van["north"]["b"])
+        tops = {}
+        for sp, extra in (("Weequay", []), ("Weequay", ["--anchor", "chin"])):
+            o = os.path.join(td, f"braid{len(extra)}")
+            F.main(["fit", "--species", sp, "--stem", "W", "--out", o, *extra, src[0], src[1], n])
+            m = F.measure_dir(o)[1]
+            tops[len(extra)] = m["north"]["skull"]["t"] - m["south"]["skull"]["t"]
+        check(abs(tops[0]) < 0.01, "a species' anchor in head_envelope.json lines the back view up on the crown", tops)
+        check(tops[2] < -0.05, "a given --anchor wins over the species' own", tops)
         vd = os.path.join(td, "van")
         os.makedirs(vd)
         for f in F.FACINGS:

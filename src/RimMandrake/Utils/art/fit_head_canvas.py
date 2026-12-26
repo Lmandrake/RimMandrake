@@ -579,6 +579,7 @@ def cmd_fit(a):
     fscale = parse_facing_map(a.facing_scale, "facing-scale")
     squeeze = parse_facing_map(a.squeeze_x, "squeeze-x", SQUEEZE_MIN)
     vsk = env["vanilla_skull"]
+    a.anchor = a.anchor or limits_for(env, a.species).get("anchor", "chin")
     ims = {f: Image.open(p).convert("RGBA") for f, p in (("south", a.south), ("east", a.east), ("north", a.north))}
     meas = {}
     for f, im in ims.items():
@@ -653,8 +654,8 @@ def main(argv=None):
     f.add_argument("--height-ratio", type=float, default=None,
                    help="south SKULL height / vanilla south skull height, in the CANVAS frame. Default: "
                         "species_render[--species] onscreen_skull_target / engine_head_scale when a target is set, else 1.0")
-    f.add_argument("--anchor", choices=("chin", "crown", "north-crown"), default="chin",
-                   help="chin: every facing's skull chin on the vanilla chin; crown: east/north skull crown on the "
+    f.add_argument("--anchor", choices=("chin", "crown", "north-crown"),
+                   help="default: the species' `anchor` in head_envelope.json, else chin. chin: every facing's skull chin on the vanilla chin; crown: east/north skull crown on the "
                         "south's skull crown line; north-crown: only the north on the south's crown (a back view whose "
                         "nape runs below the front's chin line, the Ortolan case)")
     f.add_argument("--facing-scale", action="append", metavar="FACING=X",
