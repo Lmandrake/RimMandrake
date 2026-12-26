@@ -515,6 +515,55 @@ def t_a_hand_launch_held_by_its_host_is_queued():
         undo()
 
 
+def t_a_line_closed_while_its_launch_waits_is_not_started():
+    """The queued launch's line is closed (job done, or withdrawn) while the launch waits for its host's room."""
+    argv = ["launch", "--seat", "BENCH", "--direct", "Guardian draws art", "--brief", "draw", "--budget-usd", "0",
+            "--host", "Guardian"]
+    states = {}
+
+    def with_items(a, env=None):
+        """cli() with the ledger's items read from `states`."""
+        keep = DH._read_once
+        DH._read_once = lambda reader: (lambda: {i: type("It", (), {"state": s})() for i, s in states.items()})
+        try:
+            return _conductor(a, env)
+        finally:
+            DH._read_once = keep
+
+    def drained(a, env=None, **k):
+        i = next(n for n, x in enumerate(a) if x.endswith("detached_helper.py"))
+        rc, out = with_items(a[i + 1:], {HQ.ENTRY_ENV: env[HQ.ENTRY_ENV]})
+        return type("R", (), {"returncode": rc, "stdout": out, "stderr": ""})()
+    for case in ("the drain", "a hand launch", "a hand launch that waits again"):
+        reset()
+        states.clear()
+        opened = []
+        undo = _host_world([(2, HOST_HELD), (0, "")], opened)
+        try:
+            with_items(argv)
+            check([e.get("line") for e in HQ.entries()] == ["OPENED_DIRECT_LINE"], "closed line, %s: sanity: queued" % case)
+            states["OPENED_DIRECT_LINE"] = "done"
+            if case == "the drain":
+                HQ.drain(runner=drained)
+                log = log_text()
+                check(not W.starts and not HQ.entries() and "DROPPED" in log and "OPENED_DIRECT_LINE is done" in log,
+                      "closed line: the drain starts nothing on it and drops the entry with its cause (%r, %r)" % (W.starts, log[-300:]))
+                continue
+            if case.endswith("again"):
+                W.route_why = REAL_WAIT
+                with_items(argv)
+                check([e.get("line") for e in HQ.entries()] == [None], "closed line: a new order of the job that waits "
+                      "keeps no closed line (%r)" % [e.get("line") for e in HQ.entries()])
+                W.route_why = None
+                HQ.drain(runner=drained)
+            else:
+                with_items(argv)
+            check([a[1] for a, k in W.starts] == ["OPENED_DIRECT_LINE_2"] and len(opened) == 2 and not HQ.entries(),
+                  "closed line, %s: a new order of the same job opens a new line (%r, %r)" % (case, W.starts, opened))
+        finally:
+            undo()
+
+
 def t_the_drop_line_names_the_refusal():
     reset()
     W.route_why = REAL_WAIT
@@ -554,6 +603,7 @@ def main():
     _run(t_the_list_tick_drains_first)
     _run(t_a_hosts_own_load_hold_keeps_the_queued_launch)
     _run(t_a_hand_launch_held_by_its_host_is_queued)
+    _run(t_a_line_closed_while_its_launch_waits_is_not_started)
     _run(t_the_drop_line_names_the_refusal)
     print("selftest_hand_queue: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0

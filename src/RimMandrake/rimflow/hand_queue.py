@@ -194,7 +194,7 @@ def put(argv, brief, item, direct, why, now=None, environ=None, line=None):
     """Keep a refused hand launch. argv: the launch's own argv (from "launch" on); brief: its brief as given (before
     --said's block, which the replay adds again). One entry per item (or per direct line's text): a second launch of
     a queued item replaces the argv and brief and keeps the first one's place. line: the direct line that this launch
-    opened before its machine had no room (line_of reads it); a replaced entry's line stays. -> (entry, replaced, ahead)."""
+    opened before its machine had no room, or that an earlier try of it opened (line_of reads it). -> (entry, replaced, ahead)."""
     now = time.time() if now is None else now
     environ = os.environ if environ is None else environ
     key = key_of(item, direct)
@@ -217,7 +217,7 @@ def put(argv, brief, item, direct, why, now=None, environ=None, line=None):
              "argv": _without_brief(list(argv)) + ["--brief-file", brief_file], "brief_file": brief_file,
              "env": {k: environ[k] for k in REPLAY_KEYS if environ.get(k)}, "why": why, "cwd": os.getcwd(),
              "tries": (old or {}).get("tries", 0), "last_try": (old or {}).get("last_try"),
-             "last_why": (old or {}).get("last_why"), "line": line or (old or {}).get("line")}
+             "last_why": (old or {}).get("last_why"), "line": line}
         _write(e)
         ahead = sum(1 for x in entries() if (x["queued_at"], x["id"]) < (e["queued_at"], e["id"]))
     return e, bool(old), ahead

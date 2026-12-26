@@ -72,6 +72,8 @@ reader and `launch()` stood in, and the real drain with its runner calling that 
   Danger: at 2026-12-26T02:40:51Z the drain read Guardian's hold as a refusal that room does not end and dropped the launch.
 - **a-hand-launch-held-by-its-host-is-queued.** The same hold on the first try by hand queues the launch with its open
   line; a start of the same job by hand uses that line. A host's refusal of another kind is not queued.
+- **a-line-closed-while-its-launch-waits-is-not-started.** When the entry's line is closed meanwhile, the drain starts
+  nothing and drops the entry with that cause; a new order of the same job opens a new line.
 - **the-drop-line-names-the-refusal.** The `QUEUED LAUNCH DROPPED` line holds the refusal, not the launch's first lines.
 - **first-come-first-served.** While the oldest entry waits, no later one is tried; with room they start oldest first.
 - **a-wait-for-one-machine-holds-only-its-own-line.** An entry pinned to a machine by `--host` that waits for room holds

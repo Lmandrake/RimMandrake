@@ -5133,7 +5133,24 @@ def _rimflow(argv):
     return p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()
 
 
-def open_direct(args):
+def queued_line(args, reader=None):
+    """-> (line, state) of the direct line that an earlier try of this queued launch opened: (None, None) when none was,
+    state None when the ledger does not read (the launch goes on, and the run's own claim reads it). The drain names its
+    entry (hand_queue.ENTRY_ENV); a launch by hand is matched by its one-line job."""
+    import hand_queue as HQ
+    import start_check as SC
+    line = HQ.line_of(args.direct, args.item, os.environ.get(HQ.ENTRY_ENV))
+    if not line:
+        return None, None
+    try:
+        it = (reader or PARK_READER or SC.read_items)().get(line)
+    except Exception as e:  # noqa: BLE001 - could not look: said, never read as open or as closed
+        print("NOTE: the state of the direct line %s could not be read (%s: %s)" % (line, type(e).__name__, e))
+        return line, None
+    return line, getattr(it, "state", None)
+
+
+def open_direct(args, reader=None):
     """`launch --direct "<line>"`: open the line in the ledger (rimflow direct open, published) and -> (None, text, id)
     to go on to the launch. From the Conductor window the line is `mine`: his own worker holds it, and no dispatcher ever
     starts it. From anywhere else (a launched run, another seat) nothing starts here and nothing is refused: the line
@@ -5144,8 +5161,10 @@ def open_direct(args):
     import principal
     ok, why = principal.conductor_window(seat=args.seat)
     eid = os.environ.get(HQ.ENTRY_ENV)
-    stands = HQ.line_of(args.direct, args.item, eid) if ok or eid else None
-    if stands:      # an earlier try of this queued launch opened the line and its machine had no room: one job, one line
+    stands, state = queued_line(args, reader) if ok or eid else (None, None)
+    if stands and state in CLOSED_STATES and eid:       # the job ended while its launch waited; a new order opens a new line
+        return 2, "REFUSED: direct line %s is %s: it was closed while its launch waited in the queue" % (stands, state), None
+    if stands and state not in CLOSED_STATES:   # an earlier try opened the line and its machine had no room: one job, one line
         return None, "direct line %s: open since this queued launch's earlier try" % stands, stands
     mark = "mine" if ok else "open"
     seat = "BENCH" if ok else args.seat
@@ -5173,7 +5192,7 @@ def open_direct(args):
     return None, text, iid
 
 
-def capacity_queue(args, raw_argv, brief, text, env=None, line=None):
+def capacity_queue(args, raw_argv, brief, text, env=None, line=None, reader=None):
     """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
     hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
     exits hand_queue.QUEUED_RC; the list-dispatch tick starts it when a host has room, first come first served, so the
@@ -5194,7 +5213,11 @@ def capacity_queue(args, raw_argv, brief, text, env=None, line=None):
     if not ok:
         return 2, "%s\nNOTE: not queued: no dispatcher drains the hand queue on this machine (%s)" % (text, why)
     # a line that this launch opened is no --item it was given: the entry keeps the key of its one-line job
-    item = args.item if line is None or any(a.split("=")[0] == "--item" for a in raw_argv) else None
+    opened = line is not None
+    if not opened and args.direct:      # a second order of a queued job keeps the line that its first try opened, while open
+        stands, state = queued_line(args, reader)
+        line = None if state in CLOSED_STATES else stands
+    item = args.item if not opened or any(a.split("=")[0] == "--item" for a in raw_argv) else None
     e, replaced, ahead = HQ.put(raw_argv, brief, item, args.direct, text, environ=env, line=line)
     return HQ.QUEUED_RC, (
         "QUEUED: kept as %s%s: %s\nThe list-dispatch tick (%s) starts it when a host has room, first come first served "
@@ -5494,7 +5517,7 @@ def _main(argv=None):
             if not open_later:
                 return None
             open_later = False
-            rc_o, text_o, iid_o = open_direct(args)
+            rc_o, text_o, iid_o = open_direct(args, reader=once)
             print(text_o)
             if rc_o is not None:
                 return rc_o
@@ -5538,7 +5561,7 @@ def _main(argv=None):
         routed = route_hand_launch(args, env, model_stated=model_stated)
         if routed is not None:
             if not routed["ok"]:
-                rc_q, text_q = capacity_queue(args, raw_argv, brief_given, "REFUSED: %s" % routed["why"])
+                rc_q, text_q = capacity_queue(args, raw_argv, brief_given, "REFUSED: %s" % routed["why"], reader=once)
                 print(text_q)
                 return rc_q
             r_choice = routed["route"]
@@ -5590,7 +5613,7 @@ def _main(argv=None):
         elif budget < 0:
             rc, text = 2, "REFUSED: --budget-usd %g is negative (0 = no cap)" % budget
         elif held:
-            rc, text = capacity_queue(args, raw_argv, brief_given, held)
+            rc, text = capacity_queue(args, raw_argv, brief_given, held, reader=once)
         elif (rc_open := open_now()) is not None:
             rc, text = rc_open, "nothing starts: the direct line is not open"
         else:
