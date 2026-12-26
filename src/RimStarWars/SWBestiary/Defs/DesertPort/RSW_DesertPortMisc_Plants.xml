@@ -28,7 +28,8 @@ inside a Unity AssetBundle, not a copyable loose PNG. Per the item's own rule
 magenta"), there is no donor loose file to point at for these five, so they
 instead point at Alpha Biomes' AB_Aaklac texture (CONFIRMED present on disk,
 already used correctly by RSW_VellaraBloom below) as a deliberately MISMATCHED
-but non-magenta placeholder - loudly commented at each site. RSW_JekkaGrass's
+but non-magenta placeholder. Since 2026-12-25 jekka grass, ruzzo carpet and
+quissa bloom draw pictures of their own (Things/Plant/<defName>). RSW_JekkaGrass's
 broken path was not flagged by the validator run (a validator gap, not
 evidence the path is good) but was fixed here on the same evidence.
 
@@ -56,9 +57,8 @@ five rows above, loudly commented at its own site.
 			<Flammability>1.3</Flammability>
 			<Nutrition>0.50</Nutrition>
 		</statBases>
-		<!-- TEMP PLACEHOLDER: donor texPath (ReGrowth's own RG_DesertGrass) does not exist as a loose file - falling back to a CONFIRMED-valid texture (Alpha Biomes' AB_Aaklac) so this does not render magenta. Mismatched art until fill_queue.py renders land. -->
 		<graphicData>
-			<texPath>Things/Plants/AB_Aaklac</texPath>
+			<texPath>Things/Plant/RSW_JekkaGrass</texPath>
 			<graphicClass>Graphic_Random</graphicClass>
 		</graphicData>
 		<hideAtSnowOrSandDepth>0.5</hideAtSnowOrSandDepth>
@@ -85,9 +85,8 @@ five rows above, loudly commented at its own site.
 			<Flammability>0.6</Flammability>
 			<Nutrition>0.15</Nutrition>
 		</statBases>
-		<!-- TEMP PLACEHOLDER: donor texPath (ReGrowth's own RG_TundraScrubsRed) does not exist as a loose file - falling back to a CONFIRMED-valid texture (Alpha Biomes' AB_Aaklac) so this does not render magenta. Mismatched art until fill_queue.py renders land. -->
 		<graphicData>
-			<texPath>Things/Plants/AB_Aaklac</texPath>
+			<texPath>Things/Plant/RSW_RuzzoCarpet</texPath>
 			<graphicClass>Graphic_Random</graphicClass>
 		</graphicData>
 		<hideAtSnowOrSandDepth>0.5</hideAtSnowOrSandDepth>
@@ -111,9 +110,8 @@ five rows above, loudly commented at its own site.
 		<defName>RSW_QuissaBloom</defName>
 		<label>quissa bloom</label>
 		<description>A beautiful bluish flower. Prized for its color where it can be found growing wild.</description>
-		<!-- TEMP PLACEHOLDER: donor texPath (ReGrowth's own RG_Dervish) does not exist as a loose file - falling back to a CONFIRMED-valid texture (Alpha Biomes' AB_Aaklac) so this does not render magenta. Mismatched art until fill_queue.py renders land. -->
 		<graphicData>
-			<texPath>Things/Plants/AB_Aaklac</texPath>
+			<texPath>Things/Plant/RSW_QuissaBloom</texPath>
 			<graphicClass>Graphic_Random</graphicClass>
 		</graphicData>
 		<statBases>

@@ -10,9 +10,7 @@
   Ported 1:1 from SWBestiary's RSW_TanniVine (itself the desert port of ReGrowth 2's RG_Plant_CreepStern),
   which is deleted; saves holding the old name load this def through
   EnvironmentalHazards/Defs/Misc/RM_PlantTierReconcile_Aliases.xml.
-  ART: none owned yet. texPath is still the borrowed Alpha Biomes AB_Aaklac placeholder the RSW_ def drew
-  (every 2026-10-23 regen candidate was judged REGEN, art_eval run flora_leaningscrub_s2); install the
-  picked render into an owned Things/Plant/RM_TanniVine folder when one is accepted.
+  ART: three variants of its own (Things/Plant/RM_TanniVine), passed by a second judge 2026-12-25.
 -->
 <Defs>
 
@@ -25,9 +23,8 @@
       <Flammability>0.6</Flammability>
       <Nutrition>0.15</Nutrition>
     </statBases>
-    <!-- TEMP PLACEHOLDER (borrowed, not owned): Alpha Biomes' AB_Aaklac, carried over from RSW_TanniVine. -->
     <graphicData>
-      <texPath>Things/Plants/AB_Aaklac</texPath>
+      <texPath>Things/Plant/RM_TanniVine</texPath>
       <graphicClass>Graphic_Random</graphicClass>
     </graphicData>
     <hideAtSnowOrSandDepth>0.5</hideAtSnowOrSandDepth>
