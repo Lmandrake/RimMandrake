@@ -182,7 +182,7 @@ def criterion_2_text():
     for label, path, old, new, rule in (
         ("quest description names the place", G.CATHEDRAL_FAVOUR_DEFS[0], "The runner would not say who asked the enclaves.",
          "The Cathedral asked the enclaves.", "names-the-place"),
-        ("boon letter gives the gift agency", G.CATHEDRAL_FAVOUR_DEFS[1], "The night crew swears nothing crossed the perimeter.",
+        ("boon letter gives the gift agency", G.CATHEDRAL_FAVOUR_DEFS[1], "The last watch swears nothing crossed the perimeter.",
          "It knows when the patrols are gone.", "agency before the reveal"),
         ("quest name leaks the Assailant", G.CATHEDRAL_FAVOUR_DEFS[0], "questName->The shrine-road",
          "questName->Against the Assailant", "§GM truth"),

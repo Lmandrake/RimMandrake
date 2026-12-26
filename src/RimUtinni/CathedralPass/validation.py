@@ -79,7 +79,9 @@ NOT PROVEN HERE (first pokes for the next live pass -- the item's own verify bar
   * the same pawns ARE targeted on a non-Cathedral map (scope holds)
   * revoking (debug action "Revoke pass") returns targeting; no manhunt/raid behaviour introduced
   * war-lab access unchanged with the pass held (the war lab is not a Cathedral-biome map)
-  * GM-verb GRANT/REVOKE: not built (CATHEDRAL_REGARD_BLACKBOARD_1 unbuilt)
+  * GM-verb GRANT/REVOKE and Helix REVOKE: built offline in src/RimMandrake/Utils/gm_blackboard_shadow.py +
+    cathedral_pass_verbs.py (proven offline by selftest_cathedral_pass_verbs.py); live --apply over the bridge
+    remains owed with the A2 quicktest above
 
 STATIC (offline): `python3 validation.py` runs modcheck.mod_static over the mod.
 """

@@ -172,6 +172,18 @@ def safe_call(rb, tool, params=None, check=True):
 KYBER_FAMILY_DEFNAMES = ["Force_KyberCrystal", "RUT_Mindstone"]
 HUTT_CARTEL_FACTION = "RUT_Jawa_HuttCartel"
 CATHEDRAL_FACTION = "Mechanoid"  # faction 13, "the Forgotten Arsenal" (patch, label only)
+HELIX_FACTION = "RUT_Jawa_AscendantHelix"  # CATHEDRAL_MECHANOID_PASS_VERBS_1: Helix REVOKE target
+
+# --- CATHEDRAL_MECHANOID_PASS_VERBS_1 (arc §3 "Mechanoid pass"): GM-layer GRANT / clan REVOKE / Helix REVOKE.
+# Scope is ruled narrowest (owner card 2026-09-13, CATHEDRAL_ARC_OPEN_CARDS_1): faction 13 on RM_RustCathedral
+# ground only; never opens the antipode War Lab (ashfall_research_base.md §6). GRANT rides item 4's VOUCHED +
+# Imperial Heat lane; REVOKE (clan) fires on stage demotion, go-dark, full discovery or setting off (withdrawal,
+# no goodwill change, no raid/manhunt); REVOKE (Helix) is dormant until item 7's reveal flag (knowledge_revealed)
+# fires and flips the faction-13 <-> Helix relation to Hostile once.
+CATHEDRAL_PASS_MIN_POSTURE = 2
+CATHEDRAL_PASS_HEAT_CEILING = 15.0
+CATHEDRAL_PASS_CLASS = "RimMandrake.Utinni.CathedralPass.CathedralPass"
+CATHEDRAL_PASS_BIOMES = ("RM_RustCathedral",)
 
 # v1 heuristic dark-biome set -- perpetual-night / covered biomes that pause
 # the orbital-detection clock per build_plan.md §2/§4's "dark-tile pause".
@@ -585,6 +597,44 @@ def load_cathedral_survey_catalogue(paths=CATHEDRAL_SURVEY_DEFS):
     return out
 
 
+def compute_cathedral_pass_verb(conduct_posture, heat, dark_hold, full_discovery, pass_held, pass_enabled=True):
+    """CATHEDRAL_MECHANOID_PASS_VERBS_1 pure gate: returns (action, reason) where action is 'GRANT', 'REVOKE', or None.
+    GRANT opens at VOUCHED+ while Imperial Heat is at or under CATHEDRAL_PASS_HEAT_CEILING (item 4's boon lane),
+    not in a go-dark hold and not in full discovery. REVOKE withdraws an active clan pass on stage demotion (< 2),
+    go-dark hold, full discovery, or when cathedralPassEnabled is off (withdrawal only: no goodwill hit, no raid)."""
+    if pass_held:
+        if full_discovery:
+            return "REVOKE", "full_discovery"
+        if dark_hold:
+            return "REVOKE", "go_dark"
+        if conduct_posture < CATHEDRAL_PASS_MIN_POSTURE:
+            return "REVOKE", "stage_demotion"
+        if not pass_enabled:
+            return "REVOKE", "pass_disabled"
+        return None, "held"
+    if not pass_enabled:
+        return None, "pass_disabled"
+    if full_discovery:
+        return None, "full_discovery"
+    if dark_hold:
+        return None, "dark_hold"
+    if conduct_posture < CATHEDRAL_PASS_MIN_POSTURE:
+        return None, "stage_below_VOUCHED"
+    if heat > CATHEDRAL_PASS_HEAT_CEILING:
+        return None, "withheld_heat"
+    return "GRANT", "vouched_low_heat"
+
+
+def compute_helix_pass_revoke(knowledge_revealed, helix_pass_revoked):
+    """CATHEDRAL_MECHANOID_PASS_VERBS_1 REVOKE (Helix): dormant until item 7's reveal flag (knowledge_revealed) is
+    set; fires once to strip the Cathedral's silent tolerance of RUT_Jawa_AscendantHelix via a relation flip."""
+    if helix_pass_revoked:
+        return False, "already_revoked"
+    if not knowledge_revealed:
+        return False, "dormant_pre_reveal"
+    return True, "reveal_flag_set"
+
+
 def compute_cathedral_offer_gate(conduct_posture, heat, boons, ticks_since_sale=None):
     """The pure gate (arc §1/§3): which favours MAY be offered this poll. Missions at TOLERATED+, boons at VOUCHED+
     and each only at Heat <= its own ceiling ("when the Empire is looking, it does not act"). A go-dark flip needs
@@ -712,7 +762,7 @@ class ShadowBlackboard:
                  full_discovery_threshold=CATHEDRAL_FULL_DISCOVERY_THRESHOLD,
                  fall_enabled=True, offer_catalogue=None, missions_enabled=True, boons_enabled=True,
                  descent_enabled=True,
-                 survey_enabled=True, survey_catalogue=None):
+                 survey_enabled=True, survey_catalogue=None, pass_enabled=True):
         self.log_path = log_path
         self.heat = 0.0
         self.hutt_interest = 0.0
@@ -793,6 +843,12 @@ class ShadowBlackboard:
         self.survey_observed_once = False
         self.survey_history_seeded = 0
         self.story_flag_misdirection = bool(self.story_flags.get("misdirection_quest_success", False))
+        # CATHEDRAL_MECHANOID_PASS_VERBS_1: clan pass + Helix REVOKE verb state (see advance_cathedral_pass)
+        self.pass_enabled = pass_enabled         # mirrors CathedralPassSettings.cathedralPassEnabled
+        self.clan_pass_held = False
+        self.clan_pass_grants = 0
+        self.clan_pass_revokes = 0
+        self.helix_pass_revoked = False
         self.record_extra = {}  # merged into every record before it is logged (fixture mode marks its records)
 
     def advance_fall_chain(self, record, would_fire, hutt_goodwill):
@@ -1248,6 +1304,97 @@ class ShadowBlackboard:
             "text_source": "shipped defs (fallback text); the offer path calls no LLM",
         }
 
+    def advance_cathedral_pass(self, record, would_fire, ticks, go_dark_fired):
+        """CATHEDRAL_MECHANOID_PASS_VERBS_1: one poll of the mechanoid-pass verbs, after offers and fall chain.
+        Emits shadow-mode would_fire events carrying the exact bridge call payloads for cathedral_pass_verbs.py
+        (jawa/static_call on CathedralPass.GrantToClan / RevokeFromAll, and jawa/faction_relations_set for
+        Mechanoid <-> RUT_Jawa_AscendantHelix). Read-only here: fires nothing and never touches the War Lab."""
+        dark_hold = go_dark_fired or (
+            self.last_go_dark_tick is not None and ticks - self.last_go_dark_tick < CATHEDRAL_FAVOURS_DARK_HOLD_TICKS
+        )
+        action, reason = compute_cathedral_pass_verb(
+            self.conduct_posture, self.heat, dark_hold, self.full_discovery,
+            self.clan_pass_held, self.pass_enabled,
+        )
+        if action == "GRANT":
+            self.clan_pass_held = True
+            self.clan_pass_grants += 1
+            would_fire.append({
+                "type": "cathedral_pass_grant",
+                "verb": "GRANT",
+                "target": "clan",
+                "reason": reason,
+                "heat_at_grant": round(self.heat, 3),
+                "heat_ceiling": CATHEDRAL_PASS_HEAT_CEILING,
+                "scope": {
+                    "faction": CATHEDRAL_FACTION,
+                    "biomes": list(CATHEDRAL_PASS_BIOMES),
+                    "war_lab_affected": False,
+                },
+                "bridge_call": {
+                    "tool": "jawa/static_call",
+                    "params": {"type": CATHEDRAL_PASS_CLASS, "method": "GrantToClan", "args": ""},
+                },
+                "detail": "VOUCHED posture and Heat %.2f <= %.2f -- SHADOW MODE: would call %s.GrantToClan() via "
+                          "jawa/static_call (faction-13 on RM_RustCathedral only; War Lab untouched); fired nothing."
+                          % (self.heat, CATHEDRAL_PASS_HEAT_CEILING, CATHEDRAL_PASS_CLASS),
+            })
+        elif action == "REVOKE":
+            self.clan_pass_held = False
+            self.clan_pass_revokes += 1
+            would_fire.append({
+                "type": "cathedral_pass_revoke",
+                "verb": "REVOKE",
+                "target": "clan",
+                "reason": reason,
+                "no_manhunt_or_raid": True,
+                "goodwill_unchanged": True,
+                "war_lab_affected": False,
+                "bridge_call": {
+                    "tool": "jawa/static_call",
+                    "params": {"type": CATHEDRAL_PASS_CLASS, "method": "RevokeFromAll", "args": ""},
+                },
+                "detail": "clan pass revoked (%s) -- SHADOW MODE: would call %s.RevokeFromAll() via jawa/static_call "
+                          "(vanilla hostility returns; no goodwill hit, no raid or manhunt); fired nothing."
+                          % (reason, CATHEDRAL_PASS_CLASS),
+            })
+
+        revoke_helix, helix_reason = compute_helix_pass_revoke(self.knowledge_revealed, self.helix_pass_revoked)
+        if revoke_helix:
+            self.helix_pass_revoked = True
+            would_fire.append({
+                "type": "cathedral_helix_pass_revoke",
+                "verb": "REVOKE",
+                "target": HELIX_FACTION,
+                "reason": helix_reason,
+                "player_goodwill_unchanged": True,
+                "war_lab_affected": False,
+                "bridge_call": {
+                    "tool": "jawa/faction_relations_set",
+                    "params": {
+                        "faction": CATHEDRAL_FACTION,
+                        "other": HELIX_FACTION,
+                        "kind": "Hostile",
+                        "dryRun": False,
+                    },
+                },
+                "detail": "reveal flag set (knowledge_revealed=True) -- SHADOW MODE: would flip %s <-> %s to Hostile "
+                          "via jawa/faction_relations_set (once; player goodwill and War Lab untouched); fired nothing."
+                          % (CATHEDRAL_FACTION, HELIX_FACTION),
+            })
+
+        record["cathedral_pass"] = {
+            "pass_enabled": self.pass_enabled,
+            "clan_pass_held": self.clan_pass_held,
+            "clan_action_this_poll": action,
+            "clan_gate_reason": reason,
+            "heat_ceiling": CATHEDRAL_PASS_HEAT_CEILING,
+            "helix_pass_revoked": self.helix_pass_revoked,
+            "helix_revoke_this_poll": revoke_helix,
+            "helix_gate_reason": helix_reason,
+            "war_lab_affected": False,
+        }
+
     def poll(self, rb):
         self.poll_index += 1
         game_info = safe_call(rb, "rimworld/get_game_info")
@@ -1621,6 +1768,7 @@ class ShadowBlackboard:
 
         self.advance_cathedral_offers(record, would_fire, game_info.get("ticksGame") or 0, go_dark_fired)
         self.advance_fall_chain(record, would_fire, hutt_goodwill)
+        self.advance_cathedral_pass(record, would_fire, game_info.get("ticksGame") or 0, go_dark_fired)
         self.advance_cathedral_survey(record, would_fire, game_info.get("ticksGame") or 0, cathedral_ground)
 
         record["would_fire"] = would_fire
@@ -1854,6 +2002,9 @@ def main():
                      help="CATHEDRAL_EXPOSURE_COMPLETION_1 off: no full discovery, no fall "
                           "letters, no warzone flip, no Hutt extraction, no mourning. "
                           "Go-dark and everything else run unchanged.")
+    ap.add_argument("--disable-cathedral-pass", action="store_true",
+                     help="CATHEDRAL_MECHANOID_PASS_VERBS_1: mirrors CathedralPassSettings.cathedralPassEnabled "
+                          "off -- clan mechanoid pass is never granted and any held pass is revoked.")
     args = ap.parse_args()
 
     repo_root = Path(__file__).resolve().parents[3]
@@ -1891,6 +2042,7 @@ def main():
             missions_enabled=not args.disable_cathedral_missions,
             boons_enabled=not args.disable_cathedral_boons,
             survey_enabled=not args.disable_cathedral_survey,
+            pass_enabled=not args.disable_cathedral_pass,
         )
     except ValueError as e:
         ap.error(str(e))
@@ -1941,6 +2093,8 @@ def main():
           % (board.survey_offers_fired, board.survey_outcome_counts,
              board.survey_outcome_counts["dull_answer"] * CATHEDRAL_REGARD_GAIN_MISDIRECTION_SUCCESS,
              board.survey_outcome_counts["pointed_at_anomaly"] * CATHEDRAL_EXPOSURE_GAIN_SURVEY_POINTED))
+    print("Pass: clan_held=%s grants=%d revokes=%d helix_revoked=%s"
+          % (board.clan_pass_held, board.clan_pass_grants, board.clan_pass_revokes, board.helix_pass_revoked))
     print("Item 8: full_discovery=%s fall_stage=%s warzone_active=%s hutt_extraction=%s"
           % (board.full_discovery,
              CATHEDRAL_FALL_STAGES[board.fall_stage]["id"] if board.fall_stage >= 0 else None,

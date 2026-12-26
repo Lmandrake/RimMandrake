@@ -175,7 +175,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Something the Utinni hears on a frequency nobody else uses has made the ship restless. It has marked a place out past the old works where a pack of animals has gone wrong, and the mark will not come off the screens.\n\nAsk how it knows, and the ship changes the subject.\n\nAccept, and they will come to you. Kill every one of them.</li>
+        <li>questDescription->Something the Utinni hears on a frequency nobody else uses has made the ship restless. It has marked a place out past the old works where a pack of animals has gone wrong, and the mark will not come off the screens.\n\nAsk how the ship knows, and it changes the subject.\n\nAccept, and they will come to you. Kill every one of them.</li>
       </rulesStrings>
     </questDescriptionRules>
   </QuestScriptDef>
