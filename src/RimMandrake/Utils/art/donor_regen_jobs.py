@@ -596,7 +596,8 @@ UNIT = "rm-artpiped"
 
 
 def recent_429s(minutes: int = BACKOFF_MIN) -> int:
-    """429 lines in the artpipe daemon journal. Raises OSError when the journal cannot be read (caller backs off).
+    """Refusals for rate in the artpipe daemon journal, never a bare "429": a line number 74429 in a warning stopped the
+    feeder on 2026-12-25. Raises OSError when the journal cannot be read (caller backs off).
     journalctl exits 0 with no lines for a unit systemd does not know (renamed, never installed), so an empty journal
     counts as "no 429s" only once systemd confirms the unit is loaded; otherwise the search was blind."""
     s = subprocess.run(["systemctl", "--user", "show", "-p", "LoadState", "--value", UNIT],
@@ -608,10 +609,11 @@ def recent_429s(minutes: int = BACKOFF_MIN) -> int:
                        capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise OSError(f"journalctl rc={r.returncode}: {r.stderr.strip()[:120]}")
-    return sum(1 for ln in r.stdout.splitlines() if "429" in ln)
+    return sum(1 for ln in r.stdout.splitlines() if _REFUSED.search(ln))
 
 
 _RATE = re.compile(r"\bstatus:?\s*429\b|\bHTTP(?:/[\d.]+)?\s+429\b|\b429 Too Many Requests\b", re.I)
+_REFUSED = re.compile(_RATE.pattern + r"|\bFAIL\s+rate_limited\b", re.I)      # the second is the daemon's own line for the job
 
 
 def rate_limited(man: dict) -> bool:

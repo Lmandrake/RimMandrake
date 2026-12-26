@@ -213,7 +213,9 @@ def case_journal():
             check(False, "1 an unknown unit's empty journal is blind, not 429-free (raises)", f"returned {n}")
         except OSError:
             check(True, "1 an unknown unit's empty journal is blind, not 429-free (raises)")
-    with swap(DJ.subprocess, run=fake("loaded", "a HTTP 429\nb ok\nc 429 again\n")):
+    with swap(DJ.subprocess, run=fake("loaded", "a HTTP 429\nb ok\n"
+            "x  sphead_Trandoshan_Head_v2_south    edit/codex    70s  FAIL  rate_limited  23:45\n"
+            "artreg: WARNING registry.jsonl:74429: a torn line of 10 bytes is skipped\nWORKING 5/5  +429 pending  wk 20%\n")):
         try:
             n = DJ.recent_429s()
         except OSError as e:
