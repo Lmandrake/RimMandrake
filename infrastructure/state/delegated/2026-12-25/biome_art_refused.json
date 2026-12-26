@@ -1,0 +1,85 @@
+{
+ "judge_model": "picture_judge.py",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "finished drawings that replace borrowed or placeholder pictures of the biomes (refused)",
+ "item": "RIMMANDRAKE_REGENERATE_THE_DONOR_AND_MISSING_ART_OF_EVERY",
+ "verdicts": [
+  {
+   "job": "leaningscrub_kybuck_legends2_v1_east",
+   "row": "leaningscrub_kybuck_legends2_v1",
+   "picture": "RSW_Kybuck",
+   "sha256": "fc8b113b4ca30ec76de6eaab54216e857335d199d8fba589c0ba8c5793db543f",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "East, south, and north views consistently depict a realistically painted dark-brown four-legged hoofed kybuck with a horse-like neck and head, prominent pale ridged facial bone plate, upward-curving ridged horns, dark muzzle, and no chin tuft or tack, reading cleanly at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "leaningscrub_kybuck_legends2_v1_south",
+   "row": "leaningscrub_kybuck_legends2_v1",
+   "picture": "RSW_Kybuck",
+   "sha256": "59c270d4c705ce1f0e5b0938410edaa6001b8927835ce4fa860e83c96da9dc67",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "East, south, and north views consistently depict a realistically painted dark-brown four-legged hoofed kybuck with a horse-like neck and head, prominent pale ridged facial bone plate, upward-curving ridged horns, dark muzzle, and no chin tuft or tack, reading cleanly at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "leaningscrub_kybuck_legends2_v1_north",
+   "row": "leaningscrub_kybuck_legends2_v1",
+   "picture": "RSW_Kybuck",
+   "sha256": "e63b25e944dfa8a740efcf1d9fce0f2af6d7303ba1a2ff176d34afffa933014e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "East, south, and north views consistently depict a realistically painted dark-brown four-legged hoofed kybuck with a horse-like neck and head, prominent pale ridged facial bone plate, upward-curving ridged horns, dark muzzle, and no chin tuft or tack, reading cleanly at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "thesump_Soffeth_v2",
+   "row": "thesump_Soffeth_v2",
+   "picture": "RM_Soffeth",
+   "sha256": "bc920d365c33b57705b18a066c84603a3da3000c9b0aea1a50621c197e51cb23",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly tuft of narrow dark-grey basal leaves sends up thin arching grey stalks bearing pale veined drooping bladder-like heads, clearly separated from the ground at small zoom without cartoon outlines.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "thesump_Soffeth_var1",
+   "row": "thesump_Soffeth_var1",
+   "picture": "RM_Soffeth",
+   "sha256": "66ade52c39b84b34458f46e45407cdc9b2763bd4738f05751e5314baa10c65ac",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly clump of curled dark-grey basal leaves supports seven arching grey stalks with pale veined drooping bladder-like heads that read as bold, distinct shapes at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "thesump_Soffeth_var2",
+   "row": "thesump_Soffeth_var2",
+   "picture": "RM_Soffeth",
+   "sha256": "c5880794764afc8ec36de7df1505f1ba02cb153e665ff534a88c367cc476d56c",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly cluster of dark-grey basal foliage sends up arching grey stalks bearing eight pale veined drooping bladder-like heads, reading clearly against the ground at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  },
+  {
+   "job": "thesump_Soffeth_var3",
+   "row": "thesump_Soffeth_var3",
+   "picture": "RM_Soffeth",
+   "sha256": "9d3f549c60590cdf99b0cb5fda0e5ba9160299ffa06ebbfbfa60045e7807666e",
+   "verdict": "KEEP",
+   "violated": null,
+   "seen": "A painterly tuft of dark-grey basal leaves supports seven arching grey stalks topped with pale veined drooping bladder-like heads that read cleanly against the ground at small zoom.",
+   "redo_brief": null,
+   "judge": "gemini gemini-4-neon-high"
+  }
+ ]
+}
