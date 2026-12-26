@@ -35,10 +35,13 @@ write this page (the helper that wrote it could start none).
 - **mindful-names-loss-and-undo.** The four mindful acts (owner bridge hold, account order, work not ours, loosen a
   bar) are refused unless the why carries `lost:` and `undo:`, each followed by at least three words; `cli_gate` also
   asks it of a why that names one of them.
-- **recorded-as-conductor-not-his-words.** `tagged` writes the why as `delegated: conductor act: …`; the event carries
-  `perRuling` and `why`, never `ownerSaid` or `byCard`, and the digest classes it `conductor act`.
-- **event-check.** `is_conductor_event` accepts an OWNER-shard event only when it carries this ruling, a tagged why,
-  hands BENCH or CONDUCTOR and no `role_unit`, and never for a kept act.
+- **recorded-as-conductor-not-his-words.** `tagged` writes the why as `delegated: conductor act: …`. `cli_gate` and
+  `rimflow/cli.py` refuse combining `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS` with
+  `--owner-said` or `--by-card`. The event carries `perRuling` and `why`, never `ownerSaid` or `byCard`, and the digest
+  classes the event `conductor act`.
+- **event-check.** `is_conductor_event` accepts an OWNER-shard event only when the event carries this ruling, a tagged
+  why, hands BENCH or CONDUCTOR, and no `role_unit`. `is_conductor_event` never accepts a kept act, and requires
+  `lost:` and `undo:` whenever `act` is a mindful act or `names_mindful(why)` matches.
 - **bridge-cut-only-mindful.** His OWNER bridge hold, inside the away interval (`slot_allocator.presence.afk_min`) of
   his last interaction, is cut by a ruling-only OWNER take or release only when it is the Conductor window's act under
   this ruling with `lost:` and `undo:`; any other `--per-ruling` refuses (before 2026-11-19 any ruling cut it). Both a

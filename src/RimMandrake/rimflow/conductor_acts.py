@@ -123,8 +123,12 @@ def check(act, why, env=None):
     return True, "the Conductor's act per %s" % RULING
 
 
-def cli_gate(why, env=None):
+def cli_gate(why, env=None, *, owner_said=None, by_card=None):
     """rimflow's check of `--per-ruling RULING` on any verb (the act is not named there): -> (ok, text)."""
+    if owner_said is not None or by_card is not None:
+        return False, ("refused: --per-ruling %s records the Conductor's act, never --owner-said or --by-card; "
+                       "drop --owner-said/--by-card for a Conductor act, or drop --per-ruling %s when recording "
+                       "the user's words or card" % (RULING, RULING))
     ok, txt = conductor_window(env)
     if not ok:
         return False, ("refused: --per-ruling %s is the Conductor window's alone (%s); a helper relays the Conductor's "
@@ -161,7 +165,7 @@ def is_conductor_event(ev, act=None):
     why = str(ev.get("why") or "")
     if not why.startswith(WHY_PREFIX):
         return False, "the event's why is not tagged %r" % WHY_PREFIX.strip()
-    p = why_problem(why, mindful=str(act or "").strip().lower() in MINDFUL)
+    p = why_problem(why, mindful=str(act or "").strip().lower() in MINDFUL or names_mindful(why))
     if p:
         return False, p
     return True, "the Conductor's act %s: %s" % (ev.get("tsn") or "", _bare(why)[:80])

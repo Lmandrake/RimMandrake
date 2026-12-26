@@ -6486,7 +6486,11 @@ def _resolve_command_seat(args):
     if per_ruling == conductor_acts.RULING:
         # owner 2026-11-19: only the user's acts stay his; the rest is the Conductor window's, recorded as its act (never his
         # words), its why tagged `delegated: conductor act:` so his daily digest lists it
-        ok, txt = conductor_acts.cli_gate(model.AGENT_WHY)
+        ok, txt = conductor_acts.cli_gate(
+            model.AGENT_WHY,
+            owner_said=raw,
+            by_card=getattr(args, "by_card", None),
+        )
         if not ok:
             die(txt)
         model.AGENT_WHY = conductor_acts.tagged(model.AGENT_WHY)

@@ -95,6 +95,10 @@ def _event(**kw):
 
 
 def t_recorded_as_conductor_not_his_words():
+    import json
+    import shutil
+    import subprocess
+    import tempfile
     t = CA.tagged(WHY, "first-touch certify")
     check(t.startswith("delegated: conductor act: first-touch certify: "), "the why is tagged with the act: %r" % t[:60])
     check(CA.tagged(t, "first-touch certify") == t, "tagging is idempotent")
@@ -104,6 +108,53 @@ def t_recorded_as_conductor_not_his_words():
         check(blind.class_of(t) == "conductor act", "the digest classes it `conductor act` (got %r)" % blind.class_of(t))
     except Exception as e:  # noqa: BLE001
         check(False, "the digest class could not be read: %s" % e)
+    T = tempfile.mkdtemp(prefix="conductor_acts_recorded_")
+    try:
+        base = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "RM_ROLE_UNIT",
+                                                                 "RM_DETACHED_UNIT", "RIMFLOW_RAN_BY")}
+        base.update(RIMFLOW_LEDGER=os.path.join(T, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(T, "items"),
+                    RIMFLOW_PROBE="no-reading", RM_UNDER_SELFTEST="1",
+                    RM_CARDS_STORE=os.path.join(T, "cards.jsonl"), **WINDOW)
+        cli = os.path.join(HERE, "cli.py")
+
+        def run(*a):
+            r = subprocess.run([sys.executable, cli] + list(a), env=base, capture_output=True, text=True, timeout=120)
+            return r.returncode, r.stdout + r.stderr
+
+        for iid in (CA.RULING, "CONDUCTOR_ACT_TEST_ITEM"):
+            rc, out = run("file", iid, "--title", "fixture", "--for", "BENCH", "--why", "fixture item")
+            check(rc == 0, "fixture filed %s (%s)" % (iid, out.strip()[-80:]))
+        owner_shard = os.path.join(T, "events", "OWNER.jsonl")
+        rc, out = run("note", "CONDUCTOR_ACT_TEST_ITEM", "--text", "mixed owner-said",
+                      "--per-ruling", CA.RULING, "--why", WHY, "--owner-said", "the user typed these words")
+        check(rc != 0 and "--owner-said" in out and not os.path.exists(owner_shard),
+              "rimflow refuses mixing --per-ruling %s with --owner-said and writes no OWNER event (%s)"
+              % (CA.RULING, out.strip()[-120:]))
+        rc, out = run("note", "CONDUCTOR_ACT_TEST_ITEM", "--text", "mixed by-card",
+                      "--per-ruling", CA.RULING, "--why", WHY, "--by-card", "Keep it? → Yes")
+        check(rc != 0 and "--by-card" in out and not os.path.exists(owner_shard),
+              "rimflow refuses mixing --per-ruling %s with --by-card and writes no OWNER event (%s)"
+              % (CA.RULING, out.strip()[-120:]))
+        rc, out = run("note", "CONDUCTOR_ACT_TEST_ITEM", "--text", "clean conductor act",
+                      "--per-ruling", CA.RULING, "--why", WHY)
+        check(rc == 0 and os.path.exists(owner_shard),
+              "rimflow records a clean Conductor act on OWNER.jsonl (%s)" % out.strip()[-120:])
+        if os.path.exists(owner_shard):
+            with open(owner_shard, encoding="utf-8") as fh:
+                evs = [json.loads(ln) for ln in fh if ln.strip()]
+            ev = evs[-1]
+            check(len(evs) == 1 and ev.get("perRuling") == CA.RULING and not ev.get("ownerSaid")
+                  and not ev.get("byCard") and CA.is_conductor_event(ev)[0],
+                  "the recorded Conductor act carries perRuling and tagged why with no ownerSaid or byCard (%r)" % ev)
+    finally:
+        shutil.rmtree(T, ignore_errors=True)
+    for kw, flag in (({"owner_said": "the user typed these words"}, "--owner-said"),
+                     ({"by_card": "Keep it? → Yes"}, "--by-card"),
+                     ({"by_card": "yes"}, "--by-card")):
+        ok, txt = CA.cli_gate(WHY, env=WINDOW, **kw)
+        check(not ok and flag in txt, "cli_gate refuses mixing %s with %s (%r)" % (flag, CA.RULING, txt))
+    ok, _ = CA.cli_gate(WHY, env=WINDOW)
+    check(ok, "cli_gate still accepts a plain Conductor act without user authority flags")
 
 
 def t_event_check():
@@ -120,6 +171,11 @@ def t_event_check():
     check(not ok, "a recorded loosening without lost/undo is refused")
     ok, _ = CA.is_conductor_event(_event(why=CA.tagged(MINDFUL_WHY)), act="loosen a bar")
     check(ok, "a recorded loosening with lost/undo is accepted")
+    ok, txt = CA.is_conductor_event(_event(why=CA.tagged("loosen the pyrelands heat bar per the blind judge")))
+    check(not ok and "lost:" in txt,
+          "a recorded event whose why names a mindful act without lost/undo is refused even when act is omitted (%r)" % txt)
+    ok, _ = CA.is_conductor_event(_event(why=CA.tagged(MINDFUL_WHY)))
+    check(ok, "a recorded event whose why names a mindful act with lost/undo passes when act is omitted")
 
 
 class _R:
