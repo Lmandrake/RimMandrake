@@ -35,7 +35,8 @@ def check(name, cond, detail=""):
 def make_ext(brk):
     def ext(game, tool, p):
         if tool == "jawa/harmony_patches":
-            return {"success": True, "methods": [{"postfixes": [] if "thruster" in brk else [{"owner": V.HARMONY_ID}]}]}
+            missing = ("thruster" in brk and p.get("methodName") == "IsBlocked") or ("outdoors" in brk and p.get("methodName") == "IsOutdoors")
+            return {"success": True, "methods": [{"postfixes": [] if missing else [{"owner": V.HARMONY_ID}]}]}
         if tool != "jawa/static_call" or p.get("type") != V.PROOF_TYPE:
             return None
         if "stale" in brk:
@@ -75,15 +76,24 @@ def main():
     check("the postfix runs RevealIfArrival on the whole map", "RevealIfArrival(map, parms.gravship != null, map.BoundsRect())" in patch)
     check("setting, walls, roof and fog restored in finally",
           all(x in proof.split("finally", 1)[1] for x in ("revealOutdoorsBeforeLanding = was", "Destroy(", "SetRoof(c, null)", "Unfog(")))
+    judge = open(os.path.join(src, "RM_LandingJudge.cs"), encoding="utf-8").read()
+    check("RM_LandingJudge delegates cell combining to RM_CrushKernel.CombineCell", "RM_CrushKernel.CombineCell(" in judge)
     check("static_checks clean", V.static_checks() == [], V.static_checks())
+    real_read = V._read
+    try:
+        V._read = lambda name: real_read(name).replace('Scribe_Values.Look(ref crushOnLanding, "crushOnLanding", true);', "") if name == "GravshipLandingMod.cs" else real_read(name)
+        planted = V.static_checks()
+    finally:
+        V._read = real_read
+    check("static_checks catches an un-scribed setting", any("crushOnLanding is not Scribed" in m for m in planted), planted)
 
     check("clean: all PASS", run() == ["PASS"] * 4, run())
     for brk, idx in (("partial", 0), ("leak", 1), ("ungated", 2), ("nonarrival", 3), ("error", 0), ("stale", 0)):
         got = run((brk,))
         check("break %-10s reddens bar %d" % (brk, idx), got[idx] == "FAIL", got)
     rule = lambda *b: run(b, "landing_rule")
-    check("landing rule clean: all PASS", rule() == ["PASS"] * 8, rule())
-    for brk, idx in (("soft", 0), ("mountain", 1), ("lava", 2), ("trunk", 3), ("gate", 5), ("crushed", 6), ("rubble", 6), ("thruster", 7), ("error", 0), ("stale", 0)):
+    check("landing rule clean: all PASS", rule() == ["PASS"] * 9, rule())
+    for brk, idx in (("soft", 0), ("mountain", 1), ("lava", 2), ("trunk", 3), ("gate", 5), ("crushed", 6), ("rubble", 6), ("thruster", 7), ("outdoors", 8), ("error", 0), ("stale", 0)):
         got = rule(brk)
         check("break %-10s reddens landing bar %d" % (brk, idx), got[idx] == "FAIL", got)
     check("landing rule REFUSED reads UNMEASURED, never PASS", set(rule("refused")) == {"UNMEASURED"}, rule("refused"))

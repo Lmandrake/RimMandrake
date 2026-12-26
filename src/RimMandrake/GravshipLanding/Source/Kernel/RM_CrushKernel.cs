@@ -14,6 +14,17 @@ namespace RimMandrake.GravshipLanding
     /// <summary>What the ground of one hull cell does to the landing. DeepWater counts toward the overhang and refuses only past it.</summary>
     public enum GroundVerdict { Ground, DeepWater, Lava, Unlandable }
 
+    /// <summary>Combined verdict of one cell's ground, things, thick roof and fog.</summary>
+    public struct CellOutcome
+    {
+        public bool refused;
+        public bool refusedByPawn;      // true only when every refusal on the cell is a pawn and the cell is not fogged
+        public int blockerIndex;        // index into the cell's thing verdicts when a thing refused; -1 otherwise
+        public ThingVerdict blocker;
+        public bool blockedByMountain;
+        public bool blockedByFog;
+    }
+
     public struct ThingFacts
     {
         public bool isPawn, protectedPawn;      // protectedPawn: humanlike, or hostile to the player (the base game's own test)
@@ -73,6 +84,41 @@ namespace RimMandrake.GravshipLanding
             if (f.dangerous) return GroundVerdict.Lava;
             if (f.baseGameAccepts) return GroundVerdict.Ground;
             return f.space || f.solidOrFixed ? GroundVerdict.Unlandable : GroundVerdict.Ground;
+        }
+
+        /// <summary>Combines ground, every thing verdict on one cell, thick roof and fog. Any non-pawn blocker, thick mountain roof,
+        /// or fog beats a pawn refusal so confirm can never bypass them by moving the pawn aside.</summary>
+        public static CellOutcome CombineCell(GroundVerdict ground, IList<ThingVerdict> things, bool thickRoof, bool fogged)
+        {
+            var o = new CellOutcome { blockerIndex = -1 };
+            if (ground == GroundVerdict.Lava || ground == GroundVerdict.Unlandable) o.refused = true;
+            if (!o.refused && things != null)
+                for (int i = 0; i < things.Count && (!o.refused || o.refusedByPawn); i++)
+                {
+                    ThingVerdict tv = things[i];
+                    if (tv == ThingVerdict.Crush) continue;
+                    if (!o.refused || tv != ThingVerdict.Person)
+                    {
+                        o.refused = true;
+                        o.refusedByPawn = tv == ThingVerdict.Person;
+                        o.blockerIndex = i;
+                        o.blocker = tv;
+                    }
+                }
+            if ((!o.refused || o.refusedByPawn) && thickRoof)
+            {
+                o.refused = true;
+                o.refusedByPawn = false;
+                o.blockerIndex = -1;
+                o.blocker = ThingVerdict.Crush;
+                o.blockedByMountain = true;
+            }
+            if (fogged && o.refused)
+            {
+                o.blockedByFog = true;
+                o.refusedByPawn = false;
+            }
+            return o;
         }
 
         /// <summary>How many hull cells may hang over deep water: a share of the hull, rounded down.</summary>

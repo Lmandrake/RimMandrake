@@ -55,8 +55,7 @@ def static_checks():
     if "revealOutdoorsBeforeLanding" not in fields:
         return ["settings probe did not find revealOutdoorsBeforeLanding (sanity probe failed)"]
     mod = _read("GravshipLandingMod.cs")
-    scribed = mod.split("ExposeData", 1)[1]
-    ui = scribed.split("DoWindowContents", 1)[1]
+    scribed, ui = mod.split("ExposeData", 1)[1].split("DoWindowContents", 1)
     for n in fields:
         if '"%s"' % n not in scribed:
             bad.append("settings field %s is not Scribed" % n)
@@ -252,7 +251,9 @@ def _build_suite():
                         raise ExpectationFailed("%s: %d of %d" % (says, got, of or 0))
                     if key == "crushed" and kv["left"][0] != 0:
                         raise ExpectationFailed("%d things are left under the hull" % kv["left"][0])
-        for name, method, toggle in (("thruster_gate_attached", "IsBlocked", "thrustersNeverBlocked"),):
+        for name, method, toggle in (
+                ("thruster_gate_attached", "IsBlocked", "thrustersNeverBlocked"),
+                ("thruster_outdoors_gate_attached", "IsOutdoors", "thrustersNeverBlocked")):
             with t.component(name, toggle=toggle):
                 r = t.bridge_call("jawa/harmony_patches", typeName="CompGravshipThruster", methodName=method)
                 if _live(t):

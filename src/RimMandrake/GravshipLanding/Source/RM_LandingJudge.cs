@@ -62,6 +62,7 @@ namespace RimMandrake.GravshipLanding
         private static Map keptMap;
         private static float keptSince;
         private static readonly List<Thing> tmpHeld = new List<Thing>();
+        private static readonly List<ThingVerdict> tmpVerdicts = new List<ThingVerdict>();
 
         public static bool Active { get { return ModsConfig.OdysseyActive && GravshipLandingSettings.crushOnLanding; } }
 
@@ -99,25 +100,35 @@ namespace RimMandrake.GravshipLanding
             RoofDef roof = map.roofGrid.RoofAt(cell);
             TerrainDef ground;
             v.ground = JudgeGround(cell, map, out ground);
-            if (v.ground == GroundVerdict.Lava || v.ground == GroundVerdict.Unlandable) v.refusal = "GravshipBlockedByTerrain".Translate(ground);
-
+            tmpVerdicts.Clear();
             List<Thing> things = map.thingGrid.ThingsListAt(cell);
-            for (int i = 0; i < things.Count && v.refusal == null; i++)
+            if (v.ground != GroundVerdict.Lava && v.ground != GroundVerdict.Unlandable)
             {
-                Thing t = things[i];
-                if (t is GravshipLandingMarker) continue;
-                ThingVerdict tv = RM_CrushKernel.JudgeThing(Facts(t, map), GravshipLandingSettings.trunkRefusalSize);
-                if (tv != ThingVerdict.Crush)
+                for (int i = 0; i < things.Count; i++)
                 {
-                    v.refusal = Name(tv, t);
-                    v.refusedByPawn = tv == ThingVerdict.Person;
+                    Thing t = things[i];
+                    if (t is GravshipLandingMarker) { tmpVerdicts.Add(ThingVerdict.Crush); continue; }
+                    ThingVerdict tv = RM_CrushKernel.JudgeThing(Facts(t, map), GravshipLandingSettings.trunkRefusalSize);
+                    tmpVerdicts.Add(tv);
+                    if (tv == ThingVerdict.Crush)
+                    {
+                        if (!fogged && IsLoss(t, map)) (v.losses ?? (v.losses = new List<Thing>())).Add(t);
+                    }
+                    else if (tv != ThingVerdict.Person) break;
                 }
-                else if (!fogged && IsLoss(t, map)) (v.losses ?? (v.losses = new List<Thing>())).Add(t);
             }
-            // After the things, so that a wall of rock or the heart of a great bole is named and not only the mountain over it.
-            if (v.refusal == null && roof != null && roof.isThickRoof) v.refusal = "RM_GravshipLanding_Mountain".Translate();
-            // What fog hides is never named: the player learns that this ground cannot be taken unseen, and nothing more.
-            if (fogged && v.refusal != null) v.refusal = "GravshipBlockedByFog".Translate();
+            // After the things, so that a wall of rock or the heart of a great bole is named and not only the mountain over it;
+            // non-pawn blockers, thick roofs and fog all override a pawn refusal so confirm can never bypass them.
+            CellOutcome o = RM_CrushKernel.CombineCell(v.ground, tmpVerdicts, roof != null && roof.isThickRoof, fogged);
+            tmpVerdicts.Clear();
+            if (o.refused)
+            {
+                v.refusedByPawn = o.refusedByPawn;
+                v.refusal = o.blockedByFog ? (string)"GravshipBlockedByFog".Translate()
+                    : o.blockedByMountain ? (string)"RM_GravshipLanding_Mountain".Translate()
+                    : o.blockerIndex >= 0 ? Name(o.blocker, things[o.blockerIndex])
+                    : (string)"GravshipBlockedByTerrain".Translate(ground);
+            }
             return v;
         }
 
