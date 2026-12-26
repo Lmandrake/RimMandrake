@@ -657,6 +657,25 @@ def reader_checks():
     v = T.verdict(T.summarise(paused, now=now))
     check("in 5m," in v[1], "default window still reads 5m: %r" % (v,))
 
+    # RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS: verdict refuses OK at a ratio far under 1
+    at_060 = [sample(now - 5 * (8 - i), i, ratio=0.60) for i in range(8)]
+    v = T.verdict(T.summarise(at_060, now=now))
+    check(v[0] == "WARN" and v[0] != "OK", "ratio 0.60 must not answer OK (even when sustained == ok): %r" % (v,))
+    at_070 = [sample(now - 5 * (8 - i), i, ratio=0.70) for i in range(8)]
+    v = T.verdict(T.summarise(at_070, now=now))
+    check(v[0] == "WARN" and v[0] != "OK", "ratio 0.70 (30%% below target) must not answer OK: %r" % (v,))
+    broken_38 = [dict(sample(now - 5 * (7 - i), i, ratio=0.25, state="paused" if i == 3 else "run"), fps=3.8)
+                 for i in range(7)]
+    sm_38 = T.summarise(broken_38, now=now)
+    v = T.verdict(sm_38)
+    check(v[0] == "WARN" and sm_38.get("fpsMedian") == 3.8,
+          "ratio 0.25 at 3.8 fps with broken streak must not answer OK and reports fpsMedian: %r %r" % (v, sm_38.get("fpsMedian")))
+    healthy_95 = [dict(sample(now - 5 * (8 - i), i, ratio=0.95), fps=60.0) for i in range(8)]
+    sm_95 = T.summarise(healthy_95, now=now)
+    v = T.verdict(sm_95)
+    check(v[0] == "OK" and sm_95.get("fpsMedian") == 60.0,
+          "healthy ratio 0.95 at 60 fps stays OK: %r %r" % (v, sm_95.get("fpsMedian")))
+
 
 # names of C# unit tests (Units*.cs, T_<name>) that MUST exist and pass: a test that silently disappears
 # from the harness is a failure, not a pass.

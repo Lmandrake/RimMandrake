@@ -67,6 +67,11 @@ HIGH_RATIO = 1.15
 STATE_RUN, STATE_PAUSED, STATE_MIXED, STATE_STALL, STATE_LONGEVENT = "run", "paused", "mixed", "stall", "longevent"
 
 STALE_SECONDS = 60      # newest sample older than this = coverage is STALE (not a performance verdict)
+# Verdict floor for a session's median tick ratio (RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS).
+# Danger: a driven game running far below requested speed (e.g. 0.60, or 0.13 at 3.8 fps with a broken streak)
+# answered OK when sustained was "ok" (>= 0.60) or "unknown". 0.80 refuses speeds >20% below target while leaving
+# healthy play (~0.97..1.02) green.
+VERDICT_LOW_RATIO = 0.8
 
 
 def round_away(v, places):
@@ -968,6 +973,7 @@ def _summarise_one(rows, now, window_s, writer):
     newest = max((s["_t"] for s in samples), default=None)
     run = [s for s in recent if s.get("state") == STATE_RUN and _num(s.get("ratio")) is not None]
     ratios = [float(s["ratio"]) for s in run]
+    fps_vals = [float(s["fps"]) for s in recent if _num(s.get("fps")) is not None]
     last = max(samples, key=lambda r: r["_t"]) if samples else {}
     w = dict(writer or {})
     for k in ("werr", "wdrop"):
@@ -999,6 +1005,8 @@ def _summarise_one(rows, now, window_s, writer):
         "newestAgeS": (now - newest) if newest is not None else None,
         "ratioMedian": median(ratios),
         "ratioMin": min(ratios) if ratios else None,
+        "fpsMedian": median(fps_vals),
+        "fpsMin": min(fps_vals) if fps_vals else None,
         "byTarget": by_target(recent),
         "speed": max(recent, key=lambda r: r["_t"]).get("speed") if recent else None,
         "gapMaxMs": max((float(_num(s.get("gapMaxMs")) or _num(s.get("frameMaxMs")) or 0) for s in recent), default=None),
@@ -1062,8 +1070,9 @@ def verdict(summary):
     if s.get("stalls"):
         stalls = " (%d stall%s, worst %.0fs unexplained)" % (s["stalls"], "" if s["stalls"] == 1 else "s",
                                                              s.get("stallMaxS") or 0)
-    body = "ratio median %.2f (min %.2f) over %d run windows; %s; %d incidents%s; gapMax %.0fms%s" % (
-        s["ratioMedian"], s["ratioMin"], s["run"], tg, s["incidents"], stalls, s["gapMaxMs"] or 0, err)
+    fps_s = ("; fps median %.1f" % s["fpsMedian"]) if _num(s.get("fpsMedian")) is not None else ""
+    body = "ratio median %.2f (min %.2f) over %d run windows; %s%s; %d incidents%s; gapMax %.0fms%s" % (
+        s["ratioMedian"], s["ratioMin"], s["run"], tg, fps_s, s["incidents"], stalls, s["gapMaxMs"] or 0, err)
     others = [o for o in (s.get("others") or []) if o["coverage"] == "FRESH"]
     if others:
         body += "; %d other live session(s): %s" % (len(others), ", ".join(
@@ -1078,6 +1087,14 @@ def verdict(summary):
     if s["sustained"] == "high":
         return "WARN", "SUSTAINED HIGH TPS (>%.0f%% of target for %.0f contiguous seconds): %s" % (
             HIGH_RATIO * 100, SUSTAINED_SECONDS, body)
+    rm = _num(s.get("ratioMedian"))
+    if rm is not None and rm < VERDICT_LOW_RATIO:
+        return "WARN", "LOW TPS (ratio median %.2f < %.2f of target): %s" % (rm, VERDICT_LOW_RATIO, body)
+    for o in others:
+        orm = _num(o.get("ratioMedian"))
+        if orm is not None and orm < VERDICT_LOW_RATIO:
+            return "WARN", "LOW TPS in session %s (ratio median %.2f < %.2f of target): %s" % (
+                (o["session"] or "?")[:8], orm, VERDICT_LOW_RATIO, body)
     return "OK", body
 
 

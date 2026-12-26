@@ -424,6 +424,7 @@ dk = OW.c_disk(NOW, RULES, {})
 check("disk: the fixture mount reads MEASURED", dk["disk.root_free_gb"]["m"] == "MEASURED", dk["disk.root_free_gb"])
 check("disk: scratch = YOUNG + REFUSE (DELETED is gone)", dk["disk.scratch_total_gb"]["v"] == 4.0, dk["disk.scratch_total_gb"])
 os.environ.update({"RM_POOL_ROOT": str(TMP / "pool"), "RM_OBJSTORE_STATE": str(TMP / "objstate"), "RM_POOL_MAX_CLONES": "2",
+                   "RM_POOL_FLOOR_GB": "1",
                    "RM_SCRATCH_ROOT": str(TMP / "scr"), "RM_SESSION_GLOB": str(TMP / "nosession*"), "SCRATCH_REAP_MIRRORS": str(TMP / "m.git")})
 dk = OW.c_disk(NOW, RULES, {})
 check("disk: an empty pool reads 0 breaches, measured", dk["disk.pool_breach"]["v"] == 0 and dk["disk.pool_breach"]["m"] == "MEASURED"
@@ -1792,6 +1793,58 @@ finally:
 check("tps: a failed recorder keeps the game-health readings and reads its own three UNMEASURED",
       _t.get("game.health_probe", {}).get("m") == "MEASURED"
       and all(_t[k].get("m") == "UNMEASURED" for k in ("tps.ratio_median", "tps.stalls", "tps.stall_max_s")), _t)
+# RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS: standing check alarms when a driven graphical game reads ~3.8 fps
+_real_rules = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+def _tps_driven(locks, fps_by_game):
+    def _fake_run(argv, **kw):
+        s = " ".join(str(x) for x in argv)
+        if "game_lock.py" in s:
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps({"games": locks}), stderr="")
+        if "--game" in argv:
+            gname = argv[argv.index("--game") + 1]
+            info = fps_by_game.get(gname)
+            if info is None:
+                return types.SimpleNamespace(returncode=4, stdout="", stderr="no data")
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps({"summary": info}), stderr="")
+        return types.SimpleNamespace(returncode=0, stdout=json.dumps({"summary": {
+            "coverage": "FRESH", "ratioMedian": 0.98, "fpsMedian": 60.0, "stalls": 0, "stallMaxS": 0.0}}), stderr="")
+    OW.game_health = lambda now: {}
+    OW.subprocess.run = _fake_run
+    try:
+        return OW.c_tps(NOW, _real_rules, {})
+    finally:
+        OW.subprocess.run, OW.game_health = _run, _gh
+_t_slow = _tps_driven(
+    [{"name": "ArchBig", "game": "a", "state": "HELD", "purpose": "live walk"},
+     {"name": "ArchSmall", "game": "b", "state": "FREE", "purpose": ""}],
+    {"ArchBig": {"coverage": "FRESH", "ratioMedian": 0.13, "fpsMedian": 3.8, "stalls": 0, "stallMaxS": 0.0}},
+)
+_fl_slow = OW.andon(_t_slow, {}, {}, _real_rules, NOW)
+check("tps: driven graphical game at 3.8 fps measures tps.driven_fps_min=3.8 and raises DRIVEN_GAME_LOW_FPS",
+      _t_slow.get("tps.driven_fps_min", {}).get("m") == "MEASURED"
+      and _t_slow["tps.driven_fps_min"].get("v") == 3.8
+      and any(f.get("rule") == "target" and f.get("tag") == "DRIVEN_GAME_LOW_FPS" for f in _fl_slow),
+      (_t_slow.get("tps.driven_fps_min"), _fl_slow))
+_t_fast = _tps_driven(
+    [{"name": "ArchBig", "game": "a", "state": "HELD", "purpose": "live walk"}],
+    {"ArchBig": {"coverage": "FRESH", "ratioMedian": 0.99, "fpsMedian": 58.0, "stalls": 0, "stallMaxS": 0.0}},
+)
+_fl_fast = OW.andon(_t_fast, {}, {}, _real_rules, NOW)
+check("tps: driven graphical game at 58 fps stays quiet on DRIVEN_GAME_LOW_FPS",
+      _t_fast.get("tps.driven_fps_min", {}).get("v") == 58.0
+      and not any(f.get("tag") == "DRIVEN_GAME_LOW_FPS" for f in _fl_fast),
+      (_t_fast.get("tps.driven_fps_min"), _fl_fast))
+_t_idle = _tps_driven(
+    [{"name": "ArchBig", "game": "a", "state": "FREE", "purpose": ""},
+     {"name": "SteveH1", "game": "h", "state": "HELD", "purpose": "headless run"}],
+    {"ArchBig": {"coverage": "FRESH", "ratioMedian": 0.13, "fpsMedian": 3.8, "stalls": 0, "stallMaxS": 0.0},
+     "SteveH1": {"coverage": "FRESH", "ratioMedian": 0.95, "fpsMedian": 1.0, "stalls": 0, "stallMaxS": 0.0}},
+)
+_fl_idle = OW.andon(_t_idle, {}, {}, _real_rules, NOW)
+check("tps: undriven graphical game or driven headless game reads UNMEASURED and does not alarm",
+      _t_idle.get("tps.driven_fps_min", {}).get("m") == "UNMEASURED"
+      and not any(f.get("tag") == "DRIVEN_GAME_LOW_FPS" for f in _fl_idle),
+      (_t_idle.get("tps.driven_fps_min"), _fl_idle))
 _qd = TMP / "q_unlistable"
 _qd.mkdir(exist_ok=True)
 (_qd / "a.json").write_text("{}", encoding="utf-8")

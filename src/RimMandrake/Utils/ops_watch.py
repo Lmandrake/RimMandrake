@@ -3720,9 +3720,65 @@ def game_health(now):
     return out
 
 
+def _driven_games_fps():
+    """Lowest median fps across currently driven graphical games of this machine
+    (RIMMANDRAKE_MAKE_A_GAME_S_SPEED_INDEPENDENT_OF_THE_WINDOWS). Headless games draw nothing and are skipped."""
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import game_names
+    graphical = {n for n, *_ in game_names.GAMES}
+    by_letter = {l: n for n, _k, m, l in game_names.GAMES if m == game_names.machine()}
+    try:
+        r = subprocess.run([sys.executable, str(HERE.parent / "rimflow" / "game_lock.py"), "query", "all", "--json"],
+                           capture_output=True, text=True, timeout=INGAME_LOCK_QUERY_S)
+        if r.returncode not in (0, 2, 75):
+            return {"tps.driven_fps_min": U("game_lock.py query all exit %d: %s" % (r.returncode, (r.stderr or "").strip()))}
+        got = json.loads(r.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
+        return {"tps.driven_fps_min": U("game_lock.py query all failed: %s" % e)}
+    games = got.get("games") if isinstance(got, dict) else None
+    if not isinstance(games, list):
+        return {"tps.driven_fps_min": U("game_lock.py query all returned no games list")}
+    driven = []
+    for g in games:
+        if not isinstance(g, dict) or g.get("state") not in ("HELD", "HIS_HOLD"):
+            continue
+        name = g.get("name") or by_letter.get(g.get("game"))
+        if name in graphical:
+            driven.append((name, g.get("purpose") or ""))
+    if not driven:
+        return {"tps.driven_fps_min": U("no graphical game is currently driven")}
+    by_game, misses = {}, []
+    for name, purpose in driven:
+        try:
+            r = subprocess.run([sys.executable, str(HERE / "tps_record.py"), "--game", name, "--recent", "--json"],
+                               capture_output=True, text=True, timeout=INGAME_LOCK_QUERY_S)
+            if r.returncode != 0:
+                misses.append("%s: exit %d" % (name, r.returncode))
+                continue
+            s = (json.loads(r.stdout) or {}).get("summary") or {}
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            misses.append("%s: %s" % (name, e))
+            continue
+        fps = s.get("fpsMedian") if isinstance(s, dict) else None
+        if isinstance(s, dict) and s.get("coverage") == "FRESH" and is_num(fps):
+            by_game[name] = {"fps": round(float(fps), 1), "ratio": s.get("ratioMedian"), "purpose": purpose}
+        else:
+            misses.append("%s: coverage %s" % (name, s.get("coverage") if isinstance(s, dict) else "unknown"))
+    if not by_game:
+        return {"tps.driven_fps_min": U("driven graphical game(s) have no fresh fps reading (%s)" % "; ".join(misses))}
+    worst_game, info = min(by_game.items(), key=lambda kv: kv[1]["fps"])
+    ratio_s = ("%.2f" % info["ratio"]) if is_num(info.get("ratio")) else "unmeasured"
+    said = "%s reading %.1f fps while driven (ratio %s)" % (worst_game, info["fps"], ratio_s)
+    return {"tps.driven_fps_min": M(info["fps"], "lowest median fps among driven graphical games",
+                                    game=worst_game, fps_by_game={k: v["fps"] for k, v in by_game.items()}, said=said)}
+
+
 def c_tps(now, rules, ctx):
     health = game_health(now)
     out = dict(health)      # a recorder that fails must not take the game-health readings, measured apart, down with it
+    out.update(_driven_games_fps())
     try:
         r = subprocess.run([sys.executable, str(HERE / "tps_record.py"), "--recent", "--json"], capture_output=True,
                            text=True, timeout=90)
@@ -6266,7 +6322,7 @@ steve.fault_min steve.heartbeat_age_min steve.invalid_24h steve.invalid_streak s
 steve.seats_absent_min steve.state steve.unowned_stall_min steve.watch_age_min
 testing.archmagi_nothing_h_7d testing.nothing_h_7d testing.steve_nothing_h_7d
 timers.failed_units timers.overdue_timers timers.cost_over_line
-tps.health_age_h tps.health_breaches tps.health_sessions tps.ratio_median tps.stall_max_s tps.stalls
+tps.driven_fps_min tps.health_age_h tps.health_breaches tps.health_sessions tps.ratio_median tps.stall_max_s tps.stalls
 v3.accepted_per_day v3.failure_signal_share v3.keep_going_per_day
 """.split())
 # the fields of an allowed point a blind role may see: value, mark, unit, the why of a non-MEASURED mark, the 24 h /
