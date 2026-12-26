@@ -378,10 +378,15 @@ def t_a_start_copies_only_what_changed():
     write(os.path.join(J, "game/Mods/Mine/b.xml"), "two")
     os.remove(os.path.join(J, "game/Mods/Mine/a.xml"))
     write(os.path.join(J, "Config/ModsConfig.xml"), LIST, OLD)
+    write(os.path.join(J, "game/Mods/SouthDrawsFront/About/About.xml"), "<y/>")     # the same size, a new time
+    write(os.path.join(J, "Saves/kept.rws"), "three", OLD)                          # the same time, a new size
     keep = os.stat(os.path.join(rw, "game/RimWorld")).st_ino
     text = GI.launch("j")[1]
     sent = int(text.split("copied ", 1)[1].split(" ", 1)[0])
-    check(sent <= 4 and "deleted 1 there" in text, "the next start sends the new file, the lists and no more", text)
+    check(sent <= 6 and "deleted 1 there" in text, "the next start sends the new and changed files, the lists and no more", text)
+    check(read(os.path.join(rw, "game/Mods/SouthDrawsFront/About/About.xml")) == "<y/>"
+          and read(os.path.join(rw, "save/Saves/kept.rws")) == "three",
+          "a file there whose size or time differs is sent again", text)
     have = {os.path.relpath(os.path.join(d, f), rw) for d, _s, fs in os.walk(rw) for f in fs}
     check(not [x for x in have if os.path.basename(x).startswith("Player") and x != "save/Logs/Player.log"],
           "the log stays on Archmagi on the next start too", have)
@@ -390,6 +395,7 @@ def t_a_start_copies_only_what_changed():
 
 
 def t_a_full_disk_ends_the_launch_wait_with_its_cause():
+    check(N.LOOK_S <= 10, "a waiting launch looks at the disk every 10 s", N.LOOK_S)
     old_look = N.LOOK_S
     try:
         # the log tells it (df stays non-full and LOOK_S > wait_s so only the log scan can end the wait);
@@ -642,7 +648,9 @@ def t_the_home_network_is_used_only_while_it_reaches_nomad():
           and "HostName=127.0.0.1" in real_argv and "BatchMode=yes" in real_argv
           and "stricthostkeychecking=no" not in joined
           and "stricthostkeychecking=accept-new" not in joined
-          and "userknownhostsfile=/dev/null" not in joined,
+          and "userknownhostsfile=/dev/null" not in joined
+          # the key's name is the HostKeyAlias of `Host nomad` in the ssh config: nothing in the call may replace it
+          and "hostkeyalias" not in joined and "-F" not in real_argv,
           "the real ssh call over the home network keeps host-key verification", real_argv)
     last = lambda: json.loads(read(os.path.join(BOX, "ssh.log")).splitlines()[-1])
     check(H1.answers()[0] and "HostName=127.0.0.1" in last(), "an address that takes a connection is used", last())
