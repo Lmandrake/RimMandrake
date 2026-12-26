@@ -226,3 +226,38 @@ input proven," which isn't earned. Left `doing` so whoever builds items 2–8
 `jawa/biome_attitude_get`-style tool for the manners input) can pick this up
 to either extend the live proof or judge the structural/offline proof
 sufficient and close it.
+
+## audited and wired offline (BENCH, 2026-12-26, RIMMANDRAKE_RESERVE_OLD_TICKETS_7EDED8EA06CB14AF)
+
+- Audited source revision `44c1f4891a774f1bfe211ad3b8548cb0f49abada8ae5148b1fa4c7edd45d80ea` against current code and
+  later rulings. Not superseded — stays open in `built` (owes live bridge `L2` proof for A2 and A3).
+- Code and rulings that landed since 2026-09-13:
+  - `RUSTCATHEDRAL_GOODWILL_FLOOR_1` (2026-10-06): vanilla `Mechanoid` is `permanentEnemy`, so its faction goodwill
+    never moves; `RM_MapComponent_BiomeAttitude.standing` (`[-100, 100]`) is now the Cathedral's real slow ledger.
+  - `7c53c51d3e2` (`RUSTCATHEDRAL_FREE_NAMES_TIDY_1`) renamed the eel catch to `RM_CoolantEelCatch`, and `ec181bb7823`
+    (2026-12-22, owner biome switch-off) removed `RM_BoltShedCuriosity`; `gm_blackboard_shadow.py` already tracks
+    `ANOMALY_DEFNAMES = ["RM_CoolantEelCatch"]`.
+  - `KYBER_TRADE_PLOT_1` (2026-11-11, `src/RimUtinni/KyberTradePlot/Source/KyberTrade.cs`) tracks executed kyber sales
+    in `GameComponent_KyberTrade.state.crystalsSold` via a Harmony hook on `TradeDeal.TryExecute` (crafting, theft,
+    gifts, and Rebellion donations never increment it).
+  - Items 4 (`CATHEDRAL_MISSION_BOON_OFFERS_1`), 5 (`CATHEDRAL_SURVEY_MISDIRECTION_QUEST_1`), and 7
+    (`CATHEDRAL_DESCENT_REVEAL_SITE_1`) are now read off `jawa/quest_lifecycle` in `gm_blackboard_shadow.py`.
+  - BRIDGE v2.0 added the reviewed read-only tool `jawa/read_paths` (`JawaBenchRunLockCore.Reads`), which reads
+    private `MapComponent` and `GameComponent` fields without adding custom bridge C#.
+- Wired offline in `src/RimMandrake/Utils/gm_blackboard_shadow.py` (keeping shadow mode strictly read-only):
+  - Added `"jawa/read_paths"` to `READ_TOOLS` and polled one batch per poll for
+    `GameComponent_KyberTrade.state.crystalsSold` and `RM_MapComponent_BiomeAttitude.{currentBand,standing,standingInitialized,cachedDef}`.
+  - Sold-vs-crafted (A3): uses `crystalsSold` delta (`kyber_sale_source="trade_ledger"`) when `KyberTradePlot` is
+    loaded so crafting consumption moves zero sale counters; falls back to inventory diff only when unbound.
+  - Manners band history (A1/A2): uses `RM_MapComponent_BiomeAttitude.currentBand` (calm bands `0..1`, matching
+    `RM_WornBitKernel.CalmBandMax = 1`, `manners_proxy_used=False`, bounded 20-poll history) when bound on a Cathedral
+    map; degrades to `clean_poll_proxy` off Cathedral ground or when absent.
+  - Sacrilege mirror: reads `RM_MapComponent_BiomeAttitude.standing` drops 1:1 (re-baselining on map tile switch),
+    falling back to `Mechanoid` faction goodwill only when `standing` is unavailable.
+  - `stage_transition` events now emit `from_posture`, `to_posture`, `from_label`, `to_label`, and structured
+    `bridge_call` payloads for `jawa/cathedral_attitude_set_stage` (`stage` in `{0, 1, 2}`).
+- Committed the missing offline selftest `src/RimMandrake/Utils/selftest_gm_cathedral_regard.py` covering every §2
+  input, sold-vs-crafted, manners band history, standing sacrilege, 2->1->0 demotion, `REVEALED` unreachability,
+  go-dark history preservation, read-only/UNMEASURED guards, Oracle-absent CLI, and shipped C# field-name cross-check.
+- Still owed (requires live game + bridge, so this item stays open `built`): live bridge shadow logs proving A2 and A3
+  on a running campaign, and live in-game sources for the origin-canon §4 restore choice and Act II+ pursuit events.

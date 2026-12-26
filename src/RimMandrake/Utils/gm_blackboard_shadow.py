@@ -140,6 +140,12 @@ READ_TOOLS = frozenset({
     # in success (a completion is a Regard input). The same tool also accepts and ends quests, so it is allowed
     # ONLY with action='list' (READ_ONLY_PARAMS below); safe_call refuses any other action before the bridge is asked.
     "jawa/quest_lifecycle",
+    # CATHEDRAL_REGARD_BLACKBOARD_1: BRIDGE v2.0 general read-only reflection (JawaBenchRunLockCore.Reads, calls no
+    # methods). Reads GameComponent_KyberTrade.state.crystalsSold (solving sold-vs-crafted when KyberTradePlot is
+    # loaded) and RM_MapComponent_BiomeAttitude.{currentBand,standing,standingInitialized,cachedDef} (manners band
+    # history and the Cathedral's real slow standing ledger from RUSTCATHEDRAL_GOODWILL_FLOOR_1). Missing optional
+    # mods return per-path state="unbound" rather than failing the call, so absent mods degrade honestly.
+    "jawa/read_paths",
 })
 # A tool that both reads and acts is read-only here only with these exact parameter values.
 READ_ONLY_PARAMS = {"jawa/quest_lifecycle": {"action": "list"}}
@@ -222,13 +228,30 @@ ORBITAL_TIMER_DRAIN_PER_POLL_LOW_HEAT = 200
 
 # --- CATHEDRAL_REGARD_BLACKBOARD_1: Regard §2 additions (up) -----------------
 CATHEDRAL_REGARD_GAIN_MANNERS_PROXY_PER_CLEAN_POLL = 0.1
-# "sustained good conduct on Cathedral ground" per arc §2/§1 -- the true input
-# is the kit's band history (RM_MapComponent_BiomeAttitude.currentBand), which
-# NO bridge [Tool] exposes today (checked JawaBenchMapInfoTools.cs and every
-# other BridgeTools file -- no Attitude/Band tool exists). This is a
-# documented, honestly-labeled PROXY (consecutive clean polls: no sale, no
-# goodwill drop), not the kit signal itself -- see KNOWN GAPS below and the
-# record's own "manners_proxy_used" field, always true while this gap stands.
+# "sustained good conduct on Cathedral ground" per arc §2/§1 -- fed by the kit's
+# RM_MapComponent_BiomeAttitude.currentBand read through jawa/read_paths when
+# RustCathedralHum is active on the current map (calm bands 0..CATHEDRAL_MANNERS_CALM_BAND_MAX,
+# matching RM_WornBitKernel.CalmBandMax = 1). When no attitude def is bound on the
+# current map (off Cathedral ground, mod absent, or legacy fixture), degrades honestly
+# to the clean-poll proxy (manners_proxy_used=True, manners_source="clean_poll_proxy").
+CATHEDRAL_MANNERS_CALM_BAND_MAX = 1
+CATHEDRAL_BAND_HISTORY_WINDOW = 20
+CATHEDRAL_STAGE_BRIDGE_TOOL = "jawa/cathedral_attitude_set_stage"
+KYBER_TRADE_CRYSTALS_SOLD_PATH = ("game", "comp<GameComponent_KyberTrade>.state.crystalsSold")
+ATTITUDE_CURRENT_BAND_PATH = ("map", "comp<RM_MapComponent_BiomeAttitude>.currentBand")
+ATTITUDE_STANDING_PATH = ("map", "comp<RM_MapComponent_BiomeAttitude>.standing")
+ATTITUDE_STANDING_INIT_PATH = ("map", "comp<RM_MapComponent_BiomeAttitude>.standingInitialized")
+ATTITUDE_CACHED_DEF_PATH = ("map", "comp<RM_MapComponent_BiomeAttitude>.cachedDef")
+BLACKBOARD_READ_PATHS = [
+    {"of": of, "path": path}
+    for of, path in (
+        KYBER_TRADE_CRYSTALS_SOLD_PATH,
+        ATTITUDE_CURRENT_BAND_PATH,
+        ATTITUDE_STANDING_PATH,
+        ATTITUDE_STANDING_INIT_PATH,
+        ATTITUDE_CACHED_DEF_PATH,
+    )
+]
 CATHEDRAL_REGARD_CLEAN_STREAK_TOLERATED_FLOOR = 5
 CATHEDRAL_REGARD_GAIN_ZERO_SALE_CREDIT_PER_POLL = 0.05   # arc §2: zero sales IS a standing credit, distinct from "no loss"
 CATHEDRAL_REGARD_GAIN_MISSION_COMPLETION = 4.0           # per Assailant-register mission (quest list, or story flag for earlier ones)
@@ -678,6 +701,52 @@ def _count_matched(things, defname):
     return n
 
 
+def _parse_read_paths_reply(reply):
+    """Parse a jawa/read_paths reply into {(of, path): entry}. A refused or malformed reply is UNMEASURED
+    (raises RuntimeError), never silently treated as absent optional mods."""
+    if not isinstance(reply, dict) or reply.get("success") is not True or not isinstance(reply.get("values"), list):
+        raise RuntimeError("jawa/read_paths returned no values[] (UNMEASURED): %r" % str(reply))
+    entries = {}
+    for row in reply["values"]:
+        if isinstance(row, dict) and "of" in row and "path" in row:
+            entries[(row["of"], row["path"])] = row
+    return entries
+
+
+def _read_path_int(entries, key, allow_negative=False):
+    row = entries.get(key)
+    if not isinstance(row, dict) or row.get("state") != "ok":
+        return None
+    val = row.get("v")
+    if type(val) is int:
+        out = val
+    elif type(val) is float and val.is_integer():
+        out = int(val)
+    else:
+        return None
+    if not allow_negative and out < 0:
+        return None
+    return out
+
+
+def _read_path_bool(entries, key):
+    row = entries.get(key)
+    if not isinstance(row, dict) or row.get("state") != "ok":
+        return None
+    val = row.get("v")
+    return val if type(val) is bool else None
+
+
+def _read_path_str(entries, key):
+    row = entries.get(key)
+    if not isinstance(row, dict) or row.get("state") != "ok":
+        return None
+    val = row.get("v")
+    if isinstance(val, str) and val.strip():
+        return val.strip()
+    return None
+
+
 def _sale_heat(delta_lost):
     """Sublinear Heat bump for a quantity apparently lost from the colony
     ledger -- kyber spec §3: 'scale with quantity, sublinearly.'"""
@@ -687,26 +756,28 @@ def _sale_heat(delta_lost):
 
 
 # ---------------------------------------------------------------------------
-# CATHEDRAL_REGARD_BLACKBOARD_1 -- KNOWN GAPS, stated once here rather than
-# scattered: as of this build (2026-09-13) there is no live bridge signal for
-# --
-#   - manners / band-history (kit's RM_MapComponent_BiomeAttitude.currentBand
-#     -- private field, no [Tool] exposes it; a "manners_proxy" substitutes,
-#     see CATHEDRAL_REGARD_GAIN_MANNERS_PROXY_PER_CLEAN_POLL above)
-#   - (Assailant-register mission completions: BUILT since
+# CATHEDRAL_REGARD_BLACKBOARD_1 -- LIVE INPUT STATUS & REMAINING GAPS:
+#   - manners / band-history + slow standing: WIRED via jawa/read_paths
+#     reading RM_MapComponent_BiomeAttitude.{currentBand,standing,
+#     standingInitialized,cachedDef} (falls back to clean_poll_proxy and
+#     Mechanoid faction goodwill when off Cathedral ground or mod absent)
+#   - sold-vs-crafted kyber sales: WIRED via jawa/read_paths reading
+#     GameComponent_KyberTrade.state.crystalsSold from KyberTradePlot
+#     (falls back to inventory diff only when KyberTradePlot is absent)
+#   - Assailant-register mission completions: BUILT since
 #     CATHEDRAL_MISSION_BOON_OFFERS_1 -- read off jawa/quest_lifecycle; the
-#     story flag now only carries completions from before the run)
-#   - the §4 restore choice (already specced elsewhere, but no quest exists
-#     yet to fire it)
-#   - (the misdirection-quest beat: BUILT since
+#     story flag now only carries completions from before the run
+#   - the misdirection-quest beat: BUILT since
 #     CATHEDRAL_SURVEY_MISDIRECTION_QUEST_1 -- read off jawa/quest_lifecycle;
-#     the story flag now only carries a success from before the run)
-#   - pursuit-spine events resolving on Cathedral ground (Act II+, unbuilt)
-#   - the reveal beat itself (item 7's own beat; deliberately NEVER wired
-#     into this file's own computation -- see compute_conduct_posture below)
-# --story-flags-file lets a human or a later item supply these once they
-# exist; absent the file, every one of them is 0/False -- an honest "no
-# signal", not a silent zero standing in for a real negative reading.
+#     the story flag now only carries a success from before the run
+#   - the reveal beat: BUILT since CATHEDRAL_DESCENT_REVEAL_SITE_1 -- read
+#     off jawa/quest_lifecycle (RUT_CathedralDescent_Quest EndedSuccess);
+#     deliberately NEVER computed from Regard alone
+#   - STILL UNBUILT IN-GAME (honest defaults 0/False unless supplied):
+#       * the §4 restore choice (origin canon §4 sentry factory -- no quest
+#         exists yet; supplied via --story-flags-file)
+#       * Act II+ pursuit-spine events resolving on Cathedral ground
+#         (supplied via --pursuit-event-on-poll synthetic demo hook only)
 # ---------------------------------------------------------------------------
 def load_story_flags(path):
     defaults = {
@@ -770,8 +841,11 @@ class ShadowBlackboard:
         self.orbital_timer_start = orbital_timer_start
         self.orbital_timer = orbital_timer_start
         self.prev_kyber_total = None
+        self.prev_kyber_crystals_sold = None
         self.prev_hutt_goodwill = None
         self.prev_cathedral_goodwill = None
+        self.prev_cathedral_standing = None
+        self.prev_tile = None
         self.prev_cathedral_hostile = None
         self.poll_index = 0
         self.would_fire_log = []
@@ -780,6 +854,7 @@ class ShadowBlackboard:
         self.story_flags = story_flags or {}
         self.story_flags_pending_applied = False  # one-time discrete beats, applied on poll 1 only
         self.clean_streak = 0
+        self.attitude_band_history = []
         self.prev_anomaly_total = None
         self.anomaly_cumulative_sold_volume = 0
         self.conduct_posture = 0  # WARY -- f(Regard, goodwill, story flags); see compute_conduct_posture
@@ -1484,16 +1559,41 @@ class ShadowBlackboard:
         if not isinstance(quest_rows, list):
             raise RuntimeError("jawa/quest_lifecycle list returned no quests[] (UNMEASURED): %r" % str(quest_reply))
 
+        # CATHEDRAL_REGARD_BLACKBOARD_1: one read-only jawa/read_paths batch reading
+        # GameComponent_KyberTrade.state.crystalsSold (sold-vs-crafted) and
+        # RM_MapComponent_BiomeAttitude.{currentBand,standing,standingInitialized,cachedDef}
+        # (manners band history + Cathedral slow standing ledger). Absent optional mods report
+        # per-path state="unbound" and degrade honestly to fallback inputs below.
+        read_entries = _parse_read_paths_reply(
+            safe_call(rb, "jawa/read_paths", {"reads": json.dumps(BLACKBOARD_READ_PATHS)})
+        )
+        kyber_crystals_sold = _read_path_int(read_entries, KYBER_TRADE_CRYSTALS_SOLD_PATH, allow_negative=False)
+        attitude_def = _read_path_str(read_entries, ATTITUDE_CACHED_DEF_PATH)
+        attitude_raw_band = _read_path_int(read_entries, ATTITUDE_CURRENT_BAND_PATH, allow_negative=False)
+        attitude_standing_init = _read_path_bool(read_entries, ATTITUDE_STANDING_INIT_PATH)
+        attitude_standing_raw = _read_path_int(read_entries, ATTITUDE_STANDING_PATH, allow_negative=True)
+        # RM_MapComponent_BiomeAttitude scribes currentBand (-1 off-biome, >=0 once bound) and
+        # standingInitialized (false off-biome, true once bound), whereas cachedDef is NOT scribed
+        # and stays null until the first MapComponentTick after load. Gate on currentBand >= 0 and
+        # standingInitialized == True so poll 1 right after loading a Cathedral save reads live
+        # values immediately while non-Cathedral maps (currentBand == -1, standingInitialized == false)
+        # still degrade cleanly to None.
+        attitude_band = attitude_raw_band
+        cathedral_standing = attitude_standing_raw if attitude_standing_init is True else None
+        current_tile = map_info.get("tile")
+
         record = {
             "poll": self.poll_index,
             "ticksGame": game_info.get("ticksGame"),
-            "tile": map_info.get("tile"),
+            "tile": current_tile,
             "mapBiome": biome,
             "settlement": settlement_label,
             "kyber_family_counts": kyber_per_def,
             "kyber_family_total": kyber_total,
             "hutt_goodwill": hutt_goodwill,
             "cathedral_goodwill": cathedral_goodwill,
+            "cathedral_standing": cathedral_standing,
+            "cathedral_attitude_def": attitude_def,
             "cathedral_hostile": cathedral_hostile,
             "dark_tile": dark_tile,
             "cathedral_ground_presence": cathedral_ground,
@@ -1504,16 +1604,28 @@ class ShadowBlackboard:
             "trader_probe_reason": trader_probe_reason,
         }
 
-        # --- Heat: kyber-family count DECREASE since last poll is read as a
-        # possible sale (kyber spec §2's own caveat: a count-diff cannot yet
-        # distinguish sold from crafted-away -- logged as such, not trusted
-        # as fact; that reconciliation is explicitly future build work, not
-        # this item's exit bar).
-        delta_lost = 0
+        # --- Heat: prefer GameComponent_KyberTrade.state.crystalsSold (TradeDeal.TryExecute hook in
+        # KyberTradePlot, built 2026-11-11) when present so crafting consumption, theft, gifts, and
+        # Rebellion donations move zero sale counters (A3). When KyberTradePlot is absent (unbound),
+        # degrade honestly to the inventory count-diff fallback.
+        inventory_delta_lost = 0
         if self.prev_kyber_total is not None:
-            delta_lost = max(0, self.prev_kyber_total - kyber_total)
+            inventory_delta_lost = max(0, self.prev_kyber_total - kyber_total)
+        if kyber_crystals_sold is not None:
+            kyber_sale_source = "trade_ledger"
+            delta_lost = (
+                max(0, kyber_crystals_sold - self.prev_kyber_crystals_sold)
+                if self.prev_kyber_crystals_sold is not None
+                else 0
+            )
+        else:
+            kyber_sale_source = "inventory_diff_fallback"
+            delta_lost = inventory_delta_lost
         sale_heat = _sale_heat(delta_lost)
         self.heat = max(0.0, self.heat - HEAT_DECAY_PER_POLL + sale_heat)
+        record["kyber_sale_source"] = kyber_sale_source
+        record["kyber_crystals_sold_total"] = kyber_crystals_sold
+        record["kyber_inventory_delta_lost"] = inventory_delta_lost
         record["kyber_delta_lost"] = delta_lost
         if delta_lost > 0:
             self.last_sale_tick = game_info.get("ticksGame") or 0
@@ -1603,33 +1715,79 @@ class ShadowBlackboard:
                            (CATHEDRAL_ANOMALY_BULK_VOLUME_THRESHOLD, anomaly_bulk_crossings_this_poll),
             })
 
-        # --- sacrilege mirror: a cathedral (faction 13) goodwill DROP mirrors
-        # into Regard at the same moment -- "one act, two ledgers, no double
-        # machinery" (arc §2). A goodwill RISE is not itself a Regard input
-        # here (the actual Up inputs are the separately-named §2 list).
+        # --- sacrilege mirror: prefer RM_MapComponent_BiomeAttitude.standing
+        # (RUSTCATHEDRAL_GOODWILL_FLOOR_1: vanilla Mechanoid is permanentEnemy
+        # so its faction goodwill never moves; worst-band drain, eel fishing,
+        # drill response, and worn-bit sacrilege all move BiomeAttitude.standing).
+        # Re-baseline on map tile changes so switching maps never emits a bogus
+        # delta. Fall back to Mechanoid faction goodwill when standing is absent.
+        if self.prev_tile is not None and current_tile != self.prev_tile:
+            self.prev_cathedral_standing = None
         cathedral_goodwill_delta = None
         if self.prev_cathedral_goodwill is not None and cathedral_goodwill is not None:
             cathedral_goodwill_delta = cathedral_goodwill - self.prev_cathedral_goodwill
+        cathedral_standing_delta = None
         sacrilege_regard_loss = 0.0
-        if cathedral_goodwill_delta is not None and cathedral_goodwill_delta < 0:
-            sacrilege_regard_loss = CATHEDRAL_REGARD_LOSS_SACRILEGE_GOODWILL_RATIO * (-cathedral_goodwill_delta)
-            would_fire.append({
-                "type": "sacrilege_mirror",
-                "detail": "cathedral goodwill dropped %.1f -- SHADOW MODE: would mirror "
-                           "%.2f Regard loss (one act, two ledgers); fired nothing." %
-                           (-cathedral_goodwill_delta, sacrilege_regard_loss),
-            })
+        sacrilege_occurred = False
+        if cathedral_standing is not None:
+            sacrilege_source = "biome_attitude_standing"
+            if self.prev_cathedral_standing is not None:
+                cathedral_standing_delta = cathedral_standing - self.prev_cathedral_standing
+            if cathedral_standing_delta is not None and cathedral_standing_delta < 0:
+                sacrilege_occurred = True
+                sacrilege_regard_loss = CATHEDRAL_REGARD_LOSS_SACRILEGE_GOODWILL_RATIO * (-cathedral_standing_delta)
+                would_fire.append({
+                    "type": "sacrilege_mirror",
+                    "source": sacrilege_source,
+                    "detail": "cathedral standing dropped %.1f -- SHADOW MODE: would mirror "
+                               "%.2f Regard loss (one act, two ledgers); fired nothing." %
+                               (-cathedral_standing_delta, sacrilege_regard_loss),
+                })
+        else:
+            sacrilege_source = "faction_goodwill_fallback"
+            if cathedral_goodwill_delta is not None and cathedral_goodwill_delta < 0:
+                sacrilege_occurred = True
+                sacrilege_regard_loss = CATHEDRAL_REGARD_LOSS_SACRILEGE_GOODWILL_RATIO * (-cathedral_goodwill_delta)
+                would_fire.append({
+                    "type": "sacrilege_mirror",
+                    "source": sacrilege_source,
+                    "detail": "cathedral goodwill dropped %.1f -- SHADOW MODE: would mirror "
+                               "%.2f Regard loss (one act, two ledgers); fired nothing." %
+                               (-cathedral_goodwill_delta, sacrilege_regard_loss),
+                })
         record["cathedral_goodwill_delta"] = cathedral_goodwill_delta
+        record["cathedral_standing_delta"] = cathedral_standing_delta
+        record["sacrilege_source"] = sacrilege_source
         record["sacrilege_regard_loss_this_poll"] = round(sacrilege_regard_loss, 3)
 
-        # --- manners proxy + zero-sale standing credit. A "clean" poll is one
-        # with no detected kyber sale and no goodwill drop -- the best signal
-        # obtainable without the kit's band history (see KNOWN GAPS above).
-        clean_poll = delta_lost == 0 and (cathedral_goodwill_delta is None or cathedral_goodwill_delta >= 0)
+        # --- manners (kit band history) + zero-sale standing credit.
+        # When RM_MapComponent_BiomeAttitude.currentBand is live on this map, a
+        # clean poll requires a calm band (<= CATHEDRAL_MANNERS_CALM_BAND_MAX,
+        # matching RM_WornBitKernel.CalmBandMax = 1) in addition to zero kyber
+        # sales and no sacrilege drop; irritated bands (2..WorstBand) break the
+        # streak and grant no manners credit. When absent, degrades honestly to
+        # the clean-poll proxy (manners_proxy_used=True).
+        if attitude_band is not None:
+            manners_source = "biome_attitude_band"
+            manners_proxy_used = False
+            band_calm = attitude_band <= CATHEDRAL_MANNERS_CALM_BAND_MAX
+            self.attitude_band_history.append(attitude_band)
+            if len(self.attitude_band_history) > CATHEDRAL_BAND_HISTORY_WINDOW:
+                del self.attitude_band_history[:-CATHEDRAL_BAND_HISTORY_WINDOW]
+            clean_poll = (delta_lost == 0) and (not sacrilege_occurred) and band_calm
+        else:
+            manners_source = "clean_poll_proxy"
+            manners_proxy_used = True
+            band_calm = None
+            clean_poll = (delta_lost == 0) and (not sacrilege_occurred)
         self.clean_streak = self.clean_streak + 1 if clean_poll else 0
         manners_proxy_gain = CATHEDRAL_REGARD_GAIN_MANNERS_PROXY_PER_CLEAN_POLL if clean_poll else 0.0
         zero_sale_credit = CATHEDRAL_REGARD_GAIN_ZERO_SALE_CREDIT_PER_POLL if delta_lost == 0 else 0.0
-        record["manners_proxy_used"] = True
+        record["cathedral_attitude_band"] = attitude_band
+        record["cathedral_attitude_band_calm"] = band_calm
+        record["cathedral_attitude_band_history"] = list(self.attitude_band_history)
+        record["manners_source"] = manners_source
+        record["manners_proxy_used"] = manners_proxy_used
         record["manners_proxy_clean_streak"] = self.clean_streak
         record["manners_proxy_gain_this_poll"] = round(manners_proxy_gain, 3)
         record["zero_sale_credit_this_poll"] = round(zero_sale_credit, 3)
@@ -1774,9 +1932,18 @@ class ShadowBlackboard:
         if posture != previous_posture:
             would_fire.append({
                 "type": "stage_transition",
+                "from_posture": previous_posture,
+                "to_posture": posture,
+                "from_label": CATHEDRAL_STAGE_LABELS[previous_posture],
+                "to_label": CATHEDRAL_STAGE_LABELS[posture],
+                "bridge_call": {
+                    "tool": CATHEDRAL_STAGE_BRIDGE_TOOL,
+                    "params": {"stage": posture},
+                },
                 "detail": "conduct posture %s -> %s -- SHADOW MODE: would feed the kit's "
-                           "RM_BiomeAttitudeDef hum baseline; fired nothing." %
-                           (CATHEDRAL_STAGE_LABELS[previous_posture], CATHEDRAL_STAGE_LABELS[posture]),
+                           "RM_BiomeAttitudeDef hum baseline via %s (stage=%d); fired nothing." %
+                           (CATHEDRAL_STAGE_LABELS[previous_posture], CATHEDRAL_STAGE_LABELS[posture],
+                            CATHEDRAL_STAGE_BRIDGE_TOOL, posture),
             })
         self.conduct_posture = posture
         self.advance_reveal_beat(record, would_fire, game_info.get("ticksGame") or 0, quest_rows)
@@ -1799,9 +1966,12 @@ class ShadowBlackboard:
         self.would_fire_log.extend(would_fire)
 
         self.prev_kyber_total = kyber_total
+        self.prev_kyber_crystals_sold = kyber_crystals_sold
         self.prev_anomaly_total = anomaly_total
         self.prev_hutt_goodwill = hutt_goodwill
         self.prev_cathedral_goodwill = cathedral_goodwill
+        self.prev_cathedral_standing = cathedral_standing
+        self.prev_tile = current_tile
         self.prev_cathedral_hostile = cathedral_hostile
 
         record.update(self.record_extra)
@@ -1965,6 +2135,34 @@ class FixtureBridge:
         if tool == "jawa/quest_lifecycle":
             rows = [{k: v for k, v in q.items() if not k.startswith("_")} for q in self.quests]
             return {"success": True, "action": "list", "count": len(rows), "quests": rows}
+        if tool == "jawa/read_paths":
+            raw_reads = params.get("reads")
+            want = json.loads(raw_reads) if isinstance(raw_reads, str) else []
+            kyber_trade = st.get("kyber_trade")
+            attitude = st.get("biome_attitude")
+            values = []
+            for req in want:
+                of = req.get("of")
+                path = req.get("path")
+                key = (of, path)
+                if key == KYBER_TRADE_CRYSTALS_SOLD_PATH and isinstance(kyber_trade, dict) and "crystalsSold" in kyber_trade:
+                    values.append({"of": of, "path": path, "state": "ok", "v": kyber_trade["crystalsSold"]})
+                elif isinstance(attitude, dict) and key in (
+                    ATTITUDE_CURRENT_BAND_PATH, ATTITUDE_STANDING_PATH,
+                    ATTITUDE_STANDING_INIT_PATH, ATTITUDE_CACHED_DEF_PATH,
+                ):
+                    field = path.rsplit(".", 1)[-1]
+                    if field in attitude:
+                        values.append({"of": of, "path": path, "state": "ok", "v": attitude[field]})
+                    elif field == "cachedDef" and "cathedral" in str(st.get("mapBiome", "")).lower():
+                        values.append({"of": of, "path": path, "state": "ok", "v": "RM_RustCathedralAttitude"})
+                    elif field == "standingInitialized" and "standing" in attitude:
+                        values.append({"of": of, "path": path, "state": "ok", "v": True})
+                    else:
+                        values.append({"of": of, "path": path, "state": "unbound", "detail": "fixture field absent"})
+                else:
+                    values.append({"of": of, "path": path, "state": "unbound", "detail": "fixture component absent"})
+            return {"success": True, "tick": self.tick, "paused": True, "values": values}
         if tool == "rimworld/step_game_ticks":
             self.tick += int(params.get("ticks", 0))
             return {"success": True}
@@ -1988,11 +2186,11 @@ def main():
                      help="CATHEDRAL_REGARD_BLACKBOARD_1: optional JSON file with "
                           "assailant_mission_completions (int), restore_choice_made (bool), "
                           "misdirection_quest_success (bool), reveal_beat_fired (bool). "
-                          "assailant_mission_completions counts missions completed BEFORE this "
-                          "run (later ones are read off the quest list; when it is set, missions "
-                          "already ended on the first poll are left to it, never counted twice); the other three have "
-                          "no live bridge signal yet (items 5/7 unbuilt) -- omit this flag for "
-                          "a real live run, which correctly leaves them at 0/False.")
+                          "assailant_mission_completions, misdirection_quest_success, and "
+                          "reveal_beat_fired count beats from BEFORE this run (live runs read "
+                          "new ones off jawa/quest_lifecycle without double-counting); "
+                          "restore_choice_made still has no live quest yet -- omit this flag "
+                          "for a real live run, which leaves every flag at 0/False.")
     ap.add_argument("--exposure-godark-threshold", type=float, default=CATHEDRAL_EXPOSURE_GODARK_THRESHOLD,
                      help="§6.1 go-dark threshold -- a GM-tuning placeholder; lower it to "
                           "observe the demotion flip within a short demo run")
