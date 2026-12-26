@@ -89,6 +89,36 @@ def t_project_name_and_stable_id_both_work():
             os.environ["LODESTAR_ROOT"] = old
 
 
+def t_registry_follows_the_data_root_pointer():
+    """The registry moved out of ~/dev/Lodestar on 2026-12-25; with no env set, the pointer file finds it."""
+    keys = ("LODESTAR_ROOT", "LODESTAR_DATA_ROOT", "LODESTAR_DATA_ROOT_POINTER")
+    old = {k: os.environ.get(k) for k in keys}
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            data = Path(d) / "private" / "lodestar"
+            (data / "sync").mkdir(parents=True)
+            (data / "sync" / "registry.md").write_text("| Name | Id |\n|---|---|\n| RimMandrake | rimmaster |\n",
+                                                       encoding="utf-8")
+            pointer = Path(d) / "data-root"
+            pointer.write_text("# comment\n%s\n" % data, encoding="utf-8")
+            for k in keys:
+                os.environ.pop(k, None)
+            os.environ["LODESTAR_DATA_ROOT_POINTER"] = str(pointer)
+            assert model.registry_path() == str(data / "sync" / "registry.md"), model.registry_path()
+            slots, err = model.project_slots()
+            assert err is None and "RIMMANDRAKE" in slots, (slots, err)
+            os.environ["LODESTAR_ROOT"] = "/sandbox/lodestar"          # a sandbox beats the live pointer
+            assert model.registry_path() == "/sandbox/lodestar/sync/registry.md", model.registry_path()
+            os.environ["LODESTAR_DATA_ROOT"] = str(data)               # the data-root env beats both
+            assert model.registry_path() == str(data / "sync" / "registry.md"), model.registry_path()
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def t_parse_old_form_still_reads():
     assert model.parse_name("GREATBOLE_CORE_RESKIN_NOT_A_DRILL") == (
         ["GREATBOLE", "CORE"], "RESKIN", ["NOT", "A", "DRILL"])

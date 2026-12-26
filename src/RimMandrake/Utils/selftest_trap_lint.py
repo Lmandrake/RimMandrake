@@ -57,6 +57,18 @@ def tree(extra=None):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
     subprocess.run(["git", "-C", root, "add", "-A"], check=True, capture_output=True)
+    # A case-insensitive disk (macOS) writes src/tools/c.py into src/Tools/, so the index then holds no case twin.
+    # Put each planted path in the index under its exact case, as a case-sensitive disk (Linux) would.
+    listed = subprocess.run(["git", "-C", root, "ls-files"], check=True, capture_output=True, text=True).stdout.split()
+    for rel, text in (extra or {}).items():
+        wrong = [x for x in listed if x.lower() == rel.lower() and x != rel]
+        if not wrong:
+            continue
+        subprocess.run(["git", "-C", root, "rm", "-q", "--cached", *wrong], check=True, capture_output=True)
+        blob = subprocess.run(["git", "-C", root, "hash-object", "-w", "--stdin"], input=text, check=True,
+                              capture_output=True, text=True).stdout.strip()
+        subprocess.run(["git", "-C", root, "update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, rel)],
+                       check=True, capture_output=True)
     return root
 
 

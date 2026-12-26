@@ -20,7 +20,9 @@ ROUTES = {
     "find-disk-root": "-xdev",
     "pool-hand-clone": "~/rm/scratch/",
 }
-POOL = "/home/mandrake/rm/runs/clones"      # the hook reads the pool roots from scratch_clone, as the pool count does
+# The pool root under this machine's home, handed to the hook as RM_POOL_ROOT (scratch_clone.pool_root reads it): the
+# test's ~ and $HOME then name the pool on every machine, not only where the home is /home/mandrake.
+POOL = os.path.join(os.path.expanduser("~"), "rm", "runs", "clones")
 
 RED = [
     ("wslenv-missing", "RM_GAME_INSTANCE=b python.exe cli.py; echo WSLENV=RM_GAME_INSTANCE"),
@@ -105,6 +107,7 @@ GREEN = [
 def run(cmd, tool="Bash"):
     env = dict(os.environ)
     env.pop("WSLENV", None)
+    env["RM_POOL_ROOT"] = POOL
     r = subprocess.run([sys.executable, HOOK], input=json.dumps({"tool_name": tool, "tool_input": {"command": cmd}}),
                        capture_output=True, text=True, timeout=60, env=env)
     return r.returncode, r.stderr
@@ -124,7 +127,8 @@ def main():
         print("%s allow  %s%s" % ("PASS" if ok else "FAIL", cmd, "" if ok else "  -> rc=%s %s" % (rc, err)))
     for cwd, want in ((POOL, 2), (POOL + "/RUN.det", 0)):          # the folder comes from the call's own cwd
         payload = {"tool_name": "Bash", "cwd": cwd, "tool_input": {"command": "git clone --sparse url mine"}}
-        r = subprocess.run([sys.executable, HOOK], input=json.dumps(payload), capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, HOOK], input=json.dumps(payload), capture_output=True, text=True, timeout=60,
+                           env=dict(os.environ, RM_POOL_ROOT=POOL))
         bad += r.returncode != want
         print("%s cwd %s -> %d" % ("PASS" if r.returncode == want else "FAIL", cwd, r.returncode))
     rc, _ = run(RED[0][1], tool="Read")

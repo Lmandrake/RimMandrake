@@ -766,10 +766,29 @@ THROWAWAY_SLOTS = ("PROJNOW", "PROJTEMP")
 _SLOT_CACHE = {}
 
 
+def _pointer_root():
+    """First non-comment line of Lodestar's data-root pointer file, expanded, or '' if absent."""
+    path = os.path.expanduser(os.environ.get("LODESTAR_DATA_ROOT_POINTER") or "~/.config/lodestar/data-root")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    return os.path.abspath(os.path.expanduser(line))
+    except OSError:
+        pass
+    return ""
+
+
 def registry_path():
-    """Lodestar's registry: $LODESTAR_ROOT/sync/registry.md, else ~/dev/Lodestar. Named in every error."""
-    root = os.environ.get("LODESTAR_ROOT") or os.path.expanduser("~/dev/Lodestar")
-    return os.path.join(root, "sync", "registry.md")
+    """Lodestar's registry, <data root>/sync/registry.md, named in every error. The data root is found
+    as Lodestar's own lib/paths.data_root() finds it: $LODESTAR_DATA_ROOT, then $LODESTAR_ROOT (a
+    sandbox that sets it never reads the live pointer), then the pointer file
+    ~/.config/lodestar/data-root, then ~/dev/Lodestar. The registry left ~/dev/Lodestar for
+    ~/dev/MandrakePrivateData/lodestar on 2026-12-25; only the pointer file says so."""
+    root = ((os.environ.get("LODESTAR_DATA_ROOT") or "").strip() or os.environ.get("LODESTAR_ROOT")
+            or _pointer_root() or os.path.expanduser("~/dev/Lodestar"))
+    return os.path.join(os.path.expanduser(root), "sync", "registry.md")
 
 
 def project_slots():
@@ -780,7 +799,8 @@ def project_slots():
         st = os.stat(path)
         key = (path, st.st_mtime_ns, st.st_size)
     except OSError as e:
-        return frozenset(THROWAWAY_SLOTS), "cannot read %s (%s); set LODESTAR_ROOT" % (path, e.strerror)
+        return frozenset(THROWAWAY_SLOTS), ("cannot read %s (%s); set LODESTAR_DATA_ROOT or write the data root into "
+                                           "~/.config/lodestar/data-root" % (path, e.strerror))
     if _SLOT_CACHE.get("key") != key:
         ids, cols = set(), None
         with open(path, encoding="utf-8") as fh:
