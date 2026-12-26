@@ -85,7 +85,7 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises),
 - `job_result.py` (`check`, `read`, `end_reading`) and the end-step readers (`whole_jobs.record_end`,
   `detached_helper.write_end_record`): none. Writers run `check` before ending; readers never refuse.
 - `result_form_repair.py` (`<unit>-form` launch): `control.FAMILIES` entry `result_form_repair`. Stop every form repair
-  with `./pipe off family:result_form_repair --why "<reason>"`; restore with `./pipe on family:result_form_repair`.
+  with `./pipe off family:result_form_repair --why "<reason>"`; restore with `./pipe on family:result_form_repair --why "<reason>"`.
 
 ## LIMITS
 
@@ -168,7 +168,7 @@ launchers, and forked overlapping steps. No separate simulator is needed.
   (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`). A detached run ends by itself (`success (...)`,
   not a spend stop, not a machine restart) and reads `RESULT FORM: <n> fault(s)`. `detached_helper.finish` then writes
   the `form_repair` plan (with the whole fault list from `end_faults`) on the record and starts `<unit>-form` (family
-  `result_form_repair`, so `./pipe off family:result_form_repair` stops every repair). The step
+  `result_form_repair`, so `./pipe off family:result_form_repair --why "<reason>"` stops every repair). The step
   (`result_form_repair.py run`) serializes overlapping claims with a non-blocking `flock` on `<record_path>.form.lock`
   and `CLAIM_S`. The step resumes the run's own session once with the fault list, the REPAIR command and the rule
   "form only", and a second step changes nothing. The resumed run (`form_repair_of` on its record) starts no
