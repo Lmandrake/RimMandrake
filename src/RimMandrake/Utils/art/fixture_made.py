@@ -405,4 +405,56 @@ def skull_paint(r, parts):
     return res
 
 
+# ------------------------------------------------------------------ a drawn side put right to agree with the other sides
+def shape(points, wh: tuple[int, int]):
+    """A soft-edged outline, 0 to 1."""
+    m = Image.new("L", (wh[0] * 4, wh[1] * 4))
+    ImageDraw.Draw(m).polygon([(x * 4, y * 4) for x, y in points], fill=255)
+    return np.asarray(m.resize(wh, Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255
+
+
+def over(a, b):
+    """`b` laid on `a`; both RGBA, 0 to 1."""
+    al = b[..., 3:]
+    o = al + a[..., 3:] * (1 - al)
+    return np.concatenate([(b[..., :3] * al + a[..., :3] * a[..., 3:] * (1 - al)) / np.maximum(o, 1e-6), o], 2)
+
+
+def raised_nape(a, back: int, arm: int, top: int, low: int, fold: int, foot: int):
+    """A jaw brace from the side, 512 pixels: behind its arm (column `arm`) the plate that was drawn from row `low` down to its fold is
+    raised to row `top`, as high as it stands from behind, and its lower rear corner follows the skull."""
+    end = arm + 26
+    s = np.zeros_like(a)
+    s[top:fold, back:end] = rgba(pic(a[low + 1:fold, back:end]).resize((end - back, fold - top), Image.LANCZOS))
+    s[fold:foot + 2, back:end] = a[fold:foot + 2, back:end]
+    for y in range(top, foot):          # colour for the drawn plate's own rounded corners, mirrored from beside them
+        full = np.flatnonzero(s[y, :, 3] > 0.98)
+        if len(full) and full[0] > back:
+            s[y, back:full[0], :3] = s[y, full[0]:2 * full[0] - back, :3][::-1]
+    t = np.linspace(0, np.pi / 2, 16)
+    m = shape([(back + 6, top), (back + 1, top + 4), (back, top + 12), *zip(back + 58 - 58 * np.cos(t), foot - 62 + 62 * np.sin(t)),
+               (end, foot), (end, low), (arm + 10, top + 6), (arm, top)], (512, 512))
+    s[..., 3] = m * np.clip((end - np.arange(512)) / 22, 0, 1)[None]
+    s[top:top + 5, :, :3] = np.clip(s[top:top + 5, :, :3] + 0.10, 0, 1)
+    keep = a.copy()
+    keep[low - 30:, :back + 60, 3] *= m[low - 30:, :back + 60]
+    return over(keep, s)
+
+
+def hanging_tail(a, tail, turn: float, size: float, root: tuple, at: tuple):
+    """Hair from the side, 512 pixels: the mound and the ring of `a`, and for its tail the tail of an earlier drawing, turned and grown
+    about its `root` and hung at `at`, over the mound and behind the ring."""
+    mound = a.copy()
+    mound[..., 3] *= shape([(207, 80), (209, 113), (192, 128), (176, 150), (164, 176), (158, 206), (158, 230), (300, 230), (300, 112), (241, 110), (241, 80)], (512, 512))
+    mound[:97, :, 3] = 0
+    tail = tail.copy()
+    tail[..., 3] *= shape([(0, 60), (192, 126), (203, 150), (196, 186), (190, 300), (120, 420), (0, 420)], (512, 512))
+    c, s = np.cos(np.radians(turn)) / size, np.sin(np.radians(turn)) / size
+    hung = rgba(pic(tail).transform((512, 512), Image.AFFINE, (c, -s, root[0] - c * at[0] + s * at[1], s, c, root[1] - s * at[0] - c * at[1]), Image.BICUBIC))
+    ring = mound.copy()
+    ring[113:, :, 3] = 0
+    return over(over(mound, hung), ring)
+
+
+MEND = dict(raised_nape=raised_nape, hanging_tail=hanging_tail)
 MAKE = dict(skull_paint=skull_paint, wall=wall, rough=rough, pipes=pipes, door=door, floor_pair=floor_pair, floor_soft=floor_soft, panels=panels, medals=medals, struck=struck, shot_icons=shot_icons)

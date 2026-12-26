@@ -1,0 +1,1 @@
+Two or three facings of one head piece or object drawn one by one do not agree in size, height and design. Draw one facing, pass it to the image route as the attached picture, and derive the other facings from it (fixture_redraw.py row option after=<key>).

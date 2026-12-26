@@ -1,0 +1,1 @@
+A floor or wall texture made from a drawing must be cut to a whole number of periods of its own pattern before its edges are blended; otherwise the joints double where the tile repeats (fixture_made.py period() and repeat_x()).

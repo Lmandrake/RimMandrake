@@ -379,6 +379,11 @@ for _k in ("malak_jaw_south", "traya_hair_south", "traya_hair_east", "traya_hair
     TEXT[f"head_{_k}"]["span"] = "all"
 for _k in ("south", "east", "north"):
     TEXT[f"head_traya_hair_{_k}"]["broad"] = 1.14       # the shipped hood carried its own black outline; ours has to cover the skull's
+TEXT["head_juhani_hair_east"]["box"] = (62 / 256, 22 / 256, 144 / 256, 108 / 256)       # its mound sits on the crown, as from the front
+TEXT["head_malak_jaw_east"]["box"] = (0.3027, 0.4419, 0.6818, 0.6934)       # its upper edge stays below the eye
+# from the side the brace covers the nape as high as from behind, and the tail hangs to the nape as from behind
+TEXT["head_malak_jaw_east"]["mend"] = dict(how="raised_nape", back=155, arm=240, top=250, low=297, fold=329, foot=355)
+TEXT["head_juhani_hair_east"]["mend"] = dict(how="hanging_tail", part=(1, (48 / 512, 138 / 512, 232 / 512, 331 / 512)), turn=20, size=1.22, root=(199, 150), at=(206, 100))
 # Darth Malak's painted skull: two bands from the brows over the crown, one mark at the nape. Flat paint in an exact place: made by code
 TEXT["head_malak_tattoo"] = _made("skull_paint", [], [f"{_H}/Immortalus_SithLords/Malak/Face_Malak_{_f}.png" for _f in ("south", "east", "north")])
 

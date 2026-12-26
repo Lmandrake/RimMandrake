@@ -506,6 +506,12 @@ def fit(k: str, r: dict, rnd: int, earlier: bool = False) -> list[Path]:
             unit = squared(unit, *r["square"][""])
         if r.get("halo"):
             unit = halo(unit)
+        if m := dict(r.get("mend", {})):        # a drawn side put right; `part` = (the round of an earlier drawing, the box it is fitted to)
+            import fixture_made
+            if part := m.pop("part", None):
+                src = without_haze(W._rgba(data() / "renders" / f"fixt_{k}_v{part[0]}.png"))
+                m["tail"] = fit_box(src, size_px(r), r.get("fill", FILL), part[1])
+            unit = fixture_made.MEND[m.pop("how")](unit, **m)
         if r["kind"] == "tank":
             unit = glass(unit)
         pics = [I.pile(unit, i + 1) for i in range(r["pile"])] if r.get("pile", 1) > 1 else [unit]

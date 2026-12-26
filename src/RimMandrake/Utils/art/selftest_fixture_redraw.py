@@ -181,6 +181,16 @@ def main() -> int:
     check(np.abs(rtile(M.E)[:, hi - 1, 3] - rtile(M.WEST)[:, lo, 3]).max() < 0.05
           and np.abs(rtile(M.SOUTH)[hi - 1, :, 3] - rtile(M.N)[lo, :, 3]).max() < 0.05,
           "joined rough tiles meet cleanly at their displayed cell edges")
+    # --- a drawn side put right
+    slab = np.zeros((512, 512, 4), np.float32)
+    slab[297:356, 155:349] = slab[226:297, 240:270] = (0.6, 0.6, 0.6, 1)
+    nape = M.raised_nape(slab, 155, 240, 250, 297, 329, 355)[..., 3]
+    check(nape[253, 200] > 0.9 and nape[245, 200] < 0.1 and nape[290, 300] < 0.1 and nape[354, 158] < 0.1 and nape[230, 255] > 0.9, "a raised nape stands at its named row, only behind the arm, with a round lower corner")
+    knot, lock = np.zeros((512, 512, 4), np.float32), np.zeros((512, 512, 4), np.float32)
+    knot[90:200, 165:285] = (0.1, 0.1, 0.1, 1)
+    lock[140:330, 60:200] = (0.5, 0.5, 0.5, 1)
+    hung = M.hanging_tail(knot, lock, 20, 1.22, (199, 150), (206, 100))
+    check(np.flatnonzero(hung[..., 3].max(1) > 0.5)[-1] > 300 and hung[180, 270, 3] > 0.9 and abs(hung[105, 225, 0] - 0.1) < 0.02, "a hung tail falls past the mound and leaves the mound and the ring as drawn")
     print(f"selftest_fixture_redraw: {len(FAILED)} failed")
     return 1 if FAILED else 0
 

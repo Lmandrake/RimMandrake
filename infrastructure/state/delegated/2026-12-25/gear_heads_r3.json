@@ -1,0 +1,385 @@
+{
+ "judge_model": "claude-opus-5-6",
+ "brief": "design/RimMandrake/art_judge_brief.md@c4e05c5be3f",
+ "subject": "gear head pieces round 3, and the three cult and forge cloths",
+ "pages": [
+  "Transient/judge/x0.png",
+  "Transient/judge/x1.png",
+  "Transient/judge/x2.png",
+  "Transient/judge/x3.png",
+  "Transient/judge/heads.png",
+  "Transient/look/page.png"
+ ],
+ "words": [
+  "Transient/judge/words_x.txt"
+ ],
+ "contract_sha_is": "sha256 of x0.sha256.json followed by x1, x2 and x3.sha256.json, as bytes",
+ "verdicts": [
+  {
+   "picture": "head_malak_jaw_south",
+   "files": {
+    "denture_south.png": "731f274357fb8c694a3b96bb1414b80597317645e3c192ef4b25f275d1a67431"
+   },
+   "verdict": "KEEP",
+   "notes": "The game screenshot shows the face whole, both eyes drawn, nothing floating (F1). A wide steel U over the whole chin and jaw, open at the top, with an arm up each side of the head. The facets make it look hammered rather than smooth: polish."
+  },
+  {
+   "picture": "head_malak_jaw_east",
+   "files": {
+    "denture_east.png": "73c466331f451266142fe5c651fbac8f1f065b5862160cc2de540c1fe3d61916"
+   },
+   "verdict": "REDO",
+   "violated": "C2",
+   "quote": "Facings agree on size, proportions and palette.",
+   "seen": "The nape plate is half as tall here as on north. On north its steel begins at y 248 of 512 and is 108 units tall. On east the rear of the piece begins at y 297 and is 50 to 57 units tall. So when the person turns, a strip of the back of the head about a quarter of the head high changes from steel to bare skin. The game screenshot shows it: north is a deep bowl over more than half of the head, east is one low flat bar. The bar also has a level underside and a square rear corner that stands out past the curve of the nape, so it reads as a T-square laid on the head.",
+   "redo_brief": "Keep the steel, the chin end, the clear eye and the arm at the ear with its top at about y 226. Raise the part behind the arm: from the rear edge (x 155) to the arm the plate begins at about y 250, as on north, then it steps down at the arm to y 297 under the eye. Round the lower rear corner so that it follows the curve of the nape.",
+   "notes": "The arm now stands at the ear, the steel covers the whole chin and the eye is clear: the earlier faults are gone. The plate over the nape is much too low for the north picture."
+  },
+  {
+   "picture": "head_malak_jaw_north",
+   "files": {
+    "denture_north.png": "3eeb874457fdf08b8618c10c46e99ac45b3b0f340e2f64332a58eb3fd2362403"
+   },
+   "verdict": "KEEP",
+   "notes": "One wide closed plate over the whole nape, as wide as the skull, with a short arm at each end; no inside, no face. In the game it sits on the skull with no gap. The mottled surface looks a little like stone: polish."
+  },
+  {
+   "picture": "head_traya_hair_south",
+   "files": {
+    "Traya_south.png": "d53613dc80330f4f860302dd27ffa5e66817fc3b656b3ec16e2637801bf83c06"
+   },
+   "verdict": "KEEP",
+   "notes": "The game screenshot shows the face whole, both eyes drawn, nothing floating (F1). The hood now covers the whole crown and both sides of the skull, with no black rim beside it. Two thick white braids with dark ties, both eyes and brows clear."
+  },
+  {
+   "picture": "head_traya_hair_east",
+   "files": {
+    "Traya_east.png": "c5b1daba824de81965291dea688311d0932ff78eaa8f40a30d6c9d050b98b06f"
+   },
+   "verdict": "KEEP",
+   "notes": "The hood now covers the skull from the brow to the nape, with the same wine-red cloth, riveted bands and torn hem as south and north. White hair at the nape, one braid with a dark tie in front of the ear, and the game shows the eye clear. The front rim stands out a little past the brow, like a cap peak: polish."
+  },
+  {
+   "picture": "head_traya_hair_north",
+   "files": {
+    "Traya_north.png": "9cfa9d2012d830d5cafd0aea7d25c8886c306e95e74e87dd879710db3b7b935f"
+   },
+   "verdict": "KEEP",
+   "notes": "The hood covers the whole back of the skull with no skin and no black rim beside it, in the same cloth and bands as south. Long loose white hair falls below it over the neck. The hair is wavy, not straight: polish."
+  },
+  {
+   "picture": "head_juhani_hair_south",
+   "files": {
+    "ponytail_south.png": "612a1cc1d6fd1628b3b7a45829a10f4a259b514f6c1103d51777a3e0aae8a57f"
+   },
+   "verdict": "KEEP",
+   "notes": "The game screenshot shows the face whole, both eyes drawn, nothing floating (F1). A small black dome of hair on the crown with a brass ring and a tuft. It stands on the skull with no gap and reads as tied hair."
+  },
+  {
+   "picture": "head_juhani_hair_east",
+   "files": {
+    "ponytail_east.png": "af2fe0cb8aa28aba45e9e0b04b178659f4c88191d1d9e76690afa5f9808418fd"
+   },
+   "verdict": "REDO",
+   "violated": "C2",
+   "quote": "Facings agree on size, proportions and palette.",
+   "seen": "The tail does not hang down. It rises from the ring in a high loop and its tip ends at y 215 of 512, beside the crown. On north the tail tip hangs at y 362, at the nape. That is 147 units, about three quarters of the head height. The loop also stands at y 44, where north begins at y 106 and south at y 93. In the game screenshot the east person has a curled plume on top of the head, and the north person has a long tail down the back.",
+   "redo_brief": "Keep the dome of hair on the crown and the brass ring as they are (ring at about y 103). From the ring the tail bends back at once, rising no higher than about y 85, and falls behind the skull down to the nape, with its grey tip at about y 340 to 360. The tail of round 2 ended at y 330 and had the right length.",
+   "notes": "The dome and the ring now match south and north, and the eye is clear: the earlier fault is gone. The long tail of round 2 was lost in the redraw."
+  },
+  {
+   "picture": "head_juhani_hair_north",
+   "files": {
+    "ponytail_north.png": "9e201f6438d7e2b1cf2c9c6aa5bcf914b1ed1a1761e5d8e9e7b2383acbc3d688"
+   },
+   "verdict": "KEEP",
+   "notes": "A long black tail with grey tips hangs from a brass ring at the crown down to the nape; no face. It hangs about 15 units of 512 right of the middle, which agrees with the dome on south, about 14 left. In the game it reads at once."
+  },
+  {
+   "picture": "head_malak_tattoo",
+   "files": {
+    "Face_Malak_east.png": "3098eef3ff9a24f968502f76bee31ddb133ba105dc36aa27d9018e1267427b50",
+    "Face_Malak_north.png": "f72c58733f653cac58cb5b8cd55dcf1fd898430625a3174836eada20e8135eb2",
+    "Face_Malak_south.png": "85040de46d794524e36b8f76e0d892c64b20c272ea20c6edf525c67068a7ede5"
+   },
+   "verdict": "KEEP",
+   "notes": "The game screenshot shows the face whole, both eyes drawn, nothing floating (F1). Two dark bands go up from above the brows, over the crown, and meet at the nape in a V; the three pictures agree and stay inside the skull line. They still show on the dark-skinned person. On north the jaw plate hides the point of the V, which is right for a plate worn over it. Flat paint made by code is what the words ask for."
+  },
+  {
+   "picture": "banner_cult",
+   "files": {
+    "BannerCult.png": "7e8c434727f5200f6f09efee957b2701dec80b4b9180f10f4b1fe86f4365a3ba"
+   },
+   "verdict": "KEEP",
+   "notes": "A long narrow pale banner on a dark metal bar, with a pointed end and one open eye over three straight rays. The sign reads at play size, also with a colour multiplied in. The sign is no hate symbol: the three rays do not touch each other or the eye, so they do not join into a rune, a cross or a ring."
+  },
+  {
+   "picture": "banner_forge",
+   "files": {
+    "BannerForge.png": "394e8fc3a685f33fa18fce2500255c8186e6646ca6a27b9898e34e96a0392f96"
+   },
+   "verdict": "KEEP",
+   "notes": "A long pale banner with a pointed end on a metal bar, with a faint upright hammer between two wings. The sign reads at play size. It is no hate symbol: one hammer, not the crossed pair of a known hate group, and no eagle, wreath, ring or cross. At full size the cloth on the left part of the bar fades into the metal: polish."
+  },
+  {
+   "picture": "carpet_cult",
+   "files": {
+    "CarpetCult.png": "b693924863534e638d17b55b15e0bcaea8119365b16300d35a6e8e42f5b70b8f"
+   },
+   "verdict": "KEEP",
+   "notes": "A tall pale carpet, about twice as long as wide, with a thin border and one large open eye over three long rays. It is flat on the floor and clear at play size. The sign is no hate symbol: separate rays under an eye, no ring, no cross, no joined rune. The rays taper here and are even bars on the banner: polish."
+  }
+ ],
+ "proposals": [
+  "Hate symbols: none of the three signs reads as one. The nearest likeness is on the eye signs: a long middle ray with two short rays spreading down from it has the general shape of the inverted life rune. The rays are separate and hang under an eye, so I do not refuse it. Keep them separate in any redraw, never joined to one stem; two or four side rays instead of one on each side would remove even that likeness.",
+  "Malak jaw, all facings (polish): fewer facets and one long bright highlight would read as steel, not as cut stone.",
+  "banner_forge (polish): make the bar one dark metal from end to end, as on banner_cult; the sleeve of cloth fades into it at the left.",
+  "banner_cult and carpet_cult (polish): use the same rays on both, even bars or tapered.",
+  "The canon library has no entry for Malak, Traya or Juhani, so no A clause was applied; the words file was the target. No sibling keeps were given, so B3 was not applied.",
+  "The screenshot people are plain colonists that wear the files, not the xenotypes. I took that as the F1 screenshot, as the task says. West was not in the screenshot; the game mirrors east."
+ ],
+ "contract": {
+  "item": "RIMMANDRAKE_REGENERATE_THE_ART_OF_OUR_CUSTOM_GEAR_AND_THE:gear_heads_r3",
+  "family": "art_judge_brief",
+  "sha": "75e3c763cffa13fee4649851b66416550f5618cb6def3ee312dbb13694212137",
+  "passed": [
+   {
+    "clause": "B1",
+    "evidence": [
+     "Transient/judge/x0.png",
+     "Transient/judge/x1.png",
+     "Transient/judge/x2.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v3/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v2/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v2/CarpetCult.png"
+    ]
+   },
+   {
+    "clause": "B1a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v3/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v2/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v2/CarpetCult.png"
+    ]
+   },
+   {
+    "clause": "B2",
+    "evidence": [
+     "Transient/judge/x0.png",
+     "Transient/judge/x2.png",
+     "Transient/judge/x3.png",
+     "Transient/look/page.png",
+     "Transient/look/heads_raw.png"
+    ]
+   },
+   {
+    "clause": "B4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v3/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v2/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v2/CarpetCult.png"
+    ]
+   },
+   {
+    "clause": "C1",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png"
+    ]
+   },
+   {
+    "clause": "C3a",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png"
+    ]
+   },
+   {
+    "clause": "C4",
+    "evidence": [
+     "Transient/judge/heads.png",
+     "Transient/look/page.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png"
+    ]
+   },
+   {
+    "clause": "D1",
+    "evidence": [
+     "Transient/judge/x0.png",
+     "Transient/judge/x1.png",
+     "Transient/judge/x2.png",
+     "Transient/judge/x3.png"
+    ]
+   },
+   {
+    "clause": "D4",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v3/BannerCult.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v2/BannerForge.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v2/CarpetCult.png"
+    ]
+   },
+   {
+    "clause": "E2",
+    "evidence": [
+     "Transient/judge/words_x.txt",
+     "Transient/judge/x3.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png"
+    ]
+   },
+   {
+    "clause": "F1",
+    "evidence": [
+     "Transient/look/page.png",
+     "Transient/look/heads_raw.png"
+    ]
+   }
+  ],
+  "refusals": [
+   {
+    "clause": "C2",
+    "criterion_hash": "0c1311ff289aa024",
+    "evidence": [
+     "Transient/judge/heads.png",
+     "Transient/look/page.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+     "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png"
+    ],
+    "observed": "head_malak_jaw_east: the plate over the nape begins at y 297 of 512, against y 248 on north, so it is about half as tall and a quarter of the head height turns from steel to bare skin when the person turns. head_juhani_hair_east: the tail loops up to y 44 and its tip ends at y 215 beside the crown, against y 362 at the nape on north.",
+    "would_pass": "head_malak_jaw_east: behind the arm the plate begins at y 250 (within 12), as on north, and its lower rear corner follows the curve of the nape. head_juhani_hair_east: the tail falls behind the skull with its tip between y 330 and y 370, and no part of the hair stands above about y 85.",
+    "smallest_fix": {
+     "what": "Redraw denture_east.png and ponytail_east.png as each redo_brief says; every other picture stays.",
+     "attainable": "yes",
+     "cost": "rerun"
+    },
+    "criterion_verdict": "sound",
+    "criterion_why": "A person turns all the time, so a plate or a tail that changes its length between two facings is seen. The old pictures agree on both points, so it can be drawn.",
+    "new_since": "unfixed:C2"
+   }
+  ],
+  "given": {
+   "inputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_cult/v3/BannerCult.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/banner_forge/v2/BannerForge.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/carpet_cult/v2/CarpetCult.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_east/v3/ponytail_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_north/v3/ponytail_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_juhani_hair_south/v3/ponytail_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_east/v4/denture_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_north/v3/denture_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_jaw_south/v3/denture_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_malak_tattoo/v3/Face_Malak_south.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_east/v3/Traya_east.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_north/v3/Traya_north.png",
+    "/mnt/d/ClaudeWork/rimmandrake/fixtures/fit/head_traya_hair_south/v3/Traya_south.png",
+    "Transient/judge/heads.png",
+    "Transient/judge/words_x.txt",
+    "Transient/judge/x0.png",
+    "Transient/judge/x1.png",
+    "Transient/judge/x2.png",
+    "Transient/judge/x3.png",
+    "Transient/look/heads_raw.png",
+    "Transient/look/page.png"
+   ],
+   "criteria": {
+    "B1": "- B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it. Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "- B1a. **No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card 2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14. Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "- B2. Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card 2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B4": "- B4. A built thing's colour reads as its material, not a coat of paint. \u2014 Lesson (`colour-with-material-not-paint`)",
+    "C1": "- C1. North is the creature's rear (no face, no eyes); south looks at the camera; never a top-down view rotated. A mouth, teeth or an open throat is part of the face: on north, the back of the head is drawn closed, never as a toothed opening with the ground showing through it. For some animals, a head-on view shrinks the long body to its cross-section (a fish, an eel, a serpent, a long low walker). Such an animal may show south and north with the body turned a little diagonal, seen from above, at the side view's size. Such a diagonal view is not a top-down view. South still shows the face toward the camera; north still shows the rear with no face. A front or back that reads as a tilted side view is REDO. \u2014 the user 2026-09-15 (`rimworld-sprite-facings`); the closed back: calibration case Danglemaw r1, which the user purged (2026-10-24); the diagonal: the user 2026-12-02 (\"If the animal doesn't lend itself to look at head-on, turning it a little diagonal helps.\"; Vizhik, Heemin, Murrin and Vhakk)",
+    "C3a": "- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground contact, so it never reads as the building turned. Never make, offer or install such a facing. \u2014 the user 2026-12-12 (\"doing actual \\\"image rotations\\\" to provide different \\\"facings\\\" on buildings is never going to work... don't do that\")",
+    "C4": "- C4. Registration on the rigid body: line the pictures up on the part that does not move, never on the picture's outer extremes. For a flyer, that part is the body. For a head, that part is the skull. Heads are centred and sized on the skull mass (crown to chin), never ear tips, horns or crests. A flyer's body stays static across frames while wings move. \u2014 the user 2026-10-20 (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`)",
+    "D1": "- D1. Judge at true scale beside a vanilla human at 128\u2013256 px/cell, and at 32 px/cell. \u2014 the user 2026-10-04 (req 2)",
+    "D4": "- D4. Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`) - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "E2": "- E2. Script-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). \u2014 The user 2026-10-05 (req 3)",
+    "F1": "- F1. A head, face-part, gene, skin or hair change must not break animated faces. KEEP such a change only with a screenshot of a spawned pawn of that xenotype that shows the face drawn whole (no missing eyes, no floating parts). \u2014 the reason behind the retired 2026-09-15 permission rule (`standing_rulings.md`)",
+    "C2": "- C2. Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO. The user accepted Vhakk's diagonal north at 190 px against 230 px for south on 2026-12-02. \u2014 `rimworld-sprite-facings`; The user 2026-11-19 (\"Allow the Judge to bounce incorrectly sized creatures\")"
+   }
+  }
+ },
+ "sha256": {
+  "banner_cult/BannerCult.png": "7e8c434727f5200f6f09efee957b2701dec80b4b9180f10f4b1fe86f4365a3ba",
+  "head_malak_jaw_south/denture_south.png": "731f274357fb8c694a3b96bb1414b80597317645e3c192ef4b25f275d1a67431",
+  "head_malak_jaw_north/denture_north.png": "3eeb874457fdf08b8618c10c46e99ac45b3b0f340e2f64332a58eb3fd2362403",
+  "head_traya_hair_south/Traya_south.png": "d53613dc80330f4f860302dd27ffa5e66817fc3b656b3ec16e2637801bf83c06",
+  "head_traya_hair_east/Traya_east.png": "c5b1daba824de81965291dea688311d0932ff78eaa8f40a30d6c9d050b98b06f",
+  "head_traya_hair_north/Traya_north.png": "9cfa9d2012d830d5cafd0aea7d25c8886c306e95e74e87dd879710db3b7b935f",
+  "head_juhani_hair_south/ponytail_south.png": "612a1cc1d6fd1628b3b7a45829a10f4a259b514f6c1103d51777a3e0aae8a57f",
+  "head_juhani_hair_east/ponytail_east.png": "af2fe0cb8aa28aba45e9e0b04b178659f4c88191d1d9e76690afa5f9808418fd",
+  "head_juhani_hair_north/ponytail_north.png": "9e201f6438d7e2b1cf2c9c6aa5bcf914b1ed1a1761e5d8e9e7b2383acbc3d688",
+  "head_malak_jaw_east/denture_east.png": "73c466331f451266142fe5c651fbac8f1f065b5862160cc2de540c1fe3d61916",
+  "banner_forge/BannerForge.png": "394e8fc3a685f33fa18fce2500255c8186e6646ca6a27b9898e34e96a0392f96",
+  "carpet_cult/CarpetCult.png": "b693924863534e638d17b55b15e0bcaea8119365b16300d35a6e8e42f5b70b8f",
+  "head_malak_tattoo/Face_Malak_south.png": "85040de46d794524e36b8f76e0d892c64b20c272ea20c6edf525c67068a7ede5",
+  "head_malak_tattoo/Face_Malak_east.png": "3098eef3ff9a24f968502f76bee31ddb133ba105dc36aa27d9018e1267427b50",
+  "head_malak_tattoo/Face_Malak_north.png": "f72c58733f653cac58cb5b8cd55dcf1fd898430625a3174836eada20e8135eb2"
+ }
+}
