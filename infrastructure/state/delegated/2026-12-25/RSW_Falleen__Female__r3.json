@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 30.6,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4044074
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Falleen__Female",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "40614240bcf079faebbad43585e9c3563f5df790e294511f1e19e24cfabb7dec",
+  "east.png": "0bb7238b61c4d20f1f7bbac0eda4cce4db3fb5ba094e743215c03e1cdd5cc250",
+  "north.png": "0a555934dadd1a7cb94785dab89f9919af93e1b0e037f4baabe166b1c09b4410",
+  "scale.png": "d55b3836b653aa6e3fd65ad11b10ee480c23deee960f104a1ebcc23a43c28966",
+  "facings.png": "f70c2aada433d9a3ac5824eaa7f6dae26c799fdbcf0063ba1fe193bcae57abad"
+ },
+ "source_sha256": {
+  "south": "40614240bcf079faebbad43585e9c3563f5df790e294511f1e19e24cfabb7dec",
+  "east": "0bb7238b61c4d20f1f7bbac0eda4cce4db3fb5ba094e743215c03e1cdd5cc250",
+  "north": "0a555934dadd1a7cb94785dab89f9919af93e1b0e037f4baabe166b1c09b4410",
+  "scale": "d55b3836b653aa6e3fd65ad11b10ee480c23deee960f104a1ebcc23a43c28966"
+ }
+}

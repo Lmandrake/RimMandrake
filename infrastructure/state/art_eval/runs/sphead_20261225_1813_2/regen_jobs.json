@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Togorian__Head_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Togorian__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish with no sheen. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, never finer or smoother than the rest of the head. The head of a Togorian: a large, powerful cat's head covered in short dense fur with visible direction; a long, strong feline muzzle with a dark nose, full whisker pads bearing long whiskers, and the tips of fangs; upright pointed ears high on the skull; slanted eyes with a light iris and a slit pupil; longer fur at the cheeks and the back of the neck. Long, near-white whiskers sweep outward and slightly downward from both whisker pads in the front view, and from the near whisker pad in the side view: about four bold, thick, tapered brush strokes per pad, fanning across the soft mid-grey cheek fur and reaching just past the edge of the cheek, with every tip above the line of the lower jaw. These long whiskers are a defining feature of the face and read clearly at small size; value contrast against the cheek fur carries them. A weathered, serious, lifelike adult creature, never a toy, a doll or a baby. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: pebbles, wrinkles, scales and fur are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Every horn, stalk, ear, crest and spine is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1813_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Togorian/Togorian_Head"
+ }
+]

@@ -77,8 +77,7 @@ SIGN = "RimMandrakeSW/Parts/Signs/{}"
 # gene: the drawn sign it shows as it is
 SIGN_OF = {"RSW_AbilityGene_inkspray": "Ink", "RSW_GS_Primitive": "Primitive", "RSW_statgene_PsyHarmonize": "Harmony", "RSW_statgene_metabolismcheat": "Stomach",
            "RSW_statgene_predator": "Predator", "RSW_Body_gaunt": "Gaunt", "RSW_Beard_Chops": "Sideburns", "RSW_Eyes_HugeRed": "Redeye",
-           "RSW_Eyes_HugeYellow": "Yelloweye", "VRE_ShortPregnancy": "Pregnancy", "RSW_UnderdevelopedTeeth": "Teeth", "RSW_SurvivalInstinctHigh": "Survival",
-           "RSW_TableResistance": "Table", "RSW_Stinky": "Stinky", "RSW_FrailSkin": "Frail"}
+           "RSW_Eyes_HugeYellow": "Yelloweye"}
 # gene: (icon name, the picture of the part it gives, the colour the game would tint it, or None for a picture in its own colours)
 PART_OF = {"RSW_TogrutaMontrals": ("Montrals", OVER["Togruta"][0] + "_south", (225, 170, 140)),
            "RSW_ZabrakHornsMale": ("DathomirianHorns", "RimMandrakeSW/Parts/Horns/Horns_Crown_south", (232, 218, 190)),
@@ -217,12 +216,20 @@ def every() -> list[tuple[str, object, str, list, str | None]]:
     return out + gene_signs()
 
 
+# A picture of ours under this path is a redraw that he accepted in the donor's place (2026-10-19); the donors' own icons are under
+# RimMandrakeSW/SWX and /OR. Six new signs were drawn over such redraws and withdrawn (2026-12-25).
+REDRAWN = "UI/Icons/"
+
+
 def point(text: str, tag: str, name: str, path: str) -> str:
     """The def `name` with its iconPath set to `path` (added after the description when the def has none)."""
     m = re.search(rf"<{tag}(?: [^>]*)?>(?:(?!</{tag}>).)*?<defName>{name}</defName>.*?</{tag}>", text, re.S)
     if m is None:
         return text
     b = m.group(0)
+    now = re.search(r"<iconPath>([^<]*)</iconPath>", b)
+    if now and now.group(1).startswith(REDRAWN) and (O.TEX / f"{now.group(1)}.png").is_file():
+        return text
     new = re.sub(r"<iconPath>[^<]*</iconPath>", f"<iconPath>{path}</iconPath>", b, count=1)
     if "<iconPath>" not in b:
         new = b.replace("</description>", f"</description>\n    <iconPath>{path}</iconPath>", 1)

@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Yoda__Female",
+ "pick": "r1",
+ "ruling": "{\"pick\": \"r1\", \"why\": \"r1 keeps a consistent head scale, round skull, and ear height across front, side, and back views with clear species readability despite slightly thick conical ear backs and a stern face, whereas r3 has a noticeably oversized side view paired with a narrow, peaked front and back skull and the old row is blank.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

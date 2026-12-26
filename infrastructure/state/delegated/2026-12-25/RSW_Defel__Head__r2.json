@@ -1,0 +1,71 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 34.2,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4163092
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 72.6
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Defel__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band WEAK (model said good); blocking ['DESC_MISS']; polish ['HEAD_DRIFT', 'HEAD_DRIFT', 'HEAD_DRIFT']",
+  "gpt strong_accept: unsettled [], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "1408a8fe8e090f8a977585203957d37673b0be07fdb1c9eff80c0566c8c9e071",
+  "east.png": "925d2d8239c4bced2bad5a6b5db7c57214ed01ccde19f614b7648095c502a29d",
+  "north.png": "8d5064ee470593b8ec7e1a78fe68d52db9d49d2f2fee28f397816ec703898ed7",
+  "scale.png": "536793a34c57d9a7b36d0d98cc22cf13b15df35c5677b01d4fcbb4d38508782b",
+  "facings.png": "e876042cb4dbef612dbf4b242c34bd13bb3161d3498fe2df1ecfa1e93b05b91f"
+ },
+ "source_sha256": {
+  "south": "1408a8fe8e090f8a977585203957d37673b0be07fdb1c9eff80c0566c8c9e071",
+  "east": "925d2d8239c4bced2bad5a6b5db7c57214ed01ccde19f614b7648095c502a29d",
+  "north": "8d5064ee470593b8ec7e1a78fe68d52db9d49d2f2fee28f397816ec703898ed7",
+  "scale": "536793a34c57d9a7b36d0d98cc22cf13b15df35c5677b01d4fcbb4d38508782b"
+ }
+}

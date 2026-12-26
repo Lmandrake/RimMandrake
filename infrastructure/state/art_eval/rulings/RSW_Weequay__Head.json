@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Weequay__Head",
+ "pick": "r1",
+ "ruling": "{\"pick\": \"r1\", \"why\": \"r1 reads unmistakably as a weathered, furrowed Weequay head with cohesive proportions, brushwork, and dark ponytail across all three views, making it a major upgrade over the placeholder human head despite the minor ponytail-root shift in front view and slight nodules visible at the lower back edge.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

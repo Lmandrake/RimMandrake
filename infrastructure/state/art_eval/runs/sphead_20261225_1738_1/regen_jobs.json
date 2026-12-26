@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Chagrian__Male_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Chagrian__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour.\n\nThe head of an adult male Chagrian with a TALL, ELONGATED CRANIUM. The skull is a high, sleek, smooth, hairless dome, stretched upward, clearly taller than it is wide: from chin to crown the head measures about one and a half times its width across the cheeks. The bare dome above the brow is at least as tall as the face from brow to chin, and its crown climbs high between the two horns as a long rounded oval. The face sits low on the head: eyes, flat nose and wide mouth are all in the lower half, under a very high forehead. The jaw is fairly narrow compared with the height of the skull, with a firm male chin, and the brow is heavy. The face is near-human, weathered, serious and lifelike.\n\nTwo tall, upright, dark, slightly curved horns rise from the upper sides of the top of the skull, one on each side of the high dome; their tips reach above the crown and are the tallest part of the outline. From each side of the head over the ear hangs a thick, fleshy lobe of the same skin, mottled with paler patches, narrowing into a long hanging pointed tip that is dark at its root and pale at the point.\n\nThe same head in every view, with the horns and side lobes rooted at the same places on the skull, at the same size and spacing. Front view, eyes toward the viewer: a long oval head, the high dome above a low-set face. Side view, in profile: the head is much taller than it is deep, the dome sweeping high above the brow. Rear view, seen from behind: the back of a tall, narrow, egg-shaped dome, with the horns and side lobes.\n\nThe head is centred in the square canvas at about the size of a vanilla RimWorld head, taller than wide, with the horns and lobe tips fully inside the canvas and clear space around them. Soft light from the upper left.\n\nA hand-painted illustration in the manner of vanilla RimWorld pawn art, brushed in gouache: broad, flat, visible planes of matte paint with soft brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges; value contrast carries the silhouette. The eyes, lids, nose and lips are a few simplified shapes each, painted as loosely and broadly as the back of the skull. Skin texture is a few loosely dabbed marks of varied size, gathered on the crown and brow, with wide areas of quiet brushed paint between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1738_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Chagrian/Chagrian_Male"
+ }
+]

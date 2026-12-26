@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Togorian__Head",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Togorian__Head.json",
+ "artpipe_job": "sphead_Togorian_Head_v1",
+ "source_sha256": {
+  "south": "cf90654f9b00d3b110e2256a9202e8e8a1693afabedbfafe0df0da8653816957",
+  "east": "346652b4dec3b23f512f2fe350ebb1766589ff186814507b1e29c618dd6bb08d",
+  "north": "b242f12694e6c5b47ec556b6145b37bffe85c50d299a1a6265ecf71ef7df830c"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Devaronian__Female_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Devaronian__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same level of finish as the rest of the head. The head of a Devaronian: a lean, sharp, near-human face with narrow arched brows, high cheekbones, and tall pointed ears that stand out from the skull. A weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull, with wide areas of quiet brushed skin. A female: finer, narrower features.\n\nFOREHEAD DISCS, exactly six in total: small, smooth, round, dark raised discs lying flush on the skin, arranged as two groups of three. One short row of three sits above the left brow and one short row of three sits above the right brow. Each disc is distinct, evenly spaced and easy to count at a glance. A broad band of clear smooth skin separates the left group from the right group. These six discs are the only dark round marks on the forehead and crown; the rest of that skin is plain and smoothly brushed. Light freckles sit on the cheeks.\n\nThe ears and the discs are rooted at the same place on the skull, at the same size and the same spacing, in every view. Front view, eyes toward the viewer: three discs above each brow, six in all. Side view, in profile: exactly three discs, the single row above the one visible brow, running from above the inner end of the brow to above its outer end, at the same height, size and spacing as in the front view, with clear smooth skin from the outermost disc back to the ear. Rear view, seen from behind: the back of the bare skull and the backs of the ears, with the face, forehead and discs hidden on the far side.\n\nHer scalp is bare, because hair is a separate layer.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: DESC_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1753_4",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Devaronian/Devaronian_Female"
+ }
+]

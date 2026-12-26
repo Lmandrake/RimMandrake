@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Kaleesh__Head",
+ "pick": "keep",
+ "ruling": "{\"pick\": \"keep\", \"why\": \"Both r1 and r3 read as a round-headed fantasy orc or goblin with a short ape-like snout rather than a long, narrow, wedge-faced reptilian Kaleesh, and r1's side view breaks profile with a far tusk jutting past the chin while r3 has malformed double downward-curving tusks.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

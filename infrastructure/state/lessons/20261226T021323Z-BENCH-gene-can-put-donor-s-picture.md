@@ -1,0 +1,1 @@
+A gene can put a donor's picture on a pawn through a second def that no gene or xenotype names in plain sight (a hediff with a GraphicSet, a head attachment list): a census that reads only GeneDef and XenotypeDef misses it. Search the donor texture folder for files and ask which def names each one.

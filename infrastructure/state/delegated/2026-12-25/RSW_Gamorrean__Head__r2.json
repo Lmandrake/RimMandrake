@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 48.5,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.4721224
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Gamorrean__Head",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "dfe9c4901cfeedc6df932ee70e485ef6ee4a94fd313fc200c94d1b219069a5d4",
+  "east.png": "4ee3de7257f0022b8650cede0b726f4b051a10fd733f04307e915c44abb40478",
+  "north.png": "bb1c63f3c04b7953fac40e4c44f7c2cf2d6a0dae1eb8a779e78a7a8c2f3b4f53",
+  "scale.png": "8f6b86d71cdcabdae56395bfa120861cee7470bcbb16f7273f8901b0af8733b6",
+  "facings.png": "b575d735b578b3a05871f624880e888a88cc96f48eff4bb3a687374baa3b8209"
+ },
+ "source_sha256": {
+  "south": "dfe9c4901cfeedc6df932ee70e485ef6ee4a94fd313fc200c94d1b219069a5d4",
+  "east": "4ee3de7257f0022b8650cede0b726f4b051a10fd733f04307e915c44abb40478",
+  "north": "bb1c63f3c04b7953fac40e4c44f7c2cf2d6a0dae1eb8a779e78a7a8c2f3b4f53",
+  "scale": "8f6b86d71cdcabdae56395bfa120861cee7470bcbb16f7273f8901b0af8733b6"
+ }
+}

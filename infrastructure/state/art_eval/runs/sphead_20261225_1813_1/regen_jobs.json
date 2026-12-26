@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Kaleesh__Head_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Kaleesh__Head",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: the unmasked, bare-skinned head of an adult Kaleesh, an alien reptile warrior. The picture holds the head alone, complete at its lower edge, which is the slim jawline and the base of the skull closed by a smooth soft underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left.\n\nHEAD SHAPE: a long, narrow, angular reptile wedge. The skull is shallow and flat-topped, the cheekbones are the widest part of the face, and everything below them tapers into a long narrow muzzle and a slim lower jaw with a small narrow chin.\n\nFACE PLATE: a broad, flat, faceted bony plate fills the whole space between and below the eyes. Its surface lies level with the cheeks, like a smooth shield of bone made of a few flat angled planes, running straight down to the mouth. Two narrow vertical breathing slits are cut into this flat plate and run up toward the eyes.\n\nEYES: two large, wide-set, very light eyes with vertical slit pupils under a heavy arched brow, the brightest part of the face.\n\nTUSKS: exactly two tusks in total, one long pale tusk on each side of the lower jaw. Each tusk roots at the outer side of the jaw and sweeps up and outward, away from the mouth, so that the two tips stand much farther apart than the two roots, a wide open V that frames the face.\n\nEARS AND SKIN: long, pointed, triangular, bat-like ear flaps at the sides; matte skin with darker channels over the brow, temples and cheeks; a bare, smooth-scaled scalp. A weathered, serious, lifelike adult creature.\n\nVIEWS: In the front view, eyes toward the viewer, the head itself is clearly taller than it is wide (ears and tusks aside) and narrows steadily from the brow down to the slim chin, with one tusk on the left and one on the right. In the side view, in profile facing the viewer's right, the head is much longer than it is tall: a low flat skull, a long sloping line from the brow down the face plate, a long narrow muzzle reaching far forward, a long slim lower jaw, and the single near-side tusk curving up and out. In the rear view, seen from behind, the picture shows the back of the narrow skull and the two ear flaps, with the eyes and face hidden and the two tusk tips just showing past the jaw, one on each side. The two ear flaps and two tusks are rooted at the same places on the skull, at the same size and the same spacing, in every view.\n\nPAINT: neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. A hand-painted illustration in the manner of vanilla RimWorld pawn art, realistic, like brushed gouache: broad, flat, visible planes of paint with soft brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail, softly blended painted edges and an even matte finish. Value contrast carries the silhouette. The eyes, lids, face plate and mouth are a few simplified shapes each, painted as loosely as the back of the skull. Scales and wrinkles are a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1813_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Kaleesh/Kaleesh_Head"
+ }
+]

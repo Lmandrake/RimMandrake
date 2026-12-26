@@ -1,0 +1,79 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.7,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.412191
+   }
+  ],
+  "gpt": [
+   {
+    "model_reported": "gemini-4-neon-high",
+    "provider": "gemini",
+    "seconds": 88.2
+   }
+  ],
+  "regen": {
+   "model_requested": "claude-sonnet-5-6",
+   "seconds": 16.5,
+   "models_reported": [
+    "claude-sonnet-5-6"
+   ],
+   "cost_usd": 0.1336868
+  }
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Togorian__Head",
+ "decision": "REGEN",
+ "reasons": [
+  "opus band WEAK (model said weak); blocking ['CANON_MISS']; polish ['HEAD_DRIFT']",
+  "gpt regen: unsettled ['K1'], own blocking []"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "cf90654f9b00d3b110e2256a9202e8e8a1693afabedbfafe0df0da8653816957",
+  "east.png": "346652b4dec3b23f512f2fe350ebb1766589ff186814507b1e29c618dd6bb08d",
+  "north.png": "b242f12694e6c5b47ec556b6145b37bffe85c50d299a1a6265ecf71ef7df830c",
+  "scale.png": "142679b38339b5d38c5e58fbe187538cd4a186cc5997c2703ea7d8aaf19245bc",
+  "facings.png": "90be357e742816db8ca4ea24c589db1b9045439d99249871258d1a3d72b08dfd"
+ },
+ "source_sha256": {
+  "south": "cf90654f9b00d3b110e2256a9202e8e8a1693afabedbfafe0df0da8653816957",
+  "east": "346652b4dec3b23f512f2fe350ebb1766589ff186814507b1e29c618dd6bb08d",
+  "north": "b242f12694e6c5b47ec556b6145b37bffe85c50d299a1a6265ecf71ef7df830c",
+  "scale": "142679b38339b5d38c5e58fbe187538cd4a186cc5997c2703ea7d8aaf19245bc"
+ }
+}

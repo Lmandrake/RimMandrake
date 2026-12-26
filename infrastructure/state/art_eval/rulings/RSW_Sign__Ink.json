@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Sign__Ink",
+ "pick": "r3",
+ "ruling": "r3 clearly depicts a directional squirt expanding into a billowing dark-indigo ink cloud with droplets that stays legible on the dark panel down to 24px, improving on the dim heavy-outlined old icon while avoiding r1's murky wave shape, r2's geometric blue splat, and r4's out-of-place orange squid on a pastel cloud.",
+ "judge": "picture_judge.py: gemini"
+}

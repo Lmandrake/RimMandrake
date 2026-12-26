@@ -65,6 +65,12 @@ for sp, o in O.OWN.items():
     named = {h.findtext("defName") for h in heads.iter("HeadTypeDef")}
     check(f"{sp}: its gene forces exactly its own heads", {li.text for li in heads.findall("GeneDef/forcedHeadTypes/li")} == named)
 
+# --- hair is drawn over the head picture, so a crown of horns painted on the scalp needs a bald pawn (an Iridonian lost its horns, live 2026-12-25)
+crowned = {x: held for sp in ("Iridonian", "Chagrian", "Gamorrean", "Feeorin", "Nautolan") for x in O.OWN[sp]["xenotypes"]
+           for held in [{li.text for li in next(e for e in every if e.findtext("defName") == x).findall("genes/li")} | set(O.OWN[sp]["adds"])]}
+check("no hair hides horns or head-tails that are painted on the scalp", all("Hair_BaldOnly" in g for g in crowned.values()),
+      [x for x, g in crowned.items() if "Hair_BaldOnly" not in g])
+
 # --- one pair of eyes: nothing draws eyes on a head whose own eyes are painted, and no race of ours gets a random eye colour
 painted = {**{n: [O.X + x for x in xs] for n, (*_, xs) in I.HEADS.items()}, **{sp: list(o["xenotypes"]) for sp, o in O.OWN.items() if O.installed(sp)}}
 held = {x.findtext("defName"): [li.text for li in x.findall("genes/li")] for x in every}

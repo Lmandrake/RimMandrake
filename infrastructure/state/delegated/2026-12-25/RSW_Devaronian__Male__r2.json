@@ -1,0 +1,63 @@
+{
+ "judge_model": {
+  "opus": [
+   {
+    "model_requested": "claude-opus-5-6",
+    "seconds": 27.0,
+    "models_reported": [
+     "claude-opus-5-6"
+    ],
+    "cost_usd": 0.397201
+   }
+  ]
+ },
+ "brief": "skills/rimworld-art-evaluation (prompt versions inside)",
+ "subject": "RSW_Devaronian__Male",
+ "decision": "ACCEPT",
+ "reasons": [
+  "opus band GOOD (model said good); blocking []; polish ['HEAD_DRIFT', 'HEAD_DRIFT']"
+ ],
+ "prompt_versions": {
+  "preamble": {
+   "tag": "preamble@v4",
+   "sha": "00e8707d1bb2"
+  },
+  "opus_first_pass": {
+   "tag": "opus_first_pass@v3",
+   "sha": "64d09c384855"
+  },
+  "gpt_targeted_second_look": {
+   "tag": "gpt_targeted_second_look@v2",
+   "sha": "4640d0366117"
+  },
+  "regen_prompt_edit": {
+   "tag": "regen_prompt_edit@v2",
+   "sha": "209449ec62fc"
+  },
+  "departures_brief": {
+   "tag": "departures_brief@v3",
+   "sha": "50b4722465fb"
+  },
+  "template": {
+   "tag": "head@v2",
+   "sha": "7388d94760fd"
+  },
+  "severity": {
+   "tag": "severity@v11",
+   "sha": "0786d1f7475b"
+  }
+ },
+ "image_sha256": {
+  "south.png": "21702f0bd1495ebeaa88fac54ff832d9132a095a2c8724383880ada73bbed954",
+  "east.png": "ee3318ab243d9c39006ba47ed86ed0a178fbc90f191318fddfa5260f2e8fa34a",
+  "north.png": "9fa871f5d63d98068a0353d1d701b72de5542cb1c87d08d811c1f6672b3ae6d4",
+  "scale.png": "1d2b5c43fe91aab750566ac212adfd62fba03d910a800118d9f13d3f20c9e8f0",
+  "facings.png": "0b2934423a9350827c81f52440f9615b7354f5cb8ade968f93a635aa76248b42"
+ },
+ "source_sha256": {
+  "south": "21702f0bd1495ebeaa88fac54ff832d9132a095a2c8724383880ada73bbed954",
+  "east": "ee3318ab243d9c39006ba47ed86ed0a178fbc90f191318fddfa5260f2e8fa34a",
+  "north": "9fa871f5d63d98068a0353d1d701b72de5542cb1c87d08d811c1f6672b3ae6d4",
+  "scale": "1d2b5c43fe91aab750566ac212adfd62fba03d910a800118d9f13d3f20c9e8f0"
+ }
+}

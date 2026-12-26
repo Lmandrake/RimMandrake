@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Devaronian__Female_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Devaronian__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, pure neutral grey on every surface, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A realistic hand-painted illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish; value and colour contrast carry the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the loose handling of the rest of the head. The head of a Devaronian: a lean, sharp, near-human face with narrow arched brows, high cheekbones, and tall pointed ears that stand out from the skull. A weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: skin texture is a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. A female: finer, narrower features. Six small, smooth, round, dark raised discs lie flush on her otherwise smooth forehead above the brows, in two neat columns of three; light freckles on the cheeks. Her scalp is bare, because hair is a separate layer. Both ears are rooted at the same place on the skull, at the same height, size and spacing, in the front, side and rear views. The cupped inner side of each ear faces forward and is seen in the front and side views. REAR VIEW, seen from behind: the back of a smooth rounded skull, with the face turned fully away from the viewer. The two tall pointed ears are seen from their backs: each is one smooth, plain, convex, gently domed surface of skin, evenly painted in broad soft strokes from root to tip, its rim forming only the outer edge of the silhouette. Each ear curves out from behind the skull, with a soft shadow in the crease where it joins the cranium.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1738_2",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Devaronian/Devaronian_Female"
+ }
+]

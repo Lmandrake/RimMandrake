@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Yoda__Female",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Yoda__Female.json",
+ "artpipe_job": "sphead_Yoda_Female_v1",
+ "source_sha256": {
+  "south": "2377eb3b93ca3251fdbbc3689576a13ca40db35bbd51df3457f4f95fdc7db599",
+  "east": "2d9d8b88e8cd5e75e507ae0b179cbe7b38ff22f251f1d381f9ca25928f301c6f",
+  "north": "eca621738eb839c815df78fd07016592c630a644a26a04ef93ae8972bcd974bf"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

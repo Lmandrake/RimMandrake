@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Chagrian__Male",
+ "pick": "r2",
+ "ruling": "{\"pick\": \"r2\", \"why\": \"r2 reads clearly as a Chagrian at RimWorld size with consistent front, side, and back views and the signature thick side lobes ending in dark-banded pale pendant tips, whereas r1 and r3 lose those two-tone tips and distort the skull or back-view horn proportions.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

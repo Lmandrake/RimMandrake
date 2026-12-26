@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Devaronian__Female",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Devaronian__Female.json",
+ "artpipe_job": "sphead_Devaronian_Female_v1",
+ "source_sha256": {
+  "south": "b50c64e07bfac0038ad15bef2b5371ba4e4fdd41b084a64fe955500314f0f388",
+  "east": "9eae0614beada9d7b3bf1363903bdbcaff70524d647fb465d60505be77b3dd69",
+  "north": "935cb29e1a1b56edec5c6d8d64e1e80d8bbe0adab7d1d6ab96098980d22ce016"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

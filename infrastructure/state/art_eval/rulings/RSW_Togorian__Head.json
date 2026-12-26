@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Togorian__Head",
+ "pick": "r1",
+ "ruling": "{\"pick\": \"r1\", \"why\": \"Despite missing the long whiskers, r1 replaces the placeholder human head with a consistent, high-contrast Togorian head whose longer, stronger feline muzzle, fuller cheek ruffs, and better-proportioned ears read more clearly at RimWorld size than r3.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

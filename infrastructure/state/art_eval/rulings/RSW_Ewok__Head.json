@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Ewok__Head",
+ "pick": "r1",
+ "ruling": "{\"pick\": \"r1\", \"why\": \"Despite its overly scowling brow and low contrast between the coat and muzzle patch, r1 is cleanly drawn and consistent across all three views, reads clearly as a furry Ewok head at RimWorld size once tinted, and is far better than a plain human head with tacked-on cartoon parts.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

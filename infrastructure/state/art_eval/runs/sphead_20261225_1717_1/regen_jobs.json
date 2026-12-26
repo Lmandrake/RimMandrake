@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Falleen__Male_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Falleen__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface pure neutral grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish; value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, matching the looseness of the rest of the head.\n\nThe head of a Falleen: a sleek, symmetrical, narrow, angular, near-human face with a straight nose, thin lips and high cheekbones; small ears close to the head. A male: a broader jaw and heavier brow.\n\nTHE CREST, the key feature: one continuous low crest of raised, overlapping, segmented scale plates, darker grey than the smooth skin. It starts at the brow, runs up over the crown, and then travels the whole way down the middle of the back of the skull to the rounded base of the skull, just above the lower edge of the head. About eight plates overlap like roof tiles in an unbroken column, broadest at the crown and narrowing gradually toward the bottom, with the small lowest plate far below the ears, level with the bottom of the ears or slightly lower. The scalp on both sides of the column is bare and smooth, because hair is a separate layer.\n\nHow each view shows the same head: the front view, eyes toward the viewer, shows the crest rising from the brow over the top of the head. The side view, in profile, shows the plates following the entire rear curve of the skull, from the crown down the back to the skull base. The rear view, seen from behind, shows the back of the skull with the ears at its sides and the plate column running straight down its centre line from the top to the base, filling the lower back of the skull as clearly as the crown. The side and rear views have matching plate rows, and the lowest plate sits at exactly the same height in both.\n\nA weathered, serious, lifelike adult creature. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: scales and wrinkles are a few loosely dabbed marks of varied size, gathered along the brow and the crest column, with wide areas of quiet brushed paint on the bare skin beside them. Every ear, crest and plate is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, CANON_MISS, F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1717_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Falleen/Falleen_Male"
+ }
+]

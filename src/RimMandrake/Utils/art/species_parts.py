@@ -6,6 +6,7 @@ outlined picture until now: the horn crowns of Dathomirian men, the Hutt tail, t
     species_parts.py status|fetch --round N [PART...]
     species_parts.py build [PART=N ...]     cut, fit and lay them out -> DATA/parts/<texture path>.png, and look sheets
     species_parts.py wire [--dry-run]       the defs draw every part whose pictures are installed
+    species_parts.py bills --out DIR         the Gungan's talking frames on the canvas of the shipped head, for the Faces mod
     species_parts.py install PART --why "..."     art.py install of a part's built pictures
 
 A horn crown is an EDIT of the finished Dathomirian head with its skin turned magenta (the mannequin of human_heads.py), so it
@@ -53,9 +54,9 @@ MASKS = {
               "rubber tubes that run from it along the lower jaw to both sides of the head. The eyes and the brow stay free.",
         east="a small breathing mask over the mouth only: a round grey metal filter at the tip of the mouth and one short ribbed, sand-brown rubber tube that runs "
              "from it back along the lower jaw to behind the head. The eye and the brow stay free.",
-        north="the back of the head, with only the two tube ends of a breathing mask that is worn on the far side: two ribbed, sand-brown rubber tubes come round the "
-              "lower jaw from both sides and go into the two ends of one plain, closed, dull metal bottle that lies flat across the bottom of the back of the "
-              "head. The bottle is a smooth cylinder. The round filter with its grille is on the face, out of sight."),
+        north="the back of the head, with only the tube of a breathing mask that is worn on the far side: two thin ribbed, sand-brown rubber tubes come round "
+              "the lower jaw from both sides and join each other low on the back of the skull in one small plain ring no thicker than the tubes. The round "
+              "filter with its grille is on the face, out of sight."),
     "mask_gand_harness": dict(
         south="a breathing mask over the mouth only, held by a worn leather harness: a round tarnished brass filter with a grille in the middle, a leather strap "
               "to each side of the head below the eyes, and two ribbed dark tubes along the lower jaw. The eyes and the brow stay free.",
@@ -103,7 +104,7 @@ CORDS = {
     "anzati_cords": dict(
         south="two thick, smooth, fleshy cords, one on each side of the nose: each grows from a small swelling in the cheek close beside the nostril, curls outward and "
               "hangs down past the corner of the mouth to just below the jaw, with a blunt, slightly knobbed tip. The mouth, the eyes and the chin stay free.",
-        east="one thick, smooth, fleshy cord: it grows from a small swelling in the cheek close beside the nostril, curls backward and hangs down over the cheek to just "
+        east="one single thick, smooth, fleshy cord, the near one; the far one is hidden behind the head: it grows from a small swelling in the cheek close beside the nostril, curls backward and hangs down over the cheek to just "
              "below the jaw, with a blunt, slightly knobbed tip. The mouth, the eye and the chin stay free."),
 }
 CORD_BASE = "human_man_drifter_v1"
@@ -115,6 +116,7 @@ BILL_FRAMES = {
     "east_open": "the bill is wide open, as in a loud spoken word: the lower jaw has dropped by about thirty degrees at its hinge under the cheek, and the dark inside of the mouth with a thick, pale tongue shows between the two halves",
     "south_open": "the bill is open, as in a loud spoken word: the lower jaw has dropped straight down, and a wide dark opening with a thick, pale tongue shows between the upper and the lower lip",
 }
+BILL_HEAD = {"bill_gungan_man": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Gungan/Male_Normal", "bill_gungan_woman": "RimMandrakeSW/OR/Things/Pawn/Humanlike/Heads/Gungan/Female_Normal"}
 BILL_ASK = ("Change one thing in the attached painted head: {text}. Everything else stays exactly as it is, in the same place, at the same size, in the same brushwork and the same "
             "greys: the skull, the eyes and their lids, the ears, the spots, the upper half of the bill and its nostrils. Neutral greyscale only. Everything outside the head is "
             "empty and transparent. ")
@@ -123,25 +125,20 @@ SIGN = (" One game icon, a single object in the middle of the square canvas that
         "a dark panel. A hand-painted oil illustration in the manner of RimWorld art: broad matte painted planes, a few big shapes, light clearly brighter than a dark "
         "grey panel, soft painted edges, no outline, no text, no frame, no glow. Everything else is empty and transparent.")
 SIGNS = {
-    "sign_ink": "A burst of dark violet ink in water: one thick curling cloud with a few big round drops flying from its tip, with paler violet lights on it so that it stands out from black.",
+    "sign_ink": "One small, plump, bright orange squid seen from the side, its arms to the left, and behind it to the right one big, dense, rounded cloud of light violet ink that it has just squirted.",
     "sign_primitive": "A stone hand axe: a chipped, pale flint blade bound with leather cord to a short, crooked wooden handle.",
     "sign_harmony": "Two calm human face masks of pale clay, one a little behind the other and turned to each other, joined by three soft curved bands of pale blue between their foreheads.",
-    "sign_stomach": "A healthy stomach organ, rosy brown and plump, with the short pipe above and below, and a few grains of golden corn in front of it.",
+    "sign_stomach": "A human stomach as one simple, plump, rosy pink organ, pulled in tight at its middle by a plain brown leather belt with a brass buckle.",
     "sign_predator": "Three long, curved, ivory claws of a beast's paw, side by side, strikingly sharp, with a little dark fur at their roots.",
     "sign_hourglass": "An hourglass of dark brass and thick clear glass with pale golden sand, half run through.",
     "sign_figure": "A small standing figure of a plain person carved from pale wood, whole from head to feet, seen from the front, broad and simple like a game piece, its arms at its sides.",
-    "sign_gaunt": "A small standing figure of a starved, very thin, long-limbed person carved from pale grey wood, whole from head to feet, seen from the front, with the ribs showing and a hollow belly.",
-    "sign_sideburns": "The lower half of a man's face in warm brown skin, from the nose to the chin, seen from the front: two thick, bushy, rust-brown sideburns run down both cheeks to the jaw; the chin and the upper lip are clean-shaven.",
+    "sign_gaunt": "The whole head of a living, starved, bald old man seen from the front, complete from the crown to the chin: deep hollow cheeks, big dark sunken eye sockets, sharp cheekbones, thin pale tan skin drawn tight over the skull.",
+    "sign_sideburns": "The whole head of a bald man with warm light brown skin, seen from the front, complete from the crown to the chin: two very thick, bushy, bright rust-orange side whiskers run from the ears down both cheeks to the jaw and stand out at the sides; the chin and the upper lip are clean-shaven.",
     "sign_redeye": "One huge, round, bulging eyeball, deep solid red from edge to edge, with a small dark slit pupil and one soft matte highlight, held by two folds of blue-grey skin above and below it.",
-    "sign_yelloweye": "One huge, round eyeball, solid amber yellow from edge to edge, with one soft matte highlight, seen in the dark opening of a coarse brown cloth hood.",
-    "sign_pregnancy": "A small bundled newborn, wrapped whole in coarse brown cloth, its sleeping face hidden in a small hood, with a small brass pocket watch lying against the bundle.",
-    "sign_teeth": "A lower jaw bone of pale ivory, seen from the front and a little above, with only four small, blunt, uneven, widely spaced stub teeth in it.",
-    "sign_survival": "A coarse brown cloth hood, empty, dark inside, turned as if to run, with one small hand in a wrapped cloth glove raised beside it as a warning.",
-    "sign_table": "A dented tin plate with a piece of flat bread and a spoon, lying on a patch of bare sand with a few pebbles round it.",
-    "sign_stinky": "An old, stained, coarse brown rag robe rolled in a heap, with three curling wisps of dull yellow-green vapour that rise from it.",
-    "sign_frail": "A bare forearm and hand of pale, thin, papery skin, palm down, with three fine red cracks across the back of the hand and one small bandage of cloth round the wrist.",
-    "item_keldor_mask": "The breathing mask of a Kel Dor lying alone, empty, seen from the front and a little above: a rigid tan and bone-coloured face plate with two dark, "
-                        "angular goggle lenses, a short ribbed snout filter in the middle and a small flared flange at each side.",
+    "sign_yelloweye": "Two huge, round, bright amber-yellow eyes side by side, each with a small round black pupil, looking straight out of the dark opening of a coarse, light sand-brown cloth hood that frames them closely.",
+    "item_keldor_mask": "The breathing mask of a Kel Dor lying alone, empty, seen from the front: two round goggles of dull dark metal in short cups, side by side, joined by a "
+                        "bridge to a pale bone-coloured, ribbed breathing mask below them that narrows to a blunt chin, with four dark slots one under the other in its middle "
+                        "and one short pointed tusk on each side; a worn dark leather strap hangs loose from each goggle.",
 }
 OR_HORN = "RimMandrakeSW/Parts/Horns/Horns_{}"
 SPINE = "RimMandrakeSW/Parts/Spine/Spine_{}"
@@ -197,7 +194,7 @@ def rows(part: str, rnd: int, fix: str = "") -> list[dict]:
                 for j, v in zip(jobs(part, rnd), VIEWS)]
     if part in CORDS:
         return [dict(base, id=j, derive_from=f"{CORD_BASE}_{v}", prompt=HH.MANNEQUIN.format(
-            what="two cords", it="the cords", text=text, rules="Only the cords, in broad simple shapes.", tint="skin") + " " + HH.VIEW_TEXT[v] + tail)
+            what="one cord" if v == "east" else "two cords", it="the cord" if v == "east" else "the cords", text=text, rules="Only the cord, as one thick simple shape. " if v == "east" else "Only the cords, in broad simple shapes.", tint="skin") + " " + HH.VIEW_TEXT[v] + tail)
             for j, (v, text) in zip(jobs(part, rnd), CORDS[part].items())]
     if part in BILLS:
         head, hr = BILLS[part]
@@ -384,6 +381,25 @@ def spine_back(strip, body: str):
 TAIL_BOX = {"east": (52, 240, 450, 456), "north": (96, 118, 412, 384)}
 
 
+# Where the body's outline crosses the tail picture, as (along, across) points measured on the picture it replaces: the tail is drawn
+# OVER the body, so a root that ends anywhere else shows as a cut block on the body's flank (seen live, 2026-12-25).
+TAIL_ROOT = {"east": ((240, 390), (275, 397), (305, 402), (335, 409), (365, 418), (395, 428), (425, 440), (456, 453)),      # y -> last x
+             "north": ((96, 118), (140, 136), (180, 152), (220, 160), (260, 163), (300, 161), (340, 153), (380, 141), (412, 130))}  # x -> first y
+TAIL_SOFT = 10      # px over which the root fades in, so the skin runs on
+
+
+def at_root(im, view: str):
+    """The tail cut along the body's outline."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im).astype(float)
+    n = np.arange(512)
+    line = np.interp(n, *zip(*TAIL_ROOT[view]))
+    inside = line[:, None] - n[None, :] if view == "east" else n[:, None] - line[None, :]
+    a[..., 3] *= np.clip(inside / TAIL_SOFT, 0, 1)
+    return Image.fromarray(a.round().astype("uint8"), "RGBA")
+
+
 def tail(im, view: str):
     from PIL import Image
     x0, y0, x1, y1 = TAIL_BOX[view]
@@ -392,7 +408,36 @@ def tail(im, view: str):
     out = Image.new("RGBA", (512, 512))
     at = (x1 - n[0], y1 - n[1]) if view == "east" else ((x0 + x1 - n[0]) // 2, y0)
     out.alpha_composite(im.resize(n, Image.LANCZOS), at)
-    return out
+    return at_root(out, view)
+
+
+# The eyes painted on a head whose eye GENE is drawn over them, in units of the body's eye anchors: the game's own place for them is a
+# human's and lay on the Hutt's mouth, four eyes in all (live, 2026-12-25). Measured on two live looks: 308 px of the 512 head canvas are
+# one unit, a gene eye at height 0.18 lies at row 277.5, and a head seen from the side is drawn 0.058 back.
+PAINTED_EYES = {"RSW_Male_Fathead": ((208, 304, 239), (327, 235.5)), "RSW_Female_Fathead": ((220, 292, 257.5), (313.5, 251))}
+EYE_PX, EYE_AT, EYE_EAST = 308.0, (0.18, 277.5), 0.058
+
+
+def eye_place(x: float, y: float, back: float = 0.0) -> str:
+    return f"({(x - 256) / EYE_PX - back:.3f}, 0, {EYE_AT[0] + (EYE_AT[1] - y) / EYE_PX:.3f})"
+
+
+def eyes_ext(head: str) -> str:
+    (xr, xl, ys), (xe, ye) = PAINTED_EYES[head]
+    return ("    <modExtensions>\n      <li Class=\"RimMandrake.StarWars.Races.RSW_PaintedEyes\">\n"
+            f"        <southRight>{eye_place(xr, ys)}</southRight>\n        <southLeft>{eye_place(xl, ys)}</southLeft>\n"
+            f"        <east>{eye_place(xe, ye, EYE_EAST)}</east>\n      </li>\n    </modExtensions>\n")
+
+
+def wire_eyes(text: str) -> str:
+    """Head defs that say where their painted eyes are. Idempotent."""
+    import re
+    for head in PAINTED_EYES:
+        m = re.search(rf"<HeadTypeDef [^>]*>\s*<defName>{head}</defName>.*?</HeadTypeDef>", text, re.S)
+        if m:
+            bare = re.sub(r'    <modExtensions>\s*<li Class="[^"]*RSW_PaintedEyes">.*?</modExtensions>\n', "", m.group(0), flags=re.S)
+            text = text.replace(m.group(0), bare.replace("  </HeadTypeDef>", eyes_ext(head) + "  </HeadTypeDef>"))
+    return text
 
 
 def unmix_colour(im):
@@ -442,6 +487,44 @@ def layers(part: str, rnd: int) -> dict:
     return out
 
 
+def shipped_move(raw, shipped) -> tuple[float, float, float]:
+    """(scale, dx, dy) that took the raw drawing to the shipped picture: read from what is drawn on both."""
+    a, b = (i.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox() for i in (raw, shipped))
+    f = ((b[2] - b[0]) / (a[2] - a[0]) + (b[3] - b[1]) / (a[3] - a[1])) / 2
+    return f, (b[0] + b[2]) / 2 - f * (a[0] + a[2]) / 2, (b[1] + b[3]) / 2 - f * (a[1] + a[3]) / 2
+
+
+def bill_frames(rnd: int) -> dict:
+    """{file name: the talking frame on the canvas of the shipped head}, and how far the closed head misses the shipped one."""
+    import numpy as np
+    from PIL import Image, ImageChops
+    out = {}
+    for part, (head, hr) in BILLS.items():
+        moves = {}
+        for v in ("south", "east"):
+            raw = Image.open(SH.data() / "renders" / f"sphead_{head}_v{hr}_{v}.png").convert("RGBA")
+            ship = Image.open(SH.TEX / f"{BILL_HEAD[part]}_{v}.png").convert("RGBA")
+            moves[v] = shipped_move(raw, ship)
+            off = float(np.asarray(ImageChops.difference(HH.move(raw, moves[v]), ship)).mean())
+            print(f"{part} {v}: moved x{moves[v][0]:.3f}; the closed head differs from the shipped one by {off:.2f} of 255")
+            if off > 3:
+                raise SystemExit(f"{part} {v}: the shipped head is not this drawing; nothing written")
+        for f, j in zip(BILL_FRAMES, jobs(part, rnd)):
+            grey = Image.open(picture(j)).convert("RGBA")
+            g = grey.convert("L")
+            out[f"{Path(BILL_HEAD[part]).name}_{f}"] = HH.move(Image.merge("RGBA", (g, g, g, grey.getchannel("A"))), moves[f.split("_")[0]])
+    return out
+
+
+def cmd_bills(a) -> int:
+    for name, im in bill_frames(a.round).items():
+        f = Path(a.out) / f"{name}.png"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        im.save(f)
+        print(f)
+    return 0
+
+
 def lift(ims: dict) -> dict:
     """One gain for all views: the brightest paint near white, because the game only darkens."""
     import numpy as np
@@ -484,7 +567,7 @@ def wire_text(text: str) -> str:
     if shown(CORD):
         text = re.sub(r"(<defName>RSW_Beard_chintendril</defName>\s*)<label>[^<]*</label>(\s*(?:<labelShortAdj>[^<]*</labelShortAdj>\s*)?)<description>[^<]*</description>",
                       r"\1<label>feeding cords</label>\2<description>Carriers of this gene have two long, boneless feeding cords, coiled in a pocket of each cheek beside the nose.</description>", text)
-    return text
+    return wire_eyes(text)
 
 
 def once(items: str) -> str:
@@ -554,6 +637,14 @@ INSTALLS = {"horns": "Parts/Horns/", "spine": "Parts/Spine/", "tail": "Parts/Hut
             "signs": "Parts/Signs/", "anzati": "Parts/Anzati/", "keldor": "Parts/Masks/KelDor"}
 
 
+def staged(made: Path, root: Path) -> Path:
+    """A copy inside the clone: `art install` takes a picture from nowhere else."""
+    f = SH.REPO / "Transient/species_parts" / made.relative_to(root)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(made.read_bytes())
+    return f
+
+
 def install_command(rel: str, f: Path, why: str) -> list[str]:
     return [sys.executable, "src/RimMandrake/Utils/art/art.py", "install", MOD, rel, "--file", str(f), "--reason", f"script:{SELF}", "--why", why]
 
@@ -562,8 +653,9 @@ def cmd_install(a) -> int:
     root = data() / "parts"
     want = INSTALLS[a.part]
     bad = 0
-    for f in sorted(p for p in root.rglob("*.png") if want in str(p)):
-        rel = str(f.relative_to(root))
+    for made in sorted(p for p in root.rglob("*.png") if want in str(p) and re.search(a.only, p.name)):
+        rel = str(made.relative_to(root))
+        f = staged(made, root)
         r = subprocess.run(install_command(rel, f, a.why),
                            cwd=SH.REPO, capture_output=True, text=True, timeout=600)       # hang guard: about 5 s each
         print(rel, "rc", r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1][:160])
@@ -584,12 +676,17 @@ def main(argv=None) -> int:
     q = sub.add_parser("build")
     q.add_argument("rounds", nargs="*")
     q.set_defaults(fn=cmd_build)
+    q = sub.add_parser("bills")
+    q.add_argument("--round", type=int, default=1)
+    q.add_argument("--out", required=True)
+    q.set_defaults(fn=cmd_bills)
     q = sub.add_parser("wire")
     q.add_argument("--dry-run", action="store_true")
     q.set_defaults(fn=cmd_wire)
     q = sub.add_parser("install")
     q.add_argument("part", choices=sorted(INSTALLS))
     q.add_argument("--why", required=True)
+    q.add_argument("--only", default="", help="a pattern of the file names, when a judge refused some of the part")
     q.set_defaults(fn=cmd_install)
     a = ap.parse_args(argv)
     return a.fn(a)

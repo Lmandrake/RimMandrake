@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Falleen__Female_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Falleen__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface a pure grey, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, at the same coarseness as the rest of the head.\n\nThe head of a Falleen: a sleek, symmetrical, narrow, angular, near-human face with a straight nose, thin lips and high cheekbones; small ears close to the head. A female: finer, narrower features.\n\nThe crest: one narrow midline column of raised, overlapping, scaled plates, darker than the smooth skin, about one third of the skull's width, forming a low crest that rises from the middle of the upper forehead, runs over the centre of the crown and continues to the back of the skull. Smooth bare skin lies on both sides of the column, all the way down to the temples, so each side of the crown is as wide as the crest itself. It is the same narrow crest in every view. Front view, eyes toward the viewer: the crest is a slim foreshortened column in the centre of the crown, with broad smooth skin to its left and right and smooth bare temples. Side view, seen in profile: the crest is a low ridge along the top of the head, above a smooth bare temple and skull side. Rear view, seen from behind: the crest is a single narrow column down the middle of the skull, with smooth bare skin on both sides.\n\nThe whole scalp beside the crest is bare skin, ready for the separate hair layer. A weathered, serious, lifelike adult creature with mature proportions. It is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: scales and wrinkles are a few loosely dabbed marks of varied size, gathered along the narrow crest, with wide areas of quiet brushed paint on the temples, the sides of the skull and the sides of the crown. The crest and ears are rooted at the same place on the skull, at the same size, width and spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: F_INCONSISTENT; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1738_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Falleen/Falleen_Female"
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Ewok__Head",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Ewok__Head.json",
+ "artpipe_job": "sphead_Ewok_Head_v1",
+ "source_sha256": {
+  "south": "e8fb325dea4db0cc059fe1c518e177017865f62216a425efe28e2b9461755047",
+  "east": "44d18fdc3d4b83cc08f786e4837dcdf158b5da005989c118ca01d7421740c614",
+  "north": "1104ff1f1baf685aa1efe4105b1867e6316553a2caafab84dca4e7c96dc8c8a1"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}

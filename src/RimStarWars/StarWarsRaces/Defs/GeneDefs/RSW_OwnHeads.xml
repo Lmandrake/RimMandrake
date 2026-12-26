@@ -21,6 +21,25 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_GamorreanHead</defName>
+    <label>gamorrean head</label>
+    <description>Carriers of this gene have the Gamorrean racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_GamorreanHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Gamorrean_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>gamorrean</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_NautolanHead</defName>
     <label>nautolan head</label>
     <description>Carriers of this gene have the Nautolan racial head type.</description>
@@ -60,6 +79,25 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_WeequayHead</defName>
+    <label>weequay head</label>
+    <description>Carriers of this gene have the Weequay racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_WeequayHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Weequay_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>weequay</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_KlatoonianHead</defName>
     <label>klatoonian head</label>
     <description>Carriers of this gene have the Klatoonian racial head type.</description>
@@ -74,6 +112,46 @@
       <wholeNameSymbols>
         <li>
           <symbol>klatoonian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_DevaronianHead</defName>
+    <label>devaronian head</label>
+    <description>Carriers of this gene have the Devaronian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_DevaronianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Devaronian_OwnHead_Male</li>
+      <li>RSW_Devaronian_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>devaronian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_ChagrianHead</defName>
+    <label>chagrian head</label>
+    <description>Carriers of this gene have the Chagrian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_ChagrianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Chagrian_OwnHead_Male</li>
+      <li>RSW_Chagrian_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>chagrian</symbol>
         </li>
       </wholeNameSymbols>
     </symbolPack>
@@ -98,6 +176,25 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_EwokHead</defName>
+    <label>ewok head</label>
+    <description>Carriers of this gene have the Ewok racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_EwokHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Ewok_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>ewok</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_ChadraFanHead</defName>
     <label>chadra-fan head</label>
     <description>Carriers of this gene have the Chadra-Fan racial head type.</description>
@@ -112,6 +209,25 @@
       <wholeNameSymbols>
         <li>
           <symbol>chadra-fan</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_DefelHead</defName>
+    <label>defel head</label>
+    <description>Carriers of this gene have the Defel racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_DefelHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Defel_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>defel</symbol>
         </li>
       </wholeNameSymbols>
     </symbolPack>
@@ -136,6 +252,26 @@
     </symbolPack>
   </GeneDef>
   <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_IridonianHead</defName>
+    <label>iridonian head</label>
+    <description>Carriers of this gene have the Iridonian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_IridonianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Iridonian_OwnHead_Male</li>
+      <li>RSW_Iridonian_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>iridonian</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
     <defName>RSW_FeeorinHead</defName>
     <label>feeorin head</label>
     <description>Carriers of this gene have the Feeorin racial head type.</description>
@@ -150,6 +286,65 @@
       <wholeNameSymbols>
         <li>
           <symbol>feeorin</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_YodaHead</defName>
+    <label>yoder head</label>
+    <description>Carriers of this gene have the Yoder racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_YodaHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Yoda_OwnHead_Male</li>
+      <li>RSW_Yoda_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>yoder</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_FalleenHead</defName>
+    <label>falleen head</label>
+    <description>Carriers of this gene have the Falleen racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_FalleenHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Falleen_OwnHead_Male</li>
+      <li>RSW_Falleen_OwnHead_Female</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>falleen</symbol>
+        </li>
+      </wholeNameSymbols>
+    </symbolPack>
+  </GeneDef>
+  <GeneDef ParentName="RimMandrake_GeneHeadBase">
+    <defName>RSW_TogorianHead</defName>
+    <label>togorian head</label>
+    <description>Carriers of this gene have the Togorian racial head type.</description>
+    <iconPath>RimMandrakeSW/Icons/Genes/Gene_TogorianHead</iconPath>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <forcedHeadTypes>
+      <li>RSW_Togorian_OwnHead</li>
+    </forcedHeadTypes>
+    <displayOrderInCategory>9200</displayOrderInCategory>
+    <symbolPack>
+      <wholeNameSymbols>
+        <li>
+          <symbol>togorian</symbol>
         </li>
       </wholeNameSymbols>
     </symbolPack>

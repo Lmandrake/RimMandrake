@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Chagrian__Male_r3",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Chagrian__Male",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside. The two long pointed tips of the side lobes are the only forms that reach lower than the jaw, and empty transparent background surrounds them and fills the space between them (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas at the scale of a vanilla RimWorld head, the skull and face filling about the middle half of it, with the horns above and the lobe tips below fully inside the canvas; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. The eyes, lids, nose and lips are painted with the same broad brushstrokes as the skull, as a few simplified shapes each, as loose and textured as the rest of the head.\n\nThe head of a Chagrian: an elongated, smooth, hairless, domed skull; a near-human face with a flat nose and a wide mouth. A male: a broader jaw and heavier brow. A weathered, serious, lifelike adult creature.\n\nSIDE LOBES, a signature feature that reads at a glance: from each side of the head over the ear hangs a thick, fleshy lobe of the same skin, mottled with paler patches. Each lobe is broad at its root and tapers steadily into a long, slender, sharply pointed pendant tip, like a tapering tendril of flesh. The tip hangs well below the jawline, about a third of the head's height past the chin. Each pendant tip is dark grey where it begins and shades smoothly to near-white at its sharp point, a strong value change that stands out clearly at small size.\n\nHORNS: two tall, upright, dark, slightly curved horns rise from the top of the skull, the tallest part of the silhouette.\n\nIt is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: pebbled and wrinkled skin is a few loosely dabbed marks of varied size, gathered on the crown and the brow, with wide areas of quiet brushed paint between them. Soft painted edges; value and colour contrast carry the silhouette.\n\nEvery horn and lobe is rooted at the same place on the skull, at the same size, length and spacing, in the front, the side and the back view. The front view shows the face with eyes toward the viewer, both horns, and both long pointed lobe tips hanging below the jaw on either side. The side view shows the head in profile, with the near lobe's long pointed tip hanging clearly below the jawline. The rear view, seen from behind, shows the smooth domed back of the skull, both horns, and both long pointed lobe tips hanging below the base of the skull.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 3; fixes: CANON_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1802_1",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Chagrian/Chagrian_Male"
+ }
+]

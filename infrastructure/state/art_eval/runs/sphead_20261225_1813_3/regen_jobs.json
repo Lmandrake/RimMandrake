@@ -1,0 +1,21 @@
+[
+ {
+  "id": "arteval_RSW_Yoda__Female_r2",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Yoda__Female",
+  "prompt": "A RimWorld humanlike HEAD texture for the game's head layer: a bare head of bare skin, complete at its lower edge, which is the jawline and the rounded base of the skull with a soft rounded underside; below that edge is empty transparent background (the game draws the neck, body, hair, hats and clothing). Painted in neutral greyscale values only, light skin as near-white and shading as soft mid greys, every surface free of hue, because the game multiplies the picture by the pawn's skin colour. The head is centred in the square canvas and fills about the middle half of it, like a vanilla RimWorld head; soft light from the upper left. A hand-painted oil illustration in the manner of vanilla RimWorld pawn art: the skin is built from broad matte painted value planes with soft, visible brushstrokes that follow the forms of the skull, cheeks and jaw, simplified detail and softly blended painted edges, an even matte finish. Value contrast carries the silhouette. The eyes, lids, nose and lips are painted with the same broad brushstrokes and the same level of detail as the skull, as a few simplified shapes each.\n\nThe head of an elderly FEMALE of Yoda's species, an invented individual of her own, clearly female at a glance. A round skull with a small, narrow, delicate old face. Her jaw is slender and tapers smoothly to a small rounded chin, so the lower face is visibly narrower and lighter than the upper skull. Her cheeks are slim and fine, with smooth, taut contours along the jaw. Her brows are light, thin and softly arched over a smooth, low brow. Her eyes are modest, gently hooded and calm, with a clear iris, pupil and white, and a soft darker lash line on each upper lid. A small, neat flat nose. A small closed mouth with softly shaped lips, relaxed and composed, the corners level to faintly lifted. Two enormous, broad-based ears held almost level, sweeping out and slightly back to a fine point, each longer than the face is wide. Shallow, gentle wrinkles and faint low ridges lie across the crown and upper forehead, leaving the cheeks and jaw mostly smooth. The scalp is bare, because hair is a separate layer. Her expression is serene, wise and dignified: a lifelike, aged adult creature.\n\nIt is a brushed gouache painting made of broad, flat, visible planes of paint, the face painted as loosely as the back of the skull: skin texture is a few loosely dabbed marks of varied size on the crown, with wide areas of quiet brushed paint between them. In the front view the eyes look toward the viewer and the slender tapered jaw and small chin are plain to see. In the side view the profile shows a light brow, a small nose, a fine narrow jawline and a small chin. The back view is the rear of the same round skull and ears, seen from behind. Every ear and ridge is rooted at the same place on the skull, at the same size and the same spacing, in the front, the side and the back view.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 2; fixes: DESC_MISS, DESC_MISS; canvas 1024: the spec has no drawSize",
+  "reference": "",
+  "priority": 40,
+  "source_run": "sphead_20261225_1813_3",
+  "module": "head",
+  "target_texpath": "RimMandrakeSW/Heads/Yoda/Yoda_Female"
+ }
+]

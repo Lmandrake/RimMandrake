@@ -1,0 +1,1 @@
+Painted alien heads get the game's own layers for a human face: black face tattoos, eye genes at the body's human eye anchors, and hair over painted horns. No offline sheet of heads shows this. Look at each new race as generated pawns in the live game, three facings, before you call its head done (Kel Dor, Hutt, Iridonian, 2026-12-25).

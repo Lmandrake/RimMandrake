@@ -79,9 +79,16 @@ def main() -> int:
                    for t in out.values() for g in ET.fromstring(t.encode()).iter("GeneDef")}
             check("icons: a gene points at our icon and loses the donor's tint", got["RSW_Tail_hutt"] == (f"{I.GENE_DIR}/Gene_HuttTail", False), got["RSW_Tail_hutt"])
             check("icons: a drawn sign is used as it is", got["RSW_statgene_predator"] == (I.SIGN.format("Predator"), False), got["RSW_statgene_predator"])
-            changed = {(f.name, a) for f in defs for a, b in zip(defs[f].splitlines(), out[f].splitlines()) if a != b}
             check("icons: a second run changes nothing", all(I.point_all(t) == t for t in out.values()))
-            check("icons: only the two genes changed", sum(defs[f] != out[f] for f in defs) == 1, changed)
+            gene = "<GeneDef>\n<defName>G</defName>\n<iconPath>{}</iconPath>\n</GeneDef>"
+            (O.TEX / "UI/Icons/Genes").mkdir(parents=True, exist_ok=True)
+            (O.TEX / "UI/Icons/Genes/AG_Ours.png").write_bytes(b"x")
+            check("icons: a redraw of ours at the donor's path is never replaced; the game's own icon is",
+                  I.point(gene.format("UI/Icons/Genes/AG_Ours"), "GeneDef", "G", "New") == gene.format("UI/Icons/Genes/AG_Ours")
+                  and "New" in I.point(gene.format("UI/Icons/Genes/Gene_Game"), "GeneDef", "G", "New"))
+            was = {g.findtext("defName"): g.findtext("iconPath") for t in defs.values() for g in ET.fromstring(t.encode()).iter("GeneDef")}
+            changed = {g for g in was if was[g] != got[g][0]}
+            check("icons: no other gene changed", changed <= {"RSW_Tail_hutt", "RSW_statgene_predator"} and len(was) == len(got) > 100, changed)
         finally:
             O.TEX = real_tex
     # --- a mask on a magenta mannequin comes off it in its own colours, with nothing pink at its edge
@@ -115,10 +122,35 @@ def main() -> int:
         got = [P.picture(j).stem for j in ("swpart_x_v2_north", "swpart_x_v2_south", "swpart_y_v2", "swpart_x_v1_north", "swpart_x_v2_east")]
         check("picture: the newest round that drew the view", got == ["swpart_x_v2_north", "swpart_x_v1_south", "swpart_y_v1", "swpart_x_v1_north",
                                                                       "swpart_x_v2_east"], got)
+    # --- the Hutt tail ends along the body's outline, never in a straight edge laid over the body
+    block = Image.new("RGBA", (400, 220), (200, 200, 200, 255))
+    for view in ("east", "north"):
+        a = P.tail(block, view).getchannel("A").point(lambda v: 255 if v > 128 else 0)
+        ends = [a.crop((0, y, 512, y + 1)).getbbox() for y in range(300, 440, 20)] if view == "east" else [a.crop((x, 0, x + 1, 512)).getbbox() for x in (110, 180, 256)]
+        got = [b[2] if view == "east" else b[1] for b in ends if b]
+        check(f"tail {view}: the root is cut to a curve", len(set(got)) == len(got) >= 3, got)
+    # --- the eyes of a Hutt head: written once, right eye left of the left one, level
+    head = '  <HeadTypeDef ParentName="X">\n    <defName>RSW_Male_Fathead</defName>\n  </HeadTypeDef>\n  <HeadTypeDef>\n    <defName>Other</defName>\n  </HeadTypeDef>\n'
+    one = P.wire_eyes(head)
+    check("eyes: only the head with painted eyes is told where they are, and once", one.count("RSW_PaintedEyes") == 1 and P.wire_eyes(one) == one
+          and one.index("RSW_PaintedEyes") < one.index("Other"), one)
+    check("eyes: the game's own place reads back as itself", P.eye_place(256 + 0.095 * P.EYE_PX, 277.5) == "(0.095, 0, 0.180)", P.eye_place(283, 277.5))
+    # --- a talking frame lands where the shipped head stands: the move is read back from the two closed pictures
+    raw = Image.new("RGBA", (512, 512))
+    ImageDraw.Draw(raw).ellipse((100, 120, 400, 440), fill=(180, 180, 180, 255))
+    want = (0.6, 90.0, 70.0)
+    got = P.shipped_move(raw, P.HH.move(raw, want))
+    check("bills: the move of the shipped head is found again", all(abs(g - w) < t for g, w, t in zip(got, want, (0.005, 1.5, 1.5))), got)
     # --- an install names the program that made the picture: art install refuses a --why with no file behind it
     cmd = P.install_command("RimMandrakeSW/Parts/Tail_east.png", Path("/x/Tail_east.png"), "the painted tail")
     check("install: the maker is named as a script", "--reason" in cmd and cmd[cmd.index("--reason") + 1] == f"script:{P.SELF}"
           and (P.SH.REPO / P.SELF).is_file(), cmd)
+    with tempfile.TemporaryDirectory() as td, tempfile.TemporaryDirectory() as clone, mock.patch.object(P.SH, "REPO", Path(clone)):
+        made = Path(td) / "RimMandrakeSW/Parts/Tail_east.png"
+        made.parent.mkdir(parents=True)
+        made.write_bytes(b"picture")
+        f = P.staged(made, Path(td))
+        check("install: the picture is handed over from inside the clone", f.is_relative_to(clone) and f.read_bytes() == b"picture", f)
     check("install: every part that is built can be installed, and only those", set(P.INSTALLS) == set(P.GROUPS) - {"bills"} | {"keldor"},
           sorted(P.INSTALLS))
     print(f"selftest_species_parts: {bad} failed")

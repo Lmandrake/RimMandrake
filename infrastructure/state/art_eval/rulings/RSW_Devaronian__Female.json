@@ -1,0 +1,6 @@
+{
+ "subject": "RSW_Devaronian__Female",
+ "pick": "r1",
+ "ruling": "{\"pick\": \"r1\", \"why\": \"Round 1 maintains consistent head scale, ear placement, and brushed gouache style across all three unclipped views and reads clearly as a female Devaronian at RimWorld size despite its slightly raised, unforeshortened forehead spots in profile, whereas r2 has a severely undersized front view and r3 has a shrunken back view and a clipped jaw in profile.\"}",
+ "judge": "picture_judge.py: gemini gemini-4-neon-high"
+}

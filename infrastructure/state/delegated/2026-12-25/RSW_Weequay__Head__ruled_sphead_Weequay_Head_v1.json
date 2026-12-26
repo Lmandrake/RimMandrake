@@ -1,0 +1,12 @@
+{
+ "subject": "RSW_Weequay__Head",
+ "decision": "RULED",
+ "ruling": "infrastructure/state/art_eval/rulings/RSW_Weequay__Head.json",
+ "artpipe_job": "sphead_Weequay_Head_v1",
+ "source_sha256": {
+  "south": "6a877450db3a980ed12def1d787b724c7c06b99ad8845ce5ea0013652d4f40f4",
+  "east": "b6609544734069b931ac61ccc1df7a35fb06e395233ade7938178b5b03c60b64",
+  "north": "ad436785adfa6ba0b5a91c5546e586e78123f9d1c946a0955a076994020b6ad2"
+ },
+ "brief": "design/RimMandrake/art_judge_brief.md (a judge that did not make the art)"
+}
