@@ -549,6 +549,8 @@ def main():
               t_each_case_is_told_once,
               t_an_ended_sleep_is_recorded_and_wakes_nobody,
               t_a_line_that_cannot_be_written_is_owed,
+              t_a_dead_away_service_starts_again,
+              t_a_guardian_that_draws_nothing_is_named,
               t_a_blind_look_is_said,
               t_a_dead_daemon_is_started_once,
               t_the_switch_stops_every_act,

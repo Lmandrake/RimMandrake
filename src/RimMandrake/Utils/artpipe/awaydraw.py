@@ -19,6 +19,7 @@ import os
 import shutil
 import signal
 import socketserver
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -152,11 +153,28 @@ def draw(msg: dict, tmp: Path, worker_script: Path, codex_home) -> dict:
             "kind": c.kind, "png": _b64(out), "message": last.read_text() if last.is_file() else None}
 
 
+def seed_index(home: Path) -> None:
+    """Codex keeps its thread index in $CODEX_SQLITE_HOME. Where there is none it reads every old session first, which takes
+    longer than a picture's deadline: the first drawings would fail. So a missing index is a copy of the one in `home`."""
+    to = os.environ.get("CODEX_SQLITE_HOME")
+    for old in sorted(home.glob("state_*.sqlite")) if to else ():
+        new = Path(to) / old.name
+        if not new.exists():
+            new.parent.mkdir(parents=True, exist_ok=True)
+            part = new.with_name("part_" + new.name)
+            part.unlink(missing_ok=True)
+            with contextlib.closing(sqlite3.connect("file:%s?mode=ro" % old, uri=True)) as src, \
+                    contextlib.closing(sqlite3.connect(part)) as dst:
+                src.backup(dst)
+            part.rename(new)
+
+
 def serve(a) -> int:
     if not 1 <= a.offers <= MAX_OFFER:
         raise SystemExit("--offers %d is not 1 to %d" % (a.offers, MAX_OFFER))
     shutil.rmtree(a.work_dir, ignore_errors=True)       # what a killed service left; nothing here outlives a drawing
     a.work_dir.mkdir(parents=True)
+    seed_index(imagecall.home(a.codex_home))
     with Service(("127.0.0.1", a.port), Handler) as s:
         s.args = a
         signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=s.shutdown).start())

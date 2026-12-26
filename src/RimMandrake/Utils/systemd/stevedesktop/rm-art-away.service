@@ -15,9 +15,9 @@ Environment=PYTHONUNBUFFERED=1
 Environment=GPT_DOOR_CALLER=awaydraw
 Environment=GPT_DOOR_IMAGE_SLOTS=9
 # Codex reads its thread index at each start. In ~/.codex it lies on the slow disk: 338 MB took over 2 minutes, before a
-# picture was asked for (2026-12-25). The first start in an empty folder builds the index from the old sessions, once.
+# picture was asked for (2026-12-25). An empty folder would be filled from 5.5 GB of old sessions, longer than a picture's
+# deadline, so the service copies the finished index first (9 s).
 Environment=CODEX_SQLITE_HOME=/home/mandrake/rmbig/artaway/sqlite
-ExecStartPre=/bin/mkdir -p /home/mandrake/rmbig/artaway/sqlite
 # A login shell, so the Linux codex in ~/.local/bin is on PATH.
 ExecStart=/bin/bash -lc 'exec python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/artpipe/awaydraw.py serve --offers 4 --work-dir /home/mandrake/rmbig/artaway/work'
 # The stop signal goes to the service alone: it finishes the pictures being drawn, then ends.

@@ -31,6 +31,8 @@ Offline simulation: yes. The tests run the real daemon and the real service on o
 - **no_signin_offers_nothing.**
 - **a_lost_caller_ends_its_drawing.** No allowance is spent on a picture that nobody waits for, and no folder stays.
 - **a_stop_finishes_the_running_drawing.** A restart of the service loses no picture.
+- **the_thread_index_is_there_before_a_drawing.** Codex reads its thread index at each start and rebuilds a missing one from
+  every old session, which takes longer than a picture's deadline. The service copies the finished one first.
 - **the_unit_draws_on_the_work_disk_and_comes_back.** Its files and Codex's
   thread index are on `~/rmbig` (from the slow disk each start read the index for minutes); systemd starts it again.
 

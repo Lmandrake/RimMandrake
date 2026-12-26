@@ -13,6 +13,7 @@ import json
 import os
 import signal
 import socket
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -165,7 +166,7 @@ def t_a_picture_drawn_away_arrives_like_one_drawn_here():
             SA.make_job(q.pending, i, q.reference)
         q.serve(2)
         d = q.daemon("--once")
-        eq(d.wait(60), 0, (q.root / "daemon.log").read_text()[-1500:])
+        eq(d.wait(300), 0, (q.root / "daemon.log").read_text()[-1500:])
         eq(sorted(r["id"] for r in q.rows()), ids, "each job is drawn once")
         away = q.drawn_away()
         assert 2 <= len(away) < 6, "both machines draw at the same time: %s" % away
@@ -190,7 +191,7 @@ def t_a_dropped_drawing_goes_back_to_pending():
         lost = wait(q.drawn_away, "nothing was drawn away")
         q.service.kill()            # as systemd ends the unit: the drawing's own process group goes too
         os.killpg(os.getpgid([r["pid"] for r in q.rows() if r["id"] == lost[0]][0]), signal.SIGKILL)
-        eq(d.wait(60), 0, (q.root / "daemon.log").read_text()[-1500:])
+        eq(d.wait(300), 0, (q.root / "daemon.log").read_text()[-1500:])
         eq((q.names(q.done), q.names(q.failed)), (["a", "b"], []))
         eq(json.loads((q.done / (lost[0] + ".manifest.json")).read_text())["drawn_on"], None, "drawn here after the drop")
 
@@ -199,7 +200,7 @@ def t_a_machine_that_does_not_answer_holds_nothing():
     with scene() as q:
         SA.make_job(q.pending, "a", q.reference)
         d = q.daemon("--once")
-        eq(d.wait(60), 0, (q.root / "daemon.log").read_text()[-1500:])
+        eq(d.wait(300), 0, (q.root / "daemon.log").read_text()[-1500:])
         eq(([r["home"] for r in q.rows()], q.names(q.done)), ([str(q.codex_home)], ["a"]))
 
 
@@ -212,7 +213,7 @@ def t_a_dead_login_away_stops_only_that_machine():
         q.serve(1)
         q.env["ARTPIPE_PREFLIGHT_RECHECK_S"] = "600"
         d = q.daemon("--once")
-        eq(d.wait(60), 0, (q.root / "daemon.log").read_text()[-1500:])
+        eq(d.wait(300), 0, (q.root / "daemon.log").read_text()[-1500:])
         eq((q.names(q.done), q.names(q.failed), q.drawn_away()), (["a", "b"], [], ["b"]))
         assert "codex channel disabled" not in (q.root / "daemon.log").read_text()
 
@@ -231,7 +232,7 @@ def t_a_changed_offer_is_taken_without_a_restart():
             eq((len(q.rows()), len(q.names(q.active))), (4, 4), "one here and three there, no more")
         finally:
             d.send_signal(signal.SIGINT)
-            d.wait(30)
+            d.wait(300)        # hang guard; a new daemon reads the whole art ledger at its first picture: 30 s measured
 
 
 def t_no_signin_offers_nothing():
@@ -272,6 +273,27 @@ def t_a_stop_finishes_the_running_drawing():
         eq(p.wait(15), 0)
 
 
+def t_the_thread_index_is_there_before_a_drawing():
+    with scene() as q:
+        with contextlib.closing(sqlite3.connect(q.away_home / "state_5.sqlite")) as db:
+            db.execute("create table threads (id)")
+            db.execute("insert into threads values ('old')")
+            db.commit()
+        q.env["CODEX_SQLITE_HOME"] = str(q.root / "fast" / "sqlite")
+
+        def rows():
+            with contextlib.closing(sqlite3.connect(q.root / "fast/sqlite/state_5.sqlite")) as db:
+                return db.execute("select id from threads").fetchall()
+        q.serve(1)
+        eq(rows(), [("old",)], "the first start copies it")
+        with contextlib.closing(sqlite3.connect(q.root / "fast/sqlite/state_5.sqlite")) as db:
+            db.execute("insert into threads values ('new')")
+            db.commit()
+        q.close()
+        q.serve(1)
+        eq(rows(), [("old",), ("new",)], "a later start leaves it")
+
+
 def t_the_unit_draws_on_the_work_disk_and_comes_back():
     unit = (HERE.parent / "systemd/stevedesktop/rm-art-away.service").read_text()
     for want in ("Restart=always", "WantedBy=default.target", "KillMode=mixed", "--work-dir /home/mandrake/rmbig/",
@@ -283,7 +305,12 @@ def t_the_unit_draws_on_the_work_disk_and_comes_back():
 
 
 def main() -> int:
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("t_") and (not sys.argv[1:] or k in sys.argv[1:])]
+    tests = [t_a_changed_offer_is_taken_without_a_restart, t_a_dead_login_away_stops_only_that_machine,
+             t_a_dropped_drawing_goes_back_to_pending, t_a_lost_caller_ends_its_drawing,
+             t_a_machine_that_does_not_answer_holds_nothing, t_a_picture_drawn_away_arrives_like_one_drawn_here,
+             t_a_stop_finishes_the_running_drawing, t_no_signin_offers_nothing,
+             t_the_thread_index_is_there_before_a_drawing, t_the_unit_draws_on_the_work_disk_and_comes_back]
+    tests = [t for t in tests if not sys.argv[1:] or t.__name__ in sys.argv[1:]]
 
     def one(t):
         try:
