@@ -258,7 +258,7 @@ def t_probe_clears_the_mark():
     ok_ver = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, stdout="agy 2.0\n", stderr="")
     res = C.probe_marked_routes(
         p=db, now=T0 + 10.0,
-        probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+        probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True, local_machine="Archmagi"),
     )
     assert len(res) == 1 and res[0]["action"] == "cleared", res
     assert C.route_marks(p=db, only_down=True) == []
@@ -288,7 +288,7 @@ def t_probe_clears_the_mark():
     with patch.object(stop_hold, "start_canary", return_value={"ok": False, "why": "hook still broken"}) as sc:
         res_fail = C.probe_marked_routes(
             p=db_c, now=T0 + 20.0,
-            probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True),
+            probe_fn=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True, local_machine="Archmagi"),
         )
     assert sc.call_count == 1, f"probe_route must run stop_hold.start_canary for canary_failed: {sc.call_args_list}"
     assert len(res_fail) == 1 and res_fail[0]["action"] == "still_down", res_fail
@@ -297,7 +297,7 @@ def t_probe_clears_the_mark():
     assert len(RC.open_alarms()) == 1
 
     with patch.object(stop_hold, "start_canary", return_value={"ok": True, "harness": "agy"}) as sc_ok:
-        tracked_probe = Mock(side_effect=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True))
+        tracked_probe = Mock(side_effect=lambda mark: C.probe_route(mark, runner=ok_ver, stat_fn=lambda _p: True, local_machine="Archmagi"))
         res_early = C.probe_marked_routes(p=db_c, now=T0 + 80.0, probe_fn=tracked_probe)
         tracked_probe.assert_not_called()
         assert len(res_early) == 1 and res_early[0]["action"] == "skipped_spacing", res_early
@@ -383,6 +383,46 @@ def t_probe_clears_the_mark():
     assert len(C.route_marks(p=db_wd, only_down=True)) == 1
     assert len(RC.open_alarms()) == 1
 
+    # Per-account Claude vault sign-in check: missing credential file keeps the mark down; present
+    # ~/.claude-accounts/<account>/.credentials.json clears it.
+    _, db_cl, _ = _fresh("probe_claude_vault_signin")
+    C.mark_route_down("Archmagi", "claude", "work", "Claude sign-in missing",
+                      reason_kind="missing_signin", p=db_cl, now=T0)
+    assert len(RC.open_alarms()) == 1
+    ok_claude = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, stdout="claude 1.0.0\n", stderr="")
+    vault_root = os.environ.get("RM_ACCOUNTS_DIR") or os.path.join(os.path.expanduser("~"), ".claude-accounts")
+    expected_vault = os.path.join(vault_root, "work", ".credentials.json")
+    seen_missing = []
+
+    def stat_missing(path):
+        seen_missing.append(path)
+        return False
+
+    res_cl_fail = C.probe_marked_routes(
+        p=db_cl, now=T0 + 10.0,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ok_claude, stat_fn=stat_missing, local_machine="Archmagi"),
+    )
+    assert expected_vault in seen_missing, f"probe_route must check per-account Claude vault {expected_vault}: {seen_missing}"
+    assert len(res_cl_fail) == 1 and res_cl_fail[0]["action"] == "still_down", res_cl_fail
+    assert "sign-in" in res_cl_fail[0]["detail"].lower(), res_cl_fail
+    assert len(C.route_marks(p=db_cl, only_down=True)) == 1
+    assert len(RC.open_alarms()) == 1
+
+    seen_ok = []
+
+    def stat_only_vault(path):
+        seen_ok.append(path)
+        return path == expected_vault
+
+    res_cl_pass = C.probe_marked_routes(
+        p=db_cl, now=T0 + 10.0 + C.ROUTE_PROBE_SPACING_S,
+        probe_fn=lambda mark: C.probe_route(mark, runner=ok_claude, stat_fn=stat_only_vault, local_machine="Archmagi"),
+    )
+    assert expected_vault in seen_ok, seen_ok
+    assert len(res_cl_pass) == 1 and res_cl_pass[0]["action"] == "cleared", res_cl_pass
+    assert C.route_marks(p=db_cl, only_down=True) == []
+    assert RC.open_alarms() == []
+
 
 def t_silence_never_kills_and_never_doubles():
     """Promise silence_never_kills_and_never_doubles: silent run becomes unknown, keeps its claim, rings one alarm,
@@ -415,24 +455,140 @@ def t_silence_never_kills_and_never_doubles():
     assert cst["items"][iid]["state"] == "unknown"
     assert CL.claim_refusal(iid, cst) is not None
     assert kills == []
-    assert len(RC.open_alarms()) == 1
-    # Repeated silence does not double-alarm or release claim.
-    CL.reconcile_routed(cst, iid, T0 + 600.0, {"control_db": db, "kill": lambda *a: kills.append(a)},
+    alarms_1 = RC.open_alarms()
+    assert len(alarms_1) == 1 and alarms_1[0]["subject"] == f"unknown_run:{unit}", alarms_1
+    # Repeated silence past a 45-minute lease does not double-alarm, kill, or release claim.
+    later = T0 + 3600.0
+    CL.reconcile_routed(cst, iid, later, {"control_db": db, "kill": lambda *a: kills.append(a)},
                         alive=lambda _u: None)
     assert cst["items"][iid]["state"] == "unknown"
     assert CL.claim_refusal(iid, cst) is not None
-    assert len(RC.open_alarms()) == 1 and RC.open_alarms()[0]["trips"] == 1
+    assert kills == []
+    alarms_2 = RC.open_alarms()
+    assert len(alarms_2) == 1 and alarms_2[0]["trips"] == 1, alarms_2
 
-    # Even if codex_lane.step raises on a tick, an unknown direct routed run keeps its claim (taken out of facts).
+    # Past a 45-minute lease, work_router.offer_rows and codex_lane.plan start no second run for an unknown item.
+    from unittest.mock import patch
+
+    item_obj = WR.model.Item(iid, 0)
+    item_obj.title = "Silent item"
+    item_obj.home = {"home": "pipeline:test"}
+    lane_view = {"items": {iid: {"decision": "launch", "stage": "ready", "why": "ready"}}}
+    with patch.object(WR.MW, "mods", return_value=set()), \
+            patch.object(WR.order_signals, "prose_text", return_value=""), \
+            patch.object(WR.CL, "desktop_takes", return_value={}):
+        offers_unclaimed = WR.offer_rows({iid: item_obj}, lane_view, {}, {}, later, {})
+        offers_unknown = WR.offer_rows({iid: item_obj}, lane_view, cst, {}, later, {})
+    assert [o["item"] for o in offers_unclaimed] == [iid], offers_unclaimed
+    assert [o["item"] for o in offers_unknown] == [], offers_unknown
+
+    cfg_plan = {"codex_lane": {"enabled": True, "max_live": 4, "max_live_reviews": 4}, "machine_load_per_core": 2.0}
+    facts_plan = {
+        "items": {iid: {"title": "Silent item", "effect": "cmd:false", "verdict": "fails", "needs": "offline"}},
+        "load": 1.0,
+        "cores": 14,
+        "runs": {},
+    }
+    planned = CL.plan(cfg_plan, cst, facts_plan, later, (True, "ok"), (True, "ok"), (True, "ok"), lambda _u: None)
+    assert iid in planned["take"] and iid not in planned["send"], planned
+    assert any(r.get("item") == iid and r.get("decision") == "unknown" for r in planned["rows"]), planned["rows"]
+
+    # Even if codex_lane.step raises on a tick past a 45-minute lease, an unknown direct routed run keeps its claim.
     st_err = {"codex_lane": cst}
     facts_err = {"items": {iid: {"title": "Silent item", "effect": "cmd:false"}}}
     out_facts, err_rows = CL.step(
-        {"codex_lane": {"enabled": True}}, st_err, facts_err, T0 + 700.0,
+        {"codex_lane": {"enabled": True}}, st_err, facts_err, later,
         {"codex_advice": lambda: (_ for _ in ()).throw(RuntimeError("advice broken"))},
         False, (True, "ok"),
     )
     assert iid not in (out_facts.get("items") or {}), (out_facts, err_rows)
     assert any(r.get("decision") == "blind" for r in err_rows), err_rows
+
+    # Work Desktop refinement 1: sync_host_results keeps the claim before DESKTOP_NO_FOLDER_S, and marks a send whose
+    # job folder never reached origin/main as refused before pickup once DESKTOP_NO_FOLDER_S elapses.
+    wd_nf = "RM_WD_NO_FOLDER"
+    cst_nf = {
+        "items": {
+            wd_nf: {
+                "state": "sent",
+                "at": T0,
+                "queued_at": T0,
+                "host": GL.WORK_DESKTOP,
+                "attempt": f"{wd_nf}-1111",
+                "direct": True,
+                "request": {"provider": "gemini", "model": GL.DEFAULT_MODEL},
+            }
+        }
+    }
+    CL.sync_host_results(
+        cst_nf,
+        reader=lambda _h, _a: {"alive": None, "no_folder": True, "why": "job folder absent"},
+        now=T0 + CL.DESKTOP_NO_FOLDER_S - 60.0,
+    )
+    assert cst_nf["items"][wd_nf]["remote_alive"] is None, cst_nf["items"][wd_nf]
+    assert not cst_nf["items"][wd_nf].get("remote_refused"), cst_nf["items"][wd_nf]
+    CL.sync_host_results(
+        cst_nf,
+        reader=lambda _h, _a: {"alive": None, "no_folder": True, "why": "job folder absent"},
+        now=T0 + CL.DESKTOP_NO_FOLDER_S + 1.0,
+    )
+    assert cst_nf["items"][wd_nf]["remote_alive"] is False, cst_nf["items"][wd_nf]
+    assert "origin/main" in (cst_nf["items"][wd_nf].get("remote_refused") or ""), cst_nf["items"][wd_nf]
+
+    # Work Desktop refinements 2 & 3: desktop_awaiting_pass delays unknown for no_receipt sends up to
+    # DESKTOP_NO_PASS_ALARM_S while keeping the claim; retire_closed_unpicked retires closed unpicked items and clears
+    # any open unknown_run alarm.
+    _, db_wd, _ = _fresh("silence_work_desktop_refinements")
+    wd_id = "RM_WD_UNPICKED"
+    wd_unit = "rm-wd-job-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    cst_wd = {
+        "items": {
+            wd_id: {
+                "state": "sent",
+                "at": T0,
+                "queued_at": T0,
+                "host": GL.WORK_DESKTOP,
+                "unit": wd_unit,
+                "attempt": f"{wd_id}-aaaa",
+                "direct": True,
+                "remote_alive": None,
+                "no_receipt": True,
+                "worker_last_pass": T0 - 60.0,
+                "request": {"provider": "gemini", "model": GL.DEFAULT_MODEL, "paths": ["src/example.py"]},
+            }
+        }
+    }
+    before_alarm = T0 + 600.0
+    assert CL.desktop_awaiting_pass(cst_wd["items"][wd_id], before_alarm) is True
+    CL.reconcile_routed(cst_wd, wd_id, before_alarm, {"control_db": db_wd})
+    assert cst_wd["items"][wd_id]["state"] == "sent", cst_wd["items"][wd_id]
+    assert CL.claim_refusal(wd_id, cst_wd) is not None
+    assert RC.open_alarms() == []
+
+    after_alarm = T0 + CL.DESKTOP_NO_PASS_ALARM_S + 1.0
+    assert CL.desktop_awaiting_pass(cst_wd["items"][wd_id], after_alarm) is False
+    CL.reconcile_routed(cst_wd, wd_id, after_alarm, {"control_db": db_wd})
+    assert cst_wd["items"][wd_id]["state"] == "unknown", cst_wd["items"][wd_id]
+    assert CL.claim_refusal(wd_id, cst_wd) is not None
+    wd_alarms = RC.open_alarms()
+    assert len(wd_alarms) == 1 and wd_alarms[0]["subject"] == f"unknown_run:{wd_unit}", wd_alarms
+
+    returned_files = []
+    # Open ticket is NOT retired.
+    assert CL.retire_closed_unpicked(
+        cst_wd, wd_id, after_alarm + 10.0,
+        fx={"ledger_state": lambda _i: "proposed", "routed_files": lambda i, p, b: returned_files.append((i, p, b))},
+    ) is False
+    assert wd_id in cst_wd["items"] and len(RC.open_alarms()) == 1
+    # Closed unpicked ticket IS retired, its files returned, and its unknown_run alarm cleared.
+    assert CL.retire_closed_unpicked(
+        cst_wd, wd_id, after_alarm + 20.0,
+        fx={"ledger_state": lambda _i: "done", "routed_files": lambda i, p, b: returned_files.append((i, p, b))},
+    ) is True
+    assert wd_id not in cst_wd["items"]
+    assert any(w["item"] == wd_id for w in cst_wd.get("withdrawn") or []), cst_wd
+    assert returned_files == [(wd_id, ["src/example.py"], False)], returned_files
+    assert RC.open_alarms() == [], RC.open_alarms()
 
 
 def t_switch_ships_on_and_off_behaves_as_today():
@@ -470,6 +626,18 @@ def t_switch_ships_on_and_off_behaves_as_today():
     CL.reconcile_routed(cst, "RM_OFF", T0 + 120.0, {"control_db": db}, alive=lambda _u: None)
     assert cst["items"]["RM_OFF"]["state"] == "sent"
     assert RC.open_alarms() == []
+
+    # Pre-existing down mark is skipped while switch is ON, and ignored by route_down_mark and work_router.plan when OFF.
+    _, db_pre, _ = _fresh("switch_off_ignores_existing_mark")
+    r_pre = C.mark_route_down("Archmagi", "agy", "agy", "agy program not found",
+                              reason_kind="missing_program", p=db_pre, now=T0)
+    assert r_pre["marked"] is True, r_pre
+    rows_on = WR.plan(_snapshot([_offer("RM_SWITCH_PLAN", provider_order="gemini")]))
+    assert rows_on[0]["provider"] is None and "agy program not found" in rows_on[0]["why"], rows_on
+    S.set_values({C.ROUTE_MARKS_SETTING: False}, "test switch off with existing mark", p=db_pre)
+    assert C.route_down_mark("Archmagi", "agy", "agy", p=db_pre) is None
+    rows_off = WR.plan(_snapshot([_offer("RM_SWITCH_PLAN", provider_order="gemini")]))
+    assert rows_off[0]["provider"] == "Gemini" and rows_off[0]["machine"] == "Archmagi", rows_off
 
 
 def t_healthy_route_stays_green():
