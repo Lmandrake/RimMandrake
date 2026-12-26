@@ -76,6 +76,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import brief_text  # noqa: E402
 import control_settings as CS  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 
 ALARM_ID = "REFUSAL_NOTHING_COULD_EVER_PASS"
 REAL_DIR = "/mnt/d/ClaudeWork/rimmandrake/refusal_contract"
@@ -606,8 +608,7 @@ def _store(row, after=None):
     if after is None and os.path.exists(path):
         with open(path, "rb") as f:
             n = sum(1 for _ in f)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+    shared_append.append(path, json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
     return "%s:%d" % (os.path.basename(path), n + 1)
 
 

@@ -9,7 +9,9 @@ Proves:
   5. load_throughput drops pre-flight `record: intent` rows; job_spend computes codex weekly-% deltas, clamps wraparound
      to 0, flags missing meters; target_spend distinguishes MEASURED vs UNMEASURED.
   6. backfill dry_run matches real apply counts (including multi-attempt target dedup) and a second apply is idempotent.
-  7. read_events skips a torn JSON line with a stderr warning while keeping surrounding events.
+  7. read_events skips a torn JSON line with one stderr warning for each process while keeping surrounding events; it parses
+     each line once, reads a file again that was written new, and keeps the record after a run of zero bytes. The status counts torn lines.
+  8. restore writes again each event that the queue's own files prove, once, and names no job that was filed by hand or backfilled.
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -198,12 +201,99 @@ def test_backfill_and_torn_line() -> None:
        f"len={len(evs)} err={err_buf.getvalue()!r}")
 
 
+def _reads() -> tuple[list[dict], str]:
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        return artreg.read_events(), err.getvalue()
+
+
+def test_each_line_is_read_once() -> None:
+    _reset_registry()
+    artreg.record_registered("a", source="s", ts=1.0)
+    _reads()
+    with open(artreg.REGISTRY_PATH, "ab") as fh:
+        fh.write(b'tail"}\n' + bytes(300) + b'{"event": "registered", "target": "b", "ts": 2.0}\n')
+    evs, err = _reads()
+    ok("a torn line and a run of zero bytes warn, and the record after the zero bytes stays",
+       [e["target"] for e in evs] == ["a", "b"] and err.count("WARNING") == 2 and ":2:" in err and ":3:" in err, err)
+    artreg.record_registered("c", source="s", ts=3.0)
+    parsed, loads = [], json.loads
+    json.loads = lambda x, *a, **k: parsed.append(x) or loads(x, *a, **k)
+    try:
+        evs, err = _reads()
+    finally:
+        json.loads = loads
+    ok("a later read warns of nothing again and parses only the new line",
+       [e["target"] for e in evs] == ["a", "b", "c"] and err == "" and len(parsed) <= 2, f"{err!r} {len(parsed)}")
+    st = artreg.build_status()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        artreg.print_status(st)
+    ok("the status counts the torn lines", st["tornLines"]["registry.jsonl"] == 2 and "registry.jsonl=2" in out.getvalue(), out.getvalue())
+    artreg.shared_append.drop_torn(artreg.REGISTRY_PATH)
+    evs, err = _reads()
+    ok("a file that was written new is read again from its start",
+       [e["target"] for e in evs] == ["a", "b", "c"] and err == "" and artreg.build_status()["tornLines"]["registry.jsonl"] == 0, err)
+    with open(artreg.REGISTRY_PATH, "ab") as fh:
+        fh.write(b'{"event": "registered", "tar')
+    evs, err = _reads()
+    ok("a line that is still being written is no torn line", len(evs) == 3 and err == "", err)
+    with open(artreg.REGISTRY_PATH, "ab") as fh:
+        fh.write(b'get": "d", "ts": 4.0}\n')
+    ok("and it is read when it is whole", _reads()[0][-1]["target"] == "d")
+
+
+def test_restore() -> None:
+    _reset_registry()
+    root = common.QUEUE_ROOT
+    for d in ("pending", "active", "done", "failed"):
+        (root / d).mkdir(parents=True, exist_ok=True)
+        for p in (root / d).iterdir():
+            p.unlink()
+
+    def job(name: str, at: float, row_at: float | None, status: str = "ok", folder: str = "done") -> None:
+        (root / folder / f"{name}.json").write_text(json.dumps(
+            {"id": name, "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(at)), "rimflow_item_id": "ITEM"}))
+        if row_at:
+            common.append_jsonl(common.DEFAULT_THROUGHPUT_LOG, {"id": name, "ts": row_at, "elapsed_s": 5.0, "status": status})
+
+    def whole(name: str, at: float, skip: tuple = (), by: str = "fill_queue", verdict: str = "pass") -> None:
+        for kind, write in (("registered", lambda: artreg.record_registered(name, source="ITEM", by=by, ts=at)),
+                            ("queued", lambda: artreg.record_queued(name, name, by=by, ts=at + 0.01)),
+                            ("generated", lambda: artreg.record_generated(name, target=name, by="daemon", ts=at + 1000, elapsed_s=5.0)),
+                            ("validated", lambda: artreg.record_validated(name, verdict, target=name, by="daemon", ts=at + 1000.1))):
+            if kind not in skip:
+                write()
+    T = 1_700_000_000.0
+    lost = {"noreg": "registered", "noqueue": "queued", "nogen": "generated", "noval": "validated"}
+    for i, (name, kind) in enumerate({"fine": None, **lost}.items()):
+        job(name, T + i * 5000, T + i * 5000 + 1000, status="error" if name == "noval" else "ok")
+        whole(name, T + i * 5000, (kind,))
+    job("byhand", T, T + 1000)                                              # no event at all: filed by hand
+    job("old", T + 90000, T + 20)                                           # its times were made up from its files
+    whole("old", T + 90000, ("generated", "validated"), by="backfill")
+    now = time.time()
+    job("fresh", now - 1200, now - 5)                                       # its events may still come
+    whole("fresh", now - 1200, ("generated", "validated"))
+    before = len(artreg.read_events())
+    got = {e["target"]: e for e in artreg.missing_events()}
+    ok("restore names the lost events and no other", {k: e["event"] for k, e in got.items()} == lost, str(got))
+    ok("the count alone writes nothing", len(artreg.read_events()) == before)
+    evs = {e["target"]: e for e in artreg.restore()}
+    ok("a lost event has its own time, source, job and verdict",
+       abs(evs["noreg"]["ts"] - (T + 5000)) < 1 and evs["noreg"]["source"] == "ITEM" and evs["noqueue"]["job_id"] == "noqueue"
+       and evs["nogen"]["ts"] == T + 16000 and evs["nogen"]["elapsed_s"] == 5.0 and evs["noval"]["verdict"] == "fail", str(evs))
+    ok("a second restore finds nothing", artreg.restore() == [] and len(artreg.read_events()) == before + 4)
+
+
 def main() -> int:
     try:
         test_derive_target()
         test_write_api_and_lifecycle()
         test_spend_and_throughput()
         test_backfill_and_torn_line()
+        test_each_line_is_read_once()
+        test_restore()
     finally:
         _TD.cleanup()
     print(f"RESULT: {'FAIL' if FAILS else 'PASS'} ({PASSED}/{PASSED + len(FAILS)} passed)")

@@ -35,6 +35,7 @@ if HERE not in sys.path:
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import time_budget  # noqa: E402
+import shared_append  # noqa: E402
 
 CLI = os.path.join(HERE, "cli.py")
 # The item whose ledger carries his door words as --owner-said notes. Env override for a test ledger only.
@@ -125,11 +126,7 @@ def _locked(d, name="lock", block=True):
 
 
 def _append(path, objs):
-    with open(path, "a", encoding="utf-8") as f:
-        for o in objs:
-            f.write(json.dumps(o, ensure_ascii=False) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    shared_append.append(path, "".join(json.dumps(o, ensure_ascii=False) + "\n" for o in objs), sync=True)
 
 
 def _read_jsonl(path):

@@ -49,12 +49,14 @@ import hashlib
 import json
 import re
 import sys
+import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+import shared_append  # noqa: E402 - common put its folder on the path
 
 REGISTRY_PATH = common.QUEUE_ROOT / "registry.jsonl"
 REGISTRY_LOCK = common.QUEUE_ROOT / "registry.jsonl.lock"
@@ -87,24 +89,34 @@ def _locked():
         fh.close()
 
 
+_READ: dict[str, tuple] = {}      # path -> (bytes read, the last of them, lines read, their events)
+_READ_LOCK = threading.Lock()
+
+
 def read_events(path: Path = REGISTRY_PATH) -> list[dict]:
-    """Every event in file order. A line that fails to parse is skipped with
-    a stderr warning, never silently dropped and never a crash — this is our
-    OWN append-only log, but a torn write from a killed process is still
-    possible and must not take the whole registry down."""
+    """Every event in file order. The file only grows, so a process parses each
+    line once: a later call reads what came after the last one (the whole file
+    again when its earlier bytes changed). A torn line is skipped with one
+    stderr warning for each process; it marks a lost record (`restore`)."""
     if not path.is_file():
         return []
-    events = []
-    for i, line in enumerate(path.read_text().splitlines(), 1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            events.append(json.loads(line))
-        except json.JSONDecodeError as exc:
-            print(f"artreg: WARNING {path}:{i}: unparseable line skipped ({exc})",
-                  file=sys.stderr)
-    return events
+    with _READ_LOCK:
+        at, mark, n, events = _READ.get(str(path), (0, b"", 0, []))
+        data = shared_append.read(path, at - len(mark))
+        if not data.startswith(mark):
+            at, mark, n, events, data = 0, b"", 0, [], shared_append.read(path)
+        data = data[len(mark):]
+        end = data.rfind(b"\n") + 1
+        for line in data[:end].split(b"\n")[:-1]:
+            n += 1
+            whole, torn = shared_append.split_torn(line)
+            events.extend(json.loads(x) for x in whole)
+            if torn:
+                print(f"artreg: WARNING {path}:{n}: a torn line of {len(line)} bytes is skipped: a record was "
+                      f"lost here. `artreg.py restore` finds it again", file=sys.stderr)
+        _READ[str(path)] = (at + end, (mark + data[:end])[-64:], n, events)
+        # a last line with no line end: its writer may still be at work, so it is no torn line yet
+        return events + [json.loads(x) for x in shared_append.split_torn(data[end:])[0]]
 
 
 def _append(event: dict, path: Path = REGISTRY_PATH) -> dict:
@@ -489,6 +501,98 @@ def backfill(done_dir: Path = common.DEFAULT_DONE, failed_dir: Path = common.DEF
 
 
 # --------------------------------------------------------------------------
+# restore — the events that the queue's own files show and the registry lost
+# --------------------------------------------------------------------------
+
+RESTORE_AGE_S = 600     # danger: a picture that finishes now has its throughput row some seconds before its events
+SAME_END_S = 60         # one attempt's row and its `generated` event stand under 1 s apart; two attempts, minutes
+
+
+def missing_events(root: Path | None = None, now: float | None = None) -> list[dict]:
+    """The events that must have been written and are not there, oldest first:
+    - fill_queue writes `registered` and then `queued` for each job, so one without the other shows the lost one;
+    - each finished attempt of a queued job has a throughput row (or at least a manifest), and so a `generated` and a
+      `validated` event.
+    A job with no event at all is not named: it was filed by hand or before the registry, and nothing proves a loss."""
+    root, now = root or common.QUEUE_ROOT, now or time.time()
+    events = read_events(root / "registry.jsonl")
+    by_target: dict[str, list[dict]] = {}
+    queued: dict[str, dict] = {}
+    ends: dict[tuple, list[float]] = {}
+    for e in sorted(events, key=lambda e: e.get("ts", 0)):
+        if e["event"] == "queued" and e.get("by") != "backfill":     # a backfilled job's times were made up from its file
+            queued.setdefault(e.get("job_id"), e)
+        if e["event"] in ("registered", "queued") and e.get("by") in ("fill_queue", "restore"):
+            by_target.setdefault(e["target"], []).append(e)
+        elif e["event"] in ("generated", "validated"):
+            ends.setdefault((e["event"], e.get("job_id")), []).append(e["ts"])
+
+    def job(job_id: str) -> dict:
+        for d in ("pending", "active", "done", "failed"):
+            try:
+                return json.loads((root / d / f"{job_id}.json").read_text())
+            except (OSError, ValueError):
+                pass
+        return {}
+
+    unnamed: dict[str, list[tuple]] = {}        # target -> the jobs that no `queued` event names
+    for d in ("pending", "active", "done", "failed"):
+        for p in (root / d).glob("*.json") if (root / d).is_dir() else ():
+            if p.name.endswith(".manifest.json") or p.name.startswith(".") or p.stem in queued:
+                continue
+            j = job(p.stem)
+            unnamed.setdefault(derive_target(p.stem, j.get("facing")), []).append((_parse_iso_ts(j.get("created")) or 0, p.stem))
+
+    out = []
+    for target, evs in by_target.items():
+        for i, e in enumerate(evs):
+            if e["event"] == "queued" and (i == 0 or evs[i - 1]["event"] == "queued"):
+                source = job(e["job_id"]).get("rimflow_item_id")
+                if source:
+                    out.append({"event": "registered", "target": target, "source": source, "ts": e["ts"] - 0.001})
+            elif e["event"] == "registered" and (i + 1 == len(evs) or evs[i + 1]["event"] == "registered"):
+                near = [x for x in unnamed.get(target, []) if abs(x[0] - e["ts"]) <= SAME_END_S]
+                if len(near) == 1:
+                    q = {"event": "queued", "target": target, "job_id": near[0][1], "ts": e["ts"] + 0.001}
+                    queued[near[0][1]] = q
+                    out.append(q)
+
+    rows = load_throughput(root / "throughput.jsonl")
+    for job_id, q in queued.items():
+        done = [(r["ts"], r.get("elapsed_s"), r.get("status")) for r in rows.get(job_id, []) if r["ts"] >= q["ts"]]
+        if not rows.get(job_id) and ("generated", job_id) not in ends:
+            for d in ("done", "failed"):
+                p = root / d / f"{job_id}.manifest.json"
+                if p.is_file():
+                    m = json.loads(p.read_text())
+                    done.append((p.stat().st_mtime, m.get("elapsed_s"), m.get("status")))
+        for ts, elapsed_s, status in done:
+            if ts > now - RESTORE_AGE_S:
+                continue
+            for kind in ("generated", "validated"):
+                if not any(abs(t - ts) <= SAME_END_S for t in ends.get((kind, job_id), [])):
+                    out.append({"event": kind, "target": q["target"], "job_id": job_id, "ts": ts + (kind == "validated") * 0.001,
+                                **({"elapsed_s": elapsed_s} if kind == "generated"
+                                   else {"verdict": "pass" if status == "ok" else "fail"})})
+    return sorted(out, key=lambda e: e["ts"])
+
+
+def restore() -> list[dict]:
+    """Write each of missing_events() with its own time."""
+    out = []
+    for e in missing_events():
+        e = dict(e, by="restore")
+        kind = e.pop("event")
+        if kind == "registered":
+            out.append(record_registered(**e))
+        elif kind == "queued":
+            out.append(record_queued(notes="restored: the first record was lost", **e))
+        else:
+            out.append((record_generated if kind == "generated" else record_validated)(**e))
+    return out
+
+
+# --------------------------------------------------------------------------
 # fingerprint — content-based, per this repo's currency doctrine
 # --------------------------------------------------------------------------
 
@@ -566,6 +670,8 @@ def build_status(target_filter: str | None = None) -> dict:
         "generatedAt": _now_iso(),
         "sourceFingerprint": fingerprint_file(REGISTRY_PATH),
         "throughputFingerprint": fingerprint_file(common.DEFAULT_THROUGHPUT_LOG),
+        "tornLines": {p.name: shared_append.torn_since(p)[0] if p.is_file() else 0
+                      for p in (REGISTRY_PATH, common.DEFAULT_THROUGHPUT_LOG)},
         "targetCount": len(states),
         "stateCounts": counts,
         "iterationsHistogram": hist,
@@ -583,6 +689,7 @@ def build_status(target_filter: str | None = None) -> dict:
 def print_status(st: dict, verbose: bool = False) -> None:
     print(f"=== ART REGISTRY STATUS ({st['generatedAt']}) ===")
     print(f"targets: {st['targetCount']}")
+    print("torn lines (each marks a lost record): " + ", ".join(f"{k}={v}" for k, v in st["tornLines"].items()))
     print("by state: " + " ".join(f"{k}={v}" for k, v in st["stateCounts"].items() if v))
     if st["iterationsHistogram"]:
         hist = ", ".join(f"{k}:{v}" for k, v in sorted(st["iterationsHistogram"].items()))
@@ -780,6 +887,9 @@ def main(argv=None) -> int:
     p.add_argument("--by", default="backfill")
     p.add_argument("--dry-run", action="store_true")
 
+    p = sub.add_parser("restore", help="write again the events that were lost (without --apply: count them)")
+    p.add_argument("--apply", action="store_true")
+
     p = sub.add_parser("render")
     p.add_argument("--out-html", type=Path, default=ART_STATUS_HTML)
     p.add_argument("--out-json", type=Path, default=ART_STATUS_JSON)
@@ -791,7 +901,7 @@ def main(argv=None) -> int:
 
     args = ap.parse_args(argv)
 
-    if args.cmd in ("status", "render", "backfill"):
+    if args.cmd in ("status", "render", "backfill", "restore"):
         # An absent state dir (a Mac, a wrong $ARTPIPE_STATE_DIR) must not read as an empty
         # registry: status would print "targets: 0" and backfill "manifests_scanned 0 MEASURED".
         common.state_dir.require(common.QUEUE_ROOT)
@@ -821,6 +931,14 @@ def main(argv=None) -> int:
             print(json.dumps(result, indent=2))
             if result["errors"]:
                 return 1
+        elif args.cmd == "restore":
+            evs = restore() if args.apply else missing_events()
+            for ev in evs:
+                print(json.dumps(ev, sort_keys=True))
+            kinds = ", ".join(f"{k} {sum(e['event'] == k for e in evs)}" for k in EVENT_TYPES
+                              if any(e["event"] == k for e in evs))
+            print(f"{len(evs)} lost event(s) {'written again' if args.apply else 'found, none written'}"
+                  + (f": {kinds}" if kinds else ""))
         elif args.cmd == "render":
             result = render(args.out_html, args.out_json)
             print(f"wrote {result['html']}")

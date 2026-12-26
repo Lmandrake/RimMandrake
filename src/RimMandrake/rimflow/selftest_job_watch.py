@@ -100,7 +100,7 @@ class Case(unittest.TestCase):
         self.told, self.started = [], []
         base = {"off": lambda: None, "here": lambda now: [], "far": lambda now: [], "art": lambda: ART, "away": lambda: AWAY,
                 "accounts": lambda: ({}, {"window_h": 24, "min_at_risk_pts": 5}), "queue": lambda: [],
-                "steps": lambda now: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
+                "steps": lambda now: [], "torn": lambda: [], "hands": lambda now: [], "tell": lambda text, now: self.told.append(text),
                 "start": lambda unit: self.started.append(unit)}
         return dict(base, **k)
 
@@ -210,6 +210,36 @@ def t_an_empty_art_queue_names_its_stopped_feeder(self):
         s2 = {}
         W.art_cases(dict(ART, **other), s2, NOW)
         self.assertEqual(W.art_cases(dict(ART, **other), s2, NOW + 9999), [], other)
+
+
+def t_a_lost_record_is_named(self):
+    reg, gone, fine = (os.path.join(self.d, x) for x in ("registry.jsonl", "gone.jsonl", "fine.jsonl"))
+
+    def add(path, text):
+        with open(path, "a") as fh:
+            fh.write(text)
+    add(reg, '{"a": 1}\n{"a": 2}\n')
+    add(fine, '{"a": 1}\n')
+    fx, quiet = self.fx(torn=lambda: [reg, gone, fine], art=lambda: dict(ART, feeder="active")), {}
+    self.assertEqual(W.tick(NOW, fx, self.d)["blind"], {}, "a file that is not there is no blind look")
+    self.assertEqual(self.told, [])
+    add(reg, 'tail of a longer one"}\n{"a": 3}\n')
+    for i in range(1, 4):
+        W.tick(NOW + 300 * i, fx, self.d)
+    self.assertEqual(len(self.told), 1, "one line for one loss")
+    self.assertIn("registry.jsonl holds 1 torn line", self.told[0])
+    self.assertIn("artreg.py restore --apply", self.told[0])
+    self.assertIn("shared_append.py drop-torn " + reg, self.told[0])
+    add(reg, 'x"}\ny"}\n')
+    W.tick(NOW + 1500, fx, self.d)
+    self.assertIn("holds 3 torn lines", self.told[1])
+    with open(reg, "w") as fh:
+        fh.write('{"a": 1}\n')
+    W.tick(NOW + 1800, fx, self.d)
+    self.assertEqual((len(self.told), W.torn_cases([reg], quiet, NOW)), (2, []), "a repaired file is no case")
+    add(fine, 'x"}\n')
+    W.tick(NOW + 2100, fx, self.d)
+    self.assertNotIn("restore", self.told[2], "only the registry can be restored by a program")
 
 
 def t_a_filled_queue_starts_the_clock_again(self):
@@ -559,6 +589,7 @@ def main():
               t_each_long_sleep_of_one_command_ends,
               t_an_unsure_sleep_is_never_ended,
               t_an_empty_art_queue_names_its_stopped_feeder,
+              t_a_lost_record_is_named,
               t_a_filled_queue_starts_the_clock_again,
               t_a_dead_art_daemon_starts_again,
               t_quota_near_its_reset_is_named,

@@ -70,6 +70,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "rimflow"))  # appended: shadows nothing
+sys.path.append(str(Path(__file__).resolve().parent))
+import shared_append  # noqa: E402
 import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY_MODEL_JOB_BY_INTENTION_NO_GARBAGE_TITLES)
 
 SCHEMA = 1
@@ -657,9 +659,7 @@ def poll(now: float | None = None) -> dict:
 
 def write(recs: dict, now: float) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    with open(DATA_DIR / "series.jsonl", "a") as fh:
-        for r in recs.values():
-            fh.write(json.dumps(r, sort_keys=True) + "\n")
+    shared_append.append(DATA_DIR / "series.jsonl", "".join(json.dumps(r, sort_keys=True) + "\n" for r in recs.values()))
     updated = iso(now)
     with (DATA_DIR / ".latest.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

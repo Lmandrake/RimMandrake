@@ -57,6 +57,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
@@ -139,8 +141,7 @@ def _lines(name):
 
 
 def _append(name, rec):
-    with open(os.path.join(_sdir(), name), "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, sort_keys=True, ensure_ascii=False) + "\n")
+    shared_append.append(os.path.join(_sdir(), name), json.dumps(rec, sort_keys=True, ensure_ascii=False) + "\n")
 
 
 def read_acts():

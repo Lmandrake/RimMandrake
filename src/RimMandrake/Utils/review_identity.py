@@ -39,6 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import close_evidence as ce  # noqa: E402
+import shared_append  # noqa: E402
 
 RECEIPTS_ENV = "RM_CONSULT_RECEIPTS"
 #: whoami() seat sources that name a seat the process itself read
@@ -71,13 +72,7 @@ def write_receipt(job, model, answered, files, rc=None, key=None):
     rec = json.loads(json.dumps(rec, default=str))
     rec["mac"] = _mac(rec, key)
     p = receipts_path()
-    p.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(p), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-    try:
-        os.write(fd, (json.dumps(rec, sort_keys=True) + "\n").encode("utf-8"))
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    shared_append.append(p, json.dumps(rec, sort_keys=True) + "\n", sync=True)
     return rec
 
 

@@ -44,6 +44,9 @@ LOCAL = os.path.expanduser("~/.local/state/rimmandrake/job_watch")      # per ma
 FAMILY = "job_watch"
 FEEDER, DAEMON = "rm-artpipe-idle-fill.timer", "rm-artpiped.service"
 AWAY = "rm-art-away.service"                      # Guardian's part of the drawing (artpipe/awaydraw.py)
+SHARED = ("artpipe/registry.jsonl", "artpipe/throughput.jsonl", "artpipe/collected.jsonl", "metronome/shadow/beats.jsonl",
+          "dispatcher/journal.jsonl", "dispatcher/handoffs.jsonl", "dispatcher/run_end_classes.jsonl", "said/spool.jsonl",
+          "conductor/records.jsonl", "wrapup/runs.jsonl", "cards/cards.jsonl", "ops_watch/told.jsonl")     # several programs append to each
 BEHIND = 60              # danger: a slow hour on Guardian is named; it draws at least one picture of each four when it draws
 
 # Each number names waste; it ends no work except the one sleep of a command (page, LIMITS).
@@ -322,6 +325,27 @@ def art_cases(f, seen, now):
     return out
 
 
+def torn_cases(paths, seen, now):
+    """A torn line in a file that several programs append to: a record was covered by another one, and is lost."""
+    import shared_append
+    out = []
+    for p in paths:
+        if not os.path.exists(p):
+            continue
+        name = os.path.relpath(p, DATA) if p.startswith(DATA) else os.path.basename(p)
+        was = seen.get("torn " + name) or {"at": 0, "n": 0, "since": 0}
+        new, at, start = shared_append.torn_since(p, was["at"])
+        n = new + (was["n"] if start else 0)
+        seen["torn " + name] = is_ = {"at": at, "n": n, "since": now if n > was["n"] else was["since"]}
+        if n:
+            restore = "python3 src/RimMandrake/Utils/artpipe/artreg.py restore --apply; then " if name.endswith("registry.jsonl") else ""
+            out.append({"kind": "TORN RECORDS", "run": name, "key": "TORN RECORDS %s %d" % (name, is_["since"]), "since": is_["since"],
+                        "act": "TOLD", "text": "%s holds %d torn line%s: each marks a lost record. Find the program that writes it without "
+                        "shared_append.py. Repair: %spython3 src/RimMandrake/Utils/shared_append.py drop-torn %s" % (
+                            name, n, "s" if n > 1 else "", restore, p)})
+    return out
+
+
 def behind(log):
     """How many pictures were drawn on Archmagi since the last one from Guardian, in the end of the daemon's record."""
     with open(log, "rb") as fh:
@@ -517,7 +541,7 @@ def real_fx(runner=subprocess.run, act=True):
         import detached_helper as DH
         DH.conductor_line(text, now, head="NEEDS CONDUCTOR")      # the tag that run_end_wake.py wakes the window on
     return {"off": off, "here": lambda now: runs_here(now, act, runner), "far": far, "art": art, "away": away, "accounts": accounts, "queue": queue,
-            "steps": steps, "hands": hands, "tell": tell, "start": start}
+            "steps": steps, "torn": lambda: [os.path.join(DATA, p) for p in SHARED], "hands": hands, "tell": tell, "start": start}
 
 
 # ------------------------------------------------------------------------------------------------- the record and tick
@@ -598,6 +622,7 @@ def tick(now, fx, root=ROOT, dry=False):
     look("the accounts", lambda: account_cases(*fx["accounts"](), now))
     look("the game queue", lambda: queue_cases(fx["queue"](), now))
     look("the next steps", lambda: fx["steps"](now))
+    look("the shared records", lambda: torn_cases(fx["torn"](), seen, now))
     known, new, book = {c["key"] for c in cases(root)}, [], os.path.join(root, "cases.jsonl")
     for c in found:
         if c["key"] in known or known.add(c["key"]):

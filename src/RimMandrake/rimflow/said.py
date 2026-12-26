@@ -36,6 +36,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 if HERE not in sys.path:
     sys.path.append(HERE)
 DEFAULT_REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -124,13 +126,7 @@ def age(s, now=None):
 def _append(path, evs):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     data = "".join(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n" for e in evs).encode("utf-8")
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        os.write(fd, data)
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    shared_append.append(path, data, sync=True)
 
 
 def _parse(text):
@@ -267,33 +263,24 @@ def _push_lock():
 
 
 def _prune(landed_eids):
-    """Remove from the spool each line origin/main holds (rewritten in place under the lock: the inode stays)."""
-    path = spool_path()
+    """Remove from the spool each line origin/main holds. A line that a hook adds meanwhile stays (shared_append.rewrite)."""
+    dropped = []
+
+    def change(old):
+        keep = []
+        for ln in old.splitlines(keepends=True):
+            try:
+                e = json.loads(ln)
+            except ValueError:
+                keep.append(ln)             # a torn line is never dropped by the pruner
+                continue
+            (dropped if isinstance(e, dict) and e.get("eid") in landed_eids else keep).append(ln)
+        return b"".join(keep)
     try:
-        fd = os.open(path, os.O_RDWR)
+        shared_append.rewrite(spool_path(), change)
     except FileNotFoundError:
         return 0
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        with os.fdopen(os.dup(fd), "r+", encoding="utf-8", newline="\n") as f:
-            lines = f.readlines()
-            keep = []
-            for ln in lines:
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    keep.append(ln)         # a torn line is never dropped by the pruner
-                    continue
-                if not (isinstance(e, dict) and e.get("eid") in landed_eids):
-                    keep.append(ln)
-            f.seek(0)
-            f.write("".join(keep))
-            f.truncate()
-            f.flush()
-            os.fsync(f.fileno())
-        return len(lines) - len(keep)
-    finally:
-        os.close(fd)
+    return len(dropped)
 
 
 def land(wait=True):

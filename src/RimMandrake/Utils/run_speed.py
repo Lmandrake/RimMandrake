@@ -73,6 +73,7 @@ COMPARISONS = (
 CMP_NAMES = tuple(c[0] for c in COMPARISONS)
 
 ARCHMAGI = "mandrake@archmagi-wsl"      # the route to the Conductor's machine (CLAUDE.md of the repo; no Conductor log here)
+APPEND = "~/rm/dispatch/src/RimMandrake/Utils/shared_append.py"     # a plain `cat >>` can cover another program's line there
 SSH_TIMEOUT_S = 30                      # danger: a hung ssh holds a run's return; longest measured 0.3 s (2026-12-11), 100x
 
 
@@ -412,7 +413,7 @@ def tell(text, now=None, log_path=None, runner=subprocess.run):
             import conductor_log_guard
             conductor_log_guard.refuse_if_test(D.REAL_LOG)
         r = runner(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", ARCHMAGI,
-                    "cat >> %s" % D.REAL_LOG], input=line, capture_output=True, text=True, timeout=SSH_TIMEOUT_S)
+                    "python3 %s add %s" % (APPEND, D.REAL_LOG)], input=line, capture_output=True, text=True, timeout=SSH_TIMEOUT_S)
     except (OSError, subprocess.SubprocessError) as e:
         return False, "NOT TOLD: ssh to %s failed: %s" % (ARCHMAGI, e)
     if r.returncode:

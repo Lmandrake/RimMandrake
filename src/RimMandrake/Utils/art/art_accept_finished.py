@@ -35,6 +35,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import artledger as A            # noqa: E402
+sys.path.append(str(HERE.parent))
+import shared_append             # noqa: E402
 import bulk_accept_renders as BA  # noqa: E402
 
 REPO = BA.REPO
@@ -136,8 +138,7 @@ def main():
         rec = {"job_id": r["job"], "dest": d, "sha256": BA.sha_of(REPO / d), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "clone": str(REPO), "host": socket.gethostname(), "via": "art_accept_finished.py",
                "accepted_for_now": True, "owner_said": OWNER_SAID, "relayed_by": "FOUNDRY coordinator"}
-        with (ART / "collected.jsonl").open("a") as fh:
-            fh.write(json.dumps(rec) + "\n")
+        shared_append.append(ART / "collected.jsonl", json.dumps(rec) + "\n")
 
     if a.apply:
         done = set(log["installed"]) | set(log["already"])

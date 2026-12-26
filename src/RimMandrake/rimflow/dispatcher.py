@@ -92,6 +92,8 @@ if os.path.dirname(HERE) not in sys.path:
 from contracts import blind_core as BC, compat as CC, jsonl as CJ  # noqa: E402
 import session_match as SM  # noqa: E402
 import doorbell  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 import role_launch as RL  # noqa: E402
 import act_record as AR  # noqa: E402  (the record a role run owes, read at its end)
 import role_clones  # noqa: E402
@@ -308,8 +310,7 @@ def load_state(root):
 
 def journal(root, rec):
     os.makedirs(root, exist_ok=True)
-    with open(os.path.join(root, "journal.jsonl"), "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, sort_keys=True) + "\n")
+    shared_append.append(os.path.join(root, "journal.jsonl"), json.dumps(rec, sort_keys=True) + "\n")
 
 
 # ---------------------------------------------------------------- observation (tests replace these)
@@ -1692,8 +1693,7 @@ def conductor_log(sch, a, now):
     rec = _shadow_escalation(a, "DISPATCHER ESCALATION (%s): %s  RAISE FIRST: %s" % (a.get("kind"), why, rf), now)
     if not HR.old_line_owed(rec):      # a live writer whose record a program takes (design.md §7 step 3)
         return "hand-off record %s to %s; no conductor log line" % (rec["key"], rec["to"])
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(line)
+    conductor_log_guard.append(path, line)
     return "conductor log appended: %s" % path
 
 

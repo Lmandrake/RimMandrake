@@ -40,6 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import state_dir  # noqa: E402 — the one resolver; see its docstring
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import shared_append  # noqa: E402
 import image_skills  # noqa: E402  (the image skills live in MandrakeWorkflows)
 
 # this file -> artpipe -> Utils -> RimMandrake -> src -> repo root.
@@ -541,16 +542,8 @@ def atomic_write_json(path: Path, obj: dict) -> None:
 
 
 def append_jsonl(path: Path, obj: dict) -> None:
-    """Append one JSON line. One os.write syscall is one atomic append on
-    POSIX for a line well under PIPE_BUF, which is what keeps two daemon
-    processes from interleaving mid-line into throughput.jsonl."""
-    line = (json.dumps(obj, sort_keys=True, default=str) + "\n").encode()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-    try:
-        os.write(fd, line)
-    finally:
-        os.close(fd)
+    """Append one JSON line, safe beside every other writer and reader of the file (shared_append.py)."""
+    shared_append.append(path, json.dumps(obj, sort_keys=True, default=str) + "\n")
 
 
 def id_taken(job_id: str, *dirs: Path) -> Path | None:

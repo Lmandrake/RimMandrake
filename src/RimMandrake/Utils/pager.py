@@ -36,6 +36,8 @@ import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(HERE)
+import shared_append  # noqa: E402
 TOP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
@@ -279,11 +281,7 @@ def pushover_verdict(status, body, err):
 # ---------------------------------------------------------------- the record
 
 def _append(path, line):
-    d = os.path.dirname(path)
-    if d:
-        os.makedirs(d, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(line)
+    shared_append.append(path, line)
 
 
 def log_event(rec):

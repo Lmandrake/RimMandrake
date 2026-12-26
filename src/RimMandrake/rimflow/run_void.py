@@ -41,6 +41,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 import form_fault as FF  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 
 ALARM_ID = "OPS_MATURATION_SYSTEM_FAULT_LOOP"
 SYSTEM_FAULT_LIMIT = 3
@@ -119,8 +121,7 @@ def _append(rec, p=None):
     rec["id"] = "void-%s" % hashlib.sha1(json.dumps(rec, sort_keys=True).encode()).hexdigest()[:12]
     p = p or path()
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, sort_keys=True) + "\n")
+    shared_append.append(p, json.dumps(rec, sort_keys=True) + "\n")
     return rec
 
 

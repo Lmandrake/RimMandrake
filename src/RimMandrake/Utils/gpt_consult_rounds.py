@@ -26,6 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import shared_append  # noqa: E402
 
 ROUNDS_ENV = "RM_CONSULT_ROUNDS"
 UNTAGGED = "(untagged)"
@@ -57,12 +58,7 @@ def write_yield(round_name, findings, strong=None, weak=None, repeated=None, not
     if note:
         rec["note"] = str(note)
     p = Path(path) if path else rounds_path()
-    p.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(p), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-    try:
-        os.write(fd, (json.dumps(rec, sort_keys=True) + "\n").encode("utf-8"))
-    finally:
-        os.close(fd)
+    shared_append.append(p, json.dumps(rec, sort_keys=True) + "\n")
     return rec
 
 

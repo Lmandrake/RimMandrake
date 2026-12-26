@@ -8,8 +8,9 @@ no re-run. Review Z (D:/ClaudeWork/rimmandrake/review_v3_Z/answer.md) hardened i
 
 Where: one JSONL per UTC day, `<agent storage>/rimmandrake/evidence/YYYY-MM-DD.jsonl`. The root comes from
 `python3 ~/dev/Lodestar/bin/lib/agent_storage.py rimmandrake` (never hard-wired); `RM_CLOSE_EVIDENCE_DIR` overrides it
-(selftests). Append-only: a line is never rewritten. Appends hold an flock on `<day>.jsonl.lock`: on D: (drvfs)
-O_APPEND alone is NOT atomic -- 24 concurrent writers kept 41 of 960 lines (review Z F1).
+(selftests). Append-only: a line is never rewritten. Appends hold an flock on `<day>.jsonl.lock` for the sealed
+chain, and shared_append.py writes the line: on D: (drvfs) O_APPEND is NOT atomic -- 24 concurrent writers kept 41 of 960
+lines (review Z F1) -- and a lock alone still loses lines while another program reads the file.
 
 A line (v4): {v, ts, tool, clone, sha, dirty, dirty_n, dirty_paths, start, paths, covers, result, item, seat, who,
               origin, live_only, variant, detail, mac}
@@ -112,6 +113,9 @@ import socket
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import shared_append  # noqa: E402
 
 V = 4                          # v4: origin.tree (review AB2); v3 and older lines are never evidence
 RESULTS = ("PASS", "FAIL", "UNMEASURED")
@@ -524,22 +528,12 @@ def build_record(tool, result, paths, clone=None, detail=None, item=None, now=No
 
 
 def _append(path: Path, data: bytes) -> None:
-    """Append under an exclusive flock on `<file>.lock` (drvfs O_APPEND is not atomic across processes -- F1);
-    a short write is retried until the whole line is down."""
+    """Append under an exclusive flock on `<file>.lock`, which readers share; shared_append puts the line at the real end."""
     import fcntl
     lfd = os.open(str(path) + ".lock", os.O_WRONLY | os.O_CREAT, 0o644)
     try:
         fcntl.flock(lfd, fcntl.LOCK_EX)
-        fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-        try:
-            view = memoryview(data)
-            while view:
-                n = os.write(fd, view)
-                if n <= 0:
-                    raise OSError("short write (%d of %d bytes left)" % (n, len(view)))
-                view = view[n:]
-        finally:
-            os.close(fd)
+        shared_append.append(path, data)
     finally:
         try:
             fcntl.flock(lfd, fcntl.LOCK_UN)
@@ -771,7 +765,7 @@ def _append_chained(path: Path, rec: dict, key: bytes) -> dict:
     lfd = os.open(str(path) + ".lock", os.O_WRONLY | os.O_CREAT, 0o644)
     try:
         fcntl.flock(lfd, fcntl.LOCK_EX)
-        content = path.read_bytes() if path.is_file() else b""
+        content = shared_append.read(path) if path.is_file() else b""
         lines = _split_lines(content)
         hp = _head_path(path)
         head_raw = hp.read_bytes() if hp.is_file() else None
@@ -785,16 +779,7 @@ def _append_chained(path: Path, rec: dict, key: bytes) -> dict:
         rec["prev"] = _line_hash(lines[-1]) if lines else ""
         rec = seal(rec, key)
         data = lead + (json.dumps(rec, sort_keys=True, default=str) + "\n").encode("utf-8")
-        fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-        try:
-            view = memoryview(data)
-            while view:
-                n = os.write(fd, view)
-                if n <= 0:
-                    raise OSError("short write (%d of %d bytes left)" % (n, len(view)))
-                view = view[n:]
-        finally:
-            os.close(fd)
+        shared_append.append(path, data)
         h = _parse_head(day, head_raw, key)
         start = h["start"] if isinstance(h, dict) else len(content) + len(lead)
         _write_head(path, day, len(content) + len(data), _line_hash(data[len(lead):]), broken, start, key)
@@ -870,7 +855,7 @@ def _read_locked_raw(f: Path) -> tuple:
         lfd = os.open(lock, os.O_RDONLY)
     try:
         fcntl.flock(lfd, fcntl.LOCK_SH)
-        lines = _split_lines(f.read_bytes())
+        lines = _split_lines(shared_append.read(f))
         hp = _head_path(f)
         return lines, (hp.read_bytes() if hp.is_file() else None)
     finally:

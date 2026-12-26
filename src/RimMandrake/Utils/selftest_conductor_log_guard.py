@@ -214,5 +214,18 @@ check("the real log holds no fixture line, or is masked and the committed receip
 real = json.loads(CR.RECEIPT.read_text(encoding="utf-8"))
 check("committed receipt: the 18 lines gen 1 counted", real["removed_count"] == 18, real["removed_count"])
 
+NEW = TMP / "log_of_the_conductor.md"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rimflow"))
+import conductor_log_guard as CLG  # noqa: E402
+CLG.append(str(NEW), "- one\n")
+CLG.append(str(NEW), "- two\n")
+check("append: both lines are there", NEW.read_text() == "- one\n- two\n")
+try:
+    CLG.append(str(TMP / "no_such_folder" / "log.md"), "- lost\n")
+    raised = False
+except OSError:
+    raised = True
+check("append: a folder that is not there raises and is not made", raised and not (TMP / "no_such_folder").exists())
+
 print("conductor_log_guard: " + ("FAIL %d" % len(FAILS) if FAILS else "ok"))
 sys.exit(1 if FAILS else 0)

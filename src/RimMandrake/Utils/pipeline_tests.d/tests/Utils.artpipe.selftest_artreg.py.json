@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/Utils/artpipe/selftest_artreg.py",
+  "seconds": 2
+}

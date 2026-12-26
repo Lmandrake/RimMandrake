@@ -40,6 +40,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ROUTES = os.path.join(HERE, "handoff_routes.json")
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 LIVE_JOURNAL = "/mnt/d/ClaudeWork/rimmandrake/dispatcher/handoffs.jsonl"
 ENV_JOURNAL = "RM_HANDOFF_JOURNAL"
 WRITERS_FILE = "handoff_writers.json"      # beside the journal: each writer's switch since the table's start state
@@ -378,10 +380,7 @@ def state(events):
 
 
 def _append(path, ev):
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(ev, sort_keys=True, ensure_ascii=False) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    shared_append.append(path, json.dumps(ev, sort_keys=True, ensure_ascii=False) + "\n", sync=True)
 
 
 def write(raw, path=None, table=None, now=None, state_of=ledger_state, conductor_log=None, *, once_per_run=False):
@@ -642,10 +641,9 @@ def bridge_line(rec, path=None):
     import conductor_log_guard
     path = path or os.environ.get("RM_CONDUCTOR_LOG") or conductor_log_guard.LIVE
     conductor_log_guard.refuse_if_test(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (handoff %s): %s %s: %s | %s | evidence %s\n" % (
-            rec["at"], rec["writer"], rec["ticket"] if rec["ticket"] != "none" else rec.get("about"), rec["kind"],
-            rec["reason"], rec.get("next_act"), rec.get("evidence") or "-"))
+    conductor_log_guard.append(path, "\n%s — NEEDS CONDUCTOR (handoff %s): %s %s: %s | %s | evidence %s\n" % (
+        rec["at"], rec["writer"], rec["ticket"] if rec["ticket"] != "none" else rec.get("about"), rec["kind"],
+        rec["reason"], rec.get("next_act"), rec.get("evidence") or "-"))
     return path
 
 

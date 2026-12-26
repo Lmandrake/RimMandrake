@@ -680,9 +680,8 @@ def read_gemini_spend(throughput_log: Path) -> tuple[float, int]:
     `record` field at all, from before intent records existed) counts.
 
     A `skipped` line is one that failed to parse as JSON at all — a
-    torn/partial write (a crash mid-append; `common.append_jsonl`'s single
-    `os.write` makes this rare but not impossible on a stale-read
-    filesystem). Skipping it silently used to make a torn row read as a
+    torn/partial write (a crash mid-append, or a program that writes the
+    file without `common.append_jsonl`; `shared_append.py drop-torn` repairs it). Skipping it silently used to make a torn row read as a
     HIGHER effective budget than reality (its cost, if any, is invisible)
     — the caller (`GeminiBudget`) treats a nonzero skip count as a reason
     to refuse further gemini admission until a human looks, rather than

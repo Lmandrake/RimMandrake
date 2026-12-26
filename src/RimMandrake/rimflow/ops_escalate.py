@@ -54,10 +54,7 @@ def record(why, seat, env=None, incident=None, p=None, now=None):
            "incident": (incident or "").strip() or None}
     p = p or path()
     IN.guard(p)
-    with open(p, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    IN.shared_append.append(p, json.dumps(row, sort_keys=True) + "\n", sync=True)
     return row
 
 

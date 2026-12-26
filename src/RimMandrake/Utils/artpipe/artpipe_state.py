@@ -58,6 +58,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import state_dir  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import shared_append  # noqa: E402
 
 STAGE_RANK = {"pending": 0, "active": 1, "done": 2, "failed": 2}
 UNION_JSONL = ("registry.jsonl", "throughput.jsonl")
@@ -259,8 +261,7 @@ def collect_one(root: Path, repo: Path, job_id: str, dest_rel: str, dry_run: boo
     rec = {"job_id": job_id, "dest": dest_rel, "sha256": _sha256(dest),
            "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "clone": str(repo),
            "host": socket.gethostname()}
-    with (root / "collected.jsonl").open("a") as fh:
-        fh.write(json.dumps(rec) + "\n")
+    shared_append.append(root / "collected.jsonl", json.dumps(rec) + "\n")
     return dest
 
 
@@ -510,8 +511,7 @@ def migrate(src: Path, dst: Path, dry: bool, screen: Screen | None = None, retir
             if new:
                 stats[f.name] = len(new)
                 if not dry:
-                    with t.open("a") as fh:
-                        fh.writelines(ln + "\n" for ln in new)
+                    shared_append.append(t, "".join(ln + "\n" for ln in new))
         elif f.name.endswith(".lock"):
             continue
         elif f.name.startswith("daemon_run_") or f.name.startswith("art_status."):

@@ -242,7 +242,7 @@ def t_end_to_end_real_cli_closes_a_spawned_alarm_and_reads_a_sweep_ring():
 
     shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=_no_live_settings)
     os.makedirs(os.path.join(tree, "Utils"))
-    for f in ("rmpaths.py", "bridge_holder.py", "time_budget.py"):
+    for f in ("rmpaths.py", "bridge_holder.py", "time_budget.py", "shared_append.py"):
         shutil.copy(os.path.join(UTILS, f), os.path.join(tree, "Utils"))
     env = {k: v for k, v in os.environ.items()
            if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX", "RM_ROLE_UNIT") and not k.startswith("GIT_")}

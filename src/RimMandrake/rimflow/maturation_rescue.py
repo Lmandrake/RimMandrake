@@ -625,8 +625,7 @@ def write_log(line, fx=None):
                                       "text": "RESCUE PROPOSED: %s %s" % (m.group(2), m.group(3))}, now=m.group(1))
         if not HR.old_line_owed(rec):
             return "logged"           # the record carries it: a live writer whose record a program takes (§7 step 3)
-        with open(p, "a", encoding="utf-8") as f:
-            f.write("\n" + line)
+        conductor_log_guard.append(p, "\n" + line)
         return "logged"
     except (OSError, ValueError, KeyError, TypeError) as e:
         return "conductor log failed: %s" % e

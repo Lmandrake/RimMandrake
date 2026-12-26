@@ -64,6 +64,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+import shared_append  # noqa: E402
 REPO = HERE.parents[2]
 TABLE = HERE / "systemd" / "metronome_phases.json"
 ORDER = ("sense", "remember", "raise", "ring", "dispatch", "chores")
@@ -106,11 +108,7 @@ def read_json(path, default=None):
 
 
 def append_line(path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, sort_keys=True) + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    shared_append.append(path, json.dumps(obj, sort_keys=True) + "\n", sync=True)
 
 
 class Lock:

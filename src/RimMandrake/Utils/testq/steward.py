@@ -717,9 +717,7 @@ def conductor_raise(why, first, now):
         if RIMFLOW_DIR not in sys.path:
             sys.path.insert(0, RIMFLOW_DIR)
         import conductor_log_guard
-        conductor_log_guard.refuse_if_test(p)
-        with open(p, "a", encoding="utf-8") as f:
-            f.write("\n%s — STEWARD ESCALATION: %s\n  RAISE FIRST: %s\n" % (iso(now), why, first))
+        conductor_log_guard.append(p, "\n%s — STEWARD ESCALATION: %s\n  RAISE FIRST: %s\n" % (iso(now), why, first))
         return "logged"
     except (OSError, ValueError, KeyError, TypeError) as e:
         return "conductor log failed: %s" % e

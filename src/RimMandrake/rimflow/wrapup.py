@@ -65,6 +65,7 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 if UTILS not in sys.path:
     sys.path.insert(0, UTILS)
 import game_instance  # noqa: E402
+import shared_append  # noqa: E402
 
 DEFAULT_DIR = "/mnt/d/ClaudeWork/rimmandrake/wrapup"
 GIT_TIMEOUT_S = 30
@@ -156,8 +157,7 @@ def _read_json(path):
 
 def _append(path, row):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
+    shared_append.append(path, json.dumps(row, sort_keys=True) + "\n")
 
 
 def safe_key(s):

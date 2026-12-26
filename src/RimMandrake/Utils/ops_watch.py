@@ -5631,8 +5631,7 @@ def tell_conductor(path, line, aid, now, log, cur=None):
                                   "about": "run:ops_watch", "kind": kind, "outcome": "alarm", "reason": "-",
                                   "evidence": aid or "ops_watch", "text": first}, now=now)
         if HR.old_line_owed(rec):     # a live writer whose record a program takes writes no line (§7 step 3)
-            with open(path, "a", encoding="utf-8") as f:
-                f.write("\n" + line)
+            conductor_guard().append(path, "\n" + line)
         return True
     except OSError as e:
         log.append({"ts": iso(now), "event": "conductor_log_failed", "aid": aid, "error": str(e)})

@@ -35,6 +35,7 @@ from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import shared_append  # noqa: E402
 import account_end as AE  # noqa: E402  the account-end numbers have one definition
 sys.path.insert(1, str(HERE.parent / "rimflow"))
 import game_names as GN  # noqa: E402  the one map of machine names
@@ -3444,8 +3445,7 @@ def legacy_view(plan, f) -> dict:
 def log(rec: dict) -> None:
     d = plan_dir()
     d.mkdir(parents=True, exist_ok=True)
-    with open(d / "log.jsonl", "a") as fh:
-        fh.write(json.dumps({"at": iso(time.time()), **rec}, sort_keys=True) + "\n")
+    shared_append.append(d / "log.jsonl", json.dumps({"at": iso(time.time()), **rec}, sort_keys=True) + "\n")
 
 
 def publish_state(plan, f, d) -> dict:

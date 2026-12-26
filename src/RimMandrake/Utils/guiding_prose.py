@@ -40,6 +40,7 @@ import job_title as JT  # noqa: E402  the one title door (RIMMANDRAKE_NAME_EVERY
 from concurrent.futures import ThreadPoolExecutor
 
 from rule_prose import is_rule_prose
+import shared_append
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -610,8 +611,7 @@ def record(door, res, env=None, **more):
            "unit": env.get("RM_ROLE_UNIT") or None, "files": res["files"], "sentences": res["sentences"],
            "faults": res["faults"], "shown": res["shown"], "reader": res["reader"]}
     row.update(more)
-    with open(os.path.join(data_dir(), "runs.jsonl"), "a", encoding="utf-8") as f:
-        f.write(json.dumps(row) + "\n")
+    shared_append.append(os.path.join(data_dir(), "runs.jsonl"), json.dumps(row) + "\n")
     return row
 
 
@@ -716,8 +716,7 @@ def before_launch(brief, item=None, env=None):
                     return res, ""
         except FileNotFoundError:
             pass
-        with open(_returned_path(), "a", encoding="utf-8") as f:
-            f.write(key + "\n")
+        shared_append.append(_returned_path(), key + "\n")
         record("launch-returned", res, env=env, item=item)
         return res, render(dict(res, door="returned"))
     except Exception:  # noqa: BLE001  a broken check before the start stops nothing; the check after says so
@@ -732,8 +731,7 @@ def after_launch(brief, item=None, res=None):
     try:
         res = res or check_brief(brief)
         row = record("launch", res, item=item)
-        with open(_sent_path(), "a", encoding="utf-8") as f:
-            f.write("".join(_key(s) + "\n" for s in sentences(brief)))
+        shared_append.append(_sent_path(), "".join(_key(s) + "\n" for s in sentences(brief)))
         return render(res, row["principal"])
     except Exception as e:  # noqa: BLE001  the run has started: a broken check says so and stops nothing
         return "GUIDING PROSE: UNMEASURED, the check did not run (%s: %s). The run has started." % (type(e).__name__, str(e)[:240])  # cut-ok: terminal display

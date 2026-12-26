@@ -31,6 +31,9 @@ import sys
 import threading
 import time
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import shared_append  # noqa: E402
+
 LOG_ENV = "PUBLISH_TIMING_LOG"
 LOG_REL = os.path.join("logs", "rimmandrake", "publish_door.jsonl")
 STORAGE_HELPER = os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")
@@ -122,9 +125,7 @@ def log_path(top):
 
 
 def _append(path, line):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:       # one write of one line under PIPE_BUF-free append: whole lines
-        f.write(line)
+    shared_append.append(path, line)
 
 
 def finish(rec, result):

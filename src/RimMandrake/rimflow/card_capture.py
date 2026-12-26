@@ -39,6 +39,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 EVENTS = os.path.join(REPO, "infrastructure", "state", "ledger", "events")
 AGENT_STORAGE = os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")
@@ -179,9 +181,7 @@ def save(cards, path=None):
     new = [c for c in cards if c.get("key") not in have]
     if new:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            for c in new:
-                f.write(json.dumps(c, ensure_ascii=False) + "\n")
+        shared_append.append(path, "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in new))
     return len(new)
 
 

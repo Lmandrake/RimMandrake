@@ -3804,8 +3804,7 @@ def conductor_line(text, now, path=None, head="DETACHED RUN ENDED", owed=True, r
         owed = owed and (rec is None or HR.old_line_owed(rec))
     if not owed:
         return path
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — %s: %s\n" % (iso(now), head, text))
+    conductor_log_guard.append(path, "\n%s — %s: %s\n" % (iso(now), head, text))
     return path
 
 

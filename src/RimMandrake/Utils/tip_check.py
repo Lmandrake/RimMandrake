@@ -381,9 +381,7 @@ def start_rescue(top, root, test, item, pointer, first, run=None, log_path=None,
     try:
         import conductor_log_guard as CLG
         path = log_path or os.environ.get("RM_CONDUCTOR_LOG") or CLG.LIVE
-        CLG.refuse_if_test(path)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write("\n" + line + "\n")
+        CLG.append(path, "\n" + line + "\n")
     except OSError as e:
         say("tip_check: the rescue line could not be written: %s" % e)
     say("tip_check: RESCUE %s: %s" % (item, did))

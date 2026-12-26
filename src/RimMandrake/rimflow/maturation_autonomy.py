@@ -4114,8 +4114,8 @@ def post_cards(rows, st, now, fx=None):
             elif write:
                 write(text)
             else:
-                with open(conductor_log(), "a", encoding="utf-8") as f:
-                    f.write(text)
+                import conductor_log_guard
+                conductor_log_guard.append(conductor_log(), text)
             posted[key] = now
             out.append(row["mod"])
         except OSError as e:

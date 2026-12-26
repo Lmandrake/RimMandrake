@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_shared_append.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-12-25-shared-append/boundary.md"
+  ]
+}

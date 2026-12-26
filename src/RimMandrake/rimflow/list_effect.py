@@ -747,8 +747,7 @@ def conductor_need(text, now, path=None, source="list_effect"):
             and os.environ.get("RM_DISPATCHER_STATE", doorbell.DEFAULT_STATE) != doorbell.DEFAULT_STATE):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     conductor_log_guard.refuse_if_test(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (%s): %s\n" % (DH.iso(now), source, text))
+    conductor_log_guard.append(path, "\n%s — NEEDS CONDUCTOR (%s): %s\n" % (DH.iso(now), source, text))
     return path
 
 

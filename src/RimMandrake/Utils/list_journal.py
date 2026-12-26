@@ -29,6 +29,9 @@ import tempfile
 import time
 import xml.etree.ElementTree as ET
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import shared_append  # noqa: E402
+
 DIR_ENV = "RM_LIST_JOURNAL_DIR"
 TAIL_BYTES = 1 << 20        # the last rows are all a reader needs; a journal grows by one short row per write or launch
 COPY_GLOB = ("**/ModsConfig*.xml",)
@@ -78,9 +81,7 @@ def _test_list(config):
 
 def _append(game, row):
     path = journal_path(game)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
+    shared_append.append(path, json.dumps(row, sort_keys=True) + "\n")
 
 
 def record(config, game, act, tier=None, by=None):

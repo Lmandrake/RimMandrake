@@ -29,6 +29,7 @@ RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
 for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import shared_append  # noqa: E402
 import truestore_page as TP  # noqa: E402
 
 SUBJECTS = os.path.join(HERE, "truestore_subjects.json")
@@ -202,8 +203,7 @@ def keep_answer(unit, item, brief, text, state=None, pages=None):
     row = dict({"at": _stamp(_now()), "unit": unit, "item": item}, **read_answer(pages, text))
     folder = os.path.join(state or _state_dir(), "truestore")
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "answers.jsonl"), "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    shared_append.append(os.path.join(folder, "answers.jsonl"), json.dumps(row, ensure_ascii=False) + "\n")
     return row
 
 
@@ -435,9 +435,7 @@ def daily(root, out_dir, log_path, now=None, force=False):
         lines.append("THE TRUESTORE'S OLD NAME: COULD NOT LOOK: %s." % " ".join(str(e).split()))
     if lines:
         import conductor_log_guard
-        conductor_log_guard.refuse_if_test(log_path)
-        with open(log_path, "a", encoding="utf-8") as fh:
-            fh.write("".join("\n%s — %s\n" % (_stamp(now), line) for line in lines))
+        conductor_log_guard.append(log_path, "".join("\n%s — %s\n" % (_stamp(now), line) for line in lines))
     os.makedirs(out_dir, exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"day": day, "at": _stamp(now), "root": root, "pages": pages, "old_name": old}, fh, indent=1)

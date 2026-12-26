@@ -134,6 +134,10 @@ By tool family: Git, publish and clones · GPT, Codex and image tools · Windows
   - Report any other unreadable process as UNMEASURED.
   - systemd 259 user scopes honour `RuntimeMaxSec`: TERM at the bound, then KILL `TimeoutStopSec` later. A
     TERM-ignoring child bounded at 5 s died at 35.4 s.
+- ⚠️ **An append on `/mnt/d` can cover another program's record, and a lock does not stop it.** The kernel writes at the size it
+  keeps for the file, and a program that only reads the file can set that size back. Measured 2026-12-25: 8 writers lost 909 of 1200
+  records with no lock, and 2 to 15 of 1200 under an flock with two readers. Append with `shared_append.append` (0 lost);
+  from a shell or over ssh: `shared_append.py add <file>`. Page: `design/specs/2026-12-25-shared-append/boundary.md`.
 - ⚠️ **WSL drvfs (`/mnt/d`) is the wrong place for watched or hot state.**
   - TLC `-metadir` under `/mnt/d` pushed a liveness run past 480 s, against 15 s on a local tmp dir (`run_tlc.py`
     uses `tempfile.mkdtemp`). Keep it on a local tmp dir.

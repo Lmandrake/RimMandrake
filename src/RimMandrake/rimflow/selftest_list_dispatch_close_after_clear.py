@@ -282,7 +282,7 @@ def t_end_to_end_cli_close_after_kept_and_clear():
 
     shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=_no_live_settings)
     os.makedirs(os.path.join(tree, "Utils"))
-    for f in ("rmpaths.py", "bridge_holder.py", "time_budget.py"):
+    for f in ("rmpaths.py", "bridge_holder.py", "time_budget.py", "shared_append.py"):
         shutil.copy(os.path.join(UTILS, f), os.path.join(tree, "Utils"))
 
     env = {

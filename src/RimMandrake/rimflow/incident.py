@@ -55,6 +55,8 @@ except ImportError:
     import fulltext  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 ROUTES = os.path.join(HERE, "alarm_routes.json")
 REAL_OPS = "/mnt/d/ClaudeWork/rimmandrake/ops_watch"
 REAL_STATE = "/mnt/d/ClaudeWork/rimmandrake/dispatcher"
@@ -105,10 +107,7 @@ def guard(path):
 def append(rows, path=None):
     path = path or told_path()
     guard(path)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
-        f.flush()
-        os.fsync(f.fileno())
+    shared_append.append(path, "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows), sync=True)
 
 
 def read_rows(path=None):

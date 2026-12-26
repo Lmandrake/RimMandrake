@@ -33,6 +33,7 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 | FREE GAME | `shared_queue.look` names a run that starves while a game is free | tells once per wait |
 | STEP NOT TAKEN | the next step of an active mod has been due for 30 minutes and did not start | tells once per step |
 | CLAIM SILENT | the claim on an active mod's step is 3 hours old and the shared HanSolo git records show no work for 3 hours | tells once per claim |
+| TORN RECORDS | a file that several programs append to holds a line that is no whole record: a write covered another one | tells once per new loss, with the count and the repair (`design/specs/2026-12-25-shared-append/boundary.md`) |
 | BLIND | one of these looks could not be made for 30 minutes | tells once |
 
 ## PROMISES
@@ -55,6 +56,8 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 - **a_guardian_that_draws_nothing_is_named.** Its service runs, but no picture comes from it.
 - **quota_near_its_reset_is_named.** A meter that cannot be read is no case; it is never read as zero.
 - **a_step_or_claim_left_standing_is_named.** Mods off the active list are no case. A claim's line says "no sign in the shared records", never "nobody works".
+- **a_lost_record_is_named.** Each tick reads only what came after the last one. Of the art registry, the line also names the command
+  that writes the lost events again.
 - **each_case_is_told_once.** The record of cases is the memory: a case in it is never told again.
 - **a_blind_look_is_said.** A look that failed is written as COULD NOT LOOK in the reading; the other looks go on.
 - **monolith_is_never_reached.** No command of a tick names Monolith. Its claims are read from the git records on Archmagi only.

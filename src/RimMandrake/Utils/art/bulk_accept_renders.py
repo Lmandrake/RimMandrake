@@ -47,6 +47,8 @@ import state_dir  # noqa: E402   (the one answer to where the artpipe queue is: 
 ART = Path(os.environ.get("ARTPIPE_STATE") or state_dir.resolve())
 sys.path.insert(0, str(HERE))
 import artledger as A            # noqa: E402
+sys.path.append(str(HERE.parent))
+import shared_append             # noqa: E402
 import gametex as GT             # noqa: E402
 import placeholder_detect as PD  # noqa: E402
 import repoint_slot as RS        # noqa: E402
@@ -725,8 +727,7 @@ def apply(plan_path: Path, only: str | None, dry: bool, verdict: Path | None = N
                "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "clone": str(REPO), "host": socket.gethostname(),
                "via": "bulk_accept_renders.py", **({"why": why} if why else {
                    "accepted_for_now": True, "owner_said": OWNER_SAID, "relayed_by": "FOUNDRY coordinator"})}
-        with (ART / "collected.jsonl").open("a") as fh:
-            fh.write(json.dumps(rec) + "\n")
+        shared_append.append(ART / "collected.jsonl", json.dumps(rec) + "\n")
     if not dry:
         done = set(log["installed"]) | set(log["already"])
         for x in P.get("retire", []):

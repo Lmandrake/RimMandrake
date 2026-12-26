@@ -321,9 +321,7 @@ def log_line(line, log_path=None, say=print):
     try:
         import conductor_log_guard as CLG
         path = log_path or os.environ.get("RM_CONDUCTOR_LOG") or CLG.LIVE
-        CLG.refuse_if_test(path)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write("\n%s — %s\n" % (_now().replace("+00:00", "Z"), line))
+        CLG.append(path, "\n%s — %s\n" % (_now().replace("+00:00", "Z"), line))
     except OSError as e:
         say("tip_eject: the Conductor log line could not be written: %s" % e)
 

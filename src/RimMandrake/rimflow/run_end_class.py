@@ -18,6 +18,9 @@ import re
 import sys
 import time
 
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
+
 RULE = 1
 QUIET, READ = "quiet", "read"
 LEFT_OPEN = re.compile(r"(?i)\bLEFT OPEN:")
@@ -146,9 +149,7 @@ def note_end(facts, delivered, now=None, file=None):
             import conductor_log_guard as G     # a test process never writes the real file (the log's own guard)
             if G.under_test():
                 return None
-        os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
-        with open(p, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        shared_append.append(p, json.dumps(row, ensure_ascii=False) + "\n")
         return row
     except Exception:  # noqa: BLE001 - classing changes no delivery
         return None

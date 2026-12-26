@@ -725,8 +725,7 @@ def conductor_need(text, now, path=None):
                               "outcome": "failed", "reason": "fix-unknown", "evidence": "red_dispatch",
                               "text": "NEEDS CONDUCTOR (red_dispatch): " + text}, now=now)
     if HR.old_line_owed(rec):         # a live writer whose record a program takes writes no line (§7 step 3)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write("\n%s — NEEDS CONDUCTOR (red_dispatch): %s\n" % (DH.iso(now), text))
+        conductor_log_guard.append(path, "\n%s — NEEDS CONDUCTOR (red_dispatch): %s\n" % (DH.iso(now), text))
     return path
 
 

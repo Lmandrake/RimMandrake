@@ -22,6 +22,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))  # appended: shadows nothing
+import shared_append  # noqa: E402  the one append that loses no record on a Windows drive
 FIELD_N = 600   # a cut of one field where it is SHOWN, never where it is stored: the list stays small for the window's
                 # context, and the store keeps the whole text (a cut at write lost a next-steps list on 2026-12-12)
 
@@ -53,8 +55,7 @@ def add(decision, reason, not_read="", next_act="", item="", path=None, clock=ti
            "not_read": (not_read or "").strip(), "next": (next_act or "").strip(), "item": (item or "").strip()}
     path = path or records_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    shared_append.append(path, json.dumps(rec, ensure_ascii=False) + "\n")
     return rec
 
 

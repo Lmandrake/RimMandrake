@@ -566,6 +566,7 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     check), or None when the caller did not read it. The route, the check and the climb's other facts go into the
     hand-off record's evidence (left_open_continue.end_evidence), and the record returns as ended["handoff"]."""
     import conductor_log_guard
+    from conductor_log_guard import shared_append
     from detached_helper import conductor_log_path
     from model import stamp
 
@@ -628,10 +629,10 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
             f"STATUS: {template_status}; SUMMARY: {summary}")
     job_rec = rec if isinstance(rec, dict) else {}
     ticket_state_for_journal = None
-    with open(path, "a+", encoding="utf-8") as log:
-        fcntl.flock(log, fcntl.LOCK_EX)
-        log.seek(0)
-        if not any(f" — NEEDS CONDUCTOR {tag} " in line for line in log):
+    with open(str(path) + ".job_ends.lock", "a", encoding="utf-8") as lk:       # beside the log: append() locks the log itself
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        told = f" — NEEDS CONDUCTOR {tag} ".encode()
+        if not os.path.exists(path) or told not in shared_append.read(path):
             ticket_state = hrec = hwhat = None
             try:
                 ticket_state = HR.ledger_state(iid)
@@ -651,9 +652,7 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
             wrote_line = False
             if ticket_state not in HR.CLOSED and not quiet_build and (HR.old_line_owed(hrec)
                                                                   or ticket_kind(iid) in ("direct", None)):
-                log.write(f"\n{stamp(when)} — {text}\n")
-                log.flush()
-                os.fsync(log.fileno())
+                conductor_log_guard.append(path, f"\n{stamp(when)} — {text}\n")
                 wrote_line = True
             if hwhat != "already":
                 try:    # silent, beside the delivery (run_end_class.py); never raises

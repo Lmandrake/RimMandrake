@@ -164,8 +164,7 @@ def tell_conductor(log_path, now, reason, new, out_dir):
             "Step 3b: fix the doc to canon when it is a wording edit in one file; otherwise file it; an ambiguous "
             "reading goes to the owner on a card.\n" % (stamp(now), reason, len(new), shown, more,
                                                          os.path.join(out_dir, "findings.md")))
-    with open(log_path, "a", encoding="utf-8") as fh:
-        fh.write(line)
+    conductor_log_guard.append(log_path, line)
 
 
 def write_findings(path, latest):
