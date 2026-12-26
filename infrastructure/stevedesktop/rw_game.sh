@@ -195,7 +195,13 @@ up() {
         if [ -n "$fresh" ] && port_in_log "$fresh" >/dev/null; then
             echo "bridge up on port $(port_in_log "$fresh") after $(( $(date +%s) - t0 )) s"; return 0
         fi
-        [ -n "$(pid_of)" ] || { echo "FAILED: game exited during load; tail of Player.log:"; tail -n 15 "${fresh:-$LOG}"; return 1; }
+        # HARNESS_REPAIR_CAUSE_BC0CA282: a blind pid_of (non-zero exit, e.g. UtilAcceptVsock) is never "game exited"
+        local live lrc=0
+        live=$(pid_of) || lrc=$?
+        if [ "$lrc" -ne 0 ]; then
+            echo "UNMEASURED: the game list could not be read during load (pid $pid may still be loading)"; return 2
+        fi
+        [ -n "$live" ] || { echo "FAILED: game exited during load; tail of Player.log:"; tail -n 15 "${fresh:-$LOG}"; return 1; }
         sleep 5
     done
     echo "TIMEOUT: no bridge port in a fresh Player.log after ${RW_UP_WAIT_S:-6100} s (RW_UP_WAIT_S)"; return 1
@@ -229,7 +235,9 @@ EOF
     if grep -q '<runInBackground>True</runInBackground>' "$prefs" 2>/dev/null; then
         echo "Prefs.xml: runInBackground True"; return 0
     fi
-    [ -z "$(pid_of)" ] || { echo "REFUSED: Prefs.xml lacks runInBackground True and the game is running (it would overwrite the fix on exit); run down, then init"; return 2; }
+    local live
+    live=$(pid_of) || { echo "REFUSED: the game list could not be read; not writing Prefs.xml on a guess"; return 2; }
+    [ -z "$live" ] || { echo "REFUSED: Prefs.xml lacks runInBackground True and the game is running (it would overwrite the fix on exit); run down, then init"; return 2; }
     [ -f "$prefs" ] && cp "$prefs" "$prefs.pre-init" && echo "Prefs.xml: old copy kept as Prefs.xml.pre-init"
     cp "$HERE/Prefs.template.xml" "$prefs"
     echo "Prefs.xml: seeded from Prefs.template.xml"

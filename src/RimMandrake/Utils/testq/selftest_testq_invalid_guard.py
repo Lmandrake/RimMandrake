@@ -55,6 +55,9 @@ N = {
     "opaque": "modcheck exit 1 and no sheet JSON: _themselves, fights_have_people_and_reasons, raid_mark_tro",
     # HARNESS_REPAIR_CAUSE_8B4ECB27: the note's head is host_guard boilerplate every load on the host shares
     "listblind": "infrastructure/stevedesktop/rw_game.sh init && infrastructure/stevedesktop/rw_game.sh up --wait\nhost_guard: RUNNER holds stevedesktop.b gen 1443 (inherited)\nprepared /mnt/d/ClaudeWork/rimmandrake/instances/b\nok\nBLIND: cannot read the command line of game pid [43380], so it cannot be told apart",
+    # HARNESS_REPAIR_CAUSE_BC0CA282: transient WSL interop failure blinded pid_of during rw_game.sh up --wait
+    "listblind_unanswered": "BLIND: the process list did not answer (exit 1): <3>WSL (399293 - ) ERROR: UtilAcceptVsock:281: accept4 failed 110\nUNMEASURED: the game list could not be read during load (pid 83472 may still be loading)",
+    "listblind_unreadable": "UNMEASURED: the game list could not be read during load (pid 83472 may still be loading)",
     "nostart_17": "rw_game.sh up --wait host_guard: RUNNER holds gen 12\nFAILED: no RimWorld.exe process 60 s after Start-Process (polled every 2 s)",
     "nostart_named": "rw_game.sh up --wait host_guard: RUNNER holds stevedesktop.b gen 9\nno game b process 30 s after its start",
     # testq done/ 2026-12-25 (96a748, 4db5bc): the second ran the same selection one minute after the first died
@@ -63,7 +66,8 @@ N = {
 }
 CAUSE = {"swap_a": "LOAD", "swap_b": "LOAD", "nostart_a": "LOAD", "nostart_b": "LOAD", "world": "HARNESS",
          "gate": "HARNESS", "mustshow": "HARNESS", "companion": "DEPLOY", "died": "GAME_DIED", "interop": "DEPLOY",
-         "opaque": "HARNESS", "listblind": "LOAD", "nostart_17": "LOAD", "nostart_named": "LOAD",
+         "opaque": "HARNESS", "listblind": "LOAD", "listblind_unanswered": "LOAD", "listblind_unreadable": "LOAD",
+         "nostart_17": "LOAD", "nostart_named": "LOAD",
          "swapfail": "HARNESS", "restorefail": "HARNESS"}
 
 
@@ -84,6 +88,8 @@ def classify_checks():
             "mustshow": ("TEST", "must_show_unclaimed"), "companion": ("DELIVERY", "companion_stale"),
             "died": ("GAME", "game_died"), "interop": ("DELIVERY", "wsl_interop_invalid_arg"),
             "opaque": ("UNKNOWN", None), "listblind": ("DELIVERY", "game_list_blind"),
+            "listblind_unanswered": ("DELIVERY", "game_list_blind"),
+            "listblind_unreadable": ("DELIVERY", "game_list_blind"),
             "nostart_17": ("GAME", "game_would_not_start"), "nostart_named": ("GAME", "game_would_not_start"),
             "swapfail": ("DELIVERY", "modlist_swap_failed"), "restorefail": ("DELIVERY", "modlist_swap_failed")}
     for k, w in want.items():

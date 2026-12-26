@@ -46,8 +46,9 @@ SIGNATURES = (
     ("colony_left_loaded", DELIVERY, r"NOT READY: a game is Playing at tick"),
     ("dirty_clone", DELIVERY, r"dirty clone|runner clone is dirty"),
     # game_instance.procs could not tell a game's owner (HARNESS_REPAIR_CAUSE_8B4ECB27: another instance's closing game;
-    # HARNESS_REPAIR_CAUSE_FB21CC5D: a Session-0 start); the note's head is host_guard lines every load shares
-    ("game_list_blind", DELIVERY, r"BLIND: cannot read the command line of game pid"),
+    # HARNESS_REPAIR_CAUSE_FB21CC5D: a Session-0 start), or pid_of could not read the process list at all
+    # (HARNESS_REPAIR_CAUSE_BC0CA282: UtilAcceptVsock blinded rw_game.sh up --wait); the note's head is host_guard lines
+    ("game_list_blind", DELIVERY, r"BLIND: cannot read the command line of game pid|BLIND: the process list did not answer|the game list could not be read"),
     # modcheck's mod-list swap before or after the run; the rows above name the known reasons, this one holds the rest
     # (2026-12-25: unnamed, so the same selection ran again a minute after it died)
     ("modlist_swap_failed", DELIVERY, r"modlist_swap\.py --(?:minimal|restore) --apply FAILED"),
