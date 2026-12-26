@@ -14,8 +14,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
-- A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:77] [BIOMES:147]
-- Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never cools the air. [RULINGS:79]
+- A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [BIOMES:147]
+- Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never changes the thermometer; only where a land adds heat to its own air and asks for it does a person under great tree crowns not feel that added heat. [RULINGS:80]
 - Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]
 - Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
 - The night side is as cold as the day side is hot. Creatures of the night enjoy the cold and die when they cross the terminator, and creatures of the day die going the other way. [WORLD:63-65]

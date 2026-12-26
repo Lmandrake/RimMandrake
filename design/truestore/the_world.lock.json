@@ -6,6 +6,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/02_world.md"
    ]
+  },
+  {
+   "at": "2026-12-26T11:14:53Z",
+   "changed": [
+    "design/RimMandrake/standing_rulings.md"
+   ]
   }
  ],
  "statements": [
@@ -107,7 +113,7 @@
    }
   },
   {
-   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:77] [BIOMES:147]",
+   "statement": "A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [BIOMES:147]",
    "sources": {
     "RULINGS:75": {
      "file": "design/RimMandrake/standing_rulings.md",
@@ -115,7 +121,7 @@
       "- Model Direct Sun as one planet-wide heat load feeding vanilla felt temperature and vanilla Heatstroke (no new hediff): `felt heat = 55 °C * sin(sun elevation) * weather sun factor * strength dial`."
      ]
     },
-    "RULINGS:77": {
+    "RULINGS:78": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Compute shade strictly from geometry: roofs and parasols cover at every sun angle; structures and rock cast shadows whose length grows as the sun drops; tree shade follows `design/RimMandrake/tree_shade_model_2026-10-19.md`."
@@ -130,12 +136,12 @@
    }
   },
   {
-   "statement": "Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never cools the air. [RULINGS:79]",
+   "statement": "Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never changes the thermometer; only where a land adds heat to its own air and asks for it does a person under great tree crowns not feel that added heat. [RULINGS:80]",
    "sources": {
-    "RULINGS:79": {
+    "RULINGS:80": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
-      "- Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never reduces ambient air temperature."
+      "- Keep ambient heat (including volcanic, steam, and hot-fog heat) as vanilla air temperature on the thermometer; shade never changes the thermometer. One exception, by the user's card of 2026-12-22 (\"Keep the heat, make shade save you\"): where a land adds heat to its own air and asks for it in its def, a person under great tree crowns does not feel that added heat."
      ]
     }
    }
