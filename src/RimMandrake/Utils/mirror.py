@@ -12,7 +12,10 @@ written with
 
     git --git-dir=/home/mandrake/rm/mirror.git --work-tree=<target> checkout -f --detach origin/main
 
-so only changed files are rewritten on D:, with the same core.autocrlf as the seat clones (so the
+so only changed files are rewritten on D:. That checkout looks at every file of the export first (96,000 over the Windows
+mount, 60 s of processor time a sync, 2026-12-27), so it runs once in FULL_EVERY_S, after a failed sync and when
+.gitattributes changed; every other sync writes and deletes the files that git names between the two commits (delta). Danger
+of a delta alone: a hand's edit in the export would stay for good. Both write with the same core.autocrlf as the seat clones (so the
 export carries identical bytes). The index lives on ext4, one per target
 (mirror.git/index.<target-hash>), so a test target never poisons the real one.
 
@@ -30,6 +33,7 @@ import hashlib
 import os
 import subprocess
 import sys
+import time
 
 RM = "/home/mandrake/rm"
 GIT_DIR = os.environ.get("MIRROR_GIT_DIR", os.path.join(RM, "mirror.git"))
@@ -39,6 +43,7 @@ ORIGIN = os.environ.get("MIRROR_ORIGIN", "git@github.com:Lmandrake/RimMandrake.g
 SEAT_CLONES = (os.path.join(RM, "bench"),)
 REF = "refs/remotes/origin/main"
 STALE, HEAD_FILE = "MIRROR_STALE", "MIRROR_HEAD"
+FULL_EVERY_S = 24 * 3600
 
 
 class Fail(Exception):
@@ -55,14 +60,14 @@ def autocrlf():
     return "false"
 
 
-def git(*args, target=None, check=True):
+def git(*args, target=None, check=True, feed=None):
     env = dict(os.environ)
     cmd = ["git", "--git-dir=" + GIT_DIR, "-c", "core.autocrlf=" + autocrlf(),
            "-c", "gc.autoDetach=false"]   # a detached auto-gc is killed at unit exit, leaking tmp_pack_*
     if target:
         env["GIT_INDEX_FILE"] = index_for(target)
         cmd.append("--work-tree=" + target)
-    r = subprocess.run(cmd + list(args), capture_output=True, text=True, env=env, timeout=1800)  # a whole-tree checkout onto D: is slow; still bounded
+    r = subprocess.run(cmd + list(args), capture_output=True, text=True, env=env, input=feed, timeout=1800)  # a whole-tree checkout onto D: is slow; still bounded
     if check and r.returncode:
         raise Fail("git %s: %s" % (" ".join(args[:2]), (r.stderr or r.stdout).strip()))
     return r.stdout.strip()
@@ -71,6 +76,49 @@ def git(*args, target=None, check=True):
 def index_for(target):
     h = hashlib.sha1(os.path.realpath(target).encode()).hexdigest()[:12]
     return os.path.join(GIT_DIR, "index." + h)
+
+
+def full_mark(target):
+    """Its time is the last sync that looked at every file of the target."""
+    return index_for(target).replace("index.", "full-look.")
+
+
+def delta(target, old, new):
+    """Write into the target what changed from commit `old` to `new`, and look at no other file. -> False when the whole
+    tree must be looked at, with nothing written. A run that is cut leaves MIRROR_HEAD at `old`, so the next one writes
+    the same files again."""
+    try:
+        if time.time() - os.path.getmtime(full_mark(target)) > FULL_EVERY_S:
+            return False
+    except OSError:
+        return False
+    if not old or git("cat-file", "-t", old, check=False) != "commit":
+        return False
+    parts = git("diff", "--name-status", "--no-renames", "-z", old, new).split("\0")
+    rows = list(zip(parts[0::2], parts[1::2]))
+    if any(os.path.basename(p) == ".gitattributes" for _s, p in rows):
+        return False
+    gone = [p for s, p in rows if s == "D"]
+    for p in gone:                  # first: a file may become a folder, and on D: Case.txt and case.txt are one file
+        at = os.path.join(target, p)
+        try:
+            os.remove(at)
+        except (FileNotFoundError, NotADirectoryError):
+            pass
+        while (at := os.path.dirname(at)) != target:
+            try:
+                os.rmdir(at)
+            except OSError:         # it holds a file, or it is gone
+                if os.path.isdir(at):
+                    break
+    if gone:
+        git("update-index", "-z", "--force-remove", "--stdin", target=target, feed="".join(p + "\0" for p in gone))
+    put = "".join(p + "\0" for s, p in rows if s != "D")
+    if put:
+        git("--literal-pathspecs", "checkout", "-q", "-f", new, "--pathspec-from-file=-", "--pathspec-file-nul", target=target,
+            feed=put)
+    git("update-ref", "--no-deref", "HEAD", new)
+    return True
 
 
 def ensure_bare(seed=None):
@@ -132,7 +180,11 @@ def sync(target, timer=False, seed=None, create=False):
             print("mirror: adopting existing tree at %s (first run; hashing what is there)" % target)
             git("read-tree", REF, target=target)
             git("update-index", "-q", "--refresh", target=target, check=False)
-        git("checkout", "-q", "-f", "--detach", REF, target=target)
+        trusted = not os.path.exists(os.path.join(target, STALE)) and os.path.exists(index_for(target))
+        if not (trusted and delta(target, old, new)):
+            git("checkout", "-q", "-f", "--detach", REF, target=target)
+            with open(full_mark(target), "w"):
+                pass
         stamp(target, HEAD_FILE, "%s %s\n" % (new, datetime.datetime.now().astimezone().isoformat(
             timespec="seconds")))
         try:
