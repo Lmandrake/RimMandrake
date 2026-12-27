@@ -51,7 +51,12 @@ the live pass.
   python process runs another program, opens a socket, reads `/proc`, `/sys` or `/dev`, lists a folder by descriptor,
   starts a python child that does not record, or ends without its record (`os._exit`, a signal, a deadline). A path
   check runs every time (one file: cheap). The reading names each check that ran every time, with its reason
-  (`checks.unnamed_why`).
+  (`checks.unnamed_why`). The exception is the next promise.
+- **a-slow-check-with-no-named-reads-is-kept-while-the-code-stands.** A check of the promise above that took `SLOW_S`
+  (5 s) or longer keeps its holds or fails while `code_sig` is the same (the trees of `src` and `design` at HEAD, and each
+  file under them that differs from HEAD) and the result is younger than `KEEP_S`. A quicker one, and any check in a clone
+  where git cannot answer, runs every time. When such a check reads a thing outside `src` and `design`, its answer can be
+  up to `KEEP_S` late. Evidence: 2,510 runs and 27,265 processor-seconds in the 24 hours to 2026-12-27 1:25 PM PST.
 - **unmeasured-stays-unmeasured.** An unmeasured result (any exit but 0 and 1, a deadline, a check that could not start)
   is given as unmeasured and is never kept. A store that cannot be used gives each check's own verdict. A kept read that
   no longer matches runs the check again. A dry beat (`write=False`) keeps nothing new.

@@ -307,6 +307,57 @@ def t_a_check_whose_reads_cannot_be_named_runs_every_time():
     chk(r[p][0] == "holds" and s.get("path") == 1 and not s.get("kept"), "unnamed: a path check runs (%s)" % s)
 
 
+def t_a_slow_check_with_no_named_reads_is_kept_while_the_code_stands():
+    """a-slow-check-with-no-named-reads-is-kept-while-the-code-stands: in the 24 h to 2026-12-27 1:25 PM PST the same slow
+    checks ran 69 times each (27,265 processor-seconds), and src and design had changed for few of those beats."""
+    co, root = CO(), os.path.join(X["top"], "git_root")
+    os.makedirs(os.path.join(root, "src"))
+    count, script = os.path.join(X["top"], "slow_count"), os.path.join(root, "src", "slow.sh")
+
+    def write(rc):
+        with open(script, "w") as f:
+            f.write("echo x >> %s; exit %d\n" % (count, rc))
+
+    def git(*a):
+        subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    n = lambda: len(open(count).read().split()) if os.path.exists(count) else 0
+    write(1)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "one")
+    store, t = fresh_store(), "cmd:bash src/slow.sh || exit $?"
+    old = getattr(co, "SLOW_S", None)
+    try:
+        co.SLOW_S = 0.0
+        r1, r2 = (co.run_many([t], root, store=store)[0][t][0] for _ in range(2))
+        chk((r1, r2, n()) == ("fails", "fails", 1), "slow: the second beat at one code uses the kept result (%s %s, %d runs)" % (r1, r2, n()))
+        write(0)
+        r3 = co.run_many([t], root, store=store)[0][t][0]
+        chk((r3, n()) == ("holds", 2), "slow: an edit under src that is not committed runs it again (%s, %d runs)" % (r3, n()))
+        git("commit", "-q", "-am", "two")
+        co.run_many([t], root, store=store)
+        with open(os.path.join(root, "ledger.txt"), "w") as f:
+            f.write("a line")
+        git("add", "-A")
+        git("commit", "-q", "-m", "a ledger line")
+        co.run_many([t], root, store=store)
+        chk(n() == 3, "slow: a commit outside src and design leaves the result kept (%d runs)" % n())
+        co.SLOW_S = 60.0
+        for f in os.listdir(store):
+            os.remove(os.path.join(store, f))
+        co.run_many([t], root, store=store)
+        co.run_many([t], root, store=store)
+        chk(n() == 5, "slow: a quick check with no named reads still runs every time (%d runs)" % n())
+        co.SLOW_S = 0.0
+        shutil.rmtree(os.path.join(root, ".git"))
+        co.run_many([t], root, store=store)
+        co.run_many([t], root, store=store)
+        chk(n() == 7, "slow: with no git to read, it runs every time (%d runs)" % n())
+    finally:
+        co.SLOW_S = old
+
+
 def t_unmeasured_stays_unmeasured():
     co = CO()
     store = fresh_store()
@@ -429,7 +480,7 @@ def main():
             return 1
         for t in (t_both_timers_in_one_window_run_each_check_once, t_checks_run_in_parallel_under_a_bound,
                   t_a_result_is_kept_until_a_read_file_changes, t_a_check_whose_reads_cannot_be_named_runs_every_time,
-                  t_unmeasured_stays_unmeasured, t_the_hook_and_the_beat_key_a_path_alike,
+                  t_a_slow_check_with_no_named_reads_is_kept_while_the_code_stands, t_unmeasured_stays_unmeasured, t_the_hook_and_the_beat_key_a_path_alike,
                   t_a_shape_check_is_answered_in_the_beat_with_its_parts_in_the_batch,
                   t_the_ticks_run_their_checks_through_one_batch):
             try:

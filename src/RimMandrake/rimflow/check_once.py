@@ -10,7 +10,8 @@ How a check's reads are named. A `cmd:` check is named only when its command is 
 `&&`, each `test [!] -f|-s|-d|-e|-x|-r <path>` or `python3 <script or -c or -m> <args>`, with no expansion, pipe,
 redirection or assignment. Each python process then runs with check_reads_hook/sitecustomize.py, which records every
 path it opens, lists or stats, the python children it starts, and each reason its reads cannot be named (another
-program, a socket, /proc). A check whose reads cannot be named runs every time. A path check (`path-has`,
+program, a socket, /proc). A check whose reads cannot be named runs every time, but one that took SLOW_S or longer is
+kept while src and design hold the same bytes (code_sig). A path check (`path-has`,
 `path-lacks`) reads one file and runs every time: it is cheap.
 
 A kept result is used again only when the check text and root are the same, every read file has the stat that it had
@@ -29,6 +30,7 @@ import os
 import shlex
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import threading
@@ -40,6 +42,8 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import time_budget as TB       # noqa: E402
+
 ITEM = "RIMMANDRAKE_RUN_LANE_CHECKS_ONCE_193_OF_218_SECONDS"
 HOOK = os.path.join(HERE, "check_reads_hook")
 # Bound on checks run at the same time. danger: the beat runs on a machine at load 22 to 52 on 14 cores (slow-actions
@@ -50,6 +54,13 @@ WORKERS = 4
 # which no recorded read shows (time.time and datetime.now leave no audit event): such a check would be kept for ever.
 # None is known today; one hour still cuts the 12 runs an hour of the two timers to one.
 KEEP_S = 3600
+# A check whose reads cannot be named and that ran this long is kept on the code instead (code_sig): the trees of src and
+# design at HEAD and each uncommitted file under them. danger: the same slow checks at every beat of both timers, 2,510
+# runs and 27,265 processor-seconds on Archmagi in the 24 h to 2026-12-27 1:25 PM PST, 69 runs of each at one code or
+# another. Such a check can read a thing outside src and design; it then answers up to KEEP_S late. A quicker one costs
+# little and runs every time.
+SLOW_S = 5.0
+CODE_DIRS = ("src", "design")
 SHAPE_CMD = ["python3", "src/RimMandrake/rimflow/list_shape.py", "holds"]
 TEST_FLAGS = "fsdexr"
 PY_NAMES = ("python3", "python")
@@ -243,12 +254,47 @@ def store_dir(create=True):
     return d
 
 
+def code_sig(root):
+    """-> a hash of the bytes under CODE_DIRS in this clone (the trees at HEAD, and the path, size and time of each file
+    that differs from HEAD or is untracked there), or None when git cannot say: nothing is then kept on it."""
+    def git(*a):
+        r = subprocess.run(["git", "-C", root, *a], capture_output=True, stdin=subprocess.DEVNULL,
+                           timeout=TB.CALL_S)
+        if r.returncode:
+            raise OSError(r.stderr.decode("utf-8", "replace")[:200])
+        return r.stdout
+    try:
+        dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(root, d))]
+        if not dirs:
+            return None
+        rows = [git("ls-tree", "HEAD", "--", *dirs)]
+        for part in git("status", "--porcelain=v1", "-z", "--no-renames", "--", *dirs).split(b"\0"):
+            if part:
+                rows.append(part + json.dumps(sig(os.path.join(root, os.fsdecode(part[3:])))).encode())
+        return hashlib.sha1(b"\0".join(rows)).hexdigest()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+class _Code:
+    """code_sig of one beat, read once, and only when a check needs it."""
+
+    def __init__(self, root):
+        self.root, self.lock, self.got = root, threading.Lock(), None
+
+    def __call__(self):
+        with self.lock:
+            if self.got is None:
+                self.got = (code_sig(self.root),)
+            return self.got[0]
+
+
 def _key(text, root):
     return hashlib.sha1(("%s\0%s" % (root, text)).encode("utf-8", "replace")).hexdigest()
 
 
-def kept(store, text, root, now):
-    """-> the kept entry when it may be used now, else None."""
+def kept(store, text, root, now, code=None):
+    """-> the kept entry when it may be used now, else None. code: the beat's _Code, for an entry kept on the code."""
     try:
         with open(os.path.join(store, _key(text, root) + ".json"), encoding="utf-8") as f:
             e = json.load(f)
@@ -258,16 +304,19 @@ def kept(store, text, root, now):
         return None
     if not (0 <= now - float(e.get("at") or 0) < KEEP_S):
         return None
+    if e.get("code") and not (code and code() == e["code"]):
+        return None
     for p, s in (e.get("reads") or {}).items():
         if sig(p) != s:
             return None
     return e
 
 
-def keep(store, text, root, now, verdict, out, reads):
+def keep(store, text, root, now, verdict, out, reads, code=None):
     p = os.path.join(store, _key(text, root) + ".json")
     with open(p + ".tmp", "w", encoding="utf-8") as f:
-        json.dump({"text": text, "root": root, "at": now, "verdict": verdict, "out": out, "reads": reads}, f)
+        json.dump({"text": text, "root": root, "at": now, "verdict": verdict, "out": out, "reads": reads,
+                   **({"code": code} if code else {})}, f)
     os.replace(p + ".tmp", p)
 
 
@@ -291,41 +340,48 @@ class _Lock:
             self.f.close()
 
 
-def run_one(text, root, store=None, write=True, now=None, stats=None):
-    """-> (verdict, output), the same answer list_effect.run gives. Never raises. stats (dict) counts what happened."""
+def run_one(text, root, store=None, write=True, now=None, stats=None, code=None):
+    """-> (verdict, output), the same answer list_effect.run gives. Never raises. stats (dict) counts what happened.
+    code: the beat's _Code; a slow check with no named reads is kept on it."""
     LE = _le()
     stats = stats if stats is not None else {}
+    code = code or _Code(root)
     p = LE.parse(text)
     if p["kind"] != "cmd":
         _count(stats, "path")
         return LE.run(text, root)
     clauses, why = plan(p["cmd"])
-    if clauses is None:
-        _count(stats, "unnamed", text, why)
-        return LE.run(text, root)
     now = time.time() if now is None else now
     with _Lock(store, text, root):
         if store:
-            e = kept(store, text, root, time.time())
+            e = kept(store, text, root, time.time(), code)
             if e:
                 _count(stats, "kept")
                 return e["verdict"], e.get("out") or ""
-        pre = {os.path.normpath(os.path.join(root, c[4])): sig(os.path.join(root, c[4]))
-               for c in clauses if c[0] == "test"}
-        recdir = tempfile.mkdtemp(prefix="rm-check-reads-")
-        try:
-            pp = os.environ.get("PYTHONPATH")
-            env = {"RM_CHECK_READS": recdir, "PYTHONPATH": HOOK + (os.pathsep + pp if pp else "")}
-            verdict, out = LE.run("cmd:" + rewrite(clauses), root, env_extra=env)
-            reads, why = collect(recdir, clauses, verdict, root, pre)
-        finally:
-            shutil.rmtree(recdir, ignore_errors=True)
-        _count(stats, "ran")
+        t0 = time.monotonic()
+        # read before the run: a landing while the check runs leaves a key that no later beat finds
+        before = code() if store and write else None
+        if clauses is None:
+            verdict, out = LE.run(text, root)
+            reads = None
+        else:
+            pre = {os.path.normpath(os.path.join(root, c[4])): sig(os.path.join(root, c[4]))
+                   for c in clauses if c[0] == "test"}
+            recdir = tempfile.mkdtemp(prefix="rm-check-reads-")
+            try:
+                pp = os.environ.get("PYTHONPATH")
+                env = {"RM_CHECK_READS": recdir, "PYTHONPATH": HOOK + (os.pathsep + pp if pp else "")}
+                verdict, out = LE.run("cmd:" + rewrite(clauses), root, env_extra=env)
+                reads, why = collect(recdir, clauses, verdict, root, pre)
+            finally:
+                shutil.rmtree(recdir, ignore_errors=True)
+            _count(stats, "ran")
+        slow = time.monotonic() - t0 >= SLOW_S
         if reads is None:
             _count(stats, "unnamed", text, why)
-        elif store and write and verdict in ("holds", "fails"):
+        if store and write and verdict in ("holds", "fails") and (reads is not None or (slow and before)):
             try:
-                keep(store, text, root, now, verdict, out, reads)
+                keep(store, text, root, now, verdict, out, reads or {}, None if reads is not None else before)
             except OSError:
                 _count(stats, "keep_failed")
         return verdict, out
@@ -357,7 +413,7 @@ def run_many(texts, root, world=None, write=True, workers=WORKERS, store=None):
         except OSError:
             store = None
     texts = list(dict.fromkeys(t for t in texts if t))
-    shaped = {}
+    shaped, code = {}, _Code(root)
     if world is not None:
         import list_shape as LS
         for t in list(texts):      # a copy: the parts added here are not expanded again (a part may name its item)
@@ -370,7 +426,7 @@ def run_many(texts, root, world=None, write=True, workers=WORKERS, store=None):
     res = {}
     if first:
         with cf.ThreadPoolExecutor(max(1, min(workers, len(first)))) as ex:
-            futs = {ex.submit(run_one, t, root, store, write, None, stats): t for t in first}
+            futs = {ex.submit(run_one, t, root, store, write, None, stats, code): t for t in first}
             for f in cf.as_completed(futs):
                 try:
                     res[futs[f]] = f.result()
@@ -379,7 +435,7 @@ def run_many(texts, root, world=None, write=True, workers=WORKERS, store=None):
     for t, iid in shaped.items():
         try:
             import list_shape as LS
-            code, out = LS.holds_text(iid, world, root, run=lambda q, r: res.get(q) or run_one(q, r, store, write))
+            code, out = LS.holds_text(iid, world, root, run=lambda q, r: res.get(q) or run_one(q, r, store, write, code=code))
             _count(stats, "in_process")
             res[t] = {0: ("holds", out), 1: ("fails", out)}.get(
                 code, ("unmeasured", "exit %d (only 0 holds and 1 fails)" % code + ("\n" + out if out else "")))
