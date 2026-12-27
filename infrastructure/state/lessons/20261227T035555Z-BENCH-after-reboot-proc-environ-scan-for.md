@@ -1,0 +1,2 @@
+After a reboot, a /proc environ scan for a run that started before the reboot is blind for good: systemd --user, (sd-pam) and ssh-agent are younger than the run and unreadable, so the rule 'older than the run' no longer excludes them. Record the boot id at the launch and compare it (role_launch.ended); do not use the boot time, because a WSL clock jump moves it. An Operations run live at Archmagi's reboot of 2026-12-25 held its slot for 25 hours through 541 stops.
+item: OPS_ROLE_DIAGNOSE_STARVED_AT_FOUR_RUNS
