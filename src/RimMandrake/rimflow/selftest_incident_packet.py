@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import time
+from collections import UserDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -104,6 +105,20 @@ def t_steady_fresh_in_band_answered_by_program():
     who_lo, _ = IP.answer("disk.x", _facts(readings=_rd([0, 0])), ROUTE)
     who_hi, _ = IP.answer("disk.x", _facts(readings=_rd([10, 10])), ROUTE)
     assert who_lo == "program" and who_hi == "program"
+
+
+def t_packet_accepts_a_facts_mapping():
+    facts = UserDict(_facts())
+    assert IP.packet("disk.x", facts) == IP.packet("disk.x", dict(facts))
+
+
+def t_answer_accepts_a_facts_mapping():
+    assert IP.answer("disk.x", UserDict(_facts()), ROUTE)[0] == "program"
+
+
+def t_gather_accepts_a_readers_mapping():
+    readers = UserDict({"owner_of_cause": lambda: "Operations"})
+    assert IP.gather("disk.x", readers)["owner_of_cause"] == "Operations"
 
 
 def t_out_of_band_or_role_route_calls_the_agent():
@@ -236,11 +251,15 @@ def t_an_incident_not_yet_journalled_packets_its_metrics():
     key = "incident:disk-20261227234242#0"
     now = time.time()
     status = {"t": now, "points": {"disk.load_over_line": {"v": 1, "m": "MEASURED", "class": "distressed"},
+                                   "disk.scratch_dirty_end": {"v": 7, "m": "MEASURED", "class": "distressed"},
                                    "disk.pool_breach": {"v": 0, "m": "MEASURED", "class": "sane"}},
               "alarms": {key: {"state": "OPEN", "for": "Operations"}}}   # the row the Dispatcher stands in
     with tempfile.TemporaryDirectory() as tmp:
         pkts = IP.alarm_packets(status, ["alarm:" + key], ops_dir=tmp, repo=tmp)
-    assert len(pkts) == 1 and pkts[0].startswith("INCIDENT PACKET: disk.load_over_line"), pkts
+    assert [pkt.splitlines()[0] for pkt in pkts] == [
+        "INCIDENT PACKET: disk.load_over_line",
+        "INCIDENT PACKET: disk.scratch_dirty_end",
+    ], pkts
 
 
 def main():
@@ -249,6 +268,9 @@ def main():
         t_could_not_look_calls_the_agent,
         t_the_definition_comes_from_the_code,
         t_steady_fresh_in_band_answered_by_program,
+        t_packet_accepts_a_facts_mapping,
+        t_answer_accepts_a_facts_mapping,
+        t_gather_accepts_a_readers_mapping,
         t_out_of_band_or_role_route_calls_the_agent,
         t_packet_holds_facts_and_blank_agent_lines,
         t_no_spend_reaches_the_agent,

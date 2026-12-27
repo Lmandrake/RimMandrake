@@ -17,6 +17,7 @@ import re
 import sys
 import threading
 import time
+from collections.abc import Mapping
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -92,7 +93,7 @@ def packet(metric, facts):
     """Render an alarm incident packet from gathered `facts`. -> {"text": str, "could_not_look": [str]}."""
     if not isinstance(metric, str) or not metric.strip():
         raise ValueError("metric must be a non-empty string")
-    f = facts if isinstance(facts, dict) else {}
+    f = facts if isinstance(facts, Mapping) else {}
     now = f.get("now") if _is_num(f.get("now")) else time.time()
     cnl = []
     lines = ["INCIDENT PACKET: %s" % metric.strip()]
@@ -180,7 +181,7 @@ def answer(metric, facts, route):
     if lo is not None and hi is not None and lo > hi:
         return ("agent", "program route for %s has inverted band [%s, %s]" % (metric, lo, hi))
 
-    f = facts if isinstance(facts, dict) else {}
+    f = facts if isinstance(facts, Mapping) else {}
     readings = f.get("readings")
     if readings is None:
         return ("agent", "could not look: readings for %s are unreadable" % metric)
@@ -255,7 +256,7 @@ def answer(metric, facts, route):
 
 def gather(metric, readers, deadline_s=DEFAULT_DEADLINE_S):
     """Run each reader callable concurrently up to `deadline_s`; raising or hung readers yield None for their part."""
-    if not isinstance(readers, dict):
+    if not isinstance(readers, Mapping):
         raise ValueError("readers must be a mapping of part name to callable")
     budget = float(deadline_s) if _is_num(deadline_s) and deadline_s > 0 else DEFAULT_DEADLINE_S
     out = {k: None for k in readers}
