@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1798397276.9192328,
+ "last_act_at": 1798401923.4946604,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -98,10 +98,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1388,
+ "rev": 1389,
  "schema": 1,
- "sent_at": 1798397964.1940827,
- "sent_at_utc": "2026-12-27T18:59:24Z",
+ "sent_at": 1798402465.1080258,
+ "sent_at_utc": "2026-12-27T20:14:25Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1181,17 +1181,6 @@
    "scope": "family:walk_look",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
-  },
-  {
-   "act": "ct_001383",
-   "at_pacific": "2026-12-27 10:26:08 AM PST",
-   "date": "2026-12-27",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:a\", \"why\": \"the user's walks, his word 10:25 AM Dec 27\", \"expected_end\": \"the walks end\", \"expected_end_at\": null, \"ages_out_at\": 1798482368.3916717, \"started_at\": 1798395968.3916717, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:a\"], \"missing\": [\"what\", \"ages_out\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": 1798482368.3916717,
-   "why": "the user's walks, his word 10:25 AM Dec 27"
   },
   {
    "act": "ct_001388",
