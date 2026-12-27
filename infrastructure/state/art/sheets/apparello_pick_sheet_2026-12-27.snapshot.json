@@ -1,0 +1,301 @@
+{
+ "biome": "SUBJECTS_apparello_pick",
+ "built": "2026-12-27T11:44:42-0800",
+ "census": "Transient/biome_ffar/apparello_pick.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "ground": {
+  "rgb": [
+   94,
+   77,
+   62
+  ],
+  "source": "Soil -> Terrain/Surfaces/Soil (Soil.png, mean of 1048576 opaque px)"
+ },
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 24 mods \u2014 a test list): 311 active",
+ "noncanonOptions": {},
+ "rows": {
+  "idea_armoured_long_coat": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_armoured_long_coat"
+  },
+  "idea_boiler_armour": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_boiler_armour"
+  },
+  "idea_brain_link_helmet": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_brain_link_helmet"
+  },
+  "idea_brimmed_hat_with_face_wrap_and_goggles": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_brimmed_hat_with_face_wrap_and_goggles"
+  },
+  "idea_carried_hand_shield": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_carried_hand_shield"
+  },
+  "idea_claw_mantle": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_claw_mantle"
+  },
+  "idea_cloth_hood_over_a_breathing_mask": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_cloth_hood_over_a_breathing_mask"
+  },
+  "idea_coat_of_bags": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_coat_of_bags"
+  },
+  "idea_gamblers_hat": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_gamblers_hat"
+  },
+  "idea_gun_belt_with_holsters": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_gun_belt_with_holsters"
+  },
+  "idea_hat_with_hanging_corks": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_hat_with_hanging_corks"
+  },
+  "idea_high_officers_coat": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_high_officers_coat"
+  },
+  "idea_many_eyed_headgear": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_many_eyed_headgear"
+  },
+  "idea_net_shirt": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_net_shirt"
+  },
+  "idea_robe_with_a_high_standing_collar": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_robe_with_a_high_standing_collar"
+  },
+  "idea_scrap_mask": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_scrap_mask"
+  },
+  "idea_scrap_shoulder_plates": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_scrap_shoulder_plates"
+  },
+  "idea_slicers_vest_with_a_signal_pack": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_slicers_vest_with_a_signal_pack"
+  },
+  "idea_spiked_jacket": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_spiked_jacket"
+  },
+  "idea_strapped_shoulder_pads": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_strapped_shoulder_pads"
+  },
+  "idea_sun_cap_with_neck_cloth": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_sun_cap_with_neck_cloth"
+  },
+  "idea_surgeons_mask_with_eye_lenses": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_surgeons_mask_with_eye_lenses"
+  },
+  "idea_swoop_riders_cowl": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_swoop_riders_cowl"
+  },
+  "idea_tinkers_lenses": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_tinkers_lenses"
+  },
+  "idea_welding_mask": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_welding_mask"
+  },
+  "idea_wide_skirt": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_wide_skirt"
+  },
+  "idea_work_apron": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_work_apron"
+  },
+  "idea_work_frame_made_of_droid_limbs": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "idea_work_frame_made_of_droid_limbs"
+  }
+ },
+ "sheetId": "apparello_pick_sheet_2026-12-27",
+ "snapshotId": "cbb6ea284e2ef55d"
+}
