@@ -42,8 +42,10 @@ def person(spec, v, g, tex, game):
         elif v == "north" and "Shell" in (r.get("layers") or ()): over.append(im)
         else: o.alpha_composite(im, (0, 136))
     x = 14 if v == "east" else 0
-    o.alpha_composite(big(P / f"{who}{'_bald' if bald else ''}_{v}.png"), (x, 20))
-    for h in hats: o.alpha_composite(h, (x, 20))
+    head = big(P / f"{who}{'_bald' if bald else ''}_{v}.png")
+    for h in hats: head.alpha_composite(h)
+    if body == "Female": k = .86; head = head.transform((512, 512), Image.AFFINE, (1 / k, 0, 256 - 256 / k, 0, 1 / k, 350 - 350 / k), Image.BICUBIC); x -= 14 if v == "east" else 0      # as Faces does: smaller about the chin
+    o.alpha_composite(head, (x, 20))
     for h in over: o.alpha_composite(h, (0, 136))
     return o.crop((70, 70, 442, 620))
 

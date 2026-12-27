@@ -19,7 +19,7 @@ from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
 from looks import LOOKS, VERSION, version
-from orders import QUEUE, VIEWS, WORK, garments
+from orders import QUEUE, VIEWS, WORK, body_mask, garments, vest
 from unline import unline
 
 S = 512
@@ -188,13 +188,10 @@ def hollow(q):
     return q * (1 - N.gaussian_filter((np.cumsum(hole[::-1], 0)[::-1] > 0).astype(np.float32), .8))[..., None]
 
 
-def body_mask(body, facing):
-    f = Path(__file__).parent / "people/bodies" / f"{body}_{facing}.png"
-    return np.asarray(Image.open(f).convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 90 if f.exists() else None
-
-
-def outline(file):
-    return np.asarray(unline(Image.open(file), S)[0])[..., 3] > 127
+def outline(look, pics, body, facing):
+    """The shape that a painting is fitted to: the game's own picture without its line, or our own cut."""
+    if look.get("own_cut"): return vest(body_mask(body, facing), facing)
+    return np.asarray(unline(Image.open(pics[facing]["file"]), S)[0])[..., 3] > 127
 
 
 def fit(slug, v, out, g=None):
@@ -212,10 +209,10 @@ def fit(slug, v, out, g=None):
                 continue
             if facing not in c:
                 said.append(f"{facing}: no painting"); continue
-            t = outline(pics[facing]["file"])
+            t = outline(look, pics, body, facing)
             same = body == painted
             axis = None if facing == "east" else 256
-            first = outline(r["pictures"][painted][facing]["file"])
+            first = outline(look, r["pictures"][painted], painted, facing)
             q = level(c[facing], first)
             if not same: q = warp(q, first, t, 16, axis)
             bm = body_mask(body, facing) if body else None
@@ -234,7 +231,8 @@ def fit(slug, v, out, g=None):
     return said
 
 
-SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer women and Hulks, eyes higher in the head
+SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer bodies, eyes higher in the head
+DOWN = dict(Female=26, Thin=20)              # by how much their shoulders lie lower than on the game's bodies
 EYES, BROWS = 245, 224                      # of those heads, on the canvas of a hat
 
 
@@ -245,11 +243,29 @@ def remap(im, sy, sx):
     return Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), "RGBA").convert(im.mode)
 
 
-def lift(front):
+def right(im):
+    """The last painted column of each row, -1 where the row is empty."""
+    on = np.asarray(im.convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128
+    return np.where(on.any(1), S - 1 - np.argmax(on[:, ::-1], 1), -1)
+
+
+def forward(side, front, sy):
+    """A mask or helmet that covers the nose in front covers it from the side too: painted faces have a longer nose than the game's.
+    -> the x to read for each x of the new side view, or None when nothing sticks out."""
+    on = np.asarray(front.convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128; at = np.arange(S) if sy is None else np.clip(sy, 0, S - 1).astype(int)
+    if on[at[285:305], 250:262].mean() < .5: return None
+    face = np.max([right(Image.open(Path(__file__).parent / "people" / f"{w}_bald_east.png")) for w in ("man", "woman")], 0)
+    g = right(side)[at]; rows = np.arange(246, 346); rows = rows[g[rows] > 300]
+    if not len(rows): return None
+    y = rows[np.argmax(face[rows] - g[rows])]; d = float(np.clip(face[y] + 5 - g[y], 0, 30)); x = np.arange(S, dtype=float)
+    return None if d < 2 else np.where(x > 230, 230 + (x - 230) * (g[y] - 230) / (g[y] + d - 230), x)
+
+
+def lift(front, top):
     """How a hat goes up on a painted head, from its front view: a hat until the brows show, a helmet or a mask until its opening lies at the eyes.
-    -> the y to read for each y of the new picture, or None when it sits well."""
+    top: the highest painted row of the three views (an ear or a horn stands higher from the side). -> the y to read for each y of the new picture, or None when it sits well."""
     on = np.asarray(front.convert("RGBA").resize((S, S), Image.LANCZOS))[..., 3] > 128
-    ys = np.where(on.any(1))[0]; top, low = ys[0], np.where(on[:, 200:312].mean(1) > .3)[0][-1]
+    low = np.where(on[:, 200:312].mean(1) > .3)[0][-1]
     eyes = np.hstack([on[:, 208:236], on[:, 278:306]]).mean(1) > .5; k = np.where(eyes)[0]
     if not len(k) or k[0] > EYES: return None                                   # nothing over the eyes: a veil, a collar
     gap = next((y for y in range(max(k[0], 190), S) if not eyes[y]), S); end = next((y for y in range(gap, S) if eyes[y]), S)
@@ -257,9 +273,9 @@ def lift(front):
     up = (gap + end) / 2 - EYES if end - gap < 60 else gap - BROWS
     up = float(np.clip(up, 0, 44))
     if up < 5: return None
-    y = np.arange(S, dtype=float); new_top = max(6., top - up)
-    if low > 320: return np.interp(y, [new_top, gap - up, low, S - 1], [top, gap, low, S - 1], left=0)      # it covers the chin: that stays covered
-    return np.interp(y, [new_top, gap - up, S - 1 - up, S - 1], [top, gap, S - 1, S - 1], left=0)
+    y = np.arange(S, dtype=float); new_top = max(4., top - up); start = top - new_top
+    if low > 320: return np.interp(y, [0, new_top, gap - up, low, S - 1], [start, top, gap, low, S - 1])      # it covers the chin: that stays covered
+    return np.interp(y, [0, new_top, gap - up, S - 1 - up, S - 1], [start, top, gap, S - 1, S - 1])
 
 
 def painted_people(slug, out, g=None):
@@ -272,23 +288,30 @@ def painted_people(slug, out, g=None):
             remap(Image.open(file), sy, sx).save(o, optimize=True); nonlocal n; n += 1
     x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
     if "" in r["pictures"] and (r.get("head") or r["kind"] == "style"):
-        f = Path(out) / f"{r['path']}_south.png"; sy = lift(Image.open(f)) if f.exists() else None
+        ims = {v: Image.open(f) for v in VIEWS if (f := Path(out) / f"{r['path']}_{v}.png").exists()}
+        tops = [int(np.where(right(im) >= 0)[0][0]) for im in ims.values() if (right(im) >= 0).any()]
+        sy = lift(ims["south"], min(tops)) if "south" in ims else None
+        sx = forward(ims["east"], ims["south"], sy) if "south" in ims and "east" in ims else None
+        for facing in ims:                   # all three views or none
+            f = Path(out) / f"{r['path']}_{facing}.png"; q = sx if facing == "east" else None
+            if sy is not None or sx is not None: put(f, y if sy is None else np.broadcast_to(sy[:, None], (S, S)), x if q is None else np.broadcast_to(q[None], (S, S)))
+            else:
+                for o in (Path(out) / SLIM / f.relative_to(out), Path(out) / SLIM / f.with_name(f.stem + "m.png").relative_to(out)): o.unlink(missing_ok=True)
+    for body in ADULT:
         for facing in VIEWS:
-            f = Path(out) / f"{r['path']}_{facing}.png"
-            if sy is not None and f.exists(): put(f, np.broadcast_to(sy[:, None], (S, S)), x)
-    for body in ("Female", "Hulk"):
-        for facing in VIEWS:
-            f = Path(out) / f"{r['path']}_{body}_{facing}.png"
-            if body not in r["pictures"] or not f.exists(): continue
-            to = np.asarray(Image.open(Path(__file__).parent / "people/bodies_faces" / f"{body}_{facing}.png").convert("RGBA"))[..., 3] > 90
-            (t0, _, a), (n0, n1, b) = spans(body_mask(body, facing), 3), spans(to, 3)
+            f = Path(out) / f"{r['path']}_{body}_{facing}.png"; to = body_mask(body, facing, True)
+            if body not in r["pictures"] or not f.exists() or to is None: continue
+            (t0, t1, a), (n0, n1, b) = spans(body_mask(body, facing), 3), spans(to, 3)
             wide = lambda y0, e: np.stack([np.interp(np.arange(S), np.arange(len(e)) + y0, e[:, i]) for i in (0, 1)], 1)
             a, b = wide(t0, a), wide(n0, b); half = lambda e: (e[:, 1] - e[:, 0]) / 2
             sh = n0 + int(np.argmax(np.diff(N.gaussian_filter1d(2 * half(b)[n0:n0 + (n1 - n0) // 2], 4)))) + 22      # under the neck: where the shoulders have their width
+            row = np.arange(S, dtype=float)
+            if body in DOWN: row = np.interp(row, [0, sh - 22, n1, S - 1], [DOWN[body], sh - 22 - DOWN[body], t1, S - 1 + t1 - n1])       # shoulders that sit lower: the cloth above the waist goes down with them
+            at = np.clip(row, 0, S - 1).astype(int); a = a[at]
             k = half(b) / half(a); c0, c1 = a.mean(1), b.mean(1)
-            for q in (k, c1, c0): q[:sh] = q[sh]
-            k = N.gaussian_filter1d(np.clip(k, .66, 1.06), 14, mode="nearest"); c0, c1 = (N.gaussian_filter1d(q, 14, mode="nearest") for q in (c0, c1))
-            put(f, y, c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None])
+            for q in (k, c1, c0): q[:sh] = q[sh]; q[n1 - 18:] = q[n1 - 18]        # a round end is no waist
+            k = N.gaussian_filter1d(np.clip(k, .5, 1.06), 14, mode="nearest"); c0, c1 = (N.gaussian_filter1d(q, 14, mode="nearest") for q in (c0, c1))
+            put(f, np.broadcast_to(row[:, None], (S, S)), c0[:, None] + (np.arange(S)[None] - c1[:, None]) / k[:, None])
     return n
 
 

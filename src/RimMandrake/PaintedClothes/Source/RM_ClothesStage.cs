@@ -2,6 +2,7 @@ using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace RimMandrake.PaintedClothes
 {
@@ -40,6 +41,29 @@ namespace RimMandrake.PaintedClothes
                 p.Drawer.renderer.SetAllGraphicsDirty();
             }
             return "dressed; " + said;
+        }
+
+        // who|x|z|w|h: these people walk about in that field, so that a film shows the clothes on the move, from all sides. No name dialog of the colony stops them.
+        public static string Walk(string who, int x, int z, int w, int h)
+        {
+            Map map = Find.CurrentMap; int n = 0;
+            if (Faction.OfPlayer.Name == null || !Faction.OfPlayer.HasName) Faction.OfPlayer.Name = "Film";
+            if (map.Parent is RimWorld.Planet.Settlement home) home.namedByPlayer = true;
+            Find.WindowStack.TryRemove(typeof(Dialog_NamePlayerFactionAndSettlement), false);
+            foreach (string id in who.Split(','))
+            {
+                Pawn p = map.mapPawns.AllPawnsSpawned.FirstOrDefault(q => q.ThingID == id.Trim());
+                if (p?.jobs == null) continue;
+                if (p.drafter != null) p.drafter.Drafted = false;
+                p.jobs.StopAll(); p.Position = new IntVec3(x + Rand.Range(0, w), 0, z + Rand.Range(0, h)); p.Notify_Teleported();
+                for (int i = 0; i < 24; i++)
+                {
+                    Job j = JobMaker.MakeJob(JobDefOf.Goto, new IntVec3(x + Rand.Range(0, w), 0, z + Rand.Range(0, h)));
+                    j.locomotionUrgency = LocomotionUrgency.Walk; p.jobs.jobQueue.EnqueueLast(j);
+                }
+                n++;
+            }
+            return n + " walk";
         }
 
         // A child of eight in place of the grown-up, for the clothes of children.

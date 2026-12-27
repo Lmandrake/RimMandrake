@@ -13,7 +13,9 @@ cut from the 512 canvas is written beside the guide, so that fit.py lays the pai
 from __future__ import annotations
 import argparse, json, subprocess, sys
 from pathlib import Path
+import numpy as np
 from PIL import Image
+from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
 from looks import LOOKS, version
 from unline import unline, upscale
@@ -55,6 +57,31 @@ def plain(im, size):
     a = upscale(im, size).astype("uint8"); return Image.fromarray(a, "RGBA")
 
 
+def vest(body, facing):
+    """An outline of our own for the flak vest, from the outline of the body: the game's is a bib on two straps. It covers the trunk from the shoulders
+    to under the waist and closes round the flanks; the shoulders and the belly's end stay bare."""
+    y, x = np.mgrid[0:512, 0:512]; ys = np.where(body.any(1))[0]; y0, h = ys[0], ys[-1] - ys[0]; u = (y - y0) / h
+    left = np.array([np.argmax(r) if r.any() else 256 for r in body]); wide = np.maximum(body.sum(1), 1)
+    t = (x - left[:, None]) / wide[:, None]; side = np.abs(2 * t - 1)
+    low = .80 - .05 * side ** 3                                                  # the lower edge is round
+    on = N.binary_dilation(body, iterations=5) & (u > .07) & (u < low)
+    if facing == "east": on &= ((t - .5) / .30) ** 2 + ((u - .24) / .24) ** 2 > 1    # the arm
+    else:
+        up = np.clip((.52 - u) / .45, 0, 1)
+        on &= (side < 1.12 - .60 * up ** .6) & ~((side < .30) & (u < (.30 if facing == "south" else .17) - .16 * (side / .30) ** 2))
+    return N.binary_opening(N.gaussian_filter(on.astype(np.float32), 2.5) > .5, iterations=3)
+
+
+def body_mask(body, facing, faces=False):
+    f = HERE / "people" / ("bodies_faces" if faces else "bodies") / f"{body}_{facing}.png"
+    return np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 90 if f.exists() else None
+
+
+def own_cut(body, facing):
+    m = vest(body_mask(body, facing), facing); a = np.zeros((512, 512, 4), np.uint8); a[..., :3] = (196, 190, 172); a[..., 3] = m * 255
+    return Image.fromarray(a, "RGBA")
+
+
 def flats(pics, size=512, raw=False):
     """raw: a thing of many colours or dark parts keeps its lines in the guide, and the order says that they are none."""
     return [(plain if raw else lambda i, z: unline(i, z)[0])(Image.open(pics[v]["file"]), size) if v in pics else None for v in VIEWS]
@@ -66,7 +93,7 @@ SIZE = dict(Fat="very fat", Hulk="huge broad-shouldered", Thin="thin", Female="s
 
 def guide(slug, garments, body, out, wears=None):
     pics = garments[LOOKS[slug]["name"]]["pictures"]
-    fl = flats(pics[body], raw=LOOKS[slug].get("raw", False))
+    fl = [own_cut(body, v) for v in VIEWS] if LOOKS[slug].get("own_cut") else flats(pics[body], raw=LOOKS[slug].get("raw", False))
     x, y, s = window([f for f in fl if f])
     sheet = Image.new("RGBA", (1536, 1024), (0, 0, 0, 0))
     for i, f in enumerate(fl):

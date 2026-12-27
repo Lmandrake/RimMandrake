@@ -19,7 +19,9 @@ What the first set taught:
 - Paint the garment for the Male body and fit the other four by program. A garment of stiff plates, a slanting hem or a
   drape over one shoulder does not stretch well to the Fat and Hulk bodies: order that body on its own with
   `orders.py file <look>@Fat`. `fit.py` then takes the body's own sheet.
-- `people/bodies_faces` holds the woman's and the Hulk's torso of the mod Faces. When that mod changes them, copy the new ones
+- A garment that the game draws as a scrap (the flak vest was a bib on two straps) gets an outline of our own: `own_cut` in
+  `looks.py`, the shape in `orders.py vest`.
+- `people/bodies_faces` holds the torsos of the woman, the thin and the Hulk of the mod Faces. When that mod changes them, copy the new ones
   here and run `fit.py all`: it writes the second set, `OnPaintedBodies`.
 - `looks.py` holds the version of each sheet that is in use (`VERSION`).
 - Empty cuffs in the picture read as cut-off arms, and a coat with no sleeves reads as a sack. The order asks for sleeves
