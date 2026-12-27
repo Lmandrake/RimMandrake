@@ -3148,6 +3148,8 @@ def _take_lane(top, gitdir, lane):
         os.makedirs(root, exist_ok=True)
     except OSError as e:
         return None, None, "the %s trees' folder could not be made: %s" % (lane, e)
+    if root != gitdir:
+        _drop_extra_kept(root)
     me = os.path.realpath(top)
     names = sorted((text_lane_name(i, lane) for i in range(text_n() if lane == TEXT_LANE else 1)),
                    key=lambda n: _kept_top_of(os.path.join(root, n)) != me)

@@ -812,10 +812,14 @@ def t_a_kept_tree_that_no_lane_uses_is_removed():
     (root / (P.CHECKTREE_PREFIX + "half")).mkdir()          # being made: no .git yet, so its last use is not known
     (root / "other").mkdir()
     held = os.open(str(root / (P.RECOVERY_LANE + ".lock")), os.O_CREAT | os.O_RDWR)
+    was = P.kept_root
     try:
         fcntl.flock(held, fcntl.LOCK_EX)
-        P._drop_extra_kept(str(root))
+        P.kept_root = lambda top: str(root)
+        _t, fd, _why = P._take_lane(BASE, BASE, P.REFRESH_LANE)     # the lane that Guardian takes every 5 minutes
+        os.close(fd)
     finally:
+        P.kept_root = was
         os.close(held)
         os.environ.pop(KN_ENV) if saved is None else os.environ.__setitem__(KN_ENV, saved)
     have = sorted(n for n in os.listdir(root) if not n.endswith(".lock"))
