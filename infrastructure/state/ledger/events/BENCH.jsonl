@@ -67156,3 +67156,4 @@
 {"seat":"CONDUCTOR","event":"lease","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_1CA6E210","action":"take","token":"BENCH.pid25136.e4cfd8d9","expires":"2026-12-27T12:44:15Z","ts":"2026-12-27T11:59:15Z","role_unit":"rm-role-operations-1798372695","tsn":1798372756891411496}
 {"seat":"CONDUCTOR","event":"claim","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_1CA6E210","role_unit":"rm-role-operations-1798372695","session":"ba7ecb05-a5de-42f0-95ea-9e03dbecb017","ts":"2026-12-27T11:59:18Z","tsn":1798372758489478518}
 {"seat":"CONDUCTOR","event":"start","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_1CA6E210","role_unit":"rm-role-operations-1798372695","session":"ba7ecb05-a5de-42f0-95ea-9e03dbecb017","ts":"2026-12-27T11:59:20Z","tsn":1798372760160727643}
+{"seat":"CONDUCTOR","event":"close","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_1CA6E210","sha":"af640a6bac3c","uncheckedLifted":true,"role_unit":"rm-role-operations-1798372695","ts":"2026-12-27T12:01:31Z","tsn":1798372891950727445}
