@@ -169,15 +169,171 @@ def t_the_store_keeps_every_object_in_few_packs():
           % {k: v for k, v in rec.items() if k.startswith("repack")})
 
 
+def hostile(st):
+    """What a hand can do to the store, STORE_CONFIG or not."""
+    for a in (("reflog", "expire", "--expire=now", "--expire-unreachable=now", "--all"), ("repack", "-a", "-d", "-q"),
+              ("prune", "--expire=now"), ("gc", "--prune=now", "-q")):
+        g("-C", str(st), *a)
+
+
+def durable(name, origin=None):
+    """A seat's clone: it holds the whole history itself, has a commit on a branch, one that only its reflog reaches, one
+    loose and one packed object that nothing reaches. -> (path, every object it reads)."""
+    work, c = BASE / "work", BASE / "roles" / name
+    g("clone", "-q", "--no-local", "--no-hardlinks", str(work), str(c))
+    g("-C", str(c), "remote", "set-url", "origin", origin or sc.ORIGIN_URL)
+    for f in ("branch", "reflog"):
+        (c / (f + ".txt")).write_text(os.urandom(20000).hex())
+        g("-C", str(c), "add", "-A")
+        g("-C", str(c), "commit", "-q", "-m", f)
+        if f == "branch":
+            g("-C", str(c), "branch", "side")
+        g("-C", str(c), "reset", "-q", "--hard", "HEAD~1")
+    for i, packed in ((0, True), (1, False)):
+        lone = subprocess.run(["git", "-C", str(c), "hash-object", "-w", "--stdin"], input="nothing reaches %s %d" % (name, i),
+                              capture_output=True, text=True, check=True).stdout.strip()
+        if packed:
+            subprocess.run(["git", "-C", str(c), "pack-objects", "-q", ".git/objects/pack/pack"], input=lone + "\n",
+                           capture_output=True, text=True, check=True)
+    g("-C", str(c), "prune-packed")
+    return c, sc._object_ids(c)
+
+
+def reads_all(c, ids):
+    r = subprocess.run(["git", "-C", str(c), "fsck", "--full"], capture_output=True, text=True)
+    return not (ids - sc._object_ids(c)) and r.returncode == 0
+
+
+def t_a_durable_clone_shares_the_store_and_loses_nothing():
+    name = "a-durable-clone-shares-the-store-and-loses-nothing: "
+    st, work = sc.store_path(), BASE / "work"
+    # An object the store holds and no ref of it reaches; the clone holds it too (the store's packs came from the mirror).
+    blob = os.urandom(30000).hex()
+    c, _ = durable("Conductor")
+    for r in (c, st):
+        lone = subprocess.run(["git", "-C", str(r), "hash-object", "-w", "--stdin"], input=blob, capture_output=True,
+                              text=True, check=True).stdout.strip()
+        subprocess.run(["git", "-C", str(r), "pack-objects", "-q", str(sc.objects_dir(r) / "pack" / "pack")],
+                       input=lone + "\n", capture_output=True, text=True, check=True)
+        g("-C", str(r), "prune-packed")
+    ids, before = sc._object_ids(c), objects_mb(c)
+    rec = sc.share(c)
+    after = objects_mb(c)
+    check(rec["shared"] and after < before / 4 and lone.encode() in ids,
+          name + "its own copy of the history goes (%.1f MB to %.1f; %s)" % (before, after, rec.get("why")))
+    check(reads_all(c, ids), name + "it reads every object it read before, reached or not (%d)" % len(ids))
+    check(not (c / ".git/objects" / sc.ASIDE).exists() and not (c / ".git/objects/maintenance.lock").exists(),
+          name + "no pack stays aside and git's lock is given back")
+    hostile(st)
+    sc.repack_store()
+    check(reads_all(c, ids), name + "a hand's reflog expiry, repack -a -d, prune and gc --prune=now in the store, and the "
+          "hourly roll-up, take no object that the clone needs")
+    (work / "later.txt").write_text(os.urandom(200000).hex())                # the history goes on
+    g("-C", str(work), "add", "-A")
+    g("-C", str(work), "commit", "-q", "-m", "later")
+    g("-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
+    g("-C", str(c), "-c", "fetch.unpackLimit=1", "fetch", "-q", str(work), "+HEAD:refs/remotes/origin/main")
+    grown = objects_mb(c)
+    sc.refresh()
+    import clone_pack
+    clone_pack.pack(c)
+    check(grown > after + 0.2 and objects_mb(c) < after + 0.1,
+          name + "the hourly pack drops the copy that a fetch left (%.2f MB, %.2f, then %.2f)" % (after, grown, objects_mb(c)))
+    hostile(st)
+    check(reads_all(c, ids), name + "and the clone still reads everything")
+    again = sc.share(c)
+    check(again["shared"] and reads_all(c, ids), name + "a second share changes nothing (%s)" % again.get("why"))
+
+
+def t_a_share_that_would_lose_an_object_is_put_back():
+    name = "a-share-that-would-lose-an-object-is-put-back: "
+    c, ids = durable("Designer")
+    before, real = objects_mb(c), sc.DROP_COPIES
+    for what, bad in (("a repack that drops what nothing reaches", ("repack", "-a", "-d", "-l", "-q")),
+                      ("a repack that fails", ("repack", "--no-such-option"))):
+        sc.DROP_COPIES = bad
+        try:
+            rec = sc.share(c)
+        finally:
+            sc.DROP_COPIES = real
+        check(not rec["shared"] and rec.get("why") and reads_all(c, ids) and objects_mb(c) > before * 0.9,
+              name + "%s: the packs come back and every object is read (%s)" % (what, rec.get("why")))
+    aside = c / ".git/objects" / sc.ASIDE                                    # a share that a kill cut after its repack
+    aside.mkdir()
+    for f in (c / ".git/objects/pack").glob("pack-*"):
+        os.link(f, aside / f.name)
+    g("-C", str(c), "repack", "-a", "-d", "-l", "-q")
+    rec = sc.share(c)
+    check(rec["shared"] and reads_all(c, ids) and not aside.exists(),
+          name + "a share that was killed half-way is finished by the next one (%s)" % rec.get("why"))
+
+
+def t_a_share_leaves_alone_what_it_may_not_touch():
+    name = "a-share-leaves-alone-what-it-may-not-touch: "
+    foreign, _ = durable("Foreign", origin="git@github.com:x/y.git")
+    busy, _ = durable("Busy")
+    (busy / ".git/objects/maintenance.lock").touch()
+    lent, _ = durable("Lent")
+    (lent / ".git/objects/info/alternates").write_text(str(busy / ".git/objects") + "\n")
+    for c, word in ((foreign, "origin"), (busy, "maintenance"), (lent, "another place"), (sc.store_path(), "no .git")):
+        before = objects_mb(c)
+        rec = sc.share(c)
+        check(not rec["shared"] and word in rec["why"] and objects_mb(c) == before, name + "%s: %s" % (c.name, rec["why"]))
+    check((busy / ".git/objects/maintenance.lock").exists(), name + "the lock of another git stays")
+    check(sc.main(["share", str(foreign)]) == 1, name + "the command exits 1 when a clone was not shared")
+
+
+def t_every_durable_clone_borrows_and_is_checked():
+    name = "every-durable-clone-borrows-and-is-checked: "
+    scan = os.environ.pop("RM_OBJSTORE_SCAN")
+    try:
+        pats = sc.scan_patterns()
+    finally:
+        os.environ["RM_OBJSTORE_SCAN"] = scan
+    check(str(sc.RM / "*") in pats and str(sc.RM / "roles" / "*") in pats,
+          name + "the hourly borrower check looks at the seat clones and the role clones (%s)" % pats[:3])
+    sys.path.insert(0, str(HERE.parent / "rimflow"))
+    import role_clones as RC
+    real, RC.ROOT, seen = RC.ROOT, str(BASE / "made"), []
+
+    def runner(argv, **kw):
+        seen.append(argv)
+        os.makedirs(os.path.join(kw["env"]["RM_SCRATCH_ROOT"], kw["env"]["RM_SEAT"], argv[argv.index("--name") + 1], ".git"))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+    try:
+        ok, where = RC.ensure("Newrole", runner=runner)
+    finally:
+        RC.ROOT = real
+    check(ok and "clone" in seen[0] and "--dissociate" not in seen[0],
+          name + "a new role clone is made as a borrower, with no 13 GB copy of its own (%s)" % where)
+
+
+def t_no_copy_goes_when_the_store_cannot_be_read():
+    name = "no-copy-goes-when-the-store-cannot-be-read: "
+    c, ids = durable("Runner")
+    (c / ".git/objects/info/alternates").write_text(str(sc.store_path() / "objects") + "\n")
+    before, real = objects_mb(c), sc.anchor_store
+
+    def broken():
+        raise RuntimeError("git fsck of the store exits 2")
+    sc.anchor_store = broken
+    try:
+        rec = sc.dedupe([c])
+    finally:
+        sc.anchor_store = real
+    check(rec["failed"] and not rec["done"] and objects_mb(c) == before, name + "%s" % rec["failed"])
+
+
 def main():
     try:
-        t_borrowers_keep_no_copy_of_the_store()
-    except Exception as e:                  # a crash is a red, named
-        check(False, "borrowers-keep-no-copy-of-the-store crashed: %s: %s" % (type(e).__name__, e))
-    try:
-        t_the_store_keeps_every_object_in_few_packs()
-    except Exception as e:                  # a crash is a red, named
-        check(False, "the-store-keeps-every-object-in-few-packs crashed: %s: %s" % (type(e).__name__, e))
+        for t in (t_borrowers_keep_no_copy_of_the_store, t_the_store_keeps_every_object_in_few_packs,   # in this order:
+                  t_a_durable_clone_shares_the_store_and_loses_nothing,         # the later ones use the first one's store
+                  t_a_share_that_would_lose_an_object_is_put_back, t_a_share_leaves_alone_what_it_may_not_touch,
+                  t_every_durable_clone_borrows_and_is_checked, t_no_copy_goes_when_the_store_cannot_be_read):
+            try:
+                t()
+            except Exception as e:          # a crash is a red, named
+                check(False, "%s crashed: %s: %s" % (t.__name__[2:].replace("_", "-"), type(e).__name__, e))
     finally:
         shutil.rmtree(BASE, ignore_errors=True)
     print("RESULT: %s" % ("GREEN" if not FAILS else "RED, %d failing" % len(FAILS)))

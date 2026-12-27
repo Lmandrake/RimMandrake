@@ -13,7 +13,7 @@ This file states what IS. The reasons and the measurements are in two places:
 | `/home/mandrake/rm/mirror.git` | The mirror's bare, fetch-only repo. |
 | `D:\ClaudeWork\rimmandrake\artpipe\` | The artpipe queue and state (not in git): `pending/ active/ done/ failed/ _artsrc/ registry.jsonl` |
 | `D:\ClaudeWork\rimmandrake\build\` | Build staging. |
-| `/home/mandrake/rm/store.git` | The shared object store: bare, fetched from `mirror.git`, never pruned. Throwaway clones borrow objects from it, never from a seat clone. |
+| `/home/mandrake/rm/store.git` | The shared object store: bare, fetched from `mirror.git`, never pruned. Throwaway clones, seat clones and role clones borrow objects from it, never from a seat clone. Never delete it: a clone that borrows it cannot read its history without it. A durable clone joins with `python3 src/RimMandrake/Utils/scratch_clone.py share <clone>`. |
 | `/home/mandrake/rm/scratch/<SEAT>/` | Throwaway ext4 clones. Make them only with `python3 src/RimMandrake/Utils/scratch_clone.py clone "<purpose>" [--sparse <dirs the task needs>]`. Never make them in `/tmp`: `/tmp` is tmpfs. See "Scratch clones" below for the default tree and `--checkout`. |
 
 A session in the `D:\` mirror cannot commit:

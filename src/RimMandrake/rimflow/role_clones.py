@@ -8,7 +8,7 @@ one long-lived clone ROOT/<name>, like /home/mandrake/rm/dispatch. Long-lived, n
 harvest and stage chain read a run's concept files from the role's clone after its unit has ended, and the next run of
 the stage machine continues there.
 
-  made     `role_clones.py ensure <name>...` (scratch_clone.py clone --dissociate: an independent copy, outside the
+  made     `role_clones.py ensure <name>...` (scratch_clone.py clone: it borrows the object store, outside the
            pool and its cap), built under ROOT/.making-<name> and renamed into place, so no launch sees a half clone.
            A launch whose clone is missing starts that in a unit of its own (make_in_background: a clone takes
            26-153 s, past any beat) and waits as a planned hold (MAKING:), never an alarm; a make that FAILED is a
@@ -118,7 +118,7 @@ def ensure(name, runner=subprocess.run):
         shutil.rmtree(part, ignore_errors=True)
         env = dict(os.environ, RM_SCRATCH_ROOT=os.path.dirname(ROOT), RM_SEAT=os.path.basename(ROOT))
         r = runner(["python3", os.path.join(UTILS, "scratch_clone.py"), "clone", "role clone for " + name, "--name",
-                    os.path.basename(part), "--checkout", "--fetch", "--dissociate"], env=env, capture_output=True,
+                    os.path.basename(part), "--checkout", "--fetch"], env=env, capture_output=True,
                    text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
         if r.returncode or not os.path.isdir(os.path.join(part, ".git")):
             shutil.rmtree(part, ignore_errors=True)

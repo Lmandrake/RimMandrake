@@ -160,8 +160,16 @@ def needs_pack(c, loose_at=LOOSE_AT, packs_at=PACKS_AT):
 
 
 def pack(root):
-    """Pack the loose objects and roll the small packs into one; the large pack stays; nothing is pruned."""
-    r = git(root, "repack", "-d", "-q", "--geometric=2", timeout=PACK_S, extra=PACK_CONFIG)
+    """Pack the loose objects and roll the small packs into one; the large pack stays; nothing is pruned. A clone that
+    borrows the object store (scratch_clone.py share) also drops its copies of what the store holds: each fetch leaves
+    one, and eleven clones each kept the same 13 GB."""
+    import scratch_clone
+    if scratch_clone.reaches_store(root):
+        scratch_clone.anchor_store()
+        how = scratch_clone.DROP_COPIES
+    else:
+        how = ("repack", "-d", "-q", "--geometric=2")
+    r = git(root, *how, timeout=PACK_S, extra=PACK_CONFIG)
     if r.returncode:
         raise RuntimeError("git repack exited %d: %s" % (r.returncode, r.stderr.strip()))
 

@@ -13,6 +13,7 @@ if it was a good idea later."
     scratch_clone.py baseline    time one real full copy of the store, for the time-saved column
     scratch_clone.py report      the verdict table — what the owner reads
     scratch_clone.py dedupe      drop from every borrower the copies of objects the store holds (rm-pool-room.service)
+    scratch_clone.py share CLONE...  make a durable clone (a seat's, a role's) borrow the store and drop its copy of the history
     scratch_clone.py repack-store  roll the store's small packs and loose objects into geometric packs (sample does it hourly)
 
 The store is /home/mandrake/rm/store.git: a bare repo owned by NO working tree, fed only by
@@ -25,6 +26,9 @@ Why a seat gc cannot hurt a borrower any more, and why the store's own gc cannot
   - the store sets gc.auto=0, gc.pruneExpire=never, reflogs kept forever with
     core.logAllRefUpdates=always — every tip it ever held stays reachable, so even a manual
     `git gc` there drops nothing a borrower could need;
+  - every object of the store is reached by one of its refs: `anchor_store` gives a ref (refs/keep/) to each one that is
+    not, before any borrower drops its own copy. So a hand's `git gc --prune=now`, `git prune` or `git repack -a -d` in
+    the store drops nothing either;
   - init hard-links the mirror's packs; when the mirror repacks and deletes its names, the
     store's links keep the data.
 
@@ -156,7 +160,7 @@ def scan_patterns() -> list[str]:
     if env:
         return [p for p in env.split(os.pathsep) if p]
     h = str(Path.home())
-    return [f"{RM}/*", f"{RM}/scratch/*/*", f"{RM}/_quarantine/*/*", f"{h}/wt/*", f"{h}/.cache/*"]
+    return [f"{RM}/*", f"{RM}/roles/*", f"{RM}/scratch/*/*", f"{RM}/_quarantine/*/*", f"{h}/wt/*", f"{h}/.cache/*"]
 
 
 def seat() -> str:
@@ -1729,22 +1733,48 @@ def dedupe_targets() -> list[Path]:
     return out
 
 
+def anchor_store() -> int:
+    """Give a ref (refs/keep/<sha>) to every object of the store that none of its refs or reflogs reaches: the tips that
+    `git fsck` calls dangling, which reach the rest. Danger: STORE_CONFIG stops git's own pruning, but not a hand's `git
+    prune` or `git repack -a -d`, and those drop an unreached object that a borrower gave up its copy of. -> the refs
+    made. Raises when the store cannot be read, so the caller drops no copy."""
+    st = ["--git-dir", str(store_path())]
+    r = subprocess.run(["git", *st, "fsck", "--connectivity-only", "--dangling", "--no-progress"], capture_output=True,
+                       text=True, timeout=DEDUPE_TIMEOUT_S)
+    if r.returncode:
+        raise RuntimeError("git fsck of the store exits %d: %s" % (r.returncode, (r.stderr or r.stdout).strip()[-200:]))  # cut-ok: a record line
+    tips = [ln.split()[2] for ln in r.stdout.splitlines() if ln.startswith("dangling ")]
+    for t in tips:
+        git(*st, "update-ref", "refs/keep/" + t, t)
+    return len(tips)
+
+
+# -a -d -l: one pack of what no alternate holds; -k: an object that no ref reaches stays too (a check tree or another
+# clone that borrows this one may read it, and an agent may still want it).
+DROP_COPIES = ("repack", "-a", "-d", "-l", "-k", "-q")
+
+
 def dedupe(repos: list | None = None) -> dict:
-    """Drop from each borrower the copies of objects its alternates hold (`git repack -a -d -l`: -l packs only the
-    objects no alternate holds). A clone that fetched while the store was a day behind origin kept its own copy of
+    """Drop from each borrower the copies of objects its alternates hold (`git repack -a -d -l -k`: -l packs only the
+    objects no alternate holds). The store's own objects get their refs first (anchor_store). A clone that fetched while the store was a day behind origin kept its own copy of
     that day's objects: 1.27, 1.25 and 0.83 GB in SteveDesktop's runner, runner_b and bench (2026-11-26). The store
     never prunes (STORE_CONFIG), so a dropped copy stays readable there. A repo whose alternates do not reach the store
     is skipped. -> the record, also appended to dedupe.jsonl."""
     t0 = time.time()
     done, skipped, failed = [], [], []
-    for repo in (dedupe_targets() if repos is None else [Path(r) for r in repos]):
+    repos = dedupe_targets() if repos is None else [Path(r) for r in repos]
+    try:
+        anchored = anchor_store() if any(reaches_store(r) for r in repos) else 0
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        failed, repos, anchored = [{"repo": str(store_path()), "why": f"no copy was dropped: {e}"}], [], None
+    for repo in repos:
         if not reaches_store(repo):
             skipped.append({"repo": str(repo), "why": "its alternates do not reach the store"})
             continue
         o = objects_dir(repo)
         before = sum(own_bytes(o))
         try:
-            r = subprocess.run(["git", "-C", str(repo), "repack", "-a", "-d", "-l", "-q"], capture_output=True,
+            r = subprocess.run(["git", "-C", str(repo), *DROP_COPIES], capture_output=True,
                                text=True, timeout=DEDUPE_TIMEOUT_S)
         except subprocess.TimeoutExpired:
             failed.append({"repo": str(repo), "why": f"repack ran past {DEDUPE_TIMEOUT_S} s"})
@@ -1756,8 +1786,94 @@ def dedupe(repos: list | None = None) -> dict:
         done.append({"repo": str(repo), "before_mb": round(before / 1e6, 1), "after_mb": round(after / 1e6, 1)})
     rec = {"ts": now_iso(), "dedupe_s": round(time.time() - t0, 1),
            "freed_gb": round(sum(d["before_mb"] - d["after_mb"] for d in done) / 1e3, 2),
-           "done": done, "skipped": skipped, "failed": failed}
+           "done": done, "skipped": skipped, "failed": failed, "anchored": anchored}
     append("dedupe.jsonl", rec)
+    return rec
+
+
+# ---------------------------------------------------------------- share: a durable clone borrows the store
+
+ASIDE = "pack-before-share"     # objects/<this>/: hard links of the clone's packs until the new state is proved
+
+
+def _object_ids(repo: Path) -> set[bytes]:
+    """Every object the repo can read, its alternates' included."""
+    r = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch-all-objects", "--unordered",
+                        "--batch-check=%(objectname)"], capture_output=True, timeout=DEDUPE_TIMEOUT_S)
+    if r.returncode:
+        raise RuntimeError("git cat-file: %s" % r.stderr.decode(errors="replace").strip())
+    return set(r.stdout.split())
+
+
+def _put_back(o: Path) -> None:
+    """Give the clone its own packs back after a share that was cut or failed. The alternates line stays: what another
+    process wrote meanwhile may lean on the store, and a clone that has both loses nothing."""
+    aside = o / ASIDE
+    for f in sorted(aside.iterdir(), key=lambda f: f.suffix == ".idx"):     # the .idx last: git looks for a pack by it
+        if not (o / "pack" / f.name).exists():
+            os.link(f, o / "pack" / f.name)
+    shutil.rmtree(aside)
+
+
+def _share(repo: Path, o: Path, rec: dict) -> None:
+    if (o / ASIDE).is_dir():
+        _put_back(o)
+    line = str(store_path() / "objects")
+    if any(os.path.realpath(t) != os.path.realpath(line) for t in _alternates(o)):
+        raise RuntimeError("it borrows from another place: %s" % ", ".join(map(str, _alternates(o))))
+    refresh()
+    rec["anchored"] = anchor_store()
+    before = _object_ids(repo)
+    rec.update(objects=len(before), before_mb=round(sum(own_bytes(o)) / 1e6, 1))
+    (o / ASIDE).mkdir()
+    for f in (o / "pack").glob("pack-*"):
+        try:
+            os.link(f, o / ASIDE / f.name)
+        except FileNotFoundError:           # git took it away between the listing and the link
+            pass
+    try:
+        (o / "info").mkdir(exist_ok=True)
+        (o / "info" / "alternates").write_text(line + "\n")
+        git("-C", str(repo), *DROP_COPIES, timeout=DEDUPE_TIMEOUT_S)
+        lost = before - _object_ids(repo)
+        if lost:
+            raise RuntimeError("%d objects would be lost, the first is %s" % (len(lost), min(lost).decode()))
+        git("-C", str(repo), "fsck", "--connectivity-only", "--no-dangling", "--no-progress", timeout=DEDUPE_TIMEOUT_S)
+    except BaseException:
+        _put_back(o)
+        raise
+    shutil.rmtree(o / ASIDE)
+    rec.update(shared=True, after_mb=round(sum(own_bytes(o)) / 1e6, 1))
+
+
+def share(repo) -> dict:
+    """Make a durable clone of this repo borrow the store, and drop its own copy of what the store holds. On 2026-12-26
+    eleven seat and role clones on Archmagi each held the same 13 GB of history (OPS_DISK_DRAIN_XPPR_XYMP).
+
+    Order: the store is brought level and every object of it gets a ref (anchor_store); the clone's packs are hard-linked
+    aside; the clone borrows and repacks; then every object it read before must still be read, and `git fsck
+    --connectivity-only` must be clean. When one is not, the packs come back. It holds git's own maintenance lock
+    meanwhile. -> {"repo", "shared", "before_mb", "after_mb", ...}, with `why` when it was not shared."""
+    import clone_pack
+    repo = Path(repo)
+    rec = {"ts": now_iso(), "repo": str(repo), "shared": False}
+    t0 = time.time()
+    o = repo / ".git" / "objects"
+    if not o.is_dir():
+        rec["why"] = "it has no .git/objects of its own"
+    elif not clone_of_this_repo(repo):
+        rec["why"] = "its origin is not %s" % ORIGIN_URL
+    elif not clone_pack.take_lock(o):
+        rec["why"] = "a git maintenance runs in it (objects/maintenance.lock); try again later"
+    else:
+        try:
+            _share(repo, o, rec)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            rec["why"] = "%s: %s" % (type(e).__name__, e)
+        finally:
+            (o / "maintenance.lock").unlink(missing_ok=True)
+    rec["seconds"] = round(time.time() - t0, 1)
+    append("share.jsonl", rec)
     return rec
 
 
@@ -1960,12 +2076,19 @@ def main(argv=None) -> int:
     for n in ("init", "refresh", "sample", "baseline", "report", "pool"):
         sub.add_parser(n)
     sub.add_parser("repack-store", help="roll the store's small packs and loose objects into geometric packs (sample does it hourly)")
+    v = sub.add_parser("share", help="make a durable clone borrow the store and drop its copy of the history")
+    v.add_argument("clones", nargs="+", metavar="CLONE")
     sub.add_parser("dedupe", help="drop from every borrower the objects the store holds (rm-pool-room.service, hourly)")
     a = ap.parse_args(argv)
     if a.cmd == "repack-store":
         rec = repack_store()
         print(json.dumps(rec))
         return 1 if rec.get("repack_error") else 0
+    if a.cmd == "share":
+        recs = [share(c) for c in a.clones]
+        for r in recs:
+            print(json.dumps(r))
+        return 0 if all(r["shared"] for r in recs) else 1
     if a.cmd == "dedupe":
         rec = dedupe()
         print(json.dumps({k: v for k, v in rec.items() if k != "skipped"}))

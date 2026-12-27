@@ -40,7 +40,8 @@ call of `clone_pack.hold` at the top of `sync_clone` in `src/RimMandrake/rimflow
   defaults; git 2.53 packs at 51 packs, and it estimates the loose count from `objects/17`). The pack
   is `git repack -d -q --geometric=2` with `pack.threads=4` and `pack.windowMemory=256m`: it packs the loose objects
   and rolls the small packs into one, and it leaves the large pack as it is. It prunes nothing: an object that the
-  clone holds stays readable.
+  clone holds stays readable. A clone that borrows the object store is packed with the repack of `scratch_clone.py dedupe`
+  instead, which also drops its copies of what the store holds (`design/specs/2026-11-26-borrowers-dedupe/boundary.md`).
 - **Bytes are their own line (0.2.0).** `run` also packs a clone that holds 512 MB or more of loose objects
   (`LOOSE_KB_AT`). Each commit of a ledger shard leaves a whole new loose copy, so the bytes grow long before the count:
   on 2026-12-26 pulse-deploy held 4.8 GB in 5317 loose objects, bench 3.0 GB in 4273, and Archmagi's root disk was

@@ -1,4 +1,4 @@
-# BOUNDARY: borrowers keep no copy of what the object store holds, Design Version 0.1.0
+# BOUNDARY: borrowers keep no copy of what the object store holds, Design Version 0.2.0
 
 Code: `dedupe`, `dedupe_targets`, `reaches_store` and `objects_dir` in `src/RimMandrake/Utils/scratch_clone.py`, run
 hourly by `infrastructure/stevedesktop/rm_ssd/rm-pool-room.service` before the room reading. Item:
@@ -30,6 +30,25 @@ SteveDesktop's `~/rm` is an 80 GB disk. On 2026-11-26 its hourly room reading sa
 - Each run appends one record to `dedupe.jsonl` in the state folder: what it did, the bytes before and after, what it
   skipped and what failed. The command exits 1 when a repo failed, and the unit's `-` keeps the room reading running.
 
+- **Durable clones share the store (0.2.0).** On 2026-12-26 eleven seat and role clones on Archmagi each held the same
+  13 GB of history, and the root disk was under its 210 GB line. `share` makes such a clone borrow the store. Its order:
+  1. it takes git's own maintenance lock in the clone and brings the store level;
+  2. `anchor_store` gives a ref (`refs/keep/<sha>`) to each object of the store that no ref or reflog reaches;
+  3. it hard-links the clone's packs aside and writes the alternates line;
+  4. it runs the repack of `dedupe`;
+  5. it compares every object that the clone read before with what it reads now, and runs `git fsck
+     --connectivity-only`. When an object is missing or a command fails, the packs come back.
+- **Why a repack in the store cannot drop what a clone needs.** `STORE_CONFIG` stops git's own pruning. `STORE_CONFIG` does not stop
+  a hand's `git prune`, `git gc --prune=now` or `git repack -a -d`. Those commands drop only an object that no ref
+  reaches, and after `anchor_store` no such object is in the store. The store gets new objects only by a fetch of
+  origin's main, which never goes back. `dedupe` and the hourly pack call `anchor_store` before they drop a copy.
+- **`-k` in every such repack (0.2.0).** An object that no ref of the clone reaches stays in the clone. The kept check
+  trees of `./publish` borrow the seat clones and can read such an object.
+- **After the share.** Each fetch leaves a copy in the clone. `clone_pack.pack` drops that copy with
+  the repack of `dedupe`. `rm-clone-pack.timer` looks hourly, and packs at 6700 loose objects, 512 MB of loose objects or
+  50 packs. `role_clones.py ensure` makes a new role clone as a borrower. The hourly `sample` checks each
+  borrower, the role clones too.
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-store-that-never-prunes.** The store at `store_path()` with `STORE_CONFIG` applied.
@@ -47,6 +66,17 @@ SteveDesktop's `~/rm` is an 80 GB disk. On 2026-11-26 its hourly room reading sa
   another repo drop the objects the store holds. Each still reads its whole history and its own commit, which the store
   lacks. A repo whose alternates do not reach the store is left as it is. A repo that git cannot repack is reported
   failed, and the others are still done. The command exits 1 when one failed, else 0.
+- **a-durable-clone-shares-the-store-and-loses-nothing.** `share` drops the clone's copy of the history. The clone still
+  reads every object that it read before, reached or not, also after a reflog expiry, `git repack -a -d`, `git prune
+  --expire=now` and `git gc --prune=now` in the store. `clone_pack.pack` drops the copy that a later fetch leaves.
+- **a-share-that-would-lose-an-object-is-put-back.** When the repack drops an object or fails, the packs come back, the
+  clone reads everything, and `share` says why. The next `share` finishes one that was killed half-way.
+- **a-share-leaves-alone-what-it-may-not-touch.** `share` changes nothing in a clone of another repo or a
+  clone in which a git maintenance runs. The same holds for a clone that borrows from another place and for the store. The command exits 1.
+- **every-durable-clone-borrows-and-is-checked.** The hourly borrower check looks at the seat clones and the role clones,
+  and a new role clone is made as a borrower.
+- **no-copy-goes-when-the-store-cannot-be-read.** When `anchor_store` cannot read the store, `dedupe` drops nothing and
+  reports it failed.
 - **the-store-keeps-every-object-in-few-packs.** `repack_store` rolls the store's small packs and loose objects into
   geometric packs (`git repack -d --geometric=2`), and every object stays, reachable or not. A second repack while one
   runs does nothing. The hourly `sample` runs it and records `repack_*` fields, or `repack_error`. Danger: each refresh
@@ -60,7 +90,16 @@ SteveDesktop's `~/rm` is an 80 GB disk. On 2026-11-26 its hourly room reading sa
 - `REPACK_STORE_TIMEOUT_S` (600 s) and the pack window settings `REPACK_STORE_GIT` (to fit the unit's MemoryMax=1G):
   their dangers and measurements are written beside them in `scratch_clone.py`.
 
+## DOES NOT SURVIVE (0.2.0)
+
+- **a-lost-store.** When `store.git` is deleted or its disk is damaged, every borrower loses the shared history at once.
+  Repair: copy the packs of `mirror.git`, which holds its own full copy, into `store.git/objects/pack/`, or run
+  `scratch_clone.py init`. What a clone alone holds is in the clone.
+
 ## PROOF
+
+- 2026-12-26, `share` of the idle clone `/home/mandrake/rm/archrunner` on Archmagi: 13.1 GB to 0.6 GB in 86 s, 970,921 objects all read, peak memory 1.7 GB.
+  Planted faults: `anchor_store` that anchors nothing, and a repack without `-k`, each read red.
 
 - 2026-11-26, the selftest: green; five planted faults (no `-l`, every repo taken as a borrower, direct alternates only,
   a failure not reported, pool clones not taken) each read red.
