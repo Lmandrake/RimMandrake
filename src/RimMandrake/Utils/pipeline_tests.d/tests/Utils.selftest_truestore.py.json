@@ -3,6 +3,7 @@
   "seconds": 3,
   "inputs": [
     "src/RimMandrake/Utils/truestore.py",
+    "src/RimMandrake/Utils/truestore_words.py",
     "src/RimMandrake/Utils/truestore_page.py",
     "src/RimMandrake/Utils/truestore_subjects.json",
     "src/RimMandrake/Utils/truestore_old_names.json",

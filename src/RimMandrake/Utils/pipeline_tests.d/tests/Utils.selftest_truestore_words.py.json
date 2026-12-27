@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_truestore_words.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/truestore_words.py",
+    "src/RimMandrake/Utils/truestore.py",
+    "src/RimMandrake/Utils/truestore_page.py",
+    "src/RimMandrake/Utils/truestore_subjects.json",
+    "src/RimMandrake/rimflow/card_capture.py",
+    "design/truestore/his_words/words.jsonl",
+    "design/specs/2026-12-26-his-words-in-the-truestore/boundary.md"
+  ]
+}

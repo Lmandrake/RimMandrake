@@ -112,7 +112,7 @@ def from_result(questions, answers, annotations=None, answered="", session="", k
             note = note.get("notes") or note.get("note") or ""
         qs.append({"question": text, "header": q.get("header") or "", "answer": answers[text],
                    "picked": picked, "his_words": "\n".join(x for x in (words, note or "") if x),
-                   "others": [o["label"] for o in opts if o not in picked]})
+                   "others": [o["label"] for o in opts if o not in picked], "options": opts})
     if not qs:
         return None
     key = key or hashlib.sha1(json.dumps([answered, qs], sort_keys=True).encode()).hexdigest()[:16]

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-26-his-words-in-the-truestore/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_truestore_words.py"
+}

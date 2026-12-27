@@ -3,6 +3,7 @@
     "Which Truestore page belongs to which job (read by src/RimMandrake/Utils/truestore.py; page design/specs/2026-12-23-truestore-in-use/boundary.md).",
     "A page needs no row here: its own file name is a word for it (biome_long_shade.md answers to Long Shade, LongShade and LONG_SHADE).",
     "words: more names of a page's subject, as a person writes them. mods: a mod folder or a HanSolo concept, and the pages of its subject, the first to read first. A page named here that is not written yet is passed over.",
+    "words_only: a subject that has words of his (design/truestore/his_words/<name>.md) and no page of facts, with its names (truestore_words.py).",
     "not_by_name: pages whose file name is a common phrase (a ticket says THE_GAME and means a program)."
   ],
   "not_by_name": ["the_game.md", "the_world.md", "the_story.md", "the_ship.md"],
@@ -26,6 +27,18 @@
     "biome_wastes.md": ["The Wastes"],
     "biome_auroral_umbra.md": ["Umbra"],
     "biome_warscar.md": ["Scarlands"]
+  },
+  "words_only": {
+    "digging_water_and_pits": ["Flow Works", "Canal", "Canals", "Trench", "Trenches", "Moat", "Pit", "Pits", "Drawbridge", "Levelling", "Jetty"],
+    "cords_pipes_and_hoses": ["Gimme Some Slack", "Power Cord", "Power Cords", "Hose", "Hoses"],
+    "fire_smoke_and_ash": ["Ignition", "Fire", "Embers", "Smoke Drift"],
+    "art_and_look": ["Huge Things", "Machine Looks", "Art Style", "Shading", "Draw Order"],
+    "faces_hair_and_clothes": ["Faces", "Hair", "Heads", "Clothes", "Clothing", "Garments"],
+    "sound": ["Sound", "Sounds", "Sound Roster", "Music"],
+    "weather_and_moving_sand": ["Moving Dunes", "Weather Suite", "Sandstorm"],
+    "homes_and_furniture": ["Small Things", "Shared Work Spots", "Small Rooms", "Furniture", "Work Animations"],
+    "graffiti": ["Graffiti"],
+    "voice_of_the_texts": ["Text Voice", "Voice Files", "Descriptions", "Letters"]
   },
   "mods": {
     "TerminalBiomes": ["biome_the_scald.md", "biome_twilight_sea.md", "biome_grey_sea.md", "biome_the_chill.md"],

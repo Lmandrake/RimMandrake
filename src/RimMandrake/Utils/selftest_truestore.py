@@ -25,10 +25,12 @@ TMP = tempfile.TemporaryDirectory(prefix="truestore_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP.name, "state")
 import truestore_page as TP  # noqa: E402
 import truestore as TS  # noqa: E402
+import truestore_words as TW  # noqa: E402
 
 FAILS = []
 REAL_NAMES = TS.names_everywhere
 TS.names_everywhere = lambda root: []       # the throwaway trees are no git repo; t_an_old_name_is_told uses the real one
+TW.daily = lambda root, now: ([], {"owed": [], "faults": 0}, 0)     # the throwaway trees hold no store of his words (selftest_truestore_words.py)
 JAWA = "design/truestore/jawa_clan.md"
 IT = "RIMMANDRAKE_WRITE_JAWA_GREETINGS_FOR_THE_CREW"
 LORE = ["# Lore", "Six founders.", "Nine gods.", "The end."]

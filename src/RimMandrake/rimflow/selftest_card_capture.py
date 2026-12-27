@@ -299,6 +299,8 @@ def main():
               "ledger: the event holds the question and the picked option's whole description")
         check(set(q.get("others") or []) == {"Reword bar, draw it bigger (Recommended)", "Pass it as is, list as polish"},
               "ledger: the event names the other options' labels")
+        check(len([o for o in q.get("options") or [] if o.get("label") and o.get("description")]) >= 2,
+              "ledger: the event keeps every option in its order with its text (an answer such as '(2) is true' needs it)")
 
         p = subprocess.run([sys.executable, RULINGS, "--events", os.path.join(tmp, "events"), "--grep", "bigger art", "--last", "0"],
                            capture_output=True, text=True, timeout=60)

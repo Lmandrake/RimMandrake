@@ -9,6 +9,9 @@ The Truestore is the kept, correct reference pages of the game (design/truestore
     python3 src/RimMandrake/Utils/truestore.py names       every living file that still says the old name (exit 1 when any)
     python3 src/RimMandrake/Utils/truestore.py rows        this machine's kept answers as JSON lines (count reads them)
 
+The user's own words stand beside the pages (design/truestore/his_words/, truestore_words.py): a brief names their file,
+and the daily check tells each new sentence of his that has no place there.
+
 The pages and their checker: design/truestore/, truestore_page.py. More names of a subject: truestore_subjects.json
 beside this file. What may still carry the old name, and until when: truestore_old_names.json beside this file. Page and promises: design/specs/2026-12-23-truestore-in-use/boundary.md; tests: selftest_truestore.py.
 """
@@ -128,9 +131,11 @@ def _red_words(root, page):
 
 def brief_text(item, title="", brief="", root=REPO):
     """-> the section of a brief that names the pages of the job, or "" when no page is of its subject."""
-    pages = pages_for("%s %s" % (item, title) if title else item, brief, root)
+    import truestore_words as TW
+    job = "%s %s" % (item, title) if title else item
+    pages, his = pages_for(job, brief, root), TW.brief_lines(job, brief, root)
     if not pages:
-        return ""
+        return "\n\n---\n" + his if his else ""
     return ("\n\n---\n%s Before you search the old design files, read these in this order, each one that\n"
             "your work touches:\n%s\n"
             "A page says what is true in the game now, and names the line that each statement rests on. A statement marked\n"
@@ -138,7 +143,7 @@ def brief_text(item, title="", brief="", root=REPO):
             "do not hold. In your result, write one line for each fact that you needed and did not find on a page:\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: <the fact>`. For a page that held all you needed, write\n"
             "`TRUESTORE PAGE: <page> | NOT THERE: nothing`.\n") % (
-                HEAD, "\n".join("%d. `%s`%s" % (i, p, _red_words(root, p)) for i, p in enumerate(pages, 1)))
+                HEAD, "\n".join("%d. `%s`%s" % (i, p, _red_words(root, p)) for i, p in enumerate(pages, 1))) + his
 
 
 def pages_named(brief):
@@ -433,15 +438,19 @@ def daily(root, out_dir, log_path, now=None, force=False):
     except TP.CouldNotLook as e:
         old, rc = "could not look: %s" % e, 2
         lines.append("THE TRUESTORE'S OLD NAME: COULD NOT LOOK: %s." % " ".join(str(e).split()))
+    import truestore_words as TW
+    told, his, his_rc = TW.daily(root, now)
+    lines, rc = lines + told, max(rc, his_rc)
     if lines:
         import conductor_log_guard
         conductor_log_guard.append(log_path, "".join("\n%s — %s\n" % (_stamp(now), line) for line in lines))
     os.makedirs(out_dir, exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump({"day": day, "at": _stamp(now), "root": root, "pages": pages, "old_name": old}, fh, indent=1)
+        json.dump({"day": day, "at": _stamp(now), "root": root, "pages": pages, "old_name": old, "his_words": his}, fh, indent=1)
     os.replace(path + ".tmp", path)
-    print("Truestore pages: %d looked at, %d red or unread; the old name: %s%s" % (
-        len(pages), sum(v != "green" for v in pages.values()), old or "in no living file", " -> " + log_path if lines else ""))
+    print("Truestore pages: %d looked at, %d red or unread; the old name: %s; his words with no place: %s%s" % (
+        len(pages), sum(v != "green" for v in pages.values()), old or "in no living file",
+        his if isinstance(his, str) else len(his["owed"]), " -> " + log_path if lines else ""))
     return rc
 
 

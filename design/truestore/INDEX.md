@@ -14,6 +14,8 @@ How to read a page:
 - Where two sources disagree and no ruling settles it, the case is in `OPEN_CONFLICTS.md` with both sides and a pick. A page never chooses silently.
 - No page tells how the game is built, which mod holds what, or what state a build is in.
 
+**His own words** stand beside the pages, whole and dated, the newest first: `his_words/<page>.md` for each page, and one file for each subject that has words of his and no page yet (the table "His words with no page of facts" below). Read them with the page. When a page or a plan says otherwise than his newest words, his words hold: correct the page. A new message or card answer of his gets its place there with `python3 src/RimMandrake/Utils/truestore_words.py owed` and `place`; never edit a file of `his_words/` by hand.
+
 State of a page: **written** (the file exists and its check is green) or **owed** (not written yet).
 
 ## The spine
@@ -72,6 +74,21 @@ One page for each of the 27 biomes of the painted world, and one for the Lantern
 | `biome_sleeping_ice.md` | The Sleeping Ice | written |
 | `biome_abyss.md` | The Abyss | written |
 | `biome_auroral_umbra.md` | The Auroral Umbra | written |
+
+## His words with no page of facts
+
+| file | subject |
+|---|---|
+| `his_words/digging_water_and_pits.md` | Canals, trenches, pits, bridges, moats, pumps, mud (FlowWorks) |
+| `his_words/cords_pipes_and_hoses.md` | Power cords, pipes and hoses (Gimme Some Slack) |
+| `his_words/fire_smoke_and_ash.md` | Fire, embers, smoke and ash (Ignition) |
+| `his_words/art_and_look.md` | The style of the art, size, draw order, shading, outlines, the look of machines and plants |
+| `his_words/faces_hair_and_clothes.md` | Heads, faces, bodies, hair, garments on people |
+| `his_words/sound.md` | Sound and music |
+| `his_words/weather_and_moving_sand.md` | Weather, wind, storms, Moving Dunes |
+| `his_words/homes_and_furniture.md` | Small Things, rooms, storage, workbenches, work animations |
+| `his_words/graffiti.md` | Graffiti |
+| `his_words/voice_of_the_texts.md` | How the texts of the game are written |
 
 ## Beside the pages
 
