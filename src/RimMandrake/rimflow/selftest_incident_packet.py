@@ -231,6 +231,18 @@ def t_an_incident_key_packets_its_metric():
     assert len(pkts) == 1 and pkts[0].startswith("INCIDENT PACKET: disk.pool_breach"), pkts
 
 
+def t_an_incident_not_yet_journalled_packets_its_metrics():
+    """disk-20261227234242: the brief is built before the tick writes the `opened` row, so the packet held the id."""
+    key = "incident:disk-20261227234242#0"
+    now = time.time()
+    status = {"t": now, "points": {"disk.load_over_line": {"v": 1, "m": "MEASURED", "class": "distressed"},
+                                   "disk.pool_breach": {"v": 0, "m": "MEASURED", "class": "sane"}},
+              "alarms": {key: {"state": "OPEN", "for": "Operations"}}}   # the row the Dispatcher stands in
+    with tempfile.TemporaryDirectory() as tmp:
+        pkts = IP.alarm_packets(status, ["alarm:" + key], ops_dir=tmp, repo=tmp)
+    assert len(pkts) == 1 and pkts[0].startswith("INCIDENT PACKET: disk.load_over_line"), pkts
+
+
 def main():
     tests = [
         t_a_slow_rise_calls_the_agent,
@@ -243,6 +255,7 @@ def main():
         t_reader_deadline_returns_none_on_hang_or_error,
         t_alarm_launch_brief_carries_packet,
         t_an_incident_key_packets_its_metric,
+        t_an_incident_not_yet_journalled_packets_its_metrics,
     ]
     for fn in tests:
         fn()

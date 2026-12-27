@@ -393,12 +393,24 @@ def default_readers(metric, ops_dir=None, repo=REPO, routes_path=None):
     }
 
 
-def incident_metric(aid, ops_dir=None):
-    """`incident:<id>#<reopens>` -> the metric that incident opened on (told.jsonl), or None."""
+def incident_metrics(aid, status, ops_dir=None):
+    """`incident:<id>#<reopens>` -> the metrics to packet: the one that incident opened on (told.jsonl). A brief is
+    built before the tick that opens an incident writes its row, so then: the bad readings whose route cause is the
+    id's cause (incident.py groups by it). [] = neither names one."""
     import incident as IN
+    iid = aid[len("incident:"):].split("#", 1)[0]
     rows = IN.read_rows(IN.told_path(ops_dir))
-    inc = IN.fold(rows or [])[0].get(aid[len("incident:"):].split("#", 1)[0])
-    return inc.get("metric") if inc else None
+    inc = IN.fold(rows or [])[0].get(iid)
+    if inc and inc.get("metric"):
+        return [inc["metric"]]
+    table = IN.load_table()
+    real = {k: v for k, v in status["alarms"].items() if not str(k).startswith("incident:")}
+    found = []
+    for metric in sorted(IN.readings(table, dict(status, alarms=real), time.time())[0]):
+        rt = IN.route_of(table, metric) or {"cause": "unrouted"}
+        if (rt.get("cause") or metric) == iid.rsplit("-", 1)[0]:
+            found.append(metric)
+    return found
 
 
 def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadline_s=DEFAULT_DEADLINE_S):
@@ -408,7 +420,7 @@ def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadl
     alarms = status.get("alarms")
     if not isinstance(alarms, dict):
         return []
-    key_to_metric = {}
+    key_to_metrics = {}
     for aid, row in alarms.items():
         if not isinstance(row, dict) or row.get("state") != "OPEN":
             continue
@@ -416,18 +428,18 @@ def alarm_packets(status, keys, ops_dir=None, repo=REPO, routes_path=None, deadl
         base_key = item if item else ("alarm:" + str(aid))
         worse = row.get("worse_n")
         full_key = "%s#w%d" % (base_key, worse) if isinstance(worse, int) and worse > 0 else base_key
-        metric = str(aid).split(":", 1)[1] if ":" in str(aid) else str(aid)
+        metrics = [str(aid).split(":", 1)[1] if ":" in str(aid) else str(aid)]
         if str(aid).startswith("incident:"):      # an incident's key names its ring, not a metric
             try:
-                metric = incident_metric(str(aid), ops_dir) or metric
+                metrics = incident_metrics(str(aid), status, ops_dir) or metrics
             except Exception:  # noqa: BLE001 - a packet failure never blocks an alarm launch
                 pass
-        key_to_metric[base_key] = metric
-        key_to_metric[full_key] = metric
+        key_to_metrics[base_key] = metrics
+        key_to_metrics[full_key] = metrics
     out = []
     seen_metrics = set()
-    for k in keys:
-        metric = key_to_metric.get(k) or key_to_metric.get(str(k).split("#", 1)[0])
+    for metric in [m for k in keys
+                   for m in (key_to_metrics.get(k) or key_to_metrics.get(str(k).split("#", 1)[0]) or ())]:
         if not metric or metric in seen_metrics:
             continue
         seen_metrics.add(metric)
