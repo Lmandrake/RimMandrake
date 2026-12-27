@@ -298,6 +298,34 @@ fig, why, cfg, store, cwd = remote_usage_env(60)
 check("slow /usage control: a token near its refresh is read in the machine's own config",
       fig is not None and (cfg, store) == ("unset", "unset"), (why, cfg, store))
 
+# The local probe reads the same way: every login's vault links to the machine's own transcripts, so each /usage call read
+# 9.5 GB on Archmagi, three calls a poll (2026-12-27).
+seen_env = {}
+
+
+def env_run(argv, env, timeout=90):
+    if argv[1:3] == ["auth", "status"]:
+        return 0, json.dumps({"loggedIn": True, "email": "a@x.test"})
+    cfg = env.get("CLAUDE_CONFIG_DIR")
+    seen_env.update(cfg=cfg, store=env.get("CLAUDE_SECURESTORAGE_CONFIG_DIR"),
+                    empty=bool(cfg) and os.path.isdir(cfg) and not os.listdir(cfg))
+    return 0, use
+
+
+au._run, vault = env_run, ROOT / "slow_vault"
+vault.mkdir()
+(vault / "projects").mkdir()
+for left_s, fresh in ((3600, True), (60, False)):
+    (vault / ".credentials.json").write_text(json.dumps({"claudeAiOauth": {"expiresAt": int((au.clock() + left_s) * 1000)}}))
+    fig, why = real_probe_local(str(vault), "a@x.test", NOW)
+    if fresh:
+        check("slow /usage, local: a fresh token is read from an empty config folder, with the login's own credential folder",
+              fig is not None and seen_env["empty"] and seen_env["store"] == str(vault), (why, seen_env))
+        check("slow /usage, local: the empty folder is removed after the reading", not os.path.exists(seen_env["cfg"]), seen_env)
+    else:
+        check("slow /usage, local control: a token near its refresh is read in the login's own config folder",
+              fig is not None and seen_env["cfg"] == str(vault) and seen_env["store"] is None, (why, seen_env))
+
 # Complete two overlapping polls in reverse start order.
 (au.DATA_DIR / "latest.json").unlink(missing_ok=True)
 older = au.record("one", NOW, "MEASURED", "older poll", "here", FIG, au.iso(NOW))

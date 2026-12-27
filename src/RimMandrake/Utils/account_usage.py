@@ -251,9 +251,14 @@ def new_process_account() -> str | None:
 
 
 def vault_token_valid_until(name: str) -> float | None:
-    """Expiry (epoch s) of the vault login's access token. Only that one field is kept."""
+    """Expiry (epoch s) of the vault login's access token."""
+    return token_valid_until(ACCOUNTS_DIR / name)
+
+
+def token_valid_until(folder: Path) -> float | None:
+    """Expiry (epoch s) of the access token in this credential folder. Only that one field is kept."""
     try:
-        exp = (json.loads((ACCOUNTS_DIR / name / ".credentials.json").read_text()).get("claudeAiOauth") or {}).get("expiresAt")
+        exp = (json.loads((folder / ".credentials.json").read_text()).get("claudeAiOauth") or {}).get("expiresAt")
     except (OSError, ValueError):
         return None
     return float(exp) / 1000 if exp else None
@@ -312,13 +317,28 @@ def _same_login(before: str, after: str) -> bool:
     return isinstance(a, dict) and isinstance(b, dict) and (a.get("email") or "").lower() == (b.get("email") or "").lower()
 
 
+def _usage_env(config_dir: str | None, probe_dir: str) -> dict:
+    """The environment of one /usage call. /usage reads every transcript of the last week under its config folder before
+    it answers (9.5 GB and 24 s a call on Archmagi, 28 GB a poll, 2026-12-27; the vaults link to the same transcripts),
+    and none of the figures that a poll keeps comes from them. So it runs with the empty `probe_dir` as its config folder
+    and CLAUDE_SECURESTORAGE_CONFIG_DIR naming the login's own credential folder, read in place: 3 MB and 1 s. Danger: a
+    refresh written through that split. So a token within VAULT_MARGIN of its expiry is read the slow way."""
+    env = _env(config_dir)
+    store = config_dir or os.environ.get("RM_CLAUDE_HOME") or str(Path.home() / ".claude")
+    exp = token_valid_until(Path(store))
+    if exp and exp >= clock() + VAULT_MARGIN:
+        env.update(CLAUDE_CONFIG_DIR=probe_dir, CLAUDE_SECURESTORAGE_CONFIG_DIR=store)
+    return env
+
+
 def probe_local(config_dir: str | None, want_email: str, now: float) -> tuple[dict | None, str]:
     env = _env(config_dir)
     rc, auth = _run([CLAUDE, "auth", "status"], env, 30)
     if rc != 0:
         return None, "auth status failed"
-    rc, use = _run([CLAUDE, *USAGE_ARGS, *JT.title_args("Account usage reading", "the login of %s"
-                                                          % (os.path.basename(config_dir) if config_dir else "this machine"))], env)
+    with tempfile.TemporaryDirectory(prefix="account-usage-probe-", ignore_cleanup_errors=True) as empty:
+        rc, use = _run([CLAUDE, *USAGE_ARGS, *JT.title_args("Account usage reading", "the login of %s"
+                        % (os.path.basename(config_dir) if config_dir else "this machine"))], _usage_env(config_dir, empty))
     if rc != 0:
         return None, f"/usage exited {rc}"
     rc, after = _run([CLAUDE, "auth", "status"], env, 30)
