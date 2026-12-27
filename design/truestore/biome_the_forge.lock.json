@@ -79,12 +79,34 @@
    }
   },
   {
+   "statement": "The boiling rain is \"survivable once... never instant death from one burst\" (2026-09-12). [HISWORDS:853]",
+   "sources": {
+    "HISWORDS:853": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/FORGE_MECHANICS_1.md:323.w1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"boiling rain is survivable once... never instant death from one burst\", \"subjects\": [\"biome_the_forge\", \"weather_and_moving_sand\"], \"about\": \"the Forge's boiling rain can be survived once, never instant death\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The old works shape ordinary journeys across the land. [WORDS:21]",
    "sources": {
     "WORDS:21": {
      "file": "/home/mandrake/hansolo/concepts/TheForge/WORDS.md",
      "text": [
       "- 2026-11-10, his answer on the works (`design.md`): \"Old works shape ordinary journeys.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One place has rows of giant casting patterns. Two shapes are familiar: the frame of the Rust Cathedral's keepers, and a curve that fits the hull of the ship. So the Forge hints that all of them were made here, \"with no word said\" (2026-12-23). [HISWORDS:3672]",
+   "sources": {
+    "HISWORDS:3672": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WRw62heuSPurtzPT3oimPY#2\", \"at\": \"2026-12-24T05:46:37Z\", \"kind\": \"card\", \"words\": \"Yes, with no word said (Recommended)\", \"subjects\": [\"biome_the_forge\", \"deep_history\", \"biome_rust_cathedral\", \"the_ship\"], \"about\": \"the Forge hints silently that it made the Cathedral's keepers and ship\", \"question\": \"THE FORGE. This is the mountain that the gods used as a foundry. One special place there has rows of giant casting patterns. Two of the shapes would be familiar: the four-legged frame of the Rust Cathedral's keepers, and a curve that fits your own ship's hull. Nothing in the game would comment on it. May the Forge hint that all of them were made here?\", \"picked\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"]], \"options\": [[\"Yes, with no word said (Recommended)\", \"Why: a crew that knows the Cathedral stops and stares. It ties three great mysteries together for players who look. Cost: it commits your story to one maker for the city, the Forge and the ship. My pick because your older notes already tie the Forge to the Cathedral.\"], [\"The Cathedral only, not the ship\", \"Why: it keeps the older tie between the Forge and the Cathedral but leaves your ship's origin open for later. Cost: it loses the more personal shock, that your own home was cast here.\"], [\"No, the Forge stands alone\", \"Why: other makers and another mystery, so the world feels larger and less neatly explained. Cost: the pattern rows show only shapes that mean nothing to the player yet.\"]]}"
      ]
     }
    }
@@ -145,6 +167,28 @@
    }
   },
   {
+   "statement": "A dhoggur can die when it shrinks again. That stays: \"it is the price of the swell\" (2026-10-16). [HISWORDS:1794]",
+   "sources": {
+    "HISWORDS:1794": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792168745383071025:byCard\", \"at\": \"2026-10-16T16:39:05Z\", \"kind\": \"ledger\", \"words\": \"Death on shrink → Keep it, it is the price of the swell\", \"subjects\": [\"biome_the_forge\", \"creatures\"], \"about\": \"death on shrinking is the price of the swell\", \"context\": \"Said of the Dhoggur of the Forge.\", \"ticket\": \"DHOGGUR_SWELL_PROVE_LIVE_POKE_THE_BEAR\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dhoggur is \"totally docile and placid while foraging\". When an attack or a colonist hurts it, and not rain or fire, it swells to three times its size, very aggressive and spewing fire, for a third of a day. It cannot do it again for a day after the swell ends (2026-10-16). [HISWORDS:1787]",
+   "sources": {
+    "HISWORDS:1787": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792163490612412095:ownerSaid\", \"at\": \"2026-10-16T15:11:30Z\", \"kind\": \"ledger\", \"words\": \"improve the Dhoggur to take advantage of some of the old Crescendo anole concept: if you mess with it, it swells with violent chemical reactions that make it three times as big and spewing fire (firespit). Stays that way for 1/3 of a day, then it can't do it again for another day. Super aggressive when angered, but otherwise totally docile and placid while foraging.\", \"subjects\": [\"biome_the_forge\", \"creatures\"], \"about\": \"a placid Dhoggur swells threefold and spews fire when angered\", \"ticket\": \"DHOGGUR_USE_DECIDE_SNUFFLING_FOR_A_JOB\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Zersium, the ore that turns steel into durasteel, is a rare ore with one home biome, and that home is the Forge. [DESIGN:289-290]",
    "sources": {
     "DESIGN:289-290": {
@@ -152,6 +196,17 @@
      "text": [
       "  durasteel on the ship's alloy forge. By his cards of 2026-10-09 it is a rare local ore with one home biome, and",
       "  that biome is this one: *\"I like the forge makes that mineral.\"* It is built in the campaign tier. A live read"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Asteroids may also hold zersium, or another mineral in its place: \"It's ok if it's both\" (2026-10-09). [HISWORDS:1598]",
+   "sources": {
+    "HISWORDS:1598": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/SHIP_ALLOY_FORGE_1.md:20.w1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like the forge makes that mineral. We had also said asteroids. It's ok if it's both or another minerals in space either way.\", \"subjects\": [\"biome_the_forge\", \"technology_and_arms\"], \"about\": \"the Forge makes the mineral, asteroids may have it or another\", \"context\": \"He was speaking of zersium, the ore for durasteel.\"}"
      ]
     }
    }
@@ -240,6 +295,17 @@
    }
   },
   {
+   "statement": "The animals of the ordinary game that were cut from the biomes stay cut, the lava snail of the Forge among them (2026-10-19). [HISWORDS:1978]",
+   "sources": {
+    "HISWORDS:1978": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792459395133480427:byCard\", \"at\": \"2026-10-20T01:23:15Z\", \"kind\": \"ledger\", \"words\": \"Cut them as the card said (REGEN_GAPS_DECIDE_STRAYS_AND_FLYERS: eight vanilla rows)\", \"subjects\": [\"biome_the_forge\", \"creatures\"], \"about\": \"the vanilla animals, the Forge's lava snail among them, stay cut\", \"context\": \"The ticket is about the Forge losing the lava snail when eight vanilla animals were cut from the biomes.\", \"ticket\": \"FORGE_SNAILHOLE_FILL_EMPTY_SHELL_LEFT_BEHIND\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the deep pass of 2026-12-23): the gods did not build on the mountain; they made it into a casting floor. Fire is led down from a crucible in made channels and fills moulds, mouths blow burning gas across them, and water falls and sets the casting. Nobody draws the casting out, so the forge melts it and casts it again, once a week, for ever. The crew lives in the gaps of a working machine that does not know they are there. [DEEP:23-31]",
    "sources": {
     "DEEP:23-31": {
@@ -270,6 +336,17 @@
    }
   },
   {
+   "statement": "The tender is scenery and never fights. It wades from place to place in the melt, works a while, and sinks under the crust when the lava freezes (2026-12-22). [HISWORDS:3473]",
+   "sources": {
+    "HISWORDS:3473": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011b58pDjnTj31teJKi9hGwx#3\", \"at\": \"2026-12-22T22:57:07Z\", \"kind\": \"card\", \"words\": \"One silent kind (Recommended)\", \"subjects\": [\"biome_the_forge\"], \"about\": \"Forge: one silent kind of machine wades in the lava\", \"question\": \"THE FORGE, MACHINES IN THE LAVA. The builder made one kind: a low dark shell with a single pale lamp. It wades from place to place in the melt, works a while, and sinks under the crust when the lava freezes. It is scenery and never fights. How many kinds should there be?\", \"picked\": [[\"One silent kind (Recommended)\", \"Why: one shape repeated feels like an old system still running. Buys a strong, strange image with no new art. Costs variety on long stays. Recommended because it is built and mystery suits it.\"]], \"options\": [[\"One silent kind (Recommended)\", \"Why: one shape repeated feels like an old system still running. Buys a strong, strange image with no new art. Costs variety on long stays. Recommended because it is built and mystery suits it.\"], [\"Two or three kinds\", \"Why: different shapes doing different jobs suggest a whole factory below. Buys more to watch. Costs new art for each kind and a little mystery.\"], [\"One kind, plus a rare giant\", \"Why: a huge one rising once in a long while is a story to tell. Buys a memorable moment. Costs one large set of pictures and its event.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Bring cooling or die: a crew with no cooler does not live through the first turn of the mountain. [CARDB:2-3]",
    "sources": {
     "CARDB:2-3": {
@@ -277,6 +354,17 @@
      "text": [
       "Question (your 5): should a crew with no cooler live through the first turn of the mountain?",
       "Picked: **Bring cooling or die.** \"Keep the full 15 C. The Forge is a place you must prepare for. Cost: an unprepared crew dies without ever seeing the cycle.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The air of the Forge stays the full 15 C hotter than the tile's own heat (2026-12-22). [HISWORDS:3480]",
+   "sources": {
+    "HISWORDS:3480": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01MFsuyEdZmkqpwob9KWuvYW#4\", \"at\": \"2026-12-23T02:36:03Z\", \"kind\": \"card\", \"words\": \"Bring cooling or die\", \"subjects\": [\"biome_the_forge\"], \"about\": \"Forge: bring cooling or die, the full extra heat stays\", \"question\": \"THE FORGE. Its air is 15 C hotter than the tile's own heat. On a tile of 38 C or more, heatstroke downs a crew with no cooler inside its own hut on day one, before the volcano's cycle can teach anything. Is that what you want?\", \"picked\": [[\"Bring cooling or die\", \"Keep the full 15 C. The Forge is a place you must prepare for. Cost: an unprepared crew dies without ever seeing the cycle.\"]], \"options\": [[\"Heat presses, clock kills (Recommended)\", \"Ease the heat so an uncooled crew in shelter suffers but survives the first turn of the cycle. The gas, burning rain and lava stay the killers. Cost: the Forge is a little less brutal on arrival.\"], [\"Bring cooling or die\", \"Keep the full 15 C. The Forge is a place you must prepare for. Cost: an unprepared crew dies without ever seeing the cycle.\"], [\"Keep it, but warn\", \"Keep the full 15 C and show a clear warning before landing. Cost: the warning does the teaching, not the place.\"]]}"
      ]
     }
    }

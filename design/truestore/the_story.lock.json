@@ -123,6 +123,17 @@
    }
   },
   {
+   "statement": "The Hutt town beside the yard, Zeddo's Toll, lets the clan in all the same, for two reasons: the clan owes the lord the price of the ship, and everyone's coin is good at the gate (his cards of 2026-12-22). [HISWORDS:3518]",
+   "sources": {
+    "HISWORDS:3518": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0153WM6yg1GvLgh8huRjReyY#2\", \"at\": \"2026-12-23T06:39:47Z\", \"kind\": \"card\", \"words\": \"1+3\", \"subjects\": [\"factions\", \"the_story\"], \"about\": \"the Hutt town admits you: you owe them, coin is good\", \"question\": \"The Hutts are furious, because you flew off with a ship from their yard. If their town shoots on sight, there are no shops and no lives to watch. Why does the town let you in?\", \"options\": [[\"You owe them (Recommended)\", \"Why: a Hutt would rather be paid than avenged. The lord names the price of the ship; accept, and you are a debtor with the run of the town. Cost: the debt follows you for a long part of the game. My pick: the first crime becomes the reason to come back.\"], [\"Nobody knows you yet\", \"Why: all Jawas look alike under a hood. Every visit is a disguise that can slip. Cost: when it slips, the town turns on you and the shops are lost for a while.\"], [\"Everyone's coin is good\", \"Why: gate law. Pay the toll, hand in your weapons, no questions asked. Buys the simplest start and an open town. Cost: the theft that opens the game means little here.\"], [\"Buy your peace first\", \"Why: rage must cost something, so gifts or a favour earn the first visit. Buys a sense of achievement. Cost: many players will not see the town for a long time.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The second launch comes after real repair, by the player's own choice, likely after a probe comes looking. It feels weighty and a little exciting: the clan knows that it is now on the run. [CARDS:271]",
    "sources": {
     "CARDS:271": {
@@ -1099,6 +1110,17 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Guards → No guards, the clock is the danger (Recommended)\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T08:37:04Z\",\"session\":\"5bb51d2e-c649-43fb-85bf-9893a66ec367\",\"key\":\"toolu_011iYBx27dmNnQFccrw6KzEZ\",\"questions\":[{\"question\":\"The same tower: does anything fight the crew inside? Your page of September 7 names the tenders, the Forge's silent fire machines, as its garrison. The new design has each hour of the mountain bring fire, gas, boiling water or steam to one floor, and open the gate to the next. What stands against the crew?\",\"header\":\"Guards\",\"answer\":\"No guards, the clock is the danger (Recommended)\",\"picked\":[{\"label\":\"No guards, the clock is the danger (Recommended)\",\"description\":\"Why: every other story dungeon has guards, so this one would feel different. Buys a climb about timing. Costs your September garrison, and players who like fights get none. It also leans fully on the clock running indoors, which is untried. My pick: it is the tower's own idea.\"}],\"his_words\":\"\",\"others\":[\"Machines that clear the way\",\"True guards\"]}]},\"ts\":\"2026-12-24T08:37:42Z\",\"tsn\":1798101462328887909}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crew can take one of the first Helix, who sleep on the sealed bottom floor of the tower, out alive (his cards of 2026-12-24). The Jawa do not keep a guest for long, so it ends with where the crew brings that Helix, and there are several ends: \"All of these options are possible.\" The lacquered cloak from the Warscar hides the Helix on the way out. [HISWORDS:3773]",
+   "sources": {
+    "HISWORDS:3773": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#2\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"All of these options are possible.\", \"subjects\": [\"the_story\", \"factions\"], \"about\": \"the rescued first Helix: buyers, a refuge or the Helix, all possible\", \"question\": \"A crew can save one of the first Helix from the Spire. The Helix sect claims descent from the old builders; this person is living proof that the claim is forged. You ruled the Jawa won't keep a guest for long, so the rescue ends with where you bring them. Which endings should exist?\", \"options\": [[\"Several buyers, you choose (Recommended)\", \"Why: very Jawa, a person as the most valuable salvage of all. Back to the Helix for a fortune in silence; to the Hutts to blackmail the Helix; or to the farmers, who only offer a bed. Costs: three short endings to build. My pick: who you sell to says who you are.\"], [\"One safe refuge\", \"Why: a rescue should feel like one. You carry them to the hidden people of the Rot, or to the farmers' village on the green. Buys: one warm ending, less to build. Costs: no temptation, so there is no real choice.\"], [\"Back to the Helix only\", \"Why: the Helix retrieve what they own, and they come for this one. Buys: one tense handover, for a price or by force. Costs: the proof of the forgery never gets out into the world.\"]]}"
      ]
     }
    }

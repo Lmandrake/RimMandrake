@@ -15,13 +15,41 @@
    }
   },
   {
-   "statement": "A line of grass fire walks the land with a black trail behind it and is never out for long. The grass grows back in about a week. [VISION:5-6]",
+   "statement": "The land is filled with grass, or with ash where it has burned. Trees, agave, dandelions, bushes and pincushions do not grow here (2026-09-14 and 2026-09-17). [HISWORDS:875]",
+   "sources": {
+    "HISWORDS:875": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-14T15:59:37Z@8448:ownerSaid\", \"at\": \"2026-09-14T15:59:37Z\", \"kind\": \"ledger\", \"words\": \"the Pyrelands should be FILLED with grass. The whole thing. the only time it isn't grass is when it's burned, and then it's ash. Right now most of the map is just empty dirt.\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"the Pyrelands are filled with grass, or ash where it burned\", \"ticket\": \"PYRELANDS_GRASS_SATURATION_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A line of grass fire walks the land with the wind, with a black trail behind it, and is never out for long: \"the fires should come every few days, not as a rare event\" (2026-09-14). The grass grows back in about a week on dry ash, and in two to three days after a black rain (2026-11-08). Grass that comes back grey with ash counts as grown back (2026-12-14). [VISION:5-6] [HISWORDS:2434]",
    "sources": {
     "VISION:5-6": {
      "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "fertile where water reaches it, and free ash blows across it like snow. A line of grass fire walks the map with a black",
       "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit"
+     ]
+    },
+    "HISWORDS:2434": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01GrNM6bFF8bHrBjgQSr82aA#4\", \"at\": \"2026-11-08T16:53:25Z\", \"kind\": \"card\", \"words\": \"Yes, wet means fast\", \"subjects\": [\"biome_pyrelands\"], \"about\": \"after black rain a burn scar regrows in two to three days\", \"question\": \"Pyrelands: you ruled embergrass bursts back only when wet. On dry ash a burn scar regrows slowly (about 45% grassy by day 3). But black rain wets the whole map for a day, after which a whole scar is a full carpet in 2-3 days. One day-20 storm burned 39,000 cells and the map read as grass again by day 22. Is that speed right?\", \"picked\": [[\"Yes, wet means fast\", \"Recommended: it is your rule working; burns stay dramatic but don't scar the map for weeks, so the fire-and-regrowth cycle is visible in play. No work.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The game makes no promise that paving stops the fire (2026-11-14). [HISWORDS:2674]",
+   "sources": {
+    "HISWORDS:2674": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01FH3eAeYzU6xjdyryNEP8uv#2\", \"at\": \"2026-11-14T22:23:13Z\", \"kind\": \"card\", \"words\": \"Drop the sentence\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"the Pyrelands text no longer promises that paving stops the fire\", \"question\": \"Older item. The Pyrelands description you approved says ordinary paving stops the spreading ground fire, so a paved strip works as a firebreak. The check for that sentence was deleted and its in-game scene was never built. Pyrelands is locked. What should happen to the paving promise?\", \"picked\": [[\"Drop the sentence\", \"Why: the description should only say what is tested. Costs: paving as a firebreak stops being promised, and may quietly stop working.\"]]}"
      ]
     }
    }
@@ -34,6 +62,28 @@
      "text": [
       "trail behind it and is never out for long. The grass grows back within about a week. Behind the front, scorch-fruit",
       "comes up in the fresh scar and rots fast, and a fresh burn grows crops faster. The animals are the fire's own cast:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dry ash can be sown. The native grass grows swiftly on dry ash through its deep roots, and bursts into growth only when wet. An ordinary crop treats ash as very fertile ground and still needs water. Black rain waters the ash for about a day (2026-11-05 to 2026-11-13). [HISWORDS:2619]",
+   "sources": {
+    "HISWORDS:2619": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01PKrVwCJy4ac3nyJhV6YJ64#1\", \"at\": \"2026-11-13T18:21:45Z\", \"kind\": \"card\", \"words\": \"Pyrelands design talks about how the grasses grow swiftly even on seemingly dry ash due to their very deep roots and underground storage systems. This is specific to the plants in that Biome and their relationship with the ash. When watered they accelerate even faster and even do the gentle burst. This was ruled on before. Ordinary crops should still just treat it as very fertile ground and benefit from water as before.\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"Pyrelands grasses grow swiftly on dry ash; crops treat ash as fertile\", \"question\": \"Pyrelands crops on ash: Explosive Growth (part of Pyrelands) makes crops thrive on fresh ash. The design doesn't say what happens to an UNWATERED crop on ash. Does a dry crop on ash grow at all?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The scorch-fruit pod lies half buried in the ash, cracking open, with no stalk. It comes rapidly after the fire, not two days later. On 2026-12-20 he found it \"about twice as frequent as it should be\". [HISWORDS:3323]",
+   "sources": {
+    "HISWORDS:3323": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261221T063858Z-c45e\", \"at\": \"2026-12-21T06:38:58Z\", \"kind\": \"typed\", \"words\": \"The scorchfruit feels like it's about twice as frequent as it should be, it's a LOT of food.\", \"subjects\": [\"biome_pyrelands\"], \"about\": \"scorchfruit is about twice as frequent as it should be\"}"
      ]
     }
    }
@@ -52,6 +102,28 @@
    }
   },
   {
+   "statement": "The fire-hawk carries its ember anywhere on the map, to the largest fuel that is easily found, and a letter tells of it at first sight (2026-11-13 and 2026-11-14). [HISWORDS:2669]",
+   "sources": {
+    "HISWORDS:2669": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01AvoLJbtnETiucXA1rC9mh2#2\", \"at\": \"2026-11-14T22:08:53Z\", \"kind\": \"card\", \"words\": \"Keep anywhere on the map (Recommended)\", \"subjects\": [\"creatures\", \"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"the fire-hawk keeps carrying its twig anywhere on the map\", \"question\": \"In Pyrelands a fire-hawk picks up a burning twig and drops it elsewhere to spread fire. When you locked the design it carried the twig up to 18 tiles. After the lock an agent changed it to anywhere on the map, landing on the biggest unburnt grass it can see, firebreaks ignored. Which is this version?\", \"picked\": [[\"Keep anywhere on the map (Recommended)\", \"Why: it is built, and a hawk that crosses the whole map makes firebreaks alone never enough, which is the hawk's point. Costs: fire can appear far from any blaze, which may feel unfair. Recommended, weakly: it is your taste; I default to what is built.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The furnace-beast is a true giant: twice the body size of every other animal there, body size 9 or more. Its heat warms a room with no upper limit, and it sets fire to grass that it sleeps in (2026-11-08 and 2026-11-15). [HISWORDS:2695]",
+   "sources": {
+    "HISWORDS:2695": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01YN93LqqcY6VdaVNHsrhkkQ#1\", \"at\": \"2026-11-15T23:52:53Z\", \"kind\": \"card\", \"words\": \"Keep 'twice', raise body to 9+\", \"subjects\": [\"creatures\", \"biome_pyrelands\"], \"about\": \"the furnace-beast stays twice any other animal: body size 9 or more\", \"question\": \"Pyrelands failed its final look on one bar: the furnace-beast (the biome's giant) must be twice the body size of every other animal there. That cannot pass: a patched-in animal, the Zeer, is body size 4.5, the furnace-beast is 6 (your ruled size), and twice 4.5 is 9. Also, the furnace-beast is drawn at 5.5 while the Zeer is drawn at 6, so the giant looks smaller. 'Drawn size' is how big the sprite appears; 'body size' is the game stat for health, meat and carrying. How should the giant be made the giant?\", \"picked\": [[\"Keep 'twice', raise body to 9+\", \"Why: holds the original promise literally, a giant twice anything on the map. Buys an unmistakable giant with no bar change. Costs: overturns your ruled body size of 6, changes its health, meat and combat balance, needs bigger art, and breaks again if a larger animal is ever patched in.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The sky brings falls of ash, cinders and black rain, never ordinary rain. Ruins stand blackened. [VISION:9-10]",
    "sources": {
     "VISION:9-10": {
@@ -59,6 +131,28 @@
      "text": [
       "as the front arrives, the flamefang's bite carries venom, and the giant furnace-beast warms anyone near it. The sky",
       "brings ash fall, cinderfall and black rain, never ordinary rain. Ruins stand blackened. The biome is whole on its own."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Black rain fills a moat as any heavy rain does. That is the work of FlowWorks, and the Pyrelands need no code for it (2026-11-26). [HISWORDS:2941]",
+   "sources": {
+    "HISWORDS:2941": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01RyAQawyNL6YUCAKBrYbqxd#3\", \"at\": \"2026-11-26T19:52:25Z\", \"kind\": \"card\", \"words\": \"Filling a moat is soundly a flowworks ticket not a pyrelands ticket. It should fill precisely the same as any heavy rain so there’s no special pyrelands code except to make sure they black rain is treated as rain in terms of making ground water and that the biomes are configured correctly for ground water level and porosity and other parameters like evaporation. Still all flowworks.\", \"subjects\": [\"digging_water_and_pits\", \"biome_pyrelands\", \"weather_and_moving_sand\"], \"about\": \"black rain fills a moat exactly as any heavy rain does\", \"question\": \"[revision: on 2026-11-17 you put this in the next version by card; since then your 2026-11-21 ruling makes rain that fills a tank a water mechanic, whose code belongs in FlowWorks, the water mod, and FlowWorks 0.1.0 has not passed] Your words of 2026-11-13: a black rain is 'a rare chance to fill your moat against the fire and fill your water tanks'. Today nothing fills, and Pyrelands alone cannot deliver it. What happens to black rain filling the moat and the tanks?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Ash storms pile the ash up as moving dunes do: \"This place also needs the moving dunes heavy ash piling mechanics to make the ash storms make sense\" (2026-12-21). [HISWORDS:3336]",
+   "sources": {
+    "HISWORDS:3336": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261222T010326Z-a1cf\", \"at\": \"2026-12-22T01:03:26Z\", \"kind\": \"typed\", \"words\": \"This place also needs the moving dunes heavy ash piling mechanics to make the ash storms make sense... cinderfall did not drop nearly as much ash as I was hoping.\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\", \"weather_and_moving_sand\"], \"about\": \"ash storms should pile ash heavily, as the moving dunes do\", \"context\": \"He had just finished walking the Pyrelands; cinderfall is its falling ash.\"}"
      ]
     }
    }
@@ -72,6 +166,17 @@
       "built from shipped weather mechanics, not simulated. The Pyrelands are the",
       "high-risk/high-reward tile: the planet's best soil (ash), on a schedule you do",
       "not control. The **tar pits** are the receipt — eons of ash-and-flood churned"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A map here has no promise of water: \"You would walk away to another map as your first option instead and that’s good.\" (2026-11-07) [HISWORDS:2427]",
+   "sources": {
+    "HISWORDS:2427": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_019EEttS8MYRX29CHCV6GkDf#1\", \"at\": \"2026-11-08T03:09:15Z\", \"kind\": \"card\", \"words\": \"No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok. Don’t do that. You would walk away to another map as your first option instead and that’s good.\", \"subjects\": [\"biome_pyrelands\", \"trade_fuel_and_water\", \"the_game\"], \"about\": \"no water guarantee in the Pyrelands; walk away to another map\", \"question\": \"Pyrelands (the ash desert) found that some maps had no water at all. Water came only from random noise, and on one fresh map at 38 C there was no water, no mud and no farmable soil. With FlowWorks thirst on, colonists ran dry on day 1 and would have died by about day 4, with no warning. The loop now adds two or three small ponds (ringed with mud and rich soil, about 0.4% of the map) to any map that rolled almost no water. What should a dry ash map get?\", \"picked\": [[\"No guarantee\", \"Why: harshness is the point of this biome. Maps stay as rolled. Costs: some maps kill a colony by day 4 unless the player plans for water.\"]]}"
      ]
     }
    }
@@ -106,13 +211,19 @@
    }
   },
   {
-   "statement": "Nobody farms by burning fields on purpose. [VISION:40-41]",
+   "statement": "Burning a field on purpose for farming is not part of the build at this time (2026-12-05). [VISION:40-41] [HISWORDS:3170]",
    "sources": {
     "VISION:40-41": {
      "file": "/home/mandrake/hansolo/concepts/Pyrelands/VISION.md",
      "text": [
       "**What it does not do.** No worldgen (the world is one hand-painted save; it has 9 Tribes settlements). No farming by",
       "burning fields on purpose (his word, 2026-12-05). No water raid and no road danger yet (a later concept). No new"
+     ]
+    },
+    "HISWORDS:3170": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018i3Y6jqsrswjWdmiyyhLwz#4\", \"at\": \"2026-12-06T07:35:26Z\", \"kind\": \"card\", \"words\": \"(1) and we are NOT going to be burning a field intentionally for farming at this time. That is not part of this build.\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"Pyrelands 0.3.0 is the handoff only; no burning of fields for farming\", \"question\": \"Pyrelands 0.3.0. By your ruling its fire, wind, smoke and ash go to Ignition. Pyrelands keeps its grass, animals, terrain, weather odds and the soil bonus on burned ground. That makes 0.3.0 a handoff plus small fixes (a wrong settings text, a broken venom test, an ash slider), unless you add content. What should Pyrelands 0.3.0 add beyond the handoff?\", \"picked\": [[\"Nothing, handoff only (Recommended)\", \"Why: you said its core mechanics all pass and polish should not hold it up. The handoff and the small fixes. Buys the fastest end to the doubled ash and lungs. Costs: the walk shows no new Pyrelands content, only Ignition's fire on Pyrelands grass. Recommended: the handoff alone is a large change to check.\"]], \"options\": [[\"Nothing, handoff only (Recommended)\", \"Why: you said its core mechanics all pass and polish should not hold it up. The handoff and the small fixes. Buys the fastest end to the doubled ash and lungs. Costs: the walk shows no new Pyrelands content, only Ignition's fire on Pyrelands grass. Recommended: the handoff alone is a large change to check.\"], [\"Animals that read the fire\", \"Why: with Ignition, animals can know a fire is coming. Herds move across the wind before the Burn arrives, and fire-hawks choose the larger fuel patch. Buys life around the fire. Costs: a medium block of animal behaviour and a longer walk.\"], [\"Burn a field on purpose\", \"Why: the soil bonus on burned ground exists but the player cannot aim it. A colonist burns a marked field and holds its edge. Buys a farming use for fire. Costs: it stands on Ignition fire tools that are not built yet, so Pyrelands would wait for a later Ignition.\"]]}"
      ]
     }
    }
@@ -228,6 +339,17 @@
      "file": "/home/mandrake/hansolo/runs/Pyrelands-20261218T222406Z/inbox/20261223T201400Z_owner_card_answers.md",
      "text": [
       "Where is the letter \"The burn is coming\" sent? His pick: \"Only in the Pyrelands\". Fires on other maps give only the notice of the base game."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When a map has had no fire for two days, a fire starts at the upwind edge of the map, with a letter (2026-12-19). [HISWORDS:3293]",
+   "sources": {
+    "HISWORDS:3293": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WrDV8CakxVuRkqooFvh3xi#1\", \"at\": \"2026-12-19T19:33:41Z\", \"kind\": \"card\", \"words\": \"Edge fire with letter\", \"subjects\": [\"biome_pyrelands\", \"fire_smoke_and_ash\"], \"about\": \"a quiet Pyrelands gets an upwind edge fire with a letter\", \"question\": \"In Pyrelands the grass burns in waves (a 'Burn'). The mod has a backstop: when the map has had no fire for 2 game days, it secretly lights a small fire on a random spot away from colony buildings. It can be mid-map, about 50 cells from the colony, with no letter. Your design says a Burn 'comes in from upwind' with the letter 'The grass has gone up', so the player can look that way. The reviewer saw 2 of 4 such fires in a 10-day watch.  What should the backstop do?\", \"picked\": [[\"Edge fire with letter\", \"Why: matches your design, the player always sees fire coming. Buys: no surprise fires near the colony. Costs: a letter each time the map goes quiet, about every 2 days at worst.\"]], \"options\": [[\"Edge fire with letter\", \"Why: matches your design, the player always sees fire coming. Buys: no surprise fires near the colony. Costs: a letter each time the map goes quiet, about every 2 days at worst.\"], [\"Edge fire, no letter\", \"Why: keeps the map burning without more letters. Buys: fire still comes from the edge, upwind. Costs: the player may not notice it start; differs from the design's letter.\"], [\"Remove the backstop\", \"Why: only the planned fire fronts and the tribes' fire rites light fires. Buys: simpler, every fire has a known cause. Costs: the map can sit unburnt for days, so the Burn feels less alive.\"], [\"Keep as built\", \"Why: the builder chose silence on purpose (a letter every 2 days is noise). Buys: no work. Costs: fires appear mid-map near the colony with no warning, against your design.\"]]}"
      ]
     }
    }

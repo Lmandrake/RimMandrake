@@ -157,6 +157,17 @@
    }
   },
   {
+   "statement": "The play is mostly \"recovery, refiting, repair, and occasionally hacking together something\", with rare materials that come by trade and salvage, not by mining. (2026-10-09) [HISWORDS:1582]",
+   "sources": {
+    "HISWORDS:1582": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791554980660441151:ownerSaid\", \"at\": \"2026-10-09T14:09:40Z\", \"kind\": \"ledger\", \"words\": \"1+3. Having some materials only be tradable connects you to the greater Star Wars universe. And having a planet mining out every possible interesting mineral makes no sense, so salvage routes make a great deal of sense. But your comment about FOR THIS GAME, it's mostly about recovery, refiting, repair, and occasionally hacking together something that requires some of these rare materials. A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough! But then there's the shiny new Empire with all of its modern tech side-by-side, and you can salvage there stuff too, but the systems aren't greatly compatible.\", \"subjects\": [\"technology_and_arms\", \"trade_fuel_and_water\", \"deep_history\", \"the_game\"], \"about\": \"rare materials come by trade and salvage; repair is the game\", \"context\": \"Said of the Star Wars materials and where they come from.\", \"ticket\": \"CANON_MATERIALS_DESIGN_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]",
    "sources": {
     "OWNER:13246": {
@@ -244,6 +255,17 @@
    }
   },
   {
+   "statement": "A dangerous mechanic is on by default on every map where its conditions hold. Each mechanic has a plain on/off switch in Mod Settings, with no biome in it. (2026-11-21) [HISWORDS:2824]",
+   "sources": {
+    "HISWORDS:2824": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Gc3BU1eEi8HJYX4cSR2bo8#2\", \"at\": \"2026-11-21T22:35:31Z\", \"kind\": \"card\", \"words\": \"On everywhere; conditions decide (Recommended)\", \"subjects\": [\"the_game\", \"biomes_overview\", \"fire_smoke_and_ash\", \"biome_the_rot\"], \"about\": \"dangerous mechanics are on by default on every map; conditions decide\", \"question\": \"Some mechanics hurt a colony: Pyrelands fire walks across dry grass, and the Rot spreads. Written as conditions, they will act on any map where the conditions hold (dry grass, heat, no rain), not only at home. You chose to test in game only on the home biome, so behaviour on other maps is untested. Are dangerous mechanics on by default on every map?\", \"picked\": [[\"On everywhere; conditions decide (Recommended)\", \"Why: this is the ruling taken at its word. Fire walks wherever the grass is dry. Buys one consistent world. Costs surprise deaths on maps we never tested, and a heavier load of threats on every map. Recommended: a default-off list would be a biome check under a new name.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]",
    "sources": {
     "PRINCIPLES:34": {
@@ -256,6 +278,17 @@
      "file": "GUIDING_PRINCIPLES.md",
      "text": [
       "- **The sentence.** An overlay, tint, ring, mark, sound or glow that suggests a consequence (danger, heat or a zone) must match a real consequence that the player can read. Decoration that suggests no consequence stays free."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Do not design creatures and plants mainly as warnings: \"Too much focus on constant advanced warning... Players arent that into it.\" (2026-09-29) [HISWORDS:1354]",
+   "sources": {
+    "HISWORDS:1354": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_cast_2026-09-29.md:19.w1\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Too much focus on constant advanced warning... Players arent that into it.\", \"subjects\": [\"the_game\", \"creatures\", \"biome_leaning_scrub\"], \"about\": \"too much focus on constant advance warning; players do not want it\", \"context\": \"He was speaking of creatures and plants that serve as warnings.\"}"
      ]
     }
    }
@@ -374,7 +407,7 @@
    }
   },
   {
-   "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:89-90]",
+   "statement": "The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:92-93]",
    "sources": {
     "CAMPAIGN:3": {
      "file": "design/Jawa/reconciled_lore/01_campaign.md",
@@ -382,7 +415,7 @@
       "**RimWorld 1.7, all five expansions enabled** (Anomaly's *storyline content at"
      ]
     },
-    "RULINGS:89-90": {
+    "RULINGS:92-93": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Treat all five RimWorld DLCs (Royalty, Ideology, Biotech, Anomaly, Odyssey) as hard prerequisites of design, shipping, and testing, equal to the base game.",
@@ -410,9 +443,64 @@
    }
   },
   {
-   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]",
+   "statement": "There is no work to keep old saves alive (\"No savegame preservation work\", 2026-11-16) and no multiplayer support (2026-11-01). [HISWORDS:2704]",
    "sources": {
-    "RULINGS:1070-1071": {
+    "HISWORDS:2704": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01XNxRJzM8DVnQyf2h7o3USi#4\", \"at\": \"2026-11-16T13:21:10Z\", \"kind\": \"card\", \"words\": \"Do we really need this? This is a universal requirement of all mods (settings work, you can save and load your game). This isn't specific to this mod at all. And the savegame stuff is simply gone, not doing that. No savegame preservation work.\", \"subjects\": [\"the_game\", \"biome_leaning_scrub\"], \"about\": \"working settings and saves are owed by all mods; no old-save work\", \"question\": \"Promise 8, settings and saving: every mod setting keeps its effect; the same colony survives a real save and reload, repeats its core trip, and still works when actions are done in a different order, with nothing duplicated. As written it ALSO promises that old saves keep working through 'aliases' (old names mapped to new ones). That part collides with your Nov 8 ruling that no save-conversion code is written before release because no official saves exist; the independent judge flagged the same clash. Should promise 8 become a binding bar?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every mod has rich Mod Settings that switch its features on and off. The housekeeping of the save file has no switch and is always on. (2026-09-11 and 2026-11-14) [HISWORDS:824]",
+   "sources": {
+    "HISWORDS:824": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-12T02:49:56Z@7564:ownerSaid\", \"at\": \"2026-09-12T02:49:56Z\", \"kind\": \"ledger\", \"words\": \"For the greatbole the mod should have options to enable the various special contents (such as the greatbole and sinking mud) in other biomes as well once installed even if the player doesn't want the whole biome inserted. Lots of mod options. In fact, all of our mods should have superb mod options support to tailor behavior and turn certain options on and off. Please write a ticket for that across all mods so far and make it a requirement on all future mods too.\", \"subjects\": [\"the_game\", \"biome_greentide\", \"biomes_overview\"], \"about\": \"every mod has rich options; greatbole and sinking mud in other biomes\", \"ticket\": \"MOD_OPTIONS_RETROFIT_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Utinni scenario cannot be played without the full Star Wars layer.\" (2026-12-24) [HISWORDS:3727]",
+   "sources": {
+    "HISWORDS:3727": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T191946Z-8643\", \"at\": \"2026-12-24T19:19:46Z\", \"kind\": \"typed\", \"words\": \"The Utinni scenario cannot be played without the full Star Wars layer. Droidworks sits at the Star Wars layer.\", \"subjects\": [\"the_game\", \"droids\"], \"about\": \"the Utinni scenario needs the full Star Wars layer\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No beast of the base game lives in the Utinni scenario: \"We should be cutting them. No vanilla beasts in Utinni scenario. We make our own.\" (2026-09-24) [HISWORDS:1189]",
+   "sources": {
+    "HISWORDS:1189": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/VANILLA_BEAST_EXCISION_1.md:5.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"As for the vanilla creatues, we shouldn't be patching them. We should be cutting them. No vanilla beasts in Utinni scenario. We make our own.\", \"subjects\": [\"creatures\", \"the_game\"], \"about\": \"no base game beasts in Utinni, we make our own\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The many small mods combine into about sixteen big ones. Generic mods stay free of Star Wars names, and all biomes ship as one mod, Baroque Biomes. (2026-12-22; plan accepted 2026-12-23) [HISWORDS:3530]",
+   "sources": {
+    "HISWORDS:3530": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01KJ2boh68R7MAsnVY1rmKnk#1\", \"at\": \"2026-12-23T07:13:31Z\", \"kind\": \"card\", \"words\": \"About sixteen, from tomorrow (Recommended)\", \"subjects\": [\"the_game\"], \"about\": \"about sixteen big mods; generic ones free of Star Wars names\", \"question\": \"The roadmap lists 122 mods. My rough grouping gives about 16: Droidworks, Star Wars Technology (weapons, armour, ion, medicine), Cuisine, Peoples and Factions, Bestiary, Living Faces, Inhabited (with trade, property, aftermath), FlowWorks, Weather and Fire, Living Creatures (with Watchers), Shipworks, Salvage, Graffiti and Looks, Small Tools, the Biomes, and the Utinni Campaign. Generic mods stay free of Star Wars names, so the two kinds are not mixed.  How far should we combine?\", \"picked\": [[\"About sixteen, from tomorrow (Recommended)\", \"Why: new builds start inside their big mod, so nothing is merged twice. Buys: a list people can read, and shared code in one place. Cost: a fault in one part can hold back its whole mod. My pick: tomorrow's builds are the cheapest moment to decide.\"]], \"options\": [[\"About sixteen, from tomorrow (Recommended)\", \"Why: new builds start inside their big mod, so nothing is merged twice. Buys: a list people can read, and shared code in one place. Cost: a fault in one part can hold back its whole mod. My pick: tomorrow's builds are the cheapest moment to decide.\"], [\"About sixteen, merged at the end\", \"Why: small mods are easier to build and test alone. Buys: no change for tomorrow. Cost: a big merge later, with every setting, name and test checked again.\"], [\"Only the obvious families\", \"Why: least disturbance. Droids, weapons, creatures, campaign and looks combine; mechanics stay single. Buys: other players can take one mechanic alone. Cost: still about forty mods.\"], [\"Three mods in all\", \"Why: one for each layer: generic, Star Wars, and your campaign. Buys: the shortest possible list. Cost: nobody can take one part, and every change touches a giant.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1087-1088]",
+   "sources": {
+    "RULINGS:1087-1088": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.",
@@ -498,6 +586,17 @@
    }
   },
   {
+   "statement": "What each thing adds counts, not its version: \"we no longer care about version... it's about how much each adds to the game, a players experience, and whether they seem superfluous or not.\" (2026-12-21) [HISWORDS:3332]",
+   "sources": {
+    "HISWORDS:3332": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261222T000632Z-d38e\", \"at\": \"2026-12-22T00:06:32Z\", \"kind\": \"typed\", \"words\": \"They key here is we no longer care about version. The solo runs just build and build. Rather, it's about how much each adds to the game, a players experience, and whether they seem superfluous or not. As well as some technical feasibility of course. Because there are wonderful other capabilities we'd rather spend our time on with you like making inhabited really wonderful, meaningful dungeons with real plot content and discovery, etc. instead of weird lightning making crystals in the sand just to add a weird twist.\", \"subjects\": [\"biomes_overview\", \"the_game\"], \"about\": \"what counts is what each biome element adds to the experience\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "In the first week the clan eats what it looted from the yard before the launch, what it hunts or trades where it lands, and local fruit that it scavenges. It does not sow. [CARDA:3]",
    "sources": {
     "CARDA:3": {
@@ -515,6 +614,17 @@
      "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
      "text": [
       "- **A RITE:** what is a Council in the first version, with written lines only? He wrote: \"Go ahead and try to build it now! There is no \"version 2\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "People of every craft make offers: \"experts make offers. Crafters offer to craft you things that would be better than what people have.\" An offer comes from skill, materials and need, not from orders; an expert can be wrong but never lies. (2026-12-24 and 2026-12-25) [HISWORDS:3787]",
+   "sources": {
+    "HISWORDS:3787": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T002741Z-7cce\", \"at\": \"2026-12-25T00:27:41Z\", \"kind\": \"typed\", \"words\": \"Think this is a universal pattern. It's kind of a new mod concept: experts make offers. Crafters offer to craft you things that would be better than what people have. They want to use the best material. Settings allow them to take liberties automatically, make offers, or only do what they're told as usual. Repair too.\", \"subjects\": [\"the_game\"], \"about\": \"a new mod concept: experts of every craft make offers\"}"
      ]
     }
    }

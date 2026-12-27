@@ -6,6 +6,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - Ash'karr, "The Sundered", is a desert world locked to its star. One face is always under its one sun, which never sets; one face is always dark; life is in the band between. [WORLD:3-4]
 - The world does not spin. It has no day, no season and no gradient by latitude. Everything is measured by arc from the point under the sun. [WORLD:4-6]
+- There is no morning, no evening and no night time: "There is no morning and night on this world" (2026-12-22). No event and no text may wait for a morning or say that a thing rises in the dark (2026-12-24). [HISWORDS:3526]
 - The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]
 - The planet is one hand-made map of 21,872 tiles, frozen as a savegame. Its shape, its share of water, its count of seas and its temperature curve are accepted and are not reopened. [CANON:71] [CANON:151] [WORLD:132-133]
 - Water covers 6.62% of the tiles, and 13.51% when the Sleeping Ice is counted. [CANON:174-175]
@@ -15,6 +16,9 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The ruled temperatures are +70 °C under the sun, +14 °C at the terminator and −80 °C in the deep night, less 5.5 °C for each kilometre of height. [CANON:196-197]
 - Direct Sun is one heat load for the whole planet. The height of the sun comes only from where the tile is on the planet. No biome has a sun, a heat number or a shade rule of its own. [RULINGS:75-76]
 - A low sun is weaker and throws long shadows. A high sun is stronger and throws short ones. A roof or a parasol gives shade at every height of the sun, and trees give shade too. [RULINGS:75] [RULINGS:78] [BIOMES:147]
+- Mountains cast shadows "much larger than short walls would", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:2974]
+- Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: "Fix all of it now" (his card of 2026-12-15). [HISWORDS:3253]
+- Shade takes light as well as warmth: in any shade (mountain, wall, parasol, roof edge, tree crown) crops grow slower and solar panels make less power (his card of 2026-11-28). [HISWORDS:2985]
 - Heat from the air (volcanic heat, steam, hot fog) is ordinary air temperature. Shade never changes the thermometer; only where a land adds heat to its own air and asks for it does a person under great tree crowns not feel that added heat. [RULINGS:80]
 - Hot water is physics. It harms on any map where hot water is, not only in the Scald. [BIOMES:90]
 - Before heatstroke turns serious, a crew member who is not drafted walks to the nearest shade, recovers and goes back to work. [BIOMES:147]
@@ -28,6 +32,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - What the wind builds slowly follows the average: the walk of the dunes, long tails of sand, the lean of plants, carved stone. What moves at once follows the wind of the moment: loose sand, fire, smoke, scent. [DEFINITION:145-147]
 - So shadows point up the average wind, away from the sun. [DEFINITION:143]
 - At the terminator the ground wind of the night meets the warm air of the day and rises. That is the Stormwall, and it gives the terminator its weather. [DEFINITION:148-150]
+- The Stormwall is "a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side" (2026-11-30). [HISWORDS:3041]
 - PROPOSED (the Moving Dunes pass of 2026-12-24): the kind of dune tells a crew how far it is from the sun. Streaks and crescents stand where the sand is thin, ridges in the Dune Sea, and star dunes only within about 3 degrees of the point under the sun. [DUNES:283-285]
 
 ## Water
@@ -47,6 +52,8 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Water counts for as long as it is there: "It's continuous." Nobody irrigates a field on this world: "You share some water, they grow, you leave it there. A rare flood or rainstorm is transformative and crisis-driving." [EGROW:30] [EGROW:22]
 - Plants grow like this only while there is light, and on this world that is always or never true for a place. [EGROW:36]
 - The rivers wind and fan out into salty deltas, and jungle coats them. [ONEMAP:45]
+- Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]
+- Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]
 - A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: "Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either." So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]
 - "There isn't just one mud essentially." (2026-12-26) Dense mud and very soft mud are different grounds. The older reading, that no sand and no mud can be dug, is wrong. [DIGMUD:3-5]
 
@@ -58,16 +65,19 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## From the day to the night
 
 - The night side is a gradient of decay, not one biome. From the terminator inward it runs: the poison forest, the fungus jungle, patches of slime (never a band), the propane lakes and the Lantern Deeps, the last glowing land, and then total darkness. [WORLD:55-58]
+- There is no belt of Horror Wastes. The two Helix outposts, Cold Stores and Farside Station, stay on whatever terrain is there (his card of 2026-12-01). [HISWORDS:3084]
 - The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]
 - The world is made of regions, not noise: a volcanic fire coast, vast unbroken desert seas, one cluster of ancient works (the Rust Cathedral), and forests on mountains that bleed rivers. [WORLD:125-128]
 - Every kind of land answers four questions: what is plentiful there, what it denies, what rare wealth it holds, and what threat drives the crew out. [WORLD:115-117]
 - Wealth of the land (a quarry, a well, a deep drill, a wreck) can be worked and can never be built by the player. It is bound to its place. [WORLD:118-119]
+- The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]
 - The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: "I would prefer not to have yet another biome but just inject such things with inhabited as needed." He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]
 
 ## The start
 
 - The opening map is the Hutt scrap yard where the ship lies. From there the player flies to a place that the player chooses, as far as the first flight reaches (`the_game.md`). [OWNER:13244] [OWNER:13246]
 - The opening map must be accurate to the lore. [OWNER:13246]
+- The world saved on 2026-10-20 is the canonical start (his card of 2026-10-25). The starting map is 325 by 325 (his card of 2026-10-20). [HISWORDS:2295]
 Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "The start site"): the yard is Zeddo's Yard on tile 17007, and the game has no fixed first landing.
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
@@ -108,3 +118,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | EGROW | `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` |
 | DIGMUD | `/home/mandrake/hansolo/runs/FlowWorks-20261218T055626Z/inbox/20261227T032500Z_owner_mud_can_be_dug.md` |
 | ONEMAP | `design/Jawa/worldbuilding/the_one_map.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

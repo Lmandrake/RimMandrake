@@ -27,6 +27,17 @@
    }
   },
   {
+   "statement": "The Long Hunger, the great worm, is met here: the crew flies to the empty dunes, plants the caller and chooses when to run. After that, noise on deep dunes can bring it at any time (his card of 2026-12-23). [HISWORDS:3646]",
+   "sources": {
+    "HISWORDS:3646": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01BiP7eazMfPTMZmk37BCfbJ#4\", \"at\": \"2026-12-23T22:16:58Z\", \"kind\": \"card\", \"words\": \"Call it, then it hunts (Recommended)\", \"subjects\": [\"creatures\", \"the_story\", \"biome_stillsand\"], \"about\": \"the Long Hunger: call it in the dunes, then it hunts\", \"question\": \"CAMPAIGN QUESTS. The Long Hunger is your dune-style sandworm. Today it bursts up on your own map 8 to 14 hours after you accept a contract, even beside your kitchen, and the machine that should call it does nothing. How do you meet it?\", \"picked\": [[\"Call it, then it hunts (Recommended)\", \"First you fly to the empty dunes, plant the caller and choose when to run; the wreckage of lost crews is thrown up as it comes. After that, noise on deep dunes can bring it any time. Cost: both parts to build.\"]], \"options\": [[\"Call it, then it hunts (Recommended)\", \"First you fly to the empty dunes, plant the caller and choose when to run; the wreckage of lost crews is thrown up as it comes. After that, noise on deep dunes can bring it any time. Cost: both parts to build.\"], [\"You call it\", \"The same trip to the dunes, and only then. Cost: a dune place and a new picture of the worm, and the dunes are quiet afterwards.\"], [\"It hunts by sound\", \"On deep dunes any drill, battle or landing may bring it, with or without a contract. Cost: a ship lost to a rule the player did not know feels unfair.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Stillsand is open sand on the deep day side. The Dune Sea is a region of it, not a biome. [DESIGN:10-11]",
    "sources": {
     "DESIGN:10-11": {
@@ -175,6 +186,17 @@
    }
   },
   {
+   "statement": "Fine Sand, sifted from the desert, is a trade good. Transparisteel is made from it, not glass (2026-10-09). [HISWORDS:1602]",
+   "sources": {
+    "HISWORDS:1602": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Sand is relief under a fixed sun. A swell over an animal's back is a small moving dune, light on its sun side and dark on the other; a pit is a dune turned inside out. The length of a shade is the height of what throws it. Fresh-turned sand is dark and bleaches pale again. [SWIM:41-47]",
    "sources": {
     "SWIM:41-47": {
@@ -187,6 +209,17 @@
       "  body that is out of the sand throws a long one, and its shadow leaves the body as it leaps.",
       "- **Fresh is dark, old is pale.** Sand that was turned a moment ago is darker. It bleaches back in a few seconds",
       "  near the animal and in about a minute along its track. The build's track marks already do this; the wake joins them."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A thing that stands in the sand meets it in an irregular line, and sand painted into its picture must match the sand of the game (2026-12-24). [HISWORDS:3809]",
+   "sources": {
+    "HISWORDS:3809": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T022922Z-ff17\", \"at\": \"2026-12-25T02:29:22Z\", \"kind\": \"typed\", \"words\": \"Yes the irregular line on the sand looks way better. The art still needs regeneration to match the sand color with the permanent sand in the bone shape though. That's different. Nice on the cut line improvement.\", \"subjects\": [\"art_and_look\", \"biome_stillsand\", \"weather_and_moving_sand\"], \"about\": \"wrecks and skeletons look better with an irregular line on the sand\", \"context\": \"He was judging a before and after picture of a wreck and a giant skeleton in the Stillsand, whose flat line at the sand had been replaced by an uneven one.\"}"
      ]
     }
    }
@@ -231,6 +264,17 @@
    }
   },
   {
+   "statement": "The sound of the place is wind and sand, \"then ominous rumbling as things swim through the sand\" (2026-09-30). [HISWORDS:1376]",
+   "sources": {
+    "HISWORDS:1376": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/STILLSAND_SAND_SWIM_KIT_1.md:3.w1\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The listening should focus on wind and sand Noises and then ominous rumbling as things swim through the sand or bury their way to the surface. The sand swimmer mod is. Major player here.\", \"subjects\": [\"biome_stillsand\", \"sound\", \"creatures\"], \"about\": \"listening: wind, sand, then ominous rumbling of things that swim\", \"context\": \"He was speaking of the Stillsand and the creatures that swim through its sand.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "No swimmer can leave the sand. Firm ground and rock are safety. [SWIM:118-120] [SWIM:91-92]",
    "sources": {
     "SWIM:118-120": {
@@ -246,6 +290,28 @@
      "text": [
       "party, with only grains that jump; then it leaps again. Between leaps nobody can hit it. It cannot leave the sand:",
       "when the party reaches rock, the film shows it turn along the rock's edge and circle."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"Attacks by the mighty krayt dragon. And others.\" come here as events (2026-09-30). [HISWORDS:1371]",
+   "sources": {
+    "HISWORDS:1371": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/STILLSAND_EVENT_CREATURES_1.md:8.w1\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This biome needs event level creatures. Attacks by the mighty krayt dragon. And others.\", \"subjects\": [\"biome_stillsand\", \"creatures\"], \"about\": \"event creatures that attack, such as the mighty krayt dragon\", \"context\": \"He was speaking of the Stillsand.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Deep sand is a whole kind of ground that a person can walk on, but only very slowly. Most of it lies in the Stillsand, some in the Long Shade (2026-09-27). [HISWORDS:1295]",
+   "sources": {
+    "HISWORDS:1295": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LongShade/WORDS:21.0\", \"at\": \"2026-09-27T20:00:00Z\", \"kind\": \"concept\", \"words\": \"an entire terrain type, not just small pools. Some in the Long Shade, Muchly in the Stillsand\", \"subjects\": [\"biome_long_shade\", \"biome_stillsand\", \"weather_and_moving_sand\"], \"about\": \"deep sand is a whole terrain, some Long Shade, much Stillsand\", \"context\": \"He speaks of deep sand.\"}"
      ]
     }
    }
@@ -397,6 +463,17 @@
    }
   },
   {
+   "statement": "\"Overheating here should be trivial and difficult to avoid.\" (2026-09-30) [HISWORDS:1379]",
+   "sources": {
+    "HISWORDS:1379": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/STILLSAND_SUN_FROM_LATITUDE_1.md:9.w2\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Overheating here should be trivial and difficult to avoid.\", \"subjects\": [\"biome_stillsand\"], \"about\": \"overheating is easy here and hard to avoid\", \"context\": \"He was speaking of the Stillsand.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "People who are not Jawa, left in the open sand, are down in 7 to 8 hours. [CARDB:3]",
    "sources": {
     "CARDB:3": {
@@ -408,12 +485,45 @@
    }
   },
   {
+   "statement": "The answer to the heat is clothing: there must be \"excellent options for heat resistant clothing\", made by different factions at different levels of skill (2026-12-24). [HISWORDS:3696]",
+   "sources": {
+    "HISWORDS:3696": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T175430Z-3945\", \"at\": \"2026-12-24T17:54:30Z\", \"kind\": \"typed\", \"words\": \"Then I walked right over the light-pipe nub and they didn't even flinch. Only some of them are reacting and others are not. Apparently they are plants? I cannot attack them, but I can mark them \\\"cut plant.\\\" I love how deadly the heat is though. The game needs to have excellent options for heat resistant clothing, there are notes in our materials for building different technologies for these from the different factions at different competence levels, in the tech area. I LOVE the animations for the sand swimmers so far. Anything else I need to do here right now?\", \"subjects\": [\"biome_stillsand\", \"faces_hair_and_clothes\", \"technology_and_arms\", \"creatures\"], \"about\": \"Stillsand walk: deadly heat needs excellent heat-resistant clothing from every faction\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The shelter is the fortune: something small lies in every cave, and a real cache in one kind of seven. [CARDC:3]",
    "sources": {
     "CARDC:3": {
      "file": "/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T201400Z_owner_card_answers.md",
      "text": [
       "Is the shelter the fortune? His pick: \"Yes, as built\": something small in every cave, a real cache in one kind of seven. No change."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Not every rock is safe: \"Only a prepared harbour is dependable\" (2026-11-10). [HISWORDS:2522]",
+   "sources": {
+    "HISWORDS:2522": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794377002766121379:byCard\", \"at\": \"2026-11-11T06:03:22Z\", \"kind\": \"ledger\", \"words\": \"Stillsand: What gives the place meaning -> 3, Fortunes scattered through emptiness; When a harbour lets travellers rest -> 3, Only a prepared harbour is dependable; What makes a cave discovery a fortune -> 1, The next expedition or outpost\", \"subjects\": [\"biome_stillsand\"], \"about\": \"fortunes scattered through emptiness; only a prepared harbour is dependable\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The rare rock should be celebrated and almost always featuring a precious cave.\" (2026-09-30) [HISWORDS:1375]",
+   "sources": {
+    "HISWORDS:1375": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/STILLSAND_PRECIOUS_CAVES_1.md:9.w1\", \"at\": \"2026-09-30T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The rare rock should be celebrated and almost always featuring a precious cave.\", \"subjects\": [\"biome_stillsand\"], \"about\": \"the rare rock almost always holds a precious cave\", \"context\": \"He was speaking of the Stillsand.\"}"
      ]
     }
    }

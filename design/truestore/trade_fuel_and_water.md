@@ -10,6 +10,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Helixien gas (green gas; Sumpgas in the campaign) is found and finite only: no plant to extract it can be built. [WORLD:121-123]
 - Its vents stand only at Junker and wreck sites in the Cauldron and in the Rot; see `geysers_and_vents.md`. [OWNER:11034]
 - An astrofuel explosion calls raids at once and raises Imperial heat greatly. [FWORDS:48]
+- FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3512]
 - "You should always look for solutions that make you say Very Jawa." [ZWORDS:49]
 
 ## Trade
@@ -17,8 +18,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Haggling is for the whole deal, never item by item. [ZWORDS:17-18]
 - Trade should be fun and never a chore. The player need not carry goods across a town: the player can deal with one item where it lies, with a shopkeeper for the whole shop, or by comms with the whole settlement at once. [ZWORDS:87-91]
 - A protocol droid helps the negotiation, loader droids carry the goods to the ship, and pipes move liquids bought and sold. [ZWORDS:91-94]
+- The protocol droid also reads both sides' goods and lays out two or three ready deals, each accepted with one click. How good the deals are depends on the droid: a fine one finds sharp deals, a flaky one offers funny, bad ones. (2026-12-23) [HISWORDS:3650]
 - Protocol droids speak the language of trade droids. Dealing without one is dangerous. [ZWORDS:26-27] [ZWORDS:25]
-- The heart of trade is the finds. Haggling uses tricks from the clan's own crew, and the player may cheat. [ZWORDS:96-97]
+- The heart of trade is the finds: sealed crates sold as they are, droids with a secret, and treasure that the trader prices too low. The trader may cheat, so any find may be a treasure or a swindle. Haggling uses tricks from the clan's own crew. (2026-12-23) [ZWORDS:96-97] [HISWORDS:3649]
 - Rare goods show up in traders' stock or as loot, and they are costly. [ZWORDS:50-51]
 - A gift opens the same window, with no bargaining. Places have mild differences of price that stay the same. [ZWORDS:71] [ZWORDS:74]
 - The Hutt town has a counter that asks no questions, a shop of live and strange things, a shop of pawned machines, and a water counter. [ZWORDS:55-56]
@@ -36,22 +38,29 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## Water as goods
 
 - In the fiction water is the master resource. Thirst is real, and the ship carries stored water and makes none. [WORLD:100-102]
+- "No non-potable water should be automatically gathered, that should be an order." Buckets can be drunk from, and even barrels when there is no other choice. Cups, piped taps and "any civilized access" bring no penalty; only awkward drinking does, as on travel or out in the field. (2026-10-17) [HISWORDS:1851]
+- A pawn runs empty of water in about 1.25 days, up to three times faster in heat, and dies about three days after that. All animals get thirsty too, and drink from the terrain. (2026-10-16) [HISWORDS:1811]
+- Our thirst is our own, with our own bottles, and it has no link to the Dubs mods. (2026-10-16, 2026-10-31) [HISWORDS:2316]
+- A harsh map gets no guarantee of water. The user, 2026-11-07, of the Pyrelands: "No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok." Walking away to another map is the first option there. [HISWORDS:2427]
 - Water is not food. [CWORDS:82]
 - Purifying water is costly technology for the player. The Deepwater Compact's monopoly and the Jawa's salvage stills already exist. [WORLD:94-96]
 
 ## Food
 
 - Food from strange creatures is a large part of the game, and it must be exciting, never a tedious list of odd recipes and bins. [CWORDS:9-11]
+- Cuisine is our own mod. The cooking mods of other people are there only to inspire: "Raid, strip, reproduce, improve, transcend, own." (2026-12-22) [HISWORDS:3522]
 - The pantry is alive: many strange pens, pits, aquariums, great bottles, cages and floating tethers. It should look amazing and bizarre. [CWORDS:35-37]
 - The cook is the helper. He sees what could be made from what is aboard, the player chooses, and the cook says what would make it better, so that the player wants to bring odd things home to see what happens. [CWORDS:12-15]
 - Dishes have effects from mild to great: good, bad, strange and wonderful, and somewhat unreliable. They are made as chances come, not farmed. [CWORDS:37-39]
 - A better cook is right more often, and also judges better how hard a dish is. Got wrong, a dish may leave a frog-alien growing in the stomach or burn off half a tongue; got right, it soothes all the tension in the colony for a time. [CWORDS:16-20]
+- Before a risky dish the cook tells the danger in words and with his own record, such as "Easy. Wrong 3 times out of 9." The game never shows exact odds. (2026-12-23) [HISWORDS:3544]
 - The player chooses who takes the first bite. Prisoners are often chosen, but the effect depends on the eater's kind. Scars from a bad dish stay; only neglect kills. [CWORDS:28-30]
 - A meal for a guest is a very big boon or a very big bane, and the menu helps the player see what would suit. A dinner for a Hutt is the great case: one guest, one table, one huge result. [CWORDS:41-43] [CWORDS:24-25]
 - Seizing a squealing creature from a bowl and eating it alive gives a big lift of mood and honours a Hutt above all. [CWORDS:61-62]
 - A feast for the nine gods earns knowledge, communion with the gods and calmer gods, and can open another layer of the ship's trust. Many dishes serve each god. [CWORDS:44-47]
 - Recipes are found, starting from plain things: anyone can roast a thing on a stick and eat it. [CWORDS:53-54] [CWORDS:85-86]
 - Food is kept by many means, not by canning: salt, tar, sand, cold, carbonite. Different foods need different means, some of which also give the best tastes, and that is a reason to visit the salt flats, the tar pits or the dunes. [CWORDS:56-60] [CWORDS:81] [CWORDS:89-90]
+- Cold Storage, the mod that keeps food, begins with stasis and seals, and "should also have the famous canon carbonite storage." The powered cooling units live in it, so it works without Cuisine. (2026-12-10) [HISWORDS:3192]
 - Some food-making works much better in the right biome or the right place on the planet, and only ticks along elsewhere. [CWORDS:48-50]
 - Ingredients are sought among all venomous creatures, all eggs, some hides, blood, fruits, leaves, sap and oils; and tar; and slime. [CWORDS:66-67]
 - Life of the hydrocarbon biomes can never be eaten: "it would be like drinking propane." [CWORDS:71-73] [BIOMES:103]
@@ -67,3 +76,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CWORDS | `/home/mandrake/hansolo/concepts/Cuisine/WORDS.md` |
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

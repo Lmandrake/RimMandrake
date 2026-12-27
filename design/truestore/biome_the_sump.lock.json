@@ -15,6 +15,17 @@
    }
   },
   {
+   "statement": "The signature of the Sump is the tar burden, not the dig: tar slows and dirties those who walk in it, and travels onto floors and decks. Solvent, scrubbing and glass walkways answer it (2026-11-20). [HISWORDS:2771]",
+   "sources": {
+    "HISWORDS:2771": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01MbBWZ7FGyJk7zPhjbJNi4N#2\", \"at\": \"2026-11-20T13:54:44Z\", \"kind\": \"card\", \"words\": \"Tar burden (Recommended)\", \"subjects\": [\"biome_the_sump\"], \"about\": \"the Sump's signature is the tar burden, not the dig\", \"question\": \"The Sump is the tar biome. Your line: \\\"The sump hides all and makes you fight it for every action.\\\" The 'tar burden' is tar that slows and dirties walkers and travels onto floors and decks, answered by solvent, scrubbing and glass walkways. The 'dig' is sinking a shaft into the tar to find what it hides, with a lottery of layers. Fuel cracked from tar stays in 0.1.0 under either choice. Which is the Sump's signature?\", \"picked\": [[\"Tar burden (Recommended)\", \"Why: every stop sees it, since the crew's first walk is across tar. Buys: it is already built, bar one scrubbing defect. Costs: the dig moves to 0.2.0, so the \\\"hides all\\\" half of your line is not playable yet. Recommended: it passes your 'a stop must see it' test and is nearly done.\"]], \"replaced_by\": [{\"id\": \"S20261222T000632Z-d38e\", \"part\": \"that the dig waits for 0.2.0; version no longer matters\"}]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It rewards players who enjoy a dirty, messy, idiosyncratic camp and frustrates those who want things neat. The peoples that fit it are the Junkers, the Jawa, the deep tribes and Blackstar. [WORDS:9-11]",
    "sources": {
     "WORDS:9-11": {
@@ -28,6 +39,17 @@
    }
   },
   {
+   "statement": "People who are met here: \"Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it.\" (2026-09-24) [HISWORDS:1153]",
+   "sources": {
+    "HISWORDS:1153": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Inhabited/WORDS:68.0\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it.\", \"subjects\": [\"biome_the_sump\", \"factions\"], \"about\": \"the Sump has tar expedition ruins, failed refineries and miserable moisture farmers\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Jawa are immune to mess. The others live with it and suffer. [WORDS:12-13]",
    "sources": {
     "WORDS:12-13": {
@@ -35,6 +57,17 @@
      "text": [
       "- 2026-09-24 (typed), on mess (`design.md`): \"Jawa should be immune from messes. The others just live with it",
       "  and suffer.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Routine work is automatic: workers clean and pull food from the tar on their own. The player plans routes, chooses dig sites and spends scarce solvent. The colony stays dirty (2026-11-10). [HISWORDS:2503]",
+   "sources": {
+    "HISWORDS:2503": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0197uxgzFKW9kMDH78nbSUJY#1\", \"at\": \"2026-11-10T23:01:33Z\", \"kind\": \"card\", \"words\": \"Routine is automatic\", \"subjects\": [\"biome_the_sump\"], \"about\": \"routine tar work is automatic; the big choices stay yours\", \"question\": \"GelatinousSlime is recorded; from now on Designer questions won't ask about new UI. Next, TheSump: a cold tar basin. Your sentence: 'Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every action.' Picture forty colonists with glass walkways, stocked solvent (which frees things stuck in tar), food storage and dependable lamps; outside work still tracks tar home. Once the colony is equipped, what should still need your attention each day, and what should workers handle routinely?\", \"picked\": [[\"Routine is automatic\", \"Why: resistance without click-chores. Buys: workers clean and pull food from tar on their own; you plan routes, choose dig sites and spend scarce solvent. The colony stays dirty. Costs: the Sump's grip lives in big choices, not daily friction. Recommended: the Designer's guess, and it fits 'existing UI'.\"]]}"
      ]
     }
    }
@@ -73,6 +106,28 @@
       "  Assailant and Forgotten Arsenal aspects.\"",
       "- 2026-09-24 (typed), which limits the line above (`design.md`): \"Only truly ancient machines or assailants. No",
       "  normal life can survive otherwise.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tar also holds sealed alien eggs, and \"things people maliciously put down there (grenades/bombs)\", most of all in the land of a faction that is vindictive against thieves (2026-09-02). [HISWORDS:611]",
+   "sources": {
+    "HISWORDS:611": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TheSump/rewrite_choices.md:423.1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"things people maliciously put down there (grenades/bombs). Especially if it's in the territory of a terrible faction that's vindictive against territory thieves\", \"subjects\": [\"biome_the_sump\", \"factions\"], \"about\": \"the tar also holds grenades and bombs put there with malice\", \"context\": \"What a dig in the Sump's tar may bring up.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A dig can set off an old trap. There is time to clear the workers and to fetch a skilled miner from a nearby site; one who is far off may come too late (2026-11-10). To disarm it needs high skill, and a failure sets it off (2026-09-12). [HISWORDS:2504]",
+   "sources": {
+    "HISWORDS:2504": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0197uxgzFKW9kMDH78nbSUJY#2\", \"at\": \"2026-11-10T23:01:33Z\", \"kind\": \"card\", \"words\": \"Nearby miner can make it\", \"subjects\": [\"biome_the_sump\"], \"about\": \"a nearby skilled miner can reach the trap in time\", \"question\": \"Digging can set off an old preserved trap. Workers are nearby; the qualified miner who can disarm it is at another work site. (Disarming by a skilled miner is already settled; only time matters here.) Before it explodes, should there be time only to clear the nearby workers, or also to bring the qualified miner over?\", \"picked\": [[\"Nearby miner can make it\", \"Why: a real chance to save the dig. Buys: enough time to clear workers and to fetch a miner from a nearby site; a far-off one may not arrive in time. Costs: timing must be tuned. Recommended: the Designer's guess, a fair middle.\"]]}"
      ]
     }
    }
@@ -123,6 +178,17 @@
    }
   },
   {
+   "statement": "The tar defends twice: \"nothing crosses it willingly, and it can be lit into a terrible smoky horror nothing can cross\" (date not recorded). A lit tar moat also sets the natural tar pools beside it alight, so it can become a fire over the whole map (2026-09-12). [HISWORDS:856]",
+   "sources": {
+    "HISWORDS:856": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/SUMP_MECHANICS_1.md:544.w1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"the lit moat DOES catch adjacent natural tar pools... a defensive burn can cascade into a map-scale fire\", \"subjects\": [\"biome_the_sump\", \"fire_smoke_and_ash\"], \"about\": \"a lit tar moat sets natural tar pools beside it alight\", \"context\": \"His ruling by card on the tar moat of the Sump.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "When a camp must be left, the people escape with the goods that the player chooses; the buildings are lost. [WORDS:33-34]",
    "sources": {
     "WORDS:33-34": {
@@ -130,6 +196,17 @@
      "text": [
       "- 2026-11-10, his answer on what an evacuation saves (`design.md`): \"People and chosen goods: everyone escapes",
       "  and he picks which valuable stores to carry; buildings are lost.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tar beast that eats stations gives a warning of a day, and people can outwalk it. It is not the beast that solvent wakes, which hunts people at once (2026-11-10). [HISWORDS:2505]",
+   "sources": {
+    "HISWORDS:2505": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0197uxgzFKW9kMDH78nbSUJY#3\", \"at\": \"2026-11-10T23:01:33Z\", \"kind\": \"card\", \"words\": \"People and chosen goods\", \"subjects\": [\"biome_the_sump\", \"creatures\"], \"about\": \"from the tar beast you save people and chosen goods\", \"question\": \"A tar beast that eats stations gives a day's warning (that's already required); people can outwalk it, but the station is full of beds, workshops and valuable stores. (Separate from the solvent-woken beast that hunts people instantly.) What should a successful evacuation let the colony carry away, and what should it expect to lose?\", \"picked\": [[\"People and chosen goods\", \"Why: retreat should be a salvage decision. Buys: everyone escapes, and you choose which valuable stores to carry; buildings are lost. Costs: hauling-under-pressure must work well in the existing game. Recommended: the Designer's guess.\"]]}"
      ]
     }
    }
@@ -159,6 +236,17 @@
    }
   },
   {
+   "statement": "A flying creature lives here with \"really long spikey legs so when it lands it can still move through the tar\" (2026-09-24). [HISWORDS:1159]",
+   "sources": {
+    "HISWORDS:1159": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/sump_fauna_roster_2026-09-24.md:265.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes! And let's make it have really long spikey legs so when it lands it can still move through the tar. There should also occasionally be a random event when a tar pit just belches a huge amount of tar out all over the local terrain.\", \"subjects\": [\"biome_the_sump\", \"creatures\"], \"about\": \"a long-legged flier walks the tar; tar pits sometimes belch\", \"context\": \"He was answering whether the Sump gets a flying creature.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "No green gas vent stands wild here: the crew makes the gas from tar and weak acid. `geysers_and_vents.md` has the rule and his older word. [OWNER:11034] [DESIGN:189-190]",
    "sources": {
     "OWNER:11034": {
@@ -172,6 +260,17 @@
      "text": [
       "- **Solvent is the currency.** The cleaner is a weak acid, and cleaning works by turning tar into green gas. The",
       "  local acid renders from seepwax, and seepwax comes out of the warm hives under the tar (see the mound, below)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In the campaign this gas has the name Sumpgas. The free mod may need the other mod that brings the gas (2026-09-24). [HISWORDS:1166]",
+   "sources": {
+    "HISWORDS:1166": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/biome_mod_architecture.md:684.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It is ok for the free mod to require other mods. It is free of the utinni scenario and Star Wars entanglement that's all. But the utinni layer should rename it to our own form of gas. Let's call it Sumpgas.\", \"subjects\": [\"biome_the_sump\", \"the_game\", \"trade_fuel_and_water\"], \"about\": \"the gas of the Sump is named Sumpgas in the campaign\", \"context\": \"He was speaking of the biome mod of the Sump, which uses helixien gas from another mod.\"}"
      ]
     }
    }
@@ -267,6 +366,17 @@
      "text": [
       "- **Stays:** food sealed in tar; tar gas and its chemistry; warbling lamp; solvent wakes the beast; extra animal habits; visiting giant.",
       "- **Stays, with no tick on the question:** tar moat with fuse post; capstan turret and its joint study; salvage winch; capstan rescue tow."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The capstan turret, the Blackline Capstan, works like the lasso that the game already had: it pulls people toward it. Lassos themselves leave the game (2026-10-01). [HISWORDS:1416]",
+   "sources": {
+    "HISWORDS:1416": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-02T05:01:21Z@177:ownerSaid\", \"at\": \"2026-10-02T05:01:21Z\", \"kind\": \"ledger\", \"words\": \"I love the Blackline Capstan. Model it after the Lasso already built in the game (pulls people towards you, weirdly nonphysical since it doesn't move you at all. But if that mechanic is attached to a turret, it makes complete sense and is awesome. Remove lasso's from the game, but keep this)\", \"subjects\": [\"biome_the_sump\", \"technology_and_arms\"], \"about\": \"the Blackline Capstan is a lasso turret; other lassos go\", \"ticket\": \"SUMP_BEDAZZLE_SITTING_1\"}"
      ]
     }
    }

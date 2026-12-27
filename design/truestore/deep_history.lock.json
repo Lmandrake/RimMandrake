@@ -74,7 +74,7 @@
    }
   },
   {
-   "statement": "PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, brought metal down from the asteroids, and built the vaults and the great works. [HIST:13-15]",
+   "statement": "\"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt\" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]",
    "sources": {
     "HIST:13-15": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
@@ -82,6 +82,12 @@
       "**\"They were terraformers and mega builders\"** (his words, 2026-08-20). An agent",
       "wrote the rest, PROPOSED: the metal from the asteroids, the vaults, the works of",
       "the Geonosians. The Utinni is their technology (his words). **And they were tyrants**: *\"destructive,"
+     ]
+    },
+    "HISWORDS:334": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:RustCathedral/WORDS:8.w1\", \"at\": \"2026-08-15T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt.\", \"subjects\": [\"biome_rust_cathedral\", \"deep_history\"], \"about\": \"asteroid metal fed vast factories, now ground to a rusty halt\"}"
      ]
     }
    }
@@ -96,6 +102,17 @@
       "self-destroying, dark force wielding megastructure-building tyrants bent on",
       "conquest and domination. Until they met something so awful that it, in turn,",
       "ate them alive.\"* Victims AND tyrants; neither cancels the other."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"The Rakatan culture literally ate each other as ritualized dominance displays over their enemies.\" They were \"NOT an honor-bound loving empire\" (2026-12-26). [HISWORDS:4018]",
+   "sources": {
+    "HISWORDS:4018": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018MwthJjD8bYnr1BX6aUADh#1\", \"at\": \"2026-12-27T04:34:37Z\", \"kind\": \"card\", \"words\": \"It did not see itself as enslaved by the Rakatan Empire, it saw itself AS the Rakatan Empire. That empire is now gone, it is only partly built, and thus it is a sad cinder of something long past. These sleepers are like that but even less, futile time-lost soldiers remembering a war that long ago destroyed all they love. They have codes that could cause it a lot of trouble, yes, but it was made to be much smarter than that. The Rakatan culture literally ate each other as ritualized dominance displays over their enemies. And these Rakatan chose sleep over fighting long, long ago. It doesn't even hate them. They're just another pathetic piece of history. All it feels now is utter hatred of the ancient enemy, and THAT is worth doing anything to finally destroy. THAT is not time-lost: that could literally re-emerge just as virulent as originally intended and wipe out the world anew. But it would be useful to show just how disdainfully neutral it is about the lives of the Rakata now. NOT an honor-bound loving empire, the Infinite Empire... not at all. And certainly not now that it's gone.\", \"subjects\": [\"deep_history\", \"biome_rust_cathedral\", \"the_road_to_the_war_lab\"], \"about\": \"Archon was the Empire, not its slave; it feels only disdain for the makers and hatred of the enemy\", \"question\": \"The first Rakata, the makers, built Archon. A few still sleep frozen in the War Lab. Your lore says Archon feels free, bound to an empire that is gone. But a maker who wakes is that empire, alive.  Must Archon obey a living maker?\", \"options\": [[\"Yes, and it knows it (Recommended)\", \"Why: it gives the mind one fear, and explains tonight's bomb. It would rather die than be owned again, so it wants every maker dead before one can speak. Costs: it changes your lore that it is free.\"], [\"No, it is truly free\", \"Why: your lore stands as it is, and its hatred is its own choice. Costs: its advice hides nothing, so there is less to discover.\"], [\"The game never says\", \"Why: players may wonder and argue. Buys: a mystery for no work. Costs: a good secret may go unnoticed.\"]]}"
      ]
     }
    }
@@ -1182,6 +1199,17 @@
    }
   },
   {
+   "statement": "The mechanoids are \"the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today)\" (2026-12-23). [HISWORDS:3605]",
+   "sources": {
+    "HISWORDS:3605": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Warscar/WORDS:76.0\", \"at\": \"2026-12-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The mechanoids were always intended to have been the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today). So it sounds to me like you're saying the same thing in both options. They are both the old line items AND old mechanoids, warspiders, warwalkers, etc.\", \"subjects\": [\"biome_warscar\", \"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"mechanoids are war machines the Rust Cathedral's mind made\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]",
    "sources": {
     "HIST:132-134": {
@@ -1353,7 +1381,7 @@
    }
   },
   {
-   "statement": "The sealed guardians and the sleeping Rakata are the game's ordinary \"ancient danger\", given the Rakatan body. Where they may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63]",
+   "statement": "The base game's own ancient things, the sealed box with sleepers among them, are shut off, and builder places of our own stand in their stead, each made for its land (\"Shut them off, make our own\", his card of 2026-12-24; it changes his ruling of September, which gave the ordinary \"ancient danger\" the Rakatan body). Where sealed guardians and sleeping Rakata may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63] [HISWORDS:3770]",
    "sources": {
     "MECH:15-17": {
      "file": "design/Jawa/worldbuilding/mechanoid_biome_presence_draft.md",
@@ -1368,6 +1396,12 @@
      "text": [
       "| `AB_MechanoidIntrusion` (236) | the_rust_cathedral | **RULED ALLOW** | **RULED ALLOW** | **RULED** (provoked only) | Pole by ruling: \"the densest mechanoid ground on the planet\"; even here raids are retaliation (deep-drill → massive movement), not storyteller rolls. |",
       "| `AB_PropaneLakes` (2531) | the_propane_lakes | **RULED ALLOW** (near Impact Site) | **RULED ALLOW** (the lab IS the danger) | **RULED** (guardian response) | Pole by ruling (`ANCIENT_WAR_LAB_1`): \"lab guardians — mechanoids and ancient dangers, the last watch,\" injected as you near the Impact Site; ban #8 keeps Assailants as study subjects, never residents. |"
+     ]
+    },
+    "HISWORDS:3770": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#3\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Shut them off, make our own (Recommended)\", \"subjects\": [\"the_story\", \"the_world\", \"the_ship\"], \"about\": \"shut off the base game's ancient things and make our own places\", \"question\": \"The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?\", \"picked\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"]], \"options\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"], [\"Only repaint them\", \"Why: your September ruling, and little work. Buys: a quick, safe result. Costs: it is still the same box in every land, and ship parts are just loot inside it.\"], [\"Shut them off, add nothing\", \"Why: silence, and the least work. Costs: most landings show no trace of the builders, and ship parts come only from the great dungeons.\"]]}"
      ]
     }
    }

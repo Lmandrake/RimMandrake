@@ -210,8 +210,8 @@ and still refuses them awake — the sentence above, read twice. Detail:
 **Its name is Archon** (owner, 2026-09-12; the sheet's §1): the name that the
 Rakata gave it, or would have if it had been completed. Rakatan systems say
 Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was
-to run the whole planetary factory, and it grieves for the war that was lost
-(owner, 2026-12-23). The Warscar is the last stand that defended it; what
+to run the whole planetary factory. "All it feels now is utter hatred of the ancient enemy" (owner, 2026-12-26; it replaces his card of 2026-12-23,
+by which it grieved for the war that was lost). The Warscar is the last stand that defended it; what
 remains there still serves it and its Rakatan masters (owner, 2026-12-23).
 
 ## The Utinni hears the Cathedral

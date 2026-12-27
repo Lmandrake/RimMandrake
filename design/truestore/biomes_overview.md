@@ -6,17 +6,26 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - The painted planet holds 27 biomes; one of them is the Auroral Umbra, the land of unending aurora. The Lantern Deeps are not among the 27: they are a cave under a cold night-side biome, and the ship cannot fly to them. [BIOMES:30] [DEEPS:14-19] [LWORDS:8-9]
 - A sea is its floor: each sea is one biome, and its minerals are those of its floor. There are four seas, each with fish and with a true cast of creatures on its floor. [BIOMES:32] [BIOMES:50]
-- The player can switch each biome on or off. [BIOMES:11]
+- All biomes ship as one mod, Baroque Biomes: "All as one" (2026-12-22). The player can switch each biome on or off. [BIOMES:11] [HISWORDS:3531]
+- The planet shows only our own biome names, never those of the base game: "I want only our names everywhere, alwys" (2026-10-25). [HISWORDS:2296]
 
 ## What every biome owes
 
 - Every biome is worth a visit for something that only it has. [VISIT:3-4]
+- Small shy Watchers live in the biomes: a charm that also warns the player. In some disturbing biomes (maybe the Rot, the Contagion, the Warscar) they are unsettling; in hostile, difficult land (maybe the Long Shade, the Stillsand) the player can earn their trust (2026-12-22). [HISWORDS:3506]
+- Likely every biome except the Pyrelands needs a deep pass for a realistic ecosystem. That comes after we see what the pass does for the Contagion (2026-12-25). [HISWORDS:3865]
 - Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]
-- A biome's first form holds its land and life, the ship's three shared matters (cover, hull wear, fuel), and exactly one signature that a normal stop is sure to see. [BIOMES:135]
+- Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: "we no longer care about version" (2026-12-21). [BIOMES:135] [HISWORDS:3332]
 - Each biome makes its own map, by its own hand-built maker. No biome shares a kit of landforms with another. [BIOMES:110]
+- Every test map of a biome has Huge Things from now on: "It's fundamental to Baroque Biomes" (2026-12-25). Every map also gets the zoomed-out view of the canopy that shows the really big plants, "even when it's sparse" (2026-12-25). [HISWORDS:3860]
+- Every biome uses FlowWorks for real depth where it makes the land better, above all where a map is bland and bare: "Craters can actually be holes now, not just crater-images on the ground" (2026-12-25). [HISWORDS:3940]
+- A biome is a map generator, "not a single place dungeon": "It has to be able to produce many different interesting maps to explore on command" (2026-12-26). Use mutators as much as possible for this; what a mutator cannot do, Inhabited puts on the map (2026-12-23). [HISWORDS:3987]
 - Each biome names its own natural stones. [BIOMES:117]
+- Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2309]
 - Steam geysers and hot springs stand only where heat from below meets water, never at random in every biome. `geysers_and_vents.md` has one row for each biome. [SAID:1444]
 - A biome's mechanics work by their physical conditions, wherever those conditions are. [BIOMES:6]
+- Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3149]
+- Natives of a biome drink the water of their own land: "natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period" (2026-11-01). [HISWORDS:2328]
 - Sunlight kills a flesh creature of the ancient dangers in about a minute. His card of 2026-12-25 was about the remnants on the Warscar, and it also holds for one that climbs out of an ancient danger elsewhere on the day side. The proposed line of sun strength is in `deep_history.md`. [WARWORDS:63]
 - No biome has a random anima tree. In this game the anima tree is a rare, single thing that is placed only on purpose. [BIOMES:84-85]
 - No biome has a ritual or a technology of its own yet. Those wait for one design pass over all biomes, and they may never be used. [BIOMES:78]
@@ -26,6 +35,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - A crew is either on a sea's floor or on its beach. There is no place "on the surface" of a sea. [SEAS:13]
 - Only the ship takes people to a sea floor: "It's ship or nothing." [SEAS:12]
+- On every sea floor a sealed suit with a helmet gives air. Without one a person drowns in minutes; peoples who breathe water need none (his card of 2026-12-23). [HISWORDS:3567]
 - Rivers that run under the sea belong to all four seas: "All four seas get a bottom river. It is no sea's special thing." Each sea also has a special thing of its own. [SEAS:16] [RIVER:8]
 - On the map of the world the Grey Sea is lighter and clearer, the Twilight Sea darker and richer, and the Chill has no waves and is ominously dark beside the others. [SEAS:21]
 - His seed for the sea floors (2026-08-31): a place entered in vacuum suits as space is, "Dark and foggy for a whole new reason", with alien plants and animals and attack from above as real and constant as drop pods. The crew is immersed in a conducting fluid, so electrical attacks over an area are very powerful; most weapons malfunction and new ones work; movement is slow; air is needed; and some peoples are wholly at home there, never the Jawa. It is to be taken seriously, never cartoonish. [DEPTHS:4-7] [DEPTHS:10-18]
@@ -60,3 +70,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | CATCH | `design/Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | WARWORDS | `/home/mandrake/hansolo/concepts/Warscar/WORDS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

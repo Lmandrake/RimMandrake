@@ -14,7 +14,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The trust comes first: "Earning the Cathedral's trust allows you to enter the Spire" (2026-10-10). [CARDS:257]
 - The Spire and the military mind. In the tower the crew "must confront the military-mind that remains there with the access key needed for the War Lab itself" (2026-12-26). [LAB:34]
 - How it is confronted: it judges them while the fire climbs. There are no guards. A truth, a lie or a claim of rank can each win (2026-12-26, by card). [LAB:68]
-- The key was never Archon's to give. "The rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower" (2026-12-24). [SAID:1359]
+- The key was never Archon's to give. "The rakatan masters didn't fully trust archon with absolute knowledge. It wasn't the war mind of the planet, it was the factory mind as yet unfinished. So there is absolutely room for a different intellect running the tower" (2026-12-23). [SAID:1359] [HISWORDS:3681]
 - The scouting. Archon asks the crew "to scout the bottom of the Chill first before revealing the bomb" (2026-12-26). [LAB:34]
 - What the crew finds there is a garden of unspeakable beauty. It is beautiful "so that the player really feels the choice later to blow it up or not to get to the ancient war lab" (2026-09-27). [ROUTES:47-49]
 - The bomb. Archon has it and offers it: "The bomb is a self destruct device archon has been saving to ensure it is not ever taken captive and studied. This is a huge offer of trust to offer it to the player. And thus also its hatred of the enemy" (2026-12-26). [LAB:65]
@@ -26,6 +26,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A crew that blows the lake in another way than with Archon's bomb before it holds the key sees the War Lab and cannot open it. The Empire's heat rises sharply, and a small Imperial force camps outside the lab and must be beaten first (2026-10-10). [CARDS:258]
 - The door. "Nothing the player does bypasses the door, but the Empire fallback does" (2026-09-27). The crater of the Sarlacc's core or a shaft opens the ground, and the key opens the door. [ROUTES:561-562] [LAB:72]
 - Inside, "Player decides what to do. Then there is the start of a breakout. Then a chance to recover or fail" (2026-10-10). [CARDS:248]
+- The lab wakes room by room, by warmth, once the crew seats its power core. The crew chooses in which order the old battle starts again, and halls left cold become traps (2026-12-24, by card). The card told him that the core cannot be taken back and starts a clock of 15 days. [HISWORDS:3757]
 
 ## The three ends
 
@@ -114,3 +115,4 @@ Ten question cards on this road were put to him on 2026-12-26. He answered all b
 | CHILL | `design/concepts/TerminalBiomes/TheChill_design.md` |
 | OLDWASTES | `design/concepts/Wastes/old_text_carried_2026-11-28.md` |
 | KERNEL | `src/RimUtinni/WasteRun/Source/WasteRunKernel.cs` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

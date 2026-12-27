@@ -6,11 +6,21 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "Abundance with teeth: everything grows, and everything sinks. Fight the jungle every day or lose your base to it." [DESIGN:46-47]
 - It is not an oasis. It is an open free-for-all. [DESIGN:40]
+- The landing Utinni crushes most things here: machines, smaller plants and boulders are destroyed. Only really huge things threaten the ship, such as a tree of size 6 or higher, mountain rock or lava. It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911]
 - The jungle is filled with truly intimidating dangers: plants, beasts, diseases and insects. Against them stand tremendous abundance of food, unique medicines, and endless ingredients for cooking. [DESIGN:42-44]
+- The danger stays flat as the players master the jungle: "the player improves, the jungle does not scale" (2026-09-25). [HISWORDS:1211]
 - The jungle visibly grows: not like an animal that moves, but plainly bigger as the player watches. [WORDS:12]
 - Almost no cell is free of lush foliage. It is choked, intimidating to hack through, and very hard to move in. [WORDS:14]
+- Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:3915]
+- A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:3913]
 - Its wild trees have bizarre names and are of at least ten kinds, beside the one huge tree. [WORDS:15]
+- The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1092]
 - The greatbole is a tree so vast that the game cannot show it. Its trunk is a blob of wood on the map, edged with bark as stone is edged, which a crew mines like rock, tunnels into, and can live inside. The wood slowly heals back. Its crown, above the screen, shades a vast part of the map. [WORDS:10-11] [WORDS:7-8]
+- The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1129]
+- The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:3854]
+- Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: "If we're missing smaller plants that can thrive in the undergrowth, make more." (2026-12-25) [HISWORDS:3914]
+- A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:3916]
+- Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as "a TRULY massive canopy" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:3852]
 - The trees throw big patches of shade, with bright sunlit ground between that plainly shines. This holds in every heavily grown biome. [WORDS:19]
 - Its fish are exotic: weird water worms, eels, parasitic moving plants, toothy tadpoles, spiked eels. [WORDS:16]
 - Very small, numerous wasps boil out of hives fixed to plants. Each is easy to kill and its sting is a small irritation, but many stings add up fast and overwhelm. [WORDS:18]
@@ -59,3 +69,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | CARDB | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T030317Z_owner_card_answer_shade_and_cooling.md` |
 | CARDC | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | CARDD | `/home/mandrake/hansolo/runs/Greentide-20261222T175936Z/inbox/20261223T044242Z_owner_card_mud_and_steam_as_built.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

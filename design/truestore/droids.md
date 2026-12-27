@@ -8,9 +8,11 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Droids matter as much as anything in the game: they need the most care of all the systems. [DWORDS:9]
 - There is no software apart from the body. Experience is woven into the machine. There are no skill disks. [DWORDS:52]
 - The head carries the droid's life. It follows the droid through every rebuild, and a fresh head changes much. [DWORDS:50] [DROIDS:60-61]
+- Once in its life a droid may give itself up for its Jawa. About three times in four its head can be mended, and it is rebuilt with all that it knew. (his card of 2026-12-24) [HISWORDS:3761]
 - A droid's behaviour has three sources, each strong and easy to see: what it was born as, what is installed on it (parts bring attitudes, the more so when damaged), and what it has lived through. [DWORDS:47]
+- Each family of droids has its own character, for example: "Battle should be eager to engage, over-prepare, and train. Impatient and short-tempered." (2026-09-26) [HISWORDS:1234]
 - A surviving arm of a spider bot, fitted to a cargo hauler, changes the hauler's abilities and a little of its character. [DWORDS:51]
-- Droids get skills and abilities from modules and from their limbs and actuators working together. Droids take work as colonists do. [DWORDS:86]
+- Droids get skills and abilities from modules and from their limbs and actuators working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]
 - A droid needs no water. That is the Jawa's advantage in a dry world. [WORLD:89]
 - Mechanoids of the Forgotten Arsenal are another technology and share no parts with droids. [DWORDS:69]
 
@@ -35,19 +37,22 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## The found droid
 
-- The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then the repair shop; then the build bench; then droids as a working crew. [DWORDS:11-15]
+- The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then droids as a working crew; then the build bench; then the repair shop. "1, then 4, then 3, then 2" (2026-12-22) [DWORDS:11-15] [HISWORDS:3502]
 - A found droid's story may be its last order, a locked memory, an owner who wants it back, or only its manners. An owner comes when the droid remembers him and got a signal out. Only manners are left when its memory is so damaged that it needs a wipe. [DWORDS:18]
 - A droid can be as rich as a colonist and richer: real skills, leanings and perks that can be had no other way, hooks into odd turns of plot, deep knowledge of trade with one faction or of one technology. [DWORDS:18]
-- Most finds are parts. Many droids are dead, and about one in four can wake. [DWORDS:21]
+- Most finds are parts. Many droids are dead, and about one in four can wake. Six written legends lie hidden among the wrecks; they come after the first version (his card of 2026-12-22). [DWORDS:21] [HISWORDS:3516]
 - The first droid of the game is a labour droid that nobody wants. [DWORDS:23]
 - A droid that only beeps is understood once a translator earns the words. [DWORDS:22]
 - A crew does not keep thirty droids, because machines eat machines and droids need company and a little room of their own; without it they go odd faster. [DWORDS:20]
-- A droid obeys from trust, or because of a bolt. [DWORDS:19]
+- A Jawa who has seen a droid do something that nobody ordered three times names it, and then it is of the house; the player can also set Keep. It may still be sold, with a scene, ten bad days for its Jawa and less trust from the others. About one sold droid in five is heard of again, for good or bad. (his cards of 2026-12-24) [HISWORDS:3758]
+- The clan deals in droids, and they are stock with a soul: each find gets a number and a price, and the clan sells it, works it or strips it. The pain is to sell one that you know. (his card of 2026-12-24) [HISWORDS:3754]
+- A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. Battle droids and protocol droids take orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]
 
 ## The shop
 
 - Repair is parts off, parts mended, parts on, at a bench. It is a craft, not surgery and not medicine. [DWORDS:68] [DWORDS:72]
 - There are repair benches, benches that build modules, and harnesses for reassembly. There is no automatic factory and no repair kit. [DWORDS:70-71]
+- The first place for droid work is a spot on the ground: "Instead of a "work cloth" it should just be a "droid spot" that can be configured to work on droids in primitive conditions." Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:3734]
 - Droids recharge; they do not eat. A fighting droid charges about once a day, and a protocol droid can go a month. Charging shows as sparks and small lightning, and a charging room as a soft pulsing glow. [DWORDS:64-66]
 - Droids want maintenance: oil baths and cleaning. Sapient droids also want company and recreation. [DWORDS:67]
 - People bring their broken droids to the clan's shop for repair. [DWORDS:101]
@@ -79,14 +84,19 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - A strong frame can carry more arms and more legs. No droid has more than one head. [CARDC:6-7]
 - The ghost of an old mind fades in a new body. Rarely, a part carries the deep residue of its old mind, and names whose. [CARDC:8]
 - No mechanoid part ever fits a droid. A swappable processor sets how many mind chips a droid runs. [CARDD:3-5]
-- With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. [CARDE:3-4]
+- With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. "The droids should use GimmeSomeSlack for connectivity to the grid. Don't recreate all that cable drawing please." (2026-12-24) [CARDE:3-4] [HISWORDS:3732]
 - A found droid that still has its memory wakes as a full person, with moods, wishes and relationships. It can refuse, sulk or leave. [DROIDWORKSANSWERS:12]
 - The droid mod has one set of names, the Star Wars ones: "I don't think we should make a "non-star-wars" version of Droidworks. It's Star Wars. Period." "Droidworks sits at the Star Wars layer." This ends his card answer of 2026-12-23 for neutral family names with the familiar words as an optional layer. [WALKA:3-4] [CARDF:1]
+- "I'd really like to see some real Star Wars droids rather than these weird androids", whose pictures are kept and not destroyed. For how they act, look in canon for "the "feel" of droid behavior". (2026-12-24) [HISWORDS:3737]
 - Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]
 - Mindless is never how a droid is made. It is a reduced state that comes from damage, from hacking or from a deeply restrictive restraining bolt: such a droid does only low work and needs no rest, no recreation and no morale. [VERBS:20]
-- A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows "a nasty oscillating blue/red coloration". [WALKB:4]
+- A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows "a nasty oscillating blue/red coloration". The light shows the strain: it races when a friend or a temptation comes near, and it turns redder as the droid grows bitter (his card of 2026-12-24). [WALKB:4] [HISWORDS:3778]
 - Droids are not "more colonists that look funny". The player often cannot command a droid directly: he sets what the colony needs, and the droid does it of its own will, or does not. Protocol droids and battle droids work more as colonists do, and still seem more their own than colonists: "a distinctly different kind of intelligence, differently aligned and interested." [WALKC:3]
+- A free droid may act against the interest of the clan: "Yes with no warning but a card once it is revealed." (2026-12-24) [HISWORDS:3775]
 - Droid repair is to be as deep as medicine is for people, and more intuitive and fun. A Jawa skilled at droid work offers the few things that plainly should be done (fit a limb to an empty socket, swap in a simply better part), the full controls stay for detail, and the player can silence the offers for a few days. [WALKD:3]
+- Who offers advice in the shop: "Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it's important to the colony." A Jawa can be wrong about how sure he is, and his record shows it. (2026-12-24) [HISWORDS:3783]
+- A badly done job in the shop can kill a droid (his card of 2026-12-24). [HISWORDS:3786]
+- What doctors and droid fixers do unasked: "Should be settings. Doctors and droid fixers can just start upgrading stuff themselves too. But certainly mending and cleaning" (2026-12-24). [HISWORDS:3785]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
@@ -113,3 +123,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | WALKC | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T193900Z_owner_walk_words_droid_minds.md` |
 | WALKD | `/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md` |
 | CATHEDRAL | `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

@@ -15,6 +15,17 @@
    }
   },
   {
+   "statement": "It is a mod of its own that is not tied to Star Wars, and the chimes come with it (2026-09-11). [HISWORDS:825]",
+   "sources": {
+    "HISWORDS:825": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-12T02:55:52Z@7568:ownerSaid\", \"at\": \"2026-09-12T02:55:52Z\", \"kind\": \"ledger\", \"words\": \"That flood witness event item likely should be turned into its own standalone biome mod where canyons that get periodically flooded are one of the events. Not Star Wars specific and comes with the chime mechanic. RimMandrake.\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"flooded canyons with the chime become a standalone biome mod\", \"ticket\": \"FLOOD_CANYON_BIOME_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The floods are violent, downward floods of hot water full of crud: fertilizer, life, death, disaster and damage in one. [WORDS:10-11]",
    "sources": {
     "WORDS:10-11": {
@@ -27,7 +38,29 @@
    }
   },
   {
-   "statement": "The river can kill, by drowning and by impact: death is not certain, but damage that may kill is. The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61]",
+   "statement": "Plants that the water soaks visibly get bigger on the screen (2026-09-06). [HISWORDS:678]",
+   "sources": {
+    "HISWORDS:678": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:210.1\", \"at\": \"2026-09-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"water-soaked plants grow VISIBLY — actually getting bigger on screen\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"Water-soaked plants visibly grow bigger\", \"context\": \"The plants of the Cracked Lands when water comes.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "After a flood the ground stays wet and highly fertile, and once it is dry, it is over. The campaign has no farming, so this needs no deep work (2026-11-10). [HISWORDS:2514]",
+   "sources": {
+    "HISWORDS:2514": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794373962606273525:ownerSaid\", \"at\": \"2026-11-11T05:12:42Z\", \"kind\": \"ledger\", \"words\": \"1:1 death not guaranteed but damage that may be lethal is, both from drowning and impact 2:1 you should never rely on a valley floor being safe for slow transport, it's a gamble. 3:2 absolutely, the ground stays wetted and highly fertile but once it's dry, it's over. And in Utinni, there's no farming anyway, so don't spend too much time implementing this deeply into gameplay.\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"floods wound and may kill; valley floors gamble; brief fertility\", \"context\": \"Answers on the floods of the Cracked Lands.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The river can kill, by drowning and by impact: of those whom it catches most are badly hurt and few die, and the survivors wash up downstream, broken (his card of 2026-12-23). The warning saves people. A valley floor is never safe for slow transport; it is a gamble. [DESIGN:59-61] [HISWORDS:3576]",
    "sources": {
     "DESIGN:59-61": {
      "file": "design/concepts/CrackedLands/design.md",
@@ -36,16 +69,50 @@
       "*\"death not guaranteed but damage that may be lethal is\"*; the warning saves people, and *\"you should never rely",
       "on a valley floor being safe for slow transport, it's a gamble\"*; and the mud is *\"wetted and highly fertile but"
      ]
+    },
+    "HISWORDS:3576": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NzfSZ71CLijQS7PDXaaPJy#1\", \"at\": \"2026-12-23T19:43:14Z\", \"kind\": \"card\", \"words\": \"Mostly hurt, few die (Recommended)\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"Cracked Lands: the flood mostly hurts, few die\", \"question\": \"CRACKED LANDS. [revision: since Dec 22 a review measured who dies in the flood; that was not asked before] Chimes ring before the canyon floods, and people who climb are untouched. Of those who stay on the floor for the whole flood, about half die and most others are badly hurt.  What should the river do to people it catches?\", \"picked\": [[\"Mostly hurt, few die (Recommended)\", \"Why: a mistake becomes a story, not a funeral. Survivors wash up downstream, broken. Buys: rescue and a long recovery. Costs: the river feels less final. Recommended: the chimes warn, but people move by themselves.\"]], \"options\": [[\"Mostly hurt, few die (Recommended)\", \"Why: a mistake becomes a story, not a funeral. Survivors wash up downstream, broken. Buys: rescue and a long recovery. Costs: the river feels less final. Recommended: the chimes warn, but people move by themselves.\"], [\"Half die, as now\", \"Why: the warning is clear, so the price is real. Buys: everyone fears the chimes. Costs: one missed sound can end a crew.\"], [\"Nearly all die\", \"Why: a flash flood is death. Buys: the sharpest rule in the land. Costs: harsh on new players.\"]]}"
+     ]
     }
    }
   },
   {
-   "statement": "Nobody builds on the bottom of a canyon: \"NEVER the bottom. NEVER.\" [WORDS:16]",
+   "statement": "The warning is enough to clear the people; the goods are a gamble (his card of 2026-11-10). [HISWORDS:2478]",
+   "sources": {
+    "HISWORDS:2478": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/CrackedLands/cleanse/ambiguities.md:19.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"People clear; goods are a gamble.\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"the flood warning saves people; goods are a gamble\", \"context\": \"It is his answer by card on what the flood warning lets you save.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nobody builds on the bottom of a canyon: \"NEVER the bottom. NEVER.\" Structures and ruins stand on the higher tiers. [WORDS:16] [HISWORDS:679]",
    "sources": {
     "WORDS:16": {
      "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
      "text": [
       "- undated there, on building in a canyon (`design.md`): \"NEVER the bottom. NEVER.\""
+     ]
+    },
+    "HISWORDS:679": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/_drafts/must_show_drafts_2026-10-18.md:212.1\", \"at\": \"2026-09-06T20:00:00Z\", \"kind\": \"concept\", \"words\": \"No structure on the canyon bottom — higher tiers, NEVER the floor\", \"subjects\": [\"biome_cracked_lands\"], \"about\": \"No buildings on the canyon floor, only on higher tiers\", \"context\": \"The canyons of the Cracked Lands.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"the canyon walls are FULL of the dead\": fossils (2026-09-28). [HISWORDS:1326]",
+   "sources": {
+    "HISWORDS:1326": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/CrackedLands/design.md:263.w1\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"the canyon walls are FULL of the dead.\", \"subjects\": [\"biome_cracked_lands\", \"deep_history\"], \"about\": \"the canyon walls of the Cracked Lands are full of dead\", \"context\": \"He was speaking of fossils in the walls of the Cracked Lands.\"}"
      ]
     }
    }
@@ -57,6 +124,17 @@
      "file": "/home/mandrake/hansolo/concepts/CrackedLands/WORDS.md",
      "text": [
       "- 2026-09-10, on the first flood (`design.md`): \"tied to player motion, not the calendar\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The plot makes sure that the player sees the flood at least once (2026-09-06). [HISWORDS:699]",
+   "sources": {
+    "HISWORDS:699": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-07T01:32:12Z@5360:ownerSaid\", \"at\": \"2026-09-07T01:32:12Z\", \"kind\": \"ledger\", \"words\": \"Most of the time that won't be happening in these canyons, but we will have to organize an event when it does as part of the plot so they get to see it at least once (file a plot ticket for that)\", \"subjects\": [\"biome_cracked_lands\", \"the_story\"], \"about\": \"the plot shows the player the canyon flood at least once\", \"context\": \"He speaks of the flood of the Cracked Lands (chimes, a wall of water, explosive growth).\", \"ticket\": \"FLOOD_WITNESS_EVENT_1\"}"
      ]
     }
    }

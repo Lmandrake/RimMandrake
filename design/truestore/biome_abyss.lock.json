@@ -40,9 +40,20 @@
    }
   },
   {
-   "statement": "PROPOSED (the design that follows his card): the dim ground reaches 14 cells from the hull at first and frays into the black over several cells, never as a circle. Ground that the crew has come to know stays dim. [BARS:48-55]",
+   "statement": "The Dark muffles sound here. This is on in the game, to be adjusted later (his card of 2026-10-31). [HISWORDS:2321]",
    "sources": {
-    "BARS:48-55": {
+    "HISWORDS:2321": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793468468383798501:byCard\", \"at\": \"2026-10-31T17:41:08Z\", \"kind\": \"ledger\", \"words\": \"Abyss sound → Ship on, adjust later\", \"subjects\": [\"biome_abyss\", \"sound\"], \"about\": \"The muffled sound of the Abyss is on, to be adjusted later\", \"ticket\": \"ABYSS_DARK_MUFFLE_ALL_SOUNDS_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "PROPOSED (the design that follows his card): the dim ground reaches 14 cells from the hull at first and frays into the black over several cells, never as a circle. Ground that the crew has come to know stays dim. [BARS:49-56]",
+   "sources": {
+    "BARS:49-56": {
      "file": "/home/mandrake/hansolo/concepts/Abyss/BARS.md",
      "text": [
       "18. **Black far away, dim near the ship.** (The owner's card answer, 2026-12-24.) From the first second the ground",
@@ -119,6 +130,28 @@
    }
   },
   {
+   "statement": "The taozin, \"a huge, deadly predator\" at least ten times as tall as a man, lives here. Its grub, as large as an arm, is a food, is found only in taozin nests, and can be found here as treasure. He said \"the Crags\" and confirmed that he meant the Abyss (2026-10-17). [HISWORDS:1899]",
+   "sources": {
+    "HISWORDS:1899": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimStarWars/taozin_split_proposal_2026-10-17.md:3.w1\", \"at\": \"2026-10-17T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This needs to be redone into two creatures. The first is a huge, deadly predator (see canon image of a very small man beside a worm at least ten times his height). This should be a major predator placed in the Crags Biome we have. The second creature is the Taozin Grub, a much smaller creature as large as an arm that is a major component of Star Wars Cuisine mod and can be found only in Taozin nests. See canon as to why they are sought after. They too should be findable as treasure in the Crags. Please make two such creatures now and regenerate their art accordingly, removing the existing art as unacceptable. Regenerate the Canon image requirements based on this input.\", \"subjects\": [\"creatures\", \"biome_abyss\", \"trade_fuel_and_water\", \"art_and_look\"], \"about\": \"the taozin becomes a huge predator and a small edible grub\", \"context\": \"He was speaking of the taozin.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dragons are the risk of that wreck: \"get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing\". They must not turn into fantasy dragons: \"They must remain starwars-esque beasts from an alien world\" (his words of 2026-10-01). [HISWORDS:1384]",
+   "sources": {
+    "HISWORDS:1384": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-01T15:18:35Z@142:ownerSaid\", \"at\": \"2026-10-01T15:18:35Z\", \"kind\": \"ledger\", \"words\": \"We must be careful with those dragons to make sure they don't turn into fantasy dragons. They must remain starwars-esque beasts from an alien world. We need to carefully tune and balance that risk down there: get too greedy to steal from the crashed ship, and you wake an essentially unkillable thing. It's ok to require load/save to learn the boundry, that's pretty normal in these games.\", \"subjects\": [\"biome_abyss\", \"creatures\"], \"about\": \"the dragons stay Star Wars beasts; greed wakes an unkillable thing\", \"context\": \"Said of the dragons at the bottom of Lightfall in the Abyss.\", \"ticket\": \"ABYSS_LIGHTFALL_BROOD_WRECK_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Dark is ash of the aurora, made over the Auroral Umbra and blown toward the terminator. [UMBRA:93-95]",
    "sources": {
     "UMBRA:93-95": {
@@ -127,6 +160,17 @@
       "🔴 **Umbra is the crags' tholin factory** (owner-ratified cross-flow): auroral and particle",
       "chemistry in a hydrocarbon atmosphere manufactures the fractal organics that fill the",
       "Abyss with the Dark. The Dark is aurora-ash, blown toward the terminator"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On the world map he sees the Abyss as \"far darker still with eerie swirling within it\" (his words of 2026-10-20). [HISWORDS:2061]",
+   "sources": {
+    "HISWORDS:2061": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792559134552404364:ownerSaid\", \"at\": \"2026-10-21T05:05:34Z\", \"kind\": \"ledger\", \"words\": \"Abyss I had envisioned as far darker still with eerie swirling within it. The Rot should have a lot more texture and swirls of wild colors. Rust Cathedral is wrong: I really liked the harsh rusty machinery that was visible before.\", \"subjects\": [\"biome_abyss\", \"biome_the_rot\", \"biome_rust_cathedral\", \"the_world\"], \"about\": \"world-map looks: a darker swirling Abyss, a wildly coloured Rot, rusty machinery for the Cathedral\", \"context\": \"The ticket is about how these three biomes look on the world map.\", \"ticket\": \"WORLD_FACES_REDRAW_ABYSS_ROT_RUST\"}"
      ]
     }
    }
@@ -218,6 +262,17 @@
      "text": [
       "- **Stays:** the junk sorter beast.",
       "- **Stays, with no tick on either question:** olumetha; moravatha; sesserith; ysvaltha; sickly mushroom and spores; poisonous glow globe; etchcap; nevarithia's own Dark."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The beast from the stolen egg imprints only when one of the great bones is aboard the ship. The beast is \"a bane and a boon\": very hungry, very aggressive, a killer of wildlife, \"deeply tough and powerful\", sensitive to UV light but able to see in darkness (his words of 2026-10-01). [HISWORDS:1385]",
+   "sources": {
+    "HISWORDS:1385": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-01T15:25:52Z@144:ownerSaid\", \"at\": \"2026-10-01T15:25:52Z\", \"kind\": \"ledger\", \"words\": \"Perhaps you MUST have one of those great bones on your ship in order for the beast egg to bond with you? It will not imprint without it present. And the beast should be a bane and a boon. It should be very hungry and very aggressive, killing wildlife indescriminantly and semi-randomly. But it should also be deeply tough and powerful. UV sensitive but able to see in darkness.\", \"subjects\": [\"biome_abyss\", \"creatures\", \"the_ship\"], \"about\": \"a great bone on the ship lets the beast egg bond\", \"context\": \"Said of the dragons' brood at the bottom of Lightfall in the Abyss.\", \"ticket\": \"ABYSS_LIGHTFALL_BROOD_WRECK_1\"}"
      ]
     }
    }

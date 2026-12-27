@@ -38,6 +38,17 @@
    }
   },
   {
+   "statement": "A person pulled under the ice is rescued in a small pocket map (\"pocket map style\"). To cross the leads is the normal way to use this place; to settle here is rare (his answers of 2026-11-10). [HISWORDS:2519]",
+   "sources": {
+    "HISWORDS:2519": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794375612539425835:ownerSaid\", \"at\": \"2026-11-11T05:40:12Z\", \"kind\": \"ledger\", \"words\": \"1:1 2:2 3:1 (pocket map style)\", \"subjects\": [\"biome_sleeping_ice\", \"creatures\"], \"about\": \"night ice: crossing leads, beasts seek warmth, rescue in pocket map\", \"context\": \"Answers on the night side ice: crossing leads and settling is rare, the shivven go for warmth that they can reach, and underground rescue uses a small pocket map.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Only the hunters under the ice follow heat. Raiders and packs are not drawn by warmth. [OFF:56]",
    "sources": {
     "OFF:56": {
@@ -49,12 +60,34 @@
    }
   },
   {
+   "statement": "The hunters show themselves first as \"little cracks along the ice\", which he liked. They must be seen to come up and go down again, \"so they don't 'appear' and 'disappear' quite so abruptly\" (his words of 2026-12-24). [HISWORDS:3830]",
+   "sources": {
+    "HISWORDS:3830": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T053643Z-0b7a\", \"at\": \"2026-12-25T05:36:43Z\", \"kind\": \"typed\", \"words\": \"Whoa! The ice hunters on the sleeping ice were pretty trippy... I liked the little cracks along the ice, then they appeared and took it out. I think you need a bit more animation to show them coming up, then going down again so they don't \\\"appear\\\" and \\\"disappear\\\" quite so abruptly, but nice! Similar,y the aurora is a nice first attempt, but it doesn't read aurora, it reads shifting caustics or something... something nondynamic. Make it actually wavy auroral patterns like a real aurora please. (still walking)\", \"subjects\": [\"biome_sleeping_ice\", \"creatures\", \"biome_auroral_umbra\", \"art_and_look\"], \"about\": \"ice hunters must rise and sink; the aurora must be truly wavy\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The ridge is only a landform. [WORDS:13]",
    "sources": {
     "WORDS:13": {
      "file": "/home/mandrake/hansolo/concepts/SleepingIce/WORDS.md",
      "text": [
       "- 2026-10-01, on the ridge (`design.md`): \"only a landform\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The aurora must be \"actually wavy auroral patterns like a real aurora\"; what he saw looked like \"shifting caustics\" (his words of 2026-12-24). [HISWORDS:3830]",
+   "sources": {
+    "HISWORDS:3830": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T053643Z-0b7a\", \"at\": \"2026-12-25T05:36:43Z\", \"kind\": \"typed\", \"words\": \"Whoa! The ice hunters on the sleeping ice were pretty trippy... I liked the little cracks along the ice, then they appeared and took it out. I think you need a bit more animation to show them coming up, then going down again so they don't \\\"appear\\\" and \\\"disappear\\\" quite so abruptly, but nice! Similar,y the aurora is a nice first attempt, but it doesn't read aurora, it reads shifting caustics or something... something nondynamic. Make it actually wavy auroral patterns like a real aurora please. (still walking)\", \"subjects\": [\"biome_sleeping_ice\", \"creatures\", \"biome_auroral_umbra\", \"art_and_look\"], \"about\": \"ice hunters must rise and sink; the aurora must be truly wavy\"}"
      ]
     }
    }

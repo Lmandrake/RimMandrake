@@ -28,6 +28,17 @@
    }
   },
   {
+   "statement": "The weather and the changes of the body lead this biome. Expeditions are only reasons to risk them (2026-11-10). [HISWORDS:2506]",
+   "sources": {
+    "HISWORDS:2506": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015prfQz5pQ5uZQ9W8ynWdJE#1\", \"at\": \"2026-11-11T02:33:11Z\", \"kind\": \"card\", \"words\": \"Weather and body lead\", \"subjects\": [\"biome_contagion\"], \"about\": \"weather and body changes lead; expeditions are reasons to risk them\", \"question\": \"TheSump is recorded. Last of the judge's top five: Contagion. Your sentence: 'A mutation engine under a red lid, where nothing is finished, including you. When the sky clears, run.' The Designer's story: during the Bloom, red cloud and fog cover everything. Warning creatures signal the Burn, when the sky clears and harsh ultraviolet sunlight hits the ground. Exposure causes lasting mutations; a sunbeam treatment stops further change but undoes nothing. Expeditions go out for organs grown by a creature called a Bloody Mess, for scan contracts on short-lived creatures called Unfinished, and for rare tissue. The Designer worries this reads as a pile of unrelated hazards and rewards. What feels wrong or missing?\", \"picked\": [[\"Weather and body lead\", \"Why: the sentence is about change and running. Buys: the Burn and mutations are the spine; expeditions are just reasons to risk them. Costs: the rewards become supporting cast. Recommended: the Designer's guess, and closest to your sentence.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The red slime does not burn and is not an acid. It is violently alive: it infests a person at the level of the genes, mutates them, and steadily turns them into part of itself, at random. Over the ages it has drifted: it is far too active, mutates too fast, and is useless now as a weapon of war. [LORE:9-11]",
    "sources": {
     "LORE:9-11": {
@@ -36,6 +47,17 @@
       "- 8:46 PM PST, on the slime: \"The red slime should not burn with acid. It isn't acidic at all. It is violently biologically active and infests the",
       "  person at the genetic level, mutating them and converting them steadily into part of the Bioweapon (see lore) but in a random way that's",
       "  drifted over the years so it's far too active, too fast mutating, and uncontrolled/ineffective as a weapon of war anymore. That's the red slime."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When its creatures burst, they infect whoever stands near. They do not burn with acid: everything red here is alive and wants in (2026-12-22). [HISWORDS:3509]",
+   "sources": {
+    "HISWORDS:3509": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01PH7wxx7mZdTVGfbJuivQe4#1\", \"at\": \"2026-12-23T06:27:15Z\", \"kind\": \"card\", \"words\": \"Infect, not burn (Recommended)\", \"subjects\": [\"biome_contagion\", \"creatures\"], \"about\": \"Contagion: its creatures burst with infection, not acid\", \"question\": \"Contagion, the red valley: you ruled that its red slime is alive, not acid. Three of its native creatures still burst into acid when they are killed, and one of them also strikes with a burning lash.  What should their bodies do to someone standing close?\", \"picked\": [[\"Infect, not burn (Recommended)\", \"Why: one rule for the whole valley, where everything red is alive and wants in. A burst seeds the infection in anyone near. Buys dread and a reason to kill from afar. Cost: harsher than acid over time, so it needs a clear warning. My pick: it follows your slime ruling.\"]], \"options\": [[\"Infect, not burn (Recommended)\", \"Why: one rule for the whole valley, where everything red is alive and wants in. A burst seeds the infection in anyone near. Buys dread and a reason to kill from afar. Cost: harsher than acid over time, so it needs a clear warning. My pick: it follows your slime ruling.\"], [\"Keep the acid\", \"Why: a quick, plain danger that every player understands. Buys variety beside the infection. Cost: it breaks the idea that the valley is one living thing.\"], [\"Burst infects, lash burns\", \"Why: death spreads the valley, but the fight still hurts at once. Buys both kinds of threat. Cost: two rules to learn for one creature family.\"], [\"Burst makes red slime\", \"Why: each kill leaves a small living pool that creeps and stays. Buys a battlefield that changes and fights back. Cost: the slowest to build, and many kills could flood a small map.\"]]}"
      ]
     }
    }
@@ -98,6 +120,28 @@
    }
   },
   {
+   "statement": "What the change does to a body varies much: \"50% all negative and 50% positive + negative. The Contagion isn't nice.\" (2026-09-12) [HISWORDS:841]",
+   "sources": {
+    "HISWORDS:841": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:SpireAndWarLab/WORDS:27.0\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It should be a large variance experience that's 50% all negative and 50% positive + negative. The Contagion isn't nice.\", \"subjects\": [\"biome_contagion\"], \"about\": \"the Contagion's effect on a body varies; half the time all bad\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "To drink the red slime is \"full mutation exposure right away\" (2026-10-17). [HISWORDS:1869]",
+   "sources": {
+    "HISWORDS:1869": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792257251116472141:ownerSaid\", \"at\": \"2026-10-17T17:14:11Z\", \"kind\": \"ledger\", \"words\": \"Much worse. Red is Contagion: full mutation exposure right away. Green is full exposure to the absorption rules from that biome. White infects you with the Rot spores. Yellow is just nausea and vomiting.\", \"subjects\": [\"trade_fuel_and_water\", \"biome_contagion\", \"biome_gelatinous_slime\", \"biome_the_rot\"], \"about\": \"drinking slime is much worse: each colour brings its own biome's harm\", \"context\": \"He was answering what drinking slime does to a person.\", \"ticket\": \"THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Sunbeam stops the mutations that a person has. It gives no protection against a later exposure. [WORDS:10-11]",
    "sources": {
     "WORDS:10-11": {
@@ -105,6 +149,17 @@
      "text": [
       "- 2026-10-15 (typed), on the Sunbeam (`design.md`): \"Stops current mutations. No protection if you get exposed",
       "  again later.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Cloud Repulsor and the Sunbeam come from quests and from a visiting Helix trader (2026-10-15). [HISWORDS:1718]",
+   "sources": {
+    "HISWORDS:1718": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792111465613572070:byCard\", \"at\": \"2026-10-16T00:44:25Z\", \"kind\": \"ledger\", \"words\": \"Who sells the Cloud Repulsor and Sunbeam → Quests plus a visiting Helix trader\", \"subjects\": [\"biome_contagion\", \"factions\", \"technology_and_arms\"], \"about\": \"Cloud Repulsor and Sunbeam come from quests and a Helix trader\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
      ]
     }
    }
@@ -128,6 +183,17 @@
      "text": [
       "        <meanDaysBetweenBurns>3</meanDaysBetweenBurns>",
       "        <burnDurationTicks>1500~4000</burnDurationTicks>"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The tearing of the cloud keeps the name \"the Burn\". It pairs with \"the Bloom\", the closed red storm (2026-12-25). [HISWORDS:3918]",
+   "sources": {
+    "HISWORDS:3918": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01E4cYRduexVhLdJzqgMsqir#3\", \"at\": \"2026-12-26T02:31:10Z\", \"kind\": \"card\", \"words\": \"Keep \\\"the Burn\\\" (Recommended)\", \"subjects\": [\"biome_contagion\", \"voice_of_the_texts\"], \"about\": \"the tearing of the Contagion's cloud keeps the name the Burn\", \"question\": \"The game's letters and texts still call that tearing of the cloud \\\"the Burn\\\", although it no longer burns anyone. It does scorch the plants and heat the ground. What should the name be?\", \"picked\": [[\"Keep \\\"the Burn\\\" (Recommended)\", \"Why: it is short, and it pairs with \\\"the Bloom\\\", the name of the closed red storm. Buys: no text changes. Costs: a player may expect burn wounds. Your taste decides; I default to it because the plants really do burn.\"]], \"options\": [[\"Keep \\\"the Burn\\\" (Recommended)\", \"Why: it is short, and it pairs with \\\"the Bloom\\\", the name of the closed red storm. Buys: no text changes. Costs: a player may expect burn wounds. Your taste decides; I default to it because the plants really do burn.\"], [\"The Glare\", \"Why: it names what people see and suffer, white light and heat. Buys: an honest warning. Costs: it is softer, and every letter, sign and setting changes.\"], [\"The Tear\", \"Why: it names what happens in the sky, the lid ripping open. Buys: an eerie name that promises no wound. Costs: it can be misread as a teardrop, and it does not say that the danger is heat.\"]]}"
      ]
     }
    }
@@ -158,6 +224,17 @@
    }
   },
   {
+   "statement": "Before the cloud opens, each rattlegrope rattles where it sits: \"No big swelling ocean wave.\" (2026-12-25) [HISWORDS:3860]",
+   "sources": {
+    "HISWORDS:3860": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T152616Z-1706\", \"at\": \"2026-12-25T15:26:16Z\", \"kind\": \"typed\", \"words\": \"The rattlegrope starting shaking because of the impending cloudburst. But all of them across the map started rocking in strange unison like an ocean wave, with each one occasionally vibrating. Wierd effect, not good. Instead, each one should just rattle where it sits. No big swelling ocean wave. The smaller rattle motion is ok. I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque Biomes. (still walking)\", \"subjects\": [\"biome_contagion\", \"art_and_look\", \"biomes_overview\"], \"about\": \"each rattlegrope rattles where it sits, with no ocean wave\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its creatures have names of one or two bizarre words for what is strange about them: Eyegore, Fleshsop, Bloody Mess. Really gross, fleshy, flapping things of skin fly here. [WORDS:12-14]",
    "sources": {
     "WORDS:12-14": {
@@ -166,6 +243,17 @@
       "- 2026-09-27 (typed), on the names (`design.md`): \"bizarre one or two-word descriptions of the strangeness of",
       "  the thing. Eyegore. Fleshsop. Bloody Mess.\"",
       "- 2026-09-27, on the fliers (`design.md`): \"really gross fleshy flapping skin things that fly.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Nothing here has a Star Wars name, and all borrowed art and names are replaced completely by our own (2026-09-27). [HISWORDS:1317]",
+   "sources": {
+    "HISWORDS:1317": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-28T05:30:21Z@96:ownerSaid\", \"at\": \"2026-09-28T05:30:21Z\", \"kind\": \"ledger\", \"words\": \"Replace all donor art and names completely, not patches but full development, and commission ASAP. Nothing here should have Star Wars names... they should be bizarre one or two-word descriptions of the strangeness of the thing. Eyegore. Fleshsop. Bloody Mess. Things like that. Make sure there's some really gross fleshy flapping skin things that fly.\", \"subjects\": [\"biome_contagion\", \"creatures\", \"voice_of_the_texts\"], \"about\": \"Contagion things have gross names, not Star Wars; flapping skin flyers\", \"ticket\": \"CONTAGION_BEDAZZLE_SITTING_1\"}"
      ]
     }
    }
@@ -189,6 +277,17 @@
      "text": [
       "- 2026-09-30, on the Helix (`design.md`): \"I like the helix offering to purchase strange scans of the beasts",
       "  here. You assume the risks\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A trip to a Bloody Mess that does not give the wanted part still brings other matched or sellable tissue, and the player knows the odds before the trip (2026-11-10). [HISWORDS:2508]",
+   "sources": {
+    "HISWORDS:2508": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015prfQz5pQ5uZQ9W8ynWdJE#3\", \"at\": \"2026-11-11T02:33:11Z\", \"kind\": \"card\", \"words\": \"Other useful tissue\", \"subjects\": [\"biome_contagion\", \"creatures\"], \"about\": \"a Bloody Mess trip without the leg brings other useful tissue\", \"question\": \"A colonist needs a natural leg. The team injects that colonist's genome into a Bloody Mess (a creature that dies growing matched organs and limbs) and returns four days later. The batch is random: organs and limbs that match the colonist, but no leg. What would need to come home for the trip still to feel worth another expedition?\", \"picked\": [[\"Other useful tissue\", \"Why: uncertainty is fine if it isn't wasted. Buys: the batch brings other matched or sellable parts, and you knew the odds before committing. Costs: needs clear odds in the existing UI. Recommended: the Designer's guess.\"]]}"
      ]
     }
    }
@@ -265,13 +364,19 @@
    }
   },
   {
-   "statement": "Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea); the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. [OFF:83-84]",
+   "statement": "Stays: the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the gnashling; the Unblinking (an idea); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree. The Ashfall Research Base (an idea) stands inside the Spire on the Forge, not here (2026-12-24). [OFF:83-84] [HISWORDS:3793]",
    "sources": {
     "OFF:83-84": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Stays:** the five monster limbs; grown arms and legs; the Coalescence; the cloud repulsor, on the ground and on the ship; the Sunbeam's extra damage to natives; draftprint scans and Helix contracts; Helix traders and lookout posts; the Ashfall Research Base (an idea).",
       "- **Stays, with no tick on the question:** gnashling; the Unblinking (an idea for the Watchers mod); blisterfloat and crispling; bleedleaf, sapblister with its red sap, and the blighted halfmade tree."
+     ]
+    },
+    "HISWORDS:3793": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018MNcQ1XQhc4QXybBmEf5nW#1\", \"at\": \"2026-12-25T01:39:00Z\", \"kind\": \"card\", \"words\": \"The tower in the forge is the same as the spire. Same thing. Fix the lore. And this is only one way off thenplaaanet. There are many others refer to the many ways to win the game please. Ensure the true state system is updated to show this.\", \"subjects\": [\"the_story\", \"biome_the_forge\", \"ways_to_win\"], \"about\": \"the Forge tower is the Spire; many ways off the planet\", \"question\": \"The gate is the way off the planet: the clan raises a mast (the magnetic device) on the ship, and the ship calls the gate open. Where does the clan win that mast? Two towers could hold it: the Tall Tower in the Forge, and the Spire, which only a clan trusted by the Rust Cathedral can enter.  Which tower holds the working mast?\", \"options\": [[\"Tall Tower; dead one in Spire (Recommended)\", \"Why: the road starts with a lie the builders' machines accept. The tower casts a fresh mast; the Spire keeps the ship's old one, sawn off, with the order that cut it. Buys a road needing nobody's trust plus a reveal. Costs two places to build. Best because the reveal rewards both roads.\"], [\"In the Spire only\", \"Why: the gate should be earned through trust. Buys one strong place that both ways off the planet pass through. Costs the fast road: every clan must first win the Cathedral, and the Tall Tower's top holds only records.\"]]}"
      ]
     }
    }
@@ -297,6 +402,17 @@
       "\"What are you talking about? We have blood in FlowWorks as a liquid type that looks red. This should just be red slime like that, right?\"",
       "",
       "Yes. So the red pools become FlowWorks' red slime, not painted ground:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Boiling rain falls in the Contagion (2026-09-24). [HISWORDS:1169]",
+   "sources": {
+    "HISWORDS:1169": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/flowworks_liquid_matrix.md:55.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It does use boiling rain though in the contagion.\", \"subjects\": [\"biome_contagion\", \"weather_and_moving_sand\"], \"about\": \"boiling rain falls in the Contagion\", \"context\": \"Which biomes use boiling water.\"}"
      ]
     }
    }
@@ -335,7 +451,7 @@
    }
   },
   {
-   "statement": "The Burn is Direct Sun, so it burns the touch out and does not strengthen it; his word of 2026-10-15, \"stronger in burn\", no longer holds. The harm of an open sky here is \"nothing more than the natural consequences of DirectSun, beefed up a little because of the altitude\". [WALKA:3] [WALKB:3]",
+   "statement": "The Burn is Direct Sun, so it burns the touch out and does not strengthen it; his word of 2026-10-15, \"stronger in burn\", no longer holds. The harm of an open sky here is \"nothing more than the natural consequences of DirectSun, beefed up a little because of the altitude\": heat, and \"Extreme sunburn\" from UV, \"Not nearly as badly as it burns the Contagion creatures, but it burns you.\" (2026-12-25) [WALKA:3] [WALKB:3] [HISWORDS:3917]",
    "sources": {
     "WALKA:3": {
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261225T152902Z_walk_words_burn_is_direct_sun.md",
@@ -347,6 +463,12 @@
      "file": "/home/mandrake/hansolo/runs/Contagion-20261222T180407Z/inbox/20261225T153106Z_walk_words_sunlight_burns_it_out.md",
      "text": [
       "His words: \"Your text should not say \"a helix subeam stops it\" and things like that. It should read instead \"Intense sunlight burns it out but leaves the changes in place.\" There's a few places this needs to be changed. The Helix sunbeam is indeed a tech device to do this wherever you are (if you need to do it on this map say, on command), though just being in any direct sun biome with very strong sunlight will do it as well otherwise (hence why the contagion doesn't spread)\""
+     ]
+    },
+    "HISWORDS:3917": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01E4cYRduexVhLdJzqgMsqir#2\", \"at\": \"2026-12-26T02:31:10Z\", \"kind\": \"card\", \"words\": \"The second cost is UV. This is now high altitude on the most direct sun on the planet, so that's where the \\\"it burns you\\\" comes from. Not nearly as badly as it burns the Contagion creatures, but it burns you. Extreme sunburn.\", \"subjects\": [\"biome_contagion\", \"the_world\"], \"about\": \"an opening of the Contagion's cloud also gives extreme sunburn from UV\", \"question\": \"In Contagion, the red storm cloud sometimes tears open and white sun hits the whole valley. It used to burn people; now it only heats them. Measured: staying in the open for one whole opening brings a person about a tenth of the way to heatstroke, and the heat does not fade in the valley's air, so several openings add up. Is that enough to make a crew fear it?\", \"options\": [[\"Make one opening hurt (Recommended)\", \"Why: a danger you can ignore is scenery. Buys: people run for a roof, and the repulsor and shade matter. Costs: a work party caught far out can collapse. Recommended because the mod gives long warnings before each opening, and a tenth does not repay them.\"], [\"Keep it slow\", \"Why: the red storm itself should stay the main threat. Buys: a gentle start, with danger only for crews who ignore opening after opening. Costs: most players will learn to work straight through it.\"], [\"Heat plus a second cost\", \"Why: fear can come from something other than collapse, such as dazzled eyes that slow work and aim. Buys: a threat felt at once that does not kill. Costs: new work to build and test, and one more rule for the player to learn.\"]]}"
      ]
     }
    }

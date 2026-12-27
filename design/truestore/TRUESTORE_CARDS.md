@@ -4,6 +4,8 @@ The comb read the lore documents against the Truestore pages. Where two of your 
 
 ## 1. Where does the ship stand when the clan visits a town?
 
+**ANSWERED by his card of 2026-12-24, 2:39 PM PST:** "It has to be that the place supports all options depending on how they think of you and the plans of the Jawa." Do not ask it again.
+
 In September you said that the Jawa never bring their massive ship into a settlement: they walk in from afar. In October you asked for a way to land the ship properly in a settlement without the town taking it for an attack. Your trade answers of December have loader droids carrying goods to the ship, and pipes for liquids.
 
 - **A. Beside the town.** The ship lands just outside the walls, the town stays calm, and the Jawa walk in through the gate. Loaders and pipes reach the ship.
@@ -54,6 +56,8 @@ In October you said that it was meant to be a quiet heist, and that the ship was
 **Why you decide this better:** it is the first beat of your story and the Narrator's first lines hang on it. Both statements are yours.
 
 ## 5. How fast does burnt grass grow back in the Pyrelands?
+
+**ANSWERED by his cards of 2026-11-08 and 2026-11-17:** within about a week on dry ash, and in two to three days after a black rain. Do not ask it again.
 
 In September you said to make the grass fully grow within 1 day. The December page of the Pyrelands, built for the version you walked, says that it grows back within about a week.
 

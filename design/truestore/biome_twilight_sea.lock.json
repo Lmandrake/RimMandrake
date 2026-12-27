@@ -37,6 +37,17 @@
    }
   },
   {
+   "statement": "On the world map the lid shows as stained glass: organic panes, each about 4 to 5 cells, about half of them lit, with plain sea between them (2026-10-24). [HISWORDS:2252]",
+   "sources": {
+    "HISWORDS:2252": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792860782539472620:ownerSaid\", \"at\": \"2026-10-24T16:53:02Z\", \"kind\": \"ledger\", \"words\": \"Stained glass, panes: organic panes ~7 tiles, about half of them lit, plain sea between is good, but the panels need to be 1/4th the size and x4 in number. They should be roughly 4-5 cells in area. The Chill, still water, 'abyss' (face value 22; today's Chill row is ~93). Others confirm. Yes mountains can bleed into other hex's. Soft Hex edges. Grey sea looking bluish is ok.\", \"subjects\": [\"biome_twilight_sea\", \"biome_the_chill\", \"the_world\", \"art_and_look\"], \"about\": \"Stained glass panes four times smaller and more, Chill still and black\", \"context\": \"He was answering on how the seas and mountains look on the world map.\", \"ticket\": \"WORLD_WATER_REDRAW_SEAS_THAT_READ_DEEP\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A light well is part of the sea from the first. Away from the wells the dark may be pitch; above it hang beautiful glowing shafts of coloured light from the coloured panes, which do not quite reach the floor. The bare spots are much brighter. [WORDS:26-28]",
    "sources": {
     "WORDS:26-28": {
@@ -45,6 +56,28 @@
       "- 2026-11-22 (`design/concepts/TerminalBiomes/TwilightSea_design.md`): \"The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above. It the bare spots are so much brighter! That.\"",
       "- 2026-11-22 11:04Z (ledger, RIMMANDRAKE_CORRECT_TWILIGHT_DARK_STAYS_PITCH_COLOUR_SHAFTS_ARE_ART): \"the dark between the wells can be pitch, that's fine. But there should still be beautiful glowing colorful shafts of light portrayed somehow that don't quite reach the floor, just an artistic portrayal somehow\"",
       "- 2026-11-22 10:40Z (ledger): \"Yes light well first version.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The patch of light does not stand still: \"the light can move around slowly over a week\" (2026-09-26). [HISWORDS:1289]",
+   "sources": {
+    "HISWORDS:1289": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T23:41:18Z@84:ownerSaid\", \"at\": \"2026-09-26T23:41:18Z\", \"kind\": \"ledger\", \"words\": \"no we need to vary this. the light can move around slowly over a week. but there are other lights you can grow slowly yourself. and this explains the movable chained floating fields. lets explore the others more dynamically\", \"subjects\": [\"biome_twilight_sea\"], \"about\": \"light on the Twilight floor moves over a week; grown lights too\", \"context\": \"The ticket is the floor of the Twilight Sea.\", \"ticket\": \"TWILIGHTSEA_FLOOR_PASS_1\", \"replaced_by\": [{\"id\": \"toolu_01HwAYUdtfkthXxfLnmNotjn#3\", \"part\": \"that there are other lights that a crew slowly grows itself; the slow moving of the light over a week still holds\"}]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The light well is the signature of the Twilight Sea, the one thing that only this biome has (his card of 2026-11-22). [HISWORDS:2832]",
+   "sources": {
+    "HISWORDS:2832": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Se1pmtzUd9DE6fpDUuba8i#1\", \"at\": \"2026-11-22T10:19:10Z\", \"kind\": \"card\", \"words\": \"The light well but in the places away from the light well there are regions of colored ambiance from the colored panes above.  It the bare spots are so much brighter! That.\", \"subjects\": [\"biome_twilight_sea\"], \"about\": \"the Twilight Sea's signature: light wells far brighter than the coloured gloom\", \"question\": \"No cards were open, but five biome design questions have waited since your picks of 2026-11-20, and they suit a phone. Here are the first two. You took the underwater river away from the Twilight Sea and wrote: \\\"Perhaps the Twilight should be the falling shards of the ocean's colorful cover\\\". A signature is the one mechanic a normal stop of the ship is sure to see. The Twilight is a sea floor under one living lid of coloured glass, with holes where gold columns of light reach the floor (light-wells). All three candidates below are already built.  Which is the Twilight Sea's signature?\", \"replaced_by\": [{\"id\": \"ledger:OWNER:1795345464349851186:ownerSaid\", \"part\": \"that coloured light falls on the floor between the wells; the dark there may be pitch, and the coloured shafts do not quite reach the floor\"}]}"
      ]
     }
    }
@@ -61,6 +94,17 @@
    }
   },
   {
+   "statement": "A fallen pane is also a find: \"a big panel that occasionally floats down and can be harvested\" (2026-09-26). [HISWORDS:1278]",
+   "sources": {
+    "HISWORDS:1278": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:242.1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"a big panel that occasionally floats down and can be harvested\", \"subjects\": [\"biome_twilight_sea\"], \"about\": \"a big panel sometimes floats down and can be harvested\", \"context\": \"He was speaking of the living glass lid over the Twilight Sea.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Rivers run along its floor, as along the floor of every sea; the Twilight Sea got its river first. [RIVER:8-9]",
    "sources": {
     "RIVER:8-9": {
@@ -68,6 +112,17 @@
      "text": [
       "- All four seas get a bottom river. It is no sea's special thing. [S7]",
       "- Build the Twilight's first and see it live; then the other three. [S6][S7]"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "In a sealed suit with its helmet a person breathes freely on the sea floor; without one a person drowns within minutes. A species that breathes water needs no suit (his card of 2026-12-23). [HISWORDS:3567]",
+   "sources": {
+    "HISWORDS:3567": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0169WufieGyWtBTaxuraB2vr#1\", \"at\": \"2026-12-23T19:19:34Z\", \"kind\": \"card\", \"words\": \"A sealed suit gives air (Recommended)\", \"subjects\": [\"biomes_overview\", \"biome_the_scald\", \"biome_twilight_sea\", \"biome_grey_sea\"], \"about\": \"sea floors: a sealed suit gives air, without it you drown\", \"question\": \"SEA FLOORS (Scald, Twilight, Grey, Chill). You are right: the crew stands under a whole sea, and the pages had that wrong. The Scald's floor now burns everywhere outside the ship. The same mistake left out air: today nobody on any sea floor needs any.  How does the crew breathe outside the ship?\", \"picked\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"]], \"options\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"], [\"Air runs out\", \"Why: each trip out is a countdown. Tanks last some hours, and refill at the ship. Buys: real tension far from home. Costs: a second gauge beside heat, cold and salt, and more to build.\"], [\"Air bells from the ship\", \"Why: the ship pumps air into domes and hoses you extend. Buys: a base that creeps over the sea floor. Costs: the most to build, and you cannot wander.\"], [\"No need for air\", \"Why: heat, cold and salt are danger enough. Buys: nothing to build. Costs: people walk under an ocean and simply breathe, which looks like a mistake.\"]]}"
      ]
     }
    }
@@ -90,6 +145,17 @@
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
      "text": [
       "   Then on the card of about 11:25 AM PST: the Scald shore \"Both\" (the steam sets the clock; the pools are the prize); the Twilight shore \"Both of the first two.\" (the wind brings gifts; the glowing tide); the Grey shore \"Both\" (salt grows on everything; the domes hold things). The Chill shore keeps its pump and its listener. Design page: `DIGEST_Shores.md`."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The shore itself is not a lush place: \"The terminator is solitary... In fact it's not lush there.\" (2026-09-05) [HISWORDS:658]",
+   "sources": {
+    "HISWORDS:658": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:470.1\", \"at\": \"2026-09-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The terminator is solitary not the only place where lush exists. In fact it's not lush there.\", \"subjects\": [\"biome_twilight_sea\", \"biomes_overview\"], \"about\": \"the terminator is solitary and not lush; lush exists elsewhere\"}"
      ]
     }
    }
@@ -208,6 +274,17 @@
    }
   },
   {
+   "statement": "The sandos and the elder sandos, renamed the Gripping Terror, live in this sea and not in the Scald (2026-10-05). [HISWORDS:1527]",
+   "sources": {
+    "HISWORDS:1527": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TheScald_design.md:487.w2\", \"at\": \"2026-10-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Rename this to the Gripping Terror and move it to the Twilight Sea.\", \"subjects\": [\"creatures\", \"biome_twilight_sea\"], \"about\": \"the elder sandos becomes the Gripping Terror of the Twilight Sea\", \"context\": \"He was speaking of the elder sandos.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its seaweeds are many, each wild and alien to look at. Many little creatures cling to the plants, and there are many fish. Fishing here is \"prolific and unlimited\", and the catch is of the same kinds, names and looks as what lives on the floor. [DROP:98]",
    "sources": {
     "DROP:98": {
@@ -225,6 +302,17 @@
      "file": "design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md",
      "text": [
       "> \"The skylights should show up as literal golden shafts of long beautiful light reaching down to the sea floor. I don't know what the \"mold mats\" are and I'm not sure we need them. We definitely want kelp analogs and many other kinds of seaweed, but each should be made wild and alien-looking. Colors should be lustrous green and blue-green. It's a pretty ocean. Creatures tend to have luminous balls, bladders, or patches of bioluminescent organisms within them, making the place dim but well populated by local illumination plus the moving patches from the shafts of golden light. The underwater rivers are just channel-patterns in the terrain, like riverbeds on the surface. Propose at least twelve interesting analogs to real-world seaweed, the more alien the better. There should be a lot of little creatures clinging around all those plants, a lot of fish analogs. Fishing here should be prolific and unlimited, and draw from these same populations in terms of type, name, and appearance. The only weather on the sea floor are lighting condition changes due to water opacity and occasional clouds/large creatures above you. The shadow of the great whale analog would be welcome. Now, we need some really great unique contents here to keep up with the Scald and Grey. What could be down here? I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about. There could even be inhabited-injected Deepwater faction houses here of the appropriate races (very cool!).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It never rains here: \"Twilight Sea is a sea floor... no rain.\" (2026-10-16) [HISWORDS:1796]",
+   "sources": {
+    "HISWORDS:1796": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792177241295043368:ownerSaid\", \"at\": \"2026-10-16T19:00:41Z\", \"kind\": \"ledger\", \"words\": \"Twilight Sea is a sea floor... no rain.\", \"subjects\": [\"biome_twilight_sea\", \"weather_and_moving_sand\"], \"about\": \"the Twilight Sea is a sea floor without rain\", \"ticket\": \"TWILIGHT_SEA_FIX_IT_RAINS_UNDERWATER\"}"
      ]
     }
    }

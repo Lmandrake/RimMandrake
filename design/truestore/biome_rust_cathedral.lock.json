@@ -18,6 +18,12 @@
    "changed": [
     "design/Jawa/reconciled_lore/03_deep_history.md"
    ]
+  },
+  {
+   "at": "2026-12-27T05:56:23Z",
+   "changed": [
+    "design/Jawa/reconciled_lore/03_deep_history.md"
+   ]
   }
  ],
  "statements": [
@@ -72,6 +78,28 @@
      "file": "/home/mandrake/hansolo/concepts/RustCathedral/WALK_1_WORDS.md",
      "text": [
       "\"I think I'm done with this walk. Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both. Feel free to do a deep design pass with Fable 5.2 to get some really great ideas to add to the surface to animate all of these ideas into a more vivid architectural plan. Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \"this is where you pay\" and \"this is where you would incur cost\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness. I'm done with the walk.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Droid-built shrines, \"standing out as different\", are strewn about and worship the ancient machine mind. Crashed ships and ruins of \"those foolish enough to defy the place too much or too long\" are where offerings can be left. Places that are dangerous to attack carry \"a sense of dread and ominous importance\" and more defenders; to take from a half-destroyed ruin costs less (his words of 2026-12-23). [HISWORDS:3657]",
+   "sources": {
+    "HISWORDS:3657": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T005020Z-1ba4\", \"at\": \"2026-12-24T00:50:20Z\", \"kind\": \"typed\", \"words\": \"I think I'm done with this walk. Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both. Feel free to do a deep design pass with Fable 5.2 to get some really great ideas to add to the surface to animate all of these ideas into a more vivid architectural plan. Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \\\"this is where you pay\\\" and \\\"this is where you would incur cost\\\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness. I'm done with the walk.\", \"subjects\": [\"biome_rust_cathedral\", \"art_and_look\", \"droids\"], \"about\": \"Rust Cathedral: an ancient abandoned city with sacred geometry and dread\", \"passages\": {\"biome_rust_cathedral\": [\"Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both.\", \"Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \\\"this is where you pay\\\" and \\\"this is where you would incur cost\\\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness.\"], \"art_and_look\": [\"Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it.\"], \"droids\": [\"Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The city has \"a strange, sacred geometry or sacred architectural vibe\". Its streets \"should still read as clear streets PLUS parts of a great machine both\". Mesas rise with stairways and ramps, \"almost like religious structures and pyramids\" (his words of 2026-12-23). [HISWORDS:3657]",
+   "sources": {
+    "HISWORDS:3657": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T005020Z-1ba4\", \"at\": \"2026-12-24T00:50:20Z\", \"kind\": \"typed\", \"words\": \"I think I'm done with this walk. Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both. Feel free to do a deep design pass with Fable 5.2 to get some really great ideas to add to the surface to animate all of these ideas into a more vivid architectural plan. Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \\\"this is where you pay\\\" and \\\"this is where you would incur cost\\\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness. I'm done with the walk.\", \"subjects\": [\"biome_rust_cathedral\", \"art_and_look\", \"droids\"], \"about\": \"Rust Cathedral: an ancient abandoned city with sacred geometry and dread\", \"passages\": {\"biome_rust_cathedral\": [\"Very early so far, needs a TON more work. Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it. Though I do like the circuitry vibe down the streets, they should still read as clear streets PLUS parts of a great machine both.\", \"Rising mesa's with stairways and ramps, almost like religious structures and pyramids and such. Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence. Crashed ships and ruins left behind by those foolish enough to defy the place too much or too long (the places you can leave offerings). Less \\\"this is where you pay\\\" and \\\"this is where you would incur cost\\\" and more a sense of dread and ominous importance near the places of particular danger to attack (and more defenders), whereas stealing/taking from a half-destroyed ruin costs less / has less feeling of ominousness.\"], \"art_and_look\": [\"Right now it looks like mazes stuck on a circuitboard. Needs instead to look like an ancient rusted abandoned city of unfathomable and mostly looted technology with blowing rust, endless rusty corridors and odd markings, and ancient guardians that read as unclear whether they are active or not. All with a strange, sacred geometry or sacred architectural vibe added to it.\"], \"droids\": [\"Droid-built shrines (standing out as different) randomly strewn about, actually worshiping the ancient machine intelligence.\"]}}"
      ]
     }
    }
@@ -164,6 +192,17 @@
    }
   },
   {
+   "statement": "The channels hold real liquid at real depths, made with FlowWorks: \"put proper liquid in these channels, and make them depth-based real channels\". He also found it wrong that the coolant eels \"don't swim\". The sealed vaults with their enigmatic signs stay, \"placed more symmetrically or meaningfully\", and a sealed slab must read as a sealed slab (his words of 2026-12-24). [HISWORDS:3716]",
+   "sources": {
+    "HISWORDS:3716": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T182947Z-d906\", \"at\": \"2026-12-24T18:29:47Z\", \"kind\": \"typed\", \"words\": \"I'm freaked out that the water is just terrain. Please use FlowWorks here and put proper liquid in these channels, and make them depth-based real channels. It will look so much better. And the coolant eels don't swim, they just move around boringly. S4: yes I like your sealed vaults and the enigmatic signs, though they should be placed more symmetrically or meaningfully, they're a bit randomly scattered right now. The sealed slab reads as a lighter painted wall, not a sealed slab. So should Smartsteel be the new metal we just named?\", \"subjects\": [\"biome_rust_cathedral\", \"digging_water_and_pits\", \"creatures\"], \"about\": \"Rust Cathedral: real liquid channels, swimming coolant eels, meaningful vault signs\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "No wall carries a mark that says \"break here\". A marking is a practical sign of the builders that something is inside. [WALK:25]",
    "sources": {
     "WALK:25": {
@@ -183,6 +222,17 @@
       "Written 2026-12-23, after your words on the second pass: \"each tile should not be able to exhaustively show 'one of",
       "each idea' somewhere on the map. There should be enough content that multiple landings would be required to see them",
       "all.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "One ruin holds the belongings of five survivors in neat rows, and their skulls lie in the rows too, clean and sorted by size, with no sign of a fight. How they died stays open (his card of 2026-12-24). [HISWORDS:3813]",
+   "sources": {
+    "HISWORDS:3813": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_016WgXbzHCbPr5ckn7qJEuqR#4\", \"at\": \"2026-12-25T03:10:50Z\", \"kind\": \"card\", \"words\": \"Their skulls, in the rows (Recommended)\", \"subjects\": [\"the_story\", \"biome_rust_cathedral\"], \"about\": \"the five survivors' skulls lie in the tidy rows of belongings\", \"question\": \"One ruin in your story holds the belongings of survivors, laid out in neat rows. Your line for it is \\\"the keepers tidied; nobody stole.\\\" The story does not say what became of the five people. In a trial on paper, a reader without that detail thought the survivors had laid out their own gear. What should a player find of the five people?\", \"picked\": [[\"Their skulls, in the rows (Recommended)\", \"Why: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open. Cost: the keepers become colder and more frightening. My pick because the scene reads clearly.\"]], \"options\": [[\"Their skulls, in the rows (Recommended)\", \"Why: it shows the keepers do not tell crew from cargo. The skulls are clean and sorted by size, with no sign of a fight, and how they died stays open. Cost: the keepers become colder and more frightening. My pick because the scene reads clearly.\"], [\"Nothing, they are gone\", \"Why: gentler, and the keepers stay harmless. Cost: the rows can look like a tidy camp, so many players may miss that anyone else was there.\"], [\"Graves, in the same neat rows\", \"Why: the keepers tidied the dead too, but with something like care. Cost: players may think the survivors buried each other, so the keepers' hand is less clear. This one is my addition and has not been tried on a reader.\"]]}"
      ]
     }
    }
@@ -223,6 +273,28 @@
       "sacred core is ~10 faction-owned Buildings at −15 goodwill each from a neutral",
       "0; mineable bulk is free. Hostility has enormous hysteresis (hostile at −75,",
       "un-hostile only at 0) — desecration is survivable, repentance is expensive."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The recent offerings of the droids look \"more like Star Wars-level tech that's rusted rather than ancient stuff\" (his words of 2026-12-24). [HISWORDS:3715]",
+   "sources": {
+    "HISWORDS:3715": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T182655Z-4e54\", \"at\": \"2026-12-24T18:26:55Z\", \"kind\": \"typed\", \"words\": \"Oh wow, in the lower right you DID explore the rusted brown steel look! Nice! We definitely want the generator to clean up this stuff: [Image #10] it's distracting from all your beautiful work. I take it this is meant to be a modern offering from the Droids? [Image #11] It might be good to make it look more like Star Wars-level tech that's rusted rather than ancient stuff.\", \"subjects\": [\"biome_rust_cathedral\", \"droids\", \"art_and_look\"], \"about\": \"Rust Cathedral: rusted brown steel is nice; droid offerings should be rusted Star Wars tech, not ancient\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hidden place where free droids go when they know that they are failing is here: \"a sacred place within the rust cathedral and quite protected by the hum itself. Revealed only after great closeness\" (his words of 2026-12-23). [HISWORDS:3667]",
+   "sources": {
+    "HISWORDS:3667": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DjQeuYPQXoNjRDkUWaY2Ns#1\", \"at\": \"2026-12-24T05:42:02Z\", \"kind\": \"card\", \"words\": \"It would be a sacred place within the rust cathedral and quite protected by the hum itself. Revealed only after great closeness.\", \"subjects\": [\"droids\", \"biome_rust_cathedral\"], \"about\": \"failing droids go to a sacred place within the Rust Cathedral\", \"question\": \"THE DROIDS. The design says every scar, patch and borrowed limb on a droid really happened to it. It adds one place in the world where free droids go when they know they are failing: rings of them, whole, with every part. It would not be marked on any map.  Should this hidden place exist?\", \"options\": [[\"Yes, a trusted droid leads you (Recommended)\", \"Why: it tests your clan's greed against a droid's trust. You gain one unforgettable choice: the richest salvage on the planet, or leaving it holy. Cost: one special map tile that becomes part of the plot, and most players may never see it. My pick because the choice is the whole droid story in one place.\"], [\"Yes, but found by exploring\", \"Why: more players would see it. Any crew could stumble on it with no droid friend. Cost: it loses the betrayal, because nobody trusted you with the secret, and it becomes closer to an ordinary rich salvage site.\"], [\"No such place\", \"Why: keep droid death small and personal, wherever it happens. Nothing extra to build and no huge pile of loot to balance. Cost: the droids lose their one holy place, and deep trust with a droid earns you less.\"]]}"
      ]
     }
    }
@@ -448,14 +520,14 @@
    }
   },
   {
-   "statement": "It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
+   "statement": "It was to run the factory of the whole planet. It no longer grieves for the war that was lost: \"All it feels now is utter hatred of the ancient enemy\" (2026-12-26). Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]",
    "sources": {
     "HISTORY:212-215": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "Archon; everyone alive says the Rust Cathedral, a name that it dislikes. It was",
-      "to run the whole planetary factory, and it grieves for the war that was lost",
-      "(owner, 2026-12-23). The Warscar is the last stand that defended it; what",
+      "to run the whole planetary factory. \"All it feels now is utter hatred of the ancient enemy\" (owner, 2026-12-26; it replaces his card of 2026-12-23,",
+      "by which it grieved for the war that was lost). The Warscar is the last stand that defended it; what",
       "remains there still serves it and its Rakatan masters (owner, 2026-12-23)."
      ]
     }
@@ -681,6 +753,17 @@
    }
   },
   {
+   "statement": "Its great boon is gravity technology: \"associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon\". It is the weapon technology of the Rakata, not the terraforming technology that the ship holds by nature (his words of 2026-09-01). [HISWORDS:559]",
+   "sources": {
+    "HISWORDS:559": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/RESEARCH_MANIFEST_DRAFT_1.md:96.w1\", \"at\": \"2026-09-01T20:00:00Z\", \"kind\": \"concept\", \"words\": \"associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon. The weapon tech of the Rataka, rather than their terraforming tech that the ship contains natively.\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"only the Rust Cathedral grants the ultra-powerful gravity weapons\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "When it speaks, its voice is bizarre: \"a god mind that was incomplete and has slowly faded and compressed\", in \"bursts of deeply profound communication in semi lucid series as it slips in and out of clarity.\" His own example is the measure for every line of it: \"A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long...\" [CANON:1937-1953]",
    "sources": {
     "CANON:1937-1953": {
@@ -715,6 +798,17 @@
      "text": [
       "- No date on the page: \"absolutely cut that the Junkers know the rust cathedral is alive or wants the crystals. That is late",
       "  game lore only.\" (`design/Jawa/worldbuilding/mindstone_arc_legends.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the Cathedral falls, the planet becomes a war zone in every way at once: \"the mechanoids go all out hostile, plus all of the above\", which means harsher raids, factions that turn hostile, and a harsher storyteller (his words of 2026-09-13). [HISWORDS:870]",
+   "sources": {
+    "HISWORDS:870": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/CATHEDRAL_EXPOSURE_COMPLETION_1.md:16.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"And the mechanoids go all out hostile, plus all of the above\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\"], \"about\": \"the mechanoids go all out hostile, plus all the rest\", \"context\": \"He was ruling on how the planet becomes a warzone when the Cathedral falls: harsher raids, factions turning hostile and a harsher storyteller, all of them.\"}"
      ]
     }
    }

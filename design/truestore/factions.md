@@ -8,13 +8,16 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The planet has 96 settlements: Homestead 27, Hutt 12, Wildsteam 9, Desert Tribes 9, Free Droids 7, Helix 7, Deepwater 6, Geonosians 5, Blackstar 4, Junkers 4, Empire 3, Trade Moot 2, and the player's start. [CANON:362] [CANON:373-386]
 - On a world with one face always to the sun, every religion is a position on the light. [FACTIONS:12-13]
 - How each people celebrates, guards, shares or shuts away its water defines its settlements more than anything else. Drinking water that nobody defends is very rare in the wild. [FWORDS:50-52]
+- All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:3789]
 - Poisoning a settlement's aquifer is a high crime: every settlement turns against the one who did it. [FWORDS:55-56]
+- When the crew wipes out a settlement, the answer depends on who was struck, everybody is afraid, and everybody turns on the clan: "All three of these are true." (2026-12-26) [HISWORDS:4004]
 - Each faction holds its own technology, and its gates open on goods from that faction. Beside those are common technology, the Jawa's own specialities, and things that only the ship can release. [FWORDS:12-14]
+- There is "at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements" (2026-12-26). [HISWORDS:4014]
 - Faction decides how visitors behave: attack, negotiate, threaten, complain, or hover and sneak. [FWORDS:34-35]
 - Raiders steal everything, and some raids come only to steal. Raiders leave marks and threats behind for later attacks, and a raider's mark left standing brings that faction's next raid sooner or bigger. [FWORDS:47] [FWORDS:49] [FWORDS:38]
 - Feuds between factions show on the clan's own ground: the player sees the feud at the door, and helping one side cools its enemy. The result is shown before the player acts. [FACTIONS:208-210] [FANSWERS:13]
 - No droid faction exists apart from the Free Droid Enclaves: droids ride with each faction's own forces. [FWORDS:20-27]
-- The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]
+- Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. "It has to be that the place supports all options depending on how they think of you and the plans of the Jawa." (2026-12-24) [HISWORDS:3755]
 - The Rebel Alliance is in the past tense here: no Rebel faction, settlement or raid. Its surplus gear turns up among the Junkers, the Homestead and in Hutt weapon lots. [FACTIONS:62-64]
 - The Force powers are not in the game; Jedi and Sith people appear and use none. Lightsabers are in, as weapons. Miraluka are gone for good. [FACTIONS:217-221]
 - Each faction has its faith. The Empire: the Rising Order. The Hutts: the Reckoning of Debts. The Homestead: the Covenant of Free Wells. The Tribes: the Sun-Debt. The Free Droids: the Continuity Protocol. The Wildsteam: the Green Oath. The Deepwater Compact: the Balance. The Hive: Meckgin. The Helix: the Ascendant Genome. The Blackstar: the Contract. The Trade Moot: The Salvation, shared with the clan. The Junkers: the Weight, which has no doctrine, only the ladder. The Forgotten Arsenal has none. [FACTIONS:17-29]
@@ -27,6 +30,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The occupier: procedural, not hateful. One Empire, one Emperor. It is always the clan's enemy. [FACTIONS:33-37]
 - It has three seats on the surface, by his order; the rest of its reach is from orbit. It holds the ground under the sun. [FWORDS:73] [FACTIONS:38-39]
 - Its escalation is not only more troopers: it is more kinds of raid, rising fast until the clan moves. It always starts with probes that can be evaded. [FWORDS:74-75]
+- The ship's engine field gives the clan away to the Empire: "Every use lets the empire know exactly where you are." (2026-12-24) [HISWORDS:3794]
 - It attacks with stormtroopers and attack droids together, and now and then a Sith with a lightsaber. [FWORDS:20-21]
 - It pays no ransom: it retrieves or erases. [FACTIONS:40]
 - Imperial guards can stand by in a town and watch. The clan can deal with them by paperwork and nerve in place of a fight, and the locals may cheer or laugh. [FWORDS:83-86]
@@ -40,7 +44,9 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - They own the only door off the world that is not Imperial. [FACTIONS:50-52]
 - The clan stole the ship from their yard. They want it back and they want paying; their anger can be bought down. A Hutt never appears in a raid. [FACTIONS:51-54]
 - They keep slaves for good, and always pay ransom for their own. [FACTIONS:53-55]
+- "Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold." These live in the Rot. (2026-12-24) [HISWORDS:3772]
 - The Hutts press debts and favours on everyone, hard. The clan's debt for the ship is for sale. [FWORDS:57-58] [QWORDS:16-17]
+- The creed of the Hutts: "A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property." And: "The one thing they hate most: someone who owes them nothing or holds nothing over them." (2026-12-25) [HISWORDS:3867]
 - The Kiln was once the most powerful Hutt settlement on the planet. It crossed the wrong syndicate, and a great thermal detonator in a cargo took out the whole area, to this day. [FWORDS:91-93]
 - Slave pits in Hutt lands buy any slave, any beast knocked out, and prisoners, as fodder for the arenas. [XWORDS:33] [XWORDS:36]
 
@@ -50,6 +56,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Their faith is guilt: the water was given, then withdrawn, and they deserved it. [FACTIONS:60-61]
 - If they must, they defend themselves with utility droids that fight badly beside them. [FWORDS:21-23]
 - A rare Jedi may shelter quietly among them. He teaches nothing about lightsabers; nobody does. [FACTIONS:61-62] [FWORDS:113-114]
+- The village on the green of the Weeping Stones is theirs: "it should be the moisture farmers seeking peace." (2026-12-24) [HISWORDS:3769]
 
 ## The Deep Desert Tribes
 
@@ -80,13 +87,14 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - A forest people on the wrong planet, bound to a few springs, who hold every living thing as kin. The name is the mist off cool springs, never steam machines. [FACTIONS:98-101]
 - Terrible at home and nearly useless far from water. They raid slavers to free slaves. They are a friendly ally. [FACTIONS:102-104]
 - Their island is a kind of prison colony where they try to reform violent offenders. [FWORDS:163-164]
+- Their homes in the great trees do not burn: "Burning won't work. But cutting and painting with a toxin does as the lore of the place says." (2026-12-23) [HISWORDS:3673]
 - Nexu are their combat pets, and the bearded troll is their half-thinking guardian. [FWORDS:67]
 
 ## The Deepwater Compact
 
 - Amphibian holders of the deep water that renews: the aquifers. They sell to everyone, the Empire too, and cutting off anyone's water costs their goodwill. They never raid. [FACTIONS:106-110]
 - Their doctrine of Balance is a Mon Calamari doctrine that the Quarren are made to hold. [FACTIONS:111-112]
-- No exact words of his about this faction are on record. [FWORDS:176]
+- Twilight Sea is theirs: "This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about." (2026-09-26) They do not sell light: "The Compact does NOT sell light" (2026-09-27). [HISWORDS:1276]
 
 ## The Geonosian Foundry Hive
 
@@ -119,6 +127,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - On the ship the Moot is torn in public: "Look, you're kin, but WTF are you doing in that huge ship attracting Empire and Hutt hatred?! Stay away please... unless it's safe right now?" In secret it finds ways to trade with the ship all the same. [FACTIONS:176-179]
 - When the clan's work on the urns is known, the Moot becomes the network that finds urns. [FACTIONS:181-185]
 - The Moot loves droids of every kind and buys and sells them. [FWORDS:27]
+- A trader of the Moot lives in the wall of the towns of nine peoples, behind a low door and a short crawl, in a nest. The townspeople know it and ignore it. The towns of the Tusken, the Empire and the Hive have none. (his card of 2026-12-24) [HISWORDS:3804]
 
 ## The Junkers
 
@@ -139,6 +148,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - If the clan hands the ship to the Empire, the Empire keeps it. The player is told that the campaign is over in effect, and goes on living and building. [FANSWERS:8-9]
 - Each faction has up to three recurring people whom play makes: one the clan spared, cheated or traded with. They remember. The leader of each faction is written. [FANSWERS:11-12]
 - Goodwill is not irrational: "Just trading with my enemy does not make me hate you. Selling them weapons does." [FANSWERS:15-16]
+- Stolen goods that can be recognised, such as a named rifle or a known droid, sell only at the no-questions counter of the Hutts or to a smuggler. A sack of steel sells anywhere, and a good talker can pass a doubtful thing. (his card of 2026-12-23) [HISWORDS:3634]
 - A faction that holds one of the crew names a very high price, and holds the person where the clan can go and rescue them. [FANSWERS:17-18]
 - The clan's Jawa kin never attack. [FANSWERS:20]
 - The Hutts sell pieces of the clan's debt. Hunters, Junkers and traders each come to collect in their own way; the clan can buy pieces back cheaply; the player can read the book. [FANSWERS:21]
@@ -161,7 +171,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## Who holds which technology (his ruling of 2026-09-26; found by the second comb of 2026-12-24)
 
 - The Free Droid Enclaves hold the building of droids; the Junkers warcaskets, and flame and sump gas technology; the Hive sonic and hive technology; the Helix genetics. The Homestead holds the technology to repair and make vaporators. The Deepwater hold rebreathers. The Empire holds true vacuum suits, drop pods, smaller shuttles and true hyperspace. [TECH:10-17]
-- The Hutts fence the technology of the others and may have black-market things of their own. The Wildsteam may hold something of their jungle home, and the Tusken perhaps suits to survive heat. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. [TECH:10-17]
+- The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: "Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule." The Wildsteam hold "The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes." (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1246]
 - His method: connect each local technology to a faction that is its source, beside the chance to see it in the land, and ask what technology each people needs in order to live where it lives. [TECH:17-19]
 - Price is the gate, and likely the only road to Imperial goods, which are marked up. Drugs, chemfuel and infrastructure come from the Empire or the Junkers, by how advanced they are. [TECH:21-22]
 - A long courtship of a faction is not always on the critical path: "you don't HAVE to have bowcasters, let the player go after it if they really want it. Only the critical path should be normalized. Side-questing is a good thing." [TECH:24-26]
@@ -189,3 +199,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | LADDER | `src/RimUtinni/ResearchRetag/Defs/ResearchTabDefs/RUT_Tree_Defs.xml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | QANSWERS | `/home/mandrake/hansolo/concepts/CampaignQuests/ANSWERS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

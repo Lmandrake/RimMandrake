@@ -10,11 +10,17 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - Steam geysers, sulfur spouts and hot springs are one family and obey one rule. [FREEZE:266-271]
 - The mountains of the day side are volcanic. They are the heat below. The sun, a grass fire and rotting matter are not heat below. [WORLD:26-29] [SAID:1444]
 - A geyser stands near its water and its heat. It is never scattered evenly over a map. [SAID:1444] [FREEZE:269-271]
+- A geyser shows its swirling steam now and then, and never a constant pale circle on the ground around it. (2026-11-21) [HISWORDS:2822]
+- Pawns can also bathe there in tar, oil, blood and slime, each at a cost, such as filth, slipping, or a worse mood for blood. (2026-11-12) [HISWORDS:2592]
+- A geothermal generator may stand on a sunken geyser in a dry pit. It takes the steam: then there are no bubbles and no hot tub, even if the pit is filled later. (2026-11-12) [HISWORDS:2593]
+- A geyser heats pit water only when it lies beneath that water, never when it only stands beside the pit. (2026-11-13) [HISWORDS:2624]
+- A geyser stays when a pit is dug on it: it sinks to the pit's floor. When the pit is filled with water or any other fluid, distinctive bubbles rise where the geyser is, and pawns near them use it "like a hot tub". (2026-11-12) [HISWORDS:2591]
 
 ## The rule for every other vent
 
 - Magma vents stand only in a volcanic crater. [REVIEW:195-196]
 - Green gas is helixien, a fuel gas; the campaign calls it Sumpgas. Its vents stand only at Junker and wreck sites in the Cauldron (older pages call it the Poison Forest) and in the Rot. They are never on volcanic ground and never in the deep desert. [OWNER:11034] [REVIEW:201-205]
+- The green gas geyser is "a cool thing to find" on a map, "not as an infinite source, because we must always keep moving." (2026-08-10) [HISWORDS:255]
 - An older word of his, of 2026-09-24, put green gas geysers "near the terminator right where the sump tends to be". His card of 2026-12-01 is newer and names only the Cauldron and the Rot, so no green gas vent stands wild in the Sump. There the crew makes the gas, from tar and weak acid. [SUMPOLD:412] [OWNER:11034] [SUMP:189-190]
 - A still older rule, of 2026-08-15, put helixien on volcanic and deep-desert ground. It is dead. [FORGE:440]
 - An ancient vent (heat, smoke, toxic gas, freezing air, gray pall, blood rain) is a machine of a ruin. It stands only where an ancient ruin stands, and it needs no mountain and no water. [REVIEW:192-194]
@@ -93,3 +99,4 @@ How to read a cell. **yes**: a crew that lands there should expect it. **rare**:
 | GREEN | `design/concepts/Greentide/design.md` |
 | SUMP | `design/concepts/TheSump/design.md` |
 | SUMPOLD | `design/concepts/TheSump/rewrite_choices.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

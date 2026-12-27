@@ -39,6 +39,17 @@
    }
   },
   {
+   "statement": "The landing Utinni crushes most things here: machines, smaller plants and boulders are destroyed. Only really huge things threaten the ship, such as a tree of size 6 or higher, mountain rock or lava. It cannot land on a greatbole or on a large body of water (2026-12-25). [HISWORDS:3911]",
+   "sources": {
+    "HISWORDS:3911": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T222734Z-fea2\", \"at\": \"2026-12-25T22:27:34Z\", \"kind\": \"typed\", \"words\": \"Comments for the Greentide ecosystem. 1) We must ensure that the Utinni vessel when landing can utterly crush most things without inconvenience so that it can land in complex ecosystems like this. Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it. Machines get destroyed, smaller plants are crushed, boulders are pressed into the ground (all of this just reads \\\"destroyed\\\" in the game, not tracked). Of course you can't land on a great bole or on significant bodies of water, though extending a little over them is ok. Otherwise we have to make big panding pads in every distant jungle, and that makes no sense. 2) question card me for the other topics on this sheet.\", \"subjects\": [\"the_ship\", \"biome_greentide\"], \"about\": \"the landing Utinni crushes most things; only huge trunks threaten it\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The jungle is filled with truly intimidating dangers: plants, beasts, diseases and insects. Against them stand tremendous abundance of food, unique medicines, and endless ingredients for cooking. [DESIGN:42-44]",
    "sources": {
     "DESIGN:42-44": {
@@ -47,6 +58,17 @@
       "> *\"The jungle should be filled with really intimidating dangers in terms of plants, beasts, diseases, and insects.",
       "> That should in turn be countered with tremendous food abundance, unique medicines, a seemingly endless possibility",
       "> for Star Wars cuisine ingredients...\"* (owner, 2026-09-22)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The danger stays flat as the players master the jungle: \"the player improves, the jungle does not scale\" (2026-09-25). [HISWORDS:1211]",
+   "sources": {
+    "HISWORDS:1211": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Greentide/design.md:302.w1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"danger stays FLAT as players master the jungle; the player improves, the jungle does not scale.\", \"subjects\": [\"biome_greentide\", \"the_game\"], \"about\": \"the jungle's danger stays flat while the player improves\", \"context\": \"He decided this on a card about the Greentide.\"}"
      ]
     }
    }
@@ -74,12 +96,45 @@
    }
   },
   {
+   "statement": "Animals wear trails through the jungle, one cell wide and with only grass on them, from bay to bay and down to the water. The trails carry dangers: maddrick plants wait at pinches beside mud, and the vurrak hunts where a trail meets water (2026-12-25). [HISWORDS:3915]",
+   "sources": {
+    "HISWORDS:3915": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#3\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"Yes, with dangers on them (Recommended)\", \"subjects\": [\"biome_greentide\", \"creatures\"], \"about\": \"animals wear trails through the Greentide, with dangers on them\", \"question\": \"Should animals wear trails through the jungle? A trail would be one cell wide with only grass on it, so it is quick to walk. It would run from bay to bay and down to the water, on under 1% of the land. The build has nothing like it. The choice is yes or no: do you want trails?\", \"picked\": [[\"Yes, with dangers on them (Recommended)\", \"Why: the easy way through pristine jungle is somebody's way. Maddrick plants wait at pinches beside mud, the vurrak hunts where a trail meets water, and yearning fruit grows along it. Gains: a tempting, risky second road. Cost: new map code, and slightly less resistance. My pick: it adds a real choice.\"]], \"options\": [[\"Yes, with dangers on them (Recommended)\", \"Why: the easy way through pristine jungle is somebody's way. Maddrick plants wait at pinches beside mud, the vurrak hunts where a trail meets water, and yearning fruit grows along it. Gains: a tempting, risky second road. Cost: new map code, and slightly less resistance. My pick: it adds a real choice.\"], [\"No trails\", \"Why: pristine jungle resists on every cell, exactly as you walked it. Gains: the only easy ways are the great roots and what the crew cuts, and there is less to build. Cost: maddrick, yearning fruit and bones need other places, and animals leave less of a mark on the land.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A bay, the soft black silt between two great roots, is a wall of leaf and not of trunks. The giant trees stand on firm ground, so a line of great crowns marks a root, a riverbank or rock (2026-12-25). [HISWORDS:3913]",
+   "sources": {
+    "HISWORDS:3913": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#1\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"Leaf mounds, giants on firm ground (Recommended)\", \"subjects\": [\"biome_greentide\"], \"about\": \"Greentide bays are leaf mounds; the giant trees stand on firm ground\", \"question\": \"How tall should the Greentide's bays be? A bay is the soft black silt between two great roots. Every choice keeps a plant on nearly every cell and stays about as slow to cross as today. What changes is where the tall trees stand. Counts are estimates for one map from the design script; no game has run it. Your landing rule matters here: trees 6 cells or larger stop the ship.  Which bays do you want?\", \"picked\": [[\"Leaf mounds, giants on firm ground (Recommended)\", \"Why: a line of great crowns always marks a root, a riverbank or rock, so a crew finds a road by eye. About 800 tall trees. Gains: a readable map, and bays where the ship can land. Cost: bays are a wall of leaf, no longer of trunks. My pick: it fits your landing rule best.\"]], \"options\": [[\"Leaf mounds, giants on firm ground (Recommended)\", \"Why: a line of great crowns always marks a root, a riverbank or rock, so a crew finds a road by eye. About 800 tall trees. Gains: a readable map, and bays where the ship can land. Cost: bays are a wall of leaf, no longer of trunks. My pick: it fits your landing rule best.\"], [\"Thin giants over the bays too\", \"Why: the canopy closes everywhere, closer to what you walked. About 1,200 tall trees. Gains: more forest overhead, and roots still work as roads. Cost: roots show less clearly from far out, and giants in the bays leave the ship fewer landing places.\"], [\"As many tall trees as today\", \"Why: the look you love stays untouched; only low plants and ground get ordered. About 10,000 tall trees. Gains: least change. Cost: tall trees no longer tell you where the ground is firm, and the ship will rarely find a clear place without cutting one.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its wild trees have bizarre names and are of at least ten kinds, beside the one huge tree. [WORDS:15]",
    "sources": {
     "WORDS:15": {
      "file": "/home/mandrake/hansolo/concepts/Greentide/WORDS.md",
      "text": [
       "- 2026-09-23 02:32Z (ledger, GREENTIDE_JUNGLE_TREE_ROSTER_1): \"We should have wild jungle trees with bizarre Starwars names. And lots of them, a diversity of perhaps ten types of trees at least. Plus the signature huge tree.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trees take damage from fire but do not catch fire themselves (2026-09-22). [HISWORDS:1092]",
+   "sources": {
+    "HISWORDS:1092": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/greentide_tree_roster_2026-09-22.md:119.w1\", \"at\": \"2026-09-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Fire will harm and burn things, but no they do not catch fire themselves, just take damage.\", \"subjects\": [\"biome_greentide\", \"fire_smoke_and_ash\"], \"about\": \"Greentide trees take fire damage but do not catch fire\", \"context\": \"He was speaking of the trees of the Greentide.\"}"
      ]
     }
    }
@@ -99,6 +154,61 @@
      "text": [
       "- 2026-12-06 19:14Z, on the greatbole (ledger, RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE):",
       "  > Oh dear. So there's been a vast miscommunication about the Great Arbole. The intention was that the tree would appear to look like a literal \"mineable region of wood\" because the tree is SO BIG that it's trunk is just a large region of the map filled in with wood, essentially \"projecting out of the screen towards the player\". Then, the shade region surrounding the Great Arbole would depict a VAST region of shade from the crown \"above\" the screen for a huge chunk of the map. Instead I'm seeing a large (and unselectable) tree with a big fat trunk and narrow top, with large circles of shade surrounding it in a grid. There had also been a discussion that when the player zooms WAY out on the map, a \"canopy\" view overlays the map, showing the true \"huge region of leaves\" that covers the map, explaining the shade. That was all in the Great Arbole mod, and I understand that's not quite what you're showing me, but I want to make sure that all exists and is properly recorded. Please confirm in that Biome that this is the content recorded. Now... for this shade walk... what subset of that functionality was intended to be shown? I can't imagine it passes. In no situation should there be a large grid of circular shade spots..."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The greatbole as an anima focus and the tree servants are settings, and in Utinni both are off (2026-09-23). [HISWORDS:1129]",
+   "sources": {
+    "HISWORDS:1129": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/kits/greatbole_harvest_spec.md:362.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I had only meant that the player could switch either or both on in the mod settings should they wish to include it in their campaign in that way. For Utinni, both will be switched off of course.\", \"subjects\": [\"biome_greentide\", \"the_game\"], \"about\": \"two greatbole options are settings, both off in Utinni\", \"context\": \"He was speaking of the greatbole as an anima focus and of tree servants.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The roots of the Greatbole reach out over the map as huge single roots that taper, and they are walkable roads above the jungle, even where the tree itself is not in sight. The present tangle of small roots stays as another kind of firm ground (2026-12-25). [HISWORDS:3854]",
+   "sources": {
+    "HISWORDS:3854": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T151514Z-a4f7\", \"at\": \"2026-12-25T15:15:14Z\", \"kind\": \"typed\", \"words\": \"[Image #10] I like that you tried for the root causeways. They really should be huge drawn roots of the Greatbole reaching out and twisting through the jungle, even if the greatbole itself isn't visible or onscreen. Currently it's shown as simply a mass of tangled smaller roots, and that's a good baseline if we can't get better. But I'd really like them to be actual individual roots that are drawn tapering around the map and are walkable roads \\\"above\\\" the rest of the jungle. We can keep your current root tangle as a different kind of stable terrain as well.\", \"subjects\": [\"biome_greentide\", \"art_and_look\"], \"about\": \"root causeways should be huge single Greatbole roots, walkable above the jungle\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Under the great crown the floor is a mix of growth as dense and slow as outside and low growth that is soft to walk. He added: \"If we're missing smaller plants that can thrive in the undergrowth, make more.\" (2026-12-25) [HISWORDS:3914]",
+   "sources": {
+    "HISWORDS:3914": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01FcSCkXpvuBrPDsExmy5iXJ#2\", \"at\": \"2026-12-25T22:37:05Z\", \"kind\": \"card\", \"words\": \"A mix of 1 and 2. If we're missing smaller plants that can thrive in the undergrowth, make more.\", \"subjects\": [\"biome_greentide\"], \"about\": \"under the great crown: dense growth mixed with low, soft growth\", \"question\": \"What grows on the floor under the great crown? The crown is the one giant tree's round of permanent shade, about a sixth of a map that has the tree. No leaf plant grows there in any choice; glowing and hanging growth takes its place. How hard should it be to walk?\", \"options\": [[\"As dense and slow as outside (Recommended)\", \"Why: you said you love the absurdly dense resistance of pristine jungle. Glowing caps taller than a person fill every cell, with stranglers along the roots. Gains: true to your words everywhere. Cost: the dark differs by colour and glow, not by feel. My pick: it follows your own words.\"], [\"Low growth, soft to walk\", \"Why: the dark becomes a place of its own, open and strange after the wall of leaf. A mat of runners with single glowing caps. Gains: the crew walks in gladly and sees far. Cost: a sixth of the map stops resisting, and the great tree is easy to reach.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A map can have more than one greatbole, or (rarely) none at all (2026-12-25). [HISWORDS:3916]",
+   "sources": {
+    "HISWORDS:3916": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T223806Z-9232\", \"at\": \"2026-12-25T22:38:06Z\", \"kind\": \"typed\", \"words\": \"And there can be more than one greatbole on each map, or (rarely) none at all\", \"subjects\": [\"biome_greentide\"], \"about\": \"a map may have more than one Greatbole, or rarely none\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Zoomed all the way out, the map shows the canopy as a green cover with open patches. The Greatbole must show there as \"a TRULY massive canopy\" that reaches far beyond its trunk, and each patch of canopy may take the color of the largest plant below it. The shade under it is one vast region, never a grid of round shade spots (2026-12-06 and 2026-12-25). [HISWORDS:3852]",
+   "sources": {
+    "HISWORDS:3852": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T150923Z-a763\", \"at\": \"2026-12-25T15:09:23Z\", \"kind\": \"typed\", \"words\": \"[Image #8] I zoomed all the way out. This is so cool! I love the green canopy display with open patches shown. We should have this feature on all maps to show the really big vegetation, even when it's sparse. BUT, the Greatbole is missing! There should be a TRULY massive canopy over the Greatbole region extending FAR beyond it's trunkwood. That was the original motivation for this view actually. And we likely want to make the different canopy \\\"cells\\\" you drew colored by the actual species growing beneath them (the largest one present).\", \"subjects\": [\"biome_greentide\", \"art_and_look\", \"biomes_overview\"], \"about\": \"the canopy view is loved; every map gets it, Greatbole massive\"}"
      ]
     }
    }

@@ -5,18 +5,25 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Where rivers come to die and nothing ever leaves: salt, ash and fallout pile up forever. The land is the monster, and the creatures are its victims." [DESIGN:38-39]
+- The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1073]
+- Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2491]
 - Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]
-- The poison of the land is radiation and pollution together. [WORDS:8]
+- The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]
+- The kroffa and the frethik are our own animals and not Star Wars ones: "Never was." (2026-10-09) [HISWORDS:1590]
+- The poison of the land is radiation and pollution together, and it rides mostly on the pollution of the Biotech expansion. [WORDS:8] [HISWORDS:1325]
+- The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]
 - No rain and no snow fall here. [WORDS:10]
 - The wind of the Wastes is the wind of the planet: it blows toward the point under the sun on average, with gusts, and storms that turn it for a time. `the_world.md`, "The wind", has the rule. [OWNER:13391]
 - The Middenshell is a colossus with a hardened shell of waste, scavenged debris and bezoars, twenty cells wide. [WORDS:9] [WORDS:27]
 - The gripper is a beast that steals: it is always carrying something. [WORDS:25]
 - A warcasket is a primitive tank round a person. Junker society makes two kinds of wearer: passive scavengers, sealed in against their will when they fall on hard times, usually for good; and elite hostiles, who are celebrated and a little mad. [WORDS:24] [WORDS:30]
+- A warcasket can serve in place of a space suit and for going into the ocean, "but very slow, bulky, prone to failure under compound threats" (2026-09-28). [HISWORDS:1329]
 - A throat cask gives off terrible radiation without end. It is dangerous to be near even in a sealed chamber, and the ship malfunctions again and again while one is aboard. [WORDS:31]
+- A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1599]
 - The brine creature, the Isi Isi, is an alien thing: a strange rubbery disc with a few thin, disturbing limbs of unknown purpose and strange patterns on its skin. [WORDS:32]
-- A contract to carry waste ends with its stated term. [WORDS:34]
+- A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]
 - A giant passes through, as one should in every biome: "It's Star Wars." [WORDS:12]
-- Deep drift may bury loose items, corpses and wrecks; it never buries a stockpile, a building or a living person. [WORDS:35]
+- Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]
 - PROPOSED (the design of 2026-11-18): the Wastes is where the planet drains to and nothing drains from: basins where dying rivers dry to salt and brine, the dark shoulder where soot falls and is never washed away, and the poisons of the old war. It is one biome in three forms by where it lies: warm salt-white basins, the margin, and the cold dark scour. The land is the only danger, and a crew can sleep without a watch while the ground goes on killing it. [DESIGN:32-36] [DESIGN:41-43] [DESIGN:52-54]
 
 ## What a crew takes away
@@ -51,3 +58,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | WORDS | `/home/mandrake/hansolo/concepts/Wastes/WORDS.md` |
 | WASTESANSWERS | `/home/mandrake/hansolo/concepts/Wastes/ANSWERS.md` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

@@ -14,6 +14,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The first lift-off feels like shock and exposure. The clan wanted a quiet heist; it got Hutt rage, Imperial suspicion, and wonder at something so old and majestic working again. Then the Narrator speaks, and it grows stranger. [CARDS:270]
 - The theft earns the wrath of the Hutts, who owned the ship, and the notice of the Empire, which did not. [CARDS:270]
 - The yard is not gone after the launch. It holds more than the clan can carry, and the clan can come back to raid it, which angers the Hutts again. [OWNER:13341]
+- The Hutt town beside the yard, Zeddo's Toll, lets the clan in all the same, for two reasons: the clan owes the lord the price of the ship, and everyone's coin is good at the gate (his cards of 2026-12-22). [HISWORDS:3518]
 - The second launch comes after real repair, by the player's own choice, likely after a probe comes looking. It feels weighty and a little exciting: the clan knows that it is now on the run. [CARDS:271]
 
 Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.md`, "Was the first launch meant"): the launch in the first hours is what the player does, and the shock is what the Jawa feel. Whether the clan planned to fly the ship before it broke in is left unsaid.
@@ -84,6 +85,7 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 - A mind of its own can run the tower. It keeps the next part for Archon ready, for a fitting that would no longer matter, and Archon does not care. [SAID:1359]
 - The Helix study the Contagion in it, try to make the slime hardier, and call the programme the Overdrive. [ARCS:91-95]
 - It has no guards. The clock is the danger. [OWNER:13386]
+- The crew can take one of the first Helix, who sleep on the sealed bottom floor of the tower, out alive (his cards of 2026-12-24). The Jawa do not keep a guest for long, so it ends with where the crew brings that Helix, and there are several ends: "All of these options are possible." The lacquered cloak from the Warscar hides the Helix on the way out. [HISWORDS:3773]
 - The key of the War Lab, which older words call the command codes, lies in it, on an isolated system that the Cathedral never held. The crew "must confront the military-mind that remains there with the access key" (his words of 2026-12-26, in place of the older machine that does not care who holds them). It judges them, and a truth, a lie or a claim of rank can each win. [ARCS:96-98] [LAB:34] [LAB:68]
 - The great magnetic engine is won here, and the engine is the ship's mast: "They are the same." So there is one mast for the ship, and it is won in this tower. What the engine does is in `biome_the_forge.md`. [GANSWERS:5-6] [GWORDS:5]
 - The miner's report is an old record in its computer core and nothing more. Nothing in the tower still mines. [SAID:1357]
@@ -147,3 +149,4 @@ Picked by the Conductor, 2026-12-23, not a ruling of the user (`OPEN_CONFLICTS.m
 | EGGS | `design/Jawa/worldbuilding/biomes/webwork_egg_blackmarket_2026-09-24.md` |
 | CONCEAL | `design/Jawa/cathedral_concealment_arc_spec.md` |
 | WORM | `/home/mandrake/hansolo/concepts/CampaignQuests/DIGEST_Worm.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

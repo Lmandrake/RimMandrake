@@ -15,6 +15,28 @@
    }
   },
   {
+   "statement": "The map uses the features that the game already has (caves, junkyards, ruins, rich ground), turned up (2026-09-20). [HISWORDS:1073]",
+   "sources": {
+    "HISWORDS:1073": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:382.1\", \"at\": \"2026-09-20T20:00:00Z\", \"kind\": \"concept\", \"words\": \"use what already exists, turned up\", \"subjects\": [\"biome_wastes\", \"the_world\"], \"about\": \"the thin Wastes map uses existing terrain features, turned up\", \"context\": \"The option he chose for the thin map of the Wastes: caves, junkyards, ruins, rich ground.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Daily life here is the work of keeping one refuge that people can live in (his card of 2026-11-10). [HISWORDS:2491]",
+   "sources": {
+    "HISWORDS:2491": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:232.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Keeping a habitable refuge leads...\", \"subjects\": [\"biome_wastes\"], \"about\": \"in the Wastes, keeping a habitable refuge leads daily life\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its life is ugly, warty life that was already tough enough to live on waste: creatures that ate the waste of other beings and survived extreme places. [WORDS:7]",
    "sources": {
     "WORDS:7": {
@@ -26,12 +48,51 @@
    }
   },
   {
-   "statement": "The poison of the land is radiation and pollution together. [WORDS:8]",
+   "statement": "The radmoss is a very realistic plant in vivid, odd, glowing colours (2026-10-16). [HISWORDS:1799]",
+   "sources": {
+    "HISWORDS:1799": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Wastes/WORDS:33.1\", \"at\": \"2026-10-16T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Make new ultra realistic version with vivid odd luminescent coloration.\", \"subjects\": [\"biome_wastes\", \"art_and_look\"], \"about\": \"very realistic, in vivid odd glowing colors\", \"context\": \"Said of the plant dosimeter lawn, which he renames radmoss in the same line.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The kroffa and the frethik are our own animals and not Star Wars ones: \"Never was.\" (2026-10-09) [HISWORDS:1590]",
+   "sources": {
+    "HISWORDS:1590": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Wastes/WORDS:29.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"RimMandrake tier, NOT Star Wars. Never was.\", \"subjects\": [\"biome_wastes\", \"creatures\"], \"about\": \"the kroffa was never a Star Wars creature\", \"context\": \"Said of the kroffa of the Wastes.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The poison of the land is radiation and pollution together, and it rides mostly on the pollution of the Biotech expansion. [WORDS:8] [HISWORDS:1325]",
    "sources": {
     "WORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
      "text": [
       "- 2026-09-28, on the poison (design): \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\""
+     ]
+    },
+    "HISWORDS:1325": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Wastes/WORDS:8.0\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"radiation AND pollution, ridden mostly on the Biotech pollution mechanism\", \"subjects\": [\"biome_wastes\"], \"about\": \"the Wastes' poison is radiation and pollution, on the Biotech mechanism\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The look of the land tells safer ground from worse, roughly but reliably, and a closer look refines the choice of route and time. It uses the landscape and the inspection tools that the game has, with no new screens (2026-11-10). [HISWORDS:2493]",
+   "sources": {
+    "HISWORDS:2493": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:384.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Uses landscape and existing inspection tools, not new UI; actual visual cues still need comparison scenes.\", \"subjects\": [\"biome_wastes\"], \"about\": \"Wastes danger is read from landscape and inspection, no new UI\", \"context\": \"How well dangerous ground in the Wastes can be judged.\"}"
      ]
     }
    }
@@ -104,12 +165,34 @@
    }
   },
   {
+   "statement": "A warcasket can serve in place of a space suit and for going into the ocean, \"but very slow, bulky, prone to failure under compound threats\" (2026-09-28). [HISWORDS:1329]",
+   "sources": {
+    "HISWORDS:1329": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:359.1\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"an alternative to space suits and ocean access, but very slow, bulky, prone to failure under compound threats\", \"subjects\": [\"technology_and_arms\", \"biome_wastes\"], \"about\": \"warcaskets: alternative to space suits, but slow, bulky, prone to failure\", \"context\": \"The warcasket suit.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A throat cask gives off terrible radiation without end. It is dangerous to be near even in a sealed chamber, and the ship malfunctions again and again while one is aboard. [WORDS:31]",
    "sources": {
     "WORDS:31": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
      "text": [
       "- 2026-10-09, on the throat cask, campaign (THROAT_CASK_ITEM_1): \"constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A throat cask is a heavy thing that is hauled, and it bursts if its carrier is hurt or if it burns (his answer of 2026-10-09). [HISWORDS:1599]",
+   "sources": {
+    "HISWORDS:1599": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/THROAT_CASK_ITEM_1.md:3.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"(1) and constantly emitting terrible radiation. Extremely dangerous to be near, even with a specially sealed chamber. Ship malfunctions while it's onboard repeatedly. Feels like it's slowly causing armaggeddon just having it nearby.\", \"subjects\": [\"the_road_to_the_war_lab\", \"biome_the_chill\", \"the_ship\", \"biome_wastes\"], \"about\": \"The throat cask gives off terrible radiation and harms the ship\", \"context\": \"His answer by card on the throat cask as an item: he chose option 1, a heavy thing that is hauled and bursts if its carrier is hurt or it burns.\"}"
      ]
     }
    }
@@ -126,12 +209,18 @@
    }
   },
   {
-   "statement": "A contract to carry waste ends with its stated term. [WORDS:34]",
+   "statement": "A contract to carry waste ends with its stated term. If the waste is handled badly later it still pollutes, but nobody can be held to the contract any more. [WORDS:34] [HISWORDS:2492]",
    "sources": {
     "WORDS:34": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
      "text": [
       "- 2026-11-11 (card, same item as above), on the waste contract, he picked: \"The contract ends with its stated term\""
+     ]
+    },
+    "HISWORDS:2492": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Wastes/rewrite_choices.md:383.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The contract ends with its stated term. Later mishandling still has physical pollution consequences, but continuing contractual liability ends at that term.\", \"subjects\": [\"biome_wastes\", \"trade_fuel_and_water\"], \"about\": \"a waste contract's liability ends at its stated term\"}"
      ]
     }
    }
@@ -148,12 +237,18 @@
    }
   },
   {
-   "statement": "Deep drift may bury loose items, corpses and wrecks; it never buries a stockpile, a building or a living person. [WORDS:35]",
+   "statement": "Deep drift may bury loose items, corpses and wrecks; it never buries a building or a living person. Goods that the crew leaves in the open are buried too (his card of 2026-12-23). [WORDS:35] [HISWORDS:3565]",
    "sources": {
     "WORDS:35": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
      "text": [
       "- 2026-12-19 1:43 AM PST (card, concept MovingDunes), what deep drift may bury, he picked: \"Plus corpses and wrecks\" (wild items, corpses and wrecks; never stockpiles, buildings or living pawns)"
+     ]
+    },
+    "HISWORDS:3565": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013hiJk7cN8LWT1NmSJ5tvRE#3\", \"at\": \"2026-12-23T19:13:58Z\", \"kind\": \"card\", \"words\": \"Yes, and you can dig them up\", \"subjects\": [\"biome_wastes\", \"weather_and_moving_sand\"], \"about\": \"Wastes: ash storms bury your crew's goods; dig them up\", \"question\": \"WASTES. In this poisoned land, ash storms bury loose things, the dead and old wrecks, and uncover others. Do they also bury goods that your own crew left in the open?\", \"picked\": [[\"Yes, and you can dig them up\", \"Why: one rule for everything. Buys: a reason to build a roof, and a hunt after each storm. Costs: digging chores, and a player may think goods vanished.\"]], \"options\": [[\"No, never yours (Recommended)\", \"Why: losing your own goods to weather feels like theft by the game. Buys: a storm that only brings finds. Costs: less danger in leaving things outside. Recommended: the storm stays exciting, not annoying.\"], [\"Yes, and you can dig them up\", \"Why: one rule for everything. Buys: a reason to build a roof, and a hunt after each storm. Costs: digging chores, and a player may think goods vanished.\"]]}"
      ]
     }
    }

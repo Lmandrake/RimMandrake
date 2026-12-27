@@ -39,6 +39,28 @@
    }
   },
   {
+   "statement": "A person outside is at risk from the cold: \"Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type)\" (his words of 2026-09-27). [HISWORDS:1313]",
+   "sources": {
+    "HISWORDS:1313": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/CHILL_HEATED_SUIT_1.md:5.w1\", \"at\": \"2026-09-27T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Definitely hypothermia risk with wearable heaters to keep you alive (that's the appropriate suit type).\", \"subjects\": [\"biome_the_chill\", \"faces_hair_and_clothes\"], \"about\": \"hypothermia risk, with wearable heaters to keep you alive\", \"context\": \"He was speaking of the suits for the Chill.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The hot ship makes the propane round it boil and bubble \"simply by being normal temperature\", and the ship carries \"a MASSIVE cooling load\" down there, \"requiring extensive ship heating\" (his words of 2026-09-27). [HISWORDS:1314]",
+   "sources": {
+    "HISWORDS:1314": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/CHILL_THERMAL_ENGINE_1.md:5.w1\", \"at\": \"2026-09-27T20:00:00Z\", \"kind\": \"concept\", \"words\": \"There should be bubbling animations surrounding the hot ship boiling the propane simply by being normal temperature. There should be a MASSIVE cooling load on the ship down there requiring extensive ship heating.\", \"subjects\": [\"biome_the_chill\", \"the_ship\", \"art_and_look\"], \"about\": \"the hot ship boils the propane and needs massive heating\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The garden is beautiful so that the player truly feels the choice, later, to blow it up or not in order to reach the ancient war lab. [DESIGN:71-72]",
    "sources": {
     "DESIGN:71-72": {
@@ -104,6 +126,17 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Life of the Chill and any other hydrocarbon biome is not food for colonists or day-side animals (no catch, flesh, jelly, bead or corpse is eaten, cooked or digested); hydrocarbon life eats only hydrocarbon life."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\": no living thing of the Chill bursts (his words of 2026-10-18). [HISWORDS:1927]",
+   "sources": {
+    "HISWORDS:1927": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/tree_burst_design_2026-10-17.md:251.1\", \"at\": \"2026-10-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"NO HYDROCARBON LIFE FEATURES THE BURSTING MECHANISMS\", \"subjects\": [\"biome_the_chill\"], \"about\": \"no hydrocarbon life has the bursting mechanisms\", \"context\": \"The Thalquith, a plant that grew fast and burst; it was moved to the seabed of the Chill.\"}"
      ]
     }
    }
@@ -230,6 +263,17 @@
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Off, the Chill:** cryoponics vat and floor bed; the euphoric drug from tarspool (the plant only gives fuel); aurora surge power, the collector mast and the electrojet tap."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ulkhoss is dropped: \"Drop the ulkhoss, don't need it.\" (his words of 2026-10-06). [HISWORDS:1532]",
+   "sources": {
+    "HISWORDS:1532": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791293097782089398:ownerSaid\", \"at\": \"2026-10-06T13:24:57Z\", \"kind\": \"ledger\", \"words\": \"Drop the ulkhoss, don't need it.\", \"subjects\": [\"biome_the_chill\", \"creatures\"], \"about\": \"the ulkhoss is dropped\", \"context\": \"The ticket is about the hydrocarbon tentacled creature of the propane lake.\", \"ticket\": \"PROPANE_LAKE_HYDROCARBON_TENTACLER_1\"}"
      ]
     }
    }

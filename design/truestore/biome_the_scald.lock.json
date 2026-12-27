@@ -15,6 +15,17 @@
    }
   },
   {
+   "statement": "The Scald is freshwater, and \"the rivers flow OUT of the Scald\" (2026-09-12). Five rivers leave it (2026-12-01). [HISWORDS:849]",
+   "sources": {
+    "HISWORDS:849": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/RM_liquid_types_mod.md:260.w1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Freshwater, and for the love of god, the rivers flow OUT of the Scald... and you know this!\", \"subjects\": [\"biome_the_scald\", \"trade_fuel_and_water\", \"the_world\"], \"about\": \"the Scald is freshwater, and the rivers flow out of it\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "It is a place of roiling wonder: a thriving world inside the heat. The life that flourishes in its depths is the reason to go down, worth wonder and understanding beyond what can be taken. [DESIGN:39-40] [DESIGN:44-45]",
    "sources": {
     "DESIGN:39-40": {
@@ -70,6 +81,17 @@
    }
   },
   {
+   "statement": "The harm comes from the heat of the water, not from the map: water that hot scalds in the same way on any map. The Scald is no exception; it is only the place where such water is common (2026-11-21). [HISWORDS:2825]",
+   "sources": {
+    "HISWORDS:2825": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Gc3BU1eEi8HJYX4cSR2bo8#3\", \"at\": \"2026-11-21T22:35:31Z\", \"kind\": \"card\", \"words\": \"Physics: hot water scalds anywhere (Recommended)\", \"subjects\": [\"biome_the_scald\", \"the_world\"], \"about\": \"hot water scalds anywhere; the Scald is no exception\", \"question\": \"The Scald is the hot-spring biome. Today it is our one written heat exception: it keeps its own steam clock, and its water harms faster than its steam. Every other biome uses one sun-heat rule. Under 'conditions, never the place', is the Scald's hot water still an exception?\", \"picked\": [[\"Physics: hot water scalds anywhere (Recommended)\", \"Why: the harm comes from the water's heat, not the map. Any water that hot, on any map, harms the same way; the Scald is simply where it is common. Buys a rule with no exception. Costs a rewrite of the Scald's clock at its next version. Recommended: it removes the last named exception.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its steam comes from volcanic heat under the sea: vents on the floor, and geysers along the beach. `geysers_and_vents.md` has the rule. [DESIGN:39-40] [DESIGN:111-112]",
    "sources": {
     "DESIGN:39-40": {
@@ -101,6 +123,28 @@
    }
   },
   {
+   "statement": "The water shows its depth by its motion: \"margin is calm, shallow has a bit of agitation, and deep has constant agitation\" (2026-09-25). [HISWORDS:1201]",
+   "sources": {
+    "HISWORDS:1201": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T19:16:03Z@36:ownerSaid\", \"at\": \"2026-09-25T19:16:03Z\", \"kind\": \"ledger\", \"words\": \"What do you want me to say about (2)? Yes, they look a bit odd. Are you saying you can fix that? If so yes, you should to better match the sprite that's generating it. There is a difference in the margin vs shallow, though it's faint. Anything else we could do to make the boiling Scald water look a little more... boiling? Perhaps some rippling animation from bubles emerging from the surface? I notice that when people walk through the water they emit little ripples of disturbance, so perhaps we could just trigger those all over with a little bubble animation? Or just the disturbances themselves would be welcome to show how agitated the water is. That could be used to distinguish margin vs shallow vs deep as well: margin is calm, shallow has a bit of agitation, and deep has constant agitation.\", \"subjects\": [\"biome_the_scald\", \"art_and_look\"], \"about\": \"Scald water ripples: calm margin, some in shallows, constant in deep\", \"ticket\": \"SCALD_WATER_AGITATION_FLECKS_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Only the surface map, the beach, has the steam lock and the weather of the Scald. The sea floor has neither (2026-10-23). [HISWORDS:2157]",
+   "sources": {
+    "HISWORDS:2157": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792751486266773249:byCard\", \"at\": \"2026-10-23T10:31:26Z\", \"kind\": \"ledger\", \"words\": \"Which Scald map carries the steam lock and Scald weather? → Surface map only\", \"subjects\": [\"biome_the_scald\", \"weather_and_moving_sand\"], \"about\": \"only the Scald's surface map has the steam lock and the Scald's weather\", \"ticket\": \"SCALD_MECHANICS_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The floor is dark; what is seen there is seen by light. [DESIGN:57-58]",
    "sources": {
     "DESIGN:57-58": {
@@ -113,12 +157,67 @@
    }
   },
   {
+   "statement": "A crashed ancient Rakatan vessel, crusted in minerals, may lie on a sea floor \"with a few goodies still left\". Dormant droids lie \"just on the sea floor, NOT in the ship\" (2026-09-25). [HISWORDS:1222]",
+   "sources": {
+    "HISWORDS:1222": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T22:41:50Z@50:ownerSaid\", \"at\": \"2026-09-25T22:41:50Z\", \"kind\": \"ledger\", \"words\": \"The dormant droids are a great idea, but it's just on the sea floor, NOT in the ship.\", \"subjects\": [\"droids\", \"biome_the_scald\"], \"about\": \"dormant droids lie on the sea floor, not in the ship\", \"context\": \"The ticket is the dive maps of the seas.\", \"ticket\": \"SEA_DIVE_MAPS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The floor \"should not be barren\": many strange little underwater \"plants\" grow there, such as strings and filaments of bacteria, sponges and soft corals, \"all with alien twists\" (2026-09-26). Nothing in the Scald is cold. [HISWORDS:1253]",
+   "sources": {
+    "HISWORDS:1253": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/the_scald_underwater_flora_pass_2026-09-27.md:3.w1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Give it a density, and we need a design pass to add a bunch of strange little underwater 'plants' like strings and filaments of bacterial colonies, sponges, soft corals, all with alien twists. It should not be barren.\", \"subjects\": [\"biome_the_scald\"], \"about\": \"strange little underwater plants with alien twists fill the Scald\", \"context\": \"He was speaking of the bottom of the Scald.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its creatures have his names: the bottom walkers are the Mighty Vu'uul, the glowing swirl is Ullium, the guardians are Askirath, and the scalding swarm is Feen. [WORDS:43]",
    "sources": {
     "WORDS:43": {
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
      "text": [
       "- 2026-09-25 23:34Z (ledger, SEA_DIVE_MAPS_BUILD_1): \"bottom walkers: The Mighty Vu'uul. The glowing swirl: Ullium. The guardians: Askirath. The scalding swarm: Feen.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The sandos belongs to the Twilight Sea, not to the Scald (2026-10-05). [HISWORDS:1526]",
+   "sources": {
+    "HISWORDS:1526": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TheScald_design.md:487.w1\", \"at\": \"2026-10-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Move this to the Twilight Sea, it does not belong in the Scald\", \"subjects\": [\"creatures\", \"biome_twilight_sea\", \"biome_the_scald\"], \"about\": \"the sandos belongs in the Twilight Sea, not the Scald\", \"context\": \"He was speaking of the sandos.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A walker comes up at the deep-water edge of the beach, stays for a while, and leaves unless somebody harasses it (2026-11-01). [HISWORDS:2330]",
+   "sources": {
+    "HISWORDS:2330": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793549802587369082:byCard\", \"at\": \"2026-11-01T16:16:42Z\", \"kind\": \"ledger\", \"words\": \"Walker surfacing event: keep as beach sighting plus the pawn appears at the deep-water edge for a while, leaves unless harassed\", \"subjects\": [\"biome_the_scald\", \"creatures\"], \"about\": \"The Scald walker surfaces at the deep-water edge, then leaves unless harassed\", \"ticket\": \"SCALD_WALKER_BUILD_PAWN_AT_DEEP_EDGE\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The creatures of the Scald are immune to its burning water (2026-09-25). [HISWORDS:1209]",
+   "sources": {
+    "HISWORDS:1209": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/scald_steam_and_hazards_spec.md:12.w1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Everything appears to be burning. Is that the boiling water? Likely should make its own creatures immune to that. Do we already have the water's dangerous nature (and the protections available to the player) wired in?\", \"subjects\": [\"biome_the_scald\", \"creatures\"], \"about\": \"Scald water burns all; its own creatures should be immune\"}"
      ]
     }
    }
@@ -235,6 +334,17 @@
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/ANSWERS.md",
      "text": [
       "2. HOW THE CREW BREATHES ON THE SEA FLOORS (card, Dec 23 2026, about 11:18 AM PST). Picked: \"A sealed suit gives air\": in a sealed suit with helmet you breathe freely; without one you drown in minutes; species that breathe water need none; no second gauge. All four floors."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Against the heat of the Scald these protect: a boil-suit, which comes from industrial research, the advanced kinds of vacsuit, and the Royal Rind from the fruit of the great Bole (2026-09-25). [HISWORDS:1198]",
+   "sources": {
+    "HISWORDS:1198": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-25T17:32:00Z@33:ownerSaid\", \"at\": \"2026-09-25T17:32:00Z\", \"kind\": \"ledger\", \"words\": \"Industrial research for a boil-suit, but advanced vacsuit-types should be able to handle it too. And then there's the Royal Rind from the fruit of the great Bole.\", \"subjects\": [\"biome_the_scald\", \"technology_and_arms\", \"faces_hair_and_clothes\"], \"about\": \"a boil-suit, advanced vacsuits or the Royal Rind protect in the Scald\", \"ticket\": \"SCALD_STEAM_WEATHER_DESIGN_1\"}"
      ]
     }
    }

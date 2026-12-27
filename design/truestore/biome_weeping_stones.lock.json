@@ -35,6 +35,28 @@
    }
   },
   {
+   "statement": "The one tree here, the rockfinger, is scarce, very scraggly and hardy, and it throws long, terrible shadows from the rims of tall rocks (2026-09-24). [HISWORDS:1164]",
+   "sources": {
+    "HISWORDS:1164": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:15.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes scarce but rename to Rimclaw due to its tendency to cast long terrible shadows from the rims of tall rocks. Make it look very scraggly and hardy.\", \"subjects\": [\"biome_weeping_stones\", \"art_and_look\"], \"about\": \"a scarce, scraggly tree casts long terrible shadows from rock rims\", \"context\": \"He was speaking of the tree of the Weeping Stones; he then changed its name to Rockfinger.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A village of moisture farmers who seek peace lives on the green around the pools, with its hunters and without a wall: hunter and hunted eat side by side. A crew can fly a runaway out, or lure one off the green for a hunter (his card of 2026-12-24). [HISWORDS:3769]",
+   "sources": {
+    "HISWORDS:3769": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#2\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes the first option and it should be the moisture farmers seeking peace.\", \"subjects\": [\"biome_weeping_stones\", \"factions\"], \"about\": \"a village lives on the Weeping Stones green: moisture farmers seeking peace\", \"question\": \"In the Weeping Stones, animals at a pool attack anyone who strikes a blow on the green ground around it. A runaway is safe there, and a hunter can only wait outside. You once turned down these pools as a place for peace talks; this has no talks. May people live on the green because of that rule?\", \"options\": [[\"Yes, a village and its hunters (Recommended)\", \"Why: a law of nature becomes a town. Buys: a village with no wall, where hunter and hunted eat side by side. You can fly a runaway out, or lure one off the green for a hunter. Costs: the pools get busier. My pick: no other land could hold this place.\"], [\"People only pass through\", \"Why: the pools stay mostly wild. You meet people fetching water, some of them hunted. Costs: no village, and less reason to come back.\"], [\"Animals only\", \"Why: one quiet place in a loud world. Buys: stillness, and nothing to build. Costs: the best use of that rule goes unseen.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Anyone who fights near the water, raiders who attack the crew included, is punished by the animals. A crew that does not fight back is fought for. [WORDS:8]",
    "sources": {
     "WORDS:8": {
@@ -57,6 +79,28 @@
    }
   },
   {
+   "statement": "The loomu sits in the water and sings out what it hears, with very strange sounds (his words, no date). [HISWORDS:147]",
+   "sources": {
+    "HISWORDS:147": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:357.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"it sits in the water and sings out what it hears. Should have very strange sound work.\", \"subjects\": [\"creatures\", \"biome_weeping_stones\", \"sound\"], \"about\": \"the loomu sits in water and sings out what it hears\", \"context\": \"The loomu of the Weeping Stones, on the art sheet.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The moisture farmers here specialise in raising these fish and beasts (2026-09-24). [HISWORDS:1190]",
+   "sources": {
+    "HISWORDS:1190": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/WEEPING_STONES_FISH_HUSBANDRY_1.md:3.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"love it. Moisture farmers specializing in fish. Ripe possibilities for rimcuisine stuff too. Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you really wonder if we should be eating.\", \"subjects\": [\"biome_weeping_stones\", \"trade_fuel_and_water\", \"creatures\", \"factions\"], \"about\": \"moisture farmers who raise nasty, active fish and alien beasts\", \"context\": \"He was speaking of an idea for fish farming in the Weeping Stones.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Whether a net catches a creature depends on how fast the creature is. [WORDS:10]",
    "sources": {
     "WORDS:10": {
@@ -74,6 +118,39 @@
      "file": "/home/mandrake/hansolo/concepts/WeepingStones/WORDS.md",
      "text": [
       "- 2026-10-02 20:13Z, on the condenser crab (ledger, WEEPINGSTONES_SCORING_SITTING_1): \"I love (1). Optional quest from Hutts to capture it for the Arena (sad), or work with Moisture Farmers to keep it free by foiling fellow hunters (Blackstar hunting it for fame).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The crab is as big as a whole canyon: \"a whole canyon filling crab\" (2026-09-24). [HISWORDS:1177]",
+   "sources": {
+    "HISWORDS:1177": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:345.1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Summit crab should be adapted into the weeping stones as a whole canyon filling crab\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the summit crab becomes a canyon-filling crab of the Weeping Stones\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the walking oasis passes, it leaves only buildings and built floors as they are (2026-11-10). [HISWORDS:2495]",
+   "sources": {
+    "HISWORDS:2495": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:279.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Buildings and built floors only\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the walking oasis spares only buildings and built floors\", \"context\": \"What the walking oasis of the Weeping Stones leaves untouched.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "If a crew keeps the crab, a usable exit and the promised access to water fulfil the promise to it (2026-11-10). [HISWORDS:2496]",
+   "sources": {
+    "HISWORDS:2496": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/WeepingStones/rewrite_choices.md:280.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"A usable exit and the promised access to water fulfil the promise\", \"subjects\": [\"biome_weeping_stones\", \"creatures\"], \"about\": \"the sheltering crab must leave a usable exit and water\", \"context\": \"When the giant crab's protection at the Weeping Stones becomes captivity.\"}"
      ]
     }
    }
@@ -188,6 +265,17 @@
      "text": [
       "- **Stays:** the stocked pool pen (he left \"the whole pen\" unticked); the vhorrin and its cull; pen controls, readout and rings; the Imperial metering station (an idea).",
       "- **Stays, with no tick on the other two questions:** guiding the crab or selling its next stop; catching it alive for the Hutts; guarding it from hunters; the walking pool; pool dishes; dewsilk; dewgourd; guilt for eating loomu, huldu and ivvol."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The dewgourd is a large gourd like a melon: it takes a long time to grow, then it gives a lot of food and keeps for a long time (2026-09-24). [HISWORDS:1162]",
+   "sources": {
+    "HISWORDS:1162": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/weeping_stones_flora_roster_2026-09-24.md:10.w1\", \"at\": \"2026-09-24T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Yes and it should be a large melon like gourd that takes a long time to grow but is then worth a lot of food and keeps for a long time.\", \"subjects\": [\"biome_weeping_stones\", \"trade_fuel_and_water\"], \"about\": \"the dewgourd grows slowly, feeds many and keeps long\", \"context\": \"He was speaking of the farmed crop of the Weeping Stones, now named dewgourd.\"}"
      ]
     }
    }

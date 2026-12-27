@@ -2,20 +2,22 @@
 
 Each case gives both sides with their sources, and the pick that the Truestore pages use until the user rules. A pick is never the user's ruling. When he rules, the case leaves this file and the page states the ruling.
 
-The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks. The user may overrule every pick. Five of the cases are put to him as question cards in `TRUESTORE_CARDS.md`.
+The cases stand in rank: those that change what a player sees come first. The Conductor took three picks as delegated decisions on 2026-12-23. The comb of 2026-12-24 added four cases with its own picks, and the run that recorded his words on 2026-12-26 added five, each with its question for him. The user may overrule every pick. The cases marked "card" are put to him as question cards in `TRUESTORE_CARDS.md`.
 
 | rank | case | what a player sees | state |
 |---|---|---|---|
-| 1 | Does the ship land at a town | every visit to a settlement | picked by the comb, 2026-12-24; card |
-| 2 | Is a droid's skill in a module or in a hand | what droid loot is and what a wipe leaves | picked by the comb, 2026-12-24; card |
-| 3 | How many live aboard | the size of the crew | picked by the Conductor, 2026-12-23; card |
-| 4 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
-| 5 | How fast the burnt grass grows back | the look of the Pyrelands after a burn | picked by the comb, 2026-12-24; card |
-| 6 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
-| 7 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
-| 8 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
-| 9 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | picked by the run that carried in his ruling on the voices, 2026-12-24 |
-| 10 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
+| 1 | Is a droid's skill in a module or in a hand | what droid loot is and what a wipe leaves | picked by the comb, 2026-12-24; card |
+| 2 | Was the first launch meant | the first lines of the story | picked by the Conductor, 2026-12-23; card |
+| 3 | Do the ship's guns spoil the drive inside the Rot's giant | whether the greatest prize of the Rot survives the easy way | picked by the run that recorded his words, 2026-12-26 |
+| 4 | Does a haboob drop its sand behind a wall | whether a wall keeps a yard clear | picked by the run that recorded his words, 2026-12-26 |
+| 5 | Do old guard machines stand in the tower of the Forge | the climb, and the way out with the rescued Helix | picked by the run that recorded his words, 2026-12-26 |
+| 6 | Do the war machines of the Rakata have legs | the look of the Warscar and of the opened walls | picked by the run that recorded his words, 2026-12-26 |
+| 7 | Does a crew that puts out the tribes' fire break the truce | a fight or a peace in the Pyrelands | picked by the run that recorded his words, 2026-12-26 |
+| 8 | The start site | nothing (the player chooses the landing) | picked by the Conductor, 2026-12-23 |
+| 9 | How many Free Droid enclaves | a count on the world map | picked by the comb, 2026-12-24 |
+| 10 | Can the planet revolt | one of the ways to win | picked by the run that merged the towers, 2026-12-24 |
+| 11 | How far the Shrine is built before a god speaks for himself | when the first god's own voice is heard | he will negotiate it later (his card of 2026-12-26); the pick stands until then |
+| 12 | The species of the Director of the Helix | the face of one leader | picked by the run that filled the gaps of the design runs, 2026-12-24; with him as a question of the Factions build |
 
 A case that a later ruling of his plainly settles is not here: the page states the later ruling, and the old line is corrected where it stands. Those corrections are listed at the end.
 
@@ -32,32 +34,12 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** His card of 2026-12-20: "They were supposed to immediately launch the ship to steal it... There's supposed to be an alarm if they stay without launching the ship in a few hours that forces them to launch."
 - **Pick** (picked by the Conductor, 2026-12-23). Both hold, of different things. What the player does is ruled by the later card: the launch comes in the first hours, and an alarm forces it. What the Jawa feel is the earlier card: shock, exposure, wonder. The pages state the launch in the first hours as fact, and give the feeling of that launch from the card of 2026-10-10. Whether the clan planned to fly the ship before it broke in is left unsaid.
 
-## How many live aboard
-
-- **One side.** "Small crew (~3–8)" (`design/Jawa/reconciled_lore/01_campaign.md`, The loop, as it stood until 2026-12-23; the line now holds the pick).
-- **The other side.** "a hard active-clan cap (~5–7 aboard; overflow fosters out to outposts)" (`design/Jawa/reconciled_lore/05_the_clan.md`, The breeding colony, owner 2026-08-07).
-- **Settled by his card of 2026-12-24, 2:40 PM PST** (HanSolo `concepts/Droidworks/ANSWERS.md`): "No limit", a clan that grows as far as the ship can feed it. Both sides above are void. The start has six.
-
-## Does the ship land at a town
-
-- **One side.** His words of 2026-09-02: "The Jawa don't enter the settlements with their massive ship, they walk in from afar" (`/home/mandrake/hansolo/concepts/Factions/WORDS.md`, lines 83 to 84).
-- **The other side.** His words of 2026-10-02: "We need a way for gravship to land properly in settlement and not be seen as attacking. That remains to be proven." (`infrastructure/state/ledger/events/OWNER.jsonl`, line 169). His card of 2026-12-23 on trade has loader droids that carry goods to the ship and pipes that move liquids bought and sold (`/home/mandrake/hansolo/concepts/Bazaar/ANSWERS.md`, line 6), and both need the ship close.
-- **Why they conflict.** The later word is the newer one, but it asks for a proof and states no rule; the earlier word is a rule that he called great.
-- **A third reading**, found by the second comb: the Inhabited design has the ship land on another tile on the first visit and walk in, and land on the town's guest pad on a later visit (`/home/mandrake/hansolo/concepts/Inhabited/VISION.md`, "The town on the map").
-- **Pick** (picked by the comb, 2026-12-24). Both, of different distances. The ship sets down beside the town, outside its walls, and the town does not take the landing for an attack. The Jawa walk in through the gate. Loaders and pipes run from the town's edge to the ship. `factions.md` keeps "The clan does not fly its ship into a settlement".
-
 ## Is a droid's skill in a module or in a hand
 
 - **One side.** His words of 2026-11-28: "Droids receive skills and abilities through modules and augmentation via their limbs and actuators" (`/home/mandrake/hansolo/concepts/Droidworks/WORDS.md`, line 86). His card of 2026-12-23, 5:56 PM PST: "Many skills will be embodied in installed chips and plugins. Those remain" after a wipe (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T021029Z_owner_card_droid_wipe.md`, line 5).
 - **The other side.** His card of the same day, 7:57 PM PST: hands only, no skill chips, "because then there can be hands, actuators, and elaborate manipulators that explain WHY they have such high skill, not just a skill chip + a primitive hand" (`/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T042513Z_owner_card_droid_parts.md`, line 3).
 - **Why they conflict.** The later card ends the skill chip. It does not say what a "module" now is, and `droids.md` still says that modules are loot and that benches build modules.
 - **Pick** (picked by the comb, 2026-12-24). The later card rules. A module is a physical part: a hand, an actuator, a manipulator, a sensor. Chips hold mind only. A wipe leaves the skill of the fitted parts, since they are no part of the mind.
-
-## How fast the burnt grass grows back
-
-- **One side.** His words of 2026-09-14: "Let's make them fully grow within 1 day." (`infrastructure/state/ledger/events.jsonl`, line 8469).
-- **The other side.** "The grass grows back within about a week" (`/home/mandrake/hansolo/concepts/Pyrelands/VISION.md`, lines 5 to 6, written in December for the build that he walked). The old sheet says "regrowth in days" (`design/Jawa/worldbuilding/biomes/the_pyrelands.md`, line 77).
-- **Pick** (picked by the comb, 2026-12-24). About a week, as `biome_pyrelands.md` says: it is the newest text, and a burn that heals in one day leaves no black trail to see. His word of September was about a number in a test, not about the look.
 
 ## How many Free Droid enclaves
 
@@ -76,6 +58,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **One side.** His words of 2026-12-24, 9:59 PM PST: a god's own words come "only coming later when the Shrine is built to a high level of finess, investment, and refinement/technology (such as holo statues)" (`infrastructure/state/said/said.jsonl`, S20261225T055912Z-27f1). The words name no rung and no measure.
 - **The other side.** The Shrine has five rites, and each is a research step, not a measure of finish or investment (`/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md`, lines 16 to 22). The third is called the God-Speaker Array and the fifth The Gods Speak Back, so each name could be the moment. Holo statues are designed nowhere.
 - **Pick** (picked by the run that carried in his ruling on the voices, 2026-12-24). The fifth and last rite, The Gods Speak Back: it is the high end of the ladder and its name says it. The finish of the shrine room and the holo statues join it when they are designed. `nine_gods.md` marks the pick PROPOSED.
+- **His answer when he was asked** (card of 2026-12-26): "We will negotiate this with you later. There is much design work left on the shrine and gods."
 
 ## The species of the Director of the Helix
 
@@ -83,6 +66,41 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - **The other side.** The kit page of the Factions build gives the leader of the Helix as an Arkanian (`/home/mandrake/hansolo/concepts/Factions/kit/Helix.md`, lines 33 and 86). That page is a proposal.
 - In the game the Director's species is drawn by lot from the people of the faction, so neither side is built.
 - **Pick** (picked by the run that filled the gaps of the design runs, 2026-12-24). Kaminoan: it is the older authored text, and the other page is a proposal. The question is with him (question 15 of the Factions build).
+
+## Do the ship's guns spoil the drive inside the Rot's giant
+
+- **One side.** His words of 2026-10-02 on the drive of an older ship that lies inside the giant: "you can't use ship weapons on the giant without harming it, making the fight much harder." (`design/truestore/his_words/words.jsonl`, ledger:OWNER:1790963785567080878:ownerSaid).
+- **The other side.** His words of 2026-12-23, when he was told that two people with rifles kill the giant: "a mega giant should take ship level guns to kill." (`design/truestore/his_words/words.jsonl`, toolu_01KZVTvcfA4HA7sTnNiBJEMb#1).
+- **Pick** (picked by the run that recorded his words, 2026-12-26). Both hold. The ship's guns kill the giant and spoil the drive. A crew that wants the drive whole needs weapons of that strength that it carries by hand or sets on the ground, and that is the harder fight.
+- **The question for him.** Do the ship's guns kill the giant and spoil the drive, or is there no way to kill it that spoils the drive?
+
+## Does a haboob drop its sand behind a wall
+
+- **One side.** His card of 2026-12-21: ash leaves the sheltered side of a wall clear, "like sand", so that a wall keeps a yard clear (`design/truestore/his_words/words.jsonl`, toolu_01VDoTWQiYeYuVCQLYoQZfJr#3).
+- **The other side.** His words of 2026-12-26 on the haboob: things "get stuck in the vortices and lees, gathering in piles that way. The same way the sand should get "dropped" in the vortices and anywhere the wind is forced to bend." (`design/truestore/his_words/words.jsonl`, S20261226T182237Z-9fd7).
+- **Pick** (picked by the run that recorded his words, 2026-12-26). The later words rule for a haboob: it drops sand and loose things in the lee and at every bend of the wind. In ordinary wind the sheltered side stays clear, for sand and for ash.
+- **The question for him.** Does a wall stop protecting the yard behind it only in a haboob, or in every storm?
+
+## Do old guard machines stand in the tower of the Forge
+
+- **One side.** His card of 2026-12-24, 12:37 AM PST: "No guards, the clock is the danger" in the tower (`design/truestore/his_words/words.jsonl`, toolu_011iYBx27dmNnQFccrw6KzEZ#3).
+- **The other side.** His card of the same day, 3:41 PM PST: the lacquered cloak gets the rescued Helix past the old guard machines of the Spire, which see the forgery and shoot (`design/truestore/his_words/words.jsonl`, toolu_01JfcCL97VPgY6tSvSLRAtHN#3). The Spire is the same tower.
+- **Pick** (picked by the run that recorded his words, 2026-12-26). Both hold, of different things. Nothing fights the crew on the climb. The machines at the way out look only for the forged blood of the Helix, and they fire only at one of them.
+- **The question for him.** Do the old machines shoot at the rescued Helix alone, or at the crew too?
+
+## Do the war machines of the Rakata have legs
+
+- **One side.** His words of 2026-12-23: the machines that the Cathedral's mind made for the war "are both the old line items AND old mechanoids, warspiders, warwalkers, etc." (`design/truestore/his_words/words.jsonl`, concept:Warscar/WORDS:76.0).
+- **The other side.** His card of 2026-12-25 for the war machines that stand opened behind the walls: "Hovering slab and sphere", a body with no legs and no face (`design/truestore/his_words/words.jsonl`, toolu_013DN6hBZpncbNRbNXux4sBd#1).
+- **Pick** (picked by the run that recorded his words, 2026-12-26). Both kinds exist. The machines behind the walls are the hovering slabs; the dead mechanoids that lie in the Warscar are the walkers and spiders of the mechanoid kind.
+- **The question for him.** Do walkers and spiders still lie in the Warscar, or is every war machine there a hovering slab?
+
+## Does a crew that puts out the tribes' fire break the truce
+
+- **One side.** His words of 2026-09-02 on the desert tribes and their wall of fire: "If the players try to put out the fire they become hostile." (`design/truestore/his_words/words.jsonl`, concept:Factions/WORDS:139.w1).
+- **The other side.** His card of 2026-12-18: "Hostile, sacred truce", where a rite party in the Pyrelands fights only to defend its fruit (`design/truestore/his_words/words.jsonl`, concept:Pyrelands/WORDS:15.0).
+- **Pick** (picked by the run that recorded his words, 2026-12-26). Both hold. The truce covers a crew that leaves the fruit and the fire alone; a crew that puts out the tribes' own fire breaks it.
+- **The question for him.** Does a crew that puts out a fire that threatens its own home break the truce too?
 
 ## Corrected where they stood (settled by a later ruling; not open)
 
@@ -128,3 +146,7 @@ A case that a later ruling of his plainly settles is not here: the page states t
 - `the_road_to_the_war_lab.md`, `the_story.md`, `ways_to_win.md` and seven older design files said that Archon's bomb uncovers the War Lab, that the ship's strike and the way in are two choices, or that to take the old drive is the way to win. His cards of the evening of 2026-12-26: "The bomb should destroy the place completely and is the wish of archon", and to go for the star drive starts "the release on the world". The pages now say so.
 - `deep_history.md`, `factions.md`, `canon.yml` and two lore files put the threat of the Helix ("I will learn from what destroyed you") after the Reclamation. His card of 2026-12-26, 8:34 PM PST, puts it into the battle, where it makes the Rakatans open fire. The pages now say so.
 - `design/Jawa/divine_satiation_engine.md` (section 7) and `design/Jawa/reconciled_lore/06_the_ship.md` gave the ship ghosts, the holograms of its old crew. His card of 2026-12-26, 8:47 PM PST: "No ghosts at all". Both files now say so.
+- "Does the ship land at a town" was an open case: his words of 2026-09-02 ("they walk in from afar") stood against his words of 2026-10-02 (the ship should land properly in a settlement and not be seen as attacking). His card of 2026-12-24, 2:39 PM PST, settles it: "It has to be that the place supports all options depending on how they think of you and the plans of the Jawa." `factions.md` states it.
+- "How fast the burnt grass grows back" was an open case: "fully grow within 1 day" (2026-09-14) stood against "within about a week". His cards settle it: "Yes, wet means fast" (2026-11-08: two to three days after a black rain, slow on dry ash) and "Reword both" (2026-11-17: burnt ground is green again within about a week). `biome_pyrelands.md` states both.
+- "How many live aboard" was an open case (3 to 8, or a cap of 5 to 7). His card of 2026-12-24, 2:40 PM PST, settles it: "No limit", a clan that grows as far as the ship can feed it (HanSolo `concepts/Droidworks/ANSWERS.md`). The start has six.
+- `biome_rust_cathedral.md` and `design/Jawa/reconciled_lore/03_deep_history.md` said that the Cathedral's mind grieves for the war that was lost (his card of 2026-12-23). His words of 2026-12-26: "All it feels now is utter hatred of the ancient enemy". Both now say so.

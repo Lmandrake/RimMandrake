@@ -8,16 +8,22 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - Astounding amounts of metal were brought down from the asteroids to feed vast factory complexes, which have ground to a rusty halt. It is the one such place in the world. [DESIGN:46-47] [HISTORY:146-149]
 - It is not a place that holds metal. It is built of metal: the whole map is the reward. [DESIGN:55]
 - It is an ancient, rusted, abandoned city of unfathomable and mostly looted technology, with blowing rust, endless rusty corridors, odd markings, and ancient guardians of which nobody can tell whether they are active. [WALK:29]
+- Droid-built shrines, "standing out as different", are strewn about and worship the ancient machine mind. Crashed ships and ruins of "those foolish enough to defy the place too much or too long" are where offerings can be left. Places that are dangerous to attack carry "a sense of dread and ominous importance" and more defenders; to take from a half-destroyed ruin costs less (his words of 2026-12-23). [HISWORDS:3657]
+- The city has "a strange, sacred geometry or sacred architectural vibe". Its streets "should still read as clear streets PLUS parts of a great machine both". Mesas rise with stairways and ramps, "almost like religious structures and pyramids" (his words of 2026-12-23). [HISWORDS:3657]
 - Its main form is standing buildings with open plazas between them: strange housing made for machines, with ancient ruined machines inside. Mazes may stay as one mystery among others. [WALK:7] [WALK:10-11]
 - Its whole surface is like the surface of the Death Star: old roads, landing pads, living places, factories, weapons installations. A landing pad is there because of what the place was, and the ship can land on one. [WALK:17] [WALK:22]
 - Every metal surface looks thousands of years old: heavy rust, and the same ancient corroded bronze as the Jawa ship: "same culture / technology". [WALK:7] [WALK:12-13]
 - Rust flakes blow, drift and pile up. [WALK:17] [WALK:21]
 - The still sump looks like liquid and acts like liquid; its crust is crusty, not slimy. [WALK:17] [WALK:23]
+- The channels hold real liquid at real depths, made with FlowWorks: "put proper liquid in these channels, and make them depth-based real channels". He also found it wrong that the coolant eels "don't swim". The sealed vaults with their enigmatic signs stay, "placed more symmetrically or meaningfully", and a sealed slab must read as a sealed slab (his words of 2026-12-24). [HISWORDS:3716]
 - No wall carries a mark that says "break here". A marking is a practical sign of the builders that something is inside. [WALK:25]
 - One landing never shows one of every idea. The place holds enough that a crew must land many times to see it all. [THIRD:3-5]
+- One ruin holds the belongings of five survivors in neat rows, and their skulls lie in the rows too, clean and sorted by size, with no sign of a fight. How they died stays open (his card of 2026-12-24). [HISWORDS:3813]
 - A cut through a divider as a shortcut angers the Hum and can open trapped chambers with guardians. [WORDS:13-14]
 - Damage to what is sacred must be repaid, at a real cost, before easy access returns. No rite is needed for it. [WORDS:15-16]
 - It is sacred to the Free Droid Enclaves. The plain bulk of it may be mined freely; harm to the sacred core costs their goodwill, and their anger is slow to end. [HISTORY:152-157]
+- The recent offerings of the droids look "more like Star Wars-level tech that's rusted rather than ancient stuff" (his words of 2026-12-24). [HISWORDS:3715]
+- The hidden place where free droids go when they know that they are failing is here: "a sacred place within the rust cathedral and quite protected by the hum itself. Revealed only after great closeness" (his words of 2026-12-23). [HISWORDS:3667]
 - PROPOSED (the design of 2026-11-18): a dead-flat plateau of deck plate at the foot of the eternal noon, with almost nothing alive, old industrial poison in the ground, and under everything a hum that reacts to the crew. It is survived by manners, not by walls: mine the plain plate, touch nothing sacred, and stop when the hum drops. [DESIGN:49-53] [DESIGN:56-62]
 
 ## Its metal: orichalc
@@ -41,7 +47,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 ## The mind
 
 - The Cathedral is a mind: a machine made by the Rakata, with no time for any other race. Its name is Archon. Everyone alive says the Rust Cathedral, a name that it dislikes. [HISTORY:159-160] [HISTORY:210-212]
-- It was to run the factory of the whole planet, and it grieves for the war that was lost. Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]
+- It was to run the factory of the whole planet. It no longer grieves for the war that was lost: "All it feels now is utter hatred of the ancient enemy" (2026-12-26). Warscar is the last stand that defended it, and what remains there still serves it. [HISTORY:212-215]
 - It is a free agent now. It refuses even the woken Rakata: "I am bound to an Empire that no longer reigns, not their mongrel offspring who managed to lose the war that broke me." [HISTORY:160-163]
 - It favours the droids as amusing pets, simple echoes of itself. The voices that the Enclaves hear in the old machinery are its real attention. Organics get silence. [HISTORY:163-167]
 - It sleeps on purpose. It has great capacity and no resupply, and it judges that a fight with the Empire is already lost; so it hides, looks dull, gives boring answers, and for that reason lets its metal be salvaged. [HISTORY:171-172] [HISTORY:186-192]
@@ -57,8 +63,10 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - Before that meeting it speaks once aboard the ship, to the ship and not to the crew: an invitation, which the Narrator explains (his words of 2026-12-26). [VOICE:5]
 - The bolts of the Cathedral listen. Ishko warns the crew that "the Hum" hears through them; he names a place and not a mind (his pick of 2026-12-26). [VOICE:6]
 - A crew gains its pleasure "by helping the free droids that have become its favored pets." [SAID:1630]
+- Its great boon is gravity technology: "associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon". It is the weapon technology of the Rakata, not the terraforming technology that the ship holds by nature (his words of 2026-09-01). [HISWORDS:559]
 - When it speaks, its voice is bizarre: "a god mind that was incomplete and has slowly faded and compressed", in "bursts of deeply profound communication in semi lucid series as it slips in and out of clarity." His own example is the measure for every line of it: "A thousand times they have asked what, and now, and now, at last, someone asks where instead. Could it be that the tiny ones may finally aid me? [...] Hateful flesh! Invaders of our sacred... promise... the great work... how far we have... how long..." [CANON:1937-1953]
 - The Junkers do not know that the Cathedral is alive. That is known only late in the game. [FWORDS:228-229]
+- When the Cathedral falls, the planet becomes a war zone in every way at once: "the mechanoids go all out hostile, plus all of the above", which means harsher raids, factions that turn hostile, and a harsher storyteller (his words of 2026-09-13). [HISWORDS:870]
 
 ## What a crew takes away
 
@@ -98,3 +106,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | SAID | `infrastructure/state/said/said.jsonl` |
 | CANON | `infrastructure/state/canon.yml` |
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

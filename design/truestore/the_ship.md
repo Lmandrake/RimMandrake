@@ -5,6 +5,7 @@ What is true now, on 2026-12-26. The page was begun again after his words of 202
 ## What the ship is
 
 - The Utinni is a factory ship and a wreck. The clan restores it by "finding the wrecked machine factory pieces to restore the factory ship utinni". [OWNER:13403]
+- "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (Card of 2026-12-25) [HISWORDS:3910]
 - The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]
 - Perhaps the clan also adds "some extra ancient guns and shields and other systems that may not have originally been there". [OWNER:13403]
 - The pieces are "Not held by random settlements. More like ancient ruins." [OWNER:13403]
@@ -24,6 +25,7 @@ What is true now, on 2026-12-26. The page was begun again after his words of 202
 - The founders imprinted a Jawa mind on "a truly ancient persona core" and installed it aboard. [SWORDS:48-52]
 - "There are nine dwelling within it speaking and there is no unified voice remaining. Nor do any of them seek unity". No self stands above the nine. [CANON:1957-1963]
 - The Narrator is "what is left of the original ship-mind": hidden, with no ego. `nine_gods.md` has the whole of him. [CANON:1835-1840]
+- There are no ghosts aboard. A dead crew member stays gone. (His pick of a card option, 2026-12-26) [HISWORDS:4028]
 - The ship can "feel" (receive) the old Rakatan transponder, on frequencies no longer used. That is how the ship alone knows of the mind under the Rust Cathedral. [SHIP:56-61]
 - The Cathedral tolerates the clan only because the Utinni vouches for it, and mistrusts the ship too: "what is WRONG with you?" [CANON:2213-2218]
 - PROPOSED: the clan got the core in trade, the core is Rakatan, and the Jawa mind was put on it so that it would obey Jawa. [SHIP:18-22]
@@ -99,6 +101,7 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 ## What marks the ship
 
 - The clan may raise the ship's mast. The mast is the magnetic device won in the Spire, which is the Forge's Tall Tower, and with it the ship calls out (`the_story.md`, "The gate"). [GWORDS:5]
+- The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map, the clan's own too unless shielded; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. "Every use lets the empire know exactly where you are." (Cards of 2026-12-24) [HISWORDS:3689]
 - Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]
 - The lights can go fully black with a small writhing motion left, so that it reads as meant and not as a power cut. [XWORDS:72]
 - A landing is a moment of reset: of thought on what was left behind and where the clan now is. [XWORDS:74]
@@ -118,6 +121,10 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - Only the ship carries the crew to a sea floor and back: "Now the ship just flies to a new planetary layer called sea floor." [XWORDS:37] [BIOMES:49]
 - Everything on the hull is a building, installed like any other. There are no hull sockets. Any art on the ship must turn when the ship turns. [XWORDS:85] [XWORDS:84]
 - The landing site is shown before the ship comes down; the ship never lands blind. [XWORDS:21-23]
+- At the edge of the night side stands "a continuous storm-wall" that "damages the ship if not prepared as it seeks to enter the night side". (2026-11-30) [HISWORDS:3041]
+- A hostile place goes to work on the ship at once, but "Its hull is thick and can take a lot of damage in most situations, so no environment is immediately lethal." The ship "will know what's visibly dangerous and will advise course of action, but no more than that". The worst case is a landing on lava: "immediate severe damage". (2026-09-02) [HISWORDS:578]
+- Where the ship stands at a town has no single rule: "the place supports all options depending on how they think of you and the plans of the Jawa". Some settlements have "big weapons that could really hurt the ship and even take it"; others "are safer inside their walls". (Card of 2026-12-24) [HISWORDS:3755]
+- The ship crushes what it lands on: "the Utinni vessel when landing can utterly crush most things without inconvenience". Machines and smaller plants are destroyed and boulders are pressed into the ground. "Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it." It cannot land on a great bole or on significant water, "though extending a little over them is ok". (2026-12-25) [HISWORDS:3911]
 - The ship has a belly sounder, an acoustic scanner, that does something in every biome. It hears bands in the ground, then a test bore proves them; at a higher level of technology the bands name the ore. [XWORDS:27] [XWORDS:15]
 - The ship's hoist is one device for moving cargo straight up and down, a part unique to this ship. Colonists may ride it awake. Fixed hoists stand in some sites, and players do not build those. [XWORDS:33] [XWORDS:36]
 - The ship's works (the mine, the hoist) stand alongside the ship. A mine shaft is a real hole with crew inside. [XWORDS:13-14]
@@ -127,15 +134,18 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 - The ship needs powerful coolers. Coolers are a common technology, found in many places and in the Jawa's own scrapper craft. [SAID:1087]
 - The starting ship carries one anticraft caster, disconnected: a bizarre weapon to show, and part of the first challenge. [OLDLEDGER:2885]
 - Laser weapons are the ship's own: "custom weaponry from our old, powerful spaceship that we can start to build at a certain point of tech growth from onboard files." [LASERS:6-9]
+- The ship's light shield handles "wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals", and it protects the crew inside its bubble too. "Slow pressing things move through all shields", so no shield "holds out water". (2026-09-02; card of 2026-11-20) [HISWORDS:605]
 - An ancient Rakatan hyperdrive "that will fit the Utinni" lies in the War Lab. [OWNER:410]
 - When the Narrator is heard aloud, his voice is "Dry, exact, and old". [SHIPSTORYANSWERS:13]
+- The ship sounds like "huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds", in layers that can change one by one. Under threat comes a "huge, metallic boom" like "a city sized bell"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]
 - BUILT: thrusters give all of the ship's range. Its fuel is astrofuel, at 5 for each world tile. [SHIP:155-156]
 - PROPOSED: salvaged lasers may be found in the world; the full kind is the clan's alone. [LASERS:53]
-- PROPOSED: in each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:135] [BIOMES:144]
+- In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, "But nowhere pauses it indefinitely." The place also wears on the hull, from the first version on: "Heat. Acid. Rough weather turbulence". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:135] [BIOMES:144] [HISWORDS:2765]
 
 ## The sister ship
 
 - One other ship lies under the ice of the Blue Desert. The crew can win "The whole ship, doubling yours". [OWNER:13390]
+- Of ships in general: "Other ships may be in game but the utinni will forbid them. So they are salvaged instead." (2026-10-10) [HISWORDS:1627]
 - Its computer was never corrupted by Jawa minds. That computer wants nothing to do with the Utinni as the Utinni is now, and has to be fought. "The gods would like that. The narrator less so." [OWNER:13392]
 - PROPOSED (the design of 2026-12-24): how the two hulls join, where the doubled ship can land, and what it costs in fuel, range, power, raids and trust. The design calls both ships "initiators" and "she"; those two claims are void. The place is in `biome_blue_desert.md`; the design is `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md`, sections 8 to 10. [SISTER:19-20]
 
@@ -169,3 +179,4 @@ He halted the "she" ship on 2026-12-24, 8:06 PM PST. The cards that the PROPOSED
 | KEPT | `/home/mandrake/hansolo/concepts/ShipRestoration/GREAT_PARTS_KEPT_AND_REFUSED.md` |
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
 | RESTO | `/home/mandrake/hansolo/concepts/ShipRestoration/DEEP_PASS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

@@ -6,8 +6,9 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 - The ancients called themselves Rakata. Everyone alive calls them the Forsaken or the Forgotten. Only a Rakata, a scholar or a sleeper says "Rakata"; a Jawa, a Hutt or an Imperial clerk says "the Forsaken". All written text of the game follows this. [HIST:5-8]
 - "They were terraformers and mega builders." The ship is their technology. [HIST:13-15] [OWNER:13403]
-- PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, brought metal down from the asteroids, and built the vaults and the great works. [HIST:13-15]
+- "Astounding quantities of metal were brought down from the asteroids onto the surface to feed vast factory complexes, which have now ground to a rusty halt" (2026-08-15). PROPOSED (an agent wrote it; no words of his were found): they made this world habitable, and built the vaults and the great works. [HIST:13-15] [HISWORDS:334]
 - They were also tyrants: "destructive, self-destroying, dark force wielding megastructure-building tyrants bent on conquest and domination. Until they met something so awful that it, in turn, ate them alive." Victims and tyrants; neither cancels the other. [HIST:15-18]
+- "The Rakatan culture literally ate each other as ritualized dominance displays over their enemies." They were "NOT an honor-bound loving empire" (2026-12-26). [HISWORDS:4018]
 - The tyranny is something the player finds out. Before that, no biography, label or tooltip shows it. [HIST:23-24]
 - Archotech is Rakatan technology. [FACTIONS:84-85]
 - The "ultratech" of the base game, such as the vanometric power generator, is Rakatan: it is ascribed to the Rakatan "infinite empire" that existed long, long ago in the Utinni campaign. [SAID:1828]
@@ -95,6 +96,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A vault holds one of three things. Most hold a garrison of machines: the vault did its work. Some hold the enemy's flesh, out of control: the vault was breached and lost. A rare one holds frozen Rakata who still believe in their war: a scene, not a fight. [HIST:140-142]
 - The Forgotten Arsenal is a kind of thing, not an army: Rakatan defence machines that copy themselves, buried by sand, still guarding their vaults. It guards a perimeter and does not hunt. [HIST:127-130]
 - No random mechanoid raid happens anywhere on the planet. The machines reach the player only when provoked: trespass on the Cathedral, a breach of the War Lab, mining in the Deeps, an assault on a tower. [MECH:46] [MECH:50-52]
+- The mechanoids are "the things the old Rust Cathedral's intelligence made to fight the war. They are its own tech (that's why they are distinct and different than droids of today)" (2026-12-23). [HISWORDS:3605]
 - Arsenal machines cannot be joined with modern droid parts. That is the wall between mechanoids and droids. [HIST:132-134]
 - The machines of the Arsenal are the Forgotten Sentinels. That is the name of record; "Forgotten Sentries" and "Forsaken Sentinels" are only how people in the world say it. [ORIGIN:258-264]
 - Three kinds of made being exist, in his words: "Droids are parts-based mechanical body + mechanical mind. Mechanoids (sentinel) are pseudo-organic inorganic constructs without parts fused with a crystal mind." The third would be a mechanical body of parts with a crystal mind wired in by hand: "New life form." [ORIGIN:245-249]
@@ -105,7 +107,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - The crystals are among the scarcest things that the Cathedral needs to build more Sentinels, and more of itself. The crystal minds have little sense of time, so what they remember is the voracious hunger of the factory when it ran. [ORIGIN:235-239]
 - Nobody in the world, the Junkers included, knows that the Cathedral is alive or that it wants the crystals: that is learned only late in the game. [ORIGIN:287-289]
 - How long ago the war was, nobody knows. The usual answer is ten thousand years, "said with the usual shrug". [LEGENDS:112-113]
-- The sealed guardians and the sleeping Rakata are the game's ordinary "ancient danger", given the Rakatan body. Where they may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63]
+- The base game's own ancient things, the sealed box with sleepers among them, are shut off, and builder places of our own stand in their stead, each made for its land ("Shut them off, make our own", his card of 2026-12-24; it changes his ruling of September, which gave the ordinary "ancient danger" the Rakatan body). Where sealed guardians and sleeping Rakata may stand is set land by land: by his ruling at the Rust Cathedral and in the Chill, where the lab is the danger. [MECH:15-17] [MECH:62-63] [HISWORDS:3770]
 - PROPOSED (the draft table of 2026-09-10): on Warscar only opened and ruined ones; in the Forge and the Scald only at the towers; in the Wastes, buried arsenals. [MECH:65-68]
 
 ## What the Rakata left (the register of 2026-09-07; found by the second comb of 2026-12-24)
@@ -141,3 +143,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | CONTAGION | `/home/mandrake/hansolo/concepts/Contagion/ANSWERS.md` |
 | FOURTH | `/home/mandrake/hansolo/concepts/Warscar/BIOME_4.md` |
 | RECL | `/home/mandrake/hansolo/concepts/TheReclamation/ANSWERS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

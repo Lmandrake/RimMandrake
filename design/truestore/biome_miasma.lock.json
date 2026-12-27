@@ -40,6 +40,17 @@
    }
   },
   {
+   "statement": "Plants modelled on real meat-eating plants belong here too (his words, no date). [HISWORDS:123]",
+   "sources": {
+    "HISWORDS:123": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:309.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Especially add things inspired by real-world cannibal plants\", \"subjects\": [\"biome_miasma\"], \"about\": \"plants inspired by real meat-eating plants are added\", \"context\": \"He was speaking of the plants of the Miasma.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Abundance forces hard choices: there is more of worth than a crew can take. [WORDS:15]",
    "sources": {
     "WORDS:15": {
@@ -58,6 +69,39 @@
      "text": [
       "- 2026-11-10, on the orphans (`design.md`): \"the colony doesn't HAVE to rescue them, this was supposed to just",
       "  be an event, not the center of the whole biome.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The giants do not remember that a crew hunted young in open water. The fear is something that the player learns, not a rule that the game enforces (2026-09-12). [HISWORDS:852]",
+   "sources": {
+    "HISWORDS:852": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:432.1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Open-water juvenile hunting is not remembered; the fear stays player-learned, not a mechanical fence.\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"hunting young in open water is not remembered\", \"context\": \"It is his card on what the giants of the Miasma remember.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great mother and the young are not on every map, \"only sometimes\", and the young can be swept in without the mother (2026-11-10). [HISWORDS:2518]",
+   "sources": {
+    "HISWORDS:2518": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1794375405825046409:ownerSaid\", \"at\": \"2026-11-11T05:36:45Z\", \"kind\": \"ledger\", \"words\": \"1:3 And no every map should not have a great mother and babies everywhere, only sometimes. And babies can be swept in without the mother present as well. 2:3 and the colony doesn't HAVE to rescue them, this was supposed to just be an event, not the center of the whole biome. 3:3 and also be useful for Star Wars Cruisine for bizarre ingredients.\", \"subjects\": [\"biome_miasma\", \"creatures\", \"trade_fuel_and_water\"], \"about\": \"great mother and babies only sometimes; rescue is optional, strange ingredients\", \"context\": \"Answers on the Miasma; the numbers picked: competing opportunities lead, rescue as an event, and decay cells as extra power.\", \"ticket\": \"RIMMASTER_RUN_CODEX_DESIGNER_TO_QUESTIONS_23_MODS\", \"replaced_by\": [{\"id\": \"toolu_01BsVi57JS3XXcBkVWxh7KG3#2\", \"part\": \"that decay cells give extra power; that the great mother and the young come only sometimes still holds\"}]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Several young strand, flounder and fall to predators. The crew can help only some of them, by carrying them back to the water as one carries a body, and those become very friendly (2026-12-22). [HISWORDS:3451]",
+   "sources": {
+    "HISWORDS:3451": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01BHSEwi4aCqP7LbEjvsZWnw#4\", \"at\": \"2026-12-22T19:31:31Z\", \"kind\": \"card\", \"words\": \"That was a mistake. It can self-tame if not mistreated. There were to be several of these calves, floudering and prone to predation. The players could only help so many, and those became very friendly thereafter (by carrying them back to the water, carry like you carry a body).\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"several stranded reefback calves; carried to the water, they turn friendly\", \"question\": \"MIASMA, THE YOUNG REEFBACK. This is the calf of a giant sea beast that strands on the shore. You switched off young that tame themselves. A side effect: this calf cannot be tamed or sold at all now, only carried back to the sea for the reward. What should be possible with it?\", \"options\": [[\"Only carry it back (Recommended)\", \"Why: one clear, kind act with a reward. No work. Cost: the calf has no other use. Recommended because a full-grown one is far too big for a colony.\"], [\"Tame it the normal way\", \"Why: a rare prize for a skilled handler. Cost: it grows into a colossus, so its food and size must be worked out.\"], [\"Allow selling it\", \"Why: a tempting, cruel choice against the reward for returning it. Cost: a price and buyers are needed, and you switched off the baby buyers today.\"]]}"
      ]
     }
    }
@@ -111,13 +155,19 @@
    }
   },
   {
-   "statement": "Off since 2026-12-22: special buyers who come for a baby; rage over the whole map when a mother dies; tame babies that work; power from rotting food, and with it the marsh fungus for cooking; the five strange traits; the Recall rite. [OFF:23-24]",
+   "statement": "Off since 2026-12-22: special buyers who come for a baby; rage over the whole map when a mother dies; tame babies that work (a young one can still tame itself if nobody mistreats it); power from rotting food, and with it the marsh fungus for cooking; the five strange traits; the Recall rite. [OFF:23-24] [HISWORDS:3451]",
    "sources": {
     "OFF:23-24": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Off:** special buyers who come for a baby; map-wide rage when a mother dies; tame babies that work; power from rotting food (the decay cell, its research, and the bed a spent cell becomes); the five strange traits; the Recall rite.",
       "- **Falls with the decay cell:** marsh fungus for cooking. He left it unticked, but the card said that it needs the rot power."
+     ]
+    },
+    "HISWORDS:3451": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01BHSEwi4aCqP7LbEjvsZWnw#4\", \"at\": \"2026-12-22T19:31:31Z\", \"kind\": \"card\", \"words\": \"That was a mistake. It can self-tame if not mistreated. There were to be several of these calves, floudering and prone to predation. The players could only help so many, and those became very friendly thereafter (by carrying them back to the water, carry like you carry a body).\", \"subjects\": [\"biome_miasma\", \"creatures\"], \"about\": \"several stranded reefback calves; carried to the water, they turn friendly\", \"question\": \"MIASMA, THE YOUNG REEFBACK. This is the calf of a giant sea beast that strands on the shore. You switched off young that tame themselves. A side effect: this calf cannot be tamed or sold at all now, only carried back to the sea for the reward. What should be possible with it?\", \"options\": [[\"Only carry it back (Recommended)\", \"Why: one clear, kind act with a reward. No work. Cost: the calf has no other use. Recommended because a full-grown one is far too big for a colony.\"], [\"Tame it the normal way\", \"Why: a rare prize for a skilled handler. Cost: it grows into a colossus, so its food and size must be worked out.\"], [\"Allow selling it\", \"Why: a tempting, cruel choice against the reward for returning it. Cost: a price and buyers are needed, and you switched off the baby buyers today.\"]]}"
      ]
     }
    }
@@ -130,6 +180,28 @@
      "text": [
       "- **Stays:** mother never forgives a sale; perfume still, balm and glaze; karrobel compost; fever that changes you; fever from the swarm (an idea, not built); siezer and lockjaw; lastvine acid spit; sharpshrimp healing.",
       "- **Stays, needs a new home:** the bed that turns bodies to bones and a named skull. He left it unticked, but its bed came from the spent decay cell."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The lockjaw is \"like a huge whale with alligator-like skin sitting and staring... then SNAP\" (his words, no date). [HISWORDS:190]",
+   "sources": {
+    "HISWORDS:190": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/LOCKJAW_ART_WIRE_IN_1.md:10.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"Make it like a huge whale with alligator-like skin sitting and staring... then SNAP.\", \"subjects\": [\"creatures\", \"biome_miasma\", \"art_and_look\"], \"about\": \"a huge whale with alligator skin that stares, then snaps\", \"context\": \"He was speaking of the Lockjaw of the Miasma.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The decay drake is now the Fermatalis: it makes almost anything ferment and speeds the fermenting massively (2026-10-08). [HISWORDS:1557]",
+   "sources": {
+    "HISWORDS:1557": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Cuisine/WORDS:74.w1\", \"at\": \"2026-10-08T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Rename the Fermatalis. Keep the mechanic. Rewrite the description. A significant creature for Star Wars Cuisine: it induces fermentation of almost anything and massively accelerates it.\", \"subjects\": [\"creatures\", \"biome_miasma\", \"trade_fuel_and_water\"], \"about\": \"the decay drake becomes the Fermatalis, which speeds fermentation\", \"context\": \"He was speaking of the decay drake of the Miasma.\"}"
      ]
     }
    }
@@ -157,6 +229,39 @@
      "text": [
       "Question (your Q2): only 12 of the 93 tiles touch a sea; what happens on the 81 inland tiles?",
       "Picked: **Surge everywhere.** \"Every Miasma map has a brine lagoon at one end, too small for the world map, and it surges. This is how it is built now.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The salt line stays a source of water for the crew (his card of 2026-10-16). [HISWORDS:1843]",
+   "sources": {
+    "HISWORDS:1843": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792214120083301408:byCard\", \"at\": \"2026-10-17T05:15:20Z\", \"kind\": \"ledger\", \"words\": \"OQ-13 miasma salt-line → stays a water source, as today\", \"subjects\": [\"biome_miasma\"], \"about\": \"the salt line of the Miasma stays a water source\", \"ticket\": \"EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The rivers of the Miasma reach the Grey Sea (his card of 2026-12-01). [HISWORDS:3081]",
+   "sources": {
+    "HISWORDS:3081": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Crops on bare ground in the brine die: \"Physics, not mercy\". Floors and bridges are the answer (2026-09-12). [HISWORDS:851]",
+   "sources": {
+    "HISWORDS:851": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Miasma/rewrite_choices.md:396.1\", \"at\": \"2026-09-12T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Physics, not mercy — floors/bridges are the engineering answer\", \"subjects\": [\"biome_miasma\"], \"about\": \"unfloored crops in the brine die; floors and bridges are the answer\", \"context\": \"It is his card on crops in the tide band of the Miasma.\"}"
      ]
     }
    }

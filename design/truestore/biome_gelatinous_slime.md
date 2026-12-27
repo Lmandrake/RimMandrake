@@ -5,14 +5,21 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are." [DESIGN:41-42]
+- It descends, mutated, from the Assailant: a bioweapon sent against the Rakata, which destroyed them and stopped the building of the great machine and its mind Archon, now the Rust Cathedral. It is no weapon of the Rakata, and no jars of the original are left here, "or the world would be doomed right now" (2026-12-26). [HISWORDS:3966]
 - The signature is the contact film: the ship lands on the body, and flesh that touches it converts in about a week. [DESIGN:463-464]
 - The gene hunt: a hand-held scanner tells where to go; placed on the slime there, it spends itself and draws up exactly the right parts, and becomes an injection. The person who injects it gains the chosen gene, falls into a coma, and turns into slime unless a friend near by gives the antidote in time. [WORDS:9-14]
 - A rescue uses the game's ordinary controls. At most, a message at the critical moment says how much time is left. [WORDS:19-20]
 - A titanic green slime lives here. It swallows whole a creature of almost any size. [WORDS:15-16]
+- It grows as it eats (his words, no date). [HISWORDS:173]
 - Natural slime is slippery. [WORDS:17]
+- Whoever drinks green slime takes the full exposure of being absorbed. People drink it only under the rules that hold for rotten food (2026-10-17). [HISWORDS:1869]
+- The slime of this biome is green. White slime is the Rot's and red is the Contagion's (2026-09-24). [HISWORDS:1167]
 - A piece of it, thrown, is a terrible weapon like a bomb. [WORDS:24]
+- The people whom it coats fight and move badly at once, and allies near them are in the same danger (his card of 2026-11-10). [HISWORDS:2502]
 - The archive vat brings a dead person back from the last time that they touched the slime. It needs costly Helix technology. Whether the one who comes back is the same is left open. [WORDS:21-23]
+- The one who returns knows life only up to the last touch, learns the truth, grieves for a lasting time and then moves on (his card of 2026-11-10). [HISWORDS:2501]
 - Its animals are its own: none is borrowed from another mod. [WORDS:26-27]
+- A new map starts with three to five beasts from neighbouring lands that are already turning to slime (2026-09-24). [HISWORDS:1183]
 - PROPOSED (the design of 2026-11-18): it was a weapon once; what it ate unmade it, and now it is a living registry that forever takes in, analyses, recombines, stores and multiplies. Its grass, trees and herds are its own flesh, and there is no rock and no soil. It does not hate and does not think; so far, it only reads. Dry country halts the change and slowly reverses it, and the salt sea leaches the film; so for desert people the way out of the Slime is to go home. [DESIGN:46-50] [DESIGN:61-65]
 
 ## What a crew takes away
@@ -28,11 +35,14 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - The only rain here is slime rain. The rain at the landing covers the first thirst. [CARDA:1]
+- The gelatid herds melt together every night by the clock, and also whenever slime rain falls (his card of 2026-12-22). [HISWORDS:3479]
 
 ## Facts that builders asked for and did not find (taken in by the comb of 2026-12-24)
 
 - PROPOSED (the design): the body lies flat on the terminator itself, in the mildest and steadiest climate on the planet, with no water and no river. It is not a sea, and the ship lands on it. [DESIGN:33-35]
+- Roads show here on the world map (his card of 2026-10-20). [HISWORDS:2040]
 - PROPOSED (the design): there are three kinds of ground: crust that can be built on, soft ground that is slow, and liquid channels that move. Nothing here is rock. [DESIGN:111-113]
+- Pink ground marks where the readerbloom grows and where the seeker comes to drink (his card of 2026-12-22). [HISWORDS:3489]
 - PROPOSED (the design): the readerbloom, a pale disc on a stalk, stands where the flow beneath is dense. Animals wander in from the lands next door. [DESIGN:146-149]
 - PROPOSED (the design): what the body holds moves on currents. The seeker points to where and when the current that carries one gene will pass; a crew member sets it down there and stands exposed while it drinks. [DESIGN:155-158]
 
@@ -45,3 +55,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OFF | `design/RimMandrake/biome_switch_off_2026-12-22.md` |
 | WORDS | `/home/mandrake/hansolo/concepts/GelatinousSlime/WORDS.md` |
 | CARDA | `/home/mandrake/hansolo/runs/GelatinousSlime-20261222T175915Z/inbox/20261224T011348Z_owner_card_monolith.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

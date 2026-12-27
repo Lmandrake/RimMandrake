@@ -7,8 +7,11 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The user's line for it: "A frozen highway that nobody stays on. You cross it, dig into it, or go under it." [DESIGN:42]
 - A burst from under the ice never comes through a built floor or the hull of the ship. [WORDS:9-10]
 - The shivven seeks warmth. A source of heat that it cannot reach loses its pull, and it turns toward warmth that it can reach. [WORDS:11-12]
+- A person pulled under the ice is rescued in a small pocket map ("pocket map style"). To cross the leads is the normal way to use this place; to settle here is rare (his answers of 2026-11-10). [HISWORDS:2519]
 - Only the hunters under the ice follow heat. Raiders and packs are not drawn by warmth. [OFF:56]
+- The hunters show themselves first as "little cracks along the ice", which he liked. They must be seen to come up and go down again, "so they don't 'appear' and 'disappear' quite so abruptly" (his words of 2026-12-24). [HISWORDS:3830]
 - The ridge is only a landform. [WORDS:13]
+- The aurora must be "actually wavy auroral patterns like a real aurora"; what he saw looked like "shifting caustics" (his words of 2026-12-24). [HISWORDS:3830]
 - PROPOSED (the design of 2026-11-18): ice as hard as quartzite lies on the highest ground of the night, white with everything that the sky ever dropped, under stars and aurora and with no wind. Nothing grows and there is no water in any form. Sensing here is by heat, and the crew is the loudest thing on the hemisphere: a camp that is insulated and runs cold draws nothing, and a warm one is a flare on a dark plain. Everything that ever landed here is still where it landed, and nothing rusts. [DESIGN:35-38] [DESIGN:46-47] [DESIGN:58-59]
 
 ## What a crew takes away
@@ -45,3 +48,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T023616Z_owner_card_floor_edge.md` |
 | CARDB | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | SIQ | `/home/mandrake/hansolo/runs/SleepingIce-20261222T175932Z/outbox/questions.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

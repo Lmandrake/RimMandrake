@@ -10,6 +10,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A lightsaber melts. It beats anything that can be worn and stalls against a vehicle. [ARMS:17-18]
 - A shield is worn plasma, and slow things pass through it. Mines, rolled grenades and torpedoes are its counters. [ARMS:18-20]
 - Armour is three unrelated technologies. Armour of the beskar class is gained only through quests. [ARMS:20-21]
+- One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: "Never can reforge yourself, smelting destroys it (converts into other lesser ores)". (2026-10-09) [HISWORDS:1587]
 - The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]
 - The land takes part: sand fouls, heat is a weapon, storms are ionic. [ARMS:23-24]
 - Explosives have no hard counter. Only their scarcity balances them. [ARMS:24-25]
@@ -54,7 +55,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 
 ## Wrecked machines
 
-- A salvaged machine has four states: Wrecked, Kludged, Refurbished, Pristine. [WWORDS:8]
+- A machine has four states: wrecked (does not work), kludged (works at a minimum), refurbished (works fully, but slower than the original) and original, which the texts also call pristine. The original is "no longer attainable through research or repair, used only for comparison". (His words of 2026-11-26: "There is nothing beyond or even equal to the original.") [WWORDS:8] [HISWORDS:2956]
 - Each state reads loudly as what it is, and none passes for the pristine machine. They look like one machine in different states of ruin and odd repair. [WWORDS:6]
 - A kludged machine looks plainly wrong, with troubles left over: it barely works. A refurbished machine is repaired well with the wrong technology, and does not look like the original. [WWORDS:9]
 - Lights come on when power is connected. They flicker and shine by fits in a kludged machine and hold steady in a refurbished one, with a pulse of power now and then. [WWORDS:7]
@@ -62,18 +63,25 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - Each machine has its own recipes and rates for each state of repair. [WWORDS:5]
 - Wrecked machines are their own thing, apart from the favour of the gods. [WWORDS:5]
 - Repair comes first: "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." A great machine is found or taken as a wreck, studied, kludged and restored; it is not built from nothing. [RESUR:23-25]
+- In the Utinni game no later landing holds a wreck by chance: "They will come from utinni dungeon maps." (Card of 2026-12-20.) A wrecked machine on the start map is a bar of the whole game, not of the mod Wrecked Machines. (Same day.) [HISWORDS:3314]
 - The clan may steal big things from colonies with powerful, strong droids: "A hauler droid that can steal buildings is a fantastic idea! Use that too." Not in the game now. [RESUR:34-36]
-- PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]
+- A wreck, a kludged machine and a refurbished machine add nothing to the wealth that sizes raids, and they still sell for their value; a machine restored to its original still counts. (His card of 2026-12-14.) [WVISION:34] [HISWORDS:3239]
 - Refurbishing needs Ancient Components, "a truly scarce and valuable resource", and the technology for it, which comes from the ship. Ancient Components are "Only found in ruins or via plot". At first only refurbishing by hand is possible; later, when emitters have been found, studied and reclaimed, the ship's own repair systems turn back on, and slowly repair the hull and refurbish ever larger machines aboard by themselves. [SACRED:31-32] [SACRED:37-38] [SHIPANSWERS:17]
 - PROPOSED (the Sacred Repair design of 2026-12-15, after his word that the Utinni "would bring in the holy aspects of repairing"): aboard the Utinni, waking a wrecked machine and restoring it are sacraments that please Rekko and Ohm. [SACRED:27-28] [SACRED:113-120]
 
 ## Research and what a tribe may build
 
 - Factories and grav technology are researched only through quests. [ARCS:158-159]
+- The ultra-powerful gravity weapons are "something only the Rust Cathedral can grant as a boon". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
 - One-of-a-kind technology of a single biome, and the rites of a single biome, wait for one design pass over all biomes, and may not be used at all. [BIOMES:78]
 - Nobody digs with bare hands: digging needs a shovel, a trained digging animal, a droid or a machine. [DWORDS:84]
+- Bacta is "Healing, not regeneration": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]
+- The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: "Players absolutely WOULD be able to use whatever is in game." (2026-11-24) [HISWORDS:2920]
+- What was glass is transparisteel: "Instead of glass make it transparisteel." It is sifted from the fine sand of the extreme desert, and the lenses are made of it. (2026-10-09) [HISWORDS:1602]
+- Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with "Durasteel earlier, plasteel later". (2026-10-09) [HISWORDS:1585]
+- Components and plasteel are not mined from rock; he calls that "that absurd thing in Vanilla". (2026-09-25) [HISWORDS:1212]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
@@ -133,3 +141,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | SIZES | `src/RimStarWars/StarWarsPatches/Patches/BodySizeIsReal.xml` |
 | BALANCE | `/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md` |
 | YAYO | `design/RimMandrake/mod_audit/OWNER_CARDS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

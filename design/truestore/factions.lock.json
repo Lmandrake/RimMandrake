@@ -98,6 +98,17 @@
    }
   },
   {
+   "statement": "All 95 settlements get their own people's style of house, with three home plans for each people. The towns that were designed by hand stay as they are. (his card of 2026-12-24) [HISWORDS:3789]",
+   "sources": {
+    "HISWORDS:3789": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011ofHGJSZiayvKtRd9xzYuB#2\", \"at\": \"2026-12-25T00:39:26Z\", \"kind\": \"card\", \"words\": \"All 95 (Recommended)\", \"subjects\": [\"factions\"], \"about\": \"all 95 settlements get their own people's style of house\", \"question\": \"HOMES, part 1 of 3. Your world has 95 settlements of twelve peoples. Today the base game builds them all as the same square rows. Each people now has its own style of house on paper. Which settlements should get them?\", \"picked\": [[\"All 95 (Recommended)\", \"Why: a farm you raid and a farm you visit look like the same people live there. Three home plans per people, placed by a simple rule; towns already designed by hand stay as they are. Cost: the most building and testing. My pick: every people looks like itself everywhere.\"]], \"options\": [[\"All 95 (Recommended)\", \"Why: a farm you raid and a farm you visit look like the same people live there. Three home plans per people, placed by a simple rule; towns already designed by hand stay as they are. Cost: the most building and testing. My pick: every people looks like itself everywhere.\"], [\"Only where you can visit in peace\", \"Why: spend the work where you walk slowly and look around. Less to build. Cost: a Tusken camp you raid stays a row of log huts.\"], [\"A few peoples first\", \"Why: see it in play before paying for all twelve. Begin with the Empire, the farmers and the Hutts everywhere, then decide on the rest. Cost: for a while the world is a mix of new and plain.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Poisoning a settlement's aquifer is a high crime: every settlement turns against the one who did it. [FWORDS:55-56]",
    "sources": {
     "FWORDS:55-56": {
@@ -105,6 +116,17 @@
      "text": [
       "- 2026-09-02: \"Poisoning a settlement's acquifer should be a High Crime, making ALL the settlements turn against you. Something",
       "  unthinkable and eventually reload-worthy. Unless they like to be hated I guess.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "When the crew wipes out a settlement, the answer depends on who was struck, everybody is afraid, and everybody turns on the clan: \"All three of these are true.\" (2026-12-26) [HISWORDS:4004]",
+   "sources": {
+    "HISWORDS:4004": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01GDaP6FhiwuPPo7WiTcongG#3\", \"at\": \"2026-12-27T03:34:39Z\", \"kind\": \"card\", \"words\": \"All three of these are true.\", \"subjects\": [\"the_road_to_the_war_lab\", \"factions\"], \"about\": \"how the world answers a settlement that the crew wiped out\", \"question\": \"A settlement is gone for good and its crater stays on the world map. How does the world answer?\", \"options\": [[\"It depends on who was struck (Recommended)\", \"Why: it should matter who died. Strike the Empire and the oppressed cheer; strike a farming village and you are hated. Costs: the most writing, one answer for each people.\"], [\"Everybody is afraid of you\", \"Why: fear is a new state of the world. Raids stop for a time and peoples pay any price you name, but no visitor or trader comes. Costs: much new work.\"], [\"Everybody turns on you\", \"Why: simple and harsh. All peoples become hostile and the Empire hunts openly. Costs: normal trade and friendship end there.\"]]}"
      ]
     }
    }
@@ -118,6 +140,17 @@
       "- 2026-09-01: \"Add hooks that each of the factionally held tech gates on items from that faction. That's why we wanted the",
       "  factions to be tech aligned strongly. Then there are commonly available tech and Jawa specials they start with. Plus",
       "  items only the ship can release.\" (ledger, `TECHPRINT_FACTION_GATING_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is \"at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements\" (2026-12-26). [HISWORDS:4014]",
+   "sources": {
+    "HISWORDS:4014": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01GZYV1jCqgTJchkbXWisN4U#1\", \"at\": \"2026-12-27T04:13:17Z\", \"kind\": \"card\", \"words\": \"\\\"Again, exceptional creativity. But I would like you instead to focus on what could be installed ON the ship and do something with its power more coherently akin to what the ancients do. All of these ideas seem to move ancient planet tech to do something. [I would also like there to be at least one Great Thing that can be purchased or stolen from each faction on the planet, some will have many, including such banal things as large weapon turrets intended for settlements]\\\"\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"ancient great parts must sit on the ship; at least one Great Thing from each faction\", \"question\": \"Now the ancient kind of great part: found dead, far too big for a Jawa's use, and brought back step by step.  Which of these are worth keeping?\", \"options\": [[\"The Great Mirror (Recommended)\", \"Why: a moving patch of noon. Bring day to the dark side, or burn slime and raiders with it. It uses your sun rules in a way nothing else does. Costs: it is seen from half the planet.\"], [\"The Breath\", \"Why: it once moved the air over whole valleys. Call one storm, or clear one. Costs: the weather is taken from a neighbour, who finds out.\"], [\"The Mason\", \"Why: it raises the old makers' walls out of the ground, a stone rampart round the ship an hour after landing. Costs: the walls stay when you leave, and somebody else moves in.\"], [\"The Shepherd\", \"Why: for one day the old machines on the map come, carry and guard for you. Costs: it wakes the ones that slept, and Archon hears a voice giving orders that is not its own.\"]]}"
      ]
     }
    }
@@ -195,13 +228,12 @@
    }
   },
   {
-   "statement": "The clan does not fly its ship into a settlement. The Jawa walk in from afar. [FWORDS:83-84]",
+   "statement": "Where the ship stands at a settlement depends on what the place thinks of the clan and on the plans of the Jawa: far off, so that the landing party is vulnerable on the way, or beside it, or inside the walls. Some settlements have big weapons that could hurt the ship or take it. \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa.\" (2026-12-24) [HISWORDS:3755]",
    "sources": {
-    "FWORDS:83-84": {
-     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+    "HISWORDS:3755": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- 2026-09-02, on paperwork in place of a fight: \"Wait, this is GREAT! The Jawa don't enter the settlements with their massive ship,",
-      "  they walk in from afar... so yes! There can be Imperial guards standing by monitoring the situation, and all of the verbs you just"
+      "{\"id\": \"toolu_01S6Pbkyfs5o2GZtssBqp5ZR#2\", \"at\": \"2026-12-24T22:39:44Z\", \"kind\": \"card\", \"words\": \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa. Sometimes you’ll want to keep your ship far away. But that’s very vulnerable to the landing party to travel away from the ship. But there are settlements with big weapons that could really hurt the ship and even take it so there’s no choice. Others are safer inside their walls.\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"where the ship stands depends on the town and your plans\", \"question\": \"Where does your ship stand when the clan visits a town? In September you said the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted it to land properly at a settlement without looking like an attack. Those two conflict, and the town builder needs one rule. Where should it stand?\", \"options\": [[\"Beside the town, outside (Recommended)\", \"Why: it honors both of your statements. Buys: you still walk in through the gate, droids carry goods aboard, and pipes can carry water and fuel. Costs: each town map must keep a large clear landing area. My pick: the only answer that keeps both the walk and the pipes.\"], [\"Far off, out of sight\", \"Why: the clan looks small and humble. Buys: your September picture exactly, and a real arrival on foot. Costs: a long walk each visit, slow trade and no pipes.\"], [\"Inside, on a landing pad\", \"Why: trade at its fastest. Buys: droids and pipes work at once, and a great ship looms over the market. Costs: it goes against your September words, and each town needs a pad big enough.\"], [\"It depends on the town\", \"Why: the landing shows what they think of you. Buys: a friendly town gives you the pad inside; elsewhere you land far off and walk. Costs: two kinds of visit to build and test, and pipes only at friendly towns.\"]]}"
      ]
     }
    }
@@ -336,6 +368,17 @@
      "text": [
       "- 2026-09-27: \"Escallation isn't just 'more troopers' it's more kinds of raids that rapidly escalate until you move. Always",
       "  start with probes that can be evaded.\" (ticket `EMPIRE_ESCALATION_LADDER_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship's engine field gives the clan away to the Empire: \"Every use lets the empire know exactly where you are.\" (2026-12-24) [HISWORDS:3794]",
+   "sources": {
+    "HISWORDS:3794": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018MNcQ1XQhc4QXybBmEf5nW#2\", \"at\": \"2026-12-25T01:39:00Z\", \"kind\": \"card\", \"words\": \"Every use lets the empire know exactly where you are.\", \"subjects\": [\"ways_to_win\", \"the_ship\", \"factions\"], \"about\": \"every use of the ship's engine field alerts the Empire\", \"question\": \"The ship's engine field has four powers, such as the pulse, that spend charge and scar the ship. You said the weapon and the ship's voice are the same. When the ship calls, old machines in the asteroids wake step by step and the gate comes nearer. Does holding the engine charged make the ship call?\", \"options\": [[\"Yes, a charged engine calls (Recommended)\", \"Why: it takes your words literally. Every use of a power moves the clan one step toward the gate, and a cold engine is silent. Buys dread behind each use. Costs free use: a clan that wants powers but no gate must stop on purpose. Best because power then has a price in the story.\"], [\"No, the call is one act\", \"Why: the player chooses the gate knowingly. The call happens once, at a Council, and the answer then runs by itself. Buys simple rules and a weapon that stays a pure prize. Costs the slow dread, and weapon and voice are less truly one.\"]]}"
      ]
     }
    }
@@ -524,6 +567,17 @@
    }
   },
   {
+   "statement": "\"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\" These live in the Rot. (2026-12-24) [HISWORDS:3772]",
+   "sources": {
+    "HISWORDS:3772": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#1\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\", \"subjects\": [\"biome_the_rot\", \"factions\"], \"about\": \"runaway Hutt slaves live in the Rot, as settlers, not a faction\", \"question\": \"You asked who lives in the Rot, the mushroom land. The design's answer is the wall people: poor families of many species who could not pay for fuel. The floor is warm for free, the canopy hides them from orbit, and meat is their money because the ground builds only where it is fed. Each pillar in a wall is someone they knew by name.  Who should they be?\", \"picked\": [[\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"]], \"options\": [[\"The planet's poor, no faction (Recommended)\", \"Why: the ones every faction left behind, living well in the place all others fear. Buys: a people you can befriend without choosing a side, and it fits your lore as it stands. Costs: no faction backs them in raids or trade. My pick: nobody else would build this way, and nobody chose them.\"], [\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"], [\"Workers who fled the Helix\", \"Why: the Helix grow workers and despise them, and the Helix study this land. Buys: the made people build homes from their dead beside their makers. Costs: the Helix story gets heavier, and this land loses its many species.\"], [\"A lost Jawa clan\", \"Why: kin who chose otherwise. Buys: the strongest feeling for your clan, at family price. Costs: it adds to your Jawa lore, and warm walls of dead Jawa may be too dark for you.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Hutts press debts and favours on everyone, hard. The clan's debt for the ship is for sale. [FWORDS:57-58] [QWORDS:16-17]",
    "sources": {
     "FWORDS:57-58": {
@@ -538,6 +592,17 @@
      "text": [
       "- The same day, about 11:56 AM PST, on the Factions card THE HUTT BOOK he picked \"The debt is for sale\"",
       "  (`../Factions/ANSWERS.md`, answer 6)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The creed of the Hutts: \"A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property.\" And: \"The one thing they hate most: someone who owes them nothing or holds nothing over them.\" (2026-12-25) [HISWORDS:3867]",
+   "sources": {
+    "HISWORDS:3867": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T155942Z-50b1\", \"at\": \"2026-12-25T15:59:42Z\", \"kind\": \"typed\", \"words\": \"You are right to want to talk to me about the text voices right now. They still aren't very good. Voice A should read like tales being told. \\\"It is said to fear light, and to stop at the edge of a lamp and wait there, only coming out when the lamp goes out.\\\" The physical description should be present and active, because it's right there. \\\"A low, long black hunter, a little smaller than a man, with glinting eyes all around its head.\\\" \\\"How could something like this ever be tamed?\\\" Voice B: you made it exceptionally terse and dropped all the interesting flavor, and then you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C). Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\" Voice C: It's weird to insert things like \\\"may I touch them?\\\" into the description. These are provided to bring the player into the moment, not read someone's diary entry. It should be written in first person: \\\"Ice to the horizon, under a black sky full of stars and no sounds. Little plants of lovely, clear glass stand on it. They are full of fuel, and so are the animals. A fire or a warm room could set them off, one after another, all across the plain. The ice is blue and pure, the cleanest water on the planet, intermingled with anything that fell from the sky.\\\"\", \"subjects\": [\"voice_of_the_texts\", \"factions\", \"creatures\"], \"about\": \"voices A, B and C corrected, with model lines for each\", \"passages\": {\"voice_of_the_texts\": [\"They still aren't very good. Voice A should read like tales being told. \\\"It is said to fear light, and to stop at the edge of a lamp and wait there, only coming out when the lamp goes out.\\\" The physical description should be present and active, because it's right there. \\\"A low, long black hunter, a little smaller than a man, with glinting eyes all around its head.\\\" \\\"How could something like this ever be tamed?\\\" Voice B: you made it exceptionally terse and dropped all the interesting flavor, and then you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C). Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\" Voice C: It's weird to insert things like \\\"may I touch them?\\\" into the description. These are provided to bring the player into the moment, not read someone's diary entry. It should be written in first person: \\\"Ice to the horizon, under a black sky full of stars and no sounds. Little plants of lovely, clear glass stand on it. They are full of fuel, and so are the animals. A fire or a warm room could set them off, one after another, all across the plain. The ice is blue and pure, the cleanest water on the planet, intermingled with anything that fell from the sky.\\\"\"], \"factions\": [\"Look back on the creed of the Hutt Cartel. More like this, \\\"The Cartel and debts... the one thing to them that never dries up, freezes, or gets stolen. A person's debt to them IS the person. Those who pay are treated as family. Those who can't become property. Quarrels go to their pits. They see all of that as good. The one thing they hate most: someone who owes them nothing or holds nothing over them. Those they can never trust.\\\"\"], \"creatures\": [\"you applied it to a truly alien life form from the nightside the Jawa's definitely don't regularly trade with (tarnn should have been Voice C).\"]}}"
      ]
     }
    }
@@ -632,6 +697,17 @@
      "text": [
       "- 2026-09-03: \"the future Jedi will be among the moisture farmers but they won't be teaching how to make lightsabers. Nobody",
       "  will.\" (ledger, `RESEARCH_TREE_NORMALIZATION_1`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The village on the green of the Weeping Stones is theirs: \"it should be the moisture farmers seeking peace.\" (2026-12-24) [HISWORDS:3769]",
+   "sources": {
+    "HISWORDS:3769": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#2\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Yes the first option and it should be the moisture farmers seeking peace.\", \"subjects\": [\"biome_weeping_stones\", \"factions\"], \"about\": \"a village lives on the Weeping Stones green: moisture farmers seeking peace\", \"question\": \"In the Weeping Stones, animals at a pool attack anyone who strikes a blow on the green ground around it. A runaway is safe there, and a hunter can only wait outside. You once turned down these pools as a place for peace talks; this has no talks. May people live on the green because of that rule?\", \"options\": [[\"Yes, a village and its hunters (Recommended)\", \"Why: a law of nature becomes a town. Buys: a village with no wall, where hunter and hunted eat side by side. You can fly a runaway out, or lure one off the green for a hunter. Costs: the pools get busier. My pick: no other land could hold this place.\"], [\"People only pass through\", \"Why: the pools stay mostly wild. You meet people fetching water, some of them hunted. Costs: no village, and less reason to come back.\"], [\"Animals only\", \"Why: one quiet place in a loud world. Buys: stillness, and nothing to build. Costs: the best use of that rule goes unseen.\"]]}"
      ]
     }
    }
@@ -923,6 +999,17 @@
    }
   },
   {
+   "statement": "Their homes in the great trees do not burn: \"Burning won't work. But cutting and painting with a toxin does as the lore of the place says.\" (2026-12-23) [HISWORDS:3673]",
+   "sources": {
+    "HISWORDS:3673": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WRw62heuSPurtzPT3oimPY#3\", \"at\": \"2026-12-24T05:46:37Z\", \"kind\": \"card\", \"words\": \"Burning won’t work. But cutting and painting with a toxin does as the lore of the place says.\", \"subjects\": [\"homes_and_furniture\", \"factions\", \"biome_greentide\"], \"about\": \"Wildsteam tree homes are cut and painted with a toxin\", \"question\": \"THE WILDSTEAM GREAT TREES. People live inside these trees. A room cut with a blade slowly closes again, but a room burnt in stays open because charred wood does not grow back. The forest clan's faith says cutting a living tree is a sin. Does the clan burn its homes in and never cut?\", \"options\": [[\"Yes, they burn and never cut (Recommended)\", \"Why: it gives the clan one clear law and a look of its own: round black rooms, against the square pale rooms of strangers. Your crew can earn the skill. Cost: a clan that reveres trees yet sets fire inside them may feel wrong to you. My pick because you can see the difference at a glance.\"], [\"No, they carve like anyone\", \"Why: gentler, with no fire inside a holy tree. Cost: their rooms look like anybody's, their sin gets an exception for themselves, and they need some hidden sealant to keep rooms open.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Nexu are their combat pets, and the bearded troll is their half-thinking guardian. [FWORDS:67]",
    "sources": {
     "FWORDS:67": {
@@ -961,12 +1048,12 @@
    }
   },
   {
-   "statement": "No exact words of his about this faction are on record. [FWORDS:176]",
+   "statement": "Twilight Sea is theirs: \"This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.\" (2026-09-26) They do not sell light: \"The Compact does NOT sell light\" (2026-09-27). [HISWORDS:1276]",
    "sources": {
-    "FWORDS:176": {
-     "file": "/home/mandrake/hansolo/concepts/Factions/WORDS.md",
+    "HISWORDS:1276": {
+     "file": "design/truestore/his_words/words.jsonl",
      "text": [
-      "- No exact words of his about this faction were found. That is a gap, not a sign that he agrees with everything written."
+      "{\"id\": \"doc:design/concepts/TerminalBiomes/TwilightSea_rewrite_choices.md:239.1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I'm thinking it will be in the plants and animals that are present more than minerals. This is a settled sea by the Deepwater faction, so they would have cleaned up most of the scavenge and open mineral wealth lying about.\", \"subjects\": [\"biome_twilight_sea\", \"factions\", \"trade_fuel_and_water\"], \"about\": \"wealth lies in plants and animals; the Deepwater faction took the scavenge\", \"context\": \"He was speaking of the floor of the Twilight Sea.\"}"
      ]
     }
    }
@@ -1282,6 +1369,17 @@
    }
   },
   {
+   "statement": "A trader of the Moot lives in the wall of the towns of nine peoples, behind a low door and a short crawl, in a nest. The townspeople know it and ignore it. The towns of the Tusken, the Empire and the Hive have none. (his card of 2026-12-24) [HISWORDS:3804]",
+   "sources": {
+    "HISWORDS:3804": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01KYkb9JYBBZK4TjrJVbTRZx#3\", \"at\": \"2026-12-25T01:49:29Z\", \"kind\": \"card\", \"words\": \"Yes, in all nine peoples' towns (Recommended)\", \"subjects\": [\"factions\", \"jawa_clan\", \"trade_fuel_and_water\"], \"about\": \"a Jawa trader lives in the walls of all nine peoples' towns\", \"question\": \"The design proposes a 'trader's hole' in each town of nine peoples: a low door in the outer wall, a short crawl, and a nest where a trader of the Jawa Trade Moot (the Jawa nation) lives, known to the town and ignored by it. Tusken, Empire and Hive towns have none. Does a Jawa trader live in the walls of those towns?\", \"picked\": [[\"Yes, in all nine peoples' towns (Recommended)\", \"Why: your own people are quietly everywhere, and only a Jawa enters with ease. Buys a secret friend in most towns. Costs one more small place to build into each town, and every town becomes a little friendlier to the clan. Best because it makes being small pay off.\"]], \"options\": [[\"Yes, in all nine peoples' towns (Recommended)\", \"Why: your own people are quietly everywhere, and only a Jawa enters with ease. Buys a secret friend in most towns. Costs one more small place to build into each town, and every town becomes a little friendlier to the clan. Best because it makes being small pay off.\"], [\"No, only in Jawa places\", \"Why: towns stay foreign and the clan stays alone. Low doors stand only at the Moot's own places, its crawlers, and where small people or small droids live. Buys less building. Costs the discovery in each town.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Rich in bad water: the seas at the terminator cannot be drunk, and distilling costs much fuel. So they are a nation of fuel first, and fuel is mostly what they sell. [FWORDS:214-216]",
    "sources": {
     "FWORDS:214-216": {
@@ -1424,6 +1522,17 @@
      "text": [
       "   \"But faction goodwill is not irrational. Just trading with my enemy does not make me hate you. Selling them weapons does.\"",
       "   So: ordinary trade, visits and talk with an enemy of theirs cost nothing. Goodwill falls only for an act that hurts them: weapons sold to their enemy (his example); by the same reason, fighting on the enemy's side (the Conductor's reading)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Stolen goods that can be recognised, such as a named rifle or a known droid, sell only at the no-questions counter of the Hutts or to a smuggler. A sack of steel sells anywhere, and a good talker can pass a doubtful thing. (his card of 2026-12-23) [HISWORDS:3634]",
+   "sources": {
+    "HISWORDS:3634": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01FWZxd3GTofj7c1JrDPMmo3#3\", \"at\": \"2026-12-23T21:58:54Z\", \"kind\": \"card\", \"words\": \"Refuses it if recognised (Recommended)\", \"subjects\": [\"trade_fuel_and_water\", \"factions\"], \"about\": \"traders refuse recognised stolen goods; a sack of steel sells anywhere\", \"question\": \"THE BAZAAR. You picked a no-questions counter for the Hutt town: it takes stolen goods at a poor price. What does every other trader do when you offer something that is somebody's?\", \"picked\": [[\"Refuses it if recognised (Recommended)\", \"A named rifle or a known droid sells only at the no-questions counter or to a smuggler. A sack of steel sells anywhere. A good talker can pass a doubtful thing as clean. Cost: the best loot fills your hold until you reach the right buyer.\"]], \"options\": [[\"Refuses it if recognised (Recommended)\", \"A named rifle or a known droid sells only at the no-questions counter or to a smuggler. A sack of steel sells anywhere. A good talker can pass a doubtful thing as clean. Cost: the best loot fills your hold until you reach the right buyer.\"], [\"Buys, unless he is the owner's\", \"Any trader pays, a little less for a thing that is easy to recognise. A trader of the owner's people refuses it and tells at home. Cost: theft pays almost everywhere, and the no-questions counter is seldom needed.\"]]}"
      ]
     }
    }
@@ -1641,7 +1750,7 @@
    }
   },
   {
-   "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Wildsteam may hold something of their jungle home, and the Tusken perhaps suits to survive heat. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. [TECH:10-17]",
+   "statement": "The Hutts fence the technology of the others and may have black-market things of their own. The Empire's loot may hold plans that must be stolen, for industrial materials to make in the ship's factories. The Tusken hold the better of two heat cloths, and no powered suit: \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\" The Wildsteam hold \"The wet-bulb kit — sealed suit, dry-air blower, boiler/steam-works, blower-door domes.\" (cards of 2026-09-26) [TECH:10-17] [HISWORDS:1246]",
    "sources": {
     "TECH:10-17": {
      "file": "design/Jawa/worldbuilding/faction_tech_alignment.md",
@@ -1654,6 +1763,12 @@
       "> originally been thought to hold flame-based tech, sump gas tech, all warcasket tech. Tusken might",
       "> have some environmental suit tech to survive heat. Empire holds true vacsuit ability. Deepwater",
       "> holds rebreathers. See what I'm doing? I'm looking through the 'local tech' and connecting them"
+     ]
+    },
+    "HISWORDS:1246": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:HeatGear/WORDS:23.w1\", \"at\": \"2026-09-26T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Two cloth tiers: cheap heat wrap common, the Tusken wrap held and better. No powered suit — it breaks their sacrilege rule.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"faces_hair_and_clothes\"], \"about\": \"two cloth tiers against heat, no powered suit for Tusken\", \"context\": \"His answer by card on heat gear, in the wording of the page.\"}"
      ]
     }
    }

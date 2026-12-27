@@ -408,6 +408,17 @@
    }
   },
   {
+   "statement": "The clan should keep no slave for good: \"we shouldn't keep permanent slaves, it angers the gods\". (2026-08-19) [HISWORDS:366]",
+   "sources": {
+    "HISWORDS:366": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/ideoligion/APPROVED.md:30.w1\", \"at\": \"2026-08-19T20:00:00Z\", \"kind\": \"concept\", \"words\": \"we shouldn't keep permanent slaves, it angers the gods\", \"subjects\": [\"jawa_clan\", \"nine_gods\"], \"about\": \"keeping slaves permanently angers the gods\", \"context\": \"He was speaking of the Jawa religion; he added that keeping them is honorable, but that they should be sold soon.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:927]",
    "sources": {
     "GODS:927": {
@@ -425,6 +436,17 @@
      "file": "design/Jawa/divine_satiation_engine.md",
      "text": [
       "**How he regards the others:** his flat opposite is **Rekko** — *transcend* against *restore* — the sharpest internal war in the pantheon. Pleasing him feeds **Zizzik** (two faces of one folly) and wakes **Sh'kaar** (ambition-as-exposure); he is the humble pantheon's shadow, the temptation it exists to resist. He keeps a rare accord with **Ohm** (ion disables droids to be *taken intact*, serving both). He is **not the Hutt**: the Hutt buys safety through dominion, but the Jawa revere resilience even at the price of a humble life — Ozzik *wants* the Hutt path (\"always he seeks to enslave them\") and **always fails**, and that endless failure *is* his shame, repeating forever."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A relic of the ancients that is built into the ship moves the ship's \"literall 'mood' (vector among the gods)\". (2026-09-15) [HISWORDS:924]",
+   "sources": {
+    "HISWORDS:924": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/ancient_machines_design.md:475.w1\", \"at\": \"2026-09-15T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The ship has its literall 'mood' (vector among the gods) increased when ancient relic artifacts are installed on the ship\", \"subjects\": [\"the_ship\", \"nine_gods\", \"deep_history\"], \"about\": \"ancient relics installed on the ship raise its mood\"}"
      ]
     }
    }
@@ -517,6 +539,17 @@
       "  after events and never by the calendar; a skipped rite sours all gods but Ishko; in the Council of Voices the gods",
       "  speak from the ship's speakers, argue, and settle on two or more events that happen together. The feel he named:",
       "  the Enchanted Tiki Room."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Council is built now, as far as it can be: \"There is no \"version 2\" necessarily, unless you decided it.\" and \"Go as far as you can now.\" (Card of 2026-12-23) [HISWORDS:3630]",
+   "sources": {
+    "HISWORDS:3630": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018HGbms1ZJ9q6Jedc8wb74R#2\", \"at\": \"2026-12-23T21:55:09Z\", \"kind\": \"card\", \"words\": \"Go ahead and try to build it now! There is no \\\"version 2\\\" necessarily, unless you decided it. Don't use our past decisions on version 2, it meant something different in the old pipelines. Go as far as you can now.\", \"subjects\": [\"nine_gods\", \"the_ship\"], \"about\": \"build the Council of Voices now, as far as possible\", \"question\": \"SHIP'S STORY. You ruled the Council of Voices: a rite at the ship's heart where the nine gods argue aloud and settle on events that come true. The live-written argument waits for version two. Today the Council can be researched, and then nothing happens. What is a Council in the first version, with written lines only?\", \"options\": [[\"A live scene (Recommended)\", \"You call the rite. The crew walk to the shrine and the lights go down. Each god who cares speaks a written line in his own colour and manner, or is pointedly silent. It ends in two real events that will come true. Cost: after several Councils you hear a line again.\"], [\"One written page, after\", \"The crew gather, and then one page tells who spoke and what was arranged. Cost: there is no scene, and it reads as a report.\"], [\"No Council yet\", \"The crew gather, and the gods answer with light and sound only. Cost: the centre of the faith waits for version two.\"]]}"
      ]
     }
    }
@@ -628,6 +661,17 @@
    }
   },
   {
+   "statement": "When a god speaks for himself he says \"I\" and \"You\": \"the Gods still speak as I and You. They are a very different set of intelligences.\" Only the Narrator never does. (2026-12-23) [HISWORDS:3628]",
+   "sources": {
+    "HISWORDS:3628": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261223T205637Z-9f38\", \"at\": \"2026-12-23T20:56:37Z\", \"kind\": \"typed\", \"words\": \"And yes, the Gods still speak as I and You. They are a very different set of intelligences.\", \"subjects\": [\"nine_gods\", \"voice_of_the_texts\"], \"about\": \"the gods still speak as I and You, unlike the Narrator\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]",
    "sources": {
     "SWORDS:104": {
@@ -646,6 +690,17 @@
    }
   },
   {
+   "statement": "Two kinds of rite of the base game do not belong: \"Throne speech certainly does not belong. Nor do anima tree rituals.\" (2026-09-03) [HISWORDS:628]",
+   "sources": {
+    "HISWORDS:628": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-03T17:59:13Z@4260:ownerSaid\", \"at\": \"2026-09-03T17:59:13Z\", \"kind\": \"ledger\", \"words\": \"Throne speech certainly does not belong. Nor do anima tree rituals.\", \"subjects\": [\"jawa_clan\", \"nine_gods\"], \"about\": \"throne speech and anima tree rituals do not belong\", \"ticket\": \"SALVATION_RITUAL_PRUNE_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]",
    "sources": {
     "OWNER:171": {
@@ -658,6 +713,17 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"NINE_FAULTS_PERMANENT_RITE_1\",\"text\":\"Owner card 2026-10-01 on round 4 (25a825bd2): Rekko loses the favour Zizzik gains (by card); Nine Faults REPLACES the Gift of Working Things devotion (by card). On signs, the Narrator speaks of the gods in full living colour and seems closer to them than to the colonists. So the evidence the Jawa lack is in the WORLD; the Narrator's voice is not bound by that silence.\",\"ownerSaid\":\"The Narrator speaks of the gods with full living color. He seems closer to them than to the \\\"strange creatures that dwell within the vessel now.\\\"\",\"ts\":\"2026-10-02T02:19:59Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The biomes have no rites of their own. On 2026-12-22 he switched them off, biome by biome, on cards: in the Wastes, Leaning Scrub, Long Shade, Weeping Stones, Cauldron, Stillsand, Scald, Greentide, Contagion, Warscar, Blue Desert, Slime, Forge, Sleeping Ice, Sump, Rot, Webwork, Cracked Lands, Abyss, Miasma and Rust Cathedral. In the Lantern Deeps the Nine Faults ceremony is off too. The Struck Glass rite of the Pyrelands waits for later (card of 2026-11-26). [HISWORDS:3382]",
+   "sources": {
+    "HISWORDS:3382": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01KYcVmArRyQUeJQza8mdESE#4\", \"at\": \"2026-12-22T14:28:55Z\", \"kind\": \"card\", \"words\": \"Nine Faults ceremony (Recommended), Cave-in as a weapon\", \"subjects\": [\"biome_lantern_deeps\", \"nine_gods\"], \"about\": \"Lantern Deeps: no Nine Faults ceremony, no cave-in as a weapon\", \"question\": \"Lantern Deeps rites, rewards and ideas. The suit reward is built. The others are ideas on the list. Which do you want switched OFF?\", \"picked\": [[\"Nine Faults ceremony (Recommended)\", \"A favour ceremony for Zizzik, found at a dead droid. You marked it for later on Dec 20. Off: it leaves this biome's list for good. Lost: a link between the cave and the droid faith.\"], [\"Cave-in as a weapon\", \"You bring a roof down on purpose to crush enemies. You once called it a good mechanic. Off: few crews would set it up in time. Lost: a clever trap for a planner. Natural cave-ins stay either way.\"]], \"options\": [[\"Nine Faults ceremony (Recommended)\", \"A favour ceremony for Zizzik, found at a dead droid. You marked it for later on Dec 20. Off: it leaves this biome's list for good. Lost: a link between the cave and the droid faith.\"], [\"Your droids stop and listen\", \"Your own droids halt to hear the crystals. You marked it for later in November. Off: the dead suits already tell that story. Lost: an eerie moment with droids you care about.\"], [\"Skill and lore for studying\", \"Sitting with the peaceful suit gives bonus skill and story letters. Off: its friendship is the reward. Lost: a practical reason to spend days with it.\"], [\"Cave-in as a weapon\", \"You bring a roof down on purpose to crush enemies. You once called it a good mechanic. Off: few crews would set it up in time. Lost: a clever trap for a planner. Natural cave-ins stay either way.\"]]}"
      ]
     }
    }
@@ -693,6 +759,17 @@
    }
   },
   {
+   "statement": "The feast of nine is a meal for all nine gods. It calms them and the ship. It \"Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen.\" (2026-09-02) [HISWORDS:583]",
+   "sources": {
+    "HISWORDS:583": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Cuisine/WORDS:44.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Should earn valuable information, communion with the gods, calming of wild diefic relations, and a general ce-centering on Jawaness for all. Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen. Could easily unlock another layer of ship trust, sharing of old technology, and other plot elements. (Helps calm the ship too, essentially, feel better about it's inherent new Jawaness).\", \"subjects\": [\"nine_gods\", \"trade_fuel_and_water\", \"the_ship\"], \"about\": \"the feast of nine calms gods and ship and earns knowledge\", \"context\": \"He was speaking of the feast of nine, a meal for the nine gods.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]",
    "sources": {
     "SWORDS:97-101": {
@@ -703,6 +780,28 @@
       "- 2026-09-17 (ledger, `ATMOSPHERIC_BASE_LAW_CONFLICTS_1`): \"The blackout IS the thing referred to. The gods REALLY",
       "  don't like blackouts. Fix that right now! It becomes absolutely witnessed and referencable once resolved. And the",
       "  gods will also be holograms that work by themselves, without power.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The light patterns of the nine exist only aboard the Utinni. Lights elsewhere have neutral patterns that the player picks, with no gods. Sh'kaar's light is gold and Rekko's is bronze. (Card of 2026-10-23) [HISWORDS:2193]",
+   "sources": {
+    "HISWORDS:2193": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792817025990070835:byCard\", \"at\": \"2026-10-24T04:43:45Z\", \"kind\": \"ledger\", \"words\": \"god-patterns cards 2026-10-23: Nine only on Utinni gravships (lore; off-Utinni = neutral player-selectable patterns, no gods); Sh'kaar stays visibly gold, Rekko bronze; Full is Full for dark gods, Gentle keeps floor; boundary = authored canon pairings, leader's shape elsewhere\", \"subjects\": [\"nine_gods\", \"the_ship\", \"art_and_look\"], \"about\": \"the Nine's light patterns exist only on Utinni; Sh'kaar gold, Rekko bronze\", \"context\": \"He was answering cards on the light patterns of the gods in AtmosphericBase.\", \"ticket\": \"ATMOSPHERIC_BASE_BUILD_PROGRAM_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A god who calls a raid acts on the raid itself, never through the ship's lights: \"don't act through the lights, act directly on the world\". (2026-09-16) [HISWORDS:950]",
+   "sources": {
+    "HISWORDS:950": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Shipworks/WORDS:71.0\", \"at\": \"2026-09-16T20:00:00Z\", \"kind\": \"concept\", \"words\": \"...as far as this mod's concerned, but the gods that would scream and attract attention WILL affect raids directly independent of these lights (don't act through the lights, act directly on the world)\", \"subjects\": [\"nine_gods\", \"the_ship\"], \"about\": \"the gods act on raids directly, not through the lights\", \"context\": \"His words on the mod that moves the lights and sounds of a ship.\"}"
      ]
     }
    }
@@ -754,6 +853,17 @@
      "file": "/home/mandrake/hansolo/concepts/ShipStory/VISION.md",
      "text": [
       "- **The two offerings are built and stay:** Nine Faults (break a machine the clan has just found: Zizzik gains, Rekko"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Later the ship too gives advice on work on droids, at this shrine: \"eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\" (Card of 2026-12-24) [HISWORDS:3783]",
+   "sources": {
+    "HISWORDS:3783": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#1\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\", \"subjects\": [\"droids\", \"the_ship\", \"nine_gods\"], \"about\": \"any Jawa makes droid workshop offers; later the ship does too\", \"question\": \"THE DROID WORKSHOP, part 1 of 4. An 'offer' is what you saw in the first picture: a named Jawa says what he could do to a droid, with one button to start it. Obvious repairs, like a missing arm lying nearby, are always offered. This is about the judgement calls: a better part, a hidden fault, an odd idea.  Who makes those offers?\", \"options\": [[\"A Jawa who knows it (Recommended)\", \"Why: it makes tending matter. Only a Jawa who has cleaned, mended or examined that droid offers ideas for it. An order, 'Look it over', sends one. Cost: a droid nobody tends gets no ideas until you send somebody. My pick: the advice comes from a person, not from the game.\"], [\"The best hand, always\", \"Why: fewest things to remember. Your most skilled Jawa offers everything possible for every droid, wherever he is. Cost: his face is only a mask on game advice, and tending a droid teaches nobody anything.\"], [\"Any Jawa, each his own idea\", \"Why: a lively, arguing shop. Several Jawas may offer different fixes for one droid, and you choose whom to believe. Cost: more to read on each droid, and more writing and balancing to build.\"]]}"
      ]
     }
    }

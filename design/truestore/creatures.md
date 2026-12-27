@@ -19,12 +19,15 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - A Star Wars name means that the creature is that creature. A name of our own may change. [YWORDS:119-120]
 - Creatures are strange, not animals of Earth: a hideous thing is hideous and nothing like a rat of Earth, and a creature that should be itself is not a frog. [OWNER:10620] [YWORDS:85-86]
 - A hybrid is a hybrid of our own creatures from other biomes, never of Earth's animals. [OWNER:198]
-- Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:121]
-- A creature that flies in the fiction really flies in the game. [RULINGS:1109]
-- No animal ever vanishes without a sign that the player can read. [RULINGS:81]
+- Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:124]
+- A creature that flies in the fiction really flies in the game. [RULINGS:1126]
+- A creature that floats (in water, in the air on its own gas, or in space) is shown bobbing slowly, everywhere. Without it, "they look like they're sitting on the ground like any other pawn" (2026-12-25). [HISWORDS:3864]
+- No animal ever vanishes without a sign that the player can read. [RULINGS:82]
+- Some creatures swim through fine sand as though it were water. Before the strike, the muurrok's sail comes all the way in, like a shark's fin; the vekka and the qorrax sink, and about one second of smooth sand is the warning. In the fight an animal stands waist-deep in the sand or strikes and drops, by its kind; its dead body is drawn whole. The faint signs of a deep swimmer show only near the crew. (His cards of 2026-12-23.) [HISWORDS:3662]
 - The test for a creature, the "no stegosaurs" rule: "Generally you can ask yourself if you recognize what the creature is supposed to be. If it's obvious and easy, we shouldn't use it." A huge creature that is not alien is the worse offence: "I am very serious about making truly huge creatures everywhere". [RECOG:5-9] [RECOG:66-67]
 - The rule is about animals of Earth only: "Iconic Star Wars status protects completely." [RECOG:145]
 - Colours differ inside one biome: "Your color palette is too uniform per biome. Needs more variety." [STILLCAST:48-49]
+- The text of a creature says what a person senses, not what the creature knows of itself: "You feel the phantom footfalls of something fat and wounded... a Drumma is nearby." The one-click text keeps the atmosphere and "only a sprinkling of critical information"; the full rules stand behind the information key. Every creature also has a plain text that says what it is; "Snide, uninformative, oracular, cryptic" text goes. (2026-12-24) [HISWORDS:3708]
 
 ## Watchers
 
@@ -42,28 +45,35 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - There are many sarlaccs. The truly huge ones stay in one place; smaller ones move. [YWORDS:21-22]
 - A sarlacc has stages of life: Seeker, Digger, Dreamer, Devourer. The Dreamer is young, full of water and food, still half mobile, and reaches up or under the sand for what it needs. The Devourer has grown so large that it needs more than it has: a massive pit that reaches for giant prey and reshapes the land to drain water into itself. [YWORDS:52] [YWORDS:65]
 - The seeking young sarlacc is a worm that wanders until it finds rich food and water to claim. A sarlacc turns light desert into extreme desert by taking all the water. [YWORDS:53-57]
+- A young sarlacc that has drunk enough passes people by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. (His card of 2026-12-23: "Only a thirsty one".) [HISWORDS:3640]
 - Noise wakes a sarlacc. A crew can creep up on one, and the signs rise before it strikes. [YWORDS:26-27]
 - Inside it are dungeons and trapped living things. Someone who climbs out is changed for good. [YWORDS:23-24] [YWORDS:30-31]
 - The inside of a living sarlacc has at least three rooms, from top to bottom: the press, the gallery, the reservoir. In the reservoir living people wait on the shore, and there is a pearl, the size of a fist. [BESTIARYANSWERS:5] [BELOW:9-18]
 - The only kill is the breach: someone cuts the wall of the reservoir from its shore, in person. Poison does not kill it, and nothing kills it from above. Then the water rises, the crew must climb out ahead of it, and the desert round the pit floods for some days and blooms. [YWORDS:48-51] [KILL:8-12]
 - PROPOSED (the design): a sarlacc never takes a droid, because it cannot drink one; droids stand dry in the gallery. [BESTIARYDIGEST:62-66] [BELOW:28]
 - It does not build a mind from what it ate. [YWORDS:23-24]
+- The flesh beasts of the Anomaly DLC are Rakatan war children who entered stasis too slowly: "weakened twisted mutants that attack those who open it", a pathetic version of the Assailant, met in ancient dangers. They do not live long in the open: strong sun kills them in about a minute. (2026-12-24 and 2026-12-25) [HISWORDS:3829]
 - A sarlacc is a great deep store of water grown in place, a cistern of living flesh. [YWORDS:35-36]
 - The giant Krayt dragon stays as it is, and a great sandworm with its own mythos exists beside it. [YWORDS:117-118]
 - "Krayt dragons deserve their own treatment." The greater krayt has a den in the stone: a quest asks the clan to bait it out and clear the den, which is then the clan's own cool, dry cave. [YWORDS:117-118] [DEN:46-50]
 - What the great sandworm, the Long Hunger, does on a map is in `the_story.md`, "The arcs". [YWORDS:117-118]
-- "Every biome should have something like this. It's Star Wars.": a giant that passes through. [WASTESWORDS:12]
+- "Every biome should have something like this. It's Star Wars.": a giant that passes through. It comes only where giants can exist, and it draws on the hints of its own biome; "a few exceptions such as rust cathedral and dark side biomes". Sea creatures pass only in the seas, land creatures only on land. Calves may come too. (2026-10-21) [WASTESWORDS:12] [HISWORDS:2073]
 - "a mega giant should take ship level guns to kill." Its thick hide makes small arms nearly useless, and the player must be able to see that and why. [ROTCARD:3-5]
-- The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:132] [OOMMOK:200] [GLOOMCAST:191] [GLOOMCAST:268]
+- A very large creature does not care for a thin wall: it goes through it and damages it, and a free-standing wall without a roof breaks more easily than a roofed one. A wall as thick as the creature holds it, and so does a passage through a mountain. A gap at least half its width slows it and does not stop it; it steps over a narrow trench. (2026-10-18) [HISWORDS:1917]
+- The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:137] [OOMMOK:212] [GLOOMCAST:191] [GLOOMCAST:268]
 - The gizka breeds wildly everywhere in the world. One found in the ship is cute at first and then a real problem. [YWORDS:79-80] [YWORDS:88-89]
 - PROPOSED (the Conductor's order of 2026-12-23, not the user's words): the gizka have no hidden ceiling; food is their limit. [YWORDS:154]
 - Brain worms never walk a corpse. A people at war with the Jawa may bring a catapult, hurl worm eggs at the ship, and leave. [YWORDS:71-73]
+- A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: at night it carries an egg to a sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: "Works for the hive".) [HISWORDS:3641]
 - The dianoga is not farmed; it is imprisoned. [CWORDS:68]
 - The rancor, the acklay and the roggwart are fodder for the Hutt arenas. The blurrg is the moisture farmers' tame beast, the corellian hound is everyone's dog, and the behemoth is a huge pack animal of traders. [FWORDS:66-68]
+- The working animals (the mod Utility Creatures) are powerful beasts, new species of ours; the first two are a digger and a feller of trees. Left alone they are mostly peaceful, but now and then they work whatever is near, wanted or not, so the player pens them with thought. Each nature also runs the other way: the feller leaves a sapling, the digger fills a pit. A trained one takes one command, one drag over an area, and does the rough job much faster than a colonist. A command that cannot be done is refused at once with the reason; an interrupted one is given up. (His cards of 2026-11-28 and 2026-12-05.) [HISWORDS:3163]
+- The famous Star Wars beasts that have no home in the wild each get a lair, the rancor first: bones, a guardian, something worth taking. The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk before that. (His card of 2026-12-23: "Lairs".) [HISWORDS:3642]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - "Beasts in Star Wars are lethal just like real life." A beast is as dangerous as its size suggests. [OLDLEDGER:3279]
+- An animal fits through a Jawa door or it does not, and none crawls: dogs, goats and wolves walk through; pigs, cows, horses and banthas never do. (His card of 2026-12-24: "They fit or they don't".) [HISWORDS:3803]
 - A dead sarlacc is not the Devourer. The player reads "a dead sarlacc". [BESTIARYANSWERS:18-20]
 - The storm giant's family is the Summ. The young one is a summing, and it grows constantly and problematically. The brood-mother, Summ the All-Render, is as large as a landscape. [OWNER:151] [OWNER:155]
 - Watchers never attack. People who are watched for long sleep worse; kill one, and the rest stare at the killer from then on, on every map of that kind. A watcher warns with a run of tiny plops from the side of the danger. [WATCHERSANSWERS:8-9]
@@ -101,3 +111,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | RESIZE | `src/RimUtinni/UtinniPatches/Patches/CreatureResize_Ashkarr.xml` |
 | OOMMOK | `src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml` |
 | GLOOMCAST | `src/RimMandrake/LongShade/Defs/ThingDefs_Races/RM_LongShade_Gloomcast.xml` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

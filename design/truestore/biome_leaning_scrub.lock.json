@@ -15,6 +15,28 @@
    }
   },
   {
+   "statement": "The wind is seen and heard at normal zoom: every plant leans the same way. Wind turbines give the colony real power, and a gale can damage them (2026-11-16). [HISWORDS:2697]",
+   "sources": {
+    "HISWORDS:2697": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Uc9eaiGQU2J1VdM7n4yEJo#1\", \"at\": \"2026-11-16T13:14:17Z\", \"kind\": \"card\", \"words\": \"Yes, binding (Recommended)\", \"subjects\": [\"biome_leaning_scrub\", \"weather_and_moving_sand\", \"sound\"], \"about\": \"Leaning Scrub wind is seen and heard, and powers the colony\", \"question\": \"Mon Nov 16, 5:07 AM PST. Leaning Scrub, card 1 of 3. What is being decided: the Designer boiled the biome down to eight plain promises. Once you approve one, it becomes a pass/fail bar the finished mod must meet in game (it does not say the mod meets it today). Already settled, not asked again: the one-line pitch, 'a dependable wind-powered home in a restless plain, while tall spreading venomvine makes travel beyond your maintained routes a deliberate risk'. Promise 1, the wind home: at normal zoom and sound you can SEE and HEAR the wind (every plant leans the same way; ordinary windy days, a dead-calm 'Stall', a driven-dust 'Gale'), and wind turbines give the colony real power, with Gale exposing turbines to damage you must repair. Should promise 1 become a binding bar?\", \"picked\": [[\"Yes, binding (Recommended)\", \"Why: this is the first half of the pitch, the 'wind-powered home'. Buys a clear bar the builders must reach. Costs: every part (lean, three wind states, sound, power, repair risk) must be shown working before the mod can pass. Recommended: it matches the pitch and the wind code already exists.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "By the end of the first season, home and a few kept routes are safe and dependable. To go farther out still takes preparation (2026-11-10). [HISWORDS:2457]",
+   "sources": {
+    "HISWORDS:2457": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0182piDXSYYxyJsBFHK6mmE5#1\", \"at\": \"2026-11-10T18:14:49Z\", \"kind\": \"card\", \"words\": \"Home and routes are safe\", \"subjects\": [\"biome_leaning_scrub\"], \"about\": \"home and kept routes are safe by the first season's end\", \"question\": \"LeaningScrub is a windy grassland: free wind power, but tall venomous vine (venomvine) grows in patches called vine islands, which make travel dangerous. By the end of the first season a small colony has wind turbines, a little fog-water collection and one route between vine islands that it uses a lot. What should feel safe and comfortable by then, and what should still be a considered choice?\", \"picked\": [[\"Home and routes are safe\", \"Why: a colony that earned its routes should feel at home. Buys: home and a few maintained paths are dependable; going farther out still takes preparation. Costs: the danger only lives at the edges. Recommended: it answers the Designer's worry that ordinary work becomes exhausting.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Venomvine is integral to the Leaning Scrub: the one plant that grows abundantly tall and dangerous, in many kinds. It stands in heavy islands over about 15% of the ground, as tall as a tree, and creeps slowly downwind. [WORDS:7-8]",
    "sources": {
     "WORDS:7-8": {
@@ -22,6 +44,28 @@
      "text": [
       "- 2026-10-16 16:14Z (ledger, VENOMVINE_BUILD_SCRUB_GROWS_TEETH): \"Venomvine was supposed to be integral to the Leaning Scrub... the one plant that grows abundantly tall and dangerous. I think we need it in there. And there were many variants to consider too...\"",
       "- 2026-10-17 05:18Z (cards; same item), he picked: \"Heavy: islands at about 15%\", \"Tree-tall, 1.8 to 2.4 cells\", \"its own slow creep downwind, capped, outside explosive growth\", and \"all stay, as rooms inside islands; install existing renders; Strangler, Weeper, Lure go wild\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The venomvine has its own slow creep with a cap. It takes no part in the explosive growth of plants (2026-10-16). [HISWORDS:1847]",
+   "sources": {
+    "HISWORDS:1847": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792214339685592859:byCard\", \"at\": \"2026-10-17T05:18:59Z\", \"kind\": \"ledger\", \"words\": \"Q3 growth → its own slow creep downwind, capped, outside explosive growth\", \"subjects\": [\"biome_leaning_scrub\"], \"about\": \"venomvine creeps slowly downwind, outside explosive growth\", \"ticket\": \"VENOMVINE_BUILD_SCRUB_GROWS_TEETH\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Routine work always takes the long clear way round the vine. Only a trip that the player orders goes through the thorns (2026-11-10). [HISWORDS:2458]",
+   "sources": {
+    "HISWORDS:2458": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0182piDXSYYxyJsBFHK6mmE5#2\", \"at\": \"2026-11-10T18:14:49Z\", \"kind\": \"card\", \"words\": \"Ordered trips only\", \"subjects\": [\"biome_leaning_scrub\"], \"about\": \"workers take the clear detour; only ordered trips cross the thorns\", \"question\": \"A hauling job has two routes: a long clear detour around a vine island, or a short path through venomous thorns. Separately, you can order a prepared expedition straight through the island. What should let a colonist take the thorny path during ordinary work, compared with an expedition you ordered?\", \"picked\": [[\"Ordered trips only\", \"Why: the danger is yours to accept, never a colonist's. Buys: routine hauling always takes the clear detour; only an expedition you order goes through. Costs: long detours slow the colony. Recommended: simplest, and it's the Designer's own guess.\"]]}"
      ]
     }
    }
@@ -77,6 +121,50 @@
    }
   },
   {
+   "statement": "The shirrel really glides, as a flyer (2026-10-26). [HISWORDS:2299]",
+   "sources": {
+    "HISWORDS:2299": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793026178326420760:byCard\", \"at\": \"2026-10-26T14:49:38Z\", \"kind\": \"ledger\", \"words\": \"Shirrel ... How should the Gale glide work? → Real glide as a flyer\", \"subjects\": [\"creatures\", \"biome_leaning_scrub\"], \"about\": \"The Shirrel truly glides, as a flyer\", \"ticket\": \"SHIRREL_DECIDE_GALE_GLIDE\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The bark-wardens on a sweetline tree are not hostile to a colonist who walks up: \"they watch you, visibly\" (2026-10-03). [HISWORDS:1472]",
+   "sources": {
+    "HISWORDS:1472": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/biome_bars_sitting_2026-10-20.md:55.1\", \"at\": \"2026-10-03T20:00:00Z\", \"kind\": \"concept\", \"words\": \"walk-up is NOT hostile (they watch you, visibly)\", \"subjects\": [\"biome_leaning_scrub\", \"creatures\"], \"about\": \"bark-wardens watch a colonist who walks up, not hostile\", \"context\": \"The bark-wardens that sleep on a sweetline tree in the Leaning Scrub.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Giants walk up to open fires and stamp them out. They find who lit the fire only by \"Witness and trail\": somebody who saw it, or a fresh track (2026-11-10). [HISWORDS:2459]",
+   "sources": {
+    "HISWORDS:2459": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0182piDXSYYxyJsBFHK6mmE5#3\", \"at\": \"2026-11-10T18:14:49Z\", \"kind\": \"card\", \"words\": \"Witness and trail. We will need this later for the ownership mod anyway. So worth investing on a robust witness violator relationship tracking system.\", \"subjects\": [\"creatures\", \"biome_leaning_scrub\", \"fire_smoke_and_ash\"], \"about\": \"giants find the fire lighter by witness and trail\", \"question\": \"Giants come down on open fires and go after whoever lit them. Picture this: a colonist lights a patch of grass and retreats behind a wall. One giant saw it happen; a second arrives after the colonist is gone; an innocent worker is still standing next to the spreading fire. How should the giants work out who lit the fire, and how could that person get away?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The animals of the biome appear by themselves, and the special trick of each one really works in play (2026-11-16). [HISWORDS:2701]",
+   "sources": {
+    "HISWORDS:2701": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01XNxRJzM8DVnQyf2h7o3USi#1\", \"at\": \"2026-11-16T13:21:10Z\", \"kind\": \"card\", \"words\": \"Yes, binding (Recommended)\", \"subjects\": [\"biome_leaning_scrub\", \"creatures\"], \"about\": \"Leaning Scrub animals appear naturally and each one's trick really works\", \"question\": \"Mon Nov 16, 5:14 AM PST. Leaning Scrub, card 2 of 3 (promises 1 to 3 are now binding; promise 4 is binding with your addition that animals rub the trees because it gives them a healing effect that removes parasites and disease over time). Promise 5, native wildlife: the biome's own animals appear on the map naturally (not hand-spawned), and each one's special trick really works in play: animals hidden in the fuzz, creatures using runways and dens, ambush predators, a canopy-route animal, grazers, an animal whose arms are shed, eaten as food, and regrow, and a glider. The glider's flight is only ever watched together with you, never tested by agents alone. Should promise 5 become a binding bar?\", \"picked\": [[\"Yes, binding (Recommended)\", \"Why: a biome with decorative animals is the thing you reject elsewhere. Buys every creature held to 'its trick works'. Costs: several tricks (ambush at a crossing, canopy routes, moss making wet ground) are not built yet, so this adds real build work before a pass. Recommended: it is the standard you apply to every biome.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Ruins and living camps are all over it. There are no farming people. [WORDS:52-53]",
    "sources": {
     "WORDS:52-53": {
@@ -84,6 +172,17 @@
      "text": [
       "- 2026-09-28: \"Lots of inhabited injections all over here from ruins to current living denizens.\"",
       "- 2026-10-20, on the farming people: \"We don't want those\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The vaporator people trade first, and they can be angered (2026-10-15). [HISWORDS:1732]",
+   "sources": {
+    "HISWORDS:1732": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792115159518246130:byCard\", \"at\": \"2026-10-16T01:45:59Z\", \"kind\": \"ledger\", \"words\": \"How should the new vaporator people behave → Trade-first, can be angered\", \"subjects\": [\"biome_leaning_scrub\", \"factions\"], \"about\": \"the vaporator people trade first and can be angered\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
      ]
     }
    }
@@ -219,6 +318,17 @@
      "text": [
       "2. DOES THE GRASS BURN (same card): \"Burns slowly downwind\".",
       "4. HOW OFTEN THE STALL AND THE GALE (card, Dec 23 2026, about 10:58 AM PST). Picked: \"One of each a week\"."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The wind of the Scrub points at the sun, snapped to a side of the map (2026-10-20). [HISWORDS:2042]",
+   "sources": {
+    "HISWORDS:2042": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792544480517795041:byCard\", \"at\": \"2026-10-21T01:01:20Z\", \"kind\": \"ledger\", \"words\": \"Wind dir → Point it at the sun, snap to a side\", \"subjects\": [\"biome_leaning_scrub\", \"weather_and_moving_sand\"], \"about\": \"the Scrub's wind points at the sun, snapped to a side\", \"ticket\": \"SCRUB_WIND_BUILD_LEAN_ON_PURPOSE\"}"
      ]
     }
    }

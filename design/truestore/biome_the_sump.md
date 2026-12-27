@@ -5,18 +5,27 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 ## The place
 
 - The user's line for it: "Sticky, stinking, slow to move or burn or surrender. The sump hides all and makes you fight it for every action." [DESIGN:39-40]
+- The signature of the Sump is the tar burden, not the dig: tar slows and dirties those who walk in it, and travels onto floors and decks. Solvent, scrubbing and glass walkways answer it (2026-11-20). [HISWORDS:2771]
 - It rewards players who enjoy a dirty, messy, idiosyncratic camp and frustrates those who want things neat. The peoples that fit it are the Junkers, the Jawa, the deep tribes and Blackstar. [WORDS:9-11]
+- People who are met here: "Old ruins of tar gathering expeditions. Attempts at refineries. Some rather miserable moisture farmers trying a go at it." (2026-09-24) [HISWORDS:1153]
 - Jawa are immune to mess. The others live with it and suffer. [WORDS:12-13]
+- Routine work is automatic: workers clean and pull food from the tar on their own. The player plans routes, chooses dig sites and spends scarce solvent. The colony stays dirty (2026-11-10). [HISWORDS:2503]
 - No rain and no snow fall here. [WASTEWORDS:10]
 - Fuel can be made from tar, but slowly and foully: tar oozes from the joints of the pipes. [WORDS:20-21]
 - The dig gives fossils, old technology, dead bodies with their gear whole, and objects rich in story, and things of the Assailants and the Forgotten Arsenal. Only truly ancient machines or Assailants are found alive in it; no normal life survives the tar. [WORDS:22-26]
+- The tar also holds sealed alien eggs, and "things people maliciously put down there (grenades/bombs)", most of all in the land of a faction that is vindictive against thieves (2026-09-02). [HISWORDS:611]
+- A dig can set off an old trap. There is time to clear the workers and to fetch a skilled miner from a nearby site; one who is far off may come too late (2026-11-10). To disarm it needs high skill, and a failure sets it off (2026-09-12). [HISWORDS:2504]
 - Now and then the Sump belches a huge mass of tar over the ground near it. Creatures that eat tar run toward the belch. [WORDS:27-30]
 - Solvent thrown into the pit wakes the beast at once, in a killing rage. One raid on the hives gives plenty of solvent. [WORDS:31-32] [WORDS:18-19]
 - Burning tar burns like ordinary fire, with thick toxic smoke that hides, stinks, and stings eyes and lungs. [WORDS:37-38]
+- The tar defends twice: "nothing crosses it willingly, and it can be lit into a terrible smoky horror nothing can cross" (date not recorded). A lit tar moat also sets the natural tar pools beside it alight, so it can become a fire over the whole map (2026-09-12). [HISWORDS:856]
 - When a camp must be left, the people escape with the goods that the player chooses; the buildings are lost. [WORDS:33-34]
+- The tar beast that eats stations gives a warning of a day, and people can outwalk it. It is not the beast that solvent wakes, which hunts people at once (2026-11-10). [HISWORDS:2505]
 - Glasswalk resists tar and never needs cleaning, but it is slippery: nobody walks on it at full speed. [WORDS:16-17]
 - The sump mouse has huge paws and is more alien than a mouse. [WORDS:35-36]
+- A flying creature lives here with "really long spikey legs so when it lands it can still move through the tar" (2026-09-24). [HISWORDS:1159]
 - No green gas vent stands wild here: the crew makes the gas from tar and weak acid. `geysers_and_vents.md` has the rule and his older word. [OWNER:11034] [DESIGN:189-190]
+- In the campaign this gas has the name Sumpgas. The free mod may need the other mod that brings the gas (2026-09-24). [HISWORDS:1166]
 - PROPOSED (the design of 2026-11-18): it is the lowest basin on the planet, just past the terminator on the night side, filled by slow black flows for ages: flat black pools and cooled glassy sheets under a dusk that never ends, cold and dry, where the only liquid is tar. The tar takes slowly, keeps perfectly, and sells it all back to whoever digs. Mice run the black; where they will not go, nobody should. [DESIGN:34-37] [DESIGN:42-43]
 
 ## What a crew takes away
@@ -30,6 +39,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 - Off since 2026-12-22: natural flames that teach the craft of tar gas (it is learned by ordinary research); random slips on tar glass; duckboards; two Jawa stuck in one hole (the simple false floor stays); the rites Mob'Unloo's Price and the Sinking; the re-paving of the Ashfall Road. [OFF:51]
 - Stays: food sealed in tar; tar gas and its chemistry; the warbling lamp; solvent that wakes the beast; extra habits of the animals; a visiting giant; the tar moat with its fuse post; the capstan turret and the study of its joint; the salvage winch; the capstan rescue tow. [OFF:52-53]
+- The capstan turret, the Blackline Capstan, works like the lasso that the game already had: it pulls people toward it. Lassos themselves leave the game (2026-10-01). [HISWORDS:1416]
 
 ## Proposed: the black turns
 
@@ -54,3 +64,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | OWNER | `infrastructure/state/ledger/events/OWNER.jsonl` |
 | CARDA | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T194532Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/TheSump-20261222T175902Z/inbox/20261223T201000Z_owner_card_answers.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

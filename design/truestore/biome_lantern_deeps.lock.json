@@ -35,6 +35,17 @@
    }
   },
   {
+   "statement": "The caverns do not grow new between two visits: what the crew took or broke stays so (no date). [HISWORDS:112]",
+   "sources": {
+    "HISWORDS:112": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/LanternDeeps/rewrite_choices.md:363.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"We don't want regenerating re-visit dungeons. If the game gets bogged down because of savegame size, we'll handle that later as its own issue. (and that will be pruning, collapsing mines, etc...)\", \"subjects\": [\"biome_lantern_deeps\", \"the_game\"], \"about\": \"the caverns do not regenerate between visits\", \"context\": \"He was speaking of the deep caverns.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design): the ship lands in a cold night-side biome above, and the crew goes down from there through a mouth, on foot and on a cable. [DESIGN:14-19]",
    "sources": {
     "DESIGN:14-19": {
@@ -58,6 +69,39 @@
      "text": [
       "> *\"A deep wondrous cavern of strange crystal life and haunted technology. Mineral riches for kings, until you",
       "> realize they are both alive and intelligent.\"* (owner, typed, `biome_experiences_2026-10-20.md`)"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "It shares no mushroom with the Rot. Its own is the twitching puffer (2026-09-18). [HISWORDS:1031]",
+   "sources": {
+    "HISWORDS:1031": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-19T01:39:50Z@9533:ownerSaid\", \"at\": \"2026-09-19T01:39:50Z\", \"kind\": \"ledger\", \"words\": \"Actually we need to different mushrooms here. It makes no sense that the rot has something growing in the lantern deeps as well. Totally different biomes. So generate a new strange mushroom for the lantern deep. Perhaps a big swollen ball with small tentacles growing out of it. Called twitching puffer.\", \"subjects\": [\"biome_lantern_deeps\", \"biome_the_rot\"], \"about\": \"the Deeps share no mushroom with the Rot; twitching puffer is theirs\", \"ticket\": \"DEEP_FLORA_RENAME_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its living things lean to purple; the crystals stay blue (2026-09-18). [HISWORDS:1029]",
+   "sources": {
+    "HISWORDS:1029": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-19T01:27:36Z@9531:ownerSaid\", \"at\": \"2026-09-19T01:27:36Z\", \"kind\": \"ledger\", \"words\": \"Please use a tint shift (not an art regen) to make the organic contents of the Lantern Deeps more towards purple, while the mineral/crystals remain the same blue color.\", \"subjects\": [\"biome_lantern_deeps\", \"art_and_look\"], \"about\": \"living things of the Lantern Deeps lean purple, the crystals stay blue\", \"ticket\": \"CAVERNS_PARITY_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Its living things are built on hydrocarbons, \"utterly different than anything on the dayside\" (2026-09-18). [HISWORDS:1037]",
+   "sources": {
+    "HISWORDS:1037": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-19T06:05:21Z@9686:ownerSaid\", \"at\": \"2026-09-19T06:05:21Z\", \"kind\": \"ledger\", \"words\": \"Please propose more truly alien hydrocarbon-based life forms that are utterly different than anything on the dayside... we need to repopulate this biome's fauna significantly with surprising life forms.\", \"subjects\": [\"biome_lantern_deeps\", \"creatures\"], \"about\": \"the Deeps need truly alien hydrocarbon life unlike anything on the dayside\", \"ticket\": \"DEEPS_FAUNA_REPOPULATION_1\"}"
      ]
     }
    }
@@ -87,6 +131,17 @@
    }
   },
   {
+   "statement": "The crystals are \"not BIOLOGICAL, but they are sentient minerals\" (2026-12-01). [HISWORDS:3096]",
+   "sources": {
+    "HISWORDS:3096": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01TsuWhs5hvxG14S1BrBVUK3#2\", \"at\": \"2026-12-01T19:58:53Z\", \"kind\": \"card\", \"words\": \"This is a false paradox. The living crystals are indeed mieral, not \\\"life as we know it.\\\" They are not BIOLOGICAL, but they are sentient minerals.\", \"subjects\": [\"biome_lantern_deeps\"], \"about\": \"the living crystals are sentient minerals, not biological life\", \"question\": \"Light in the Lantern Deeps, the crystal caverns. Your Aug 30 ruling says the glow there is mineral, geological and not alive. Your Oct 20 brief says the crystal riches are \\\"both alive and intelligent\\\", and the current design has a living colony crystal, the Lantern, as the only safe light. Where does the cavern light come from?\", \"options\": [[\"Mineral glow and living Lanterns (Recommended)\", \"Why: both rulings stand; the rock glows, and the Lantern is a separate living lamp. Buys the design's choice to keep a Lantern alive or harvest it. Costs: the world page must tell the two lights apart.\"], [\"Mineral glow only\", \"Why: the Aug 30 ruling as written. Buys one simple source of light. Costs: the living Lantern, the cavern ecology around it and its light tests are redesigned.\"], [\"Living crystal only\", \"Why: the whole cavern being alive is the bigger reveal. Buys a stronger horror turn. Costs: the Aug 30 ruling is replaced and the world page's mineral glow is removed.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A friendly suit shows that it is peaceful by a greeting, a harmless presence and curiosity. [WORDS:18-19]",
    "sources": {
     "WORDS:18-19": {
@@ -94,6 +149,17 @@
      "text": [
       "- 2026-11-10, on the friendly suit (`design.md`): \"Peacefulness indicated through a greeting and harmless",
       "  presence and curiosity.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The living mining suit has a skeleton inside and is moved by the crystals. It lives here, \"to study and befriend\"; it is not a miner (2026-10-01). [HISWORDS:1402]",
+   "sources": {
+    "HISWORDS:1402": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-10-01T23:09:53Z@161:ownerSaid\", \"at\": \"2026-10-01T23:09:53Z\", \"kind\": \"ledger\", \"words\": \"I like the mining suit that's alive despite the skeleton within it. But it might not just mine as when animated it is controlled by the sentient crystals. Instead it becomes an inhabitant on the map to study and befriend. I don't think the crystals are too keen mining.\", \"subjects\": [\"biome_lantern_deeps\", \"creatures\"], \"about\": \"a living mining suit with a skeleton inside, to befriend\", \"ticket\": \"LANTERNDEEPS_BEDAZZLE_SITTING_1\"}"
      ]
     }
    }
@@ -120,9 +186,9 @@
    }
   },
   {
-   "statement": "The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:191-192]",
+   "statement": "The Cathedral's mind keeps a factory of sentries here, in reserve. [HISTORY:200-201]",
    "sources": {
-    "HISTORY:191-192": {
+    "HISTORY:200-201": {
      "file": "design/Jawa/reconciled_lore/03_deep_history.md",
      "text": [
       "downstream of that. Its two unspent reserves: the Lantern Deeps' sentry",
@@ -159,12 +225,18 @@
    }
   },
   {
-   "statement": "DELEGATED (picked by the Conductor on 2026-12-23; builders rely on it, the user may change it): only here, lanternstone, the trade crystal; and the gear of the dead, the best salvage on the planet. [VISIT:29]",
+   "statement": "The treasure that only this place has is the living crystal itself, the body of the minds, so that the price and the guilt are one object. It needs a high price and a buyer; gold and jade stay ordinary ore (his card of 2026-12-23). DELEGATED: the gear of the dead, the best salvage on the planet. [VISIT:29] [HISWORDS:3668]",
    "sources": {
     "VISIT:29": {
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Lantern Deeps | Lanternstone, *\"the trade crystal\"*, and the dead's gear, *\"the best salvage on the planet.\"* | design | 0.1.0 | lost |"
+     ]
+    },
+    "HISWORDS:3668": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DjQeuYPQXoNjRDkUWaY2Ns#2\", \"at\": \"2026-12-24T05:42:02Z\", \"kind\": \"card\", \"words\": \"The living crystal (Recommended)\", \"subjects\": [\"biome_lantern_deeps\"], \"about\": \"Lantern Deeps: the treasure is the living crystal itself\", \"question\": \"THE LANTERN DEEPS. These caves are lined with blue crystal that is the body of living minds. Right now the blue stone sells for little, and the riches are gold, jade and plasteel in a far wall. What should the treasure be?\", \"picked\": [[\"The living crystal (Recommended)\", \"Why: your line was riches for kings, until you realize they are alive and intelligent. The price and the guilt become the same object. Gold and jade stay as ordinary ore. Cost: it needs a high price and a buyer to be worked out, and the best cargo is cut from somebody. My pick because it is your own line made playable.\"]], \"options\": [[\"The living crystal (Recommended)\", \"Why: your line was riches for kings, until you realize they are alive and intelligent. The price and the guilt become the same object. Gold and jade stay as ordinary ore. Cost: it needs a high price and a buyer to be worked out, and the best cargo is cut from somebody. My pick because it is your own line made playable.\"], [\"Gold, jade and metal\", \"Why: it is what the build does now, so no extra work. Players can get rich without harming anyone. Cost: the blue stone stays a cheap curiosity, and the minds guard metal they have no use for.\"]]}"
      ]
     }
    }
@@ -286,13 +358,19 @@
    }
   },
   {
-   "statement": "A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is a question that the build has put to him. [HOLD:56-57]",
+   "statement": "A vacsuit worn over a full set of megasloth wool holds the cold for good. Whether that stays so is no question for him now: how long a suit protects is for the balancing later (2026-12-24). [HOLD:56-57] [HISWORDS:3835]",
    "sources": {
     "HOLD:56-57": {
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/outbox/questions.md",
      "text": [
       "1. How long should the best gear hold at the bottom of the Lantern Deeps? At -105 C a vacsuit over ordinary clothes holds for about a day, but over megasloth wool it",
       "   holds for good (safe to -104 C; the walk's crew stayed 81,900 ticks unharmed). About -112 C would make that a matter of a day too. It is one number,"
+     ]
+    },
+    "HISWORDS:3835": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T062726Z-71f5\", \"at\": \"2026-12-25T06:27:26Z\", \"kind\": \"typed\", \"words\": \"I can't answer that for you, that's not a human question. It's for normalization later. And I approve the voice file plan as written.\", \"subjects\": [\"voice_of_the_texts\", \"biome_lantern_deeps\"], \"about\": \"the voice file plan is approved; the Lantern Deeps cold waits\", \"context\": \"The first part answers how long a vacsuit should protect someone from the cold of the Lantern Deeps cave.\"}"
      ]
     }
    }
@@ -311,6 +389,17 @@
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T201400Z_owner_card_answers.md",
      "text": [
       "The miner's lamp (`RM_MinersLamp`). His pick: \"Keep it\". A worn lamp calls the hunter like any carried light."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There is one exception. A mind may send a small glowing machine to walk beside one person who has fed the mind and stolen nothing. The hunter ignores its light, and it leaves at the first theft or lit lamp (his card of 2026-12-23). [HISWORDS:3669]",
+   "sources": {
+    "HISWORDS:3669": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01DjQeuYPQXoNjRDkUWaY2Ns#3\", \"at\": \"2026-12-24T05:42:02Z\", \"kind\": \"card\", \"words\": \"Yes, if it is earned (Recommended)\", \"subjects\": [\"biome_lantern_deeps\"], \"about\": \"Lantern Deeps: a mind may lend an earned, safe light\", \"question\": \"THE LANTERN DEEPS, light. Every lamp your crew lights there draws a hunter, and you banned any light without that price. The design would let a mind send a small glowing machine to walk beside one person who has fed the mind and stolen nothing. The hunter ignores its light. It leaves at the first theft or lit lamp. Do you allow this exception?\", \"picked\": [[\"Yes, if it is earned (Recommended)\", \"Why: it gives kindness a reward that robbery can never buy. It lights only a few cells around one person, and is easily lost. Cost: it is a way to work in the cave without the danger the place is built on. My pick because friendship otherwise pays only in stone.\"]], \"options\": [[\"Yes, if it is earned (Recommended)\", \"Why: it gives kindness a reward that robbery can never buy. It lights only a few cells around one person, and is easily lost. Cost: it is a way to work in the cave without the danger the place is built on. My pick because friendship otherwise pays only in stone.\"], [\"No, the ban stays whole\", \"Why: darkness stays a real choice for every crew, always. The rule stays simple and the caves stay frightening. Cost: the deep cave is as dark for a friend as for a robber, so befriending the minds matters less.\"]]}"
      ]
     }
    }
@@ -353,6 +442,17 @@
      "file": "/home/mandrake/hansolo/runs/LanternDeeps-20261222T175929Z/inbox/20261223T230709Z_owner_card_monolith.md",
      "text": [
       "The owner's answer on a question card (Monolith session, 2026-12-23 3:02 PM PST). He picked the first option, \"Only taking a stone (recommended)\" (only taking a stone wakes the lying-down figures again, not every mining blow), and typed, word for word:"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Unsafe ground gives a warning before it falls: the caverns \"grumble and moan\", dust trails down and sand piles up (no date). [HISWORDS:111]",
+   "sources": {
+    "HISWORDS:111": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/LanternDeeps/rewrite_choices.md:361.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"natural caverns that grumble and moan are great tension. Regions of instability should have animated bits of dust trailing down to warn the player, as well as some piled sand accumulating below.\", \"subjects\": [\"biome_lantern_deeps\", \"digging_water_and_pits\", \"sound\"], \"about\": \"caverns grumble and moan, and trailing dust warns of collapse\"}"
      ]
     }
    }

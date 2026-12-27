@@ -30,8 +30,10 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - No act pleases all nine. One prisoner pleases three gods for three reasons that cannot all be served, and offends two. The gods argue; they never announce. [GODS:921]
 - Four gods run clocks that can be managed and never stopped: Zizzik's sleep, Sh'kaar's hunger after battle, Ta'Baa's impatience with staying, and Ozzik's pride. The one place where they may stop is the road to the gate (`the_story.md`, "The gate"). [GODS:923] [GANSWERS:10]
 - How a prisoner is dealt with pays different gods: capture pleases Ozzik and Mob'Unloo and displeases Ishko and Ta'Baa; freeing into the clan pleases Oomo; selling pleases Mob'Unloo; a death match calms a woken Sh'kaar and feeds Zizzik. [GODS:925]
+- The clan should keep no slave for good: "we shouldn't keep permanent slaves, it angers the gods". (2026-08-19) [HISWORDS:366]
 - The one posture that Ishko and Ta'Baa both bless is hidden and ready to flee: raid, and return to the dark. The ship makes it real. [GODS:927]
 - Rekko against Ozzik, restore against surpass, is the sharpest war among them. Pleasing Ozzik feeds Zizzik and wakes Sh'kaar. [GODS:869]
+- A relic of the ancients that is built into the ship moves the ship's "literall 'mood' (vector among the gods)". (2026-09-15) [HISWORDS:924]
 - Ohm and Oomo quarrel over the same chambers of the ship: droids or eggs. [GODS:797]
 - The ways to win are tied to gods: Ohm with Sh'kaar, a droid army by force; Mob'Unloo with Ozzik, coalition and commerce; Ishko, Ta'Baa, Oomo and Rekko, humble survival. One way is to let no god win and keep the argument honest; it is earned by mastery of all nine, never by avoiding them. `ways_to_win.md` lists every way. [GODS:932]
 - The crew draw their gods in three rows of three: the Body (Oomo, Ohm, Rekko), the Path (Ishko, Ta'Baa, Mob'Unloo), the Fall (Zizzik, Sh'kaar, Ozzik). [GODS:934]
@@ -43,21 +45,29 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - A rite is an open floor, and each god decides alone whether he takes part. Pleased gods do so often, angry gods rarely, neutral gods never. [SWORDS:87-88]
 - Rites are owed after events, never by the calendar. A skipped rite sours every god but Ishko. [SWORDS:88-89]
 - In the Council of Voices the gods argue and settle on two or more events that then happen together. The feel is the Enchanted Tiki Room. [SWORDS:89-91]
+- The Council is built now, as far as it can be: "There is no "version 2" necessarily, unless you decided it." and "Go as far as you can now." (Card of 2026-12-23) [HISWORDS:3630]
 - "The Gods are described by the Narrator most of the time. The actual Gods words are very rare and powerful when they occur, only coming later when the Shrine is built to a high level" of finish, investment and technology, such as holo statues. (His words of 2026-12-24, 9:59 PM PST. They end the older rule that the gods speak for themselves in every rite.) [SAID:1694]
 - So a Council has two forms. Until the Shrine is highly built, the Narrator tells the whole argument and what each god said, in reported speech: "Ta'Baa calls this place a grave." At a highly built Shrine a god may speak for himself, from the ship's speakers, with the Narrator between the voices. Outside a rite no god speaks. (The voice page that he approved on 2026-12-24, 10:27 PM PST.) [VGODS:24-25] [SWORDS:92-93]
 - PROPOSED: the Shrine is highly built when the last of its five rites, The Gods Speak Back, is open. His words name no rung. Asked again on 2026-12-26 he kept it open: "We will negotiate this with you later. There is much design work left on the shrine and gods." [VGODS:22-24] [SHRINE:22] [SHIPSTORYANSWERS:56]
 - A pleased god may give an odd gift that hurts, such as a heat wave from Sh'kaar: "Yes, odd gifts are the joke" (his pick on a card, 2026-12-26). [SHIPSTORYANSWERS:55]
 - There are no ghosts aboard: "No ghosts at all" (his pick on a card, 2026-12-26). Only the gods are more than human there. The gods' own holograms stay. [SHIPSTORYANSWERS:57]
 - A god's own words are one to three short sentences of blunt Jawa speech, with dropped articles, doubled words, passion. The model line is his own: "Old machine work again! Three owners before you. Story goes on. Right right thing." No line ever shows a god's name: "Unsigned always." [LINES:3-21]
+- When a god speaks for himself he says "I" and "You": "the Gods still speak as I and You. They are a very different set of intelligences." Only the Narrator never does. (2026-12-23) [HISWORDS:3628]
 - All of this is one thing, the Salvation Rites; the nine gods belong to it and to this campaign only. [SWORDS:104] [SWORDS:114-115]
+- Two kinds of rite of the base game do not belong: "Throne speech certainly does not belong. Nor do anima tree rituals." (2026-09-03) [HISWORDS:628]
 - Nine Faults is Zizzik's rite: the clan breaks a machine that it has just found. Zizzik gains and Rekko loses. [OWNER:171] [OWNER:172]
+- The biomes have no rites of their own. On 2026-12-22 he switched them off, biome by biome, on cards: in the Wastes, Leaning Scrub, Long Shade, Weeping Stones, Cauldron, Stillsand, Scald, Greentide, Contagion, Warscar, Blue Desert, Slime, Forge, Sleeping Ice, Sump, Rot, Webwork, Cracked Lands, Abyss, Miasma and Rust Cathedral. In the Lantern Deeps the Nine Faults ceremony is off too. The Struck Glass rite of the Pyrelands waits for later (card of 2026-11-26). [HISWORDS:3382]
 - A working thing left behind at a launch is Ta'Baa's. It makes salvage for another, so Rekko does not mind; Ohm loses. [SWORDS:108-109] [SWORDS:112-113]
 - Leaving a broken thing behind as an offering is allowed, and then it is lost for ever. [SWORDS:107]
+- The feast of nine is a meal for all nine gods. It calms them and the ship. It "Should have many kinds of meals/ingredients that serve each god, not just one specific thing, or it won't ever happen." (2026-09-02) [HISWORDS:583]
 - The gods hate a blackout. Taking lights off the ship below a threshold angers them. The gods appear as holograms that work with no power. [SWORDS:97-101]
+- The light patterns of the nine exist only aboard the Utinni. Lights elsewhere have neutral patterns that the player picks, with no gods. Sh'kaar's light is gold and Rekko's is bronze. (Card of 2026-10-23) [HISWORDS:2193]
+- A god who calls a raid acts on the raid itself, never through the ship's lights: "don't act through the lights, act directly on the world". (2026-09-16) [HISWORDS:950]
 - A rite is owed after a landing, a battle, a great trade, a death, a birth, a marriage, and when a god asks. Never more than one rite is owed: each new occasion joins the one Council that is owed. [SVISION:122-123]
 - All nine gods start unknown. A god wakes when the clan first does the thing that is his. [SVISION:107]
 - The god in front is chosen at each landing from what the clan did on the last map, and a great deed can change him at once. [SVISION:111]
 - The Scrap Shrine, built at the heart of the ship, is the first of five rites; without it no Council is held. The other four (Conduit Choir, God-Speaker Array, Liturgy of the Hull, The Gods Speak Back) open in that order as the clan reads the urns. [SVISION:126] [SVISION:142]
+- Later the ship too gives advice on work on droids, at this shrine: "eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony." (Card of 2026-12-24) [HISWORDS:3783]
 - PROPOSED (the letters of 2026-08-30, not his words): each god has a country, and a landing there is read as his. Oomo: water, oasis and lakeshore. Ohm: machine-haunted ground. Rekko: ruin fields. Mob'Unloo: the living roads. Ta'Baa: the open Dune Sea. Zizzik: wasteland and poisoned ground. Sh'kaar: the deep day side. Ishko: the cold dark. Ozzik: the dead highway and the grand ruins. The terminator belongs to no god: there the Council convenes. [JUDGE:37-76]
 
 ## The Narrator
@@ -105,3 +115,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | CVOICE | `/home/mandrake/hansolo/concepts/CathedralVoice/ANSWERS.md` |
 | WARLAB | `/home/mandrake/hansolo/concepts/SpireAndWarLab/ANSWERS.md` |
 | SHRINE | `/home/mandrake/hansolo/concepts/ShipStory/DIGEST_Shrine.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

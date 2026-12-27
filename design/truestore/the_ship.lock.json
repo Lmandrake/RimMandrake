@@ -35,6 +35,17 @@
    }
   },
   {
+   "statement": "\"the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones.\" (Card of 2026-12-25) [HISWORDS:3910]",
+   "sources": {
+    "HISWORDS:3910": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01MQkDjVXR9pP2zqbVBMJqnR#4\", \"at\": \"2026-12-25T21:02:03Z\", \"kind\": \"card\", \"words\": \"1 then 2 then 3 then 4. And it won't change day 1, because the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones.\", \"subjects\": [\"jawa_clan\", \"the_ship\", \"homes_and_furniture\"], \"about\": \"warren home first; the Utinni is no Jawa ship on day one\", \"question\": \"WHAT COMES FIRST. Ducts are already being built. After them there are four parts: the warren home (Heap, round table, tin lamps, floors, cables), storage piles (sorted mounds that show what is in them, for any colony), field scavenging (strip a find where it lies and carry the pieces home), and native gear (robe, blade, neck cord of tools). Until Wednesday noon we have little room for new work, so only design and pictures start now. Which part do you want first?\", \"options\": [[\"The warren home (Recommended)\", \"Pick this to change how your ship looks and feels on day one. It holds the most ideas and gives the ducts a reason. It needs the most new art. Why: it is the center that the other three parts hang on.\"], [\"Storage piles\", \"Pick this for the idea that serves every colony, not only Jawas. It is small and clear, and the art is mostly pictures the game already has. One real risk: a big store may slow the game, so it needs a speed test first.\"], [\"Field scavenging\", \"Pick this for the core of what a Jawa does. A full design from October already waits, with your rulings. It changes how every wreck gives its goods, so it touches many of our mods and takes the longest.\"], [\"Native gear\", \"Pick this so that every Jawa looks right at once, everywhere in the game. It is quick, and we found no Jawa robe, strap or tool of our own. It is mostly art, and drawing room is short until tomorrow afternoon.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The ship is Rakatan technology, the same culture and technology as the Rust Cathedral, and it looks it: ancient corroded bronze. [OWNER:13403] [SAID:1260] [CANON:1988-1997]",
    "sources": {
     "OWNER:13403": {
@@ -297,6 +308,17 @@
       "    burning, and with a wave the ship launches of its own accord yet again,",
       "    out of pilot control.' That is what is left of the original ship-mind: the",
       "    narrator speaking of and to both the Jawa crew and their nine gods. The"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "There are no ghosts aboard. A dead crew member stays gone. (His pick of a card option, 2026-12-26) [HISWORDS:4028]",
+   "sources": {
+    "HISWORDS:4028": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Gap1EhJWsEtvJD3TyDZxQi#4\", \"at\": \"2026-12-27T04:47:30Z\", \"kind\": \"card\", \"words\": \"No ghosts at all\", \"subjects\": [\"the_ship\", \"nine_gods\"], \"about\": \"no ghosts aboard at all\", \"question\": \"The plan has ghosts aboard the ship, but nobody has settled who they are. Who appears?\", \"picked\": [[\"No ghosts at all\", \"Why: only the gods should be more than human here. You pay: a dead crew member simply stays gone.\"]], \"options\": [[\"Your own dead, for a moment (Recommended)\", \"Why: it honours the crew and invents no past. Someone who died aboard stands by the shrine or the grave, and is gone. You pay: they do nothing for you.\"], [\"Your own dead, and they act\", \"Why: a stronger wonder. They move a cup, open a door, warn a friend. You pay: they can become a tool or a nuisance.\"], [\"Strangers from the ship's past too\", \"Why: the ship feels ancient and full. You pay: players will ask about a history you have not written.\"], [\"No ghosts at all\", \"Why: only the gods should be more than human here. You pay: a dead crew member simply stays gone.\"]]}"
      ]
     }
    }
@@ -1103,6 +1125,17 @@
    }
   },
   {
+   "statement": "The mast is also a magnetic engine with four powers: a pulse that kills everything electrical on the map, the clan's own too unless shielded; a reach that burns out one enemy settlement's power from afar; a twist that drags loose metal, wrecks and people in metal armour; and pulling up buried metal. \"Every use lets the empire know exactly where you are.\" (Cards of 2026-12-24) [HISWORDS:3689]",
+   "sources": {
+    "HISWORDS:3689": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Re267yzZqerw5rLbHbjMgW#2\", \"at\": \"2026-12-24T09:37:18Z\", \"kind\": \"card\", \"words\": \"All three, plus pulling up buried metal\", \"subjects\": [\"the_ship\", \"biome_the_forge\", \"technology_and_arms\"], \"about\": \"the magnetic engine: pulse, reach, twist, and pulling up buried metal\", \"question\": \"[revision: since your card answer of Dec 24, 12:37 AM, your magnetic idea has been worked into three powers] The part won from the Forge's Tall Tower becomes a magnetic engine. PULSE: kill everything electrical on the map, yours too unless shielded. REACH: burn out one enemy settlement's power from far away before a raid. TWIST: drag and throw loose metal, wrecks and anyone in metal armour, while Jawas in cloth walk through. Which powers should it have?\", \"picked\": [[\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"]], \"options\": [[\"All three, slow and costly (Recommended)\", \"Why: it is the whole of what you described. Each firing takes days to recharge and scars your own ship, so it stays an event. Costs the most building and balancing. Pick: the price keeps it clear of your rule against an arms race.\"], [\"All three, plus pulling up buried metal\", \"Why: a scavenger clan gets a peaceful use, lifting buried ore and wrecks out of the ground. Same recharge and scars. Costs still more building, and could make ordinary digging feel pointless if it is too generous.\"], [\"Pulse and Twist only\", \"Why: everything happens on the map in front of you, where the player sees it. Loses your idea of blacking out an enemy at a distance, but needs no work on faraway settlements.\"], [\"All three, fired freely\", \"Why: raw power fantasy, with a short recharge and no harm to the ship. Costs balance: it would win most fights against machines, and enemies would need to grow to match it.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Aboard the Utinni the gods change the colour of the lights; the players do not. The lights swirl in patterns, each god's own. [XWORDS:67-68] [XWORDS:80]",
    "sources": {
     "XWORDS:67-68": {
@@ -1328,6 +1361,50 @@
    }
   },
   {
+   "statement": "At the edge of the night side stands \"a continuous storm-wall\" that \"damages the ship if not prepared as it seeks to enter the night side\". (2026-11-30) [HISWORDS:3041]",
+   "sources": {
+    "HISWORDS:3041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:fa3376d3:816\", \"at\": \"2026-11-30T15:11:37.986Z\", \"kind\": \"typed\", \"words\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.\", \"subjects\": [\"fire_smoke_and_ash\", \"weather_and_moving_sand\", \"the_world\", \"the_ship\"], \"about\": \"fire made vicious by wind, and the planet's winds and storm-wall\", \"passages\": {\"fire_smoke_and_ash\": [\"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction.\"], \"weather_and_moving_sand\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"], \"the_world\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim.\"], \"the_ship\": [\"The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A hostile place goes to work on the ship at once, but \"Its hull is thick and can take a lot of damage in most situations, so no environment is immediately lethal.\" The ship \"will know what's visibly dangerous and will advise course of action, but no more than that\". The worst case is a landing on lava: \"immediate severe damage\". (2026-09-02) [HISWORDS:578]",
+   "sources": {
+    "HISWORDS:578": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Contagion/WORDS:26.w1\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The environment is hostile and immediately goes to work on the ship. The ship will know what's visibly dangerous and will advise course of action, but no more than that. Its hull is thick and can take a lot of damage in most situations, so no environment is immediately lethal.\", \"subjects\": [\"the_ship\", \"biomes_overview\"], \"about\": \"a hostile place works on the ship; it advises, never dies at once\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Where the ship stands at a town has no single rule: \"the place supports all options depending on how they think of you and the plans of the Jawa\". Some settlements have \"big weapons that could really hurt the ship and even take it\"; others \"are safer inside their walls\". (Card of 2026-12-24) [HISWORDS:3755]",
+   "sources": {
+    "HISWORDS:3755": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01S6Pbkyfs5o2GZtssBqp5ZR#2\", \"at\": \"2026-12-24T22:39:44Z\", \"kind\": \"card\", \"words\": \"It has to be that the place supports all options depending on how they think of you and the plans of the Jawa. Sometimes you’ll want to keep your ship far away. But that’s very vulnerable to the landing party to travel away from the ship. But there are settlements with big weapons that could really hurt the ship and even take it so there’s no choice. Others are safer inside their walls.\", \"subjects\": [\"the_ship\", \"factions\"], \"about\": \"where the ship stands depends on the town and your plans\", \"question\": \"Where does your ship stand when the clan visits a town? In September you said the Jawa never bring their massive ship into a settlement and walk in from afar. In October you wanted it to land properly at a settlement without looking like an attack. Those two conflict, and the town builder needs one rule. Where should it stand?\", \"options\": [[\"Beside the town, outside (Recommended)\", \"Why: it honors both of your statements. Buys: you still walk in through the gate, droids carry goods aboard, and pipes can carry water and fuel. Costs: each town map must keep a large clear landing area. My pick: the only answer that keeps both the walk and the pipes.\"], [\"Far off, out of sight\", \"Why: the clan looks small and humble. Buys: your September picture exactly, and a real arrival on foot. Costs: a long walk each visit, slow trade and no pipes.\"], [\"Inside, on a landing pad\", \"Why: trade at its fastest. Buys: droids and pipes work at once, and a great ship looms over the market. Costs: it goes against your September words, and each town needs a pad big enough.\"], [\"It depends on the town\", \"Why: the landing shows what they think of you. Buys: a friendly town gives you the pad inside; elsewhere you land far off and walk. Costs: two kinds of visit to build and test, and pipes only at friendly towns.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship crushes what it lands on: \"the Utinni vessel when landing can utterly crush most things without inconvenience\". Machines and smaller plants are destroyed and boulders are pressed into the ground. \"Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it.\" It cannot land on a great bole or on significant water, \"though extending a little over them is ok\". (2026-12-25) [HISWORDS:3911]",
+   "sources": {
+    "HISWORDS:3911": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T222734Z-fea2\", \"at\": \"2026-12-25T22:27:34Z\", \"kind\": \"typed\", \"words\": \"Comments for the Greentide ecosystem. 1) We must ensure that the Utinni vessel when landing can utterly crush most things without inconvenience so that it can land in complex ecosystems like this. Only really HUGE things that have structural trunks like a size 6 or higher tree, mountain rock, lava, etc. can threaten it. Machines get destroyed, smaller plants are crushed, boulders are pressed into the ground (all of this just reads \\\"destroyed\\\" in the game, not tracked). Of course you can't land on a great bole or on significant bodies of water, though extending a little over them is ok. Otherwise we have to make big panding pads in every distant jungle, and that makes no sense. 2) question card me for the other topics on this sheet.\", \"subjects\": [\"the_ship\", \"biome_greentide\"], \"about\": \"the landing Utinni crushes most things; only huge trunks threaten it\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The ship has a belly sounder, an acoustic scanner, that does something in every biome. It hears bands in the ground, then a test bore proves them; at a higher level of technology the bands name the ore. [XWORDS:27] [XWORDS:15]",
    "sources": {
     "XWORDS:27": {
@@ -1446,6 +1523,17 @@
    }
   },
   {
+   "statement": "The ship's light shield handles \"wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals\", and it protects the crew inside its bubble too. \"Slow pressing things move through all shields\", so no shield \"holds out water\". (2026-09-02; card of 2026-11-20) [HISWORDS:605]",
+   "sources": {
+    "HISWORDS:605": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Wastes/WORDS:22.0\", \"at\": \"2026-09-02T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Light kinetic deflectors handle wind, ash, vapor, bio contamination, spores, smoke, sand, and rain damage completely as well as repels small animals.\", \"subjects\": [\"the_ship\", \"weather_and_moving_sand\", \"technology_and_arms\"], \"about\": \"what the light shield of the ship keeps out\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "An ancient Rakatan hyperdrive \"that will fit the Utinni\" lies in the War Lab. [OWNER:410]",
    "sources": {
     "OWNER:410": {
@@ -1463,6 +1551,17 @@
      "file": "/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md",
      "text": [
       "> \"Dry, exact, and old\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The ship sounds like \"huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds\", in layers that can change one by one. Under threat comes a \"huge, metallic boom\" like \"a city sized bell\"; another deep metallic sound warns of a launch. (2026-09-18) [HISWORDS:1018]",
+   "sources": {
+    "HISWORDS:1018": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/SOUND_NEEDS_MASTER.md:167.w1\", \"at\": \"2026-09-18T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This is ancient tech different than modern Star Wars stuff. We intend it to sound like huge ancient bronze and brass sounds, heavy flanks and ultra bass thrums and strange rising and falling breathing sounds. The sound should be layered so that we can alter different layers individually. The deeep steady low thrum should be able to increase and decrease in tempo for overall energy level. Sometimes the breathing should have faint almost voices whispering. When the ship is threatened a profoundly ancient, huge, metallic boom should sound like a city sized bell. Another deep metallic sound warns of impending ship launch.\", \"subjects\": [\"sound\", \"the_ship\"], \"about\": \"the ship sounds like huge ancient bronze that breathes and booms\", \"context\": \"He was speaking of the sounds of the Utinni.\"}"
      ]
     }
    }
@@ -1491,7 +1590,7 @@
    }
   },
   {
-   "statement": "PROPOSED: in each biome where the ship lands it meets three shared things: cover from orbit, wear on the hull, and fuel. A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. [BIOMES:135] [BIOMES:144]",
+   "statement": "In each biome where the ship lands, two shared things meet it. Cover slows the Empire's search from orbit: each kind of cover is one step, the steps add up, \"But nowhere pauses it indefinitely.\" The place also wears on the hull, from the first version on: \"Heat. Acid. Rough weather turbulence\". A ship idea that he turned down in a biome's design stays turned down, unless he brings it back by name. (Cards of 2026-11-18 and 2026-11-19) PROPOSED: fuel as a third shared thing. [BIOMES:135] [BIOMES:144] [HISWORDS:2765]",
    "sources": {
     "BIOMES:135": {
      "file": "design/RimMandrake/biome_rulings.md",
@@ -1504,6 +1603,12 @@
      "text": [
       "- Every ship idea (where a biome acts on the landed ship) that the user refused or passed over before the ship lens (listed in `design/RimMandrake/biome_declined_ship_ideas_recount_2026-11-19.md`) stays out of every version with no review sheet and no second look; only the user brings one back by name."
      ]
+    },
+    "HISWORDS:2765": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01QjpgLSQMm1u2SHmPn4nvxM#1\", \"at\": \"2026-11-20T07:20:37Z\", \"kind\": \"card\", \"words\": \"One step each, they add up (Recommended)\", \"subjects\": [\"biomes_overview\", \"factions\", \"the_ship\"], \"about\": \"each cover slows the Empire's search one step, and covers add up\", \"question\": \"Biome question 1 of 5. After each landing the Empire searches for the ship from orbit, up a ladder: probe droid, scouts, strike team. The game has five levels of how hidden a crew is; one level more makes each wait about 1.4 times longer. On 2026-11-18 you ruled that canopy, steam and fog each slow the search one step, and that the Abyss's Dark and the sea floor are 'VERY concealed. But nowhere pauses it indefinitely.' Two things are open: what ordinary full darkness is worth on the side where the sun never rises, and whether two kinds of cover add up. I then apply one reading to every case: cover is what is on the tile at that moment.  Which cover scale do you want?\", \"picked\": [[\"One step each, they add up (Recommended)\", \"Why: each place earns what it has. Full dark is one step, like fog; canopy, steam, fog and rock walls one step each, added. Buys: where you land is a real choice everywhere. Costs: the plain night side is only a little safer than day; a stop there runs about six weeks. Recommended: it keeps your 'no biome a free hideout'.\"]]}"
+     ]
     }
    }
   },
@@ -1514,6 +1619,17 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"id\":\"RIMMANDRAKE_AFTER_HE_HAS_SEEN_AND_ANSWERED_THE_DESIGN_PAGE\",\"byCard\":\"Sister ship → The whole ship, doubling yours\",\"event\":\"note\",\"text\":\"card question 3 of 4, split from the note that stamped it (a card over one ledger line is one event per question)\",\"card\":{\"answered\":\"2026-12-24T09:37:18Z\",\"session\":\"3415d64f-b4ec-479d-b2f2-61fb4b6a3e84\",\"key\":\"toolu_01Re267yzZqerw5rLbHbjMgW\",\"questions\":[{\"question\":\"[revision: since your card answer of Dec 24, 12:37 AM, your question has been answered: doubling was not the intention] The buried sister ship in the Blue Desert: the design offered only weeks of digging for matching plate and fittings, with her main drive long gone. You pointed out that a player would want to dig her out and double their own ship. What should the player be able to get from her?\",\"header\":\"Sister ship\",\"answer\":\"The whole ship, doubling yours\",\"picked\":[{\"label\":\"The whole ship, doubling yours\",\"description\":\"Why: the grandest reward in the game, as a huge late project. Costs the most: every landing map, fight and ship system must cope with a ship twice the size, and the ship's fixed shape changes.\"}],\"his_words\":\"\",\"others\":[\"One whole section, joined once (Recommended)\",\"Only plate and fittings\",\"No sister ship\"]}]},\"ts\":\"2026-12-24T09:38:23Z\",\"tsn\":1798105103683392994}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Of ships in general: \"Other ships may be in game but the utinni will forbid them. So they are salvaged instead.\" (2026-10-10) [HISWORDS:1627]",
+   "sources": {
+    "HISWORDS:1627": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/mod_audit/OWNER_RULINGS.md:17.1\", \"at\": \"2026-10-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Other ships may be in game but the utinni will forbid them. So they are salvaged instead.\", \"subjects\": [\"the_ship\"], \"about\": \"other ships exist but the Utinni forbids them, so they are salvaged\"}"
      ]
     }
    }

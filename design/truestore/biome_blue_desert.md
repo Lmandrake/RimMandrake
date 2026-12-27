@@ -6,8 +6,12 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 
 - The user's line for it: "An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or risk your own passion's heat turning everything into a bomb." [DESIGN:33-34]
 - To mine carefully is to prepare containment: separate the dangerous growth and secure the ways of escape before digging. [WORDS:10-11]
+- Digging in the quarry can release a dormant Horror on the surface map. This is the one surface case; elsewhere the Horrors belong in dungeons (his card of 2026-12-01). [HISWORDS:3088]
 - The ice is mined like an ordinary mineral, with no special way of cutting: "it's just ice". Loose blue ice stays cold for a very, very long time. [WORDS:12-14]
-- The ship needs no rack for blue ice. [WORDS:15]
+- The drift here must go deep, and it has to be tested that it does (his words, no date). [HISWORDS:5]
+- The life here is strange life built on hydrocarbons, "Totally alien life that uses hydrocarbon for blood" (2026-09-10), and it needs many plant-like members (2026-09-29). [HISWORDS:777]
+- A store of ice buys time to repair the powered cooling: few people go in and out meanwhile (2026-11-10). [HISWORDS:2477]
+- The ship needs no rack for blue ice: the ice itself keeps the room cool until it gets dangerously warm, and even then it takes a huge amount of heat, and so a very long time, to melt. [WORDS:15] [HISWORDS:2511]
 - PROPOSED (the design of 2026-11-18): it is a plateau of the oldest ice on the planet, scoured bare by cold wind; its sand is grains of ice. It is clear, silent, beautiful and almost empty, until the ice gives something up: a meteorite, a hull, a body that fell from orbit, a cocoon that has waited since the war. [DESIGN:38-41]
 - PROPOSED (the design): nothing alive here runs on water. Its plants and animals are transparent stores of butane and pentane, each a charge of fuel that only the cold keeps quiet. It is very hard to set them burning, and when they go it is not a fire but an explosion that chains. The ground never explodes; the life on it does. The crew, warm and armed with ion weapons, is the heat. [DESIGN:43-47] [DESIGN:50-54] [DESIGN:59]
 
@@ -49,3 +53,4 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 | SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |
 | CARDA | `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261222T225736Z_owner_card_answers.md` |
 | CARDB | `/home/mandrake/hansolo/runs/BlueDesert-20261222T175906Z/inbox/20261223T224610Z_owner_card_monolith.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

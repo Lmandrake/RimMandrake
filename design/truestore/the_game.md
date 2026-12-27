@@ -17,6 +17,7 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - The permanent colony lives aboard the ship. Camps on the planet are thrown away. [CAMPAIGN:29-30]
 - No tile gives everything. The pieces add up only if the clan keeps moving. [CAMPAIGN:31-32]
 - Each biome must be worth a visit for something that the player can get, see or do nowhere else. [OWNER:8919]
+- The play is mostly "recovery, refiting, repair, and occasionally hacking together something", with rare materials that come by trade and salvage, not by mining. (2026-10-09) [HISWORDS:1582]
 - A wreck is not owed on every landing. After the first landing, wrecks come from the campaign's dungeon maps. [OWNER:13246]
 
 ## The pillars
@@ -27,7 +28,9 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 - Seven questions test every mod, system and reward: is it a parallel ladder; does it remove a limit or impose a dependency; does it scale without end; does it weaken crew composition; does it bypass fuel, space, risk, time, mood or scarcity; can it be reduced to one authored exception; does it make the ship more or less necessary. [CAMPAIGN:43-46]
 - A large library of cosmetic and flavour content is welcome. Only what raises the ceiling of capability gets scrutiny. [CAMPAIGN:47-49]
 - A mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof, food), not by the biome it is in. [PRINCIPLES:14]
+- A dangerous mechanic is on by default on every map where its conditions hold. Each mechanic has a plain on/off switch in Mod Settings, with no biome in it. (2026-11-21) [HISWORDS:2824]
 - A visible effect with no meaning in play is removed. An effect that suggests harm matches a real harm that the player can read. [PRINCIPLES:34] [PRINCIPLES:54]
+- Do not design creatures and plants mainly as warnings: "Too much focus on constant advanced warning... Players arent that into it." (2026-09-29) [HISWORDS:1354]
 - Whatever spreads, grows or piles up is held back by things the player can fight, never by a hidden limit. A transplant that thrives is good play. [PRINCIPLES:44]
 - The start is hard and stays hard. [CAMPAIGN:76-77]
 
@@ -43,20 +46,27 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 
 ## How it ships and how it ends
 
-- The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:89-90]
+- The game is RimWorld 1.7 with all five expansions. No design allows for a missing expansion. [CAMPAIGN:3] [RULINGS:92-93]
 - Players receive one fixed mod list and one hand-made, frozen world as a savegame: fixed pawns, fixed ship, fixed map. [CAMPAIGN:5-6] [CAMPAIGN:70]
-- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1070-1071]
+- There is no work to keep old saves alive ("No savegame preservation work", 2026-11-16) and no multiplayer support (2026-11-01). [HISWORDS:2704]
+- Every mod has rich Mod Settings that switch its features on and off. The housekeeping of the save file has no switch and is always on. (2026-09-11 and 2026-11-14) [HISWORDS:824]
+- "The Utinni scenario cannot be played without the full Star Wars layer." (2026-12-24) [HISWORDS:3727]
+- No beast of the base game lives in the Utinni scenario: "We should be cutting them. No vanilla beasts in Utinni scenario. We make our own." (2026-09-24) [HISWORDS:1189]
+- The many small mods combine into about sixteen big ones. Generic mods stay free of Star Wars names, and all biomes ship as one mod, Baroque Biomes. (2026-12-22; plan accepted 2026-12-23) [HISWORDS:3530]
+- There is no world generation in any version, and no setting that could roll another planet. [RULINGS:1087-1088]
 - The storyline content of Anomaly is at zero. Its creatures and abilities remain as material to reskin. [CAMPAIGN:3-4]
 - The game is open-ended until the clan takes one of the ways to win. The arcs give climaxes, and no arc rolls credits. [CAMPAIGN:92-94]
 - There are many ways to win and many ways off the planet. `ways_to_win.md` lists them all; the flight through the gate is one, and it ends the game with an ending screen. None of them is in the game now. [GANSWERS:5] [GANSWERS:9]
 - The game grants no Force ability. [CAMPAIGN:88]
 - Past decisions that put a thing off to "version two" no longer bind (his word of 2026-12-23): a build goes as far as it can now. A page says "not in the game now" of such a thing. [QWORDS:14-15]
 - The standard for a judgment of the game is: would a player care? [SAID:70]
+- What each thing adds counts, not its version: "we no longer care about version... it's about how much each adds to the game, a players experience, and whether they seem superfluous or not." (2026-12-21) [HISWORDS:3332]
 
 ## His later answers (2026-12-22 to 2026-12-24, and older rulings found by the comb of 2026-12-24)
 
 - In the first week the clan eats what it looted from the yard before the launch, what it hunts or trades where it lands, and local fruit that it scavenges. It does not sow. [CARDA:3]
 - No design is put off to a "version 2": "There is no "version 2" necessarily... Go as far as you can now." [SHIPSTORYANSWERS:6]
+- People of every craft make offers: "experts make offers. Crafters offer to craft you things that would be better than what people have." An offer comes from skill, materials and need, not from orders; an expert can be wrong but never lies. (2026-12-24 and 2026-12-25) [HISWORDS:3787]
 
 ## Keys
 
@@ -72,3 +82,4 @@ What is true now, on 2026-12-23. The mark after a line is its source, `KEY:line`
 | CARDA | `/home/mandrake/hansolo/runs/FirstLanding-20261220T003459Z/inbox/20261222T192625Z_owner_card_answers_opening.md` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
 | GANSWERS | `/home/mandrake/hansolo/concepts/TheGate/ANSWERS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

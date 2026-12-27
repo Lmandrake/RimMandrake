@@ -641,6 +641,17 @@
    }
   },
   {
+   "statement": "The clan can give the Empire the ship, and that is no win: \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\" (2026-12-23) [HISWORDS:3555]",
+   "sources": {
+    "HISWORDS:3555": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017fSddfrsR983VpXQR3GsPn#1\", \"at\": \"2026-12-23T18:51:47Z\", \"kind\": \"card\", \"words\": \"They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok.\", \"subjects\": [\"factions\", \"ways_to_win\", \"the_ship\"], \"about\": \"give the Empire the ship: they keep it, you live on\", \"question\": \"FACTIONS. You said everyone has a price, and the Empire's price is your ship. The ship is also your home and the heart of the campaign.  What happens if you really hand the ship to the Empire?\", \"options\": [[\"You can steal it back (Recommended)\", \"Why: losing it starts a story. Your clan walks away alive, and the ship stands in an Imperial yard. Buys: the greatest heist in the game. Costs: a yard to build, and a game without a ship until then. Recommended: theft is what Jawas do.\"], [\"The game ends there\", \"Why: a true price. Buys: a dark, clear ending of its own, and little to build. Costs: nobody picks it except by despair, so it is hardly a choice.\"], [\"They take part of it\", \"Why: a price you can survive. They strip an engine or a hall and leave. Buys: a real choice each time. Costs: it is less than what you said they want.\"], [\"They keep it; you go on\", \"Why: the clan outlives its ship. Buys: a hard second life on the ground. Costs: most of the campaign needs the ship, so much of it would stop.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "His quoted words: the gate; the drive from the War Lab; the Hutts' passage after the Cathedral falls. [GWORDS:5] [OWNER:410] [CONCEAL:211-215]",
    "sources": {
     "GWORDS:5": {

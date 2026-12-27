@@ -77,6 +77,7 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 - OPEN: whether "stay trapped" also closes the other ways on this page. No text closes them until he says so. [LAB:69] [GANSWERS:5]
 - To help the Rebellion wins nothing here: "they lost, that's it". [QWORDS:45-46]
 - The sister ship doubles the clan's ship. It carries no drive that leaves the planet (`the_ship.md`, "The sister ship"). [SISTER:7-8]
+- The clan can give the Empire the ship, and that is no win: "They keep it you go on. You are told the campaign is kind of over but it doesn’t stop you from living and building anyway in true rimworld style. And that’s ok." (2026-12-23) [HISWORDS:3555]
 
 ## How his word stands on each way
 
@@ -106,3 +107,4 @@ What is true now, on 2026-12-26. The mark after a line is its source, `KEY:line`
 | FWORDS | `/home/mandrake/hansolo/concepts/Factions/WORDS.md` |
 | SISTER | `/home/mandrake/hansolo/concepts/BlueDesert/sister_ship/SISTER_SHIP.md` |
 | SHIPSTORYANSWERS | `/home/mandrake/hansolo/concepts/ShipStory/ANSWERS.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

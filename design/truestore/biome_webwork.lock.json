@@ -63,13 +63,19 @@
    }
   },
   {
-   "statement": "The hunters are the ollathrix: spiders as wide as an elephant that hunt together, and their coordination is convincing. [WORDS:17-18]",
+   "statement": "The hunters are the ollathrix: spiders as wide as an elephant that hunt together, and their coordination is convincing. They are enough for the killing of giants too: no other creature is needed. [WORDS:17-18] [HISWORDS:2494]",
    "sources": {
     "WORDS:17-18": {
      "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
      "text": [
       "- 2026-11-10, on the hunters (`design.md`): \"The existing ollathrix are enough. Ordinary elephant-wide spiders",
       "  hunting together ... coordination must be convincing.\""
+     ]
+    },
+    "HISWORDS:2494": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Webwork/rewrite_choices.md:259.1\", \"at\": \"2026-11-10T20:00:00Z\", \"kind\": \"concept\", \"words\": \"The existing ollathrix are enough ... coordination must be convincing\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"the existing giant spiders suffice for the Webwork's giant kills\", \"context\": \"Whether giant kills in the Webwork need another creature than the ollathrix.\"}"
      ]
     }
    }
@@ -111,7 +117,7 @@
    }
   },
   {
-   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. [WORDS:23-24] [OFF:42]",
+   "statement": "The spiders lay siege to a home: they come in and spin webs over the map as their kind of raid. They come only where there is shade, the webs give thrixweave, the siege dies after a day, and the webs stay until somebody cuts them. [WORDS:23-24] [OFF:42] [HISWORDS:2113]",
    "sources": {
     "WORDS:23-24": {
      "file": "/home/mandrake/hansolo/concepts/Webwork/WORDS.md",
@@ -124,6 +130,12 @@
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel."
+     ]
+    },
+    "HISWORDS:2113": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792688222219733101:byCard\", \"at\": \"2026-10-22T16:57:02Z\", \"kind\": \"ledger\", \"words\": \"spider siege questions → shaded only / yields thrixweave / dies after a day / stays until cut\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"the spider siege: only shaded, yields thrixweave, dies after a day, webs stay until cut\", \"ticket\": \"WEB_SIEGE_DESIGN_SPIDERS_BRING_SHADE\"}"
      ]
     }
    }
@@ -162,13 +174,19 @@
    }
   },
   {
-   "statement": "The rare traders who resell thrixweave ask a steep price. [DESIGN:328-329]",
+   "statement": "The Webwork is the only source of thrixweave (his card of 2026-10-22). The rare traders who resell it ask a steep price. [DESIGN:328-329] [HISWORDS:2112]",
    "sources": {
     "DESIGN:328-329": {
      "file": "design/concepts/Webwork/design.md",
      "text": [
       "- **Thrixweave.** Nothing else on the planet makes it, and by his card of 2026-10-22 the rare traders who resell it",
       "  do so *\"at a steep price\"*."
+     ]
+    },
+    "HISWORDS:2112": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792687846112055454:byCard\", \"at\": \"2026-10-22T16:50:46Z\", \"kind\": \"ledger\", \"words\": \"Webwork Q8 → sole source, rare traders resell dearly\", \"subjects\": [\"biome_webwork\", \"trade_fuel_and_water\"], \"about\": \"the Webwork is the only source of thrixweave; rare traders resell it dearly\", \"ticket\": \"THRIXWEAVE_RESELL_BUILD_DEARLY_SOLD\"}"
      ]
     }
    }
@@ -204,12 +222,34 @@
    }
   },
   {
+   "statement": "A black-market trader, probably of the Hutts or the bounty hunters, deals in the eggs, and some quests have an immoral way out: plant an egg in a person's room, and it hatches in the night (2026-09-23). [HISWORDS:1130]",
+   "sources": {
+    "HISWORDS:1130": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/webwork_owner_and_nest_2026-09-23.md:376.w1\", \"at\": \"2026-09-23T20:00:00Z\", \"kind\": \"concept\", \"words\": \"Totally add the black market trader (likely hutt / bounty hunter faction related) and some quests that have opyionalnimmoral solutions to adsassinate someone by planting an egg in their room to hatch in the night.\", \"subjects\": [\"biome_webwork\", \"factions\", \"creatures\"], \"about\": \"black-market spider eggs, and quests to kill with an egg\", \"context\": \"He was speaking of the eggs of the Webwork's giant spiders.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Off since 2026-12-22: herding beetles through webs (beetles still make gaps by themselves); falling silk that spoils aim; the lesson of dulloth shade-cloth; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction; the Webwork's spiders on other biomes' maps. [OFF:41]",
    "sources": {
     "OFF:41": {
      "file": "design/RimMandrake/biome_switch_off_2026-12-22.md",
      "text": [
       "- **Off:** herding beetles through webs (beetles still make gaps on their own); falling silk spoils aim; dulloth shade-cloth lesson; reading the giant bones; the skeleton that collapses; the Felled Noon rite; silk gutters that carry water; learning the lance from a gutter junction (the lance needs another way to be learned); the Webwork's spiders on other biomes' maps."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The falling silk itself stays as weather, only to look at (2026-10-12 and his card of 2026-12-22). [HISWORDS:3397]",
+   "sources": {
+    "HISWORDS:3397": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01T8C2xEFq9y91Y7XiyDkeJ1#1\", \"at\": \"2026-12-22T15:07:53Z\", \"kind\": \"card\", \"words\": \"Herding beetles through webs, Falling silk spoils aim\", \"subjects\": [\"biome_webwork\", \"creatures\"], \"about\": \"Webwork: no herding beetles through webs, no falling silk that spoils aim\", \"question\": \"Webwork behaviour of spiders and small animals. Which of these should go OFF?\", \"picked\": [[\"Herding beetles through webs\", \"You lead beetles to eat a silent path through the web. Off: beetles still make gaps on their own. Lost: a sneaky plan for a patient thief.\"], [\"Falling silk spoils aim\", \"Drifting silk lowers everyone's shooting accuracy. Off: the silk is only to look at. Lost: a reason to rob rather than shoot.\"]], \"options\": [[\"Circling bird marks a nest (Recommended)\", \"The sivvern circles above spider nests. The bird stays. Off: a sign that nobody would guess goes. Lost: a way to find or avoid a nest from far away.\"], [\"Spider siege of a home\", \"Spiders besiege a colony beside the Webwork and spin silk toward it. You ordered it on Oct 22, and it failed live. Off: spiders stay in their jungle. Lost: a big siege, though a travelling ship would rarely meet it.\"], [\"Herding beetles through webs\", \"You lead beetles to eat a silent path through the web. Off: beetles still make gaps on their own. Lost: a sneaky plan for a patient thief.\"], [\"Falling silk spoils aim\", \"Drifting silk lowers everyone's shooting accuracy. Off: the silk is only to look at. Lost: a reason to rob rather than shoot.\"]]}"
      ]
     }
    }
@@ -222,6 +262,17 @@
      "text": [
       "- **Stays:** sivvern circles above nests; spider siege of a home; tavrosk moonshine as fuel.",
       "- **Stays, with no tick on the question:** sorrivel bait-bell; norrveth needles; kessaroth and glasmaw snap-traps; pellareth web-reading flowers."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pellareth are small flowers as on a graveyard, \"a sober ceremony to the death of this biome\", and need no new machinery (2026-10-07). [HISWORDS:1553]",
+   "sources": {
+    "HISWORDS:1553": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/biomes/webwork_flora_roster_2026-09-23.md:124.1\", \"at\": \"2026-10-07T20:00:00Z\", \"kind\": \"concept\", \"words\": \"This needs a full redo. Small graveyard-like flowers meant to be a sober ceremony to the death of this biome. No need for new state machine building.\", \"subjects\": [\"biome_webwork\", \"art_and_look\"], \"about\": \"small graveyard flowers are a sober ceremony for the dying Webwork\", \"context\": \"He was speaking of the pale flower called pellareth.\"}"
      ]
     }
    }

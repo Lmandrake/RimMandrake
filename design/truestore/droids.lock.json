@@ -54,12 +54,34 @@
    }
   },
   {
+   "statement": "Once in its life a droid may give itself up for its Jawa. About three times in four its head can be mended, and it is rebuilt with all that it knew. (his card of 2026-12-24) [HISWORDS:3761]",
+   "sources": {
+    "HISWORDS:3761": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01K1bNDbaKvHysztztbgYLP9#4\", \"at\": \"2026-12-24T23:01:17Z\", \"kind\": \"card\", \"words\": \"Yes, and the head usually survives (Recommended)\", \"subjects\": [\"droids\"], \"about\": \"a droid may die for its Jawa; its head usually survives\", \"question\": \"A droid may take to one Jawa of its own choosing and stay near that Jawa. You ruled that a destroyed droid's parts always survive and that its head carries its life. May such a droid give itself up to save its Jawa?\", \"picked\": [[\"Yes, and the head usually survives (Recommended)\", \"Why: the greatest moment a droid can give, without a rule that robs you. Once in its life it holds the door or rolls onto the charge. About three times in four the head can be mended and it is rebuilt with all it knew. Costs: players learn droids mostly come back. My pick: you also get the best repair job.\"]], \"options\": [[\"Yes, and the head usually survives (Recommended)\", \"Why: the greatest moment a droid can give, without a rule that robs you. Once in its life it holds the door or rolls onto the charge. About three times in four the head can be mended and it is rebuilt with all it knew. Costs: players learn droids mostly come back. My pick: you also get the best repair job.\"], [\"Yes, and it is gone\", \"Why: a loss players talk about for years. The body parts survive but the head never does. Costs: it bends your ruling on heads, and some players will keep their best droid out of every fight.\"], [\"Never\", \"Why: you never lose a loved droid to something you could not stop. Buys: safety. Costs: the largest moment a droid can give you.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A droid's behaviour has three sources, each strong and easy to see: what it was born as, what is installed on it (parts bring attitudes, the more so when damaged), and what it has lived through. [DWORDS:47]",
    "sources": {
     "DWORDS:47": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- On three sources of behaviour: \"It would be exceptional to have three sources for droid behavior: BORN trait tendencies (similar to the childhood/background), behavior resulting from what's installed on the droid (different parts bring different attitudes, tendencies, orientations... especially when they've been damaged), and experience (they acrete both bonuses and penalties via idiosyncracies). All three should be powerful and recognizable.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Each family of droids has its own character, for example: \"Battle should be eager to engage, over-prepare, and train. Impatient and short-tempered.\" (2026-09-26) [HISWORDS:1234]",
+   "sources": {
+    "HISWORDS:1234": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-26T15:25:32Z@68:ownerSaid\", \"at\": \"2026-09-26T15:25:32Z\", \"kind\": \"ledger\", \"words\": \"You are refering to families of DROIDS only here. Yes, their characteristic personalities should shine through including Battle. Battle should be eager to engage, over-prepare, and train. Impatient and short-tempered. Your other family notes are fine for now. To vary them per droid would require the LLM portion that isn't wired yet, so let's just run with these as the default personas.\", \"subjects\": [\"droids\", \"voice_of_the_texts\"], \"about\": \"each droid family has its character; battle droids eager and short-tempered\", \"ticket\": \"DROID_ORACLE_VOICE_DESIGN_1\"}"
      ]
     }
    }
@@ -76,12 +98,18 @@
    }
   },
   {
-   "statement": "Droids get skills and abilities from modules and from their limbs and actuators working together. Droids take work as colonists do. [DWORDS:86]",
+   "statement": "Droids get skills and abilities from modules and from their limbs and actuators working together. A droid never gets a row in the Work tab: its body decides. Its card lists what it seeks, accepts and avoids; the parts fitted to it and the company it works beside change that (his card of 2026-12-24). [DWORDS:86] [HISWORDS:3781]",
    "sources": {
     "DWORDS:86": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-11-28 05:58Z, in his answer to a card (ledger, RIMMANDRAKE_FLESH_OUT_UTILITY_CREATURES_AND_SHARED_SPOTS_HIS_PICK): \"Droids receive skills and abilities through modules and augmentation via their limbs and actuators, working together to enable the effect. Droids take work like colonists. It is open whether they can be click-commanded like a colonist or simply work in the background.\""
+     ]
+    },
+    "HISWORDS:3781": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0189ToVfSJVrRCPXr1betBEP#3\", \"at\": \"2026-12-25T00:14:44Z\", \"kind\": \"card\", \"words\": \"Never; its body decides (Recommended)\", \"subjects\": [\"droids\"], \"about\": \"a droid never gets a Work tab row; its body decides\", \"question\": \"DROIDS WITHOUT A BOLT, part 3 of 3: the Work tab is the grid where you set each colonist's job priorities. Does a droid that trusts you ever get a row there?\", \"picked\": [[\"Never; its body decides (Recommended)\", \"Why: droids stay a different kind of worker all game. Its card lists what it seeks, accepts and avoids. You change that by fitting parts (a drill arm makes it seek mining) or by whom it works beside. Cost: no fine control of its day. My pick: it fits what you said you wanted.\"]], \"options\": [[\"Never; its body decides (Recommended)\", \"Why: droids stay a different kind of worker all game. Its card lists what it seeks, accepts and avoids. You change that by fitting parts (a drill arm makes it seek mining) or by whom it works beside. Cost: no fine control of its day. My pick: it fits what you said you wanted.\"], [\"Yes, once it trusts you\", \"Why: a big reward, and easy to run many droids late in the game. Cost: the difference disappears just when you have earned it; late on, every droid is a colonist made of metal.\"], [\"One wish only\", \"Why: a middle way. You may ask a trusted droid to favour one kind of work, and it leans that way while still choosing for itself. Cost: one more setting on each droid, and a small step toward the grid.\"]]}"
      ]
     }
    }
@@ -283,7 +311,7 @@
    }
   },
   {
-   "statement": "The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then the repair shop; then the build bench; then droids as a working crew. [DWORDS:11-15]",
+   "statement": "The heart of droids in play, in his order: first the droid that the clan finds (a wreck in the sand becomes someone: dug out, woken, known, then kept, fixed, wiped or sold); then droids as a working crew; then the build bench; then the repair shop. \"1, then 4, then 3, then 2\" (2026-12-22) [DWORDS:11-15] [HISWORDS:3502]",
    "sources": {
     "DWORDS:11-15": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
@@ -293,6 +321,12 @@
       "  2. \"The working crew: droids live aboard as shipmates with jobs, moods, grudges and restraining bolts.\"",
       "  3. \"The build bench: the joy of making a machine from a salvaged head, a frame and odd parts.\"",
       "  4. \"The repair shop: locals bring broken droids; you fix them well, badly, or swap in junk parts and hope.\""
+     ]
+    },
+    "HISWORDS:3502": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_018gWw5cieU6TdcyaDRUJzs3#2\", \"at\": \"2026-12-23T06:10:20Z\", \"kind\": \"card\", \"words\": \"1, then 4, then 3, then 2\", \"subjects\": [\"droids\"], \"about\": \"Droidworks order: the found droid, working crew, build bench, repair shop\", \"question\": \"Droidworks: what should be its heart, built first and loved most? Already ruled: brains can only be salvaged or bought, never made; parts are fine-grained (limbs, sensors, motivators); wipes are severe and leave permanent quirks; locals bring droids to you for repair. What should the player fall in love with first?\", \"options\": [[\"The droid you find (Recommended)\", \"Why: a wreck in the sand becomes someone. You dig it out, wake it, learn its past and quirks, then keep, fix, wipe or sell it. Buys attachment and stories. Cost: needs much personality writing. My pick: every other part of the mod needs this droid to exist.\"], [\"The repair shop\", \"Why: it is what everyone knows Jawas do. Locals bring broken droids; you fix them well, badly, or swap in junk parts and hope. Buys steady income and mischief. Cost: needs visitors and faction reactions early, and can become routine.\"], [\"The build bench\", \"Why: the joy of making a machine from a salvaged head, a frame and odd parts. Buys deep tinkering and visible results. Cost: the heaviest on art and balance, since every part must look right on the droid.\"], [\"The working crew\", \"Why: droids live aboard as shipmates with jobs, moods, grudges and restraining bolts. Buys daily presence on the ship. Cost: slower to impress, and it leans on the faces mod to feel alive.\"]]}"
      ]
     }
    }
@@ -320,12 +354,18 @@
    }
   },
   {
-   "statement": "Most finds are parts. Many droids are dead, and about one in four can wake. [DWORDS:21]",
+   "statement": "Most finds are parts. Many droids are dead, and about one in four can wake. Six written legends lie hidden among the wrecks; they come after the first version (his card of 2026-12-22). [DWORDS:21] [HISWORDS:3516]",
    "sources": {
     "DWORDS:21": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "  - How many and how special: \"1+2\" (1 many dead, about one in four can wake, most finds are parts; 2 six written legends, after the first version)"
+     ]
+    },
+    "HISWORDS:3516": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01BfB56erBEqKEEzqRj9PWdS#4\", \"at\": \"2026-12-23T06:35:23Z\", \"kind\": \"card\", \"words\": \"1+2\", \"subjects\": [\"droids\", \"deep_history\"], \"about\": \"many dead droids, few wake, plus six legends\", \"question\": \"The desert can be full of dead machines, or hold a few legends. This decides whether we write many small stories or a few deep ones, and how a find feels the tenth time. What does the sand give up?\", \"options\": [[\"Many dead, plus six legends (Recommended)\", \"Why: joins the next option with six written droids hidden among the wrecks. Buys surprise that lasts. Cost: two kinds of content, so the six come after the first version. My pick: ordinary droids prove the game, then legends crown it.\"], [\"Many dead, few wake\", \"Why: most finds are parts, and about one in four can live. Buys hope at every dig and a steady parts supply. Cost: many digs end in scrap, so scrap must be worth having.\"], [\"Few, and each one matters\", \"Why: about one droid at each stop, always able to wake. Buys an event with a full story each time. Cost: long gaps, and few spare parts from the ground.\"], [\"A written cast of twenty\", \"Why: named droids, each found once in a game. Buys the deepest characters, and players compare whom they met. Cost: the most writing, and a second game already knows them.\"]]}"
      ]
     }
    }
@@ -364,12 +404,40 @@
    }
   },
   {
-   "statement": "A droid obeys from trust, or because of a bolt. [DWORDS:19]",
+   "statement": "A Jawa who has seen a droid do something that nobody ordered three times names it, and then it is of the house; the player can also set Keep. It may still be sold, with a scene, ten bad days for its Jawa and less trust from the others. About one sold droid in five is heard of again, for good or bad. (his cards of 2026-12-24) [HISWORDS:3758]",
+   "sources": {
+    "HISWORDS:3758": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01K1bNDbaKvHysztztbgYLP9#1\", \"at\": \"2026-12-24T23:01:17Z\", \"kind\": \"card\", \"words\": \"Your Jawas, or you (Recommended)\", \"subjects\": [\"droids\", \"jawa_clan\"], \"about\": \"a droid joins the house when a Jawa names it, or you\", \"question\": \"You chose droids as stock with a soul: each starts as a number and a price, and nobody minds when it is sold or stripped. At some point it becomes one of the house. After that, selling, stripping or wiping it gives the Jawa who knows it best ten bad days, and the other house droids trust you less.  Who decides that a droid has become one of the house?\", \"picked\": [[\"Your Jawas, or you (Recommended)\", \"Why: fondness should creep up on you. A Jawa who three times sees a droid do something nobody ordered gives it a name, and it is of the house. You can also set Keep yourself. Costs: a droid you meant to sell may get its name first. My pick: that accident is the soul in the idea.\"]], \"options\": [[\"Your Jawas, or you (Recommended)\", \"Why: fondness should creep up on you. A Jawa who three times sees a droid do something nobody ordered gives it a name, and it is of the house. You can also set Keep yourself. Costs: a droid you meant to sell may get its name first. My pick: that accident is the soul in the idea.\"], [\"Only you\", \"Why: a clean ledger. A droid is of the house when you set Keep on it, never otherwise. Buys: full control and no surprises. Costs: a careful dealer never has to feel anything.\"], [\"Only the droid\", \"Why: the film's picture, a droid that chooses its master. An unbolted droid that wants to stay picks one Jawa and follows him. Buys: a bond you did not plan. Costs: you have no say, and a droid kept bolted never becomes somebody.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan deals in droids, and they are stock with a soul: each find gets a number and a price, and the clan sells it, works it or strips it. The pain is to sell one that you know. (his card of 2026-12-24) [HISWORDS:3754]",
+   "sources": {
+    "HISWORDS:3754": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01S6Pbkyfs5o2GZtssBqp5ZR#1\", \"at\": \"2026-12-24T22:39:44Z\", \"kind\": \"card\", \"words\": \"Stock with a soul (Recommended)\", \"subjects\": [\"droids\", \"trade_fuel_and_water\"], \"about\": \"droids are stock with a soul: sell, work or strip each find\", \"question\": \"What is a droid in the clan's life? Three finished designs answer this in three ways, and the droid mod's next stage builds on one of them. In all three, no droid gets a colonist's Work tab row or draft button. A restraining bolt is the device that holds a droid captive; what it does is a separate question.  Which life should droids have?\", \"picked\": [[\"Stock with a soul (Recommended)\", \"Why: the clan deals in droids, like the 1977 Jawas. Each find gets a number and a price: sell it, work it or strip it. Buys: a living, and the pain of selling one you know. Costs: a player can stay a cold dealer. My pick: it adds to the droid minds plan you liked and changes nothing in it.\"]], \"options\": [[\"Stock with a soul (Recommended)\", \"Why: the clan deals in droids, like the 1977 Jawas. Each find gets a number and a price: sell it, work it or strip it. Buys: a living, and the pain of selling one you know. Costs: a player can stay a cold dealer. My pick: it adds to the droid minds plan you liked and changes nothing in it.\"], [\"The crew's strange friends\", \"Why: R2-D2 and Luke. Each droid belongs with one Jawa, one room or one last order. You never click it; you move its Jawa. Buys: deep attachment, and one day it saves him unasked. Costs: about half a colonist's work each, and it replaces how droids choose work in the plan you liked.\"], [\"The other tribe\", \"Why: free droids are a second people in your house. You chalk what needs doing and they settle who goes. Buys: a household plainly not yours, which still works with twenty droids. Costs: no simple bond of one droid and one master, and their rules take a good while to learn.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A droid obeys from trust, or because of a bolt. A new droid without a bolt answers an order but does not obey it; it picks its own jobs from the work that is marked. Battle droids and protocol droids take orders from day one. A droid that trusts the clan takes an order only when a person it trusts stands within about 25 cells. (his cards of 2026-12-24) [DWORDS:19] [HISWORDS:3779]",
    "sources": {
     "DWORDS:19": {
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "  - Who gives the orders, picked: Trust or a bolt."
+     ]
+    },
+    "HISWORDS:3779": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0189ToVfSJVrRCPXr1betBEP#1\", \"at\": \"2026-12-25T00:14:44Z\", \"kind\": \"card\", \"words\": \"It answers, it does not obey (Recommended)\", \"subjects\": [\"droids\"], \"about\": \"a new unbolted droid answers an order but does not obey it\", \"question\": \"DROIDS WITHOUT A BOLT, part 1 of 3: a droid that is new and does not trust you yet. It picks its own jobs from the work you have marked. Battle droids and protocol droids are exceptions: they take orders from day one.  When you right-click a job with that new droid selected, what happens?\", \"picked\": [[\"It answers, it does not obey (Recommended)\", \"Why: it should feel unlike a colonist from the first minute. The menu tells you what it thinks: 'It will come to this after the dig.' The day it first obeys is a day you remember. Cost: about a week with no direct orders; you can mark a job 'first', and any suitable droid takes it. My pick: control becomes the reward.\"]], \"options\": [[\"It answers, it does not obey (Recommended)\", \"Why: it should feel unlike a colonist from the first minute. The menu tells you what it thinks: 'It will come to this after the dig.' The day it first obeys is a day you remember. Cost: about a week with no direct orders; you can mark a job 'first', and any suitable droid takes it. My pick: control becomes the reward.\"], [\"It obeys for work it likes\", \"Why: less waiting, fewer frustrating moments. It does the job next if it is a kind it would do anyway, and refuses all others. Cost: inside its own kind of work it feels like a colonist with a short list, and trust has less left to give.\"], [\"It obeys, at a price\", \"Why: you always have a way in an emergency. It does what you click, but each order costs some trust, so ordering it about keeps it a stranger. Cost: a new system to balance, and an impatient player can wear a droid down without seeing why.\"]]}"
      ]
     }
    }
@@ -399,6 +467,17 @@
      "text": [
       "- Sheet, on repair kits: \"This is dumb and defeats the point of a droid repair shop.\"",
       "- Sheet, on benches: \"Not an \"auto factory.\" There should be repair benches and even module construction and reassumbly harnesses.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first place for droid work is a spot on the ground: \"Instead of a \"work cloth\" it should just be a \"droid spot\" that can be configured to work on droids in primitive conditions.\" Much better versions, such as repair bays, desks and benches, come later. (2026-12-24) [HISWORDS:3734]",
+   "sources": {
+    "HISWORDS:3734": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T193223Z-e366\", \"at\": \"2026-12-24T19:32:23Z\", \"kind\": \"typed\", \"words\": \"Instead of a \\\"work cloth\\\" it should just be a \\\"droid spot\\\" that can be configured to work on droids in primitive conditions. Otherwise it's a magical \\\"cloth\\\" that makes no sense. That's how Rimworld handles these sorts of things. And then there's MUCH better versions later on that you can build like repair bays or desks or benches or... whatever you've got planned.\", \"subjects\": [\"droids\", \"homes_and_furniture\"], \"about\": \"a droid spot replaces the work cloth; better benches come later\"}"
      ]
     }
    }
@@ -725,13 +804,19 @@
    }
   },
   {
-   "statement": "With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. [CARDE:3-4]",
+   "statement": "With one component the first droid wakes only while it is hooked to the power grid. To walk free on its own power it needs a real droid cell. \"The droids should use GimmeSomeSlack for connectivity to the grid. Don't recreate all that cable drawing please.\" (2026-12-24) [CARDE:3-4] [HISWORDS:3732]",
    "sources": {
     "CARDE:3-4": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261223T195700Z_owner_card_answer_first_cell.md",
      "text": [
       "Should the first droid need a real droid cell? His own words, no option picked: \"One component lets it be hooked up to the power grid, not be autonomous.\"",
       "So: a component patch wakes the droid only while it is connected to the power grid. It is awake, but tied to the grid. To walk free on its own power it needs a real droid cell. Show the player both facts: that it is plugged in, and what sets it free."
+     ]
+    },
+    "HISWORDS:3732": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T192846Z-327e\", \"at\": \"2026-12-24T19:28:46Z\", \"kind\": \"typed\", \"words\": \"S10: The droids should use GimmeSomeSlack for connectivity to the grid. Don't recreate all that cable drawing please.\", \"subjects\": [\"droids\", \"cords_pipes_and_hoses\"], \"about\": \"droids join the grid with GimmeSomeSlack cables\"}"
      ]
     }
    }
@@ -766,6 +851,17 @@
    }
   },
   {
+   "statement": "\"I'd really like to see some real Star Wars droids rather than these weird androids\", whose pictures are kept and not destroyed. For how they act, look in canon for \"the \"feel\" of droid behavior\". (2026-12-24) [HISWORDS:3737]",
+   "sources": {
+    "HISWORDS:3737": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T194106Z-5476\", \"at\": \"2026-12-24T19:41:06Z\", \"kind\": \"typed\", \"words\": \"I think we need a LOT more design work here on precisely how the droids will work in the colony, what makes them NOT colonists. I need some deep Fable passes here to flesh it out with key options, great question cards asked of me, and different visions offered that have been beaten on a bit. This is a GREAT use of our abundant Fable availability today. Let's make Droidworks very rich and help co-create with me, ok? Before we bother building code, let's make sure we know what we're building. This walk was only weakly productive because of that. And I'd really like to see some real Star Wars droids rather than these weird androids (keep them, don't destroy the graphics, but let's get right to the Star Wars nature swiftly as that was the whole motivation). ESPECIALLY look at the star wars canon about Droids to really get the \\\"feel\\\" of droid behavior and the roles they play in the stories and canon.\", \"subjects\": [\"droids\"], \"about\": \"what makes droids not colonists; real Star Wars droids and their feel\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Rolling droids and mechanoids leave tracks, not footprints. [SAID:1423]",
    "sources": {
     "SAID:1423": {
@@ -788,12 +884,18 @@
    }
   },
   {
-   "statement": "A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows \"a nasty oscillating blue/red coloration\". [WALKB:4]",
+   "statement": "A bolted droid wears the bolt where it is plainly seen on its body. While the bolt works, the droid shows \"a nasty oscillating blue/red coloration\". The light shows the strain: it races when a friend or a temptation comes near, and it turns redder as the droid grows bitter (his card of 2026-12-24). [WALKB:4] [HISWORDS:3778]",
    "sources": {
     "WALKB:4": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T192600Z_owner_walk_words_bolt.md",
      "text": [
       "6. \"I see LX-586 is tinted darker/redder than CLL-63 and LX-435. Is that what I'm supposed to read for \"bolted\"? Yes, I think a bolted droid should have a [Image #2] bolt visibly added to its chassy in a conspicuous place, and while functional it should show a nasty oscillating blue/red coloration to show it's operational and constraining them.\" (picture: 20261224T192600Z_owner_restraining_bolt_canon.png: C-3PO, and the canon restraining bolt, a round grey metal stud)"
+     ]
+    },
+    "HISWORDS:3778": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0198Tr7preQvzVMD8QEHE2Lb#3\", \"at\": \"2026-12-25T00:04:02Z\", \"kind\": \"card\", \"words\": \"A straining light (Recommended)\", \"subjects\": [\"droids\", \"art_and_look\"], \"about\": \"the bolt's light strains to show the someone still inside\", \"question\": \"THE RESTRAINING BOLT, part 3 of 3. The bolt is a stud on the droid's chest that pulses blue and red, as you ruled. The droid's quirks stop while it is on. What do you see of the someone still inside?\", \"picked\": [[\"A straining light (Recommended)\", \"Why: you can tell someone is still in there. The stud races when its friend or a temptation comes near, and turns redder as it grows bitter, so you see the danger day coming. Cost: a small sign, easy to miss at far zoom. My pick: sad and useful, and cheap to draw.\"]], \"options\": [[\"A straining light (Recommended)\", \"Why: you can tell someone is still in there. The stud races when its friend or a temptation comes near, and turns redder as it grows bitter, so you see the danger day coming. Cost: a small sign, easy to miss at far zoom. My pick: sad and useful, and cheap to draw.\"], [\"Its body fights it\", \"Why: the most powerful to watch. It starts toward a friend and snaps back; its arms rise an inch and drop. Nobody could miss what the bolt does. Cost: hard to look at for long, and the most animation to make.\"], [\"Nothing at all\", \"Why: the loss itself is the horror. The droid with all the character is simply gone, and a machine works in its place. The least to build. Cost: no warning in the light that it is close to turning on you, so you must check its card.\"]]}"
      ]
     }
    }
@@ -810,12 +912,56 @@
    }
   },
   {
+   "statement": "A free droid may act against the interest of the clan: \"Yes with no warning but a card once it is revealed.\" (2026-12-24) [HISWORDS:3775]",
+   "sources": {
+    "HISWORDS:3775": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#4\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"Yes with no warning but a card once it is revealed.\", \"subjects\": [\"droids\"], \"about\": \"a free droid may act against the clan, without warning\", \"question\": \"A free droid wears no restraining bolt. Each kind could have one or two acts of its own that may cost you. An astromech mends the worst fault on the map, whoever owns the machine. A protocol droid will not lie at the trade table. A probe droid reports to an owner it remembers. Trust softens each of these. May a free droid ever act against the clan's interest?\", \"options\": [[\"Yes, and its card warns you (Recommended)\", \"Why: personality with consequences, as large as their duties. The droid's card names its habits from the first day. Costs: some losses really hurt. My pick: it is what makes a bolt tempting, and you can never say you weren't told.\"], [\"Yes, with no warning\", \"Why: you learn a droid by living with it. Buys: true surprise. Costs: a loss you could not see coming feels like a broken game.\"], [\"No, it only declines\", \"Why: a gentler game. A droid may refuse a job but never harms you. Buys: safety and simple rules. Costs: its character shows only as things it won't do.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Droid repair is to be as deep as medicine is for people, and more intuitive and fun. A Jawa skilled at droid work offers the few things that plainly should be done (fit a limb to an empty socket, swap in a simply better part), the full controls stay for detail, and the player can silence the offers for a few days. [WALKD:3]",
    "sources": {
     "WALKD:3": {
      "file": "/home/mandrake/hansolo/runs/Droidworks-20261223T185305Z/inbox/20261224T194200Z_owner_walk_words_offers.md",
      "text": [
       "11. \"\"repairing\" a human has the entire medical interface, surgery, illness, etc. It's clumsy, painful often, but it works. We need something equivalently complex for the droids, but I'd like to do a much better job of it than vanilla rimworld did for human bodies. It needs to be much more intuitive and fun. I'm wondering if we can follow the Cuisine concept that was offered: a skilled droidworking Jawa can, in the interface, \"offer\" to do a few things that obviously \"should\" or \"likely should\" be done, then the full interface is there for detailed control. That would allow the human to do competent things with just a few clicks rather than focus on micromanagement. Like attaching limbs to a missing socket, upgrading parts with simply superior parts, etc. And those offers can also be silenced for a few days if they're annoying the player.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Who offers advice in the shop: \"Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it's important to the colony.\" A Jawa can be wrong about how sure he is, and his record shows it. (2026-12-24) [HISWORDS:3783]",
+   "sources": {
+    "HISWORDS:3783": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#1\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"Any Jawa with different ideas, and eventually the ship itself can offer its own recommendations at the central shrine as well when it’s important to the colony.\", \"subjects\": [\"droids\", \"the_ship\", \"nine_gods\"], \"about\": \"any Jawa makes droid workshop offers; later the ship does too\", \"question\": \"THE DROID WORKSHOP, part 1 of 4. An 'offer' is what you saw in the first picture: a named Jawa says what he could do to a droid, with one button to start it. Obvious repairs, like a missing arm lying nearby, are always offered. This is about the judgement calls: a better part, a hidden fault, an odd idea.  Who makes those offers?\", \"options\": [[\"A Jawa who knows it (Recommended)\", \"Why: it makes tending matter. Only a Jawa who has cleaned, mended or examined that droid offers ideas for it. An order, 'Look it over', sends one. Cost: a droid nobody tends gets no ideas until you send somebody. My pick: the advice comes from a person, not from the game.\"], [\"The best hand, always\", \"Why: fewest things to remember. Your most skilled Jawa offers everything possible for every droid, wherever he is. Cost: his face is only a mask on game advice, and tending a droid teaches nobody anything.\"], [\"Any Jawa, each his own idea\", \"Why: a lively, arguing shop. Several Jawas may offer different fixes for one droid, and you choose whom to believe. Cost: more to read on each droid, and more writing and balancing to build.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A badly done job in the shop can kill a droid (his card of 2026-12-24). [HISWORDS:3786]",
+   "sources": {
+    "HISWORDS:3786": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#4\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"A poor hand can kill\", \"subjects\": [\"droids\"], \"about\": \"a poor hand in the droid workshop can kill a droid\", \"question\": \"THE DROID WORKSHOP, part 4 of 4. In the base game, failed surgery can kill. A droid's self lives in its head. What is the worst that a badly done job in the shop can do?\", \"picked\": [[\"A poor hand can kill\", \"Why: real stakes, like base game surgery. You never let the beginner open your favourite. Cost: careful players let only the master work and try nothing odd on a droid they love.\"]], \"options\": [[\"Ruin a part, never the droid (Recommended)\", \"Why: it invites you to try odd things. Worst case, a part breaks, sits badly or glitches, or an hour is lost. Droids still die in the world outside. Cost: none of the dread of the operating table. My pick: tinkering is the fun, and fear stops it.\"], [\"Only the power cell is dangerous\", \"Why: one job to respect. A poor hand opening a charged cell can make it explode. You are warned first, and draining it makes it safe but slower. Cost: a little less carefree, and one more rule to learn.\"], [\"A poor hand can kill\", \"Why: real stakes, like base game surgery. You never let the beginner open your favourite. Cost: careful players let only the master work and try nothing odd on a droid they love.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What doctors and droid fixers do unasked: \"Should be settings. Doctors and droid fixers can just start upgrading stuff themselves too. But certainly mending and cleaning\" (2026-12-24). [HISWORDS:3785]",
+   "sources": {
+    "HISWORDS:3785": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_015qU9LAXP4344GQcaaT1kBy#3\", \"at\": \"2026-12-25T00:26:51Z\", \"kind\": \"card\", \"words\": \"Should be settings. Doctors and droid fixers can just start upgrading stuff themselves too. But certainly mending and cleaning\", \"subjects\": [\"droids\", \"the_game\"], \"about\": \"settings decide what doctors and droid fixers do unasked; mending always\", \"question\": \"THE DROID WORKSHOP, part 3 of 4. In the base game, doctors treat wounds without a click, but surgery needs your order. What may the droid shop do without asking you?\", \"options\": [[\"Clean and mend only (Recommended)\", \"Why: matches the base game. Cleaning and mending just happen; putting a part on or taking one off is an offer you accept. Switches let you allow more, for the shop or for one droid. Cost: a droid missing an arm waits for your click. My pick: no chores, and you decide what changes a droid.\"], [\"Nothing without a click\", \"Why: full control of every hour and every piece of steel. Cost: a lot of clicking. Ten droids in a sandy week could be about forty clicks (a guess).\"], [\"Everything clearly right\", \"Why: the fewest clicks. Missing parts go back on by themselves when a fitting one is in store. Cost: the shop decides which droid gets your one spare arm, and may empty the shelf.\"]]}"
      ]
     }
    }

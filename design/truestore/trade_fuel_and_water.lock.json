@@ -78,6 +78,17 @@
    }
   },
   {
+   "statement": "FlowWorks makes its own astrofuel, refined from ordinary chemfuel, and matches it to the astrofuel of the Gravship Expanded mod. (2026-12-22) [HISWORDS:3512]",
+   "sources": {
+    "HISWORDS:3512": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01PH7wxx7mZdTVGfbJuivQe4#4\", \"at\": \"2026-12-23T06:27:15Z\", \"kind\": \"card\", \"words\": \"(2) and match it to the expansion\", \"subjects\": [\"digging_water_and_pits\", \"trade_fuel_and_water\"], \"about\": \"FlowWorks makes its own astrofuel, matched to the expansion\", \"question\": \"FlowWorks, the liquids mod: astrofuel is the ship fuel added by the Gravship Expanded mod. It works in our pipes and tanks, but a player without that mod cannot get any. As built, spilled astrofuel explodes all at once instead of burning. What should FlowWorks do about it?\", \"picked\": [[\"Make our own astrofuel\", \"Why: FlowWorks stands alone, with a way to refine astrofuel from ordinary chemical fuel. Buys a complete mod for everyone. Cost: a new resource to balance, and care so the two versions do not clash.\"]], \"options\": [[\"Leave it as it is (Recommended)\", \"Why: your own game has that mod, and exploding fuel is a clear danger. Buys no new work. Cost: other players without that mod never see astrofuel. My pick: nothing is missing in your campaign.\"], [\"Make our own astrofuel\", \"Why: FlowWorks stands alone, with a way to refine astrofuel from ordinary chemical fuel. Buys a complete mod for everyone. Cost: a new resource to balance, and care so the two versions do not clash.\"], [\"Burn fast, not explode\", \"Why: a racing sheet of fire can be watched, fled and fought. Buys a longer, more readable disaster. Cost: loses the shock of the blast, and long fires cost more game speed.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"You should always look for solutions that make you say Very Jawa.\" [ZWORDS:49]",
    "sources": {
     "ZWORDS:49": {
@@ -130,6 +141,17 @@
    }
   },
   {
+   "statement": "The protocol droid also reads both sides' goods and lays out two or three ready deals, each accepted with one click. How good the deals are depends on the droid: a fine one finds sharp deals, a flaky one offers funny, bad ones. (2026-12-23) [HISWORDS:3650]",
+   "sources": {
+    "HISWORDS:3650": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01G8zbuVCySV48T28F3WhcBN#4\", \"at\": \"2026-12-23T22:44:40Z\", \"kind\": \"card\", \"words\": \"Depends on the droid (Recommended)\", \"subjects\": [\"trade_fuel_and_water\", \"droids\"], \"about\": \"how good the ready deals are depends on the protocol droid\", \"question\": \"Your protocol droid reads the trader's goods and your stores, then lays out 2 or 3 ready deals you accept with one click. This is the fast way through a trade. How good should the droid's deals be?\", \"picked\": [[\"Depends on the droid (Recommended)\", \"So the droid is worth improving. A fine one finds sharp deals; a flaky one offers funny, bad ones. You can set what to always keep and always sell. Costs a glance before you click. My pick: it adds character while staying fast.\"]], \"options\": [[\"Depends on the droid (Recommended)\", \"So the droid is worth improving. A fine one finds sharp deals; a flaky one offers funny, bad ones. You can set what to always keep and always sell. Costs a glance before you click. My pick: it adds character while staying fast.\"], [\"Always fair and safe\", \"For players who want trade over with. Every deal is sound, so you can click without reading. Buys the least tedium; costs the comedy and any reason to want a better droid.\"], [\"It trades by itself\", \"For no effort at all. You set standing orders, and the droid closes routine deals and reports them. Buys zero clicks; risks a sale you regret, and players may stop visiting traders.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Protocol droids speak the language of trade droids. Dealing without one is dangerous. [ZWORDS:26-27] [ZWORDS:25]",
    "sources": {
     "ZWORDS:26-27": {
@@ -148,13 +170,19 @@
    }
   },
   {
-   "statement": "The heart of trade is the finds. Haggling uses tricks from the clan's own crew, and the player may cheat. [ZWORDS:96-97]",
+   "statement": "The heart of trade is the finds: sealed crates sold as they are, droids with a secret, and treasure that the trader prices too low. The trader may cheat, so any find may be a treasure or a swindle. Haggling uses tricks from the clan's own crew. (2026-12-23) [ZWORDS:96-97] [HISWORDS:3649]",
    "sources": {
     "ZWORDS:96-97": {
      "file": "/home/mandrake/hansolo/concepts/Bazaar/WORDS.md",
      "text": [
       "- **2:43 PM PST** (the rethink cards): he picked labels and typed no words: \"The finds\" as the heart; \"Tricks from",
       "  your crew\" for haggling; all kinds of find, and he may cheat; \"Depends on the droid\" for the ready deals."
+     ]
+    },
+    "HISWORDS:3649": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01G8zbuVCySV48T28F3WhcBN#3\", \"at\": \"2026-12-23T22:44:40Z\", \"kind\": \"card\", \"words\": \"\\\"Sealed crates, sold as is\\\", Droids with a secret, Treasure he misprices, \\\"All three, and he may cheat (Recommended)\\\"\", \"subjects\": [\"trade_fuel_and_water\", \"droids\"], \"about\": \"finds: sealed crates, droids with secrets, mispriced treasure, and he cheats\", \"question\": \"A find is the one special thing a trader holds. You can pick any number here. Which kinds of finds should The Bazaar have?\", \"picked\": [[\"Sealed crates, sold as is\", \"For the gamble. You see only hints, such as weight, a smell or a noise inside. Buys suspense at every stop; costs some bad buys that may annoy careful players.\"]], \"options\": [[\"Sealed crates, sold as is\", \"For the gamble. You see only hints, such as weight, a smell or a noise inside. Buys suspense at every stop; costs some bad buys that may annoy careful players.\"], [\"Droids with a secret\", \"For stories. A cheap droid has something odd in its memory: a map, an old owner, a bad habit. Buys the most memorable finds; costs the most writing for each one.\"], [\"Treasure he misprices\", \"For the Jawa joy of knowing junk. He sells a valuable part as scrap, and only a skilled crew member notices. Buys a reward for skill; costs balance work, so it does not become easy money.\"], [\"All three, and he may cheat (Recommended)\", \"The kinds strengthen each other: when any find may be a treasure or a swindle, each one needs a judgement. Costs the most to build and write. My pick: the doubt is what keeps finds exciting.\"]]}"
      ]
     }
    }
@@ -304,6 +332,50 @@
    }
   },
   {
+   "statement": "\"No non-potable water should be automatically gathered, that should be an order.\" Buckets can be drunk from, and even barrels when there is no other choice. Cups, piped taps and \"any civilized access\" bring no penalty; only awkward drinking does, as on travel or out in the field. (2026-10-17) [HISWORDS:1851]",
+   "sources": {
+    "HISWORDS:1851": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792252458577064552:byCard\", \"at\": \"2026-10-17T15:54:18Z\", \"kind\": \"ledger\", \"words\": \"Thirst build calls beyond the design: keep them? → (write-in) No non-potable water should be automatically gathered, that should be an order. Buckets can be drank from, even barrels if there are no other choices. … Throw these rulings together and do a 3x3 deep design pass\", \"subjects\": [\"trade_fuel_and_water\", \"digging_water_and_pits\"], \"about\": \"bad water is gathered only by order; buckets can be drunk from\", \"ticket\": \"THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A pawn runs empty of water in about 1.25 days, up to three times faster in heat, and dies about three days after that. All animals get thirsty too, and drink from the terrain. (2026-10-16) [HISWORDS:1811]",
+   "sources": {
+    "HISWORDS:1811": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792206534934279584:byCard\", \"at\": \"2026-10-17T03:08:54Z\", \"kind\": \"ledger\", \"words\": \"OQ-3 thirst speed → Empty in ~1.25 days, up to 3x faster in heat, death ~3 days after empty\", \"subjects\": [\"trade_fuel_and_water\"], \"about\": \"thirst: empty in 1.25 days, death three days later\", \"ticket\": \"THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Our thirst is our own, with our own bottles, and it has no link to the Dubs mods. (2026-10-16, 2026-10-31) [HISWORDS:2316]",
+   "sources": {
+    "HISWORDS:2316": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793464926501346486:byCard\", \"at\": \"2026-10-31T16:42:06Z\", \"kind\": \"ledger\", \"words\": \"Cut scope → Thirst: drop Dubs interop\", \"subjects\": [\"trade_fuel_and_water\", \"the_game\"], \"about\": \"Our thirst drops its link to the Dubs mods\", \"ticket\": \"THIRST_BUILD_OWN_BOTTLES_DUBS_FRIENDLY\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A harsh map gets no guarantee of water. The user, 2026-11-07, of the Pyrelands: \"No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok.\" Walking away to another map is the first option there. [HISWORDS:2427]",
+   "sources": {
+    "HISWORDS:2427": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_019EEttS8MYRX29CHCV6GkDf#1\", \"at\": \"2026-11-08T03:09:15Z\", \"kind\": \"card\", \"words\": \"No guarantee. It is absolutely not ok to assume you can appear on these harsh maps and be ok. Don’t do that. You would walk away to another map as your first option instead and that’s good.\", \"subjects\": [\"biome_pyrelands\", \"trade_fuel_and_water\", \"the_game\"], \"about\": \"no water guarantee in the Pyrelands; walk away to another map\", \"question\": \"Pyrelands (the ash desert) found that some maps had no water at all. Water came only from random noise, and on one fresh map at 38 C there was no water, no mud and no farmable soil. With FlowWorks thirst on, colonists ran dry on day 1 and would have died by about day 4, with no warning. The loop now adds two or three small ponds (ringed with mud and rich soil, about 0.4% of the map) to any map that rolled almost no water. What should a dry ash map get?\", \"picked\": [[\"No guarantee\", \"Why: harshness is the point of this biome. Maps stay as rolled. Costs: some maps kill a colony by day 4 unless the player plans for water.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Water is not food. [CWORDS:82]",
    "sources": {
     "CWORDS:82": {
@@ -336,6 +408,17 @@
       "- \"And then there's another HUGE mod: Star Wars Cuisine. This one needs real, deep design work to make it as exciting and",
       "  interesting as possible so it's not just tedious \"weird recipies\" and hundreds of odd ingredient bins/types to keep track",
       "  of, plus all the benefits of it.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cuisine is our own mod. The cooking mods of other people are there only to inspire: \"Raid, strip, reproduce, improve, transcend, own.\" (2026-12-22) [HISWORDS:3522]",
+   "sources": {
+    "HISWORDS:3522": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_012HjXZY87NG7ZYgfjPTwudb#2\", \"at\": \"2026-12-23T06:52:04Z\", \"kind\": \"card\", \"words\": \"RAid them for ideas, then make our own into our own Cuisine. They were always here just to inspire. MANY of other people's mods are like that right now. Raid, strip, reproduce, improve, transcend, own.\", \"subjects\": [\"trade_fuel_and_water\", \"the_game\"], \"about\": \"raid others' cooking mods for ideas, then make our own Cuisine\", \"question\": \"Two cooking and brewing mods by other authors are in your game now. Together they add about 84 foods and drinks and 71 recipes. In September you said to reuse and reskin them; tonight you said no hundreds of ingredients and bins. What happens to them?\", \"options\": [[\"Drop cooking, keep brewing (Recommended)\", \"Why: the cooking mod is most of the clutter. Buys a clean larder at once, and the cantina still has drinks. Cost: its soups, grills and cheese go. My pick: it removes the bins you described and keeps the bar open.\"], [\"Reskin both\", \"Why: your word of September. Buys many dishes for little code. Cost: 84 foods to rename and redraw, and the player still sorts them.\"], [\"Drop both\", \"Why: one kitchen, one idea, and nothing on the shelf that is not ours. Cost: no drinks until we build our own.\"], [\"Keep both as they are\", \"Why: no work now, so all the time goes to the tanks. Cost: two kitchens side by side, and ours gets lost among the bins.\"]]}"
      ]
     }
    }
@@ -391,6 +474,17 @@
       "  your tongue off. Get it right and the meal is so sublime all tension in the colony is briefly soothed. Give options with",
       "  different risks/rewards/difficulties, and the skill of the chef doesn't just unlock or enable them, but also represents",
       "  how good he is at assessing something's difficulty entirely (perhaps also with intelligence).\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Before a risky dish the cook tells the danger in words and with his own record, such as \"Easy. Wrong 3 times out of 9.\" The game never shows exact odds. (2026-12-23) [HISWORDS:3544]",
+   "sources": {
+    "HISWORDS:3544": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01N6morVz7CGY2fZ9UvV9F1s#2\", \"at\": \"2026-12-23T18:17:26Z\", \"kind\": \"card\", \"words\": \"Words and a record (Recommended)\", \"subjects\": [\"trade_fuel_and_water\"], \"about\": \"Cuisine: the cook tells danger in words, with his record\", \"question\": \"CUISINE. Before a risky dish, the cook tells you how dangerous it is. The cook is sometimes wrong, and a better cook is wrong less often. You should feel that doubt without doing sums. How does the cook tell you?\", \"picked\": [[\"Words and a record (Recommended)\", \"Why: you learn to trust a person. It reads: Easy. Wrong 3 times out of 9. Costs: players who love exact odds get none. Recommended: the cook becomes a character who later admits the mistake.\"]], \"options\": [[\"Words and a record (Recommended)\", \"Why: you learn to trust a person. It reads: Easy. Wrong 3 times out of 9. Costs: players who love exact odds get none. Recommended: the cook becomes a character who later admits the mistake.\"], [\"A percentage, maybe false\", \"Why: quick to read. Buys: clarity at a glance. Costs: a false number feels like a fault in the game.\"], [\"A wide or narrow range\", \"Why: honest doubt, such as 30 to 90 percent. Buys: you see how unsure the cook is. Costs: dinner turns into a table of odds.\"], [\"Only face and voice\", \"Why: pure character. Buys: charm. Costs: new players do not see that there was a risk at all.\"]]}"
      ]
     }
    }
@@ -497,6 +591,17 @@
      "text": [
       "- 2026-12-10 17:33Z (ledger, card, COLDSTORAGE_DESIGN_FIRST_TOUCH), on Cold Storage: \"Stasis and seals. This should also have",
       "  the famous canon carbonite storage.\"; the cooling units: \"Move into Cold Storage\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Cold Storage, the mod that keeps food, begins with stasis and seals, and \"should also have the famous canon carbonite storage.\" The powered cooling units live in it, so it works without Cuisine. (2026-12-10) [HISWORDS:3192]",
+   "sources": {
+    "HISWORDS:3192": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01R244YU68kSfRRfETXkPdyF#1\", \"at\": \"2026-12-10T17:32:41Z\", \"kind\": \"card\", \"words\": \"Stasis and seals. This should also have the famous canon carbonite storage.\", \"subjects\": [\"trade_fuel_and_water\", \"technology_and_arms\"], \"about\": \"Cold Storage begins with stasis and seals, and has canon carbonite storage\", \"question\": \"The Designer started on Cold Storage and asks what its first version is. Its proposed sentence: \\\"From the first powered research a colonist can store food cold in Star Wars cooling units of a few sizes and tech levels (a kitchen supply unit, a unit set in the wall, a walk-in chamber, and a spacer cryo unit cold enough to freeze), so food in them stays fresh in a hot room as it did in RimFridge; before power, a clay evaporative crock cools a little in dry air.\\\" The evidence against it is your own words of 2026-10-26, which name far more than a fridge: \\\"Rakatan would be full Stasis Chambers\\\", tar and sap seals, canning, and storage \\\"required to impart particularly wonderful tastes\\\". Much of that is already built: stasis lockers, seals, aging, frost-curing and encasing are about 43% of the mod's code, tested offline, never run in a game. With the fridge sentence they stay in the files but ship switched off until the next version.  What is the first version of Cold Storage?\", \"options\": [[\"Fridge first (Recommended)\", \"Why: the smallest thing you can walk soon, and it replaces RimFridge. Buys: four cooling units plus the crock, few live tests. Costs: stasis, seals, aging and tastes wait a version, switched off. Recommended: it matches your word that this mod is small, and nothing built is thrown away.\"], [\"Stasis and seals too\", \"Why: the first thing you picture is a Rakatan stasis chamber, not a fridge. Buys: the built stasis lockers, seals and aging go live in the first version. Costs: a much larger version; that code has never run in a game, so expect many in-game repair runs before your walk.\"], [\"Tastes are the heart\", \"Why: storage that only keeps food fresh is dull; the point is food that sealing or aging makes better. Buys: a first version built around aging and taste, with cooling as support. Costs: the largest design change; the Designer rewrites the sentence and the bars, and the walk comes latest.\"], [\"Walk it first\", \"Why: you would rather see it than predict it. Buys: a staged 25 C room on the small mod list, each unit holding meat beside meat on the floor, the crock in dry air, a wall unit in a prison wall. Costs: a sitting of yours before the Designer goes on; the mod waits until then.\"]]}"
      ]
     }
    }

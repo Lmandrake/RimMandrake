@@ -13,18 +13,28 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - A slave who is not a Jawa is worked and then sold soon; that haste is roleplay, and no rule of the game enforces it. A Jawa slave is never sold: he is bought back, kept among Jawa, or loved into the clan. The Jawa trade slaves; the Hutts keep them. [CLAN:29-35] [RULED:34-37]
 - The death of any Jawa grieves the clan, an enemy's too. [CLAN:41-43]
 - They are proud of poor gear and do not mind a dead man's clothes, but gear in disrepair bothers them. [CLAN:44-48]
+- "Learning the tech from the ship not to just build but to repair existing broken machinery to its glory is MUCH easier than building from scratch, and about all the Jawa can do." (2026-11-26) [HISWORDS:2955]
+- Sandcrawlers were not made for Jawas: "the sand crawlers were scavenged from a mining company that pulled out of the planet, so it would not have been made for Jawa". What Jawas make themselves has a much lower ceiling. (2026-12-25) [HISWORDS:3905]
+- Their own look for a home: "They seem to actually like rusted brown/patina metal as their native decor", and "a lot of native desert stucco" for nooks that hold art objects or storage. (2026-12-25) [HISWORDS:3897]
 - They keep the body covered. A hood removes the mood penalty of daylight; a Jawa who loses his hood suffers it. [CLAN:49] [OWNER:13341]
 - Jawa do not farm. [OWNER:11713]
-- They repair and maintain droids at a low level. Droid construction is not theirs at the start; it is a reward from a faction. [LEDGER:4292]
+- "Jawa SCAVENGE. It's what they do, and they're good at it." (2026-10-03) A droid found in the field is taken apart there and carried back "rather than try to make it operational there" (2026-12-25). [HISWORDS:1475]
+- "the Jawa are VERY big into traps" (2026-08-30). Droids lay them over an area, and to take them back is just as easy, with "lots of opportunities for hilarity when things go wrong". They also steal enemy traps: "We can steal their traps rather than setting them off" (2026-08-31). [HISWORDS:501]
+- Secret rooms for Jawas only, which can be reached only through a duct, are wanted if the pathfinding works with them. (2026-12-25) [HISWORDS:3884]
+- The order of work on Jawa homes is "1 then 2 then 3 then 4": the warren home, the piles of storage, scavenging in the field, their own gear. Also: "the Utinni is NOT a Jawa ship on day 1, but it can slowly grow that way by building its large spaces into smaller ones." (2026-12-25) [HISWORDS:3910]
+- By nature every Jawa likes a small, cramped room with bed, food, work and goods in reach, and a big empty hall is daunting. A belief makes this stronger and spreads it to other races. (his card of 2026-12-25) [HISWORDS:3908]
+- They repair and maintain droids at a low level. The body of the basic repair droid they can build themselves; its brain is imported (his card of 2026-12-01). To build any droid above it is a reward from a faction. [LEDGER:4292] [HISWORDS:3093]
 
 ## The society
 
 - Any Jawa can father on any other, and the one who conceives lays the egg. The young grow fast and age fast, and learn by following working adults. [CLAN:10-15]
 - The clan mates freely, with many partners and with jealousy. The churn is meant. Births have no limit, and neither has the number aboard: the clan grows as far as the ship can feed it (his card of 2026-12-24, HanSolo `concepts/Droidworks/ANSWERS.md`). Jawa age fast. [CLAN:36-40]
 - Every Jawa gained is a celebration. [CLAN:42-43]
+- All Jawas sleep in one heap of rags, old robes and furs, and each evening they scramble for the warm middle. No families keep apart in it. (his card of 2026-12-25) [HISWORDS:3907]
 - The comedy of the Jawa lives in their precepts: reverence for working scrap, haggling as devotion, a funeral for a dead droid. A comic precept is identity and mood only; it never makes goods or gives a bonus. [CLAN:50-55]
 - Mating happens in total darkness. [CLAN:49]
 - Many strange, gross little creatures live underfoot as pets. No creature becomes a source of endless meat or wealth. [CLAN:58-59]
+- In a raid Jawas can hide under tables, in closets and in piles. The raiders first fill their bags; then the greedy or angry ones search. (his card of 2026-12-25) [HISWORDS:3909]
 - The clan's walking eye is the ikee, bonded to Yeku. More can be found in the wild. [CAMPAIGN:78-79]
 
 ## The faith
@@ -32,7 +42,7 @@ What is true now, on 2026-12-24. The mark after a line is its source, `KEY:line`
 - The faith is The Salvation. The Jawa tribes share it. [RULED:15] [FAITH:1739]
 - It holds that nothing is ever lost, only waiting for a better master, and that a thing that can be repaired is not scrap. [FAITH:1744]
 - It is a secular faith of scrappers and traders, not a faith of the Force. Its roles are the Captain and the Keeper of the Articles. [CLAN:71-72]
-- It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1017-1022]
+- It includes the nomad belief, in the player clan's own copy too. It presses the clan to roam and does not demand it; the Empire is what forces the clan to move. [FAITH:1754] [GODS:1024-1029]
 - Nutrient paste is disgusting to it; Jawa prize good food and only tolerate paste. [FAITH:2503] [START:222-223]
 - Its one relic is the Founding Ion Blaster. [FAITH:3656] [RULED:80]
 - It has no throne speech and no anima tree rite. [LEDGER:4260]
@@ -66,3 +76,4 @@ A droid is stock with a soul: the clan deals in droids, and each find gets a num
 | CARDA | `/home/mandrake/hansolo/runs/Stillsand-20261220T004219Z/inbox/20261223T194329Z_owner_card_answers.md` |
 | GVISION | `/home/mandrake/hansolo/concepts/Graffiti/VISION.md` |
 | MOOTCAST | `design/Jawa/bridge/INHABITED_CAST_JAWA.md` |
+| HISWORDS | `design/truestore/his_words/words.jsonl` |

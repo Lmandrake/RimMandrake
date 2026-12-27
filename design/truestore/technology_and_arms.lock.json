@@ -84,6 +84,17 @@
    }
   },
   {
+   "statement": "One rare armour metal (his words do not name it; a later ticket speaks of a beskar armorer) can be reforged only by a rare person, whom a quest with Blackstar opens. The clan uses the pieces it finds: \"Never can reforge yourself, smelting destroys it (converts into other lesser ores)\". (2026-10-09) [HISWORDS:1587]",
+   "sources": {
+    "HISWORDS:1587": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791563990622009787:ownerSaid\", \"at\": \"2026-10-09T16:39:50Z\", \"kind\": \"ledger\", \"words\": \"(1) and a quest with Blackstar allows you to access that rare individual, otherwise you just use the pieces you find. Never can reforge yourself, smelting destroys it (converts into other lesser ores), only the rare location can properly reforge.\", \"subjects\": [\"technology_and_arms\", \"factions\", \"the_story\"], \"about\": \"only a rare person can reforge it, reached through Blackstar\", \"context\": \"Said of one of the Star Wars materials; its name is not given in his words, a later ticket speaks of a beskar armorer.\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The great beasts of the desert shrug off blaster fire, so the common blaster is the wrong tool for the wildlife. [ARMS:22-23]",
    "sources": {
     "ARMS:22-23": {
@@ -542,12 +553,18 @@
    }
   },
   {
-   "statement": "A salvaged machine has four states: Wrecked, Kludged, Refurbished, Pristine. [WWORDS:8]",
+   "statement": "A machine has four states: wrecked (does not work), kludged (works at a minimum), refurbished (works fully, but slower than the original) and original, which the texts also call pristine. The original is \"no longer attainable through research or repair, used only for comparison\". (His words of 2026-11-26: \"There is nothing beyond or even equal to the original.\") [WWORDS:8] [HISWORDS:2956]",
    "sources": {
     "WWORDS:8": {
      "file": "/home/mandrake/hansolo/concepts/WreckedMachines/WORDS.md",
      "text": [
       "- 2026-12-01: \"Repaired isn't what one of the levels is supposed to be called: it's Refurbished. Wrecked, Kludged, Refurbished, Pristine. And we need Refurbished as well as Pristine for the Archotech battery and Psychic Emitter objects. Strangely the Psychic Emitter is upside down.\" Smelter pick \"C Graphite & copper\"; fire style \"Row 2: gutter and surge\"; \"0.2.0 Wrecked Machines includes the story of kludged->refurbished through the color, regularity of presence, and animated flickering or pulsing lights as well.\""
+     ]
+    },
+    "HISWORDS:2956": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011vCrYrh6NBpj6kZpRqLJT8#1\", \"at\": \"2026-11-27T04:58:31Z\", \"kind\": \"card\", \"words\": \"Add this (you may rephrase for efficiency or clarity) \\\"The mod changes specified furniture-installable machines such as Vanilla Factory Enhanced into advanced, ancient machines that can no longer simply be researched and built like normal. Instead, they must be found and retrieved to a safe location, studied to enable research, and then slowly repaired through several levels of functionality: wrecked (nonfunctional), Kludged (minimal), Refurbished (full functionality but slower than original), Original (no longer attainable through research or repair, used only for comparison). Each repair requires machine study, research bench time, and considerable resources. The final refurbishment requires a rare ancient component. While the concept may be applied to any game tree, the mod's initial version will only support Vanilla Factory Enhanced in this fashion.\\\" This is the original intention of this mod and remains true. Please revise with the current version's detail while maintaining the truth of this statement. remember: we must first prioritize Utinni service, and VFE plus some versions of vanilla expanded items like archotech power supplies and psychic emitters will be the only supported options.\", \"subjects\": [\"technology_and_arms\"], \"about\": \"what Wrecked Machines is: found, studied, repaired through Wrecked, Kludged, Refurbished\", \"question\": \"Thu Nov 26, 8:29 PM PST. Wrecked Machines, Designer question 1 of 3. The Designer's paragraph says: the mod puts ancient machines into any RimWorld game; no colony can make one; a colony finds one broken where it stopped, studies it, and rebuilds it in place, grade over grade (Wrecked, Kludged, Refurbished, never equal to the original); a small machine can be carried home first. The Designer doubts one word, 'any'. Today the mod does not load without the factory mod (Vanilla Factory Expanded), which supplies the automated smelter, the one big machine. There are two options because any other change is a wording change: type it on the write-in line.  Is that paragraph Wrecked Machines?\", \"options\": [[\"Yes, factory mod required (Recommended)\", \"Why: one setup to build and test, and big machines repaired in place are always in the game. Buys: the paragraph stands with 'any' struck. Costs: a stranger must install the factory mod first. Recommended: the paragraph's own first test already needs the smelter.\"], [\"Yes, and keep 'any game'\", \"Why: the widest audience; the mod loads on the base game alone. Buys: the power cell and the emanator for everyone, and the smelter when the factory mod is present. Costs: the mod must be made to load without the factory mod, and two setups must be tested for good.\"]]}"
      ]
     }
    }
@@ -632,6 +649,17 @@
    }
   },
   {
+   "statement": "In the Utinni game no later landing holds a wreck by chance: \"They will come from utinni dungeon maps.\" (Card of 2026-12-20.) A wrecked machine on the start map is a bar of the whole game, not of the mod Wrecked Machines. (Same day.) [HISWORDS:3314]",
+   "sources": {
+    "HISWORDS:3314": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_017Z27AHXRdxkHDo14uT8H8c#4\", \"at\": \"2026-12-20T09:28:18Z\", \"kind\": \"card\", \"words\": \"Nope. They will come from utinni dungeon maps.\", \"subjects\": [\"the_game\", \"technology_and_arms\"], \"about\": \"wrecked machines come from Utinni dungeon maps, not from later landings\", \"question\": \"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\", \"options\": [[\"Often, not always (Recommended)\", \"Recommended: it keeps the scavenge loop alive without a free machine at every stop. About one map in two. Cost: a little more tuning than leaving it as it is.\"], [\"Every landing\", \"Why: each landing becomes a scavenge, as the theme says. Cost: machines pile up fast, which goes against slow growth, and loot is predictable.\"], [\"One in five, as now\", \"Why: wrecks stay rare and slow. Cost: most landings have nothing to scavenge, so the loop is thin.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The clan may steal big things from colonies with powerful, strong droids: \"A hauler droid that can steal buildings is a fantastic idea! Use that too.\" Not in the game now. [RESUR:34-36]",
    "sources": {
     "RESUR:34-36": {
@@ -645,12 +673,18 @@
    }
   },
   {
-   "statement": "PROPOSED (the builder's brief of 2026-12-19): a wreck that is hauled home brings no raids, because its value is not counted as colony wealth. [WVISION:34]",
+   "statement": "A wreck, a kludged machine and a refurbished machine add nothing to the wealth that sizes raids, and they still sell for their value; a machine restored to its original still counts. (His card of 2026-12-14.) [WVISION:34] [HISWORDS:3239]",
    "sources": {
     "WVISION:34": {
      "file": "/home/mandrake/hansolo/concepts/WreckedMachines/VISION.md",
      "text": [
       "5. **A relic brings no raids:** a hauled-home wreck's value is not colony wealth."
+     ]
+    },
+    "HISWORDS:3239": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Gq31pW6tpmPHbyTC8NbUJS#4\", \"at\": \"2026-12-14T20:25:51Z\", \"kind\": \"card\", \"words\": \"Yes, keep it out (Recommended)\", \"subjects\": [\"technology_and_arms\", \"the_game\"], \"about\": \"a repaired machine does not count in the wealth that sizes raids\", \"question\": \"RimWorld sizes raids by colony wealth, and today each repaired machine adds to that wealth. Should a repaired machine stay out of the wealth that sizes raids?\", \"picked\": [[\"Yes, keep it out (Recommended)\", \"Why: repairing should not be a hidden raid cost. Buys: wreck, Kludged and Refurbished machines add nothing to raid wealth and still sell for their value. Costs: small code and one cheap live reading. A machine restored to original still counts.\"]], \"options\": [[\"Yes, keep it out (Recommended)\", \"Why: repairing should not be a hidden raid cost. Buys: wreck, Kludged and Refurbished machines add nothing to raid wealth and still sell for their value. Costs: small code and one cheap live reading. A machine restored to original still counts.\"], [\"No, count it\", \"Why: keep vanilla wealth rules untouched and the version smaller. Buys: nothing new to build or test. Costs: each repair makes the next raid bigger, and the player is not told why.\"], [\"Out, and say so in game\", \"Why: the player should see the rule, not guess it. Buys: the same exemption, plus one line on the machine's info card that says it does not count toward raids. Costs: a little more code and one more text to check at the walk.\"]]}"
      ]
     }
    }
@@ -718,6 +752,17 @@
    }
   },
   {
+   "statement": "The ultra-powerful gravity weapons are \"something only the Rust Cathedral can grant as a boon\". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]",
+   "sources": {
+    "HISWORDS:559": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/RESEARCH_MANIFEST_DRAFT_1.md:96.w1\", \"at\": \"2026-09-01T20:00:00Z\", \"kind\": \"concept\", \"words\": \"associate this ultra-powerful GravTech as something only the Rust Cathedral can grant as a boon. The weapon tech of the Rataka, rather than their terraforming tech that the ship contains natively.\", \"subjects\": [\"biome_rust_cathedral\", \"technology_and_arms\", \"deep_history\"], \"about\": \"only the Rust Cathedral grants the ultra-powerful gravity weapons\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]",
    "sources": {
     "FWORDS:12-14": {
@@ -760,6 +805,61 @@
      "file": "/home/mandrake/hansolo/concepts/Droidworks/WORDS.md",
      "text": [
       "- 2026-10-25 14:56Z (ledger, SHOVELS_BUILD_NO_DIGGING_BARE_HANDED): \"Also we need to talk about shovels. You can't dig without them. Hands don't work. Suddenly trainable digger animals make sense. And droids. And machines.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Bacta is \"Healing, not regeneration\": it heals injuries and organs of the body, does not grow a lost organ back, and does not heal a brain injury of the mind. Some infections stay. (2026-09-13) [HISWORDS:869]",
+   "sources": {
+    "HISWORDS:869": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/BACTA_TANK_CORE_1.md:20.w1\", \"at\": \"2026-09-13T20:00:00Z\", \"kind\": \"concept\", \"words\": \"as long as medicine would aid the infections. Some infections remain in effect. Does not heal mental brain injury, just physical injuries. Does heal organs, does not regrow them. Healing, not regeneration. Turns penalties of battle from 'lose pawns often' to 'pawns are out of the game if you get them back while still alive.'\", \"subjects\": [\"technology_and_arms\"], \"about\": \"bacta heals bodies and organs, does not regrow or mend minds\", \"context\": \"He was speaking of the bacta tank.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The clan does not research or build jump packs in the Utinni game, but it may use the ones that it finds: \"Players absolutely WOULD be able to use whatever is in game.\" (2026-11-24) [HISWORDS:2920]",
+   "sources": {
+    "HISWORDS:2920": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1795591216844714000:ownerSaid\", \"at\": \"2026-11-25T07:20:16Z\", \"kind\": \"ledger\", \"words\": \"The Blackstar faction definitely has jump packs (it is canon lore that Mandalorians have jump packs). I believe it may have been cut because the Star Wars specific equipment may have its own version of jump pack that I'd rather use. But if it doesn't, we should create one that effectively IS a jump pack branded into Star Wars, and you're right that some raiders may have them for the unbranded FlowWorks mod. The jump pack should NOT be cut for FlowWorks, it was a RimStarWars decision/setting specific decision. And the lack of research was an Utinni decision. Raiders having a jump gene could also of course cross that way. I wonder if any Star Wars alien types could reasonably have such a jump. Gungans perhaps. Players absolutely WOULD be able to use whatever is in game. The Utinni setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway. Jawas in jump packs is actually hilarious and highly canon in that way. There are psionics as well that allow you to teleport across a moat, jump across a moat, produce walls of ice that could partially fill a moat... we aren't supporting psionics in Utinni, but FlowWorks may encounter them. That would DEFINITELY be for later versions of the mod, though. That's a huge can of worms. I wouldn't get too upset that there are no obvious ways across. There absolutely are. There are even flying vehicles you could simply land on the other side directly, flying races and pets...\", \"subjects\": [\"technology_and_arms\", \"digging_water_and_pits\", \"factions\", \"jawa_clan\"], \"about\": \"jump packs stay: raiders and Mandalorians have them, Jawas may use found ones\", \"context\": \"He was answering whether raiders carry jump packs that let them cross a moat, after the ship's list had cut them.\", \"ticket\": \"RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS\", \"passages\": {\"technology_and_arms\": [\"I believe it may have been cut because the Star Wars specific equipment may have its own version of jump pack that I'd rather use. But if it doesn't, we should create one that effectively IS a jump pack branded into Star Wars, and you're right that some raiders may have them for the unbranded FlowWorks mod. The jump pack should NOT be cut for FlowWorks, it was a RimStarWars decision/setting specific decision. And the lack of research was an Utinni decision.\", \"Players absolutely WOULD be able to use whatever is in game. The Utinni setting simply doesn't want players researching/building many things, but they could obtain the jump packs and use them anyway.\"], \"digging_water_and_pits\": [\"There are psionics as well that allow you to teleport across a moat, jump across a moat, produce walls of ice that could partially fill a moat... we aren't supporting psionics in Utinni, but FlowWorks may encounter them. That would DEFINITELY be for later versions of the mod, though. That's a huge can of worms. I wouldn't get too upset that there are no obvious ways across. There absolutely are. There are even flying vehicles you could simply land on the other side directly, flying races and pets...\"], \"factions\": [\"The Blackstar faction definitely has jump packs (it is canon lore that Mandalorians have jump packs).\", \"Raiders having a jump gene could also of course cross that way. I wonder if any Star Wars alien types could reasonably have such a jump. Gungans perhaps.\"], \"jawa_clan\": [\"Jawas in jump packs is actually hilarious and highly canon in that way.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "What was glass is transparisteel: \"Instead of glass make it transparisteel.\" It is sifted from the fine sand of the extreme desert, and the lenses are made of it. (2026-10-09) [HISWORDS:1602]",
+   "sources": {
+    "HISWORDS:1602": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791576156615419243:ownerSaid\", \"at\": \"2026-10-09T20:02:36Z\", \"kind\": \"ledger\", \"words\": \"So this is what we should be filtering or sifting from the fine desert sand in the extreme desert. The stuff you can use to make glass bottles and objects. The stuff we already use to make lenses. All of that should be  this. Instead of glass make it transparisteel.\", \"subjects\": [\"technology_and_arms\", \"biome_stillsand\"], \"about\": \"transparisteel instead of glass, sifted from fine desert sand\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Plasteel is a material of its own and equals no other Star Wars material. An alloy forge is needed, with \"Durasteel earlier, plasteel later\". (2026-10-09) [HISWORDS:1585]",
+   "sources": {
+    "HISWORDS:1585": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1791563988919655563:ownerSaid\", \"at\": \"2026-10-09T16:39:48Z\", \"kind\": \"ledger\", \"words\": \"Yes, I think we will need an alloy forge. Maybe even earlier, but the recipies will unlock later in the game for more difficult alloys. Durasteel earlier, plasteel later...\", \"subjects\": [\"technology_and_arms\"], \"about\": \"an alloy forge: durasteel early, plasteel later\", \"ticket\": \"CANON_MATERIALS_BUILD_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Components and plasteel are not mined from rock; he calls that \"that absurd thing in Vanilla\". (2026-09-25) [HISWORDS:1212]",
+   "sources": {
+    "HISWORDS:1212": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/RimMandrake/Minerals.md:12.1\", \"at\": \"2026-09-25T20:00:00Z\", \"kind\": \"concept\", \"words\": \"fix that absurd thing in Vanilla where components and plasteel can be mined from rock\", \"subjects\": [\"the_game\", \"technology_and_arms\"], \"about\": \"Components and plasteel must not be mined from rock\"}"
      ]
     }
    }

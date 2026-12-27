@@ -49,12 +49,29 @@
    }
   },
   {
-   "statement": "The player can switch each biome on or off. [BIOMES:11]",
+   "statement": "All biomes ship as one mod, Baroque Biomes: \"All as one\" (2026-12-22). The player can switch each biome on or off. [BIOMES:11] [HISWORDS:3531]",
    "sources": {
     "BIOMES:11": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- The biome mods ship as one player-facing `RimMandrake.Biomes` mod, with a toggle for each biome."
+     ]
+    },
+    "HISWORDS:3531": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01KJ2boh68R7MAsnVY1rmKnk#2\", \"at\": \"2026-12-23T07:13:31Z\", \"kind\": \"card\", \"words\": \"You know they're already called Baroque Biomes mod right? All as one?\", \"subjects\": [\"the_game\", \"biomes_overview\"], \"about\": \"all biomes ship as one mod, called Baroque Biomes\", \"question\": \"There are 24 biome mods on the list, and each is built by its own run today. They share creature behaviour, hazards and shores. How should the biomes ship?\", \"options\": [[\"One planet mod, a switch each (Recommended)\", \"Why: they are one world. They are built one by one as now, then joined when each passes your walk. Buys: one install, shared parts once. Cost: a joining step for each biome, and one very large mod. My pick: your map needs all of them anyway.\"], [\"One mod per biome\", \"Why: a player can take just the one they love. Buys: small, separate faults. Cost: 24 entries, and the shared parts need their own mod.\"], [\"Four packs by character\", \"Why: deserts, wet lands, deep and dark places, seas. Buys: medium sizes with a theme. Cost: arguments over which pack a biome belongs to, and the shared parts still sit apart.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The planet shows only our own biome names, never those of the base game: \"I want only our names everywhere, alwys\" (2026-10-25). [HISWORDS:2296]",
+   "sources": {
+    "HISWORDS:2296": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792993630061573590:ownerSaid\", \"at\": \"2026-10-26T05:47:10Z\", \"kind\": \"ledger\", \"words\": \"I want only our names everywhere, alwys. The Cauldron. Period.\", \"subjects\": [\"biomes_overview\", \"voice_of_the_texts\", \"biome_cauldron\"], \"about\": \"Only our own biome names everywhere, always\", \"context\": \"He was asked which single rule the labels of base-game biomes should follow on Ash'karr.\", \"ticket\": \"ASHKARR_LABELS_RENAME_TO_RULED_NAMES\"}"
      ]
     }
    }
@@ -72,6 +89,28 @@
    }
   },
   {
+   "statement": "Small shy Watchers live in the biomes: a charm that also warns the player. In some disturbing biomes (maybe the Rot, the Contagion, the Warscar) they are unsettling; in hostile, difficult land (maybe the Long Shade, the Stillsand) the player can earn their trust (2026-12-22). [HISWORDS:3506]",
+   "sources": {
+    "HISWORDS:3506": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WeZYuhAr6CaHq3dRPDLV5X#2\", \"at\": \"2026-12-23T06:18:04Z\", \"kind\": \"card\", \"words\": \"(1) plus (3) in some disturbing biomes (maybe Rot, Contagion, Warscar) and (4) in hostile, difficult terrain (maybe shade in Longshadow or caves in Stillsand)\", \"subjects\": [\"creatures\", \"biomes_overview\"], \"about\": \"Watchers: charm that warns, unsettling in grim biomes, trust in hard ones\", \"question\": \"Watchers is the mod nobody has asked you about. It adds small shy creatures to nearly every biome. One pokes its head out of a hole, crack, shell or tar, turns to follow your nearest colonist, and ducks away if you come close. A small mark always shows where it hid. The draft has 29 places for them: 22 new creatures and 7 existing ones. What should they be for?\", \"picked\": [[\"Charm that also warns you (Recommended)\", \"Why: delight first, and an attentive player learns to read them. They duck before a gas cloud, a buried hunter or a patrol arrives. Buys charm with a use. Cost: each biome needs its own true signal. My pick: a creature that teaches the land stays interesting.\"]], \"options\": [[\"Charm that also warns you (Recommended)\", \"Why: delight first, and an attentive player learns to read them. They duck before a gas cloud, a buried hunter or a patrol arrives. Buys charm with a use. Cost: each biome needs its own true signal. My pick: a creature that teaches the land stays interesting.\"], [\"Pure charm\", \"Why: life in the corner of your eye, with no job to do. Buys the simplest build and the quickest finish. Cost: players may stop noticing them after a few days.\"], [\"Unsettling\", \"Why: you are being watched. More of them appear each day, all facing you, and sometimes all facing something else. Buys real mood and mystery. Cost: wears thin in 26 biomes, and fights the gentle places.\"], [\"Trust you can earn\", \"Why: feed them and stay calm, and they stop hiding, come closer and bring small gifts. Buys a slow friendship. Cost: needs time in one place, and your ship keeps moving on.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Likely every biome except the Pyrelands needs a deep pass for a realistic ecosystem. That comes after we see what the pass does for the Contagion (2026-12-25). [HISWORDS:3865]",
+   "sources": {
+    "HISWORDS:3865": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T154030Z-248b\", \"at\": \"2026-12-25T15:40:30Z\", \"kind\": \"typed\", \"words\": \"There will absolutely be other biomes of ours that need similar \\\"realistic ecosystem\\\" pass, I can tell you that right now, and it won't be hard to identify them. likely all of them need such a deep pass, except for Pyrelands. Let's do that after we see what it does for the Contagion. Perhaps we can start building lessons for how to build realistic map generators...\", \"subjects\": [\"biomes_overview\"], \"about\": \"likely every biome except Pyrelands needs a deep realistic ecosystem pass\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Every biome is seen through the Jawa ship on the run. That comes before everything else in its design. [BIOMES:134]",
    "sources": {
     "BIOMES:134": {
@@ -83,12 +122,18 @@
    }
   },
   {
-   "statement": "A biome's first form holds its land and life, the ship's three shared matters (cover, hull wear, fuel), and exactly one signature that a normal stop is sure to see. [BIOMES:135]",
+   "statement": "Every biome has its land and life and the ship's three shared matters (cover, hull wear, fuel). What decides on everything else is how much it adds to the game and to the player's experience, not a version or a limit of one signature: \"we no longer care about version\" (2026-12-21). [BIOMES:135] [HISWORDS:3332]",
    "sources": {
     "BIOMES:135": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- A biome's 0.1.0 holds land and life (terrain, plants, animals, weather), the ship's three shared systems (cover, hull wear, fuel), and exactly one signature mechanic that a normal stop is sure to see (named and justified in each design)."
+     ]
+    },
+    "HISWORDS:3332": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261222T000632Z-d38e\", \"at\": \"2026-12-22T00:06:32Z\", \"kind\": \"typed\", \"words\": \"They key here is we no longer care about version. The solo runs just build and build. Rather, it's about how much each adds to the game, a players experience, and whether they seem superfluous or not. As well as some technical feasibility of course. Because there are wonderful other capabilities we'd rather spend our time on with you like making inhabited really wonderful, meaningful dungeons with real plot content and discovery, etc. instead of weird lightning making crystals in the sand just to add a weird twist.\", \"subjects\": [\"biomes_overview\", \"the_game\"], \"about\": \"what counts is what each biome element adds to the experience\"}"
      ]
     }
    }
@@ -105,12 +150,56 @@
    }
   },
   {
+   "statement": "Every test map of a biome has Huge Things from now on: \"It's fundamental to Baroque Biomes\" (2026-12-25). Every map also gets the zoomed-out view of the canopy that shows the really big plants, \"even when it's sparse\" (2026-12-25). [HISWORDS:3860]",
+   "sources": {
+    "HISWORDS:3860": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T152616Z-1706\", \"at\": \"2026-12-25T15:26:16Z\", \"kind\": \"typed\", \"words\": \"The rattlegrope starting shaking because of the impending cloudburst. But all of them across the map started rocking in strange unison like an ocean wave, with each one occasionally vibrating. Wierd effect, not good. Instead, each one should just rattle where it sits. No big swelling ocean wave. The smaller rattle motion is ok. I think every biome tester map should just have Huge Things from now on, ok? It's fundamental to Baroque Biomes. (still walking)\", \"subjects\": [\"biome_contagion\", \"art_and_look\", \"biomes_overview\"], \"about\": \"each rattlegrope rattles where it sits, with no ocean wave\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Every biome uses FlowWorks for real depth where it makes the land better, above all where a map is bland and bare: \"Craters can actually be holes now, not just crater-images on the ground\" (2026-12-25). [HISWORDS:3940]",
+   "sources": {
+    "HISWORDS:3940": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261226T070917Z-727f\", \"at\": \"2026-12-26T07:09:17Z\", \"kind\": \"typed\", \"words\": \"Is Faces Review the facial animation work? Also, please pass on to all Biome builders that they should incorporate FlowWorks into their testing so that they can generate maps with appropriate depth levels where it enhances the terrain. We have 3D in the game now, effectively, or at least rubber sheet 3D. Let's use it to add interest especially where the map is otherwise bland and denuded of vegetation. Craters can actually be holes now, not just crater-images on the ground. Things like that. Get creative, share your ideas with other agents! We should start building a library of great uses of FlowWorks other than moats and pits.\", \"subjects\": [\"digging_water_and_pits\", \"biomes_overview\"], \"about\": \"biomes use FlowWorks for real depth; craters can be real holes now\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A biome is a map generator, \"not a single place dungeon\": \"It has to be able to produce many different interesting maps to explore on command\" (2026-12-26). Use mutators as much as possible for this; what a mutator cannot do, Inhabited puts on the map (2026-12-23). [HISWORDS:3987]",
+   "sources": {
+    "HISWORDS:3987": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01TtcQg6L4WfpJyVAqNHf4DS#1\", \"at\": \"2026-12-27T02:08:47Z\", \"kind\": \"card\", \"words\": \"Two sights are enough. you also know this is a biome map generator right, not a single place dungeon? It has to be able to produce many different interesting maps to explore on command.\", \"subjects\": [\"biome_contagion\", \"biomes_overview\"], \"about\": \"the Contagion keeps two sights; a biome is a map generator, not one dungeon\", \"question\": \"The Contagion is the red slime valley. It had three sights worth walking to, and the third is gone: the five sealed vessels, because no jar of the original is left.  What stands in their place?\", \"picked\": [[\"Two sights are enough\", \"Why: the valley is already strong and the slime is its star. Buys: no work and a cleaner map. Costs: nothing there links the slime to your ship's builders.\"]], \"options\": [[\"The place it was used (Recommended)\", \"Why: it shows your true history, a weapon sent against the Rakata, without a word. A crater ring with a melted Rakata war machine half swallowed in the middle. Buys: metal the crew knows from its own ship. Costs: one large new drawing.\"], [\"A Rakata lab that fought back\", \"Why: it shows the ancients losing. A sealed cleaning station with mirrors, its staff dead at their posts, one lamp still working. Buys: a hint that sunlight cleans the red. Costs: a small interior to build.\"], [\"Two sights are enough\", \"Why: the valley is already strong and the slime is its star. Buys: no work and a cleaner map. Costs: nothing there links the slime to your ship's builders.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Each biome names its own natural stones. [BIOMES:117]",
    "sources": {
     "BIOMES:117": {
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Each biome's design names its natural stones via `forceRockTypes`, or `extraRockTypes` for a rock setting `building.biomeSpecific` (`design/RimMandrake/world_remake_2026-10-19/12_rocks_design.md` §0). Every new rock def of ours sets `building.biomeSpecific` or is listed in `forceRockTypes` so it does not leak into random planet draws."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Minerals are sparse and differ by biome, so that certain biomes must be visited for certain resources. Each mineral has a home biome and a minor second one; some biomes stay without; rocky biomes hold about 10 steel deposits on a map (2026-10-28). [HISWORDS:2309]",
+   "sources": {
+    "HISWORDS:2309": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793227618949533276:ownerSaid\", \"at\": \"2026-10-28T22:46:58Z\", \"kind\": \"ledger\", \"words\": \"Biome minerals should be orthogonalized (made sparse, unique) so that many minerals can only be found in certain biomes where they belong more than others as well as to make those biomes required to visit for certain resources.\", \"subjects\": [\"biomes_overview\", \"the_world\"], \"about\": \"Minerals sparse and unique, so that certain biomes must be visited\", \"ticket\": \"MINERAL_MATRIX_DESIGN_ROUND_TWO_SPARSER\"}"
      ]
     }
    }
@@ -133,6 +222,28 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Before you design, build or audit a biome's mechanic, read `GUIDING_PRINCIPLES.md` entry 1 (`design/specs/2026-11-21-guiding-principles/conversion_list.md` for next-version conversions)."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Plants spawn only in their own biomes. A player can learn to plant them in other biomes, or move them there, if the conditions are right (2026-12-05). [HISWORDS:3149]",
+   "sources": {
+    "HISWORDS:3149": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:a8332525:2650\", \"at\": \"2026-12-05T19:18:20.469Z\", \"kind\": \"typed\", \"words\": \"No, plants spawn only natively in their own biomes. However, players can learn to plant them or transfer them into other biomes if the conditions are right. Utinni won't be focused on agriculture (Jawa don't farm), just letting you know.\", \"subjects\": [\"biomes_overview\", \"jawa_clan\"], \"about\": \"plants spawn only in their own biomes, but players can plant them elsewhere; Jawa don't farm\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Natives of a biome drink the water of their own land: \"natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period\" (2026-11-01). [HISWORDS:2328]",
+   "sources": {
+    "HISWORDS:2328": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1793542983826647230:ownerSaid\", \"at\": \"2026-11-01T14:23:03Z\", \"kind\": \"ledger\", \"words\": \"Yes, natives should drink their own environmental water. That's a ruling for all Baroque Biomes, period, including this one.\", \"subjects\": [\"creatures\", \"biomes_overview\", \"trade_fuel_and_water\"], \"about\": \"Natives of every Baroque Biome drink their own water\", \"ticket\": \"NATIVES_DRINK_OWN_WATER_AUDIT_EVERY_BIOME\"}"
      ]
     }
    }
@@ -200,6 +311,17 @@
      "file": "/home/mandrake/hansolo/concepts/TerminalBiomes/WORDS.md",
      "text": [
       "- 2026-09-26 (`design/concepts/TerminalBiomes/`, the four designs): \"It's ship or nothing.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On every sea floor a sealed suit with a helmet gives air. Without one a person drowns in minutes; peoples who breathe water need none (his card of 2026-12-23). [HISWORDS:3567]",
+   "sources": {
+    "HISWORDS:3567": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0169WufieGyWtBTaxuraB2vr#1\", \"at\": \"2026-12-23T19:19:34Z\", \"kind\": \"card\", \"words\": \"A sealed suit gives air (Recommended)\", \"subjects\": [\"biomes_overview\", \"biome_the_scald\", \"biome_twilight_sea\", \"biome_grey_sea\"], \"about\": \"sea floors: a sealed suit gives air, without it you drown\", \"question\": \"SEA FLOORS (Scald, Twilight, Grey, Chill). You are right: the crew stands under a whole sea, and the pages had that wrong. The Scald's floor now burns everywhere outside the ship. The same mistake left out air: today nobody on any sea floor needs any.  How does the crew breathe outside the ship?\", \"picked\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"]], \"options\": [[\"A sealed suit gives air (Recommended)\", \"Why: one simple rule. In a sealed suit with helmet you breathe freely; without one you drown in minutes. Species that breathe water need none. Costs: the crew needs suits before the first dive. Recommended: it is true to the place, with no second gauge to watch.\"], [\"Air runs out\", \"Why: each trip out is a countdown. Tanks last some hours, and refill at the ship. Buys: real tension far from home. Costs: a second gauge beside heat, cold and salt, and more to build.\"], [\"Air bells from the ship\", \"Why: the ship pumps air into domes and hoses you extend. Buys: a base that creeps over the sea floor. Costs: the most to build, and you cannot wander.\"], [\"No need for air\", \"Why: heat, cold and salt are danger enough. Buys: nothing to build. Costs: people walk under an ocean and simply breathe, which looks like a mistake.\"]]}"
      ]
     }
    }

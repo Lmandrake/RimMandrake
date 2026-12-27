@@ -26,12 +26,45 @@
    }
   },
   {
+   "statement": "The sound of the heat may be where the camera is, and not where the people are (2026-09-29). [HISWORDS:1336]",
+   "sources": {
+    "HISWORDS:1336": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LongShade/WORDS:24.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"It's ok for the heat sound to be where the camera is rather than your people.\", \"subjects\": [\"biome_long_shade\", \"sound\"], \"about\": \"the sound of heat follows the camera\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Nothing about its long shadows and its sun is special to it. Those are the same over the whole planet; this biome shows them off, with life that has adapted to them. [WORDS:30]",
    "sources": {
     "WORDS:30": {
      "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
      "text": [
       "- 2026-11-21 21:11Z (ledger): \"the Stillshade has nothing \"special\" about its long shadows and intense sun exposure effects: those should be planet-wide. But the Stillshade showcases them with a unique biome adaptation to them.\" At 22:36Z he added: \"I accidentally mixed Stillsand and Long Shade. I just meant shade vs. direct sun.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Colonists do not plan for the heat. They seek shade when they start to overheat, and they do so in every biome. Only the beasts here act in a special way, because they evolved for it (2026-11-10). [HISWORDS:2497]",
+   "sources": {
+    "HISWORDS:2497": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NbKhQaViQC9ZC5fMCYZCSk#1\", \"at\": \"2026-11-10T20:14:39Z\", \"kind\": \"card\", \"words\": \"We need a deeper design discussion here. This mechanic should be true everywhere in the biomes. It’s just about what happens if you get too hot. Colonists don’t necessarily have to predict that. They aren’t evolved beings from that biome. They just seek shade when they start to overheat in every biome and this biome has particular heat and shade availability that makes that driving and important. It’s the beasts that should act specially since they’re evolved to do so, if feasible in the game engine of course.\", \"subjects\": [\"biomes_overview\", \"biome_long_shade\", \"the_world\", \"creatures\", \"the_game\"], \"about\": \"overheating colonists seek shade in every biome; beasts know shade best\", \"question\": \"LeaningScrub is recorded. Next, LongShade. Your sentence for it: 'Shade is the currency, and every crossing is a gamble. Rest, dash, rest, and never trust a shadow you didn't cast yourself.' Picture this: forty colonists, and someone takes apart a wreck whose shadow sheltered the middle of a hauling route. The next worker gets an ordinary hauling job on the far side of that gap. When should the worker stop and hand the decision back to you, and how much sun exposure may an ordinary job accept without asking?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "\"no biome-specific heat, no biome-specific sun\": a low sun is weaker and gives longer shade; a high sun is much stronger and gives only covered shade. The heat of the air follows the ordinary rules of RimWorld (2026-09-29). [HISWORDS:1334]",
+   "sources": {
+    "HISWORDS:1334": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LongShade/WORDS:15.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"no biome-specific heat, no biome-specific sun. It's a matter of geometry (low sun is less intense AND produces longer shade, high sun produces only covered shade and much more intense effect). Ambient heat is normal Rimworld rules.\", \"subjects\": [\"the_world\", \"biomes_overview\", \"biome_long_shade\"], \"about\": \"sun and shade follow geometry alone, no heat per biome\"}"
      ]
     }
    }
@@ -77,6 +110,17 @@
    }
   },
   {
+   "statement": "The mirrak looks like dark shade but does not cool. Watching it raises suspicion; to inspect it, or to approach with care, makes sure before anyone commits (his card of 2026-11-10). [HISWORDS:2498]",
+   "sources": {
+    "HISWORDS:2498": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NbKhQaViQC9ZC5fMCYZCSk#2\", \"at\": \"2026-11-10T20:14:39Z\", \"kind\": \"card\", \"words\": \"Look, then inspect\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"a false shadow can be suspected by looking, confirmed by inspecting\", \"question\": \"A mirrak is a creature that looks like a patch of dark shade but gives no cooling: a false shadow. A hot traveller is heading for one while real shelter is nearby. (What the clue looks like gets its own picture comparison later; this question is only about what the player can do.) What should a careful player be able to do to check a stop before committing to it?\", \"picked\": [[\"Look, then inspect\", \"Why: a mistake feels earned when checking was possible. Buys: watching the area raises suspicion, and inspecting it or a careful approach confirms before full commitment. Costs: two layers of clue to build and tune. Recommended: it's the Designer's guess and the fairest trap.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "No animal disappears without some sign of what happened to it. [WORDS:10]",
    "sources": {
     "WORDS:10": {
@@ -105,6 +149,28 @@
      "file": "/home/mandrake/hansolo/concepts/LongShade/WORDS.md",
      "text": [
       "- 2026-09-27, on deep sand (item DEEP_SAND_WALKABLE_TERRAIN_1): \"an entire terrain type, not just small pools. Some in the Long Shade, Muchly in the Stillsand\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The cephalope is a deadly predator that swims in the sand. It needs a new name and our own art. The ultracactus is his own invention (2026-09-27). [HISWORDS:1315]",
+   "sources": {
+    "HISWORDS:1315": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:2026-09-27T23:29:35Z@90:ownerSaid\", \"at\": \"2026-09-27T23:29:35Z\", \"kind\": \"ledger\", \"words\": \"The ultracactus is not canon, I made it. The cephalope needs a new name and our own recreated art. It was intended to be a deadly predator swimming in the sand (see sand swimming mod we are creating). Fill gaps in the animal and plant roster creatively and show me what you make for review.\", \"subjects\": [\"biome_long_shade\", \"creatures\"], \"about\": \"cephalope is a deadly sand swimmer, renamed; ultracactus is his own\", \"ticket\": \"LONGSHADE_DESIGN_SITTING_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The great sand worm, the gulloth, is the young sarlacc. A fed one passes people by. A thirsty one looks lean and dull and swallows whoever is nearest, and the crew cuts it open to get them back (his card of 2026-12-23). [HISWORDS:3640]",
+   "sources": {
+    "HISWORDS:3640": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#2\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Only a thirsty one (Recommended)\", \"subjects\": [\"creatures\", \"biome_long_shade\"], \"about\": \"only a thirsty young sarlacc swallows people\", \"question\": \"BESTIARY. You ruled that the great sand worm of the Long Shade, now named the gulloth, is the young sarlacc. Today it eats small animals and leaves people alone unless provoked. The Devourer, which you chose as the young one's model, swallows a person whole. Does the young sarlacc take people?\", \"picked\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"]], \"options\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"], [\"Always\", \"It swallows a person whole, and they come out changed for life. Cost: a quiet, common animal becomes a danger on every map where it lives.\"], [\"Never\", \"Only a rooted pit takes people. Cost: the swallow, which is already built, is gone.\"]]}"
      ]
     }
    }
@@ -238,6 +304,17 @@
    }
   },
   {
+   "statement": "Also refused, on 2026-09-29: the sundial line and the farm on the horizon. [HISWORDS:1338]",
+   "sources": {
+    "HISWORDS:1338": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:LongShade/WORDS:26.0\", \"at\": \"2026-09-29T20:00:00Z\", \"kind\": \"concept\", \"words\": \"No on 6 7. Will consider the rest later\", \"subjects\": [\"biome_long_shade\"], \"about\": \"no sundial line and no farm on the horizon\", \"context\": \"His note on two ideas for the Long Shade that he sets aside.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Stays: the lure awning; the soundscape; the clan that returns to tow its crawler, and the bargaining over the tow; the mirror field with its vault (an idea); tollok ticks; the harrok; the skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves. [OFF:118-119]",
    "sources": {
     "OFF:118-119": {
@@ -245,6 +322,28 @@
      "text": [
       "- **Stays:** the lure awning; the soundscape; the clan that returns to tow its crawler, and bargaining over the tow; the mirror field with its vault (an idea).",
       "- **Stays, with no tick on the other two questions:** tollok ticks; harrok; skiralim's roost and drop attack; the young sarlacc's road; gloomcast dung; midden heaps and the vrekka that build them; sun graves."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The mirror field becomes a full mod of its own, Solar Mirrors (2026-10-04). [HISWORDS:1501]",
+   "sources": {
+    "HISWORDS:1501": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md:5.1\", \"at\": \"2026-10-04T20:00:00Z\", \"kind\": \"concept\", \"words\": \"I like this. Should be its own RimMandrake mod. Solar Mirrors. Heliostats. Static mirrors. We should do a full design pass on this mod to make sure it's feasible in the current engine, both Claude and GPT. Then propose fun extensions to make it full and rich.\", \"subjects\": [\"biome_long_shade\", \"technology_and_arms\", \"the_game\"], \"about\": \"solar mirrors become a full mod of their own\", \"context\": \"The mirror field in the Long Shade.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "A huge dead hauler lies at the end of a wreck road, and it is the best shade on the map. In the mod alone it is a plain hauler, and any friendly people come to bargain. The campaign puts the sandcrawler and the Jawas in its place (his card of 2026-12-23). [HISWORDS:3612]",
+   "sources": {
+    "HISWORDS:3612": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_014sv5UAK1KLNF72dHsX8eQe#3\", \"at\": \"2026-12-23T20:01:13Z\", \"kind\": \"card\", \"words\": \"Yes, a plain hauler (Recommended)\", \"subjects\": [\"biome_long_shade\", \"the_game\"], \"about\": \"Long Shade alone has a plain dead hauler; campaign swaps sandcrawler\", \"question\": \"LONG SHADE build. In your campaign a huge dead sandcrawler lies at the end of a wreck road, and it is the best shade on the map. Jawas later come back for it and bargain. The Long Shade mod also ships alone, without Star Wars, and there it has no such wreck at all. Should it get its own plain version?\", \"picked\": [[\"Yes, a plain hauler (Recommended)\", \"A dead hauler of the same size with no Star Wars name; any friendly people may come to bargain for it. The campaign swaps in the sandcrawler and the Jawas. Why: the best scene of the mod then works everywhere.\"]], \"options\": [[\"Yes, a plain hauler (Recommended)\", \"A dead hauler of the same size with no Star Wars name; any friendly people may come to bargain for it. The campaign swaps in the sandcrawler and the Jawas. Why: the best scene of the mod then works everywhere.\"], [\"No, campaign only\", \"The mod alone ends its road with small wrecks only. Less work, and a flatter mod for anyone outside your campaign.\"]]}"
      ]
     }
    }

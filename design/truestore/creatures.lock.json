@@ -155,9 +155,9 @@
    }
   },
   {
-   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:121]",
+   "statement": "Where two large things overlap on screen, the one farther south is drawn in front. [RULINGS:124]",
    "sources": {
-    "RULINGS:121": {
+    "RULINGS:124": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Where two large things overlap, draw the more southern one in front, game-wide. The rule is one small mod, South Draws Front (`src/RimMandrake/SouthDrawsFront/`, package `mandrake.rm.southdrawsfront`, setting \"Southern things draw in front\"). It changes the order of drawing and nothing else."
@@ -166,9 +166,9 @@
    }
   },
   {
-   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:1109]",
+   "statement": "A creature that flies in the fiction really flies in the game. [RULINGS:1126]",
    "sources": {
-    "RULINGS:1109": {
+    "RULINGS:1126": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Whenever you touch the def of a creature that flies in the fiction, give it real flight (do not sweep untouched defs)."
@@ -177,12 +177,34 @@
    }
   },
   {
-   "statement": "No animal ever vanishes without a sign that the player can read. [RULINGS:81]",
+   "statement": "A creature that floats (in water, in the air on its own gas, or in space) is shown bobbing slowly, everywhere. Without it, \"they look like they're sitting on the ground like any other pawn\" (2026-12-25). [HISWORDS:3864]",
    "sources": {
-    "RULINGS:81": {
+    "HISWORDS:3864": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T153634Z-55fd\", \"at\": \"2026-12-25T15:36:34Z\", \"kind\": \"typed\", \"words\": \"I would like to suggest that floating creatures (self-buyant either underwater or filled with gas in the atmosphere or in space) be shown slightly bobbing/wavering around. Without it, they look like they're sitting on the ground like any other pawn. A slow motion would help show they are in the air. This would be true everywhere.\", \"subjects\": [\"creatures\", \"art_and_look\"], \"about\": \"floating creatures bob slowly, everywhere, so they read as in the air\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "No animal ever vanishes without a sign that the player can read. [RULINGS:82]",
+   "sources": {
+    "RULINGS:82": {
      "file": "design/RimMandrake/standing_rulings.md",
      "text": [
       "- Ensure no animal or pawn ever vanishes without a readable sign."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Some creatures swim through fine sand as though it were water. Before the strike, the muurrok's sail comes all the way in, like a shark's fin; the vekka and the qorrax sink, and about one second of smooth sand is the warning. In the fight an animal stands waist-deep in the sand or strikes and drops, by its kind; its dead body is drawn whole. The faint signs of a deep swimmer show only near the crew. (His cards of 2026-12-23.) [HISWORDS:3662]",
+   "sources": {
+    "HISWORDS:3662": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01HZYr8RWVy7THfQ8CR8wZwY#1\", \"at\": \"2026-12-24T01:59:52Z\", \"kind\": \"card\", \"words\": \"Differs by animal (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"sand swimmers strike differently: the muurrok's sail comes in, others sink\", \"question\": \"Sand swimming: just before it strikes, does the animal sink out of sight, or does the part that shows come all the way in? The three swimmers are the muurrok (giant with the mirror sail), the vekka (big sand cat) and the qorrax (tentacled hunter).  Which approach?\", \"picked\": [[\"Differs by animal (Recommended)\", \"The muurrok's sail comes all the way in, like Jaws. The vekka and qorrax sink, and you get about one second of smooth sand as the warning. Most character, but the player learns two rules.\"]], \"options\": [[\"Differs by animal (Recommended)\", \"The muurrok's sail comes all the way in, like Jaws. The vekka and qorrax sink, and you get about one second of smooth sand as the warning. Most character, but the player learns two rules.\"], [\"All sink first\", \"One rule for every swimmer: when the sand goes smooth, move. Scariest, and easy to learn. The animal is hidden at the moment you most need to react.\"], [\"All come straight in\", \"You can always see it coming and shoot at it. Fairest and easiest to read, with less dread.\"]]}"
      ]
     }
    }
@@ -228,6 +250,17 @@
      "text": [
       "- 🔴 **Palette diversity is law.** Owner, verbatim, carried in every `style_notes`: *\"Your color",
       "  palette is too uniform per biome. Needs more variety.\"* Each subject has its own anchor (§6), no"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The text of a creature says what a person senses, not what the creature knows of itself: \"You feel the phantom footfalls of something fat and wounded... a Drumma is nearby.\" The one-click text keeps the atmosphere and \"only a sprinkling of critical information\"; the full rules stand behind the information key. Every creature also has a plain text that says what it is; \"Snide, uninformative, oracular, cryptic\" text goes. (2026-12-24) [HISWORDS:3708]",
+   "sources": {
+    "HISWORDS:3708": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261224T180722Z-401b\", \"at\": \"2026-12-24T18:07:22Z\", \"kind\": \"typed\", \"words\": \"OH! In that case, the text needs to be significantly changed. \\\"It sounds fat and wounded\\\" sounded like the creature was telling me the truth about itself and I was some kind of thumping expert. Instead it should be something like \\\"You feel the phantom footfalls of something fat and wounded... a Drumma is nearby.\\\" Then it should be explained in its <I> description more richly. All of them need this treatment. And yes, there will be a REALLY big text redo later on in the project, but the closer we can get the local text now, the easier that later pass will become.\", \"subjects\": [\"voice_of_the_texts\", \"creatures\"], \"about\": \"creature texts say what you sense, not what it is\"}"
      ]
     }
    }
@@ -377,6 +410,17 @@
    }
   },
   {
+   "statement": "A young sarlacc that has drunk enough passes people by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. (His card of 2026-12-23: \"Only a thirsty one\".) [HISWORDS:3640]",
+   "sources": {
+    "HISWORDS:3640": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#2\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Only a thirsty one (Recommended)\", \"subjects\": [\"creatures\", \"biome_long_shade\"], \"about\": \"only a thirsty young sarlacc swallows people\", \"question\": \"BESTIARY. You ruled that the great sand worm of the Long Shade, now named the gulloth, is the young sarlacc. Today it eats small animals and leaves people alone unless provoked. The Devourer, which you chose as the young one's model, swallows a person whole. Does the young sarlacc take people?\", \"picked\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"]], \"options\": [[\"Only a thirsty one (Recommended)\", \"A fed one passes you by. One that is running dry looks lean and dull, and it swallows whoever is nearest; the crew cuts it open to get them back. You can tell them apart by looking. Cost: more to build and tune.\"], [\"Always\", \"It swallows a person whole, and they come out changed for life. Cost: a quiet, common animal becomes a danger on every map where it lives.\"], [\"Never\", \"Only a rooted pit takes people. Cost: the swallow, which is already built, is gone.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Noise wakes a sarlacc. A crew can creep up on one, and the signs rise before it strikes. [YWORDS:26-27]",
    "sources": {
     "YWORDS:26-27": {
@@ -491,6 +535,17 @@
    }
   },
   {
+   "statement": "The flesh beasts of the Anomaly DLC are Rakatan war children who entered stasis too slowly: \"weakened twisted mutants that attack those who open it\", a pathetic version of the Assailant, met in ancient dangers. They do not live long in the open: strong sun kills them in about a minute. (2026-12-24 and 2026-12-25) [HISWORDS:3829]",
+   "sources": {
+    "HISWORDS:3829": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"S20261225T052732Z-2ba9\", \"at\": \"2026-12-25T05:27:32Z\", \"kind\": \"typed\", \"words\": \"The anomaly flesh c reatures were intended to model what happens when the Rakatan warchildren who end into statis were too slow, and their bodies were corrupted into weakened twisted mutants that attack those who open it. But they do not survive long in the hostile sands of this world.\", \"subjects\": [\"deep_history\", \"creatures\"], \"about\": \"the flesh creatures are war children who entered stasis too slowly\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A sarlacc is a great deep store of water grown in place, a cistern of living flesh. [YWORDS:35-36]",
    "sources": {
     "YWORDS:35-36": {
@@ -549,12 +604,18 @@
    }
   },
   {
-   "statement": "\"Every biome should have something like this. It's Star Wars.\": a giant that passes through. [WASTESWORDS:12]",
+   "statement": "\"Every biome should have something like this. It's Star Wars.\": a giant that passes through. It comes only where giants can exist, and it draws on the hints of its own biome; \"a few exceptions such as rust cathedral and dark side biomes\". Sea creatures pass only in the seas, land creatures only on land. Calves may come too. (2026-10-21) [WASTESWORDS:12] [HISWORDS:2073]",
    "sources": {
     "WASTESWORDS:12": {
      "file": "/home/mandrake/hansolo/concepts/Wastes/WORDS.md",
      "text": [
       "- 2026-10-21 21:43Z, on giants that pass through (ledger, TITAN_PASSAGE_PRUNE_WHALES_ON_FOOT): \"Every biome should have something like this. It's Star Wars.\""
+     ]
+    },
+    "HISWORDS:2073": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792618983088247673:ownerSaid\", \"at\": \"2026-10-21T21:43:03Z\", \"kind\": \"ledger\", \"words\": \"Calves are ok. Sea creatures are not on dry land. Opposite can happen in sea biomes. Only sea creatures not land creatures. Every biome should have something like this. It's Star Wars. A few exceptions such as rust cathedral and dark side biomes. Only if giants can exist there. Should draw from the hints of their own biome always of course.\", \"subjects\": [\"creatures\", \"biomes_overview\"], \"about\": \"giants pass through nearly every biome, sea giants only in seas, calves welcome\", \"context\": \"The ticket is about which huge creatures may take part in the passage of titans.\", \"ticket\": \"TITAN_PASSAGE_PRUNE_WHALES_ON_FOOT\"}"
      ]
     }
    }
@@ -573,7 +634,18 @@
    }
   },
   {
-   "statement": "The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:132] [OOMMOK:200] [GLOOMCAST:191] [GLOOMCAST:268]",
+   "statement": "A very large creature does not care for a thin wall: it goes through it and damages it, and a free-standing wall without a roof breaks more easily than a roofed one. A wall as thick as the creature holds it, and so does a passage through a mountain. A gap at least half its width slows it and does not stop it; it steps over a narrow trench. (2026-10-18) [HISWORDS:1917]",
+   "sources": {
+    "HISWORDS:1917": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792339262392625593:ownerSaid\", \"at\": \"2026-10-18T16:01:02Z\", \"kind\": \"ledger\", \"words\": \"Let's talk about this. A very large creature (say 10 cell) may see a narrow slot in a wall as 'something way down there, I don't care' and simply walk over a wall, damaging the wall as though it were an object. This would not be true of a thin passage through a mountain. If a large creature is trapped by thin wooden walls around it, it walks through them effortlessly; if the walls were as thick as it is, no longer. I like squeezing through logic if at least half its width: slowing, not a stop. Do a design pass for the options so we can have different ideas for maximum game fun. Do a GPT review of your idea. Likely also involves whether the building is roofed or not: a free-standing thin unroofed wall is easier to smash than a roofed one.\", \"subjects\": [\"creatures\"], \"about\": \"huge creatures walk through thin walls and squeeze through gaps of half their width\", \"ticket\": \"BIG_CREATURES_DESIGN_WALLS_AND_SLOTS\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The body sizes of three giants, with the length at which a grown one is drawn, in cells: the greater krayt dragon 15 (drawn 7.4 in the campaign), the oommok 36 (drawn 15), the gloomcast 24 (drawn 13.2). A human is 1.0. [KRAYT:158] [RESIZE:146-147] [OOMMOK:137] [OOMMOK:212] [GLOOMCAST:191] [GLOOMCAST:268]",
    "sources": {
     "KRAYT:158": {
      "file": "src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_GreaterKraytDragon.xml",
@@ -588,13 +660,13 @@
       "          <value><drawSize>7.40</drawSize></value>"
      ]
     },
-    "OOMMOK:132": {
+    "OOMMOK:137": {
      "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
      "text": [
       "      <baseBodySize>36</baseBodySize>"
      ]
     },
-    "OOMMOK:200": {
+    "OOMMOK:212": {
      "file": "src/RimMandrake/Stillsand/Defs/ThingDefs_Races/RM_Oommok.xml",
      "text": [
       "          <drawSize>15</drawSize>"
@@ -658,6 +730,17 @@
    }
   },
   {
+   "statement": "A brain worm climbs into a living person. The host goes on with the day and works for the hive in secret: at night it carries an egg to a sleeper. It is caught by its whisper, by its refusal of a cold room, or in the act, and then it fights. (His card of 2026-12-23: \"Works for the hive\".) [HISWORDS:3641]",
+   "sources": {
+    "HISWORDS:3641": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#3\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Works for the hive (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"a brain worm's host works secretly for the hive\", \"question\": \"BESTIARY. A brain worm climbs into a living person. For some days nothing shows, then the person whispers, then the hive drives the body. Today a driven body simply attacks whoever is near. Cold kills the worm. What does a driven person do?\", \"picked\": [[\"Works for the hive (Recommended)\", \"The host goes on with the day, and at night carries an egg to a sleeper. You catch them by the whisper, by their refusing a cold room, or in the act; then they fight. Cost: more to build, and a careless crew can lose everyone slowly.\"]], \"options\": [[\"Works for the hive (Recommended)\", \"The host goes on with the day, and at night carries an egg to a sleeper. You catch them by the whisper, by their refusing a cold room, or in the act; then they fight. Cost: more to build, and a careless crew can lose everyone slowly.\"], [\"Attacks, as now\", \"A sudden fight in your own corridor, already built. Cost: it plays like an ordinary mental break with a new name.\"], [\"Walks away\", \"The host leaves the map with what they carry. You chase them and bring them to the cold, or lose them. Cost: one person at a time and no spread, so less dread.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The dianoga is not farmed; it is imprisoned. [CWORDS:68]",
    "sources": {
     "CWORDS:68": {
@@ -682,12 +765,45 @@
    }
   },
   {
+   "statement": "The working animals (the mod Utility Creatures) are powerful beasts, new species of ours; the first two are a digger and a feller of trees. Left alone they are mostly peaceful, but now and then they work whatever is near, wanted or not, so the player pens them with thought. Each nature also runs the other way: the feller leaves a sapling, the digger fills a pit. A trained one takes one command, one drag over an area, and does the rough job much faster than a colonist. A command that cannot be done is refused at once with the reason; an interrupted one is given up. (His cards of 2026-11-28 and 2026-12-05.) [HISWORDS:3163]",
+   "sources": {
+    "HISWORDS:3163": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011rWiw1uXuBuXGAyW2fpUqE#1\", \"at\": \"2026-12-06T05:50:27Z\", \"kind\": \"card\", \"words\": \"Yes, this is the mod (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"utility creatures: powerful working animals, each with a nature\", \"question\": \"Utility Creatures waits on two answers from the Designer. First, the mod in one paragraph, written from your three answers of today: \\\"Utility creatures adds powerful working animals, new species of ours, each with a nature. Left alone, each is mostly peaceful, but now and then it works whatever is near it, wanted or not: the digger digs pits outside the home area and mines rock; the feller fells trees. Each nature also runs the other way: the feller now and then leaves a sapling of a kind it felled, and the digger now and then fills a pit back in. Once trained, it takes a command for a big, rough job and does it much faster than a colonist. A command it cannot carry out is refused at once, with the reason; an interrupted command is given up. Refined work stays with colonists. Control is training, the command, and where each is penned.\\\" The words \\\"big, rough job\\\" are the Designer's, not yours.  Is this paragraph the mod now?\", \"picked\": [[\"Yes, this is the mod (Recommended)\", \"Why: it joins your three answers with nothing added but the phrase 'big, rough job'. Buys: the Designer goes on to the next stage. Costs: that phrase becomes the mod's wording unless you change it. Recommended because every clause traces to your words.\"]], \"options\": [[\"Yes, this is the mod (Recommended)\", \"Why: it joins your three answers with nothing added but the phrase 'big, rough job'. Buys: the Designer goes on to the next stage. Costs: that phrase becomes the mod's wording unless you change it. Recommended because every clause traces to your words.\"], [\"Yes, but soften 'now and then'\", \"Why: unwanted work by a loose animal may be too rare or too common as written. Buys: you set how often a neglected animal acts. Costs: one more Designer turn before the design locks.\"], [\"No, the unwanted work goes\", \"Why: you may want only the commanded work and the pen. Buys: a simpler, safer mod. Costs: it drops the risk half of your 'use and risk together' answer.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The famous Star Wars beasts that have no home in the wild each get a lair, the rancor first: bones, a guardian, something worth taking. The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk before that. (His card of 2026-12-23: \"Lairs\".) [HISWORDS:3642]",
+   "sources": {
+    "HISWORDS:3642": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JLG9iJYCLYBZ9jCq8GL58P#4\", \"at\": \"2026-12-23T22:06:01Z\", \"kind\": \"card\", \"words\": \"Lairs (Recommended)\", \"subjects\": [\"creatures\"], \"about\": \"famous homeless beasts each get a lair, the rancor first\", \"question\": \"BESTIARY. It holds 212 Star Wars animals. About 80 have no home in the wild, among them the rancor, acklay, nexu and kell dragon; you meet those at a trader or never. All 212 get loaded and drawn right first. After that, what should these animals give a player?\", \"picked\": [[\"Lairs (Recommended)\", \"The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk. Then the famous homeless beasts each get one, the rancor first: bones, a guardian, something worth taking. Cost: each lair is a small map to draw.\"]], \"options\": [[\"Lairs (Recommended)\", \"The three lairs that exist (krayt dragon, taozin, scrap-stealing birds) are made worth the walk. Then the famous homeless beasts each get one, the rancor first: bones, a guardian, something worth taking. Cost: each lair is a small map to draw.\"], [\"A field book\", \"A book aboard with a page for each animal you met, hunted, tamed or ate, and what you learned. Cost: a new window and its text, and nothing new happens on the map.\"], [\"Nothing more\", \"The sarlacc and the brain worm get all the work. Cost: the rancor stays something you may see at a trader.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "\"Beasts in Star Wars are lethal just like real life.\" A beast is as dangerous as its size suggests. [OLDLEDGER:3279]",
    "sources": {
     "OLDLEDGER:3279": {
      "file": "infrastructure/state/ledger/events.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"file\",\"id\":\"BEAST_DANGER_NORMALIZATION_1\",\"title\":\"Build mandrake.rsw.beastnorm: Law 3 danger pass on the 161 SW beasts (best-hit 12-15x bodySize, sublinear DPS, revenge knobs) - manifest-driven, quicktest the coefficient first\",\"kind\":\"task\",\"target\":\"v1\",\"needs\":\"offline\",\"spec\":\"design/Jawa/worldbuilding/beast_normalization_spec.md\",\"for\":\"FOUNDRY\",\"ownerSaid\":\"Then we should ensure that beasts are as dangerous as that new body size would suggest. Beasts in Star Wars are lethal just like real life.\",\"ts\":\"2026-08-30T23:57:18Z\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "An animal fits through a Jawa door or it does not, and none crawls: dogs, goats and wolves walk through; pigs, cows, horses and banthas never do. (His card of 2026-12-24: \"They fit or they don't\".) [HISWORDS:3803]",
+   "sources": {
+    "HISWORDS:3803": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01KYkb9JYBBZK4TjrJVbTRZx#2\", \"at\": \"2026-12-25T01:49:29Z\", \"kind\": \"card\", \"words\": \"They fit or they don't (Recommended)\", \"subjects\": [\"homes_and_furniture\", \"creatures\"], \"about\": \"animals fit through a Jawa door or they don't; none crawls\", \"question\": \"The mod reads body size, not race. By the plain rule a husky (a little bigger than a Jawa) must squeeze at a Jawa door, and a cow may crawl through very slowly. How should animals use a Jawa door?\", \"picked\": [[\"They fit or they don't (Recommended)\", \"Why: animals already walk on all fours, so none of them crawls. Dogs, goats and wolves walk through; pigs, cows, horses and banthas never do. Buys a low door that works as a pen gate. Costs one special rule for beasts. Best because no cow ever crawls.\"]], \"options\": [[\"They fit or they don't (Recommended)\", \"Why: animals already walk on all fours, so none of them crawls. Dogs, goats and wolves walk through; pigs, cows, horses and banthas never do. Buys a low door that works as a pen gate. Costs one special rule for beasts. Best because no cow ever crawls.\"], [\"One rule for all bodies\", \"Why: simple, and it mirrors your huge beasts, which do squeeze. A husky ducks through 2.5 times slower; a cow crawls through 7 times slower. Buys one rule to remember. Costs the pen gate: big animals can escape through a low door.\"]]}"
      ]
     }
    }

@@ -41,6 +41,17 @@
    }
   },
   {
+   "statement": "There is no morning, no evening and no night time: \"There is no morning and night on this world\" (2026-12-22). No event and no text may wait for a morning or say that a thing rises in the dark (2026-12-24). [HISWORDS:3526]",
+   "sources": {
+    "HISWORDS:3526": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_019VAwJy4iztUeuQDHawWL7Y#2\", \"at\": \"2026-12-23T06:56:42Z\", \"kind\": \"card\", \"words\": \"There is no morning and night on this world, si it's just occasionally a new one rises up out of the ground or other surface\", \"subjects\": [\"creatures\", \"the_world\"], \"about\": \"no morning or night here; now and then a new Watcher rises\", \"question\": \"Unsettling Watchers gather around your landed ship over several days. How do they get from far away to near you?\", \"options\": [[\"Unseen moves, morning count (Recommended)\", \"Why: they never move on screen. Look away and back, and they are nearer; each dawn there are more. Cost: careful rules, so it never feels like a fault. My pick: it is the story players retell, and the base game already does it with one horror.\"], [\"New ones rise\", \"Why: nobody moves, but each morning the ring is fuller and tighter. Easy to read, a count you dread. Cost: a slow scare that some will not notice.\"], [\"At night, by the sleepers\", \"Why: they stand outside the wall nearest a bed and are gone at dawn, leaving marks. Buys a reason for lamps. Cost: weak in places that are always dark.\"], [\"Onto the ship\", \"Why: the ship is home, so one watching from a corridor is the strongest shock. Cost: it breaks the rule that each kind keeps to its own ground.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The name is true three ways: the world split by the lock, the world broken by the unfinished work of the Forsaken, and the people sundered by the war. [WORLD:12-13]",
    "sources": {
     "WORLD:12-13": {
@@ -131,6 +142,39 @@
      "file": "design/RimMandrake/biome_rulings.md",
      "text": [
       "- Before heatstroke turns serious, an undrafted crew member walks to the nearest reachable shade (roofs, parasols, trees), recovers there, and returns to work; drafted pawns are left alone."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Mountains cast shadows \"much larger than short walls would\", by the sun's angle (2026-11-27). They are drawn as a soft dark band on the ground, and to plan for unwanted mountain shade is a major concern of the player (2026-11-28). [HISWORDS:2974]",
+   "sources": {
+    "HISWORDS:2974": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01NJ44zUGGtDJueVs38zkaat#3\", \"at\": \"2026-11-28T05:31:41Z\", \"kind\": \"card\", \"words\": \"I'd like it to remain as part of Direct Sun, as an addition to the obvious shade induced by hard walls. We should also add shadows cast by mountain-covered squares that are much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle. Very cool! So Tree Shade + Direct sun + mountain shade should all receive this design attention now to bring it to a full modern design with tests, etc.\", \"subjects\": [\"the_world\", \"art_and_look\"], \"about\": \"tree shade stays in Direct Sun, with much larger shadows cast by mountains\", \"question\": \"You wrote tonight: 'I think making tree shade might be a timely pre-design or design-adaptation project, given we worked on it and it technically touches all of our biome mods'. What exists: tree shade is a part of Direct Sun, the one heat-and-shade model for every map. Its code sits in two mods, Creature Behaviors and Environmental Hazards. Three design files describe it. Four parked tickets plan to move it into its own mod. On Nov 26 you called Direct Sun 'an essential mod that's quite welcome to develop alongside us'. It has no place in the mod pipeline yet: no vision, no bars, no version. The Designer is the role that writes a mod's vision and bars. What form should the tree shade project take?\", \"options\": [[\"Design it as its own mod (Recommended)\", \"Why: tree shade is designed and half built, so an idea file is too little. The Designer gathers Direct Sun, shade and tree crowns into one mod design with a first version and bars. Design text only; the build waits for your one-mod order. Costs one Designer run and its questions to you. Recommended: I agree with you, in this form.\"], [\"Concept file only\", \"Why: the cheapest safe record. I write all that is known into one Pre-Design Concept file, and it sleeps until you pick it. Costs minutes. But that store is for ideas nobody designed, and tree shade has three design files, so this adds a fourth place to read and moves nothing.\"], [\"Adapt each biome design\", \"Why: it touches every biome. Each biome mod's design gets its own tree shade section. Costs a pass over many held biome designs, and it cuts against your rule that a mechanic works by its physical conditions, not by its biome.\"], [\"Leave it parked\", \"Why: nothing new competes with pipeline repair. The code stays where it is; the crown shadow look and the four move tickets stay parked. Costs nothing now; tree shade stays without bars, so its next piece is again judged by nobody.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Drawn shadows follow the fixed sun, for every solid, tent and parasol; the base game's shadows by the clock are switched off: \"Fix all of it now\" (his card of 2026-12-15). [HISWORDS:3253]",
+   "sources": {
+    "HISWORDS:3253": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01WPQ3moyke95NhjYeQr3Mhf#1\", \"at\": \"2026-12-15T14:15:44Z\", \"kind\": \"card\", \"words\": \"Fix all of it now (Recommended)\", \"subjects\": [\"the_world\", \"art_and_look\"], \"about\": \"real shade is drawn for every solid, tent and parasol now\", \"question\": \"DirectSun pictures, first one (wall, rock, mast and shade tent in a row). Two kinds of shadow are on screen. The base game draws its own shadows by the game clock: the dark stubs south-east of each solid. DirectSun's real shade, where a colonist is cooler, lies on the opposite side and is drawn only for mountains and tree crowns. The shade tent and parasol draw no shadow at all, which you said is a problem. A judge refused four checks for this. Your earlier pick put 'drawn shadows follow the fixed sun' in the next version.  How much of the drawn-shade fix goes into this version?\", \"picked\": [[\"Fix all of it now (Recommended)\", \"Why: what the player sees must match where it is cool. Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows on DirectSun worlds. Cost: drawing work in this version, and it patches base-game shadow drawing, which other mods may also touch. Recommended: you said visible shade is the whole point.\"]], \"options\": [[\"Fix all of it now (Recommended)\", \"Why: what the player sees must match where it is cool. Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows on DirectSun worlds. Cost: drawing work in this version, and it patches base-game shadow drawing, which other mods may also touch. Recommended: you said visible shade is the whole point.\"], [\"Tent and parasol only, now\", \"Why: the shade gear is what a player builds for shade, so it must show shade first. Draw real shade under the tent and parasol in this version; walls, rocks and masts wait for the next version. Cost: the base game's stubs still point the wrong way beside walls and rocks.\"], [\"Draw real shade, keep stubs\", \"Why: avoids patching the base game's shadow drawing. Draw DirectSun's shade for everything, and leave the base game's clock shadows alone. Cost: every wall and rock then shows two shadows pointing in different directions.\"], [\"Ship as is, fix next version\", \"Why: keeps your earlier pick and this version's scope. Nothing changes now; the four refused checks are recorded as known. Cost: a player who looks for shade by eye goes to the wrong side of every wall, and the shade tent shows no shade.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Shade takes light as well as warmth: in any shade (mountain, wall, parasol, roof edge, tree crown) crops grow slower and solar panels make less power (his card of 2026-11-28). [HISWORDS:2985]",
+   "sources": {
+    "HISWORDS:2985": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01ESkQ2bA2f77g8KUHzzaXS8#2\", \"at\": \"2026-11-28T16:50:02Z\", \"kind\": \"card\", \"words\": \"Warmth and light (Recommended)\", \"subjects\": [\"the_world\", \"biomes_overview\"], \"about\": \"shade takes warmth and light, so crops grow slower and solar panels weaken\", \"question\": \"Direct Sun design, from the Designer after your answers last night. A mountain throws a long shadow band over a colony: its rice field, its solar panels, and the yard where colonists cut stone. Today no shade touches crops or solar panels; shade only makes people cooler and slows sun-powered work tables. You asked that unwanted mountain shade be 'a major concern'. There are only two answers, because Direct Sun has one shade rule for every kind of shade. What does shade take?\", \"picked\": [[\"Warmth and light (Recommended)\", \"Why: makes mountain shade a real planning problem, as you asked. Crops in any shade grow slower and solar panels make less power: under mountains, walls, parasols, roof edges and tree crowns. Costs: a new mechanic on every sunlit map; more to build, test and balance. Recommended: warmth alone is solved by a coat.\"]], \"options\": [[\"Warmth and light (Recommended)\", \"Why: makes mountain shade a real planning problem, as you asked. Crops in any shade grow slower and solar panels make less power: under mountains, walls, parasols, roof edges and tree crowns. Costs: a new mechanic on every sunlit map; more to build, test and balance. Recommended: warmth alone is solved by a coat.\"], [\"Warmth only\", \"Why: keeps Direct Sun small and safe. People and animals in the shadow are colder; crops and panels work as today. Buys: no new mechanic, less to build. Costs: a mountain shadow is then a minor thing (clothes or a roof answer it), which does not match 'a major concern'.\"]]}"
      ]
     }
    }
@@ -272,6 +316,17 @@
       "- **The Stormwall** stands at the terminator, all the way round. The two cells disagree there in vertical velocity. The",
       "  Stormwall gives the terminator biomes their weather: the volatile precipitates, the lightning. It damages a ship that",
       "  enters the night side unprepared."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Stormwall is \"a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side\" (2026-11-30). [HISWORDS:3041]",
+   "sources": {
+    "HISWORDS:3041": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"typed:fa3376d3:816\", \"at\": \"2026-11-30T15:11:37.986Z\", \"kind\": \"typed\", \"words\": \"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference and let's make sure it's up to modern snuff.\", \"subjects\": [\"fire_smoke_and_ash\", \"weather_and_moving_sand\", \"the_world\", \"the_ship\"], \"about\": \"fire made vicious by wind, and the planet's winds and storm-wall\", \"passages\": {\"fire_smoke_and_ash\": [\"Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes. Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction.\"], \"weather_and_moving_sand\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"], \"the_world\": [\"But for our Utinni setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side. This should already be in canon for the world, I've explained this verbatim.\"], \"the_ship\": [\"The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the night side.\"]}}"
      ]
     }
    }
@@ -509,6 +564,28 @@
    }
   },
   {
+   "statement": "Standing water shrinks by evaporation, even on a river tile when the player closes a filled moat. The rate comes from the wet or dry biome, the temperature and the direct sunlight. Big lakes in wet biomes are finite too, with a fast refill and much rain (his cards of 2026-11-12). [HISWORDS:2574]",
+   "sources": {
+    "HISWORDS:2574": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01VF8oopdafVNkCgqjqMxDWB#3\", \"at\": \"2026-11-12T22:09:44Z\", \"kind\": \"card\", \"words\": \"Remember, we're using this on a VERY hot world (unusually so) and often dry. So even on a river tile, if the player fills a moat and then closes it, we want evaporation to shrink it absolutely. So yes. But evaporation rate should be calculated by wet/dry biome, temperature, and direct sunlight exposure (another wild variable on Utinni's locked world).\", \"subjects\": [\"digging_water_and_pits\", \"the_world\", \"weather_and_moving_sand\"], \"about\": \"evaporation shrinks water by biome, temperature and direct sunlight\", \"question\": \"The study measured that evaporation alone is too weak to dry a lake: with nobody touching them, lakes stay full all year. Making dry seasons bite would also make fish and reeds die back in a drought. Do you want dry seasons to visibly shrink lakes by weather alone?\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Rivers may reach the seas: five leave the Scald, and the Miasma's rivers reach the Grey Sea. Other branches still die in salt flats (his card of 2026-12-01). [HISWORDS:3081]",
+   "sources": {
+    "HISWORDS:3081": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#1\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Rivers may reach seas (Recommended)\", \"subjects\": [\"the_world\", \"biome_the_scald\", \"biome_miasma\", \"biome_grey_sea\"], \"about\": \"rivers may reach seas; five leave the Scald\", \"question\": \"Codex read all 521 of your older rulings and found 14 places where a ruling of yours and a current text disagree. This is card 1 of 4. Each question has two answers because each is one ruling against one text. First: the world definition still says rivers do not connect the basins, that every river dies in a salt flat before it reaches a sea, and that the Scald has no outlet. Your later ruling struck that absolute: five rivers flow out of the Scald and the Miasma's rivers reach the Grey Sea.  Which is true of the world?\", \"picked\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"]], \"options\": [[\"Rivers may reach seas (Recommended)\", \"Why: it is your later word. Five rivers leave the Scald, the Miasma's rivers reach the Grey Sea, and other branches still die in salt flats. Cost: the old blanket rule is deleted from the world definition. Recommended: the same document already says the Scald spills rivers.\"], [\"Every river dies in salt\", \"Why: the dying-river planet is the stronger, simpler image. Buys one hard law. Cost: reverses your later ruling; the Scald outflow, the sea table and the Miasma's rivers into the Grey Sea must all be rewritten.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A canal can be dug from open water through an ordinary lake shore. His answer of the evening of 2026-12-26: \"Definitely shoring is an answer. But we didn’t mean dense mud is not possible. We meant very soft mud. Most lake mud should be diggable. Only some should not be. The same kinds you can’t build on either.\" So the test is what the ground bears: mud that bears a building can be dug, and mud too soft to build on cannot. Walls that hold the bank (shoring) open sand and soft ground. [DIGMUD:2]",
    "sources": {
     "DIGMUD:2": {
@@ -572,6 +649,17 @@
    }
   },
   {
+   "statement": "There is no belt of Horror Wastes. The two Helix outposts, Cold Stores and Farside Station, stay on whatever terrain is there (his card of 2026-12-01). [HISWORDS:3084]",
+   "sources": {
+    "HISWORDS:3084": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_011XwMouFBGNh6CB7x9mKw4j#4\", \"at\": \"2026-12-01T18:52:42Z\", \"kind\": \"card\", \"words\": \"Belt is gone (Recommended)\", \"subjects\": [\"the_world\", \"biomes_overview\"], \"about\": \"the Horror Wastes belt is gone; its two outposts stay\", \"question\": \"You dissolved the Horror Wastes as a biome: its land becomes its neighbours and the Horrors live in dungeons. The world definition still places two Helix outposts, Cold Stores and Farside Station, 'in the Horror Wastes' as if that belt of land existed. Does the belt still exist?\", \"picked\": [[\"Belt is gone (Recommended)\", \"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"]], \"options\": [[\"Belt is gone (Recommended)\", \"Why: your later ruling removed the biome and kept the Horrors as encounters. The two outposts stay and are described on whatever terrain is there. Cost: one paragraph rewritten. Recommended: this morning's fix already removed the belt elsewhere in the same document.\"], [\"Belt returns\", \"Why: a named band of horror country between the fungus and the deep cold is a strong place on the map. Cost: reverses your ruling; a biome comes back, with a roster, a sheet and its place in the paint list.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The total darkness is full of life with an alien chemistry. Most of it attacks on sight and none of it can be eaten. It is the opposite of the deep desert: absence kills there, presence kills here. [WORLD:58-61]",
    "sources": {
     "WORLD:58-61": {
@@ -625,6 +713,17 @@
    }
   },
   {
+   "statement": "The base game's own ancient things (the sealed box with sleepers and loot, Earth junk, crashed ship parts) are shut off. Our own places stand instead: fourteen kinds, each made for its land, each holding a part that can heal the ship (his card of 2026-12-24). [HISWORDS:3770]",
+   "sources": {
+    "HISWORDS:3770": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_0173jzLxvqdRi2rChz1Ns1gy#3\", \"at\": \"2026-12-24T23:28:39Z\", \"kind\": \"card\", \"words\": \"Shut them off, make our own (Recommended)\", \"subjects\": [\"the_story\", \"the_world\", \"the_ship\"], \"about\": \"shut off the base game's ancient things and make our own places\", \"question\": \"The game now scatters its own ancient things over our lands: a sealed box with sleepers, guards and loot, wall scraps, Earth junk and crashed ship parts. In September you ruled to repaint them. A newer design replaces them with fourteen small builder places, each made for its land and each holding a part that can heal your ship. What should we do?\", \"picked\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"]], \"options\": [[\"Shut them off, make our own (Recommended)\", \"Why: every find belongs to this world. Buys: fourteen kinds of place, and healing the ship becomes a reason to explore. Costs: the most work of the three, and it changes your September ruling. My pick: the same Earth box in every land breaks the story each time.\"], [\"Only repaint them\", \"Why: your September ruling, and little work. Buys: a quick, safe result. Costs: it is still the same box in every land, and ship parts are just loot inside it.\"], [\"Shut them off, add nothing\", \"Why: silence, and the least work. Costs: most landings show no trace of the builders, and ship parts come only from the great dungeons.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The Fall Line is a belt of wreckage on the middle of the day side, a named region painted on the arid biomes that are there, and not a biome: \"I would prefer not to have yet another biome but just inject such things with inhabited as needed.\" He wants it as a major region with a beautiful, clear label on the world map. [FALL:12-16] [FALLLABEL:3-4]",
    "sources": {
     "FALL:12-16": {
@@ -670,6 +769,17 @@
      "file": "infrastructure/state/ledger/events/OWNER.jsonl",
      "text": [
       "{\"seat\":\"OWNER\",\"event\":\"note\",\"id\":\"RIMMANDRAKE_RUN_WHOLEGAME_FABLE_ORCHESTRATES_THE_GAME\",\"text\":\"Card answers 1:27 AM PST relayed to WholeGame, FirstLanding, WreckedMachines inboxes (*_owner_ship_and_wreck_card.md)\",\"byCard\":\"Ship: ancient vessel rusting in a Hutt scrap yard, stolen with a mind-imprinted core; grab fuel from nearby husks, fix wiring, launch before discovered; alarm already running from the start, a few hours to grab and go. Lore accuracy for the initial map is critical. First bed: leave the mod as it is. First wreck: Smelter already aboard. Later landings: Nope. They will come from utinni dungeon maps.\",\"card\":{\"answered\":\"2026-12-20T09:28:18Z\",\"session\":\"65411f3a-f1c1-4864-b3d0-34f9a57d9e76\",\"key\":\"toolu_017Z27AHXRdxkHDo14uT8H8c\",\"questions\":[{\"question\":\"After the first landing, should every later landing hold a wreck for certain? Today it is one map in five. Your theme is \\\"land, camp, scavenge\\\", but you have also asked for progress that does not grow exponentially. How often should later landings hold a wreck?\",\"header\":\"Later wrecks\",\"answer\":\"Nope. They will come from utinni dungeon maps.\",\"picked\":[],\"his_words\":\"Nope. They will come from utinni dungeon maps.\",\"others\":[\"Often, not always (Recommended)\",\"Every landing\",\"One in five, as now\"]}]},\"ranBy\":\"BENCH\",\"ts\":\"2026-12-20T09:28:57Z\",\"tsn\":1797758937122144329}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The world saved on 2026-10-20 is the canonical start (his card of 2026-10-25). The starting map is 325 by 325 (his card of 2026-10-20). [HISWORDS:2295]",
+   "sources": {
+    "HISWORDS:2295": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792968296517164457:byCard\", \"at\": \"2026-10-25T22:44:56Z\", \"kind\": \"ledger\", \"words\": \"Which saved world should the project treat as the canonical start? -> Repoint to the 10-20 save\", \"subjects\": [\"the_world\"], \"about\": \"The world saved on October 20 is the canonical start\", \"ticket\": \"CANON_START_SAVEGAME_SYNC_TO_R3\"}"
      ]
     }
    }

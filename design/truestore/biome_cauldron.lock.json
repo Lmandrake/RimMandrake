@@ -15,6 +15,28 @@
    }
   },
   {
+   "statement": "No plant here is green; four of them still flare green in dewfall. The trees keep their own dark and brown trunks and the gold tree (his card of 2026-12-22). [HISWORDS:3467]",
+   "sources": {
+    "HISWORDS:3467": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_013ewge8wK9aV7bNqNPXGoxq#1\", \"at\": \"2026-12-22T22:51:39Z\", \"kind\": \"card\", \"words\": \"Recolour the plants, keep the trees\", \"subjects\": [\"biome_cauldron\", \"art_and_look\"], \"about\": \"Cauldron: recolour the plants, keep the trees\", \"question\": \"THE CAULDRON, RECOLOUR. This is the picture you just looked at: in each pair of rows, your kept art is on top and the recolour is below. The Cauldron's written aim says nothing there is green and the trunks are pale, but some art you kept was green or dark brown. The builder changed colours, and also trimmed the loose metal flecks around two trees so they sit on the trunk. In dewfall, four of the plants still flare green, as you ruled earlier. The originals are saved.  Which version goes in the game?\", \"picked\": [[\"Recolour the plants, keep the trees\", \"Why: the green leaves are the clearest break with the aim, while the dark twisted trees may be art you love. Buys back the brown trunks and the gold tree. Costs pale trunks, so the trees may sink into the dark ground.\"]], \"options\": [[\"Use the whole recolour (Recommended)\", \"Why: the place reads as a dead mineral forest, and the green flare in dewfall becomes a real event. Buys one clear palette. Costs the rich greens and the gold tree you kept. Recommended because it matches the aim you set for the biome.\"], [\"Recolour the plants, keep the trees\", \"Why: the green leaves are the clearest break with the aim, while the dark twisted trees may be art you love. Buys back the brown trunks and the gold tree. Costs pale trunks, so the trees may sink into the dark ground.\"], [\"Recolour the trees, keep the plants\", \"Why: pale trees stand out well on dark ground, and the plants keep their full colour. Buys a brighter, more varied forest floor. Costs the no-green aim, and dewfall's green flare hardly shows.\"], [\"Keep all my originals\", \"Why: you chose this art as it was. Buys exactly what you picked, with no new work beyond one command. Costs the no-green, pale-trunk aim, which would have to be rewritten.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Dry thunderstorms are welcome: \"There is a roiling perpetual storm cloud in the sky there.\" (2026-10-18) [HISWORDS:1939]",
+   "sources": {
+    "HISWORDS:1939": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792370870264139349:ownerSaid\", \"at\": \"2026-10-19T00:47:50Z\", \"kind\": \"ledger\", \"words\": \"Dry thunderstorms are welcome in the cauldron. There is a roiling perpetual storm cloud in the sky there.\", \"subjects\": [\"biome_cauldron\", \"weather_and_moving_sand\"], \"about\": \"dry thunderstorms are welcome in the Cauldron, under a perpetual roiling storm cloud\", \"ticket\": \"CAULDRON_BIOME_FIX_DRY_STORM_LEFTOVER\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its pools are poison in the terminator band; older pages call it the poison forest. [RULES:33]",
    "sources": {
     "RULES:33": {
@@ -50,6 +72,17 @@
    }
   },
   {
+   "statement": "The gas of the vents is a gas of its own kind, new to the game (his card of 2026-10-15). It burns with toxic smoke, and it can be refined into valuable liquid reagents. [HISWORDS:1728]",
+   "sources": {
+    "HISWORDS:1728": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792114302644040420:byCard\", \"at\": \"2026-10-16T01:31:42Z\", \"kind\": \"ledger\", \"words\": \"How should vent gas burn → A brand-new gas type\", \"subjects\": [\"geysers_and_vents\", \"biome_cauldron\", \"fire_smoke_and_ash\"], \"about\": \"vent gas is a new gas type that burns\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A sealed suit protects. [WORDS:15]",
    "sources": {
     "WORDS:15": {
@@ -73,6 +106,17 @@
    }
   },
   {
+   "statement": "The acid air also wears a landed ship all the time; a hull of the right materials stands here without damage (2026-10-09). [HISWORDS:1597]",
+   "sources": {
+    "HISWORDS:1597": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Cauldron/rewrite_choices.md:402.1\", \"at\": \"2026-10-09T20:00:00Z\", \"kind\": \"concept\", \"words\": \"the Forge and Cauldron have ambient acidic environments that would constantly damage the ship and even players, but materials like this allow the ship to exist there without such damage... and raids from the empire suffer constant slow damage from that ambient acidity when they raid the players there. Environmental/vacsuits will protect the players of course\", \"subjects\": [\"biome_cauldron\", \"biome_the_forge\", \"the_ship\", \"technology_and_arms\"], \"about\": \"acid air wears ships, people and raiders; right materials protect\", \"context\": \"He was speaking of hull materials that stand the acid air.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The suush floats through the Cauldron and feeds on the strange chemistry of its air. It bursts when shot. It is disturbing and beautiful, docile, tamable and bizarre. [WORDS:12-14]",
    "sources": {
     "WORDS:12-14": {
@@ -81,6 +125,17 @@
       "- 2026-09-26, on the suush (`design.md`): \"floats around the Cauldron feasting on the strange chemistry of its",
       "  roiling atmosphere and... detonates when you shoot it... Make it both disturbing and beautiful... Docile,",
       "  tamable, bizarre.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The suush is the only great beast here that bursts: the vexxiss gets no explosion at its death, because there are \"too many exploding giant beasts\" (2026-09-28). [HISWORDS:1330]",
+   "sources": {
+    "HISWORDS:1330": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/validation_walks/RimMandrake/Cauldron.md:54.1\", \"at\": \"2026-09-28T20:00:00Z\", \"kind\": \"concept\", \"words\": \"too many exploding giant beasts\", \"subjects\": [\"creatures\", \"biome_cauldron\"], \"about\": \"Too many exploding giant beasts\", \"context\": \"The vexxiss, which gets no explosion at its death.\"}"
      ]
     }
    }
@@ -125,6 +180,17 @@
    }
   },
   {
+   "statement": "The ground is heard: it should \"rush and groan and sigh and rumble and gurgle\", with hisses and dull slow roars, \"Like a slow steam engine\" (no date). [HISWORDS:102]",
+   "sources": {
+    "HISWORDS:102": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/concepts/Cauldron/rewrite_choices.md:408.1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"The ground should rush and groan and sigh and rumble and gurgle from all the strange chemistry flowing around. Hisses and dull slow roars. Like a slow steam engine\", \"subjects\": [\"biome_cauldron\", \"sound\"], \"about\": \"the ground rushes, groans, hisses and roars like a slow steam engine\", \"context\": \"He was speaking of the Cauldron.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "PROPOSED (the design of 2026-11-18): a low, wet-black forest stands in permanent dusk over ground that breathes. Where the scorched crust of the day meets the hoarded volatiles of the night, they react: it is chemistry, not heat, and there is no volcano. The ground breathes metal-rich gas through vents; the trees live on it and push the metal out into their own bark, until an old trunk is part tree and part slag heap. Everything alive is either sealed or poisoned. The pools look like water and are not. [DESIGN:42-48]",
    "sources": {
     "DESIGN:42-48": {
@@ -148,6 +214,17 @@
      "file": "design/RimMandrake/biome_reason_to_visit_2026-11-19.md",
      "text": [
       "| The Cauldron | Metal from the trees: *\"Metal, by the tree-load. The best reason to come.\"* | design | 0.1.0 (the assay and the reagent from condensate are 0.2.0) | lost |"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The trees full of metal are slow to harvest (no date). [HISWORDS:179]",
+   "sources": {
+    "HISWORDS:179": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:infrastructure/state/items/closed/CAULDRON_RULED_CONTENT_1.md:37.w1\", \"at\": \"\", \"kind\": \"concept\", \"words\": \"The metallic infused trees should be slow to harvest\", \"subjects\": [\"biome_cauldron\"], \"about\": \"trees infused with metal are slow to harvest\"}"
      ]
     }
    }
@@ -222,6 +299,28 @@
      "file": "/home/mandrake/hansolo/runs/Cauldron-20261222T175924Z/inbox/20261222T225157Z_owner_card_answers_recolour_and_air.md",
      "text": [
       "- **Q2, the air. He picked: \"Burns and scars, as built (Recommended)\".** The option read: \"Why: suits become the normal work wear, so the place changes how you live. Buys a real reason to make or buy suits. Costs lasting harm to crews that arrive without them.\" No change."
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The breath of the vents falters about one hour of the game before a bloom; that is the warning (his card of 2026-10-15). [HISWORDS:1714]",
+   "sources": {
+    "HISWORDS:1714": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792108481222070856:byCard\", \"at\": \"2026-10-15T23:54:41Z\", \"kind\": \"ledger\", \"words\": \"Cauldron falter warning length → About one in-game hour\", \"subjects\": [\"biome_cauldron\", \"geysers_and_vents\"], \"about\": \"the Cauldron falters about an hour before it blooms\", \"context\": \"The falter is the drop in the breath of the vents that warns of a bloom.\", \"ticket\": \"BIOME_SPRINT_PROVE_SCRUB_SETS_PACE\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The first metal bloom that a person ignores is felt at once: a cough and a slightly worse day. Serious harm still needs many blooms (his card of 2026-12-23). [HISWORDS:3619]",
+   "sources": {
+    "HISWORDS:3619": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01Ur9hcnVfUZxY7uxjgtMxdp#1\", \"at\": \"2026-12-23T20:10:22Z\", \"kind\": \"card\", \"words\": \"Felt at once, mild (Recommended)\", \"subjects\": [\"biome_cauldron\", \"geysers_and_vents\"], \"about\": \"Cauldron: the first metal bloom is felt at once, mildly\", \"question\": \"CAULDRON. The vents release a metal bloom into the air. Today a person who stands outside through a whole bloom feels nothing: the metal stays in the body, and the first pain comes after about ten blooms (three if beside a vent). How much should one ignored bloom hurt?\", \"picked\": [[\"Felt at once, mild (Recommended)\", \"The first bloom gives a cough and a slightly worse day; serious harm still needs many. Why: the player learns the rule while it is cheap. The live reviewer asked for this too.\"]], \"options\": [[\"Felt at once, mild (Recommended)\", \"The first bloom gives a cough and a slightly worse day; serious harm still needs many. Why: the player learns the rule while it is cheap. The live reviewer asked for this too.\"], [\"Slow poison, as built\", \"Nothing for about ten blooms, then trouble. Sinister, but players may never connect cause and effect.\"], [\"One bloom is serious\", \"Everyone must take cover every time. Strong pressure; a missed warning can cost a crew.\"]]}"
      ]
     }
    }

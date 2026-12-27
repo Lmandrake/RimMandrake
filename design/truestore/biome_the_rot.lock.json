@@ -14,6 +14,39 @@
    }
   },
   {
+   "statement": "No rivers run here and no rain feeds the fungus. It gathers its water from the moist air that drifts over the terminator (2026-08-22). [HISWORDS:397]",
+   "sources": {
+    "HISWORDS:397": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"doc:design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:332.w1\", \"at\": \"2026-08-22T20:00:00Z\", \"kind\": \"concept\", \"words\": \"mycoid is watered by terminator drift processes & efficient atmospheric moisture gathering by the fungus, NOT by rain or steaming rivers. There should not be rivers on the terminator.\", \"subjects\": [\"biome_the_rot\", \"the_world\"], \"about\": \"the fungus drinks from the air; no rivers on the terminator\", \"context\": \"He was speaking of the fungus forest of the terminator.\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The Rot grew out of the ancient weapon. The player may infer it from clues and is never told (2026-12-01). [HISWORDS:3095]",
+   "sources": {
+    "HISWORDS:3095": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01TsuWhs5hvxG14S1BrBVUK3#1\", \"at\": \"2026-12-01T19:58:53Z\", \"kind\": \"card\", \"words\": \"Yes, inferred, never told (Recommended)\", \"subjects\": [\"biome_the_rot\", \"deep_history\"], \"about\": \"the Rot grew from the ancient weapon; players may infer, never told\", \"question\": \"The last two lore contradictions. The Rot is the fungal jungle biome; the ancient weapon is the engineered bioweapon of the old war. Your Sep 7 freeze ruling says the Rot's engineered origin is something the player may infer and is never told. The current world definition leaves the fungal jungle off the list of engineered biomes, which reads as a native fungus.  Did the Rot grow out of the ancient weapon?\", \"picked\": [[\"Yes, inferred, never told (Recommended)\", \"Why: it is your freeze ruling and matches the deep-history account. Buys a discovery for the attentive player. Costs: the world definition adds the Rot to the engineered group, and clues must exist for the inference.\"]], \"options\": [[\"Yes, inferred, never told (Recommended)\", \"Why: it is your freeze ruling and matches the deep-history account. Buys a discovery for the attentive player. Costs: the world definition adds the Rot to the engineered group, and clues must exist for the inference.\"], [\"No, the Rot is native\", \"Why: not every infested place needs the weapon behind it. Buys a planet with its own strange life. Costs: deep history and the Rot design are rewritten to separate old battle sites from the native fungus.\"]]}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Runaway slaves of the Hutts live here: \"a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\" He loves the image of building with bodies (2026-12-24). [HISWORDS:3772]",
+   "sources": {
+    "HISWORDS:3772": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01JfcCL97VPgY6tSvSLRAtHN#1\", \"at\": \"2026-12-24T23:41:33Z\", \"kind\": \"card\", \"words\": \"Runaway slaves of the hutts and a very minor force not even a faction. Just settlers on maps. Not even a settlement hold.\", \"subjects\": [\"biome_the_rot\", \"factions\"], \"about\": \"runaway Hutt slaves live in the Rot, as settlers, not a faction\", \"question\": \"You asked who lives in the Rot, the mushroom land. The design's answer is the wall people: poor families of many species who could not pay for fuel. The floor is warm for free, the canopy hides them from orbit, and meat is their money because the ground builds only where it is fed. Each pillar in a wall is someone they knew by name.  Who should they be?\", \"picked\": [[\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"]], \"options\": [[\"The planet's poor, no faction (Recommended)\", \"Why: the ones every faction left behind, living well in the place all others fear. Buys: a people you can befriend without choosing a side, and it fits your lore as it stands. Costs: no faction backs them in raids or trade. My pick: nobody else would build this way, and nobody chose them.\"], [\"Runaway slaves of the Hutts\", \"Why: a cause and an enemy. Hidden from orbit, with collectors looking for them. Buys: every visit is a secret, and the Hutts would pay for it. Costs: they become part of the Hutt story, and the strange homes turn into a hideout.\"], [\"Workers who fled the Helix\", \"Why: the Helix grow workers and despise them, and the Helix study this land. Buys: the made people build homes from their dead beside their makers. Costs: the Helix story gets heavier, and this land loses its many species.\"], [\"A lost Jawa clan\", \"Why: kin who chose otherwise. Buys: the strongest feeling for your clan, at family price. Costs: it adds to your Jawa lore, and warm walls of dead Jawa may be too dark for you.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "Its giant is like a huge, slow maggot covered in small wriggling tentacles and eye spots. An old ship pings from inside it, and begs the player to find a way to kill it. [WORDS:9-11]",
    "sources": {
     "WORDS:9-11": {
@@ -27,12 +60,45 @@
    }
   },
   {
+   "statement": "The thing inside the giant was part of the drive system of an older ship. Taken out, it is a significant upgrade to the range of the Utinni (2026-10-02). [HISWORDS:1436]",
+   "sources": {
+    "HISWORDS:1436": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1790963785567080878:ownerSaid\", \"at\": \"2026-10-02T17:56:25Z\", \"kind\": \"ledger\", \"words\": \"(1) but more. The thing inside would also be a significant upgrade to your ship if extracted. But you can't use ship weapons on the giant without harming it, making the fight much harder. Would upgrade your range, as it was part of a drive system of an older ship.\", \"subjects\": [\"biome_the_rot\", \"the_ship\", \"creatures\"], \"about\": \"the thing inside the giant upgrades your ship's range\", \"context\": \"Said of the giant maggot of the Rot with an old ship inside.\", \"ticket\": \"ROT_SCORING_SITTING_1\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The warm floor helps a lot. [WORDS:12]",
    "sources": {
     "WORDS:12": {
      "file": "/home/mandrake/hansolo/concepts/TheRot/WORDS.md",
      "text": [
       "- 2026-09-17, on the warm floor (`design.md`): \"It just helps a lot.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The living mat works anywhere, but outside the Rot it must be fed and tended. In the Rot it needs no feeding. It must die in direct sun, which explains why the Rot has not spread over the whole surface (2026-10-22 and 2026-11-21). [HISWORDS:2820]",
+   "sources": {
+    "HISWORDS:2820": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1795293953410606974:ownerSaid\", \"at\": \"2026-11-21T20:45:53Z\", \"kind\": \"ledger\", \"words\": \"the white hazy blocks inside the pit I do not think were \\\"TheForge\\\" but yes the geysers were. I didn't mind the steam so much, but the meaningless pale region around steamgeysers I definitely did. And Biome mechanics in general do NOT stay confined to the biome of origin: they are universal, but that biome depends on them, showcases them, or has the materials or sources to make them or make them shine. For example, the Stillshade has nothing \\\"special\\\" about its long shadows and intense sun exposure effects: those should be planet-wide. But the Stillshade showcases them with a unique biome adaptation to them. Make sense? The Rot features a living floor covering that heats rooms and keeps life alive in the cold through food consumption. It works anywhere, but it's native to the Rot and must be tended and carried elsewhere. We should also make it die in direct Sun exposure to explain why the Rot hasn't spread over the whole surface. Please take the GENERAL lessons in this message as guiding principles for the whole game, Baroque Biomes, etc. But then take my specific examples and enact them as well in specific tickets. If there are conflicting rulings, please let's review them right now and correct them to avoid ambiguity. If there are specific conflicts (current mechanics that don't honor these principles) let's also rule on them. But remember: Form first, Specifics later, ok? This is a big request I understand, so give it the resources it needs. And I think it's time we start some kind of Guiding Principles document for this entire project, similar to the LEXICON.md but for meta-rules that should always apply beyond any particular mod or biome. In fact, I'd like you to file a ticket with Lodestar to create GUIDING_PRINCIPLES.md as a basic aspect of all Lodestar-tracked projects from now on (and retroactively derive and add them interactively with the user) as part of the birth-certificate process and to evolve as the project morphs forward. Push back, question card me, expand, and even GPT review this concept as needed to make this a GREAT ruling... it's important in the new way we are guiding projects.\", \"subjects\": [\"the_game\", \"the_world\", \"biome_the_rot\", \"geysers_and_vents\"], \"about\": \"biome mechanics are universal; the home biome depends on or showcases them\", \"ticket\": \"RIMMANDRAKE_RULE_MECHANICS_ARE_UNIVERSAL_THE_BIOME_ONLY_SHOWCASES\", \"passages\": {\"the_game\": [\"And Biome mechanics in general do NOT stay confined to the biome of origin: they are universal, but that biome depends on them, showcases them, or has the materials or sources to make them or make them shine. For example, the Stillshade has nothing \\\"special\\\" about its long shadows and intense sun exposure effects: those should be planet-wide. But the Stillshade showcases them with a unique biome adaptation to them. Make sense?\", \"Please take the GENERAL lessons in this message as guiding principles for the whole game, Baroque Biomes, etc.\"], \"the_world\": [\"For example, the Stillshade has nothing \\\"special\\\" about its long shadows and intense sun exposure effects: those should be planet-wide. But the Stillshade showcases them with a unique biome adaptation to them.\"], \"biome_the_rot\": [\"The Rot features a living floor covering that heats rooms and keeps life alive in the cold through food consumption. It works anywhere, but it's native to the Rot and must be tended and carried elsewhere. We should also make it die in direct Sun exposure to explain why the Rot hasn't spread over the whole surface.\"], \"geysers_and_vents\": [\"the white hazy blocks inside the pit I do not think were \\\"TheForge\\\" but yes the geysers were. I didn't mind the steam so much, but the meaningless pale region around steamgeysers I definitely did.\"]}}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "Food left in the open rots fast everywhere in the Rot, and living mat grows below meat that is left on the ground. On living mat the fast rot works in other biomes too (2026-12-01). [HISWORDS:3087]",
+   "sources": {
+    "HISWORDS:3087": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01LrKWvjM2dtUpCxGBYQfFys#3\", \"at\": \"2026-12-01T18:55:19Z\", \"kind\": \"card\", \"words\": \"Everywhere on living mat (even in other biomes, if the mat is present). Then Everywhere in the Biome too (will create mat underneath it if meat left on ground)\", \"subjects\": [\"biome_the_rot\"], \"about\": \"fast rot acts on living mat anywhere and everywhere in the Rot\", \"question\": \"The Rot, the fungal decay biome: you ruled that its fast rot hits food left in the open anywhere in the biome, and that only a walled and roofed room protects it. The current Rot design says the fast rot acts only on the living fungal mat, so meat on dead bare ground spoils at the ordinary rate. Where does the fast rot act?\", \"picked\": [[\"Everywhere in the biome\", \"Why: your explicit ruling; the whole biome is hostile to stored food, and only real rooms help. Cost: it acts by biome border, which the newer conditions principle says to avoid.\"]], \"options\": [[\"Only on living mat (Recommended)\", \"Why: it matches your newer principle that a mechanic works by its physical conditions, not by biome. The crew can see where food is at risk. Cost: replaces your earlier ruling; bare ground becomes a cheap safe spot. Recommended by Codex and me, but this one overrides an explicit ruling of yours.\"], [\"Everywhere in the biome\", \"Why: your explicit ruling; the whole biome is hostile to stored food, and only real rooms help. Cost: it acts by biome border, which the newer conditions principle says to avoid.\"]]}"
      ]
     }
    }
@@ -201,6 +267,28 @@
    }
   },
   {
+   "statement": "The cup that takes years off a person gives five years the first time and works only once a year. It is \"darned hard to obtain even with pilgrimage\" (2026-09-17). [HISWORDS:997]",
+   "sources": {
+    "HISWORDS:997": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:events:2026-09-18T02:29:56Z@8977:ownerSaid\", \"at\": \"2026-09-18T02:29:56Z\", \"kind\": \"ledger\", \"words\": \"5 years first time, but only once every year. And it's darned hard to obtain even with pilgrimage.\", \"subjects\": [\"biome_the_rot\"], \"about\": \"five years the first time, only once a year, hard to obtain\", \"context\": \"The ticket is the live preparations of the Rot, which a pilgrimage can obtain.\", \"ticket\": \"ROT_LIVE_PREPARATIONS_1\"}"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The pale tree gives no Force ability in the first version (2026-12-01). [HISWORDS:3092]",
+   "sources": {
+    "HISWORDS:3092": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"toolu_01GN6QAjxhJmuzP7dGpBVgME#2\", \"at\": \"2026-12-01T19:57:36Z\", \"kind\": \"card\", \"words\": \"No Force in version one (Recommended)\", \"subjects\": [\"biome_the_rot\", \"the_story\"], \"about\": \"the pale tree gives no Force ability in the first version\", \"question\": \"The pale tree in the Rot. A Sep 17 kit ruling gave the pale tree up to two levels of Force ability in the first campaign version. Your Aug 20 ruling says Force powers are entirely for the second version. The later Rot design already puts the tree in its later scope. Does the pale tree give Force ability in the first campaign version?\", \"picked\": [[\"No Force in version one (Recommended)\", \"Why: one clear rule, no Force powers at all in the first version. Buys no exception to explain or test. Costs: the pale tree is only scenery or a lesser reward until version two.\"]], \"options\": [[\"No Force in version one (Recommended)\", \"Why: one clear rule, no Force powers at all in the first version. Buys no exception to explain or test. Costs: the pale tree is only scenery or a lesser reward until version two.\"], [\"Pale tree gives two levels\", \"Why: a rare, one-off taste of the Force makes the Rot worth the danger. Buys a unique reward. Costs: a powers system must work in version one for this one source, and four lore and canon texts change.\"], [\"Tree ships, power locked\", \"Why: the player sees the tree and its promise early. Buys foreshadowing with no powers system. Costs: a visible thing that does nothing yet may read as broken unless its text says why.\"]]}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "The plants that were purged on 2026-09-20 get no new versions. [WORDS:21]",
    "sources": {
     "WORDS:21": {
@@ -246,12 +334,34 @@
    }
   },
   {
+   "statement": "The shambles belong in the Rot, not in the Contagion (2026-10-05). [HISWORDS:1516]",
+   "sources": {
+    "HISWORDS:1516": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"concept:Contagion/WORDS:25.0\", \"at\": \"2026-10-05T20:00:00Z\", \"kind\": \"concept\", \"words\": \"this belongs in the Rot, not here.\", \"subjects\": [\"biome_the_rot\", \"biome_contagion\"], \"about\": \"the shambles belong in the Rot, not the Contagion\", \"context\": \"Said of the shambles, which stood in the Contagion.\"}"
+     ]
+    }
+   }
+  },
+  {
    "statement": "A desperate, thirsty colonist can drink the milk, and pays for it with sickness or a slow change. [CARDA:10]",
    "sources": {
     "CARDA:10": {
      "file": "/home/mandrake/hansolo/runs/TheRot-20261222T175858Z/inbox/20261223T024025Z_owner_card_answers.md",
      "text": [
       "2. The milk (your question 3). Picked: **Yes, at a price.** \"A desperate, thirsty colonist can drink it and pays for it with sickness or a slow change. It makes a tempting choice. Cost: one more effect to build and tune.\""
+     ]
+    }
+   }
+  },
+  {
+   "statement": "The liquid of the Rot is white slime, called the shine. To drink white slime \"infects you with the Rot spores\" (2026-09-24 and 2026-10-17). [HISWORDS:1869]",
+   "sources": {
+    "HISWORDS:1869": {
+     "file": "design/truestore/his_words/words.jsonl",
+     "text": [
+      "{\"id\": \"ledger:OWNER:1792257251116472141:ownerSaid\", \"at\": \"2026-10-17T17:14:11Z\", \"kind\": \"ledger\", \"words\": \"Much worse. Red is Contagion: full mutation exposure right away. Green is full exposure to the absorption rules from that biome. White infects you with the Rot spores. Yellow is just nausea and vomiting.\", \"subjects\": [\"trade_fuel_and_water\", \"biome_contagion\", \"biome_gelatinous_slime\", \"biome_the_rot\"], \"about\": \"drinking slime is much worse: each colour brings its own biome's harm\", \"context\": \"He was answering what drinking slime does to a person.\", \"ticket\": \"THIRST_DESIGN_SLIME_IS_THE_LAST_RESORT\"}"
      ]
     }
    }
