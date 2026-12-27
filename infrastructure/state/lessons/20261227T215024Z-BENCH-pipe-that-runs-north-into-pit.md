@@ -1,0 +1,1 @@
+A pipe that runs north into a pit: a sideways step at the lip reads as rising out of the page, and a shade that slides away reads as a stain; the user refused both on 2026-12-27 and keeps the plain straight pipe
