@@ -102,14 +102,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 sag[si] = Math.Max(0, sags[si]);
                 meanSag += sag[si] / Strands;
             }
-            // the wires take different places in one spread of periods and of phases (their order shuffled by the seed), so
-            // two neighbours never start in step and never share a period
-            int turn = Strands > 0 ? (int)(AerialMath.U(seed, 21) * Strands) : 0;
+            // each wire has its own seat in one spread of periods and its own place in one spread of phases, so two neighbours never
+            // start in step and never share a period. The deepest wire takes the slowest seat: a deeper wire swings slower, so its sag
+            // and its seat pull the periods apart and can never cancel
             for (int si = 0; si < Strands; si++)
             {
-                // two wires have one seat each, and the shallower takes the faster one: a deeper wire swings slower, so its sag and
-                // its seat pull the periods apart and can never cancel
-                int seat = Strands == 2 ? (sag[si] < sag[1 - si] || (sag[si] == sag[1 - si] && si == 1) ? 1 : 0) : (si * 2 + turn) % Strands;
+                int seat = 0;
+                for (int o = 0; o < Strands; o++) if (sag[o] > sag[si] || (sag[o] == sag[si] && o < si)) seat++;
                 double spread = Strands == 1 ? 0.5 : (seat + 0.25 + 0.5 * AerialMath.U(seed, 30 + si)) / Strands;
                 omega[si] = AerialMath.SwayOmega(sag[si]) * (1 - Detune + 2 * Detune * spread);
                 phase[si] = 2 * Math.PI * (AerialMath.U(seed, 3) + (si + 0.35 * AerialMath.U(seed, 40 + si)) / Math.Max(1, Strands));

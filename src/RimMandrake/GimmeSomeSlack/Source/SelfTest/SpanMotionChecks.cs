@@ -152,7 +152,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         {
             check = chk;
             EachWireByItself();
-            TwoWiresNeverShareAPeriod();
+            NoTwoWiresShareAPeriod();
             GustsAgreeAtTheMast();
             GrowsWithTheWind();
             NeverJumps();
@@ -196,22 +196,28 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 }
         }
 
-        // ------------------------------------------------------------------ a span of two wires: each its own period, whatever the seed
-        private static void TwoWiresNeverShareAPeriod()
+        // ------------------------------------------------------------------ every wire of a span its own period, whatever the seed
+        private static void NoTwoWiresShareAPeriod()
         {
             foreach (string look in Looks)
-            {
-                double nearest = 9; int at = -1, read = 0;
-                for (int seed = 0; seed < 4000; seed++)
+                foreach (int max in new[] { 2, 3 })
                 {
-                    var s = new Span(look, new P2(120.5, 140.5), new P2(120.5, 131.5), seed, 2);
-                    if (s.Ends.Count != 2) continue;
-                    read++;
-                    double apart = Math.Abs(s.Motion.OmegaOf(0) / s.Motion.OmegaOf(1) - 1);
-                    if (apart < nearest) { nearest = apart; at = seed; }
+                    double nearest = 9; int at = -1, read = 0;
+                    for (int seed = 0; seed < 4000; seed++)
+                    {
+                        var s = new Span(look, new P2(120.5, 140.5), new P2(120.5, 131.5), seed, max);
+                        int n = s.Ends.Count;
+                        if (n < 2) continue;
+                        read++;
+                        for (int i = 0; i < n; i++)
+                            for (int j = i + 1; j < n; j++)
+                            {
+                                double apart = Math.Abs(s.Motion.OmegaOf(i) / s.Motion.OmegaOf(j) - 1);
+                                if (apart < nearest) { nearest = apart; at = seed; }
+                            }
+                    }
+                    C(read == 4000 && nearest >= 0.01, $"periods, up to {max} wires, {look}: over {read} seeds the nearest two periods stand {F(nearest)} apart at seed {at} (at least 0.01)");
                 }
-                C(read == 4000 && nearest >= 0.01, $"periods, two wires, {look}: over {read} seeds the nearest two periods stand {F(nearest)} apart at seed {at} (at least 0.01)");
-            }
         }
 
         // ------------------------------------------------------------------ one gust, unbroken across a mast
