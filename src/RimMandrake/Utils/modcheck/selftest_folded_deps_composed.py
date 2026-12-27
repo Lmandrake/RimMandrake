@@ -231,7 +231,11 @@ def t_a_folded_dependency_still_moves_the_version():
     class Suite(object):
         chains, chain_inputs = [], {}
     listed = G.package_ids_for("LeaningScrub")
-    hashed = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[]).profile["repo_runtime"]
+    real, G._hash_files = G._hash_files, lambda *a, **k: "harness"     # the harness's own files are not under test here
+    try:
+        hashed = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[]).profile["repo_runtime"]
+    finally:
+        G._hash_files = real
     check(not kits & set(listed) and kits <= set(hashed),
           "LeaningScrub's version hashes its folded kits %s: hashed %s" % (sorted(kits), sorted(hashed)))
 
