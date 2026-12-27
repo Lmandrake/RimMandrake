@@ -67,6 +67,82 @@ static class Test
 """, "RM_OutlineAnswers.cs")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+    def test_leaving_outlines_as_drawn_saves_the_answer(self):
+        run = run_csharp("""
+using System;
+using System.Collections.Generic;
+using RimMandrake.PaintedClothes;
+using Verse;
+
+namespace Verse
+{
+    enum ProgramState { Playing }
+    static class Current { public static ProgramState ProgramState = ProgramState.Playing; }
+    static class LongEventHandler { public static bool AnyEventNowOrWaiting => false; }
+    static class Log { public static void Error(string message) => throw new Exception(message); }
+    record ModContentPack(string PackageId, string Name);
+    record Dialog_MessageBox(string Text, string Yes, Action TakeOff, string No, Action LeaveAsDrawn, string Title);
+    class WindowStack
+    {
+        public Dialog_MessageBox Question;
+        public bool WindowsForcePause => Question != null;
+        public void Add(Dialog_MessageBox question) => Question = question;
+    }
+    static class Find { public static WindowStack WindowStack = new(); }
+    static class LoadedModManager { public static T GetMod<T>() where T : new() => new T(); }
+}
+
+namespace RimMandrake.PaintedClothes
+{
+    class PaintedClothesMod { public T GetSettings<T>() where T : new() => new T(); }
+    class PaintedClothesSettings
+    {
+        public static bool ask = true;
+        private static HashSet<string> savedAnswered = new(), savedOff = new();
+
+        public void Write()
+        {
+            savedAnswered = new(OutlineAnswers.answered);
+            savedOff = new(OutlineAnswers.off);
+        }
+
+        public static void Reload()
+        {
+            OutlineAnswers.answered = new(savedAnswered);
+            OutlineAnswers.off = new(savedOff);
+        }
+    }
+
+    static class Wardrobe
+    {
+        public const string LogTag = "[offer fixture]";
+        public static List<ModContentPack> ClothingMods = new() { new("other.clothes", "Other Clothes") };
+        public static void Changed(bool _) { }
+    }
+}
+
+static class Test
+{
+    static void Main()
+    {
+        OutlineOffer.Look();
+        var question = Find.WindowStack.Question ?? throw new Exception("Expected an offer for Other Clothes");
+        question.LeaveAsDrawn();
+
+        // Discard the live answers and reload only the snapshot taken by Write.
+        PaintedClothesSettings.Reload();
+        Find.WindowStack = new WindowStack();
+        OutlineOffer.Look();
+
+        if (Find.WindowStack.Question != null)
+            throw new Exception("The declined outline offer came back after reloading settings");
+        if (OutlineAnswers.On("other.clothes"))
+            throw new Exception("The declined mod should keep its outline after reloading settings");
+    }
+}
+""", "RM_OutlineAnswers.cs", "RM_OutlineOffer.cs")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_settings_keep_edits_pending_until_close(self):
         code = (selftest.HERE / "Source/RM_PaintedClothesMod.cs").read_text()
         window, close = code.split("public override void WriteSettings()", 1)
