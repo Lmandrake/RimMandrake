@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1798395972.5398817,
+ "last_act_at": 1798397056.706743,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -98,10 +98,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1384,
+ "rev": 1385,
  "schema": 1,
- "sent_at": 1798396163.9471653,
- "sent_at_utc": "2026-12-27T18:29:23Z",
+ "sent_at": 1798397064.152786,
+ "sent_at_utc": "2026-12-27T18:44:24Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1191,17 +1191,6 @@
    "said": null,
    "scope": "game:a",
    "until": 1798482368.3916717,
-   "why": "the user's walks, his word 10:25 AM Dec 27"
-  },
-  {
-   "act": "ct_001384",
-   "at_pacific": "2026-12-27 10:26:12 AM PST",
-   "date": "2026-12-27",
-   "extra": "{\"temporary_stop\": {\"what\": \"new starts on game:b\", \"why\": \"the user's walks, his word 10:25 AM Dec 27\", \"expected_end\": \"the walks end\", \"expected_end_at\": null, \"ages_out_at\": 1798482372.5398817, \"started_at\": 1798395972.5398817, \"stated_by\": \"conductor\", \"owner_words\": null, \"targets\": [\"game:b\"], \"missing\": [\"what\", \"ages_out\"]}}",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": 1798482372.5398817,
    "why": "the user's walks, his word 10:25 AM Dec 27"
   },
   {
