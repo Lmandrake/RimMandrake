@@ -1749,6 +1749,11 @@ def anchor_store() -> int:
     return len(tips)
 
 
+# git reads the packs through small windows, so a whole-store roll-up fits rm-objstore.service's MemoryMax=1G: peak RSS
+# 809 MB with them, 8.5 GB without (pack-objects --all of the store, Archmagi 2026-12-13)
+REPACK_STORE_GIT = ("-c", "pack.threads=2", "-c", "pack.windowMemory=256m", "-c", "core.packedGitLimit=256m",
+                    "-c", "core.packedGitWindowSize=32m")
+
 # -a -d -l: one pack of what no alternate holds; -k: an object that no ref reaches stays too (a check tree or another
 # clone that borrows this one may read it, and an agent may still want it).
 DROP_COPIES = ("repack", "-a", "-d", "-l", "-k", "-q")
@@ -1774,7 +1779,7 @@ def dedupe(repos: list | None = None) -> dict:
         o = objects_dir(repo)
         before = sum(own_bytes(o))
         try:
-            r = subprocess.run(["git", "-C", str(repo), *DROP_COPIES], capture_output=True,
+            r = subprocess.run(["git", *REPACK_STORE_GIT, "-C", str(repo), *DROP_COPIES], capture_output=True,
                                text=True, timeout=DEDUPE_TIMEOUT_S)
         except subprocess.TimeoutExpired:
             failed.append({"repo": str(repo), "why": f"repack ran past {DEDUPE_TIMEOUT_S} s"})
@@ -1834,7 +1839,7 @@ def _share(repo: Path, o: Path, rec: dict) -> None:
     try:
         (o / "info").mkdir(exist_ok=True)
         (o / "info" / "alternates").write_text(line + "\n")
-        git("-C", str(repo), *DROP_COPIES, timeout=DEDUPE_TIMEOUT_S)
+        git(*REPACK_STORE_GIT, "-C", str(repo), *DROP_COPIES, timeout=DEDUPE_TIMEOUT_S)
         lost = before - _object_ids(repo)
         if lost:
             raise RuntimeError("%d objects would be lost, the first is %s" % (len(lost), min(lost).decode()))
@@ -1882,10 +1887,6 @@ def share(repo) -> dict:
 # budget: danger=a repack that never returns holds rm-objstore.service (15 min) and its next samples, so the borrower checks
 # budget: stop; longest=45 s (a whole-store roll-up of the rolled store, 941k objects, Archmagi 2026-12-13); 600 s is over 10x
 REPACK_STORE_TIMEOUT_S = 600
-# git reads the packs through small windows, so a whole-store roll-up fits rm-objstore.service's MemoryMax=1G: peak RSS
-# 809 MB with them, 8.5 GB without (pack-objects --all of the store, Archmagi 2026-12-13)
-REPACK_STORE_GIT = ("-c", "pack.threads=2", "-c", "pack.windowMemory=256m", "-c", "core.packedGitLimit=256m",
-                    "-c", "core.packedGitWindowSize=32m")
 
 
 def _store_counts(st: Path) -> dict:
