@@ -5,7 +5,8 @@ Build `design/Jawa/worldbuilding/dungeons_arc_spec.md` §2.10 (delegated design,
 numbers): the core console with five picks, the hyperdrive bay and stasis clock, live
 specimens (no PawnKindDef exists yet: confirm one, never guess), three bulkhead seals, the
 latching recover/fail check held at game level so it resolves with the map unloaded, the
-four lab end states, the Specimen Casket, reinfection nodes as world sites from one
+four lab end states, the refusal of a sample (the ship refuses it at a distance, his words of
+2026-12-26, `design/truestore/the_road_to_the_war_lab.md`; no Specimen Casket comes aboard), reinfection nodes as world sites from one
 authored list, the threat floor, and a Mod Settings spread-pace knob.
 
 Depends on the gate order (`dungeons_arc_spec.md` §2.3) and the one painting (node tiles).
