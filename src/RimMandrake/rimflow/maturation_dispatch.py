@@ -10863,6 +10863,45 @@ def idle_fingerprint(root, cfg, st, code_at, now, fx=None):
     return fp, None
 
 
+# The seconds between two full passes while the count of mods at once is 0 (his order stops the pipeline: no mod can
+# start). danger: a full pass each minute that can start nothing: 1,329 passes and 24,949 processor-seconds on Archmagi in
+# the 24 h to 2026-12-27 1:25 PM PST, 0 passes skipped by the idle gate, because a landing or a ledger line came each minute.
+STOPPED_FULL_EVERY_S = 600
+
+
+def stopped_sig(cfg, now, fx=None):
+    """-> what must stay the same for a tick to go without a full pass while the count of mods at once is 0, or None when
+    the count is not 0, a mod's run is live in the control store, a switch or a pause is due, or an input cannot be read
+    (each of these takes the full pass). `./pipe set mod_pipeline.mods_at_once 1`, `./pipe on`, or any other act on the
+    store moves the revision, so the next tick is a full one."""
+    import temporary_stop as TS
+    count = fx["mods_at_once"] if fx and "mods_at_once" in fx else (
+        cfg["mods_at_once"] if "mods_at_once" in cfg else None if fx else TS.read_count()[0])
+    if isinstance(count, bool) or count != 0 or _pause_has_due_expiry(now):
+        return None
+    ctl, why = _control_idle_sig(now)
+    if why or ctl["has_end"] or ctl["runs"]:
+        return None
+    return {"control_rev": ctl["rev"], "enabled": bool(cfg.get("enabled")), "advancing": list(cfg.get("advancing") or []),
+            "files": [_stat_sig(p) for p in (OH._explicit_file() or OH.PATH, PP.path(), releases_path())]}
+
+
+def _reuse_reading(d, st, prev_rd, now, since, clone, clone_sync, code_at):
+    """The tick that takes no full pass: the last reading with this tick's clock and clone, and its line in ticks.jsonl."""
+    import control as C
+    C.heartbeat("tick_read")
+    rd = dict(prev_rd, at=now, at_pac=pac(now), skipped_gather=True, unchanged_since=since or prev_rd.get("at"), clone=clone,
+              clone_sync=clone_sync)
+    _write(os.path.join(d, "state.json"), st)
+    _write(os.path.join(d, "reading.json"), rd)
+    with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps({"at": now, "skipped_gather": True,
+                            "decisions": {m: [r.get("decision"), r.get("refused"), r.get("klass")]
+                                          for m, r in (rd.get("mods") or {}).items() if isinstance(r, dict)},
+                            "launched": [], **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
+    return rd
+
+
 def _read_prev_reading(path):
     """-> (prior_reading_dict, None) | (None, why). Unreadable prior reading disables idle skip."""
     try:
@@ -10979,25 +11018,15 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             clone = clone_reading(st, now, (fx.get("clone") or (lambda: clone_counts(root)))(),
                                   head=_head_sha((fx.get("clone_head") or (lambda: clone_head(root)))()))
             if not ((clone or {}).get("behind") or (clone or {}).get("ahead")):
-                import control as C
-                C.heartbeat("tick_read")
-                rd = dict(prev_rd)
-                rd["at"] = now
-                rd["at_pac"] = pac(now)
-                rd["skipped_gather"] = True
-                rd["unchanged_since"] = prior_skip.get("since") or prev_rd.get("at")
-                rd["clone"] = clone
-                rd["clone_sync"] = clone_sync
-                _write(os.path.join(d, "state.json"), st)
-                _write(os.path.join(d, "reading.json"), rd)
-                with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
-                    f.write(json.dumps({"at": now, "skipped_gather": True,
-                                        "decisions": {m: [r.get("decision"), r.get("refused"), r.get("klass")]
-                                                      for m, r in (rd.get("mods") or {}).items()
-                                                      if isinstance(r, dict)},
-                                        "launched": [],
-                                        **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
-                return rd
+                return _reuse_reading(d, st, prev_rd, now, prior_skip.get("since"), clone, clone_sync, code_at)
+    # the pipeline is stopped by the count of mods at once (0): a full pass at most every STOPPED_FULL_EVERY_S
+    stopped = stopped_sig(cfg, now, fx) if apply and "facts" not in fx and not page else None
+    full = st.get("_stopped_full")
+    if stopped is not None and isinstance(full, dict) and isinstance((prev_rd or {}).get("mods"), dict) \
+            and full.get("sig") == stopped and 0 <= now - full.get("at", 0) < STOPPED_FULL_EVERY_S:
+        clone = clone_reading(st, now, (fx.get("clone") or (lambda: clone_counts(root)))(),
+                              head=_head_sha((fx.get("clone_head") or (lambda: clone_head(root)))()))
+        return _reuse_reading(d, st, dict(prev_rd, launched=[]), now, full["at"], clone, clone_sync, code_at)
     aut = fx.get("autonomy", True)      # False: the per-stage decision alone (selftest_maturation_dispatch's layer)
     shipped = cfg                       # the file's own values, before widen adds discovered mods (maturation_hands)
     cfg = AUT.widen(root, cfg, st, apply, fx) if aut else cfg   # Designer concepts seen and seeded; the game queue
@@ -11387,6 +11416,12 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                 st.pop("_idle_skip", None)
         else:
             st.pop("_idle_skip", None)
+        # read again: an act of this pass (an aged-out stop lifted) moved the store's revision and is already decided on
+        after = stopped_sig(shipped, now, fx) if stopped is not None else None
+        if after is not None:
+            st["_stopped_full"] = {"at": now, "sig": after}
+        else:
+            st.pop("_stopped_full", None)
         ph.mark("decide_and_execute")
         print("tick seconds: %s" % ", ".join("%s %.1f" % kv for kv in ph.s.items()), flush=True)
         _write(os.path.join(d, "state.json"), st)
@@ -11396,7 +11431,8 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                                                          for r in rows},
                                 "launched": rd["launched"], "phase_s": ph.s,
                                 **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
-        if not page and (prev_rd is None or _reading_change_sig(rd) != _reading_change_sig(prev_rd)):
+        # a stopped pipeline's page is the timer's alone (every 15 min); no pass asks for one more
+        if not page and stopped is None and (prev_rd is None or _reading_change_sig(rd) != _reading_change_sig(prev_rd)):
             trigger_page(fx)
     # The page is built by its own unit (rm-maturation-page.timer), not here: as a child of the tick it ran in the tick's
     # cgroup, ~326 MB beside the tick's ~340 MB and 46 s of each tick's wall; the unit read 1G peaks and a 5 min tick at

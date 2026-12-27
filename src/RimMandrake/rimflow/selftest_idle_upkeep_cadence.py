@@ -374,6 +374,42 @@ def t_maturation_page_15min_cadence_and_promises():
        {"view": v_line, "md": m_line, "hour": h_line})
 
 
+def t_stopped_count_makes_a_full_pass_every_ten_minutes():
+    """a_stopped_count_makes_a_full_pass_at_most_every_ten_minutes: with the count of mods at once at 0 nothing can
+    start, so a landing, a ledger line or another run's live unit buys no full pass inside STOPPED_FULL_EVERY_S; an act
+    on the control store does at once, and a count over 0 leaves the tick as it was."""
+    _reset_mstate("stopped")
+    root = _make_repo("repo_stopped")
+    gather_calls, page_calls = [], []
+    fx = dict(_base_fx(page_calls, lambda: ["rm-detached-other.service"]), mods_at_once=0)
+    cfg = {"enabled": True, "advancing": ["Alpha"]}
+    facts = lambda: {"Alpha": {"mod": "Alpha", "stage": "offline_build", "owed": "build", "live_units": []}}
+
+    def step(at):
+        with open(os.path.join(root, "README.md"), "a", encoding="utf-8") as f:     # a landing before each tick
+            f.write("x\n")
+        _sh(root, "add", "README.md")
+        _sh(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "landing")
+        return _tick_with_spy(root, cfg, fx, at, gather_calls, facts_body=facts)
+
+    rd1 = step(NOW)
+    ok("stopped count: the first tick is a full pass", len(gather_calls) == 1 and not rd1.get("skipped_gather"), gather_calls)
+    rd2 = step(NOW + 60)
+    ok("stopped count: a landing and a live unit of other work buy no full pass", len(gather_calls) == 1
+       and rd2.get("skipped_gather") is True and rd2["at"] == NOW + 60, (len(gather_calls), rd2.get("skipped_gather")))
+    step(NOW + MD.STOPPED_FULL_EVERY_S + 1)
+    ok("stopped count: a full pass comes after STOPPED_FULL_EVERY_S", len(gather_calls) == 2, len(gather_calls))
+    ok("stopped count: no pass asks for a page build; the page timer builds it", not page_calls, page_calls)
+    CTL.switch("mod:Alpha", True, "an act on the store")
+    step(NOW + MD.STOPPED_FULL_EVERY_S + 61)
+    ok("stopped count: an act on the control store buys a full pass at once", len(gather_calls) == 3, len(gather_calls))
+    fx["mods_at_once"] = 1
+    CTL.switch("mod:Alpha", False, "lifted")
+    step(NOW + MD.STOPPED_FULL_EVERY_S + 121)
+    step(NOW + MD.STOPPED_FULL_EVERY_S + 181)
+    ok("a count over 0 keeps the pass of every tick", len(gather_calls) == 5, len(gather_calls))
+
+
 def _ledger_digest():
     h = hashlib.sha256()
     d = os.path.join(REPO, "infrastructure", "state", "ledger", "events")
@@ -393,6 +429,7 @@ def main():
         t_non_quiet_decision_never_skips()
         t_tick_and_control_trigger_page_on_change()
         t_page_trigger_ignores_a_game_lock_clock()
+        t_stopped_count_makes_a_full_pass_every_ten_minutes()
         t_codebase_now_daily_cadence_and_promises()
         t_maturation_page_15min_cadence_and_promises()
         ok("the run left infrastructure/state/ledger/events/ unchanged", _ledger_digest() == before)
