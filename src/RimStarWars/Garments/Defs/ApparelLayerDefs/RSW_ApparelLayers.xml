@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For things that go on over a coat: shoulder plates, a mantle, a shield. Shell is 200, Belt is 300. -->
+<Defs>
+
+  <ApparelLayerDef>
+    <defName>RSW_OverShoulders</defName>
+    <label>over the shoulders</label>
+    <drawOrder>250</drawOrder>
+  </ApparelLayerDef>
+
+</Defs>

@@ -12,6 +12,7 @@ bodies and heads, and offer to take the thick black line off the garments of oth
 | look | `dress.py out.png man/Male:shirt=150,120,90` | painted people that wear the fitted clothes, without a game |
 | into the mod | `fit.py --install` | the fitted pictures and masks go to `PaintedClothes/Textures/RM_PaintedClothes` |
 | in the game | `live_looks.py` | each look on five people of five bodies in a running game, near and at play zoom |
+| our own garments | `own_looks.py`, `own_cuts.py`; `orders.py file own`, `fit.py own`, `fit.py --install-own` | garments that no picture of the game stands behind (the mod RimStarWars: Garments): words, outlines, ground pictures |
 | other mods | `unline.py` | the Python twin of the program in the mod that takes the black line off |
 
 What the first set taught:
@@ -30,4 +31,9 @@ What the first set taught:
 - Fringes come back as small hands. The order says "never like fingers".
 - Never write "neutral", "pure" or "only greyscale" in an order: the art queue then strips every colour.
 - The game takes a missing mask of one facing from another facing. Write masks for all facings of a garment or for none.
+- A garment with parts above or beside the body (a collar, an aerial, a chimney, a shield) goes from body to body by the measure of the body
+  (`own_cuts.between`), never by the width of its own row: the thin row of an aerial would be drawn as wide as the shoulders.
+  A belt with holsters and a shield keep their size (`stiff`).
+- The check of the art queue refuses a worn sheet that is 3 % wider than its guide. That rule is for buildings: `orders.py state` brings the
+  picture all the same, and it is used.
 - The game never draws trousers, so there is no picture of trousers to repaint.

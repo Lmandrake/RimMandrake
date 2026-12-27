@@ -11,20 +11,27 @@ cut-out without its black line (unline.py), the bottom row the painted man who w
 cut from the 512 canvas is written beside the guide, so that fit.py lays the painting back where the game's picture lies.
 """
 from __future__ import annotations
-import argparse, json, subprocess, sys
+import argparse, json, os, subprocess, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
-from looks import LOOKS, version
+from looks import LOOKS, VERSION, version
+from own_cuts import cut
+from own_looks import OWN, OWN_VERSION, rows as own_rows
 from unline import unline, upscale
 
 HERE = Path(__file__).resolve().parent
+VERSION.update({s: OWN_VERSION.get(s, "v1") for s in OWN})
+ALL = {**LOOKS, **OWN}                     # the garments of the game and our own
 WORK = Path("/mnt/d/ClaudeWork/rimmandrake/scratch/clothes")
 QUEUE = Path("/mnt/d/ClaudeWork/rimmandrake/artpipe")
 VIEWS = ("south", "east", "north")
+HOST = os.environ.get("RM_ART_QUEUE_HOST")                    # the machine with the art queue, when it is another one (an ssh name)
+TREE = os.environ.get("RM_ART_QUEUE_TREE", "rm/roles/artpiped")  # the clone there whose fill_queue.py takes the orders
 ITEM = "RIMMANDRAKE_REPAINT_EVERY_GARMENT_OF_THE_GAME_AND_ITS"
+OWN_ITEM = "RIMMANDRAKE_MAKE_OUR_OWN_GARMENTS_FROM_HIS_APPARELLO_PICKS"
 
 HEAD = ("This guide sheet has three columns and two rows: front view, side view facing right, back view. The top row shows one {kind} as flat plain "
         "cut-outs, empty, as a layer that a small game piece wears. The bottom row shows the man who will wear it, already painted: he is the sample of the hand, "
@@ -39,6 +46,8 @@ KEEP = ("Each picture of the top row keeps its outline, its openings and its siz
 PIECE = ("The game piece has a trunk only, without arms and legs, and the garment ends where the outline ends. ")
 SLEEVES = ("The game piece has a trunk without arms and legs. Only hint at the sleeves: a clear armhole seam round each shoulder and one long soft fold down each flank, where the sleeve lies "
            "close to the body; it runs on down to the lower hem and is lost in it. No cuff, no end of a sleeve and no empty sleeve shows in any view. ")
+PLAN = ("The cut-outs are a rough plan: each flat colour marks one part and says where it lies and how big it is. Make of every part the true thing, with its thickness, its true edge and its wear; "
+        "the places of the parts and the outline of the whole stay. ")
 PALE = "The {stuff} is pale, plain light neutral grey, almost white in the light, because the game dyes it later; "
 
 
@@ -78,7 +87,8 @@ def body_mask(body, facing, faces=False):
     return np.asarray(Image.open(f).convert("RGBA").resize((512, 512), Image.LANCZOS))[..., 3] > 90 if f.exists() else None
 
 
-def own_cut(body, facing):
+def own_cut(body, facing, slug="flakvest"):
+    if slug in OWN: return cut(OWN[slug]["cut"], body, facing)
     m = vest(body, facing); a = np.zeros((512, 512, 4), np.uint8); a[..., :3] = (196, 190, 172); a[..., 3] = m * 255
     return Image.fromarray(a, "RGBA")
 
@@ -93,8 +103,8 @@ SIZE = dict(Fat="very fat", Hulk="huge broad-shouldered", Thin="thin", Female="s
 
 
 def guide(slug, garments, body, out, wears=None):
-    pics = garments[LOOKS[slug]["name"]]["pictures"]
-    fl = [own_cut(body, v) for v in VIEWS] if LOOKS[slug].get("own_cut") else flats(pics[body], raw=LOOKS[slug].get("raw", False))
+    pics = garments[ALL[slug]["name"]]["pictures"]
+    fl = [own_cut(body, v, slug) for v in VIEWS] if ALL[slug].get("own_cut") else flats(pics[body], raw=ALL[slug].get("raw", False))
     x, y, s = window([f for f in fl if f])
     sheet = Image.new("RGBA", (1536, 1024), (0, 0, 0, 0))
     for i, f in enumerate(fl):
@@ -109,16 +119,17 @@ def guide(slug, garments, body, out, wears=None):
 
 
 def prompt(slug, body=None):
-    k = LOOKS[slug]
+    k = ALL[slug]
     how = ("The thick black lines of the cut-outs are only a drawing aid and are gone in the painting. " if k.get("raw") else "") if k.get("head") or k.get("raw") else SLEEVES if k.get("sleeves") else PIECE
     colour = k["colour"] if k.get("colour") else PALE.format(stuff=k.get("stuff", "cloth")) + (k.get("accents") or "nothing on it has another colour") + ". "
+    if slug in OWN: how = PLAN + how.replace("The thick black lines of the cut-outs are only a drawing aid and are gone in the painting. ", "")
     if body: how += SAME.format(kind=k["kind"], size=SIZE[body])
     return HEAD.format(kind=k["kind"]) + k["what"].strip() + " " + how + colour + (HAND.replace("a few big folds and seams that show what it is made of and how it hangs on a round body, ", "") + HARD if k.get("hard") else HAND) + KEEP
 
 
 def garments():
-    rows = json.loads((WORK / "garments.json").read_text())
-    out = {}
+    f = WORK / "garments.json"; rows = json.loads(f.read_text()) if f.exists() else []
+    out = own_rows()
     for r in rows:
         out.setdefault(r["name"], r)
         out.setdefault(r["path"].split("/")[-1], r)
@@ -126,7 +137,7 @@ def garments():
 
 
 def file(slugs, ver, priority):
-    g, rows = garments(), []
+    g, rows, todo = garments(), [], []
     (WORK / "guides").mkdir(parents=True, exist_ok=True)
     for key in slugs:
         s, _, only = key.partition("@"); v = ver or version(key); i = f"clothes_{key.replace('@', '_').lower()}_{v}"
@@ -134,22 +145,62 @@ def file(slugs, ver, priority):
         if only:
             import dress
             wears = [dress.person(f"man/Male:{s}", view, g, WORK / "fit", False) for view in VIEWS]
-        body = only or (""  if LOOKS[s].get("head") or "" in g[LOOKS[s]["name"]]["pictures"] else "Child" if "Child" in g[LOOKS[s]["name"]]["pictures"] else "Male")
+        body = only or (""  if ALL[s].get("head") or "" in g[ALL[s]["name"]]["pictures"] else "Child" if "Child" in g[ALL[s]["name"]]["pictures"] else "Male")
         f = WORK / "guides" / f"{i}.png"
-        win = guide(s, g, body, f, wears)
-        (WORK / "guides" / f"{i}.json").write_text(json.dumps({"slug": s, "window": win, "body": body}))
-        rows.append(dict(id=i, rimflow_item_id=ITEM, prompt=prompt(s, only), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",
+        todo.append((s, g, body, f, wears))
+        rows.append(dict(id=i, rimflow_item_id=OWN_ITEM if s in OWN else ITEM, prompt=prompt(s, only), canvas_w=1536, canvas_h=1024, reference=str(f), background="transparent",
                          biome_neutral=True, drawsize=1.5, priority=priority, no_subject="a sheet of one garment in three views for the painted clothes",
                          style_notes="Realistic painted rendering, soft painted edges, never cartoonish, no outlines.",
                          oversize_reason="one sheet holds six pictures"))
+    from multiprocessing import Pool
+    with Pool(min(6, len(todo))) as pool: wins = pool.starmap(guide, todo)
+    for (s, _, body, f, _), win in zip(todo, wins): f.with_suffix(".json").write_text(json.dumps({"slug": s, "window": win, "body": body}))
     f = WORK / "guides" / f"rows_{rows[0]['id']}_{len(rows)}.json"
     f.write_text(json.dumps(rows))
-    r = subprocess.run([sys.executable, str(HERE.parent / "artpipe" / "fill_queue.py"), "--input", str(f)], capture_output=True, text=True, timeout=3600)
+    return send(rows, f)
+
+
+def send(rows, f):
+    """The orders go into the queue; the pictures that they name go along when the queue is on another machine."""
+    if HOST:
+        files = sorted({r["reference"] for r in rows if r.get("reference")}) + [str(f)]
+        subprocess.run(["rsync", "-rtR", "--omit-dir-times", "--no-implied-dirs", *files, f"{HOST}:/"], check=True, timeout=3600)
+        do = ["ssh", HOST, f"cd {TREE} && python3 src/RimMandrake/Utils/artpipe/fill_queue.py --input {f}"]
+    else: do = [sys.executable, str(HERE.parent / "artpipe" / "fill_queue.py"), "--input", str(f)]
+    r = subprocess.run(do, capture_output=True, text=True, timeout=3600)
     print((r.stdout + r.stderr)[-1500:]); return r.returncode
 
 
+def fetch():
+    """The finished paintings and their records of our orders, from the other machine to the same places here."""
+    if not HOST: return
+    ids = [f.stem for f in (WORK / "guides").glob("clothes*.json") if not ((QUEUE / "done" / f"{f.stem}.manifest.json").exists() and (QUEUE / "_artsrc" / f.stem / f"{f.stem}.png").exists())]
+    for sub, name in (("_artsrc", "{}/"), ("done", "{}.manifest.json"), ("failed", "{}.manifest.json"), ("failed", "{}.json")):
+        (QUEUE / sub).mkdir(parents=True, exist_ok=True)
+        subprocess.run(["rsync", "-a", "--ignore-missing-args", "-r", "--files-from=-", f"{HOST}:{QUEUE / sub}/", f"{QUEUE / sub}/"], input="\n".join(name.format(i) for i in ids), text=True, timeout=3600)
+
+
+ON_GROUND = ("This sheet shows one {kind} from the front, the side and the back, painted. Paint the same {kind} once more, by the same painter, as it lies on the ground when nobody wears it: {item}. "
+             "One thing alone in the middle of an empty transparent picture, seen a little from above, large, filling four fifths of the picture, compact, clear when it is very small. Same material, same parts, same colours{pale}. "
+             "Broad matte planes, soft visible brushstrokes, soft light from the upper left. Its edge is only the material turning away from the light: no drawn outline and no black line. "
+             "Nobody is in it: no skin, no head, no hands. No ground, no shadow under it. No text.")
+
+
+def items(slugs, ver, priority):
+    """Our own garments once more as they lie on the ground, after their sheet: its top row is the sample."""
+    rows = []; fetch()
+    for s in slugs:
+        i = f"clothes_{s}_{version(s)}"; a = Image.open(QUEUE / "_artsrc" / i / f"{i}.png").convert("RGBA").resize((1536, 1024), Image.LANCZOS).crop((0, 0, 1536, 512))
+        f = WORK / "guides" / f"clothes_item_{s}_{ver}.png"; a.save(f); f.with_suffix(".json").write_text(json.dumps({"slug": s, "item": True}))
+        k = OWN[s]; pale = "" if k.get("colour") else f"; the {k.get('stuff', 'cloth')} stays as pale as in the sample"
+        rows.append(dict(id=f.stem, rimflow_item_id=OWN_ITEM, prompt=ON_GROUND.format(kind=k["kind"], item=k["item"], pale=pale), canvas_w=1024, canvas_h=1024, reference=str(f), background="transparent",
+                         biome_neutral=True, drawsize=1.0, priority=priority, no_subject="the ground picture of one of our own garments", oversize_reason="scaled down to 256 by fit.py",
+                         style_notes="Realistic painted rendering, soft painted edges, never cartoonish, no outlines."))
+    f = WORK / "guides" / f"rows_items_{rows[0]['id']}_{len(rows)}.json"; f.write_text(json.dumps(rows)); return send(rows, f)
+
+
 def state(slugs, v):
-    out = {}
+    fetch(); out = {}
     for s in slugs:
         i = f"clothes_{s.replace('@', '_').lower()}_{v or version(s)}"
         out[s] = next((d for d in ("done", "failed", "active", "pending") if (QUEUE / d / f"{i}.json").exists() or (QUEUE / d / f"{i}.manifest.json").exists()), "absent")
@@ -158,8 +209,9 @@ def state(slugs, v):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("do", choices=("file", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v"); ap.add_argument("--priority", type=int, default=15)
-    a = ap.parse_args(); sl = a.slug or list(LOOKS)
+    ap.add_argument("do", choices=("file", "items", "state", "prompt")); ap.add_argument("slug", nargs="*"); ap.add_argument("--v"); ap.add_argument("--priority", type=int, default=15)
+    a = ap.parse_args(); sl = a.slug or list(LOOKS); sl = list(OWN) if sl == ["own"] else sl
     if a.do == "file": sys.exit(file(sl, a.v, a.priority))
+    if a.do == "items": sys.exit(items(sl, a.v or "v1", a.priority))
     if a.do == "prompt": print("\n\n".join(prompt(s) for s in sl))
     if a.do == "state": print("\n".join("%-28s %s" % kv for kv in state(sl, a.v).items()))

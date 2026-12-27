@@ -41,6 +41,25 @@ def run_csharp(program, *sources):
 
 
 class ClothesRegressions(unittest.TestCase):
+    def test_our_own_outlines_fit_every_body(self):
+        """Each of our own garments has an outline in each view, inside the canvas; what stands above the shoulders keeps its width on every body."""
+        import numpy as np
+        from own_cuts import CUTS, HEAD, between, frame, shape
+        from own_looks import OWN
+        self.assertEqual({k["cut"] for k in OWN.values()}, set(CUTS))
+        for slug in CUTS:
+            for facing in ("south", "east", "north"):
+                for body in ("Male",) if slug in HEAD else ("Male", "Female", "Thin", "Fat", "Hulk"):
+                    m = shape(slug, body, facing)
+                    self.assertGreater(m.sum(), 400, (slug, body, facing))
+                    self.assertFalse(m[-1].any() or m[:, 0].any() or m[:, -1].any(), (slug, body, facing))
+        aerial = np.zeros((512, 512)); top = frame("Male", "north")[1]; aerial[top - 90:top - 60, 300:310] = 1
+        for body in ("Female", "Thin", "Fat", "Hulk"):
+            rows, columns = between(("Male", "north"), (body, "north"))
+            got = aerial[np.clip(rows.round().astype(int), 0, 511), np.clip(columns.round().astype(int), 0, 511)]
+            self.assertLessEqual(got.sum(1).max(), 16, body)
+            self.assertGreaterEqual(got.sum(1).max(), 7, body)
+
     def test_outline_answers_are_asked_once_and_kept_per_mod(self):
         run = run_csharp("""
 using System;
@@ -192,8 +211,9 @@ class Pawn { public Story story; }
 class Apparel { public Pawn Wearer; }
 static class PaintedPeople
 {
-    public static bool Torso(Pawn p) => false;
-    public static bool Head(Pawn p) => false;
+    public static bool painted;
+    public static bool Torso(Pawn p) => painted;
+    public static bool Head(Pawn p) => painted;
 }
 static class ShaderDatabase
 {
@@ -225,7 +245,8 @@ static class Wardrobe
     public const string LogTag = "[wardrobe fixture]";
     private static readonly Dictionary<string, Texture2D> Mine = new();
     private static readonly Dictionary<string, Texture2D> Original = new()
-        { ["coat_south"] = "coat pixels", ["coat_southm"] = "mask pixels", ["cape_south"] = "cape pixels", ["shirt_south"] = "shirt pixels" };
+        { ["coat_south"] = "coat pixels", ["coat_southm"] = "mask pixels", ["cape_south"] = "cape pixels", ["shirt_south"] = "shirt pixels",
+          ["robe_south"] = "robe pixels", ["RM_PaintedClothes/OnPaintedBodies/robe_south"] = "slim robe pixels" };
     public static Texture2D Texture(string path) => Mine.GetValueOrDefault(path);
     private static Texture2D Tex(string path) => Original.GetValueOrDefault(path);
     private static ModContentPack Owner(string path) => path == "shirt" ? null : new ModContentPack { PackageId = path == "coat" ? "asked.for" : "not.asked" };
@@ -251,6 +272,13 @@ static class Wardrobe
         foreach (string left in new[] { "cape", "shirt" })
             if (Get(ShaderDatabase.Cutout, left).graphic.path != left)
                 throw new Exception("The " + left + " belongs to no mod that the player chose, so it stays as drawn");
+        // A mod that ships its own second set for the painted people: they get it, everybody else gets the mod's first set.
+        foreach (bool person in new[] { false, true, false })
+        {
+            PaintedPeople.painted = person;
+            string want = person ? "RM_PaintedClothes/OnPaintedBodies/robe" : "robe", got = Get(ShaderDatabase.Cutout, "robe").graphic.path;
+            if (got != want) throw new Exception("The robe on " + (person ? "a painted" : "another") + " person has the pictures " + got + ", not " + want);
+        }
     }
 """ + wardrobe + "}"
         run = run_csharp(harness)

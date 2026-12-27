@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>mandrake.rsw.garments</packageId>
+  <name>RimStarWars: Garments</name>
+  <author>mandrake</author>
+  <modVersion>1.0.0</modVersion>
+  <description>Twenty-two garments for the people of a desert world: a trader's coat full of bags, a moisture farmer's sun cap, a smith's apron, a bounty hunter's armoured coat, a Junker's scrap mask, a slicer's vest with a signal pack, old boiler armour that still has buckles, and more. Every one is painted for all five bodies and all sides.
+
+Hats and masks are separate. Any hat or hood goes on together with any mask or pair of lenses, and both show. Only two helmets close the whole head, and those fit only a head that is shaped much like a human's.
+
+Each garment does one plain thing: a coat carries more, an apron spares the shirt under it, lenses help the hands. In the mod settings you can turn off that strangers arrive in these clothes, that the apron spares the shirt, and that a closed helmet needs a head that fits.</description>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>mandrake.rsw.starwarsraces</li>
+    <li>mandrake.rm.paintedclothes</li>
+  </loadAfter>
+</ModMetaData>

@@ -10,7 +10,8 @@ What people wear, painted. Only pictures change: no def, no stat, nothing in a s
 - `Textures/RM_PaintedClothes/OnPaintedBodies` holds clothes once more for the painted people of the mod Faces: the garments of
   the woman, the thin and the Hulk for their slimmer torsos, and each hat, helmet and mask that would cover the painted eyes or
   leave the nose out, higher and further forward.
-  `PaintedPeople` in `Source/RM_Wardrobe.cs` asks that mod by name who is one.
+  `PaintedPeople` in `Source/RM_Wardrobe.cs` asks that mod by name who is one. Another mod of ours with painted clothes
+  (RimStarWars: Garments) ships the same folder with its own paths; its garments then fit the painted people too.
 - The first game that is played with clothing mods that nobody has answered for asks one question about all of them together: take the
   outline off, or leave them as drawn. The answer is kept for each mod in the mod settings, not in the save. The question never
   comes back for that mod, and names neither the game nor our own mods. The Mod Settings hold the list of mods with a tick for each.

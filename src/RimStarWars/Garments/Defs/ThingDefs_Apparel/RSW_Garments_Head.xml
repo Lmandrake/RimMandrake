@@ -1,0 +1,815 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hats, hoods, lenses, masks and the two closed helmets. A hat takes the head layer, a mask the layer of the eyes, so that both go on together. Why each is as it is: ../../DESIGN.md. Numbers wait for the balance pass. -->
+<Defs>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_SunCap</defName>
+    <label>sun cap with neck cloth</label>
+    <description>A soft cap with a leather peak and a cloth that hangs over the ears and the neck. Every farm hand on a moisture farm owns one, and washes it when there is water for that.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_SunCap/RSW_SunCap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <costStuffCount>30</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>2000</WorkToMake>
+      <Mass>0.15</Mass>
+      <StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.1</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.75</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SunCap/RSW_SunCap</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_SunCap</li>
+        <li>KotORClothing_civilian_villager</li>
+        <li>RSW_Wear_Farmer</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.62, 0.50, 0.34)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.52, 0.42, 0.30)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.70, 0.62, 0.48)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.45, 0.40, 0.34)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_PatternedHood</defName>
+    <label>patterned hood</label>
+    <description>A deep hood of heavy cloth with a woven pattern of red tendrils. The face stays free, for a pair of lenses, a mask or a stare.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_PatternedHood/RSW_PatternedHood</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>3200</WorkToMake>
+      <Mass>0.4</Mass>
+      <StuffEffectMultiplierArmor>0.15</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.35</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.55</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_PatternedHood/RSW_PatternedHood</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>RSW_PatternedHood</li>
+        <li>ORHermit</li>
+        <li>RSW_Wear_FieldAgent</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.62, 0.50, 0.34)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.52, 0.42, 0.30)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.70, 0.62, 0.48)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.45, 0.40, 0.34)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_SealedMask</defName>
+    <label>sealed mask</label>
+    <description>One pane of glass, one filter and a rim that lies tight on the skin. It keeps poison air out, and it leaves room for a hat or a hood.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_SealedMask/RSW_SealedMask</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>0.5</Mass>
+      <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <Insulation_Cold>1.5</Insulation_Cold>
+      <EquipDelay>0.8</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <ToxicEnvironmentResistance>0.8</ToxicEnvironmentResistance>
+    </equippedStatOffsets>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <immuneToToxGasExposure>true</immuneToToxGasExposure>
+      <bodyPartGroups>
+        <li>Eyes</li>
+        <li>Mouth</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SealedMask/RSW_SealedMask</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <!-- over the hair (62), under every hat (70) -->
+      <drawData>
+        <defaultData>
+          <layer>69</layer>
+        </defaultData>
+      </drawData>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_SealedMask</li>
+        <li>RSW_Wear_FieldAgent</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_TinkersLenses</defName>
+    <label>tinker's lenses</label>
+    <description>Two thick lenses and three small ones that swing down on brass arms. With these on, a mechanic can see which of the four screws is the wrong one.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_TinkersLenses/RSW_TinkersLenses</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToMake>4500</WorkToMake>
+      <Mass>0.2</Mass>
+      <EquipDelay>0.8</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <GeneralLaborSpeed>0.08</GeneralLaborSpeed>
+    </equippedStatOffsets>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Eyes</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_TinkersLenses/RSW_TinkersLenses</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <!-- over the hair (62), under every hat (70) -->
+      <drawData>
+        <defaultData>
+          <layer>69</layer>
+        </defaultData>
+      </drawData>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_TinkersLenses</li>
+        <li>KotORClothing_civilian_villager</li>
+        <li>SaV_apparel_jawa</li>
+        <li>RSW_Wear_Smith</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_WeldingMask</defName>
+    <label>welding mask</label>
+    <description>A curved plate of steel with a slit of dark glass. A welder who wears it looks straight into the light and keeps going.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_WeldingMask/RSW_WeldingMask</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>3500</WorkToMake>
+      <Mass>1</Mass>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <EquipDelay>0.8</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <ConstructionSpeed>0.08</ConstructionSpeed>
+    </equippedStatOffsets>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Eyes</li>
+        <li>Mouth</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_WeldingMask/RSW_WeldingMask</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <!-- over the hair (62), under every hat (70) -->
+      <drawData>
+        <defaultData>
+          <layer>69</layer>
+        </defaultData>
+      </drawData>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_WeldingMask</li>
+        <li>RSW_Wear_Smith</li>
+        <li>RSW_Wear_Junker</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_ManyEyes</defName>
+    <label>many-eyed headgear</label>
+    <description>One large lens and five small ones, each made to see something that the others miss. Hired killers and spies wear it. The target sees six eyes, or nothing.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_ManyEyes/RSW_ManyEyes</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>11000</WorkToMake>
+      <Mass>0.6</Mass>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <EquipDelay>1</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+    </equippedStatOffsets>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <generateCommonality>0.35</generateCommonality>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Eyes</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_ManyEyes/RSW_ManyEyes</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <!-- over the hair (62), under every hat (70) -->
+      <drawData>
+        <defaultData>
+          <layer>69</layer>
+        </defaultData>
+      </drawData>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_ManyEyes</li>
+        <li>SaV_outfit_merc</li>
+        <li>RSW_Wear_Spy</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_ScrapMask</defName>
+    <label>scrap mask</label>
+    <description>A face hammered out of hull plate, with a jaw of rust bolted under it. No two are alike, and none of them was made for comfort.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_ScrapMask/RSW_ScrapMask</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>28</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>1.2</Mass>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <EquipDelay>0.8</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>Eyes</li>
+        <li>Mouth</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_ScrapMask/RSW_ScrapMask</wornGraphicPath>
+      <renderSkipFlags>
+        <li>None</li>
+      </renderSkipFlags>
+      <!-- over the hair (62), under every hat (70) -->
+      <drawData>
+        <defaultData>
+          <layer>69</layer>
+        </defaultData>
+      </drawData>
+      <layers>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_ScrapMask</li>
+        <li>RSW_Wear_Junker</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_SwoopCowl</defName>
+    <label>swoop rider's cowl</label>
+    <description>The closed helmet of a swoop racer, drawn out in front into one long point. At speed it splits the wind. When the ride ends early it takes the ground, too.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_SwoopCowl/RSW_SwoopCowl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>30</Steel>
+      <Plasteel>10</Plasteel>
+      <Cloth>10</Cloth>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>FlakArmor</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToMake>11000</WorkToMake>
+      <Mass>1.4</Mass>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.25</ArmorRating_Heat>
+      <Insulation_Cold>3</Insulation_Cold>
+      <Insulation_Heat>3</Insulation_Heat>
+      <EquipDelay>2</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SwoopCowl/RSW_SwoopCowl</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_SwoopCowl</li>
+        <li>RSW_Wear_Swoop</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <modExtensions>
+      <!-- The names are genes that shape a head (src/RimStarWars/StarWarsRaces). A name that is not in the game does nothing. -->
+      <li Class="RimMandrake.StarWars.Garments.NeedsPlainHead">
+        <headsThatDoNotFit>
+          <!-- long or high skulls -->
+          <li>RSW_BithHead</li>
+          <li>RSW_CereanHead</li>
+          <li>RSW_KaminoanHead</li>
+          <li>RSW_RakatanHead</li>
+          <li>RSW_Head_quarren</li>
+          <li>RSW_QuarrenHead</li>
+          <li>RSW_IthorianHead</li>
+          <li>RSW_Head_ithorian</li>
+          <li>RSW_HerglicHead</li>
+          <li>RSW_MonCalamariHead</li>
+          <li>RSW_Head_hutt</li>
+          <li>RSW_GeonosianHead</li>
+          <li>RSW_Head_geonosian</li>
+          <!-- horns, crests and spurs of bone -->
+          <li>RSW_IktotchiHead</li>
+          <li>RSW_DevaronianHead</li>
+          <li>RSW_DevaronianHorns</li>
+          <li>RSW_GamorreanHead</li>
+          <li>RSW_IridonianHead</li>
+          <li>RSW_ZabrakHornsMale</li>
+          <li>RSW_ChagrianHead</li>
+          <li>RSW_ChagrianHorns</li>
+          <li>RSW_NiktoHead</li>
+          <li>RSW_Head_Bone</li>
+          <li>RSW_Head_taung</li>
+          <li>RSW_Headbone_taung</li>
+          <li>RSW_Headbone_BigHorns</li>
+          <li>RSW_Headbone_zabrak</li>
+          <li>Headbone_Human</li>
+          <li>Headbone_MiniHorns</li>
+          <li>Headbone_CenterHorn</li>
+          <!-- head tails and tendrils -->
+          <li>RSW_TwilekHead</li>
+          <li>RSW_Headbone_twilek</li>
+          <li>RSW_TogrutaHead</li>
+          <li>RSW_Headbone_togruta</li>
+          <li>RSW_NautolanHead</li>
+          <li>RSW_Headbone_nautolan</li>
+          <li>RSW_FeeorinHead</li>
+          <li>RSW_AbednedoHead</li>
+          <!-- tall ears, manes and muzzles -->
+          <li>RSW_ZygerrianHead</li>
+          <li>RSW_DefelHead</li>
+          <li>RSW_TogorianHead</li>
+          <li>RSW_CatharHead</li>
+          <li>RSW_BothanHead</li>
+          <li>RSW_ChadraFanHead</li>
+          <li>RSW_EwokHead</li>
+          <li>RSW_WookieeHead</li>
+          <li>RSW_Head_wookiee</li>
+          <li>RSW_NelvaanianHead</li>
+          <li>RSW_LasatHead</li>
+          <li>RSW_YodaHead</li>
+          <li>RSW_GunganHead</li>
+          <li>RSW_Head_gungan</li>
+          <li>RSW_SullustanHead</li>
+          <!-- snouts, tusks and eyes that stand out of the face -->
+          <li>RSW_Head_kubaz</li>
+          <li>RSW_RodianHead</li>
+          <li>RSW_Head_rodian</li>
+          <li>RSW_Headbone_rodian</li>
+          <li>RSW_PykeHead</li>
+          <li>RSW_TrandoshanHead</li>
+          <li>RSW_Head_trandoshan</li>
+          <li>RSW_Headbone_trandoshan</li>
+          <li>RSW_AqualishHead</li>
+          <li>RSW_OrtolanHead</li>
+          <li>RSW_SnivvianHead</li>
+          <li>RSW_UgnaughtHead</li>
+          <li>RSW_SelkathHead</li>
+          <li>RSW_Head_selkath</li>
+          <!-- a mask that never comes off -->
+          <li>RSW_KelDorHead</li>
+          <li>RSW_HeadAttachment_keldormask</li>
+          <li>RSW_Head_gand</li>
+          <li>RSW_HeadAttachment_gandmask</li>
+          <li>RSW_KaleeshHead</li>
+          <li>RSW_HeadAttachment_kaleeshmask</li>
+          <li>RSW_Tusken_Masked</li>
+        </headsThatDoNotFit>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HatMakeableBase">
+    <defName>RSW_BrainLinkHelmet</defName>
+    <label>brain-link helmet</label>
+    <description>A closed helmet that listens to the mind inside it. The sight, the trigger and the thought arrive together, so the first shot is quick. The tubes at the back are for heat, the makers say. It fits only a head that is shaped much like a human's.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_BrainLinkHelmet/RSW_BrainLinkHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>PoweredArmor</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToMake>24000</WorkToMake>
+      <Mass>1.6</Mass>
+      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.45</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>4</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>-0.1</AimingDelayFactor>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ArmorHeadgear</li>
+    </thingCategories>
+    <tradeTags>
+      <li>HiTechArmor</li>
+    </tradeTags>
+    <apparel>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_BrainLinkHelmet/RSW_BrainLinkHelmet</wornGraphicPath>
+      <layers>
+        <li>Overhead</li>
+        <li>EyeCover</li>
+      </layers>
+      <tags>
+        <li>RSW_BrainLinkHelmet</li>
+        <li>SaV_outfit_merc</li>
+        <li>RSW_Wear_BrainLink</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <modExtensions>
+      <!-- The names are genes that shape a head (src/RimStarWars/StarWarsRaces). A name that is not in the game does nothing. -->
+      <li Class="RimMandrake.StarWars.Garments.NeedsPlainHead">
+        <needsLivingMind>true</needsLivingMind>
+        <headsThatDoNotFit>
+          <!-- long or high skulls -->
+          <li>RSW_BithHead</li>
+          <li>RSW_CereanHead</li>
+          <li>RSW_KaminoanHead</li>
+          <li>RSW_RakatanHead</li>
+          <li>RSW_Head_quarren</li>
+          <li>RSW_QuarrenHead</li>
+          <li>RSW_IthorianHead</li>
+          <li>RSW_Head_ithorian</li>
+          <li>RSW_HerglicHead</li>
+          <li>RSW_MonCalamariHead</li>
+          <li>RSW_Head_hutt</li>
+          <li>RSW_GeonosianHead</li>
+          <li>RSW_Head_geonosian</li>
+          <!-- horns, crests and spurs of bone -->
+          <li>RSW_IktotchiHead</li>
+          <li>RSW_DevaronianHead</li>
+          <li>RSW_DevaronianHorns</li>
+          <li>RSW_GamorreanHead</li>
+          <li>RSW_IridonianHead</li>
+          <li>RSW_ZabrakHornsMale</li>
+          <li>RSW_ChagrianHead</li>
+          <li>RSW_ChagrianHorns</li>
+          <li>RSW_NiktoHead</li>
+          <li>RSW_Head_Bone</li>
+          <li>RSW_Head_taung</li>
+          <li>RSW_Headbone_taung</li>
+          <li>RSW_Headbone_BigHorns</li>
+          <li>RSW_Headbone_zabrak</li>
+          <li>Headbone_Human</li>
+          <li>Headbone_MiniHorns</li>
+          <li>Headbone_CenterHorn</li>
+          <!-- head tails and tendrils -->
+          <li>RSW_TwilekHead</li>
+          <li>RSW_Headbone_twilek</li>
+          <li>RSW_TogrutaHead</li>
+          <li>RSW_Headbone_togruta</li>
+          <li>RSW_NautolanHead</li>
+          <li>RSW_Headbone_nautolan</li>
+          <li>RSW_FeeorinHead</li>
+          <li>RSW_AbednedoHead</li>
+          <!-- tall ears, manes and muzzles -->
+          <li>RSW_ZygerrianHead</li>
+          <li>RSW_DefelHead</li>
+          <li>RSW_TogorianHead</li>
+          <li>RSW_CatharHead</li>
+          <li>RSW_BothanHead</li>
+          <li>RSW_ChadraFanHead</li>
+          <li>RSW_EwokHead</li>
+          <li>RSW_WookieeHead</li>
+          <li>RSW_Head_wookiee</li>
+          <li>RSW_NelvaanianHead</li>
+          <li>RSW_LasatHead</li>
+          <li>RSW_YodaHead</li>
+          <li>RSW_GunganHead</li>
+          <li>RSW_Head_gungan</li>
+          <li>RSW_SullustanHead</li>
+          <!-- snouts, tusks and eyes that stand out of the face -->
+          <li>RSW_Head_kubaz</li>
+          <li>RSW_RodianHead</li>
+          <li>RSW_Head_rodian</li>
+          <li>RSW_Headbone_rodian</li>
+          <li>RSW_PykeHead</li>
+          <li>RSW_TrandoshanHead</li>
+          <li>RSW_Head_trandoshan</li>
+          <li>RSW_Headbone_trandoshan</li>
+          <li>RSW_AqualishHead</li>
+          <li>RSW_OrtolanHead</li>
+          <li>RSW_SnivvianHead</li>
+          <li>RSW_UgnaughtHead</li>
+          <li>RSW_SelkathHead</li>
+          <li>RSW_Head_selkath</li>
+          <!-- a mask that never comes off -->
+          <li>RSW_KelDorHead</li>
+          <li>RSW_HeadAttachment_keldormask</li>
+          <li>RSW_Head_gand</li>
+          <li>RSW_HeadAttachment_gandmask</li>
+          <li>RSW_KaleeshHead</li>
+          <li>RSW_HeadAttachment_kaleeshmask</li>
+          <li>RSW_Tusken_Masked</li>
+        </headsThatDoNotFit>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

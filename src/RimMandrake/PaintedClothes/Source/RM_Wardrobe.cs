@@ -54,6 +54,8 @@ namespace RimMandrake.PaintedClothes
     //   * the pictures at that path are the game's own, and we have painted them -> our painting (Textures/RM_PaintedClothes/<path>);
     //   * they are another mod's, and the player said yes to that mod -> the program takes the black outline off (RM_Unline.cs). A worker thread
     //     does it; until it is ready the garment shows as drawn. The new pictures live in memory only, under the content of this mod;
+    //   * they are another mod's, and that mod brings the second set for the painted people itself (Textures/RM_PaintedClothes/OnPaintedBodies/<path>)
+    //     -> they get it, and everybody else gets the mod's first set;
     //   * else the garment stays as drawn.
     // Main thread only, apart from the worker's queue.
     public static class Wardrobe
@@ -148,6 +150,8 @@ namespace RimMandrake.PaintedClothes
             if (PaintedClothesSettings.painted && owner == null && Sides.Any(s => Tex(Ours + path + s) != null))
                 g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
                     Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
+            else if (owner != null && Sides.Any(s => Tex(Slim + path + s) != null))                     // a mod of painted clothes with its own set for the painted people
+                g = new Garment { State = State.Painted, Path = path, Mask = Sides.Any(s => Tex(path + s + "m") != null), Slim = Slim + path };
             else if (owner != null && OutlineAnswers.On(owner.PackageId))
                 g = Start(path, wearer);
             else g = new Garment { State = State.AsDrawn };
@@ -160,6 +164,7 @@ namespace RimMandrake.PaintedClothes
         private static Texture2D Tex(string path) => ContentFinder<Texture2D>.Get(path, reportFailure: false);
 
         // The mods whose pictures people wear, our own too: clothes, armour, hats, packs, styles, and other pictures for the game's clothes.
+        // A mod that brings a second set for the painted people is painted already and has no outline to take off.
         private static List<ModContentPack> clothing;
         public static List<ModContentPack> ClothingMods => clothing ??= FindClothingMods();
 
@@ -186,7 +191,7 @@ namespace RimMandrake.PaintedClothes
                 int at = asset.IndexOf(folder, StringComparison.OrdinalIgnoreCase), end = asset.LastIndexOf('.');
                 return at >= 0 && end > at + folder.Length && Worn(asset.Substring(at + folder.Length, end - at - folder.Length));
             }
-            return LoadedModManager.RunningModsListForReading.Where(m => !m.IsOfficialMod && m != PaintedClothesMod.Pack
+            return LoadedModManager.RunningModsListForReading.Where(m => !m.IsOfficialMod && m != PaintedClothesMod.Pack && !m.GetContentHolder<Texture2D>().contentList.Keys.Any(k => k.StartsWith(Slim))
                 && (m.GetContentHolder<Texture2D>().contentList.Keys.Any(Worn) || m.assetBundles.loadedAssetBundles.Any(b => b.GetAllAssetNames().Any(Bundled)))).OrderBy(m => m.Name).ToList();
         }
 

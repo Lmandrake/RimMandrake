@@ -1,0 +1,950 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What people wear on the body. Why each is as it is: ../../DESIGN.md. Numbers wait for the balance pass. -->
+<Defs>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_CoatOfBags</defName>
+    <label>coat of bags</label>
+    <description>A long travelling coat hung with pouches, straps and a full pack. A trader who walks from well to well carries the whole shop in it, and can always find the one bag that matters.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_CoatOfBags/RSW_CoatOfBags</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <costStuffCount>95</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>2.6</Mass>
+      <StuffEffectMultiplierArmor>0.25</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.6</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.8</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>3.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <CarryingCapacity>20</CarryingCapacity>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_CoatOfBags/RSW_CoatOfBags</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_CoatOfBags</li>
+        <li>SaV_apparel_jawa</li>
+        <li>RSW_Wear_Trader</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.62, 0.50, 0.34)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.52, 0.42, 0.30)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.70, 0.62, 0.48)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.45, 0.40, 0.34)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_WorkApron</defName>
+    <label>work apron</label>
+    <description>One thick hide, two straps and a deep pocket. Sparks, hot fat and blood stop at the apron, so the shirt under it lasts for years.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_WorkApron/RSW_WorkApron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Leathery</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToMake>3500</WorkToMake>
+      <Mass>1.2</Mass>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.15</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.1</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_WorkApron/RSW_WorkApron</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>RSW_WorkApron</li>
+        <li>KotORClothing_civilian_villager</li>
+        <li>RSW_Wear_Smith</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <modExtensions>
+      <li Class="RimMandrake.StarWars.Garments.SparesClothesUnder" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_ArmouredLongCoat</defName>
+    <label>armoured long coat</label>
+    <description>A heavy coat with a breastplate and shoulder pieces strapped over it. Bounty hunters and caravan guards wear it: warm at night, and it has already stopped somebody's shot.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_ArmouredLongCoat/RSW_ArmouredLongCoat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <costStuffCount>70</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>FlakArmor</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>6</Mass>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.6</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.6</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.1</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_ArmouredLongCoat/RSW_ArmouredLongCoat</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_ArmouredLongCoat</li>
+        <li>SaV_outfit_merc</li>
+        <li>RSW_Wear_Hunter</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.30, 0.27, 0.24)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.36, 0.30, 0.24)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.25, 0.26, 0.29)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.42, 0.33, 0.24)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_GunBelt</defName>
+    <label>gun belt with holsters</label>
+    <description>A wide belt with an open holster on each hip. The hand always knows where the grip is, so the next shot comes a little sooner.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_GunBelt/RSW_GunBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <costList>
+      <Leather_Plain>30</Leather_Plain>
+      <Steel>5</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>0.8</Mass>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <RangedCooldownFactor>-0.05</RangedCooldownFactor>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_GunBelt/RSW_GunBelt</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
+      <!-- from behind a coat is drawn at 88, over the head -->
+      <drawData>
+        <dataNorth>
+          <layer>90</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>RSW_GunBelt</li>
+        <li>SaV_apparel_huttgoon</li>
+        <li>SaV_outfit_merc</li>
+        <li>RSW_Wear_Gunman</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_SpikedJacket</defName>
+    <label>spiked jacket</label>
+    <description>A short jacket of scarred hide with iron spikes on the shoulders and a broken gear wheel painted on the back. Junkers and raiders wear it into a brawl, shoulder first.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_SpikedJacket/RSW_SpikedJacket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costStuffCount>55</costStuffCount>
+    <stuffCategories>
+      <li>Leathery</li>
+    </stuffCategories>
+    <costList>
+      <Steel>12</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToMake>6500</WorkToMake>
+      <Mass>2.2</Mass>
+      <StuffEffectMultiplierArmor>0.35</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.4</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.4</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MeleeDamageFactor>0.06</MeleeDamageFactor>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SpikedJacket/RSW_SpikedJacket</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_SpikedJacket</li>
+        <li>RSW_Wear_Junker</li>
+        <li>RSW_Wear_Raider</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.30, 0.27, 0.24)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.36, 0.30, 0.24)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.25, 0.26, 0.29)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.42, 0.33, 0.24)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_HighCollarRobe</defName>
+    <label>robe with a high collar</label>
+    <description>A heavy robe with a stiff red collar that stands behind the head like an open fan. It is made for a Hutt's majordomo or a priest: whoever speaks out of that collar is expected to be right about the price.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_HighCollarRobe/RSW_HighCollarRobe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <costStuffCount>110</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToMake>14000</WorkToMake>
+      <Mass>2.4</Mass>
+      <StuffEffectMultiplierArmor>0.2</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.9</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.9</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>4</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <TradePriceImprovement>0.05</TradePriceImprovement>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_HighCollarRobe/RSW_HighCollarRobe</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_HighCollarRobe</li>
+        <li>RSW_Wear_Palace</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.32, 0.24, 0.36)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.22, 0.30, 0.34)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.40, 0.36, 0.26)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.30, 0.30, 0.32)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_NetShirt</defName>
+    <label>net shirt</label>
+    <description>A shirt that is mostly holes, knotted from soft cord. The musicians, dancers and gamblers of a Hutt's palace wear it, because the room is hot and everybody is looking.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_NetShirt/RSW_NetShirt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <costStuffCount>30</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <recipeMaker>
+      <researchPrerequisite>ComplexClothing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>2600</WorkToMake>
+      <Mass>0.2</Mass>
+      <StuffEffectMultiplierArmor>0.02</StuffEffectMultiplierArmor>
+      <StuffEffectMultiplierInsulation_Cold>0.02</StuffEffectMultiplierInsulation_Cold>
+      <StuffEffectMultiplierInsulation_Heat>0.15</StuffEffectMultiplierInsulation_Heat>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <SocialImpact>0.05</SocialImpact>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_NetShirt/RSW_NetShirt</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>OnSkin</li>
+      </layers>
+      <tags>
+        <li>RSW_NetShirt</li>
+        <li>RSW_Wear_Dancer</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>(0.85, 0.80, 0.70)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.30, 0.26, 0.28)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.55, 0.20, 0.20)</only>
+        </li>
+        <li>
+          <weight>10</weight>
+          <only>(0.30, 0.42, 0.44)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_SlicersVest</defName>
+    <label>slicer's vest</label>
+    <description>A padded vest with a signal pack on its back: two aerials, a small screen and more dials than anybody needs. A slicer wears it to talk to locked doors.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_SlicersVest/RSW_SlicersVest</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Cloth>40</Cloth>
+      <Steel>20</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>3</Mass>
+      <Insulation_Cold>5</Insulation_Cold>
+      <Insulation_Heat>2</Insulation_Heat>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HackingSpeed>0.2</HackingSpeed>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_SlicersVest/RSW_SlicersVest</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_SlicersVest</li>
+        <li>RSW_Wear_Slicer</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_BoilerArmour</defName>
+    <label>boiler armour</label>
+    <description>The Junkers bolted people into plate long before they welded anybody in. This one still has buckles, and whoever wears it can take it off again. A boiler on the back drives the joints, and the smoke gives the wearer away.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_BoilerArmour/RSW_BoilerArmour</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>170</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToMake>32000</WorkToMake>
+      <Mass>18</Mass>
+      <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.55</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.45</ArmorRating_Heat>
+      <Insulation_Cold>16</Insulation_Cold>
+      <Insulation_Heat>-4</Insulation_Heat>
+      <EquipDelay>10</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.6</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_BoilerArmour/RSW_BoilerArmour</wornGraphicPath>
+      <layers>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_BoilerArmour</li>
+        <li>RSW_Wear_JunkerHeavy</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_WorkFrame</defName>
+    <label>work frame of droid limbs</label>
+    <description>Two droid arms, a droid spine and some straps, joined by somebody who needed to lift an engine. The limbs still know how to carry; nobody has asked them whether they mind.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_WorkFrame/RSW_WorkFrame</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <researchPrerequisite>Machining</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToMake>14000</WorkToMake>
+      <Mass>7</Mass>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <EquipDelay>5</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <CarryingCapacity>35</CarryingCapacity>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_WorkFrame/RSW_WorkFrame</wornGraphicPath>
+      <layers>
+        <li>Shell</li>
+      </layers>
+      <tags>
+        <li>RSW_WorkFrame</li>
+        <li>SaV_apparel_jawa</li>
+        <li>RSW_Wear_Hauler</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_ScrapShoulders</defName>
+    <label>scrap shoulder plates</label>
+    <description>Two plates cut from a wreck, bent over a shoulder and tied with one strap. They go on over anything, and the old hull paint is part of the charm.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_ScrapShoulders/RSW_ScrapShoulders</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>45</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToMake>4500</WorkToMake>
+      <Mass>3</Mass>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.15</ArmorRating_Heat>
+      <EquipDelay>1.5</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Shoulders</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_ScrapShoulders/RSW_ScrapShoulders</wornGraphicPath>
+      <!-- from behind a coat is drawn at 88, over the head -->
+      <drawData>
+        <dataNorth>
+          <layer>89</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_OverShoulders</li>
+      </layers>
+      <tags>
+        <li>RSW_ScrapShoulders</li>
+        <li>SaV_outfit_gamorrean</li>
+        <li>SaV_apparel_huttgoon</li>
+        <li>RSW_Wear_Junker</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_ClawMantle</defName>
+    <label>claw mantle</label>
+    <description>The hide and the claws of a beast, laid over the shoulders of the one who killed it. It breaks up the shape of a person, and some prey looks once and grazes on.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_ClawMantle/RSW_ClawMantle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Leather_Plain>45</Leather_Plain>
+    </costList>
+    <recipeMaker>
+      <recipeUsers Inherit="False">
+        <li>CraftingSpot</li>
+        <li>ElectricTailoringBench</li>
+        <li>HandTailoringBench</li>
+      </recipeUsers>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>1.8</Mass>
+      <ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <Insulation_Cold>6</Insulation_Cold>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HuntingStealth>0.1</HuntingStealth>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Clothing</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Shoulders</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_ClawMantle/RSW_ClawMantle</wornGraphicPath>
+      <!-- from behind a coat is drawn at 88, over the head -->
+      <drawData>
+        <dataNorth>
+          <layer>89</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_OverShoulders</li>
+      </layers>
+      <tags>
+        <li>RSW_ClawMantle</li>
+        <li>RSW_Wear_Hunter</li>
+        <li>RSW_Wear_Raider</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Worker</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>RSW_HandShield</defName>
+    <label>hand shield</label>
+    <description>One slab of hull metal with a rim and a boss. A Gamorrean guard holds it in front, and most arguments end there.</description>
+    <techLevel>Medieval</techLevel>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/RSW_HandShield/RSW_HandShield</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.0</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>70</Steel>
+    </costList>
+    <recipeMaker>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedArmor</unfinishedThingDef>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <displayPriority>240</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToMake>6000</WorkToMake>
+      <Mass>6</Mass>
+      <ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.2</ArmorRating_Heat>
+      <EquipDelay>1.5</EquipDelay>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.15</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories Inherit="False">
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Arms</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/RSW_HandShield/RSW_HandShield</wornGraphicPath>
+      <!-- from behind a coat is drawn at 88, over the head -->
+      <drawData>
+        <dataNorth>
+          <layer>89</layer>
+        </dataNorth>
+      </drawData>
+      <layers>
+        <li>RSW_OverShoulders</li>
+      </layers>
+      <tags>
+        <li>RSW_HandShield</li>
+        <li>SaV_outfit_gamorrean</li>
+        <li>RSW_Wear_Guard</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

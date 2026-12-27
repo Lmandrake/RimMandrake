@@ -187,6 +187,7 @@
       "description": "Star Wars weapons, medicine and vehicles.",
       "parts": [
         {"folder": "RimStarWars/Armoury", "name": "Arms"},
+        {"folder": "RimStarWars/Garments", "name": "Garments"},
         {"folder": "RimStarWars/Balance", "name": "Balance", "planned": "It is a HanSolo run; no folder has landed here."},
         {"folder": "RimStarWars/JawaIonWeapons", "name": "Jawa Ion Weapons"},
         {"folder": "RimStarWars/Bacta", "name": "Bacta"},

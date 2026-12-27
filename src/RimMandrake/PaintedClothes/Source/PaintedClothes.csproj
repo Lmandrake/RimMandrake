@@ -11,7 +11,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>PaintedClothes</AssemblyName>
     <RootNamespace>RimMandrake.PaintedClothes</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblySearchPaths>$(AssemblySearchPaths);$(RimWorldManaged)</AssemblySearchPaths>

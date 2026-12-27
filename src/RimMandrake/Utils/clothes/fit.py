@@ -4,6 +4,7 @@
     python3 src/RimMandrake/Utils/clothes/fit.py <slug>... [--v v1] [--out <Textures folder>]
     python3 src/RimMandrake/Utils/clothes/fit.py all                 every look, on 8 processors
     python3 src/RimMandrake/Utils/clothes/fit.py --install           what is fitted goes into the mod Painted Clothes
+    python3 src/RimMandrake/Utils/clothes/fit.py own | --install-own the same for our own garments (own_looks.py), into the mod RimStarWars: Garments
 
 The painting is laid back on the 512 canvas through the window of its guide and set level with the game's own picture of the body it
 was painted for. For another body it follows the way that the game's own picture goes from the first body to that body, row by row:
@@ -19,7 +20,9 @@ from PIL import Image
 from scipy import ndimage as N
 sys.path.insert(0, str(Path(__file__).parent))
 from looks import LOOKS, VERSION, version
-from orders import QUEUE, VIEWS, WORK, body_mask, garments, vest
+from own_cuts import between, body_mask as torso, shape, stiff
+from own_looks import OWN
+from orders import ALL, QUEUE, VIEWS, WORK, body_mask, garments, vest
 from unline import unline
 
 S = 512
@@ -210,12 +213,14 @@ def hollow(q):
 
 def outline(look, pics, body, facing):
     """The shape that a painting is fitted to: the game's own picture without its line, or our own cut."""
+    if look.get("cut"): return shape(look["cut"], body, facing)
     if look.get("own_cut"): return vest(body, facing)
     return np.asarray(unline(Image.open(pics[facing]["file"]), S)[0])[..., 3] > 127
 
 
 def fit(slug, v, out, g=None):
-    look = LOOKS[slug]; g = g or garments(); r = g[look["name"]]
+    look = ALL[slug]; g = g or garments(); r = g[look["name"]]
+    if look.get("cut") and not look.get("head"): return fit_own(slug, v, Path(out), r["path"])
     said, masks, sheets = [], [], {}
     for own in ("", *ADULT):               # one painting for every body, and a painting of its own for a body that has one
         i = f"clothes_{slug}{'_' + own.lower() if own else ''}_{VERSION.get(f'{slug}@{own}', v)}"
@@ -237,11 +242,11 @@ def fit(slug, v, out, g=None):
             if not same: q = warp(q, first, t, 16, axis)
             bm = body_mask(body, facing) if body else None
             if bm is not None and facing == "east" and look.get("closed"): q = to_front(q, bm)
-            if bm is not None: q = cover(q, t, bm)
+            if bm is not None and not look.get("net"): q = cover(q, t, bm)
             if facing == "north" and look.get("low_back"): q = lower(q, look["low_back"])
             if facing == "north" and look.get("hollow") and body in ("Fat", "Hulk"): q = hollow(q)
             im, mask = finish(q, look, facing, usual)
-            if bm is not None:
+            if bm is not None and not look.get("net"):
                 im = solid(im, bm)
                 if not look.get("own_cut"): im, mask = rim((im, mask), bm)
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
@@ -252,6 +257,32 @@ def fit(slug, v, out, g=None):
             said.append(f"{facing[0]}{body[:1]} {(got & t).sum() / (got | t).sum():.2f}")
     for m, mask in masks:                  # for every facing or for none: the game lends a missing mask from another facing
         if any(x for _, x in masks): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
+        elif m.exists(): m.unlink()
+    return said
+
+
+def fit_own(slug, v, out, path):
+    """A garment of our own on the body: its outline is drawn in the measure of the body, so the painting goes from body to body by the same measure,
+    what stands above the shoulders too. The painted people of the mod Faces get theirs from the painting itself, in one step."""
+    look = OWN[slug]; i = f"clothes_{slug}_{v}"; info = json.loads((WORK / "guides" / f"{i}.json").read_text()); first = info["body"]
+    c = cells(QUEUE / "_artsrc" / i / f"{i}.png", info["window"]); usual = min(map(warmth, c.values())); said, done = [], []
+    for facing in VIEWS:
+        if facing not in c: said.append(f"{facing}: no painting"); continue
+        p = level(c[facing], shape(look["cut"], first, facing))
+        for body in ADULT:
+            for faces in (False, True):
+                if faces and body_mask(body, facing, True) is None: continue
+                pair = (first, facing), (body, facing, faces); at = stiff(look["stiff"], *pair) if look.get("stiff") else between(*pair)
+                q = p if (body, faces) == (first, False) else np.dstack([N.map_coordinates(p[..., k], at, order=1, mode="constant") for k in range(4)])
+                t, bm = shape(look["cut"], body, facing, faces), torso(body, facing, faces)
+                if not look.get("net") and not look.get("stiff"): q = cover(q, t, bm)
+                im, mask = finish(q, look, facing, usual)
+                if not look.get("net"): im = solid(im, bm)
+                f = out / (SLIM if faces else "") / f"{path}_{body}_{facing}.png"; f.parent.mkdir(parents=True, exist_ok=True); im.save(f, optimize=True); done.append((f.with_name(f.stem + "m.png"), mask))
+                got = np.asarray(im)[..., 3] > 127
+                if not faces: said.append(f"{facing[0]}{body[:1]} {(got & t).sum() / (got | t).sum():.2f}")
+    for m, mask in done:
+        if any(x for _, x in done): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
         elif m.exists(): m.unlink()
     return said
 
@@ -291,7 +322,7 @@ def rim(pics, body):
 
 SLIM = "OnPaintedBodies"                    # the clothes once more for the painted people of the mod Faces: slimmer bodies, eyes higher in the head
 DOWN = dict(Female=26, Thin=20)              # by how much their shoulders lie lower than on the game's bodies
-EYES, BROWS = 245, 224                      # of those heads, on the canvas of a hat
+EYES, BROWS, GAME_EYES = 245, 224, 285                      # of those heads, on the canvas of a hat
 
 
 def remap(im, sy, sx):
@@ -336,9 +367,22 @@ def lift(front, top):
     return np.interp(y, [0, new_top, gap - up, S - 1 - up, S - 1], [start, top, gap, S - 1, S - 1])
 
 
+def on_game_heads(sits, out, path):
+    """Our own lenses and masks are drawn for a painted head. They are the second set as they are; the first set is for a head of the game, whose eyes
+    lie lower: lenses go down whole, a mask goes down at its upper edge and keeps its place at the chin."""
+    n, by = 0, GAME_EYES - EYES
+    files = [f for v in VIEWS for f in (out / f"{path}_{v}.png", out / f"{path}_{v}m.png") if f.exists()]
+    y, x = np.mgrid[0:S, 0:S]
+    for f in files:
+        im = Image.open(f); im.load(); o = out / SLIM / f.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True); im.save(o, optimize=True)
+        sy = y - by if sits == "eyes" else np.interp(y, [0, 200 + by, 372, S - 1], [0, 200, 372, S - 1])
+        remap(im, np.clip(sy, 0, S - 1), x).save(f, optimize=True); n += 1
+    return n
+
+
 def painted_people(slug, out, g=None):
     """The fitted pictures of a look once more: a garment row by row as much narrower as the torso is, a hat higher."""
-    look = LOOKS[slug]; r = (g or garments())[look["name"]]; n = 0
+    look = ALL[slug]; r = (g or garments())[look["name"]]; n = 0
     def put(f, sy, sx, body=None):
         files = [file for file in (f, f.with_name(f.stem + "m.png")) if file.exists()]
         pics = [remap(Image.open(file), sy, sx) for file in files]
@@ -347,6 +391,8 @@ def painted_people(slug, out, g=None):
             o = Path(out) / SLIM / file.relative_to(out); o.parent.mkdir(parents=True, exist_ok=True)
             p.save(o, optimize=True); nonlocal n; n += 1
     x = np.broadcast_to(np.arange(S)[None], (S, S)); y = np.broadcast_to(np.arange(S)[:, None], (S, S))
+    if look.get("cut") and not look.get("head"): return len(list((Path(out) / SLIM).glob(r["path"] + "_*.png")))      # made by fit_own
+    if look.get("sits"): return on_game_heads(look["sits"], Path(out), r["path"])
     if "" in r["pictures"] and (r.get("head") or r["kind"] == "style"):
         ims = {v: Image.open(f) for v in VIEWS if (f := Path(out) / f"{r['path']}_{v}.png").exists()}
         tops = [int(np.where(right(im) >= 0)[0][0]) for im in ims.values() if (right(im) >= 0).any()]
@@ -378,13 +424,16 @@ def painted_people(slug, out, g=None):
     return n
 
 
+OWN_FIT, OWN_MOD = WORK / "fit_own", Path(__file__).resolve().parents[3] / "RimStarWars/Garments/Textures"
+
+
 def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "PaintedClothes/Textures/RM_PaintedClothes"):
     """Through the art ledger. A picture whose pixels did not change keeps its bytes; one that the game never asks for goes."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "art"))
     from artwrite import TextureWriter
     tw = TextureWriter(__file__); n = new = 0
     for f in sorted(Path(src).rglob("*.png")):
-        o = dst / f.relative_to(src); im = Image.open(f); n += 1
+        rel = f.relative_to(src); o = dst / ("RM_PaintedClothes" if src == OWN_FIT and rel.parts[0] == SLIM else "") / rel; im = Image.open(f); n += 1
         if o.stem.endswith("m") and im.mode == "RGB" and im.width > 256: im = im.resize((256, 256), Image.LANCZOS)
         if o.exists() and np.array_equal(np.asarray(Image.open(o)), np.asarray(im)): tw.put(o.read_bytes(), o); continue
         b = io.BytesIO(); im.save(b, "PNG", optimize=True); tw.put(b.getvalue(), o); new += 1
@@ -392,18 +441,34 @@ def install(src=WORK / "fit", dst=Path(__file__).resolve().parents[2] / "Painted
     return f"{n} pictures, {new} new"
 
 
+def on_ground(slug, out):
+    """The picture of one of our garments as it lies on the ground, with the mask of what the stuff dyes."""
+    look = OWN[slug]; i = f"clothes_item_{slug}_{look.get('item_v', 'v1')}"; f = QUEUE / "_artsrc" / i / f"{i}.png"
+    if not f.exists(): return f"no ground picture {i}"
+    im = Image.open(f).convert("RGBA"); b = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox(); side = round(max(b[2] - b[0], b[3] - b[1]) * 1.06); cx, cy = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+    p = pre(np.asarray(im.crop((cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side)).resize((S, S), Image.LANCZOS)).copy())
+    pic, mask = finish(p, look, "south", warmth(p)); o = Path(out) / "Things/Pawn/Humanlike/Apparel" / look["name"] / f"{look['name']}.png"; o.parent.mkdir(parents=True, exist_ok=True)
+    pic.resize((256, 256), Image.LANCZOS).save(o, optimize=True); m = o.with_name(o.stem + "_m.png")
+    if look.get("colour"): m.unlink(missing_ok=True)
+    else: (mask or Image.new("RGB", (S, S), (255, 0, 0))).convert("RGB").resize((256, 256), Image.LANCZOS).save(m, optimize=True)
+
+
 def both(slug, out, v=None):
     fit(slug, v or version(slug), out)
+    if slug in OWN and (said := on_ground(slug, out)): print(said)
     painted_people(slug, out)
     print(slug, flush=True)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="*"); ap.add_argument("--install", action="store_true"); ap.add_argument("--v"); ap.add_argument("--out", default=str(WORK / "fit"))
+    ap = argparse.ArgumentParser(); ap.add_argument("slug", nargs="*"); ap.add_argument("--install", action="store_true"); ap.add_argument("--install-own", action="store_true"); ap.add_argument("--v"); ap.add_argument("--out")
     a = ap.parse_args(); g = garments()
     if a.install: print(install()); sys.exit()
-    if a.slug == ["all"]:
+    if a.install_own: print(install(OWN_FIT, OWN_MOD)); sys.exit()
+    own = a.slug == ["own"] or a.slug and a.slug[0] in OWN; a.out = a.out or str(OWN_FIT if own else WORK / "fit")
+    if a.slug in (["all"], ["own"]) or len(a.slug) > 3:
         from multiprocessing import Pool
-        with Pool(8) as pool: pool.starmap(both, [(s, a.out, a.v) for s in LOOKS if s != "shirt_bare"], chunksize=1); sys.exit()
+        with Pool(8) as pool: pool.starmap(both, [(s, a.out, a.v) for s in (OWN if a.slug == ["own"] else LOOKS if a.slug == ["all"] else a.slug) if s != "shirt_bare"], chunksize=1); sys.exit()
     for s in a.slug:
+        if s in OWN: on_ground(s, a.out)
         print(s, " ".join(fit(s, a.v or version(s), a.out, g)), "painted people", painted_people(s, a.out, g))

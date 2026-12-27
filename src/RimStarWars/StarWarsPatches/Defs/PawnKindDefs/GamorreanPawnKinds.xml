@@ -82,7 +82,8 @@
     </xenotypeSet>
     <itemQuality>Poor</itemQuality>
     <gearHealthRange>0.4~1.0</gearHealthRange>
-    <apparelMoney>250~500</apparelMoney>
+    <!-- The leathers and the hood cost 275. The rest buys the scrap shoulder plates or the hand shield of the mod Garments, which carry the same tag. -->
+    <apparelMoney>450~650</apparelMoney>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <apparelRequired>
       <li>guy762_Clothing_gamorrean</li>
