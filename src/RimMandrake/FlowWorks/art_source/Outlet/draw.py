@@ -51,7 +51,6 @@ if __name__ == "__main__":
     ap.add_argument("look", choices=LOOK); ap.add_argument("out"); ap.add_argument("--north", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="draw nothing"); a = ap.parse_args(); north, look, out = a.north, a.look, a.out
     p = (prompt_north if north else prompt)(look); tail = "_north" if north else ""
-    open(os.path.join(HERE, look, f"prompt{tail}.txt"), "w").write(p + "\n")
     reference_dir = os.path.join(HERE, look if north else "Scrapper")
     references = [os.path.join(reference_dir, f"RM_Outlet_{face}.png") for face in ("south", "east")]
     if north and not all(os.path.isfile(path) for path in references):
@@ -63,5 +62,9 @@ if __name__ == "__main__":
         for i, path in enumerate(references):
             two.paste(Image.open(path).convert("RGBA").resize((768, 768), Image.LANCZOS), (i * 768, 0))
         ref = os.path.join(t, "finished_outlet.png"); two.save(ref)
-        sys.exit(subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, f"guide{tail}.png"), "--image", ref,
-                                 "--prompt", p, "--out", out, "--force", "--job-name", f"Art: pipe outlet {tail[1:]}, {look}"] + ["--dry-run"] * a.dry_run).returncode)
+        result = subprocess.run([sys.executable, TOOL, "edit", "--image", os.path.join(HERE, look, f"guide{tail}.png"), "--image", ref,
+                                 "--prompt", p, "--out", out, "--force", "--job-name", f"Art: pipe outlet {tail[1:]}, {look}"] + ["--dry-run"] * a.dry_run)
+    if result.returncode == 0 and not a.dry_run:                 # the record is the prompt of a picture that was drawn
+        with open(os.path.join(HERE, look, f"prompt{tail}.txt"), "w", encoding="utf-8") as record:
+            record.write(p + "\n")
+    sys.exit(result.returncode)

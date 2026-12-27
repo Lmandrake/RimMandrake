@@ -72,6 +72,7 @@ class WorkflowTests(unittest.TestCase):
                              directory / "raw_north.png", "--dry-run")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("reference received", result.stdout)
+        self.assertFalse((directory / "prompt_north.txt").exists(), "a dry run sends nothing, so it records no prompt")
         for facing in ("south", "east"):
             with Image.open(directory / f"RM_Outlet_{facing}.png") as image:
                 self.assertEqual(image.size, (512, 512))
