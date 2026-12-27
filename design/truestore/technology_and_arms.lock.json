@@ -368,12 +368,18 @@
    }
   },
   {
-   "statement": "Yayo's Combat leaves the game: \"It goes, we rebuild its animations\", because then \"hides and troopers then work as you ruled, and the fights still look good\". (His card of 2026-12-27; the words are the card's.) It is still on the mod list until somebody takes it off. [HISWORDS:4058]",
+   "statement": "Yayo's Combat leaves the game: \"It goes, we rebuild its animations\", because then \"hides and troopers then work as you ruled, and the fights still look good\". (His card of 2026-12-27; the words are the card's.) It is off every mod list since 2026-12-27, and each game launch takes it out of an older list. [HISWORDS:4058] [RETIRED:227]",
    "sources": {
     "HISWORDS:4058": {
      "file": "design/truestore/his_words/words.jsonl",
      "text": [
       "{\"id\": \"toolu_01DZgWrD4JpFr5NSYYS6xvSr#2\", \"at\": \"2026-12-27T09:12:11Z\", \"kind\": \"card\", \"words\": \"It goes, we rebuild its animations (Recommended)\", \"question\": \"YAYO'S COMBAT. This mod changes how armor works and adds nice shooting animations. The deep look you asked for found two faults. Animal hides do almost nothing: 29 of 23,513 test hits were stopped. And a stormtrooper takes about 19 bolts, not your five. Does the mod leave the game?\", \"picked\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"]], \"options\": [[\"It goes, we rebuild its animations (Recommended)\", \"Why: hides and troopers then work as you ruled, and the fights still look good. Costs: the work of rebuilding those animations in our own mod. Recommended because it keeps what you like and removes what breaks your laws.\"], [\"It stays, its armor part switched off\", \"Why: quick, and the look does not change. Costs: we keep depending on a mod that somebody else repairs, and its next update can break it again.\"], [\"It goes, and nothing is kept\", \"Why: the simplest and safest. Costs: the fights look plainer.\"], [\"It stays as it is\", \"Why: nothing changes today. Costs: thick hide cannot matter beside it, so your whale would notice the dagger.\"]], \"subjects\": [\"technology_and_arms\"], \"about\": \"Yayo's Combat goes, and its animations are rebuilt in a mod of ours\"}"
+     ]
+    },
+    "RETIRED:227": {
+     "file": "infrastructure/state/facts/retired_mods.json",
+     "text": [
+      "      \"packageId\": \"mlie.yayoscombat3\","
      ]
     }
    }
@@ -882,9 +888,9 @@
    }
   },
   {
-   "statement": "Factories and grav technology are researched only through quests. [ARCS:158-159]",
+   "statement": "Factories and grav technology are researched only through quests. [ARCS:164-165]",
    "sources": {
-    "ARCS:158-159": {
+    "ARCS:164-165": {
      "file": "design/Jawa/reconciled_lore/09_arcs_dungeons_quests.md",
      "text": [
       "research unlocks nothing since the turret cuts. Configurable Techprints keeps",

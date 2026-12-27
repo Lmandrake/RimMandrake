@@ -222,6 +222,16 @@
       "outOf": "every list",
       "commit": "RIMMANDRAKE_GRAVSHIP_LANDING_CRUSHES_ORDINARY_THINGS_ONLY",
       "why": "Mandrake 2026-12-25: \"Do we need that person's mod, or should we just incorporate ths into our rules inspired by what they did?\"; our own GravshipLanding mod does the landing and the blocked thrusters by the rule of the same day, and two mods on one landing gate contradict each other. Nothing of it is copied"
+    },
+    {
+      "packageId": "mlie.yayoscombat3",
+      "modNames": [
+        "Yayo's Combat 3 (Continued)"
+      ],
+      "retiredOn": "2026-12-27",
+      "outOf": "every list",
+      "commit": "RIMMANDRAKE_BUILD_PASSES_AGAINST_HIS_CARD_ANSWERS_OF_DEC_27",
+      "why": "user card 2026-12-27 about 1:12 AM PST, does the mod leave the game: \"It goes, we rebuild its animations\" (\"Why: hides and troopers then work as you ruled, and the fights still look good.\"); its armour code skips a creature's own hide and makes a trooper take about 19 bolts, so no hide rule of ours works beside it. The mod stays on disk; which animations he meant is open (HanSolo concepts/Arms/ANSWERS.md, 6)"
     }
   ]
 }

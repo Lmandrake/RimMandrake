@@ -29,7 +29,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 - PROPOSED (the balance paradigm of 2026-08-10): a heavy weapon breaks the rule of five shots on purpose. [PARADIGM:517-521]
 - Peoples differ in true size, and size sets their health, their blows in melee, what they carry and what they eat: "Big aliens should feel big, small ones small." A human is 1.0. Wookiee, Herglic, Feeorin, Lasat, Massassi, Kaminoan and Hutt are 1.75. Rakata, Gamorrean, Trandoshan, Ithorian, Gungan, Kel Dor, Muun and others are 1.40. Jawa, Ewok, Chadra-Fan and Ugnaught are 0.65. Yoda's people are 0.40. [SIZES:7-12] [SIZES:52-61]
 - In the running game of 2026-12-20 a creature's own hide stopped almost nothing: 29 of 23,513 ordinary hits, where the base game's rule would have stopped about 15,195. The cause is the armour rule of the mod Yayo's Combat 3 for game 1.7, which skips any part that no worn piece covers. [BALANCE:36] [YAYO:122-139]
-- Yayo's Combat leaves the game: "It goes, we rebuild its animations", because then "hides and troopers then work as you ruled, and the fights still look good". (His card of 2026-12-27; the words are the card's.) It is still on the mod list until somebody takes it off. [HISWORDS:4058]
+- Yayo's Combat leaves the game: "It goes, we rebuild its animations", because then "hides and troopers then work as you ruled, and the fights still look good". (His card of 2026-12-27; the words are the card's.) It is off every mod list since 2026-12-27, and each game launch takes it out of an older list. [HISWORDS:4058] [RETIRED:227]
 - OPEN: which animations. The card said that the mod "adds nice shooting animations", but its versions for game 1.6 and 1.7 have none: they were taken out for game 1.5 and live in another mod, Yayo's Animation, which is not on our list. Ours even removes the kick of a gun, so that comes back on the day it goes. [YAYOFULL:391-399]
 
 ## Ion
@@ -82,7 +82,7 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 
 ## Research and what a tribe may build
 
-- Factories and grav technology are researched only through quests. [ARCS:158-159]
+- Factories and grav technology are researched only through quests. [ARCS:164-165]
 - The ultra-powerful gravity weapons are "something only the Rust Cathedral can grant as a boon". They are the weapon technology of the Rakata, apart from the terraforming technology that the ship itself holds. (2026-09-01) [HISWORDS:559]
 - Each faction's technology is gated behind goods from that faction (`factions.md`). [FWORDS:12-14]
 - Nobody teaches how to make a lightsaber. That is not technology in this scenario. [QWORDS:47-48]
@@ -155,4 +155,5 @@ What is true now, on 2026-12-27. The mark after a line is its source, `KEY:line`
 | BALANCE | `/home/mandrake/hansolo/runs/Balance-20261220T063104Z/FINDINGS.md` |
 | YAYO | `design/RimMandrake/mod_audit/OWNER_CARDS.md` |
 | YAYOFULL | `design/RimMandrake/mod_deepdive_yayo_full.md` |
+| RETIRED | `infrastructure/state/facts/retired_mods.json` |
 | HISWORDS | `design/truestore/his_words/words.jsonl` |

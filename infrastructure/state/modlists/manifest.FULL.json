@@ -1,8 +1,8 @@
 {
  "name": "FULL",
- "captured": "2026-12-25T15:20:54",
+ "captured": "2026-12-27T08:34:32",
  "source": "infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml",
- "count": 312,
+ "count": 311,
  "ids": [
   "zetrith.prepatcher",
   "brrainz.harmony",
@@ -212,7 +212,6 @@
   "funkyshit.mods.worldedit.alpha",
   "bs.xenotypespawncontrol",
   "mlie.yayoscaravan",
-  "mlie.yayoscombat3",
   "mlie.yayosmeteor",
   "lazyfridaystudio.genesexpandedeyes",
   "7f.alienworlds.tidallylocked",
@@ -317,5 +316,5 @@
   "mandrake.rut.pawnflavor",
   "mandrake.rut.pyrelandsmechanics"
  ],
- "modsconfig_sha256": "46195aa8179d28d743477348193574e3b491fb1e36469ba03a54cda19c0fb0dc"
+ "modsconfig_sha256": "cd4893a9466771e44465aa460a8fa389d0ca9cebf1646597a7eaea460532a475"
 }

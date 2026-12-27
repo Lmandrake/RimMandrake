@@ -43,6 +43,15 @@ included) — a count cannot.
 
 ---
 
+## Yayo's Combat is out of every list, 2026-12-27
+
+User card, about 1:12 AM PST: "It goes, we rebuild its animations". `mlie.yayoscombat3` was in two kept lists: `FULL.LATEST` and
+`manifest.FULL.json`. `mlie.yayoscaravan` and `mlie.yayosmeteor` are other mods of the same author and stay. The mod stays installed
+on disk. The launch step (`every_list_mods.py ensure`) takes it out of any list that a game is about to load, a dated list and a
+savegame's list included. Armour numbers that were counted with it on do not hold any more: the Arms build counts them again.
+Check: `python3 src/RimMandrake/Utils/retired_in_lists.py check --machine`. To undo: `git revert` the commit of this entry (item
+`RIMMANDRAKE_BUILD_PASSES_AGAINST_HIS_CARD_ANSWERS_OF_DEC_27`).
+
 ## The old face mods are out of every list, 2026-12-23
 
 User card, about 10:35 AM PST, on when the ten old face mods leave: "Now". Of the ten, only `nals.facialanimation` was in a kept
