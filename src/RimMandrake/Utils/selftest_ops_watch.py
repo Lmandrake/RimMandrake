@@ -697,7 +697,17 @@ _v = t["testing.archmagi_nothing_h_7d"].get("v")
 check("testing: a NaN busy_pct is one blind day of the week: the six others stand",
       _v == 30.0 and t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE"
       and t["testing.archmagi_nothing_h_7d"]["x"].get("blind_days") == 1, t)
-rows[3]["machines"]["archmagi"]["busy_pct"] = 50
+rows[3]["machines"]["archmagi"].update(busy_pct=U_, window_h=U_, closed_after_pass={"m": "MEASURED", "v": 2})
+(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
+check("testing: a day that caught something adds no hours, so its unseen busy time does not blind the week",
+      t["testing.archmagi_nothing_h_7d"]["m"] == "MEASURED" and t["testing.archmagi_nothing_h_7d"]["v"] == 30.0, t)
+rows[3]["machines"]["archmagi"]["closed_after_pass"] = {"m": "ESTIMATE", "v": 2}
+(TD / "history.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+t = OW.c_testing(NOW, RULES, {"steve_jobs": grown, "closes": {}})
+check("testing: only a MEASURED catch clears a day of unseen busy time", t["testing.archmagi_nothing_h_7d"]["m"] == "ESTIMATE"
+      and t["testing.archmagi_nothing_h_7d"]["x"].get("blind_days") == 1, t)
+rows[3]["machines"]["archmagi"].update(busy_pct=50, window_h=10, closed_after_pass=0)
 if old_td is None:
     os.environ.pop("RM_TESTING_METRICS_DIR")
 else:

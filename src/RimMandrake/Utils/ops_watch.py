@@ -1692,6 +1692,12 @@ def fail_count_unreadable(d):
     return isinstance(counts, dict) and counts.get("FAIL") is not None and not is_num(counts["FAIL"])
 
 
+def measured_catch(x):
+    """A day counter that surely says the day caught something: a MEASURED number over 0 (a bare number is MEASURED)."""
+    v = (x.get("v") if x.get("m", "MEASURED") == "MEASURED" else None) if isinstance(x, dict) else x
+    return bool(is_num(v) and finite(v) and v > 0)
+
+
 def caught(d, closes, close_after_h):
     """A testq job caught something: a FAIL row, a finding it filed, or an item it ran closed within the window."""
     res = d.get("result") or {}
@@ -1787,6 +1793,10 @@ def c_testing(now, rules, ctx):
             blind += 1          # a day that has not happened, or is no date, cannot stand in for one that has
             continue
         a = _obj(_obj(r.get("machines")).get("archmagi"))      # a bad row reads as a blind day, the loop goes on
+        if any(measured_catch(x) for x in (a.get("findings"), a.get("closed_after_pass"), a.get("regressions"),
+                                           _obj(a.get("fail_split")).get("mod"))):
+            adays += 1          # it adds no hours whatever its busy time, which the bridge call log keeps for about 5 h only
+            continue
         est = []
 
         def val(x):
