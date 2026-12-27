@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """job_watch.py: sees waste after a job has started, repairs two simple cases, and wakes the Conductor for the rest.
+A long wait of a run that holds a game wakes the Conductor only when game days pass in it or when it hangs; else it is a quiet row.
 
 Page: design/specs/2026-12-25-job-watcher/boundary.md. Tests: selftest_job_watch.py. No model call.
 The user's cards of 2026-12-25: "Watcher first, then the router"; "Fix simple things, tell me the rest".
@@ -56,6 +57,9 @@ CLAIM_S = 3 * 3600       # danger: a fix pass by hand that still goes on is name
 # budget: danger=one lost ssh call wakes the Conductor; ends no work: six ticks in a row must fail before he is told
 BLIND_S = 1800
 FILED_S = 1200           # danger: a ticket filed for a start by hand counts as one that a program could have started
+# budget: danger=a wait that is only slow wakes the Conductor; ends no work: a silent step of a live test took up to 18 min (2026-12-26), and its game's count moved
+HANG_S = 900
+TICK_S = 300             # danger: a command that its own limit ends before the next look is told; this is the timer's step
 SHELL_AGE_S = 120        # danger: another command's sleep is ended; a call's shell starts seconds after the call
 SSH_S = 300              # danger: a hung ssh holds each later tick; longest measured look 1.3 s (2026-12-25)
 
@@ -88,7 +92,7 @@ def run_cmd(argv, runner=subprocess.run, timeout=SSH_S):
 # ------------------------------------------------------------------------------------------------ a run that waits
 
 def open_calls(path, now):
-    """-> [(id, start, command)] of the Bash calls that have no answer yet in this transcript."""
+    """-> [(id, start, command, its own limit in seconds or None)] of the Bash calls that have no answer yet in this transcript."""
     open_ = {}
     with open(path, encoding="utf-8", errors="replace") as fh:
         for ln in fh:
@@ -104,7 +108,8 @@ def open_calls(path, now):
             body = d["message"].get("content")
             for c in body if isinstance(body, list) else []:
                 if c.get("type") == "tool_use" and c.get("name") == "Bash" and not c["input"].get("run_in_background"):
-                    open_[c["id"]] = (c["id"], t, str(c["input"].get("command")))
+                    limit = c["input"].get("timeout")
+                    open_[c["id"]] = (c["id"], t, str(c["input"].get("command")), limit / 1000 if isinstance(limit, (int, float)) else None)
                 elif c.get("type") == "tool_result":
                     open_.pop(c.get("tool_use_id"), None)
     return list(open_.values())
@@ -118,14 +123,94 @@ def waited(s, now):
         return long_wait().waited(d, now)
 
 
-def wait_cases(s, now, ended):
-    """The cases of one live run `s` {run, kind, path, holds}. `ended`: {key: same} of the sleeps ended before."""
-    LW, out, sits = long_wait(), [], None
-    for cid, t, cmd in open_calls(s["path"], now):
+def facts(s, counts=None, log_of=None):
+    """What stands on disk of the wait of run `s`: {tally: {game: [from, to, ticks, time written] or None}, files: {path: [size, time]},
+    output: were the command's output and each game's log found}. tally is long_wait.py's own count of the steps of a game."""
+    import game_instance as GI
+    import game_paths as GP
+    import rmpaths
+    counts = counts or rmpaths.rm_str("scratch", "long_wait")
+    log_of = log_of or (lambda g: GP.PLAYER_LOG if g == GI.DEFAULT else GP.player_log_in(GI.data_dir(g)))
+    tally, files, found = {}, {}, bool(s["games"])
+    for g in s["games"]:
+        p = os.path.join(counts, "%d.json" % GI.port(g))
+        try:
+            with open(p, encoding="utf-8") as fh:
+                d = json.load(fh)
+            tally[g] = [d["from"], d["to"], d["ticks"], os.path.getmtime(p)]
+        except (OSError, ValueError, KeyError, TypeError):        # no count, or one that is being written: this look has no reading
+            tally[g] = None
+        found = stat_of(log_of(g), files) and found
+    procs, seen = table(), False
+    for pid in procs:
+        above, p = [], pid
+        while p in procs and p not in above:
+            above.append(p)
+            p = procs[p][0]
+        shells = [p for p in above if "shell-snapshots" in procs[p][2]]
+        if not shells or not s["roots"] & set(above) or any(long_wait().LOCK_WAIT.search(procs[p][2]) for p in shells):
+            continue
+        for fd in glob.glob("/proc/%d/fd/*" % pid):
+            with contextlib.suppress(OSError, AttributeError, ValueError):      # the process ended
+                with open(fd.replace("/fd/", "/fdinfo/")) as fh:
+                    writes = int(re.search(r"flags:\s*(\d+)", fh.read()).group(1), 8) & (os.O_WRONLY | os.O_RDWR)
+                if writes and os.path.isfile(fd):
+                    seen = stat_of(os.readlink(fd), files) or seen
+    return {"tally": tally, "files": files, "output": found and seen}
+
+
+def stat_of(path, files):
+    """Put [size, time] of the file into `files`. False when it cannot be read."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return False
+    files[path] = [st.st_size, st.st_mtime]
+    return True
+
+
+def follow(s, now, mem, read=facts):
+    """What each open command of run `s` did since the watcher first saw it. `mem` holds it between the looks.
+    -> {call: {ticks: the longest stretch of game time in it, None when no step was counted; silent: seconds with no sign of work,
+    None when that could not be read; why: a look that failed}}."""
+    calls = {"%s %s" % (s["run"], c[0]): c for c in open_calls(s["path"], now)}
+    for k in [k for k in mem if k.startswith(s["run"] + " ") and k not in calls]:
+        del mem[k]
+    out = {}
+    try:
+        f = read(s) if calls else {}
+    except Exception as e:  # noqa: BLE001  the wait stays in the quiet record, with the cause
+        return {c[0]: {"ticks": None, "silent": None, "why": "%s: %s" % (type(e).__name__, e)} for c in calls.values()}
+    for k, (cid, began, _cmd, _limit) in calls.items():
+        m = mem.setdefault(k, {"games": {}, "files": f["files"], "sign": max([began] + [t for _, t in f["files"].values()])})
+        moved = [t for p, (n, t) in f["files"].items() if m["files"].get(p) != [n, t]]
+        for g, now_ in f["tally"].items():
+            if not now_ or now_[3] < began:
+                continue
+            _, to, ticks, wrote = now_
+            start = to - ticks                       # the same number for the whole of one stretch
+            was = m["games"].get(g)
+            if not was:                              # what of this stretch came before the command is not known: count from here
+                was = m["games"][g] = {"start": start, "ticks": ticks, "base": ticks, "longest": 0}
+            elif was["start"] != start or ticks < was["ticks"]:
+                was.update(start=start, base=0)
+            was.update(ticks=ticks, longest=max(was["longest"], ticks - was["base"]))
+            moved.append(wrote)
+        m["sign"], m["files"] = min(now, max([m["sign"]] + moved)), f["files"]
+        out[cid] = {"ticks": max((g["longest"] for g in m["games"].values()), default=None),
+                    "silent": now - m["sign"] if f["output"] else None, "why": None}
+    return out
+
+
+def wait_cases(s, now, ended, seen=None):
+    """The cases of one live run `s` {run, kind, path, holds}. `ended`: {key: same} of the sleeps ended before.
+    `seen`: follow()'s answer, what each open command did; without it the game time of a wait reads as not read."""
+    LW, out, sits = long_wait(), [], []
+    for cid, t, cmd, limit in open_calls(s["path"], now):
         if now - t < LW.BLIND_SLEEP_S or LW.LOCK_WAIT.search(cmd):
             continue
         if LW.sleeps(cmd) < LW.BLIND_SLEEP_S:
-            sits = "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])      # cut-ok: a display; the end says what it waits for
+            sits.append((cid, t, limit, "for %d min now in `%s`" % ((now - t) // 60, " ".join(cmd.split())[-160:])))      # cut-ok: a display; the end says what it waits for
             continue
         same = "%s %s" % (s["run"], hashlib.sha1(cmd.encode()).hexdigest()[:8])
         c = {"run": s["run"], "since": t + LW.BLIND_SLEEP_S, "began": t, "cmd": cmd, "same": same, "act": "TOLD"}
@@ -141,10 +226,29 @@ def wait_cases(s, now, ended):
         out.append(c)
     w = waited(s, now) if s["holds"] and sits else None
     if w and w["seconds"] > LW.HOUR_S / 2 and not w["lock"] and not w["on"].startswith("nothing"):      # "nothing": its turn had ended
-        out.append({"kind": "WAIT", "run": s["run"], "key": "WAIT %s %s" % (s["run"], os.path.basename(s["path"])[:-6]),
-                    "since": now, "act": "TOLD", "text": "%s holds a game and waited %d of its last 60 min on its own work, "
-                    "%s. If it lets game days pass, tell it to project from a short measurement" % (s["run"], w["seconds"] // 60, sits)})
+        found = [wait_case(s, now, w, (seen or {}).get(x[0]) or {}, *x) for x in sits]
+        out.append(next((c for c in found if c["act"] == "TOLD"), found[-1]))
     return out
+
+
+def wait_case(s, now, w, did, cid, began, limit, where):
+    """One long command of a run that holds a game: told when game days pass or when it hangs, else a line of the quiet record."""
+    session = "%s %s" % (s["run"], os.path.basename(s["path"])[:-6])
+    c = {"run": s["run"], "since": now, "act": "TOLD"}
+    ticks, silent = did.get("ticks"), did.get("silent")
+    days = None if ticks is None else ticks / long_wait().DAY
+    if days is not None and days > 1:
+        return dict(c, kind="GAME DAYS", key="GAME DAYS " + session, text="%s holds a game and let %.1f game days pass in one "
+                    "stretch of one command, %s. If a short measurement gives the result, tell it to project" % (s["run"], days, where))
+    if silent is not None and silent >= HANG_S and not (limit and now < began + limit <= now + TICK_S):
+        return dict(c, kind="WAIT HANGS", key="WAIT HANGS %s %s" % (s["run"], cid), text="%s holds a game, and its command shows no sign "
+                    "of work: its output, the game's log and the count of game steps have not changed for %d min, and the run has not "
+                    "acted, %s" % (s["run"], silent // 60, where))
+    said = "its game time could not be read (no step was counted since the command began)" if days is None else "%.1f game days in its longest stretch" % days
+    said += ", its output could not be read" if silent is None else ", last sign of work %d min ago" % (silent // 60)
+    said += " (%s)" % did["why"] if did.get("why") else ""
+    return dict(c, kind="WAIT", act="NOTED", key="WAIT " + session, note=said, text="%s holds a game and waited %d of its last 60 min on its own "
+                "work, %s: %s" % (s["run"], w["seconds"] // 60, where, said))
 
 
 def table():
@@ -227,7 +331,7 @@ def end_sleep(s, c, now, procs=table):
 
 
 def held_games(runner=subprocess.run):
-    """The holders of this machine's games: [{purpose, role_unit}]."""
+    """The holders of this machine's games: [{game, purpose, role_unit}]."""
     d = json.loads(run_cmd([sys.executable, os.path.join(HERE, "game_lock.py"), "query", "all", "--json"], runner))
     return [g for g in d["games"] + d.get("headless", []) if g.get("state") == "HELD"]
 
@@ -249,8 +353,9 @@ def sessions(now, runner=subprocess.run):
             blind.append("%s: %s" % (os.path.basename(folder), e))
             continue
         mine = re.compile(re.escape(label) + r"(?!\w)")
+        games = [g["game"] for g in held if mine.match(str(g.get("purpose")))]
         out.append({"run": os.path.basename(folder), "kind": "HanSolo", "path": paths[-1], "folder": folder,
-                    "roots": {pid} - {None}, "holds": any(mine.match(str(g.get("purpose"))) for g in held)})
+                    "roots": {pid} - {None}, "holds": bool(games), "games": games})
     import detached_helper as DH
     import run_alive as RA
     units = run_cmd(["systemctl", "--user", "list-units", "--plain", "--no-legend", "--state=active,activating", "rm-detached-*.service"], runner)
@@ -258,8 +363,9 @@ def sessions(now, runner=subprocess.run):
         try:
             rec, pids = DH.read_record(unit), RA.cgroup_pids(unit, runner)
             if rec and pids:
+                games = [g["game"] for g in held if g.get("role_unit") == unit]
                 out.append({"run": unit, "kind": "detached", "path": str(RA.transcript(rec)), "folder": None,
-                            "roots": set(pids), "holds": any(g.get("role_unit") == unit for g in held)})
+                            "roots": set(pids), "holds": bool(games), "games": games})
         except Exception as e:  # noqa: BLE001  one unreadable run never hides the others
             blind.append("%s: %s" % (unit, e))
     return out, blind
@@ -272,11 +378,12 @@ def runs_here(now, act=False, runner=subprocess.run):
     with open(path + ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         kept = [c for c in read_json(path, []) if now - c["since"] < 86400]
-        found, blind = [], []
+        found, mem_path = [], os.path.join(LOCAL, "waits.json")
         live, blind = sessions(now, runner)
+        mem = {k: m for k, m in read_json(mem_path, {}).items() if any(k.startswith(s["run"] + " ") for s in live if s["holds"])}
         for s in live:
             try:
-                for c in wait_cases(s, now, {k["key"]: k["same"] for k in kept}):
+                for c in wait_cases(s, now, {k["key"]: k["same"] for k in kept}, follow(s, now, mem) if s["holds"] else None):
                     if act and c["kind"] == "SLEEP":
                         c = end_sleep(s, c, now)
                         if c is None:
@@ -288,6 +395,8 @@ def runs_here(now, act=False, runner=subprocess.run):
                     found.append(c)
             except Exception as e:  # noqa: BLE001  one unreadable run never hides the others
                 blind.append("%s: %s: %s" % (s["run"], type(e).__name__, e))
+        if act:
+            write_json(mem_path, mem)
     if blind:
         found.append({"kind": "BLIND", "run": "-", "key": "", "text": "; ".join(blind), "since": now, "act": "TOLD"})
     return found + kept
@@ -579,6 +688,7 @@ def page(root):
     yes = sum(h["router"] == "yes" for h in hands)
     ln = ["# Job watcher: its cases", "",
           "%d cases. ENDED: the watcher ended a sleep. STARTED: it started a stopped service. TOLD: it told the Conductor. "
+          "NOTED: a wait that is right as it is, or that could not be measured; nobody was woken. "
           "\"Right?\" stays empty until somebody has judged the case." % len(rows), "",
           "| time (Pacific) | run or queue | kind | done | what | right? |", "|---|---|---|---|---|---|"]
     ln += ["| %s | %s | %s | %s | %s | %s |" % tuple(cell(x) for x in (
@@ -644,7 +754,8 @@ def tick(now, fx, root=ROOT, dry=False):
             for old in cases(root):
                 if old["kind"] == "SLEEP" and old.get("same") == c["same"]:
                     add_row(book, {"key": old["key"], "right": "no: the run started the same sleep again", "at": now})
-    reading = {"at": now, "off": None, "blind": blind, "open": [c["key"] for c in found], "new": [c["key"] for c in new]}
+    reading = {"at": now, "off": None, "blind": blind, "open": [c["key"] for c in found], "new": [c["key"] for c in new],
+               "quiet": {c["run"]: c["note"] for c in found if c["act"] == "NOTED"}}      # wake_screen.py shows them
     if dry:
         return dict(reading, text=[c["text"] for c in new])
     try:

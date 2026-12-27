@@ -292,6 +292,18 @@ def t_solo_reads_the_runs_needs():
     check("COULD NOT LOOK" in tick(text="{half"), "solo: a tick file that does not read is COULD NOT LOOK")
     check("COULD NOT LOOK" in tick(text="{}"), "solo: a tick record without its line is COULD NOT LOOK")
     tick(line="next step: nothing due in 3 mods")
+    WS.JOB_WATCH = os.path.join(root, "reading.json")
+    def watch(text):
+        with open(WS.JOB_WATCH, "w") as fh:
+            fh.write(text)
+        return [x for x in WS._solo(root, now).splitlines() if x.startswith("quiet waits")]
+    quiet = {"Sleeper-20261225T073953Z": "0.4 game days in its longest stretch, last sign of work 2 min ago"}
+    check(watch(json.dumps({"at": now - 60, "quiet": quiet})) == ["quiet waits on a held game 1: Sleeper (%s)" % list(quiet.values())[0]],
+          "solo: a wait that the job watcher told nobody is shown with its game days")
+    check(watch(json.dumps({"at": now - 7200, "quiet": quiet})) == [], "solo: an old look of the job watcher shows no wait")
+    check(watch(json.dumps({"at": now - 60, "off": "x"})) == [], "solo: a job watcher that is off shows no wait")
+    check("COULD NOT LOOK" in "".join(watch("{half")), "solo: a damaged look of the job watcher is COULD NOT LOOK")
+    os.remove(WS.JOB_WATCH)
     out = WS._solo(root, now)
     lines = out.splitlines()[1:]
     check(lines[0] == "running 1: Live", "solo: a run that wrote just now is running, named without its stamp (%r)"

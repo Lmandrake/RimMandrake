@@ -21,7 +21,7 @@ def fake_long_wait():
     """The names of ~/hansolo/harness/long_wait.py that the watcher uses, small enough to read here."""
     import re
     m = types.ModuleType("long_wait")
-    m.BLIND_SLEEP_S, m.HOUR_S = 600, 3600
+    m.BLIND_SLEEP_S, m.HOUR_S, m.DAY = 600, 3600, 60000
     m.LOCK_WAIT = re.compile(r"wait_lock\.sh|CLAIMED")
     m.sleeps = lambda c: 0 if "while" in c or "&\n" in c else sum(float(x) for x in re.findall(r"\bsleep (\d+)", c))
     m.said = {"seconds": 0, "on": "", "lock": False, "tag": "t_s001"}
@@ -49,12 +49,12 @@ def read(*parts):
 
 
 def transcript(folder, calls, name="t_s001.jsonl"):
-    """calls: (start, end or None, command)."""
+    """calls: (start, end or None, command[, the call's own limit in seconds])."""
     p = os.path.join(folder, name)
     rows = []
-    for i, (a, b, cmd) in enumerate(calls):
+    for i, (a, b, cmd, *limit) in enumerate(calls):
         rows.append((a, {"type": "assistant", "message": {"content": [
-            {"type": "tool_use", "name": "Bash", "id": "c%d" % i, "input": {"command": cmd}}]}}))
+            {"type": "tool_use", "name": "Bash", "id": "c%d" % i, "input": dict({"command": cmd}, **({"timeout": limit[0] * 1000} if limit else {}))}]}}))
         if b:
             rows.append((b, {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "c%d" % i}]}}))
     with open(p, "w") as fh:
@@ -151,6 +151,128 @@ def t_a_wait_on_a_held_game_is_named_once(self):
     self.assertEqual(self.kinds(sits), [])
     LW.said.update(seconds=1800, on="until grep")
     self.assertEqual(self.kinds(sits), [])
+
+
+def watch_a_wait(self, row, ended=True):
+    """Every look of the watcher at one long command, as job_watch_cases.json holds it. -> [(time, case)]."""
+    LW.said = {"seconds": row["waited_min"] * 60, "on": "x", "lock": False, "tag": "t_s001"}
+    mem, out = {}, []
+    path = transcript(self.d, [(row["began"], row["ended"] if ended else None, row["cmd"], row["limit_s"])])
+    s = {"run": row["run"], "kind": "HanSolo", "path": path, "holds": True, "games": ["j"], "folder": None, "roots": set()}
+    for t, frm, to, ticks, wrote, sign in row["looks"]:
+        facts = {"tally": {"j": [frm, to, ticks, wrote]}, "files": {"out": [sign % 1000, sign]}, "output": True}
+        out += [(t, c) for c in W.wait_cases(s, t, {}, W.follow(s, t, mem, lambda s: facts))]
+    return out
+
+
+def recorded(run):
+    with open(os.path.join(HERE, "acceptance", "job_watch_cases.json")) as fh:
+        return next(r for r in json.load(fh)["waits"] if r["run"].startswith(run + "-"))
+
+
+def t_the_five_waits_of_december_26_replay(self):
+    for run, calls in (("IgnitionReview003", ["GAME DAYS"]), ("Ignition", []), ("SharedBiomeEngineReview002", []),
+                       ("ExpertOffersReview007", []), ("SmallThings", [])):
+        row = recorded(run)
+        got = watch_a_wait(self, row)
+        self.assertEqual([c["kind"] for _, c in got if c["act"] == "TOLD"], calls, run)
+        self.assertTrue(got, run + ": each wait is in the quiet record or told")
+        self.assertEqual({c["kind"] for _, c in got if c["act"] != "TOLD"} - {"WAIT"}, set(), run)
+        if calls:
+            t, c = next(x for x in got if x[1]["act"] == "TOLD")
+            self.assertEqual(t, row["told"], "at the look that told it then")
+            self.assertIn("1.7 game days", c["text"])
+
+
+def t_a_wait_that_hangs_is_told_once(self):
+    row = dict(recorded("SmallThings"), limit_s=3600)
+    last = row["looks"][-1]
+    row["looks"] = row["looks"] + [[last[0] + 300 * i] + last[1:] for i in range(1, 4)]
+    got = watch_a_wait(self, row, ended=False)
+    told = [(t, c) for t, c in got if c["act"] == "TOLD"]
+    self.assertEqual({(c["kind"], c["key"]) for _, c in told}, {("WAIT HANGS", "WAIT HANGS %s c0" % row["run"])}, "one key: one line")
+    self.assertEqual(told[0][0], last[0] + 300, "the first look after 15 minutes with no sign")
+    self.assertIn("changed for 19 min", told[0][1]["text"])
+    self.assertEqual([c for _, c in watch_a_wait(self, dict(row, looks=row["looks"][:4], limit_s=1300), ended=False) if c["act"] == "TOLD"], [],
+                     "its own limit gives the command back to the run before the next look")
+    steps = [[t, a, b + i, n + i, t - 1, sign] for i, (t, a, b, n, _, sign) in enumerate(row["looks"])]
+    grows = [x[:5] + [x[0] - 60] for x in row["looks"]]
+    for looks, why in ((steps, "the game steps"), (grows, "the output or the log grows")):
+        self.assertEqual([c for _, c in watch_a_wait(self, dict(row, looks=looks), ended=False) if c["act"] == "TOLD"], [], why)
+
+
+def t_an_unread_wait_is_never_called(self):
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = self.run_of([(NOW - 3000, None, "python3 long.py", 9000)])
+    old = [0, 900000, 900000, NOW - 9000]                         # days that passed before this command began
+    for facts, says in (({"tally": {"j": None}, "files": {}, "output": False}, "game time could not be read"),
+                        ({"tally": {"j": old}, "files": {}, "output": False}, "game time could not be read"),
+                        ({"tally": {"j": old}, "files": {"log": [1, NOW - 60]}, "output": True}, "last sign of work 1 min ago")):
+        mem = {}
+        for t in (NOW - 2400, NOW):
+            now_ = dict(facts, files={p: [t, t - 60] for p in facts["files"]})
+            c, = W.wait_cases(s, t, {}, W.follow(s, t, mem, lambda s: now_))
+        self.assertEqual((c["kind"], c["act"]), ("WAIT", "NOTED"))
+        self.assertIn(says, c["text"])
+    self.assertIn("could not be read", W.wait_cases(s, NOW, {})[0]["text"], "a look with no reading at all")
+
+    def broken(s):
+        raise OSError("the drive is gone")
+    c, = W.wait_cases(s, NOW, {}, W.follow(s, NOW, {}, broken))
+    self.assertEqual(c["act"], "NOTED")
+    self.assertIn("the drive is gone", c["text"])
+
+
+def t_only_the_days_of_this_command_count(self):
+    LW.said = {"seconds": 3000, "on": "x", "lock": False, "tag": "t_s001"}
+    s = self.run_of([(NOW - 3000, None, "python3 long.py", 9000)])
+
+    def days(*ticks):
+        """The longest stretch of the command; a row is (to, ticks), one each 5 minutes, all counted in the command."""
+        mem = {}
+        for i, (to, n) in enumerate(ticks):
+            t = NOW - 2700 + 300 * i
+            seen = W.follow(s, t, mem, lambda s: {"tally": {"j": [0, to, n, t - 1]}, "files": {}, "output": True})
+        return seen["c0"]["ticks"]
+    self.assertEqual(days((300000, 300000), (340000, 340000)), 40000, "a stretch that stood at the first look counts from there")
+    self.assertEqual(days((300000, 300000), (70000, 70000)), 70000, "a stretch that began after it counts whole")
+    self.assertEqual(days((9000, 9000), (59000, 50000), (5000, 5000), (59000, 51000)), 51000, "short scenes are not added up")
+    mem = {}
+    W.follow(s, NOW, mem, lambda s: {"tally": {}, "files": {}, "output": False})
+    self.assertEqual(len(mem), 1)
+    W.follow(self.run_of([]), NOW, mem, lambda s: {})
+    self.assertEqual(mem, {}, "a command that ended is forgotten")
+
+
+def t_a_quiet_wait_wakes_nobody(self):
+    note = dict(self.case("NOTED"), note="its game time could not be read")
+    fx = self.fx(here=lambda now: [note], art=lambda: dict(ART, feeder="active"))
+    r = W.tick(NOW, fx, self.d)
+    self.assertEqual((self.told, r["quiet"]), ([], {"Mod-1": note["note"]}), "the state screen reads it here")
+    self.assertIn("NOTED", read(self.d, "cases.md"))
+    W.tick(NOW + 300, self.fx(here=lambda now: [self.case(key="GAME DAYS Mod-1")], art=lambda: dict(ART, feeder="active")), self.d)
+    self.assertEqual(len(self.told), 1, "a wait that was quiet first is still told when it turns bad")
+    self.assertEqual(json.loads(read(self.d, "reading.json"))["quiet"], {})
+
+
+def t_the_signs_of_a_live_command_are_read(self):
+    """The real reader, on a real shell: the file that the command writes, the game's log and the count of its steps."""
+    import game_instance as GI
+    root = self.stage("sleep 60 > %s/child.log; echo x" % self.d)
+    log, count = os.path.join(self.d, "Player.log"), os.path.join(self.d, "count")
+    os.makedirs(count)
+    for p, text in ((log, "x"), (os.path.join(count, "%d.json" % GI.port("j")), '{"from": 1, "to": 601, "ticks": 600}')):
+        with open(p, "w") as fh:
+            fh.write(text)
+    s = {"roots": {root.pid}, "games": ["j", "k"]}
+    f = W.facts(s, counts=count, log_of=lambda letter: log if letter == "j" else os.path.join(self.d, "none"))
+    self.assertEqual((f["tally"]["j"][:3], f["tally"]["k"]), ([1, 601, 600], None))
+    self.assertEqual(f["files"][log][0], 1)
+    self.assertIn(os.path.join(self.d, "child.log"), f["files"])
+    self.assertIn(os.path.join(self.d, "out"), f["files"])
+    self.assertFalse(f["output"], "the log of one held game could not be read, so silence proves nothing")
+    self.assertTrue(W.facts(dict(s, games=["j"]), counts=count, log_of=lambda letter: log)["output"])
+    self.assertFalse(W.facts(dict(s, games=["j"], roots={1 << 30}), counts=count, log_of=lambda letter: log)["output"], "no shell of the run was found")
 
 
 def t_a_long_sleep_ends_and_the_run_lives(self):
@@ -601,6 +723,12 @@ def main():
               t_a_wait_for_another_jobs_game_passes,
               t_the_same_sleep_again_is_told_not_ended,
               t_a_wait_on_a_held_game_is_named_once,
+              t_the_five_waits_of_december_26_replay,
+              t_a_wait_that_hangs_is_told_once,
+              t_an_unread_wait_is_never_called,
+              t_only_the_days_of_this_command_count,
+              t_a_quiet_wait_wakes_nobody,
+              t_the_signs_of_a_live_command_are_read,
               t_a_long_sleep_ends_and_the_run_lives,
               t_each_long_sleep_of_one_command_ends,
               t_an_unsure_sleep_is_never_ended,

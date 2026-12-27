@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/job_watch.py`.
 Tests: `src/RimMandrake/rimflow/selftest_job_watch.py`. Replay of the week: `src/RimMandrake/rimflow/acceptance/job_watch_replay.py`.
-Line: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`. Version 1.0.0.
+Line: `RIMMANDRAKE_JOB_WATCHER_SEES_LONG_WAITS_EMPTY_QUEUES_IDLE`. Version 1.1.0.
 
 One small program, `rm-job-watch.timer` on Archmagi, every 5 minutes, no model call. It looks at Archmagi itself and runs its
 own `runs` verb on Guardian over ssh, so there is one switch, one record and one Conductor log. It repairs two things and
@@ -25,7 +25,9 @@ and queue records. Only the end of a sleep and the start of a service need a liv
 |---|---|---|
 | SLEEP | one command has sat for 10 minutes and its own text sleeps for 10 minutes or more outside a loop; it does not wait for a game that another job holds | ends the sleep; the run lives on |
 | SLEEP AGAIN | the run starts the same sleep again after the watcher ended it | leaves it, tells once |
-| WAIT | a run that holds a game has waited more than half of its last hour on its own work (`long_wait.py`'s line), and now sits in one command for 10 minutes or more | tells once per session of the run |
+| WAIT | a run that holds a game has waited more than half of its last hour on its own work (`long_wait.py`'s line), and now sits in one command for 10 minutes or more | writes one quiet row per session (NOTED), with the game days and the last sign of work, and wakes nobody; the state screen (`wake_screen.py`) shows the running ones |
+| GAME DAYS | a WAIT, and one stretch of the game's clock in that command is longer than one game day | tells once per session of the run |
+| WAIT HANGS | a WAIT, and for 15 minutes the command's output, the game's log and the count of game steps have not changed | tells once per command, unless the command's own limit ends it before the next look |
 | ART QUEUE EMPTY | nothing waits or draws, and the feeder timer does not run, for 10 minutes | tells once per empty time |
 | ART QUEUE STOPPED | pictures wait and the drawing service has been off for 10 minutes | starts it, unless a switch or a hold covers it |
 | GUARDIAN DRAWS NOTHING | pictures wait and Guardian's drawing service `rm-art-away` has been off for 10 minutes; or it runs, and Archmagi has drawn 60 pictures alone | starts it; the second is told |
@@ -47,8 +49,20 @@ and queue records. Only the end of a sleep and the start of a service need a liv
   that runs below `game_lock.py run` holds a game for its run, so it is never ended. When the sleep's whole length has passed, the
   command's next part works, and that is no case.
 - **a_wait_for_another_jobs_game_passes.** A wait that `long_wait.LOCK_WAIT` marks is no case.
-- **a_wait_on_a_held_game_is_named_once.** One line per session, however long it goes on. A run whose turn has
+- **a_wait_on_a_held_game_is_named_once.** One row per session, however long it goes on. A run whose turn has
   ended while its script works in the game is no case: that is how a scripted check should be waited for.
+- **the_five_waits_of_december_26_replay.** Of the five WAIT lines that the Conductor read on 2026-12-26, only the one that let
+  game days pass calls. The others are quiet rows.
+- **only_the_days_of_this_command_count.** The game time is `long_wait.py`'s own count of the steps of the game (one file per bridge
+  port). A stretch is one run of the clock with no load and no set clock between; the longest one counts, so short scenes in a row
+  are not added up. What passed before the watcher first saw the command is left out, so the number is at least what passed.
+- **an_unread_wait_is_never_called.** No step counted since the command began, or an output or a log that was not found: the quiet
+  row says that it could not be read. The watcher never guesses that days pass or that a command hangs.
+- **a_wait_that_hangs_is_told_once.** A command that is silent but steps the game does not hang (one of the five printed nothing for
+  18 minutes). A run that ends its own command has acted, and there is no case.
+- **a_quiet_wait_wakes_nobody.** A wait that was quiet first is still told when it turns into one of the two bad kinds.
+- **the_signs_of_a_live_command_are_read.** The output is each file that a command of the run holds open for writing, a script in the
+  background included.
 - **an_empty_art_queue_names_its_stopped_feeder.** The line says since when, and when the feeder comes back.
 - **a_dead_art_daemon_starts_again.** Never while `./pipe` or a recorded hold stops it.
 - **a_dead_away_service_starts_again.** On Guardian, over ssh, never under a `./pipe` stop. A Guardian that does not answer hides
@@ -72,15 +86,18 @@ NEVER: stop, restart or move a run; start a job; touch a game; change an account
 ## LIMITS
 
 Each number ends no run. 10 minutes for a sleep is `long_wait.BLIND_SLEEP_S`. A sleep below it is never cut, so a run can
-always wait in shorter steps. 3 hours for a claim: a fix pass by hand takes one to three hours, and a shorter line would name work that goes on.
+always wait in shorter steps. One game day in one command is the Conductor's line of 2026-12-26: the right waits of that day stayed below it. 15 minutes
+for a hang: a shorter silence is a load or a build. 3 hours for a claim: a fix pass by hand takes one to three hours, and a shorter line would name work that goes on.
 
 ## LEFT OUT
 
 - A general paused timer: `timers_guard.py` already alarms when a timer is off and nothing will start it again. Its
   `pause --why` keeps the reason as words for a person; no program can know from the words that the reason is over, so the
   art queue's line shows them. `hold --until` ends by itself.
-- A loop that waits on its run's own script is told (WAIT), never ended: a script that checks the game looks the same from outside
-  as one that lets game years pass. `long_wait.py` refuses the second kind at its start.
+- A loop that waits on its run's own script is never ended, only told or noted.
+- Whether a short measurement would give the result: no program can know it from the records. The GAME DAYS line asks it.
+- A game that runs unpaused with no step call, and the bridge client of a detached run, are not counted by `long_wait.py`: their
+  game time reads as could not be read.
 - Runs of the test lane and of Codex: `run_alive.py` looks at them.
 
 ## REPLAY
@@ -107,6 +124,9 @@ Ten cases were taken by a seeded random draw, five SLEEP and five WAIT, and read
   The two right ones sat for 30 and 38 minutes: a street watched hour by hour until its script's own time limit, and the same
   walk repeated ten times with one result.
 
-So WAIT is the weak kind: 48 lines a week, and about half of them may be needless (a sample of five, so a rough share).
+Version 1.1.0 answers this sample: such a wait is a quiet row now, and only GAME DAYS and WAIT HANGS call. The week was not replayed
+with them, because no history of the count of game steps is kept.
+
+So WAIT was the weak kind: 48 lines a week, and about half of them may be needless (a sample of five, so a rough share).
 It only tells; it ends nothing. In the sample, a line of 30 minutes in one command separates right from false. Five
 cases are too few to move the line; the live record decides it.

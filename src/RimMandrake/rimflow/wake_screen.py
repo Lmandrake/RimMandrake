@@ -93,6 +93,7 @@ SOLO_RECENT_S = 86400      # DONE and STOP older than this are history, not news
 # budget: danger=a run named as waiting after it went back to work; ends no work: HanSolo writes the mark every 10 minutes and it
 # budget: reaches this machine with the next sync, so a mark older than this was not renewed
 SOLO_MARK_S = 1800
+JOB_WATCH = "/mnt/d/ClaudeWork/rimmandrake/job_watch/reading.json"      # the last look of job_watch.py (rm-job-watch.timer, Archmagi)
 
 
 def _next_step(root, now):
@@ -108,6 +109,21 @@ def _next_step(root, now):
         return "next step: NO TICK on this machine yet (python3 ~/hansolo/harness/next_step.py look)"
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         return "next step: COULD NOT LOOK (%s: %s)" % (path, e.__class__.__name__)
+
+
+def _quiet_waits(now, path=None):
+    """-> [line] of the long waits that job_watch.py measured at its last look and told nobody: game days passed, last sign of
+    work, or that the game time could not be read. No reading, or an old one: no line (its own alarm says that it stands still)."""
+    try:
+        with open(path or JOB_WATCH, encoding="utf-8") as fh:
+            r = json.load(fh)
+        quiet = r.get("quiet") if now - r["at"] < SOLO_MARK_S else None
+        return ["quiet waits on a held game %d: %s" % (len(quiet), ", ".join("%s (%s)" % (re.sub(r"-\d{8}T\d{6}Z$", "", n), t)
+                                                                             for n, t in sorted(quiet.items())))] if quiet else []
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return ["quiet waits on a held game: COULD NOT LOOK (%s)" % type(e).__name__]
 
 
 def _solo(root=None, now=None):
@@ -134,7 +150,7 @@ def _solo(root=None, now=None):
             ("walk", "walk requests waiting (WALKS_READY.md)"), ("questions", "questions for him (outbox)"),
             ("stop", "STOP set in the last day"))
     return "\n".join([_next_step(root, now)] + ["%s %d: %s" % (label, len(rows[k]), ", ".join(map(short, rows[k])))
-                                               for k, label in said if rows[k]] + unread)
+                                               for k, label in said if rows[k]] + _quiet_waits(now) + unread)
 
 
 def _solo_waits(d, now):
