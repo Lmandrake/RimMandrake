@@ -366,13 +366,31 @@ def minimal_ids(path=MINIMAL):
         return None
 
 
-def profile(package_ids, flags=None):
-    """The profile part of a manifest: the composed list, the runtime hash of each repo mod in it, the run flags."""
+def source_dependencies(mod_dir):
+    """-> {packageId: mod folder} of the repo mods that `mod_dir`'s About.xml depends on, transitively, under their own ids.
+    A folded dependency (a kit inside RimMandrake.Biomes) is not in the composed list under its own id, and the composed
+    mod has no folder of its own, so only this still sees that dependency's code change."""
+    import runner as R
+    repo, out, todo = repo_mods(), {}, [mod_dir]
+    while todo:
+        d = todo.pop()
+        if not os.path.isfile(os.path.join(d, "About", "About.xml")):
+            continue
+        for pid in R.mod_dependency_ids(d):
+            if pid in repo and pid not in out and os.path.abspath(repo[pid]) != os.path.abspath(mod_dir):
+                out[pid] = repo[pid]
+                todo.append(repo[pid])
+    return out
+
+
+def profile(package_ids, flags=None, sources=()):
+    """The profile part of a manifest: the composed list, the runtime hash of each repo mod in it and of each id of
+    SOURCES (source_dependencies), the run flags."""
     st = _status()
     ids = minimal_ids()
     unresolved = [] if ids is not None else ["MINIMAL list unreadable"]
     composed = [str(p).lower() for p in package_ids or ()]
-    allids = list(ids or []) + [p for p in composed if p not in (ids or [])]
+    allids = list(dict.fromkeys(list(ids or []) + composed + list(sources)))
     repo = repo_mods()
     hashes = {}
     for pid in allids:
@@ -591,7 +609,12 @@ class Gate(object):
         except (OSError, ValueError) as ex:          # ValueError: a mangled UNC path; a gate never kills a run
             self.runtime = None
             self.common_unresolved.append("runtime: %s" % ex)
-        self.profile, unres = profile(package_ids, flags)
+        try:
+            sources = source_dependencies(mod_dir)
+        except (OSError, ValueError) as ex:
+            sources = {}
+            self.common_unresolved.append("dependencies: %s" % ex)
+        self.profile, unres = profile(package_ids, flags, sources)
         self.profile_whole = not unres      # a dependency with no hash: no code version can stand on this profile
         self.common_unresolved += unres
         files = self.harness_files = set()

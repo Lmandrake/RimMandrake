@@ -44,8 +44,9 @@ def mod_reads(mod_dir, suite):
             if d in ours:
                 continue
             ours.add(d)
-            ids = gate.package_ids_for(os.path.basename(d)) if len(ours) == 1 else (
-                runner.mod_dependency_ids(d) if os.path.isfile(os.path.join(d, "About", "About.xml")) else [])
+            ids = runner.mod_dependency_ids(d) if os.path.isfile(os.path.join(d, "About", "About.xml")) else []
+            if len(ours) == 1:      # a folded dependency has another id in the composed list: both lists are read
+                ids = ids + gate.package_ids_for(os.path.basename(d))
             todo.extend(os.path.abspath(repo[i]) for i in ids if i in repo)
             for proj in glob.glob(os.path.join(d, "**", "*.csproj"), recursive=True):
                 with open(proj, encoding="utf-8-sig", errors="replace") as f:

@@ -222,8 +222,23 @@ def t_gate_hashes_the_list_that_the_run_composes():
         len(differ), differ[:5]))
 
 
+def t_a_folded_dependency_still_moves_the_version():
+    """A kit that a mod depends on is hashed under its own id although the composed list names only its composed mod."""
+    import gate as G
+    d = R.find_mod_dir("LeaningScrub")
+    kits = {"mandrake.rm.environmentalhazards", "mandrake.rm.creaturebehaviors"}
+
+    class Suite(object):
+        chains, chain_inputs = [], {}
+    listed = G.package_ids_for("LeaningScrub")
+    hashed = G.Gate(Suite(), "LeaningScrub", d, listed, {}, environ={}, index=[]).profile["repo_runtime"]
+    check(not kits & set(listed) and kits <= set(hashed),
+          "LeaningScrub's version hashes its folded kits %s: hashed %s" % (sorted(kits), sorted(hashed)))
+
+
 def main():
     t_gate_hashes_the_list_that_the_run_composes()
+    t_a_folded_dependency_still_moves_the_version()
     t_folded_deps_mapped_to_composed_target()
     t_standalone_mod_depending_on_folded_mod_composes_target()
     t_compose_test_list_drops_folded_members_beside_target()
