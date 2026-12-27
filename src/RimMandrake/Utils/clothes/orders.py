@@ -104,7 +104,7 @@ def file(slugs, v, priority):
                          oversize_reason="one sheet holds six pictures"))
     f = WORK / "guides" / f"rows_{rows[0]['id']}_{len(rows)}.json"
     f.write_text(json.dumps(rows))
-    r = subprocess.run([sys.executable, str(HERE.parent / "artpipe" / "fill_queue.py"), "--input", str(f)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(HERE.parent / "artpipe" / "fill_queue.py"), "--input", str(f)], capture_output=True, text=True, timeout=3600)
     print((r.stdout + r.stderr)[-1500:]); return r.returncode
 
 
