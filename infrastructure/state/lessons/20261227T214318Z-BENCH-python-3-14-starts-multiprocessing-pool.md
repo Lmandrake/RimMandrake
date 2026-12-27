@@ -1,0 +1,1 @@
+Python 3.14 starts multiprocessing.Pool workers with forkserver, so a worker does not see module globals set after import (a film batch wrote 261-byte files). A pool whose workers read such globals uses multiprocessing.get_context('fork').Pool.
