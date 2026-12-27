@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1798336916.9636075,
+ "last_act_at": 1798338705.1977682,
  "mod_switches": {
   "ColdStorage": {
    "act": "ct_001172",
@@ -98,10 +98,10 @@
   }
  },
  "owner_holds": {},
- "rev": 1378,
+ "rev": 1380,
  "schema": 1,
- "sent_at": 1798337649.199342,
- "sent_at_utc": "2026-12-27T02:14:09Z",
+ "sent_at": 1798339449.961541,
+ "sent_at_utc": "2026-12-27T02:44:09Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -1181,6 +1181,28 @@
    "scope": "family:walk_look",
    "until": 1829203200.0,
    "why": "his order 2026-12-19 9:37 AM PST (S20261219T173751Z-29d1): HanSolo replaces the Maturation Pipeline for now; machinery stays in place, unrun"
+  },
+  {
+   "act": "ct_001379",
+   "at_pacific": "2026-12-26 06:31:40 PM PST",
+   "date": "2026-12-27",
+   "extra": "{\"temporary_stop\": {\"what\": \"new holds on ArchBig by runs\", \"why\": \"the user's walk\", \"expected_end\": \"his walks of this evening end\", \"expected_end_at\": null, \"ages_out_at\": 1798360300.5580862, \"started_at\": 1798338700.5580862, \"stated_by\": \"user\", \"owner_words\": \"If there are things needing walking, let's walk! I'm at keyboard.\", \"targets\": [\"game:a\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "If there are things needing walking, let's walk! I'm at keyboard.",
+   "scope": "game:a",
+   "until": 1798360300.5580862,
+   "why": "the user's walk"
+  },
+  {
+   "act": "ct_001380",
+   "at_pacific": "2026-12-26 06:31:45 PM PST",
+   "date": "2026-12-27",
+   "extra": "{\"temporary_stop\": {\"what\": \"new holds on ArchSmall by runs\", \"why\": \"the user's walk\", \"expected_end\": \"his walks of this evening end\", \"expected_end_at\": null, \"ages_out_at\": 1798360305.1977682, \"started_at\": 1798338705.1977682, \"stated_by\": \"user\", \"owner_words\": \"If there are things needing walking, let's walk! I'm at keyboard.\", \"targets\": [\"game:b\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "If there are things needing walking, let's walk! I'm at keyboard.",
+   "scope": "game:b",
+   "until": 1798360305.1977682,
+   "why": "the user's walk"
   },
   {
    "act": "ct_001172",
