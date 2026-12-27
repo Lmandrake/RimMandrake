@@ -42,7 +42,7 @@ def line_width(L, inside, dist):
     return float(np.percentile(near[ring & (L <= top)], 75)), top
 
 
-def unline(im, size=512, groove=.6, form=0., mask=None):
+def unline(im, size=512, groove=.35, form=0., mask=None):
     """(picture, line width) or, with a mask, (picture, line width, mask). `groove`: how dark a drawn inner line stays, as a soft fold.
     `form`: how much round shade the flat drawing gets, darker to the lower right and at the edge. The program of the mod uses .3."""
     a = upscale(im, size)

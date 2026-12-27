@@ -117,7 +117,14 @@ def film(wearfile, tools, out, passes):
                 group, z = (ids[5:7], 24) if kid else (ids[:5], 10)
             t = mine("ClothesStage", "Dress", ",".join(group) + "|" + rows[s]["wear"])
             if t.strip() != "dressed;": say(s, t)
-            if paint != "own": time.sleep(.5 if paint == "painted" and rows[s]["set"] != "other" else 2.5)      # the program works on a second thread
+            if paint != "own": time.sleep(.5)
+            if paint == "program" or rows[s]["set"] == "other":      # the program works on a second thread, for some seconds on a busy machine
+                face("Noon", f"27|{z}|11.25"); face("Go"); time.sleep(1)      # it starts on a garment when the camera sees it
+                for _ in range(120):
+                    if mine("Wardrobe", "Looks", "no garment").startswith("0 in work"): break
+                    time.sleep(.5)
+                else: say(s, "the program still works after 60 s: the pictures show a garment as drawn")
+                time.sleep(.5)
             views = [("play", 27, 11.25), ("near0", 18, 4.6), ("near1", 34, 4.6)] if len(group) == 5 else [("near0", 18, 4.6)]
             if close: views = [("play", 27, 11.25)] + [(f"close{i}", 14 + 8 * i, 2.1) for i in range(len(group))]
             for tag, x, size in views:

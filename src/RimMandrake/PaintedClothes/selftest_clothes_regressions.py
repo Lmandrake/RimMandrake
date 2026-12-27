@@ -125,6 +125,18 @@ class ClothesRegressions(unittest.TestCase):
         low = fit.lower(cloth, 30)[..., 3]
         self.assertEqual((low[215, 250], low[245, 250] > 200, low[399, 250] > 200), (0, True, True))
 
+    def test_no_half_clear_patch_stays_inside_the_cloth(self):
+        import numpy as np
+        import fit
+        body = np.zeros((512, 512), bool)
+        body[100:400, 150:360] = True
+        cloth = np.zeros((512, 512, 4), np.uint8)
+        cloth[100:400, 150:360] = 255
+        cloth[200:240, 200:240, 3] = 130
+        cloth[100:400, 359, 3] = 130
+        alpha = np.asarray(fit.solid(Image.fromarray(cloth, "RGBA"), body))[..., 3]
+        self.assertEqual((alpha[220, 220], alpha[300, 359], alpha[50, 50]), (255, 130, 0))
+
     def test_plain_kids_pass_dresses_children(self):
         calls = []
         def sc(cls, method, args):

@@ -8,7 +8,7 @@ namespace RimMandrake.PaintedClothes
 {
     public class PaintedClothesSettings : ModSettings
     {
-        public const float FoldDefault = .6f, RoundDefault = .3f;
+        public const float FoldDefault = .35f, RoundDefault = .3f;
 
         public static bool painted = true;                  // owner, 2026-12-26: "Paint the game's own, program for the rest"
         public static bool takeLinesOff = true;

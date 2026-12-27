@@ -241,7 +241,9 @@ def fit(slug, v, out, g=None):
             if facing == "north" and look.get("low_back"): q = lower(q, look["low_back"])
             if facing == "north" and look.get("hollow") and body in ("Fat", "Hulk"): q = hollow(q)
             im, mask = finish(q, look, facing, usual)
-            if bm is not None and not look.get("own_cut"): im, mask = rim((im, mask), bm)
+            if bm is not None:
+                im = solid(im, bm)
+                if not look.get("own_cut"): im, mask = rim((im, mask), bm)
             f = Path(out) / f"{r['path']}{'_' + body if body else ''}_{facing}.png"
             f.parent.mkdir(parents=True, exist_ok=True)
             im.save(f, optimize=True)
@@ -252,6 +254,14 @@ def fit(slug, v, out, g=None):
         if any(x for _, x in masks): (mask or Image.new("RGB", (8, 8), (255, 0, 0))).convert("RGB").save(m, optimize=True)
         elif m.exists(): m.unlink()
     return said
+
+
+def solid(im, body):
+    """No half-clear patch in the cloth: skin would show through it. The soft outer edge stays."""
+    a = np.asarray(im).copy(); half = (a[..., 3] > 24) & (a[..., 3] < 250) & N.binary_erosion(body, iterations=3)
+    patch = N.binary_dilation(N.binary_opening(half, np.ones((4, 4))), iterations=3) & half
+    a[..., 3][patch] = 255
+    return Image.fromarray(a, "RGBA")
 
 
 def rim(pics, body):

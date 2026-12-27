@@ -24,7 +24,7 @@ internal static class Program
             if (file.EndsWith(".mask.raw")) continue;
             string stem = file.Substring(0, file.Length - 4), m = stem + ".mask.raw"; Picture mask = File.Exists(m) ? Load(m) : null;
             var t = System.Diagnostics.Stopwatch.StartNew();
-            Unline.Result r = Unline.Run(Load(file), mask, .6f, .3f);
+            Unline.Result r = Unline.Run(Load(file), mask, .35f, .3f);
             Console.WriteLine(Path.GetFileName(stem) + ": line " + r.Width.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ", " + t.ElapsedMilliseconds + " ms");
             Save(stem + ".out", r.Image, r.Width);
             if (r.Mask != null) Save(stem + ".mask.out", r.Mask, r.Width);
