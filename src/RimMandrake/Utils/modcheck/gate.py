@@ -405,16 +405,10 @@ def code_version(chain, runtime, minimal, composed, repo_runtime, code, inputs, 
 
 
 def package_ids_for(mod_folder):
-    """The ids runner.run() composes onto MINIMAL for `mod_folder` (deps, own id, composed tier) -- for `preview`."""
+    """The ids runner.run() composes onto MINIMAL for `mod_folder` (for `preview` and testq's gapprobe): the runner's own
+    list, never a second copy of its rule, or a run's code version and the filler's would differ at the same code."""
     import runner as R  # noqa: E402
-    mod_dir = R.find_mod_dir(mod_folder)
-    folded = R.composed_into(mod_folder)
-    out = [d for d in R.mod_dependency_ids(mod_dir)]
-    own = folded[1] if folded else R.mod_package_id(mod_dir)
-    if own not in out:
-        out.append(own)
-    out.extend(t for t in R.closure_ids(mod_folder, folded) if t not in out)
-    return out
+    return R.composed_ids(mod_folder)
 
 
 def deployed_dll_check(mod_dir, mod_folder):

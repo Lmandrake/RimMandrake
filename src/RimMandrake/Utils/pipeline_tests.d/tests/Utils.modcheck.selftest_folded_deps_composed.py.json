@@ -3,6 +3,7 @@
   "seconds": 15,
   "inputs": [
     "src/RimMandrake/Utils/modcheck/runner.py",
+    "src/RimMandrake/Utils/modcheck/gate.py",
     "src/RimMandrake/Utils/biomes_compose.py",
     "src/RimMandrake/Biomes.compose.json",
     "src/big_mods.json",

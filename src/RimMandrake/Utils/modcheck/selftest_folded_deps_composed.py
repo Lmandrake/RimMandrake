@@ -208,7 +208,22 @@ def t_compose_test_list_drops_folded_members_beside_target():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_gate_hashes_the_list_that_the_run_composes():
+    """The gate's ids and the run's ids are one list for every mod, so the code version that testq's filler asks for
+    (gapprobe) is the one a run recorded. Seen 2026-12-25..27: 26 of 35 wired mods differed, no PASS ever settled, and
+    the filler ran LeaningScrub `edge_fixes,patches` 101 times at unchanged code."""
+    import gate as G
+    differ = []
+    for name in _all_mods():
+        run = R.test_list_ids([(name, None)], deploy=False)
+        if G.package_ids_for(name) != run:
+            differ.append(name)
+    check(not differ, "gate.package_ids_for is the list that the run composes, for every mod: %d differ %s" % (
+        len(differ), differ[:5]))
+
+
 def main():
+    t_gate_hashes_the_list_that_the_run_composes()
     t_folded_deps_mapped_to_composed_target()
     t_standalone_mod_depending_on_folded_mod_composes_target()
     t_compose_test_list_drops_folded_members_beside_target()
