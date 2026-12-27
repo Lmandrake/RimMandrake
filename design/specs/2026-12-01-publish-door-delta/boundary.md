@@ -121,8 +121,9 @@ selection replay measures which checks run and takes no reading of their wall ti
 - **refresh_runs_blind_tests_no_oftener_than_its_setting.** With `RM_REFRESH_BLIND_EVERY_S` set, the refresh lets the blind
   tests wait until that many seconds after their last run; the reading says `blind_waits`. A pipeline change that they waited
   out stays owed: the comparison starts at the tip they last ran at (`blind_sha`). Stale, missing and red tests never wait.
-  Guardian's unit sets 21600 s: a blind test makes no record that the door can use, and Archmagi's refresh runs each one
-  after every pipeline landing. Evidence: Guardian's pass of 2026-12-22 14:24 PST ran 121 tests, 112 of them blind, in 46
+  The unit of both machines sets 21600 s: a blind test makes no record that the door can use. The tip check runs the blind
+  tests that a landing selects, and the nightly runs them all. Evidence: Archmagi's 68 passes in the 72 h to 2026-12-27
+  1:30 PM PST took 111,252 processor-seconds, about 1,150 of each pass for blind tests; Guardian's pass of 2026-12-22 14:24 PST ran 121 tests, 112 of them blind, in 46
   processor-minutes and made 5 records.
 - **publish_refuses_a_known_red_on_its_cause.** The door selects a refresh red when the delta touches a path
   named by its failure, even when the hook missed that path. A comparable red refuses when the change touches

@@ -25,6 +25,11 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 Environment=RM_REFRESH_BOUNDED=1
 Environment=RM_PUBLISH_CHECK_SLOT_HELD=rm-verifier.slice
+# A blind test makes no record that the door can use. Archmagi ran all of them after each landing on the pipeline: 68
+# passes and 111,252 processor-seconds in the 72 h to 2026-12-27 1:30 PM PST; a pass with nothing stale, only its 135 blind
+# tests, took about 1,150. Each machine runs them every 6 hours, the tip check runs the ones that a landing selects, and
+# the nightly runs them all. Stale, missing and red tests never wait.
+Environment=RM_REFRESH_BLIND_EVERY_S=21600
 # The door's bypass variables in the user manager skip the door, not these tests (door_reads_refresh.main pops them too,
 # but the code here is the pointer's, which can be older than that line; as rm-tip-check.service)
 UnsetEnvironment=RM_PUBLISH_SKIP_TREE_CHECKS RM_PUBLISH_SKIP_PIPELINE_CHECKS

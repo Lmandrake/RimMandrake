@@ -68,8 +68,7 @@ TIP_WAIT_S = 610
 # budget: ~1-1.5 runnable tasks, so 3 concurrent checks fill 4 cores without CFS throttling or 8 GiB memory thrash
 VERIFIER_MAX_WORKERS = 3
 # Seconds between two runs of the blind tests on this machine; absent or 0: after every landing on the pipeline. A blind
-# test makes no record that the door can use; the machine whose refresh runs them each time is Archmagi, and Guardian's
-# unit sets 21600 (systemd/stevedesktop/rm-door-reads-refresh.service.d).
+# test makes no record that the door can use. The unit of both machines sets 21600 (systemd/rm-door-reads-refresh.service).
 BLIND_EVERY_ENV = "RM_REFRESH_BLIND_EVERY_S"
 BOUNDED_ENV = "RM_REFRESH_BOUNDED"   # "1": the unit's slice bounds this run; the load line does not stop it
 # a peer's fetch or push in the same clone won the ref update (the ops deploy is shared by many timers; rm-door-reads-

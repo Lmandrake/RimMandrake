@@ -261,6 +261,12 @@ def t_guardian_refresh_runs_blind_tests_rarely():
     check("RM_REFRESH_BLIND_EVERY_S=21600" in env, "Guardian's refresh runs the blind tests at most every 6 h", env)
 
 
+def t_archmagi_refresh_runs_blind_tests_rarely():
+    folder = OC.folder_units()
+    env = OC.effective(folder["rm-door-reads-refresh.service"]).get("Environment", [])
+    check("RM_REFRESH_BLIND_EVERY_S=21600" in env, "the refresh of every machine runs the blind tests at most every 6 h", env)
+
+
 def t_refresh_survives_a_test_oom_kill():
     name = "rm-door-reads-refresh.service"
     folder = OC.folder_units()
@@ -391,6 +397,7 @@ def main():
     t_every_tmux_run_is_bounded()
     t_guardian_keeps_memory_for_its_system()
     t_guardian_refresh_runs_blind_tests_rarely()
+    t_archmagi_refresh_runs_blind_tests_rarely()
     t_refresh_survives_a_test_oom_kill()
     t_a_sync_at_start_outlasts_its_git_guard()
     t_test_throwaway_units_are_not_judged()
