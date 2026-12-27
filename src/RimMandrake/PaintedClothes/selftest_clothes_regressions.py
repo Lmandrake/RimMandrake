@@ -22,7 +22,51 @@ import dress
 import live_looks
 
 
+def run_csharp(program, *sources):
+    """Compile one C# program with these sources of the mod and run it; returns the finished process."""
+    dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
+    env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1")
+    sdk = subprocess.check_output([dotnet, "--version"], text=True, env=env).strip()
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "Program.cs").write_text(program)
+        for name in sources:
+            shutil.copy(selftest.HERE / "Source" / name, root)
+        (root / "ClothesTest.csproj").write_text(
+            '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
+            f'<OutputType>Exe</OutputType><TargetFramework>net{sdk.split(".")[0]}.0</TargetFramework>'
+            '</PropertyGroup></Project>'
+        )
+        return subprocess.run([dotnet, "run", "--project", str(root)], capture_output=True, text=True, env=env)
+
+
 class ClothesRegressions(unittest.TestCase):
+    def test_outline_answers_are_asked_once_and_kept_per_mod(self):
+        run = run_csharp("""
+using System;
+using System.Linq;
+using RimMandrake.PaintedClothes;
+static class Test
+{
+    static void Need(bool ok, string what) { if (!ok) throw new Exception(what); }
+    static void Main()
+    {
+        string[] loaded = { "Shinzy.Apparello", "mandrake.rm.armoury", "vanillaexpanded.vapparele_steam" };
+        Need(!loaded.Any(OutlineAnswers.On), "as shipped, no mod loses its outline");
+        Need(string.Join(",", OutlineAnswers.Unasked(loaded)) == "Shinzy.Apparello,vanillaexpanded.vapparele_steam", "every new mod is in the one question, our own never");
+        OutlineAnswers.Answer(new[] { "Shinzy.Apparello" }, true);
+        Need(OutlineAnswers.On("shinzy.apparello_steam"), "the Workshop copy of a mod is the same mod");
+        Need(!OutlineAnswers.On("vanillaexpanded.vapparele"), "a mod that was not asked about stays as drawn");
+        OutlineAnswers.Answer(new[] { "vanillaexpanded.vapparele" }, false);
+        Need(!OutlineAnswers.On("vanillaexpanded.vapparele_steam") && OutlineAnswers.On("Shinzy.Apparello"), "each mod keeps its own answer");
+        Need(!OutlineAnswers.Unasked(loaded).Any(), "an answered mod is never asked about again, whatever the answer was");
+        OutlineAnswers.Answer(new[] { "Shinzy.Apparello" }, false);
+        Need(!OutlineAnswers.On("Shinzy.Apparello") && !OutlineAnswers.Unasked(loaded).Any(), "an answer can change and is still an answer");
+    }
+}
+""", "RM_OutlineAnswers.cs")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_settings_keep_edits_pending_until_close(self):
         code = (selftest.HERE / "Source/RM_PaintedClothesMod.cs").read_text()
         window, close = code.split("public override void WriteSettings()", 1)
@@ -57,10 +101,10 @@ using Shader = System.String;
 
 static class PaintedClothesSettings
 {
-    public const bool painted = false, takeLinesOff = true;
+    public const bool painted = false;
     public const float fold = .35f, round = .3f;
-    public static readonly HashSet<string> leftAlone = new();
 }
+static class OutlineAnswers { public static bool On(string id) => id == "asked.for"; }
 static class Unline
 {
     public record Result(float Width, Picture Image, Picture Mask);
@@ -105,18 +149,18 @@ static class Wardrobe
     public const string LogTag = "[wardrobe fixture]";
     private static readonly Dictionary<string, Texture2D> Mine = new();
     private static readonly Dictionary<string, Texture2D> Original = new()
-        { ["coat_south"] = "coat pixels", ["coat_southm"] = "mask pixels" };
+        { ["coat_south"] = "coat pixels", ["coat_southm"] = "mask pixels", ["cape_south"] = "cape pixels", ["shirt_south"] = "shirt pixels" };
     public static Texture2D Texture(string path) => Mine.GetValueOrDefault(path);
     private static Texture2D Tex(string path) => Original.GetValueOrDefault(path);
-    private static ModContentPack Owner(string path) => null;
+    private static ModContentPack Owner(string path) => path == "shirt" ? null : new ModContentPack { PackageId = path == "coat" ? "asked.for" : "not.asked" };
     private static Picture Read(Texture2D texture) => texture;
     private static Texture2D Write(Picture picture, string name) => picture;
     private static void Work(Job job) => job.Done = job.Image.Zip(job.Mask,
         (image, mask) => new Unline.Result(1, image, mask)).ToArray();
 
-    private static ApparelGraphicRecord Get(string shader)
+    private static ApparelGraphicRecord Get(string shader, string path = "coat")
     {
-        var record = new ApparelGraphicRecord(new Graphic_Multi { path = "coat", Shader = shader }, null);
+        var record = new ApparelGraphicRecord(new Graphic_Multi { path = path, Shader = shader }, null);
         AfterGetter(null, false, true, ref record);
         return record;
     }
@@ -128,22 +172,13 @@ static class Wardrobe
             throw new Exception("Expected both shaders to use the same converted texture path");
         if (second.Mask != "mask pixels")
             throw new Exception("The second shader did not receive the fixture mask");
+        foreach (string left in new[] { "cape", "shirt" })
+            if (Get(ShaderDatabase.Cutout, left).graphic.path != left)
+                throw new Exception("The " + left + " belongs to no mod that the player chose, so it stays as drawn");
     }
 """ + wardrobe + "}"
-        dotnet = shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
-        env = dict(os.environ, DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1")
-        sdk = subprocess.check_output([dotnet, "--version"], text=True, env=env).strip()
-        framework = f"net{sdk.split('.')[0]}.0"
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "Program.cs").write_text(harness)
-            (root / "WardrobeTest.csproj").write_text(
-                '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>'
-                f'<OutputType>Exe</OutputType><TargetFramework>{framework}</TargetFramework>'
-                '</PropertyGroup></Project>'
-            )
-            run = subprocess.run([dotnet, "run", "--project", str(root)], capture_output=True, text=True, env=env)
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        run = run_csharp(harness)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_picture_check_rejects_gray_outline(self):
         with tempfile.TemporaryDirectory() as tmp:

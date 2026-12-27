@@ -1,7 +1,7 @@
 # The clothes: how a garment of the game gets repainted
 
 The job: repaint every worn garment and headgear of the base game and the five expansions in the manner of the painted
-bodies and heads, and take the thick black line off all other garments by a program inside the game.
+bodies and heads, and offer to take the thick black line off the garments of other mods by a program inside the game.
 
 | step | command | result |
 |---|---|---|

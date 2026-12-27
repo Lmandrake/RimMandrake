@@ -52,8 +52,9 @@ namespace RimMandrake.PaintedClothes
     // Which picture a worn garment gets. The game builds one graphic for a garment and a body in
     // ApparelGraphicRecordGetter.TryGetGraphicApparel; after it (and after every other mod's patch) this swaps the graphic:
     //   * the pictures at that path are the game's own, and we have painted them -> our painting (Textures/RM_PaintedClothes/<path>);
-    //   * else the program takes the black outline off the pictures (RM_Unline.cs). A worker thread does it; until it is
-    //     ready the garment shows as drawn. The new pictures live in memory only, under the content of this mod.
+    //   * they are another mod's, and the player said yes to that mod -> the program takes the black outline off (RM_Unline.cs). A worker thread
+    //     does it; until it is ready the garment shows as drawn. The new pictures live in memory only, under the content of this mod;
+    //   * else the garment stays as drawn.
     // Main thread only, apart from the worker's queue.
     public static class Wardrobe
     {
@@ -147,7 +148,7 @@ namespace RimMandrake.PaintedClothes
             if (PaintedClothesSettings.painted && owner == null && Sides.Any(s => Tex(Ours + path + s) != null))
                 g = new Garment { State = State.Painted, Path = Ours + path, Mask = Sides.Any(s => Tex(Ours + path + s + "m") != null),
                     Slim = Sides.Any(s => Tex(Slim + path + s) != null) ? Slim + path : null };
-            else if (PaintedClothesSettings.takeLinesOff && (owner == null || !PaintedClothesSettings.leftAlone.Contains(owner.PackageId)))
+            else if (owner != null && OutlineAnswers.On(owner.PackageId))
                 g = Start(path, wearer);
             else g = new Garment { State = State.AsDrawn };
             garments[path] = g;
@@ -157,6 +158,37 @@ namespace RimMandrake.PaintedClothes
         private static Dictionary<string, Texture2D> Mine => PaintedClothesMod.Pack.GetContentHolder<Texture2D>().contentList;
 
         private static Texture2D Tex(string path) => ContentFinder<Texture2D>.Get(path, reportFailure: false);
+
+        // The mods whose pictures people wear, our own too: clothes, armour, hats, packs, styles, and other pictures for the game's clothes.
+        private static List<ModContentPack> clothing;
+        public static List<ModContentPack> ClothingMods => clothing ??= FindClothingMods();
+
+        private static List<ModContentPack> FindClothingMods()
+        {
+            var worn = new HashSet<string>(StringComparer.OrdinalIgnoreCase);       // a bundle writes its names in small letters
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (d.apparel != null)
+                {
+                    worn.Add(d.apparel.wornGraphicPath ?? "");
+                    if (d.apparel.wornGraphicPaths != null) worn.UnionWith(d.apparel.wornGraphicPaths);
+                }
+            foreach (ThingStyleDef s in DefDatabase<ThingStyleDef>.AllDefsListForReading) worn.Add(s.wornGraphicPath ?? "");
+            worn.Remove("");
+            bool Worn(string name)                                      // <path>_south, or <path>_<body>_south
+            {
+                if (!Sides.Any(s => name.EndsWith(s, StringComparison.OrdinalIgnoreCase))) return false;
+                string path = name.Substring(0, name.LastIndexOf('_'));
+                return worn.Contains(path) || path.LastIndexOf('_') is int body && body > 0 && worn.Contains(path.Substring(0, body));
+            }
+            string folder = "/" + GenFilePaths.ContentPath<Texture2D>().Replace('\\', '/');
+            bool Bundled(string asset)
+            {
+                int at = asset.IndexOf(folder, StringComparison.OrdinalIgnoreCase), end = asset.LastIndexOf('.');
+                return at >= 0 && end > at + folder.Length && Worn(asset.Substring(at + folder.Length, end - at - folder.Length));
+            }
+            return LoadedModManager.RunningModsListForReading.Where(m => !m.IsOfficialMod && m != PaintedClothesMod.Pack
+                && (m.GetContentHolder<Texture2D>().contentList.Keys.Any(Worn) || m.assetBundles.loadedAssetBundles.Any(b => b.GetAllAssetNames().Any(Bundled)))).OrderBy(m => m.Name).ToList();
+        }
 
         // The mod whose pictures stand at this path; null = the game's own.
         private static ModContentPack Owner(string path)
@@ -216,6 +248,7 @@ namespace RimMandrake.PaintedClothes
 
         private static void AfterUpdate()
         {
+            OutlineOffer.Look();
             if (working == 0) return;
             while (ready.TryDequeue(out Job job))
             {
@@ -285,12 +318,12 @@ namespace RimMandrake.PaintedClothes
             foreach (Pawn p in Find.WorldPawns.AllPawnsAliveOrDead) p.Drawer?.renderer?.SetAllGraphicsDirty();
         }
 
-        // For the live test: what each garment seen so far gets, and a switch as the settings window turns it.
+        // For the live test: what each garment seen so far gets, and a switch as the settings window turns it (`lines`: for every other mod).
         public static string Looks(string part) => working + " in work; the program made " + madeCount + " pictures in " + madeMs + " ms\n" + string.Join("\n", garments.Where(e => e.Key.Contains(part.Trim())).Select(e => e.Value.State + " " + e.Key).OrderBy(s => s));
 
         public static string Switch(bool painted, bool lines)
         {
-            PaintedClothesSettings.painted = painted; PaintedClothesSettings.takeLinesOff = lines; Changed(false);
+            PaintedClothesSettings.painted = painted; OutlineAnswers.Answer(ClothingMods.Select(m => m.PackageId), lines); Changed(false);
             return Status;
         }
     }

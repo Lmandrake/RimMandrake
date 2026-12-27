@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Painted Clothes: the worn garments of the game painted, the black line taken off all others (owner 2026-12-26).
+    Painted Clothes: the worn garments of the game painted, the black line taken off others where the player asks (owner 2026-12-27).
     Build: python3 src/RimMandrake/Utils/winbuild.py PaintedClothes. Output lands in ../Assemblies/. Every reference is
     Private=false: nothing but our own DLL may land next to the mod (Harmony must come from brrainz.harmony).
   -->
@@ -11,7 +11,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>PaintedClothes</AssemblyName>
     <RootNamespace>RimMandrake.PaintedClothes</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblySearchPaths>$(AssemblySearchPaths);$(RimWorldManaged)</AssemblySearchPaths>

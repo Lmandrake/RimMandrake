@@ -148,7 +148,7 @@
         {"folder": "RimMandrake/LuminousPigment", "name": "Luminous Pigment"},
         {"folder": "RimMandrake/FlameStatues", "name": "Flame Statues"},
         {"folder": "RimMandrake/RustChrome", "name": "Rust Chrome"},
-        {"folder": "RimMandrake/PaintedClothes", "name": "Painted Clothes", "note": "The painted garments of the game, and the program that takes the black line off the garments of other mods."}
+        {"folder": "RimMandrake/PaintedClothes", "name": "Painted Clothes", "note": "The painted garments of the game, and the offer to take the black line off the garments of other mods."}
       ]
     },
     "kinetic_arms": {

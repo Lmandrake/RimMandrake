@@ -5,7 +5,7 @@
     live_looks.py film WEAR.json TOOLS OUT PASS...  in the game that TOOLS (a HanSolo run's tools/ folder) holds; the pictures go to OUT
 
 A PASS is <set>:<paint>[:close]. set: first | rest | all | kids | other, or looks with a comma between. paint: painted (the mod as it ships),
-own (both parts off: the game's own pictures), program (the painting off, the program on), plain (painted clothes on people of the
+own (both parts off: the pictures as their mods and the game draw them), program (the program on for every other mod: set `other`), plain (painted clothes on people of the
 game: the Faces mod off). A third part `:close` takes one person at a time, very near.
 The set `walk` is a film: fifteen people in the clothes of TOWN walk about on a field; the frames go to OUT/film_walk_<paint>_{near,play}/.
 The people are RM_FaceDebug.Three of the Faces mod: one person three times, facing south, east and north. Five persons stand in a
@@ -94,7 +94,7 @@ def film(wearfile, tools, out, passes):
     say(face("Clean", "film")); face("Noon", "27|10|11.25"); face("Go"); time.sleep(3)      # the camera is slow the first time
     for p in passes:
         which, paint, close = (p.split(":") + [""])[:3]; sc("RM_Faces.RM_FacesMod", "Set", "enabled|" + ("false" if paint == "plain" else "true"))
-        say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|true", "plain": "true|true", "own": "false|false", "program": "false|true"}[paint]))
+        say("pass", p, mine("Wardrobe", "Switch", {"painted": "true|false", "plain": "true|false", "own": "false|false", "program": "true|true"}[paint]))
         if which == "walk":
             for i, w in zip(ids[:5], range(0, 15, 3)):
                 for one, wear in zip(i.split(","), TOWN[w:w + 3]): say(mine("ClothesStage", "Dress", f"{one}|{wear}"))
@@ -118,7 +118,7 @@ def film(wearfile, tools, out, passes):
             t = mine("ClothesStage", "Dress", ",".join(group) + "|" + rows[s]["wear"])
             if t.strip() != "dressed;": say(s, t)
             if paint != "own": time.sleep(.5)
-            if paint == "program" or rows[s]["set"] == "other":      # the program works on a second thread, for some seconds on a busy machine
+            if paint == "program":      # the program works on a second thread, for some seconds on a busy machine
                 face("Noon", f"27|{z}|11.25"); face("Go"); time.sleep(1)      # it starts on a garment when the camera sees it
                 for _ in range(120):
                     if mine("Wardrobe", "Looks", "no garment").startswith("0 in work"): break

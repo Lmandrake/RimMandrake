@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -11,20 +10,21 @@ namespace RimMandrake.PaintedClothes
         public const float FoldDefault = .35f, RoundDefault = .3f;
 
         public static bool painted = true;                  // owner, 2026-12-26: "Paint the game's own, program for the rest"
-        public static bool takeLinesOff = true;
+        public static bool ask = true;                      // owner, 2026-12-27: the black line off other mods' clothes is an offer, once for each new mod
         public static float fold = FoldDefault;
         public static float round = RoundDefault;
-        public static HashSet<string> leftAlone = new HashSet<string>();      // package ids of mods whose clothes stay as drawn
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref painted, "painted", true);
-            Scribe_Values.Look(ref takeLinesOff, "takeLinesOff", true);
+            Scribe_Values.Look(ref ask, "ask", true);
             Scribe_Values.Look(ref fold, "fold", FoldDefault);
             Scribe_Values.Look(ref round, "round", RoundDefault);
-            Scribe_Collections.Look(ref leftAlone, "leftAlone", LookMode.Value);
-            if (leftAlone == null) leftAlone = new HashSet<string>();
+            Scribe_Collections.Look(ref OutlineAnswers.answered, "outlineAnswered", LookMode.Value);
+            Scribe_Collections.Look(ref OutlineAnswers.off, "outlineOff", LookMode.Value);
+            OutlineAnswers.answered ??= new HashSet<string>();
+            OutlineAnswers.off ??= new HashSet<string>();
         }
     }
 
@@ -34,7 +34,6 @@ namespace RimMandrake.PaintedClothes
         private Vector2 scroll;
         private float height = 600f;
         private float pendingFold, pendingRound;
-        private List<ModContentPack> wardrobes;
 
         public PaintedClothesMod(ModContentPack content) : base(content)
         {
@@ -46,28 +45,38 @@ namespace RimMandrake.PaintedClothes
 
         public override string SettingsCategory() => "RimMandrake Painted Clothes";
 
-        // The mods whose clothes people wear.
-        private List<ModContentPack> Wardrobes => wardrobes ??= DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(d => d.IsApparel && d.modContentPack != null && !d.modContentPack.IsOfficialMod).Select(d => d.modContentPack).Distinct()
-            .OrderBy(m => m.Name).ToList();
-
         public override void DoSettingsWindowContents(Rect inRect)
         {
             var view = new Rect(0f, 0f, inRect.width - 20f, height);
             Widgets.BeginScrollView(inRect, ref scroll, view);
             var l = new Listing_Standard { maxOneColumn = true };
             l.Begin(view);
-            bool painted = PaintedClothesSettings.painted, lines = PaintedClothesSettings.takeLinesOff;
-            int alone = PaintedClothesSettings.leftAlone.Count;
+            bool painted = PaintedClothesSettings.painted; int off = OutlineAnswers.off.Count;
             l.CheckboxLabeled("Painted clothes", ref PaintedClothesSettings.painted,
                 "The clothes, armour, hats and packs of the base game and its expansions wear our painted pictures. A mod that brings its own "
                 + "pictures for them goes first. Off = the game's own drawings. Takes effect at once.");
-            l.CheckboxLabeled("Take the black outline off all other clothes", ref PaintedClothesSettings.takeLinesOff,
-                "A garment that has no painted picture, most often one of another mod, loses its thick black outline: the line takes the colour of "
-                + "the cloth beside it, inner lines become soft folds and the flat drawing gets a round shade. It is made in memory when "
-                + "somebody first wears the garment; no file of another mod changes. A garment that was drawn without an outline stays as it is. "
-                + "Off = as drawn. Takes effect at once.");
-            if (PaintedClothesSettings.takeLinesOff)
+            l.GapLine();
+            l.Label("Take the black outline off the clothes of these mods:", tooltip:
+                "The thick black line takes the colour of the cloth beside it, inner lines become soft folds and the flat drawing gets a round "
+                + "shade. The clothes sit better beside the painted ones, but the result is rougher than a true repaint. It is made in memory "
+                + "when somebody first wears the garment; no file of another mod changes. A garment that was drawn without an outline stays as "
+                + "it is. Takes effect at once.");
+            List<ModContentPack> mods = Wardrobe.ClothingMods;
+            foreach (ModContentPack m in mods)
+            {
+                bool on = OutlineAnswers.On(m.PackageId), was = on;
+                l.CheckboxLabeled("  " + m.Name, ref on);
+                if (on != was) OutlineAnswers.Answer(new[] { m.PackageId }, on);
+            }
+            if (mods.Count == 0) l.Label("  No other mod with clothes is loaded.");
+            else
+            {
+                if (l.ButtonText("All of them")) OutlineAnswers.Answer(mods.Select(m => m.PackageId), true);
+                if (l.ButtonText("None of them")) OutlineAnswers.Answer(mods.Select(m => m.PackageId), false);
+            }
+            l.CheckboxLabeled("Ask me when a new mod with clothes joins the game", ref PaintedClothesSettings.ask,
+                "One question for all new mods together, in the next game that you play. Off = new mods stay as drawn, and you choose here.");
+            if (mods.Any(m => OutlineAnswers.On(m.PackageId)))
             {
                 l.Label("Folds where inner lines were: " + pendingFold.ToStringPercent());
                 pendingFold = Mathf.Round(l.Slider(pendingFold, 0f, 1f) * 20f) / 20f;
@@ -79,25 +88,13 @@ namespace RimMandrake.PaintedClothes
                     pendingFold = PaintedClothesSettings.FoldDefault;
                     pendingRound = PaintedClothesSettings.RoundDefault;
                 }
-                if (Wardrobes.Count > 0)
-                {
-                    l.GapLine();
-                    l.Label("Take the outline off the clothes of these mods:");
-                    foreach (ModContentPack m in Wardrobes)
-                    {
-                        bool on = !PaintedClothesSettings.leftAlone.Contains(m.PackageId), was = on;
-                        l.CheckboxLabeled("  " + m.Name, ref on);
-                        if (on && !was) PaintedClothesSettings.leftAlone.Remove(m.PackageId);
-                        if (!on && was) PaintedClothesSettings.leftAlone.Add(m.PackageId);
-                    }
-                }
             }
             l.GapLine();
             l.Label(Wardrobe.Status);
             height = l.CurHeight + 20f;
             l.End();
             Widgets.EndScrollView();
-            if (painted != PaintedClothesSettings.painted || lines != PaintedClothesSettings.takeLinesOff || alone != PaintedClothesSettings.leftAlone.Count)
+            if (painted != PaintedClothesSettings.painted || off != OutlineAnswers.off.Count)
                 Wardrobe.Changed(false);
         }
 

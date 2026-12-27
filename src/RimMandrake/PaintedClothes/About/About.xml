@@ -3,8 +3,8 @@
   <packageId>mandrake.rm.paintedclothes</packageId>
   <name>RimMandrake Painted Clothes</name>
   <author>mandrake</author>
-  <modVersion>0.1.0</modVersion>
-  <description>Every garment, helmet, hat and pack that people wear in the base game and its five expansions is painted anew, for every body and every side, without the thick black outline. The colour of the cloth, leather or metal still dyes it. Clothes of other mods lose their black outline by a program inside the game, and their flat drawing gets soft folds and a round shade; nothing in the folder of another mod changes. Each part has its own switch in the mod settings. Only pictures change: no defs, no gameplay, nothing in the save. It can be added to or taken from a running game.</description>
+  <modVersion>0.2.0</modVersion>
+  <description>Every garment, helmet, hat and pack that people wear in the base game and its five expansions is painted anew, for every body and every side, without the thick black outline. The colour of the cloth, leather or metal still dyes it. Clothes of other mods stay as they are drawn. The first time that you play with a new clothing mod, one message offers to take the black outline off its clothes by a program inside the game, with soft folds and a round shade; the result is rougher than a true repaint, and nothing in the folder of another mod changes. You choose for each mod, and can change it in the mod settings. Only pictures change: no defs, no gameplay, nothing in the save. It can be added to or taken from a running game.</description>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
