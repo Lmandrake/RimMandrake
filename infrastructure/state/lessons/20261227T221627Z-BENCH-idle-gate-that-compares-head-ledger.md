@@ -1,0 +1,1 @@
+An idle gate that compares HEAD and the ledger never fires in this repo: a landing or a ledger line comes about each minute (0 of 300 Maturation ticks were skipped, 2026-12-27). Gate on what can start work, and count the skips after the change.
