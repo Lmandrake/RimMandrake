@@ -1,19 +1,20 @@
-"""scene.py: pits with pipes, drawn only from the pieces (NEW) or by the rules of FlowWorks 0.4.2 (TODAY). px = 264 a cell."""
+"""scene.py: pits with pipes, drawn only from the pieces (NEW) or by the rules of FlowWorks 0.4.2 (TODAY), in the look that PITPIPES_LOOK names. px = 264 a cell."""
 import os, sys, json, math
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageFilter
-from pipe3d import HERE, TILE, TEX, OFF, BEND, KN, KS, Hd, Wd, depth3d, PX, R
+from pipe3d import LOOK, atlas, home, TILE, TEX, OFF, BEND, KN, KS, Hd, Wd, depth3d, PX, R
 import pit
-P = os.environ.get("PIECES", HERE + "/pieces/"); W0 = .20
+P = os.environ.get("PIECES", home("pieces")); W0 = .20
 def sp(n): return np.asarray(Image.open(os.path.join(P, n + ".png")).convert("RGBA")).astype(np.float32)
 @lru_cache(maxsize=1)
 def piece_sizes():
     with open(os.path.join(P, "sizes.json")) as src:
         return json.load(src)
-ATLAS = Image.open(TEX + "Pipe/Scrapper/UniversalPipe_Atlas.png").convert("RGBA"); STR = Image.open(TEX + "Pipe/Scrapper/UniversalPipe_Straights.png").convert("RGBA")
+ATLAS = atlas()
 def tile(mask):
     x, y = mask % 4, mask // 4; return np.asarray(ATLAS.crop((x * 352 + 44, (3 - y) * 352 + 44, x * 352 + 308, (3 - y) * 352 + 308))).astype(np.float32)
+HUB = 52 if LOOK == "Scrapper" else 72        # px from the middle to where the shipped cross and tee are the plain pipe again
 def foot_dark(d): return 0 if d <= 0 else (.35 + .15 * d if d <= 3 else min(.95, .80 + .0375 * math.log2(d - 2)))
 def tone(h):
     if h <= 0: return 1.
@@ -47,7 +48,7 @@ class Board:
         else: s.put(np.rot90(strip(abs(z1 - z0))), x0 - .2 + .04, max(z0, z1) + e)
         s.straight(x0, z0, x1, z1, k)
     def hub(s, x, z, mask=15, k=1.0):
-        h = 52; t = tile(mask)[132 - h:132 + h, 132 - h:132 + h]; s.put(s.t(t, k), x - h / PX, z + h / PX)
+        h = HUB; t = tile(mask)[132 - h:132 + h, 132 - h:132 + h]; s.put(s.t(t, k), x - h / PX, z + h / PX)
     def image(s): return Image.fromarray(np.clip(s.a + .5, 0, 255).astype(np.uint8))
 
 # --------------------------------------------------------------- NEW: one wall crossing from the pieces
@@ -151,6 +152,16 @@ def today_scene(n, gname, **kw):
     today_band(b, t, c, 4, *NS, False, .84); today_band(b, t, c, 4 - nf - dr, *NS, False, .84 * k); today_band(b, t, c, 1, *NS, False, .84)
     for i in (1, 2): f = i / 3; today_band(b, t, c, 4 - (nf + dr) * f, *B, False, .42 * tone(n * f))
     today_band(b, t, c, zf, .09, G * .95, True, .84 * k); return b
+def into_ground(b, d, x, z, new):
+    """the pipe that goes into the ground in cell (x, z), coming from the side d"""
+    if new: return b.put(sp("ground_" + d), x, z + 1)
+    im = Image.open(TEX + "Pipe/" + LOOK + "/BuriedPipe_Collar.png").convert("RGBA").resize((PX, PX), Image.LANCZOS)
+    b.put(np.asarray({"W": im, "E": im.transpose(Image.FLIP_LEFT_RIGHT), "N": im.rotate(-90), "S": im.rotate(90)}[d]).astype(np.float32), x, z + 1)
+def ground_scene(gname, new):
+    """a pipe goes into the ground from each side"""
+    b = Board(4, 4, pit.ground(gname, 4, 4, PX)); b.straight(0, 1.5, 1, 1.5); b.straight(3, 2.5, 4, 2.5); b.straight(1.5, 3, 1.5, 4); b.straight(2.5, 0, 2.5, 1)
+    for d, x, z in (("W", 1, 1), ("E", 2, 2), ("N", 1, 2), ("S", 2, 1)): into_ground(b, d, x, z, new)
+    return b
 if __name__ == "__main__":
     n, g, kind, out = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
-    (new_scene if kind == "new" else today_scene)(n, g).image().save(out)
+    (ground_scene(g, kind == "new") if n == 0 else (new_scene if kind == "new" else today_scene)(n, g)).image().save(out)      # depth 0: into the ground

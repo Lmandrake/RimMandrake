@@ -1,4 +1,5 @@
-"""Offline regressions for the copper pit-pipe art tools."""
+"""Offline regressions for the pit-pipe art tools, in the four looks."""
+import json
 import os
 from pathlib import Path
 import runpy
@@ -12,6 +13,7 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+LOOKS = {"Scrapper": HERE / "pieces", **{k: HERE / "pieces" / k for k in ("Industrial", "Modern", "Futuristic")}}
 
 
 class PitPipesTests(unittest.TestCase):
@@ -48,6 +50,58 @@ class PitPipesTests(unittest.TestCase):
             for name in ("rim_side.png", "ground_E.png", "sizes.json"):
                 self.assertTrue((pieces / name).is_file(), name)
             self.assertTrue((Path(tmp) / "pieces.png").is_file())
+
+    def test_build_makes_the_committed_pieces_of_every_look(self):
+        """No look's pieces drift from their paint and tools. One level of 255 is allowed: the approved copper ground pieces differ by that."""
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = {look: subprocess.Popen(
+                [sys.executable, str(HERE / "build_pieces.py")], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                env={**os.environ, "PITPIPES_LOOK": look, "PIECES": f"{tmp}/{look}/", "PITPIPES_WORK": f"{tmp}/w_{look}"})
+                for look in LOOKS}
+            for look, run in runs.items():
+                _, said = run.communicate()
+                self.assertEqual((run.returncode, said), (0, ""), look)
+                for built in sorted(Path(tmp, look).iterdir()):
+                    kept = LOOKS[look] / built.name
+                    if built.suffix == ".json":
+                        self.assertEqual(json.loads(built.read_text()), json.loads(kept.read_text()), look)
+                        continue
+                    with Image.open(built) as new, Image.open(kept) as old:
+                        far = np.abs(np.asarray(new).astype(int) - np.asarray(old).astype(int)).max()
+                    self.assertLessEqual(far, 1, f"{look} {built.name}")
+
+    def test_every_look_has_the_copper_names_canvases_and_anchors(self):
+        def facts(folder):
+            canvas = {}
+            for path in folder.glob("*.png"):
+                with Image.open(path) as image:
+                    canvas[path.name] = image.size
+            return canvas, json.loads((folder / "sizes.json").read_text())
+
+        copper = facts(LOOKS["Scrapper"])
+        self.assertEqual(len(copper[0]), 20)
+        for look, folder in LOOKS.items():
+            self.assertEqual(facts(folder), copper, look)
+
+    def test_wall_run_has_the_shipped_girth_and_colour(self):
+        """The run is as thick as the shipped pipe, and a level piece has the shipped colour at each place across it."""
+        for look, folder in LOOKS.items():
+            if look == "Scrapper":
+                continue
+            run = np.asarray(Image.open(folder / "run_side.png").convert("RGBA")).astype(float)
+            self.assertAlmostEqual(run[:, 40, 3].sum() / 255, 36, delta=1.0, msg=look)
+            code = "import json,pipe3d; print(json.dumps(pipe3d.PROF.tolist()))"
+            out = subprocess.run([sys.executable, "-c", code], cwd=HERE, check=True, capture_output=True, text=True,
+                                 env={**os.environ, "PITPIPES_LOOK": look}).stdout
+            shipped = np.array(json.loads(out))
+            level = np.asarray(Image.open(folder / "ground_W.png").convert("RGB")).astype(float)[114:150, 45:80].mean(1)
+            self.assertLess(np.abs(level[2:34] - shipped[2:34]).mean(), 8, look)
+
+    def test_an_unknown_look_is_refused_by_name(self):
+        run = subprocess.run([sys.executable, "-c", "import pipe3d"], cwd=HERE, capture_output=True, text=True,
+                             env={**os.environ, "PITPIPES_LOOK": "Brass"})
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("Brass", run.stderr)
 
     def test_today_scene_needs_no_new_pieces(self):
         with tempfile.TemporaryDirectory() as tmp:

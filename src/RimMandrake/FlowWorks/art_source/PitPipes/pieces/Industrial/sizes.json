@@ -1,0 +1,72 @@
+{
+ "side": {
+  "rim": {
+   "canvas": [
+    0.5,
+    0.5
+   ],
+   "rim_at": [
+    0.1,
+    0.15
+   ],
+   "leaves_at": [
+    0.168,
+    -0.035
+   ]
+  },
+  "foot": {
+   "canvas": [
+    0.5,
+    0.5
+   ],
+   "enters_at_canvas": [
+    0.15,
+    0.25
+   ],
+   "leaves_from_enter": [
+    0.16800000000000004,
+    -0.03500000000000003
+   ]
+  },
+  "slope": [
+   0.6246950475544243,
+   -0.7808688094430303
+  ],
+  "run": {
+   "length": 0.4053030303030303,
+   "width": 0.2,
+   "shade_width": 0.4
+  }
+ },
+ "far": {
+  "rim_len": 0.20020000000000002,
+  "run_len": 0.5996382333442307,
+  "foot_len": 0.20020000000000004,
+  "width": 0.4
+ },
+ "near": {
+  "top_above_edge": 0.16,
+  "length": 0.45999999999999996,
+  "width": 0.4,
+  "shade_length": 0.6
+ },
+ "pump_south": {
+  "width": 0.4,
+  "length": 0.13,
+  "bottom_above_cell_edge": 0.1
+ },
+ "floor_shade": {
+  "length": 1.0,
+  "width": 0.4,
+  "offset": 0.04,
+  "past_each_end": 0.1,
+  "fade": 0.14
+ },
+ "ground": {
+  "canvas": [
+   1,
+   1
+  ],
+  "enters_at": "the middle of the cell edge that the letter names"
+ }
+}

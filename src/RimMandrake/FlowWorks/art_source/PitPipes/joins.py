@@ -1,4 +1,4 @@
-"""joins.py: every join of the copper pipe in one plumbing scene. python3 joins.py [today|new] out.png"""
+"""joins.py: every join of the pipe in one plumbing scene. python3 joins.py [today|new] out.png"""
 import sys, math
 from scene import *
 import pipe3d as p3
@@ -15,7 +15,7 @@ _rot = b.rot; b.rot = lambda im, x, z, a: _rot(im, x, z + 1, a)
 def art(path, cx, cz, w, h=None):
     h = h or w; im = Image.open(T + path + ".png").convert("RGBA").resize((round(w * PX), round(h * PX)), Image.LANCZOS); b.put(np.asarray(im).astype(np.float32), cx - w / 2, cz + h / 2)
 def flange(x, z, ang):                      # the shipped flange, its face at (x, z), for a machine to its right at ang 0
-    im = Image.open(T + "RimMandrake/FlowWorks/Joins/Scrapper/Flange.png").convert("RGBA").resize((PX // 2, PX // 2), Image.LANCZOS); im = im if ang else im.transpose(Image.FLIP_LEFT_RIGHT)
+    im = Image.open(T + "RimMandrake/FlowWorks/Joins/" + LOOK + "/Flange.png").convert("RGBA").resize((PX // 2, PX // 2), Image.LANCZOS); im = im if ang else im.transpose(Image.FLIP_LEFT_RIGHT)
     b.put(np.asarray(im).astype(np.float32), x - (.0 if ang == 0 else .5), z + .25)
 def flow(segs):
     pts = []; 
@@ -55,15 +55,11 @@ def hose(pts, w=.17):                       # a laid hose: the shipped strand al
     o[..., 3] = np.asarray(Image.fromarray(o[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(.6))); sh = np.zeros_like(o); sh[..., 3] = np.asarray(Image.fromarray(o[..., 3].astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))).astype(np.float32) * .5
     b.put(sh, x0 + .03, z1 - .04); b.put(o, x0, z1)
 hose([(11.60, RZ - .226), (10.9, RZ - .226), (10.9, 2.9), (11.9, 2.95)]); art("RimMandrake/FlowWorks/Hose/Coupling_Brass", 11.81, RZ - .226, .5); art("RimMandrake/FlowWorks/Hose/Nozzle", 12.10, 2.95, .5)
-def ground(d, x, z):
-    if NEW: b.put(sp("ground_" + d), x, z + 1)
-    else:
-        im = Image.open(T + "RimMandrake/FlowWorks/Pipe/Scrapper/BuriedPipe_Collar.png").convert("RGBA").resize((PX, PX), Image.LANCZOS)
-        im = {"W": im, "E": im.transpose(Image.FLIP_LEFT_RIGHT), "N": im.rotate(-90), "S": im.rotate(90)}[d]; b.put(np.asarray(im).astype(np.float32), x, z + 1)
+def ground(d, x, z): into_ground(b, d, x, z, NEW)
 ground("W", 2, 3); ground("E", 4, 3); ground("S", 10, 7); ground("N", 10, 3)
-art("RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank", 4, 5, 2)
+art("RimMandrake/FlowWorks/Tank/" + LOOK + "/RM_LiquidTank", 4, 5, 2)
 for d, (x, z) in (((-1, 0), (9, 5)), ): b.straight(10, 5.5, 10.2, 5.5)
-art("Things/Building/FlowWorks/Machinery/RM_LiquidPump", 10.5, 5.5, 1)
+art("Things/Building/FlowWorks/Machinery/RM_LiquidPump" if LOOK == "Scrapper" else f"RimMandrake/FlowWorks/Pump/{LOOK}/RM_LiquidPump", 10.5, 5.5, 1)
 b.straight(10.5, 5.0, 10.5, 5.10); cap = sp("pump_south") if NEW else None
 if NEW:   # the pipe's round end over the pump's south cap, inside its bolted rim
     q = cap; b.put(q, 10.5 - W0, 5.10 + q.shape[0] / PX)

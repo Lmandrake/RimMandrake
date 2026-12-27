@@ -1,6 +1,4 @@
 """the shape sheet for the painter, and where each piece lies on it"""
-import json, sys
-from pipe3d import WORK
 from pipe3d import *
 Z = 704                                   # px a cell on the sheet
 def ground_path(wall, D=0.42, bank=0.5, k=0.60, b=0.11, step=0.0016):
