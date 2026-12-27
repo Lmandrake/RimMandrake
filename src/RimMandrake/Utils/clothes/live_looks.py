@@ -10,7 +10,7 @@ The people are RM_FaceDebug.Three of the Faces mod: one person three times, faci
 row, one of each body: Male, Female, Hulk, Fat, Thin. For a look the camera takes the whole row at play zoom (48 pixels a cell),
 then two persons at a time, near. A garment that the game refuses to put on is written to OUT/said.txt."""
 from __future__ import annotations
-import json, os, re, shutil, sys, time
+import argparse, json, os, re, shutil, sys, time
 from pathlib import Path
 
 FIRST = ["shirt", "collarshirt", "duster", "parka", "flakvest", "tribal", "robe", "cape", "marine", "cowboyhat", "marinehelmet", "simplehelmet"]
@@ -85,7 +85,7 @@ def film(wearfile, tools, out, passes):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    if a[:1] == ["wear"] and len(a) == 2: wear(a[1])
-    elif a[:1] == ["film"] and len(a) > 4: film(a[1], a[2], a[3], a[4:])
-    else: sys.exit(__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest="do", required=True)
+    w = sub.add_parser("wear"); w.add_argument("out")
+    f = sub.add_parser("film"); f.add_argument("wear"); f.add_argument("tools"); f.add_argument("out"); f.add_argument("passes", nargs="+")
+    a = ap.parse_args(); wear(a.out) if a.do == "wear" else film(a.wear, a.tools, a.out, a.passes)
