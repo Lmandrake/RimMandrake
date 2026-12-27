@@ -613,11 +613,17 @@ def t_a_dead_daemon_is_started_once(self):
 
 
 def t_the_switch_stops_every_act(self):
-    def never(*a):
-        raise AssertionError("looked while off")
-    fx = {k: never for k in self.fx()}
+    called = []                     # tick takes a look that raises for a blind one, so the raise alone proves nothing
+
+    def never(key):
+        def fake(*a):
+            called.append(key)
+            raise AssertionError("looked while off")
+        return fake
+    fx = {k: never(k) for k in self.fx()}
     fx["off"] = lambda: "off by the Conductor"
     self.assertIn("off by", W.tick(NOW, fx, self.d)["off"])
+    self.assertEqual(called, [], "while off a tick looks at nothing, ends nothing and tells nothing")
     self.assertIn("off by", read(self.d, "ok.json"))
 
 
